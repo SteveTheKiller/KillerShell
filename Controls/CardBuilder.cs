@@ -903,7 +903,7 @@ namespace KillerFamily.Controls
             var wheel = new MouseWheelEventHandler((_, e) =>
             {
                 if (!editing || !OverDrawer(e)) return;
-                scroller.ScrollToVerticalOffset(scroller.VerticalOffset - e.Delta / 3.0);
+                scroller.ScrollToVerticalOffset(scroller.VerticalOffset - WheelScroll.Step(e.Delta, SystemParameters.WheelScrollLines, scroller.ViewportHeight));
                 e.Handled = true;
             });
             foreach (UIElement surface in new UIElement[] { card, drawerClip })
