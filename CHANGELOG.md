@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A selected This PC drive tile shows its free space in the tile's text color, so the line no longer vanishes into the Yellow, Green and Teal accents.
 - One mouse wheel notch scrolls 120 pixels at the Windows default, up from a single row in the file list and 48 pixels in the folder tree, editor, card drawer and tool pages. It follows the Windows lines-to-scroll setting.
 - Stacked panes sit 8 pixels apart, the same as side-by-side panes, instead of 4.
+- Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 
 ### Changed
 
