@@ -725,7 +725,7 @@ namespace KillerShell.Terminal
             // Corrected against THIS cell's background, not against the pane: a cell with an
             // explicit SGR background is its own little surface, and blue-on-blue inside a
             // highlighted run is just as unreadable as blue-on-blue over the theme.
-            return _palette.Readable(fg, CellBg(cell));
+            return _palette.Readable(fg, CellBg(cell), cell.Ch);
         }
 
         /// <summary>Opacity of faint (SGR 2) text: low enough that an inline prediction is

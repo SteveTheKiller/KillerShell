@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Text;
+using System.Windows.Media;
 using KillerShell.Services;
 using KillerShell.Terminal;
 using Xunit;
@@ -154,6 +155,28 @@ public sealed class TerminalProfileTests
     [InlineData("a\"b", "\"a\\\"b\"")]
     public void WindowsArgumentQuotingPreservesQuotesAndTrailingSlashes(string argument, string expected)
         => Assert.Equal(expected, WslDistributions.QuoteArgument(argument));
+
+    [Fact]
+    public void PromptArrowTipKeepsTheBarColorWhileTextIsStillLifted()
+    {
+        // The bar and its tip as KillerPrompt.bash writes them: accent background, then the accent on the pane.
+        var buffer = new TerminalBuffer(80, 25);
+        var parser = new VtParser(buffer);
+        byte[] data = Encoding.UTF8.GetBytes(
+            "\u001b[48;2;232;72;90m\u001b[38;2;255;253;232m Ubuntu \u001b[0m\u001b[38;2;232;72;90mx\u001b[0m");
+        parser.Feed(data, data.Length);
+        var palette = TerminalPalette.For(TerminalSkin.Default);
+        var line = buffer.LineAt(0);
+        int tip = Array.FindIndex(line, cell => cell.Ch == 0xE0B0);
+        Assert.True(tip > 0);
+        Color bar = palette.Resolve(line[0].Bg, true);
+        // Trash Polka's terminal pane, where the accent falls under the 4:1 guard.
+        var pane = Color.FromRgb(0x3A, 0x3A, 0x3A);
+
+        Assert.Equal(bar, palette.Readable(palette.Resolve(line[tip].Fg, false), pane, line[tip].Ch));
+        // The same color as text on the pane is still lifted, so the guard keeps doing its job.
+        Assert.NotEqual(bar, palette.Readable(palette.Resolve(line[tip + 1].Fg, false), pane, line[tip + 1].Ch));
+    }
 
     [Fact]
     public void LinuxCwdReportFlowsThroughTerminalParser()

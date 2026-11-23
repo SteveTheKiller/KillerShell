@@ -6,11 +6,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.6.3] - Unreleased
 
-1.6.3 fixes text on a selected This PC drive tile and a Trash Polka tab that lost its see-through face.
+1.6.3 fixes text on a selected This PC drive tile, a Trash Polka tab that lost its see-through face, and a lighter tip on the terminal prompt.
 
 ### Fixed
 
 - On Trash Polka, a tab that was moved while selected no longer keeps a flat gray face with a stray patch behind its icon until it is closed.
+- The arrow at the end of the terminal prompt keeps the prompt bar's color instead of turning a lighter pink.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching across the window and leaving them in empty space.
 - A selected This PC drive tile shows its free space in the tile's text color, so the line no longer vanishes into the Yellow, Green and Teal accents.
 
