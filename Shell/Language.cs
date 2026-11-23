@@ -57,8 +57,9 @@ namespace KillerShell.Shell
             // KillerUI's language menu: each hover row sits 8px from the card's outer edge, and the
             // divider sits 8px from the hover boxes on both sides.
             var columns = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(15, 7, 5, 7) };
-            var left = new StackPanel { Width = 200 };
-            var right = new StackPanel { Width = 200 };
+            // 226 = the old 200 plus the 18px flag and its 8px gap, so long names keep their room.
+            var left = new StackPanel { Width = 226 };
+            var right = new StackPanel { Width = 226 };
             var divider = new Border
             {
                 Width = 1,
@@ -88,7 +89,10 @@ namespace KillerShell.Shell
             {
                 var grid = new Grid();
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+                var flag = KillerShell.Controls.LanguageFlags.Badge(loc);
+                flag.Margin = new Thickness(0, 0, 8, 0);
 
                 // The row's own font (UiFont already falls back to Segoe UI, Microsoft JhengHei UI
                 // and Nirmala UI for other scripts), so the ring centers on the label's capitals.
@@ -101,7 +105,9 @@ namespace KillerShell.Shell
                     HorizontalAlignment = HorizontalAlignment.Right,
                 };
                 codeBlock.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-                Grid.SetColumn(codeBlock, 1);
+                Grid.SetColumn(nameBlock, 1);
+                Grid.SetColumn(codeBlock, 2);
+                grid.Children.Add(flag);
                 grid.Children.Add(nameBlock);
                 grid.Children.Add(codeBlock);
 
