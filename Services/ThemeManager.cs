@@ -722,6 +722,10 @@ namespace KillerShell.Services
             SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 5));
             SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(4, 4, 4, 0));
             SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(4, 0, 4, 4));
+            // The panels' scrollbar lies over that 8px right gutter instead of taking a column of its own, so the
+            // cards line up with the strip's tiles above. 98SE's cells run to the pane edge with no gutter, so its
+            // Win98 bar keeps its column.
+            SetIfAbsent("MonitorScrollGutter", !gridStated);
             SetIfAbsent("PerformanceTabFootThickness", new Thickness(0));
             // Space reserved INSIDE the Performance tab host for its classic page bevel. The
             // ordinary themes have no bevel and no inset; 98SE reserves two physical pixels.

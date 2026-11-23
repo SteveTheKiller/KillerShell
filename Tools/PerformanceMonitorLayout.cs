@@ -85,7 +85,39 @@ namespace KillerShell.Tools
             // and left a strip of bare page there.
             _panels.SetResourceReference(FrameworkElement.MarginProperty, "MonitorPanelsPadding");
             _panelsScroller = scroller;
+            scroller.Loaded += (_, _) => PlaceScrollBar();
+            SetResourceReference(ScrollGutterProperty, "MonitorScrollGutter");
             return scroller;
+        }
+
+        /// <summary>The theme's MonitorScrollGutter: the panels' scrollbar lies over the cards' 8px right gutter.</summary>
+        private static readonly DependencyProperty ScrollGutterProperty = DependencyProperty.Register(
+            "ScrollGutter", typeof(bool), typeof(PerformanceMonitorControl),
+            new PropertyMetadata(false, (d, _) => ((PerformanceMonitorControl)d).PlaceScrollBar()));
+
+        /// <summary>
+        /// In its own column the bar pushed the cards 12px in from the strip's tiles above. Over the gutter it is
+        /// 8 wide, so its thumb is 4 at rest (2 a side) and fills all 8 on hover, and the cards keep their edge.
+        /// </summary>
+        internal void PlaceScrollBar()
+        {
+            if (_panelsScroller?.Template?.FindName("PART_VerticalScrollBar", _panelsScroller) is not ScrollBar bar) return;
+            if ((bool)GetValue(ScrollGutterProperty))
+            {
+                Grid.SetColumn(bar, 0);
+                bar.HorizontalAlignment = HorizontalAlignment.Right;
+                bar.Resources["ScrollBarThickness"] = 8.0;
+                bar.Resources["ScrollThumbMargin"] = new Thickness(2, 0, 2, 0);
+                bar.Resources["ScrollThumbHoverMargin"] = new Thickness(0);
+            }
+            else
+            {
+                Grid.SetColumn(bar, 1);
+                bar.HorizontalAlignment = HorizontalAlignment.Stretch;
+                bar.Resources.Remove("ScrollBarThickness");
+                bar.Resources.Remove("ScrollThumbMargin");
+                bar.Resources.Remove("ScrollThumbHoverMargin");
+            }
         }
 
         // ═══════════════════════════════════════════════════════════
