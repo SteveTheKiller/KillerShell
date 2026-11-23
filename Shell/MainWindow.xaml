@@ -2150,7 +2150,7 @@
             <!-- Keep the shortcuts surface centered and card-sized on a large window. MaxWidth is
                  selected per view in KeyboardMapOverlay.cs, while the margin still lets a narrow
                  or short window shrink the card and hand overflow to its ScrollViewer. -->
-            <Border x:Name="ShortcutCard" Margin="32" VerticalAlignment="Center" HorizontalAlignment="Stretch"
+            <Border x:Name="ShortcutCard" Margin="32" VerticalAlignment="Center" HorizontalAlignment="Center"
                     MaxHeight="620"
                     Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource OverlayEdgeBrush}"
                     BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}" MouseLeftButtonDown="ShortcutsCard_Click">

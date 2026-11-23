@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- The keyboard shortcuts card fits its list and keyboard map, instead of stretching across the window and leaving them in empty space.
 - A selected This PC drive tile shows its free space in the tile's text color, so the line no longer vanishes into the Yellow, Green and Teal accents.
 
 ## [1.6.2] - 2026-11-23
