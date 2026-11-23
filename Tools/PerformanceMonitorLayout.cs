@@ -380,9 +380,11 @@ namespace KillerShell.Tools
             var title = new TextBlock
             {
                 FontSize = 14,
-                Text = name,
+                // Non-breaking hyphens keep a part number like DDR4-3200 whole when the name wraps.
+                Text = name.Replace('-', '‑'),
                 ToolTip = tile.Description,
-                TextTrimming = TextTrimming.CharacterEllipsis,
+                // A long hardware name wraps onto a second line rather than losing its end.
+                TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(10, 0, 12, 0),
                 VerticalAlignment = VerticalAlignment.Center,
             };
@@ -406,16 +408,42 @@ namespace KillerShell.Tools
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             header.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            header.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            header.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             SetColumn(title, 1);
             SetColumn(value, 2);
             header.Children.Add(icon);
             header.Children.Add(title);
             header.Children.Add(value);
+            KeepNameWordsWhole(header, title, value);
             return header;
         }
 
+        // The name wraps between words, but a word wider than the room beside the headline would be
+        // cut in two (DDR4-3200 beside a long memory figure). Then the headline drops under the name
+        // instead, and goes back beside it once the panel is wide enough again.
+        private static void KeepNameWordsWhole(Grid header, TextBlock title, TextBlock value)
+        {
+            void Place()
+            {
+                if (header.ActualWidth <= 0) return;
+                double pixels = VisualTreeHelper.GetDpi(title).PixelsPerDip;
+                var face = new Typeface(title.FontFamily, title.FontStyle, title.FontWeight, title.FontStretch);
+                double word = (title.Text ?? "").Split(' ').Select(w => new FormattedText(w, CultureInfo.CurrentCulture,
+                    title.FlowDirection, face, title.FontSize, Brushes.Black, pixels).WidthIncludingTrailingWhitespace).DefaultIfEmpty(0).Max();
+                double room = header.ActualWidth - header.ColumnDefinitions[0].ActualWidth - title.Margin.Left - title.Margin.Right;
+                bool under = word > room - value.ActualWidth;
+                if ((Grid.GetRow(value) == 1) == under) return;
+                Grid.SetRow(value, under ? 1 : 0);
+                SetColumn(value, under ? 1 : 2);
+                value.Margin = under ? new Thickness(title.Margin.Left, 0, 0, 2) : new Thickness(0);
+            }
+            header.SizeChanged += (_, _) => Place();
+            value.SizeChanged += (_, _) => Place();
+        }
+
         // A device row's model, muted beside its title: what tells two disks or two network
-        // adapters apart. It trims rather than wraps, with the whole name on hover.
+        // adapters apart. A long model wraps onto more lines rather than losing its end.
         private static TextBlock BuildDescription(string text)
         {
             var description = new TextBlock
@@ -423,7 +451,7 @@ namespace KillerShell.Tools
                 FontSize = 11,
                 Text = text,
                 ToolTip = text,
-                TextTrimming = TextTrimming.CharacterEllipsis,
+                TextWrapping = TextWrapping.Wrap,
                 Margin = new Thickness(0, 2, 0, 0),
             };
             description.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
@@ -617,19 +645,22 @@ namespace KillerShell.Tools
         /// </summary>
         private static StackPanel BuildDeviceRow(MetricTile tile, out Grid header)
         {
+            // The whole line is top-aligned, the smaller text dropped a little to share the title's
+            // baseline, so a model that wraps grows downward and the rest stays on its first line.
             var label = BuildMetricTitle(tile, 12.5);
+            label.VerticalAlignment = VerticalAlignment.Top;
 
             var model = BuildDescription(tile.Description);
-            model.Margin = new Thickness(10, 0, 10, 0);
-            model.VerticalAlignment = VerticalAlignment.Bottom;
+            model.Margin = new Thickness(10, 2, 10, 0);
+            model.VerticalAlignment = VerticalAlignment.Top;
 
-            var idle = new TextBlock { FontSize = 10.5, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Bottom };
+            var idle = new TextBlock { FontSize = 10.5, Margin = new Thickness(0, 3, 10, 0), VerticalAlignment = VerticalAlignment.Top };
             idle.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
             idle.SetResourceReference(TextBlock.ForegroundProperty, "MonitorMutedBrush");
             idle.SetResourceReference(TextBlock.TextProperty, "Str_Perf_Idle");
             tile.RowIdleText = idle;
 
-            var value = new TextBlock { FontSize = 12.5, FontWeight = FontWeights.Bold, Text = "-", VerticalAlignment = VerticalAlignment.Bottom };
+            var value = new TextBlock { FontSize = 12.5, FontWeight = FontWeights.Bold, Text = "-", VerticalAlignment = VerticalAlignment.Top };
             value.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
             value.SetResourceReference(TextBlock.ForegroundProperty, tile.SummaryBrushKey);
             tile.TileSummaryText = value;
