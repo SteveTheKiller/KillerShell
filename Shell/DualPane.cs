@@ -958,6 +958,11 @@ namespace KillerShell.Shell
             double outerRight = _treeRight ? om.Left : edge;
             SetPaneMargin(LeftPane, outerLeft, cols ? PaneGutter : outerRight, _appScale != 1.0);
             SetPaneMargin(RightPane, cols ? om.Left : outerLeft, outerRight, _appScale != 1.0);
+
+            // Stacked panes get the same 8px channel. The gutter goes on pane A as a whole rather
+            // than on its ResultsPane, so tabs along A's bottom keep touching their pane and the
+            // gap opens below the strip instead (Steve 2026-11-23: the 4px splitter alone was too tight).
+            LeftPane.Margin = new Thickness(0, 0, 0, DualPane && !_paneSideBySide ? PaneGutter : 0);
         }
 
         // The -1 top tucks the pane's top border under the tab strip, so the active tab and the

@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.6.3] - Unreleased
 
-1.6.3 fixes text on a selected This PC drive tile, a Trash Polka tab that lost its see-through face, a lighter tip on the terminal prompt, Performance cards that stopped short of the tiles above them, and a mouse wheel that scrolled far too little.
+1.6.3 fixes text on a selected This PC drive tile, a Trash Polka tab that lost its see-through face, a lighter tip on the terminal prompt, Performance cards that stopped short of the tiles above them, and a mouse wheel that scrolled far too little. Stacked panes get a proper gap, and Performance cards and kit buttons sit tighter.
 
 ### Fixed
 
@@ -16,6 +16,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching across the window and leaving them in empty space.
 - A selected This PC drive tile shows its free space in the tile's text color, so the line no longer vanishes into the Yellow, Green and Teal accents.
 - One mouse wheel notch scrolls 120 pixels at the Windows default, up from a single row in the file list and 48 pixels in the folder tree, editor, card drawer and tool pages. It follows the Windows lines-to-scroll setting.
+- Stacked panes sit 8 pixels apart, the same as side-by-side panes, instead of 4.
+
+### Changed
+
+- Performance cards sit 6 pixels apart and keep 8 from the page's edges.
+- Dialog buttons, card toggles and segment buttons carry less padding on their sides.
 
 ## [1.6.2] - 2026-11-23
 

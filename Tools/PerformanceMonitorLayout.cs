@@ -76,7 +76,7 @@ namespace KillerShell.Tools
             };
             // ShadowScrollViewer draws the edge shadows under the scrollbar (Controls.xaml).
             scroller.SetResourceReference(FrameworkElement.StyleProperty, "ShadowScrollViewer");
-            // MonitorPanelsPadding: 4 a side so the cards' own 4px MonitorTileMargin lands their
+            // MonitorPanelsPadding: 5 a side so the cards' own 3px MonitorTileMargin lands their
             // edges at 8; 0 on 98SE so the cards run to the pane edge like every other well (the
             // tab strip above runs to the window edge, and anything short of it reads as the
             // right edge being off). It is the panel stack's Margin, so it scrolls with the cards.
