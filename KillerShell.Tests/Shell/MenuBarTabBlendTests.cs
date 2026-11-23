@@ -36,6 +36,40 @@ public sealed class MenuBarTabBlendTests
     [Fact]
     public Task IntermediateFramesLeaveSharedThemeBrushesMutable()
         => RuntimeComponentProcess.Run(nameof(MenuBarBrushOwnershipScenario));
+
+    [Fact]
+    public Task TrashPolkaNeverMarksATabAsAPopupSurface()
+        => RuntimeComponentProcess.Run(nameof(TabMotifMarkScenario));
+}
+
+/// <summary>
+/// ThemeMotif marks an element that loads painting the plain menu brush as a popup surface. A tab that reloaded while
+/// active wore that brush, got marked, and kept a flat gray face with a stray piece of ink behind its icon until it was
+/// closed. The tab has to shed the mark and keep its own face, see-through while inactive.
+/// </summary>
+public static class TabMotifMarkScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var pane = (FilePane)window.FindName("LeftPane");
+        ThemeManager.Apply(Theme.TrashPolka);
+        var first = pane.Active!;
+        pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ShellWindowFixture.PumpUntil(() => pane.Active != first);
+        window.UpdateLayout();
+        var border = (TabSurfaceBorder)MenuBarTabBlendScenario.TabBorder(pane, first);
+        Brush face = border.Background;
+
+        ThemeMotif.SetBaseBrush(border, "MenuBackgroundBrush");
+        ThemeMotif.SetPart(border, MotifPart.Popup);
+        window.UpdateLayout();
+
+        Assert.Equal(MotifPart.None, ThemeMotif.GetPart(border));
+        Assert.Same(face, border.Background);
+        Assert.Equal(0, ((SolidColorBrush)border.Background).Color.A);
+    }
 }
 
 public static class MenuBarBrushOwnershipScenario
