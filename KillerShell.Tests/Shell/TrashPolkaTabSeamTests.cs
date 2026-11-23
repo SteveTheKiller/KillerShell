@@ -491,7 +491,12 @@ public static class TrashPolkaTabSeamScenario
         // page rows carry the page's own pattern (the LCD screen's scanlines).
         var jumps = Enumerable.Range(-6, 8).Select(o => (o, jump: Math.Abs(Median(columns.Select(x => At(x, o + 1) - At(x, o)))))).ToArray();
         double jump = jumps.Max(j => j.jump);
-        if (stable && Math.Abs(step) < 6 && jump < 6) return null;
+        // A different surface is a level change with flat sides. The soft edge of a brush stroke lying along the join
+        // (Yellow's wide stroke under a bottom Performance tab) ramps the page rows themselves by more than the step,
+        // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.
+        var pageRows = Enumerable.Range(2, 4).Select(o => Median(columns.Select(x => At(x, o)))).ToArray();
+        bool pageRamps = pageRows.Max() - pageRows.Min() > Math.Abs(step);
+        if (stable && (Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
 
         SaveMagnified(frame, stride, width, height,
             new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
