@@ -2247,8 +2247,10 @@
                                                 </Rectangle.Style>
                                             </Rectangle>
                                         </Border>
+                                        <!-- ResultMuted: muted gray at rest, SelectionFg on a selected
+                                             tile, so the line stays readable on Yellow, Green and Teal. -->
                                         <TextBlock Text="{Binding DriveFreeLabel, Mode=OneWay}" FontSize="11"
-                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   Style="{StaticResource ResultMuted}"
                                                    TextTrimming="CharacterEllipsis"
                                                    Visibility="{Binding HasDriveSpace, Converter={StaticResource BoolToVis}}"/>
                                     </StackPanel>
