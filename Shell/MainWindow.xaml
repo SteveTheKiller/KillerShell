@@ -1881,20 +1881,19 @@
                                     <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
                                                TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <!-- The Recycle Bin question with Clear all Data on the same line. -->
-                                <Grid Grid.Row="4" Grid.ColumnSpan="3" Margin="0,6,0,0">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <CheckBox x:Name="AboutConfirmFolderDelete"
+                                <!-- The Recycle Bin question across both columns. -->
+                                <CheckBox x:Name="AboutConfirmFolderDelete" Grid.Row="4" Grid.ColumnSpan="3" Margin="0,6,0,0"
                                           Checked="AboutConfirmFolderDelete_Changed"
                                           Unchecked="AboutConfirmFolderDelete_Changed">
                                     <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
                                                TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <TextBlock Grid.Column="1" FontFamily="{DynamicResource MonoFont}" FontSize="10"
-                                           VerticalAlignment="Center" Margin="12,0,0,0">
+                                <!-- Clear all Data sits in the card's bottom-right corner, outside the rows, as in
+                                     KillerPDF. The negative bottom margin drops it into the card's 12px foot without
+                                     making the card any taller (Steve 2026-11-23). -->
+                                <TextBlock x:Name="AboutClearDataLink" Grid.Row="4" Grid.Column="2"
+                                           FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,-8"
+                                           HorizontalAlignment="Right" VerticalAlignment="Bottom">
                                     <Hyperlink TextDecorations="None" Cursor="Hand" Click="AboutClearData_Click">
                                         <Hyperlink.Style>
                                             <Style TargetType="Hyperlink">
@@ -1909,7 +1908,6 @@
                                         <Run Text="{DynamicResource Str_About_ClearData}"/>
                                     </Hyperlink>
                                 </TextBlock>
-                                </Grid>
                             </Grid>
                         </StackPanel>
                         </StackPanel>
