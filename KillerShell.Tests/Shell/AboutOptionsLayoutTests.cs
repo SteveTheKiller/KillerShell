@@ -7,7 +7,8 @@ using Xunit;
 namespace KillerShell.Tests.Shell
 {
     // Clear all Data sits in the About card's bottom-right corner, outside the rows, as in KillerPDF: it drops into
-    // the card's foot instead of sharing the Recycle Bin question's line (Steve 2026-11-23).
+    // the card's foot instead of sharing the Recycle Bin question's line (Steve 2026-11-23). The two columns stack on
+    // their own rather than sharing rows.
     public sealed class AboutOptionsLayoutTests
     {
         private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
@@ -31,27 +32,40 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("Right", (string?)link.Attribute("HorizontalAlignment"));
             Assert.Equal("Bottom", (string?)link.Attribute("VerticalAlignment"));
             Assert.Equal("0,0,0,-8", (string?)link.Attribute("Margin"));
-            // It shares the settings grid with the check boxes rather than a row of its own.
-            Assert.Same(Named(xaml, "AboutConfirmFolderDelete").Parent, link.Parent);
+            // It sits in the settings grid over the right column, not in a row of its own.
+            XElement right = Named(xaml, "AboutWhatsNewCheck").Parent!;
+            Assert.Same(right.Parent, link.Parent);
+            Assert.Equal("2", (string?)link.Attribute("Grid.Column"));
         }
 
-        // The Recycle Bin question and the What's new box share the last row instead of the question taking a row of
-        // its own (Steve 2026-11-23), so the grid has four rows. The What's new box takes the right because its label
-        // is short: a wrapped Recycle Bin label there ran into Clear all Data in Spanish and German.
+        // The two columns stack on their own instead of sharing rows (Steve 2026-11-23): a note or a wrapped label in
+        // one column no longer leaves a gap in the other. The What's new box ends the right column because its label
+        // is short, which leaves Clear all Data its corner in every language.
         [Fact]
-        public void TheRecycleBinQuestionSitsBesideTheWhatsNewBox()
+        public void EachColumnStacksOnItsOwn()
         {
             XDocument xaml = Window();
-            XElement check = Named(xaml, "AboutConfirmFolderDelete");
-            XElement whatsNew = Named(xaml, "AboutWhatsNewCheck");
-            Assert.Equal((string?)whatsNew.Attribute("Grid.Row"), (string?)check.Attribute("Grid.Row"));
-            Assert.Equal("0", (string?)check.Attribute("Grid.Column"));
-            Assert.Equal("2", (string?)whatsNew.Attribute("Grid.Column"));
-            Assert.Null(check.Attribute("Grid.ColumnSpan"));
-            // Children run left to right, which is also the Tab order.
-            Assert.True(check.IsBefore(whatsNew));
-            XElement rows = check.Parent!.Elements().Single(e => e.Name.LocalName == "Grid.RowDefinitions");
-            Assert.Equal(4, rows.Elements().Count());
+            string[] left = { "AboutStartWithWindows", "AboutCloseToTray", "AboutDefaultTerminal", "AboutConfirmFolderDelete" };
+            string[] right = { "AboutStartupUpdateCheck", "AboutShowShortcuts", "AboutOpenFolders", "AboutWhatsNewCheck" };
+            XElement leftStack = Column(xaml, left);
+            XElement rightStack = Column(xaml, right);
+            Assert.Equal("0", (string?)leftStack.Attribute("Grid.Column"));
+            Assert.Equal("2", (string?)rightStack.Attribute("Grid.Column"));
+            Assert.Same(leftStack.Parent, rightStack.Parent);
+            Assert.DoesNotContain(leftStack.Parent!.Elements(), e => e.Name.LocalName == "Grid.RowDefinitions");
+            Assert.DoesNotContain(leftStack.Parent!.Descendants(), e => e.Attribute("Grid.Row") is not null);
+        }
+
+        // Every name sits in the same StackPanel, in the order given, one per child.
+        private static XElement Column(XDocument xaml, string[] names)
+        {
+            XElement stack = Named(xaml, names[0]).Ancestors().First(e => e.Name.LocalName == "StackPanel" && e.Attribute("Grid.Column") is not null);
+            var children = stack.Elements().ToList();
+            Assert.Equal(names.Length, children.Count);
+            for (int i = 0; i < names.Length; i++)
+                Assert.True((string?)children[i].Attribute(X + "Name") == names[i]
+                            || children[i].Descendants().Any(d => (string?)d.Attribute(X + "Name") == names[i]), names[i]);
+            return stack;
         }
     }
 }

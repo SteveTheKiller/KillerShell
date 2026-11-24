@@ -1808,91 +1808,87 @@
                                 <TextBlock x:Name="AboutUpdateText" FontSize="12"/>
                             </Button>
 
-                            <!-- Two equal settings columns inside the SHA-sized info panel, a pair to
-                                 a row so both columns line up however a translation wraps: startup,
-                                 the window, the two things KillerShell can take over from Windows
-                                 (with their notes under them), then the Recycle Bin question beside
-                                 the What's new card's choice. Every row is the same 6px
-                                 below the one above. Children run row by row, left to right, which
-                                 is also the Tab order. -->
+                            <!-- Two equal settings columns inside the SHA-sized info panel. Each column
+                                 stacks on its own, 6px between boxes, so a note or a wrapped label in
+                                 one column never leaves a gap in the other (Steve 2026-11-23). Left:
+                                 startup, the window, default terminal, the Recycle Bin question. Right:
+                                 updates, shortcuts, open folders, the What's new card's choice. Tab runs
+                                 down the left column, then down the right. -->
                             <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="12"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <CheckBox x:Name="AboutStartWithWindows" Grid.Row="0" Grid.Column="0"
-                                          Click="AboutStartWithWindows_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}"
-                                               TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="AboutStartupUpdateCheck" Grid.Row="0" Grid.Column="2"
-                                          Click="AboutStartupUpdateCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}"
-                                               TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="AboutCloseToTray" Grid.Row="1" Grid.Column="0" Margin="0,6,0,0"
-                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}"
-                                          Click="AboutCloseToTray_Click">
-                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}"
-                                               TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="AboutShowShortcuts" Grid.Row="1" Grid.Column="2" Margin="0,6,0,0"
-                                          IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                    <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- Tooltip and enabled state come from AboutController: a disabled box
-                                     still has to say why. The note under each is the same text, shown
-                                     when it says why the box is off or cannot be ticked: keyboard focus
-                                     never reaches a disabled box. -->
-                                <StackPanel Grid.Row="2" Grid.Column="0" Margin="0,6,0,0">
-                                    <CheckBox x:Name="AboutDefaultTerminal"
-                                              ToolTipService.ShowOnDisabled="True"
-                                              Click="AboutDefaultTerminal_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}"
+                                <StackPanel Grid.Column="0">
+                                    <CheckBox x:Name="AboutStartWithWindows"
+                                              Click="AboutStartWithWindows_Click">
+                                        <TextBlock Text="{DynamicResource Str_About_StartWithWindows}"
                                                    TextWrapping="Wrap"/>
                                     </CheckBox>
-                                    <TextBlock x:Name="AboutDefaultTerminalNote" Visibility="Collapsed"
-                                               Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
-                                               TextWrapping="Wrap" Margin="20,2,0,0"/>
-                                </StackPanel>
-                                <StackPanel Grid.Row="2" Grid.Column="2" Margin="0,6,0,0">
-                                    <CheckBox x:Name="AboutOpenFolders"
-                                              ToolTipService.ShowOnDisabled="True"
-                                              Click="AboutOpenFolders_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_OpenFolders}"
+                                    <CheckBox x:Name="AboutCloseToTray" Margin="0,6,0,0"
+                                              ToolTip="{DynamicResource Str_About_CloseToTrayHint}"
+                                              Click="AboutCloseToTray_Click">
+                                        <TextBlock Text="{DynamicResource Str_About_CloseToTray}"
                                                    TextWrapping="Wrap"/>
                                     </CheckBox>
-                                    <TextBlock x:Name="AboutOpenFoldersNote" Visibility="Collapsed"
-                                               Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
-                                               TextWrapping="Wrap" Margin="20,2,0,0"/>
+                                    <!-- Tooltip and enabled state come from AboutController: a disabled box
+                                         still has to say why. The note under each is the same text, shown
+                                         when it says why the box is off or cannot be ticked: keyboard focus
+                                         never reaches a disabled box. -->
+                                    <StackPanel Margin="0,6,0,0">
+                                        <CheckBox x:Name="AboutDefaultTerminal"
+                                                  ToolTipService.ShowOnDisabled="True"
+                                                  Click="AboutDefaultTerminal_Click">
+                                            <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}"
+                                                       TextWrapping="Wrap"/>
+                                        </CheckBox>
+                                        <TextBlock x:Name="AboutDefaultTerminalNote" Visibility="Collapsed"
+                                                   Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
+                                                   TextWrapping="Wrap" Margin="20,2,0,0"/>
+                                    </StackPanel>
+                                    <CheckBox x:Name="AboutConfirmFolderDelete" Margin="0,6,0,0"
+                                              Checked="AboutConfirmFolderDelete_Changed"
+                                              Unchecked="AboutConfirmFolderDelete_Changed">
+                                        <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
+                                                   TextWrapping="Wrap"/>
+                                    </CheckBox>
                                 </StackPanel>
-                                <!-- The Recycle Bin question on the left and the What's new box on the right of
-                                     the last row (Steve 2026-11-23). The What's new label is the short one, so the
-                                     right column's last row leaves Clear all Data its corner in every language. -->
-                                <CheckBox x:Name="AboutConfirmFolderDelete" Grid.Row="3" Grid.Column="0" Margin="0,6,0,0"
-                                          Checked="AboutConfirmFolderDelete_Changed"
-                                          Unchecked="AboutConfirmFolderDelete_Changed">
-                                    <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
-                                               TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- The What's new card's own box, so a user who cleared it can turn it
-                                     back on (Shell/WhatsNew.cs keeps the two in step). -->
-                                <CheckBox x:Name="AboutWhatsNewCheck" Grid.Row="3" Grid.Column="2" Margin="0,6,0,0"
-                                          Click="AboutWhatsNewCheck_Click">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
-                                               TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <!-- Clear all Data sits in the card's bottom-right corner, outside the rows, as in
+                                <StackPanel Grid.Column="2">
+                                    <CheckBox x:Name="AboutStartupUpdateCheck"
+                                              Click="AboutStartupUpdateCheck_Click">
+                                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}"
+                                                   TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <CheckBox x:Name="AboutShowShortcuts" Margin="0,6,0,0"
+                                              IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
+                                        <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <StackPanel Margin="0,6,0,0">
+                                        <CheckBox x:Name="AboutOpenFolders"
+                                                  ToolTipService.ShowOnDisabled="True"
+                                                  Click="AboutOpenFolders_Click">
+                                            <TextBlock Text="{DynamicResource Str_About_OpenFolders}"
+                                                       TextWrapping="Wrap"/>
+                                        </CheckBox>
+                                        <TextBlock x:Name="AboutOpenFoldersNote" Visibility="Collapsed"
+                                                   Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
+                                                   TextWrapping="Wrap" Margin="20,2,0,0"/>
+                                    </StackPanel>
+                                    <!-- The What's new card's own box, so a user who cleared it can turn it
+                                         back on (Shell/WhatsNew.cs keeps the two in step). Its label is short,
+                                         so ending the right column with it leaves Clear all Data its corner in
+                                         every language. -->
+                                    <CheckBox x:Name="AboutWhatsNewCheck" Margin="0,6,0,0"
+                                              Click="AboutWhatsNewCheck_Click">
+                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
+                                                   TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                </StackPanel>
+                                <!-- Clear all Data sits in the card's bottom-right corner, under the columns, as in
                                      KillerPDF. The negative bottom margin drops it into the card's 12px foot without
                                      making the card any taller (Steve 2026-11-23). -->
-                                <TextBlock x:Name="AboutClearDataLink" Grid.Row="3" Grid.Column="2"
+                                <TextBlock x:Name="AboutClearDataLink" Grid.Column="2"
                                            FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,-8"
                                            HorizontalAlignment="Right" VerticalAlignment="Bottom">
                                     <Hyperlink TextDecorations="None" Cursor="Hand" Click="AboutClearData_Click">
