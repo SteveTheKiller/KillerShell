@@ -25,6 +25,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Performance cards sit 6 pixels apart and keep 8 from the page's edges.
 - Dialog buttons, card toggles and segment buttons carry less padding on their sides.
 
+### Added
+
+- After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
+
 ## [1.6.2] - 2026-11-23
 
 1.6.2 makes clicks respond right away again, gives This PC drive tiles with usage bars, puts program icons in the Processes list, and fixes the Trash Polka tool pages and the 98SE look.

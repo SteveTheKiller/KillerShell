@@ -1811,9 +1811,10 @@
                             <!-- Two equal settings columns inside the SHA-sized info panel, a pair to
                                  a row so both columns line up however a translation wraps: startup,
                                  the window, the two things KillerShell can take over from Windows
-                                 (with their notes under them), then the Recycle Bin question across
-                                 both. Every row is the same 6px below the one above. Children run
-                                 row by row, left to right, which is also the Tab order. -->
+                                 (with their notes under them), the What's new card's choice, then
+                                 the Recycle Bin question across both. Every row is the same 6px
+                                 below the one above. Children run row by row, left to right, which
+                                 is also the Tab order. -->
                             <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
@@ -1821,6 +1822,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
                                     <RowDefinition Height="Auto"/>
@@ -1872,8 +1874,15 @@
                                                Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
                                                TextWrapping="Wrap" Margin="20,2,0,0"/>
                                 </StackPanel>
+                                <!-- The What's new card's own box, so a user who cleared it can turn it
+                                     back on (Shell/WhatsNew.cs keeps the two in step). -->
+                                <CheckBox x:Name="AboutWhatsNewCheck" Grid.Row="3" Grid.Column="0" Margin="0,6,0,0"
+                                          Click="AboutWhatsNewCheck_Click">
+                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
+                                               TextWrapping="Wrap"/>
+                                </CheckBox>
                                 <!-- The Recycle Bin question with Clear all Data on the same line. -->
-                                <Grid Grid.Row="3" Grid.ColumnSpan="3" Margin="0,6,0,0">
+                                <Grid Grid.Row="4" Grid.ColumnSpan="3" Margin="0,6,0,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
@@ -1904,6 +1913,134 @@
                             </Grid>
                         </StackPanel>
                         </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- ══════════ WHAT'S NEW OVERLAY (Shell/WhatsNew.cs) ══════════ -->
+        <!-- Once after an update, this version's changelog. The About card's surface, bevel,
+             caption band, icon and wordmark; the header row carries the title, the choice and
+             Got it, so the notes pane below sits 8px in from the card, lifted like the About
+             info panel. Above the About card, which it never opens over anyway. -->
+        <Grid x:Name="WhatsNewOverlay" Grid.RowSpan="3" Panel.ZIndex="9001" Visibility="Collapsed"
+              Background="#88000000" MouseLeftButtonDown="WhatsNewOverlay_Click" MouseRightButtonDown="WhatsNewOverlay_Click">
+            <Grid Width="560" Margin="40" VerticalAlignment="Center" HorizontalAlignment="Center"
+                  MouseLeftButtonDown="WhatsNewCard_Click" MouseRightButtonDown="WhatsNewCard_Click">
+                <Border Background="{DynamicResource OverlayWindowBrush}" CornerRadius="{DynamicResource PanelCornerRadius}" IsHitTestVisible="False">
+                    <Border.Effect><DropShadowEffect Color="Black" BlurRadius="26" ShadowDepth="5" Direction="270"
+                                                     Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
+                </Border>
+                <Border Background="{DynamicResource OverlayWindowBrush}" BorderBrush="{DynamicResource OverlayEdgeBrush}"
+                        BorderThickness="{DynamicResource OverlayCardBorderThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
+                    <Grid>
+                        <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
+                                Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
+                        <!-- The About card's raised 98SE bevel, outer and inner. Zero on the ordinary themes. -->
+                        <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                                BorderBrush="{DynamicResource FrameOuterLightBrush}" BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                                BorderBrush="{DynamicResource FrameOuterDarkBrush}"  BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                                Margin="{DynamicResource FrameInnerMargin}"
+                                BorderBrush="{DynamicResource FrameInnerLightBrush}" BorderThickness="{DynamicResource FrameInnerLightThickness}"/>
+                        <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                                Margin="{DynamicResource FrameInnerMargin}"
+                                BorderBrush="{DynamicResource FrameInnerDarkBrush}" BorderThickness="{DynamicResource FrameInnerDarkThickness}"/>
+
+                        <!-- The caption band, as on the About card: 0 high except on a flat theme. -->
+                        <Border x:Name="WhatsNewCaption" VerticalAlignment="Top" ClipToBounds="True"
+                                Height="{DynamicResource AboutCaptionHeight}"
+                                Margin="{DynamicResource AboutCaptionMargin}"
+                                Background="{DynamicResource DialogTitleBarBrush}">
+                            <TextBlock Text="KillerShell" VerticalAlignment="Center" Margin="8,0,0,0"
+                                       FontFamily="{DynamicResource ChromeFontFamily}"
+                                       FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"/>
+                        </Border>
+                        <!-- The close X only rides in the caption band. Without a band, Got it in the
+                             header is the card's one close, so the corner slot would sit on top of it. -->
+                        <Button Content="{DynamicResource AboutCloseGlyph}" Click="WhatsNewClose_Click"
+                                HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="2"
+                                Width="{DynamicResource AboutCloseWidth}" Height="{DynamicResource AboutCloseHeight}"
+                                Margin="{DynamicResource AboutCloseMargin}"
+                                AutomationProperties.Name="{DynamicResource Str_Menu_Close}" ToolTip="{DynamicResource Str_Menu_Close}">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource OverlayCloseButton}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ActualHeight, ElementName=WhatsNewCaption}" Value="0">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <Grid Margin="{DynamicResource AboutContentMargin}">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <!-- Header: icon, wordmark and title on the left, the choice and Got it on the right. -->
+                            <Grid Grid.Row="0" Margin="12,10,10,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <icons:AppIcon x:Name="WhatsNewIcon" Grid.Column="0" Width="40" Height="40" Margin="0,0,12,0" VerticalAlignment="Center"
+                                       RenderOptions.BitmapScalingMode="NearestNeighbor">
+                                    <icons:AppIcon.Effect><DropShadowEffect Color="Black" BlurRadius="10" ShadowDepth="2" Direction="270"
+                                                                    Opacity="{DynamicResource IconShadowOpacity}"/></icons:AppIcon.Effect>
+                                </icons:AppIcon>
+                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                    <!-- The About card's wordmark, layer for layer, linked to the site. -->
+                                    <Grid HorizontalAlignment="Left" Cursor="Hand" ToolTip="killershell.net"
+                                          Background="Transparent" MouseLeftButtonUp="Wordmark_Click">
+                                        <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False"
+                                                   Opacity="{DynamicResource WordmarkShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="2"/></TextBlock.Effect><Run Text="Killer" FontSize="17.21" Foreground="#C0000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="25.85" Foreground="#C0000000"/></TextBlock>
+                                        <TextBlock FontFamily="{DynamicResource WordmarkFont}" IsHitTestVisible="False"
+                                                   Opacity="{DynamicResource AboutEmbossOpacity}"><TextBlock.RenderTransform><TranslateTransform X="-1" Y="-1"/></TextBlock.RenderTransform><Run Text="Killer" FontSize="17.21" Foreground="#FFFFFF"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="25.85" Foreground="#FFFFFF"/></TextBlock>
+                                        <TextBlock FontFamily="{DynamicResource WordmarkFont}" Margin="1,2,0,0" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" FontSize="17.21" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="25.85" Foreground="#D8000000"/></TextBlock>
+                                        <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}"><Run Text="Killer" FontSize="17.21" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="25.85" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
+                                    </Grid>
+                                    <TextBlock x:Name="WhatsNewTitle" FontFamily="{DynamicResource UiFont}" FontSize="12"
+                                               FontWeight="SemiBold" Foreground="{DynamicResource TextBrush}" Margin="1,2,0,0"
+                                               TextTrimming="CharacterEllipsis"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <CheckBox x:Name="WhatsNewShowCheck" VerticalAlignment="Center" Margin="0,0,12,0"
+                                              MaxWidth="190" Click="WhatsNewShowCheck_Click">
+                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                                    </CheckBox>
+                                    <Button x:Name="WhatsNewGotIt" Style="{StaticResource OutlineButton}"
+                                            VerticalAlignment="Center" Click="WhatsNewClose_Click">
+                                        <TextBlock Text="{DynamicResource Str_WhatsNew_GotIt}" FontSize="12"/>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                            <!-- The notes pane: the About info panel's fill, pane bevel, grain and
+                                 shadow, 8px in from the card. -->
+                            <Grid Grid.Row="1" Margin="8,0,8,8">
+                                <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
+                                <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
+                                <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
+                                <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource PaneBevel2DarkThickness}"/>
+                                <Border Background="{DynamicResource PaneBrush}" CornerRadius="{DynamicResource ControlCornerRadius}" IsHitTestVisible="False">
+                                    <Border.Effect><DropShadowEffect Color="Black" BlurRadius="14" ShadowDepth="2" Direction="270"
+                                                                     Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
+                                </Border>
+                                <Border IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
+                                <Border Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
+                                        BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                    <ScrollViewer x:Name="WhatsNewScroller" VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
+                                                  MaxHeight="520" Focusable="False">
+                                        <StackPanel x:Name="WhatsNewList" Margin="14,12,14,8"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Grid>
+                        </Grid>
                     </Grid>
                 </Border>
             </Grid>

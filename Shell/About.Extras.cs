@@ -21,9 +21,25 @@ namespace KillerShell.Shell
         // Read every time the card opens: the delete prompt's don't-ask-again box can turn this
         // off while the window is up. Assigned before the card shows, so the Changed handler
         // writing the same value back is harmless.
+        // The What's new box is read the same way, since another KillerShell window can change it.
         partial void OnOverlayShowing(UIElement overlay)
         {
-            if (overlay == AboutOverlay) AboutConfirmFolderDelete.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
+            if (overlay != AboutOverlay) return;
+            AboutConfirmFolderDelete.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
+            SyncWhatsNewChecks();                                        // WhatsNew.cs
+        }
+
+        // ---- The What's new card (Shell/WhatsNew.cs) ----
+
+        /// <summary>A console program's or a folder's window is there for that alone, and the
+        /// --demo preview is for screenshots. Neither shows the card or records the version.</summary>
+        partial void SkipWhatsNew(ref bool skip) => skip |= IsTaskWindow || DemoMode;   // StartupPaths.cs, DemoMode.cs
+
+        /// <summary>One overlay at a time, so the F1 card steps aside. The card's icon, wordmark and
+        /// grain come from its markup, as on the About card.</summary>
+        partial void ShowingWhatsNew()
+        {
+            if (ShortcutsOverlay.Visibility == Visibility.Visible) FadeOverlayOut(ShortcutsOverlay);
         }
 
         // ---- IShellServices ----
@@ -105,6 +121,7 @@ namespace KillerShell.Shell
 
             // The card shows the old value of a setting that was just deleted; put it back in step.
             AboutConfirmFolderDelete.IsChecked = ConfirmFolderDelete;
+            SyncWhatsNewChecks();
             SetTabStatusKey(_active, "Str_Status_DataCleared");
         }
     }

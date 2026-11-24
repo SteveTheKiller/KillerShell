@@ -42,7 +42,7 @@ namespace KillerShell.Shell
                 () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmShutdown,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Shell"));
             new KillerFamily.Accessibility.OverlayFocus(this)
-                .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, AssocOverlay);
+                .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, AssocOverlay, WhatsNewOverlay);
             _about = new Features.About.AboutController(this);   // Features/About
 
             // KillerUI / Grunge shell wiring.
@@ -102,6 +102,7 @@ namespace KillerShell.Shell
                     System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
                 TitleIcon.Source = dec.Frames[0];
                 AboutIcon.Source = dec.Frames[0];
+                WhatsNewIcon.Source = dec.Frames[0];
             }
             catch { /* icon missing - wordmark alone is fine */ }
 
@@ -237,6 +238,12 @@ namespace KillerShell.Shell
                 ApplyStartupShell();    // and open the shell an elevated relaunch asked for
                 ApplyStartupTearOut();  // TabTearOut.cs - or the Processes/document tab a tear-out asked for
                 ApplyConsoleHandoff();  // ConsoleHandoff.cs - or the console program Windows handed over
+
+                // Once after an update, the new version's changelog (Shell/WhatsNew.cs), ahead of
+                // the update check. Queued for every window so both settings boxes read the saved
+                // choice; a task window and the demo skip the card itself (About.Extras.cs).
+                Dispatcher.BeginInvoke(new System.Action(ShowWhatsNewAfterUpdate),
+                    System.Windows.Threading.DispatcherPriority.Background);
 
                 // After the first paint and any startup dialog, so an update offer never stacks on one.
                 // Not over a console program's or a folder's window: it is there for that alone,
@@ -815,6 +822,9 @@ namespace KillerShell.Shell
             // keyboard (KeyboardMapOverlay.cs). No-op unless the board is showing, and first so
             // it runs for every key, including the ones returned or swallowed below.
             KbSyncLayerFromModifiers();
+
+            // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
+            if (WhatsNewOwnsKey(e)) return;
 
             // AltGr is text on every focus target, a terminal included, so it leaves before any
             // chord gate or branch below can read it as Ctrl+Alt (AltGrKey.cs). Whether it is

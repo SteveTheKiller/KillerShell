@@ -69,6 +69,8 @@
          not Resource: Associations.cs points DefaultIcon at a real path on disk, so App.xaml.cs
          has to extract it beside the exe. Same arrangement as KillerPDF's pdf-file.ico. -->
     <EmbeddedResource Include="Resources\text-file.ico" />
+    <!-- The What's new card reads this version's notes from it (Services/ReleaseNotes.cs). -->
+    <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <!-- The family grab cursors (Controls\DragCursors.cs): open hand on a draggable surface,
          closed hand while the drag is live. 32x32 DIB, NOT PNG-compressed - LoadCursorFromFile
          is unreliable with those. Art and the two files live in Killer Branding\icons; these are
