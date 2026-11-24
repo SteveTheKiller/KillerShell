@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - Performance cards sit 6 pixels apart and keep 8 from the page's edges.
 - Dialog buttons, card toggles and segment buttons carry less padding on their sides.
-- Clear all Data sits in the About card's bottom-right corner, apart from the Recycle Bin question it used to share a line with.
+- Clear all Data sits in the About card's bottom-right corner, apart from the Recycle Bin question it used to share a line with. That question now sits beside the What's new box, so the card is a row shorter.
 
 ### Added
 

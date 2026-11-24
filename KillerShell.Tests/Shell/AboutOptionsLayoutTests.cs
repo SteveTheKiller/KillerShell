@@ -35,11 +35,23 @@ namespace KillerShell.Tests.Shell
             Assert.Same(Named(xaml, "AboutConfirmFolderDelete").Parent, link.Parent);
         }
 
+        // The Recycle Bin question and the What's new box share the last row instead of the question taking a row of
+        // its own (Steve 2026-11-23), so the grid has four rows. The What's new box takes the right because its label
+        // is short: a wrapped Recycle Bin label there ran into Clear all Data in Spanish and German.
         [Fact]
-        public void TheRecycleBinQuestionHasTheFullWidth()
+        public void TheRecycleBinQuestionSitsBesideTheWhatsNewBox()
         {
-            XElement check = Named(Window(), "AboutConfirmFolderDelete");
-            Assert.Equal("3", (string?)check.Attribute("Grid.ColumnSpan"));
+            XDocument xaml = Window();
+            XElement check = Named(xaml, "AboutConfirmFolderDelete");
+            XElement whatsNew = Named(xaml, "AboutWhatsNewCheck");
+            Assert.Equal((string?)whatsNew.Attribute("Grid.Row"), (string?)check.Attribute("Grid.Row"));
+            Assert.Equal("0", (string?)check.Attribute("Grid.Column"));
+            Assert.Equal("2", (string?)whatsNew.Attribute("Grid.Column"));
+            Assert.Null(check.Attribute("Grid.ColumnSpan"));
+            // Children run left to right, which is also the Tab order.
+            Assert.True(check.IsBefore(whatsNew));
+            XElement rows = check.Parent!.Elements().Single(e => e.Name.LocalName == "Grid.RowDefinitions");
+            Assert.Equal(4, rows.Elements().Count());
         }
     }
 }
