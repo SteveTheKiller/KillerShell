@@ -1811,8 +1811,8 @@
                             <!-- Two equal settings columns inside the SHA-sized info panel. Each column
                                  stacks on its own, 6px between boxes, so a note or a wrapped label in
                                  one column never leaves a gap in the other (Steve 2026-11-23). Left:
-                                 startup, the window, default terminal, the Recycle Bin question. Right:
-                                 updates, shortcuts, open folders, the What's new card's choice. Tab runs
+                                 startup, the window, default terminal, the What's new card's choice. Right:
+                                 updates, shortcuts, open folders, the Recycle Bin question. Tab runs
                                  down the left column, then down the right. -->
                             <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
                                 <Grid.ColumnDefinitions>
@@ -1847,14 +1847,17 @@
                                                    Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
                                                    TextWrapping="Wrap" Margin="20,2,0,0"/>
                                     </StackPanel>
-                                    <CheckBox x:Name="AboutConfirmFolderDelete" Margin="0,6,0,0"
-                                              Checked="AboutConfirmFolderDelete_Changed"
-                                              Unchecked="AboutConfirmFolderDelete_Changed">
-                                        <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
+                                    <!-- The What's new card's own box, so a user who cleared it can turn it
+                                         back on (Shell/WhatsNew.cs keeps the two in step). -->
+                                    <CheckBox x:Name="AboutWhatsNewCheck" Margin="0,6,0,0"
+                                              Click="AboutWhatsNewCheck_Click">
+                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
                                                    TextWrapping="Wrap"/>
                                     </CheckBox>
                                 </StackPanel>
-                                <StackPanel Grid.Column="2">
+                                <!-- The 8px foot keeps a wrapped Recycle Bin label clear of Clear all Data when
+                                     this column is the taller one; it costs nothing when the left column is. -->
+                                <StackPanel Grid.Column="2" Margin="0,0,0,8">
                                     <CheckBox x:Name="AboutStartupUpdateCheck"
                                               Click="AboutStartupUpdateCheck_Click">
                                         <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}"
@@ -1875,13 +1878,10 @@
                                                    Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
                                                    TextWrapping="Wrap" Margin="20,2,0,0"/>
                                     </StackPanel>
-                                    <!-- The What's new card's own box, so a user who cleared it can turn it
-                                         back on (Shell/WhatsNew.cs keeps the two in step). Its label is short,
-                                         so ending the right column with it leaves Clear all Data its corner in
-                                         every language. -->
-                                    <CheckBox x:Name="AboutWhatsNewCheck" Margin="0,6,0,0"
-                                              Click="AboutWhatsNewCheck_Click">
-                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
+                                    <CheckBox x:Name="AboutConfirmFolderDelete" Margin="0,6,0,0"
+                                              Checked="AboutConfirmFolderDelete_Changed"
+                                              Unchecked="AboutConfirmFolderDelete_Changed">
+                                        <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
                                                    TextWrapping="Wrap"/>
                                     </CheckBox>
                                 </StackPanel>

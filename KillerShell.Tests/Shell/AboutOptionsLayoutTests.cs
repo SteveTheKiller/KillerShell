@@ -33,20 +33,22 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("Bottom", (string?)link.Attribute("VerticalAlignment"));
             Assert.Equal("0,0,0,-8", (string?)link.Attribute("Margin"));
             // It sits in the settings grid over the right column, not in a row of its own.
-            XElement right = Named(xaml, "AboutWhatsNewCheck").Parent!;
+            XElement right = Named(xaml, "AboutOpenFolders").Parent!.Parent!;
             Assert.Same(right.Parent, link.Parent);
             Assert.Equal("2", (string?)link.Attribute("Grid.Column"));
+            // The right column ends with the Recycle Bin question, which wraps; its 8px foot keeps the link off it.
+            Assert.Equal("0,0,0,8", (string?)right.Attribute("Margin"));
         }
 
         // The two columns stack on their own instead of sharing rows (Steve 2026-11-23): a note or a wrapped label in
-        // one column no longer leaves a gap in the other. The What's new box ends the right column because its label
-        // is short, which leaves Clear all Data its corner in every language.
+        // one column no longer leaves a gap in the other. The What's new box ends the left column and the Recycle Bin
+        // question ends the right (Steve 2026-11-23).
         [Fact]
         public void EachColumnStacksOnItsOwn()
         {
             XDocument xaml = Window();
-            string[] left = { "AboutStartWithWindows", "AboutCloseToTray", "AboutDefaultTerminal", "AboutConfirmFolderDelete" };
-            string[] right = { "AboutStartupUpdateCheck", "AboutShowShortcuts", "AboutOpenFolders", "AboutWhatsNewCheck" };
+            string[] left = { "AboutStartWithWindows", "AboutCloseToTray", "AboutDefaultTerminal", "AboutWhatsNewCheck" };
+            string[] right = { "AboutStartupUpdateCheck", "AboutShowShortcuts", "AboutOpenFolders", "AboutConfirmFolderDelete" };
             XElement leftStack = Column(xaml, left);
             XElement rightStack = Column(xaml, right);
             Assert.Equal("0", (string?)leftStack.Attribute("Grid.Column"));
