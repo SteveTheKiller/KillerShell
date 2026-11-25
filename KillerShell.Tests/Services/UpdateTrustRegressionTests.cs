@@ -52,7 +52,20 @@ namespace KillerShell.Tests
         {
             var incoming = new AssemblyName("KillerShell") { Version = new Version(9, 0, 0, 0) };
             ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 4, 1),
-                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true);
+                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true,
+                incomingKey: ReleaseIdentity.PublisherPublicKeys[0]);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("0000000000000000000000000000000000000000000000000000000000000000")]
+        public void SamePublisherNameOnAnotherKeyIsRefused(string? key)
+        {
+            var incoming = new AssemblyName("KillerShell") { Version = new Version(9, 0, 0, 0) };
+            var error = Assert.Throws<System.Security.SecurityException>(() => ReleaseIdentity.Verify(incoming, "9.0.0",
+                new Version(1, 4, 1), (true, ReleasePublisher), (true, ReleasePublisher),
+                requireInstalledSignature: true, incomingKey: key));
+            Assert.Contains("publisher's key", error.Message);
         }
 
         [Theory]
