@@ -972,9 +972,11 @@ namespace KillerShell.Shell
         // so with one tab the row above is zero high and -1 puts the pane's top border one pixel
         // outside the control, where it is clipped away - the ring came out open along its top
         // edge. Nothing to tuck under means nothing to pull up by.
-        // At app size with the tabs on top, the pane tucks one stroke further up. Its stroke and the active tab's
+        // At app size the pane tucks one stroke further under its tab strip. Its stroke and the active tab's
         // foot otherwise end on the same part-covered device row, and the tab cannot hide a stroke that shares
-        // its edge, so the stroke showed there as a line under the tab. Tabs below never had it.
+        // its edge, so the stroke showed there as a line at the join. Tabs below sat on a whole row in a pane
+        // that starts at the top, but the lower pane of a stacked split starts wherever the upper one ends, and
+        // there the focused ring showed as a faint accent line over a bottom tab at 110%.
         private static void SetPaneMargin(FilePane p, double left, double right, bool scaled)
         {
             // Top/left/bottom come from PaneOuterMargin and TabBarMargin, NOT from literals. The
@@ -993,7 +995,7 @@ namespace KillerShell.Shell
 
             bool bottom = Grid.GetRow(p.TabBar) == 2;
             double overlap = p.TabBar.Visibility == Visibility.Visible ? om.Top : 0;
-            if (scaled && !bottom && overlap != 0) overlap -= p.ResultsPane.BorderThickness.Top;
+            if (scaled && overlap != 0) overlap -= bottom ? p.ResultsPane.BorderThickness.Bottom : p.ResultsPane.BorderThickness.Top;
             p.ResultsPane.Margin  = new Thickness(left, bottom ? 0 : overlap, right,
                 om.Bottom + (bottom ? overlap : 0));
             p.TabFadeGhost.Margin = p.ResultsPane.Margin;
