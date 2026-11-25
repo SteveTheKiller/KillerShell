@@ -435,24 +435,52 @@ namespace KillerShell
             TryDeleteDir(Path.Combine(Path.GetTempPath(), AppName));
         }
 
-        private static void TryDeleteDir(string dir)
+        internal static void TryDeleteDir(string dir)
         {
             try
             {
-                if (Directory.Exists(dir)) Directory.Delete(dir, recursive: true);
+                if (!Directory.Exists(dir)) return;
+                if ((File.GetAttributes(dir) & FileAttributes.ReparsePoint) != 0)
+                {
+                    Directory.Delete(dir, recursive: false);   // the link, never what it points at
+                    return;
+                }
+                Directory.Delete(dir, recursive: true);
             }
             catch
             {
                 // A whole-folder delete fails if any one file is locked - an archive entry still
                 // open in another app is the normal case here. Remove what can be removed so the
                 // rest clears now rather than nothing clearing at all.
-                try
-                {
-                    foreach (var f in Directory.GetFiles(dir, "*", SearchOption.AllDirectories))
-                        try { File.Delete(f); } catch { }
-                }
-                catch { }
+                DeleteWhatCanBeDeleted(dir);
             }
+        }
+
+        /// <summary>
+        /// Walked by hand, one level at a time. A recursive GetFiles walks into junctions, and an
+        /// elevated Clear all Data would then delete whatever a junction swapped into the temp
+        /// folder points at. A link is removed as a link and never entered.
+        /// </summary>
+        internal static void DeleteWhatCanBeDeleted(string dir)
+        {
+            try
+            {
+                foreach (var entry in new DirectoryInfo(dir).EnumerateFileSystemInfos())
+                {
+                    try
+                    {
+                        bool link = (entry.Attributes & FileAttributes.ReparsePoint) != 0;
+                        if (entry is DirectoryInfo sub)
+                        {
+                            if (!link) DeleteWhatCanBeDeleted(sub.FullName);
+                            Directory.Delete(sub.FullName, recursive: false);   // a junction goes as a link
+                        }
+                        else File.Delete(entry.FullName);
+                    }
+                    catch { }
+                }
+            }
+            catch { }
         }
 
         // ============================================================
