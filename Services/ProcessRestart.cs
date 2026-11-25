@@ -68,7 +68,11 @@ namespace KillerShell.Services
             Action<ProcessStartInfo>? start = null, Func<string, IDisposable>? holdImage = null)
         {
             var psi = new ProcessStartInfo(path, arguments) { UseShellExecute = true };
-            if (elevated) psi.Verb = "runas";
+            if (elevated)
+            {
+                ElevatedStart.RefuseInjectedEnvironment();
+                psi.Verb = "runas";
+            }
             return RestartAsync(pid, psi, open: open, start: start, expectedStartTimeUtcTicks: startTimeUtcTicks,
                 expectedImagePath: path, holdImage: holdImage, confirm: confirm);
         }
@@ -76,6 +80,7 @@ namespace KillerShell.Services
         internal static ProcessStartInfo CreateBrokerStartInfo(int pid, ProcessStartInfo replacement,
             long expectedStartTimeUtcTicks, int timeoutMilliseconds = 10000)
         {
+            ElevatedStart.RefuseInjectedEnvironment();
             string Encode(string value) => "b" + Convert.ToBase64String(Encoding.Unicode.GetBytes(value));
             using var current = Process.GetCurrentProcess();
             return new ProcessStartInfo(current.MainModule!.FileName,
@@ -95,6 +100,9 @@ namespace KillerShell.Services
             {
                 if (!(isElevated ?? KillerFamily.Deployment.InstallerExitCodes.IsElevated()))
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
+                // A real elevated helper refuses an injection environment and limits DLL loads to
+                // System32; tests pass isElevated and keep their own process settings.
+                if (isElevated is null) ElevatedStart.Enter();
                 if (arguments.Length != 7 || arguments[0] != ElevatedArgument
                     || !int.TryParse(arguments[1], NumberStyles.None, CultureInfo.InvariantCulture, out int pid) || pid <= 0
                     || !long.TryParse(arguments[2], NumberStyles.None, CultureInfo.InvariantCulture, out long created) || created <= 0

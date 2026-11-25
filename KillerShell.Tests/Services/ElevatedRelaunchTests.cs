@@ -1,0 +1,47 @@
+using System;
+using System.Security;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Services
+{
+    // Sets a process-wide variable, so it runs alone.
+    [Collection("Process restart")]
+    public class ElevatedRelaunchTests
+    {
+        [Fact]
+        public void Info_RefusesWhenTheEnvironmentLoadsAProfiler()
+        {
+            Environment.SetEnvironmentVariable("COR_ENABLE_PROFILING", "1");
+            try
+            {
+                var ex = Assert.Throws<SecurityException>(() => ElevatedRelaunch.Info(@"C:\x\KillerShell.exe", ""));
+                Assert.Contains("COR_ENABLE_PROFILING", ex.Message);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("COR_ENABLE_PROFILING", null);
+            }
+        }
+
+        [Fact]
+        public void Info_BuildsARunasStartInACleanEnvironment()
+        {
+            var psi = ElevatedRelaunch.Info(@"C:\x\KillerShell.exe", "--a");
+            Assert.Equal("runas", psi.Verb);
+            Assert.Equal("--a", psi.Arguments);
+        }
+
+        [Fact]
+        public void InjectedVariables_FindsVersionedProfilerPaths()
+        {
+            var env = new System.Collections.Hashtable
+            {
+                ["COR_PROFILER_PATH_64"] = @"C:\evil.dll",
+                ["DOTNET_ROOT_X64"] = "",
+                ["PATH"] = @"C:\Windows",
+            };
+            Assert.Equal(new[] { "COR_PROFILER_PATH_64" }, ElevatedStart.InjectedVariables(env));
+        }
+    }
+}

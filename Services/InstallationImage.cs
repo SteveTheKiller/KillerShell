@@ -17,8 +17,30 @@ namespace KillerShell.Services
         /// backup once it is no longer running. Returns the cleanup failure text, or null.
         /// </summary>
         internal static string? Publish(string source, string target, Action<string>? deleteBackup = null)
+            => Publish(File.ReadAllBytes(source), target, deleteBackup);
+
+        /// <summary>The elevated silent install: the bytes come from the running image, held open
+        /// against writers while its signer is checked against the pinned publisher key, so the file
+        /// at the start path cannot be swapped between the check and the read.</summary>
+        internal static string? PublishRunningImage(string target)
         {
-            string? backup = VerifiedFile.ReplaceImage(target, File.ReadAllBytes(source));
+            byte[] image;
+            using (var held = ExecutableDeployment.OpenRunningImage())
+            {
+                var signer = CodeSignature.GetVerifiedSigner(held.Name);
+                if (!signer.valid || !CodeSignature.SamePublisher(signer.subject, ReleaseIdentity.PublisherCommonName)
+                    || !ReleaseIdentity.IsPublisherKey(signer.key))
+                    throw new System.Security.SecurityException("The running copy is not signed by the publisher.");
+                using var memory = new MemoryStream();
+                held.CopyTo(memory);
+                image = memory.ToArray();
+            }
+            return Publish(image, target, null);
+        }
+
+        private static string? Publish(byte[] image, string target, Action<string>? deleteBackup)
+        {
+            string? backup = VerifiedFile.ReplaceImage(target, image);
             try
             {
                 if (backup != null && deleteBackup != null) deleteBackup(backup);

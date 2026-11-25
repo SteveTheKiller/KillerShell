@@ -10,6 +10,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Security
 
+- Updates and installs trust only the publisher's pinned signing keys, and every administrator relaunch, restart helper, install and update refuses to start while a variable that can load code into .NET (a profiler, startup hooks, another runtime root) is set. Elevated install modes load native DLLs only from System32, and the silent install copies the running exe through a held handle.
+
 - An elevated KillerShell no longer runs the bundled modules or the prompt script from your user folder, which any program running as you could edit. Admin tabs load them from an admin-only folder under ProgramData that is checked against the copies inside the exe, and they use the shipped prompt rather than your edited one.
 - Copy, move and delete hold each folder open while they work in it and confirm it is still the folder they planned, so a folder swapped for a junction partway through is refused instead of followed.
 - Saving a document as administrator refuses a folder that was swapped for a link while the UAC prompt was up.

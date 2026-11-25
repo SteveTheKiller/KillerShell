@@ -26,12 +26,18 @@ namespace KillerShell.Services
         /// current directory a medium process can write resolves bare names there. The folder a
         /// relaunch is meant to open travels in its arguments (--cwd) instead.
         /// </remarks>
-        internal static ProcessStartInfo Info(string exe, string arguments) => new(exe)
+        /// Throws SecurityException when the environment carries a runtime injection variable,
+        /// because the elevated child inherits it and cannot be handed a clean one.
+        internal static ProcessStartInfo Info(string exe, string arguments)
         {
-            UseShellExecute = true,          // required for the runas verb
-            Verb = "runas",
-            Arguments = arguments,
-            WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System),
-        };
+            ElevatedStart.RefuseInjectedEnvironment();
+            return new ProcessStartInfo(exe)
+            {
+                UseShellExecute = true,          // required for the runas verb
+                Verb = "runas",
+                Arguments = arguments,
+                WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System),
+            };
+        }
     }
 }

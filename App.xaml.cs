@@ -198,6 +198,9 @@ namespace KillerShell
             if (e.Args.Length > 1 &&
                 string.Equals(e.Args[0], "--recycle", StringComparison.OrdinalIgnoreCase))
             {
+                // Refused before any file is touched. No DLL search limit here: the shell's own
+                // recycle pulls in shell extensions this mode has always loaded.
+                if (!Services.ElevatedStart.IsEnvironmentClean()) { Shutdown(1); return; }
                 var targets = new System.Collections.Generic.List<string>();
                 for (int i = 1; i < e.Args.Length; i++) targets.Add(e.Args[i]);
 
@@ -223,6 +226,13 @@ namespace KillerShell
             {
                 // The last argument is what the target held when the document last read or wrote
                 // it, so a file another program changed while UAC was up is refused, not replaced.
+                if (!Services.ElevatedStart.IsEnvironmentClean())
+                {
+                    if (e.Args.Length > 4) Services.ElevatedSaveResponse.Send(e.Args[4],
+                        "The save was refused because the environment sets a variable that can load code into it.");
+                    Shutdown(1);
+                    return;
+                }
                 string? diskBaseline = e.Args.Length > 5 && e.Args[5] != "-" ? e.Args[5] : null;
                 // The folder's final path as the window saw it, so a folder swapped for a
                 // junction while UAC was up is refused (Services/PinnedDirectory.cs).
@@ -550,6 +560,7 @@ namespace KillerShell
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
+                Services.ElevatedStart.Enter();
                 RemoveInstallConflict(machine: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
             }
@@ -681,6 +692,7 @@ namespace KillerShell
         {
             try
             {
+                if (KillerFamily.Deployment.InstallerExitCodes.IsElevated()) Services.ElevatedStart.Enter();
                 // The same per-folder lease the update helpers take, so an install and an update of
                 // one folder never publish over each other. With admin rights it is the machine folder.
                 using var installLease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName,
@@ -711,8 +723,7 @@ namespace KillerShell
                 string startMenuLnk = Path.Combine(startMenuDir, $"{AppName}.lnk");
 
                 Directory.CreateDirectory(installDir);
-                string src = Process.GetCurrentProcess().MainModule!.FileName;
-                string? leftover = Services.InstallationImage.Publish(src, installExe);
+                string? leftover = Services.InstallationImage.PublishRunningImage(installExe);
                 if (leftover != null) Console.Error.WriteLine(leftover);
                 Services.CommandLinePath.Register(installDir, machine: true);
 
@@ -937,6 +948,7 @@ namespace KillerShell
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 if (relayed && (!machine || !KillerFamily.Deployment.InstallerExitCodes.IsElevated()))
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
+                if (machine && KillerFamily.Deployment.InstallerExitCodes.IsElevated()) Services.ElevatedStart.Enter();
                 if (machine) Services.UninstallRemoval.ValidateMachineImage(MachineInstallExe);
                 using var coordinator = relayed
                     ? Services.UninstallRelay.ConnectCoordinator(arguments[2], MachineInstallExe) : null;
