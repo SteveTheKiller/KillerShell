@@ -655,13 +655,14 @@ namespace KillerShell.Services
                                               Func<string, Stream>? outputFactory = null, CancellationToken ct = default)
         {
             error = null;
+            var budget = new ExtractionBudget(archivePath, ExtractionLimits.Default);
             try
             {
                 if (archivePath.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase)
                     || archivePath.EndsWith(".tgz", StringComparison.OrdinalIgnoreCase)
                     || archivePath.EndsWith(".tar", StringComparison.OrdinalIgnoreCase))
                 {
-                    if (!ExtractFromTar(archivePath, entryPath, dest, outputFactory, ct)) { error = "entry not found"; return false; }
+                    if (!ExtractFromTar(archivePath, entryPath, dest, budget, outputFactory, ct)) { error = "entry not found"; return false; }
                     return true;
                 }
 
@@ -670,7 +671,7 @@ namespace KillerShell.Services
                     using var fs = OpenArchiveFile(archivePath);
                     using var gz = new GZipStream(fs, CompressionMode.Decompress);
                     using var outFs = (outputFactory ?? CreateExtractionOutput)(dest);
-                    CopyExtraction(gz, outFs, ct);
+                    CopyExtraction(gz, outFs, ct, budget);
                     return true;
                 }
 
@@ -681,7 +682,7 @@ namespace KillerShell.Services
                     if (entry == null) { error = "entry not found"; return false; }
                     using var input = entry.Open();
                     using var output = (outputFactory ?? CreateExtractionOutput)(dest);
-                    CopyExtraction(input, output, ct);
+                    CopyExtraction(input, output, ct, budget);
                 }
                 return true;
             }
@@ -695,7 +696,7 @@ namespace KillerShell.Services
 
         private static Stream CreateExtractionOutput(string path) => File.Create(path);
 
-        private static void CopyExtraction(Stream input, Stream output, CancellationToken ct)
+        private static void CopyExtraction(Stream input, Stream output, CancellationToken ct, ExtractionBudget budget)
         {
             var buffer = new byte[81920];
             while (true)
@@ -704,9 +705,60 @@ namespace KillerShell.Services
                 int count = input.Read(buffer, 0, buffer.Length);
                 ct.ThrowIfCancellationRequested();
                 if (count == 0) break;
+                budget.Spend(count);
                 output.Write(buffer, 0, count);
             }
             ct.ThrowIfCancellationRequested();
+        }
+
+        /// <summary>How far one extraction may expand before it is stopped.</summary>
+        /// <remarks>
+        /// The ratio only applies past <see cref="RatioFloorBytes"/>, so a small text file that
+        /// compresses a thousandfold still opens, and the total cap is high enough for any real
+        /// backup. A decompression bomb trips the ratio long before it fills a drive.
+        /// </remarks>
+        internal sealed class ExtractionLimits
+        {
+            internal static readonly ExtractionLimits Default =
+                new(maxTotalBytes: 256L << 30, maxRatio: 200, ratioFloorBytes: 1L << 30);
+
+            internal ExtractionLimits(long maxTotalBytes, long maxRatio, long ratioFloorBytes)
+            {
+                MaxTotalBytes = maxTotalBytes;
+                MaxRatio = maxRatio;
+                RatioFloorBytes = ratioFloorBytes;
+            }
+
+            internal long MaxTotalBytes { get; }
+            internal long MaxRatio { get; }
+            internal long RatioFloorBytes { get; }
+        }
+
+        internal sealed class ExtractionLimitException : IOException
+        {
+            internal ExtractionLimitException() : base("archive expands beyond the extraction limit") { }
+        }
+
+        /// <summary>Bytes written so far by one extraction, against its limits.</summary>
+        internal sealed class ExtractionBudget
+        {
+            private readonly ExtractionLimits _limits;
+            private readonly long _archiveBytes;
+            private long _written;
+
+            internal ExtractionBudget(string archivePath, ExtractionLimits limits)
+            {
+                _limits = limits;
+                try { _archiveBytes = Math.Max(1, new FileInfo(archivePath).Length); } catch { _archiveBytes = 1; }
+            }
+
+            internal void Spend(int count)
+            {
+                _written += count;
+                if (_written > _limits.MaxTotalBytes) throw new ExtractionLimitException();
+                if (_written > _limits.RatioFloorBytes && _written / _archiveBytes >= _limits.MaxRatio)
+                    throw new ExtractionLimitException();
+            }
         }
 
         /// <summary>Recreates one archive subtree under a private temp directory for CF_HDROP
@@ -743,13 +795,15 @@ namespace KillerShell.Services
         /// extraction is, so a traversing entry name cannot write outside it.</summary>
         internal static bool ExtractAll(string archivePath, string destination,
                                         System.Threading.CancellationToken ct, out string? error,
-                                        Func<string, Stream>? outputFactory = null)
+                                        Func<string, Stream>? outputFactory = null,
+                                        ExtractionLimits? limits = null)
         {
             error = null;
             try
             {
                 Directory.CreateDirectory(destination);
-                return ExtractAllSinglePass(archivePath, destination, out error, ct, outputFactory);
+                return ExtractAllSinglePass(archivePath, destination, out error, ct, outputFactory,
+                                            new ExtractionBudget(archivePath, limits ?? ExtractionLimits.Default));
             }
             catch (OperationCanceledException) { throw; }
             catch (Exception ex)
@@ -770,7 +824,8 @@ namespace KillerShell.Services
         /// case and so land on one Windows path, refuses the whole extraction.
         /// </remarks>
         private static bool ExtractAllSinglePass(string archivePath, string destination, out string? error,
-                                                 CancellationToken ct, Func<string, Stream>? outputFactory)
+                                                 CancellationToken ct, Func<string, Stream>? outputFactory,
+                                                 ExtractionBudget budget)
         {
             error = null;
             var entries = ReadEntries(archivePath, ct).ToList();
@@ -843,10 +898,10 @@ namespace KillerShell.Services
             {
                 try
                 {
-                    using (var output = (outputFactory ?? CreateExtractionOutput)(target)) CopyExtraction(input, output, ct);
+                    using (var output = (outputFactory ?? CreateExtractionOutput)(target)) CopyExtraction(input, output, ct, budget);
                     ct.ThrowIfCancellationRequested();
                 }
-                catch (OperationCanceledException)
+                catch (Exception ex) when (ex is OperationCanceledException || ex is ExtractionLimitException)
                 {
                     try { File.Delete(target); } catch { }
                     throw;
@@ -1044,6 +1099,7 @@ namespace KillerShell.Services
         }
 
         private static bool ExtractFromTar(string archivePath, string entryPath, string dest,
+                                            ExtractionBudget budget,
                                             Func<string, Stream>? outputFactory = null, CancellationToken ct = default)
         {
             string want = entryPath.Trim('/');
@@ -1093,6 +1149,7 @@ namespace KillerShell.Services
                     {
                         int n = (int)Math.Min(buf.Length, remaining);
                         if (!ReadExactly(s, buf, n, ct)) return false;
+                        budget.Spend(n);
                         outFs.Write(buf, 0, n);
                         ct.ThrowIfCancellationRequested();
                         remaining -= n;
