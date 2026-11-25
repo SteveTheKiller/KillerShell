@@ -102,13 +102,23 @@ namespace KillerShell.Tests
             {
                 calls.Add((revocation, flags));
                 return calls.Count == 1 ? first : retry;
-            });
+            }, allowOfflineRetry: true);
 
             Assert.Equal(trusted, result);
             // WTD_REVOKE_WHOLECHAIN first; the retry is WTD_REVOKE_NONE with cache-only retrieval.
             Assert.Equal((1u, 0x80u), calls[0]);
             Assert.Equal(first == 0x80092013u || first == 0x800B010Eu ? 2 : 1, calls.Count);
             if (calls.Count == 2) Assert.Equal((0u, 0x1010u), calls[1]);
+        }
+
+        [Theory]
+        [InlineData(0x80092013u)]
+        [InlineData(0x800B010Eu)]
+        public void AnElevatedCheckNeverTakesTheCacheOnlyRetry(uint first)
+        {
+            int calls = 0;
+            Assert.False(CodeSignature.VerifyTrust((_, _) => ++calls == 1 ? first : 0u, allowOfflineRetry: false));
+            Assert.Equal(1, calls);
         }
 
         [Fact]

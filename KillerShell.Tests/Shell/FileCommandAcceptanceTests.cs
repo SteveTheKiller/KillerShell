@@ -77,7 +77,7 @@ public static class ArchiveCardAcceptanceScenario
         }
         finally
         {
-            string temporaryRoot = Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+            string temporaryRoot = Path.GetFullPath(KillerShell.Services.AppTemp.Root()).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
             if (!Path.GetFullPath(extracted).StartsWith(temporaryRoot, StringComparison.OrdinalIgnoreCase))
                 throw new InvalidOperationException("The extracted test copy escaped its temporary directory.");
             File.Delete(extracted);

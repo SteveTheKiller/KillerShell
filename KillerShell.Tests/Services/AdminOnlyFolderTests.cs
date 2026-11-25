@@ -57,7 +57,7 @@ public sealed class AdminOnlyFolderTests : IDisposable
         Assert.False(AdminOnlyFolder.IsAdminOnly(Path.Combine(_dir, "nope")));
     }
 
-    [Fact]
+    [UnelevatedFact]
     public void EnsureRefusesAFolderAnUnelevatedUserCreates()
     {
         // Unelevated, the new folder's owner is this user, so the check after creating it fails
@@ -101,5 +101,16 @@ public sealed class ElevatedFactAttribute : FactAttribute
         using var id = System.Security.Principal.WindowsIdentity.GetCurrent();
         if (!new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator))
             Skip = "Needs an elevated test run (lab VM).";
+    }
+}
+
+/// <summary>A fact about what an unelevated process gets; an elevated run cannot observe it.</summary>
+public sealed class UnelevatedFactAttribute : FactAttribute
+{
+    public UnelevatedFactAttribute()
+    {
+        using var id = System.Security.Principal.WindowsIdentity.GetCurrent();
+        if (new System.Security.Principal.WindowsPrincipal(id).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator))
+            Skip = "Needs an unelevated test run.";
     }
 }
