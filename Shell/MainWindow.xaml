@@ -2026,18 +2026,18 @@
                                         Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
                                 <Border Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
                                         BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
-                                    <DockPanel>
-                                        <!-- "What's new in 1.6.3" heads the pane and stays put while the notes scroll. -->
-                                        <TextBlock x:Name="WhatsNewTitle" DockPanel.Dock="Top" HorizontalAlignment="Center"
-                                                   FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextBrush}" Margin="14,12,14,0"
-                                                   TextTrimming="CharacterEllipsis"/>
-                                        <ScrollViewer x:Name="WhatsNewScroller" VerticalScrollBarVisibility="Auto"
-                                                      HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
-                                                      MaxHeight="490" Focusable="False">
-                                            <StackPanel x:Name="WhatsNewList" Margin="14,8,14,8"/>
-                                        </ScrollViewer>
-                                    </DockPanel>
+                                    <!-- "What's new in 1.6.3" is the first line of the notes and scrolls with them. -->
+                                    <ScrollViewer x:Name="WhatsNewScroller" VerticalScrollBarVisibility="Auto"
+                                                  HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
+                                                  MaxHeight="520" Focusable="False">
+                                        <StackPanel Margin="14,8,14,8">
+                                            <TextBlock x:Name="WhatsNewTitle" HorizontalAlignment="Center" TextAlignment="Center"
+                                                       FontFamily="{DynamicResource UiFont}" FontSize="14" FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextBrush}" Margin="0,0,0,2"
+                                                       TextWrapping="Wrap"/>
+                                            <StackPanel x:Name="WhatsNewList"/>
+                                        </StackPanel>
+                                    </ScrollViewer>
                                 </Border>
                             </Grid>
                         </Grid>
