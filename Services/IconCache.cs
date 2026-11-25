@@ -215,6 +215,17 @@ namespace KillerShell.Services
         /// folder with the generic unknown-file icon. Setting this resolves by real path instead,
         /// which costs a disk touch per folder but is also what picks up a custom folder icon.
         /// </param>
+        /// <summary>
+        /// True when drawing this .lnk's own icon would make the shell fetch from another
+        /// machine. Listing a folder from a zip or USB stick would otherwise send the user's
+        /// NTLM credentials to whatever \\host the shortcut names.
+        /// </summary>
+        internal static bool ShortcutReachesRemote(string lnkPath)
+            => RemoteShortcuts.GetOrAdd(lnkPath, ShortcutTarget.ReachesRemote);   // once per path, like the icon itself
+
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> RemoteShortcuts =
+            new(StringComparer.OrdinalIgnoreCase);
+
         public static ImageSource? For(string filePath, int px, bool isDirectory = false)
         {
             // Directories are drawn from the brand pack, never the shell: its own art for a
@@ -235,7 +246,8 @@ namespace KillerShell.Services
             bool perFile = isDirectory
                         || ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
                         || ext.Equals(".ico", StringComparison.OrdinalIgnoreCase)
-                        || ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase);
+                        || (ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase)
+                            && (MainWindow.DemoMode || !ShortcutReachesRemote(filePath)));
 
             int shil = ShilFor(px);
 

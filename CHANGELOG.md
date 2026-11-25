@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - File names that hold right-to-left override or other bidi controls show each one as a visible code such as `<U+202E>` in the file list, the folder tree, saved places, editor tabs and delete confirmations, so "invoice<U+202E>fdp.exe" can no longer pass for a PDF.
 - Extracting or opening a file from an archive stops when the output passes 256 GB, or passes 1 GB at 200 times the archive's size, so a decompression bomb can no longer fill a drive. The partly written file is removed.
 - Clear all Data removes a junction in KillerShell's temp folder as a link and never deletes what it points at.
+- A shortcut whose icon or target is on another machine is drawn with the generic shortcut icon, so listing a folder no longer makes Windows contact that machine and send it your sign-in.
 
 ### Fixed
 
