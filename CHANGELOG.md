@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Security
 
+- The website runs no inline scripts, so its content security policy no longer allows them.
 - Updates and installs trust only the publisher's pinned signing keys, and every administrator relaunch, restart helper, install and update refuses to start while a variable that can load code into .NET (a profiler, startup hooks, another runtime root) is set. Elevated install modes load native DLLs only from System32, and the silent install copies the running exe through a held handle.
 
 - An elevated KillerShell no longer runs the bundled modules or the prompt script from your user folder, which any program running as you could edit. Admin tabs load them from an admin-only folder under ProgramData that is checked against the copies inside the exe, and they use the shipped prompt rather than your edited one.
