@@ -35,8 +35,8 @@ namespace KillerShell.Services
 
         /// <summary>True when <paramref name="keySha256"/> is one of <see cref="PublisherPublicKeys"/>.</summary>
         internal static bool IsPublisherKey(string? keySha256)
-            => !string.IsNullOrEmpty(keySha256)
-                && Array.Exists(PublisherPublicKeys, k => string.Equals(k, keySha256.Trim(), StringComparison.OrdinalIgnoreCase));
+            => keySha256 is { Length: > 0 } key
+                && Array.Exists(PublisherPublicKeys, k => string.Equals(k, key.Trim(), StringComparison.OrdinalIgnoreCase));
 
         /// <summary>Throws <see cref="SecurityException"/> unless <paramref name="exe"/> is a validly
         /// signed <paramref name="version"/> that is newer than the running copy and, when
