@@ -1464,8 +1464,8 @@ namespace KillerShell.Tools
             string path = FullPath(n);
             try
             {
-                if (n.IsDir) System.Diagnostics.Process.Start("explorer.exe", "\"" + path + "\"");
-                else System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + path + "\"");
+                if (n.IsDir) System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, "\"" + path + "\"");
+                else System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, "/select,\"" + path + "\"");
             }
             catch { /* explorer refusing to start is not this tab's problem to explain */ }
         }

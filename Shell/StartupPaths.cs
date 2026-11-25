@@ -42,7 +42,7 @@ namespace KillerShell.Shell
                     // reconnect, a share to sign in to. Explorer has the prompt for each, which
                     // matters now that "Open folders in KillerShell" sends every folder here. Run
                     // directly, so the folder setting cannot send it straight back.
-                    try { System.Diagnostics.Process.Start("explorer.exe", "\"" + path + "\""); handedToExplorer = true; }
+                    try { System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, "\"" + path + "\""); handedToExplorer = true; }
                     catch { }
                     continue;
                 }

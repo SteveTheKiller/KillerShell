@@ -15,6 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Extracting or opening a file from an archive stops when the output passes 256 GB, or passes 1 GB at 200 times the archive's size, so a decompression bomb can no longer fill a drive. The partly written file is removed.
 - Clear all Data removes a junction in KillerShell's temp folder as a link and never deletes what it points at.
 - A shortcut whose icon or target is on another machine is drawn with the generic shortcut icon, so listing a folder no longer makes Windows contact that machine and send it your sign-in.
+- Show in Explorer, Open with, the Recycle Bin place and the Storage page start Explorer and rundll32 from the Windows folder by full path, so a copy planted beside a document can't run instead. Every relaunch as administrator starts in System32 rather than the folder you were browsing.
 
 ### Fixed
 

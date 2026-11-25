@@ -417,7 +417,7 @@ namespace KillerShell.Shell
             // with" chooser.
             string? p = MenuFile();
             if (p == null || !File.Exists(p)) { SetTabStatusKey(_active, "Str_Status_FileOnly"); return; }
-            System.Diagnostics.Process.Start("rundll32.exe", $"shell32.dll,OpenAs_RunDLL {p}");
+            System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Rundll32, $"shell32.dll,OpenAs_RunDLL {p}");
         }
 
         internal void MenuOpenAdmin_Click(object sender, RoutedEventArgs e)
@@ -434,7 +434,7 @@ namespace KillerShell.Shell
         internal void MenuShowInExplorer_Click(object sender, RoutedEventArgs e)
         {
             string? p = MenuFile();
-            if (Exists(p)) System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{p}\"");
+            if (Exists(p)) System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, $"/select,\"{p}\"");
         }
 
         // The real Windows properties dialog, not a copy of it: Security, Details, Previous

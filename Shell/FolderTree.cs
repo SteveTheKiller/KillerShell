@@ -554,7 +554,7 @@ namespace KillerShell.Shell
         private static void ShowFolderInExplorer(string path)
         {
             if (Directory.Exists(path))
-                System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path.TrimEnd('\\')}\"");
+                System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, $"/select,\"{path.TrimEnd('\\')}\"");
         }
 
         private void SearchInFolder(string path)

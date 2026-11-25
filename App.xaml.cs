@@ -531,8 +531,7 @@ namespace KillerShell
                 if (runningMachine) RemovePerUserInstall();
                 else
                 {
-                    using var p = Process.Start(new ProcessStartInfo(current, "/remove-machine-conflict")
-                    { UseShellExecute = true, Verb = "runas" });
+                    using var p = Process.Start(Services.ElevatedRelaunch.Info(current, "/remove-machine-conflict"));
                     if (p == null) throw new IOException("The installation repair helper could not start.");
                     p.WaitForExit();
                     if (p.ExitCode != 0) throw new System.ComponentModel.Win32Exception(p.ExitCode);
@@ -604,11 +603,7 @@ namespace KillerShell
         {
             try
             {
-                var psi = new ProcessStartInfo(Process.GetCurrentProcess().MainModule!.FileName, "/silent")
-                {
-                    UseShellExecute = true,
-                    Verb = "runas",          // triggers the UAC prompt
-                };
+                var psi = Services.ElevatedRelaunch.Info(Process.GetCurrentProcess().MainModule!.FileName, "/silent");   // UAC prompt
                 using var p = Process.Start(psi);
                 if (p == null) throw new IOException("The installation helper could not start.");
                 p.WaitForExit();
@@ -886,12 +881,8 @@ namespace KillerShell
 
                 Services.UninstallRemoval.ValidateMachineImage(MachineInstallExe);
                 using var relay = new Services.UninstallRelay();
-                using var child = Process.Start(new ProcessStartInfo(
-                    MachineInstallExe, (silent ? "/uninstall-silent" : "/uninstall") + " --uninstall-relay " + relay.Name)
-                {
-                    UseShellExecute = true,
-                    Verb = "runas",
-                });
+                using var child = Process.Start(Services.ElevatedRelaunch.Info(
+                    MachineInstallExe, (silent ? "/uninstall-silent" : "/uninstall") + " --uninstall-relay " + relay.Name));
                 if (child == null) return KillerFamily.Deployment.InstallerExitCodes.Failure;
                 if (!relay.AuthenticateChild(child))
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;

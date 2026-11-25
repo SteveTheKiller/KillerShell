@@ -50,7 +50,7 @@ namespace KillerShell.Shell
             if (_active.IsBrowsing && el.DataContext is SearchResult r) { ActivateEntry(r); return; }
 
             if (el.Tag is string path && System.IO.File.Exists(path))
-                System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\"");
+                System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, $"/select,\"{path}\"");
         }
 
         internal void ExpandAll_Click(object sender, RoutedEventArgs e)
@@ -367,13 +367,13 @@ namespace KillerShell.Shell
             // The Windows "Open with" chooser. OpenAs_RunDLL takes the rest of the
             // command line as the path - no quotes, even with spaces.
             if (sender is MenuItem mi && mi.Tag is string path && System.IO.File.Exists(path))
-                System.Diagnostics.Process.Start("rundll32.exe", $"shell32.dll,OpenAs_RunDLL {path}");
+                System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Rundll32, $"shell32.dll,OpenAs_RunDLL {path}");
         }
 
         internal void ShowInExplorer_Click(object sender, RoutedEventArgs e)
         {
             if (sender is FrameworkElement fe && fe.Tag is string path && System.IO.File.Exists(path))
-                System.Diagnostics.Process.Start("explorer.exe", $"/select,\"{path}\"");
+                System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, $"/select,\"{path}\"");
         }
     }
 }

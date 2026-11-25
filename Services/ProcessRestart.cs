@@ -83,7 +83,8 @@ namespace KillerShell.Services
                     expectedStartTimeUtcTicks.ToString(CultureInfo.InvariantCulture),
                     timeoutMilliseconds.ToString(CultureInfo.InvariantCulture), Encode(replacement.FileName),
                     Encode(replacement.Arguments), Encode(replacement.WorkingDirectory)))
-            { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden };
+            { UseShellExecute = true, Verb = "runas", WindowStyle = ProcessWindowStyle.Hidden,
+              WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System) };
         }
 
         internal static int RunElevatedHelper(string[] arguments, bool? isElevated = null,

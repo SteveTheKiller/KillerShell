@@ -6,6 +6,7 @@ using System.Security.Principal;
 using System.Windows;
 using System.Windows.Controls;
 using KillerShell.Models;
+using KillerShell.Services;
 using KillerShell.Terminal;
 
 // Running as admin: getting there, and making it obvious. Partial of MainWindow.
@@ -72,13 +73,7 @@ namespace KillerShell.Shell
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe)) return;
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = ProcessRelaunchArgs(flags),
-                WorkingDirectory = profile.Kind == TerminalShellKind.Wsl ? HomeFolder : folder,
-            };
+            var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs(flags));   // the folder travels in --cwd
 
             try
             {
@@ -114,12 +109,7 @@ namespace KillerShell.Shell
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe)) return;
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = "--processes",
-            };
+            var psi = ElevatedRelaunch.Info(exe, "--processes");
 
             try
             {
@@ -152,12 +142,7 @@ namespace KillerShell.Shell
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe)) return;
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = "--storage",
-            };
+            var psi = ElevatedRelaunch.Info(exe, "--storage");
 
             try
             {
@@ -197,12 +182,7 @@ namespace KillerShell.Shell
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe)) return;
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = "--eventviewer",
-            };
+            var psi = ElevatedRelaunch.Info(exe, "--eventviewer");
 
             try
             {
@@ -232,12 +212,7 @@ namespace KillerShell.Shell
             var args = new System.Text.StringBuilder("--recycle");
             foreach (string p in paths) args.Append(' ').Append(QuoteToken(TrimForArg(p)));
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = ProcessRelaunchArgs(args.ToString()),
-            };
+            var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs(args.ToString()));
 
             try
             {
@@ -333,14 +308,9 @@ namespace KillerShell.Shell
             try
             {
                 response = new Services.ElevatedSaveResponse();
-                var psi = new ProcessStartInfo(exe)
-                {
-                    UseShellExecute = true,
-                    Verb = "runas",
-                    Arguments = ProcessRelaunchArgs("--elevated-save " + QuoteToken(TrimForArg(tempFile)) + " "
+                var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs("--elevated-save " + QuoteToken(TrimForArg(tempFile)) + " "
                               + QuoteToken(TrimForArg(t.Editor.FilePath)) + " " + stagedHash + " " + response.Name
-                              + " " + diskBaseline),
-                };
+                              + " " + diskBaseline));
                 var proc = (start ?? Process.Start)(psi);
                 if (proc == null) return;
                 _ = CompleteSaveAsync(proc, response);
@@ -456,12 +426,7 @@ namespace KillerShell.Shell
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe)) return;
 
-            var psi = new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,          // required for the runas verb
-                Verb = "runas",
-                Arguments = "--registry",
-            };
+            var psi = ElevatedRelaunch.Info(exe, "--registry");
 
             try
             {

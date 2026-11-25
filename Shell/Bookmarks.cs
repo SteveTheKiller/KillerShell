@@ -722,7 +722,7 @@ namespace KillerShell.Shell
             // Explorer the way Windows' own shortcut to it does.
             if (IsRecycleBin(b.Path))
             {
-                try { System.Diagnostics.Process.Start("explorer.exe", "shell:RecycleBinFolder"); }
+                try { System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, "shell:RecycleBinFolder"); }
                 catch { /* explorer refusing to start is not this list's problem to explain */ }
                 return;
             }
