@@ -263,7 +263,7 @@ namespace KillerShell.Services
             string? recovery = null;
             try
             {
-                recovery = Path.Combine(Path.GetTempPath(), "KillerShell-recovery-" + Guid.NewGuid().ToString("N") + ".original");
+                recovery = Path.Combine(AppTemp.Root(), "KillerShell-recovery-" + Guid.NewGuid().ToString("N") + ".original");
                 using (var copy = new FileStream(recovery, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
                 {
                     copy.Write(original, 0, original.Length);

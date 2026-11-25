@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - An elevated KillerShell no longer runs the bundled modules or the prompt script from your user folder, which any program running as you could edit. Admin tabs load them from an admin-only folder under ProgramData that is checked against the copies inside the exe, and they use the shipped prompt rather than your edited one.
 - Copy, move and delete hold each folder open while they work in it and confirm it is still the folder they planned, so a folder swapped for a junction partway through is refused instead of followed.
 - Saving a document as administrator refuses a folder that was swapped for a link while the UAC prompt was up.
+- An administrator window keeps its archive previews and recovery copies in an admin-only temporary folder instead of your temp folder.
 - Text pasted into a terminal drops escape and other control characters, so it can no longer end a bracketed paste early and run what follows.
 - File names that hold right-to-left override or other bidi controls show each one as a visible code such as `<U+202E>` in the file list, the folder tree, saved places, editor tabs and delete confirmations, so "invoice<U+202E>fdp.exe" can no longer pass for a PDF.
 - Extracting or opening a file from an archive stops when the output passes 256 GB, or passes 1 GB at 200 times the archive's size, so a decompression bomb can no longer fill a drive. The partly written file is removed.

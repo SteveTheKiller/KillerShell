@@ -568,7 +568,7 @@ namespace KillerShell.Services
                 string safeName = Path.GetFileName(entryPath.Replace('/', Path.DirectorySeparatorChar));
                 if (string.IsNullOrEmpty(safeName)) { error = "no file name"; return null; }
 
-                dir = Path.Combine(Path.GetTempPath(), "KillerShell", "archive",
+                dir = Path.Combine(AppTemp.Root(), "KillerShell", "archive",
                                    Guid.NewGuid().ToString("N")[..8]);
                 Directory.CreateDirectory(dir);
                 string dest = Path.Combine(dir, safeName);
@@ -772,7 +772,7 @@ namespace KillerShell.Services
             string leaf = Path.GetFileName(rootEntry.Replace('/', Path.DirectorySeparatorChar));
             if (rootEntry.Length == 0 || leaf.Length == 0) { error = "no folder name"; return null; }
 
-            string stage = Path.Combine(Path.GetTempPath(), "KillerShell", "archive",
+            string stage = Path.Combine(AppTemp.Root(), "KillerShell", "archive",
                                         Guid.NewGuid().ToString("N")[..8]);
             string root = Path.Combine(stage, leaf);
             try
