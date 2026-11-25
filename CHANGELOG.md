@@ -8,6 +8,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 1.6.3 fixes text on a selected This PC drive tile, a Trash Polka tab that lost its see-through face, a lighter tip on the terminal prompt, Performance cards that stopped short of the tiles above them, and a mouse wheel that scrolled far too little. Stacked panes get a proper gap, and Performance cards and kit buttons sit tighter.
 
+### Security
+
+- Text pasted into a terminal drops escape and other control characters, so it can no longer end a bracketed paste early and run what follows.
+
 ### Fixed
 
 - On Trash Polka, a tab that was moved while selected no longer keeps a flat gray face with a stray patch behind its icon until it is closed.

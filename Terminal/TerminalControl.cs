@@ -1271,15 +1271,33 @@ namespace KillerShell.Terminal
             {
                 if (!Clipboard.ContainsText()) return;
 
-                // A shell reads Enter as CR. Pasting CRLF would submit every line twice.
-                string text = Clipboard.GetText().Replace("\r\n", "\r").Replace('\n', '\r');
-
-                // Bracketed paste tells the shell this is pasted text, so PSReadLine holds a
-                // multi-line paste as one editable block instead of running each line on arrival.
-                Send(_buf.BracketedPaste ? Csi + "200~" + text + Csi + "201~" : text);
+                Send(PasteBytes(Clipboard.GetText(), _buf.BracketedPaste));
                 _scroll = 0;
             }
             catch { /* another app holding the clipboard is not our problem */ }
+        }
+
+        /// <summary>What a paste of <paramref name="text"/> sends to the shell.</summary>
+        internal static string PasteBytes(string text, bool bracketed)
+        {
+            // A shell reads Enter as CR. Pasting CRLF would submit every line twice.
+            text = text.Replace("\r\n", "\r").Replace('\n', '\r');
+
+            // Control characters other than tab and CR are dropped. ESC above all: pasted text
+            // carrying its own ESC[201~ would end the bracketed paste early and the shell would
+            // run whatever followed on arrival. C1 controls go too, since U+009B is an 8-bit CSI.
+            var clean = new System.Text.StringBuilder(text.Length);
+            foreach (char c in text)
+            {
+                if (c == '\t' || c == '\r') { clean.Append(c); continue; }
+                if (c < 0x20 || (c >= 0x7F && c <= 0x9F)) continue;
+                clean.Append(c);
+            }
+            text = clean.ToString();
+
+            // Bracketed paste tells the shell this is pasted text, so PSReadLine holds a
+            // multi-line paste as one editable block instead of running each line on arrival.
+            return bracketed ? Csi + "200~" + text + Csi + "201~" : text;
         }
 
         protected override void OnGotKeyboardFocus(KeyboardFocusChangedEventArgs e)
