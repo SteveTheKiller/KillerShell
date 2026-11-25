@@ -81,6 +81,9 @@ namespace KillerShell.Services
     {
         private const int CopyProgressInterval = 4 << 20;
 
+        /// <summary>Test seam: runs between planning a copy or move and the first write.</summary>
+        [ThreadStatic] internal static Action? AfterPlanForTest;
+
         /// <summary>
         /// One unit of work: a single FILE to copy or move. Directories are not units - they are
         /// walked, created at the target, and their files become units. That is what lets the
@@ -252,10 +255,19 @@ namespace KillerShell.Services
 
             try { work = Plan(sources, targetDir, move, dirsToCreate, result, ct, directoryTarget); }
             catch (OperationCanceledException) { result.Canceled = true; return result; }
+            // The target's final path as planned. Every folder written into below must still
+            // resolve to this plus its planned relative path, so a folder swapped for a junction
+            // after this point is refused instead of followed.
+            string? targetFinal = PinnedDirectory.FinalPathOf(targetDir);
+            AfterPlanForTest?.Invoke();
 
             foreach (string d in dirsToCreate)
             {
-                try { Directory.CreateDirectory(d); }
+                try
+                {
+                    Directory.CreateDirectory(d);
+                    using (PinnedDirectory.Open(d, PinnedDirectory.Expected(targetFinal, targetDir, d))) { }
+                }
                 catch (Exception ex) { result.Failed.Add((d, ex.Message)); }
             }
 
@@ -285,6 +297,8 @@ namespace KillerShell.Services
                 try
                 {
                     ct.ThrowIfCancellationRequested();
+                    string parent = Path.GetDirectoryName(target) ?? targetDir;
+                    using var pin = PinnedDirectory.Open(parent, PinnedDirectory.Expected(targetFinal, targetDir, parent));
                     if (item.IsLink) MoveLink(item.Source, target);
                     else if (move) MoveFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
                     else      CopyFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
@@ -619,7 +633,7 @@ namespace KillerShell.Services
                 {
                     if (Directory.Exists(p))
                     {
-                        if (!DeleteTree(p, ct, removed, ref removedAny))
+                        if (!DeleteTree(p, ct, removed, ref removedAny, p, PinnedDirectory.FinalPathOf(p)))
                         {
                             result.Canceled = true;
                             if (removedAny) result.Failed.Add((p, "Canceled after part of this folder was deleted."));
@@ -644,23 +658,29 @@ namespace KillerShell.Services
         /// as the link and never walked. Returns false when canceled.
         /// </summary>
         private static bool DeleteTree(string dir, CancellationToken ct, Action<string>? removed,
-                                       ref bool removedAny)
+                                       ref bool removedAny, string root, string? rootFinal)
         {
             if (!IsLink(dir))
             {
-                foreach (string entry in Directory.GetFileSystemEntries(dir))
+                // Pinned while its contents go: the folder cannot be swapped for a junction
+                // between listing it and deleting what was listed, and it must still be the
+                // folder the delete started from. Released before the folder itself is removed.
+                var dirs = new List<string>();
+                using (PinnedDirectory.Open(dir, PinnedDirectory.Expected(rootFinal, root, dir)))
                 {
-                    if (ct.IsCancellationRequested) return false;
-                    if ((File.GetAttributes(entry) & FileAttributes.Directory) != 0)
+                    foreach (string entry in Directory.GetFileSystemEntries(dir))
                     {
-                        if (!DeleteTree(entry, ct, removed, ref removedAny)) return false;
-                    }
-                    else
-                    {
+                        if (ct.IsCancellationRequested) return false;
+                        if ((File.GetAttributes(entry) & FileAttributes.Directory) != 0) { dirs.Add(entry); continue; }
                         File.Delete(entry);
                         removedAny = true;
                         removed?.Invoke(entry);
                     }
+                }
+                foreach (string sub in dirs)
+                {
+                    if (ct.IsCancellationRequested) return false;
+                    if (!DeleteTree(sub, ct, removed, ref removedAny, root, rootFinal)) return false;
                 }
             }
 
