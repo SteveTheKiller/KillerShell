@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.6.3] - Unreleased
 
-1.6.3 fixes text on a selected This PC drive tile, a Trash Polka tab that lost its see-through face, a lighter tip on the terminal prompt, Performance cards that stopped short of the tiles above them, and a mouse wheel that scrolled far too little. Stacked panes get a proper gap, and Performance cards and kit buttons sit tighter.
+1.6.3 hardens updates and admin windows and fixes a batch of display and scrolling bugs.
 
 ### Security
 
