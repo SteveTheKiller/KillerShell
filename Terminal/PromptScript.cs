@@ -115,26 +115,31 @@ namespace KillerShell.Shell
         /// -NoExit is what keeps the shell interactive after the command runs; without it
         /// PowerShell would dot-source the script and immediately exit, closing the tab.
         /// </remarks>
-        internal static string PromptArgs()
+        internal static string PromptArgs(bool elevated)
         {
             // PowerShell 7 inserts its standard module folders ahead of an inherited path.
             // Restore the bundled root inside the session, even when the prompt is disabled.
             // The entry is moved to the front, never added again: this runs after $PROFILE and in
             // every nested pwsh that inherited the path.
-            string modules = Services.BundledModulePath.PowerShellSnippet(ModulesRoot());
+            string? root = ModulesRoot(elevated);
+            string modules = root == null ? string.Empty : Services.BundledModulePath.PowerShellSnippet(root);
             string modulesOnly = " -NoExit -Command \"" + modules + "\"";
 
             // Set KS_PROMPT=0 to opt out for good. Checked here rather than in the script so
             // opting out also skips unpacking and running the prompt script.
             if (Environment.GetEnvironmentVariable("KS_PROMPT") == "0") return modulesOnly;
 
-            EnsurePromptScript();
-            if (!File.Exists(PromptScriptPath)) return modulesOnly;
+            // Elevated, the editable copy is never run: any process running as the user can
+            // write it. The admin tab gets the shipped prompt from an admin-only folder instead.
+            string? script;
+            if (elevated) script = ElevatedPromptPath(Terminal.TerminalShellKind.PowerShell);
+            else { EnsurePromptScript(); script = PromptScriptPath; }
+            if (script == null || !File.Exists(script)) return modulesOnly;
 
             // Single quotes inside the double-quoted -Command argument, so a path containing a
             // space needs no further escaping. A literal single quote in the path is doubled,
             // which is how PowerShell escapes one inside a single-quoted string.
-            string safe = PromptScriptPath.Replace("'", "''");
+            string safe = script.Replace("'", "''");
 
             // AFTER the script (and the $PROFILE before it) has settled on a prompt, wrap
             // whichever function won with a cwd reporter: an OSC 9;9 per render is what lets the
@@ -197,12 +202,33 @@ namespace KillerShell.Shell
             ResetPromptScript(kind);
         }
 
-        internal static string BashPromptSetup(string distro)
+        /// <summary>
+        /// The shipped prompt written into an admin-only folder for an elevated tab, rewritten
+        /// whenever it differs from the exe, or null when no such folder can be had.
+        /// </summary>
+        internal static string? ElevatedPromptPath(Terminal.TerminalShellKind kind)
+        {
+            try
+            {
+                string? dir = ElevatedFolder("prompt");
+                if (dir == null) return null;
+                string shipped = ReadResource(kind);
+                if (shipped.Length == 0) return null;
+                bool wsl = kind == Terminal.TerminalShellKind.Wsl;
+                string path = Path.Combine(dir, wsl ? "KillerPrompt.bash" : "KillerPrompt.ps1");
+                WriteIfDifferent(path, shipped, !wsl);
+                return File.Exists(path) && File.ReadAllText(path) == shipped ? path : null;
+            }
+            catch { return null; }
+        }
+
+        internal static string BashPromptSetup(string distro, bool elevated)
         {
             if (Environment.GetEnvironmentVariable("KS_PROMPT") == "0") return string.Empty;
-            EnsurePromptScript(Terminal.TerminalShellKind.Wsl);
-            string path = PromptPath(Terminal.TerminalShellKind.Wsl);
-            if (!File.Exists(path)) return string.Empty;
+            string? path;
+            if (elevated) path = ElevatedPromptPath(Terminal.TerminalShellKind.Wsl);
+            else { EnsurePromptScript(Terminal.TerminalShellKind.Wsl); path = PromptPath(Terminal.TerminalShellKind.Wsl); }
+            if (path == null || !File.Exists(path)) return string.Empty;
             // Resolve Windows paths inside the distribution, including custom mount roots.
             string state = Environment.GetEnvironmentVariable("KS_STATE") ?? string.Empty;
             return "KS_DISTRO=" + Services.WslDistributions.BashQuote(distro) + "\n"

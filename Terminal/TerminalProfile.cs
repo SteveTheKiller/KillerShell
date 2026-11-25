@@ -58,7 +58,8 @@ namespace KillerShell.Terminal
             // KillerShell's own prompt, dot-sourced after the user's $PROFILE has run so it wins
             // in here and nowhere else (MainWindow.PromptArgs, Terminal/PromptScript.cs).
             // Module precedence is set inside the session even when the prompt is switched off.
-            string prompt = MainWindow.PromptArgs();
+            // The process token decides, not the profile flag: every tab inherits this process.
+            string prompt = MainWindow.PromptArgs(MainWindow.IsElevated);
             string cmd = exe.EndsWith("cmd.exe", StringComparison.OrdinalIgnoreCase)
                        ? Quote(exe)                          // the ResolveCmd() fallback path
                        : Quote(exe) + " -NoLogo" + prompt;
@@ -137,7 +138,7 @@ namespace KillerShell.Terminal
             if (Kind != TerminalShellKind.Wsl) return CommandLine;
             // Load the user's startup file before the editable KillerShell prompt.
             string rc = "if [ -f ~/.bashrc ]; then . ~/.bashrc; fi\n"
-                + MainWindow.BashPromptSetup(Distribution!)
+                + MainWindow.BashPromptSetup(Distribution!, MainWindow.IsElevated)
                 + "__killershell_cwd() { local status=$?; printf '\\033]9;9;%s\\007' \"$PWD\"; return \"$status\"; }\n"
                 + "if [[ $(declare -p PROMPT_COMMAND 2>/dev/null) == 'declare -a'* ]]; then PROMPT_COMMAND+=(__killershell_cwd); "
                 + "else PROMPT_COMMAND=\"${PROMPT_COMMAND:+$PROMPT_COMMAND; }__killershell_cwd\"; fi\n";

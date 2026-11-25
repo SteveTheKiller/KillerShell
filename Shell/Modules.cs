@@ -40,10 +40,18 @@ namespace KillerShell.Shell
 
             try
             {
-                string root = ModulesRoot();
+                string current = Environment.GetEnvironmentVariable("PSModulePath") ?? string.Empty;
+                string? root = ModulesRoot(IsElevated);
+                if (root == null)
+                {
+                    // Elevated with no admin-only folder: run without the bundled modules
+                    // rather than from a folder a medium process can write.
+                    Environment.SetEnvironmentVariable("PSModulePath", ElevatedModulePath(current));
+                    return;
+                }
                 foreach (var name in BundledModules) Unpack(name, root);
 
-                string current = Environment.GetEnvironmentVariable("PSModulePath") ?? string.Empty;
+                if (IsElevated) current = ElevatedModulePath(current);
                 Environment.SetEnvironmentVariable("PSModulePath",
                     Services.BundledModulePath.WithBundledFirst(current, root));
             }
@@ -59,23 +67,61 @@ namespace KillerShell.Shell
         /// a later KillerShell would never replace the one unpacked by an earlier one, because
         /// the check below is "does the folder exist".
         /// </summary>
-        private static string ModulesRoot() => Path.Combine(
+        private static string UserModulesRoot() => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "KillerShell", "Modules", AppVersion());
 
+        /// <summary>
+        /// Where an elevated KillerShell keeps its own copies: %ProgramData%\KillerShell\Elevated,
+        /// accepted only when every level is admin-only. Tests point it elsewhere so they never
+        /// touch the real %ProgramData%.
+        /// </summary>
+        internal static string? ElevatedBase { get; set; }
+
+        internal static string? ElevatedFolder(params string[] parts)
+        {
+            string baseDir = ElevatedBase ?? Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData);
+            var all = new string[parts.Length + 2];
+            all[0] = "KillerShell"; all[1] = "Elevated";
+            Array.Copy(parts, 0, all, 2, parts.Length);
+            return Services.AdminOnlyFolder.Ensure(baseDir, all);
+        }
+
+        /// <summary>
+        /// The user's LocalAppData copy unelevated. Elevated, an admin-only copy, or null when
+        /// none can be made: a medium process can edit anything under LocalAppData, and an
+        /// elevated shell that imported it would run that code as admin.
+        /// </summary>
+        internal static string? ModulesRoot(bool elevated) =>
+            elevated ? ElevatedFolder("Modules", AppVersion()) : UserModulesRoot();
+
+        /// <summary>PSModulePath with every per-user KillerShell module folder removed.</summary>
+        internal static string ElevatedModulePath(string current)
+        {
+            string family = Path.GetDirectoryName(UserModulesRoot())!.TrimEnd('\\', '/');
+            var keep = new System.Collections.Generic.List<string>();
+            foreach (string entry in (current ?? string.Empty).Split(';'))
+            {
+                string e = entry.Trim().TrimEnd('\\', '/');
+                if (e.Length == 0) continue;
+                if (e.StartsWith(family, StringComparison.OrdinalIgnoreCase)) continue;
+                keep.Add(entry);
+            }
+            return string.Join(";", keep);
+        }
+
         private static string AppVersion() =>
             Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "0";
+
+        internal static void UnpackModule(string module, string root) => Unpack(module, root);
 
         private static void Unpack(string module, string root)
         {
             string dir = Path.Combine(root, module);
 
-            // A sentinel written LAST is the marker, not the directory and not the manifest:
-            // resource order is not guaranteed, so the .psd1 can be the first file out, and a
-            // run interrupted after it would leave a module that looks complete and is not.
-            string done = Path.Combine(dir, ".unpacked");
-            if (File.Exists(done)) return;
-
+            // Every file is compared with the copy inside the exe and rewritten when it differs.
+            // There is no "already unpacked" marker to trust: a marker says nothing about
+            // whether the files beside it were edited since.
             Directory.CreateDirectory(dir);
 
             var asm = Assembly.GetExecutingAssembly();
@@ -97,13 +143,24 @@ namespace KillerShell.Shell
                 string target = Path.Combine(dir, file);
                 string temp   = target + ".tmp";
 
-                using (var dst = File.Create(temp)) src.CopyTo(dst);
+                byte[] shipped;
+                using (var ms = new MemoryStream()) { src.CopyTo(ms); shipped = ms.ToArray(); }
+                if (File.Exists(target) && SameBytes(File.ReadAllBytes(target), shipped)) continue;
 
+                File.WriteAllBytes(temp, shipped);
                 if (File.Exists(target)) File.Delete(target);
                 File.Move(temp, target);
             }
 
-            File.WriteAllText(done, string.Empty);
+            // Left by earlier versions; nothing reads it any more.
+            try { File.Delete(Path.Combine(dir, ".unpacked")); } catch { }
+        }
+
+        private static bool SameBytes(byte[] a, byte[] b)
+        {
+            if (a.Length != b.Length) return false;
+            for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+            return true;
         }
     }
 }
