@@ -252,7 +252,7 @@ namespace KillerShell.Shell
             if (!permanent && ConfirmFolderDelete && paths.Any(Directory.Exists))
             {
                 string fmsg = string.Format(Loc("Str_Dlg_RecycleFolderMsg"), paths.Count.ToString("N0"));
-                var fdlg = new ConfirmDialog(fmsg, string.Join(Environment.NewLine, paths.Take(8)),
+                var fdlg = new ConfirmDialog(fmsg, Services.VisibleName.PathList(paths, 8),
                                              Loc("Str_Btn_Delete"),
                                              check1Label: Loc("Str_Chk_DontAskAgain")) { Owner = this };
                 fdlg.ShowDialog();
@@ -266,7 +266,7 @@ namespace KillerShell.Shell
             if (permanent)
             {
                 string msg = string.Format(Loc("Str_Dlg_DeleteMsg"), paths.Count.ToString("N0"));
-                var dlg = new ConfirmDialog(msg, string.Join(Environment.NewLine, paths.Take(8)),
+                var dlg = new ConfirmDialog(msg, Services.VisibleName.PathList(paths, 8),
                                             Loc("Str_Btn_Delete")) { Owner = this };
                 dlg.ShowDialog();
                 if (!dlg.Confirmed) return;
@@ -300,7 +300,7 @@ namespace KillerShell.Shell
         private void OfferElevatedRecycle(List<string> paths)
         {
             var dlg = new ConfirmDialog(Loc("Str_Dlg_DeleteDeniedMsg"),
-                                        string.Join(Environment.NewLine, paths.Take(8)),
+                                        Services.VisibleName.PathList(paths, 8),
                                         Loc("Str_Btn_RetryAdmin")) { Owner = this };
             dlg.ShowDialog();
 

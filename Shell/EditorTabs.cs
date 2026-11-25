@@ -247,7 +247,7 @@ namespace KillerShell.Shell
         {
             if (t.Editor == null) return;
             string name = t.Editor.IsUntitled ? Loc("Str_Ed_Untitled")
-                                              : EditorFileName(t.Editor.FilePath);
+                                              : Services.VisibleName.Escape(EditorFileName(t.Editor.FilePath));
             t.Title = t.Editor.Dirty ? ((char)0x2022) + " " + name : name;
         }
 

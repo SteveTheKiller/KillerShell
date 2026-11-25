@@ -68,7 +68,8 @@ namespace KillerShell.Services
         internal static string Label(string? path, string name)
         {
             string nick = Get(path);
-            return nick.Length == 0 ? name : nick + " (" + name + ")";
+            name = VisibleName.Escape(name);
+            return nick.Length == 0 ? name : VisibleName.Escape(nick) + " (" + name + ")";
         }
 
         /// <summary>Sets the nickname, or removes it when the text is empty.</summary>
