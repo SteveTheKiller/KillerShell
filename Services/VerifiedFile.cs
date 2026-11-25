@@ -54,12 +54,8 @@ namespace KillerShell.Services
 
         /// <param name="expectedDiskSha256">What the target must still hash to, or null for no check
         /// (<see cref="SafeFileWrite.Write(string, byte[], string?)"/>).</param>
-        /// <param name="plannedFolder">The target folder's final path when the save was asked for
-        /// (<see cref="PinnedDirectory.FinalPathOf"/>). The folder is held open and must still
-        /// resolve there, so a folder swapped for a junction while UAC was up is refused.</param>
         internal static bool TryCopy(string stagedPath, string expectedSha256, string target,
-                                     string? expectedDiskSha256, out string error, out bool changedOnDisk,
-                                     string? plannedFolder = null)
+                                     string? expectedDiskSha256, out string error, out bool changedOnDisk)
         {
             error = string.Empty;
             changedOnDisk = false;
@@ -67,7 +63,6 @@ namespace KillerShell.Services
             if (data == null) return false;
             try
             {
-                using var pin = PinnedDirectory.Open(Path.GetDirectoryName(Path.GetFullPath(target))!, plannedFolder);
                 SafeFileWrite.Write(target, data, expectedDiskSha256);
                 return true;
             }

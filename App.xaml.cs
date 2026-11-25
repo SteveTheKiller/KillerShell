@@ -234,11 +234,8 @@ namespace KillerShell
                     return;
                 }
                 string? diskBaseline = e.Args.Length > 5 && e.Args[5] != "-" ? e.Args[5] : null;
-                // The folder's final path as the window saw it, so a folder swapped for a
-                // junction while UAC was up is refused (Services/PinnedDirectory.cs).
-                string? plannedFolder = e.Args.Length > 6 && e.Args[6] != "-" ? e.Args[6] : null;
                 bool saved = Services.VerifiedFile.TryCopy(e.Args[1], e.Args[3], e.Args[2], diskBaseline,
-                                                           out string error, out bool changedOnDisk, plannedFolder);
+                                                           out string error, out bool changedOnDisk);
                 if (e.Args.Length > 4) Services.ElevatedSaveResponse.Send(e.Args[4], error);
                 Shutdown(saved ? 0 : changedOnDisk ? Services.VerifiedFile.ChangedOnDiskExit : 1);
                 return;

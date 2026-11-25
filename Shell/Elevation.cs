@@ -310,8 +310,7 @@ namespace KillerShell.Shell
                 response = new Services.ElevatedSaveResponse();
                 var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs("--elevated-save " + QuoteToken(TrimForArg(tempFile)) + " "
                               + QuoteToken(TrimForArg(t.Editor.FilePath)) + " " + stagedHash + " " + response.Name
-                              + " " + diskBaseline + " "
-                              + QuoteToken(TrimForArg(Services.PinnedDirectory.FinalPathOf(Path.GetDirectoryName(stagedPath) ?? string.Empty) ?? "-"))));
+                              + " " + diskBaseline));
                 var proc = (start ?? Process.Start)(psi);
                 if (proc == null) return;
                 _ = CompleteSaveAsync(proc, response);
