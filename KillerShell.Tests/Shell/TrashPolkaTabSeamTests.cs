@@ -30,7 +30,7 @@ public sealed class TrashPolkaTabSeamTests
     public static IEnumerable<object[]> Cases()
         => from accent in Enum.GetNames(typeof(Accent))
            from placement in new[] { "top", "bottom" }
-           from layout in new[] { "single", "dual" }
+           from layout in new[] { "single", "dual", "stacked" }
            select new object[] { accent, placement, layout };
 
     /// <summary>One fresh process per accent, placement and layout: the live tool pages pile up work in a long run,
@@ -40,7 +40,22 @@ public sealed class TrashPolkaTabSeamTests
     public Task ActiveTabsJoinTheirPagesOnTrashPolka(string accent, string placement, string layout)
     {
         Environment.SetEnvironmentVariable(CaseVariable, $"{accent},{placement},{layout}");
-        return RuntimeComponentProcess.Run(nameof(TrashPolkaTabSeamScenario), 180000);
+        // Two panes read every page twice, focused and not, and then the second pane's own tabs.
+        return RuntimeComponentProcess.Run(nameof(TrashPolkaTabSeamScenario), layout == "single" ? 180000 : 900000);
+    }
+
+    /// <summary>Only the second pane's tabs, focused and not: the lower pane of a stacked split, where the unlit
+    /// pane's top edge ran on under its active tab.</summary>
+    [Theory]
+    [InlineData("Orange", "top", "stacked")]
+    [InlineData("Orange", "bottom", "stacked")]
+    [InlineData("Orange", "top", "dual")]
+    [InlineData("Orange", "top", "stacked", "1.1")]
+    [InlineData("Orange", "bottom", "stacked", "1.1")]
+    public Task SecondPaneTabsJoinTheirPages(string accent, string placement, string layout, string scale = "1")
+    {
+        Environment.SetEnvironmentVariable(CaseVariable, $"{accent},{placement},{layout},{scale},second");
+        return RuntimeComponentProcess.Run(nameof(TrashPolkaTabSeamScenario), 300000);
     }
 
     /// <summary>The same join under an app size other than 100%, where the tab and the page sit in scaled units:
@@ -249,10 +264,49 @@ public static class TrashPolkaSwitchAwayScenario
     /// PW_CLIENTONLY | PW_RENDERFULLCONTENT), plus the spread across the whole capture so a blank one is known.</summary>
     private static (double Outgoing, double[] Others, double Spread) ScreenLevels(Window window, FrameworkElement outgoing, IEnumerable<FrameworkElement> others)
     {
+        var pixels = CaptureClient(window, out int width, out int height, out var origin);
+        if (pixels == null) return (0, Array.Empty<double>(), 0);
+        double Band(FrameworkElement bd)
+        {
+            var topLeft = bd.PointToScreen(new Point(0, 0));
+            var bottomRight = bd.PointToScreen(new Point(bd.ActualWidth, bd.ActualHeight));
+            int left = (int)topLeft.X - origin.X, top = (int)topLeft.Y - origin.Y, right = (int)bottomRight.X - origin.X;
+            var values = new List<double>();
+            for (int y = Math.Max(0, top + 4); y < Math.Min(height, top + 8); y++)
+                for (int x = Math.Max(0, left + 12); x < Math.Min(width, right - 12); x++)
+                    values.Add(PaneRender.Luma(pixels, width * 4, x, y));
+            values.Sort();
+            return values.Count == 0 ? 0 : values[values.Count / 2];
+        }
+        return (Band(outgoing), others.Select(Band).ToArray(), Spread(pixels, width));
+    }
+
+    /// <summary>Lowest to highest luma over a sample of the capture: under 1 means PrintWindow handed back a blank.</summary>
+    internal static double Spread(byte[] pixels, int width)
+    {
+        double low = 255, high = 0;
+        for (int i = 0; i < pixels.Length; i += 4 * 97)
+        {
+            double luma = PaneRender.Luma(pixels, width * 4, (i / 4) % width, (i / 4) / width);
+            low = Math.Min(low, luma);
+            high = Math.Max(high, luma);
+        }
+        return high - low;
+    }
+
+    /// <summary>The window's composited client area as the screen shows it (PrintWindow with PW_CLIENTONLY |
+    /// PW_RENDERFULLCONTENT), BGRA, with the client origin in screen pixels. A face the logical tree has dropped but
+    /// the screen never repainted only shows up here; RenderTargetBitmap redraws the tree fresh and never sees it.</summary>
+    internal static byte[]? CaptureClient(Window window, out int width, out int height, out (int X, int Y) clientOrigin)
+    {
         var hwnd = new System.Windows.Interop.WindowInteropHelper(window).Handle;
         GetClientRect(hwnd, out var client);
-        int width = client.Right - client.Left, height = client.Bottom - client.Top;
-        if (width <= 0 || height <= 0) return (0, Array.Empty<double>(), 0);
+        width = client.Right - client.Left;
+        height = client.Bottom - client.Top;
+        var origin = new NativePoint();
+        ClientToScreen(hwnd, ref origin);
+        clientOrigin = (origin.X, origin.Y);
+        if (width <= 0 || height <= 0) return null;
         IntPtr screen = GetDC(hwnd), memory = CreateCompatibleDC(screen), bitmap = CreateCompatibleBitmap(screen, width, height);
         IntPtr old = SelectObject(memory, bitmap);
         byte[] pixels;
@@ -272,28 +326,7 @@ public static class TrashPolkaSwitchAwayScenario
             DeleteDC(memory);
             ReleaseDC(hwnd, screen);
         }
-        var origin = new NativePoint();
-        ClientToScreen(hwnd, ref origin);
-        double Band(FrameworkElement bd)
-        {
-            var topLeft = bd.PointToScreen(new Point(0, 0));
-            var bottomRight = bd.PointToScreen(new Point(bd.ActualWidth, bd.ActualHeight));
-            int left = (int)topLeft.X - origin.X, top = (int)topLeft.Y - origin.Y, right = (int)bottomRight.X - origin.X;
-            var values = new List<double>();
-            for (int y = Math.Max(0, top + 4); y < Math.Min(height, top + 8); y++)
-                for (int x = Math.Max(0, left + 12); x < Math.Min(width, right - 12); x++)
-                    values.Add(PaneRender.Luma(pixels, width * 4, x, y));
-            values.Sort();
-            return values.Count == 0 ? 0 : values[values.Count / 2];
-        }
-        double low = 255, high = 0;
-        for (int i = 0; i < pixels.Length; i += 4 * 97)
-        {
-            double luma = PaneRender.Luma(pixels, width * 4, (i / 4) % width, (i / 4) / width);
-            low = Math.Min(low, luma);
-            high = Math.Max(high, luma);
-        }
-        return (Band(outgoing), others.Select(Band).ToArray(), high - low);
+        return pixels;
     }
 
     private static string Describe(Brush? brush) => brush switch
@@ -345,14 +378,16 @@ public static class TrashPolkaTabSeamScenario
     {
         string[] parts = (Environment.GetEnvironmentVariable(TrashPolkaTabSeamTests.CaseVariable) ?? "Red,top,single").Split(',');
         var accent = (Accent)Enum.Parse(typeof(Accent), parts[0]);
-        bool bottom = parts[1] == "bottom", dual = parts[2] == "dual";
+        bool bottom = parts[1] == "bottom", stacked = parts[2] == "stacked", dual = parts[2] == "dual" || stacked;
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         var pane = (FilePane)window.FindName("LeftPane");
+        var otherPane = (FilePane)window.FindName("RightPane");
         ThemeManager.ApplyAccent(Theme.TrashPolka, accent);
         ThemeManager.Apply(Theme.TrashPolka);
         window.SetTabPlacement(bottom, persist: false);
         if (window.DualPane != dual) window.ToggleDualPane();
+        if (stacked) window.TogglePaneOrientation();
         double appScale = parts.Length > 3 ? double.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture) : 1.0;
         if (appScale != 1.0) window.ApplyAppScale(appScale);
         window.FocusPane(pane);
@@ -390,7 +425,8 @@ public static class TrashPolkaTabSeamScenario
 
         var switchTo = window.GetType().GetMethod("SwitchToTab", BindingFlags.NonPublic | BindingFlags.Instance)!;
         var failures = new List<string>();
-        foreach (var (name, tab) in pages)
+        bool secondOnly = parts.Length > 4 && parts[4] == "second";
+        foreach (var (name, tab) in secondOnly ? Enumerable.Empty<(string, SearchTab)>() : pages)
         {
             switchTo.Invoke(window, new object[] { tab });
             // A page with more below runs on into a bottom tab on purpose (the list peek), so read the join with
@@ -398,19 +434,106 @@ public static class TrashPolkaTabSeamScenario
             Settle(window, 300);
             foreach (var scroller in Visuals(pane).OfType<ScrollViewer>()) scroller.ScrollToEnd();
             pane.RefreshBottomTabPeek();
-            string label = $"seam-{accent}-{(bottom ? "bottom" : "top")}-{(dual ? "dual" : "single")}{(appScale != 1.0 ? "-" + (int)(appScale * 100) : "")}-{name}".ToLowerInvariant();
+            string label = $"seam-{accent}-{(bottom ? "bottom" : "top")}-{parts[2]}{(appScale != 1.0 ? "-" + (int)(appScale * 100) : "")}-{name}".ToLowerInvariant();
             string? failure = Check(window, pane, tab, bottom, label);
             Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {label} {failure ?? "ok"}");
-            // The whole window as well, for the theme audit: ink strength, page against card tiers and the tab join
-            // read by eye across every page, accent and placement. Evidence runs only.
-            if (Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is { Length: > 0 })
-            {
-                var whole = Render(window, out int w, out int h, out int s);
-                PaneRender.Save(BitmapSource.Create(w, h, 96, 96, PixelFormats.Pbgra32, null, whole, s), label + "-window");
-            }
+            SaveWindow(window, label);
             if (failure != null) failures.Add(failure);
+            // With two panes open, the pane without focus keeps its active tab, and that tab joins its page too.
+            if (dual)
+            {
+                window.FocusPane(otherPane);
+                Settle(window, 400);
+                string? unfocused = Check(window, pane, tab, bottom, label + "-unfocused");
+                Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {label}-unfocused {unfocused ?? "ok"}");
+                if (unfocused != null) failures.Add(unfocused);
+                window.FocusPane(pane);
+                Settle(window, 200);
+            }
+        }
+        // The second pane's own active tab, under focus and without it: in a stacked split it is the lower pane,
+        // whose tab row sits right under the upper pane.
+        if (dual)
+        {
+            window.FocusPane(otherPane);
+            Settle(window, 300);
+            // One tab alone shows no strip, so the second pane gets a second page before either is read.
+            // Performance moves over from the first pane, the way the tab card's Other pane button sends it.
+            var files = otherPane.Active!;
+            var performance = pages.Single(p => p.Name == "performance").Tab;
+            window.FocusPane(pane);
+            switchTo.Invoke(window, new object[] { performance });
+            window.GetType().GetMethod("MoveTabToPaneAt", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(window, new object[] { performance, otherPane, otherPane.Tabs.Count });
+            ShellWindowFixture.PumpUntil(() => ReferenceEquals(otherPane.Active, performance));
+            window.FocusPane(otherPane);
+            foreach (var (name, tab) in new[] { ("files", files), ("performance", performance) })
+            {
+                switchTo.Invoke(window, new object[] { tab });
+                string label = $"seam-{accent}-{(bottom ? "bottom" : "top")}-{parts[2]}-second-{name}".ToLowerInvariant();
+                foreach (bool focused in new[] { true, false })
+                {
+                    window.FocusPane(focused ? otherPane : pane);
+                    ScrollToFoot(window, otherPane);
+                    string full = label + (focused ? "" : "-unfocused");
+                    string? failure = Check(window, otherPane, tab, bottom, full);
+                    Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {full} {failure ?? "ok"}");
+                    SaveWindow(window, full);
+                    if (failure != null) failures.Add(failure);
+                }
+                window.FocusPane(otherPane);
+            }
+
+            // The pane as people end up with it (Steve's 1.6.2 screenshot): Processes follows Performance over, the
+            // folder tab goes back, so the active Performance tab is the FIRST tab, with an inactive one beside it,
+            // under a terminal in the first pane.
+            var processes = pages.Single(p => p.Name == "processes").Tab;
+            var move = window.GetType().GetMethod("MoveTabToPaneAt", BindingFlags.NonPublic | BindingFlags.Instance)!;
+            window.FocusPane(pane);
+            switchTo.Invoke(window, new object[] { processes });
+            move.Invoke(window, new object[] { processes, otherPane, otherPane.Tabs.Count });
+            ShellWindowFixture.PumpUntil(() => ReferenceEquals(otherPane.Active, processes));
+            move.Invoke(window, new object[] { files, pane, pane.Tabs.Count });
+            ShellWindowFixture.PumpUntil(() => !otherPane.Tabs.Contains(files));
+            window.FocusPane(otherPane);
+            switchTo.Invoke(window, new object[] { performance });
+            window.FocusPane(pane);
+            switchTo.Invoke(window, new object[] { pages.Single(p => p.Name == "terminal").Tab });
+            string first = $"seam-{accent}-{(bottom ? "bottom" : "top")}-{parts[2]}-second-first-performance".ToLowerInvariant();
+            foreach (bool focused in new[] { false, true })
+            {
+                window.FocusPane(focused ? otherPane : pane);
+                ScrollToFoot(window, otherPane);
+                string full = first + (focused ? "" : "-unfocused");
+                string? failure = Check(window, otherPane, performance, bottom, full);
+                Console.WriteLine($"{DateTime.Now:HH:mm:ss.fff} {full} {failure ?? "ok"} tabs {string.Join("|", otherPane.Tabs.Select(t => t.Title))}");
+                SaveWindow(window, full);
+                if (failure != null) failures.Add(failure);
+            }
         }
         Assert.True(failures.Count == 0, string.Join("\n", failures));
+    }
+
+    /// <summary>
+    /// The lower pane of a stacked split is short, so the Performance cards overflow it and a card's own edge can scroll
+    /// past the join. Read it the way the first pane's pages are read: every scroller at its end, where the tab meets
+    /// the page's foot.
+    /// </summary>
+    private static void ScrollToFoot(Window window, FilePane pane)
+    {
+        Settle(window, 300);
+        foreach (var scroller in Visuals(pane).OfType<ScrollViewer>()) scroller.ScrollToEnd();
+        pane.RefreshBottomTabPeek();
+        Settle(window, 100);
+    }
+
+    /// <summary>The whole window as well, for the theme audit: ink strength, page against card tiers and the tab join
+    /// read by eye across every page, accent and placement. Evidence runs only.</summary>
+    private static void SaveWindow(Window window, string label)
+    {
+        if (Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is not { Length: > 0 }) return;
+        var whole = Render(window, out int w, out int h, out int s);
+        PaneRender.Save(BitmapSource.Create(w, h, 96, 96, PixelFormats.Pbgra32, null, whole, s), label + "-window");
     }
 
     /// <summary>
@@ -467,12 +590,25 @@ public static class TrashPolkaTabSeamScenario
             pixels = next;
         }
 
+        var ink = Visuals(MenuBarTabBlendScenario.TabBorder(pane, tab)).OfType<Border>().Single(b => b.Name == "tabInk");
+        string inkState = $"tab ink {ThemeMotif.GetBaseBrush(ink)} screen={ThemeMotif.GetScreen(ink)}";
+        string? rendered = Join(pixels!, stride, height, seam, left, right, bottom);
+        if (stable && rendered == null) return null;
+        SaveMagnified(pixels!, stride, width, height,
+            new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
+        return $"{label}: {(stable ? "" : "UNSTABLE ")}{rendered ?? "no seam in the last frame"}; {inkState}";
+    }
+
+    /// <summary>
+    /// The join test itself on one frame: the rows across the join inside the tab's width, column by column, medians
+    /// over the columns. Null when the tab and the page are one surface, otherwise what the rows read.
+    /// </summary>
+    private static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom)
+    {
         // Positive offsets go into the page, negative ones into the tab.
         int into = bottom ? -1 : 1;
-        int capturedSeam = seam, capturedHeight = height, capturedStride = stride;
-        byte[] frame = pixels!;
         double At(int x, int offset)
-            => PaneRender.Luma(frame, capturedStride, x, Math.Max(0, Math.Min(capturedHeight - 1, capturedSeam + offset * into)));
+            => PaneRender.Luma(frame, stride, x, Math.Max(0, Math.Min(height - 1, seam + offset * into)));
         var columns = Enumerable.Range(left, Math.Max(0, right - left)).ToArray();
         double Median(IEnumerable<double> values)
         {
@@ -489,20 +625,15 @@ public static class TrashPolkaTabSeamScenario
         // Signed, so the grain's pixel-to-pixel noise cancels out and only a change most columns share is left. Read
         // through the tab and up to two rows into the page: a line or a shadow at the join sits there, while deeper
         // page rows carry the page's own pattern (the LCD screen's scanlines).
-        var jumps = Enumerable.Range(-6, 8).Select(o => (o, jump: Math.Abs(Median(columns.Select(x => At(x, o + 1) - At(x, o)))))).ToArray();
-        double jump = jumps.Max(j => j.jump);
+        double jump = Enumerable.Range(-6, 8).Max(o => Math.Abs(Median(columns.Select(x => At(x, o + 1) - At(x, o)))));
         // A different surface is a level change with flat sides. The soft edge of a brush stroke lying along the join
         // (Yellow's wide stroke under a bottom Performance tab) ramps the page rows themselves by more than the step,
         // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.
         var pageRows = Enumerable.Range(2, 4).Select(o => Median(columns.Select(x => At(x, o)))).ToArray();
         bool pageRamps = pageRows.Max() - pageRows.Min() > Math.Abs(step);
-        if (stable && (Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
-
-        SaveMagnified(frame, stride, width, height,
-            new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
+        if ((Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
         string rows = string.Join(" ", Enumerable.Range(-6, 12).Select(o => $"{o}:{Median(columns.Select(x => At(x, o))):0}"));
-        var ink = Visuals(MenuBarTabBlendScenario.TabBorder(pane, tab)).OfType<Border>().Single(b => b.Name == "tabInk");
-        return $"{label}: {(stable ? "" : "UNSTABLE ")}step {step:0.0} jump {jump:0.0} rows {rows}; tab ink {ThemeMotif.GetBaseBrush(ink)} screen={ThemeMotif.GetScreen(ink)}";
+        return $"step {step:0.0} jump {jump:0.0} rows {rows}";
     }
 
     internal static byte[] Render(Window window, out int width, out int height, out int stride)

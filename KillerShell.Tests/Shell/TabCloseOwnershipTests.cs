@@ -130,7 +130,9 @@ internal sealed class ShellWindowFixture : IDisposable
         var settings = new Dictionary<string, string>
         {
             ["HomeFolder"] = Root, ["EscQuit"] = "quit", ["RememberTabs"] = "0",
-            ["CheckForUpdatesOnStartup"] = "0", ["CloseToTray"] = "0"
+            ["CheckForUpdatesOnStartup"] = "0", ["CloseToTray"] = "0",
+            // The What's new card would open over the window after "an update" and cover what the tests read.
+            ["ShowWhatsNew"] = "0"
         };
         if (extraSettings != null)
             foreach (var pair in extraSettings) settings[pair.Key] = pair.Value;
