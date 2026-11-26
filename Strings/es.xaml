@@ -921,6 +921,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">volver a la raíz del análisis (Analizador de almacenamiento)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">enviar el elemento seleccionado a la Papelera (Analizador de almacenamiento)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom de toda la aplicación (0 la restablece)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">mover la ventana</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">cambiar el tamaño de la ventana desde el borde o la esquina más cercanos</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">mostrar u ocultar los paneles laterales</sys:String>
     <sys:String x:Key="Str_Sidebar">BARRA LATERAL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Izquierda</sys:String>

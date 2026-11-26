@@ -733,6 +733,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">vrni se na koren pregleda (analizator shrambe)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">pošlji izbrani element v koš (analizator shrambe)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">povečaj celotno aplikacijo (0 ponastavi)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">premakni okno</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">spremeni velikost okna od najbližjega roba ali kota</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">prikaži ali skrij stranska podokna</sys:String>
     <sys:String x:Key="Str_Sidebar">STRANSKA VRSTICA</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Levo</sys:String>

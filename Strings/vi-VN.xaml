@@ -809,6 +809,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Ks_StorageHome">trở về thư mục gốc quét (Trình phân tích lưu trữ)</sys:String>
   <sys:String x:Key="Str_Ks_StorageRecycle">chuyển mục đã chọn vào Thùng rác (Trình phân tích lưu trữ)</sys:String>
   <sys:String x:Key="Str_Ks_AppSize">thu phóng toàn bộ ứng dụng (0 để đặt lại)</sys:String>
+  <sys:String x:Key="Str_Ks_AltDragMove">di chuyển cửa sổ</sys:String>
+  <sys:String x:Key="Str_Ks_AltDragResize">đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất</sys:String>
   <sys:String x:Key="Str_Ks_Sidebar">hiển thị hoặc ẩn các bảng bên</sys:String>
   <sys:String x:Key="Str_Sidebar">THANH BÊN</sys:String>
   <sys:String x:Key="Str_Sidebar_Left">Trái</sys:String>

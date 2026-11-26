@@ -848,6 +848,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">tillbaka till genomsökningsroten (Lagringsanalys)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">skicka det markerade objektet till Papperskorgen (Lagringsanalys)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zooma hela appen (0 återställer)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">flytta fönstret</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">ändra storlek på fönstret från närmaste kant eller hörn</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">visa eller dölj sidopanelerna</sys:String>
     <sys:String x:Key="Str_Sidebar">SIDOFÄLT</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Vänster</sys:String>

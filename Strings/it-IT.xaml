@@ -812,6 +812,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">tornare alla radice della scansione (Analizzatore di spazio)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">inviare l'elemento selezionato al Cestino (Analizzatore di spazio)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom dell'intera app (0 la ripristina)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">spostare la finestra</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">ridimensionare la finestra dal bordo o dall'angolo più vicino</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">mostrare o nascondere i pannelli laterali</sys:String>
     <sys:String x:Key="Str_Sidebar">BARRA LATERALE</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">A sinistra</sys:String>

@@ -211,6 +211,11 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Tabs",   "Alt+Shift+Down", "Str_Layout_TabsBottom", KbLayer.AltShift, "Down"),
             new(KsScope.Global, "View",   "Alt+H",          "Str_Ks_TreeHidden",   KbLayer.Alt, "H"),
             new(KsScope.Global, "View",   "Ctrl+Shift +/- / 0", "Str_Ks_AppSize",  KbLayer.CtrlShift, "Equals", "Minus", "D0"),
+            // Mouse gestures every window takes (Controls/AltDrag.cs). No keycap: Alt only holds
+            // the gesture open, so lighting it on the board would claim a key press that binds
+            // nothing by itself.
+            new(KsScope.Global, "View",   "Alt+drag",       "Str_Ks_AltDragMove",  KbLayer.Alt),
+            new(KsScope.Global, "View",   "Alt+right-drag", "Str_Ks_AltDragResize", KbLayer.Alt),
             new(KsScope.Global, "View",   "Alt+T",          "Str_Ks_Theme",        KbLayer.Alt, "T"),
             new(KsScope.Global, "View",   "Alt+Shift+G",    "Str_Ks_FilmGrain",    KbLayer.AltShift, "G"),
             new(KsScope.Global, "View",   "Alt+L",          "Str_Ks_Language",     KbLayer.Alt, "L"),

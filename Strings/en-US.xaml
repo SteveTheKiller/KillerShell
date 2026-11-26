@@ -848,6 +848,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">back to the scan root (Storage Analyzer)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">send the selected item to the Recycle Bin (Storage Analyzer)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom the whole app (0 resets it)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">move the window</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">resize the window from the nearest edge or corner</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">show or hide the side panels</sys:String>
     <sys:String x:Key="Str_Sidebar">SIDEBAR</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Left</sys:String>

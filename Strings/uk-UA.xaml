@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">назад до кореня сканування (Аналізатор сховища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">перемістити вибраний елемент до Кошика (Аналізатор сховища)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">масштаб усього застосунку (0 скидає)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">перемістити вікно</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">змінити розмір вікна від найближчого краю чи кута</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">показати або сховати бічні панелі</sys:String>
     <sys:String x:Key="Str_Sidebar">БІЧНА ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Ліворуч</sys:String>

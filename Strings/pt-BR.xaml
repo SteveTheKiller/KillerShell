@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">voltar à raiz da verificação (Analisador de Armazenamento)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">enviar o item selecionado para a Lixeira (Analisador de Armazenamento)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">ampliar ou reduzir todo o aplicativo (0 restaura)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">mover a janela</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">redimensionar a janela pela borda ou canto mais próximo</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">mostrar ou ocultar os painéis laterais</sys:String>
     <sys:String x:Key="Str_Sidebar">BARRA LATERAL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Esquerda</sys:String>

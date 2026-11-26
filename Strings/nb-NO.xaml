@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">tilbake til skannerot (Lagringsanalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">send valgt element til Papirkurven (Lagringsanalyse)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom hele appen (0 tilbakestiller)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">flytt vinduet</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">endre størrelsen på vinduet fra nærmeste kant eller hjørne</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">vis eller skjul sidepanelene</sys:String>
     <sys:String x:Key="Str_Sidebar">SIDEPANEL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Venstre</sys:String>

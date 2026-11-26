@@ -815,6 +815,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">вернуться к корню сканирования (Анализатор хранилища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">отправить выбранный элемент в корзину (Анализатор хранилища)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">масштаб всего приложения (0 сбрасывает)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">переместить окно</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">изменить размер окна от ближайшего края или угла</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">показать или скрыть боковые панели</sys:String>
     <sys:String x:Key="Str_Sidebar">БОКОВАЯ ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Слева</sys:String>

@@ -728,6 +728,8 @@
   <sys:String x:Key="Str_Ks_StorageHome">wróć do katalogu głównego skanu (Analizator miejsca)</sys:String>
   <sys:String x:Key="Str_Ks_StorageRecycle">przenieś zaznaczony element do Kosza (Analizator miejsca)</sys:String>
   <sys:String x:Key="Str_Ks_AppSize">powiększ lub pomniejsz całą aplikację (0 przywraca)</sys:String>
+  <sys:String x:Key="Str_Ks_AltDragMove">przenieś okno</sys:String>
+  <sys:String x:Key="Str_Ks_AltDragResize">zmień rozmiar okna od najbliższej krawędzi lub rogu</sys:String>
   <sys:String x:Key="Str_Ks_Sidebar">pokaż lub ukryj panele boczne</sys:String>
   <sys:String x:Key="Str_Sidebar">PASEK BOCZNY</sys:String>
   <sys:String x:Key="Str_Sidebar_Left">Lewa</sys:String>

@@ -921,6 +921,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">tarama köküne dön (Depolama Çözümleyicisi)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">seçili öğeyi Geri Dönüşüm Kutusu'na gönder (Depolama Çözümleyicisi)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">tüm uygulamayı yakınlaştır veya uzaklaştır (0 sıfırlar)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">pencereyi taşı</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">pencereyi en yakın kenardan veya köşeden yeniden boyutlandır</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">yan panelleri göster veya gizle</sys:String>
     <sys:String x:Key="Str_Sidebar">KENAR ÇUBUĞU</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Sol</sys:String>

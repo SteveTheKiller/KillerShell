@@ -921,6 +921,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">zurück zum Scan-Stamm (Speicheranalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">ausgewähltes Element in den Papierkorb verschieben (Speicheranalyse)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">die ganze App zoomen (0 setzt zurück)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">Fenster verschieben</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">Fenstergröße an der nächsten Kante oder Ecke ändern</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">Seitenbereiche ein- oder ausblenden</sys:String>
     <sys:String x:Key="Str_Sidebar">SEITENLEISTE</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Links</sys:String>

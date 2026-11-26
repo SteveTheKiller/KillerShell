@@ -847,6 +847,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">vissza a vizsgálat gyökeréhez (Tároláselemző)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">a kijelölt elem áthelyezése a Lomtárba (Tároláselemző)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">az egész alkalmazás nagyítása (0 visszaállítja)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">az ablak áthelyezése</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">az ablak átméretezése a legközelebbi széltől vagy saroktól</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">az oldalsó panelek megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="Str_Sidebar">OLDALSÁV</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Bal</sys:String>

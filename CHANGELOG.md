@@ -46,6 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
+- The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 
 ## [1.6.2] - 2026-11-23
 

@@ -919,6 +919,8 @@
     <sys:String x:Key="Str_Ks_StorageHome">zpět ke kořeni analýzy (Analýza úložiště)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">přesunout vybranou položku do Koše (Analýza úložiště)</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">přiblížit nebo oddálit celou aplikaci (0 obnoví velikost)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">přesunout okno</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">změnit velikost okna od nejbližšího okraje nebo rohu</sys:String>
     <sys:String x:Key="Str_Ks_Sidebar">zobrazit nebo skrýt boční panely</sys:String>
     <sys:String x:Key="Str_Sidebar">POSTRANNÍ PANEL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Vlevo</sys:String>
