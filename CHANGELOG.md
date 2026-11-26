@@ -32,7 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With tabs at the bottom and the app size above 100%, the active tab in the lower of two stacked panes joins its page instead of showing a line between them.
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - On the Performance page, long hardware and adapter names wrap instead of being cut off. When a panel is too narrow for its name beside the headline figure, the figure moves under the name.
-- The title bar text beside the wordmark, such as "PowerShell Terminal", draws in the same font, color and spacing as KillerPDF's file name instead of a thinner version of it.
+- The title bar text beside the wordmark, such as "PowerShell Terminal", draws in the same font, color and spacing as KillerPDF's file name instead of a thinner version of it. It sits on the baseline of "Killer" in the wordmark instead of 2px below it.
 
 ### Changed
 

@@ -41,7 +41,9 @@ public static class TitleTextScenario
                 Assert.Same(app.FindResource("FilenameBrush"), text.Foreground);
                 Assert.Same(app.FindResource("FileNameTransform"), text.RenderTransform);
                 Assert.Equal(flat ? 11.0 : 18.0, text.FontSize);
-                Assert.Equal(flat ? 0.0 : 3.0, ((TranslateTransform)text.RenderTransform).Y);
+                // KillerPDF's block on a 32px bar (KillerUI 6e1b463, #490): a 1px drop puts it on "Killer".
+                Assert.Equal(flat ? 0.0 : 1.0, ((TranslateTransform)text.RenderTransform).Y);
+                if (!flat) Assert.Equal(new Thickness(4, 3, 0, 0), (Thickness)app.FindResource("TitleLogoMargin"));
                 Assert.Equal(new Thickness(16, 0, 12, 0), text.Margin);
                 Assert.Equal(TextFormattingMode.Ideal, TextOptions.GetTextFormattingMode(text));
                 Assert.Equal(TextRenderingMode.ClearType, TextOptions.GetTextRenderingMode(text));
