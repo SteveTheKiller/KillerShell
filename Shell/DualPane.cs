@@ -943,12 +943,12 @@ namespace KillerShell.Shell
             // An open search panel butts straight against the pane it sits beside, so the edge
             // margin goes with it - there is no window edge there any more either.
             // The window-edge inset comes from PaneOuterMargin's RIGHT, not the PaneEdge constant.
-            // 8 by default, which is what the constant was, but 0 on 98SE - a Win98 client area
-            // fills its frame, and the hardcoded 8 read there as a too-fat gap along the right
-            // edge. PaneGutter stays a constant: the gap BETWEEN two panes is
-            // furniture, not a frame inset, and 98SE wants it just the same.
+            // 4 by default, the family gutter since KillerPDF 1.9.7 (it was the constant's 8), but 0
+            // on 98SE - a Win98 client area fills its frame, and the hardcoded 8 read there as a
+            // too-fat gap along the right edge. PaneGutter stays a constant: the gap BETWEEN two
+            // panes is furniture, not a frame inset, and 98SE wants it just the same.
             var om = Application.Current?.TryFindResource("PaneOuterMargin") as Thickness?
-                     ?? new Thickness(0, -1, PaneEdge, 0);
+                     ?? new Thickness(0, -1, 4, 0);
             double edge = om.Right;
             bool cols = DualPane && _paneSideBySide;
 
@@ -989,9 +989,9 @@ namespace KillerShell.Shell
             // The left and right slots are computed: the dual-pane gutter and the window-edge
             // inset are decided by the caller, which knows which side the tree is on.
             var om = Application.Current?.TryFindResource("PaneOuterMargin") as Thickness?
-                     ?? new Thickness(0, -1, 8, 0);
+                     ?? new Thickness(0, -1, 4, 0);
             var tm = Application.Current?.TryFindResource("TabBarMargin") as Thickness?
-                     ?? new Thickness(0, 6, 8, 0);
+                     ?? new Thickness(0, 0, 4, 0);
 
             bool bottom = Grid.GetRow(p.TabBar) == 2;
             double overlap = p.TabBar.Visibility == Visibility.Visible ? om.Top : 0;

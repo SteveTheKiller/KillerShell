@@ -54,7 +54,7 @@ namespace KillerShell.Shell
             UpdateAccentStrip(animate: false);
             SyncTitleBarMetrics();                               // Chrome.cs
             // ApplyPaneMargins rides along: the pane's window-edge inset is PaneOuterMargin's RIGHT
-            // now (8 by default, 0 on 98SE), so without re-running it a theme switch left the old
+            // now (4 by default, 0 on 98SE), so without re-running it a theme switch left the old
             // theme's gap down the right of the pane until something else forced a relayout.
             // RepaintIcons is DEFERRED to Background priority: it reloads a whole icon pack and
             // touches every visible row, and running it synchronously inside the theme swap was

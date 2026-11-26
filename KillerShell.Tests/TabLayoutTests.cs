@@ -137,7 +137,7 @@ public sealed class TabLayoutTests
         string root = FindRepositoryRoot();
         string source = File.ReadAllText(Path.Combine(root, "Services", "ThemeManager.cs"));
 
-        Assert.Contains("SetIfAbsent(\"TabBarMargin\", new Thickness(0, 0, 8, 0));", source, StringComparison.Ordinal);
+        Assert.Contains("SetIfAbsent(\"TabBarMargin\", new Thickness(0, 0, 4, 0));", source, StringComparison.Ordinal);
         Assert.Contains("combined[\"TabStripeThickness\"] = flat ? new Thickness(0) : new Thickness(1, 3, 1, 0);", source, StringComparison.Ordinal);
         Assert.Contains(": new Thickness(1, 3, 4, 3);", source, StringComparison.Ordinal);
     }

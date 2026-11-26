@@ -26,7 +26,7 @@
         PreviewKeyUp="Window_PreviewKeyUp">
 
     <shell:WindowChrome.WindowChrome>
-        <shell:WindowChrome CaptionHeight="32" ResizeBorderThickness="8" CornerRadius="0"
+        <shell:WindowChrome CaptionHeight="29" ResizeBorderThickness="8" CornerRadius="0"
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
@@ -113,7 +113,8 @@
             <!-- App icon + wordmark, exactly like KillerScan: icon in the corner, then the
                  typewriter wordmark with a blurred dark copy behind the crisp text
                  (faded by WordmarkEmbossOpacity; off on 98SE). -->
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
+                        RenderTransform="{DynamicResource TitleLogoTransform}">
                 <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                        Margin="{DynamicResource TitleIconMargin}"
@@ -147,7 +148,7 @@
                       Margin="0,-18,0,-22" Visibility="{DynamicResource WordmarkVisibility}"
                       Cursor="Hand" ToolTip="{DynamicResource Str_TT_AppSize}" Background="Transparent"
                       MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
-                    <Grid.RenderTransform><TranslateTransform Y="-4"/></Grid.RenderTransform>
+                    <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
                     <!-- Sizes come from the shared theme resources, with smaller text
                          on a flat theme whose caption bar is far shorter. WordmarkEmbossOpacity is
                          the blurred dark copy behind the crisp text, 0 where an emboss is wrong. -->
@@ -1692,7 +1693,8 @@
                              98SE states extra TOP inset so the wordmark gets breathing room under
                              the caption band. -->
                         <StackPanel Margin="{DynamicResource AboutContentMargin}">
-                        <StackPanel Margin="8,10,8,12">
+                        <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
+                        <StackPanel Margin="4,10,4,12">
                             <!-- Header: icon left, wordmark (links to the site) + tagline right.
                                  Width is pinned to the info panel below so the tagline wraps
                                  instead of widening the card - the SHA-256 line stays the driver. -->
@@ -2013,8 +2015,8 @@
                                 </StackPanel>
                             </Grid>
                             <!-- The notes pane: the About info panel's fill, pane bevel, grain and
-                                 shadow, 8px in from the card. -->
-                            <Grid Grid.Row="1" Margin="8,0,8,8">
+                                 shadow, 4px in from the card (the family gutter, 8 until KillerPDF 1.9.7). -->
+                            <Grid Grid.Row="1" Margin="4,0,4,4">
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource PaneBevelLightThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource PaneBevelDarkThickness}"/>
                                 <Border Panel.ZIndex="20" IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource PaneBevel2LightThickness}"/>
