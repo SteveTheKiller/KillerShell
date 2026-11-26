@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using KillerFamily.Theming;
 using KillerShell.Models;
 using KillerShell.Terminal;
 
@@ -17,15 +18,7 @@ namespace KillerShell.Shell
             if (TitleContextHost == null || Pane.Active == null) return;
             if (_activeTitleText == null)
             {
-                _activeTitleText = new TextBlock
-                {
-                    VerticalAlignment = VerticalAlignment.Center,
-                    TextTrimming = TextTrimming.CharacterEllipsis,
-                    IsHitTestVisible = false
-                };
-                _activeTitleText.SetResourceReference(TextBlock.FontFamilyProperty, "FileNameFont");
-                _activeTitleText.SetResourceReference(TextBlock.FontSizeProperty, "FileNameFontSize");
-                _activeTitleText.SetResourceReference(TextBlock.ForegroundProperty, "ChromeTextBrush");
+                _activeTitleText = CreateTitleText();
                 TitleContextHost.Content = _activeTitleText;
             }
             // The title bar names what KIND of tab is active, never its location: the tab and the
@@ -36,6 +29,23 @@ namespace KillerShell.Shell
             binding.Bindings.Add(new Binding(nameof(SearchTab.Title)) { Source = tab });
             binding.Bindings.Add(new Binding(nameof(SearchTab.IsBrowsing)) { Source = tab });
             _activeTitleText.SetBinding(TextBlock.TextProperty, binding);
+        }
+
+        /// <summary>
+        /// The text beside the wordmark, drawn exactly like KillerPDF's file name: the FileName* theme
+        /// resources, FilenameBrush, Ideal formatting and ClearType (the kit's TitleBarText). Under the
+        /// window's Display formatting Killer Sans at 18 hinted into a thinner face that read as another font.
+        /// </summary>
+        internal static TextBlock CreateTitleText()
+        {
+            var text = new TextBlock
+            {
+                VerticalAlignment = VerticalAlignment.Center,
+                TextTrimming = TextTrimming.CharacterEllipsis,
+                IsHitTestVisible = false
+            };
+            TitleBarText.Apply(text);
+            return text;
         }
 
         internal static string TabKindTitle(SearchTab tab)

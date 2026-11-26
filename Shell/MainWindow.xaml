@@ -173,7 +173,8 @@
             <!-- CaptionButtonsMargin: 0 on every ordinary theme, so the buttons run flush to the
                  window edge exactly as they did. Win98 left a couple of pixels between the last
                  button and the frame, which 98SE asks for with 0,0,3,0. -->
-            <Grid Grid.Column="1" Margin="6,0,8,0">
+            <!-- No left margin: the title text carries KillerPDF's FileNameMargin itself (TitleBarText). -->
+            <Grid Grid.Column="1" Margin="0,0,8,0">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>

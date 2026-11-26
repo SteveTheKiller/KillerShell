@@ -1077,10 +1077,15 @@ namespace KillerShell.Services
             SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
             if (!combined.Contains("FileNameTransform"))
             {
+                // On this 32px bar, 3 puts the text's baseline within a third of a pixel of the wordmark's.
+                // KillerPDF's 29px bar uses 1 plus a 3px top margin for the same result.
                 var fileNameShift = new TranslateTransform(0, flatTitle ? 0 : 3);
                 fileNameShift.Freeze();
                 combined["FileNameTransform"] = fileNameShift;
             }
+            // 16px from the wordmark, as KillerPDF's file name sits. No top margin: KillerPDF's 3px makes up
+            // for its 29px bar, and this bar is still 32px.
+            SetIfAbsent("FileNameMargin", new Thickness(16, 0, 12, 0));
             // The app (mono) slot: Killer Sans UI, the family UI face, over the Segoe stack. It is
             // completed here rather than in AppStyles.xaml so 98SE can state its own face; a font
             // picked in Fonts still overrides it from the top-level application dictionary.

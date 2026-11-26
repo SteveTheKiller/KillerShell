@@ -1,0 +1,61 @@
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+/// <summary>
+/// The title bar text beside the wordmark ("PowerShell Terminal") draws like KillerPDF's file name: Killer Sans
+/// at 18 in FilenameBrush, Ideal formatting and ClearType. It inherited the window's Display formatting, which
+/// hints Killer Sans into a thinner face that reads as another font. Builds the text without opening a window.
+/// </summary>
+public sealed class TitleTextTests
+{
+    [Fact]
+    public Task TitleTextDrawsLikeKillerPdfFileName()
+        => RuntimeComponentProcess.Run(nameof(TitleTextScenario));
+}
+
+public static class TitleTextScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            foreach (Theme theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
+            {
+                ThemeManager.Apply(theme);
+                bool flat = theme == Theme.SE98;
+                var host = new Grid();
+                TextOptions.SetTextFormattingMode(host, TextFormattingMode.Display);
+                var text = KillerShell.Shell.MainWindow.CreateTitleText();
+                text.Text = "PowerShell Terminal";
+                host.Children.Add(text);
+
+                Assert.Same(app.FindResource("FileNameFont"), text.FontFamily);
+                Assert.Same(app.FindResource("FilenameBrush"), text.Foreground);
+                Assert.Same(app.FindResource("FileNameTransform"), text.RenderTransform);
+                Assert.Equal(flat ? 11.0 : 18.0, text.FontSize);
+                Assert.Equal(flat ? 0.0 : 3.0, ((TranslateTransform)text.RenderTransform).Y);
+                Assert.Equal(new Thickness(16, 0, 12, 0), text.Margin);
+                Assert.Equal(TextFormattingMode.Ideal, TextOptions.GetTextFormattingMode(text));
+                Assert.Equal(TextRenderingMode.ClearType, TextOptions.GetTextRenderingMode(text));
+                Assert.Equal(ClearTypeHint.Enabled, RenderOptions.GetClearTypeHint(text));
+                Assert.Null(text.Effect);
+                if (!flat)
+                {
+                    // The face that actually draws the Latin text is the bundled Killer Sans file.
+                    var face = new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch);
+                    Assert.True(face.TryGetGlyphTypeface(out var glyphs), theme + ": the title face resolves");
+                    Assert.Equal("KILLERSANS-REGULAR.TTF", Path.GetFileName(glyphs.FontUri.LocalPath).ToUpperInvariant());
+                }
+            }
+        }
+        finally { app.Shutdown(); }
+    }
+}
