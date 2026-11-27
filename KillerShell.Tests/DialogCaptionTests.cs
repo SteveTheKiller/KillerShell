@@ -81,14 +81,19 @@ public static class DialogCaptionScenario
                         Assert.NotNull(icon.Source);
                         Assert.True(icon.IsVisible && icon.ActualWidth > 0 && icon.ActualHeight > 0,
                             dialog.GetType().Name + " must show its app icon.");
-                        // A file picker's caption is the caller's title in every theme, because it names
-                        // the operation. Every other dialog shows the plain app name only in 98SE.
+                        // The bold plain caption shows only in 98SE. A file picker's plain caption is the
+                        // caller's title, because it names the operation, and outside 98SE that title sits
+                        // beside the wordmark instead, in the filename font.
                         bool namesOperation = dialog is FileDialog;
                         string captionText = namesOperation ? PickerCaption : "KillerShell";
                         var caption = Descendants(dialog).OfType<TextBlock>()
                             .SingleOrDefault(text => text.Text == captionText && text.FontWeight == FontWeights.Bold);
                         Assert.NotNull(caption);
-                        Assert.Equal(namesOperation || theme == Theme.SE98, caption!.IsVisible);
+                        Assert.Equal(theme == Theme.SE98, caption!.IsVisible);
+                        if (namesOperation && theme != Theme.SE98)
+                            Assert.Contains(Descendants(dialog).OfType<TextBlock>(), text => text.IsVisible
+                                && text.Inlines.OfType<System.Windows.Documents.Run>().Any(run => run.Text.Trim() == PickerCaption
+                                    && run.Foreground is SolidColorBrush brush && brush.Color.A > 0));
                         if (theme == Theme.SE98)
                         {
                             Assert.Equal(11, caption.FontSize);
