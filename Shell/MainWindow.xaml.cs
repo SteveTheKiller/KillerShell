@@ -1528,11 +1528,13 @@ namespace KillerShell.Shell
                 // Enter now has to serve two masters. In the results list with something
                 // selected it OPENS, which is what Enter does in every file manager. Anywhere
                 // else - the search panel, an empty list, no selection - it still runs the
-                // search. Ctrl+Shift+Enter opens elevated, the Start menu's chord.
+                // search. Ctrl+Shift+Enter opens elevated, the Start menu's chord, and Shift+Enter
+                // opens the selection with Shift down, as Explorer does.
                 if (ResultsListHasFocus() && Pane.ResultsList.SelectedItems.Count > 0)
                 {
                     if (ctrl && shift) FromKeyboard(MenuOpenAdmin_Click);
                     else if (alt)      FromKeyboard(MenuProperties_Click);
+                    else if (shift)    FromKeyboard(MenuOpenShift_Click);
                     else               FromKeyboard(MenuOpen_Click);
                     e.Handled = true;
                     return;

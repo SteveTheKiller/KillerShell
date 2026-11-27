@@ -354,6 +354,33 @@ namespace KillerShell.Shell
         internal Func<string, Services.ShellOpenResult> OpenAssociatedPath { get; set; }
             = path => Services.ShellOpen.Open(path);
 
+        /// <summary>Opens files that share a folder through their default verb with Shift down.</summary>
+        internal Func<IntPtr, string[], bool> OpenWithShift { get; set; }
+            = (owner, paths) => Services.ShellContextMenu.InvokeDefault(owner, paths, shiftDown: true);
+
+        // Shift+Enter opens the selection the way Explorer does: the whole selection goes to its default
+        // verb in one call with Shift down, so an app that reads the key state (KillerPDF opens them
+        // together in a new window) sees it. A shell selection cannot span folders, so each folder's
+        // files go in their own call. Folders, archive members and demo rows open as plain Enter would.
+        internal void MenuOpenShift_Click(object sender, RoutedEventArgs e)
+        {
+            var files = MenuFiles();
+            if (DemoMode || files.Count == 0 || !files.All(File.Exists))
+            {
+                MenuOpen_Click(sender, e);
+                return;
+            }
+            IntPtr owner = new System.Windows.Interop.WindowInteropHelper(this).Handle;
+            foreach (var folder in files.GroupBy(Path.GetDirectoryName, StringComparer.OrdinalIgnoreCase))
+            {
+                if (!OpenWithShift(owner, folder.ToArray()))
+                {
+                    SetTabStatusKey(_active, "Str_Status_ShellFailed");
+                    return;
+                }
+            }
+        }
+
         internal void MenuOpen_Click(object sender, RoutedEventArgs e)
         {
             if (_active.IsBrowsing && !DemoMode)

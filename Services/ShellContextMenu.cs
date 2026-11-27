@@ -78,6 +78,25 @@ namespace KillerShell.Services
             catch { return false; }
         }
 
+        /// <summary>
+        /// Runs the default verb on files in one folder through the shell, as Explorer does for Enter.
+        /// With <paramref name="shiftDown"/> the verb's handler sees Shift held, the key state a
+        /// Shift+Enter in Explorer passes along, which ShellExecute has no way to carry.
+        /// </summary>
+        public static bool InvokeDefault(IntPtr owner, string[] paths, bool shiftDown)
+        {
+            if (owner == IntPtr.Zero || !SupportsSelection(paths)) return false;
+            using var session = new NativeSession();
+            try
+            {
+                if (!session.TryInitialize(paths[0])) return false;
+                foreach (string path in paths)
+                    if (!session.TryAddPath(path)) return false;
+                return session.InvokeDefault(owner, shiftDown);
+            }
+            catch { return false; }
+        }
+
         private sealed class NativeSession : IShellMenuSession
         {
             private IShellFolder? _folder;
@@ -132,15 +151,38 @@ namespace KillerShell.Services
                 int chosen = TrackPopupMenuEx(_hMenu, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_RIGHTBUTTON,
                     pt.X, pt.Y, owner, IntPtr.Zero);
                 if (chosen <= 0) return true;
-                var info = new CMINVOKECOMMANDINFO
+                var info = new CMINVOKECOMMANDINFOEX
                 {
-                    cbSize = Marshal.SizeOf<CMINVOKECOMMANDINFO>(),
+                    cbSize = Marshal.SizeOf<CMINVOKECOMMANDINFOEX>(),
                     hwnd = owner,
                     lpVerb = (IntPtr)(chosen - CmdFirst),
                     nShow = SW_SHOWNORMAL,
                 };
                 _menu.InvokeCommand(ref info);
                 return true;
+            }
+
+            public bool InvokeDefault(IntPtr owner, bool shiftDown)
+            {
+                if (_folder == null || _children.Count == 0) return false;
+                if (_folder.GetUIObjectOf(owner, (uint)_children.Count, _children.ToArray(),
+                    IID_IContextMenu, IntPtr.Zero, out object cm) != 0) return false;
+                _menu = cm as IContextMenu;
+                if (_menu == null) return false;
+                _hMenu = CreatePopupMenu();
+                if (_hMenu == IntPtr.Zero) return false;
+                if (_menu.QueryContextMenu(_hMenu, 0, CmdFirst, CmdLast, CMF_DEFAULTONLY) < 0) return false;
+                uint chosen = GetMenuDefaultItem(_hMenu, 0, 0);
+                if (chosen == uint.MaxValue || chosen < CmdFirst) return false;
+                var info = new CMINVOKECOMMANDINFOEX
+                {
+                    cbSize = Marshal.SizeOf<CMINVOKECOMMANDINFOEX>(),
+                    fMask = shiftDown ? CMIC_MASK_SHIFT_DOWN : 0,
+                    hwnd = owner,
+                    lpVerb = (IntPtr)(chosen - CmdFirst),
+                    nShow = SW_SHOWNORMAL,
+                };
+                return _menu.InvokeCommand(ref info) >= 0;
             }
 
             public void Dispose()
@@ -194,8 +236,12 @@ namespace KillerShell.Services
         [StructLayout(LayoutKind.Sequential)]
         private struct POINT { public int X; public int Y; }
 
+        private const uint CMF_DEFAULTONLY      = 0x00000001;
+        private const uint CMIC_MASK_SHIFT_DOWN = 0x10000000;
+
+        // The extended form Explorer itself passes. Every IContextMenu accepts it.
         [StructLayout(LayoutKind.Sequential)]
-        private struct CMINVOKECOMMANDINFO
+        private struct CMINVOKECOMMANDINFOEX
         {
             public int    cbSize;
             public uint   fMask;
@@ -206,6 +252,12 @@ namespace KillerShell.Services
             public int    nShow;
             public uint   dwHotKey;
             public IntPtr hIcon;
+            public IntPtr lpTitle;
+            public IntPtr lpVerbW;
+            public IntPtr lpParametersW;
+            public IntPtr lpDirectoryW;
+            public IntPtr lpTitleW;
+            public POINT  ptInvoke;
         }
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
@@ -259,7 +311,7 @@ namespace KillerShell.Services
         {
             [PreserveSig] int QueryContextMenu(IntPtr hMenu, uint indexMenu,
                 uint idCmdFirst, uint idCmdLast, uint uFlags);
-            [PreserveSig] int InvokeCommand(ref CMINVOKECOMMANDINFO pici);
+            [PreserveSig] int InvokeCommand(ref CMINVOKECOMMANDINFOEX pici);
             [PreserveSig] int GetCommandString(IntPtr idCmd, uint uType, IntPtr pwReserved,
                 IntPtr pszName, uint cchMax);
         }
@@ -282,6 +334,7 @@ namespace KillerShell.Services
         [DllImport("user32.dll")] private static extern bool   DestroyMenu(IntPtr hMenu);
         [DllImport("user32.dll")] private static extern bool   GetCursorPos(out POINT lpPoint);
         [DllImport("user32.dll")] private static extern int    GetMenuItemCount(IntPtr hMenu);
+        [DllImport("user32.dll")] private static extern uint   GetMenuDefaultItem(IntPtr hMenu, uint byPosition, uint flags);
         [DllImport("user32.dll")] private static extern bool   SetForegroundWindow(IntPtr hWnd);
 
         [DllImport("user32.dll")]
