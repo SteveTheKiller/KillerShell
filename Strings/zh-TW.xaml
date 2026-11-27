@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">快速鍵在整個視窗內有效。展開的下拉式清單、日期欄與結果篩選框會自行處理 Enter。</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">字型...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">字型</sys:String>
     <sys:String x:Key="Str_Fonts_Title">字型</sys:String>
     <sys:String x:Key="Str_Fonts_App">應用程式</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">終端機</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} 沒有可讀字母 - 保留上一個字型</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">檔案關聯...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">關聯</sys:String>
     <sys:String x:Key="Str_Assoc_Title">檔案關聯</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">將 KillerShell 註冊到 Windows，讓它出現在「開啟方式」中、設定 的預設應用程式裡，以及任何資料夾與磁碟機的右鍵選單中。</sys:String>
     <sys:String x:Key="Str_Assoc_What">文字類型</sys:String>

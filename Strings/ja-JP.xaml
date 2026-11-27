@@ -290,7 +290,7 @@
     <sys:String x:Key="Str_Ks_Hint">ショートカットはウィンドウ内のどこでも使えます。開いているドロップダウン、日付入力、結果フィルターでは Enter がそれぞれの動作に使われます。</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">フォント...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">フォント</sys:String>
     <sys:String x:Key="Str_Fonts_Title">フォント</sys:String>
     <sys:String x:Key="Str_Fonts_App">アプリ</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">ターミナル</sys:String>
@@ -299,7 +299,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} には読める文字がありません - 前のフォントのままにします</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">ファイルの関連付け...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">関連付け</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ファイルの関連付け</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell を Windows に登録すると、「プログラムから開く」、設定 の既定のアプリ、そしてすべてのフォルダーとドライブの右クリック メニューに表示されます。</sys:String>
     <sys:String x:Key="Str_Assoc_What">テキストの種類</sys:String>

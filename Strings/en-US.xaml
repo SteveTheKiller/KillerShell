@@ -372,7 +372,7 @@
     <sys:String x:Key="Str_Ks_Hint">Shortcuts work anywhere in the window. Open dropdowns, the date box, and the results filter keep Enter for themselves.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Fonts...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Fonts</sys:String>
     <sys:String x:Key="Str_Fonts_Title">FONTS</sys:String>
     <sys:String x:Key="Str_Fonts_App">APP</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -384,7 +384,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">File associations...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Associations</sys:String>
     <sys:String x:Key="Str_Assoc_Title">FILE ASSOCIATIONS</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Register KillerShell with Windows so it appears in "Open with", in Settings under Default apps, and on the right-click menu of any folder and drive.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEXT TYPES</sys:String>

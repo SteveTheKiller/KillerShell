@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">快捷键在整个窗口内有效。展开的下拉列表、日期框和结果筛选框会自行处理 Enter。</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">字体...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">字体</sys:String>
     <sys:String x:Key="Str_Fonts_Title">字体</sys:String>
     <sys:String x:Key="Str_Fonts_App">应用</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">终端</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} 没有可读字母 - 保留上一个字体</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">文件关联...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">关联</sys:String>
     <sys:String x:Key="Str_Assoc_Title">文件关联</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">将 KillerShell 注册到 Windows，让它出现在“打开方式”中、设置 的默认应用里，以及任意文件夹和驱动器的右键菜单中。</sys:String>
     <sys:String x:Key="Str_Assoc_What">文本类型</sys:String>

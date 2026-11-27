@@ -318,7 +318,7 @@
     <sys:String x:Key="Str_Ks_RegistryEditor">odpri zavihek Urejevalnik registra (vedno s skrbniškimi pravicami)</sys:String>
     <sys:String x:Key="Str_Ks_RegFind">poišči ime ključa ali vrednosti (zavihek Urejevalnik registra)</sys:String>
     <sys:String x:Key="Str_Ks_Hint">Bližnjice delujejo povsod v oknu. Odprti spustni seznami, datumsko polje in filter rezultatov uporabljajo Enter zase.</sys:String>
-    <sys:String x:Key="Str_Fonts_Row">Pisave...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Pisave</sys:String>
     <sys:String x:Key="Str_Fonts_Title">PISAVE</sys:String>
     <sys:String x:Key="Str_Fonts_App">APLIKACIJA</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -326,7 +326,7 @@
     <sys:String x:Key="Str_Fonts_Default">Privzeto</sys:String>
     <sys:String x:Key="Str_Fonts_Hint">Zavrtite kolešček nad seznamom za pregled pisav. Vsaka sprememba se uporabi takoj.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nima berljivih črk, zato ostane prejšnja pisava</sys:String>
-    <sys:String x:Key="Str_Assoc_Row">Povezave vrst datotek...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Povezave</sys:String>
     <sys:String x:Key="Str_Assoc_Title">POVEZAVE VRST DATOTEK</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registrirajte KillerShell v sistemu Windows, da bo na voljo v možnosti »Odpri z«, v nastavitvah privzetih aplikacij in v priročnem meniju vsake mape in pogona.</sys:String>
     <sys:String x:Key="Str_Assoc_What">BESEDILNE VRSTE</sys:String>

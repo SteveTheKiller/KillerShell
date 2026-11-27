@@ -1279,10 +1279,11 @@ namespace KillerShell.Services
                 combined["ElevationEdgeBrush"] = flat ? lightEdge : combined["WindowEdgeBrush"];
                 combined["ElevationEdgeThickness"] = flat ? new Thickness(2) : combined["WindowEdgeThickness"];
 
-                // KillerScan is the family reference for overlay-card padding. The flat theme's
-                // extra 12px clears its 20px caption band; ordinary themes use the bare-card inset.
+                // KillerScan is the family reference for overlay-card padding. This is the
+                // shortcuts viewer's padding, and on a flat theme the viewer already starts below
+                // the caption band, so the flat top is only the 8px gap under that band.
                 // The bottom inset is tighter: only the one-line hint sits there.
-                combined["ShortcutsContentMargin"] = flat ? new Thickness(24, 30, 24, 12)
+                combined["ShortcutsContentMargin"] = flat ? new Thickness(24, 8, 24, 12)
                                                           : new Thickness(24, 18, 24, 10);
                 // The Fonts and File associations cards, which pad their own sides: the same 12px
                 // more at the top clears the caption band.

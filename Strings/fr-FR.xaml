@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">Les raccourcis fonctionnent partout dans la fenêtre. Les listes déroulantes ouvertes, le champ de date et le filtre de résultats gardent Entrée pour eux.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Polices...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Polices</sys:String>
     <sys:String x:Key="Str_Fonts_Title">POLICES</sys:String>
     <sys:String x:Key="Str_Fonts_App">APPLICATION</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} n'a aucune lettre lisible - la police précédente est conservée</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">Associations de fichiers...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Associations</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ASSOCIATIONS DE FICHIERS</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Enregistrez KillerShell auprès de Windows pour qu'il apparaisse dans « Ouvrir avec », dans Paramètres sous Applications par défaut, et dans le menu du clic droit de tout dossier et lecteur.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TYPES DE TEXTE</sys:String>

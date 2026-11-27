@@ -355,7 +355,7 @@
     <sys:String x:Key="Str_Ks_Hint">Le scorciatoie funzionano ovunque nella finestra. I menu a tendina aperti, il campo data e il filtro dei risultati tengono Enter per sé.</sys:String>
 
     <!-- Font dialog -->
-    <sys:String x:Key="Str_Fonts_Row">Font...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Font</sys:String>
     <sys:String x:Key="Str_Fonts_Title">FONT</sys:String>
     <sys:String x:Key="Str_Fonts_App">APP</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINALE</sys:String>
@@ -365,7 +365,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} non ha lettere leggibili - mantengo il font precedente</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Assoc_Row">Associazioni file...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Associazioni</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ASSOCIAZIONI FILE</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registra KillerShell in Windows così che compaia in "Apri con", in Impostazioni sotto App predefinite, e nel menu del clic destro di qualsiasi cartella e unità.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TIPI DI TESTO</sys:String>

@@ -290,7 +290,7 @@
     <sys:String x:Key="Str_Ks_Hint">Zkratky fungují kdekoli v okně. Otevřené rozbalovací seznamy, pole s datem a filtr výsledků si Enter ponechávají pro sebe.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Písma...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Písma</sys:String>
     <sys:String x:Key="Str_Fonts_Title">PÍSMA</sys:String>
     <sys:String x:Key="Str_Fonts_App">APLIKACE</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINÁL</sys:String>
@@ -299,7 +299,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nemá čitelná písmena - zůstává předchozí písmo</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">Přiřazení souborů...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Přiřazení</sys:String>
     <sys:String x:Key="Str_Assoc_Title">PŘIŘAZENÍ SOUBORŮ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Zaregistrujte KillerShell ve Windows, aby se objevil v nabídce „Otevřít v aplikaci“, v Nastavení mezi výchozími aplikacemi a v nabídce po kliknutí pravým tlačítkem na kteroukoli složku a jednotku.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEXTOVÉ TYPY</sys:String>

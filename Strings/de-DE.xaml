@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">Kurzbefehle gelten im ganzen Fenster. Geöffnete Dropdowns, das Datumsfeld und der Ergebnisfilter behalten die Eingabetaste für sich.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Schriftarten...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Schriftarten</sys:String>
     <sys:String x:Key="Str_Fonts_Title">SCHRIFTARTEN</sys:String>
     <sys:String x:Key="Str_Fonts_App">ANWENDUNG</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} hat keine lesbaren Buchstaben - die vorherige Schriftart bleibt</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">Dateizuordnungen...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Zuordnungen</sys:String>
     <sys:String x:Key="Str_Assoc_Title">DATEIZUORDNUNGEN</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registrieren Sie KillerShell bei Windows, damit es unter „Öffnen mit“, in den Einstellungen unter Standard-Apps und im Rechtsklickmenü jedes Ordners und Laufwerks erscheint.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEXTTYPEN</sys:String>

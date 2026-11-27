@@ -381,7 +381,7 @@
     <sys:String x:Key="Str_Ks_RegistryEditor">otwórz kartę Edytor rejestru (zawsze z podwyższonymi uprawnieniami)</sys:String>
     <sys:String x:Key="Str_Ks_RegFind">znajdź klucz lub nazwę wartości (karta Edytor rejestru)</sys:String>
     <sys:String x:Key="Str_Ks_Hint">Skróty działają w całym oknie. Otwarte listy, pole daty i filtr wyników zachowują klawisz Enter dla siebie.</sys:String>
-    <sys:String x:Key="Str_Fonts_Row">Czcionki...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Czcionki</sys:String>
     <sys:String x:Key="Str_Fonts_Title">CZCIONKI</sys:String>
     <sys:String x:Key="Str_Fonts_App">APLIKACJA</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -389,7 +389,7 @@
     <sys:String x:Key="Str_Fonts_Default">Domyślna</sys:String>
     <sys:String x:Key="Str_Fonts_Hint">Przewijaj nad listą, aby przeglądać kroje. Każda zmiana jest stosowana od razu.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nie ma czytelnych liter - pozostawiono poprzednią czcionkę</sys:String>
-    <sys:String x:Key="Str_Assoc_Row">Skojarzenia plików...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Skojarzenia</sys:String>
     <sys:String x:Key="Str_Assoc_Title">SKOJARZENIA PLIKÓW</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Zarejestruj KillerShell w systemie Windows, aby pojawiał się w „Otwórz za pomocą”, w Ustawieniach w sekcji Aplikacje domyślne oraz w menu prawego przycisku każdego folderu i dysku.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TYPY TEKSTOWE</sys:String>

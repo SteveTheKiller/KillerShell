@@ -371,7 +371,7 @@
     <sys:String x:Key="Str_Ks_Hint">Hurtigtaster fungerer overalt i vinduet. Åpne nedtrekkslister, datofeltet og resultatfilteret beholder Enter for seg selv.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Skrifttyper...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Skrifttyper</sys:String>
     <sys:String x:Key="Str_Fonts_Title">SKRIFTTYPER</sys:String>
     <sys:String x:Key="Str_Fonts_App">APP</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -383,7 +383,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">Filtilknytninger...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Tilknytninger</sys:String>
     <sys:String x:Key="Str_Assoc_Title">FILTILKNYTNINGER</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registrer KillerShell i Windows slik at den vises i «Åpne med», i Innstillinger under Standardapper, og i høyreklikkmenyen til alle mapper og stasjoner.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEKSTTYPER</sys:String>

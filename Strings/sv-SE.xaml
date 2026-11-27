@@ -372,7 +372,7 @@
     <sys:String x:Key="Str_Ks_Hint">Kortkommandon fungerar överallt i fönstret. Öppna listrutor, datumrutan och resultatfiltret behåller Retur för egen del.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Teckensnitt...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Teckensnitt</sys:String>
     <sys:String x:Key="Str_Fonts_Title">TECKENSNITT</sys:String>
     <sys:String x:Key="Str_Fonts_App">APP</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -384,7 +384,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">Filassociationer...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Associationer</sys:String>
     <sys:String x:Key="Str_Assoc_Title">FILASSOCIATIONER</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registrera KillerShell i Windows så att det visas i "Öppna med", i Inställningar under Standardappar och på högerklicksmenyn för alla mappar och enheter.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEXTTYPER</sys:String>

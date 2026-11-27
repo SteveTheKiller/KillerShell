@@ -2304,7 +2304,9 @@
                     BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}" MouseLeftButtonDown="ShortcutsCard_Click">
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="6" Direction="270"
                                                  Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
-                <Grid>
+                <!-- Clipped to the card's rounded inside (KeyboardMapOverlay.cs), so the scroll fades
+                     and the scroll bar stop at the corners instead of squaring them off. -->
+                <Grid SizeChanged="ShortcutCardContent_SizeChanged">
                 <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                 <!-- Raised card bevel, the same EDGE_RAISED pair the About card carries. Nothing
                      on any theme but 98SE, where the shortcuts card becomes a hard Win98 dialog
@@ -2317,6 +2319,16 @@
                 <!-- Caption band + shared close X, the About card's exact treatment: band and
                      title only exist on a flat theme (height 0 / transparent elsewhere), and the X
                      is OverlayCloseButton, the same close as every other overlay and dialog. -->
+                <Button Content="{DynamicResource AboutCloseGlyph}" Click="ShortcutsClose_Click" Style="{StaticResource OverlayCloseButton}"
+                        AutomationProperties.Name="{DynamicResource Str_Menu_Close}" ToolTip="{DynamicResource Str_Menu_Close}"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="7"
+                        Width="{DynamicResource AboutCloseWidth}" Height="{DynamicResource AboutCloseHeight}"
+                        Margin="{DynamicResource AboutCloseMargin}"/>
+                <!-- The caption band takes its own row, so on a flat theme the list scrolls below it
+                     and the scroll bar starts under it. Elsewhere the band is 0px and the viewer
+                     fills the card. -->
+                <Grid>
+                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                 <Border VerticalAlignment="Top" ClipToBounds="True"
                         Height="{DynamicResource AboutCaptionHeight}"
                         Margin="{DynamicResource AboutCaptionMargin}"
@@ -2325,18 +2337,16 @@
                                FontFamily="{DynamicResource ChromeFontFamily}"
                                FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"/>
                 </Border>
-                <Button Content="{DynamicResource AboutCloseGlyph}" Click="ShortcutsClose_Click" Style="{StaticResource OverlayCloseButton}"
-                        AutomationProperties.Name="{DynamicResource Str_Menu_Close}" ToolTip="{DynamicResource Str_Menu_Close}"
-                        HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="7"
-                        Width="{DynamicResource AboutCloseWidth}" Height="{DynamicResource AboutCloseHeight}"
-                        Margin="{DynamicResource AboutCloseMargin}"/>
-                <Grid Margin="{DynamicResource ShortcutsContentMargin}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <Grid Grid.Row="0" Margin="0,0,0,12">
+                <!-- One scrolling page, as in KillerPDF: the title row, the list and the hint all
+                     ride in the viewer, so there is no fixed header or footer band and no rule
+                     between them. The card padding is the viewer's padding, which keeps the
+                     scroll bar on the card's own edge. -->
+                <ScrollViewer x:Name="ShortcutScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
+                              HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" Focusable="False"
+                              Style="{StaticResource ShadowScrollViewer}"
+                              Padding="{DynamicResource ShortcutsContentMargin}">
+                <StackPanel>
+                    <Grid Margin="0,0,0,12">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -2393,22 +2403,15 @@
                     </StackPanel>
                     </Grid>
 
-                    <!-- The star row is the viewport. It takes whatever height remains inside the
-                         window-bounded card, and this viewer owns every excess row.
-                         Both hosts filled in code: BuildShortcutsList (ShortcutsOverlay.cs) and
+                    <!-- Both hosts filled in code: BuildShortcutsList (ShortcutsOverlay.cs) and
                          BuildKeyboardView (KeyboardMapOverlay.cs), each once and lazily. -->
-                    <ScrollViewer x:Name="ShortcutScroll" Grid.Row="1" VerticalScrollBarVisibility="Auto"
-                                  HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly" Focusable="False"
-                                  Style="{StaticResource ShadowScrollViewer}" BorderBrush="{DynamicResource OverlayRuleBrush}" BorderThickness="0,1,0,0"
-                                  Margin="-24,0,-24,0" Padding="24,0,24,0">
-                    <StackPanel>
-                        <StackPanel x:Name="ShortcutListHost"/>
-                        <StackPanel x:Name="ShortcutKeyboardHost" Visibility="Collapsed"/>
-                    </StackPanel>
-                    </ScrollViewer>
+                    <StackPanel x:Name="ShortcutListHost"/>
+                    <StackPanel x:Name="ShortcutKeyboardHost" Visibility="Collapsed"/>
 
-                    <TextBlock Grid.Row="2" Text="{DynamicResource Str_Ks_Hint}" Foreground="{DynamicResource DimTextBrush}"
-                               FontSize="10.5" TextWrapping="Wrap" TextAlignment="Center" Margin="0,6,0,0"/>
+                    <TextBlock Text="{DynamicResource Str_Ks_Hint}" Foreground="{DynamicResource DimTextBrush}"
+                               FontSize="10.5" TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,0"/>
+                </StackPanel>
+                </ScrollViewer>
                 </Grid>
                 </Grid>
             </Border>

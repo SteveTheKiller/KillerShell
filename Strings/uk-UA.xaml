@@ -371,7 +371,7 @@
     <sys:String x:Key="Str_Ks_Hint">Скорочення працюють у будь-якому місці вікна. Відкриті випадні списки, поле дати та фільтр результатів залишають Enter собі.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Шрифти...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Шрифти</sys:String>
     <sys:String x:Key="Str_Fonts_Title">ШРИФТИ</sys:String>
     <sys:String x:Key="Str_Fonts_App">ЗАСТОСУНОК</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">ТЕРМІНАЛ</sys:String>
@@ -383,7 +383,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">Асоціації файлів...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Асоціації</sys:String>
     <sys:String x:Key="Str_Assoc_Title">АСОЦІАЦІЇ ФАЙЛІВ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Зареєструйте KillerShell у Windows, щоб він з'являвся в меню «Відкрити за допомогою», у Параметрах у розділі «Типові програми» та в контекстному меню будь-якої папки й диска.</sys:String>
     <sys:String x:Key="Str_Assoc_What">ТЕКСТОВІ ТИПИ</sys:String>

@@ -371,7 +371,7 @@
     <sys:String x:Key="Str_Ks_Hint">A parancsikonok bárhol működnek az ablakban. A megnyitott legördülő menük, a dátum mező és az eredményszűrő megtartja az Entert.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Betűtípusok...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Betűtípusok</sys:String>
     <sys:String x:Key="Str_Fonts_Title">BETŰTÍPUSOK</sys:String>
     <sys:String x:Key="Str_Fonts_App">ALKALMAZÁS</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINÁL</sys:String>
@@ -383,7 +383,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">Fájltársítások...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Társítások</sys:String>
     <sys:String x:Key="Str_Assoc_Title">FÁJLTÁRSÍTÁSOK</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Regisztrálja a KillerShellt a Windows rendszeren, hogy az megjelenjen a „Megnyitás ezzel”, a Beállítások alatt az Alapértelmezett alkalmazások alatt, és a jobb gombbal kattintva bármely mappa és meghajtó menüjében.</sys:String>
     <sys:String x:Key="Str_Assoc_What">SZÖVEGTÍPUSOK</sys:String>

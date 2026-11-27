@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">Kısayollar pencerenin her yerinde çalışır. Açık açılır listeler, tarih kutusu ve sonuç filtresi Enter tuşunu kendine ayırır.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Yazı tipleri...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Yazı tipleri</sys:String>
     <sys:String x:Key="Str_Fonts_Title">YAZI TİPLERİ</sys:String>
     <sys:String x:Key="Str_Fonts_App">UYGULAMA</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMİNAL</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} okunabilir harf içermiyor - önceki yazı tipi korunuyor</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">Dosya ilişkilendirmeleri...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">İlişkilendirmeler</sys:String>
     <sys:String x:Key="Str_Assoc_Title">DOSYA İLİŞKİLENDİRMELERİ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell'i Windows'a kaydedin; böylece "Birlikte aç" listesinde, Ayarlar içindeki Varsayılan uygulamalar bölümünde ve her klasör ile sürücünün sağ tık menüsünde görünür.</sys:String>
     <sys:String x:Key="Str_Assoc_What">METİN TÜRLERİ</sys:String>

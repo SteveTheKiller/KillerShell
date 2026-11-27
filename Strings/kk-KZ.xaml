@@ -357,7 +357,7 @@
     <sys:String x:Key="Str_Ks_Hint">Тіркесімдер терезенің кез келген жерінде жұмыс істейді. Ашық тізімдер, күн өрісі және нәтиже сүзгісі Enter пернесін өздері пайдаланады.</sys:String>
 
     <!-- Font dialog -->
-    <sys:String x:Key="Str_Fonts_Row">Қаріптер...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Қаріптер</sys:String>
     <sys:String x:Key="Str_Fonts_Title">ҚАРІПТЕР</sys:String>
     <sys:String x:Key="Str_Fonts_App">ҚОЛДАНБА</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">ТЕРМИНАЛ</sys:String>
@@ -367,7 +367,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} қаріпінде оқылатын әріптер жоқ - алдыңғы қаріп қалдырылды</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Assoc_Row">Файл сәйкестіктері...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Сәйкестіктер</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ФАЙЛ СӘЙКЕСТІКТЕРІ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell "Мынамен ашу" мәзірінде, әдепкі қолданбалар параметрлерінде және кез келген қалта мен дискінің оң жақ мәзірінде көрінуі үшін оны Windows-та тіркеңіз.</sys:String>
     <sys:String x:Key="Str_Assoc_What">МӘТІН ТҮРЛЕРІ</sys:String>

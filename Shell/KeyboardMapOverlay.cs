@@ -176,6 +176,14 @@ namespace KillerShell.Shell
             if (persist) Services.ThemeManager.SetSetting(KsViewSetting, keyboard ? "keyboard" : "list");
         }
 
+        private void ShortcutCardContent_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (sender is not FrameworkElement content) return;
+            double radius = TryFindResource("PanelCornerRadius") is CornerRadius corner ? Math.Max(0, corner.TopLeft - 1) : 0;
+            content.Clip = new System.Windows.Media.RectangleGeometry(
+                new Rect(0, 0, e.NewSize.Width, e.NewSize.Height), radius, radius);
+        }
+
         private void ApplyPersistedShortcutView() =>
             ApplyShortcutView(Services.ThemeManager.GetSetting(KsViewSetting) == "keyboard");
 

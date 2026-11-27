@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">Los atajos funcionan en toda la ventana. Las listas desplegables abiertas, el campo de fecha y el filtro de resultados se quedan con Enter.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Fuentes...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Fuentes</sys:String>
     <sys:String x:Key="Str_Fonts_Title">FUENTES</sys:String>
     <sys:String x:Key="Str_Fonts_App">APLICACIÓN</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} no tiene letras legibles - se mantiene la fuente anterior</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">Asociaciones de archivo...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Asociaciones</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ASOCIACIONES DE ARCHIVO</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registre KillerShell en Windows para que aparezca en «Abrir con», en Configuración dentro de Aplicaciones predeterminadas, y en el menú del clic derecho de cualquier carpeta y unidad.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TIPOS DE TEXTO</sys:String>

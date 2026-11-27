@@ -371,7 +371,7 @@
     <sys:String x:Key="Str_Ks_Hint">Os atalhos funcionam em qualquer lugar da janela. Listas suspensas abertas, a caixa de data e o filtro de resultados mantêm o Enter para si.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">Fontes...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Fontes</sys:String>
     <sys:String x:Key="Str_Fonts_Title">FONTES</sys:String>
     <sys:String x:Key="Str_Fonts_App">APP</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">TERMINAL</sys:String>
@@ -383,7 +383,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">Associações de arquivo...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Associações</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ASSOCIAÇÕES DE ARQUIVO</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registre o KillerShell no Windows para que ele apareça em “Abrir com”, em Configurações, em Aplicativos padrão, e no menu de clique com o botão direito de qualquer pasta e unidade.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TIPOS DE TEXTO</sys:String>

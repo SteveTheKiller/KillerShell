@@ -239,7 +239,7 @@
     <sys:String x:Key="Str_Ks_Hint">শর্টকাট উইন্ডোর যেকোনো জায়গায় কাজ করে। খোলা ড্রপডাউন, তারিখের ঘর ও ফলাফল ফিল্টার Enter নিজেদের জন্য রাখে।</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">ফন্ট...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">ফন্ট</sys:String>
     <sys:String x:Key="Str_Fonts_Title">ফন্ট</sys:String>
     <sys:String x:Key="Str_Fonts_App">অ্যাপ</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">টার্মিনাল</sys:String>
@@ -248,7 +248,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0}-তে পাঠযোগ্য অক্ষর নেই - আগের ফন্ট রাখা হচ্ছে</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">ফাইল অ্যাসোসিয়েশন...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">অ্যাসোসিয়েশন</sys:String>
     <sys:String x:Key="Str_Assoc_Title">ফাইল অ্যাসোসিয়েশন</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell-কে Windows-এ নিবন্ধন করুন, যাতে এটি “দিয়ে খুলুন” মেনুতে, সেটিংসের ডিফল্ট অ্যাপ তালিকায় এবং যেকোনো ফোল্ডার ও ড্রাইভের ডান ক্লিক মেনুতে দেখা যায়।</sys:String>
     <sys:String x:Key="Str_Assoc_What">টেক্সট ধরন</sys:String>

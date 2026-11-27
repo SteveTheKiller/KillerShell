@@ -372,7 +372,7 @@
     <sys:String x:Key="Str_Ks_Hint">바로 가기 키는 창 어디에서나 작동합니다. 열려 있는 드롭다운, 날짜 상자, 결과 필터에서는 Enter를 자체적으로 사용합니다.</sys:String>
 
     <!-- Font dialog, reached from the row under the theme flyout -->
-    <sys:String x:Key="Str_Fonts_Row">글꼴...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">글꼴</sys:String>
     <sys:String x:Key="Str_Fonts_Title">글꼴</sys:String>
     <sys:String x:Key="Str_Fonts_App">앱</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">터미널</sys:String>
@@ -384,7 +384,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Assoc_Row">파일 연결...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">연결</sys:String>
     <sys:String x:Key="Str_Assoc_Title">파일 연결</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell을 Windows에 등록하면 "연결 프로그램", 설정의 기본 앱, 모든 폴더와 드라이브의 오른쪽 클릭 메뉴에 표시됩니다.</sys:String>
     <sys:String x:Key="Str_Assoc_What">텍스트 형식</sys:String>

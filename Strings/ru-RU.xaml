@@ -357,7 +357,7 @@
     <sys:String x:Key="Str_Ks_Hint">Сочетания работают в любом месте окна. Открытые списки, поле даты и фильтр результатов оставляют Enter себе.</sys:String>
 
     <!-- Font dialog -->
-    <sys:String x:Key="Str_Fonts_Row">Шрифты...</sys:String>
+    <sys:String x:Key="Str_Fonts_Row">Шрифты</sys:String>
     <sys:String x:Key="Str_Fonts_Title">ШРИФТЫ</sys:String>
     <sys:String x:Key="Str_Fonts_App">ПРИЛОЖЕНИЕ</sys:String>
     <sys:String x:Key="Str_Fonts_Terminal">ТЕРМИНАЛ</sys:String>
@@ -367,7 +367,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">У {0} нет читаемых букв - оставлен предыдущий шрифт</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Assoc_Row">Сопоставления файлов...</sys:String>
+    <sys:String x:Key="Str_Assoc_Row">Сопоставления</sys:String>
     <sys:String x:Key="Str_Assoc_Title">СОПОСТАВЛЕНИЯ ФАЙЛОВ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Зарегистрируйте KillerShell в Windows, чтобы он появился в меню "Открыть с помощью", в параметрах приложений по умолчанию и в контекстном меню любой папки и диска.</sys:String>
     <sys:String x:Key="Str_Assoc_What">ТЕКСТОВЫЕ ТИПЫ</sys:String>
