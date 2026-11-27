@@ -1350,9 +1350,12 @@
         <!-- FooterPadding is a MARGIN, not a Padding: 98SE's value is 0,0,-2,0 and WPF throws
              outright on a negative Padding ("'0,0,-2,0' is not a valid value for property
              'Padding'"). The negative pulls the strip out past the frame's
-             inner bevel, which only a margin can do. -->
+             inner bevel, which only a margin can do.
+             Trash Polka: the footer carries the window's Chrome ink, pinned to the window, so the art
+             runs on under the status line instead of stopping at a flat black bar. -->
         <Border Grid.Row="2" Background="{DynamicResource FooterBackgroundBrush}"
-                Margin="{DynamicResource FooterPadding}">
+                Margin="{DynamicResource FooterPadding}"
+                icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="FooterBackgroundBrush">
           <Grid x:Name="FooterLayout">
           <!-- NO strip-wide bevel here. There was one, and crossing its brushes to make it sunken
                only turned one wrong footer into a different wrong footer.

@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 
 - On Trash Polka, a tab that was moved while selected no longer keeps a flat gray face with a stray patch behind its icon until it is closed.
+- On Trash Polka, the status bar carries the same ink as the window above it, so the art no longer stops at a flat black strip along the bottom.
 - The arrow at the end of the terminal prompt keeps the prompt bar's color instead of turning a lighter pink.
 - The Performance page's scrollbar sits in the gutter at the page's edge, so the cards line up with the summary tiles above instead of stopping short of them.
 - The keyboard shortcuts card fits its list and keyboard map, instead of stretching across the window and leaving them in empty space.
