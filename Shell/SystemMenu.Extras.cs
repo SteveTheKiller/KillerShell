@@ -1,23 +1,10 @@
-using System.Windows;
-using System.Windows.Controls;
-using KillerFamily.Accessibility;
-
 namespace KillerShell.Shell
 {
-    // APP-OWNED: KillerShell's look for the kit's themed system menu (Shell/SystemMenu.cs). The
-    // icons take the MenuIcon style like every other KillerShell menu, and the rows keep the
-    // MenuItem style's own padding.
+    // APP-OWNED: KillerShell's side of the family window card (Shell/SystemMenu.cs). KillerShell keeps the
+    // kit's six window tiles and fills none of the free spots: it has no full screen (F11 opens Performance)
+    // and no toolbar to hide, the two tiles KillerPDF puts there. The text rows this file used to restyle
+    // are gone with the card (2026-11-27).
     public partial class MainWindow
     {
-        partial void CustomizeSystemMenuItem(MenuItem item, Glyph icon, int command, bool danger)
-        {
-            item.ClearValue(Control.PaddingProperty);
-            icon.ClearValue(TextBlock.FontFamilyProperty);
-            icon.ClearValue(TextBlock.FontSizeProperty);
-            icon.ClearValue(FrameworkElement.HorizontalAlignmentProperty);
-            icon.ClearValue(FrameworkElement.VerticalAlignmentProperty);
-            icon.SetResourceReference(FrameworkElement.StyleProperty, "MenuIcon");
-            if (!danger) icon.ClearValue(TextBlock.ForegroundProperty);
-        }
     }
 }

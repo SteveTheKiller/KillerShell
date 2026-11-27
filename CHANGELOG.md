@@ -37,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 
+- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - Performance cards sit 6 pixels apart and keep 8 from the page's edges.
