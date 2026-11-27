@@ -590,9 +590,19 @@ public static class TrashPolkaTabSeamScenario
             pixels = next;
         }
 
-        var ink = Visuals(MenuBarTabBlendScenario.TabBorder(pane, tab)).OfType<Border>().Single(b => b.Name == "tabInk");
+        var parts = Visuals(MenuBarTabBlendScenario.TabBorder(pane, tab)).OfType<Border>().ToArray();
+        var ink = parts.Single(b => b.Name == "tabInk");
         string inkState = $"tab ink {ThemeMotif.GetBaseBrush(ink)} screen={ThemeMotif.GetScreen(ink)}";
-        string? rendered = Join(pixels!, stride, height, seam, left, right, bottom);
+        // The active tab's accent line runs along its foot by design (KillerPDF's tab), so its rows are the one line
+        // the join is allowed. They are read past, and the rows on either side of it still have to match.
+        var accentRows = new HashSet<int>();
+        if (parts.FirstOrDefault(b => b.Name == "tabAccentLine") is { IsVisible: true } accent)
+        {
+            var line = PaneRender.Device(PaneRender.BoundsIn(accent, root), scale);
+            int into = bottom ? -1 : 1;
+            for (int y = (int)Math.Floor(line.Top); y < (int)Math.Ceiling(line.Bottom); y++) accentRows.Add((y - seam) * into);
+        }
+        string? rendered = Join(pixels!, stride, height, seam, left, right, bottom, accentRows);
         if (stable && rendered == null) return null;
         SaveMagnified(pixels!, stride, width, height,
             new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
@@ -603,8 +613,10 @@ public static class TrashPolkaTabSeamScenario
     /// The join test itself on one frame: the rows across the join inside the tab's width, column by column, medians
     /// over the columns. Null when the tab and the page are one surface, otherwise what the rows read.
     /// </summary>
-    private static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom)
+    private static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom,
+        ISet<int>? skip = null)
     {
+        skip ??= new HashSet<int>();
         // Positive offsets go into the page, negative ones into the tab.
         int into = bottom ? -1 : 1;
         double At(int x, int offset)
@@ -625,7 +637,10 @@ public static class TrashPolkaTabSeamScenario
         // Signed, so the grain's pixel-to-pixel noise cancels out and only a change most columns share is left. Read
         // through the tab and up to two rows into the page: a line or a shadow at the join sits there, while deeper
         // page rows carry the page's own pattern (the LCD screen's scanlines).
-        double jump = Enumerable.Range(-6, 8).Max(o => Math.Abs(Median(columns.Select(x => At(x, o + 1) - At(x, o)))));
+        // Rows in skip (the accent line) are stepped over: each row is compared with the next row outside them.
+        var read = Enumerable.Range(-6, 9).Where(o => !skip.Contains(o)).ToArray();
+        double jump = Enumerable.Range(0, read.Length - 1)
+            .Max(i => Math.Abs(Median(columns.Select(x => At(x, read[i + 1]) - At(x, read[i])))));
         // A different surface is a level change with flat sides. The soft edge of a brush stroke lying along the join
         // (Yellow's wide stroke under a bottom Performance tab) ramps the page rows themselves by more than the step,
         // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.

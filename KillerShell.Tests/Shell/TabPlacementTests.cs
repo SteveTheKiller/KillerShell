@@ -84,7 +84,9 @@ public static class TabPlacementScenario
         var settings = new Dictionary<string, string>
         {
             ["HomeFolder"] = root, ["EscQuit"] = "quit", ["RememberTabs"] = "0",
-            ["CheckForUpdatesOnStartup"] = "0", ["CloseToTray"] = "0"
+            ["CheckForUpdatesOnStartup"] = "0", ["CloseToTray"] = "0",
+            // A fresh profile opens the What's new card, which is modal and holds every shortcut until it closes.
+            ["ShowWhatsNew"] = "0"
         };
         ThemeManager.GetSetting = key => settings.TryGetValue(key, out string value) ? value : null;
         ThemeManager.SetSetting = (key, value) => settings[key] = value;
@@ -106,7 +108,8 @@ public static class TabPlacementScenario
             Assert.True(stripRight <= overflowLeft + 1,
                 "The tab strip must leave room for both the New Tab and overflow buttons.");
             AssertPlacement(window, bottom: false);
-            Assert.True(PaneKeyboardScenario.Raise(window, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift).Handled);
+            Assert.True(PaneKeyboardScenario.Raise(window, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift).Handled,
+                "Alt+Shift+Down must move the tabs to the bottom.");
             AssertPlacement(window, bottom: true);
 
             var active = MenuBarTabBlendScenario.TabBorder(left, left.Active);
@@ -117,7 +120,8 @@ public static class TabPlacementScenario
                 Choose(window, target, "Str_Layout_TabsBottom");
                 AssertPlacement(window, bottom: true);
             }
-            Assert.True(PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift).Handled);
+            Assert.True(PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift).Handled,
+                "Alt+Shift+Up must move the tabs to the top.");
             AssertPlacement(window, bottom: false);
             foreach (var theme in new[] { Theme.Sepulchre, Theme.SE98 })
             {
@@ -125,7 +129,7 @@ public static class TabPlacementScenario
                 PaneKeyboardScenario.Raise(window, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift);
                 AssertPlacement(window, bottom: true);
                 Assert.Equal(0, left.ResultsPane.Margin.Top);
-                Assert.True(left.ResultsPane.Margin.Bottom < 0);
+                Assert.True(left.ResultsPane.Margin.Bottom < 0, $"{theme}: the pane must tuck under bottom tabs.");
                 // The pane's corner under the active tab stays square; the other end of the band
                 // takes the tabs' 3px softening, or none on a flat theme (Tabs.cs TabSideCorners).
                 double soft = Math.Min(3.0, Application.Current.TryFindResource("PaneCornerRadiusValue") is double r ? r : 6.0);
@@ -134,7 +138,8 @@ public static class TabPlacementScenario
                 var selected = MenuBarTabBlendScenario.TabBorder(left, left.Active);
                 Assert.Equal(0, selected.Margin.Top);
                 // 98SE's bevel is square, so its face is too: a rounded face left the corner open to the neighbour's outline.
-                double tabRadius = theme == Theme.SE98 ? 0 : 3;
+                // Every other theme takes KillerPDF's 8px active-tab corner.
+                double tabRadius = theme == Theme.SE98 ? 0 : 8;
                 Assert.Equal(tabRadius, selected.CornerRadius.TopLeft);
                 Assert.Equal(tabRadius, selected.CornerRadius.TopRight);
             }
@@ -181,7 +186,8 @@ public static class TabPlacementScenario
             if (!pane.IsVisible || !pane.TabBar.IsVisible) continue;
             double tabTop = pane.TabBar.TranslatePoint(new Point(), pane).Y;
             double contentTop = pane.ResultsPane.TranslatePoint(new Point(), pane).Y;
-            Assert.True(bottom ? tabTop > contentTop : tabTop < contentTop);
+            Assert.True(bottom ? tabTop > contentTop : tabTop < contentTop,
+                $"Tabs {(bottom ? "below" : "above")} the content: tab bar at {tabTop}, content at {contentTop}.");
             var face = MenuBarTabBlendScenario.TabBorder(pane, pane.Active);
             double faceTop = face.TranslatePoint(new Point(), pane).Y;
             double faceBottom = face.TranslatePoint(new Point(0, face.ActualHeight), pane).Y;

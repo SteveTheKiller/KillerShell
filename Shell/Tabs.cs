@@ -153,12 +153,16 @@ namespace KillerShell.Shell
             {
                 t.IsFirst = false;
                 t.IsLast = false;
+                t.BeforeActive = false;
                 t.UseRetroTabChrome = retroTabs;
             }
             if (strip.Count > 0)
             {
                 strip[0].IsFirst              = true;
                 strip[^1].IsLast = !chevron && hostFillsBand;
+                // The active tab is the divider on its own sides, so its left neighbour drops its divider.
+                int activeIndex = strip.FindIndex(t => t.IsActive);
+                if (!retroTabs && activeIndex > 0) strip[activeIndex - 1].BeforeActive = true;
             }
 
             if (show)
@@ -389,7 +393,9 @@ namespace KillerShell.Shell
         private const double TabFloorWidth = 160;
 
         /// <summary>Widest a tab may grow when only a few tabs are open.</summary>
-        private const double TabCeilingWidth = 260;
+        /// <remarks>KillerPDF's 165px (#528), matching the tab face's MaxWidth in FilePane.xaml. A long
+        /// title fades and scrolls on hover (TabTitleScroll) instead of widening the tab.</remarks>
+        private const double TabCeilingWidth = 165;
 
         /// <summary>What the chevron takes out of the band while it is showing.</summary>
         private const double TabChevronWidth = 26;

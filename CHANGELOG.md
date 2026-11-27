@@ -38,6 +38,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
+- File tabs take KillerPDF's shape. The active tab has 8px rounded top corners, an outline that curves out into the pane at its foot, and an accent line along its foot instead of a ring around it. The tab beside it drops its divider, since the outline already marks that edge.
+- Tabs are 165px wide, down from as much as 260px, as KillerPDF's are. A title too long for its tab fades out instead of ending in an ellipsis, and scrolls to its end while the pointer is on the tab.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.

@@ -301,14 +301,14 @@
                                      more room for the title. -->
                                 <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
                                         RetroBottomEdges="{DynamicResource TabRetroBottomEdges}"
-                                        MinWidth="160" MaxWidth="260"
+                                        MinWidth="160" MaxWidth="165"
                                         RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
                                         UseLayoutRounding="True" SnapsToDevicePixels="True"
                                         Cursor="Hand" MenuBackground="Transparent"
                                         ContentBackground="{Binding MenuBarContentBrush, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                         BorderThickness="0,0,1,0"
-                                        DividerBrush="{DynamicResource PaneEdgeBrush}"
-                                        BorderBrush="{Binding FadedDividerBrush, RelativeSource={RelativeSource Self}}"
+                                        DividerBrush="{DynamicResource PaneBorderBrush}"
+                                        BorderBrush="{DynamicResource TabDividerFadeBrush}"
                                         MouseDown="Tab_MouseDown"
                                         PreviewMouseLeftButtonDown="Tab_DragDown"
                                         PreviewMouseMove="Tab_DragMove"
@@ -461,10 +461,37 @@
                                                        Text="{Binding TabGlyph}" FontFamily="Segoe MDL2 Assets"
                                                        FontSize="14" Margin="2,0,3,0" VerticalAlignment="Center"
                                                        Foreground="{DynamicResource MutedTextBrush}"/>
-                                            <TextBlock x:Name="tabLbl" Text="{Binding Title}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
-                                                       Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
-                                                       TextTrimming="CharacterEllipsis"/>
+                                            <!-- A title too long for the tab fades out on the right, and scrolls to its
+                                                 end while the pointer is on the tab (KillerPDF #528). The kit's
+                                                 TabTitleScroll sets the fade and runs the scroll; the StackPanel lays
+                                                 the title out at full length so the scroll never runs out of letters. -->
+                                            <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
+                                                    kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <TextBlock x:Name="tabLbl" Text="{Binding Title}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
+                                                               Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Left"
+                                                               TextTrimming="None" TextWrapping="NoWrap">
+                                                        <TextBlock.RenderTransform><TranslateTransform/></TextBlock.RenderTransform>
+                                                    </TextBlock>
+                                                </StackPanel>
+                                            </Border>
                                         </DockPanel>
+                                        <!-- KillerPDF's accent line on the active tab's foot, fading out at both ends (#528).
+                                             The margins reach past the padding to sit about 10px in from each side, on the
+                                             two rows just above the pane's edge row. -->
+                                        <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8"
+                                                Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
+                                                Background="{DynamicResource TabActiveRingBrush}"
+                                                SnapsToDevicePixels="True" Visibility="Collapsed">
+                                            <Border.OpacityMask>
+                                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                    <GradientStop Color="#00000000" Offset="0"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.3"/>
+                                                    <GradientStop Color="#FF000000" Offset="0.7"/>
+                                                    <GradientStop Color="#00000000" Offset="1"/>
+                                                </LinearGradientBrush>
+                                            </Border.OpacityMask>
+                                        </Border>
                                     </Grid>
                                 </kc:TabSurfaceBorder>
                                 <DataTemplate.Triggers>
@@ -502,6 +529,19 @@
                                             </MultiBinding>
                                         </DataTrigger.Binding>
                                         <Setter TargetName="tabGlyph" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                    <!-- A tab on the pane's edge runs its side straight down into the pane's
+                                         border; there is nothing to curve into (KillerPDF #528). -->
+                                    <DataTrigger Binding="{Binding IsFirst}" Value="True">
+                                        <Setter TargetName="tabBd" Property="FlareLeft" Value="False"/>
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding IsLast}" Value="True">
+                                        <Setter TargetName="tabBd" Property="FlareRight" Value="False"/>
+                                    </DataTrigger>
+                                    <!-- The active tab is the divider on its own sides, so the tab just left of
+                                         it drops its 1px right divider (KillerPDF's BeforeActive). -->
+                                    <DataTrigger Binding="{Binding BeforeActive}" Value="True">
+                                        <Setter TargetName="tabBd" Property="BorderThickness" Value="0"/>
                                     </DataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
@@ -571,25 +611,18 @@
                                         <!-- Top padding gives back the 3px the accent stripe takes,
                                              so the title doesn't drop when a tab activates. -->
                                         <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabActivePadding}"/>
-                                        <!-- TabActiveRingBrush, not PrimaryBrush: it mirrors
-                                             PrimaryBrush on every ordinary theme, but 98SE states
-                                             it Transparent - the dual-pane focus ring (the 3px
-                                             stripe the PaneFocused triggers below hardcode, and
-                                             the band's TabEdge verticals) drew in the accent on a
-                                             theme whose tabs are marked by bevel alone. The
-                                             trigger THICKNESSES stay:
-                                             with a transparent brush they paint nothing and the
-                                             padding compensation still holds the title steady. -->
-                                        <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource TabActiveRingBrush}"/>
-                                        <!-- BarShadowEffect, built per palette in ThemeManager and
-                                             NULL on a flat theme - a hardcoded effect here kept
-                                             the active tab casting a shadow on 98SE, which has
-                                             none anywhere. -->
-                                        <Setter TargetName="tabBd" Property="Effect" Value="{DynamicResource BarShadowEffect}"/>
+                                        <!-- KillerPDF's tab (#528): the outline is the pane's own border, which
+                                             curves out into the pane at the foot, and the accent rides a line along
+                                             the foot instead of a stripe across the top. No shadow: KillerPDF's
+                                             tab casts none, and one would darken the strip around the curved foot.
+                                             The focused split pane's PaneFocused trigger below turns the outline
+                                             to the accent with the pane's own ring. -->
+                                        <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+                                        <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
                                         <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
-                                        <Setter TargetName="tabBd" Property="Effect" Value="{x:Null}"/>
+                                        <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
                                     </DataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
@@ -627,7 +660,7 @@
                                         </MultiDataTrigger.Conditions>
                                         <Setter TargetName="tabBd" Property="Margin" Value="{DynamicResource TabActiveOnlyMargin}"/>
                                     </MultiDataTrigger>
-                                    <!-- With one pane, the accent sides fade into the content below. -->
+                                    <!-- With one pane, the tab is outlined in the pane's own border, as in KillerPDF. -->
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding IsActive}" Value="True"/>
@@ -636,7 +669,7 @@
                                         </MultiDataTrigger.Conditions>
                                         <Setter TargetName="tabBd" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
                                         <Setter TargetName="tabBd" Property="Padding" Value="{DynamicResource TabFocusPadding}"/>
-                                        <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource TabActiveRingFadeBrush}"/>
+                                        <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
                                     </MultiDataTrigger>
                                     <!-- Unfocused pane: the lip drops off the accent entirely and
                                          takes the pane's own border color, so the whole unlit
@@ -655,6 +688,8 @@
                                          PaneFocused below. -->
                                     <DataTrigger Binding="{Binding PaneDimmed}" Value="True">
                                         <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+                                        <!-- The unfocused pane's accent line keeps its place in the accent's own gray (#528). -->
+                                        <Setter TargetName="tabAccentLine" Property="Background" Value="{DynamicResource TabAccentDimBrush}"/>
                                     </DataTrigger>
                                     <!-- Focused pane: the ring continues UP both sides of the
                                          active tab, so the tab and the pane read as one outlined

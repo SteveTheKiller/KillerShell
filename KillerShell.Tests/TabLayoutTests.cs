@@ -26,7 +26,7 @@ public sealed class TabLayoutTests
         XElement tab = document.Descendants()
             .Single(element => (string?)element.Attribute(x + "Name") == "tabBd");
         Assert.Equal("160", (string?)tab.Attribute("MinWidth"));
-        Assert.Equal("260", (string?)tab.Attribute("MaxWidth"));
+        Assert.Equal("165", (string?)tab.Attribute("MaxWidth"));
 
         XElement grain = document.Descendants()
             .Single(element => (string?)element.Attribute(x + "Name") == "tabGrain");
@@ -138,8 +138,10 @@ public sealed class TabLayoutTests
         string source = File.ReadAllText(Path.Combine(root, "Services", "ThemeManager.cs"));
 
         Assert.Contains("SetIfAbsent(\"TabBarMargin\", new Thickness(0, 0, 4, 0));", source, StringComparison.Ordinal);
-        Assert.Contains("combined[\"TabStripeThickness\"] = flat ? new Thickness(0) : new Thickness(1, 3, 1, 0);", source, StringComparison.Ordinal);
-        Assert.Contains(": new Thickness(1, 3, 4, 3);", source, StringComparison.Ordinal);
+        // KillerPDF's tab shape: a 1px outline instead of a 3px stripe across the top, with the padding taking up the
+        // other two pixels so the title never shifts on activation.
+        Assert.Contains("combined[\"TabStripeThickness\"] = flat ? new Thickness(0) : new Thickness(1, 1, 1, 0);", source, StringComparison.Ordinal);
+        Assert.Contains(": new Thickness(1, 2, 4, 3);", source, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -306,6 +306,16 @@ namespace KillerShell.Models
             set { _isFirst = value; Notify(); }
         }
 
+        // The visible tab just left of the active one (KillerPDF's BeforeActive). Its 1px right divider would sit
+        // against the active tab's outline, and the active tab is the divider there, so this tab drops it. Never set
+        // on 98SE, whose tabs are told apart by their bevels. UpdateTabBar sets it beside IsFirst.
+        private bool _beforeActive;
+        public bool BeforeActive
+        {
+            get => _beforeActive;
+            set { if (_beforeActive != value) { _beforeActive = value; Notify(); } }
+        }
+
         // In the strip right now, as opposed to behind the chevron. The strip caps the NUMBER of
         // tabs rather than letting them shrink without limit (Tabs.cs ApplyTabWindow), and a tab
         // outside the window collapses - UniformGrid ignores a collapsed child when it divides
