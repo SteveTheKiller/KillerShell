@@ -1,0 +1,83 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Xml.Linq;
+using Xunit;
+
+namespace KillerShell.Tests.Shell
+{
+    // The app's settings live in a normal App Settings window, opened from the gear under Theme on the rail and with
+    // Ctrl+, (Steve 2026-11-27). AboutOptionsLayoutTests checks that About and the theme menu let them go.
+    public sealed class AppSettingsLayoutTests
+    {
+        private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
+
+        private static string Root()
+        {
+            var dir = new DirectoryInfo(AppContext.BaseDirectory);
+            while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Shell", "MainWindow.xaml"))) dir = dir.Parent;
+            return dir!.FullName;
+        }
+
+        private static XDocument Load(string relative) => XDocument.Load(Path.Combine(Root(), relative));
+
+        private static XElement Named(XDocument xaml, string name) =>
+            xaml.Descendants().Single(e => (string?)e.Attribute(X + "Name") == name);
+
+        [Fact]
+        public void TheGearSitsDirectlyUnderTheme()
+        {
+            XDocument window = Load(Path.Combine("Shell", "MainWindow.xaml"));
+            XElement theme = Named(window, "ThemeButton");
+            XElement gear = Named(window, "SettingsButton");
+            Assert.Same(theme.ElementsAfterSelf().First(), gear);
+            Assert.Equal("SettingsButton_Click", (string?)gear.Attribute("Click"));
+            Assert.Equal("", (string?)gear.Attribute("Content"));
+        }
+
+        // Startup and Behavior sit side by side under their headings, 4px apart, and each box stacks on its own.
+        // File associations follows as a full-width box, and Clear all Data sits in the footer's left corner
+        // with Close on the right.
+        [Fact]
+        public void BoxesFollowTheFamilyDialogSpacing()
+        {
+            XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
+            string[] left = { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" };
+            string[] right = { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
+                "ConfirmFolderDeleteBox", "ShowShortcutsBox" };
+            XElement leftStack = Stack(dialog, left);
+            XElement rightStack = Stack(dialog, right);
+
+            XElement leftBox = leftStack.Parent!, rightBox = rightStack.Parent!;
+            Assert.Equal("1", (string?)leftBox.Attribute("Grid.Row"));
+            Assert.Equal("1", (string?)rightBox.Attribute("Grid.Row"));
+            Assert.Equal("2", (string?)rightBox.Attribute("Grid.Column"));
+            XElement grid = leftBox.Parent!;
+            Assert.Same(grid, rightBox.Parent);
+            var columns = grid.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").ToList();
+            Assert.Equal(new[] { "*", "4", "*" }, columns.Select(c => (string?)c.Attribute("Width")));
+
+            XElement body = grid.Parent!;
+            Assert.Equal("8,8,8,8", (string?)body.Attribute("Margin"));
+            XElement footer = Named(dialog, "ClearDataLink").Parent!;
+            Assert.Same(body, footer.Parent);
+            Assert.Equal("Left", (string?)Named(dialog, "ClearDataLink").Attribute("HorizontalAlignment"));
+            Assert.Contains(footer.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
+                && (string?)e.Attribute("HorizontalAlignment") == "Right");
+
+            XElement assoc = Named(dialog, "AssocStatus").Ancestors().First(e => e.Name.LocalName == "Border");
+            Assert.Same(body, assoc.Parent);
+        }
+
+        // Every name sits in the same StackPanel, in the order given, one per child.
+        private static XElement Stack(XDocument xaml, string[] names)
+        {
+            XElement stack = Named(xaml, names[0]).Ancestors().First(e => e.Name.LocalName == "StackPanel");
+            var children = stack.Elements().ToList();
+            Assert.Equal(names.Length, children.Count);
+            for (int i = 0; i < names.Length; i++)
+                Assert.Equal(names[i], (string?)children[i].Attribute(X + "Name"));
+            return stack;
+        }
+    }
+}

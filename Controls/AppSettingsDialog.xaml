@@ -1,0 +1,209 @@
+<Window x:Class="KillerShell.Controls.AppSettingsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:theme="clr-namespace:KillerFamily.Theming"
+        xmlns:kl="clr-namespace:KillerFamily.Layout"
+        xmlns:icons="clr-namespace:KillerShell.Controls"
+        xmlns:picker="clr-namespace:KillerShell.Controls"
+        Title="KillerShell - App Settings" Width="620" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent" ShowInTaskbar="False"
+        FontFamily="{DynamicResource UiFont}" FontSize="12"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        UseLayoutRounding="True" SnapsToDevicePixels="True">
+    <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice in one
+         ordinary dialog. The window only lays the settings out; Shell/AppSettings.cs fills it each
+         time it opens and acts on every click. Spacing follows the family dialog rule: the body sits
+         8px in from the window's sides, headings go above their boxes, boxes side by side are 4px
+         apart and their content is inset 8px all round. -->
+    <Window.Resources>
+        <Style x:Key="SettingsHeading" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Margin" Value="0,0,0,4"/>
+        </Style>
+        <Style x:Key="SettingsBox" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource TextFieldBrush}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource InputEdgeBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}"/>
+            <Setter Property="Padding" Value="8"/>
+        </Style>
+        <Style x:Key="SettingsNote" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
+            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="20,2,0,0"/>
+        </Style>
+    </Window.Resources>
+    <picker:PickerBorder x:Name="RootBorder" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
+            BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource DialogHaloMargin}">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="18" ShadowDepth="3" Direction="270"
+                              Opacity="{DynamicResource FlyoutShadowOpacity}"/>
+        </Border.Effect>
+        <Grid>
+            <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                    BorderBrush="{DynamicResource FrameOuterLightBrush}" BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="6"
+                    BorderBrush="{DynamicResource FrameOuterDarkBrush}" BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource FrameInnerMargin}"
+                    BorderBrush="{DynamicResource FrameInnerLightBrush}" BorderThickness="{DynamicResource FrameInnerLightThickness}"/>
+            <Border IsHitTestVisible="False" Panel.ZIndex="6" Margin="{DynamicResource FrameInnerMargin}"
+                    BorderBrush="{DynamicResource FrameInnerDarkBrush}" BorderThickness="{DynamicResource FrameInnerDarkThickness}"/>
+            <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
+                    Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
+            <Grid Margin="{DynamicResource DialogContentMargin}">
+                <Grid.RowDefinitions><RowDefinition Height="{DynamicResource DialogTitleBarRowHeight}"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <!-- The caption is the Terminal profiles dialog's, unchanged. -->
+                <Border Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
+                    <Grid>
+                        <Grid Margin="{DynamicResource DialogTitleBarPadding}">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
+                               Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
+                               Margin="{DynamicResource TitleIconMargin}"
+                               RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                        <Grid VerticalAlignment="Center" Margin="0,-18,0,-22">
+                            <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
+                            <StackPanel Orientation="Horizontal" Margin="1,2,0,0"
+                                        Visibility="{DynamicResource DialogWordmarkVisibility}"
+                                        Opacity="{DynamicResource WordmarkShadowOpacity}">
+                                <StackPanel.Effect><BlurEffect Radius="3"/></StackPanel.Effect>
+                                <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"><Run Text="Killer" Foreground="#D8000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                            </StackPanel>
+                            <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                       Visibility="{DynamicResource DialogWordmarkVisibility}" Margin="1,2,0,0" IsHitTestVisible="False" Opacity="{DynamicResource WordmarkAccentShadowOpacity}"><TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect><Run Text="Killer" Foreground="Transparent"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/></TextBlock>
+                            <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
+                                       Visibility="{DynamicResource DialogWordmarkVisibility}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
+                        </Grid>
+                            <TextBlock Text="KillerShell" FontFamily="{DynamicResource ChromeFontFamily}" VerticalAlignment="Center"
+                                       FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
+                                       Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
+                        </StackPanel>
+                            <Button Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click"
+                                    ToolTip="{DynamicResource Str_Btn_Close}"
+                                    HorizontalAlignment="Right" VerticalAlignment="Center"
+                                    Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"
+                                    Style="{StaticResource OverlayCloseButton}"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
+                    <TextBlock Text="{DynamicResource Str_Settings_Title}" Foreground="{DynamicResource TextBrush}" FontSize="15" Margin="0,0,0,8"/>
+
+                    <!-- Startup and Behavior side by side. Headings share the first row and the boxes
+                         the second, so the two boxes are always the same height. Tab runs down the
+                         left box, then down the right. -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="4"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <Border Grid.Row="1" Style="{StaticResource SettingsBox}">
+                            <StackPanel>
+                                <CheckBox x:Name="StartWithWindowsBox">
+                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="CloseToTrayBox" Margin="0,6,0,0"
+                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="StartupUpdateCheckBox" Margin="0,6,0,0">
+                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="WhatsNewBox" Margin="0,6,0,0">
+                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
+                        <Border Grid.Column="2" Grid.Row="1" Style="{StaticResource SettingsBox}">
+                            <StackPanel>
+                                <!-- Tooltip and enabled state come from AboutController: a disabled box
+                                     still has to say why. The note under each is the same text, shown
+                                     when it says why the box is off or cannot be ticked, because
+                                     keyboard focus never reaches a disabled box. -->
+                                <CheckBox x:Name="DefaultTerminalBox" ToolTipService.ShowOnDisabled="True">
+                                    <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <TextBlock x:Name="DefaultTerminalNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
+                                <CheckBox x:Name="OpenFoldersBox" Margin="0,6,0,0" ToolTipService.ShowOnDisabled="True">
+                                    <TextBlock Text="{DynamicResource Str_About_OpenFolders}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <TextBlock x:Name="OpenFoldersNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
+                                <CheckBox x:Name="ConfirmFolderDeleteBox" Margin="0,6,0,0">
+                                    <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="ShowShortcutsBox" Margin="0,6,0,0"
+                                          IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
+                                    <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- File associations, which had a card of its own off the theme menu. Registering
+                         and DEFAULTING are two different things and this box keeps them apart: the
+                         Register button writes the ProgID, the Open With hints and the folder verbs;
+                         only Windows can promote KillerShell to the default, and only when the user
+                         says so in Settings. See Associations.cs for why forging UserChoice is not on
+                         the table. -->
+                    <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,4"/>
+                    <Border Style="{StaticResource SettingsBox}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Foreground="{DynamicResource MutedTextBrush}"
+                                       FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Str_Assoc_What}" Foreground="{DynamicResource DimTextBrush}"
+                                       FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,4"/>
+                            <TextBlock x:Name="AssocExtList" Foreground="{DynamicResource MutedTextBrush}"
+                                       FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Foreground="{DynamicResource DimTextBrush}"
+                                       FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <CheckBox x:Name="AssocAllUsers" ToolTipService.ShowOnDisabled="True" Margin="0,0,0,8">
+                                <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock x:Name="AssocStatus" Foreground="{DynamicResource MutedTextBrush}"
+                                       FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                            <WrapPanel>
+                                <Button x:Name="AssocRegisterBtn" Style="{StaticResource OutlineButton}" Height="28" Margin="0,0,4,0"
+                                        Content="{DynamicResource Str_Assoc_Register}"/>
+                                <Button x:Name="AssocRemoveBtn" Style="{StaticResource OutlineButton}" Height="28" Margin="0,0,4,0"
+                                        Content="{DynamicResource Str_Assoc_Remove}"/>
+                                <Button x:Name="AssocSettingsBtn" Style="{StaticResource OutlineButton}" Height="28"
+                                        Content="{DynamicResource Str_Assoc_OpenSettings}"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Clear all Data, the window's one destructive action, sits in the footer's left
+                         corner away from Close, dim until the pointer is on it. -->
+                    <Grid Margin="0,8,0,0">
+                        <TextBlock x:Name="ClearDataLink" FontFamily="{DynamicResource MonoFont}" FontSize="10"
+                                   HorizontalAlignment="Left" VerticalAlignment="Center">
+                            <Hyperlink x:Name="ClearDataHyperlink" TextDecorations="None" Cursor="Hand">
+                                <Hyperlink.Style>
+                                    <Style TargetType="Hyperlink">
+                                        <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Hyperlink.Style>
+                                <Run Text="{DynamicResource Str_About_ClearData}"/>
+                            </Hyperlink>
+                        </TextBlock>
+                        <Button Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
+                                MinWidth="86" HorizontalAlignment="Right" IsDefault="False" IsCancel="True"/>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </picker:PickerBorder>
+</Window>

@@ -1,12 +1,9 @@
-using KillerShell.Controls;
 using System;
 using System.Windows;
-using System.Windows.Input;
 
-// The Associations card (MainWindow.xaml, AssocOverlay). Same overlay shape as the Fonts and
-// Pattern cards: dim backdrop, centered surface, click the backdrop to dismiss.
+// The File associations box in App Settings (Controls/AppSettingsDialog.xaml, Shell/AppSettings.cs).
 //
-// The card's whole job is to be honest about a distinction Windows makes and most apps blur:
+// The box's whole job is to be honest about a distinction Windows makes and most apps blur:
 // REGISTERING puts KillerShell in the Open With list and in Settings' Default apps list, and we
 // can do that. DEFAULTING is the user's call, made in Settings, and nothing here can or should
 // do it for them. See Associations.cs.
@@ -14,39 +11,27 @@ namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
-        private void AssocRow_Click(object sender, RoutedEventArgs e)
-        {
-            ThemeFlyout.IsOpen = false;
-            SyncAssocCard();
-            AssocOverlay.Visibility = Visibility.Visible;
-            Anim.FadeIn(AssocOverlay);
-        }
-
-        private void AssocClose_Click(object sender, RoutedEventArgs e) => HideAssoc();
-        private void AssocOverlay_Click(object sender, MouseButtonEventArgs e) => HideAssoc();
-        private void AssocCard_Click(object sender, MouseButtonEventArgs e) => e.Handled = true;
-        private void HideAssoc() => AssocOverlay.Visibility = Visibility.Collapsed;
-
         /// <summary>
         /// Fills the extension list and the status line, and decides which of the two action
         /// buttons make sense right now.
         /// </summary>
         private void SyncAssocCard()
         {
-            AssocExtList.Text = string.Join("  ", App.TextExtensions);
+            if (_appSettings is not { } dlg) return;
+            dlg.AssocExtList.Text = string.Join("  ", App.TextExtensions);
 
             bool user    = App.AssociationsRegistered(machine: false);
             bool machine = App.AssociationsRegistered(machine: true);
 
             // The all-users box is only meaningful from an elevated window, because HKLM is
             // not writable otherwise. Rather than let the click fail silently, say why.
-            AssocAllUsers.IsEnabled = IsElevated;
-            AssocAllUsers.IsChecked = machine;
-            AssocAllUsers.ToolTip   = IsElevated ? null : Loc("Str_Assoc_NeedsAdmin");
+            dlg.AssocAllUsers.IsEnabled = IsElevated;
+            dlg.AssocAllUsers.IsChecked = machine;
+            dlg.AssocAllUsers.ToolTip   = IsElevated ? null : Loc("Str_Assoc_NeedsAdmin");
 
-            AssocRemoveBtn.IsEnabled = user || machine;
+            dlg.AssocRemoveBtn.IsEnabled = user || machine;
 
-            AssocStatus.Text =
+            dlg.AssocStatus.Text =
                 machine ? Loc("Str_Assoc_StateMachine")
               : user    ? Loc("Str_Assoc_StateUser")
               :           Loc("Str_Assoc_StateNone");
@@ -54,16 +39,16 @@ namespace KillerShell.Shell
             // A portable copy registering itself points every association at an exe the user
             // may well delete or move tomorrow. Not blocked - a portable copy on a stick is a
             // legitimate thing to want associations for - but it is worth saying out loud.
-            if (App.IsPortable()) AssocStatus.Text += "\n" + Loc("Str_Assoc_Portable");
+            if (App.IsPortable()) dlg.AssocStatus.Text += "\n" + Loc("Str_Assoc_Portable");
         }
 
         private void AssocRegister_Click(object sender, RoutedEventArgs e)
         {
-            bool machine = AssocAllUsers.IsChecked == true && IsElevated;
+            bool machine = _appSettings?.AssocAllUsers.IsChecked == true && IsElevated;
             bool ok = App.RegisterAssociations(machine);
 
             SyncAssocCard();
-            if (!ok) AssocStatus.Text = Loc("Str_Assoc_Failed");
+            if (!ok && _appSettings is { } dlg) dlg.AssocStatus.Text = Loc("Str_Assoc_Failed");
             SetStatus(ok ? Loc("Str_Assoc_Registered") : Loc("Str_Assoc_Failed"));
         }
 

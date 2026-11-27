@@ -712,7 +712,7 @@
                                      pair would go on lying for the rest of the session. The
                                      placeholder child is what makes WPF draw the arrow and fire
                                      SubmenuOpened at all; it is replaced before it is seen. -->
-                                <MenuItem Header="{DynamicResource Str_Prof_Edit}" InputGestureText="Ctrl+,"
+                                <MenuItem Header="{DynamicResource Str_Prof_Edit}" InputGestureText="Ctrl+Alt+,"
                                           SubmenuOpened="RailProfileMenu_Opened">
                                     <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuGlyph}" Text="&#xE70F;"/></MenuItem.Icon>
                                     <MenuItem/>
@@ -790,11 +790,10 @@
                          LangMenu above - Button.ContextMenu, FlyoutCard/FlyoutGrain chrome,
                          PanelMenuItem stripping. Content is XAML-built RadioButtons, matching
                          KillerPDF's ThemeFlyout verbatim (Str_Theme_* names, ThemeGroup radios,
-                         AccentDot rows under Dark/Light/Black), plus KillerShell's own Fonts and
-                         File Associations rows kept below the theme picker - those two rows have
-                         no equivalent in PDF and were not part of what looked wrong, so they stay. -->
+                         AccentDot rows under Dark/Light/Black), plus KillerShell's own Fonts row
+                         kept below the theme picker - it has no equivalent in PDF. -->
                     <Button x:Name="ThemeButton" Style="{StaticResource RailButton}" Content="&#xE790;"
-                            Click="ThemeButton_Click" ContextMenuOpening="RailMenu_Opening" ToolTip="{DynamicResource Str_TT_Theme}">
+                            Margin="0,0,0,10" Click="ThemeButton_Click" ContextMenuOpening="RailMenu_Opening" ToolTip="{DynamicResource Str_TT_Theme}">
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ThemeFlyout">
                                 <!-- Same raised bevel pair as LangMenu above - the KillerNotes
@@ -926,7 +925,8 @@
                                             </LinearGradientBrush>
                                         </Border.OpacityMask>
                                     </Border>
-                                    <!-- Fonts/File Associations follow the Film Grain divider. -->
+                                    <!-- Fonts follows the Film Grain divider. File associations moved
+                                         to App Settings, the gear below this button. -->
                                     <!-- Same -8,0,2,0 as a ThemeRadio row so the hover lines up
                                          with the theme rows; the wider left padding keeps the glyph
                                          and label where they were. -->
@@ -936,15 +936,6 @@
                                             <a11y:Glyph Text="&#xE8D2;" FontFamily="Segoe MDL2 Assets" FontSize="12"
                                                        Margin="0,0,8,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="{DynamicResource Str_Fonts_Row}" FontFamily="{DynamicResource MonoFont}"
-                                                       FontSize="11.5" VerticalAlignment="Center"/>
-                                        </StackPanel>
-                                    </Button>
-                                    <Button x:Name="AssocRowBtn" Click="AssocRow_Click"
-                                            Style="{StaticResource MenuRowButton}" Margin="-8,0,2,0" Padding="{DynamicResource ThemeCommandRowPadding}">
-                                        <StackPanel Orientation="Horizontal">
-                                            <a11y:Glyph Text="&#xE71B;" FontFamily="Segoe MDL2 Assets" FontSize="12"
-                                                       Margin="0,0,8,0" VerticalAlignment="Center"/>
-                                            <TextBlock Text="{DynamicResource Str_Assoc_Row}" FontFamily="{DynamicResource MonoFont}"
                                                        FontSize="11.5" VerticalAlignment="Center"/>
                                         </StackPanel>
                                     </Button>
@@ -972,6 +963,12 @@
                                 </Grid>
                             </ContextMenu>
                         </Button.ContextMenu>
+                    </Button>
+                    <!-- E713 (the standard gear): App Settings, Ctrl+, (Shell/AppSettings.cs). Last on
+                         the rail, directly below Theme. -->
+                    <Button x:Name="SettingsButton" Style="{StaticResource RailButton}" Content="&#xE713;"
+                            Click="SettingsButton_Click" AutomationProperties.Name="{DynamicResource Str_Settings_Title}">
+                        <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Settings_Title}"/><Run Text="  (Ctrl+,)"/></TextBlock></Button.ToolTip>
                     </Button>
                 </StackPanel>
             </Grid>
@@ -1813,105 +1810,6 @@
                                     Click="AboutUpdateButton_Click">
                                 <TextBlock x:Name="AboutUpdateText" FontSize="12"/>
                             </Button>
-
-                            <!-- Two equal settings columns inside the SHA-sized info panel. Each column
-                                 stacks on its own, 6px between boxes, so a note or a wrapped label in
-                                 one column never leaves a gap in the other (Steve 2026-11-23). Left:
-                                 startup, the window, default terminal, the What's new card's choice. Right:
-                                 updates, shortcuts, open folders, the Recycle Bin question. Tab runs
-                                 down the left column, then down the right. -->
-                            <Grid Margin="0,12,0,0" Width="{Binding ActualWidth, ElementName=AboutInfoGrid}">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-                                <StackPanel Grid.Column="0">
-                                    <CheckBox x:Name="AboutStartWithWindows"
-                                              Click="AboutStartWithWindows_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_StartWithWindows}"
-                                                   TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <CheckBox x:Name="AboutCloseToTray" Margin="0,6,0,0"
-                                              ToolTip="{DynamicResource Str_About_CloseToTrayHint}"
-                                              Click="AboutCloseToTray_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_CloseToTray}"
-                                                   TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <!-- Tooltip and enabled state come from AboutController: a disabled box
-                                         still has to say why. The note under each is the same text, shown
-                                         when it says why the box is off or cannot be ticked: keyboard focus
-                                         never reaches a disabled box. -->
-                                    <StackPanel Margin="0,6,0,0">
-                                        <CheckBox x:Name="AboutDefaultTerminal"
-                                                  ToolTipService.ShowOnDisabled="True"
-                                                  Click="AboutDefaultTerminal_Click">
-                                            <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}"
-                                                       TextWrapping="Wrap"/>
-                                        </CheckBox>
-                                        <TextBlock x:Name="AboutDefaultTerminalNote" Visibility="Collapsed"
-                                                   Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
-                                                   TextWrapping="Wrap" Margin="20,2,0,0"/>
-                                    </StackPanel>
-                                    <!-- The What's new card's own box, so a user who cleared it can turn it
-                                         back on (Shell/WhatsNew.cs keeps the two in step). -->
-                                    <CheckBox x:Name="AboutWhatsNewCheck" Margin="0,6,0,0"
-                                              Click="AboutWhatsNewCheck_Click">
-                                        <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}"
-                                                   TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                </StackPanel>
-                                <!-- The 8px foot keeps a wrapped Recycle Bin label clear of Clear all Data when
-                                     this column is the taller one; it costs nothing when the left column is. -->
-                                <StackPanel Grid.Column="2" Margin="0,0,0,8">
-                                    <CheckBox x:Name="AboutStartupUpdateCheck"
-                                              Click="AboutStartupUpdateCheck_Click">
-                                        <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}"
-                                                   TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <CheckBox x:Name="AboutShowShortcuts" Margin="0,6,0,0"
-                                              IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                        <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                    <StackPanel Margin="0,6,0,0">
-                                        <CheckBox x:Name="AboutOpenFolders"
-                                                  ToolTipService.ShowOnDisabled="True"
-                                                  Click="AboutOpenFolders_Click">
-                                            <TextBlock Text="{DynamicResource Str_About_OpenFolders}"
-                                                       TextWrapping="Wrap"/>
-                                        </CheckBox>
-                                        <TextBlock x:Name="AboutOpenFoldersNote" Visibility="Collapsed"
-                                                   Foreground="{DynamicResource DimTextBrush}" FontSize="10.5"
-                                                   TextWrapping="Wrap" Margin="20,2,0,0"/>
-                                    </StackPanel>
-                                    <CheckBox x:Name="AboutConfirmFolderDelete" Margin="0,6,0,0"
-                                              Checked="AboutConfirmFolderDelete_Changed"
-                                              Unchecked="AboutConfirmFolderDelete_Changed">
-                                        <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}"
-                                                   TextWrapping="Wrap"/>
-                                    </CheckBox>
-                                </StackPanel>
-                                <!-- Clear all Data sits in the card's bottom-right corner, under the columns, as in
-                                     KillerPDF. The negative bottom margin drops it into the card's 12px foot without
-                                     making the card any taller (Steve 2026-11-23). -->
-                                <TextBlock x:Name="AboutClearDataLink" Grid.Column="2"
-                                           FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,-8"
-                                           HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                                    <Hyperlink TextDecorations="None" Cursor="Hand" Click="AboutClearData_Click">
-                                        <Hyperlink.Style>
-                                            <Style TargetType="Hyperlink">
-                                                <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
-                                                <Style.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                    </Trigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </Hyperlink.Style>
-                                        <Run Text="{DynamicResource Str_About_ClearData}"/>
-                                    </Hyperlink>
-                                </TextBlock>
-                            </Grid>
                         </StackPanel>
                         </StackPanel>
                     </Grid>
@@ -2153,89 +2051,6 @@
                     </Grid>
 
                     <TextBlock Text="{DynamicResource Str_Fonts_Hint}" Foreground="{DynamicResource DimTextBrush}"
-                               FontSize="10.5" TextWrapping="Wrap" Margin="0,14,0,0"/>
-                    </StackPanel>
-                    </ScrollViewer>
-                </Grid>
-                </Grid>
-            </Border>
-        </Grid>
-
-        <!-- ══════════ ASSOCIATIONS OVERLAY (register with the Windows shell) ══════════ -->
-        <!-- Registration and DEFAULTING are two different things and the card has to keep them
-             apart. This button writes the ProgID, the Open With hints and the folder verbs;
-             only Windows can promote KillerShell to the default, and only when the user says so
-             in Settings. See Associations.cs for why forging UserChoice is not on the table. -->
-        <Grid x:Name="AssocOverlay" Grid.RowSpan="3" Panel.ZIndex="9000" Visibility="Collapsed"
-              Background="#88000000" MouseLeftButtonDown="AssocOverlay_Click">
-            <Border Width="460" VerticalAlignment="Center" HorizontalAlignment="Center"
-                    Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
-                    BorderThickness="1" CornerRadius="{DynamicResource WindowCornerRadius}" MouseLeftButtonDown="AssocCard_Click">
-                <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="6" Direction="270"
-                                                 Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
-                <Grid>
-                <Border IsHitTestVisible="False" CornerRadius="7" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                <!-- Raised card bevel, caption band and corner close X: the About and Shortcuts
-                     cards' treatment. The bevel and the band with its plain title exist only on a
-                     flat theme (0 thick and 0 high elsewhere); the band's inset is measured from
-                     that bevel. The X is OverlayCloseButton, whose glyph reddens on hover. -->
-                <Border IsHitTestVisible="False" Panel.ZIndex="6"
-                        BorderBrush="{DynamicResource FrameOuterLightBrush}" BorderThickness="{DynamicResource FrameOuterLightThickness}"/>
-                <Border IsHitTestVisible="False" Panel.ZIndex="6"
-                        BorderBrush="{DynamicResource FrameOuterDarkBrush}"  BorderThickness="{DynamicResource FrameOuterDarkThickness}"/>
-                <Border VerticalAlignment="Top" ClipToBounds="True"
-                        Height="{DynamicResource AboutCaptionHeight}"
-                        Margin="{DynamicResource AboutCaptionMargin}"
-                        Background="{DynamicResource DialogTitleBarBrush}">
-                    <TextBlock Text="{DynamicResource Str_Assoc_Title}" VerticalAlignment="Center" Margin="8,0,0,0"
-                               FontFamily="{DynamicResource ChromeFontFamily}"
-                               FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"/>
-                </Border>
-                <Button Content="{DynamicResource AboutCloseGlyph}" Click="AssocClose_Click" Style="{StaticResource OverlayCloseButton}"
-                        AutomationProperties.Name="{DynamicResource Str_Menu_Close}" ToolTip="{DynamicResource Str_Menu_Close}"
-                        HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="7"
-                        Width="{DynamicResource AboutCloseWidth}" Height="{DynamicResource AboutCloseHeight}"
-                        Margin="{DynamicResource AboutCloseMargin}"/>
-                <Grid Margin="{DynamicResource OverlayCardContentMargin}">
-                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <!-- The Lacquer heading, as on Patterns. Hidden on a flat theme, where the
-                         caption band above carries the title. -->
-                    <TextBlock Text="{DynamicResource Str_Assoc_Title}" Margin="24,0,40,14"
-                               FontFamily="{DynamicResource HeadingFont}" FontSize="18"
-                               Foreground="{DynamicResource PrimaryBrush}" theme:Bevel.Enabled="True"
-                               TextWrapping="Wrap" Visibility="{DynamicResource WordmarkVisibility}"/>
-
-                    <ScrollViewer Grid.Row="1" Style="{StaticResource ShadowScrollViewer}" Padding="24,0"
-                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <StackPanel>
-                    <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Foreground="{DynamicResource MutedTextBrush}"
-                               FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,12"/>
-
-                    <TextBlock Text="{DynamicResource Str_Assoc_What}" Foreground="{DynamicResource DimTextBrush}"
-                               FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,4"/>
-                    <TextBlock x:Name="AssocExtList" Foreground="{DynamicResource MutedTextBrush}"
-                               FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,12"/>
-
-                    <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Foreground="{DynamicResource DimTextBrush}"
-                               FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,14"/>
-
-                    <CheckBox x:Name="AssocAllUsers" Content="{DynamicResource Str_Assoc_AllUsers}"
-                              FontSize="11.5" Margin="0,0,0,14"/>
-
-                    <TextBlock x:Name="AssocStatus" Foreground="{DynamicResource MutedTextBrush}"
-                               FontSize="11" TextWrapping="Wrap" Margin="0,0,0,12"/>
-
-                    <Button x:Name="AssocRegisterBtn" Click="AssocRegister_Click"
-                            Style="{StaticResource OutlineButton}" Height="30" Margin="0,0,0,8"
-                            Content="{DynamicResource Str_Assoc_Register}"/>
-                    <Button x:Name="AssocRemoveBtn" Click="AssocRemove_Click"
-                            Style="{StaticResource OutlineButton}" Height="30" Margin="0,0,0,8"
-                            Content="{DynamicResource Str_Assoc_Remove}"/>
-                    <Button x:Name="AssocSettingsBtn" Click="AssocSettings_Click"
-                            Style="{StaticResource OutlineButton}" Height="30"
-                            Content="{DynamicResource Str_Assoc_OpenSettings}"/>
-
-                    <TextBlock Text="{DynamicResource Str_Assoc_DefaultTerminal}" Foreground="{DynamicResource DimTextBrush}"
                                FontSize="10.5" TextWrapping="Wrap" Margin="0,14,0,0"/>
                     </StackPanel>
                     </ScrollViewer>

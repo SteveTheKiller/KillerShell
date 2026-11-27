@@ -367,8 +367,10 @@
     <sys:String x:Key="Str_Fonts_Unreadable">У {0} нет читаемых букв - оставлен предыдущий шрифт</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Assoc_Row">Сопоставления</sys:String>
-    <sys:String x:Key="Str_Assoc_Title">СОПОСТАВЛЕНИЯ ФАЙЛОВ</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
+    <sys:String x:Key="Str_Settings_Associations">Сопоставления файлов</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Зарегистрируйте KillerShell в Windows, чтобы он появился в меню "Открыть с помощью", в параметрах приложений по умолчанию и в контекстном меню любой папки и диска.</sys:String>
     <sys:String x:Key="Str_Assoc_What">ТЕКСТОВЫЕ ТИПЫ</sys:String>
     <sys:String x:Key="Str_Assoc_Safe">Для .bat, .cmd и .reg вместо этого добавляется пункт "Изменить в KillerShell". Двойной клик по-прежнему запускает или применяет их, потому что тихо менять это - верный способ отнять у кого-то полдня.</sys:String>
@@ -379,9 +381,7 @@
     <sys:String x:Key="Str_Assoc_OpenSettings">Открыть приложения по умолчанию Windows...</sys:String>
     <sys:String x:Key="Str_Assoc_StateNone">Не зарегистрировано. Windows пока не предлагает KillerShell ни для одного типа файлов.</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">Зарегистрировано для вашей учётной записи. Windows не переключит умолчание за вас - выберите KillerShell для каждого типа файлов в параметрах.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Зарегистрировано для всех пользователей этого компьютера. Windows не переключит умолчание за вас - выберите KillerShell для каждого типа файлов в параметрах.</sys:String>
-    <sys:String x:Key="Str_Assoc_DefaultTerminal">Чтобы открывать консольные программы или папки в KillerShell, включите его параметры в окне «О программе KillerShell» (F12).</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">Это портативная копия. Сопоставления будут указывать туда, где сейчас лежит этот .exe, и перестанут работать, если его переместить или удалить.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Зарегистрировано для всех пользователей этого компьютера. Windows не переключит умолчание за вас - выберите KillerShell для каждого типа файлов в параметрах.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Это портативная копия. Сопоставления будут указывать туда, где сейчас лежит этот .exe, и перестанут работать, если его переместить или удалить.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Зарегистрировано в Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Регистрация удалена</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows не приняла это изменение</sys:String>

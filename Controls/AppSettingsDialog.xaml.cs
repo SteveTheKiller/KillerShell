@@ -1,0 +1,32 @@
+using System.Windows;
+using System.Windows.Input;
+
+namespace KillerShell.Controls
+{
+    /// <summary>
+    /// App Settings, opened by Ctrl+, or the gear under Theme on the rail. The window holds the
+    /// controls and nothing else: Shell/AppSettings.cs fills them each time it opens and acts on
+    /// every click, because the settings themselves belong to the main window.
+    /// </summary>
+    public partial class AppSettingsDialog : Window
+    {
+        public AppSettingsDialog()
+        {
+            InitializeComponent();
+            if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
+            SourceInitialized += (_, _) => Shell.MainWindow.ApplyThemeBorder(this);
+            // Ctrl+, closes the window it opened, like Escape.
+            PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Escape || (e.Key == Key.OemComma && Keyboard.Modifiers == ModifierKeys.Control))
+                {
+                    Close();
+                    e.Handled = true;
+                }
+            };
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e) => Close();
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
+    }
+}

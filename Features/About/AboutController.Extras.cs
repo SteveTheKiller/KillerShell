@@ -5,9 +5,9 @@ using KillerShell.Services;
 
 namespace KillerShell.Features.About
 {
-    /// <summary>KillerShell's own About rows: the default terminal and open folders checkboxes,
-    /// each with whether it takes a click and its note, plus the --demo preview and the unsaved
-    /// documents check before an update closes the app.</summary>
+    /// <summary>KillerShell's own settings rows, shown in App Settings: the default terminal and
+    /// open folders checkboxes, each with whether it takes a click and its note, plus the --demo
+    /// preview and the unsaved documents check before an update closes the app.</summary>
     internal interface IAboutShell
     {
         /// <summary>The "Use KillerShell as the default terminal" checkbox, under Close to system
@@ -45,8 +45,15 @@ namespace KillerShell.Features.About
     {
         private IAboutShell? Shell => _host as IAboutShell;
 
-        partial void OnShow()
+        /// <summary>Fills the App Settings window (Shell/AppSettings.cs) with what the settings and
+        /// the registry hold right now. The About card carried these rows once; it shows none of
+        /// them now, so its own Show leaves them alone.</summary>
+        internal void ShowSettings()
         {
+            _host.StartupUpdateCheck = StartupCheckEnabled;
+            if (_host is IAboutStartup startup)
+                startup.StartWithWindows = KillerFamily.Deployment.StartupRegistration.IsEnabled(AppInfo.DisplayName);
+            if (_host is IAboutTray tray) tray.CloseToTray = CloseToTrayEnabled;
             ShowDefaultTerminal(App.DefaultTerminalSetting());   // DefaultTerminal.cs
             ShowOpenFolders(App.FolderOpenerSetting());
         }

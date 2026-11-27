@@ -73,8 +73,10 @@ namespace KillerShell.Tests.Shell
         {
             string root = RepositoryRoot();
             string xaml = File.ReadAllText(Path.Combine(root, "Shell", "MainWindow.xaml"));
-            foreach (string name in new[] { "WhatsNewOverlay", "WhatsNewTitle", "WhatsNewList", "WhatsNewScroller", "WhatsNewShowCheck", "AboutWhatsNewCheck", "WhatsNewIcon" })
+            foreach (string name in new[] { "WhatsNewOverlay", "WhatsNewTitle", "WhatsNewList", "WhatsNewScroller", "WhatsNewShowCheck", "WhatsNewIcon" })
                 Assert.Contains($"x:Name=\"{name}\"", xaml);
+            // The after-updates choice also lives in App Settings.
+            Assert.Contains("x:Name=\"WhatsNewBox\"", File.ReadAllText(Path.Combine(root, "Controls", "AppSettingsDialog.xaml")));
             string[] keys = { "Str_WhatsNew_Title", "Str_WhatsNew_GotIt", "Str_WhatsNew_ShowAfterUpdates", "Str_WhatsNew_Security",
                 "Str_WhatsNew_Fixed", "Str_WhatsNew_Changed", "Str_WhatsNew_Added", "Str_WhatsNew_Removed", "Str_WhatsNew_Deprecated" };
             foreach (string file in Directory.GetFiles(Path.Combine(root, "Strings"), "*.xaml"))

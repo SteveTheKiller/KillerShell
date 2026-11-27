@@ -12,7 +12,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class ShortcutVisibilityTests
 {
     [Fact]
-    public Task AboutPreferenceRemovesMenuGestureSpaceAndRestoresTheSavedChoice()
+    public Task SettingsPreferenceRemovesMenuGestureSpaceAndRestoresTheSavedChoice()
         => RuntimeComponentProcess.Run(nameof(ShortcutVisibilityScenario));
 }
 
@@ -24,7 +24,9 @@ public static class ShortcutVisibilityScenario
         var saved = new Dictionary<string, string>();
         string? Read(string key) => saved.TryGetValue(key, out string value) ? value : null;
         ShortcutHints.Initialize(Read, (key, value) => saved[key] = value);
-        var option = (CheckBox)fixture.Window.FindName("AboutShowShortcuts");
+        // The choice lives in App Settings; the window is built but never shown.
+        var dialog = new KillerShell.Controls.AppSettingsDialog();
+        var option = (CheckBox)dialog.FindName("ShowShortcutsBox");
         ShellWindowFixture.PumpUntil(() => option.IsChecked == true);
         var item = new MenuItem { Header = "Open", InputGestureText = "Enter",
             Style = (Style)fixture.Window.FindResource(typeof(MenuItem)) };
@@ -48,5 +50,6 @@ public static class ShortcutVisibilityScenario
         ShortcutHints.Initialize(Read, (key, value) => saved[key] = value);
         ShellWindowFixture.PumpUntil(() => option.IsChecked == false);
         Assert.False(ShortcutHints.Current.Enabled);
+        dialog.Close();
     }
 }

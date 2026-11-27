@@ -222,10 +222,12 @@ namespace KillerShell.Shell
 
             new(KsScope.Global, "File",   "Ctrl+Alt+E",       "Str_Ks_ExportHtml", KbLayer.CtrlAlt, "E"),
             new(KsScope.Global, "File",   "Ctrl+Alt+Shift+E", "Str_Ks_ExportCsv",  KbLayer.CtrlAltShift, "E"),
-            // Ctrl+comma edits the preferred PowerShell host's $PROFILE (ProfileMenu.cs). It is
-            // the window's even from inside a shell, which is why it sits here rather than under
-            // Terminal.
-            new(KsScope.Global, "File",   "Ctrl+,",         "Str_Prof_Edit",       KbLayer.Ctrl, "Comma"),
+            // Ctrl+comma opens App Settings (AppSettings.cs), the settings key every app shares.
+            // Ctrl+Alt+comma edits the preferred PowerShell host's $PROFILE (ProfileMenu.cs). Both
+            // are the window's even from inside a shell, which is why they sit here rather than
+            // under Terminal.
+            new(KsScope.Global, "File",   "Ctrl+,",         "Str_Settings_Title",  KbLayer.Ctrl, "Comma"),
+            new(KsScope.Global, "File",   "Ctrl+Alt+,",     "Str_Prof_Edit",       KbLayer.CtrlAlt, "Comma"),
 
             new(KsScope.Global, "Edit",   "Esc",            "Str_Ks_Esc",          KbLayer.Base, "Esc"),
 

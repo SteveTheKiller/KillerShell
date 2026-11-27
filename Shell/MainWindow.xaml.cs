@@ -42,7 +42,7 @@ namespace KillerShell.Shell
                 () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmShutdown,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Shell"));
             new KillerFamily.Accessibility.OverlayFocus(this)
-                .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, AssocOverlay, WhatsNewOverlay);
+                .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, WhatsNewOverlay);
             _about = new Features.About.AboutController(this);   // Features/About
 
             // KillerUI / Grunge shell wiring.
@@ -1025,10 +1025,14 @@ namespace KillerShell.Shell
             }
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.OemComma)
             {
-                // Ctrl+comma: edit the preferred PowerShell host's $PROFILE (ProfileMenu.cs).
-                // A chord rather than a bare key even though single keys are the house style -
-                // F1 through F12 are all spoken for, and Ctrl+comma is what most things that
-                // have a settings key use.
+                // Ctrl+comma: App Settings (AppSettings.cs), the settings key nearly every program
+                // uses. It used to edit $PROFILE, which moved to Ctrl+Alt+comma below.
+                ShowAppSettings();
+                e.Handled = true;
+            }
+            else if (ctrl && !shift && alt && e.Key == System.Windows.Input.Key.OemComma)
+            {
+                // Ctrl+Alt+comma: edit the preferred PowerShell host's $PROFILE (ProfileMenu.cs).
                 EditPreferredProfile();
                 e.Handled = true;
             }

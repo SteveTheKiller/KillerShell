@@ -248,8 +248,10 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} 没有可读字母 - 保留上一个字体</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Assoc_Row">关联</sys:String>
-    <sys:String x:Key="Str_Assoc_Title">文件关联</sys:String>
+    <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
+    <sys:String x:Key="Str_Settings_Associations">文件关联</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">将 KillerShell 注册到 Windows，让它出现在“打开方式”中、设置 的默认应用里，以及任意文件夹和驱动器的右键菜单中。</sys:String>
     <sys:String x:Key="Str_Assoc_What">文本类型</sys:String>
     <sys:String x:Key="Str_Assoc_Safe">.bat、.cmd 和 .reg 改为获得“用 KillerShell 编辑”一项。双击它们仍会照常运行或合并，因为悄悄改掉这一点，会让人白白搭上一个下午。</sys:String>
@@ -260,9 +262,7 @@
     <sys:String x:Key="Str_Assoc_OpenSettings">打开 Windows 默认应用...</sys:String>
     <sys:String x:Key="Str_Assoc_StateNone">尚未注册。Windows 目前不会为任何文件类型提供 KillerShell。</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">已为您的账户注册。Windows 不会替您切换默认应用，请在 设置 中按文件类型自行选择 KillerShell。</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">已为这台电脑上的所有用户注册。Windows 不会替您切换默认应用，请在 设置 中按文件类型自行选择 KillerShell。</sys:String>
-    <sys:String x:Key="Str_Assoc_DefaultTerminal">若要在 KillerShell 中打开控制台程序或文件夹，请在“关于 KillerShell”(F12) 中开启相应设置。</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">这是便携版。关联会指向此 .exe 当前所在的位置，移动或删除它之后关联就会失效。</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">已为这台电脑上的所有用户注册。Windows 不会替您切换默认应用，请在 设置 中按文件类型自行选择 KillerShell。</sys:String>    <sys:String x:Key="Str_Assoc_Portable">这是便携版。关联会指向此 .exe 当前所在的位置，移动或删除它之后关联就会失效。</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">已注册到 Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">注册已移除</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows 不接受该更改</sys:String>

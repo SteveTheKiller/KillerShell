@@ -326,8 +326,10 @@
     <sys:String x:Key="Str_Fonts_Default">Privzeto</sys:String>
     <sys:String x:Key="Str_Fonts_Hint">Zavrtite kolešček nad seznamom za pregled pisav. Vsaka sprememba se uporabi takoj.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nima berljivih črk, zato ostane prejšnja pisava</sys:String>
-    <sys:String x:Key="Str_Assoc_Row">Povezave</sys:String>
-    <sys:String x:Key="Str_Assoc_Title">POVEZAVE VRST DATOTEK</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Nastavitve aplikacije</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
+    <sys:String x:Key="Str_Settings_Associations">Povezave vrst datotek</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Registrirajte KillerShell v sistemu Windows, da bo na voljo v možnosti »Odpri z«, v nastavitvah privzetih aplikacij in v priročnem meniju vsake mape in pogona.</sys:String>
     <sys:String x:Key="Str_Assoc_What">BESEDILNE VRSTE</sys:String>
     <sys:String x:Key="Str_Assoc_Safe">Datoteke .bat, .cmd in .reg dobijo možnost »Uredi s KillerShell«. Dvoklik jih še vedno zažene ali združi, saj lahko tiha sprememba tega vedenja povzroči veliko nevšečnosti.</sys:String>
@@ -338,9 +340,7 @@
     <sys:String x:Key="Str_Assoc_OpenSettings">Odpri privzete aplikacije sistema Windows...</sys:String>
     <sys:String x:Key="Str_Assoc_StateNone">Ni registrirano. Windows še ne ponuja KillerShell za nobeno vrsto datoteke.</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">Registrirano za vaš račun. Windows privzetih aplikacij ne spremeni sam. V nastavitvah izberite KillerShell za posamezne vrste datotek.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Registrirano za vse uporabnike tega računalnika. Windows privzetih aplikacij ne spremeni sam. V nastavitvah izberite KillerShell za posamezne vrste datotek.</sys:String>
-    <sys:String x:Key="Str_Assoc_DefaultTerminal">Če želite konzolne programe ali mape odpirati v KillerShell, vklopite njegove nastavitve v oknu O programu KillerShell (F12).</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">Ta kopija je prenosna. Povezave bodo kazale na trenutno mesto datoteke .exe in prenehale delovati, če jo premaknete ali izbrišete.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Registrirano za vse uporabnike tega računalnika. Windows privzetih aplikacij ne spremeni sam. V nastavitvah izberite KillerShell za posamezne vrste datotek.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Ta kopija je prenosna. Povezave bodo kazale na trenutno mesto datoteke .exe in prenehale delovati, če jo premaknete ali izbrišete.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Registrirano v sistemu Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Registracija je odstranjena</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows spremembe ni sprejel</sys:String>

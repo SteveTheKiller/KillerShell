@@ -45,13 +45,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
 - Performance cards sit 6 pixels apart and keep 8 from the page's edges.
 - Dialog buttons, card toggles and segment buttons carry less padding on their sides.
-- Clear all Data sits in the About card's bottom-right corner, apart from the Recycle Bin question it used to share a line with. The About card's two columns of settings stack on their own, so a note or a wrapped label on one side no longer leaves a gap on the other. The What's new box ends the left column and the Recycle Bin question ends the right.
-- The theme menu's last two rows read Fonts and Associations, so the menu is no wider than its theme list.
+- The About card shows the version, the publisher and the update check. Its settings and Clear all Data moved to App Settings.
+- The theme menu ends with Fonts, so it is no wider than its theme list. File associations moved to App Settings.
+- Ctrl+, opens App Settings. Editing your PowerShell profile moved to Ctrl+Alt+,.
 - The keyboard shortcuts card scrolls as one page, as in KillerPDF. Its title row and closing hint scroll with the list instead of sitting in fixed bands above and below it.
 
 ### Added
 
-- After an update, a What's new card shows that version's changelog once. Its box, also on the About card, turns it off.
+- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,.
+- After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
 - Shift+Enter on selected files opens them with Shift held, as File Explorer does, so KillerPDF opens a selection of PDFs together in a new window.

@@ -64,7 +64,8 @@ public static class DialogCaptionScenario
                     new ServiceDetailsDialog(new[] { new ServiceInfo("Example") }, 0),
                     new EventDetailsDialog(new[] { new EventLogEntryInfo("Application", "Information",
                         new DateTime(2026, 1, 1), "Example", 1, "", "Message", "", "", "", "", "", "", "", "", "<Event/>") }, 0),
-                    new TerminalProfilesDialog()
+                    new TerminalProfilesDialog(),
+                    new AppSettingsDialog()
                 }).ToArray();
                 foreach (Window dialog in dialogs)
                 {

@@ -179,7 +179,7 @@ namespace KillerShell.Terminal
                 KillerShell.Controls.CardMenus.Tile("reloadprofile", 0xE895, "Str_Prof_Reload", null, "Ctrl+Shift+Q", () => RunMenuCommand(Key.Q)),
                 // The user's $PROFILE, a different file from the prompt. A list, because the two
                 // PowerShell hosts do not share one (ProfileMenu.cs fills it).
-                KillerShell.Controls.CardMenus.LiveFlyout(m, "profile", Glyph(0xE70F), KillerShell.Controls.CardMenus.Loc("Str_Prof_Edit"), "Ctrl+,",
+                KillerShell.Controls.CardMenus.LiveFlyout(m, "profile", Glyph(0xE70F), KillerShell.Controls.CardMenus.Loc("Str_Prof_Edit"), "Ctrl+Alt+,",
                     holder => ProfileSubmenuOpening?.Invoke(holder)),
             ]));
 

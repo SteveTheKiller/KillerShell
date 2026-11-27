@@ -450,9 +450,9 @@ namespace KillerShell.Shell
             {
                 // cycle tabs
                 System.Windows.Input.Key.Tab or System.Windows.Input.Key.W or System.Windows.Input.Key.T or System.Windows.Input.Key.OemTilde => true,
-                // Ctrl+comma edits $PROFILE (ProfileMenu.cs). The window's, even from inside a
-                // shell - editing your profile is the one thing you are most likely to want
-                // WHILE looking at a prompt, and PSReadLine does not bind it.
+                // Ctrl+comma opens App Settings (AppSettings.cs). The window's, even from inside a
+                // shell, as in every app that has a settings key; PSReadLine does not bind it.
+                // Ctrl+Alt+comma, which edits $PROFILE, is already the window's as an Alt chord.
                 System.Windows.Input.Key.OemComma => !shift,
                 // Ctrl+PageUp/Down is not a window chord: the window has no handler for it, so it
                 // falls through to the shell with the other unlisted Ctrl keys.

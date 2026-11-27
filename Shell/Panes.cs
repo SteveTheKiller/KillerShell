@@ -41,7 +41,7 @@ namespace KillerShell.Shell
         private void SwitchFocusedPane()
         {
             if (!DualPane || ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
-                || AssocOverlay.IsVisible || PatternHelpOverlay.IsVisible) return;
+                || PatternHelpOverlay.IsVisible) return;
 
             var target = ReferenceEquals(Pane, LeftPane) ? RightPane : LeftPane;
             if (!target.IsVisible || target.Active == null) return;

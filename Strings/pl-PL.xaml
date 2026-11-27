@@ -389,8 +389,10 @@
     <sys:String x:Key="Str_Fonts_Default">Domyślna</sys:String>
     <sys:String x:Key="Str_Fonts_Hint">Przewijaj nad listą, aby przeglądać kroje. Każda zmiana jest stosowana od razu.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nie ma czytelnych liter - pozostawiono poprzednią czcionkę</sys:String>
-    <sys:String x:Key="Str_Assoc_Row">Skojarzenia</sys:String>
-    <sys:String x:Key="Str_Assoc_Title">SKOJARZENIA PLIKÓW</sys:String>
+    <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
+    <sys:String x:Key="Str_Settings_Associations">Skojarzenia plików</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Zarejestruj KillerShell w systemie Windows, aby pojawiał się w „Otwórz za pomocą”, w Ustawieniach w sekcji Aplikacje domyślne oraz w menu prawego przycisku każdego folderu i dysku.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TYPY TEKSTOWE</sys:String>
     <sys:String x:Key="Str_Assoc_Safe">Pliki .bat, .cmd i .reg otrzymują zamiast tego pozycję „Edytuj w KillerShell”. Dwukrotne kliknięcie nadal je uruchamia lub scala, ponieważ cicha zmiana tego zachowania może kosztować kogoś całe popołudnie.</sys:String>
@@ -401,9 +403,7 @@
     <sys:String x:Key="Str_Assoc_OpenSettings">Otwórz domyślne aplikacje systemu Windows...</sys:String>
     <sys:String x:Key="Str_Assoc_StateNone">Brak rejestracji. System Windows nie proponuje jeszcze KillerShell dla żadnego typu pliku.</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">Zarejestrowano dla Twojego konta. System Windows nie zmieni domyślnej aplikacji za Ciebie - wybierz KillerShell dla poszczególnych typów plików w Ustawieniach.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Zarejestrowano dla wszystkich użytkowników tego komputera. System Windows nie zmieni domyślnej aplikacji za Ciebie - wybierz KillerShell dla poszczególnych typów plików w Ustawieniach.</sys:String>
-    <sys:String x:Key="Str_Assoc_DefaultTerminal">Aby otwierać programy konsolowe lub foldery w KillerShell, włącz jego opcje w oknie KillerShell - informacje (F12).</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">Ta kopia jest przenośna. Skojarzenia wskażą bieżące położenie pliku .exe i przestaną działać, jeśli go przeniesiesz lub usuniesz.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Zarejestrowano dla wszystkich użytkowników tego komputera. System Windows nie zmieni domyślnej aplikacji za Ciebie - wybierz KillerShell dla poszczególnych typów plików w Ustawieniach.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Ta kopia jest przenośna. Skojarzenia wskażą bieżące położenie pliku .exe i przestaną działać, jeśli go przeniesiesz lub usuniesz.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Zarejestrowano w systemie Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Usunięto rejestrację</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">System Windows nie zaakceptował tej zmiany</sys:String>

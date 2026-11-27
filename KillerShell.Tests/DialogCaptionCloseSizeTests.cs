@@ -18,6 +18,7 @@ namespace KillerShell.Tests
         [InlineData("Controls/RegistryInputDialog.xaml")]
         [InlineData("Controls/RenameDialog.xaml")]
         [InlineData("Controls/TerminalProfilesDialog.xaml")]
+        [InlineData("Controls/AppSettingsDialog.xaml")]
         public void DialogCaptionCloseUsesTheBandDerivedSize(string file)
         {
             string xaml = File.ReadAllText(Path.Combine(FindRepoRoot(), file));
