@@ -37,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Replace prompt puts the accent on Cancel, the button Enter presses, and paints Replace in red.
 - Checkboxes and radio buttons have a dark well on every theme, and their rows no longer show grain under the pointer.
 - The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
+- The file dialog's Open or Save button turns on as soon as the folder is read, instead of waiting for every row to draw.
 - Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
 
 ### Changed
