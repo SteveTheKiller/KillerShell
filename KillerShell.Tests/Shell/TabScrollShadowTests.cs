@@ -578,6 +578,11 @@ public static class PaneCornerScenario
             // come back exactly as it was.
             window.SetTabPlacement(bottom: true, persist: false);
             window.UpdateLayout();
+            // The list sits halfway down, so the scroll thumb is off both ends. At the top it sat in the top right
+            // corner's sample, content on one side only, and the frame read as lopsided.
+            var scroller = PaneRender.FindScroller(pane.ResultsList)!;
+            scroller.ScrollToVerticalOffset(scroller.ScrollableHeight / 2);
+            window.UpdateLayout();
             // Tabs below: the corners opposite the tabs are the pane's top two.
             string? worstTop = Compare(window, pane, label + "-top", top: true);
             if (worstTop != null) failures.Add(label + " (tabs below, top corners): " + worstTop);
