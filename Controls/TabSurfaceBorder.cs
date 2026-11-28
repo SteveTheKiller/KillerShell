@@ -49,16 +49,30 @@ namespace KillerShell.Controls
             // edge runs on up the sides beneath the outline, so the accent fades into it.
             // A flaring side stops on the row its curve lands on: past it the side line showed as a stray dot beyond the
             // curve, in the extra row the pane tucks under off 100%.
+            // A flaring side ends on the row its curve starts on, and the curve carries the line on from there. Drawn
+            // to the tab's last row and painted over below the curve, the side still showed off 100%, a straight line
+            // running on down beside the curve (KillerPDF 1.9.8, Steve 2026-11-27).
+            double fw = Math.Round(outer.Width), fh = Math.Round(outer.Height);
+            bool curves = BorderBrush != null && b.Left > 0 && b.Right > 0;
+            double leftStop = curves && FlareLeft && CurveStart(r.TopLeft, fw, fh) is double ls ? ls : outer.Height;
+            double rightStop = curves && FlareRight && CurveStart(r.TopRight, fw, fh) is double rs ? rs : outer.Height;
             if (DividerBrush is Brush edge && BorderBrush is not SolidColorBrush)
             {
-                double landing = Math.Min(outer.Height, Landing(Math.Round(outer.Height)).Foot);
-                double leftFoot = FlareLeft ? landing : outer.Height, rightFoot = FlareRight ? landing : outer.Height;
-                if (b.Left > 0 && leftFoot > r.TopLeft) dc.DrawRectangle(edge, null, new Rect(0, r.TopLeft, b.Left, leftFoot - r.TopLeft));
-                if (b.Right > 0 && rightFoot > r.TopRight)
-                    dc.DrawRectangle(edge, null, new Rect(outer.Width - b.Right, r.TopRight, b.Right, rightFoot - r.TopRight));
+                if (b.Left > 0 && leftStop > r.TopLeft) dc.DrawRectangle(edge, null, new Rect(0, r.TopLeft, b.Left, leftStop - r.TopLeft));
+                if (b.Right > 0 && rightStop > r.TopRight)
+                    dc.DrawRectangle(edge, null, new Rect(outer.Width - b.Right, r.TopRight, b.Right, rightStop - r.TopRight));
             }
             if (BorderBrush != null)
-                dc.DrawGeometry(BorderBrush, null, new CombinedGeometry(GeometryCombineMode.Exclude, outerShape, face));
+            {
+                Geometry outline = new CombinedGeometry(GeometryCombineMode.Exclude, outerShape, face);
+                if (leftStop < outer.Height)
+                    outline = new CombinedGeometry(GeometryCombineMode.Exclude, outline,
+                        new RectangleGeometry(new Rect(-1, leftStop, b.Left + 1, outer.Height - leftStop + 1)));
+                if (rightStop < outer.Height)
+                    outline = new CombinedGeometry(GeometryCombineMode.Exclude, outline,
+                        new RectangleGeometry(new Rect(outer.Width - b.Right, rightStop, b.Right + 1, outer.Height - rightStop + 1)));
+                dc.DrawGeometry(BorderBrush, null, outline);
+            }
             if (Background != null) dc.DrawGeometry(Background, null, face);
             DrawFlare(dc, outer, b);
             return true;
@@ -103,10 +117,15 @@ namespace KillerShell.Controls
                 // that reach out over it from the child (FaceBleed).
                 // The side column takes the face down to the tab's last row, over the outline's side, which is solid at
                 // the foot and otherwise showed as a dot past the curve where the pane tucks further under.
+                // The pane color goes down first as one shape over the side column and beside it. Filled apart, the two met
+                // mid-pixel off 100% and the strip showed through the seam: a dark line down the side below the curve's
+                // start (KillerPDF 1.9.8, Steve 2026-11-27). The tab's own face is then laid over the side column.
                 Geometry faceArea = new CombinedGeometry(GeometryCombineMode.Exclude, f.Quarter, f.Hole);
-                if (Background != null) dc.DrawGeometry(Background, null, new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole));
-                if (outside != null) dc.DrawGeometry(outside, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, f.Beyond));
-                if (outside != null) dc.DrawGeometry(outside, null, f.Past);
+                Geometry column = new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole);
+                if (outside != null)
+                    dc.DrawGeometry(outside, null, new GeometryGroup { FillRule = FillRule.Nonzero, Children =
+                        { column, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, f.Beyond), f.Past } });
+                if (Background != null) dc.DrawGeometry(Background, null, column);
                 dc.DrawGeometry(edge, null, f.Stroke);
                 // The strip's shadow (FootShade) lies over the pane's line but under the tab, so the line it lands on
                 // reads darker than the curve drawn here: a bright step where they met (Steve, 2026-11-27). The curve
@@ -122,6 +141,13 @@ namespace KillerShell.Controls
                     dc.DrawGeometry(fade, null, f.Stroke);
                 }
             }
+        }
+
+        /// <summary>The row where a foot's curve leaves the side, or null when the foot draws no curve.</summary>
+        private double? CurveStart(double radius, double w, double h)
+        {
+            double r = Math.Min(radius, Math.Min(h / 2, w / 4));
+            return r < 2 ? null : Landing(h).Foot - r;
         }
 
         /// <summary>One foot's curve: the stroke, the corner box it sits in, and the face beside the tab inside it.</summary>
