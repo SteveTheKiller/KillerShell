@@ -71,6 +71,8 @@ namespace KillerShell
             _validationWork = new Services.PickerWork(Dispatcher);
             Closed += (_, _) => { _navigationWork.Dispose(); _sortWork.Dispose(); _placesWork.Dispose(); _validationWork.Dispose(); };
             InitializeComponent();
+            // Esc is Cancel. Enter is Select, the default button, except in the path box, which goes to the typed path.
+            PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
             try
             {
                 var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(

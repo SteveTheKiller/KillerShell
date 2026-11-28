@@ -39,7 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
 - The file dialog's Open or Save button turns on as soon as the folder is read, instead of waiting for every row to draw.
 - Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
-- Enter saves in the registry value editor and the terminal profiles window, and picks the folder in the folder picker, since those are the buttons with the accent.
+- Enter saves in the registry value editor and the terminal profiles window, and picks the folder in the folder picker, since those are the buttons with the accent. Esc closes the folder picker.
 - In the file conflict prompt, Replace is a red button instead of a gray chip that only turned red under the pointer, and Esc cancels the copy.
 - A card's edit drawer opens on the card's left side when the card sits too close to the right edge of the screen for it to fit on the right.
 
@@ -58,6 +58,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The tabs start right under the title bar, and the wordmark sits 2px higher.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
+- The rename, registry, terminal profiles, file copy and details windows sit 8px from the window's sides and bottom edge, as in KillerPDF, instead of 16 to 24px.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
 - Performance cards sit 6 pixels apart and keep 8 from the page's edges.
 - Dialog buttons, card toggles and segment buttons carry less padding on their sides.

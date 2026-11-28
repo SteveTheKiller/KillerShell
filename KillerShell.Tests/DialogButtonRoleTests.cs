@@ -111,6 +111,39 @@ namespace KillerShell.Tests
             Assert.Matches(@"PreviewKeyDown \+= \(_, e\) =>\s*\{\s*if \(e.Key != Key.Escape\) return;", code);
         }
 
+        // The app's own dialogs sit 8 px from the window's sides and bottom, as KillerPDF's do. The two pickers keep
+        // the kit picker's layout, and the confirm dialog takes the kit's ConfirmBodyMargin.
+        [Fact]
+        public void AppDialogsSitEightFromTheSides()
+        {
+            var wrong = new System.Collections.Generic.List<string>();
+            foreach (string path in Directory.GetFiles(Path.Combine(Root(), "Controls"), "*Dialog.xaml"))
+            {
+                string file = Path.GetFileName(path);
+                if (file is "FileDialog.xaml" or "FolderPickerDialog.xaml") continue;
+                foreach (XElement row in XDocument.Load(path).Descendants().Where(e => e.Attribute("Grid.Row") != null))
+                {
+                    string[] m = ((string?)row.Attribute("Margin") ?? "").Split(',');
+                    if (m.Length == 4 && m[0] == m[2] && double.TryParse(m[0], out double side) && side > 8)
+                        wrong.Add($"{file}: a row sits {side} px from the sides");
+                }
+            }
+            Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+        }
+
+        // The folder picker backs out on Esc, and Enter in its path box goes to the typed path instead of pressing
+        // Select, the default button, because the box handles Enter.
+        [Fact]
+        public void FolderPickerEscCancelsAndPathBoxKeepsEnter()
+        {
+            string code = Read("Controls", "FolderPickerDialog.xaml.cs");
+            Assert.Contains("PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };", code);
+            Match box = Regex.Match(code, @"private void PathBox_KeyDown\(.*?\n        \}", RegexOptions.Singleline);
+            Assert.True(box.Success, "PathBox_KeyDown was not found.");
+            Assert.EndsWith("e.Handled = true;", box.Value.TrimEnd().TrimEnd('}').TrimEnd());
+            Assert.DoesNotContain("return;", box.Value.Substring(box.Value.IndexOf("NavigateTo", StringComparison.Ordinal)));
+        }
+
         private static string Read(params string[] parts) =>
             File.ReadAllText(Path.Combine(new[] { Root() }.Concat(parts).ToArray()));
 

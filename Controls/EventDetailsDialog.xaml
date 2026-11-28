@@ -147,7 +147,7 @@
 
             <!-- Body: the formatted field list, or the raw XML, never both - XmlToggle_Click
                  swaps which of the two is visible. -->
-            <Grid Grid.Row="1" Margin="16,0,16,12">
+            <Grid Grid.Row="1" Margin="8,0,8,12">
                 <ScrollViewer x:Name="FormattedScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <Border Background="{DynamicResource PaneBrush}" CornerRadius="4" Padding="14,12,14,6">
                         <Grid>
@@ -176,7 +176,7 @@
                  tooltips use (e.g. Str_TT_SearchPanel). Online lookup + XML toggle on the left,
                  copy + close on the right. Same 26x26 / Padding(0) / SurfaceButton shape as the
                  Event Viewer toolbar's own icon buttons (EventViewerControl.cs refreshBtn). -->
-            <Grid Grid.Row="2" Margin="16,0,16,16">
+            <Grid Grid.Row="2" Margin="8,0,8,8">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>

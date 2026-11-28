@@ -116,7 +116,7 @@
                 </Border>
 
                 <!-- ══════════ BODY ══════════ -->
-                <Grid Grid.Row="1" Margin="24,14,24,10">
+                <Grid Grid.Row="1" Margin="8,14,8,10">
 
                     <!-- ── PROGRESS ── -->
                     <StackPanel x:Name="ProgressView">
@@ -190,7 +190,7 @@
                 </Grid>
 
                 <!-- ══════════ BUTTONS ══════════ -->
-                <Grid Grid.Row="2" Margin="24,4,24,18">
+                <Grid Grid.Row="2" Margin="8,4,8,8">
                     <!-- Cancel alone while work runs; the four-way choice while a conflict is up.
                          Same cell, swapped - the window must not resize between the two. -->
                     <StackPanel x:Name="ProgressButtons" Orientation="Horizontal" HorizontalAlignment="Right">

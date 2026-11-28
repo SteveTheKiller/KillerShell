@@ -119,7 +119,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="24,20,24,16">
+                <StackPanel Grid.Row="1" Margin="8,20,8,16">
                     <TextBlock x:Name="NameText" Foreground="{DynamicResource DimTextBrush}"
                                FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,2"/>
                     <TextBlock x:Name="KindText" Foreground="{DynamicResource TextBrush}"
@@ -182,7 +182,7 @@
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal"
-                            HorizontalAlignment="Right" Margin="24,0,24,20">
+                            HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                             Style="{StaticResource SurfaceButton}"
                             MinWidth="86" Margin="0,0,8,0"/>

@@ -86,7 +86,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="24,16,24,12">
+                <StackPanel Grid.Row="1" Margin="8,16,8,12">
                     <TextBlock x:Name="PromptText" Text="{DynamicResource Str_Fo_RenameTitle}"
                                Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,10"/>
                     <TextBox x:Name="NameBox"
@@ -98,7 +98,7 @@
                              Padding="6,0" KeyDown="NameBox_KeyDown"/>
                 </StackPanel>
 
-                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="24,0,24,18">
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                             Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="OkButton" Content="{DynamicResource Str_Btn_Rename}" Click="OK_Click"
