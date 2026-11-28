@@ -34,9 +34,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
 - On the Performance page, long hardware and adapter names wrap instead of being cut off. When a panel is too narrow for its name beside the headline figure, the figure moves under the name.
 - The title bar text beside the wordmark, such as "PowerShell Terminal", draws in the same font, color and spacing as KillerPDF's file name instead of a thinner version of it. It sits on the baseline of "Killer" in the wordmark instead of 2px below it.
+- The Replace prompt puts the accent on Cancel, the button Enter presses, and paints Replace in red.
+- Checkboxes and radio buttons have a dark well on every theme, and their rows no longer show grain under the pointer.
+- The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
 
 ### Changed
 
+- In App Settings, Close is the default button that Enter presses, and Clear all Data is a red button instead of a dim link. It still asks before deleting anything.
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - File tabs take KillerPDF's shape. The active tab has 8px rounded top corners, an outline that curves out into the pane at its foot, and an accent line along its foot instead of a ring around it. The tab beside it drops its divider, since the outline already marks that edge.
 - Tabs are 165px wide, down from as much as 260px, as KillerPDF's are. A title too long for its tab fades out instead of ending in an ellipsis, and scrolls to its end while the pointer is on the tab.

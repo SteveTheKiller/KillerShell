@@ -172,27 +172,14 @@
                             </WrapPanel>
                         </StackPanel>
 
-                    <!-- Clear all Data, the window's one destructive action, sits in the footer's left
-                         corner away from Close, dim until the pointer is on it. -->
+                    <!-- Clear all Data, the window's one destructive action, is a button in the danger red
+                         (AppSettingsDialog.xaml.cs paints it) in the footer's left corner, away from Close. It
+                         still asks before it deletes anything. Close is the default button Enter and Esc press. -->
                     <Grid Margin="0,8,0,0">
-                        <TextBlock x:Name="ClearDataLink" FontFamily="{DynamicResource MonoFont}" FontSize="10"
-                                   HorizontalAlignment="Left" VerticalAlignment="Center">
-                            <Hyperlink x:Name="ClearDataHyperlink" TextDecorations="None" Cursor="Hand">
-                                <Hyperlink.Style>
-                                    <Style TargetType="Hyperlink">
-                                        <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
-                                        <Style.Triggers>
-                                            <Trigger Property="IsMouseOver" Value="True">
-                                                <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                            </Trigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Hyperlink.Style>
-                                <Run Text="{DynamicResource Str_About_ClearData}"/>
-                            </Hyperlink>
-                        </TextBlock>
+                        <Button x:Name="ClearDataButton" Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
+                                MinWidth="86" HorizontalAlignment="Left" IsDefault="False"/>
                         <Button Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
-                                MinWidth="86" HorizontalAlignment="Right" IsDefault="False" IsCancel="True"/>
+                                MinWidth="86" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
                     </Grid>
                 </StackPanel>
             </Grid>

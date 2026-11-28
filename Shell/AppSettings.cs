@@ -45,7 +45,7 @@ namespace KillerShell.Shell
             dlg.AssocRegisterBtn.Click += AssocRegister_Click;   // AssociationsCard.cs
             dlg.AssocRemoveBtn.Click += AssocRemove_Click;
             dlg.AssocSettingsBtn.Click += AssocSettings_Click;
-            dlg.ClearDataHyperlink.Click += ClearData_Click;
+            dlg.ClearDataButton.Click += ClearData_Click;
 
             _appSettings = dlg;
             try

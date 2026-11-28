@@ -67,9 +67,9 @@ namespace KillerShell.Tests.Shell
 
             XElement body = grid.Parent!;
             Assert.Equal("8,8,8,8", (string?)body.Attribute("Margin"));
-            XElement footer = Named(dialog, "ClearDataLink").Parent!;
+            XElement footer = Named(dialog, "ClearDataButton").Parent!;
             Assert.Same(body, footer.Parent);
-            Assert.Equal("Left", (string?)Named(dialog, "ClearDataLink").Attribute("HorizontalAlignment"));
+            Assert.Equal("Left", (string?)Named(dialog, "ClearDataButton").Attribute("HorizontalAlignment"));
             Assert.Contains(footer.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
                 && (string?)e.Attribute("HorizontalAlignment") == "Right");
 
