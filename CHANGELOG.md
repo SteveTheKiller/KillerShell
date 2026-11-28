@@ -41,6 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
 - Enter saves in the registry value editor and the terminal profiles window, and picks the folder in the folder picker, since those are the buttons with the accent. Esc closes the folder picker.
 - In the file conflict prompt, Replace is a red button instead of a gray chip that only turned red under the pointer, and Esc cancels the copy.
+- Chinese, Japanese and Korean characters in the title bar's file name and in headings draw at 90%, so they read the same size as the Latin text beside them. On 98SE, Chinese and Japanese text draws in the language's own face instead of the system default.
 - A card's edit drawer opens on the card's left side when the card sits too close to the right edge of the screen for it to fit on the right.
 
 ### Changed
