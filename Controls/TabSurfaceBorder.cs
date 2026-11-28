@@ -8,6 +8,14 @@ namespace KillerShell.Controls
     /// <summary>Joins a selected tab's face to its content as the intervening menu collapses.</summary>
     public class TabSurfaceBorder : Border
     {
+        public TabSurfaceBorder()
+        {
+            // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
+            // foot is measured after every layout pass while the tab is shown.
+            Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); };
+            Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
+        }
+
         protected override void OnRender(DrawingContext drawingContext)
         {
             // The right-only divider shares the next tab's left outline, rather than
@@ -39,11 +47,15 @@ namespace KillerShell.Controls
             // On a single pane the outline's sides fade out toward the tab's foot, and the pane's
             // own edge only starts below the tab, which left a gap between the two. The pane's
             // edge runs on up the sides beneath the outline, so the accent fades into it.
+            // A flaring side stops on the row its curve lands on: past it the side line showed as a stray dot beyond the
+            // curve, in the extra row the pane tucks under off 100%.
             if (DividerBrush is Brush edge && BorderBrush is not SolidColorBrush)
             {
-                if (b.Left > 0) dc.DrawRectangle(edge, null, new Rect(0, r.TopLeft, b.Left, outer.Height - r.TopLeft));
-                if (b.Right > 0)
-                    dc.DrawRectangle(edge, null, new Rect(outer.Width - b.Right, r.TopRight, b.Right, outer.Height - r.TopRight));
+                double landing = Math.Min(outer.Height, Landing(Math.Round(outer.Height)).Foot);
+                double leftFoot = FlareLeft ? landing : outer.Height, rightFoot = FlareRight ? landing : outer.Height;
+                if (b.Left > 0 && leftFoot > r.TopLeft) dc.DrawRectangle(edge, null, new Rect(0, r.TopLeft, b.Left, leftFoot - r.TopLeft));
+                if (b.Right > 0 && rightFoot > r.TopRight)
+                    dc.DrawRectangle(edge, null, new Rect(outer.Width - b.Right, r.TopRight, b.Right, rightFoot - r.TopRight));
             }
             if (BorderBrush != null)
                 dc.DrawGeometry(BorderBrush, null, new CombinedGeometry(GeometryCombineMode.Exclude, outerShape, face));
@@ -59,8 +71,8 @@ namespace KillerShell.Controls
         /// old four-row pixel staircase read as a straight diagonal.
         /// </summary>
         /// <remarks>
-        /// The tab's last row must be the pane's top border row (the pane tucks into the band by 1px),
-        /// so the curve lands on that row. A tab standing on the pane's left or right edge sets FlareLeft
+        /// The curve lands on the pane's border line (FootEdge), wherever the pane tucks under the strip.
+        /// Without FootEdge it lands on the tab's last row. A tab standing on the pane's left or right edge sets FlareLeft
         /// or FlareRight false: there is no top edge to curve into, the curve falls outside the strip
         /// and is clipped, and the face fill would cut into the side line.
         /// </remarks>
@@ -75,39 +87,181 @@ namespace KillerShell.Controls
             // clipped to the tab's own rectangle and paints nothing there, so the pane's top line under the next tab
             // showed through and ran on to the tab's side (KillerPDF, Steve 2026-11-26). Out there the face takes a
             // solid color: the tab's own when it has one or is mid-blend, otherwise the content face it is laid over.
+            // An inked face takes the ink's own ground (the color the tab's ink is laid on), not the plain pane color: the
+            // pane color is the surface with no ink at all, and on Trash Polka it showed as a flat gray wedge inside each
+            // curve, lighter than the inked bar and tab around it (Steve, 2026-11-27, bottom tabs at 125%).
             Brush? outside = Background is SolidColorBrush || (_blend is { } blend && ReferenceEquals(Background, blend.Brush))
                 ? Background
-                : ContentBackground as SolidColorBrush ?? TryFindResource("ContentPaneBrush") as SolidColorBrush ?? Background;
-            if (FlareLeft) Foot(CornerRadius.TopLeft, 0, -1);
-            if (FlareRight) Foot(CornerRadius.TopRight, w - 1, 1);
+                : InkGround() ?? ContentBackground as SolidColorBrush ?? TryFindResource("ContentPaneBrush") as SolidColorBrush ?? Background;
+            if (FlareLeft && FootShape(CornerRadius.TopLeft, 0, -1, w, h) is { } left) Foot(left);
+            if (FlareRight && FootShape(CornerRadius.TopRight, w - 1, 1, w, h) is { } right) Foot(right);
 
-            // side: the side column's left x. dir: -1 curves left, 1 curves right.
-            void Foot(double radius, double side, int dir)
+            void Foot(FootParts f)
             {
-                // The stroke's outer edge takes the top corner's radius and its inner edge one less, the top's own pair,
-                // with the face on the far side of the stroke from the arc's center.
-                double r = Math.Min(radius, Math.Min(h / 2, w / 4));
-                if (r < 2) return;
-                double near = r - 1;
-                // The center sits out from the side and up from the last row, so the stroke is the side column where it
-                // leaves and the last row where it lands.
-                var center = new Point(dir > 0 ? side + 1 + near : side - near, h - 1 - near);
-                var box = new Rect(Math.Min(side, center.X), center.Y, Math.Abs(center.X - side) + (dir > 0 ? 0 : 1), h - center.Y);
-                var quarter = new RectangleGeometry(box);
-                var hole = new EllipseGeometry(center, near, near);
-                Geometry faceArea = new CombinedGeometry(GeometryCombineMode.Exclude, quarter, hole);
-                Geometry stroke = new CombinedGeometry(GeometryCombineMode.Intersect, quarter,
-                    new CombinedGeometry(GeometryCombineMode.Exclude, new EllipseGeometry(center, r, r), hole));
                 // The face runs under the stroke, so the stroke's edge never shows the strip through a seam. Inside the
-                // tab (the side column) it is the tab's own face; outside it is the pane color.
-                var column = new RectangleGeometry(new Rect(side, center.Y, 1, h - center.Y));
-                var beyond = new RectangleGeometry(dir > 0
-                    ? new Rect(side + 1, center.Y, center.X - side - 1, h - center.Y)
-                    : new Rect(center.X, center.Y, side - center.X, h - center.Y));
-                if (Background != null) dc.DrawGeometry(Background, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, column));
-                if (outside != null) dc.DrawGeometry(outside, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, beyond));
-                dc.DrawGeometry(edge, null, stroke);
+                // tab (the side column) it is the tab's own face; outside it is the pane color, under the ink and grain
+                // that reach out over it from the child (FaceBleed).
+                // The side column takes the face down to the tab's last row, over the outline's side, which is solid at
+                // the foot and otherwise showed as a dot past the curve where the pane tucks further under.
+                Geometry faceArea = new CombinedGeometry(GeometryCombineMode.Exclude, f.Quarter, f.Hole);
+                if (Background != null) dc.DrawGeometry(Background, null, new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole));
+                if (outside != null) dc.DrawGeometry(outside, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, f.Beyond));
+                dc.DrawGeometry(edge, null, f.Stroke);
             }
+        }
+
+        /// <summary>One foot's curve: the stroke, the corner box it sits in, and the face beside the tab inside it.</summary>
+        private sealed record FootParts(Geometry Quarter, Geometry Hole, Geometry Stroke, Geometry Column, Geometry Beyond, Geometry Outside);
+
+        /// <summary>
+        /// The curve on one side. side: the side column's left x. dir: -1 curves left, 1 curves right. The curve lands
+        /// on the pane's edge line where FootEdge says it runs, or on the tab's last row without one.
+        /// </summary>
+        private FootParts? FootShape(double radius, double side, int dir, double w, double h)
+        {
+            // The stroke's outer edge takes the top corner's radius and its inner edge one less, the top's own pair,
+            // with the face on the far side of the stroke from the arc's center. Where it lands, the stroke is as thick
+            // as the pane's line, so the two are one line.
+            double r = Math.Min(radius, Math.Min(h / 2, w / 4));
+            if (r < 2) return null;
+            (double foot, double row) = Landing(h);
+            double near = r - 1;
+            // The center sits out from the side and up from the landing line, so the stroke is the side column where it
+            // leaves and the pane's line where it lands.
+            var center = new Point(dir > 0 ? side + 1 + near : side - near, foot - r);
+            var box = new Rect(Math.Min(side, center.X), center.Y, Math.Abs(center.X - side) + (dir > 0 ? 0 : 1), foot - center.Y);
+            var quarter = new RectangleGeometry(box);
+            var hole = new EllipseGeometry(center, near, Math.Max(0, r - row));
+            Geometry stroke = new CombinedGeometry(GeometryCombineMode.Intersect, quarter,
+                new CombinedGeometry(GeometryCombineMode.Exclude, new EllipseGeometry(center, r, r), hole));
+            // The side column runs on to the tab's last row; beside the tab stops on the landing row.
+            var column = new RectangleGeometry(new Rect(side, center.Y, 1, h - center.Y));
+            var beyond = new RectangleGeometry(dir > 0
+                ? new Rect(side + 1, center.Y, center.X - side - 1, foot - center.Y)
+                : new Rect(center.X, center.Y, side - center.X, foot - center.Y));
+            // Past the stroke: the side column and the stretch beside the tab, which the child's ink and grain cover.
+            Geometry outsideStroke = new CombinedGeometry(GeometryCombineMode.Exclude,
+                new CombinedGeometry(GeometryCombineMode.Union, beyond, column), new EllipseGeometry(center, r, r));
+            return new FootParts(quarter, hole, stroke, column, beyond, outsideStroke);
+        }
+
+        public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
+            nameof(FootEdge), typeof(Border), typeof(TabSurfaceBorder),
+            new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
+        /// <summary>
+        /// The pane whose edge line the foot's curves land on (FilePane.TabFootEdge). Where that line runs is measured, not
+        /// worked out: off 100% the pane tucks a stroke further under the strip (DualPane.SetPaneMargin) and the app size is
+        /// a zoom with layout rounding off, so the line sits a fraction of a device row from any whole unit. A curve
+        /// placed in whole units landed half a row off it, a blocky ear one pixel above the line at each foot
+        /// (Steve, 2026-11-27, bottom tabs at 125%).
+        /// </summary>
+        public Border? FootEdge
+        {
+            get => (Border?)GetValue(FootEdgeProperty);
+            set => SetValue(FootEdgeProperty, value);
+        }
+
+        // The pane's line in the tab's own units: the far edge (where the curve lands) and its thickness. NaN when unmeasured.
+        private double _footLine = double.NaN, _footRow = 1;
+
+        /// <summary>Where the curve lands: the measured line, or the tab's last row.</summary>
+        private (double Foot, double Row) Landing(double h)
+            => double.IsNaN(_footLine) ? (h, 1) : (_footLine, _footRow);
+
+        private void OnLayoutUpdated(object? sender, EventArgs e) => MeasureFoot();
+
+        /// <summary>Finds the pane's line in the tab's units, and re-lays the tab when it moved.</summary>
+        private void MeasureFoot()
+        {
+            double line = double.NaN, row = 1;
+            if (FootEdge is { } pane && Flares(out CornerRadius r, out _) && ActualHeight > 0 && pane.ActualHeight > 0
+                && PresentationSource.FromVisual(this) is { RootVisual: { } root, CompositionTarget: { } target }
+                && PresentationSource.FromVisual(pane) != null)
+            {
+                try
+                {
+                    double h = Math.Round(ActualHeight), ph = pane.ActualHeight;
+                    // The tab stands on the side of the pane its foot is nearer; the line is that side's border.
+                    bool top = TransformToVisual(pane).Transform(new Point(0, h)).Y < ph / 2;
+                    Thickness b = pane.BorderThickness;
+                    double t = top ? b.Top : b.Bottom;
+                    GeneralTransform toRoot = pane.TransformToAncestor(root);
+                    GeneralTransform toTab = root.TransformToDescendant(this) ?? throw new InvalidOperationException();
+                    // The pane draws its line one whole device row per unit of thickness, from its outer edge rounded to
+                    // the nearest device row: at 125% the edge at 61.25 draws on row 61 and the edge at 653.75 on row
+                    // 653, never across two. The curve lands on that same band, in the tab's own units.
+                    double dpi = target.TransformToDevice.M22;
+                    if (!(dpi > 0)) throw new InvalidOperationException();
+                    double outer = toRoot.Transform(new Point(0, top ? 0 : ph)).Y * dpi;
+                    double inward = toRoot.Transform(new Point(0, top ? t : ph - t)).Y * dpi - outer;
+                    double edge = Math.Floor(outer + 0.5), rows = Math.Max(1, Math.Round(Math.Abs(inward)));
+                    double Local(double device) => toTab.Transform(new Point(0, device / dpi)).Y;
+                    double a = Local(edge), z = Local(edge + Math.Sign(inward) * rows);
+                    double far = Math.Max(a, z), near = Math.Min(a, z);
+                    // Only a line at the foot counts: a pane edge anywhere else (mid-move, a tab in another strip) leaves
+                    // the curve on the tab's last row.
+                    double radius = Math.Max(r.TopLeft, r.TopRight);
+                    if (t > 0 && far - near > 0 && far > h - radius / 2 && far <= h + 4)
+                    {
+                        line = far;
+                        row = far - near;
+                    }
+                }
+                catch (InvalidOperationException)
+                {
+                    // Not in the same tree yet, or the tab is squashed flat mid-animation.
+                }
+            }
+            bool same = double.IsNaN(line) ? double.IsNaN(_footLine)
+                : !double.IsNaN(_footLine) && Math.Abs(line - _footLine) < 0.001 && Math.Abs(row - _footRow) < 0.001;
+            if (same) return;
+            _footLine = line;
+            _footRow = row;
+            InvalidateArrange();
+            InvalidateVisual();
+        }
+
+        private static readonly DependencyPropertyKey FaceBleedPropertyKey = DependencyProperty.RegisterReadOnly(
+            nameof(FaceBleed), typeof(Thickness), typeof(TabSurfaceBorder), new PropertyMetadata(new Thickness(0)));
+        public static readonly DependencyProperty FaceBleedProperty = FaceBleedPropertyKey.DependencyProperty;
+        /// <summary>
+        /// How far the face's ink and grain reach out past each side, under the foot's curves (negative, for a Margin).
+        /// The face beside the tab inside each curve is face too: a solid fill there showed as a flat patch in the middle
+        /// of the textured ink and grain around it (Steve, 2026-11-27). The child is clipped to the face plus those two
+        /// stretches, so nothing else of it shows.
+        /// </summary>
+        public Thickness FaceBleed => (Thickness)GetValue(FaceBleedProperty);
+
+        private bool Flares(out CornerRadius r, out Thickness b)
+        {
+            r = CornerRadius; b = BorderThickness;
+            return !RetroBottomEdges && (r.TopLeft > 0 || r.TopRight > 0) && r.BottomLeft <= 0 && r.BottomRight <= 0
+                   && b.Top > 0 && b.Left > 0 && b.Right > 0;
+        }
+
+        private void UpdateFaceBleed()
+        {
+            var bleed = Flares(out CornerRadius r, out _)
+                ? new Thickness(FlareLeft && r.TopLeft >= 2 ? -r.TopLeft : 0, 0, FlareRight && r.TopRight >= 2 ? -r.TopRight : 0, 0)
+                : new Thickness(0);
+            if (FaceBleed != bleed) SetValue(FaceBleedPropertyKey, bleed);
+        }
+
+        /// <summary>The solid ground under the tab's ink while a theme motif paints it, or null.</summary>
+        private Brush? InkGround()
+            => InkBrushKey is { Length: > 0 } key && TryFindResource("ThemeMotif") is true && !SystemParameters.HighContrast
+               && !KillerFamily.Accessibility.HighContrastResources.GetIsActive(this)
+                ? TryFindResource(key) as SolidColorBrush
+                : null;
+
+        public static readonly DependencyProperty InkBrushKeyProperty = DependencyProperty.Register(
+            nameof(InkBrushKey), typeof(string), typeof(TabSurfaceBorder),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+        /// <summary>The resource key the tab's ink is laid on (FilePane.ActiveTabInkBrush). The foot's curve fills with it.</summary>
+        public string? InkBrushKey
+        {
+            get => (string?)GetValue(InkBrushKeyProperty);
+            set => SetValue(InkBrushKeyProperty, value);
         }
 
         /// <summary>
@@ -162,11 +316,35 @@ namespace KillerShell.Controls
                 {
                     // The same inputs give the same shape, so keep it and the render pass it
                     // would otherwise invalidate.
-                    var key = (new Rect(-p.Left, -p.Top, w, h), Math.Max(0, r.TopLeft - 1), Math.Max(0, r.TopRight - 1));
-                    if (_clipKey != key || child.Clip == null || !ReferenceEquals(child.Clip, _clipShape))
+                    var key = (new Rect(-p.Left, -p.Top, w, h), Math.Max(0, r.TopLeft - 1), Math.Max(0, r.TopRight - 1),
+                        FlareLeft, FlareRight, _footLine, _footRow);
+                    if (!_clipKey.Equals(key) || child.Clip == null || !ReferenceEquals(child.Clip, _clipShape))
                     {
                         _clipKey = key;
-                        _clipShape = TopRounded(key.Item1, key.Item2, key.Item3);
+                        // The face, plus the stretch beside the tab inside each foot's curve when the foot flares, which
+                        // the ink and grain reach out over (FaceBleed). In the child's own coordinates.
+                        Geometry face = TopRounded(key.Item1, key.Item2, key.Item3);
+                        double fw = Math.Round(arranged.Width), fh = Math.Round(arranged.Height);
+                        if (Flares(out _, out _))
+                        {
+                            var shape = new GeometryGroup { FillRule = FillRule.Nonzero };
+                            shape.Children.Add(face);
+                            var shift = new TranslateTransform(-b.Left - p.Left, -b.Top - p.Top);
+                            foreach (var foot in new[]
+                                     {
+                                         FlareLeft ? FootShape(r.TopLeft, 0, -1, fw, fh) : null,
+                                         FlareRight ? FootShape(r.TopRight, fw - 1, 1, fw, fh) : null,
+                                     })
+                                if (foot != null)
+                                {
+                                    Geometry placed = foot.Outside.Clone();
+                                    placed.Transform = shift;
+                                    shape.Children.Add(placed);
+                                }
+                            shape.Freeze();
+                            face = shape;
+                        }
+                        _clipShape = face;
                         child.Clip = _clipShape;
                     }
                 }
@@ -174,7 +352,7 @@ namespace KillerShell.Controls
             return arranged;
         }
 
-        private (Rect, double, double)? _clipKey;
+        private (Rect, double, double, bool, bool, double, double)? _clipKey;
         private Geometry? _clipShape;
 
         private static Geometry TopRounded(Rect rect, double left, double right)
@@ -345,6 +523,9 @@ namespace KillerShell.Controls
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
+            if (e.Property == CornerRadiusProperty || e.Property == BorderThicknessProperty || e.Property == FlareLeftProperty
+                || e.Property == FlareRightProperty || e.Property == RetroBottomEdgesProperty)
+                UpdateFaceBleed();
             if (e.Property != ThemeMotif.PartProperty || e.NewValue is not MotifPart part || part == MotifPart.None) return;
             ClearValue(ThemeMotif.PartProperty);
             ClearValue(ThemeMotif.BaseBrushProperty);

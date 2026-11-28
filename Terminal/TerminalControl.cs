@@ -30,6 +30,8 @@ namespace KillerShell.Terminal
     internal sealed partial class TerminalControl : FrameworkElement
     {
         private const double LeftInset = 4;
+        // The first row sat right on the pane's top edge (Steve, 2026-11-27); it gets the same 4px as the left side.
+        private const double TopInset = 4;
         // Control characters are built from CODEPOINTS, the same convention the MDL2 glyphs
         // elsewhere in this project use. A literal escape byte in a string is invisible in an
         // editor, cannot be grepped, and does not survive an encoding round trip.
@@ -606,10 +608,10 @@ namespace KillerShell.Terminal
             // emit its first prompt before that first measure, and shrinking the buffer to 1x1
             // here pushes the entire prompt into scrollback. The PTY remains alive and accepts
             // input, which is why the tab then looks blank except for its cursor.
-            if (ActualWidth <= LeftInset || ActualHeight <= 0) return;
+            if (ActualWidth <= LeftInset || ActualHeight <= TopInset) return;
 
             int cols = Math.Max(1, (int)(Math.Max(0, ActualWidth - LeftInset) / _cellW));
-            int rows = Math.Max(1, (int)(ActualHeight / _cellH));
+            int rows = Math.Max(1, (int)((ActualHeight - TopInset) / _cellH));
 
             if (cols != _buf.Cols || rows != _buf.Rows)
             {
@@ -675,7 +677,7 @@ namespace KillerShell.Terminal
             if (_glyphs == null) return;
 
             int first = Math.Max(0, _buf.ScrollbackCount - _scroll);
-            dc.PushTransform(new TranslateTransform(LeftInset, 0));
+            dc.PushTransform(new TranslateTransform(LeftInset, TopInset));
 
             for (int r = 0; r < _buf.Rows; r++)
             {

@@ -690,6 +690,9 @@ namespace KillerShell
             set => SetValue(ActiveTabInkScreenProperty, value);
         }
 
+        /// <summary>The pane whose edge line the active tab's foot curves land on (TabSurfaceBorder.FootEdge).</summary>
+        public Border TabFootEdge => ResultsPane;
+
         public static readonly DependencyProperty MenuBarContentBrushProperty = DependencyProperty.Register(
             nameof(MenuBarContentBrush), typeof(Brush), typeof(FilePane), new PropertyMetadata(null));
 

@@ -46,6 +46,9 @@ public static class DetailsTabJoinScenario
         for (int i = 0; i < 3 && !(pane.DetailsPaneOpen && !pane.DetailsPaneOnRight); i++)
             window.DetailsPaneToggle_Click(pane);
         Assert.True(pane.DetailsPaneOpen && !pane.DetailsPaneOnRight, "Details must sit at the bottom, on the strip.");
+        // The location row moves down with bottom tabs and sits between the panel and the strip, so the panel meets the
+        // tabs only with the bar put away (Alt+M).
+        window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
 
         var edge = pane.DetailsPaneBottomEdge;
         foreach (int index in new[] { 1, 0 })

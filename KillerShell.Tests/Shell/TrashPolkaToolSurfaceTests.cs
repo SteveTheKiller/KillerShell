@@ -57,8 +57,11 @@ public static class TrashPolkaToolSurfaceScenario
         var failures = new List<string>();
         Measure("100-top");
         window.ApplyAppScale(1.25);
+        Measure("125-top");
         window.SetTabPlacement(bottom: true, persist: false);
         Measure("125-bottom");
+        window.ApplyAppScale(1.1);
+        Measure("110-bottom");
 
         string? evidence = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (!string.IsNullOrEmpty(evidence))

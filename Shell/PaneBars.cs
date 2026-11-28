@@ -59,11 +59,16 @@ namespace KillerShell.Shell
             pane.RefreshBottomTabPeek();
             var t = pane.Active;
             if (t == null) return;
-            bool bottom = Grid.GetRow(pane.TabBar) == 2;
+            ApplyBarPlacement(pane);   // TabPlacement.cs: the bars follow a bottom tab row
+            // Bars sit against the tab row on either side now, so a bottom tab meets the page's foot only while
+            // Alt+M has the bar put away; otherwise it joins its bar exactly as a top tab does.
+            bool tabsBelow = Grid.GetRow(pane.TabBar) == 2;
+            bool bottom = tabsBelow && pane.MenuBarHidden;
             if (WearsLocationRow(t))
             {
-                FrameworkElement content = !bottom && pane.ViewMode == 2 ? pane.DetailsHeader : pane.ResultsSurface;
-                if (bottom)
+                // What the tab meets with the bar put away: the details header on top, the page's foot below.
+                FrameworkElement content = !tabsBelow && pane.ViewMode == 2 ? pane.DetailsHeader : pane.ResultsSurface;
+                if (tabsBelow)
                 {
                     // The summary spans the bottom edge; side details leave the listing beside it.
                     if (pane.PaneStatusBar.Visibility == Visibility.Visible)
@@ -72,18 +77,17 @@ namespace KillerShell.Shell
                         content = pane.DetailsPane;
                 }
                 Bind(FilePane.MenuBarContentBrushProperty, content, "Background");
-                Bind(FilePane.MenuBarShownBrushProperty, bottom ? content : pane.LocationRow, "Background");
+                Bind(FilePane.MenuBarShownBrushProperty, pane.LocationRow, "Background");
             }
             else if (t.Term != null)
             {
                 Bind(FilePane.MenuBarContentBrushProperty, t.Term, nameof(Terminal.TerminalControl.ScreenBackground));
-                if (bottom) Bind(FilePane.MenuBarShownBrushProperty, t.Term, nameof(Terminal.TerminalControl.ScreenBackground));
-                else Bind(FilePane.MenuBarShownBrushProperty, pane.TerminalBarRow, "Background");
+                Bind(FilePane.MenuBarShownBrushProperty, pane.TerminalBarRow, "Background");
             }
             else if (t.Editor != null)
             {
                 Bind(FilePane.MenuBarContentBrushProperty, t.Editor, "Background");
-                Bind(FilePane.MenuBarShownBrushProperty, bottom ? (FrameworkElement)t.Editor : pane.EditorBarRow, "Background");
+                Bind(FilePane.MenuBarShownBrushProperty, pane.EditorBarRow, "Background");
             }
             else
             {
@@ -100,8 +104,9 @@ namespace KillerShell.Shell
             else
                 pane.ClearValue(FilePane.MenuBarContentForegroundProperty);
 
-            // The active tab's ink paints the surface it joins. A top row meets the page's bar (the location,
-            // shell or document row); a bottom row, or a listing whose location row is put away, meets the page.
+            // The active tab's ink paints the surface it joins: the page's bar (the location, shell or document row)
+            // on either side; a listing whose location row is put away, or any bottom tab with its bar put away,
+            // meets the page.
             // A bottom listing whose status row or bottom details are showing meets the frame's menu surface, not
             // the list (the frame and DetailsPane are MenuBackgroundBrush, the list is ListPaneBrush).
             bool meetsFrame = bottom && WearsLocationRow(t)

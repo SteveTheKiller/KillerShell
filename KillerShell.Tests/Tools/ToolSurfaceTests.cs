@@ -68,7 +68,8 @@ public static class ToolTableSurfaceScenario
             Assert.InRange(Math.Abs(well.TranslatePoint(new Point(well.ActualWidth, 0), control).X - control.ActualWidth), 0, 0.1);
             var band = MenuBarTabBlendScenario.Descendants<Border>(well).Single(b => b.Name == "ToolTableHeaderBand");
             Assert.Equal(well.ActualWidth, band.ActualWidth, 1);
-            Assert.Same(control.FindResource("TableHeaderBrush"), band.Background);
+            // The header row is the bar's own face, so bar, active tab and header read as one band.
+            Assert.Same(control.FindResource("PaneBrush"), band.Background);
             Assert.Same(control.FindResource("HeaderLineBrush"), band.BorderBrush);
             Assert.Equal(new CornerRadius(0), band.CornerRadius);
             var headers = MenuBarTabBlendScenario.Descendants<DataGridColumnHeader>(grid).Where(h => h.ActualWidth > 0).ToArray();
@@ -77,7 +78,10 @@ public static class ToolTableSurfaceScenario
             {
                 var face = (Border)header.Template.FindName("hdrBg", header);
                 Assert.Equal(new CornerRadius(0), face.CornerRadius);
-                Assert.Contains(MenuBarTabBlendScenario.Descendants<Border>(header), b => b.Name == "ToolTableHeaderGrain");
+                Assert.Equal(Colors.Transparent, Assert.IsType<SolidColorBrush>(face.Background).Color);
+                var grain = Assert.Single(MenuBarTabBlendScenario.Descendants<Border>(header), b => b.Name == "ToolTableHeaderGrain");
+                // At rest the band's grain shows through the clear face; the header's own layer waits for hover.
+                Assert.Equal(Visibility.Collapsed, grain.Visibility);
             }
         }
     }
@@ -150,18 +154,28 @@ public static class ActiveTabSurfaceScenario
             window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
             Matches(shell, terminal.ScreenBackground);
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
+            // Bottom tabs take the bars down with them, so a bottom tab still joins its bar; only with the bar
+            // put away does it meet the page's foot.
             PlaceTabs(bottom: true);
+            Assert.Equal(1, Grid.GetRow(pane.TerminalBarRow));
+            Matches(shell, pane.TerminalBarRow.Background);
+            window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
             Matches(shell, terminal.ScreenBackground);
             var terminalTitle = MenuBarTabBlendScenario.Descendants<TextBlock>(MenuBarTabBlendScenario.TabBorder(pane, shell))
                 .Single(text => text.Name == "tabLbl");
             Assert.Same(terminal.ScreenForeground, terminalTitle.Foreground);
+            window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
 
             MenuBarTabBlendScenario.SelectTab(pane, folder);
             pane.ViewDetailsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Matches(folder, pane.ResultsSurface.Background);
+            Assert.Equal(Dock.Bottom, DockPanel.GetDock(pane.LocationRow));
+            Matches(folder, pane.LocationRow.Background);
             MenuBarTabBlendScenario.SelectTab(pane, document);
-            Matches(document, editor.Background);
+            Assert.Equal(1, Grid.GetRow(pane.EditorBarRow));
+            Matches(document, pane.EditorBarRow.Background);
             PlaceTabs(bottom: false);
+            Assert.Equal(Dock.Top, DockPanel.GetDock(pane.LocationRow));
+            Assert.Equal(0, Grid.GetRow(pane.EditorBarRow));
             Matches(document, pane.EditorBarRow.Background);
 
             var task = new SearchTab("Processes") { Procs = processes };
@@ -170,6 +184,12 @@ public static class ActiveTabSurfaceScenario
             Matches(task, processes.Background);
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
             Matches(task, processes.Background);
+            // The filter bar follows a bottom tab row, under the table and its status line, and comes back up.
+            var filterBar = processes.Children.OfType<Grid>().Single(g => Grid.GetRow(g) == 0 && Grid.GetRowSpan(g) == 1);
+            PlaceTabs(bottom: true);
+            Assert.Equal(processes.RowDefinitions.Count - 1, Grid.GetRow(filterBar));
+            PlaceTabs(bottom: false);
+            Assert.Equal(0, Grid.GetRow(filterBar));
         }
         finally { processes.Shutdown(); terminal.Close(); MainWindow.DemoMode = false; }
 

@@ -222,6 +222,8 @@ namespace KillerShell.Tools
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // find bar (collapsed)
             RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // status line
+            // The address and find bars follow bottom tabs, find bar above (ToolTabChrome.PlaceBars).
+            ToolTabChrome.SetBarRows(this, 2);
 
             // Grain over the opaque PaneBrush root, spanning all four rows. The opaque root is
             // what hides PaneContent's own grain layer, so this tab was the flat, textureless
@@ -323,7 +325,7 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         private Grid BuildToolbar(out Border pathHost, out TextBlock pathDisplay, out TextBox pathEdit)
         {
-            var bar = new Grid { Margin = new Thickness(8, 8, 8, 6) };
+            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
             // No background of its own. It carried an opaque PaneBrush to cover the darker
             // MenuBackgroundBrush that used to show in its margins, but the control's root Grid
             // paints PaneBrush behind everything already, and WrapBar's face is PaneBrush too -

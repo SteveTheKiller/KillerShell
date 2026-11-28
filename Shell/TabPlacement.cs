@@ -158,6 +158,7 @@ namespace KillerShell.Shell
         private void ApplyTabPlacementChrome(FilePane pane)
         {
             bool bottom = TabsAtBottom && pane.TabBar.Visibility == Visibility.Visible;
+            ApplyBarPlacement(pane);
             Transform tabTransform = bottom ? BottomTabTransform : Transform.Identity;
             if (!ReferenceEquals(pane.TabBar.Resources["TabPlacementTransform"], tabTransform))
                 pane.TabBar.Resources["TabPlacementTransform"] = tabTransform;
@@ -213,7 +214,8 @@ namespace KillerShell.Shell
             if (!bottom) return;
 
             pane.ResultsPane.CornerRadius = TabSideCorners(pane, bottom: true);   // Tabs.cs
-            pane.ScopeBar.CornerRadius = new CornerRadius(BarRadius, 0, 0, 0);
+            // The location row sits against the tabs below, so its scope box has no pane corner to follow.
+            pane.ScopeBar.CornerRadius = new CornerRadius(0);
             pane.ResultsPane.BorderThickness = ReverseVertical(pane.ResultsPane.BorderThickness);
             if (ThemeManager.Current == Theme.SE98)
             {
@@ -239,6 +241,38 @@ namespace KillerShell.Shell
                 pane.PaneBevelOuterLight.Margin = WithBottom(pane.PaneBevelOuterLight.Margin, -2);
                 pane.PaneBevelInnerLight.Margin = WithBottom(pane.PaneBevelInnerLight.Margin, -1);
             }
+        }
+
+        /// <summary>
+        /// With the tab row along the bottom, every bar moves down with it (Steve, 2026-11-27): the folder location
+        /// row, the shell and editor bars and the tool tabs' own bars, so the active tab still joins its bar the way
+        /// it does on top. The status row and a bottom details panel stay above the bar. The 1px rule under each bar
+        /// becomes a rule over it, and the button rows trade their top and bottom gaps to stay 4px off the edges.
+        /// Idempotent; runs on placement changes and on every tab switch, so a tool tab opened later follows too.
+        /// </summary>
+        private void ApplyBarPlacement(FilePane pane)
+        {
+            bool bottom = TabsAtBottom && pane.TabBar.Visibility == Visibility.Visible;
+            DockPanel.SetDock(pane.LocationRow, bottom ? Dock.Bottom : Dock.Top);
+            foreach (var rule in new[] { pane.LocationUnderline, pane.TerminalBarRow, pane.EditorBarRow })
+            {
+                rule.SetResourceReference(Border.BorderThicknessProperty, "BarUnderlineThickness");
+                if (bottom) rule.BorderThickness = ReverseVertical(rule.BorderThickness);
+            }
+            // 4px above the 24px buttons and 4px plus the rule below; flipped when the rule is on top.
+            pane.NavStrip.Margin = bottom ? new Thickness(4, 5, 0, 4) : new Thickness(4, 4, 0, 5);
+            pane.ToolStrip.Margin = bottom ? new Thickness(8, 5, 4, 4) : new Thickness(8, 4, 4, 5);
+            pane.ScopeBar.Padding = bottom ? new Thickness(6, 6, 8, 5) : new Thickness(6, 5, 8, 6);
+
+            foreach (var host in new[] { pane.TerminalHost, pane.EditorHost })
+            {
+                Tools.ToolTabChrome.SetBarRows(host, 1);
+                Tools.ToolTabChrome.PlaceBars(host, bottom);
+            }
+            if (pane.Active is { } t
+                && ((Grid?)t.Procs ?? (Grid?)t.Events ?? (Grid?)t.Registry ?? (Grid?)t.Storage) is { } tool)
+                Tools.ToolTabChrome.PlaceBars(tool, bottom);
+            UpdateDetailsTabJoin(pane);   // Tabs.cs: the panel's foot rule depends on the bar below it
         }
 
         private static Thickness WithBottom(Thickness value, double bottom)

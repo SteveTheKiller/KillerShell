@@ -95,7 +95,7 @@ namespace KillerShell.Terminal
                 : System.Windows.Controls.Primitives.PlacementMode.MousePoint;
             _menu.PlacementRectangle = keyboard
                 ? new Rect(LeftInset + _buf.CursorCol * _cellW,
-                    Math.Min((_buf.CursorRow + _scroll) * _cellH, Math.Max(0, ActualHeight - _cellH)),
+                    Math.Min(TopInset + (_buf.CursorRow + _scroll) * _cellH, Math.Max(0, ActualHeight - _cellH)),
                     _cellW, _cellH)
                 : Rect.Empty;
             _menu.IsOpen = true;

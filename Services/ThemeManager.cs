@@ -886,13 +886,15 @@ namespace KillerShell.Services
             SetIfAbsent("DetailsPaneBorderThickness", new Thickness(0, 1, 0, 0));
             SetIfAbsent("DetailsDividerWidth", 1.0);
             // The tab's outer margin. Default is the literal it replaced; a flat theme opens a 2px
-            // gap on the right so both chamfered corners are visible against the band.
-            SetIfAbsent("TabMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabActiveMargin", new Thickness(0, 3, 0, 0));
-            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 3, 0, 1));
-            SetIfAbsent("TabActiveFirstMargin", new Thickness(0, 3, 0, 0));
-            SetIfAbsent("TabActiveLastMargin", new Thickness(0, 3, 0, 0));
+            // gap on the right so both chamfered corners are visible against the band. No top gap: the
+            // 3px it had read as dead room between the title bar and the tabs and pushed the page down
+            // with them (Steve, 2026-11-27). 98SE sets its own.
+            SetIfAbsent("TabMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabActiveMargin", new Thickness(0, 0, 0, 0));
+            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 0, 0, 1));
+            SetIfAbsent("TabActiveFirstMargin", new Thickness(0, 0, 0, 0));
+            SetIfAbsent("TabActiveLastMargin", new Thickness(0, 0, 0, 0));
             SetIfAbsent("TabActiveOnlyMargin", new Thickness(0, 3, 0, 0));
             SetIfAbsent("TabActiveOuterOutlineMargin", new Thickness(0));
             SetIfAbsent("TabInactiveOuterOutlineMargin", new Thickness(0));

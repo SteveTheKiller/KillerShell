@@ -59,6 +59,41 @@ namespace KillerShell.Tools
             return host;
         }
 
+        /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>
+        internal static readonly DependencyProperty BarRowsProperty = DependencyProperty.RegisterAttached(
+            "BarRows", typeof(int), typeof(ToolTabChrome), new PropertyMetadata(0));
+        private static readonly DependencyProperty BarsAtBottomProperty = DependencyProperty.RegisterAttached(
+            "BarsAtBottom", typeof(bool), typeof(ToolTabChrome), new PropertyMetadata(false));
+
+        internal static void SetBarRows(Grid root, int rows) => root.SetValue(BarRowsProperty, rows);
+
+        /// <summary>
+        /// Tabs along the bottom take the tool's bars down with them, so the active tab still joins its bar (Steve,
+        /// 2026-11-27). The bar rows go last in reverse order, the main bar against the tabs and the find bar above it,
+        /// and every other row moves up by as many. A layer spanning every row, the grain, stays where it is.
+        /// </summary>
+        internal static void PlaceBars(Grid root, bool bottom)
+        {
+            int k = (int)root.GetValue(BarRowsProperty);
+            int n = root.RowDefinitions.Count;
+            if (k <= 0 || k >= n || (bool)root.GetValue(BarsAtBottomProperty) == bottom) return;
+            // Old row -> new row going down; the inverse coming back up.
+            int Down(int r) => r >= k ? r - k : n - 1 - r;
+            int Up(int r) => r < n - k ? r + k : n - 1 - r;
+            System.Func<int, int> map = bottom ? Down : Up;
+
+            var defs = new RowDefinition[n];
+            for (int r = 0; r < n; r++) defs[map(r)] = root.RowDefinitions[r];
+            root.RowDefinitions.Clear();
+            foreach (var def in defs) root.RowDefinitions.Add(def);
+            foreach (UIElement child in root.Children)
+            {
+                if (Grid.GetRowSpan(child) >= n) continue;
+                Grid.SetRow(child, map(Grid.GetRow(child)));
+            }
+            root.SetValue(BarsAtBottomProperty, bottom);
+        }
+
         /// <summary>Trash Polka: the tool tab's PaneBrush root shows its window-pinned stretch of the ink at the
         /// screen strength (ThemeMotif.Screen), under the tables' translucent rows. Other themes keep the plain
         /// pane. Processes, Services, Events, Registry and Storage all take it (Steve 2026-11-21).</summary>
@@ -101,7 +136,9 @@ namespace KillerShell.Tools
             // Trash Polka stops the table short of the well's foot (ToolTableInset), so the rows, their dividers and
             // their stripes never sit on the edge where a bottom tab row joins the page; the inked page meets it.
             table.SetResourceReference(FrameworkElement.MarginProperty, "ToolTableInset");
+            // The column headers are clear, so the band below paints the whole header row, grain included.
             var headerStyle = new Style(typeof(DataGridColumnHeader), table.ColumnHeaderStyle);
+            headerStyle.Setters.Add(new Setter(Control.BackgroundProperty, System.Windows.Media.Brushes.Transparent));
             headerStyle.Setters.Add(new EventSetter(FrameworkElement.LoadedEvent,
                 new RoutedEventHandler(TableHeader_Loaded)));
             table.ColumnHeaderStyle = headerStyle;
@@ -117,12 +154,20 @@ namespace KillerShell.Tools
             };
             band.SetBinding(FrameworkElement.HeightProperty,
                 new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });
-            band.SetResourceReference(Border.BackgroundProperty, "TableHeaderBrush");
+            // The header row is the bar's own face: PaneBrush, and the menu tier's window-pinned ink on Trash Polka,
+            // so the bar, the active tab and the column header read as one band (Steve, 2026-11-27). It was
+            // TableHeaderBrush, a second shade that sat between the bar and the rows like a stray strip.
+            band.SetResourceReference(Border.BackgroundProperty, "PaneBrush");
+            Controls.ThemeMotif.SetBaseBrush(band, "PaneBrush");
+            Controls.ThemeMotif.SetMotifBrush(band, "MenuBackgroundBrush");
+            Controls.ThemeMotif.SetPart(band, Controls.MotifPart.Window);
             band.SetResourceReference(Border.BorderBrushProperty, "HeaderLineBrush");
             host.Children.Insert(1, band);
             return host;
         }
 
+        // A header's own grain shows only while its face paints something (hover, pressed): at rest the face is clear
+        // and the band's grain already shows through, so a second layer would double the texture.
         private static void TableHeader_Loaded(object sender, RoutedEventArgs e)
         {
             var header = (DataGridColumnHeader)sender;
@@ -135,6 +180,11 @@ namespace KillerShell.Tools
             // Undo the header's text inset so grain reaches the same edges as its face.
             grain.Margin = new Thickness(-face.Padding.Left, -face.Padding.Top, -face.Padding.Right, -face.Padding.Bottom);
             content.Children.Insert(0, grain);
+            void Sync() => grain.Visibility = face.Background is System.Windows.Media.SolidColorBrush { Color.A: 0 } or null
+                ? Visibility.Collapsed : Visibility.Visible;
+            Sync();
+            System.ComponentModel.DependencyPropertyDescriptor.FromProperty(Border.BackgroundProperty, typeof(Border))
+                .AddValueChanged(face, (_, _) => Sync());
         }
 
         private static Border Edge(string brushKey, string thicknessKey, int z)

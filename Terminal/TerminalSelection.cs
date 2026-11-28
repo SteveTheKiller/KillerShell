@@ -27,7 +27,7 @@ namespace KillerShell.Terminal
         private void CellAt(Point p, out int line, out int col)
         {
             int first = Math.Max(0, _buf.ScrollbackCount - _scroll);
-            int row = _cellH > 0 ? (int)(p.Y / _cellH) : 0;
+            int row = _cellH > 0 ? (int)Math.Floor((p.Y - TopInset) / _cellH) : 0;
             line = first + Math.Max(0, Math.Min(_buf.Rows - 1, row));
 
             // Rounded, not truncated: a click past the middle of a cell belongs to the NEXT

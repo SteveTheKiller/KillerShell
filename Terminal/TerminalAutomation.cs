@@ -305,8 +305,8 @@ namespace KillerShell.Terminal
                     int from = Math.Max(0, Math.Min(Terminal._buf.Cols, line == l1 ? _startCol : 0));
                     int to = Math.Max(0, Math.Min(Terminal._buf.Cols, line == l2 ? _endCol : Terminal._buf.Cols));
                     if (to < from) continue;
-                    Point first = Terminal.PointToScreen(new Point(LeftInset + from * Terminal._cellW, (line - visible) * Terminal._cellH));
-                    Point last = Terminal.PointToScreen(new Point(LeftInset + to * Terminal._cellW, (line - visible + 1) * Terminal._cellH));
+                    Point first = Terminal.PointToScreen(new Point(LeftInset + from * Terminal._cellW, TopInset + (line - visible) * Terminal._cellH));
+                    Point last = Terminal.PointToScreen(new Point(LeftInset + to * Terminal._cellW, TopInset + (line - visible + 1) * Terminal._cellH));
                     result.Add(first.X); result.Add(first.Y); result.Add(Math.Max(1, last.X - first.X)); result.Add(last.Y - first.Y);
                 }
                 return result.ToArray();

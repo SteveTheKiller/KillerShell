@@ -162,6 +162,7 @@ namespace KillerShell.Tools
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // breadcrumb
             RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) }); // the map
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // storage-info footer
+            ToolTabChrome.SetBarRows(this, 1);   // the scan bar follows bottom tabs (ToolTabChrome.PlaceBars)
 
             this.SetResourceReference(BackgroundProperty, "PaneBrush");
             ToolTabChrome.Ink(this);

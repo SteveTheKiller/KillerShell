@@ -89,6 +89,7 @@ namespace KillerShell.Tools
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            ToolTabChrome.SetBarRows(this, 1);   // the filter bar follows bottom tabs (ToolTabChrome.PlaceBars)
 
             // PaneBrush on the root, exactly like RegistryEditorControl: this control sits on
             // ResultsSurface's MenuBackgroundBrush, a full step darker than the pane, so with no
@@ -154,7 +155,7 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         private Grid BuildToolbar(out ComboBox logBox, out ComboBox levelBox, out TextBox filterBox)
         {
-            var bar = new Grid { Margin = new Thickness(8, 8, 8, 6) };
+            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });

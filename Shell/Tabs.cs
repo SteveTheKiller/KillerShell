@@ -210,10 +210,13 @@ namespace KillerShell.Shell
             // With nothing under the panel (tabs on top, no search summary) the pane's own 1px
             // border is the bottom edge, and drawing this rule too doubled it to 2px. Hidden, not
             // Collapsed, so ActualWidth survives for the clip math below.
-            bool stripBelow = Grid.GetRow(pane.TabBar) == 2 && pane.TabBar.Visibility == Visibility.Visible;
+            // A bottom strip's location row sits between the panel and the tabs with its own top rule
+            // (TabPlacement.cs ApplyBarPlacement), so the panel meets the tabs only while that row is put away.
+            bool stripBelow = Grid.GetRow(pane.TabBar) == 2 && pane.TabBar.Visibility == Visibility.Visible
+                && pane.MenuBarHidden;
             edge.Visibility = stripBelow || pane.PaneStatusBar.Visibility == Visibility.Visible
                 ? Visibility.Visible : Visibility.Hidden;
-            if (Grid.GetRow(pane.TabBar) != 2 || pane.TabBar.Visibility != Visibility.Visible || pane.Active == null
+            if (!stripBelow || pane.Active == null
                 || pane.PaneStatusBar.Visibility == Visibility.Visible || edge.ActualWidth <= 0
                 || pane.TabStrip.ItemContainerGenerator.ContainerFromItem(pane.Active) is not FrameworkElement activeTab
                 || activeTab.ActualWidth <= 0)

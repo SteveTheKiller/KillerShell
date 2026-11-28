@@ -40,6 +40,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - File tabs take KillerPDF's shape. The active tab has 8px rounded top corners, an outline that curves out into the pane at its foot, and an accent line along its foot instead of a ring around it. The tab beside it drops its divider, since the outline already marks that edge.
 - Tabs are 165px wide, down from as much as 260px, as KillerPDF's are. A title too long for its tab fades out instead of ending in an ellipsis, and scrolls to its end while the pointer is on the tab.
+- The terminal's first row sits 4px below the pane's top edge, the same gap as on its left, instead of right against it.
+- The folder, terminal and editor bars have an even 4px around their buttons, top, bottom and sides, instead of 5px above and 2px below. The terminal and editor buttons are 24px tall like the folder bar's, so the content starts at one height on every tab.
+- The terminal bar's profiles arrow sits 2px off the New terminal button instead of touching it.
+- The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them.
+- With the tabs at the bottom, the bars move down with them. The location row, the terminal and editor bars and the admin tools' bars sit between the page and the tabs, so the active tab joins its bar as it does on top.
+- The admin tools' table headers take their bar's color, so the bar and the header read as one band.
+- The sidebar grip fades out at its top and bottom, as in KillerPDF.
+- The tabs start right under the title bar, and the wordmark sits 2px higher.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
 - Confirm dialogs have 16px around their text and buttons instead of 24.
 - In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.

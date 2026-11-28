@@ -113,6 +113,7 @@ namespace KillerShell.Tools
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            ToolTabChrome.SetBarRows(this, 1);   // the filter bar follows bottom tabs (ToolTabChrome.PlaceBars)
 
             // PaneBrush on the root plus a grain overlay, exactly like EventViewerControl and
             // for the same reason: with no background the tab showed ResultsSurface's darker
@@ -216,7 +217,7 @@ namespace KillerShell.Tools
         /// </remarks>
         private static Grid BuildToolbar(out TextBox filterBox, out Button modeToggle)
         {
-            var bar = new Grid { Margin = new Thickness(8, 8, 8, 6) };
+            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 

@@ -148,7 +148,8 @@
                       Margin="0,-18,0,-22" Visibility="{DynamicResource WordmarkVisibility}"
                       Cursor="Hand" ToolTip="{DynamicResource Str_TT_AppSize}" Background="Transparent"
                       MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
-                    <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>
+                    <!-- 2px above KillerPDF's -5: KillerShell's wordmark read low in its bar (Steve, 2026-11-27). -->
+                    <Grid.RenderTransform><TranslateTransform Y="-7"/></Grid.RenderTransform>
                     <!-- Sizes come from the shared theme resources, with smaller text
                          on a flat theme whose caption bar is far shorter. WordmarkEmbossOpacity is
                          the blurred dark copy behind the crisp text, 0 where an emboss is wrong. -->
@@ -633,8 +634,19 @@
                             <!-- Transparent, not empty: a Border with no Background is not
                                  hit-testable, so the grip would be invisible AND unusable. -->
                             <Border x:Name="grip" Background="Transparent">
+                                <!-- Its ends fade out the way KillerPDF's sidebar grip does (Steve, 2026-11-27),
+                                     so the line tapers off instead of stopping square at the pane's edges. -->
                                 <Rectangle x:Name="hint" Width="1" HorizontalAlignment="Right"
-                                           Fill="{DynamicResource TreeLineBrush}" Opacity="0"/>
+                                           Fill="{DynamicResource TreeLineBrush}" Opacity="0">
+                                    <Rectangle.OpacityMask>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                            <GradientStop Color="Transparent" Offset="0"/>
+                                            <GradientStop Color="Black" Offset="0.045"/>
+                                            <GradientStop Color="Black" Offset="0.955"/>
+                                            <GradientStop Color="Transparent" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Rectangle.OpacityMask>
+                                </Rectangle>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">

@@ -306,6 +306,8 @@
                                         UseLayoutRounding="True" SnapsToDevicePixels="True"
                                         Cursor="Hand" MenuBackground="Transparent"
                                         ContentBackground="{Binding MenuBarContentBrush, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                        InkBrushKey="{Binding ActiveTabInkBrush, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                        FootEdge="{Binding TabFootEdge, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                         BorderThickness="0,0,1,0"
                                         DividerBrush="{DynamicResource PaneBorderBrush}"
                                         BorderBrush="{DynamicResource TabDividerFadeBrush}"
@@ -324,6 +326,11 @@
                                              pane ink, the same picture as the bar below it, so the tab runs on into the
                                              bar with no seam. It has no background of its own, so on every other theme
                                              it draws nothing and the tab face shows as before. -->
+                                        <!-- The ink and grain reach out past the tab's sides under its foot's curves
+                                             (TabSurfaceBorder.FaceBleed), so the face inside each curve carries the same
+                                             texture as the tab and the bar it joins instead of a flat fill. The tab clips
+                                             its child to the face plus those two stretches. -->
+                                        <Grid IsHitTestVisible="False" Margin="{Binding FaceBleed, ElementName=tabBd}">
                                         <Border x:Name="tabInk" IsHitTestVisible="False" Visibility="Collapsed"
                                                 Margin="{DynamicResource TabGrainMargin}"
                                                 kc:ThemeMotif.Part="Window"
@@ -341,6 +348,7 @@
                                         <Border x:Name="tabGrain" IsHitTestVisible="False"
                                                 CornerRadius="{Binding CornerRadius, ElementName=tabBd}" Margin="{DynamicResource TabGrainMargin}"
                                                 Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
+                                        </Grid>
                                         <!-- THE FOLDER CONTINUES INTO ITS TAB. With the tabs at the bottom
                                              the active tab is part of the folder it shows, so the row of
                                              icons cut off at the list's foot carries on across the tab's
@@ -885,7 +893,10 @@
                       ContextMenu="{StaticResource BarMenu}"
                       Margin="{DynamicResource BarPadding}">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" MinHeight="32"/>
+                        <!-- 33: the 24px buttons sit 4px from the top, 4px from the 1px underline and 4px from each
+                             side (Steve, 2026-11-27). The shell and editor bars below match it, so content starts at one
+                             height on every tab. -->
+                        <RowDefinition Height="Auto" MinHeight="33"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
@@ -917,7 +928,9 @@
                          into the listing at the active tab's left edge with nothing to divide
                          the menubar from the content. 0 on 98SE,
                          where the raised/sunken bevels are the divider. -->
-                    <Border Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
+                    <!-- Named so a bar below the page, with the tabs at the bottom, turns it into a top rule
+                         (TabPlacement.cs ApplyBarPlacement). -->
+                    <Border x:Name="LocationUnderline" Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
                             BorderBrush="{DynamicResource PaneBorderBrush}"
                             BorderThickness="{DynamicResource BarUnderlineThickness}"/>
                     <!-- Back / forward / up. Browser order and browser glyphs, because that is
@@ -926,7 +939,7 @@
                          after Up, the star scoots left, the
                          address follows immediately. The one group separator left is the etched
                          rule before the sort group in ToolStrip. -->
-                    <StackPanel x:Name="NavStrip" Grid.Column="0" Orientation="Horizontal" Margin="4,0,0,0" VerticalAlignment="Center" TextOptions.TextRenderingMode="Grayscale">
+                    <StackPanel x:Name="NavStrip" Grid.Column="0" Orientation="Horizontal" Margin="4,4,0,5" VerticalAlignment="Center" TextOptions.TextRenderingMode="Grayscale">
                         <Button x:Name="NavBackBtn" Style="{StaticResource PaneViewButton}"
                                 ToolTip="{DynamicResource Str_TT_Back}" Click="NavBack_Click">
                             <Path Width="16" Height="16" Stretch="Uniform" Data="M7,1 L0,8 L7,15 M0,8 H16" StrokeThickness="1.5"
@@ -987,7 +1000,7 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-                    <Border Grid.Column="1" x:Name="ScopeBar" CornerRadius="5,0,0,0" Padding="6,6,8,4" MinHeight="22"
+                    <Border Grid.Column="1" x:Name="ScopeBar" CornerRadius="5,0,0,0" Padding="6,5,8,6" MinHeight="22"
                             Background="Transparent" Cursor="Hand" ToolTip="{DynamicResource Str_TT_Scope}" MouseLeftButtonUp="ScopeBar_Click">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -1066,7 +1079,7 @@
                          and its lit/unlit Tag with no second copy to keep in step.
                          SizeChanged drives it; the chevron only appears once something is shed. -->
                     <StackPanel Grid.Column="2" x:Name="ToolStrip" Orientation="Horizontal"
-                                VerticalAlignment="Center" Margin="8,4,8,2" SizeChanged="ToolStrip_SizeChanged" TextOptions.TextRenderingMode="Grayscale">
+                                VerticalAlignment="Center" Margin="8,4,4,5" SizeChanged="ToolStrip_SizeChanged" TextOptions.TextRenderingMode="Grayscale">
                         <!-- View modes: cards / tile grid / flat rows under sortable columns.
                              Folded up from the row below, so this strip now carries everything
                              that acts on the listing. -->
@@ -1590,7 +1603,7 @@
                     <!-- BarUnderlineThickness, not a literal 0,0,0,1: this rule is the line under
                          the menu bar that had to go on 98SE (2026-08-09). The token defaults
                          to exactly the literal it replaced, so the twelve rounded themes keep it. -->
-                    <!-- A wide bar stays 32px tall. A narrow pane moves the same cwd controls
+                    <!-- A wide bar stays 33px tall. A narrow pane moves the same cwd controls
                          below the buttons; auto height also lets Alt+M restore that second row. -->
                     <!-- Solid backing under the inked bar. At app size its first device row is part
                          covered, and without this the lighter results surface shows there as a line
@@ -1616,9 +1629,9 @@
                             <Border IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                                     BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
-                            <Grid x:Name="TermBarLayout" Margin="8,0,8,0" SizeChanged="TerminalBar_SizeChanged">
+                            <Grid x:Name="TermBarLayout" Margin="4,0,4,0" SizeChanged="TerminalBar_SizeChanged">
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" MinHeight="31"/>
+                                    <RowDefinition Height="Auto" MinHeight="32"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <Grid.ColumnDefinitions>
@@ -1655,25 +1668,27 @@
                                 </Grid>
 
                                 <StackPanel x:Name="TermToolStrip" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,0,0">
-                                    <Button x:Name="TermNewBtn" Content="&#xE756;" Width="24" Height="20" Padding="0"
+                                    <Button x:Name="TermNewBtn" Content="&#xE756;" Width="24" Height="24" Padding="0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_TermNew}" Click="TermNew_Click"/>
-                                    <Button Content="&#xE70D;" Width="18" Height="20" Padding="0"
+                                    <!-- 2px off New, as Undo and Redo sit apart in the editor bar: the pair reads as one
+                                         control without the two faces touching (Steve, 2026-11-27). -->
+                                    <Button Content="&#xE70D;" Width="18" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="10" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_Term_Profiles}" Click="TermProfiles_Click"/>
-                                    <Button x:Name="TermAdminBtn" Content="&#xE7EF;" Width="24" Height="20" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermAdminBtn" Content="&#xE7EF;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_TermAdmin}" Click="TermAdmin_Click"/>
-                                    <Button x:Name="TermFolderBtn" Content="&#xE8B7;" Width="24" Height="20" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermFolderBtn" Content="&#xE8B7;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_TermFolder}" Click="TermFolder_Click"/>
-                                    <Button x:Name="TermClearBtn" Content="&#xE894;" Width="24" Height="20" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermClearBtn" Content="&#xE894;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_TermClear}" Click="TermClear_Click"/>
-                                    <Button x:Name="TermFontsBtn" Content="&#xE8D2;" Width="24" Height="20" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermFontsBtn" Content="&#xE8D2;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_TermFonts}" Click="TermFonts_Click"/>
-                                    <Button x:Name="TermDensityBtn" Content="&#xE8A1;" Width="24" Height="20" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermDensityBtn" Content="&#xE8A1;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_Density}" Click="Density_Click" MouseWheel="Density_MouseWheel"/>
                                 </StackPanel>
@@ -1738,11 +1753,11 @@
                     <!-- BarUnderlineThickness, not a literal 0,0,0,1: this rule is the line under
                          the menu bar that had to go on 98SE (2026-08-09). The token defaults
                          to exactly the literal it replaced, so the twelve rounded themes keep it. -->
-                    <!-- Height 32 = the folder LocationRow's natural height, same as the shell bar
+                    <!-- Height 33 = the folder LocationRow's natural height, same as the shell bar
                          above, so the content starts at one height whatever kind of tab is up. -->
                     <!-- Solid backing under the inked bar, as with the shell bar above. -->
                     <Border Grid.Row="0" IsHitTestVisible="False" Background="{DynamicResource MenuBackgroundBrush}"/>
-                    <Border x:Name="EditorBarRow" Grid.Row="0" Height="32" Background="{DynamicResource MenuBackgroundBrush}"
+                    <Border x:Name="EditorBarRow" Grid.Row="0" Height="33" Background="{DynamicResource MenuBackgroundBrush}"
                             kc:ThemeMotif.Part="Window" kc:ThemeMotif.BaseBrush="MenuBackgroundBrush"
                             BorderBrush="{DynamicResource PaneBorderBrush}"
                             ContextMenu="{StaticResource BarMenu}"
@@ -1760,7 +1775,7 @@
                             <Border IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                                     BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
-                            <Grid Margin="6,0,8,0">
+                            <Grid Margin="4,0,4,0">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
@@ -1771,19 +1786,19 @@
                                     <!-- Lights in the accent while there is something to save,
                                          via the Tag="on" trigger SurfaceButton already carries -
                                          the same signal the tab title's dot gives. -->
-                                    <Button x:Name="EditorSaveBtn" Content="&#xE74E;" Width="24" Height="20" Padding="0"
+                                    <Button x:Name="EditorSaveBtn" Content="&#xE74E;" Width="24" Height="24" Padding="0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdSave}" Click="EditorSave_Click"/>
-                                    <Button x:Name="EditorUndoBtn" Content="&#xE7A7;" Width="24" Height="20" Padding="0" Margin="6,0,0,0"
+                                    <Button x:Name="EditorUndoBtn" Content="&#xE7A7;" Width="24" Height="24" Padding="0" Margin="6,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdUndo}" Click="EditorUndo_Click"/>
-                                    <Button x:Name="EditorRedoBtn" Content="&#xE7A6;" Width="24" Height="20" Padding="0" Margin="2,0,0,0"
+                                    <Button x:Name="EditorRedoBtn" Content="&#xE7A6;" Width="24" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdRedo}" Click="EditorRedo_Click"/>
-                                    <Button x:Name="EditorFindBtn" Content="&#xE721;" Width="24" Height="20" Padding="0" Margin="6,0,0,0"
+                                    <Button x:Name="EditorFindBtn" Content="&#xE721;" Width="24" Height="24" Padding="0" Margin="6,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdFind}" Click="EditorFind_Click"/>
-                                    <Button x:Name="EditorGotoBtn" Content="&#xE8A1;" Width="24" Height="20" Padding="0" Margin="2,0,0,0"
+                                    <Button x:Name="EditorGotoBtn" Content="&#xE8A1;" Width="24" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdGoto}" Click="EditorGoto_Click"/>
                                     <!-- Go to line, as a popup rather than a dialog: it is one
@@ -1821,16 +1836,16 @@
                                     <!-- The return arrow in Segoe UI Symbol, which is what
                                          KillerNotes' wrap toggle uses: MDL2 has no wrap glyph
                                          and every near miss reads as something else. -->
-                                    <Button x:Name="EditorWrapBtn" Width="24" Height="20" Padding="0" Margin="6,0,0,0"
+                                    <Button x:Name="EditorWrapBtn" Width="24" Height="24" Padding="0" Margin="6,0,0,0"
                                             Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdWrap}" Click="EditorWrap_Click">
                                         <TextBlock Text="&#x21B5;" FontFamily="Segoe UI Symbol" FontSize="13" FontWeight="Bold"
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                     </Button>
-                                    <Button x:Name="EditorGearBtn" Content="&#xE713;" Width="24" Height="20" Padding="0" Margin="2,0,0,0"
+                                    <Button x:Name="EditorGearBtn" Content="&#xE713;" Width="24" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_EdSettings}" Click="EditorGear_Click"/>
-                                    <Button x:Name="EditorDensityBtn" Content="&#xE8A1;" Width="24" Height="20" Padding="0" Margin="2,0,0,0"
+                                    <Button x:Name="EditorDensityBtn" Content="&#xE8A1;" Width="24" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="11" Style="{StaticResource SurfaceButton}"
                                             ToolTip="{DynamicResource Str_TT_Density}" Click="Density_Click" MouseWheel="Density_MouseWheel"/>
                                     <!-- The gear opens a tile card built in code (EditorBar.cs
