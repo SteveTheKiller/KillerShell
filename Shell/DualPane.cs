@@ -956,8 +956,8 @@ namespace KillerShell.Shell
             // the rail gap on their right, so the two outer slots trade places.
             double outerLeft  = _treeRight ? edge : om.Left;
             double outerRight = _treeRight ? om.Left : edge;
-            SetPaneMargin(LeftPane, outerLeft, cols ? PaneGutter : outerRight, _appScale != 1.0);
-            SetPaneMargin(RightPane, cols ? om.Left : outerLeft, outerRight, _appScale != 1.0);
+            SetPaneMargin(LeftPane, outerLeft, cols ? PaneGutter : outerRight);
+            SetPaneMargin(RightPane, cols ? om.Left : outerLeft, outerRight);
 
             // Stacked panes get the same 8px channel. The gutter goes on pane A as a whole rather
             // than on its ResultsPane, so tabs along A's bottom keep touching their pane and the
@@ -972,12 +972,14 @@ namespace KillerShell.Shell
         // so with one tab the row above is zero high and -1 puts the pane's top border one pixel
         // outside the control, where it is clipped away - the ring came out open along its top
         // edge. Nothing to tuck under means nothing to pull up by.
-        // At app size the pane tucks one stroke further under its tab strip. Its stroke and the active tab's
-        // foot otherwise end on the same part-covered device row, and the tab cannot hide a stroke that shares
-        // its edge, so the stroke showed there as a line at the join. Tabs below sat on a whole row in a pane
-        // that starts at the top, but the lower pane of a stacked split starts wherever the upper one ends, and
-        // there the focused ring showed as a faint accent line over a bottom tab at 110%.
-        private static void SetPaneMargin(FilePane p, double left, double right, bool scaled)
+        // Off whole device rows the pane tucks one stroke further under its tab strip. Its stroke and the active
+        // tab's foot otherwise end on the same part-covered device row, and the tab cannot hide a stroke that
+        // shares its edge, so the stroke showed there as a line at the join. Tabs below sat on a whole row in a
+        // pane that starts at the top, but the lower pane of a stacked split starts wherever the upper one ends,
+        // and there the focused ring showed as a faint accent line over a bottom tab at 110%. Windows scaling
+        // lands the foot on a part-covered row the same way (a 4K monitor at 150%), so the test is the strip's
+        // real device scale (KillerUI TabTuck), checked again on Loaded and DpiChanged (Steve 2026-11-28).
+        private static void SetPaneMargin(FilePane p, double left, double right)
         {
             // Top/left/bottom come from PaneOuterMargin and TabBarMargin, NOT from literals. The
             // -1 that used to be hardcoded here is what left a persistent line under the
@@ -995,7 +997,8 @@ namespace KillerShell.Shell
 
             bool bottom = Grid.GetRow(p.TabBar) == 2;
             double overlap = p.TabBar.Visibility == Visibility.Visible ? om.Top : 0;
-            if (scaled && overlap != 0) overlap -= bottom ? p.ResultsPane.BorderThickness.Bottom : p.ResultsPane.BorderThickness.Top;
+            if (overlap != 0) overlap -= KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(p.TabBar),
+                bottom ? p.ResultsPane.BorderThickness.Bottom : p.ResultsPane.BorderThickness.Top);
             p.ResultsPane.Margin  = new Thickness(left, bottom ? 0 : overlap, right,
                 om.Bottom + (bottom ? overlap : 0));
             p.TabFadeGhost.Margin = p.ResultsPane.Margin;

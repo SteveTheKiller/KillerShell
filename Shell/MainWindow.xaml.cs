@@ -50,6 +50,10 @@ namespace KillerShell.Shell
             InitChromeExtras();                                  // Chrome.Extras.cs
             ApplyGrainTexture();                                // Chrome.cs
             Loaded += (_, _) => FadeInContent();                 // Chrome.cs
+            // The tab tuck follows the monitor's scaling, known once the window is on screen and again when it
+            // moves to another monitor (DualPane.SetPaneMargin, KillerUI TabTuck).
+            Loaded += (_, _) => ApplyPaneMargins();
+            DpiChanged += (_, _) => ApplyPaneMargins();
             UpdateThemeSwatchSelection();                        // ThemeFlyout.cs
             UpdateAccentStrip(animate: false);
             SyncTitleBarMetrics();                               // Chrome.cs

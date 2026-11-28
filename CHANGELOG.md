@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- With Windows scaling above 100%, such as a 4K monitor at 150%, the pane's border no longer shows as a line under the active tab.
 - On Trash Polka, a tab that was moved while selected no longer keeps a flat gray face with a stray patch behind its icon until it is closed.
 - On Trash Polka, the status bar carries the same ink as the window above it, so the art no longer stops at a flat black strip along the bottom.
 - The arrow at the end of the terminal prompt keeps the prompt bar's color instead of turning a lighter pink.
