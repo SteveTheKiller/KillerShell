@@ -28,6 +28,9 @@ using System.Windows.Media;
 //      stroke) to it, with the pane's border thickness on the strip's side as the stroke.
 //   3. Run that again when the app size changes, when the strip is Loaded, and on the window's
 //      DpiChanged, which fires when the window moves to a monitor with different scaling.
+//      After an app size change, run it from a one-shot LayoutUpdated, not straight away: the
+//      strip's transform reads the old size until the new one is laid out, and LayoutUpdated
+//      still lands before that frame is drawn.
 // ============================================================
 namespace KillerFamily.Windowing
 {

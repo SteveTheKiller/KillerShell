@@ -146,6 +146,19 @@ public static class TabPlacementScenario
                 Assert.Equal(tabRadius, selected.CornerRadius.TopLeft);
                 Assert.Equal(tabRadius, selected.CornerRadius.TopRight);
             }
+            // Off whole device rows the pane tucks one stroke further under the tabs (KillerUI TabTuck), and an app size
+            // step has to land it on the new size, not the one before. This desktop runs at 100% Windows scaling.
+            ThemeManager.Apply(Theme.Sepulchre);
+            window.UpdateLayout();
+            double whole = left.ResultsPane.Margin.Bottom;
+            window.ApplyAppScale(1.24);
+            window.UpdateLayout();
+            window.UpdateLayout();
+            Assert.Equal(whole - left.ResultsPane.BorderThickness.Bottom, left.ResultsPane.Margin.Bottom, 3);
+            window.ApplyAppScale(1.0);
+            window.UpdateLayout();
+            window.UpdateLayout();
+            Assert.Equal(whole, left.ResultsPane.Margin.Bottom, 3);
             Assert.Contains(settings, pair => pair.Key.StartsWith("WindowView.")
                 && pair.Key.EndsWith(".TabsAtBottom") && pair.Value == "1");
             Close(window);
