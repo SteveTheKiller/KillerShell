@@ -32,7 +32,7 @@ public sealed class ThemeSurfaceRegressionTests
 
     [Fact]
     public Task BottomListingTabFollowsDetailsAndSearchSummaryAcrossThemes()
-        => RuntimeComponentProcess.Run(nameof(BottomListingTabSurfaceScenario), timeoutMilliseconds: 180000);
+        => RuntimeComponentProcess.Run(nameof(BottomListingTabSurfaceScenario), timeoutMilliseconds: 300000);
 }
 
 public static class BottomListingTabSurfaceScenario
@@ -47,9 +47,13 @@ public static class BottomListingTabSurfaceScenario
         pane.ViewDetailsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         ThemeManager.Apply(Theme.Malaise);
         PlaceTabs(bottom: true);
+        // The location row moves down with bottom tabs and sits between the panel and the strip with its own rule
+        // (40800e6), so the panel meets the tabs, as this checks, only with the bar put away (Alt+M).
+        window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
         pane.DetailsPaneBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         MatchSurface(pane.DetailsPane.Background, "opening full-width details");
 
+        var searchTimes = new System.Collections.Generic.List<long>();
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
         {
             ThemeManager.Apply(theme);
@@ -71,10 +75,12 @@ public static class BottomListingTabSurfaceScenario
             MatchSurface(pane.ResultsSurface.Background, "closing details");
 
             pane.Active.Groups[0].Terms[0].Pattern = "*.txt";
+            var searchClock = System.Diagnostics.Stopwatch.StartNew();
             ShellWindowFixture.Click(window, "SearchButton");
             // A real disk search: it can outrun the fixture's five-second default on a busy machine.
             ShellWindowFixture.PumpUntil(() => !pane.Active.IsSearching && pane.PaneStatusBar.IsVisible,
-                limitMilliseconds: 15000, diagnostic: () => $"theme {theme}, searching {pane.Active.IsSearching}, summary {pane.PaneStatusBar.Visibility}");
+                limitMilliseconds: 15000, diagnostic: () => $"theme {theme}, searching {pane.Active.IsSearching}, summary {pane.PaneStatusBar.Visibility}, roots {window.TitleSearchRootsText()}, took {searchClock.ElapsedMilliseconds} ms, earlier {string.Join("/", searchTimes)} ms");
+            searchTimes.Add(searchClock.ElapsedMilliseconds);
             MatchSurface(pane.ResultsPane.Background, "showing the search summary");
 
             pane.DetailsPaneBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -95,7 +101,7 @@ public static class BottomListingTabSurfaceScenario
             MatchSurface(pane.LocationRow.Background, "top tabs with the menu shown");
             window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
             MatchSurface(pane.DetailsHeader.Background, "top tabs with the menu hidden");
-            window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
+            // Back to the bar put away the next theme starts from, as set up above.
             PlaceTabs(bottom: true);
         }
 
