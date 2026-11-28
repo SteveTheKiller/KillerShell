@@ -106,6 +106,7 @@ namespace KillerShell.Controls
                 Geometry faceArea = new CombinedGeometry(GeometryCombineMode.Exclude, f.Quarter, f.Hole);
                 if (Background != null) dc.DrawGeometry(Background, null, new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole));
                 if (outside != null) dc.DrawGeometry(outside, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, f.Beyond));
+                if (outside != null) dc.DrawGeometry(outside, null, f.Past);
                 dc.DrawGeometry(edge, null, f.Stroke);
                 // The strip's shadow (FootShade) lies over the pane's line but under the tab, so the line it lands on
                 // reads darker than the curve drawn here: a bright step where they met (Steve, 2026-11-27). The curve
@@ -124,7 +125,7 @@ namespace KillerShell.Controls
         }
 
         /// <summary>One foot's curve: the stroke, the corner box it sits in, and the face beside the tab inside it.</summary>
-        private sealed record FootParts(Geometry Quarter, Geometry Hole, Geometry Stroke, Geometry Column, Geometry Beyond, Geometry Outside);
+        private sealed record FootParts(Geometry Quarter, Geometry Hole, Geometry Stroke, Geometry Column, Geometry Beyond, Geometry Past, Geometry Outside);
 
         /// <summary>
         /// The curve on one side. side: the side column's left x. dir: -1 curves left, 1 curves right. The curve lands
@@ -152,10 +153,17 @@ namespace KillerShell.Controls
             var beyond = new RectangleGeometry(dir > 0
                 ? new Rect(side + 1, center.Y, center.X - side - 1, foot - center.Y)
                 : new Rect(center.X, center.Y, side - center.X, foot - center.Y));
+            // Past the landing, where the pane tucks under the strip, the tab's face runs on to its last row over the
+            // pane's line and the strip's shadow. Beside the tab it runs on the same way out to where the curve lands:
+            // stopping at the tab's side left the shadow there as a dark stub sticking out of the line over the curve
+            // (Steve, 2026-11-27, bottom tabs at 125%).
+            var past = new RectangleGeometry(dir > 0
+                ? new Rect(side + 1, foot, Math.Max(0, center.X - side - 1), Math.Max(0, h - foot))
+                : new Rect(center.X, foot, Math.Max(0, side - center.X), Math.Max(0, h - foot)));
             // Past the stroke: the side column and the stretch beside the tab, which the child's ink and grain cover.
             Geometry outsideStroke = new CombinedGeometry(GeometryCombineMode.Exclude,
-                new CombinedGeometry(GeometryCombineMode.Union, beyond, column), new EllipseGeometry(center, r, r));
-            return new FootParts(quarter, hole, stroke, column, beyond, outsideStroke);
+                new GeometryGroup { FillRule = FillRule.Nonzero, Children = { beyond, column, past } }, new EllipseGeometry(center, r, r));
+            return new FootParts(quarter, hole, stroke, column, beyond, past, outsideStroke);
         }
 
         public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
