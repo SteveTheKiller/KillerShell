@@ -693,6 +693,9 @@ namespace KillerShell
         /// <summary>The pane whose edge line the active tab's foot curves land on (TabSurfaceBorder.FootEdge).</summary>
         public Border TabFootEdge => ResultsPane;
 
+        /// <summary>The strip's shadow over that line, which the foot curves take on (TabSurfaceBorder.FootShade).</summary>
+        public Border TabFootShade => TabBandShadow;
+
         public static readonly DependencyProperty MenuBarContentBrushProperty = DependencyProperty.Register(
             nameof(MenuBarContentBrush), typeof(Brush), typeof(FilePane), new PropertyMetadata(null));
 

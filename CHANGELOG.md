@@ -43,7 +43,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal's first row sits 4px below the pane's top edge, the same gap as on its left, instead of right against it.
 - The folder, terminal and editor bars have an even 4px around their buttons, top, bottom and sides, instead of 5px above and 2px below. The terminal and editor buttons are 24px tall like the folder bar's, so the content starts at one height on every tab.
 - The terminal bar's profiles arrow sits 2px off the New terminal button instead of touching it.
-- The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them.
+- The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them. They also take on the tab strip's shadow where they land, so they match the pane's line instead of meeting it with a brighter step.
 - With the tabs at the bottom, the bars move down with them. The location row, the terminal and editor bars and the admin tools' bars sit between the page and the tabs, so the active tab joins its bar as it does on top.
 - The admin tools' table headers take their bar's color, so the bar and the header read as one band.
 - The sidebar grip fades out at its top and bottom, as in KillerPDF.

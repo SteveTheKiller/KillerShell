@@ -93,10 +93,10 @@ namespace KillerShell.Controls
             Brush? outside = Background is SolidColorBrush || (_blend is { } blend && ReferenceEquals(Background, blend.Brush))
                 ? Background
                 : InkGround() ?? ContentBackground as SolidColorBrush ?? TryFindResource("ContentPaneBrush") as SolidColorBrush ?? Background;
-            if (FlareLeft && FootShape(CornerRadius.TopLeft, 0, -1, w, h) is { } left) Foot(left);
-            if (FlareRight && FootShape(CornerRadius.TopRight, w - 1, 1, w, h) is { } right) Foot(right);
+            if (FlareLeft && FootShape(CornerRadius.TopLeft, 0, -1, w, h) is { } left) Foot(left, _shadeLeft);
+            if (FlareRight && FootShape(CornerRadius.TopRight, w - 1, 1, w, h) is { } right) Foot(right, _shadeRight);
 
-            void Foot(FootParts f)
+            void Foot(FootParts f, Color shade)
             {
                 // The face runs under the stroke, so the stroke's edge never shows the strip through a seam. Inside the
                 // tab (the side column) it is the tab's own face; outside it is the pane color, under the ink and grain
@@ -107,6 +107,19 @@ namespace KillerShell.Controls
                 if (Background != null) dc.DrawGeometry(Background, null, new CombinedGeometry(GeometryCombineMode.Exclude, f.Column, f.Hole));
                 if (outside != null) dc.DrawGeometry(outside, null, new CombinedGeometry(GeometryCombineMode.Intersect, faceArea, f.Beyond));
                 dc.DrawGeometry(edge, null, f.Stroke);
+                // The strip's shadow (FootShade) lies over the pane's line but under the tab, so the line it lands on
+                // reads darker than the curve drawn here: a bright step where they met (Steve, 2026-11-27). The curve
+                // takes that shadow on toward its foot, none where it leaves the side and the line's own at the landing.
+                if (shade.A > 0)
+                {
+                    Rect span = f.Quarter.Bounds;
+                    var fade = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute,
+                        StartPoint = new Point(0, span.Top), EndPoint = new Point(0, Math.Max(span.Top, span.Bottom - Landing(h).Row)) };
+                    fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, shade.R, shade.G, shade.B), 0));
+                    fade.GradientStops.Add(new GradientStop(shade, 1));
+                    fade.Freeze();
+                    dc.DrawGeometry(fade, null, f.Stroke);
+                }
             }
         }
 
@@ -161,8 +174,24 @@ namespace KillerShell.Controls
             set => SetValue(FootEdgeProperty, value);
         }
 
+        public static readonly DependencyProperty FootShadeProperty = DependencyProperty.Register(
+            nameof(FootShade), typeof(Border), typeof(TabSurfaceBorder),
+            new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
+        /// <summary>
+        /// The strip's shadow (FilePane.TabFootShade), painted over the pane's line and under the tabs. Each foot's curve
+        /// takes on what it lays over the line where the curve lands. Its Background and OpacityMask are read as solid or
+        /// linear gradient brushes; anything else casts no shade on the curve.
+        /// </summary>
+        public Border? FootShade
+        {
+            get => (Border?)GetValue(FootShadeProperty);
+            set => SetValue(FootShadeProperty, value);
+        }
+
         // The pane's line in the tab's own units: the far edge (where the curve lands) and its thickness. NaN when unmeasured.
         private double _footLine = double.NaN, _footRow = 1;
+        // What FootShade lays over the line where each foot lands. Transparent for none.
+        private Color _shadeLeft, _shadeRight;
 
         /// <summary>Where the curve lands: the measured line, or the tab's last row.</summary>
         private (double Foot, double Row) Landing(double h)
@@ -212,13 +241,73 @@ namespace KillerShell.Controls
                     // Not in the same tree yet, or the tab is squashed flat mid-animation.
                 }
             }
+            Color shadeLeft = default, shadeRight = default;
+            if (!double.IsNaN(line) && FootShade is { } shadow && Flares(out CornerRadius fr, out _))
+            {
+                double mid = line - row / 2, w = Math.Round(ActualWidth);
+                shadeLeft = ShadeAt(shadow, new Point(-fr.TopLeft / 2, mid));
+                shadeRight = ShadeAt(shadow, new Point(w + fr.TopRight / 2, mid));
+            }
             bool same = double.IsNaN(line) ? double.IsNaN(_footLine)
                 : !double.IsNaN(_footLine) && Math.Abs(line - _footLine) < 0.001 && Math.Abs(row - _footRow) < 0.001;
-            if (same) return;
+            if (same && shadeLeft == _shadeLeft && shadeRight == _shadeRight) return;
+            bool moved = !same;
             _footLine = line;
             _footRow = row;
-            InvalidateArrange();
+            _shadeLeft = shadeLeft;
+            _shadeRight = shadeRight;
+            if (moved) InvalidateArrange();
             InvalidateVisual();
+        }
+
+        /// <summary>What the shadow lays over the point (in the tab's units): its color, alpha included.</summary>
+        private Color ShadeAt(Border shadow, Point local)
+        {
+            try
+            {
+                if (!shadow.IsVisible || !(shadow.ActualWidth > 0) || !(shadow.ActualHeight > 0)) return default;
+                Point p = TransformToVisual(shadow).Transform(local);
+                if (p.X < 0 || p.Y < 0 || p.X > shadow.ActualWidth || p.Y > shadow.ActualHeight) return default;
+                var rel = new Point(p.X / shadow.ActualWidth, p.Y / shadow.ActualHeight);
+                if (BrushAt(shadow.Background, rel) is not Color fill) return default;
+                double mask = shadow.OpacityMask == null ? 1 : BrushAt(shadow.OpacityMask, rel) is Color m ? m.A / 255.0 : 0;
+                double alpha = fill.A / 255.0 * mask * shadow.Opacity;
+                return alpha <= 0 ? default : Color.FromArgb((byte)Math.Round(Math.Min(1, alpha) * 255), fill.R, fill.G, fill.B);
+            }
+            catch (InvalidOperationException)
+            {
+                return default; // Not in the same tree.
+            }
+        }
+
+        /// <summary>A solid or bounding-box linear gradient brush's color at a point relative to the box, or null.</summary>
+        private static Color? BrushAt(Brush? brush, Point rel)
+        {
+            Color c;
+            if (brush is SolidColorBrush solid) c = solid.Color;
+            else if (brush is LinearGradientBrush linear && linear.MappingMode == BrushMappingMode.RelativeToBoundingBox
+                     && linear.GradientStops.Count > 0 && linear.RelativeTransform.Value.IsIdentity && linear.Transform.Value.IsIdentity)
+            {
+                Vector run = linear.EndPoint - linear.StartPoint;
+                double t = run.LengthSquared > 0 ? Math.Max(0, Math.Min(1, ((rel - linear.StartPoint) * run) / run.LengthSquared)) : 0;
+                GradientStop? below = null, above = null;
+                foreach (GradientStop stop in linear.GradientStops)
+                {
+                    if (stop.Offset <= t && (below == null || stop.Offset >= below.Offset)) below = stop;
+                    if (stop.Offset >= t && (above == null || stop.Offset < above.Offset)) above = stop;
+                }
+                if (below == null) c = above!.Color;
+                else if (above == null || above.Offset <= below.Offset) c = below.Color;
+                else
+                {
+                    double k = (t - below.Offset) / (above.Offset - below.Offset);
+                    byte Mix(byte a, byte b) => (byte)Math.Round(a + (b - a) * k);
+                    c = Color.FromArgb(Mix(below.Color.A, above.Color.A), Mix(below.Color.R, above.Color.R),
+                        Mix(below.Color.G, above.Color.G), Mix(below.Color.B, above.Color.B));
+                }
+            }
+            else return null;
+            return Color.FromArgb((byte)Math.Round(c.A * Math.Max(0, Math.Min(1, brush.Opacity))), c.R, c.G, c.B);
         }
 
         private static readonly DependencyPropertyKey FaceBleedPropertyKey = DependencyProperty.RegisterReadOnly(

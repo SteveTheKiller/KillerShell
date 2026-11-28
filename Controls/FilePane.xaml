@@ -308,6 +308,7 @@
                                         ContentBackground="{Binding MenuBarContentBrush, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                         InkBrushKey="{Binding ActiveTabInkBrush, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                         FootEdge="{Binding TabFootEdge, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                        FootShade="{Binding TabFootShade, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                         BorderThickness="0,0,1,0"
                                         DividerBrush="{DynamicResource PaneBorderBrush}"
                                         BorderBrush="{DynamicResource TabDividerFadeBrush}"
