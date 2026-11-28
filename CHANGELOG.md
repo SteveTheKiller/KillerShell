@@ -39,6 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
 - The file dialog's Open or Save button turns on as soon as the folder is read, instead of waiting for every row to draw.
 - Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
+- A card's edit drawer opens on the card's left side when the card sits too close to the right edge of the screen for it to fit on the right.
 
 ### Changed
 
