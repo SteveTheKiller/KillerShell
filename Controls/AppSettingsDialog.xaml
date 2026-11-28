@@ -25,7 +25,14 @@
             <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
             <Setter Property="FontSize" Value="10.5"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="20,2,0,0"/>
+            <Setter Property="Margin" Value="24,0,0,4"/>
+        </Style>
+        <!-- Each option is the theme flyout's on/off row, so it lights up under the pointer. Its hover
+             fill reaches 4px past the box on the left and its own padding spaces the rows. Each box
+             sets Foreground itself so the label keeps the text color when ticked. A note under a box
+             starts where the box's label starts. -->
+        <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
+            <Setter Property="Margin" Value="4,0,0,0"/>
         </Style>
     </Window.Resources>
     <picker:PickerBorder x:Name="RootBorder" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
@@ -85,7 +92,7 @@
                 <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock Text="{DynamicResource Str_Settings_Title}" Foreground="{DynamicResource TextBrush}" FontSize="15" Margin="0,0,0,8"/>
 
-                    <!-- Startup and Behavior side by side. Tab runs down the left column, then the right. -->
+                    <!-- Behavior on the left and Startup on the right. Tab runs down the left column, then the right. -->
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
@@ -93,43 +100,43 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
                             <StackPanel Grid.Row="1">
-                                <CheckBox x:Name="StartWithWindowsBox">
-                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="CloseToTrayBox" Margin="0,6,0,0"
-                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
-                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="StartupUpdateCheckBox" Margin="0,6,0,0">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="WhatsNewBox" Margin="0,6,0,0">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                            </StackPanel>
-
-                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                            <StackPanel Grid.Column="2" Grid.Row="1">
                                 <!-- Tooltip and enabled state come from AboutController: a disabled box
                                      still has to say why. The note under each is the same text, shown
                                      when it says why the box is off or cannot be ticked, because
                                      keyboard focus never reaches a disabled box. -->
-                                <CheckBox x:Name="DefaultTerminalBox" ToolTipService.ShowOnDisabled="True">
+                                <CheckBox x:Name="DefaultTerminalBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                     <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}" TextWrapping="Wrap"/>
                                 </CheckBox>
                                 <TextBlock x:Name="DefaultTerminalNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                                <CheckBox x:Name="OpenFoldersBox" Margin="0,6,0,0" ToolTipService.ShowOnDisabled="True">
+                                <CheckBox x:Name="OpenFoldersBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                     <TextBlock Text="{DynamicResource Str_About_OpenFolders}" TextWrapping="Wrap"/>
                                 </CheckBox>
                                 <TextBlock x:Name="OpenFoldersNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                                <CheckBox x:Name="ConfirmFolderDeleteBox" Margin="0,6,0,0">
+                                <CheckBox x:Name="ConfirmFolderDeleteBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                     <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}" TextWrapping="Wrap"/>
                                 </CheckBox>
-                                <CheckBox x:Name="ShowShortcutsBox" Margin="0,6,0,0"
+                                <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
                                           IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                                     <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                            </StackPanel>
+
+                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                            <StackPanel Grid.Column="2" Grid.Row="1">
+                                <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                                </CheckBox>
+                                <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                                 </CheckBox>
                             </StackPanel>
                     </Grid>
@@ -150,7 +157,7 @@
                                        FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
                             <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Foreground="{DynamicResource DimTextBrush}"
                                        FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <CheckBox x:Name="AssocAllUsers" ToolTipService.ShowOnDisabled="True" Margin="0,0,0,8">
+                            <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True" Margin="4,0,0,4">
                                 <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="AssocStatus" Foreground="{DynamicResource MutedTextBrush}"

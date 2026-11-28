@@ -35,16 +35,21 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("", (string?)gear.Attribute("Content"));
         }
 
-        // Startup and Behavior sit side by side under their headings, 4px apart, and each box stacks on its own.
-        // File associations follows as a full-width box, and Clear all Data sits in the footer's left corner
-        // with Close on the right.
+        // Behavior on the left and Startup on the right sit side by side under their headings, and every
+        // option is a SettingsCheck row that lights up under the pointer. File associations follows at full
+        // width, and Clear all Data sits in the footer's left corner with Close on the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            string[] left = { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" };
-            string[] right = { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
+            string[] left = { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" };
+            string[] right = { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" };
+            XElement check = Assert.Single(dialog.Descendants(), e => e.Name.LocalName == "Style"
+                && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsCheck"));
+            Assert.Equal("{StaticResource ThemeCheck}", (string?)check.Attribute("BasedOn"));
+            Assert.All(dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"),
+                box => Assert.Equal("{StaticResource SettingsCheck}", (string?)box.Attribute("Style")));
             XElement leftStack = Stack(dialog, left);
             XElement rightStack = Stack(dialog, right);
 

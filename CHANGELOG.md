@@ -60,7 +60,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 
-- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,.
+- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,. Behavior and Startup sit side by side, and every option lights up under the pointer.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
