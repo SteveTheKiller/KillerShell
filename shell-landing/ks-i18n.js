@@ -14444,7 +14444,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
  }
 });
 
-// 1.6.3: settings moved from the About card to App Settings (the rail gear, or Ctrl+,). Last, so it wins over older text.
+// 1.7.0: settings moved from the About card to App Settings (the rail gear, or Ctrl+,). Last, so it wins over older text.
 (function (add) {
   for (var lang in add) Object.assign(I18N[lang] || (I18N[lang] = {}), add[lang]);
 })({

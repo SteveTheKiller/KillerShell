@@ -1945,7 +1945,7 @@
                                     <!-- Clipped to the pane's rounded inner edge (About.Extras.cs), so notes scrolling
                                          past the top and bottom stay inside the corners. -->
                                     <Grid x:Name="WhatsNewNotesClip" SizeChanged="WhatsNewNotesClip_SizeChanged">
-                                        <!-- "What's new in 1.6.3" is the first line of the notes and scrolls with them. -->
+                                        <!-- "What's new in 1.7.0" is the first line of the notes and scrolls with them. -->
                                         <ScrollViewer x:Name="WhatsNewScroller" Style="{StaticResource ShadowScrollViewer}"
                                                       VerticalScrollBarVisibility="Auto"
                                                       HorizontalScrollBarVisibility="Disabled" PanningMode="VerticalOnly"
