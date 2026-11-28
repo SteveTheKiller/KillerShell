@@ -48,14 +48,17 @@ namespace KillerShell.Tests.Shell
             XElement leftStack = Stack(dialog, left);
             XElement rightStack = Stack(dialog, right);
 
-            XElement leftBox = leftStack.Parent!, rightBox = rightStack.Parent!;
-            Assert.Equal("1", (string?)leftBox.Attribute("Grid.Row"));
-            Assert.Equal("1", (string?)rightBox.Attribute("Grid.Row"));
-            Assert.Equal("2", (string?)rightBox.Attribute("Grid.Column"));
-            XElement grid = leftBox.Parent!;
-            Assert.Same(grid, rightBox.Parent);
+            // A plain window: the stacks sit straight in the grid, with no box around them.
+            Assert.Equal("1", (string?)leftStack.Attribute("Grid.Row"));
+            Assert.Equal("1", (string?)rightStack.Attribute("Grid.Row"));
+            Assert.Equal("2", (string?)rightStack.Attribute("Grid.Column"));
+            XElement grid = leftStack.Parent!;
+            Assert.Equal("Grid", grid.Name.LocalName);
+            Assert.Same(grid, rightStack.Parent);
             var columns = grid.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").ToList();
-            Assert.Equal(new[] { "*", "4", "*" }, columns.Select(c => (string?)c.Attribute("Width")));
+            Assert.Equal(new[] { "*", "16", "*" }, columns.Select(c => (string?)c.Attribute("Width")));
+            Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Style"
+                && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
 
             XElement body = grid.Parent!;
             Assert.Equal("8,8,8,8", (string?)body.Attribute("Margin"));
@@ -65,7 +68,8 @@ namespace KillerShell.Tests.Shell
             Assert.Contains(footer.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
                 && (string?)e.Attribute("HorizontalAlignment") == "Right");
 
-            XElement assoc = Named(dialog, "AssocStatus").Ancestors().First(e => e.Name.LocalName == "Border");
+            XElement assoc = Named(dialog, "AssocStatus").Parent!;
+            Assert.Equal("StackPanel", assoc.Name.LocalName);
             Assert.Same(body, assoc.Parent);
         }
 
