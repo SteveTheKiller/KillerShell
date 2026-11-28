@@ -64,8 +64,51 @@ namespace KillerShell.Tests
             Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Hyperlink");
 
             string code = Read("Controls", "AppSettingsDialog.xaml.cs");
-            Assert.Contains("PaintDanger(ClearDataButton);", code);
+            Assert.Contains("DangerPaint.Apply(ClearDataButton);", code);
             Assert.Contains("dlg.ClearDataButton.Click += ClearData_Click;", Read("Shell", "AppSettings.cs"));
+        }
+
+        // Dialogs whose OK is not IsDefault because their text box already takes Enter and presses OK itself.
+        private static readonly string[] EnterInTheBox = { "RegistryInputDialog.xaml:OkBtn", "RenameDialog.xaml:OkButton" };
+
+        // Every accent (OutlineButton) button in a dialog is either the one Enter presses or a destructive action
+        // painted red; anything else is the secondary SurfaceButton. The X-chip DangerButton is for tab and filter
+        // chips, never a dialog answer.
+        [Fact]
+        public void EveryDialogAccentIsTheEnterButtonOrRed()
+        {
+            var wrong = new System.Collections.Generic.List<string>();
+            foreach (string path in Directory.GetFiles(Path.Combine(Root(), "Controls"), "*Dialog.xaml"))
+            {
+                string file = Path.GetFileName(path);
+                string code = File.Exists(path + ".cs") ? File.ReadAllText(path + ".cs") : "";
+                foreach (XElement button in XDocument.Load(path).Descendants().Where(e => e.Name.LocalName == "Button"))
+                {
+                    string style = (string?)button.Attribute("Style") ?? "";
+                    string name = (string?)button.Attribute(X + "Name") ?? "";
+                    string label = $"{file}:{name}";
+                    string content = (string?)button.Attribute("Content") ?? "";
+                    if (style == "{StaticResource DangerButton}") wrong.Add($"{label} {content} uses the X-chip DangerButton");
+                    if (style != "{StaticResource OutlineButton}") continue;
+                    bool isDefault = (string?)button.Attribute("IsDefault") == "True";
+                    // DangerPaint.Apply paints a button red for good. ConfirmDialog's PaintDanger runs only when DefaultToCancel
+                    // moves Enter off that button, which ReplacePromptPutsTheAccentOnCancel covers.
+                    bool painted = name.Length > 0 && code.Contains($"DangerPaint.Apply({name});");
+                    bool red = painted || (name.Length > 0 && code.Contains($"PaintDanger({name});"));
+                    bool enterInBox = EnterInTheBox.Contains(label);
+                    if (!isDefault && !red && !enterInBox) wrong.Add($"{label} {content} has the accent but Enter does not press it");
+                    if (isDefault && painted) wrong.Add($"{label} {content} is red and also the Enter button");
+                }
+            }
+            Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+        }
+
+        // The file conflict prompt backs out on Esc like every other dialog.
+        [Fact]
+        public void FileConflictPromptCancelsOnEscape()
+        {
+            string code = Read("Controls", "FileOpDialog.xaml.cs");
+            Assert.Matches(@"PreviewKeyDown \+= \(_, e\) =>\s*\{\s*if \(e.Key != Key.Escape\) return;", code);
         }
 
         private static string Read(params string[] parts) =>

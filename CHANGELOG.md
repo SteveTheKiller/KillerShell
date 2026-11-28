@@ -39,11 +39,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
 - The file dialog's Open or Save button turns on as soon as the folder is read, instead of waiting for every row to draw.
 - Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
+- Enter saves in the registry value editor and the terminal profiles window, and picks the folder in the folder picker, since those are the buttons with the accent.
+- In the file conflict prompt, Replace is a red button instead of a gray chip that only turned red under the pointer, and Esc cancels the copy.
 - A card's edit drawer opens on the card's left side when the card sits too close to the right edge of the screen for it to fit on the right.
 
 ### Changed
 
-- In App Settings, Close is the default button that Enter presses, and Clear all Data is a red button instead of a dim link. It still asks before deleting anything.
 - The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
 - File tabs take KillerPDF's shape. The active tab has 8px rounded top corners, an outline that curves out into the pane at its foot, and an accent line along its foot instead of a ring around it. The tab beside it drops its divider, since the outline already marks that edge.
 - Tabs are 165px wide, down from as much as 260px, as KillerPDF's are. A title too long for its tab fades out instead of ending in an ellipsis, and scrolls to its end while the pointer is on the tab.
@@ -67,7 +68,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 
-- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,. Behavior and Startup sit side by side, and every option lights up under the pointer.
+- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,. Behavior and Startup sit side by side, and every option lights up under the pointer. Close is the button Enter presses, and Clear all Data is a red button that asks before deleting anything.
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.

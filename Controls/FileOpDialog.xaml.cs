@@ -54,6 +54,15 @@ namespace KillerShell
             catch { TitleIcon.Visibility = Visibility.Collapsed; }
             Loaded += (_, _) => Anim.FadeIn(RootBorder);
             SourceInitialized += (_, _) => MainWindow.ApplyThemeBorder(this);
+            // Replace overwrites the file already there: the danger red, and never what Enter presses.
+            DangerPaint.Apply(ReplaceButton);
+            // Esc is Cancel, during the copy and at a conflict alike.
+            PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Escape) return;
+                Cancel_Click(this, new RoutedEventArgs());
+                e.Handled = true;
+            };
 
             OpLabel.Text = TryFindResource(opLabelKey) as string ?? string.Empty;
         }

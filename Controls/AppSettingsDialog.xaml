@@ -163,11 +163,11 @@
                             <TextBlock x:Name="AssocStatus" Foreground="{DynamicResource MutedTextBrush}"
                                        FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
                             <WrapPanel>
-                                <Button x:Name="AssocRegisterBtn" Style="{StaticResource OutlineButton}" Height="28" Margin="0,0,4,0"
+                                <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" Height="28" Margin="0,0,4,0"
                                         Content="{DynamicResource Str_Assoc_Register}"/>
-                                <Button x:Name="AssocRemoveBtn" Style="{StaticResource OutlineButton}" Height="28" Margin="0,0,4,0"
+                                <Button x:Name="AssocRemoveBtn" Style="{StaticResource SurfaceButton}" Height="28" Margin="0,0,4,0"
                                         Content="{DynamicResource Str_Assoc_Remove}"/>
-                                <Button x:Name="AssocSettingsBtn" Style="{StaticResource OutlineButton}" Height="28"
+                                <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" Height="28"
                                         Content="{DynamicResource Str_Assoc_OpenSettings}"/>
                             </WrapPanel>
                         </StackPanel>
