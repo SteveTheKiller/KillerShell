@@ -860,6 +860,7 @@
     <sys:String x:Key="Str_About_Unavailable">(利用不可)</sys:String>
     <sys:String x:Key="Str_TT_About">バージョン情報  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">結果を CSV として保存</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">結果をテキストとして保存</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">結果を HTML として保存</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">ストレージ レポートを HTML として保存</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">ファイルの選択</sys:String>

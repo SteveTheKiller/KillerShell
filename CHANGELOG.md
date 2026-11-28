@@ -55,7 +55,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal bar's profiles arrow sits 2px off the New terminal button instead of touching it.
 - The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them. They also take on the tab strip's shadow where they land, so they match the pane's line instead of meeting it with a brighter step. The tab's side ends where its curve starts, so no straight line runs on beside the curve.
 - With the tabs at the bottom, the bars move down with them. The location row, the terminal and editor bars and the admin tools' bars sit between the page and the tabs, so the active tab joins its bar as it does on top.
-- The admin tools' table headers take their bar's color, so the bar and the header read as one band.
+- The Processes, Events and Registry bars take the folder bar's color, and their table headers and active tab match it, so the three read as one band. The bar's controls sit right on the header with no gap.
+- Toolbar buttons on every tab show no outline until the pointer is on them or they are switched on, as in KillerPDF's toolbar. Their icons are larger.
+- The pane's top corners curve like the tabs' 8px corners, so no hard corner shows above the address bar.
+- The Performance summary tiles' graphs run to the tile's left, right and bottom edges. The labels sit 4px from the corner, and the percentage is larger.
+- The Storage page's bar and status line are darker than its map. The status line is the footer's height, in Killer Sans at the footer's size.
+- On the Storage map, a folder's outline draws over its blocks, so the dark strips between blocks are gone.
 - The sidebar grip fades out at its top and bottom, as in KillerPDF.
 - The tabs start right under the title bar, and the wordmark sits 2px higher.
 - The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
@@ -75,6 +80,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
 - Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
 - The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
+- Export saves search results as a plain text file with aligned columns, beside CSV and HTML.
 - Shift+Enter on selected files opens them with Shift held, as File Explorer does, so KillerPDF opens a selection of PDFs together in a new window.
 
 ## [1.6.2] - 2026-11-23

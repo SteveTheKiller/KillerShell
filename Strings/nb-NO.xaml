@@ -789,6 +789,7 @@
     <sys:String x:Key="Str_About_Unavailable">(utilgjengelig)</sys:String>
     <sys:String x:Key="Str_TT_About">Om  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">Lagre resultater som CSV</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">Lagre resultater som tekst</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">Lagre resultater som HTML</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">Lagre lagringsrapport som HTML</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">Velg fil</sys:String>

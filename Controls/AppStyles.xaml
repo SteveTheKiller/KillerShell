@@ -17,6 +17,67 @@
          and avoid drawing a picture and a character for the same tab. -->
     <kui:TabHasArtConverter x:Key="TabHasArt"/>
 
+    <!-- Toolbar button, KillerPDF's toolbar look: no face and no outline at rest, so a bar reads as its icons. Hover
+         fills it and brings the chip's edge back, and a button that is on (Tag="on") keeps the selection face with the
+         edge. Every tab's bar takes it: the folder bar's right side, the terminal and editor bars and the tool tabs'
+         bars (Steve, 2026-11-28). SurfaceButton stays the outlined chip for dialogs and cards. 98SE keeps its flat-
+         then-raised Win98 bevel through the same ToolBevel tokens SurfaceButton uses. -->
+    <Style x:Key="BarButton" TargetType="Button">
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+        <Setter Property="AutomationProperties.Name" Value="{Binding RelativeSource={RelativeSource Self}, Path=ToolTip}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <Border x:Name="border" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"/>
+                        <Border x:Name="BarGrain" IsHitTestVisible="False" Visibility="Collapsed"
+                                CornerRadius="{DynamicResource ControlCornerRadius}"
+                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border x:Name="tbLight" IsHitTestVisible="False"
+                                BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolBevelLightThickness}"/>
+                        <Border x:Name="tbDark" IsHitTestVisible="False"
+                                BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource ToolBevelDarkThickness}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ChipEdgeBrush}"/>
+                            <Setter TargetName="BarGrain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="tbLight" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelLightThickness}"/>
+                            <Setter TargetName="tbDark" Property="BorderThickness" Value="{DynamicResource ToolHoverBevelDarkThickness}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource SurfaceBrush}"/>
+                            <Setter TargetName="tbLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="tbDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                        </Trigger>
+                        <Trigger Property="Tag" Value="on">
+                            <Setter TargetName="border" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource ChipEdgeBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter Property="Opacity" Value="0.4"/>
+                            <Setter Property="Cursor" Value="Arrow"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <!-- MonoFont, the app face used throughout the search/results UI, is completed by
          ThemeManager so 98SE can state its own face. Overridable from Fonts. -->
 

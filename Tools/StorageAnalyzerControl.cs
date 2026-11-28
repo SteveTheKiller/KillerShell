@@ -215,6 +215,7 @@ namespace KillerShell.Tools
 
             var browse = new Button { Width = 26, Height = 24, Margin = new Thickness(4, 0, 0, 0), Content = ((char)0xE838).ToString() };
             browse.SetResourceReference(FrameworkElement.StyleProperty, "ViewToggleBtn");
+            browse.FontSize = 15;
             browse.SetResourceReference(ToolTipProperty, "Str_Storage_Browse");
             browse.Click += (_, _) =>
             {
@@ -270,6 +271,7 @@ namespace KillerShell.Tools
                 Content = ((char)0xEDE1).ToString()
             };
             export.SetResourceReference(FrameworkElement.StyleProperty, "ViewToggleBtn");
+            export.FontSize = 15;
             export.SetResourceReference(ToolTipProperty, "Str_Btn_Export");
             export.Click += (_, _) => ExportRequested?.Invoke();
             SetColumn(export, 4);
@@ -331,19 +333,24 @@ namespace KillerShell.Tools
             _map.MouseRightButtonUp += (_, e) => { Map_RightClick(e); e.Handled = true; };
 
             // ── Row 3: the storage-info footer ───────────────────
-            var footer = new Grid { Margin = new Thickness(10, 4, 10, 6) };
+            // The app footer's height and type (MainWindow.xaml FooterRow, StatusText): FooterHeight, Killer Sans at 16
+            // in the footer's text color, so the tab's own status strip reads as the same kind of line (Steve, 2026-11-28).
+            var footer = new Grid { Margin = new Thickness(10, 0, 10, 0) };
+            footer.SetResourceReference(HeightProperty, "FooterHeight");
             footer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             footer.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             // NO TextTrimming: that ellipsizes the TAIL, which on this line is the file name,
             // the size and the percentage - everything worth reading. ElideFooterLeft trims from
             // the FRONT instead and SizeChanged re-cuts it, so a resize re-measures against the
             // untrimmed original. Same treatment as the window footer's status line.
-            _footerLeft = new TextBlock { FontSize = 11, VerticalAlignment = VerticalAlignment.Center };
-            _footerLeft.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
-            _footerLeft.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            _footerLeft = new TextBlock { FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
+            _footerLeft.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            _footerLeft.SetResourceReference(TextBlock.ForegroundProperty, "TextFooter");
+            TextOptions.SetTextFormattingMode(_footerLeft, TextFormattingMode.Ideal);
             _footerLeft.SizeChanged += (_, _) => ElideFooterLeft();
-            _footerRight = new TextBlock { FontSize = 11, Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            _footerRight.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
+            _footerRight = new TextBlock { FontSize = 16, Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+            _footerRight.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            TextOptions.SetTextFormattingMode(_footerRight, TextFormattingMode.Ideal);
             _footerRight.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             SetColumn(_footerLeft, 0);
             SetColumn(_footerRight, 1);
@@ -368,18 +375,18 @@ namespace KillerShell.Tools
         private Border? _mapWell;
 
         /// <summary>
-        /// Trash Polka: the map is the file browser's lighter surface with the pane ink, and the bar and footer
-        /// around it take the darker menu surface, so the map reads as the list it stands for (Steve, 2026-11-22).
-        /// Every other theme keeps the PaneBrush frame around the MonitorCellBrush map.
+        /// The map is the file browser's lighter listing surface, and the bar and footer around it take the darker menu
+        /// surface the folder bar uses (ToolBarBrush, as the admin tools' bars), so the map reads as the list it
+        /// stands for. Trash Polka had it first (Steve, 2026-11-22); every theme takes it since Steve, 2026-11-28,
+        /// which retired the light PaneBrush frame around a dark MonitorCellBrush map.
         /// </summary>
         private void ApplySurfaces()
         {
-            bool inked = Application.Current?.TryFindResource("ThemeMotif") is true;
-            string frame = inked ? "MenuBackgroundBrush" : "PaneBrush";
+            const string frame = "ToolBarBrush";
             Controls.ThemeMotif.SetBaseBrush(this, frame);
             SetResourceReference(BackgroundProperty, frame);
             if (_mapWell == null) return;
-            string map = inked ? "ListPaneBrush" : "MonitorCellBrush";
+            const string map = "ListPaneBrush";
             Controls.ThemeMotif.SetBaseBrush(_mapWell, map);
             Controls.ThemeMotif.SetScreen(_mapWell, false);
             Controls.ThemeMotif.SetPart(_mapWell, Controls.MotifPart.Window);
@@ -552,7 +559,7 @@ namespace KillerShell.Tools
             var g = new Glyph
             {
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 12,
+                FontSize = 15,
                 Text = ((char)glyph).ToString(),
                 VerticalAlignment = VerticalAlignment.Center,
             };
@@ -643,7 +650,7 @@ namespace KillerShell.Tools
             var text = new Glyph
             {
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 12,
+                FontSize = 15,
                 Text = ((char)glyph).ToString(),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
@@ -1114,11 +1121,14 @@ namespace KillerShell.Tools
 
                 if (child.IsDir && !atDepthCap)
                 {
-                    // A folder is an outline whose interior the children fill; the 1px inset is
-                    // what makes nesting readable at a glance.
-                    dc.DrawRectangle(DirFill(), BorderPen(), r);
-                    var inner = new Rect(r.X + 1, r.Y + 1, Math.Max(0, r.Width - 2), Math.Max(0, r.Height - 2));
-                    LayoutAndDraw(dc, child, inner, depth + 1);
+                    // A folder paints its own summary color first, so files too small to draw leave
+                    // color showing instead of a dark hole, then its children fill the whole rect, and
+                    // its edge goes on LAST, over the color. The old near-clear fill, 1px inset and
+                    // first-drawn outline stacked into dark strips at every nesting level, which read
+                    // as gaps between the tiles (Steve, 2026-11-28).
+                    dc.DrawRectangle(FolderSummaryBrush(child), null, r);
+                    LayoutAndDraw(dc, child, r, depth + 1);
+                    dc.DrawRectangle(null, BorderPen(), r);
                 }
                 else
                 {
@@ -1162,12 +1172,8 @@ namespace KillerShell.Tools
         }
 
         // ── Colors ───────────────────────────────────────────────
-        private SolidColorBrush DirFill()
-            // Folders stay near-invisible so the FILES carry the color; the outline pen and the
-            // 1px inset are what say "folder". One fill for every folder, so it takes no node.
-            => CachedBrush("dir", Color.FromArgb(26, 255, 255, 255));
-
-        /// <summary>A folder drawn as ONE block because the depth cap stopped the recursion:
+        /// <summary>A folder's own block: the whole tile when the depth cap stopped the recursion, and
+        /// the backing under its children otherwise:
         /// its own top-branch hue in folder mode, and a neutral slate in type mode - there is
         /// no single "file type" for a whole subtree, and borrowing one would lie.</summary>
         private SolidColorBrush FolderSummaryBrush(FsNode dir)

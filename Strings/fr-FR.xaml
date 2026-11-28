@@ -864,6 +864,7 @@
     <sys:String x:Key="Str_About_Unavailable">(indisponible)</sys:String>
     <sys:String x:Key="Str_TT_About">À propos  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">Enregistrer les résultats au format CSV</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">Enregistrer les résultats au format texte</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">Enregistrer les résultats au format HTML</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">Enregistrer le rapport de stockage au format HTML</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">Sélectionner un fichier</sys:String>

@@ -861,6 +861,7 @@
     <sys:String x:Key="Str_About_Unavailable">(不可用)</sys:String>
     <sys:String x:Key="Str_TT_About">关于  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">将结果另存为 CSV</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">将结果另存为文本</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">将结果另存为 HTML</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">将存储报告另存为 HTML</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">选择文件</sys:String>

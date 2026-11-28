@@ -217,7 +217,7 @@ namespace KillerShell.Tools
         /// </remarks>
         private static Grid BuildToolbar(out TextBox filterBox, out Button modeToggle)
         {
-            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
+            var bar = new Grid();   // ToolTabChrome.WrapBar sets its margin
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
@@ -230,9 +230,9 @@ namespace KillerShell.Tools
                 Height = 26,
                 Padding = new Thickness(0),
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 13,
+                FontSize = 15,
                 Margin = new Thickness(0, 0, 6, 0),
-                Style = (Style)FindResourceStatic("SurfaceButton"),
+                Style = (Style)FindResourceStatic("BarButton"),
             };
             SetColumn(modeToggle, 0);
             bar.Children.Add(modeToggle);

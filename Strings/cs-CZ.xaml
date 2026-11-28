@@ -862,6 +862,7 @@
     <sys:String x:Key="Str_About_Unavailable">(nedostupné)</sys:String>
     <sys:String x:Key="Str_TT_About">O aplikaci  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">Uložit výsledky jako CSV</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">Uložit výsledky jako text</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">Uložit výsledky jako HTML</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">Uložit zprávu o úložišti jako HTML</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">Vybrat soubor</sys:String>

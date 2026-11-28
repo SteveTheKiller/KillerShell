@@ -68,8 +68,14 @@ public static class ToolTableSurfaceScenario
             Assert.InRange(Math.Abs(well.TranslatePoint(new Point(well.ActualWidth, 0), control).X - control.ActualWidth), 0, 0.1);
             var band = MenuBarTabBlendScenario.Descendants<Border>(well).Single(b => b.Name == "ToolTableHeaderBand");
             Assert.Equal(well.ActualWidth, band.ActualWidth, 1);
-            // The header row is the bar's own face, so bar, active tab and header read as one band.
-            Assert.Same(control.FindResource("PaneBrush"), band.Background);
+            // The header row is the bar's own face, so bar, active tab and header read as one band: the folder
+            // bar's menu tier, and 98SE's window face (ToolBarBrush).
+            Assert.Same(control.FindResource("ToolBarBrush"), band.Background);
+            Assert.Same(control.FindResource(ThemeManager.Current == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush"), band.Background);
+            Assert.Same(control.FindResource("ToolBarBrush"), pane.MenuBarShownBrush);
+            var barFace = MenuBarTabBlendScenario.Descendants<Border>(control)
+                .First(b => global::KillerShell.Controls.ThemeMotif.GetBaseBrush(b) == "ToolBarBrush" && b.Name != "ToolTableHeaderBand");
+            Assert.Same(control.FindResource("ToolBarBrush"), barFace.Background);
             Assert.Same(control.FindResource("HeaderLineBrush"), band.BorderBrush);
             Assert.Equal(new CornerRadius(0), band.CornerRadius);
             var headers = MenuBarTabBlendScenario.Descendants<DataGridColumnHeader>(grid).Where(h => h.ActualWidth > 0).ToArray();
@@ -181,15 +187,23 @@ public static class ActiveTabSurfaceScenario
             var task = new SearchTab("Processes") { Procs = processes };
             pane.Tabs.Add(task);
             MenuBarTabBlendScenario.SelectTab(pane, task);
-            Matches(task, processes.Background);
+            // An admin tool's tab joins its filter bar, the folder bar's menu tier, not the page under the rows.
+            var toolBar = (Brush)processes.FindResource("ToolBarBrush");
+            Matches(task, toolBar);
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
-            Matches(task, processes.Background);
-            // The filter bar follows a bottom tab row, under the table and its status line, and comes back up.
+            Matches(task, toolBar);
+            // The filter bar follows a bottom tab row, under the table and its status line, and comes back up. Its
+            // controls keep 4px on every side but the one facing the table's header.
             var filterBar = processes.Children.OfType<Grid>().Single(g => Grid.GetRow(g) == 0 && Grid.GetRowSpan(g) == 1);
+            var barContent = filterBar.Children.OfType<Grid>().Single();
+            Assert.Equal(new Thickness(4, 4, 4, 0), barContent.Margin);
             PlaceTabs(bottom: true);
             Assert.Equal(processes.RowDefinitions.Count - 1, Grid.GetRow(filterBar));
+            Assert.Equal(new Thickness(4, 0, 4, 4), barContent.Margin);
+            Matches(task, toolBar);
             PlaceTabs(bottom: false);
             Assert.Equal(0, Grid.GetRow(filterBar));
+            Assert.Equal(new Thickness(4, 4, 4, 0), barContent.Margin);
         }
         finally { processes.Shutdown(); terminal.Close(); MainWindow.DemoMode = false; }
 

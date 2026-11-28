@@ -789,6 +789,7 @@
     <sys:String x:Key="Str_About_Unavailable">(nem érhető el)</sys:String>
     <sys:String x:Key="Str_TT_About">Névjegy  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">Találatok mentése CSV-ként</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">Találatok mentése szövegként</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">Találatok mentése HTML-ként</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">Tárhelyjelentés mentése HTML-ként</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">Fájl kiválasztása</sys:String>

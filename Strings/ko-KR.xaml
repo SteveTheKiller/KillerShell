@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_About_Unavailable">(사용할 수 없음)</sys:String>
     <sys:String x:Key="Str_TT_About">정보  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">결과를 CSV로 저장</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">결과를 텍스트로 저장</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">결과를 HTML로 저장</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">저장 공간 보고서를 HTML로 저장</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">파일 선택</sys:String>

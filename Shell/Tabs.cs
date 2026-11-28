@@ -318,18 +318,20 @@ namespace KillerShell.Shell
         /// </summary>
         private static double PaneRadius => RadiusOf("PaneCornerRadiusValue", 6.0);
 
-        /// <summary>The active tab's own corner (FilePane.xaml, its IsActive trigger).</summary>
-        private const double TabRadius = 3.0;
+        /// <summary>The active tab's own corner (TabActiveCornerRadius, FilePane.xaml's IsActive trigger): KillerPDF's
+        /// 8 on the rounded themes, 0 on 98SE. It was a literal 3 from before the tabs took the 8, which left the bar's
+        /// top corners nearly square beside the tabs' curves (Steve, 2026-11-28).</summary>
+        private static double TabRadius => Application.Current?.TryFindResource("TabActiveCornerRadius") is CornerRadius c ? c.TopLeft : 8.0;
 
         /// <summary>
-        /// The pane's corners with tabs showing. The two on the tab side take the tabs' own
-        /// softening rather than a hard right angle at each end of the band; one with the active
+        /// The pane's corners with tabs showing. The two on the tab side take the active tab's own
+        /// curve rather than a hard right angle at each end of the band; one with the active
         /// tab right over it stays square, where that tab runs straight down into the pane's side.
         /// The other two keep the pane radius. Square throughout on a flat theme.
         /// </summary>
         private static CornerRadius TabSideCorners(FilePane pane, bool bottom)
         {
-            double r = PaneRadius, t = Math.Min(TabRadius, r);
+            double r = PaneRadius, t = r > 0 ? TabRadius : 0;
             bool left = false, right = false;
             if (pane.TabStrip.ItemsSource is System.Collections.IEnumerable items)
                 foreach (var tab in items.OfType<SearchTab>())

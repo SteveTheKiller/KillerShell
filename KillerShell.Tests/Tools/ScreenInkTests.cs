@@ -74,10 +74,12 @@ public static class ScreenInkScenario
         var storage = new StorageAnalyzerControl(folder);
         try
         {
-            Inked(storage, "PaneBrush");
+            // Storage's frame is the admin bars' menu tier and its map the lighter file surface on every theme
+            // since 2026-11-28 (StorageAnalyzerControl.ApplySurfaces).
+            Inked(storage, "ToolBarBrush");
             // The map's empty ground is inked too, as a plain surface rather than a screen since
             // 9c2a930 (Trash Polka moves it to the lighter file surface); the blocks draw over it.
-            var well = Descendants(storage).OfType<Border>().Single(b => ThemeMotif.GetBaseBrush(b) == "MonitorCellBrush");
+            var well = Descendants(storage).OfType<Border>().Single(b => ThemeMotif.GetBaseBrush(b) == "ListPaneBrush");
             Assert.Equal(MotifPart.Window, ThemeMotif.GetPart(well));
             Assert.False(ThemeMotif.GetScreen(well));
         }

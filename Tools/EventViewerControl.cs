@@ -155,7 +155,7 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         private Grid BuildToolbar(out ComboBox logBox, out ComboBox levelBox, out TextBox filterBox)
         {
-            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
+            var bar = new Grid();   // ToolTabChrome.WrapBar sets its margin
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -212,11 +212,11 @@ namespace KillerShell.Tools
             {
                 Content = ((char)0xE72C).ToString(),
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 13,
+                FontSize = 15,
                 Width = 26,
                 Height = 26,
                 Padding = new Thickness(0),
-                Style = (Style)FindResourceStatic("SurfaceButton"),
+                Style = (Style)FindResourceStatic("BarButton"),
             };
             refreshBtn.SetResourceReference(ToolTipProperty, "Str_TT_EvtRefresh");
             refreshBtn.Click += (_, _) => Reload();

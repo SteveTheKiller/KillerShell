@@ -746,6 +746,7 @@
   <sys:String x:Key="Str_About_Unavailable">(không khả dụng)</sys:String>
   <sys:String x:Key="Str_TT_About">Giới thiệu  (F12)</sys:String>
   <sys:String x:Key="Str_Export_TitleCsv">Lưu kết quả dưới dạng CSV</sys:String>
+  <sys:String x:Key="Str_Export_TitleTxt">Lưu kết quả dưới dạng văn bản</sys:String>
   <sys:String x:Key="Str_Export_TitleHtml">Lưu kết quả dưới dạng HTML</sys:String>
   <sys:String x:Key="Str_Export_TitleStorage">Lưu báo cáo lưu trữ dưới dạng HTML</sys:String>
   <sys:String x:Key="Str_Dlg_SelectFile">Chọn tệp</sys:String>

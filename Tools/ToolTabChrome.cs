@@ -17,7 +17,7 @@ namespace KillerShell.Tools
     /// <summary>
     /// Solid backing under an inked tool face. At app size the face's first device row is part covered, and on
     /// Trash Polka the lighter results surface showed through there as a line under the active tab. The backing
-    /// takes the face's own solid brush: the menu tier on Trash Polka, PaneBrush everywhere else.
+    /// takes the face's own solid brush, ToolBarBrush.
     /// </summary>
     public sealed class ToolFaceBacking : Border
     {
@@ -28,22 +28,21 @@ namespace KillerShell.Tools
             Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= Paint;
         }
 
-        private void Paint() => SetResourceReference(BackgroundProperty,
-            TryFindResource("ThemeMotif") is true ? "MenuBackgroundBrush" : "PaneBrush");
+        private void Paint() => SetResourceReference(BackgroundProperty, "ToolBarBrush");
     }
 
     internal static class ToolTabChrome
     {
-        /// <summary>Raised menu-bar host: PaneBrush face under the bar, BarEdge ring over it.</summary>
+        /// <summary>Raised menu-bar host: ToolBarBrush face under the bar, BarEdge ring over it.</summary>
         internal static Grid WrapBar(UIElement bar)
         {
             var host = new Grid();
             host.Children.Add(new ToolFaceBacking());
             var face = new Border();
-            face.SetResourceReference(Border.BackgroundProperty, "PaneBrush");
-            // Trash Polka paints the face as the folder LocationRow's: the menu tier with its window-pinned stretch of
-            // the ink, so the bar is never the one flat gray strip on an inked tab. Every other theme keeps PaneBrush.
-            Controls.ThemeMotif.SetBaseBrush(face, "PaneBrush");
+            face.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
+            // The face is the folder LocationRow's: the menu tier (ToolBarBrush), with its window-pinned stretch of the
+            // ink on Trash Polka, so the bar is never the one flat gray strip on an inked tab (Steve, 2026-11-28).
+            Controls.ThemeMotif.SetBaseBrush(face, "ToolBarBrush");
             Controls.ThemeMotif.SetMotifBrush(face, "MenuBackgroundBrush");
             Controls.ThemeMotif.SetPart(face, Controls.MotifPart.Window);
             host.Children.Add(face);
@@ -56,7 +55,22 @@ namespace KillerShell.Tools
             host.Children.Add(bar);
             host.Children.Add(Edge("BarEdgeBrush", "BarEdgeThickness", 3));
             host.Children.Add(Edge("BarEdgeDarkBrush", "BarEdgeDarkThickness", 3));
+            host.SetValue(BarContentProperty, bar);
+            FitBarMargin(host, false);
             return host;
+        }
+
+        private static readonly DependencyProperty BarContentProperty = DependencyProperty.RegisterAttached(
+            "BarContent", typeof(FrameworkElement), typeof(ToolTabChrome), new PropertyMetadata(null));
+
+        /// <summary>
+        /// The bar keeps its 4px on three sides and drops it on the side facing the table: the header band is the
+        /// same face, so that 4px read as padding above the header (Steve, 2026-11-28). Bottom bars flip it.
+        /// </summary>
+        private static void FitBarMargin(DependencyObject host, bool bottom)
+        {
+            if (host.GetValue(BarContentProperty) is FrameworkElement bar)
+                bar.Margin = bottom ? new Thickness(4, 0, 4, 4) : new Thickness(4, 4, 4, 0);
         }
 
         /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>
@@ -88,6 +102,7 @@ namespace KillerShell.Tools
             foreach (var def in defs) root.RowDefinitions.Add(def);
             foreach (UIElement child in root.Children)
             {
+                FitBarMargin(child, bottom);
                 if (Grid.GetRowSpan(child) >= n) continue;
                 Grid.SetRow(child, map(Grid.GetRow(child)));
             }
@@ -157,8 +172,8 @@ namespace KillerShell.Tools
             // The header row is the bar's own face: PaneBrush, and the menu tier's window-pinned ink on Trash Polka,
             // so the bar, the active tab and the column header read as one band (Steve, 2026-11-27). It was
             // TableHeaderBrush, a second shade that sat between the bar and the rows like a stray strip.
-            band.SetResourceReference(Border.BackgroundProperty, "PaneBrush");
-            Controls.ThemeMotif.SetBaseBrush(band, "PaneBrush");
+            band.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
+            Controls.ThemeMotif.SetBaseBrush(band, "ToolBarBrush");
             Controls.ThemeMotif.SetMotifBrush(band, "MenuBackgroundBrush");
             Controls.ThemeMotif.SetPart(band, Controls.MotifPart.Window);
             band.SetResourceReference(Border.BorderBrushProperty, "HeaderLineBrush");

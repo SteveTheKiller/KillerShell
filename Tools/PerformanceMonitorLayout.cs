@@ -203,11 +203,16 @@ namespace KillerShell.Tools
             trace.Host.Height = 26;
             trace.Host.Margin = new Thickness(0, 4, 0, 0);
 
+            // The trace runs to the box's left, right and bottom edges, and the name sits 4px from the top-left
+            // corner, which gives the number room to be larger (Steve, 2026-11-28). The icon keeps its old spot
+            // (SummaryHeader.IconInset).
+            header.Margin = new Thickness(4, 4, 4, 0);
             var body = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
             body.Children.Add(header);
             body.Children.Add(trace.Host);
 
             var frame = BuildCard(body);
+            body.Margin = new Thickness(0);   // after BuildCard, which gives every other card its 14,10,14,8 inset
             AddStripCard(new DashboardCard(Services.DashboardLayout.Strip, id, frame, [frame], trace.Host));
             return new SummaryTile { Value = value, Trace = trace };
         }
@@ -273,7 +278,7 @@ namespace KillerShell.Tools
             {
                 var (icon, size) = double.IsInfinity(availableSize.Width)
                     ? (Services.SummaryFit.IconLargest, Services.SummaryFit.ValueLargest)
-                    : Services.SummaryFit.Choose(availableSize.Width, ReadingWidth());
+                    : Services.SummaryFit.Choose(availableSize.Width - IconInset.Width, ReadingWidth());
 
                 // Changed only when they differ: each change costs another layout pass.
                 if (_value.FontSize != size)
@@ -285,19 +290,23 @@ namespace KillerShell.Tools
                 if (_icon.Visibility != shown) _icon.Visibility = shown;
                 if (icon > 0 && _icon.Width != icon) _icon.Width = _icon.Height = icon;
 
-                double room = icon > 0 ? icon + Services.SummaryFit.IconGap : 0;
+                double room = icon > 0 ? icon + Services.SummaryFit.IconGap + IconInset.Width : 0;
                 _icon.Measure(new Size(icon, icon));
                 _reading.Measure(new Size(Math.Max(0, availableSize.Width - room), availableSize.Height));
                 double width = double.IsInfinity(availableSize.Width) ? _reading.DesiredSize.Width + room : availableSize.Width;
-                return new Size(width, Math.Max(_reading.DesiredSize.Height, icon > 0 ? icon + 2 : 0));
+                return new Size(width, Math.Max(_reading.DesiredSize.Height, icon > 0 ? icon + IconInset.Height : 0));
             }
+
+            /// <summary>The icon's offset from the header's top-right corner. The name moved to 4px from the box's
+            /// corner, but the icon stays 14px from the right and 12px from the top, where it sat before.</summary>
+            private static readonly Size IconInset = new(10, 8);
 
             protected override Size ArrangeOverride(Size finalSize)
             {
                 double icon = _icon.Visibility == Visibility.Visible ? _icon.Width : 0;
-                double room = icon > 0 ? icon + Services.SummaryFit.IconGap : 0;
+                double room = icon > 0 ? icon + Services.SummaryFit.IconGap + IconInset.Width : 0;
                 _reading.Arrange(new Rect(0, 0, Math.Max(0, finalSize.Width - room), finalSize.Height));
-                if (icon > 0) _icon.Arrange(new Rect(finalSize.Width - icon, 2, icon, icon));
+                if (icon > 0) _icon.Arrange(new Rect(finalSize.Width - icon - IconInset.Width, IconInset.Height, icon, icon));
                 return finalSize;
             }
 

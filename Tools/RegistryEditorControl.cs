@@ -325,7 +325,7 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         private Grid BuildToolbar(out Border pathHost, out TextBlock pathDisplay, out TextBox pathEdit)
         {
-            var bar = new Grid { Margin = new Thickness(4) };   // 4px all round, as the folder bar (Steve, 2026-11-27)
+            var bar = new Grid();   // ToolTabChrome.WrapBar sets its margin
             // No background of its own. It carried an opaque PaneBrush to cover the darker
             // MenuBackgroundBrush that used to show in its margins, but the control's root Grid
             // paints PaneBrush behind everything already, and WrapBar's face is PaneBrush too -
@@ -410,11 +410,11 @@ namespace KillerShell.Tools
             {
                 Content = ((char)glyph).ToString(),
                 FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 13,
+                FontSize = 15,
                 Width = 26,
                 Height = 26,
                 Padding = new Thickness(0),
-                Style = (Style)FindResourceStatic("SurfaceButton"),
+                Style = (Style)FindResourceStatic("BarButton"),
             };
             btn.SetResourceReference(ToolTipProperty, tooltipKey);
             return btn;
@@ -464,7 +464,7 @@ namespace KillerShell.Tools
                 Height = 24,
                 Padding = new Thickness(0),
                 Margin = new Thickness(6, 0, 0, 0),
-                Style = (Style)FindResourceStatic("SurfaceButton"),
+                Style = (Style)FindResourceStatic("BarButton"),
             };
             nextBtn.SetResourceReference(ToolTipProperty, "Str_RegEd_FindNext");
             nextBtn.Click += (_, _) => FindNext();
@@ -479,7 +479,7 @@ namespace KillerShell.Tools
                 Height = 24,
                 Padding = new Thickness(0),
                 Margin = new Thickness(4, 0, 0, 0),
-                Style = (Style)FindResourceStatic("SurfaceButton"),
+                Style = (Style)FindResourceStatic("BarButton"),
             };
             closeBtn.Click += (_, _) => CloseFindBar();
             SetColumn(closeBtn, 2);

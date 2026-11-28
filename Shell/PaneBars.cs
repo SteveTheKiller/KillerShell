@@ -95,7 +95,11 @@ namespace KillerShell.Shell
                     ?? (FrameworkElement?)t.Perf ?? (FrameworkElement?)t.Registry ?? t.Storage;
                 if (tool != null)
                 {
-                    Bind(FilePane.MenuBarShownBrushProperty, tool, "Background");
+                    // The admin tools' active tab joins their bar (ToolTabChrome.WrapBar), not the page under the rows.
+                    if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor)
+                        pane.SetResourceReference(FilePane.MenuBarShownBrushProperty, "ToolBarBrush");
+                    else
+                        Bind(FilePane.MenuBarShownBrushProperty, tool, "Background");
                     Bind(FilePane.MenuBarContentBrushProperty, tool, "Background");
                 }
             }
@@ -130,7 +134,8 @@ namespace KillerShell.Shell
             if (t.IsPerformanceMonitor) return ("ListPaneBrush", false);
             // Storage's frame is the menu surface on Trash Polka (StorageAnalyzerControl.ApplySurfaces).
             if (t.IsStorageAnalyzer) return ("MenuBackgroundBrush", true);
-            if ((t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor) && meetsPage) return ("PaneBrush", true);
+            // The admin tools' bars travel with the tabs (ToolTabChrome.PlaceBars), so their tab always meets the bar.
+            if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor) return ("MenuBackgroundBrush", false);
             if (!meetsPage) return ("MenuBackgroundBrush", false);
             // A screen that keeps its own fill (the LCD skin) shows no ink, so neither does its tab: an unknown key
             // leaves tabInk unpainted and the face shows the screen's own color (MenuBarShownBrush).

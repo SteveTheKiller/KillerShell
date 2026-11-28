@@ -852,6 +852,9 @@ namespace KillerShell.Services
             SetIfAbsent("PaneBevelLightBrush", Transparent);
             SetIfAbsent("PaneBevelLightThickness", new Thickness(0));
             SetIfAbsent("ToolTableInset", new Thickness(0));
+            // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
+            // tier (Steve, 2026-11-28). 98SE keeps its window-face bars, as its folder bars do (DualPane focus ring).
+            Mirror("ToolBarBrush", theme == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush");
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);
             // The well inside a checkbox's box and a radio's ring: a dark see-through fill over whatever

@@ -758,6 +758,7 @@
     <sys:String x:Key="Str_About_Unavailable">(недоступно)</sys:String>
     <sys:String x:Key="Str_TT_About">О программе  (F12)</sys:String>
     <sys:String x:Key="Str_Export_TitleCsv">Сохранить результаты как CSV</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">Сохранить результаты как текст</sys:String>
     <sys:String x:Key="Str_Export_TitleHtml">Сохранить результаты как HTML</sys:String>
     <sys:String x:Key="Str_Export_TitleStorage">Сохранить отчет о хранилище как HTML</sys:String>
     <sys:String x:Key="Str_Dlg_SelectFile">Выбор файла</sys:String>

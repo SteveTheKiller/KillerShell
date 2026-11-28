@@ -749,6 +749,13 @@ namespace KillerShell.Tools
             var cellHost = new Grid();
             cellHost.Children.Add(cellGrain);
             cellHost.Children.Add(body);
+            // A summary box's trace runs to the card's edges, so the content is clipped to the card's inner
+            // rounding; a Border never clips its child, and the trace's fill would square off the bottom corners.
+            cellHost.SizeChanged += (_, e) =>
+            {
+                double r = Math.Max(0, cellRadius.BottomLeft - 1);
+                cellHost.Clip = new RectangleGeometry(new Rect(e.NewSize), r, r);
+            };
 
             var cell = new Border
             {

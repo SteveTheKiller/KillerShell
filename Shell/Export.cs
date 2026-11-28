@@ -5,7 +5,7 @@ using System.Linq;
 using System.Windows;
 using KillerShell.Tools;
 
-// Export: CSV for spreadsheets, HTML for the styled report (HtmlExporter.cs builds
+// Export: CSV for spreadsheets, plain text for reading, HTML for the styled report (HtmlExporter.cs builds
 // the report itself). Partial of MainWindow. Column headers stay English
 // (machine-readable) per project convention.
 namespace KillerShell.Shell
@@ -26,8 +26,40 @@ namespace KillerShell.Shell
                     () => ExportCsv_Click(this, new RoutedEventArgs())) { Id = "csv", Shown = "CSV" },
                 new KillerFamily.Controls.CardTile(((char)0xE943).ToString(), Loc("Str_Export_TitleHtml"), "Ctrl+Alt+E",
                     () => Export_Click(this, new RoutedEventArgs())) { Id = "html", Shown = "HTML" },
+                new KillerFamily.Controls.CardTile(((char)0xE8A5).ToString(), Loc("Str_Export_TitleTxt"), null,
+                    ExportTxt) { Id = "txt", Shown = "TXT" },
             }));
             OpenUnder(card, button);
+        }
+
+        // Plain text in aligned columns (TxtExport.cs), the card's third tile so the two-tile card no longer
+        // sat three tiles wide with an empty slot (Steve, 2026-11-28).
+        private void ExportTxt()
+        {
+            var tab = _active;
+            if (tab.Results.Count == 0)
+            {
+                SetTabStatusKey(tab, "Str_Status_NothingExport");
+                return;
+            }
+
+            var dlg = new FileDialog(FileDialogMode.Save)
+            {
+                Filter   = "Text File|*.txt",
+                FileName = $"KillerShell-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.txt",
+                Title    = Loc("Str_Export_TitleTxt")
+            };
+            if (dlg.ShowDialog(this) != true) return;
+
+            try
+            {
+                Services.TxtExport.Export(dlg.FileName, tab.Results);
+                SetTabStatusKey(tab, "Str_Status_Exported", dlg.FileName);
+            }
+            catch (Exception ex)
+            {
+                SetTabStatusKey(tab, "Str_Status_ExportFailed", ex.Message);
+            }
         }
 
         /// <summary>Opens a card or drop-down just under its button, the visible card's left edge on the button's

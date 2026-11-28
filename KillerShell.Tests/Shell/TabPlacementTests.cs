@@ -134,8 +134,8 @@ public static class TabPlacementScenario
                 Assert.Equal(0, left.ResultsPane.Margin.Top);
                 Assert.True(left.ResultsPane.Margin.Bottom < 0, $"{theme}: the pane must tuck under bottom tabs.");
                 // The pane's corner under the active tab stays square; the other end of the band
-                // takes the tabs' 3px softening, or none on a flat theme (Tabs.cs TabSideCorners).
-                double soft = Math.Min(3.0, Application.Current.TryFindResource("PaneCornerRadiusValue") is double r ? r : 6.0);
+                // takes the active tab's own 8px curve, or none on a flat theme (Tabs.cs TabSideCorners).
+                double soft = theme == Theme.SE98 ? 0 : 8;
                 Assert.Equal(left.Active.IsFirst ? 0 : soft, left.ResultsPane.CornerRadius.BottomLeft);
                 Assert.Equal(left.Active.IsLast ? 0 : soft, left.ResultsPane.CornerRadius.BottomRight);
                 var selected = MenuBarTabBlendScenario.TabBorder(left, left.Active);
