@@ -7,6 +7,8 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
+using System.Windows.Media.Imaging;
 using KillerFamily.Accessibility;
 using KillerShell.Controls;
 // Not "Drop": inside a UIElement that name is the drag-and-drop event.
@@ -20,7 +22,8 @@ using CardDrop = KillerShell.Services.DashboardLayout.Drop;
 // header line (a summary box by any of it) with the family's grab cursors and dropped on another
 // card of the same area: on its left half to go before that card's column, on its right half to
 // go after it, and into the empty space at the bottom of a column to stack beneath the last card
-// there. A marker in the gutter shows where it will land. The panels take turns down two columns
+// there. The cards make room for it as it moves, gliding into their new places the way a card
+// menu's tiles do, so the page always shows where it will land; Escape puts them back. The panels take turns down two columns
 // that each flow on their own, so a short card leaves no gap under it, and a column is as wide as
 // the heaviest card in it, so the CPU's column is still the wider one. Right-click minimizes a card to its header
 // line or restores it, sets a panel to one column or across both, and resets the whole dashboard
@@ -414,19 +417,38 @@ namespace KillerShell.Tools
         private DashboardCard? _pressedCard;   // the button went down on its handle
         private Point _pressedAt;
         private bool _cardDragging;
-        private DashboardCard? _dropTarget;
-        private CardDrop _drop;
-        private FrameworkElement? _dropZone;   // an empty panel column being dropped into
-        private int? _dropColumn;              // and which column that is
-        private DropMarker? _dropMarker;
+        // While a card is carried, _layout is a copy that every new landing spot is applied to, so
+        // the page shows the drop before it happens; _savedLayout is the one a called-off drag
+        // goes back to.
+        private Services.DashboardLayout? _savedLayout;
+        private string? _pickupPicture;     // the page as it was when the card was picked up
+        private string? _previousPicture;   // the page before the last move, which a jitter would flip back to
+        private Point _lastMoveAt;
+        private CardGhost? _ghost;
+        private AdornerLayer? _ghostLayer;
+        private Point _grab;                // where on the card it was picked up
+
+        /// <summary>A move that would undo the last one waits until the pointer has gone this far
+        /// from where that move happened. Cards of different heights otherwise trade places on
+        /// every mouse move: the one that slid away puts the other one back under the pointer.</summary>
+        private const double FlipBackDistance = 24;
+
+        /// <summary>The same glide a card menu's tiles take (CardBuilder Glide).</summary>
+        private static readonly Duration GlideTime = TimeSpan.FromMilliseconds(170);
 
         /// <summary>The drag runs on the control rather than the card: a card is moved into
-        /// another column or band when it is dropped, and a capture held by the card would be lost with it.</summary>
+        /// another column or band while it is carried, and a capture held by the card would be lost with it.</summary>
         private void WireCardDrag()
         {
             PreviewMouseMove += CardDrag_Move;
             PreviewMouseLeftButtonUp += CardDrag_Up;
             LostMouseCapture += (_, _) => EndCardDrag(commit: false);
+            PreviewKeyDown += (_, e) =>
+            {
+                if (!_cardDragging || e.Key != Key.Escape) return;
+                e.Handled = true;
+                EndCardDrag(commit: false);
+            };
         }
 
         private void CardDrag_Move(object sender, MouseEventArgs e)
@@ -442,13 +464,121 @@ namespace KillerShell.Tools
                 if (Math.Abs(at.X - _pressedAt.X) < SystemParameters.MinimumHorizontalDragDistance
                     && Math.Abs(at.Y - _pressedAt.Y) < SystemParameters.MinimumVerticalDragDistance) return;
                 if (!CaptureMouse()) { _pressedCard = null; return; }
-                _cardDragging = true;
-                DragCursors.BeginDrag();
-                card.Frame.Opacity = 0.55;
+                PickUp(card, at);
             }
+            CarryTo(card, at);
+        }
 
-            if (card.Area == Services.DashboardLayout.Panels) ScrollWhileDragging(e.GetPosition(_panelsScroller));
-            FindDropTarget(card, at);
+        /// <summary>The card stays in the page, dimmed, as the place it will land, and a picture
+        /// of it follows the pointer.</summary>
+        private void PickUp(DashboardCard card, Point at)
+        {
+            _cardDragging = true;
+            DragCursors.BeginDrag();
+            _savedLayout = _layout;
+            _layout = Services.DashboardLayout.Parse(_layout.Serialize());
+            _pickupPicture = Picture(card.Area);
+            _previousPicture = null;
+            _grab = TranslatePoint(at, card.Frame);
+            _ghostLayer = AdornerLayer.GetAdornerLayer(this);
+            if (_ghostLayer != null && CardGhost.Of(card.Frame) is { } image)
+            {
+                _ghost = new CardGhost(this, image, card.Frame.RenderSize);
+                _ghostLayer.Add(_ghost);
+                _ghost.MoveTo(at - (Vector)_grab);
+            }
+            card.Frame.Opacity = 0.35;
+        }
+
+        /// <summary>One step of a carry, in this control's coordinates: the picture follows, the
+        /// panels scroll near their ends, and the cards make room where the card would land.</summary>
+        private void CarryTo(DashboardCard card, Point at)
+        {
+            if (card.Area == Services.DashboardLayout.Panels) ScrollWhileDragging(TranslatePoint(at, _panelsScroller));
+            _ghost?.MoveTo(at - (Vector)_grab);
+            if (FindDropTarget(card, at) is { } spot) Preview(card, spot, at);
+        }
+
+        // Test hooks: a panel card's carry replayed through the same steps the mouse takes, in this
+        // control's coordinates, without a real pointer to capture.
+        internal void TestPickUp(string id, Point at)
+        {
+            var card = _panelCards.First(c => c.Id == id);
+            _pressedCard = card;
+            _pressedAt = at;
+            PickUp(card, at);
+        }
+
+        internal void TestCarryTo(Point at)
+        {
+            if (_pressedCard is { } card) CarryTo(card, at);
+        }
+
+        internal void TestDrop(bool commit) => EndCardDrag(commit);
+
+        /// <summary>The panels as shown, for a test: each band's columns, each column's card ids.</summary>
+        internal string TestPanelPicture() => Picture(Services.DashboardLayout.Panels);
+
+        /// <summary>A panel card's bounds, for a test. The top strip has its own cards of the same names.</summary>
+        internal Rect? TestCardBounds(string id)
+            => _panelCards.FirstOrDefault(c => c.Id == id) is { } card ? BoundsOf(card.Frame, withMargin: false) : null;
+
+        /// <summary>Puts the carried card where it would land, and slides every card that moved
+        /// from where it was to its new place.</summary>
+        private void Preview(DashboardCard card, DropSpot spot, Point at)
+        {
+            if (spot.Picture == _previousPicture && (at - _lastMoveAt).Length < FlipBackDistance) return;
+            string before = Picture(card.Area);
+            var was = FramePositions();
+            if (card.Area == Services.DashboardLayout.Strip)
+            {
+                _layout.Move(card.Area, Ids(_stripSlots), card.Id, spot.Target.Id, spot.Drop);
+                ArrangeStrip();
+            }
+            else
+            {
+                _layout.MoveInColumn(card.Area, Ids(_panelSlots), _panelColumns, card.Id, spot.Target.Id, spot.Drop, spot.Column);
+                ArrangePanels();
+            }
+            _previousPicture = before;
+            _lastMoveAt = at;
+            Glide(was);
+        }
+
+        /// <summary>The page as shown, as text: two that match look the same.</summary>
+        private string Picture(string area) => area == Services.DashboardLayout.Strip
+            ? StripPicture(Ids(_stripSlots))
+            : PanelPicture(Ids(_panelSlots), _panelColumns);
+
+        private static string StripPicture(IReadOnlyList<IReadOnlyList<string>> slots)
+            => string.Join("|", slots.Select(slot => string.Join("+", slot)));
+
+        /// <summary>Where every card is drawn now, a card still gliding counted where it is.</summary>
+        private Dictionary<Border, Point> FramePositions()
+        {
+            var at = new Dictionary<Border, Point>();
+            foreach (var card in _stripCards.Concat(_panelCards))
+                if (card.Frame.IsVisible && card.Frame.IsDescendantOf(this)) at[card.Frame] = card.Frame.TranslatePoint(new Point(), this);
+            return at;
+        }
+
+        /// <summary>Every card that moved slides from where it was drawn to its new place.</summary>
+        private void Glide(Dictionary<Border, Point> was)
+        {
+            foreach (var card in _stripCards.Concat(_panelCards)) card.Frame.RenderTransform = Transform.Identity;
+            UpdateLayout();
+            var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
+            foreach (var card in _stripCards.Concat(_panelCards))
+            {
+                if (!was.TryGetValue(card.Frame, out var from) || !card.Frame.IsVisible || !card.Frame.IsDescendantOf(this)) continue;
+                var now = card.Frame.TranslatePoint(new Point(), this);
+                double dx = from.X - now.X, dy = from.Y - now.Y;
+                if (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5) continue;
+                var shift = new TranslateTransform(dx, dy);
+                card.Frame.RenderTransform = shift;
+                shift.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(0, GlideTime) { EasingFunction = ease });
+                shift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, GlideTime) { EasingFunction = ease });
+            }
         }
 
         private void CardDrag_Up(object sender, MouseButtonEventArgs e)
@@ -459,48 +589,54 @@ namespace KillerShell.Tools
             EndCardDrag(commit: true);
         }
 
+        /// <summary>
+        /// A drop keeps the page as it is shown: the order and columns on screen are written over
+        /// what is saved now, which another window may have changed since the pickup, so its
+        /// minimized and widened cards stay as that window left them. Called off (Escape, the
+        /// capture lost, the tab closed), the cards slide back to where they were.
+        /// </summary>
         private void EndCardDrag(bool commit)
         {
             var card = _pressedCard;
-            var target = _dropTarget;
-            var drop = _drop;
-            int? column = _dropColumn;
             bool dragging = _cardDragging;
             // Cleared first: releasing the capture raises LostMouseCapture, which lands back here.
             _pressedCard = null;
             _cardDragging = false;
-            ShowDropMarker(null, CardDrop.Before);
             if (card == null || !dragging) return;
 
             card.Frame.Opacity = 1;
+            if (_ghost != null) _ghostLayer?.Remove(_ghost);
+            _ghost = null;
+            _ghostLayer = null;
             DragCursors.EndDrag();
             if (IsMouseCaptured) ReleaseMouseCapture();
-            if (!commit || target == null) return;
 
+            bool panels = card.Area == Services.DashboardLayout.Panels;
             var shown = Ids(SlotsOf(card.Area));
-            ReloadLayout();
-            if (card.Area == Services.DashboardLayout.Strip)
+            var columns = new Dictionary<string, int>(_panelColumns, StringComparer.Ordinal);
+            bool moved = Picture(card.Area) != _pickupPicture;
+            _layout = _savedLayout ?? _layout;
+            _savedLayout = null;
+            if (commit && moved)
             {
-                var slots = _layout.Move(card.Area, shown, card.Id, target.Id, drop);
-                if (Services.DashboardLayout.Same(slots, shown)) return;
+                ReloadLayout();
+                _layout.Adopt(card.Area, shown, panels ? columns : null);
                 SaveLayout();
-                ArrangeStrip();
-                return;
             }
-            // FindDropTarget only marks a drop that changes the picture, so this one does.
-            _layout.MoveInColumn(card.Area, shown, _panelColumns, card.Id, target.Id, drop, column);
-            SaveLayout();
-            ArrangePanels();
+            var was = FramePositions();
+            if (panels) ArrangePanels();
+            else ArrangeStrip();
+            Glide(was);
         }
 
         /// <summary>
         /// Where the carried card would land. In the top strip, a box's left half drops before it
         /// and its right half after it. In the panels, a card's top half drops above it and its
         /// bottom half below it, in that card's column, and the room under the last card of a
-        /// column drops at the bottom of that column. Nothing is marked where the drop would
-        /// change nothing.
+        /// column drops at the bottom of that column. Null where the drop would change nothing,
+        /// over the carried card itself included.
         /// </summary>
-        private void FindDropTarget(DashboardCard card, Point at)
+        private DropSpot? FindDropTarget(DashboardCard card, Point at)
         {
             DashboardCard? target = null;
             var drop = CardDrop.Before;
@@ -535,8 +671,7 @@ namespace KillerShell.Tools
                 foreach (var (zone, column, after) in _emptyColumns)
                 {
                     if (BoundsOf(zone, withMargin: false) is not { } room || !room.Contains(at)) continue;
-                    ShowDropMarker(after, CardDrop.After, zone, column);
-                    return;
+                    return after == card ? null : Spot(card, after, CardDrop.After, column);
                 }
             }
 
@@ -559,26 +694,49 @@ namespace KillerShell.Tools
                 }
             }
 
-            if (target == card) target = null;
-            if (target != null)
-            {
-                var ids = Ids(slots);
-                var moved = Services.DashboardLayout.Rearranged(ids, card.Id, target.Id, drop);
-                bool same = card.Area == Services.DashboardLayout.Strip
-                    ? Services.DashboardLayout.Same(moved, ids)
-                    : PanelPicture(moved, Services.DashboardLayout.Placed(_panelColumns, card.Id, _panelColumns[target.Id]))
-                      == PanelPicture(ids, _panelColumns);
-                if (same) target = null;
-            }
-            ShowDropMarker(target, drop);
+            return target == null || target == card ? null : Spot(card, target, drop, null);
         }
 
-        /// <summary>A card's bounds in this control, with the gutters around it counted as its
-        /// own so the marker does not blink out between two cards.</summary>
+        /// <summary>Where a card lands and what the page would look like after it: null when
+        /// that is how it looks now.</summary>
+        private DropSpot? Spot(DashboardCard card, DashboardCard target, CardDrop drop, int? column)
+        {
+            var ids = Ids(SlotsOf(card.Area));
+            var moved = Services.DashboardLayout.Rearranged(ids, card.Id, target.Id, drop);
+            string picture;
+            if (card.Area == Services.DashboardLayout.Strip) picture = StripPicture(moved);
+            else
+            {
+                int into = column ?? (_panelColumns.TryGetValue(target.Id, out int c) ? c : 0);
+                picture = PanelPicture(moved, Services.DashboardLayout.Placed(_panelColumns, card.Id, into));
+            }
+            return picture == Picture(card.Area) ? null : new DropSpot(target, drop, column, picture);
+        }
+
+        private sealed class DropSpot
+        {
+            internal DropSpot(DashboardCard target, CardDrop drop, int? column, string picture)
+            {
+                Target = target;
+                Drop = drop;
+                Column = column;
+                Picture = picture;
+            }
+
+            internal readonly DashboardCard Target;
+            internal readonly CardDrop Drop;
+            internal readonly int? Column;     // an empty panel column, which has no card to drop on
+            internal readonly string Picture;  // the page after the drop
+        }
+
+        /// <summary>A card's bounds in this control where the layout put it, a card still gliding
+        /// counted at its new place, with the gutters around it counted as its own so the spot
+        /// does not flicker between two cards.</summary>
         private Rect? BoundsOf(FrameworkElement element, bool withMargin)
         {
             if (!element.IsVisible || !element.IsDescendantOf(this)) return null;
             Rect bounds = element.TransformToAncestor(this).TransformBounds(new Rect(element.RenderSize));
+            if (element.RenderTransform is TranslateTransform glide) bounds.Offset(-glide.X, -glide.Y);
             if (!withMargin) return bounds;
             Thickness m = element.Margin;
             return new Rect(bounds.Left - m.Left, bounds.Top - m.Top,
@@ -607,75 +765,49 @@ namespace KillerShell.Tools
                 _panelsScroller.ScrollToVerticalOffset(_panelsScroller.VerticalOffset + step);
         }
 
-        /// <summary>Marks where the carried card would land: on <paramref name="target"/>'s edge,
-        /// or across the top of an empty panel <paramref name="zone"/>, which drops the card into
-        /// <paramref name="column"/> after <paramref name="target"/> in the order.</summary>
-        private void ShowDropMarker(DashboardCard? target, CardDrop drop, FrameworkElement? zone = null, int? column = null)
+        /// <summary>A picture of the carried card, taken when it is picked up, that follows the
+        /// pointer over the page. Drawn on the adorner layer, so it never takes the mouse.</summary>
+        private sealed class CardGhost : Adorner
         {
-            if (_dropMarker != null && (_dropTarget != target || _drop != drop || _dropZone != zone))
+            private readonly ImageSource _image;
+            private readonly Size _size;
+            private Point _at;
+
+            internal CardGhost(UIElement page, ImageSource image, Size size) : base(page)
             {
-                AdornerLayer.GetAdornerLayer(_dropMarker.AdornedElement)?.Remove(_dropMarker);
-                _dropMarker = null;
-            }
-            _dropTarget = target;
-            _drop = drop;
-            _dropZone = zone;
-            _dropColumn = column;
-            if (target == null || _dropMarker != null) return;
-
-            UIElement marked = zone ?? target.Frame;
-            var layer = AdornerLayer.GetAdornerLayer(marked);
-            if (layer == null) return;
-            var brush = TryFindResource("MonitorAccentBrush") as Brush ?? SystemColors.HighlightBrush;
-            _dropMarker = zone != null
-                ? new DropMarker(zone, CardDrop.Before, brush, across: true)
-                : new DropMarker(target.Frame, drop, brush, across: target.Area == Services.DashboardLayout.Panels);
-            layer.Add(_dropMarker);
-        }
-
-        /// <summary>An accent bar in the gutter on the side of the card the drop will land: down
-        /// its left or right edge, or along its bottom for a card stacked beneath it.</summary>
-        private sealed class DropMarker : Adorner
-        {
-            private readonly CardDrop _drop;
-            private readonly Brush _brush;
-            private readonly bool _across;   // a panel: the bar runs across its top or bottom edge
-
-            internal DropMarker(UIElement card, CardDrop drop, Brush brush, bool across) : base(card)
-            {
-                _drop = drop;
-                _brush = brush;
-                _across = across;
+                _image = image;
+                _size = size;
                 IsHitTestVisible = false;
+            }
+
+            internal void MoveTo(Point at)
+            {
+                _at = at;
+                InvalidateVisual();
             }
 
             protected override void OnRender(DrawingContext drawingContext)
             {
-                const double thickness = 3;
-                Size size = AdornedElement.RenderSize;
-                Thickness margin = AdornedElement is FrameworkElement card ? card.Margin : new Thickness(0);
-                Rect bar;
-                if (_drop == CardDrop.Below || (_across && _drop == CardDrop.After))
-                {
-                    // Centered in the card's bottom margin, or just inside its edge where it has none (98SE).
-                    double y = margin.Bottom >= thickness ? size.Height + (margin.Bottom - thickness) / 2 : size.Height - thickness;
-                    bar = new Rect(0, y, size.Width, thickness);
-                }
-                else if (_across)
-                {
-                    // Centered in the card's top margin, or just inside its edge where it has none.
-                    double y = margin.Top >= thickness ? -(margin.Top + thickness) / 2 : 0;
-                    bar = new Rect(0, y, size.Width, thickness);
-                }
-                else
-                {
-                    double gutter = _drop == CardDrop.After ? margin.Right : margin.Left;
-                    double x = gutter >= thickness
-                        ? (_drop == CardDrop.After ? size.Width + (gutter - thickness) / 2 : -(gutter + thickness) / 2)
-                        : (_drop == CardDrop.After ? size.Width - thickness : 0);
-                    bar = new Rect(x, 0, thickness, size.Height);
-                }
-                drawingContext.DrawRoundedRectangle(_brush, null, bar, thickness / 2, thickness / 2);
+                drawingContext.PushOpacity(0.9);
+                drawingContext.DrawImage(_image, new Rect(_at, _size));
+                drawingContext.Pop();
+            }
+
+            /// <summary>The card as drawn now, at the screen's own scale. Through a VisualBrush, because
+            /// RenderTargetBitmap draws an element where it sits in its parent, margin and all.</summary>
+            internal static ImageSource? Of(FrameworkElement frame)
+            {
+                if (frame.ActualWidth < 1 || frame.ActualHeight < 1) return null;
+                var dpi = VisualTreeHelper.GetDpi(frame);
+                var size = new Size(frame.ActualWidth, frame.ActualHeight);
+                var drawn = new DrawingVisual();
+                using (var dc = drawn.RenderOpen())
+                    dc.DrawRectangle(new VisualBrush(frame) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(size) }, null, new Rect(size));
+                var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * dpi.DpiScaleX), (int)Math.Ceiling(size.Height * dpi.DpiScaleY),
+                    dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
+                bitmap.Render(drawn);
+                bitmap.Freeze();
+                return bitmap;
             }
         }
     }

@@ -95,6 +95,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Alt+right-drag anywhere in a window resizes it, as on Linux. The shortcuts card and the website list it.
 - Shift+Enter opens selected files with Shift held, so KillerPDF opens several PDFs together in one window.
 - Export saves search results as plain text, beside CSV and HTML.
+- A Performance card being dragged moves the other cards out of its way as it goes, like a card menu's tiles, so the page shows where it will land. Escape puts everything back.
 
 ## [1.6.2] - 2026-11-23
 

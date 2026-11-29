@@ -65,6 +65,18 @@ namespace KillerShell.Services
             return slots;
         }
 
+        /// <summary>
+        /// Remembers <paramref name="slots"/> as the area's order and, for the panels, the column
+        /// <paramref name="columns"/> shows each card in: what a drag left on screen, written over
+        /// this copy so the folded and widened cards in it stay as they are.
+        /// </summary>
+        internal void Adopt(string area, IReadOnlyList<IReadOnlyList<string>> slots, IReadOnlyDictionary<string, int>? columns)
+        {
+            var copied = slots.Select(slot => slot.ToList()).ToList();
+            Remember(area, copied);
+            if (columns != null) RememberColumns(area, copied, columns);
+        }
+
         /// <summary>The columns after <paramref name="id"/> goes to <paramref name="column"/>.</summary>
         internal static Dictionary<string, int> Placed(IReadOnlyDictionary<string, int> shown, string id, int column)
         {
