@@ -5,6 +5,7 @@
         xmlns:snap="clr-namespace:KillerFamily.Windowing"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:kl="clr-namespace:KillerFamily.Layout"
+        xmlns:kfc="clr-namespace:KillerFamily.Controls"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:local="clr-namespace:KillerShell"
         xmlns:shellns="clr-namespace:KillerShell.Shell"
@@ -1316,8 +1317,7 @@
                     <RowDefinition x:Name="PaneRowB" Height="0" MinHeight="0"/>
                 </Grid.RowDefinitions>
 
-                <local:FilePane x:Name="LeftPane" Grid.Column="0" Grid.Row="0"
-                                LayoutUpdated="PaneLayout_LayoutUpdated"/>
+                <local:FilePane x:Name="LeftPane" Grid.Column="0" Grid.Row="0"/>
 
                 <!-- Both splitters exist; DualPane.cs shows whichever the orientation needs.
                      PaneSplitV's ResizeBehavior is set in code (DualPane.cs PaneSplitV_DragStarted)
@@ -1456,23 +1456,6 @@
                            SizeChanged="StatusText_SizeChanged"/>
             </Grid>
             </Grid>
-            <!-- Compact portable install action (hidden when installed), matching KillerPDF.
-                 In side-by-side dual-pane mode its center follows the pane divider; otherwise it
-                 follows the center of the content pane, accounting for the sidebar. It stays an
-                 overlay rather than a column so the version block keeps its natural width.
-                 IsVisibleChanged re-runs the status elision, because the line's usable width
-                 changes the moment this appears or goes away. -->
-            <StackPanel x:Name="PortableBadge" Grid.ColumnSpan="3" Orientation="Horizontal"
-                        HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed"
-                        IsVisibleChanged="PortableBadge_IsVisibleChanged">
-                <Button x:Name="InstallBtn" Content="{DynamicResource Str_Portable}" ToolTip="{DynamicResource Str_Btn_Install}" Click="Install_Click"
-                        Style="{StaticResource OutlineButton}" FontFamily="{DynamicResource ChromeFontFamily}"
-                        FontSize="10" Padding="8,1" VerticalAlignment="Center">
-                    <Button.Resources>
-                        <CornerRadius x:Key="ControlCornerRadius">0</CornerRadius>
-                    </Button.Resources>
-                </Button>
-            </StackPanel>
             <!-- The pane layout switch: one pane, panes side by side, panes stacked. Three
                  buttons in a sunken cell of their own, the way KillerPDF's footer carries its view
                  modes, so every layout is one click and the current one is always lit. Checked
@@ -1580,15 +1563,19 @@
                     <Border BorderBrush="{DynamicResource FooterBevelLightBrush}" BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                                 Margin="{DynamicResource FooterCornerPadding}">
+                <!-- The version, PORTABLE and the copyright are three links with one hover and press look
+                     (Controls/FooterLink.cs). -->
                 <TextBlock x:Name="VersionLabel" Opacity="0.75" Text="v0.99" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}" FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"
-                           Cursor="Hand" ToolTip="{DynamicResource Str_TT_About}" MouseLeftButtonUp="VersionLabel_Click"/>
+                           kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}" MouseLeftButtonUp="VersionLabel_Click"/>
+                <!-- Shown only on a portable copy (hidden in demo mode); opens the install dialog. -->
+                <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
+                           ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.Click="Install_Click"
+                           Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
+                           FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                 <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->
-                <TextBlock Opacity="0.75" FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0">
-                    <Run Text="&#x00A9; 2026 " Foreground="{DynamicResource TextFooter}"/>
-                    <Hyperlink NavigateUri="https://thekiller.net" RequestNavigate="Hyperlink_RequestNavigate" Foreground="{DynamicResource TextFooter}" TextDecorations="None">
-                        <Run Text="Steve the Killer"/>
-                    </Hyperlink>
-                </TextBlock>
+                <TextBlock Text="&#x00A9; 2026 Steve the Killer" kfc:FooterLink.NavigateUri="https://thekiller.net"
+                           Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontSize="16" TextOptions.TextFormattingMode="Ideal"
+                           VerticalAlignment="Center" FontFamily="{DynamicResource BrandSansFont}" Margin="0,0,25,0"/>
                     </StackPanel>
                 </Grid>
             </StackPanel>

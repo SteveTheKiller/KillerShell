@@ -67,6 +67,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The pane's top corners curve to match the tabs.
 - The sidebar grip fades out at its ends, as in KillerPDF.
 - The terminal's first row sits 4px below the pane's top edge.
+- The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
+- The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
 
 ### Added
 

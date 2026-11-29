@@ -1617,18 +1617,8 @@ namespace KillerShell.Shell
             // blanking it on the first layout pass.
             if (_statusFull.Length == 0) return;
 
-            // The star column runs UNDER the centered portable badge, so ActualWidth alone is
-            // not the real budget - that is what let the line reach the Install button. While
-            // the badge is showing, clamp at its left edge with a 12px gap. Once the app is
-            // installed the badge is collapsed, the clamp drops, and the line is free to run on
-            // toward the version text.
+            // PORTABLE sits in the version cell, so the star column's width is the whole budget.
             double avail = StatusText.ActualWidth;
-            if (PortableBadge.IsVisible && PortableBadge.ActualWidth > 0)
-            {
-                double badgeLeft = PortableBadge
-                    .TransformToVisual(StatusText).Transform(new Point(0, 0)).X;
-                avail = Math.Min(avail, badgeLeft - 12);
-            }
 
             if (avail <= 0)                          { StatusText.Text = _statusFull; return; }
             if (MeasureStatus(_statusFull) <= avail) { StatusText.Text = _statusFull; return; }
@@ -1694,56 +1684,6 @@ namespace KillerShell.Shell
             Pane.ResultsSurface.CornerRadius      = radius;
             Pane.ResultsSurfaceGrain.CornerRadius = radius;
             RefreshActiveTabSurface(Pane);
-        }
-
-        // The badge appearing or going away changes how much room the line has, and it does NOT
-        // resize StatusText to say so - the star column is the same width either way, the badge
-        // just stops sitting on top of it. Dispatched so the badge has been arranged and has a
-        // real ActualWidth by the time the clamp reads it.
-        private void PortableBadge_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
-            => Dispatcher.BeginInvoke(new Action(() =>
-               {
-                   PositionPortableBadge();
-                   ElideFooterStatus();
-               }), System.Windows.Threading.DispatcherPriority.Loaded);
-
-        // The install action belongs under the content panes, not at the center of the whole
-        // window. The pane grid and footer are in different layout branches, so translate the
-        // live pane geometry into footer coordinates. Side-by-side mode uses the divider;
-        // single-pane and stacked modes use the horizontal center of the left/top pane.
-        private void PaneLayout_LayoutUpdated(object? sender, EventArgs e) => PositionPortableBadge();
-
-        private void PositionPortableBadge()
-        {
-            if (!PortableBadge.IsVisible || FooterLayout.ActualWidth <= 0) return;
-
-            double anchor;
-            if (PaneSplitV.IsVisible && PaneSplitV.ActualWidth > 0)
-            {
-                anchor = PaneSplitV
-                    .TransformToVisual(FooterLayout)
-                    .Transform(new Point(PaneSplitV.ActualWidth / 2, 0)).X;
-            }
-            else
-            {
-                anchor = LeftPane
-                    .TransformToVisual(FooterLayout)
-                    .Transform(new Point(LeftPane.ActualWidth / 2, 0)).X;
-            }
-
-            // Never over the layout switch: a divider dragged far right would otherwise park
-            // the badge on top of the buttons beside it.
-            double limit = PaneLayoutSwitch.ActualWidth > 0
-                ? PaneLayoutSwitch.TransformToVisual(FooterLayout).Transform(new Point(0, 0)).X - 6
-                : FooterLayout.ActualWidth;
-            double left = Math.Max(0, Math.Min(limit - PortableBadge.ActualWidth,
-                                              anchor - PortableBadge.ActualWidth / 2));
-            if (PortableBadge.HorizontalAlignment != HorizontalAlignment.Left)
-                PortableBadge.HorizontalAlignment = HorizontalAlignment.Left;
-            if (Math.Abs(PortableBadge.Margin.Left - left) > 0.25 ||
-                PortableBadge.Margin.Top != 0 || PortableBadge.Margin.Right != 0 ||
-                PortableBadge.Margin.Bottom != 0)
-                PortableBadge.Margin = new Thickness(left, 0, 0, 0);
         }
 
         // Measured with a real off-tree TextBlock, NOT FormattedText. FormattedText measures in
