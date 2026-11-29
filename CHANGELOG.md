@@ -34,6 +34,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Stacked panes, dialogs, the Fonts card and the Storage, Processes, Events and Registry toolbars follow the family's 8px and 4px spacing. The Storage footer matches the app's height.
 - The terminal prompt's end arrow keeps the prompt bar's color.
 - On 98SE every tab has the same Win98 bevel, and labels share one baseline. The selected tab covers its neighbors' edges and runs its sides down into the page, as in Windows 98.
+- The 98SE theme menu's radio rings sit on the middle of their labels.
+- The theme and language menus take the new theme's background after a theme switch.
 
 ### Changed
 
@@ -56,6 +58,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The portable copy's PORTABLE link is footer text between the version and the copyright. The footer links brighten under the pointer and dim while clicked.
 - Folder and Storage cards say Open folder, Open in Explorer and Copy path, and Exclude folder from searches has a crossed-out eye icon.
 - The theme menu's divider sits above Film Grain and Fonts, the sidebar grip fades at its ends, and the terminal's first row sits 4px below the pane's top.
+- On 98SE the theme menu's rows have 4px of padding and a 4px gap between them.
 
 ### Added
 

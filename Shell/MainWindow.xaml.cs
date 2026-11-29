@@ -76,6 +76,7 @@ namespace KillerShell.Shell
             _iconPackFlat = FlatChrome;   // Chrome.cs
             Services.ThemeManager.ThemeChanged += () =>
             {
+                RebuildFlyoutCards();                            // ThemeFlyout.cs
                 UpdateThemeSwatchSelection(); UpdateAccentStrip(animate: false); SyncTitleBarMetrics();
                 UpdateTabBar(); LeftPane?.RefreshPaneClip(); RightPane?.RefreshPaneClip();
                 SyncTreeFade();

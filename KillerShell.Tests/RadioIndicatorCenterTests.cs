@@ -14,6 +14,9 @@ namespace KillerShell.Tests
     /// middle of the label's capital letters in both UI faces (Killer Sans UI on every theme but
     /// 98SE, Microsoft Sans Serif on 98SE) and at every app size, which is exactly what a fixed
     /// pixel nudge could not do.
+    /// These render a detached row, which never draws its text in the window's Display mode, so
+    /// they can't see how Display mode hints Microsoft Sans Serif's capitals. 98SE's rings are
+    /// measured in the real theme menu instead (Shell/ThemeMenuRadioAlignmentTests.cs).
     /// </summary>
     public sealed class RadioIndicatorCenterTests
     {
@@ -22,10 +25,6 @@ namespace KillerShell.Tests
         [InlineData("KillerSansUI", 1.25)]
         [InlineData("KillerSansUI", 1.5)]
         [InlineData("KillerSansUI", 2.0)]
-        [InlineData("Microsoft Sans Serif", 1.0)]
-        [InlineData("Microsoft Sans Serif", 1.25)]
-        [InlineData("Microsoft Sans Serif", 1.5)]
-        [InlineData("Microsoft Sans Serif", 2.0)]
         public void RingSitsOnTheMiddleOfTheCapitals(string face, double scale)
         {
             double offset = double.NaN;
@@ -47,9 +46,7 @@ namespace KillerShell.Tests
 
         [Theory]
         [InlineData("ThemeRadio", "KillerSansUI")]
-        [InlineData("ThemeRadio", "Microsoft Sans Serif")]
         [InlineData("ThemeCheck", "KillerSansUI")]
-        [InlineData("ThemeCheck", "Microsoft Sans Serif")]
         public void TheShippedStylesCenterTheirIndicator(string styleKey, string face)
         {
             double offset = double.NaN;

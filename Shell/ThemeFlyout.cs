@@ -139,7 +139,9 @@ namespace KillerShell.Shell
 
             if (ghost == null)
             {
-                if (menuRoot != null && menuGhost != null) menuRoot.Children.Remove(menuGhost);
+                // The ghost's parent, not menuRoot: a theme swap rebuilds the card template and
+                // moves the ghost into the new root (RebuildFlyoutCards).
+                if (menuGhost?.Parent is System.Windows.Controls.Panel ghostHost) ghostHost.Children.Remove(menuGhost);
                 TimedStep("heavy", heavy);
                 // No ghost means no fade and so no clock to hold the frame back to: the swap is
                 // already visible, and delaying the border by a dispatcher turn here would create
@@ -180,7 +182,7 @@ namespace KillerShell.Shell
                                 // already started on one target cannot be reused on another.
                                 var mfade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(220))
                                 { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
-                                mfade.Completed += (_, _) => mr.Children.Remove(mg);
+                                mfade.Completed += (_, _) => (mg.Parent as System.Windows.Controls.Panel)?.Children.Remove(mg);
                                 mg.BeginAnimation(OpacityProperty, mfade);
                             }
                         }));
@@ -243,6 +245,34 @@ namespace KillerShell.Shell
             if (wasOpen)
                 Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background,
                     (Action)(() => { if (ThemeFlyout is not null && !ThemeFlyout.IsOpen) ThemeFlyout.IsOpen = true; }));
+        }
+
+        /// <summary>
+        /// Rebuilds the theme and language flyouts' card templates after a theme switch. A
+        /// ContextMenu hangs off its button rather than sitting in the window's tree, so a theme
+        /// swap reaches its rows but never the card, grain and bevel its template draws: those
+        /// kept the first theme the menu was opened under, which put Dark's white text on
+        /// 98SE's gray card. Re-applying the template resolves every part against the new theme.
+        /// A crossfade ghost riding in the old template root moves over to the new one, so the
+        /// open menu still fades rather than snapping.
+        /// </summary>
+        private void RebuildFlyoutCards()
+        {
+            foreach (var menu in new[] { ThemeFlyout, LangMenu })
+            {
+                if (menu?.Template is not { } template) continue;
+                Grid? oldRoot = VisualTreeHelper.GetChildrenCount(menu) > 0 ? VisualTreeHelper.GetChild(menu, 0) as Grid : null;
+                var ghosts = new List<UIElement>();
+                if (oldRoot is not null)
+                    foreach (UIElement child in oldRoot.Children)
+                        if (child is System.Windows.Controls.Image && System.Windows.Controls.Panel.GetZIndex(child) == 9500) ghosts.Add(child);
+                foreach (var ghost in ghosts) oldRoot!.Children.Remove(ghost);
+                menu.Template = null;
+                menu.Template = template;
+                menu.ApplyTemplate();
+                if (ghosts.Count > 0 && VisualTreeHelper.GetChildrenCount(menu) > 0 && VisualTreeHelper.GetChild(menu, 0) is Grid newRoot)
+                    foreach (var ghost in ghosts) newRoot.Children.Add(ghost);
+            }
         }
 
         private void SelectTheme(Theme theme)
