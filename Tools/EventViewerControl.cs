@@ -259,15 +259,17 @@ namespace KillerShell.Tools
             grid.CellStyle         = (Style)FindResourceStatic("DarkDataGridCell");
             grid.ColumnHeaderStyle = (Style)FindResourceStatic("DarkDataGridColumnHeader");
 
+            // KillerScan's column rule (ScanWorkspace.xaml): the short fields fit their content with a floor, and the
+            // one long field, Message, takes the rest, so widening the window widens Message and nothing else.
             var level    = LevelColumn();
-            var log      = Col("Str_Col_EvtLog",      nameof(EventLogEntryInfo.LogName), 90);
-            var time     = Col("Str_Col_EvtTime",     nameof(EventLogEntryInfo.TimeLabel), 150,
+            var log      = Col("Str_Col_EvtLog",      nameof(EventLogEntryInfo.LogName), min: 70);
+            var time     = Col("Str_Col_EvtTime",     nameof(EventLogEntryInfo.TimeLabel), min: 140,
                                 sortMember: nameof(EventLogEntryInfo.Time));
-            var source   = Col("Str_Col_EvtSource",   nameof(EventLogEntryInfo.Source), 170);
-            var id       = Col("Str_Col_EvtId",       nameof(EventLogEntryInfo.EventId), 70);
-            var category = Col("Str_Col_EvtCategory", nameof(EventLogEntryInfo.TaskCategory), 130);
+            var source   = Col("Str_Col_EvtSource",   nameof(EventLogEntryInfo.Source), min: 110, max: 260);
+            var id       = Col("Str_Col_EvtId",       nameof(EventLogEntryInfo.EventId), min: 60);
+            var category = Col("Str_Col_EvtCategory", nameof(EventLogEntryInfo.TaskCategory), min: 100, max: 200);
 
-            var message = Col("Str_Col_EvtMessage", nameof(EventLogEntryInfo.Message), 420);
+            var message = Col("Str_Col_EvtMessage", nameof(EventLogEntryInfo.Message), min: 240, fill: true);
             // Event messages routinely run to several lines - the grid still just clips a long
             // one at the column edge, same as CommandLine/Path do on the Processes tab, but the
             // full text rides along as the cell's own tooltip so it is still reachable without a
@@ -330,7 +332,8 @@ namespace KillerShell.Tools
             return new DataGridTemplateColumn
             {
                 Header         = header,
-                Width          = new DataGridLength(120),
+                Width          = DataGridLength.Auto,
+                MinWidth       = 90,
                 SortMemberPath = nameof(EventLogEntryInfo.Level),
                 CellTemplate   = new DataTemplate { VisualTree = panel },
             };
@@ -362,7 +365,10 @@ namespace KillerShell.Tools
                 => throw new NotSupportedException();
         }
 
-        private static DataGridTextColumn Col(string headerKey, string bindingPath, double width,
+        /// <summary>A column that fits its content (at least <paramref name="min"/>, at most <paramref name="max"/>),
+        /// or with <paramref name="fill"/> the one that takes whatever width is left.</summary>
+        private static DataGridTextColumn Col(string headerKey, string bindingPath, double min,
+                                              double max = double.PositiveInfinity, bool fill = false,
                                               string? sortMember = null)
         {
             var header = new TextBlock();
@@ -371,7 +377,9 @@ namespace KillerShell.Tools
             {
                 Header         = header,
                 Binding        = new Binding(bindingPath),
-                Width          = new DataGridLength(width),
+                Width          = fill ? new DataGridLength(1, DataGridLengthUnitType.Star) : DataGridLength.Auto,
+                MinWidth       = min,
+                MaxWidth       = max,
                 SortMemberPath = sortMember ?? bindingPath,
             };
         }

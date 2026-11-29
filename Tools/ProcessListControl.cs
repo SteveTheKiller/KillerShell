@@ -329,18 +329,20 @@ namespace KillerShell.Tools
         /// before either is actually added to the grid.</summary>
         private void BuildProcessColumns()
         {
+            // KillerScan's column rule (ScanWorkspace.xaml): short fields fit their content with a floor, and the
+            // long fields, Command line and Path, share whatever the window adds.
             var name   = NameWithIconCol();
-            var pid    = Col("Str_Col_ProcPid", "Pid", 70);
-            var user   = Col("Str_Col_ProcUser", "User", 110);
-            var cpu    = Col("Str_Col_ProcCpu", "CpuLabel", 70, sortMember: "CpuPercent");
-            var memory = Col("Str_Col_ProcMemory", "MemoryLabel", 90, sortMember: "MemoryBytes");
+            var pid    = Col("Str_Col_ProcPid", "Pid", min: 60);
+            var user   = Col("Str_Col_ProcUser", "User", min: 90, max: 200);
+            var cpu    = Col("Str_Col_ProcCpu", "CpuLabel", min: 60, sortMember: "CpuPercent");
+            var memory = Col("Str_Col_ProcMemory", "MemoryLabel", min: 80, sortMember: "MemoryBytes");
             // Command line's own Visibility starts Collapsed here for the SAME reason the old
             // hardcoded default was: Name/Pid/User/Cpu/Memory/Path already fit one normal window
             // width, and Command line is the one column wide enough to force horizontal
             // scrolling on the rest. RestoreVisibility (BuildGrid) immediately overwrites this
             // with whatever was last persisted (or this same default, the first time).
-            var cmd    = Col("Str_Col_ProcCommandLine", "CommandLine", 320, visible: false);
-            var path   = Col("Str_Col_ProcPath", "Path", 320);
+            var cmd    = Col("Str_Col_ProcCommandLine", "CommandLine", min: 200, fill: true, visible: false);
+            var path   = Col("Str_Col_ProcPath", "Path", min: 200, fill: true);
 
             _processColumns = [name, pid, user, cpu, memory, cmd, path];
             _processColEntries = Services.ColumnVisibilityMenu.BuildEntries(
@@ -358,12 +360,12 @@ namespace KillerShell.Tools
         /// columns, since the two data shapes do not overlap.</summary>
         private void BuildServiceColumnsSet()
         {
-            var name    = Col("Str_Col_SvcName",        "Name", 180);
-            var display = Col("Str_Col_SvcDisplayName", "DisplayName", 220);
-            var status  = Col("Str_Col_SvcStatus",      "Status", 110);
-            var start   = Col("Str_Col_SvcStartType",   "StartupType", 110);
-            var logon   = Col("Str_Col_SvcLogOnAs",     "LogOnAs", 150);
-            var path    = Col("Str_Col_SvcPath",        "Path", 320);
+            var name    = Col("Str_Col_SvcName",        "Name", min: 120, max: 240);
+            var display = Col("Str_Col_SvcDisplayName", "DisplayName", min: 160, max: 340);
+            var status  = Col("Str_Col_SvcStatus",      "Status", min: 80);
+            var start   = Col("Str_Col_SvcStartType",   "StartupType", min: 90);
+            var logon   = Col("Str_Col_SvcLogOnAs",     "LogOnAs", min: 110, max: 220);
+            var path    = Col("Str_Col_SvcPath",        "Path", min: 200, fill: true);
 
             _serviceColumns = [name, display, status, start, logon, path];
             _serviceColEntries = Services.ColumnVisibilityMenu.BuildEntries(
@@ -406,7 +408,10 @@ namespace KillerShell.Tools
             else _ = RefreshServicesAsync();
         }
 
-        private static DataGridTextColumn Col(string headerKey, string bindingPath, double width,
+        /// <summary>A column that fits its content (at least <paramref name="min"/>, at most <paramref name="max"/>),
+        /// or with <paramref name="fill"/> one that takes whatever width is left.</summary>
+        private static DataGridTextColumn Col(string headerKey, string bindingPath, double min,
+                                              double max = double.PositiveInfinity, bool fill = false,
                                               string? sortMember = null, bool visible = true)
         {
             var header = new TextBlock();
@@ -415,7 +420,9 @@ namespace KillerShell.Tools
             {
                 Header         = header,
                 Binding        = new Binding(bindingPath),
-                Width          = new DataGridLength(width),
+                Width          = fill ? new DataGridLength(1, DataGridLengthUnitType.Star) : DataGridLength.Auto,
+                MinWidth       = min,
+                MaxWidth       = max,
                 SortMemberPath = sortMember ?? bindingPath,
                 Visibility     = visible ? Visibility.Visible : Visibility.Collapsed,
             };
@@ -449,7 +456,9 @@ namespace KillerShell.Tools
             {
                 Header                 = header,
                 CellTemplate           = new DataTemplate { VisualTree = row },
-                Width                  = new DataGridLength(200),
+                Width                  = DataGridLength.Auto,
+                MinWidth               = 140,
+                MaxWidth               = 280,
                 SortMemberPath         = nameof(ProcessInfo.Name),
                 ClipboardContentBinding = new Binding(nameof(ProcessInfo.Name)),
             };
