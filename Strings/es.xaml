@@ -1076,7 +1076,8 @@
     <sys:String x:Key="Str_Run_Hint">Programa, carpeta, documento o dirección</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Mayús+Entrar lo ejecuta como administrador.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Examinar...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Ejecutar</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Abrir:</sys:String>
+    <sys:String x:Key="Str_Run_History">Comandos recientes</sys:String>
     <sys:String x:Key="Str_Run_Failed">No se pudo abrir {0}. Compruebe el nombre e inténtelo de nuevo.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Elegir un programa para ejecutar</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programas|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Todos los archivos|*.*</sys:String>

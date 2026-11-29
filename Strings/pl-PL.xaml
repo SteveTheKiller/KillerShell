@@ -990,7 +990,8 @@
   <sys:String x:Key="Str_Run_Hint">Program, folder, dokument lub adres</sys:String>
   <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter uruchamia jako administrator.</sys:String>
   <sys:String x:Key="Str_Run_Browse">Przeglądaj...</sys:String>
-  <sys:String x:Key="Str_Run_Ok">Uruchom</sys:String>
+  <sys:String x:Key="Str_Run_Open">_Otwórz:</sys:String>
+  <sys:String x:Key="Str_Run_History">Ostatnie polecenia</sys:String>
   <sys:String x:Key="Str_Run_Failed">Nie udało się otworzyć {0}. Sprawdź nazwę i spróbuj ponownie.</sys:String>
   <sys:String x:Key="Str_Run_BrowseTitle">Wybierz program do uruchomienia</sys:String>
   <sys:String x:Key="Str_Run_BrowseFilter">Programy|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Wszystkie pliki|*.*</sys:String>

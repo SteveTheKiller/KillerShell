@@ -1084,7 +1084,8 @@
     <sys:String x:Key="Str_Run_Hint">Programma, cartella, documento o indirizzo</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Maiusc+Invio lo esegue come amministratore.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Sfoglia...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Esegui</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Apri:</sys:String>
+    <sys:String x:Key="Str_Run_History">Comandi recenti</sys:String>
     <sys:String x:Key="Str_Run_Failed">Impossibile aprire {0}. Controlla il nome e riprova.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Scegli un programma da eseguire</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programmi|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tutti i file|*.*</sys:String>

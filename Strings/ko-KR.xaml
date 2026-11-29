@@ -1122,7 +1122,8 @@
     <sys:String x:Key="Str_Run_Hint">프로그램, 폴더, 문서 또는 주소</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter를 누르면 관리자 권한으로 실행합니다.</sys:String>
     <sys:String x:Key="Str_Run_Browse">찾아보기...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">실행</sys:String>
+    <sys:String x:Key="Str_Run_Open">열기(_O):</sys:String>
+    <sys:String x:Key="Str_Run_History">최근 명령</sys:String>
     <sys:String x:Key="Str_Run_Failed">열 수 없습니다: {0}. 이름을 확인하고 다시 시도하세요.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">실행할 프로그램 선택</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">프로그램|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|모든 파일|*.*</sys:String>

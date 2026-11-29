@@ -16,7 +16,8 @@ namespace KillerShell
     /// A program, folder, document or address goes to ShellExecute the same way Run hands it over, so "notepad",
     /// "%temp%", "C:\Windows", "https://killershell.net" and "control printers" all do what they do in Windows.
     /// Enter runs it, Ctrl+Shift+Enter runs it as administrator (Windows' own chord), and Up and Down step through
-    /// the last commands. A command that fails leaves the box open with the reason under it instead of a message box.
+    /// the last commands, which the drop button at the box's right edge also lists. A command that fails leaves the
+    /// box open with the reason under it instead of a message box. The layout is Windows' own Run box.
     /// </summary>
     public partial class RunDialog : Window
     {
@@ -43,8 +44,17 @@ namespace KillerShell
                     System.Windows.Media.Imaging.BitmapCreateOptions.None,
                     System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
                 TitleIcon.Source = decoder.Frames[0];
+                // Beside the prompt, where Windows' Run box has its own icon: the app's 32px frame, or the
+                // nearest larger one scaled down when the file has no 32.
+                RunIcon.Source = decoder.Frames.Where(frame => frame.PixelWidth >= 32)
+                    .OrderBy(frame => frame.PixelWidth).FirstOrDefault() ?? decoder.Frames[0];
             }
-            catch { TitleIcon.Visibility = Visibility.Collapsed; }
+            catch
+            {
+                TitleIcon.Visibility = Visibility.Collapsed;
+                RunIcon.Visibility = Visibility.Collapsed;
+            }
+            HistoryButton.IsEnabled = _history.Count > 0;
             Loaded += (_, _) =>
             {
                 Anim.FadeIn(RootBorder);
@@ -164,6 +174,34 @@ namespace KillerShell
             CommandBox.Text = path.Contains(' ') ? "\"" + path + "\"" : path;
             CommandBox.Focus();
             CommandBox.CaretIndex = CommandBox.Text.Length;
+        }
+
+        // The drop button lists the past commands under the box, newest first, as Windows' Run box does; picking
+        // one puts it in the box, ready for Enter.
+        private void History_Click(object sender, RoutedEventArgs e)
+        {
+            if (_history.Count == 0) return;
+            var list = new System.Windows.Controls.ContextMenu
+            {
+                PlacementTarget = CommandBox,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom,
+                MinWidth = CommandBox.ActualWidth,
+            };
+            foreach (string command in _history)
+            {
+                var item = new System.Windows.Controls.MenuItem { Header = command };
+                item.Click += (_, _) =>
+                {
+                    _stepping = true;
+                    CommandBox.Text = command;
+                    _stepping = false;
+                    _historyAt = _history.IndexOf(command);
+                    CommandBox.Focus();
+                    CommandBox.CaretIndex = CommandBox.Text.Length;
+                };
+                list.Items.Add(item);
+            }
+            list.IsOpen = true;
         }
 
         private void OK_Click(object sender, RoutedEventArgs e)

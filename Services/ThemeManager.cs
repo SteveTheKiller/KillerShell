@@ -1527,6 +1527,14 @@ namespace KillerShell.Services
             if (!combined.Contains("GridSelectedTextBrush"))
                 combined["GridSelectedTextBrush"] = combined["PrimaryBrush"];
 
+            // PrimaryButton's face and caption: the accent fill and its on-accent text, as it always
+            // drew. A theme may state its own; 98SE states Win98's button gray and black, because a
+            // Windows 98 push button is never colored. HERE, after the accent overlay, like the above.
+            if (!combined.Contains("PrimaryButtonFaceBrush"))
+                combined["PrimaryButtonFaceBrush"] = combined["PrimaryFillBrush"];
+            if (!combined.Contains("PrimaryButtonTextBrush"))
+                combined["PrimaryButtonTextBrush"] = combined["OnPrimaryBrush"];
+
             // Highlighted ComboBox item text - same shape: the PrimaryBrush the trigger always
             // set, white on 98SE where the highlight bar is the solid navy MenuHoverBrush.
             if (!combined.Contains("ComboHighlightTextBrush"))

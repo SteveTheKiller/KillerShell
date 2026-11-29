@@ -43,16 +43,12 @@ namespace KillerShell.Controls
         /// </summary>
         internal static FrameworkElement Header(FrameworkElement? icon, string title, string meta)
         {
+            // The kit's header lines: a long name or path fades at the card's edge and scrolls to its end under
+            // the pointer, as a tab title does (App sets CardBuilder.LineScroll), instead of ending in an ellipsis.
             var text = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var name = new TextBlock { Text = title, FontSize = 14, FontWeight = FontWeights.SemiBold, TextTrimming = TextTrimming.CharacterEllipsis };
-            name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            text.Children.Add(name);
+            text.Children.Add(CardBuilder.HeaderLine(title, 14, FontWeights.SemiBold, "TextBrush", 0));
             if (!string.IsNullOrEmpty(meta))
-            {
-                var detail = new TextBlock { Text = meta, FontSize = 11, Margin = new Thickness(0, 1, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-                detail.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
-                text.Children.Add(detail);
-            }
+                text.Children.Add(CardBuilder.HeaderLine(meta, 11, FontWeights.Normal, "DimTextBrush", 1));
 
             var header = new DockPanel { Margin = new Thickness(4, 2, 4, 6) };
             if (icon != null)
@@ -242,9 +238,8 @@ namespace KillerShell.Controls
                     element.IsVisibleChanged += (_, _) => Rule();
                 }
                 bool below = above != null && above is not Separator and not UIElement { Visibility: not Visibility.Visible };
-                var thickness = new Thickness(0, below ? 1 : 0, 0, 0);
-                var padding = new Thickness(0, below ? 4 : 0, 0, 0);
-                if (ruled.BorderThickness != thickness) ruled.BorderThickness = thickness;
+                var padding = new Thickness(0, below ? 5 : 0, 0, 0);
+                ruled.Ruled = below;
                 if (ruled.Padding != padding) ruled.Padding = padding;
             }
             ruled.Decide = Rule;
@@ -257,14 +252,33 @@ namespace KillerShell.Controls
         }
 
         // The tile block's border, which settles whether it draws the title rule just before it measures itself.
+        // The rule is a 1px line in the border brush across the top of the padding, faded at both ends through
+        // the kit's DividerFade like every other card divider (Steve 2026-11-28).
         private sealed class RuledStrip : Border
         {
+            private bool _ruled;
+
             public Action? Decide { get; set; }
+
+            public bool Ruled
+            {
+                get => _ruled;
+                set { if (_ruled == value) return; _ruled = value; InvalidateVisual(); }
+            }
 
             protected override Size MeasureOverride(Size constraint)
             {
                 Decide?.Invoke();
                 return base.MeasureOverride(constraint);
+            }
+
+            protected override void OnRender(DrawingContext dc)
+            {
+                base.OnRender(dc);
+                if (!_ruled || BorderBrush == null || ActualWidth <= 0) return;
+                dc.PushOpacityMask(CardBuilder.DividerFade);
+                dc.DrawRectangle(BorderBrush, null, new Rect(0, 0, ActualWidth, 1));
+                dc.Pop();
             }
         }
 

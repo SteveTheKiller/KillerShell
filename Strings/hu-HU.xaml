@@ -1121,7 +1121,8 @@
     <sys:String x:Key="Str_Run_Hint">Program, mappa, dokumentum vagy cím</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">A Ctrl+Shift+Enter rendszergazdaként futtatja.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Tallózás...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Futtatás</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Megnyitás:</sys:String>
+    <sys:String x:Key="Str_Run_History">Legutóbbi parancsok</sys:String>
     <sys:String x:Key="Str_Run_Failed">Nem sikerült megnyitni: {0}. Ellenőrizze a nevet, és próbálja újra.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Válasszon futtatandó programot</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programok|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Minden fájl|*.*</sys:String>

@@ -1121,7 +1121,8 @@
     <sys:String x:Key="Str_Run_Hint">Програма, папка, документ або адреса</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter запускає від імені адміністратора.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Огляд...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Виконати</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Відкрити:</sys:String>
+    <sys:String x:Key="Str_Run_History">Останні команди</sys:String>
     <sys:String x:Key="Str_Run_Failed">Не вдалося відкрити {0}. Перевірте назву й спробуйте ще раз.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Виберіть програму для запуску</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Програми|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Усі файли|*.*</sys:String>

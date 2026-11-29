@@ -994,7 +994,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Run_Hint">Program, mapa, dokument ali naslov</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter ga zažene kot skrbnik.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Prebrskaj...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Zaženi</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Odpri:</sys:String>
+    <sys:String x:Key="Str_Run_History">Nedavni ukazi</sys:String>
     <sys:String x:Key="Str_Run_Failed">Ni bilo mogoče odpreti {0}. Preverite ime in poskusite znova.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Izberite program za zagon</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programi|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Vse datoteke|*.*</sys:String>

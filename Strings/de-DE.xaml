@@ -1076,7 +1076,8 @@
     <sys:String x:Key="Str_Run_Hint">Programm, Ordner, Dokument oder Adresse</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Strg+Umschalt+Eingabe führt es als Administrator aus.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Durchsuchen...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Ausführen</sys:String>
+    <sys:String x:Key="Str_Run_Open">Ö_ffnen:</sys:String>
+    <sys:String x:Key="Str_Run_History">Letzte Befehle</sys:String>
     <sys:String x:Key="Str_Run_Failed">Konnte {0} nicht öffnen. Prüfen Sie den Namen und versuchen Sie es erneut.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Programm zum Ausführen wählen</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programme|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alle Dateien|*.*</sys:String>

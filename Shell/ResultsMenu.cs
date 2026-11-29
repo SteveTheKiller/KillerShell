@@ -127,7 +127,7 @@ namespace KillerShell.Shell
             {
                 Tile("terminaladmin", "\uE7EF", "Str_Menu_OpenTerminalAdmin", null, "Ctrl+F8", MenuTerminalAdmin_Click, folder != null),
                 Tile("analyze", "\uEDA2", "Str_Menu_AnalyzeStorage", null, "Shift+F4", MenuAnalyze_Click, folder != null),
-                Tile("exclude", "\uE738", "Str_Menu_ExcludeFolder", null, "Ctrl+Shift+E", MenuExcludeFolder_Click, folder != null),
+                Tile("exclude", "\uED1A", "Str_Menu_ExcludeFolder", null, "Ctrl+Shift+E", MenuExcludeFolder_Click, folder != null),
                 Tile("fav", favorite ? "\uE735" : "\uE734", favorite ? "Str_Menu_RemoveFavorite" : "Str_Menu_AddFavorite", null, "Ctrl+D",
                     MenuFavorite_Click, folder != null),
             };

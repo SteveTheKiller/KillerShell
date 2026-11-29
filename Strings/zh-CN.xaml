@@ -1073,7 +1073,8 @@
     <sys:String x:Key="Str_Run_Hint">程序、文件夹、文档或地址</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">按 Ctrl+Shift+Enter 以管理员身份运行。</sys:String>
     <sys:String x:Key="Str_Run_Browse">浏览...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">运行</sys:String>
+    <sys:String x:Key="Str_Run_Open">打开(_O):</sys:String>
+    <sys:String x:Key="Str_Run_History">最近的命令</sys:String>
     <sys:String x:Key="Str_Run_Failed">无法打开 {0}。请检查名称后重试。</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">选择要运行的程序</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">程序|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|所有文件|*.*</sys:String>

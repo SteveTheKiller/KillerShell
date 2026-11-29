@@ -56,7 +56,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Tabs are 165px wide, as in KillerPDF. A long title fades out and scrolls to its end under the pointer.
 - The window menu (Alt+Space) is a card of tiles instead of a text menu.
 - Right-clicking the terminal or editor rail button opens a tile card instead of a text menu.
-- Cards draw a line between their title and their tiles.
+- Cards draw a line between their title and their tiles. Card and menu dividers fade out at both ends.
+- A card title or detail line too long for the card fades at its edge, scrolls to its end a second after the card opens, and scrolls again under the pointer.
+- Exclude folder from searches has a crossed-out eye icon instead of a dash.
 - Folder and Storage cards say Open folder, Open in Explorer and Copy path.
 - With tabs at the bottom, the bars move down with them, so the active tab still joins its bar.
 - The horizontal scrollbar floats over the content like the vertical one. 98SE keeps its Win98 strip.
@@ -79,11 +81,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal's first row sits 4px below the pane's top edge.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.
+- On 98SE the default button is Win98 gray with a black frame instead of the accent color. Buttons sink while pressed, and title bar buttons and column headers fill with the selection color.
 
 ### Added
 
 - App Settings holds every app-wide choice, from startup and updates to file associations. Open it from the gear on the rail or with Ctrl+,.
 - Run... opens a program, folder, document or address like Windows' Run box. Find it by right-clicking the title bar or a menu bar, and press Ctrl+Shift+Enter to run as administrator.
+- The Run box is laid out like Windows' own, with its icon and prompt, an Open field with a list of recent commands, and OK, Cancel and Browse... along the bottom.
 - The title bar's card adds New window and Settings. The menu bar's card adds Dual pane, New window, Run and Settings.
 - Search boxes show a dim italic hint until you type.
 - The editor rail button's card can make a new file in the current folder.

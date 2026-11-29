@@ -1077,7 +1077,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Run_Hint">Chương trình, thư mục, tài liệu hoặc địa chỉ</sys:String>
   <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter chạy với quyền quản trị viên.</sys:String>
   <sys:String x:Key="Str_Run_Browse">Duyệt...</sys:String>
-  <sys:String x:Key="Str_Run_Ok">Chạy</sys:String>
+  <sys:String x:Key="Str_Run_Open">_Mở:</sys:String>
+  <sys:String x:Key="Str_Run_History">Lệnh gần đây</sys:String>
   <sys:String x:Key="Str_Run_Failed">Không mở được {0}. Hãy kiểm tra tên và thử lại.</sys:String>
   <sys:String x:Key="Str_Run_BrowseTitle">Chọn chương trình để chạy</sys:String>
   <sys:String x:Key="Str_Run_BrowseFilter">Chương trình|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tất cả tệp|*.*</sys:String>

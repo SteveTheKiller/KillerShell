@@ -1073,7 +1073,8 @@
     <sys:String x:Key="Str_Run_Hint">প্রোগ্রাম, ফোল্ডার, নথি বা ঠিকানা</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter এটি অ্যাডমিনিস্ট্রেটর হিসেবে চালায়।</sys:String>
     <sys:String x:Key="Str_Run_Browse">ব্রাউজ করুন...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">চালান</sys:String>
+    <sys:String x:Key="Str_Run_Open">খুলুন(_O):</sys:String>
+    <sys:String x:Key="Str_Run_History">সাম্প্রতিক কমান্ড</sys:String>
     <sys:String x:Key="Str_Run_Failed">খোলা যায়নি: {0}। নামটি দেখে আবার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">চালানোর জন্য একটি প্রোগ্রাম বেছে নিন</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">প্রোগ্রাম|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|সব ফাইল|*.*</sys:String>

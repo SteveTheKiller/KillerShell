@@ -1076,7 +1076,8 @@
     <sys:String x:Key="Str_Run_Hint">Programme, dossier, document ou adresse</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Maj+Entrée l'exécute en tant qu'administrateur.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Parcourir...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Exécuter</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Ouvrir :</sys:String>
+    <sys:String x:Key="Str_Run_History">Commandes récentes</sys:String>
     <sys:String x:Key="Str_Run_Failed">Impossible d'ouvrir {0}. Vérifiez le nom et réessayez.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Choisir un programme à exécuter</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programmes|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tous les fichiers|*.*</sys:String>

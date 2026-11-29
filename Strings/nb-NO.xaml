@@ -1121,7 +1121,8 @@
     <sys:String x:Key="Str_Run_Hint">Program, mappe, dokument eller adresse</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Skift+Enter kjører det som administrator.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Bla gjennom...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Kjør</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Åpne:</sys:String>
+    <sys:String x:Key="Str_Run_History">Nylige kommandoer</sys:String>
     <sys:String x:Key="Str_Run_Failed">Kunne ikke åpne {0}. Sjekk navnet og prøv igjen.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Velg et program å kjøre</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programmer|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alle filer|*.*</sys:String>

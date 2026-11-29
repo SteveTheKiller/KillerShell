@@ -82,34 +82,96 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <TextBlock x:Name="PromptText" Text="{DynamicResource Str_Run_Prompt}" TextWrapping="Wrap"
-                               Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,8"/>
-                    <TextBox x:Name="CommandBox"
-                             fam:InputContentHost.Hint="{DynamicResource Str_Run_Hint}"
-                             Background="{DynamicResource TextFieldBrush}"
-                             Foreground="{DynamicResource TextBrush}"
-                             CaretBrush="{DynamicResource PrimaryBrush}"
-                             BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"
-                             FontFamily="{DynamicResource MonoFont}" FontSize="12.5"
-                             Padding="6,0" PreviewKeyDown="CommandBox_PreviewKeyDown" TextChanged="CommandBox_TextChanged"/>
+                <!-- Laid out like Windows' own Run box (Steve 2026-11-28): the icon beside the prompt, an
+                     "Open:" line with the command box and its drop-down of past commands, then OK, Cancel
+                     and Browse... together at the right. -->
+                <Grid Grid.Row="1" Margin="8,8,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Image x:Name="RunIcon" Width="32" Height="32" Margin="0,0,12,12" VerticalAlignment="Top"
+                           RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    <TextBlock x:Name="PromptText" Grid.Column="1" Text="{DynamicResource Str_Run_Prompt}" TextWrapping="Wrap"
+                               Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,12" VerticalAlignment="Center"/>
+                    <Label x:Name="OpenLabel" Grid.Row="1" Content="{DynamicResource Str_Run_Open}" Target="{Binding ElementName=CommandBox}"
+                           Foreground="{DynamicResource TextBrush}" FontSize="13" Padding="0" Margin="0,0,12,0"
+                           VerticalAlignment="Center"/>
+                    <!-- The command box and its drop button, one field: the button stands inside the box's right
+                         edge, a raised gray Win98 drop button on 98SE and a plain chevron everywhere else, as
+                         DarkComboBox draws them. -->
+                    <Grid Grid.Row="1" Grid.Column="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="18"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="CommandBox" Grid.ColumnSpan="2" Padding="6,0,20,0"
+                                 fam:InputContentHost.Hint="{DynamicResource Str_Run_Hint}"
+                                 AutomationProperties.LabeledBy="{Binding ElementName=OpenLabel}"
+                                 PreviewKeyDown="CommandBox_PreviewKeyDown" TextChanged="CommandBox_TextChanged"/>
+                        <Button x:Name="HistoryButton" Grid.Column="1" Click="History_Click" Focusable="False" IsTabStop="False"
+                                ToolTip="{DynamicResource Str_Run_History}" AutomationProperties.Name="{DynamicResource Str_Run_History}">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Grid x:Name="root" Background="Transparent" Tag="{DynamicResource UseDialogCaption}">
+                                        <Grid x:Name="classicButton" Margin="0,2,2,2" Visibility="Collapsed">
+                                            <Border Background="{DynamicResource ComboButtonBrush}"/>
+                                            <Border x:Name="cbLight" BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
+                                            <Border x:Name="cbDark" Margin="{DynamicResource BevelInnerMargin}" BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
+                                            <Border x:Name="cbInnerLight" Margin="{DynamicResource BevelInnerMargin}" BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
+                                            <Border x:Name="cbOuterDark" BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
+                                            <TextBlock x:Name="classicChev" Text="{DynamicResource ComboChevGlyph}" FontFamily="{DynamicResource ComboChevFont}" FontSize="8"
+                                                       Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Grid>
+                                        <TextBlock x:Name="modernChev" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
+                                                   Foreground="{DynamicResource MutedTextBrush}"
+                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="modernChev" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                        </Trigger>
+                                        <DataTrigger Binding="{Binding Tag, ElementName=root}" Value="True">
+                                            <Setter TargetName="classicButton" Property="Visibility" Value="Visible"/>
+                                            <Setter TargetName="modernChev" Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <!-- Pressed sinks the classic button, as a Win98 drop button does. -->
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="cbLight" Property="BorderBrush" Value="{DynamicResource BevelOuterDarkBrush}"/>
+                                            <Setter TargetName="cbDark" Property="BorderBrush" Value="{DynamicResource BevelInnerLightBrush}"/>
+                                            <Setter TargetName="cbInnerLight" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                                            <Setter TargetName="cbOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="classicChev" Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
+                                            <Setter TargetName="modernChev" Property="Opacity" Value="0.4"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
                     <!-- Inline, like the address bar's errors: a failed command leaves the box open with the reason under it. -->
-                    <TextBlock x:Name="ErrorText" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0"
+                    <TextBlock x:Name="ErrorText" Grid.Row="2" Grid.Column="1" Visibility="Collapsed" TextWrapping="Wrap" Margin="0,6,0,0"
                                Foreground="{DynamicResource MenuDangerBrush}" FontSize="12"/>
-                    <TextBlock x:Name="AdminNote" Text="{DynamicResource Str_Run_AdminNote}" TextWrapping="Wrap" Margin="0,6,0,0"
+                    <TextBlock x:Name="AdminNote" Grid.Row="3" Grid.Column="1" Text="{DynamicResource Str_Run_AdminNote}" TextWrapping="Wrap" Margin="0,6,0,0"
                                Foreground="{DynamicResource DimTextBrush}" FontSize="12"/>
-                </StackPanel>
-
-                <Grid Grid.Row="2" Margin="8,0,8,8">
-                    <Button x:Name="BrowseButton" Content="{DynamicResource Str_Run_Browse}" Click="Browse_Click"
-                            Style="{StaticResource SurfaceButton}" MinWidth="86" HorizontalAlignment="Left"/>
-                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
-                                Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
-                        <Button x:Name="OkButton" Content="{DynamicResource Str_Run_Ok}" Click="OK_Click"
-                                Style="{StaticResource OutlineButton}" MinWidth="86"/>
-                    </StackPanel>
                 </Grid>
+
+                <StackPanel Grid.Row="2" Margin="8,0,8,8" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="OkButton" Content="{DynamicResource Str_Btn_OK}" Click="OK_Click"
+                            Style="{StaticResource OutlineButton}" MinWidth="86" Margin="0,0,8,0"/>
+                    <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
+                            Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
+                    <Button x:Name="BrowseButton" Content="{DynamicResource Str_Run_Browse}" Click="Browse_Click"
+                            Style="{StaticResource SurfaceButton}" MinWidth="86"/>
+                </StackPanel>
             </Grid>
         </Grid>
     </picker:PickerBorder>

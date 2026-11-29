@@ -1087,7 +1087,8 @@
     <sys:String x:Key="Str_Run_Hint">Программа, папка, документ или адрес</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter запускает от имени администратора.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Обзор...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Выполнить</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Открыть:</sys:String>
+    <sys:String x:Key="Str_Run_History">Последние команды</sys:String>
     <sys:String x:Key="Str_Run_Failed">Не удалось открыть {0}. Проверьте имя и попробуйте снова.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Выберите программу для запуска</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Программы|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Все файлы|*.*</sys:String>

@@ -1072,7 +1072,8 @@
     <sys:String x:Key="Str_Run_Hint">プログラム、フォルダー、ドキュメント、アドレス</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter で管理者として実行します。</sys:String>
     <sys:String x:Key="Str_Run_Browse">参照...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">実行</sys:String>
+    <sys:String x:Key="Str_Run_Open">名前(_O):</sys:String>
+    <sys:String x:Key="Str_Run_History">最近のコマンド</sys:String>
     <sys:String x:Key="Str_Run_Failed">開けませんでした: {0}。名前を確認してもう一度お試しください。</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">実行するプログラムを選択</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">プログラム|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|すべてのファイル|*.*</sys:String>

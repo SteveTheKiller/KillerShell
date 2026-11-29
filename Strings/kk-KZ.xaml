@@ -1087,7 +1087,8 @@
     <sys:String x:Key="Str_Run_Hint">Бағдарлама, қалта, құжат немесе мекенжай</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter оны әкімші ретінде іске қосады.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Шолу...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Орындау</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Ашу:</sys:String>
+    <sys:String x:Key="Str_Run_History">Соңғы пәрмендер</sys:String>
     <sys:String x:Key="Str_Run_Failed">Ашу мүмкін болмады: {0}. Атауды тексеріп, қайталап көріңіз.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Іске қосатын бағдарламаны таңдаңыз</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Бағдарламалар|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Барлық файлдар|*.*</sys:String>

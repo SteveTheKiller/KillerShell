@@ -1121,7 +1121,8 @@
     <sys:String x:Key="Str_Run_Hint">Programa, pasta, documento ou endereço</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter executa como administrador.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Procurar...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Executar</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Abrir:</sys:String>
+    <sys:String x:Key="Str_Run_History">Comandos recentes</sys:String>
     <sys:String x:Key="Str_Run_Failed">Não foi possível abrir {0}. Verifique o nome e tente de novo.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Escolha um programa para executar</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programas|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Todos os arquivos|*.*</sys:String>

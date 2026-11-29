@@ -1122,7 +1122,8 @@
     <sys:String x:Key="Str_Run_Hint">Program, mapp, dokument eller adress</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Skift+Retur kör det som administratör.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Bläddra...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Kör</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Öppna:</sys:String>
+    <sys:String x:Key="Str_Run_History">Senaste kommandon</sys:String>
     <sys:String x:Key="Str_Run_Failed">Det gick inte att öppna {0}. Kontrollera namnet och försök igen.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Välj ett program att köra</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Program|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alla filer|*.*</sys:String>

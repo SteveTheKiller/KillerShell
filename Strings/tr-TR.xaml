@@ -1076,7 +1076,8 @@
     <sys:String x:Key="Str_Run_Hint">Program, klasör, belge veya adres</sys:String>
     <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter yönetici olarak çalıştırır.</sys:String>
     <sys:String x:Key="Str_Run_Browse">Gözat...</sys:String>
-    <sys:String x:Key="Str_Run_Ok">Çalıştır</sys:String>
+    <sys:String x:Key="Str_Run_Open">_Aç:</sys:String>
+    <sys:String x:Key="Str_Run_History">Son komutlar</sys:String>
     <sys:String x:Key="Str_Run_Failed">Açılamadı: {0}. Adı kontrol edip yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Çalıştırılacak programı seçin</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programlar|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tüm dosyalar|*.*</sys:String>
