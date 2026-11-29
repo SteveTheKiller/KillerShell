@@ -2539,18 +2539,18 @@
         <Setter Property="VerticalAlignment" Value="Bottom"/>
         <Setter Property="Background" Value="{DynamicResource ScrollBottomCueBrush}"/>
     </Style>
+    <LinearGradientBrush x:Key="ScrollLeftCueBrush" StartPoint="1,0" EndPoint="0,0">
+        <GradientStop Color="#00000000" Offset="0"/>
+        <GradientStop Color="#38000000" Offset="0.65"/>
+        <GradientStop Color="#80000000" Offset="1"/>
+    </LinearGradientBrush>
+    <!-- A viewer whose left edge is a fixed gutter (a text editor's line numbers) hides this cue
+         by answering ScrollLeftCueBrush with Transparent in its own resources: the columns scroll
+         beside the gutter, never out from under it. -->
     <Style x:Key="ScrollLeftCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
         <Setter Property="Width" Value="28"/>
         <Setter Property="HorizontalAlignment" Value="Left"/>
-        <Setter Property="Background">
-            <Setter.Value>
-                <LinearGradientBrush StartPoint="1,0" EndPoint="0,0">
-                    <GradientStop Color="#00000000" Offset="0"/>
-                    <GradientStop Color="#38000000" Offset="0.65"/>
-                    <GradientStop Color="#80000000" Offset="1"/>
-                </LinearGradientBrush>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="Background" Value="{DynamicResource ScrollLeftCueBrush}"/>
     </Style>
     <Style x:Key="ScrollRightCue" TargetType="Border" BasedOn="{StaticResource ScrollCueBase}">
         <Setter Property="Width" Value="28"/>
@@ -2586,9 +2586,18 @@
                             <RowDefinition Height="*"/>
                             <RowDefinition Height="Auto"/>
                         </Grid.RowDefinitions>
-                        <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
-                                                Grid.Row="0" Grid.Column="0" Margin="{TemplateBinding Padding}"
-                                                CanContentScroll="{TemplateBinding CanContentScroll}"/>
+                        <!-- ScrollViewportRowSpan is 2 on every ordinary theme, so the content runs
+                             on under the horizontal bar and the bar floats over it like the
+                             vertical one does: no empty strip along the foot. 98SE states 1 and
+                             keeps a real reserved Win98 bar. The host is a separate element so an
+                             app can fade the content sideways on it and up and down on the
+                             presenter; one linear mask cannot do both axes. -->
+                        <Border x:Name="ViewportFadeHost" Grid.Row="0" Grid.Column="0"
+                                Grid.RowSpan="{DynamicResource ScrollViewportRowSpan}">
+                            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    CanContentScroll="{TemplateBinding CanContentScroll}"/>
+                        </Border>
                         <Border Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource ScrollTopCue}"
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
                             <Border.Visibility>
@@ -2639,6 +2648,92 @@
             </Setter.Value>
         </Setter>
     </Style>
+
+    <!-- SHADOW DATA GRID: a table tool's DataGrid on ShadowScrollViewer's terms. The stock
+         template reserves a strip along the foot for the horizontal bar; here the bar floats over
+         the rows (98SE keeps its reserved Win98 bar through ScrollViewportRowSpan) and the four
+         edge cues say where more rows or columns lie. The column headings span the scrollbar
+         column, so their strip runs to the pane edge, and sit above the cues: the top shadow
+         falls from the heading onto the rows, the side shadows never cross the heading. Row
+         headers and the select-all corner are left out; the family tables show column headings
+         only. -->
+    <ControlTemplate x:Key="ShadowDataGridTemplate" TargetType="DataGrid">
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+            <ScrollViewer x:Name="DG_ScrollViewer" Focusable="False">
+                <ScrollViewer.Template>
+                    <ControlTemplate TargetType="ScrollViewer">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <DataGridColumnHeadersPresenter x:Name="PART_ColumnHeadersPresenter"
+                                Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
+                                Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}"/>
+                            <Border x:Name="ViewportFadeHost" Grid.Row="1" Grid.Column="0"
+                                    Grid.RowSpan="{DynamicResource ScrollViewportRowSpan}">
+                                <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                                        CanContentScroll="{TemplateBinding CanContentScroll}"/>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource ScrollTopCue}">
+                                <Border.Visibility>
+                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
+                                        <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                        <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                    </MultiBinding>
+                                </Border.Visibility>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollBottomCue}">
+                                <Border.Visibility>
+                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
+                                        <Binding Path="VerticalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                        <Binding Path="ScrollableHeight" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                    </MultiBinding>
+                                </Border.Visibility>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Style="{StaticResource ScrollLeftCue}">
+                                <Border.Visibility>
+                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="Start">
+                                        <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                        <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                    </MultiBinding>
+                                </Border.Visibility>
+                            </Border>
+                            <Border Grid.Row="1" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="2" Style="{StaticResource ScrollRightCue}">
+                                <Border.Visibility>
+                                    <MultiBinding Converter="{StaticResource ScrollEdgeVisibility}" ConverterParameter="End">
+                                        <Binding Path="HorizontalOffset" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                        <Binding Path="ScrollableWidth" RelativeSource="{RelativeSource TemplatedParent}"/>
+                                    </MultiBinding>
+                                </Border.Visibility>
+                            </Border>
+                            <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Row="1" Grid.RowSpan="2" Grid.Column="1" Panel.ZIndex="100"
+                                       Orientation="Vertical" Cursor="Arrow"
+                                       Minimum="0" Maximum="{TemplateBinding ScrollableHeight}"
+                                       ViewportSize="{TemplateBinding ViewportHeight}"
+                                       Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"/>
+                            <ScrollBar x:Name="PART_HorizontalScrollBar" Grid.Row="2" Grid.Column="0" Panel.ZIndex="100"
+                                       Orientation="Horizontal" Cursor="Arrow"
+                                       Minimum="0" Maximum="{TemplateBinding ScrollableWidth}"
+                                       ViewportSize="{TemplateBinding ViewportWidth}"
+                                       Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       Visibility="{TemplateBinding ComputedHorizontalScrollBarVisibility}"/>
+                        </Grid>
+                    </ControlTemplate>
+                </ScrollViewer.Template>
+                <ItemsPresenter SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+            </ScrollViewer>
+        </Border>
+    </ControlTemplate>
 
     <Style x:Key="FolderTreeView" TargetType="TreeView">
         <Setter Property="Background" Value="Transparent"/>

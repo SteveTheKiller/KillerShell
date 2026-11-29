@@ -193,17 +193,17 @@ public static class ActiveTabSurfaceScenario
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
             Matches(task, toolBar);
             // The filter bar follows a bottom tab row, under the table and its status line, and comes back up. Its
-            // controls keep 4px on every side but the one facing the table's header.
+            // controls keep 6px on every side but the one facing the table's header.
             var filterBar = processes.Children.OfType<Grid>().Single(g => Grid.GetRow(g) == 0 && Grid.GetRowSpan(g) == 1);
             var barContent = filterBar.Children.OfType<Grid>().Single();
-            Assert.Equal(new Thickness(4, 4, 4, 0), barContent.Margin);
+            Assert.Equal(new Thickness(6, 6, 6, 0), barContent.Margin);
             PlaceTabs(bottom: true);
             Assert.Equal(processes.RowDefinitions.Count - 1, Grid.GetRow(filterBar));
-            Assert.Equal(new Thickness(4, 0, 4, 4), barContent.Margin);
+            Assert.Equal(new Thickness(6, 0, 6, 6), barContent.Margin);
             Matches(task, toolBar);
             PlaceTabs(bottom: false);
             Assert.Equal(0, Grid.GetRow(filterBar));
-            Assert.Equal(new Thickness(4, 4, 4, 0), barContent.Margin);
+            Assert.Equal(new Thickness(6, 6, 6, 0), barContent.Margin);
         }
         finally { processes.Shutdown(); terminal.Close(); MainWindow.DemoMode = false; }
 

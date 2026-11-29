@@ -64,13 +64,14 @@ namespace KillerShell.Tools
             "BarContent", typeof(FrameworkElement), typeof(ToolTabChrome), new PropertyMetadata(null));
 
         /// <summary>
-        /// The bar keeps its 4px on three sides and drops it on the side facing the table: the header band is the
-        /// same face, so that 4px read as padding above the header (Steve, 2026-11-28). Bottom bars flip it.
+        /// The bar keeps 6px on three sides and drops it on the side facing the table: the header band is the
+        /// same face, so that gap read as padding above the header (Steve, 2026-11-28). Bottom bars flip it.
+        /// 6, not 4: a focused field's accent edge sat 4px off the bar's edge and read as cramped (Steve, 2026-11-28).
         /// </summary>
         private static void FitBarMargin(DependencyObject host, bool bottom)
         {
             if (host.GetValue(BarContentProperty) is FrameworkElement bar)
-                bar.Margin = bottom ? new Thickness(4, 0, 4, 4) : new Thickness(4, 4, 4, 0);
+                bar.Margin = bottom ? new Thickness(6, 0, 6, 6) : new Thickness(6, 6, 6, 0);
         }
 
         /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>
@@ -151,6 +152,9 @@ namespace KillerShell.Tools
             // Trash Polka stops the table short of the well's foot (ToolTableInset), so the rows, their dividers and
             // their stripes never sit on the edge where a bottom tab row joins the page; the inked page meets it.
             table.SetResourceReference(FrameworkElement.MarginProperty, "ToolTableInset");
+            // The kit's table template: the horizontal bar floats over the rows instead of reserving a strip along
+            // the foot, and edge shadows mark more rows or columns past each side (Steve, 2026-11-28).
+            table.SetResourceReference(Control.TemplateProperty, "ShadowDataGridTemplate");
             // The column headers are clear, so the band below paints the whole header row, grain included.
             var headerStyle = new Style(typeof(DataGridColumnHeader), table.ColumnHeaderStyle);
             headerStyle.Setters.Add(new Setter(Control.BackgroundProperty, System.Windows.Media.Brushes.Transparent));

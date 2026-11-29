@@ -173,6 +173,9 @@ namespace KillerShell
         private ScrollViewer? _paneScroller;
         private Brush? _paneScrollerOriginalMask;
         private LinearGradientBrush? _paneFadeMask;
+        private LinearGradientBrush? _paneSideFadeMask;
+        private UIElement? _paneFadeViewport;
+        private UIElement? _paneSideFadeHost;
         private bool _paneUsesShadow;
 
         /// <summary>True while the tabs sit below a list that has more below: the active tab then shows the cut-off
@@ -416,21 +419,54 @@ namespace KillerShell
             // ListBox template part.
             if (_paneScroller != null && ReferenceEquals(_paneScroller.OpacityMask, _paneFadeMask))
                 _paneScroller.OpacityMask = _paneScrollerOriginalMask;
+            if (_paneFadeViewport != null && ReferenceEquals(_paneFadeViewport.OpacityMask, _paneFadeMask))
+                _paneFadeViewport.OpacityMask = null;
+            if (_paneSideFadeHost != null && ReferenceEquals(_paneSideFadeHost.OpacityMask, _paneSideFadeMask))
+                _paneSideFadeHost.OpacityMask = null;
 
             _paneScroller = scroller;
             _paneFadeMask = null;
+            _paneSideFadeMask = null;
+            _paneFadeViewport = null;
+            _paneSideFadeHost = null;
             _paneUsesShadow = scroller != null && UsesShadowCue(scroller);
             _paneScrollerOriginalMask = scroller?.OpacityMask;
             RefreshBottomTabPeek();
 
-            if (scroller == null || _paneUsesShadow) return;
+            if (scroller == null) return;
             _paneFadeMask = new LinearGradientBrush
             {
                 StartPoint = new Point(0, 0),
                 EndPoint = new Point(0, 1),
                 MappingMode = BrushMappingMode.RelativeToBoundingBox
             };
-            scroller.OpacityMask = _paneFadeMask;
+            if (!_paneUsesShadow)
+            {
+                scroller.OpacityMask = _paneFadeMask;
+                return;
+            }
+
+            // A kit viewer draws its edge shadows above the content, so the fade goes on the
+            // content alone: up and down on the presenter, sideways on the host around it. A mask
+            // on the whole viewer would dissolve the shadows right where they are darkest.
+            if (scroller.Template?.FindName("PART_ScrollContentPresenter", scroller) is ScrollContentPresenter presenter
+                && scroller.Template.FindName("ViewportFadeHost", scroller) is Border host)
+            {
+                _paneFadeViewport = presenter;
+                _paneSideFadeHost = host;
+                _paneSideFadeMask = new LinearGradientBrush
+                {
+                    StartPoint = new Point(0, 0),
+                    EndPoint = new Point(1, 0),
+                    MappingMode = BrushMappingMode.RelativeToBoundingBox
+                };
+                presenter.OpacityMask = _paneFadeMask;
+                host.OpacityMask = _paneSideFadeMask;
+            }
+            else
+            {
+                _paneFadeMask = null;
+            }
         }
 
         private void FindScrollers(DependencyObject root, ref ScrollViewer? best, ref double bestScore)
@@ -470,13 +506,39 @@ namespace KillerShell
             if (HasBottomTabPeek) UpdateBottomTabPeek();
             if (scroller.ActualHeight <= 1) return;
 
-            // The file browser and Performance read better with the original dark edge shadow:
-            // those are spacious, graphical surfaces and the shadow establishes the viewport.
-            // Their ShadowScrollViewer draws it under the scrollbars, so nothing is done here.
-            // Dense table tools such as Processes keep the subtler content dissolve below.
-            if (_paneUsesShadow) return;
-
             if (_paneFadeMask == null) return;
+
+            // Inside a window every kit viewer says "more this way" twice: its template draws the
+            // edge shadow, and the content dissolves into it here, on all four sides (Steve,
+            // 2026-11-28). The bottom stays solid while the list runs on into a bottom tab, whose
+            // face carries the cut-off row and the shadow on through the join.
+            if (_paneUsesShadow)
+            {
+                if (_paneFadeViewport is not FrameworkElement viewport || _paneSideFadeMask == null
+                    || _paneSideFadeHost is not FrameworkElement host) return;
+                double strength = Application.Current.TryFindResource("EdgeFadeOpacity") is double s ? s : 1.0;
+                double viewHeight = viewport.ActualHeight;
+                if (viewHeight > 1)
+                {
+                    double top = Math.Min(1, scroller.VerticalOffset / 30.0) * strength;
+                    double bottom = HasBottomTabPeek ? 0 : Math.Min(1,
+                        Math.Max(0, scroller.ScrollableHeight - scroller.VerticalOffset) / 34.0) * strength;
+                    BuildVerticalFade(_paneFadeMask, viewHeight, 0, viewHeight,
+                        hasAbove ? top : 0, hasBelow ? bottom : 0);
+                }
+                double width = host.ActualWidth;
+                if (width > 1)
+                {
+                    // The editor's line numbers are a fixed gutter on its left edge (EditorControl),
+                    // so nothing scrolls out past that side to fade.
+                    double left = scroller.TemplatedParent is Editing.EditorControl ? 0
+                        : Math.Min(1, Math.Max(0, scroller.HorizontalOffset) / 30.0) * strength;
+                    double right = Math.Min(1,
+                        Math.Max(0, scroller.ScrollableWidth - scroller.HorizontalOffset) / 34.0) * strength;
+                    BuildSideFade(_paneSideFadeMask, width, left, right);
+                }
+                return;
+            }
 
             // The mask is on the FULL ScrollViewer, so it naturally reaches through the vertical
             // scrollbar gutter instead of ending a few pixels early. Ordinary viewers fade from
@@ -504,20 +566,37 @@ namespace KillerShell
             double bottomStrength = Math.Min(1,
                 Math.Max(0, scroller.ScrollableHeight - scroller.VerticalOffset) / 34.0) * fade;
 
-            // Table applets keep their column heading and first visible row visually clean. Their
-            // lower edge still dissolves while more entries remain below; only the top cue is
-            // suppressed for Event Viewer and the shared Processes/Services view.
-            if (IsVisualDescendantOf(scroller, EventViewerHost) ||
-                IsVisualDescendantOf(scroller, ProcessListHost))
-                topStrength = 0;
-
             BuildVerticalFade(_paneFadeMask, height, topY, bottomY,
                 hasAbove ? topStrength : 0, hasBelow ? bottomStrength : 0);
         }
 
-        private bool UsesShadowCue(DependencyObject scroller) =>
-            IsVisualDescendantOf(scroller, ResultsList) ||
-            IsVisualDescendantOf(scroller, PerformanceHost);
+        /// <summary>True for a viewer on one of the kit's shadow templates (ShadowScrollViewer,
+        /// ShadowDataGridTemplate), which draw their own edge shadows above the content.</summary>
+        private bool UsesShadowCue(ScrollViewer scroller)
+        {
+            if (TryFindResource("ShadowScrollViewer") is Style style && ReferenceEquals(scroller.Style, style))
+                return true;
+            return scroller.TemplatedParent is DataGrid grid
+                && TryFindResource("ShadowDataGridTemplate") is ControlTemplate template
+                && ReferenceEquals(grid.Template, template);
+        }
+
+        /// <summary>The sideways twin of BuildVerticalFade: solid across the middle, dissolving
+        /// over the outer 30 px on a side while more columns lie past it.</summary>
+        private static void BuildSideFade(LinearGradientBrush brush, double width, double left, double right)
+        {
+            double O(double px) => Math.Min(1, Math.Max(0, px / width));
+            Color A(double strength) => Color.FromArgb(
+                (byte)Math.Round(255 * (1 - Math.Min(1, Math.Max(0, strength)))), 0, 0, 0);
+
+            brush.GradientStops.Clear();
+            brush.GradientStops.Add(new GradientStop(A(left), 0));
+            brush.GradientStops.Add(new GradientStop(A(left * 0.35), O(11)));
+            brush.GradientStops.Add(new GradientStop(Colors.Black, O(30)));
+            brush.GradientStops.Add(new GradientStop(Colors.Black, O(width - 34)));
+            brush.GradientStops.Add(new GradientStop(A(right * 0.35), O(width - 12)));
+            brush.GradientStops.Add(new GradientStop(A(right), 1));
+        }
 
         private static bool IsVisualDescendantOf(DependencyObject child, DependencyObject ancestor)
         {

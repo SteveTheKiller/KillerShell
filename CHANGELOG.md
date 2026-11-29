@@ -75,6 +75,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Ctrl+, opens App Settings. Editing your PowerShell profile moved to Ctrl+Alt+,.
 - The keyboard shortcuts card scrolls as one page, as in KillerPDF. Its title row and closing hint scroll with the list instead of sitting in fixed bands above and below it.
 - The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
+- The horizontal scrollbar floats over the content like the vertical one, instead of taking its own strip. On 98SE it keeps the Win98 strip.
+- The file list, the editor and the Processes, Events and Registry tables fade out at any edge with more to scroll and show a soft shadow there. The editor's line numbers never fade.
+- The Processes, Events and Registry bars keep 6px around their controls instead of 4, so a selected field's accent edge has room around it.
+- The editor bar's buttons sit 4px apart, and the word wrap arrow matches the other icons in size and height. Go to line has its own icon instead of sharing Density's, and the line ending label sits 8px from the bar's edge.
 
 ### Added
 

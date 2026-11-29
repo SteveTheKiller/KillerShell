@@ -657,6 +657,22 @@ namespace KillerShell.Editing
         /// all but the accent at a computed alpha, and a half-bound half-computed surface would
         /// go out of step the moment one of them changed and the other did not.
         /// </remarks>
+        /// <summary>
+        /// Puts AvalonEdit's viewer on the kit's ShadowScrollViewer: the horizontal bar floats over
+        /// the text instead of reserving a strip along the foot, and edge shadows mark more lines
+        /// or columns past each side, as in the file browser and the table tools. The left cue is
+        /// off: the line numbers are a fixed gutter there and the text scrolls beside them.
+        /// </summary>
+        public override void OnApplyTemplate()
+        {
+            base.OnApplyTemplate();
+            if (Template?.FindName("PART_ScrollViewer", this) is System.Windows.Controls.ScrollViewer viewer)
+            {
+                viewer.SetResourceReference(StyleProperty, "ShadowScrollViewer");
+                viewer.Resources["ScrollLeftCueBrush"] = Brushes.Transparent;
+            }
+        }
+
         internal void ApplyTheme()
         {
             // EditorBackgroundBrush normally mirrors SurfaceBrush, preserving the slightly
