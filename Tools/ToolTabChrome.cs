@@ -70,8 +70,64 @@ namespace KillerShell.Tools
         /// </summary>
         private static void FitBarMargin(DependencyObject host, bool bottom)
         {
+            double foot = (double)host.GetValue(BarFootProperty);
             if (host.GetValue(BarContentProperty) is FrameworkElement bar)
-                bar.Margin = bottom ? new Thickness(4, 0, 4, 4) : new Thickness(4, 4, 4, 0);
+                bar.Margin = bottom ? new Thickness(4, foot, 4, 4) : new Thickness(4, 4, 4, foot);
+        }
+
+        private static readonly DependencyProperty BarFootProperty = DependencyProperty.RegisterAttached(
+            "BarFoot", typeof(double), typeof(ToolTabChrome), new PropertyMetadata(0.0));
+
+        /// <summary>
+        /// A bar that sits over a side list as well as a table keeps its face below the box on the side facing the
+        /// content too, so the list starts that far under the box (Registry, Steve 2026-11-29).
+        /// </summary>
+        internal static void SetBarFoot(Grid barHost, double foot)
+        {
+            barHost.SetValue(BarFootProperty, foot);
+            FitBarMargin(barHost, false);
+        }
+
+        private static readonly DependencyProperty HeaderFilletProperty = DependencyProperty.RegisterAttached(
+            "HeaderFillet", typeof(System.Action), typeof(ToolTabChrome), new PropertyMetadata(null));
+
+        /// <summary>
+        /// The curve where a table's header band leaves the bar above it, the way a tab's foot curves into its page
+        /// (Steve, 2026-11-29). Same face as the bar: solid backing, the window-pinned ink and grain, clipped to a
+        /// quarter round cut out of a square at the tab's corner radius. It sits just left of the table host's top
+        /// edge, so add it to that host. Shown only while the bar is on top; a flat theme's radius of 0 draws nothing.
+        /// </summary>
+        internal static FrameworkElement HeaderFillet(Grid root)
+        {
+            var fillet = new Grid
+            {
+                IsHitTestVisible = false,
+                HorizontalAlignment = HorizontalAlignment.Left,
+                VerticalAlignment = VerticalAlignment.Top,
+            };
+            fillet.Children.Add(new ToolFaceBacking());
+            var face = new Border();
+            face.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
+            Controls.ThemeMotif.SetBaseBrush(face, "ToolBarBrush");
+            Controls.ThemeMotif.SetMotifBrush(face, "MenuBackgroundBrush");
+            Controls.ThemeMotif.SetPart(face, Controls.MotifPart.Window);
+            fillet.Children.Add(face);
+            fillet.Children.Add(Grain());
+            void Fit()
+            {
+                double r = fillet.TryFindResource("TabCornerRadius") is CornerRadius c ? c.TopLeft : 0;
+                fillet.Width = fillet.Height = r;
+                fillet.Margin = new Thickness(-r, 0, 0, 0);
+                fillet.Visibility = r > 0 && !(bool)root.GetValue(BarsAtBottomProperty) ? Visibility.Visible : Visibility.Collapsed;
+                if (r <= 0) return;
+                var square = new System.Windows.Media.RectangleGeometry(new Rect(0, 0, r, r));
+                var round = new System.Windows.Media.EllipseGeometry(new Point(0, r), r, r);
+                fillet.Clip = new System.Windows.Media.CombinedGeometry(System.Windows.Media.GeometryCombineMode.Exclude, square, round);
+            }
+            fillet.Loaded += (_, _) => { Fit(); Services.ThemeManager.ThemeChanged += Fit; };
+            fillet.Unloaded += (_, _) => Services.ThemeManager.ThemeChanged -= Fit;
+            root.SetValue(HeaderFilletProperty, (System.Action)Fit);
+            return fillet;
         }
 
         /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>
@@ -108,6 +164,7 @@ namespace KillerShell.Tools
                 Grid.SetRow(child, map(Grid.GetRow(child)));
             }
             root.SetValue(BarsAtBottomProperty, bottom);
+            (root.GetValue(HeaderFilletProperty) as System.Action)?.Invoke();
         }
 
         /// <summary>Trash Polka: the tool tab's PaneBrush root shows its window-pinned stretch of the ink at the
@@ -181,7 +238,13 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetMotifBrush(band, "MenuBackgroundBrush");
             Controls.ThemeMotif.SetPart(band, Controls.MotifPart.Window);
             band.SetResourceReference(Border.BorderBrushProperty, "HeaderLineBrush");
-            host.Children.Insert(1, band);
+            // The bar's solid backing goes under the band too. Without it the ink sat over the well, so the page's
+            // artwork showed through the header and it read as a different face from the bar (Steve, 2026-11-29).
+            var backing = new ToolFaceBacking { VerticalAlignment = VerticalAlignment.Top };
+            backing.SetBinding(FrameworkElement.HeightProperty,
+                new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });
+            host.Children.Insert(1, backing);
+            host.Children.Insert(2, band);
             return host;
         }
 

@@ -239,6 +239,8 @@ namespace KillerShell.Tools
             // content sunken, menu bar raised, with the reg tree sidebar and the right side
             // each their own sunken white pane. All of it inert on the ordinary themes.
             var toolbar = ToolTabChrome.WrapBar(BuildToolbar(out _pathDisplayHost, out _pathDisplay, out _pathEdit));
+            // The key tree sits straight under the bar, so the bar keeps 4px of its face below the address box.
+            ToolTabChrome.SetBarFoot(toolbar, 4);
             SetRow(toolbar, 0);
             Children.Add(toolbar);
 
@@ -601,6 +603,8 @@ namespace KillerShell.Tools
             // Its own sunken WHITE well, separate from the tree's, with the skinny splitter
             // between them as the divider.
             var gridHost = ToolTabChrome.WrapTable(grid, "ToolContentBrush");
+            // The header band leaves the bar with a curve over the tree's corner, like a tab's foot.
+            gridHost.Children.Add(ToolTabChrome.HeaderFillet(this));
             SetColumn(gridHost, 2);
             split.Children.Add(gridHost);
 
