@@ -43,5 +43,21 @@ namespace KillerShell.Tests.Services
             };
             Assert.Equal(new[] { "COR_PROFILER_PATH_64" }, ElevatedStart.InjectedVariables(env));
         }
+
+        [Fact]
+        public void InjectedVariables_FindsTheFrameworkRuntimeKnobs()
+        {
+            var env = new System.Collections.Hashtable
+            {
+                ["APPDOMAIN_MANAGER_ASM"] = "Evil, Version=1.0.0.0",
+                ["APPDOMAIN_MANAGER_TYPE"] = "Evil.Manager",
+                ["COMPlus_InstallRoot"] = @"C:\Users\x\clr",
+                ["COMPLUS_Version"] = "v4.0.30319",
+                ["COMPlus_Empty"] = "",
+                ["PATH"] = @"C:\Windows",
+            };
+            Assert.Equal(new[] { "APPDOMAIN_MANAGER_ASM", "APPDOMAIN_MANAGER_TYPE", "COMPlus_InstallRoot", "COMPLUS_Version" },
+                         ElevatedStart.InjectedVariables(env));
+        }
     }
 }

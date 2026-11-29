@@ -18,23 +18,29 @@ namespace KillerShell.Services
     /// runtime load its code: startup hooks, a profiler, another runtime root or extra deps. An
     /// elevated copy started after that reads them and runs the code as administrator through a
     /// UAC prompt that honestly names the signed publisher. The host cannot fully stop this from
-    /// managed code, because the runtime acts on those variables before Main. Each app therefore
-    /// also sets StartupHookSupport=false in its csproj, which is what actually closes startup
-    /// hooks; the refusal here is the check that the other variables are absent, made before
-    /// elevation is requested and again on the elevated side before anything is installed.
+    /// managed code, because the runtime acts on those variables before Main. The .NET apps also
+    /// set StartupHookSupport=false in their csproj, which is what actually closes startup hooks.
+    /// KillerShell runs on .NET Framework 4.8, which has no startup hooks but reads its own
+    /// variables: an AppDomainManager named in the environment and COMPlus_ knobs such as
+    /// InstallRoot and Version, which pick where the runtime itself loads from. The refusal here
+    /// is the check that all of them are absent, made before elevation is requested and again on
+    /// the elevated side before anything is installed.
     /// </summary>
     internal static class ElevatedStart
     {
         // Exact names, then prefixes that cover the runtime's per-architecture and versioned forms
         // (DOTNET_ROOT_X64, COR_PROFILER_PATH_64, CORECLR_PROFILER_PATH_ARM64 and so on).
+        // KillerShell addition: the APPDOMAIN_MANAGER pair and the COMPLUS_ prefix are the .NET
+        // Framework's own injection points; the prefix match ignores case, so COMPlus_ is covered.
         private static readonly string[] Names =
         {
             "DOTNET_STARTUP_HOOKS", "DOTNET_ADDITIONAL_DEPS", "DOTNET_SHARED_STORE", "DOTNET_ADDITIONAL_PROBING_PATHS",
             "COR_ENABLE_PROFILING", "CORECLR_ENABLE_PROFILING",
+            "APPDOMAIN_MANAGER_ASM", "APPDOMAIN_MANAGER_TYPE",
         };
         private static readonly string[] Prefixes =
         {
-            "DOTNET_ROOT", "COR_PROFILER", "CORECLR_PROFILER",
+            "DOTNET_ROOT", "COR_PROFILER", "CORECLR_PROFILER", "COMPLUS_",
         };
 
         /// <summary>The runtime injection variables set to a non-empty value in
