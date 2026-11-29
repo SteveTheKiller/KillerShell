@@ -1877,8 +1877,9 @@
                                                FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="11"
                                                Foreground="{DynamicResource ChromeTextBrush}"
                                                Margin="{DynamicResource TitleTextMargin}"/>
+                                    <!-- 3px under the title bar's -7, so the foot of Killer sits on the box label's line (Steve, 2026-11-28). -->
                                     <Grid VerticalAlignment="Center" Margin="0,-18,0,-22" Visibility="{DynamicResource WordmarkVisibility}">
-                                        <Grid.RenderTransform><TranslateTransform Y="-7"/></Grid.RenderTransform>
+                                        <Grid.RenderTransform><TranslateTransform Y="-4"/></Grid.RenderTransform>
                                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
                                                    Margin="1,2,0,0" Opacity="{DynamicResource WordmarkAccentShadowOpacity}">
                                             <TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect>

@@ -7,6 +7,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -132,7 +133,8 @@ public static class WhatsNewCardScenario
             Rect mr = Bounds(mine, window), tr = Bounds(theirs, window);
             Vector d = (mr.TopLeft - h.TopLeft) - (tr.TopLeft - t.TopLeft);
             Log.AppendLine($"  {name}: card {mr.Left - h.Left:0.##},{mr.Top - h.Top:0.##} {mr.Width:0.##}x{mr.Height:0.##}; title bar {tr.Left - t.Left:0.##},{tr.Top - t.Top:0.##} {tr.Width:0.##}x{tr.Height:0.##}");
-            if (Math.Abs(d.X) > 0.5 || Math.Abs(d.Y) > 0.5) Failures.Add($"{when}: the card's {name} sits {d.X:0.#},{d.Y:0.#} off the title bar's.");
+            // The wordmark drops below the title bar's height, so only its X is the title bar's (Steve, 2026-11-28).
+            if (Math.Abs(d.X) > 0.5 || (name == "icon" && Math.Abs(d.Y) > 0.5)) Failures.Add($"{when}: the card's {name} sits {d.X:0.#},{d.Y:0.#} off the title bar's.");
             if (Math.Abs(mr.Width - tr.Width) > 0.5 || Math.Abs(mr.Height - tr.Height) > 0.5)
                 Failures.Add($"{when}: the card's {name} is {mr.Width:0.#}x{mr.Height:0.#}, the title bar's {tr.Width:0.#}x{tr.Height:0.#}.");
         }
@@ -141,6 +143,43 @@ public static class WhatsNewCardScenario
         double over = icon.Top - h.Top, under = n.Top - icon.Bottom;
         Log.AppendLine($"  gap over icon {over:0.##}, under icon to notes {under:0.##}");
         if (Math.Abs(over - under) > 1) Failures.Add($"{when}: {over:0.#} over the icon and {under:0.#} under it to the notes.");
+
+        // The foot of "Killer" sits on the line of the box's label, measured in drawn pixels.
+        var root = (FrameworkElement)window.Content;
+        var bitmap = new RenderTargetBitmap((int)root.ActualWidth, (int)root.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(root);
+        var word = (TextBlock)((Panel)cardWord).Children[1];
+        var killer = (Run)word.Inlines.FirstInline;
+        Rect k0 = killer.ContentStart.GetCharacterRect(LogicalDirection.Forward), k1 = killer.ContentEnd.GetCharacterRect(LogicalDirection.Backward);
+        Rect killerBox = word.TransformToAncestor(root).TransformBounds(new Rect(k0.Left, k0.Top, k1.Right - k0.Left, k1.Bottom - k0.Top));
+        var label = (TextBlock)((ContentControl)check).Content;
+        Rect labelBox = Bounds(label, root);
+        // "Show" has no descender; its first 24px are the word.
+        double killerFoot = InkFoot(bitmap, killerBox.Left, killerBox.Right, h.Top, h.Bottom + 12, ((SolidColorBrush)killer.Foreground).Color);
+        double labelFoot = InkFoot(bitmap, labelBox.Left, labelBox.Left + 24, labelBox.Top, labelBox.Bottom, ((SolidColorBrush)label.Foreground).Color);
+        Log.AppendLine($"  ink foot: Killer {killerFoot - h.Top:0}, box label {labelFoot - h.Top:0} (from the header top)");
+        if (Math.Abs(killerFoot - labelFoot) > 1) Failures.Add($"{when}: the foot of Killer is {killerFoot - labelFoot:0} px off the box label's.");
+    }
+
+    // Lowest pixel row in the box holding at least two pixels near the text color.
+    private static double InkFoot(BitmapSource bitmap, double left, double right, double top, double bottom, Color ink)
+    {
+        int x0 = (int)Math.Floor(left), x1 = (int)Math.Ceiling(right), y0 = (int)Math.Floor(top), y1 = (int)Math.Ceiling(bottom);
+        int w = x1 - x0, hgt = y1 - y0;
+        var px = new byte[w * hgt * 4];
+        bitmap.CopyPixels(new Int32Rect(x0, y0, w, hgt), px, w * 4, 0);
+        for (int y = hgt - 1; y >= 0; y--)
+        {
+            int hits = 0;
+            for (int x = 0; x < w; x++)
+            {
+                int i = (y * w + x) * 4;
+                int db = px[i] - ink.B, dg = px[i + 1] - ink.G, dr = px[i + 2] - ink.R;
+                if (db * db + dg * dg + dr * dr < 60 * 60) hits++;
+            }
+            if (hits >= 2) return y0 + y + 1;
+        }
+        return double.NaN;
     }
 
     private static Rect Bounds(FrameworkElement element, Visual root) =>
