@@ -58,13 +58,30 @@ public static class TitleTextScenario
                 Assert.Null(text.Effect);
                 if (!flat)
                 {
-                    // The face that actually draws the Latin text is the bundled Killer Sans file.
-                    var face = new Typeface(text.FontFamily, text.FontStyle, text.FontWeight, text.FontStretch);
-                    Assert.True(face.TryGetGlyphTypeface(out var glyphs), theme + ": the title face resolves");
-                    Assert.Equal("KILLERSANS-REGULAR.TTF", Path.GetFileName(glyphs.FontUri.LocalPath).ToUpperInvariant());
+                    // The face that actually draws the Latin text is the bundled Killer Sans file. The stack
+                    // leads with a composite family (CJK at 90%, #490), which has no single glyph face of its
+                    // own, so the check reads the glyph runs the text renders.
+                    host.Measure(new Size(600, 40));
+                    host.Arrange(new Rect(0, 0, 600, 40));
+                    GlyphTypeface? drawn = FirstGlyphFace(VisualTreeHelper.GetDrawing(text));
+                    Assert.True(drawn != null, theme + ": the title text draws glyphs");
+                    Assert.Equal("KILLERSANS-REGULAR.TTF", Path.GetFileName(drawn!.FontUri.LocalPath).ToUpperInvariant());
                 }
             }
         }
         finally { app.Shutdown(); }
+    }
+
+    private static GlyphTypeface? FirstGlyphFace(Drawing? drawing)
+    {
+        switch (drawing)
+        {
+            case GlyphRunDrawing run: return run.GlyphRun?.GlyphTypeface;
+            case DrawingGroup group:
+                foreach (Drawing child in group.Children)
+                    if (FirstGlyphFace(child) is { } face) return face;
+                return null;
+            default: return null;
+        }
     }
 }
