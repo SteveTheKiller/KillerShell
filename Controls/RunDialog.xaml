@@ -8,7 +8,7 @@
         xmlns:picker="clr-namespace:KillerShell.Controls"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         Title="KillerShell"
-        Width="460" SizeToContent="Height"
+        Width="380" SizeToContent="Height"
         WindowStartupLocation="CenterOwner"
         WindowStyle="None"
         AllowsTransparency="True"
@@ -83,8 +83,8 @@
                 </Border>
 
                 <!-- Laid out like Windows' own Run box (Steve 2026-11-28): the icon beside the prompt, an
-                     "Open:" line with the command box and its drop-down of past commands, then OK, Cancel
-                     and Browse... together at the right. -->
+                     "Open:" line with the command box and its drop-down of past commands, then OK and
+                     Cancel at the right. Browse... stays at the left (Steve 2026-11-28). -->
                 <Grid Grid.Row="1" Margin="8,8,8,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>
@@ -164,14 +164,21 @@
                                Foreground="{DynamicResource DimTextBrush}" FontSize="12"/>
                 </Grid>
 
-                <StackPanel Grid.Row="2" Margin="8,0,8,8" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Button x:Name="OkButton" Content="{DynamicResource Str_Btn_OK}" Click="OK_Click"
+                <!-- Declared OK, Cancel, Browse so Tab still runs in that order. -->
+                <Grid Grid.Row="2" Margin="8,0,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="OkButton" Grid.Column="2" Content="{DynamicResource Str_Btn_OK}" Click="OK_Click"
                             Style="{StaticResource OutlineButton}" MinWidth="86" Margin="0,0,8,0"/>
-                    <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
-                            Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
-                    <Button x:Name="BrowseButton" Content="{DynamicResource Str_Run_Browse}" Click="Browse_Click"
+                    <Button Grid.Column="3" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                             Style="{StaticResource SurfaceButton}" MinWidth="86"/>
-                </StackPanel>
+                    <Button x:Name="BrowseButton" Grid.Column="0" Content="{DynamicResource Str_Run_Browse}" Click="Browse_Click"
+                            Style="{StaticResource SurfaceButton}" MinWidth="86"/>
+                </Grid>
             </Grid>
         </Grid>
     </picker:PickerBorder>
