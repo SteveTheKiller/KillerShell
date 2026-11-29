@@ -935,6 +935,39 @@ namespace KillerShell
 
         // ── Tabs ─────────────────────────────────────────────────
         private void Tab_MouseDown(object s, MouseButtonEventArgs e)       => Owner.Tab_MouseDown(s, e);
+
+        // The Win98 edge cuts the tab's top corners, but the tab's own fill is a full rectangle, so the
+        // pane surface showed through the notches as a dot (black on a Terminal tab). Clip the two notches
+        // out of the tab, measured from the edge overlay's real box; collapsed edge, no clip.
+        private void TabWin98Edge_SizeChanged(object s, SizeChangedEventArgs e) => ClipWin98Corners((FrameworkElement)s);
+        private void TabWin98Edge_IsVisibleChanged(object s, DependencyPropertyChangedEventArgs e) => ClipWin98Corners((FrameworkElement)s);
+
+        private static void ClipWin98Corners(FrameworkElement edge)
+        {
+            DependencyObject? node = edge;
+            while (node is not null && !(node is FrameworkElement { Name: "tabBd" })) node = VisualTreeHelper.GetParent(node);
+            if (node is not FrameworkElement tab) return;
+            if (!edge.IsVisible || edge.ActualWidth < 6 || edge.ActualHeight < 3)
+            {
+                tab.ClearValue(UIElement.ClipProperty);
+                return;
+            }
+            Point origin = edge.TranslatePoint(new Point(0, 0), tab);
+            double l = origin.X, t = origin.Y, r = l + edge.ActualWidth;
+            // Only the notches are cut: below the second row the clip runs wide, so nothing else changes.
+            double wide = 64, bottom = tab.ActualHeight + edge.ActualHeight + wide;
+            var figure = new PathFigure { StartPoint = new Point(l - wide, t + 2), IsClosed = true };
+            foreach (var p in new[]
+            {
+                new Point(l, t + 2), new Point(l + 1, t + 2), new Point(l + 1, t + 1), new Point(l + 2, t + 1), new Point(l + 2, t),
+                new Point(r - 2, t), new Point(r - 2, t + 1), new Point(r - 1, t + 1), new Point(r - 1, t + 2), new Point(r, t + 2),
+                new Point(r + wide, t + 2), new Point(r + wide, bottom), new Point(l - wide, bottom),
+            })
+                figure.Segments.Add(new LineSegment(p, false));
+            var clip = new PathGeometry(new[] { figure });
+            clip.Freeze();
+            tab.Clip = clip;
+        }
         private void Tab_DragDown(object s, MouseButtonEventArgs e)        => Owner.Tab_DragDown(s, e);
         private void Tab_DragMove(object s, MouseEventArgs e)              => Owner.Tab_DragMove(s, e);
         private void Tab_DragUp(object s, MouseButtonEventArgs e)          => Owner.Tab_DragUp(s, e);

@@ -80,6 +80,11 @@
                     <Setter Property="FontSize" Value="16"/>
                     <Setter Property="TextOptions.TextRenderingMode" Value="Grayscale"/>
                 </Style>
+                <!-- A 98SE tab's cap rows (tabWin98Edge): white over #dfdfdf on a top strip. A bottom strip
+                     flips the tab, so its cap is the foot there and turns #808080 over black instead
+                     (TabPlacement.cs ApplyTabPlacementChrome), keeping Win98's light from the top left. -->
+                <Visibility x:Key="RetroTabCapLightVisibility">Visible</Visibility>
+                <Visibility x:Key="RetroTabCapDarkVisibility">Collapsed</Visibility>
             </UserControl.Resources>
 
             <Grid x:Name="PaneStack">
@@ -195,6 +200,8 @@
                 <Canvas x:Name="RetroTabInnerJoin" Height="1" VerticalAlignment="Bottom"
                         Margin="1,0,2,-1" Visibility="{DynamicResource RetroTabJoinVisibility}"
                         IsHitTestVisible="False" SnapsToDevicePixels="True">
+                    <!-- Bottom strip only: the selected tab's face across the break in the foot rows. -->
+                    <Border x:Name="RetroTabInnerJoinFill" Height="1" Width="0"/>
                     <Border x:Name="RetroTabInnerJoinLeft" Height="1"
                             Background="{DynamicResource BevelLightBrush}"/>
                     <Border x:Name="RetroTabInnerJoinRight" Height="1"
@@ -203,16 +210,35 @@
                             Background="{DynamicResource BevelDarkBrush}"/>
                     <Border x:Name="RetroTabInnerJoinLeftEdge" Height="1" Width="0"
                             Background="{DynamicResource BevelLightBrush}"/>
+                    <Border x:Name="RetroTabInnerJoinLeftInner" Height="1" Width="0"
+                            Background="{DynamicResource BevelInnerLightBrush}"/>
+                </Canvas>
+                <!-- 98SE top strip only: the page's inner #dfdfdf top row, one under the white join row, as
+                     KillerScan's page draws it. Broken by the selected tab, whose white and #dfdfdf left columns
+                     run on through it; under the tab's right side it is #dfdfdf to the end (Tabs.cs). -->
+                <Canvas x:Name="RetroTabPageInner" Height="1" VerticalAlignment="Bottom"
+                        Margin="1,0,2,-2" Visibility="Collapsed"
+                        IsHitTestVisible="False" SnapsToDevicePixels="True">
+                    <Border x:Name="RetroTabPageInnerLeft" Height="1" Width="0"
+                            Background="{DynamicResource BevelInnerLightBrush}"/>
+                    <Border x:Name="RetroTabPageInnerTabLight" Height="1" Width="0"
+                            Background="{DynamicResource BevelLightBrush}"/>
+                    <Border x:Name="RetroTabPageInnerTabInner" Height="1" Width="0"
+                            Background="{DynamicResource BevelInnerLightBrush}"/>
+                    <Border x:Name="RetroTabPageInnerRight" Height="1" Width="0"
+                            Background="{DynamicResource BevelInnerLightBrush}"/>
                 </Canvas>
                 <!-- 98SE bottom strip only: the page foot's inner #808080 line, one row above the
                      black join and broken for the selected tab the same way (TabPlacement.cs). -->
                 <Canvas x:Name="RetroTabFootShade" Height="1" VerticalAlignment="Top"
                         Margin="1,-2,2,0" Visibility="Collapsed"
                         IsHitTestVisible="False" SnapsToDevicePixels="True">
+                    <Border x:Name="RetroTabFootShadeFill" Height="1" Width="0"/>
                     <Border x:Name="RetroTabFootShadeLeft" Height="1" Background="{DynamicResource BevelDarkBrush}"/>
                     <Border x:Name="RetroTabFootShadeRight" Height="1" Background="{DynamicResource BevelDarkBrush}"/>
                     <Border x:Name="RetroTabFootShadeCorner" Height="1" Width="0" Background="{DynamicResource BevelOuterDarkBrush}"/>
                     <Border x:Name="RetroTabFootShadeLeftEdge" Height="1" Width="0" Background="{DynamicResource BevelLightBrush}"/>
+                    <Border x:Name="RetroTabFootShadeLeftInner" Height="1" Width="0" Background="{DynamicResource BevelInnerLightBrush}"/>
                 </Canvas>
                 <DockPanel LastChildFill="True">
                 <Button x:Name="NewTabBtn" DockPanel.Dock="Right"
@@ -413,6 +439,34 @@
                                                 BorderBrush="{DynamicResource TabActiveInnerBevelBrush}"
                                                 BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
                                                 SnapsToDevicePixels="True" Visibility="Collapsed"/>
+                                        <!-- The Win98 tab edge, drawn line by line as Windows 98 draws it
+                                             (Steve's Win98 SE screenshot): white over #dfdfdf along the top,
+                                             white then #dfdfdf down the left, #808080 then black down the
+                                             right. The top corners are cut: both top rows stop two columns in
+                                             from each side, a white pixel joins the left side to them and a
+                                             black one the right. Every 98SE tab, selected or not, wears this
+                                             same edge; it replaces the offset bevel borders above, which
+                                             could draw neither the second lines nor the cut corners. The box
+                                             is the tab's outline box, so its right column is the black line. -->
+                                        <Grid x:Name="tabWin98Edge" IsHitTestVisible="False" Panel.ZIndex="8"
+                                              SizeChanged="TabWin98Edge_SizeChanged" IsVisibleChanged="TabWin98Edge_IsVisibleChanged"
+                                              Margin="{DynamicResource TabInactiveOuterOutlineMargin}"
+                                              SnapsToDevicePixels="True" UseLayoutRounding="True" Visibility="Collapsed">
+                                            <Rectangle Height="1" VerticalAlignment="Top" Margin="2,0,2,0" Fill="{DynamicResource BevelLightBrush}"
+                                                       Visibility="{DynamicResource RetroTabCapLightVisibility}"/>
+                                            <Rectangle Height="1" VerticalAlignment="Top" Margin="2,1,2,0" Fill="{DynamicResource BevelInnerLightBrush}"
+                                                       Visibility="{DynamicResource RetroTabCapLightVisibility}"/>
+                                            <Rectangle Height="1" VerticalAlignment="Top" Margin="2,0,2,0" Fill="{DynamicResource TabOuterOutlineBrush}"
+                                                       Visibility="{DynamicResource RetroTabCapDarkVisibility}"/>
+                                            <Rectangle Height="1" VerticalAlignment="Top" Margin="2,1,2,0" Fill="{DynamicResource BevelDarkBrush}"
+                                                       Visibility="{DynamicResource RetroTabCapDarkVisibility}"/>
+                                            <Rectangle Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,1,0,0" Fill="{DynamicResource BevelLightBrush}"/>
+                                            <Rectangle Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,1,0" Fill="{DynamicResource TabOuterOutlineBrush}"/>
+                                            <Rectangle Width="1" HorizontalAlignment="Left" Margin="0,2,0,0" Fill="{DynamicResource BevelLightBrush}"/>
+                                            <Rectangle Width="1" HorizontalAlignment="Left" Margin="1,2,0,0" Fill="{DynamicResource BevelInnerLightBrush}"/>
+                                            <Rectangle Width="1" HorizontalAlignment="Right" Margin="0,2,1,0" Fill="{DynamicResource BevelDarkBrush}"/>
+                                            <Rectangle Width="1" HorizontalAlignment="Right" Margin="0,2,0,0" Fill="{DynamicResource TabOuterOutlineBrush}"/>
+                                        </Grid>
                                         <!-- Performance is the one 98SE page whose content is black.
                                              Closing its selected tab with a gray foot keeps that black
                                              surface from visually swallowing the tab. Zero-thickness on
@@ -634,20 +688,31 @@
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
                                         <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="tabWin98Edge" Property="Visibility" Value="Visible"/>
+                                        <Setter TargetName="tabBevelLight" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="tabBevelDark" Property="Visibility" Value="Collapsed"/>
                                     </DataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding UseRetroTabChrome}" Value="True"/>
                                             <Condition Binding="{Binding IsActive}" Value="True"/>
                                         </MultiDataTrigger.Conditions>
-                                        <Setter TargetName="tabContents" Property="Margin" Value="0,3,0,-3"/>
+                                        <Setter TargetName="tabContents" Property="Margin" Value="0,1,0,-1"/>
+                                        <!-- A selected Win98 tab spreads over its neighbors (98SE
+                                             TabActive*Margin), so it needs room past the 165 cap that
+                                             every tab cell keeps; capped, it was centered in its wider
+                                             slot and came up a pixel short on the right. -->
+                                        <Setter TargetName="tabBd" Property="MaxWidth" Value="168"/>
+                                        <!-- tabWin98Edge draws the selected tab's whole edge. -->
+                                        <Setter TargetName="tabActiveRetroOuterOutline" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="tabActiveRetroInnerBevel" Property="Visibility" Value="Collapsed"/>
+                                        <Setter TargetName="tabWin98Edge" Property="Margin" Value="{DynamicResource TabActiveOuterOutlineMargin}"/>
                                     </MultiDataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
                                             <Condition Binding="{Binding UseRetroTabChrome}" Value="True"/>
                                             <Condition Binding="{Binding IsActive}" Value="False"/>
                                         </MultiDataTrigger.Conditions>
-                                        <Setter TargetName="tabInactiveRetroOuterOutline" Property="Visibility" Value="Visible"/>
                                     </MultiDataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
@@ -746,7 +811,7 @@
                                         <Setter TargetName="tabBd" Property="MenuBackground" Value="{DynamicResource TabInactiveBrush}"/>
                                         <Setter TargetName="tabClose" Property="RenderTransform">
                                             <Setter.Value>
-                                                <TranslateTransform Y="-2"/>
+                                                <TranslateTransform Y="-1"/>
                                             </Setter.Value>
                                         </Setter>
                                     </MultiDataTrigger>

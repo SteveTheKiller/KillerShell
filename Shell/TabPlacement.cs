@@ -185,8 +185,21 @@ namespace KillerShell.Shell
             foreach (string key in tabBevels)
                 if (retroBottom) pane.TabBar.Resources[key] = new Thickness(0);
                 else pane.TabBar.Resources.Remove(key);
-            if (retroBottom) pane.TabBar.Resources["TabRetroBottomEdges"] = true;
-            else pane.TabBar.Resources.Remove("TabRetroBottomEdges");
+            // The tab's own Win98 edge (FilePane.xaml tabWin98Edge) draws a bottom tab as it draws a top one, flipped,
+            // with its cap rows turned to the #808080 and black foot, so a bottom tab wears the content face and the
+            // same cut corners as a top tab. The border's older bottom drawing stays off: it painted the menu face
+            // over the selected tab and doubled the right edge.
+            pane.TabBar.Resources.Remove("TabRetroBottomEdges");
+            if (retroBottom)
+            {
+                pane.TabBar.Resources["RetroTabCapLightVisibility"] = Visibility.Collapsed;
+                pane.TabBar.Resources["RetroTabCapDarkVisibility"] = Visibility.Visible;
+            }
+            else
+            {
+                pane.TabBar.Resources.Remove("RetroTabCapLightVisibility");
+                pane.TabBar.Resources.Remove("RetroTabCapDarkVisibility");
+            }
             string joinBrush = retroBottom ? "BevelOuterDarkBrush" : "BevelLightBrush";
             pane.RetroTabInnerJoinLeft.SetResourceReference(Border.BackgroundProperty, joinBrush);
             pane.RetroTabInnerJoinRight.SetResourceReference(Border.BackgroundProperty, joinBrush);
@@ -220,7 +233,7 @@ namespace KillerShell.Shell
             if (ThemeManager.Current == Theme.SE98)
             {
                 pane.ResultsPane.Padding = ReverseVertical(pane.ResultsPane.Padding);
-                foreach (var bevel in new[] { pane.PaneBevelOuterDark, pane.PaneBevelOuterLight, pane.PaneBevelInnerLight })
+                foreach (var bevel in new[] { pane.PaneBevelOuterDark, pane.PaneBevelOuterLight, pane.PaneBevelInnerDark, pane.PaneBevelInnerLight })
                 {
                     bevel.Margin = ReverseVertical(bevel.Margin);
                     bevel.BorderThickness = ReverseVertical(bevel.BorderThickness);
@@ -228,6 +241,7 @@ namespace KillerShell.Shell
                 // Raised page: white top and left, shadow only down the right. The foot is the
                 // join lines in the strip, which break for the selected tab.
                 pane.PaneBevelOuterDark.BorderThickness = new Thickness(1, 1, 0, 0);
+                pane.PaneBevelInnerDark.BorderThickness = new Thickness(1, 1, 0, 0);
                 pane.PaneBevelOuterLight.BorderThickness = new Thickness(0, 0, 1, 0);
                 pane.PaneBevelInnerLight.BorderThickness = new Thickness(0, 0, 1, 0);
                 // The strip overlaps the page's last two rows and the foot lines take the two
@@ -240,6 +254,8 @@ namespace KillerShell.Shell
                 pane.PaneBevelOuterDark.Margin = WithBottom(pane.PaneBevelOuterDark.Margin, -1);
                 pane.PaneBevelOuterLight.Margin = WithBottom(pane.PaneBevelOuterLight.Margin, -2);
                 pane.PaneBevelInnerLight.Margin = WithBottom(pane.PaneBevelInnerLight.Margin, -1);
+                // The #dfdfdf left edge runs down to the row above the #808080 foot.
+                pane.PaneBevelInnerDark.Margin = WithBottom(pane.PaneBevelInnerDark.Margin, 0);
             }
         }
 

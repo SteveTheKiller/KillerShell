@@ -33,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Chinese, Japanese and Korean text matches the size of the Latin text beside it. The title bar text matches KillerPDF's font and baseline, and dialog title shadows cover only the wordmark.
 - Stacked panes, dialogs, the Fonts card and the Storage, Processes, Events and Registry toolbars follow the family's 8px and 4px spacing. The Storage footer matches the app's height.
 - The terminal prompt's end arrow keeps the prompt bar's color.
+- On 98SE every tab has the same Win98 bevel, and labels share one baseline. The selected tab covers its neighbors' edges and runs its sides down into the page, as in Windows 98.
 
 ### Changed
 

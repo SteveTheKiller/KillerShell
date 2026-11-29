@@ -95,13 +95,17 @@ namespace KillerShell.Shell
                 // The pane rides 2px up under the band (PaneOuterMargin), so the edge overlays
                 // start 2px down: the page's side lines begin on the page line's row, not two
                 // rows above it beside the overflow chevron.
-                Pane.ResultsPane.Padding = new Thickness(1, 0, 2, 2);
-                Pane.PaneBevelOuterDark.Margin = new Thickness(-1, 2, -2, -2);
+                // KillerScan's page (Theme.cs RaisePageBevel): two pixels a side, white then #dfdfdf down the left,
+                // #808080 then black down the right and along the foot. The page's two top rows are the strip's
+                // join lines (UpdateRetroTabInnerJoin), so the content starts under them, two rows below the pane top.
+                Pane.ResultsPane.Padding = new Thickness(2, 2, 2, 2);
+                Pane.PaneBevelOuterDark.Margin = new Thickness(-2, 0, -2, -2);
                 Pane.PaneBevelOuterDark.BorderThickness = new Thickness(1, 0, 0, 0);
-                Pane.PaneBevelOuterLight.Margin = new Thickness(-1, 2, -2, -2);
+                Pane.PaneBevelOuterLight.Margin = new Thickness(-2, 0, -2, -2);
                 Pane.PaneBevelOuterLight.BorderThickness = new Thickness(0, 0, 1, 1);
-                Pane.PaneBevelInnerDark.BorderThickness = new Thickness(0);
-                Pane.PaneBevelInnerLight.Margin = new Thickness(0, 2, -1, -1);
+                Pane.PaneBevelInnerDark.Margin = new Thickness(-1, 1, -1, -1);
+                Pane.PaneBevelInnerDark.BorderThickness = new Thickness(1, 0, 0, 0);
+                Pane.PaneBevelInnerLight.Margin = new Thickness(-1, 1, -1, -1);
                 Pane.PaneBevelInnerLight.BorderThickness = new Thickness(0, 0, 1, 1);
             }
             else if (retroTheme)
@@ -129,6 +133,15 @@ namespace KillerShell.Shell
                 Pane.PaneBevelOuterLight.BorderThickness = new Thickness(0);
                 Pane.PaneBevelInnerDark.BorderThickness = new Thickness(0);
                 Pane.PaneBevelInnerLight.BorderThickness = new Thickness(0);
+            }
+
+            // A tabbed 98SE page holds its content straight inside its own raised edge, as KillerScan's does, so
+            // the listing's, terminal's and editor's sunken wells stand down while the strip shows. Without a
+            // strip the pane is no tab page and the wells come back.
+            foreach (string key in new[] { "PaneBevelLightThickness", "PaneBevelDarkThickness", "PaneBevel2LightThickness", "PaneBevel2DarkThickness" })
+            {
+                if (retroTabs) Pane.Resources[key] = new Thickness(0);
+                else Pane.Resources.Remove(key);
             }
 
             // Which tabs fit at this width, before anything below asks which is on an edge.
@@ -246,6 +259,8 @@ namespace KillerShell.Shell
         {
             pane.RetroTabInnerJoinLeft.Width = 0;
             pane.RetroTabInnerJoinRight.Width = 0;
+            pane.RetroTabInnerJoinLeftInner.Width = 0;
+            pane.RetroTabPageInner.Visibility = Visibility.Collapsed;
 
             if (Services.ThemeManager.Current != Services.Theme.SE98 ||
                 pane.TabBar.Visibility != Visibility.Visible || pane.Active == null)
@@ -273,30 +288,66 @@ namespace KillerShell.Shell
             pane.RetroTabFootShadeCorner.Width = 0;
             pane.RetroTabInnerJoinLeftEdge.Width = 0;
             pane.RetroTabFootShadeLeftEdge.Width = 0;
+            pane.RetroTabFootShadeLeftInner.Width = 0;
+            pane.RetroTabInnerJoinFill.Width = 0;
+            pane.RetroTabFootShadeFill.Width = 0;
             if (Grid.GetRow(pane.TabBar) != 2)
             {
-                pane.RetroTabInnerJoinLeft.Width = activeLeft;
+                // Top strip: the selected tab's side lines run down through the page's white top
+                // line, as a selected Win98 tab does. Its white left edge is at activeLeft, so the
+                // line simply carries on through that column; its #808080 right edge is at
+                // activeRight - 1 and its black outline one column outside the tab, at activeRight.
+                // The break between them shows the page face.
+                // The tab's own left column, unclamped: a first tab starts one column left of
+                // this canvas, and clamping it to 0 left a 1px stub of white line past the page's
+                // left edge.
+                // KillerScan's join (RetroTabs.DrawTopEdges): the tab's white and #dfdfdf left columns run on
+                // through both page rows; on the right the #808080 stops on the white row and the black a row
+                // above it, so the white row runs on under the black's column and the #dfdfdf row under both.
+                // The rows end on the page's own right edge, measured from the pane rather than the strip: the white
+                // row stops one short of the pane's black column and the #dfdfdf row one short of its #808080 one.
+                double paneRight = Math.Round(pane.ResultsPane.TranslatePoint(new Point(pane.ResultsPane.ActualWidth, 0), pane.RetroTabInnerJoin).X);
+                if (paneRight > 1) joinWidth = paneRight - 1;
+                double outer = Math.Min(joinWidth, activeRight);
+                double tabLeft = Math.Round(activeOrigin.X);
+                pane.RetroTabInnerJoinLeft.Width = Math.Max(0, Math.Min(joinWidth, tabLeft + 1));
                 Canvas.SetLeft(pane.RetroTabInnerJoinLeft, 0);
-                pane.RetroTabInnerJoinRight.Width = joinWidth - activeRight;
-                Canvas.SetLeft(pane.RetroTabInnerJoinRight, activeRight);
+                pane.RetroTabInnerJoinLeftInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < joinWidth ? 1 : 0;
+                Canvas.SetLeft(pane.RetroTabInnerJoinLeftInner, tabLeft + 1);
+                pane.RetroTabInnerJoinCorner.Width = activeRight - 1 > activeLeft ? 1 : 0;
+                Canvas.SetLeft(pane.RetroTabInnerJoinCorner, activeRight - 1);
+                pane.RetroTabInnerJoinRight.Width = Math.Max(0, joinWidth - outer);
+                Canvas.SetLeft(pane.RetroTabInnerJoinRight, outer);
+
+                double innerWidth = Math.Max(0, joinWidth - 1);
+                pane.RetroTabPageInner.Visibility = Visibility.Visible;
+                pane.RetroTabPageInnerLeft.Width = Math.Max(0, Math.Min(innerWidth, tabLeft));
+                Canvas.SetLeft(pane.RetroTabPageInnerLeft, 0);
+                pane.RetroTabPageInnerTabLight.Width = tabLeft >= 0 && tabLeft < innerWidth ? 1 : 0;
+                Canvas.SetLeft(pane.RetroTabPageInnerTabLight, tabLeft);
+                pane.RetroTabPageInnerTabInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < innerWidth ? 1 : 0;
+                Canvas.SetLeft(pane.RetroTabPageInnerTabInner, tabLeft + 1);
+                double innerRight = Math.Min(innerWidth, activeRight - 1);
+                pane.RetroTabPageInnerRight.Width = Math.Max(0, innerWidth - innerRight);
+                Canvas.SetLeft(pane.RetroTabPageInnerRight, innerRight);
                 return;
             }
 
             // Bottom strip: the page foot is two lines, black (this canvas) over #808080 (the
-            // shade canvas a row above). The selected tab's white left edge is at activeLeft and
-            // its #808080 and black right edges at activeRight - 2 and activeRight - 1
-            // (TabSurfaceBorder draws on its true bounds). The break runs between them, and the
-            // tab's edges carry on up through both foot rows, so those pixels take the tab's
-            // colors instead of the lines'. The shade starts one pixel in, leaving the page's
-            // white left edge to meet the black foot.
+            // shade canvas a row above). The selected tab wears the same edge as a top tab, flipped
+            // (tabWin98Edge): white at activeLeft, #dfdfdf next to it, #808080 at activeRight - 1 and
+            // black at activeRight. The join is KillerScan's top join (RetroTabs.DrawTopEdges) turned
+            // over: the white and #dfdfdf columns run through both foot rows, the #808080 column runs
+            // up through the black row into the #808080 one, and the black column meets the black row.
+            // The shade starts one pixel in, leaving the page's white left edge to meet the black foot.
             pane.RetroTabInnerJoinLeft.Width = activeLeft;
             Canvas.SetLeft(pane.RetroTabInnerJoinLeft, 0);
             pane.RetroTabInnerJoinLeftEdge.Width = 1;
             Canvas.SetLeft(pane.RetroTabInnerJoinLeftEdge, activeLeft);
-            pane.RetroTabInnerJoinCorner.Width = 1;
-            Canvas.SetLeft(pane.RetroTabInnerJoinCorner, activeRight - 2);
-            pane.RetroTabInnerJoinRight.Width = Math.Max(0, joinWidth - (activeRight - 1));
-            Canvas.SetLeft(pane.RetroTabInnerJoinRight, activeRight - 1);
+            pane.RetroTabInnerJoinCorner.Width = activeRight - 1 > activeLeft + 1 ? 1 : 0;
+            Canvas.SetLeft(pane.RetroTabInnerJoinCorner, activeRight - 1);
+            pane.RetroTabInnerJoinRight.Width = Math.Max(0, joinWidth - activeRight);
+            Canvas.SetLeft(pane.RetroTabInnerJoinRight, activeRight);
 
             double shadeOffset = Math.Round(pane.RetroTabFootShade.TranslatePoint(new Point(0, 0), pane.RetroTabInnerJoin).X);
             double shadeWidth = pane.RetroTabFootShade.ActualWidth;
@@ -304,10 +355,23 @@ namespace KillerShell.Shell
             Canvas.SetLeft(pane.RetroTabFootShadeLeft, 1);
             pane.RetroTabFootShadeLeftEdge.Width = 1;
             Canvas.SetLeft(pane.RetroTabFootShadeLeftEdge, activeLeft - shadeOffset);
-            pane.RetroTabFootShadeCorner.Width = 1;
-            Canvas.SetLeft(pane.RetroTabFootShadeCorner, activeRight - 1 - shadeOffset);
-            pane.RetroTabFootShadeRight.Width = Math.Max(0, shadeWidth - (activeRight - 2 - shadeOffset));
-            Canvas.SetLeft(pane.RetroTabFootShadeRight, activeRight - 2 - shadeOffset);
+            // The tab's #dfdfdf left column runs through both foot rows too, as it runs through the
+            // page's top rows on a top strip, so the face never shows a notch beside the white edge.
+            pane.RetroTabInnerJoinLeftInner.Width = activeLeft + 1 < joinWidth ? 1 : 0;
+            Canvas.SetLeft(pane.RetroTabInnerJoinLeftInner, activeLeft + 1);
+            pane.RetroTabFootShadeLeftInner.Width = activeLeft + 1 - shadeOffset < shadeWidth ? 1 : 0;
+            Canvas.SetLeft(pane.RetroTabFootShadeLeftInner, activeLeft + 1 - shadeOffset);
+            // The break opens the tab into the page: both foot rows between its edges wear the tab's
+            // own face, as the page's top rows do under a selected top tab.
+            double fillWidth = Math.Max(0, activeRight - activeLeft - 3);
+            foreach (var (fill, offset) in new[] { (pane.RetroTabInnerJoinFill, 0.0), (pane.RetroTabFootShadeFill, shadeOffset) })
+            {
+                fill.Width = fillWidth;
+                Canvas.SetLeft(fill, activeLeft + 2 - offset);
+                fill.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Background") { Source = activeTab });
+            }
+            pane.RetroTabFootShadeRight.Width = Math.Max(0, shadeWidth - (activeRight - 1 - shadeOffset));
+            Canvas.SetLeft(pane.RetroTabFootShadeRight, activeRight - 1 - shadeOffset);
         }
 
         /// <summary>

@@ -70,7 +70,18 @@ public sealed class TabLayoutTests
         }
 
         Assert.Contains("UpdateRetroTabInnerJoin", source, StringComparison.Ordinal);
-        Assert.Contains("Canvas.SetLeft(pane.RetroTabInnerJoinRight, activeRight)", source, StringComparison.Ordinal);
+        // The selected tab's #808080 and black right edges carry on through the page line.
+        Assert.Contains("Canvas.SetLeft(pane.RetroTabInnerJoinCorner, activeRight - 1)", source, StringComparison.Ordinal);
+        // KillerScan's join: the white row runs on under the tab's black column, the tab's white and
+        // #dfdfdf left columns run through both page rows, and both rows end on the pane's right edge.
+        Assert.Contains("Canvas.SetLeft(pane.RetroTabInnerJoinRight, outer)", source, StringComparison.Ordinal);
+        Assert.Contains("Canvas.SetLeft(pane.RetroTabInnerJoinLeftInner, tabLeft + 1)", source, StringComparison.Ordinal);
+        Assert.Contains("Canvas.SetLeft(pane.RetroTabPageInnerTabLight, tabLeft)", source, StringComparison.Ordinal);
+        Assert.Contains("if (paneRight > 1) joinWidth = paneRight - 1;", source, StringComparison.Ordinal);
+        XElement pageInner = document.Descendants()
+            .Single(element => (string?)element.Attribute(x + "Name") == "RetroTabPageInner");
+        Assert.Equal("1,0,2,-2", (string?)pageInner.Attribute("Margin"));
+        Assert.DoesNotContain(document.Descendants(), element => (string?)element.Attribute(x + "Name") == "RetroTabInnerJoinOuter");
 
         foreach (string outlineName in new[] { "tabActiveRetroOuterOutline", "tabInactiveRetroOuterOutline" })
         {
@@ -94,9 +105,14 @@ public sealed class TabLayoutTests
                     setter.Name.LocalName == "Setter"
                     && (string?)setter.Attribute("TargetName") == "tabBd"
                     && (string?)setter.Attribute("Property") == "MenuBackground"));
-        Assert.Contains(document.Descendants().Where(element => element.Name.LocalName == "MultiDataTrigger").SelectMany(element => element.Elements()), setter =>
-            setter.Name.LocalName == "Setter"
-            && (string?)setter.Attribute("TargetName") == "tabInactiveRetroOuterOutline"
+        // Retro tabs draw the Win98 edge line by line; the old full black outline stays off.
+        var allSetters = document.Descendants().Where(element => element.Name.LocalName == "Setter").ToList();
+        Assert.Contains(allSetters, setter =>
+            (string?)setter.Attribute("TargetName") == "tabWin98Edge"
+            && (string?)setter.Attribute("Property") == "Visibility"
+            && (string?)setter.Attribute("Value") == "Visible");
+        Assert.DoesNotContain(allSetters, setter =>
+            (string?)setter.Attribute("TargetName") == "tabInactiveRetroOuterOutline"
             && (string?)setter.Attribute("Property") == "Visibility"
             && (string?)setter.Attribute("Value") == "Visible");
         XElement closeOffset = inactiveTrigger.Elements()
@@ -105,7 +121,7 @@ public sealed class TabLayoutTests
                 && (string?)setter.Attribute("Property") == "RenderTransform");
         XElement translate = closeOffset.Descendants()
             .Single(element => element.Name.LocalName == "TranslateTransform");
-        Assert.Equal("-2", (string?)translate.Attribute("Y"));
+        Assert.Equal("-1", (string?)translate.Attribute("Y"));
 
         string ThicknessValue(string key) => theme.Descendants()
             .Single(element => element.Name.LocalName == "Thickness" &&
@@ -117,13 +133,20 @@ public sealed class TabLayoutTests
         Assert.Equal("0,5,0,0", ThicknessValue("TabMargin"));
         Assert.Equal("0,5,0,0", ThicknessValue("TabInactiveFirstMargin"));
         Assert.Equal("0,5,0,0", ThicknessValue("TabInactiveLastMargin"));
-        Assert.Equal("-2,3,0,0", ThicknessValue("TabActiveMargin"));
-        Assert.Equal("0,3,0,0", ThicknessValue("TabActiveFirstMargin"));
-        Assert.Equal("-2,3,0,0", ThicknessValue("TabActiveLastMargin"));
-        Assert.Equal("0,3,0,0", ThicknessValue("TabActiveOnlyMargin"));
-        Assert.Equal("-8,-4,-5,-4", ThicknessValue("TabActiveOuterOutlineMargin"));
-        Assert.Equal("-8,-6,-6,-2", ThicknessValue("TabInactiveOuterOutlineMargin"));
-        Assert.Equal("-8,-4,-4,-4", ThicknessValue("TabActiveBevelLightMargin"));
+        // The selected tab spreads over its neighbors' facing edges, as a selected Win98 tab does.
+        Assert.Equal("-2,3,-1,0", ThicknessValue("TabActiveMargin"));
+        Assert.Equal("0,3,-1,0", ThicknessValue("TabActiveFirstMargin"));
+        Assert.Equal("-2,3,-1,0", ThicknessValue("TabActiveLastMargin"));
+        Assert.Equal("0,3,-1,0", ThicknessValue("TabActiveOnlyMargin"));
+        // One Win98 bevel for every tab: active and inactive draw white top and left, #808080 on the right
+        // edge and black one column outside it, with the same cut top-right corner. The page line carries
+        // the selected tab's side lines through itself (Tabs.cs), so the margins are the same for both.
+        Assert.Equal("-8,-4,-4,-4", ThicknessValue("TabBevelMargin"));
+        Assert.Equal("-8,-3,-5,-4", ThicknessValue("TabBevelDarkMargin"));
+        Assert.Equal("-8,-4,-6,-4", ThicknessValue("TabInactiveOuterOutlineMargin"));
+        Assert.Equal(ThicknessValue("TabBevelMargin"), ThicknessValue("TabActiveBevelLightMargin"));
+        Assert.Equal(ThicknessValue("TabBevelDarkMargin"), ThicknessValue("TabActiveBevelDarkMargin"));
+        Assert.Equal(ThicknessValue("TabInactiveOuterOutlineMargin"), ThicknessValue("TabActiveOuterOutlineMargin"));
         Assert.Equal("1,1,0,0", ThicknessValue("PaneBevel2LightThickness"));
         Assert.Equal("0,0,1,1", ThicknessValue("PaneBevel2DarkThickness"));
         Assert.Equal("0", ThicknessValue("BarEdgeThickness"));
@@ -151,12 +174,16 @@ public sealed class TabLayoutTests
         string source = File.ReadAllText(Path.Combine(root, "Shell", "Tabs.cs"));
 
         Assert.Contains("Pane.ResultsPane.BorderThickness = new Thickness(0);", source, StringComparison.Ordinal);
-        Assert.Contains("Pane.ResultsPane.Padding = new Thickness(1, 0, 2, 2);", source, StringComparison.Ordinal);
-        Assert.Contains("Pane.PaneBevelOuterDark.Margin = new Thickness(-1, 2, -2, -2);", source, StringComparison.Ordinal);
+        // KillerScan's raised page (Theme.cs RaisePageBevel): white then #dfdfdf down the left,
+        // #808080 then black down the right and along the foot, and no sunken well inside it.
+        Assert.Contains("Pane.ResultsPane.Padding = new Thickness(2, 2, 2, 2);", source, StringComparison.Ordinal);
+        Assert.Contains("Pane.PaneBevelOuterDark.Margin = new Thickness(-2, 0, -2, -2);", source, StringComparison.Ordinal);
         Assert.Contains("Pane.PaneBevelOuterDark.BorderThickness = new Thickness(1, 0, 0, 0);", source, StringComparison.Ordinal);
         Assert.Contains("Pane.PaneBevelOuterLight.BorderThickness = new Thickness(0, 0, 1, 1);", source, StringComparison.Ordinal);
-        Assert.Contains("Pane.PaneBevelInnerDark.BorderThickness = new Thickness(0);", source, StringComparison.Ordinal);
+        Assert.Contains("Pane.PaneBevelInnerDark.Margin = new Thickness(-1, 1, -1, -1);", source, StringComparison.Ordinal);
+        Assert.Contains("Pane.PaneBevelInnerDark.BorderThickness = new Thickness(1, 0, 0, 0);", source, StringComparison.Ordinal);
         Assert.Contains("Pane.PaneBevelInnerLight.BorderThickness = new Thickness(0, 0, 1, 1);", source, StringComparison.Ordinal);
+        Assert.Contains("if (retroTabs) Pane.Resources[key] = new Thickness(0);", source, StringComparison.Ordinal);
     }
 
     [Fact]
