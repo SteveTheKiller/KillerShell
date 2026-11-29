@@ -54,6 +54,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The folder, terminal and editor bars have an even 4px around their buttons, top, bottom and sides, instead of 5px above and 2px below. The terminal and editor buttons are 24px tall like the folder bar's, so the content starts at one height on every tab.
 - The terminal bar's profiles arrow sits 2px off the New terminal button instead of touching it.
 - The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them. They also take on the tab strip's shadow where they land, so they match the pane's line instead of meeting it with a brighter step. The tab's side ends where its curve starts, so no straight line runs on beside the curve.
+- Hiding and showing a pane's bar (Alt+M) slides it shut and open at the same pace as KillerPDF's sidebar. The terminal and editor bars glide out of view instead of squeezing their buttons.
 - With the tabs at the bottom, the bars move down with them. The location row, the terminal and editor bars and the admin tools' bars sit between the page and the tabs, so the active tab joins its bar as it does on top.
 - The Processes, Events and Registry bars take the folder bar's color, and their table headers and active tab match it, so the three read as one band. The bar's controls sit right on the header with no gap.
 - Toolbar buttons on every tab show no outline until the pointer is on them or they are switched on, as in KillerPDF's toolbar. Their icons are larger.

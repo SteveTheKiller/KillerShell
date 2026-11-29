@@ -24,7 +24,10 @@ namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
-        private const int MenuSlideMs = 140;
+        // The same glide as KillerPDF's sidebar and toolbar: 280 ms on a cubic ease-in-out.
+        private const int MenuSlideMs = 280;
+
+        private static IEasingFunction MenuSlideEase() => new CubicEase { EasingMode = EasingMode.EaseInOut };
 
         /// <summary>
         /// True for F10, however it arrived.
@@ -104,7 +107,7 @@ namespace KillerShell.Shell
             {
                 var blend = new DoubleAnimation(start, target, TimeSpan.FromMilliseconds(MenuSlideMs))
                 {
-                    EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+                    EasingFunction = MenuSlideEase()
                 };
                 blend.Completed += (_, _) =>
                 {
@@ -153,6 +156,7 @@ namespace KillerShell.Shell
             if (!animate)
             {
                 row.BeginAnimation(FrameworkElement.HeightProperty, null);
+                ThawBarContent(row);
                 row.Height = hidden ? 0 : openHeight;
                 row.Visibility = hidden ? Visibility.Collapsed : Visibility.Visible;
                 return;
@@ -163,11 +167,16 @@ namespace KillerShell.Shell
             double start = row.Visibility == Visibility.Collapsed ? 0
                 : double.IsNaN(row.Height) ? row.ActualHeight : row.Height;
             row.BeginAnimation(FrameworkElement.HeightProperty, null);
+            ThawBarContent(row);
             row.Height = openHeight;
             row.Visibility = Visibility.Visible;
-            double open = double.IsNaN(openHeight) ? Measured(row) : openHeight;
+            // Measured either way: a bar hidden since startup has never laid out its content, and
+            // FreezeBarContent needs that content's full height.
+            double measured = Measured(row);
+            double open = double.IsNaN(openHeight) ? measured : openHeight;
+            FreezeBarContent(row);
             row.Height = start;
-            var ease = new QuadraticEase { EasingMode = EasingMode.EaseOut };
+            var ease = MenuSlideEase();
             var dur  = new Duration(TimeSpan.FromMilliseconds(MenuSlideMs));
 
             if (hidden)
@@ -178,7 +187,9 @@ namespace KillerShell.Shell
                 // out of layout immediately and there would be nothing left to animate.
                 shut.Completed += (_, _) =>
                 {
-                    if (row.Height <= 0.5) row.Visibility = Visibility.Collapsed;
+                    if (row.Height > 0.5) return;   // a newer toggle took over mid-glide
+                    row.Visibility = Visibility.Collapsed;
+                    ThawBarContent(row);
                 };
                 row.BeginAnimation(FrameworkElement.HeightProperty, shut);
                 return;
@@ -193,8 +204,47 @@ namespace KillerShell.Shell
             {
                 row.BeginAnimation(FrameworkElement.HeightProperty, null);
                 row.Height = openHeight;
+                ThawBarContent(row);
             };
             row.BeginAnimation(FrameworkElement.HeightProperty, openAnim);
+        }
+
+        // A Border bar (the shell and editor bars) measures its content at the border's own
+        // height, so a shrinking border would squash its buttons and path box. While the bar
+        // slides, its content is held at full height and pinned to the top, so the row clips it
+        // and the content glides out of view the way the sidebar's does. The location row is a
+        // Grid whose rows keep their 33px minimum, so it already clips and needs nothing here.
+        // The content's own Height and VerticalAlignment are saved once and put back exactly,
+        // XAML values included, even when a toggle interrupts a glide.
+        private sealed record FrozenBar(FrameworkElement Content, object Height, object Alignment);
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<FrameworkElement, FrozenBar> FrozenBars = new();
+
+        private static void FreezeBarContent(FrameworkElement row)
+        {
+            if (row is not System.Windows.Controls.Decorator { Child: FrameworkElement content }) return;
+            if (FrozenBars.TryGetValue(row, out _)) return;
+            double h = content.IsArrangeValid && content.ActualHeight > 0 ? content.ActualHeight
+                : content.DesiredSize.Height - content.Margin.Top - content.Margin.Bottom;
+            if (h <= 0) return;
+            FrozenBars.Add(row, new FrozenBar(content,
+                content.ReadLocalValue(FrameworkElement.HeightProperty),
+                content.ReadLocalValue(FrameworkElement.VerticalAlignmentProperty)));
+            content.Height = h;
+            content.VerticalAlignment = VerticalAlignment.Top;
+        }
+
+        private static void ThawBarContent(FrameworkElement row)
+        {
+            if (!FrozenBars.TryGetValue(row, out FrozenBar? frozen)) return;
+            FrozenBars.Remove(row);
+            Restore(frozen.Content, FrameworkElement.HeightProperty, frozen.Height);
+            Restore(frozen.Content, FrameworkElement.VerticalAlignmentProperty, frozen.Alignment);
+        }
+
+        private static void Restore(DependencyObject target, DependencyProperty property, object local)
+        {
+            if (local == DependencyProperty.UnsetValue) target.ClearValue(property);
+            else target.SetValue(property, local);
         }
 
         /// <summary>Natural height of a row that has never been laid out (hidden at startup).</summary>
