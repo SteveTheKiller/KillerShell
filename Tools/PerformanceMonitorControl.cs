@@ -773,7 +773,7 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetCell(cell, true);
             Controls.ThemeMotif.SetPart(cell, Controls.MotifPart.Window);
             cell.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
-            cell.SetResourceReference(FrameworkElement.MarginProperty, "MonitorTileMargin");
+            cell.Margin = CardMargin;
             return cell;
         }
 

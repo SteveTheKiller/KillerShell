@@ -83,12 +83,18 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         //  SHELLS  -  built with the control, filled once the hardware is known
         // ═══════════════════════════════════════════════════════════
+        // The cards' gaps, the same on every theme 98SE included (Steve 2026-11-28): 2 around each card, so
+        // 4 between neighbors, and 6 more inside the page so 8 at its edges. They are this page's own, so
+        // they live here instead of in the shared theme files, whose 98SE cells elsewhere stay flush.
+        internal static readonly Thickness CardMargin = new(2);
+        private static readonly Thickness StripInset = new(6, 6, 6, 0);
+        private static readonly Thickness PanelsInset = new(6, 0, 6, 6);
+
         private FillRowsPanel BuildSummaryStrip()
         {
-            _summaryStrip = new FillRowsPanel();
             // Same side inset as the panels below, so the strip's first and last tiles line up
-            // with the panels' outer edges: 8 from the pane with each card's MonitorTileMargin.
-            _summaryStrip.SetResourceReference(FrameworkElement.MarginProperty, "MonitorStripMargin");
+            // with the panels' outer edges: 8 from the pane with each card's CardMargin.
+            _summaryStrip = new FillRowsPanel { Margin = StripInset };
             return _summaryStrip;
         }
 
@@ -104,14 +110,11 @@ namespace KillerShell.Tools
             };
             // ShadowScrollViewer draws the edge shadows under the scrollbar (Controls.xaml).
             scroller.SetResourceReference(FrameworkElement.StyleProperty, "ShadowScrollViewer");
-            // MonitorPanelsPadding: 6 a side so the cards' own 2px MonitorTileMargin lands their
-            // edges at 8; 0 on 98SE so the cards run to the pane edge like every other well (the
-            // tab strip above runs to the window edge, and anything short of it reads as the
-            // right edge being off). It is the panel stack's Margin, so it scrolls with the cards.
-            // As the scroller's Padding it was a fixed inset (the template puts Padding on the
-            // ScrollContentPresenter's Margin), which cut the cards off 4px above the page's foot
-            // and left a strip of bare page there.
-            _panels.SetResourceReference(FrameworkElement.MarginProperty, "MonitorPanelsPadding");
+            // PanelsInset: 6 a side so the cards' own 2px CardMargin lands their edges at 8. It is
+            // the panel stack's Margin, so it scrolls with the cards. As the scroller's Padding it
+            // was a fixed inset (the template puts Padding on the ScrollContentPresenter's Margin),
+            // which cut the cards off 4px above the page's foot and left a strip of bare page there.
+            _panels.Margin = PanelsInset;
             _panelsScroller = scroller;
             scroller.Loaded += (_, _) => PlaceScrollBar();
             SetResourceReference(ScrollGutterProperty, "MonitorScrollGutter");

@@ -72,7 +72,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard shortcuts card scrolls as one page, as in KillerPDF.
 - Dialogs and secondary windows have tighter margins, as in KillerPDF.
 - In Blood, Greed and Cyanotic, panes are lighter and their borders brighter.
-- The Performance tiles' graphs run to their edges, and the cards sit 4px apart and 8px from the page's edges.
+- The Performance tiles' graphs run to their edges, and the cards sit 4px apart and 8px from the page's edges. On 98SE too, the cards keep those gaps instead of sitting edge to edge.
 - Every Performance tile's icon is the same size. In a narrow window a long reading, such as Network's, shrinks its number instead of its icon.
 - The theme menu's divider sits under the themes, above Film Grain and Fonts.
 - The Storage page's bar and status line are darker than the map, and the map has no dark strips between blocks.
