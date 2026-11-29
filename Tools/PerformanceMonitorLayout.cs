@@ -340,7 +340,10 @@ namespace KillerShell.Tools
                 _icon.Measure(new Size(icon, icon));
                 _reading.Measure(new Size(Math.Max(0, availableSize.Width - room), availableSize.Height));
                 double width = double.IsInfinity(availableSize.Width) ? _reading.DesiredSize.Width + room : availableSize.Width;
-                return new Size(width, Math.Max(_reading.DesiredSize.Height, icon > 0 ? icon + IconInset.Height : 0));
+                // The height is the full-size reading's, so a box whose number shrinks to fit (network's
+                // "999.9 MB/s") stays as tall as the rest of the strip.
+                double full = _label.DesiredSize.Height + _value.Margin.Top + _value.Margin.Bottom + _valueHeight;
+                return new Size(width, Math.Max(Math.Max(_reading.DesiredSize.Height, full), icon > 0 ? icon + IconInset.Height : 0));
             }
 
             /// <summary>The icon's offset from the header's top-right corner. The name moved to 4px from the box's
@@ -364,14 +367,18 @@ namespace KillerShell.Tools
                 string key = _label.Text + "|" + _label.FontFamily.Source + "|" + _value.FontFamily.Source + "|" + dip;
                 if (key == _measuredFor) return _readingWidth;
                 _measuredFor = key;
-                return _readingWidth = Math.Max(TextWidth(_label, _label.Text, _label.FontSize, dip),
-                    TextWidth(_value, _widest, Services.SummaryFit.ValueLargest, dip));
+                var widest = Text(_value, _widest, Services.SummaryFit.ValueLargest, dip);
+                _valueHeight = widest.Height;
+                return _readingWidth = Math.Max(Text(_label, _label.Text, _label.FontSize, dip).WidthIncludingTrailingWhitespace,
+                    widest.WidthIncludingTrailingWhitespace);
             }
 
-            private static double TextWidth(TextBlock block, string text, double size, double dip)
-                => new FormattedText(text ?? string.Empty, CultureInfo.CurrentUICulture, block.FlowDirection,
+            private double _valueHeight;
+
+            private static FormattedText Text(TextBlock block, string text, double size, double dip)
+                => new(text ?? string.Empty, CultureInfo.CurrentUICulture, block.FlowDirection,
                     new Typeface(block.FontFamily, block.FontStyle, block.FontWeight, block.FontStretch),
-                    size, Brushes.Black, null, TextOptions.GetTextFormattingMode(block), dip).WidthIncludingTrailingWhitespace;
+                    size, Brushes.Black, null, TextOptions.GetTextFormattingMode(block), dip);
         }
 
         // ═══════════════════════════════════════════════════════════

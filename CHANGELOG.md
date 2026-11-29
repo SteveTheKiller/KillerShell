@@ -46,6 +46,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Long tile captions on cards show in full instead of being cut off after two lines. A card widens when one word is too long for its tile.
 - The Storage map stays sharp above 100% Windows scaling.
 - Dialogs sit 8px under the title bar and 8px above their buttons.
+- The Network box on the Performance page is as tall as the other boxes in its row.
+- A Performance card's height grip sits on the gap under the card, where it can be grabbed.
+- The right-click menu on a top-row Performance box is just its Minimize or Restore tile.
+- The Storage, Processes, Events and Registry toolbars sit 4px in, the same as the folder toolbar. The Storage bar leaves no gap above its path line.
 
 ### Changed
 

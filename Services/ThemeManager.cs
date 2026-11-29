@@ -718,7 +718,8 @@ namespace KillerShell.Services
             // The Storage Analyzer address row (StorageAnalyzerControl.cs). Mirrors the info
             // panel margin it used to share, so nothing moves on any ordinary theme; 98SE states
             // its own inset because there the info margin is flush.
-            Mirror("StorageBarMargin", "MonitorInfoMargin");
+            // 4 from the pane, as every other toolbar sits; it used to borrow the info panel's 8.
+            SetIfAbsent("StorageBarMargin", new Thickness(4));
             // The toolbar overflow popup's corner and shadow (FilePane.xaml). Defaults are the
             // literals the markup carried, so the ordinary themes are unchanged; 98SE squares it.
             SetIfAbsent("OverflowCornerRadius", new CornerRadius(4));

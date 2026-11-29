@@ -41,6 +41,9 @@ public static class PerformanceResizeScenario
         ShellWindowFixture.PumpUntil(() => perf.TestCardBounds("cpu") != null && perf.TestColumnWidths().Length == 2);
         Settle(window, 1500);
 
+        // Every grip owns the middle of the gap it sits on, so the gap the eye aims at is the handle.
+        Assert.Empty(perf.TestGripMisses());
+
         // The divider, dragged right, widens the left column and narrows the right, live.
         var before = perf.TestColumnWidths();
         double total = before.Sum();

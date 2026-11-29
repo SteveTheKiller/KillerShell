@@ -87,8 +87,12 @@ namespace KillerShell.Tools
                 VerticalAlignment = VerticalAlignment.Bottom,
                 Background = Brushes.Transparent,
                 Cursor = Cursors.SizeNS,
-                Margin = new Thickness(0, 0, 0, -card.Frame.Padding.Bottom - card.Frame.BorderThickness.Bottom),
+                // Centered on the gap under the card (its CardMargin and the next card's), not inside the card's
+                // bottom edge: the gap is where the eye aims, as the column divider is centered on its gap.
+                Margin = new Thickness(0, 0, 0, -card.Frame.Padding.Bottom - card.Frame.BorderThickness.Bottom
+                    - CardMargin.Bottom - GripThickness / 2),
             };
+            Panel.SetZIndex(grip, 10);
             card.Frame.Child = null;
             var holder = new Grid();
             holder.Children.Add(body);
@@ -232,6 +236,39 @@ namespace KillerShell.Tools
             _layout.SetExtraHeight(card.Id, extra);
             ApplyHeight(card, extra);
             SaveLayout();
+        }
+
+        /// <summary>Hit-tests the middle of every gap a grip should own: under each open panel card, and
+        /// down each column divider. Names each spot that does not land on its grip.</summary>
+        internal List<string> TestGripMisses()
+        {
+            var misses = new List<string>();
+            UpdateLayout();
+            foreach (var pair in _heightGrips)
+            {
+                var card = pair.Key;
+                var grip = pair.Value;
+                if (grip.Visibility != Visibility.Visible || !card.Frame.IsVisible) continue;
+                var frame = card.Frame.TransformToAncestor(this).TransformBounds(new Rect(card.Frame.RenderSize));
+                var at = new Point(frame.Left + frame.Width / 2, frame.Bottom + CardMargin.Bottom);
+                if (at.Y >= ActualHeight - GripThickness) continue;   // scrolled past the page's bottom edge
+                if (!Hits(at, grip)) misses.Add("height " + card.Id + " at " + at);
+            }
+            foreach (var band in _splitBands)
+            {
+                double x = 0;
+                for (int c = 0; c < band.ColumnDefinitions.Count - 1; c++)
+                {
+                    x += band.ColumnDefinitions[c].ActualWidth;
+                    var grip = band.Children.OfType<Border>().First(b => b.Cursor == Cursors.SizeWE && Grid.GetColumn(b) == c);
+                    var at = band.TransformToAncestor(this).Transform(new Point(x, Math.Min(40, band.ActualHeight / 2)));
+                    if (!Hits(at, grip)) misses.Add("split " + c + " at " + at);
+                }
+            }
+            return misses;
+
+            bool Hits(Point at, Visual grip)
+                => InputHitTest(at) is Visual hit && (ReferenceEquals(hit, grip) || hit.IsDescendantOf(grip));
         }
 
         internal double[] TestGraphHeights(string id)

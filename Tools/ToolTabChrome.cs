@@ -64,14 +64,14 @@ namespace KillerShell.Tools
             "BarContent", typeof(FrameworkElement), typeof(ToolTabChrome), new PropertyMetadata(null));
 
         /// <summary>
-        /// The bar keeps 6px on three sides and drops it on the side facing the table: the header band is the
-        /// same face, so that gap read as padding above the header (Steve, 2026-11-28). Bottom bars flip it.
-        /// 6, not 4: a focused field's accent edge sat 4px off the bar's edge and read as cramped (Steve, 2026-11-28).
+        /// The bar keeps 4px on three sides, as the folder LocationRow does, and drops it on the side facing the
+        /// table: the header band is the same face, so that gap read as padding above the header (Steve, 2026-11-28).
+        /// Bottom bars flip it. Every toolbar is 4 (Steve, 2026-11-29).
         /// </summary>
         private static void FitBarMargin(DependencyObject host, bool bottom)
         {
             if (host.GetValue(BarContentProperty) is FrameworkElement bar)
-                bar.Margin = bottom ? new Thickness(6, 0, 6, 6) : new Thickness(6, 6, 6, 0);
+                bar.Margin = bottom ? new Thickness(4, 0, 4, 4) : new Thickness(4, 4, 4, 0);
         }
 
         /// <summary>How many of a tool's top rows are its bars (the filter or address row, and Registry's find bar).</summary>

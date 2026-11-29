@@ -106,6 +106,7 @@ namespace KillerShell.Tools
         private readonly TextBox _targetBox;
         private readonly Button _scanBtn;
         private readonly StackPanel _breadcrumb;
+        private readonly Grid _bar;
 
         /// <summary>
         /// Where scan progress, the finished summary and errors go: the WINDOW's own status
@@ -195,7 +196,7 @@ namespace KillerShell.Tools
             _minSize    = ReadLongSetting("StorageMinSize", 0, MinSizeChoices);
 
             // ── Row 0: target box, browse, scan/stop, view controls ───
-            var bar = new Grid();
+            var bar = _bar = new Grid();
             bar.SetResourceReference(MarginProperty, "StorageBarMargin");
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             bar.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -1387,8 +1388,16 @@ namespace KillerShell.Tools
         private void RebuildBreadcrumb()
         {
             _breadcrumb.Children.Clear();
-            if (_root == null || _zoomRoot == null) { _breadcrumb.Visibility = Visibility.Collapsed; return; }
+            if (_root == null || _zoomRoot == null)
+            {
+                _breadcrumb.Visibility = Visibility.Collapsed;
+                _bar.SetResourceReference(MarginProperty, "StorageBarMargin");
+                return;
+            }
             _breadcrumb.Visibility = Visibility.Visible;
+            // The breadcrumb row is the gap under the bar, so the bar keeps no bottom margin of its own.
+            var inset = TryFindResource("StorageBarMargin") is Thickness t ? t : new Thickness(4);
+            _bar.Margin = new Thickness(inset.Left, inset.Top, inset.Right, 0);
 
             var chain = new List<FsNode>();
             for (var cur = _zoomRoot; cur != null; cur = cur.Parent) chain.Insert(0, cur);

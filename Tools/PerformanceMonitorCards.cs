@@ -385,6 +385,21 @@ namespace KillerShell.Tools
         {
             var menu = KillerShell.Controls.CardMenus.TileCard();
             menu.PlacementTarget = card.Frame;
+            // E921 and E923: the window's own Minimize and Restore glyphs (MainWindow.xaml,
+            // Chrome.cs), because these do the same to a card.
+            var fold = KillerShell.Controls.CardMenus.Tile("fold", card.Folded ? 0xE923 : 0xE921,
+                card.Folded ? "Str_Menu_Restore" : "Str_Menu_Minimize", null, null, () => SetCardFolded(card, !card.Folded));
+            // The top strip is always one row and is laid out by dragging alone, so its boxes only
+            // minimize: the menu is that one tile, with no heading and no empty columns beside it.
+            if (card.Area != Services.DashboardLayout.Panels)
+            {
+                menu.MinWidth = menu.MaxWidth = KillerShell.Controls.CardMenus.TileWidth / KillerShell.Controls.CardMenus.TileColumns + 44;
+                menu.Items.Add(KillerFamily.Controls.CardBuilder.Slot(KillerFamily.Controls.CardBuilder.TileGroups(menu,
+                    KillerShell.Controls.CardMenus.Loc("Str_Card_Actions"), new[] { new[] { fold } }, 1), new Thickness(0)));
+                KillerShell.Controls.CardMenus.WatchKeyboardStart(menu);
+                menu.IsOpen = true;
+                return;
+            }
             // The card names the dashboard card it acts on with that card's own heading: the
             // first text in its drag handle that is not an icon glyph ("AMD Ryzen 7", "Network 0").
             string title = card.Handles.SelectMany(TextsIn)
@@ -394,19 +409,8 @@ namespace KillerShell.Tools
             KillerShell.Controls.CardMenus.SetHeader(head, null, title, string.Empty);
             menu.Items.Add(head);
             KillerShell.Controls.CardMenus.WatchKeyboardStart(menu);
-            // E921 and E923: the window's own Minimize and Restore glyphs (MainWindow.xaml,
-            // Chrome.cs), because these do the same to a card.
-            var fold = KillerShell.Controls.CardMenus.Tile("fold", card.Folded ? 0xE923 : 0xE921,
-                card.Folded ? "Str_Menu_Restore" : "Str_Menu_Minimize", null, null, () => SetCardFolded(card, !card.Folded));
-            // The top strip is always one row and is laid out by dragging alone, so its boxes only
-            // minimize; the panels below it also choose a width and reset the page.
-            bool panel = card.Area == Services.DashboardLayout.Panels;
-            if (!panel)
-            {
-                menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu, new[] { fold }));
-                menu.IsOpen = true;
-                return;
-            }
+            // The panels below the strip also choose a width and reset the page.
+            const bool panel = true;
             bool wide = _layout.IsWide(card.Area, card.Id);
             menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu, new[]
             {
