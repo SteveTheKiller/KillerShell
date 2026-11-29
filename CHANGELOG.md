@@ -6,88 +6,75 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.7.0] - Unreleased
 
-1.7.0 hardens updates and admin windows and fixes a batch of display and scrolling bugs.
+1.7.0 adds App Settings, takes on KillerPDF's tabs and toolbars, and locks down updates and admin windows.
 
 ### Security
 
-- Updates and installs trust only the publisher's pinned signing keys, and every administrator relaunch, restart helper, install and update refuses to start while a variable that can load code into .NET (a profiler, startup hooks, another runtime root) is set. Elevated install modes load native DLLs only from System32, and the silent install copies the running exe through a held handle.
-
-- An elevated KillerShell no longer runs the bundled modules or the prompt script from your user folder, which any program running as you could edit. Admin tabs load them from an admin-only folder under ProgramData that is checked against the copies inside the exe, and they use the shipped prompt rather than your edited one.
-- An administrator window keeps its archive previews and recovery copies in an admin-only temporary folder instead of your temp folder.
-- Text pasted into a terminal drops escape and other control characters, so it can no longer end a bracketed paste early and run what follows.
-- File names that hold right-to-left override or other bidi controls show each one as a visible code such as `<U+202E>` in the file list, the folder tree, saved places, editor tabs and delete confirmations, so "invoice<U+202E>fdp.exe" can no longer pass for a PDF.
-- Extracting or opening a file from an archive stops when the output passes 256 GB, or passes 1 GB at 200 times the archive's size, so a decompression bomb can no longer fill a drive. The partly written file is removed.
-- A shortcut whose icon or target is on another machine is drawn with the generic shortcut icon, so listing a folder no longer makes Windows contact that machine and send it your sign-in.
-- Show in Explorer, Open with, the Recycle Bin place and the Storage page start Explorer and rundll32 from the Windows folder by full path, so a copy planted beside a document can't run instead. Every relaunch as administrator starts in System32 rather than the folder you were browsing.
+- Updates and installs trust only the publisher's pinned signing keys. They refuse to start while a variable that can inject code into .NET is set.
+- Admin tabs load their modules and prompt from an admin-only folder, checked against the copies in the exe, instead of your user folder.
+- Text pasted into a terminal drops control characters, so it can't break out of a bracketed paste and run commands.
+- Hidden right-to-left characters in file names show as visible codes, so "invoice<U+202E>fdp.exe" can't pass for a PDF.
+- Archive extraction stops at a size limit, so a decompression bomb can't fill a drive.
+- Explorer and rundll32 start from the Windows folder by full path, so a planted copy beside a document can't run instead.
+- A shortcut pointing at another machine shows a generic icon, so listing a folder no longer sends that machine your sign-in.
+- Admin windows keep archive previews and recovery copies in an admin-only temp folder.
 
 ### Fixed
 
-- With Windows scaling above 100%, such as a 4K monitor at 150%, the pane's border no longer shows as a line under the active tab.
-- On Trash Polka, a tab that was moved while selected no longer keeps a flat gray face with a stray patch behind its icon until it is closed.
-- On Trash Polka, the status bar carries the same ink as the window above it, so the art no longer stops at a flat black strip along the bottom.
-- The arrow at the end of the terminal prompt keeps the prompt bar's color instead of turning a lighter pink.
-- The Performance page's scrollbar sits in the gutter at the page's edge, so the cards line up with the summary tiles above instead of stopping short of them.
-- The keyboard shortcuts card fits its list and keyboard map, instead of stretching across the window and leaving them in empty space.
-- A selected This PC drive tile shows its free space in the tile's text color, so the line no longer vanishes into the Yellow, Green and Teal accents.
-- One mouse wheel notch scrolls 120 pixels at the Windows default, up from a single row in the file list and 48 pixels in the folder tree, editor, card drawer and tool pages. It follows the Windows lines-to-scroll setting.
-- Stacked panes sit 8 pixels apart, the same as side-by-side panes, instead of 4.
-- With tabs at the bottom and the app size above 100%, the active tab in the lower of two stacked panes joins its page instead of showing a line between them.
-- Enter in the file dialog's list opens a highlighted folder, or accepts the highlighted files like the Open button.
-- On the Performance page, long hardware and adapter names wrap instead of being cut off. When a panel is too narrow for its name beside the headline figure, the figure moves under the name.
-- The title bar text beside the wordmark, such as "PowerShell Terminal", draws in the same font, color and spacing as KillerPDF's file name instead of a thinner version of it. It sits on the baseline of "Killer" in the wordmark instead of 2px below it.
-- The Replace prompt puts the accent on Cancel, the button Enter presses, and paints Replace in red.
-- Checkboxes and radio buttons have a dark well on every theme, and their rows no longer show grain under the pointer.
-- The keyboard focus ring on a checkbox row traces the row's hover fill instead of a tight box around the checkbox.
-- The file dialog's Open or Save button turns on as soon as the folder is read, instead of waiting for every row to draw.
-- Dialog title shadows cover the wordmark only, so the title words after it, such as the file dialog's, stay clean. On Light the shadow is barely there.
-- Enter saves in the registry value editor and the terminal profiles window, and picks the folder in the folder picker, since those are the buttons with the accent. Esc closes the folder picker.
-- In the file conflict prompt, Replace is a red button instead of a gray chip that only turned red under the pointer, and Esc cancels the copy.
-- Chinese, Japanese and Korean characters in the title bar's file name and in headings draw at 90%, so they read the same size as the Latin text beside them. On 98SE, Chinese and Japanese text draws in the language's own face instead of the system default.
-- A card's edit drawer opens on the card's left side when the card sits too close to the right edge of the screen for it to fit on the right.
+- One mouse wheel notch scrolls 120 pixels and follows the Windows setting, instead of a single row in the file list.
+- Enter in the file dialog opens a highlighted folder or accepts the highlighted files.
+- The file dialog's Open or Save button turns on as soon as the folder is read.
+- Enter saves in the registry value editor and terminal profiles, and picks the folder in the folder picker. Esc closes the folder picker.
+- In the file conflict prompt, Replace is a red button and Esc cancels the copy.
+- The Replace prompt puts the accent on Cancel, the button Enter presses, and shows Replace in red.
+- Above 100% Windows scaling, the pane's border no longer shows as a line under the active tab.
+- With tabs at the bottom, the lower of two stacked panes joins its active tab without a line.
+- On Trash Polka, a moved tab no longer keeps a flat gray face, and the status bar carries the ink.
+- Long hardware and adapter names on the Performance page wrap instead of being cut off.
+- The Performance page's scrollbar sits in the page's gutter, so the cards line up with the tiles above.
+- A selected This PC drive tile's free space line no longer vanishes on Yellow, Green and Teal.
+- The keyboard shortcuts card fits its contents instead of stretching across the window.
+- A card's edit drawer opens to the left when there's no room on the right.
+- Chinese, Japanese and Korean text in titles and headings matches the size of the Latin text beside it.
+- The title bar text beside the wordmark matches KillerPDF's font and baseline.
+- Dialog title shadows cover only the wordmark.
+- Checkboxes and radio buttons have a dark well on every theme, and their focus ring traces the row.
+- The terminal prompt's end arrow keeps the prompt bar's color.
+- Stacked panes sit 8px apart, the same as side-by-side panes.
 
 ### Changed
 
-- The window menu (Alt+Space, or a right-click on the title bar) is now a card of two rows of three tiles with Close last, instead of a text menu.
-- File tabs take KillerPDF's shape. The active tab has 8px rounded top corners, an outline that curves out into the pane at its foot, and an accent line along its foot instead of a ring around it. The tab beside it drops its divider, since the outline already marks that edge.
-- Tabs are 165px wide, down from as much as 260px, as KillerPDF's are. A title too long for its tab fades out instead of ending in an ellipsis, and scrolls to its end while the pointer is on the tab.
-- The terminal's first row sits 4px below the pane's top edge, the same gap as on its left, instead of right against it.
-- The folder, terminal and editor bars have an even 4px around their buttons, top, bottom and sides, instead of 5px above and 2px below. The terminal and editor buttons are 24px tall like the folder bar's, so the content starts at one height on every tab.
-- The terminal bar's profiles arrow sits 2px off the New terminal button instead of touching it.
-- The curves at the active tab's foot land on the pane's edge at every app size, and the tab's face, ink and grain run on inside them. They also take on the tab strip's shadow where they land, so they match the pane's line instead of meeting it with a brighter step. The tab's side ends where its curve starts, so no straight line runs on beside the curve.
-- Hiding and showing a pane's bar (Alt+M) slides it shut and open at the same pace as KillerPDF's sidebar. The terminal and editor bars glide out of view instead of squeezing their buttons.
-- With the tabs at the bottom, the bars move down with them. The location row, the terminal and editor bars and the admin tools' bars sit between the page and the tabs, so the active tab joins its bar as it does on top.
-- The Processes, Events and Registry bars take the folder bar's color, and their table headers and active tab match it, so the three read as one band. The bar's controls sit right on the header with no gap.
-- Toolbar buttons on every tab show no outline until the pointer is on them or they are switched on, as in KillerPDF's toolbar. Their icons are larger.
-- The pane's top corners curve like the tabs' 8px corners, so no hard corner shows above the address bar.
-- The Performance summary tiles' graphs run to the tile's left, right and bottom edges. The labels sit 4px from the corner, and the percentage is larger.
-- The Storage page's bar and status line are darker than its map. The status line is the footer's height, in Killer Sans at the footer's size.
-- On the Storage map, a folder's outline draws over its blocks, so the dark strips between blocks are gone.
-- The sidebar grip fades out at its top and bottom, as in KillerPDF.
-- The tabs start right under the title bar, and the wordmark sits 2px higher.
-- The title bar is 29px, as in KillerPDF, so the wordmark's drips meet the toolbar. The file panes, the tab strip, the About card and the What's new notes sit 4px in from the edge instead of 8.
-- Confirm dialogs have 16px around their text and buttons instead of 24.
-- The rename, registry, terminal profiles, file copy and details windows sit 8px from the window's sides and bottom edge, as in KillerPDF, instead of 16 to 24px.
-- In Blood, Greed and Cyanotic, panes are a shade lighter and their borders brighter, so they stand out from the window background.
-- Performance cards sit 6 pixels apart and keep 8 from the page's edges.
-- Dialog buttons, card toggles and segment buttons carry less padding on their sides.
-- The About card shows the version, the publisher and the update check. Its settings and Clear all Data moved to App Settings.
-- The theme menu ends with Fonts, so it is no wider than its theme list. File associations moved to App Settings.
 - Ctrl+, opens App Settings. Editing your PowerShell profile moved to Ctrl+Alt+,.
-- The keyboard shortcuts card scrolls as one page, as in KillerPDF. Its title row and closing hint scroll with the list instead of sitting in fixed bands above and below it.
-- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
-- The horizontal scrollbar floats over the content like the vertical one, instead of taking its own strip. On 98SE it keeps the Win98 strip.
-- The file list, the editor and the Processes, Events and Registry tables fade out at any edge with more to scroll and show a soft shadow there. The editor's line numbers never fade.
-- The Processes, Events and Registry bars keep 6px around their controls instead of 4, so a selected field's accent edge has room around it.
-- The editor bar's buttons sit 4px apart, and the word wrap arrow matches the other icons in size and height. Go to line has its own icon instead of sharing Density's, and the line ending label sits 8px from the bar's edge.
+- The About card shows the version, publisher and update check. Its settings and Clear all Data moved to App Settings.
+- File associations moved from the theme menu to App Settings.
+- File tabs take KillerPDF's shape, with rounded top corners, curved feet and an accent line along the foot.
+- Tabs are 165px wide, as in KillerPDF. A long title fades out and scrolls to its end under the pointer.
+- The window menu (Alt+Space) is a card of tiles instead of a text menu.
+- With tabs at the bottom, the bars move down with them, so the active tab still joins its bar.
+- The horizontal scrollbar floats over the content like the vertical one. 98SE keeps its Win98 strip.
+- Lists, tables and the editor fade and show a soft shadow at any edge with more to scroll.
+- Toolbar buttons show no outline until you point at them or switch them on, and their icons are larger.
+- Hiding a pane's bar (Alt+M) slides it at KillerPDF's sidebar pace instead of squeezing the buttons.
+- The Processes, Events and Registry bars, headers and tabs share one color and keep 6px around their controls.
+- The folder, terminal and editor bars have an even 4px around 24px buttons.
+- The editor bar's icons share one size, and Go to line has its own icon.
+- The title bar is 29px, as in KillerPDF, and the panes sit 4px from the window's edge.
+- The keyboard shortcuts card scrolls as one page, as in KillerPDF.
+- Dialogs and secondary windows have tighter margins, as in KillerPDF.
+- In Blood, Greed and Cyanotic, panes are lighter and their borders brighter.
+- The Performance tiles' graphs run to their edges, and the cards sit 6px apart.
+- The Storage page's bar and status line are darker than the map, and the map has no dark strips between blocks.
+- The pane's top corners curve to match the tabs.
+- The sidebar grip fades out at its ends, as in KillerPDF.
+- The terminal's first row sits 4px below the pane's top edge.
 
 ### Added
 
-- App Settings, a window with every app-wide choice: startup, the tray, update checks, What's new, the default terminal, opening folders, the Recycle Bin question, shortcuts in menus and file associations. Open it with the gear under Theme on the rail or Ctrl+,. Behavior and Startup sit side by side, and every option lights up under the pointer. Close is the button Enter presses, and Clear all Data is a red button that asks before deleting anything.
-- After an update, a What's new card shows that version's changelog once. Its box, also in App Settings, turns it off.
-- Alt+right-drag anywhere in a window resizes it from the nearest edge or corner, as on Linux. Alt+left-drag still moves it.
-- The keyboard shortcuts card and the website list Alt+drag and Alt+right-drag.
-- Export saves search results as a plain text file with aligned columns, beside CSV and HTML.
-- Shift+Enter on selected files opens them with Shift held, as File Explorer does, so KillerPDF opens a selection of PDFs together in a new window.
+- App Settings holds every app-wide choice, from startup and updates to file associations. Open it from the gear on the rail or with Ctrl+,.
+- After an update, a What's new card shows that version's changes once. App Settings can turn it off.
+- Alt+right-drag anywhere in a window resizes it, as on Linux. The shortcuts card and the website list it.
+- Shift+Enter opens selected files with Shift held, so KillerPDF opens several PDFs together in one window.
+- Export saves search results as plain text, beside CSV and HTML.
 
 ## [1.6.2] - 2026-11-23
 
