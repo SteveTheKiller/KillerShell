@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- In Light, text fields have a darker edge, so they stand out from the window.
 - Clicking a folder on the Storage map responds at once instead of after a lag.
 - One mouse wheel notch scrolls 120 pixels and follows the Windows setting, instead of a single row in the file list.
 - Enter in the file dialog opens a highlighted folder or accepts the highlighted files.
