@@ -46,7 +46,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">Visa eller dölj sökpanelen  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Visa eller dölj mappträdet</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Fäll ihop sidopanelerna  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Fäll ihop sidopanelerna  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">Bokmärken  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Bokmärk den här mappen  (Ctrl+D)</sys:String>

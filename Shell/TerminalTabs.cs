@@ -456,13 +456,12 @@ namespace KillerShell.Shell
                 System.Windows.Input.Key.OemComma => !shift,
                 // Ctrl+PageUp/Down is not a window chord: the window has no handler for it, so it
                 // falls through to the shell with the other unlisted Ctrl keys.
-                // Ctrl+Shift +/- and 0 size the whole app, and Ctrl+Shift+B shows or hides the
-                // side panels (KeyCommands.cs). The window's from inside any tab; the shell's own
-                // text size is the unshifted Ctrl +/- and 0, which still pass through.
+                // Ctrl+Shift +/- and 0 size the whole app (KeyCommands.cs). The window's from
+                // inside any tab; the shell's own text size is the unshifted Ctrl +/- and 0, which
+                // still pass through.
                 System.Windows.Input.Key.OemPlus or System.Windows.Input.Key.Add
                     or System.Windows.Input.Key.OemMinus or System.Windows.Input.Key.Subtract
-                    or System.Windows.Input.Key.D0 or System.Windows.Input.Key.NumPad0
-                    or System.Windows.Input.Key.B => shift,
+                    or System.Windows.Input.Key.D0 or System.Windows.Input.Key.NumPad0 => shift,
                 // Ctrl+1-9 jumps to a tab by number.
                 System.Windows.Input.Key.D1 or System.Windows.Input.Key.D2 or System.Windows.Input.Key.D3 or System.Windows.Input.Key.D4 or System.Windows.Input.Key.D5 or System.Windows.Input.Key.D6 or System.Windows.Input.Key.D7 or System.Windows.Input.Key.D8 or System.Windows.Input.Key.D9 => !shift,
                 _ => false,

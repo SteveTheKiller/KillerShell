@@ -45,7 +45,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">A keresőpanel megjelenítése vagy elrejtése (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">A mappafa megjelenítése vagy elrejtése</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Hajtsa össze az oldalsó paneleket (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Hajtsa össze az oldalsó paneleket (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">Könyvjelzők (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Könyvjelzők közé sorolja ezt a mappát (Ctrl+D)</sys:String>

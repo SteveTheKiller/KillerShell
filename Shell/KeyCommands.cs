@@ -101,9 +101,6 @@ namespace KillerShell.Shell
                     case Key.D0: case Key.NumPad0:
                         ApplyAppScale(1.0, persist: true);
                         e.Handled = true; return true;
-                    case Key.B:
-                        ToggleTreePanel();   // TreePanel.cs
-                        e.Handled = true; return true;
                 }
             }
 
@@ -111,6 +108,11 @@ namespace KillerShell.Shell
             {
                 switch (key)
                 {
+                    // Alt+B shows or hides the side panels, beside Alt+M for the menubar: the
+                    // window's chrome toggles are Alt letters (TreePanel.cs).
+                    case Key.B:
+                        ToggleTreePanel();
+                        e.Handled = true; return true;
                     case Key.T:
                         ThemeButton_Click(this, new RoutedEventArgs());   // ThemeFlyout.cs
                         e.Handled = true; return true;

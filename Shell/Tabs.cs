@@ -507,6 +507,9 @@ namespace KillerShell.Shell
             FocusPane(p);   // Panes.cs - the click already did this, but the menu acts on p
 
             var menu = BuildTabOverflowMenu(p);
+            // The chevron keeps the accent while its list is open, as the rail's toggles do.
+            p.TabOverflowBtn.Tag = "on";
+            menu.Closed += (_, _) => p.TabOverflowBtn.Tag = null;
             menu.IsOpen = true;
         }
 
@@ -538,11 +541,13 @@ namespace KillerShell.Shell
                 {
                     Content = "x",
                     Style = (Style)FindResource("DangerButton"),
-                    Width = 26,
-                    Height = 26,
-                    FontSize = 14,
+                    // 18px, so a row is as tall as any other menu row: a 26px button made every
+                    // row 38px with the words floating in the middle of it.
+                    Width = 18,
+                    Height = 18,
+                    FontSize = 12,
                     Padding = new Thickness(0),
-                    Margin = new Thickness(12, 0, 0, 0),
+                    Margin = new Thickness(16, 0, 0, 0),
                     FocusVisualStyle = null,
                     VerticalAlignment = VerticalAlignment.Center,
                     ToolTip = TryFindResource("Str_TT_CloseTab"),

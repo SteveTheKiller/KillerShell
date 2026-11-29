@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">ড্রপ করা ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">সার্চ প্যানেল দেখান বা লুকান  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">ফোল্ডার ট্রি দেখান বা লুকান</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">পাশের প্যানেলগুলো বন্ধ করুন  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">পাশের প্যানেলগুলো বন্ধ করুন  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">সংরক্ষিত অবস্থান  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">এই ফোল্ডার সংরক্ষণ করুন  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">লুকানো ও সিস্টেম আইটেম দেখান  (Ctrl+H)</sys:String>

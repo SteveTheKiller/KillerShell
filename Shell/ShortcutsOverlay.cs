@@ -205,7 +205,7 @@ namespace KillerShell.Shell
             new(KsScope.Global, "View",   "Ctrl+Left",      "Str_Ks_CollapseAll",  KbLayer.Ctrl, "Left"),
             // The window's own appearance (KeyCommands.cs). App size is the family chord that
             // KillerPDF, KillerNotes and KillerScan already use.
-            new(KsScope.Global, "View",   "Ctrl+Shift+B",   "Str_Ks_Sidebar",      KbLayer.CtrlShift, "B"),
+            new(KsScope.Global, "View",   "Alt+B",          "Str_Ks_Sidebar",      KbLayer.Alt, "B"),
             new(KsScope.Global, "View",   "Alt+Shift+Left / Right", "Str_Ks_TreeSide", KbLayer.AltShift, "Left", "Right"),
             new(KsScope.Global, "Tabs",   "Alt+Shift+Up", "Str_Layout_TabsTop", KbLayer.AltShift, "Up"),
             new(KsScope.Global, "Tabs",   "Alt+Shift+Down", "Str_Layout_TabsBottom", KbLayer.AltShift, "Down"),

@@ -89,6 +89,10 @@ namespace KillerShell.Tools
 
         private void ClearCards()
         {
+            // A page rebuilt under a carry (the hardware scan finishing) calls the carry off first,
+            // so no picture of an old card stays drawn over the new ones.
+            EndCardDrag(commit: false);
+            ClearDragLeftovers();
             DetachSlots(_summaryStrip.Children);
             DetachPanelRows();
             _stripCards.Clear();
@@ -268,9 +272,11 @@ namespace KillerShell.Tools
         {
             var byId = cards.ToDictionary(card => card.Id, StringComparer.Ordinal);
             var slots = new List<CardSlot>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);   // a card is shown once, whatever the saved order says
             foreach (var ids in _layout.Slots(area, cards.Select(card => card.Id)))
             {
-                var stack = ids.Select(id => byId[id]).ToList();
+                var stack = ids.Where(seen.Add).Select(id => byId[id]).ToList();
+                if (stack.Count == 0) continue;
                 foreach (var card in stack)
                 {
                     ApplyFold(card);
@@ -388,16 +394,23 @@ namespace KillerShell.Tools
             KillerShell.Controls.CardMenus.SetHeader(head, null, title, string.Empty);
             menu.Items.Add(head);
             KillerShell.Controls.CardMenus.WatchKeyboardStart(menu);
-            // The top strip is always one row, so only the panels below it choose a width; on a strip
-            // card the two width tiles stay in place, dimmed.
+            // E921 and E923: the window's own Minimize and Restore glyphs (MainWindow.xaml,
+            // Chrome.cs), because these do the same to a card.
+            var fold = KillerShell.Controls.CardMenus.Tile("fold", card.Folded ? 0xE923 : 0xE921,
+                card.Folded ? "Str_Menu_Restore" : "Str_Menu_Minimize", null, null, () => SetCardFolded(card, !card.Folded));
+            // The top strip is always one row and is laid out by dragging alone, so its boxes only
+            // minimize; the panels below it also choose a width and reset the page.
             bool panel = card.Area == Services.DashboardLayout.Panels;
-            bool wide = panel && _layout.IsWide(card.Area, card.Id);
+            if (!panel)
+            {
+                menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu, new[] { fold }));
+                menu.IsOpen = true;
+                return;
+            }
+            bool wide = _layout.IsWide(card.Area, card.Id);
             menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu, new[]
             {
-                // E921 and E923: the window's own Minimize and Restore glyphs (MainWindow.xaml,
-                // Chrome.cs), because these do the same to a card.
-                KillerShell.Controls.CardMenus.Tile("fold", card.Folded ? 0xE923 : 0xE921,
-                    card.Folded ? "Str_Menu_Restore" : "Str_Menu_Minimize", null, null, () => SetCardFolded(card, !card.Folded)),
+                fold,
                 KillerShell.Controls.CardMenus.Tile("onecolumn", 0xE739, "Str_Perf_OneColumn", null, null,
                     () => { if (wide) SetCardWide(card, false); }, panel, on: panel && !wide),
                 // Across every column the page shows: two, or three on a wide page.
@@ -425,6 +438,7 @@ namespace KillerShell.Tools
         private DashboardCard? _pressedCard;   // the button went down on its handle
         private Point _pressedAt;
         private bool _cardDragging;
+        private DashboardCard? _carriedCard;   // the card being carried, from pickup to drop
         // While a card is carried, _layout is a copy that every new landing spot is applied to, so
         // the page shows the drop before it happens; _savedLayout is the one a called-off drag
         // goes back to.
@@ -461,7 +475,7 @@ namespace KillerShell.Tools
 
         private void CardDrag_Move(object sender, MouseEventArgs e)
         {
-            var card = _pressedCard;
+            var card = _cardDragging ? _carriedCard : _pressedCard;
             if (card == null) return;
             if (e.LeftButton != MouseButtonState.Pressed) { EndCardDrag(commit: false); return; }
 
@@ -481,7 +495,9 @@ namespace KillerShell.Tools
         /// of it follows the pointer.</summary>
         private void PickUp(DashboardCard card, Point at)
         {
+            ClearDragLeftovers();
             _cardDragging = true;
+            _carriedCard = card;
             DragCursors.BeginDrag();
             _savedLayout = _layout;
             _layout = Services.DashboardLayout.Parse(_layout.Serialize());
@@ -509,9 +525,9 @@ namespace KillerShell.Tools
 
         // Test hooks: a panel card's carry replayed through the same steps the mouse takes, in this
         // control's coordinates, without a real pointer to capture.
-        internal void TestPickUp(string id, Point at)
+        internal void TestPickUp(string id, Point at, bool strip = false)
         {
-            var card = _panelCards.First(c => c.Id == id);
+            var card = (strip ? _stripCards : _panelCards).First(c => c.Id == id);
             _pressedCard = card;
             _pressedAt = at;
             PickUp(card, at);
@@ -519,7 +535,7 @@ namespace KillerShell.Tools
 
         internal void TestCarryTo(Point at)
         {
-            if (_pressedCard is { } card) CarryTo(card, at);
+            if (_carriedCard is { } card) CarryTo(card, at);
         }
 
         internal void TestDrop(bool commit) => EndCardDrag(commit);
@@ -530,6 +546,18 @@ namespace KillerShell.Tools
         /// <summary>A panel card's bounds, for a test. The top strip has its own cards of the same names.</summary>
         internal Rect? TestCardBounds(string id)
             => _panelCards.FirstOrDefault(c => c.Id == id) is { } card ? BoundsOf(card.Frame, withMargin: false) : null;
+
+        internal Rect? TestStripBounds(string id)
+            => _stripCards.FirstOrDefault(c => c.Id == id) is { } card ? BoundsOf(card.Frame, withMargin: false) : null;
+
+        /// <summary>The top strip as shown, for a test: each box's ids, left to right.</summary>
+        internal string TestStripPicture() => Picture(Services.DashboardLayout.Strip);
+
+        /// <summary>What a test sees over the page after a drag: the pictures still drawn on it,
+        /// and the cards left dimmed.</summary>
+        internal (int Ghosts, int Dimmed) TestDragLeftovers()
+            => (AdornerLayer.GetAdornerLayer(this)?.GetAdorners(this)?.OfType<CardGhost>().Count() ?? 0,
+                _stripCards.Concat(_panelCards).Count(card => card.Frame.Opacity < 1));
 
         /// <summary>Puts the carried card where it would land, and slides every card that moved
         /// from where it was to its new place.</summary>
@@ -591,10 +619,20 @@ namespace KillerShell.Tools
 
         private void CardDrag_Up(object sender, MouseButtonEventArgs e)
         {
-            if (_pressedCard == null) return;
             if (!_cardDragging) { _pressedCard = null; return; }
             e.Handled = true;
             EndCardDrag(commit: true);
+        }
+
+        /// <summary>Takes every picture of a carried card off the page and puts every card back at
+        /// full strength, whatever cut the last drag short.</summary>
+        private void ClearDragLeftovers()
+        {
+            if (AdornerLayer.GetAdornerLayer(this) is { } layer && layer.GetAdorners(this) is { } adorners)
+                foreach (var ghost in adorners.OfType<CardGhost>()) layer.Remove(ghost);
+            _ghost = null;
+            _ghostLayer = null;
+            foreach (var each in _stripCards.Concat(_panelCards)) each.Frame.Opacity = 1;
         }
 
         /// <summary>
@@ -605,17 +643,17 @@ namespace KillerShell.Tools
         /// </summary>
         private void EndCardDrag(bool commit)
         {
-            var card = _pressedCard;
+            // The carried card is kept apart from the pressed one: a double-click's second press
+            // clears the pressed card, and the carry still has to end.
+            var card = _carriedCard;
             bool dragging = _cardDragging;
             // Cleared first: releasing the capture raises LostMouseCapture, which lands back here.
             _pressedCard = null;
+            _carriedCard = null;
             _cardDragging = false;
             if (card == null || !dragging) return;
 
-            card.Frame.Opacity = 1;
-            if (_ghost != null) _ghostLayer?.Remove(_ghost);
-            _ghost = null;
-            _ghostLayer = null;
+            ClearDragLeftovers();
             DragCursors.EndDrag();
             if (IsMouseCaptured) ReleaseMouseCapture();
 

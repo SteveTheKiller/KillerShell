@@ -45,7 +45,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">Vis eller skjul søkepanelet  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Vis eller skjul mappetreet</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Skjul sidepanelene  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Skjul sidepanelene  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">Bokmerker  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Legg til bokmerke for denne mappen  (Ctrl+D)</sys:String>

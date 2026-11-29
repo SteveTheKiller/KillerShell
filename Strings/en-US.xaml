@@ -46,7 +46,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">Show or hide the search panel  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Show or hide the folder tree</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Collapse the side panels  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Collapse the side panels  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">Bookmarks  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Bookmark this folder  (Ctrl+D)</sys:String>

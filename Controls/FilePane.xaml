@@ -232,10 +232,11 @@
                      Collapsed while everything fits, which is the normal case: a chevron that is
                      always there is a control that does nothing most of the time, and its 26px
                      would be taken out of the tabs to say so. -->
+                <!-- The rail's chevron button (RailButton): a bare glyph that takes the accent on
+                     hover and while its list is open, never a filled box. -->
                 <Button x:Name="TabOverflowBtn" DockPanel.Dock="Right" Visibility="Collapsed"
-                        Style="{StaticResource GrungeCalendarNavButton}"
-                        Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="10"
-                        Foreground="{DynamicResource MutedTextBrush}"
+                        Style="{StaticResource RailButton}"
+                        Content="&#xE70D;" FontSize="10"
                         Width="22" Height="20" Margin="2,4,2,3" VerticalAlignment="Center"
                         FocusVisualStyle="{x:Null}"
                         ToolTip="{DynamicResource Str_TT_TabOverflow}" Click="TabOverflow_Click"/>

@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">abgelegt ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Suchbereich ein- oder ausblenden  (Strg+Umschalt+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Ordnerbaum ein- oder ausblenden</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Seitenbereiche einklappen  (Strg+Umschalt+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Seitenbereiche einklappen  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Gespeicherte Orte  (Strg+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Diesen Ordner speichern  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Versteckte und Systemelemente anzeigen  (Strg+H)</sys:String>

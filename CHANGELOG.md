@@ -78,6 +78,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Storage page's bar and status line are darker than the map, and the map has no dark strips between blocks.
 - The pane's top corners curve to match the tabs.
 - The sidebar grip fades out at its ends, as in KillerPDF.
+- The tab overflow chevron is a plain chevron like the sidebar's. It takes the accent color on hover and while its list is open. The list's rows are as tall as other menu rows.
+- Alt+B shows or hides the side panels, beside Alt+M for the menubar, instead of Ctrl+Shift+B.
+- Right-clicking a box in Performance's top row offers only Minimize.
 - The terminal's first row sits 4px below the pane's top edge.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
 - The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.

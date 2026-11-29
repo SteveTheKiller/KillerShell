@@ -24,7 +24,7 @@
     <sys:String x:Key="Str_TT_Scope">クリックして検索フォルダーを変更  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">検索パネルの表示・非表示  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">フォルダー ツリーの表示・非表示</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">サイドパネルを折りたたむ  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">サイドパネルを折りたたむ  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">保存した場所  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">このフォルダーを保存  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">隠しファイルとシステム項目を表示  (Ctrl+H)</sys:String>

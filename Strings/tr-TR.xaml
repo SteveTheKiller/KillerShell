@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">bırakılan ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Arama panelini göster veya gizle  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Klasör ağacını göster veya gizle</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Yan panelleri daralt  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Yan panelleri daralt  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Kayıtlı konumlar  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Bu klasörü favorilere ekle  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Gizli ve sistem öğelerini göster  (Ctrl+H)</sys:String>

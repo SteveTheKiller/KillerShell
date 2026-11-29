@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">拖入 ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">显示或隐藏搜索面板  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">显示或隐藏文件夹树</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">折叠侧边面板  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">折叠侧边面板  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">已保存的位置  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">保存此文件夹  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">显示隐藏和系统项目  (Ctrl+H)</sys:String>

@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">soltados ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Mostrar u ocultar el panel de búsqueda  (Ctrl+Mayús+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostrar u ocultar el árbol de carpetas</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Contraer los paneles laterales  (Ctrl+Mayús+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Contraer los paneles laterales  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Ubicaciones guardadas  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Guardar esta carpeta  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Mostrar elementos ocultos y del sistema  (Ctrl+H)</sys:String>

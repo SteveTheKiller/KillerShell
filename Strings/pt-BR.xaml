@@ -45,7 +45,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">Mostrar ou ocultar o painel de pesquisa  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostrar ou ocultar a árvore de pastas</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Recolher os painéis laterais  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Recolher os painéis laterais  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">Favoritos  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Adicionar esta pasta aos favoritos  (Ctrl+D)</sys:String>

@@ -40,7 +40,7 @@
     <sys:String x:Key="Str_TT_Scope">Clicca per cambiare la cartella di ricerca  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Mostra o nascondi il pannello di ricerca  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostra o nascondi l'albero delle cartelle</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Comprimi i pannelli laterali  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Comprimi i pannelli laterali  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Segnalibri  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Aggiungi questa cartella ai segnalibri  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Mostra elementi nascosti e di sistema  (Ctrl+H)</sys:String>

@@ -141,7 +141,7 @@
     <sys:String x:Key="Str_TT_Scope">Kliknij, aby zmienić folder wyszukiwania  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Pokaż lub ukryj panel wyszukiwania  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Pokaż lub ukryj drzewo folderów</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Zwiń panele boczne  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Zwiń panele boczne  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Zakładki  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Dodaj ten folder do zakładek  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Pokaż elementy ukryte i systemowe  (Ctrl+H)</sys:String>

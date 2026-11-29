@@ -46,7 +46,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_TT_SearchPanel">검색 패널 표시 또는 숨기기  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">폴더 트리 표시 또는 숨기기</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">사이드 패널 접기  (Ctrl+Shift+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">사이드 패널 접기  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
     <sys:String x:Key="Str_TT_Bookmarks">책갈피  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">이 폴더를 책갈피에 추가  (Ctrl+D)</sys:String>

@@ -239,9 +239,14 @@ namespace KillerShell.Tools
             // corner, which gives the number room to be larger (Steve, 2026-11-28). The icon keeps its old spot
             // (SummaryHeader.IconInset).
             header.Margin = new Thickness(4, 4, 4, 0);
-            var body = new StackPanel { VerticalAlignment = VerticalAlignment.Top };
-            body.Children.Add(header);
+            // The strip's boxes share the tallest one's height, so the trace is docked to the box's
+            // bottom edge: a box shorter than its row would otherwise leave a gap under its trace.
+            var body = new DockPanel { LastChildFill = true };
+            DockPanel.SetDock(trace.Host, Dock.Bottom);
+            trace.Host.VerticalAlignment = VerticalAlignment.Bottom;
+            header.VerticalAlignment = VerticalAlignment.Top;
             body.Children.Add(trace.Host);
+            body.Children.Add(header);
 
             var frame = BuildCard(body);
             body.Margin = new Thickness(0);   // after BuildCard, which gives every other card its 14,10,14,8 inset

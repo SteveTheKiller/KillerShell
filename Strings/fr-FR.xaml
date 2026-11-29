@@ -311,7 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">déposés ({0})</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Afficher ou masquer le panneau de recherche  (Ctrl+Maj+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Afficher ou masquer l'arborescence des dossiers</sys:String>
-    <sys:String x:Key="Str_TT_CollapseSidebar">Replier les panneaux latéraux  (Ctrl+Maj+B)</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">Replier les panneaux latéraux  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Emplacements enregistrés  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Enregistrer ce dossier  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Afficher les éléments masqués et système  (Ctrl+H)</sys:String>
