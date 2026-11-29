@@ -95,8 +95,11 @@ namespace KillerShell.Editing
         /// </remarks>
         internal string EncodingLabel { get; private set; } = "UTF-8";
 
-        /// <summary>What the bar shows for the line ending: "CRLF", "LF", "CR" or "-".</summary>
-        internal string NewLineLabel { get; private set; } = "-";
+        /// <summary>What the bar shows for the line ending: "CRLF", "LF", "CR", or empty (hidden) before the first one.</summary>
+        internal string NewLineLabel { get; private set; } = string.Empty;
+
+        /// <summary>Raised when typing changes the line ending readout, so the bar can follow.</summary>
+        internal event Action? NewLineChanged;
 
         /// <summary>Raised when the unsaved-changes state flips, so the tab title can follow.</summary>
         internal event Action? DirtyChanged;
@@ -111,12 +114,15 @@ namespace KillerShell.Editing
             double scale = new double[] { 1.1, 1, 0.95, 0.9, 0.85 }[DensityLevel];
             FontSize = Math.Max(EditorOptions.FontMin, EditorOptions.FontSize * scale);
             double inset = new double[] { 8, 4, 3, 2, 1 }[DensityLevel];
-            Padding = new Thickness(inset, 0, inset, 0);
+            // Left only: the text runs to the pane's right edge (Steve, 2026-11-29).
+            Padding = new Thickness(inset, 0, 0, 0);
         }
 
         internal EditorControl(string path)
         {
             FilePath = path;
+            _lineWash = new CurrentLineWash(this);
+            TextArea.TextView.BackgroundRenderers.Add(_lineWash);
 
             // Keep the first glyph off the pane edge. This is intentionally tighter than the
             // padding on form fields; the editor should still read as a working surface.
@@ -152,6 +158,15 @@ namespace KillerShell.Editing
             ApplyTheme();
             BuildMenu();          // EditorMenu.cs - right-click had nothing at all before this
             TextChanged += (_, _) => ReportDirty();
+            // The line ending readout follows the text as it is typed, not only as it was opened: a new document
+            // gets its first line ending the moment Enter is pressed.
+            TextChanged += (_, _) =>
+            {
+                string label = DescribeNewLine(Text);
+                if (label == NewLineLabel) return;
+                NewLineLabel = label;
+                NewLineChanged?.Invoke();
+            };
 
             // No extension to go by (untitled, or a file like "hosts"): the colors follow what the
             // text looks like, re-guessed after each pause in typing or pasting (LanguageSniffer).
@@ -581,7 +596,7 @@ namespace KillerShell.Editing
             int i = text.IndexOf('\n');
             int r = text.IndexOf('\r');
 
-            if (i < 0 && r < 0) return "-";                    // one line, so nothing to report
+            if (i < 0 && r < 0) return string.Empty;           // one line, so nothing to report; the bar hides it
             if (i < 0) return "CR";                            // classic Mac, and still out there
             if (r >= 0 && r == i - 1) return "CRLF";
             return "LF";
@@ -670,8 +685,26 @@ namespace KillerShell.Editing
             {
                 viewer.SetResourceReference(StyleProperty, "ShadowScrollViewer");
                 viewer.Resources["ScrollLeftCueBrush"] = Brushes.Transparent;
+                // The thumb sits 2px off the pane edge, the edge its 2,2 hover already reaches, instead of
+                // the shared 4 (Steve, 2026-11-29: "too far from the edge"). Still 4 wide at rest.
+                if (TryFindResource("ScrollThumbMargin") is Thickness thumb && thumb.Right > 2)
+                    viewer.Resources["ScrollThumbMargin"] = new Thickness(thumb.Left + thumb.Right - 2, thumb.Top, 2, thumb.Bottom);
+                // The vertical bar floats over the text too, the way the horizontal one already does, so the
+                // text runs to the pane's right edge instead of stopping at a strip kept for the bar (Steve, 2026-11-29).
+                viewer.ApplyTemplate();
+                if (viewer.Template?.FindName("ViewportFadeHost", viewer) is FrameworkElement host)
+                    System.Windows.Controls.Grid.SetColumnSpan(host, 2);
+                // With the view under the bar, the line wash stops at the thumb's right edge (CurrentLineWash.cs).
+                _lineWash.Bar = viewer.Template?.FindName("PART_VerticalScrollBar", viewer)
+                    as System.Windows.Controls.Primitives.ScrollBar;
             }
         }
+
+        private readonly CurrentLineWash _lineWash;
+
+        private static readonly Pen ClearPen = Freeze(new Pen(Brushes.Transparent, 0));
+
+        private static Pen Freeze(Pen pen) { pen.Freeze(); return pen; }
 
         internal void ApplyTheme()
         {
@@ -707,8 +740,9 @@ namespace KillerShell.Editing
             // A wash of the accent rather than a gray. The app has six themes and a fixed gray
             // is either invisible on one end of them or a stripe on the other; the accent is the
             // one color guaranteed to have been picked to sit on this pane.
-            TextArea.TextView.CurrentLineBackground =
-                new SolidColorBrush(Color.FromArgb(0x18, accent.R, accent.G, accent.B));
+            // CurrentLineWash.cs draws it, so it can stop at the scrollbar; AvalonEdit's own stays clear.
+            _lineWash.Brush = new SolidColorBrush(Color.FromArgb(0x18, accent.R, accent.G, accent.B));
+            TextArea.TextView.CurrentLineBackground = Brushes.Transparent;
 
             // AvalonEdit draws the current line with a BORDER as well as a background fill, and
             // only the fill was ever themed here - the border stayed at AvalonEdit's own stock
@@ -718,7 +752,9 @@ namespace KillerShell.Editing
             // rather than trading one hardcoded color for another. The vendored CurrentLineBorder
             // property predates nullable annotations and is typed as a non-nullable Pen, but the
             // control genuinely accepts null at runtime (that is how you turn the border off).
-            TextArea.TextView.CurrentLineBorder = null!;
+            // Null never reached the renderer: it is the property's default, so setting it raised no change
+            // and the stock green pen stayed, a full-width outline past the scrollbar. A clear pen does.
+            TextArea.TextView.CurrentLineBorder = ClearPen;
         }
 
         private static Color Res(string key, Color fallback)

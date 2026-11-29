@@ -63,6 +63,7 @@ namespace KillerShell.Shell
 
             pane.EditorEncodingBtn.Content = editor.EncodingLabel;
             pane.EditorEolText.Text        = editor.NewLineLabel;
+            pane.EditorEolText.Visibility  = editor.NewLineLabel.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
 
             // Tag="on" is what SurfaceButton's trigger reads to light a button in the accent -
             // the same signal the tab title's dot carries, so the two never disagree.

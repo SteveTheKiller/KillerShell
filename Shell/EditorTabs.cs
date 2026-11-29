@@ -247,6 +247,7 @@ namespace KillerShell.Shell
 
             SetEditorTitle(tab);
             editor.DirtyChanged += () => { SetEditorTitle(tab); SyncEditorBar(tab); };
+            editor.NewLineChanged += () => SyncEditorBar(tab);
 
             // Ctrl+wheel moves the app-wide size, so the other open documents and both bars have
             // to follow it (Editing/EditorControl.OnPreviewMouseWheel).
