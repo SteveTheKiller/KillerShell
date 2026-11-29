@@ -394,17 +394,18 @@
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Skojarzenia plików</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">Zarejestruj KillerShell w systemie Windows, aby pojawiał się w „Otwórz za pomocą”, w Ustawieniach w sekcji Aplikacje domyślne oraz w menu prawego przycisku każdego folderu i dysku.</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">Dodaje KillerShell do „Otwórz za pomocą”, Aplikacji domyślnych i menu prawego przycisku folderów.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TYPY TEKSTOWE</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">Pliki .bat, .cmd i .reg otrzymują zamiast tego pozycję „Edytuj w KillerShell”. Dwukrotne kliknięcie nadal je uruchamia lub scala, ponieważ cicha zmiana tego zachowania może kosztować kogoś całe popołudnie.</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">Zarejestruj dla wszystkich użytkowników tego komputera</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">Pliki .bat, .cmd i .reg dostają zamiast tego „Edytuj w KillerShell”, więc dwukrotne kliknięcie nadal je uruchamia.</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">Zarejestruj dla wszystkich użytkowników</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">Uruchom KillerShell jako administrator, aby zarejestrować dla wszystkich użytkowników</sys:String>
     <sys:String x:Key="Str_Assoc_Register">Zarejestruj</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">Usuń rejestrację</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Otwórz domyślne aplikacje systemu Windows...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">Brak rejestracji. System Windows nie proponuje jeszcze KillerShell dla żadnego typu pliku.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">Zarejestrowano dla Twojego konta. System Windows nie zmieni domyślnej aplikacji za Ciebie - wybierz KillerShell dla poszczególnych typów plików w Ustawieniach.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Zarejestrowano dla wszystkich użytkowników tego komputera. System Windows nie zmieni domyślnej aplikacji za Ciebie - wybierz KillerShell dla poszczególnych typów plików w Ustawieniach.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Ta kopia jest przenośna. Skojarzenia wskażą bieżące położenie pliku .exe i przestaną działać, jeśli go przeniesiesz lub usuniesz.</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">Wyrejestruj</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">Aplikacje domyślne...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">Niezarejestrowano.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">Zarejestrowano dla Ciebie. Domyślne wybierz w Ustawieniach.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Zarejestrowano dla wszystkich użytkowników. Domyślne wybierz w Ustawieniach.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">Kopia przenośna, więc przeniesienie tego pliku .exe je zepsuje.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Zarejestrowano w systemie Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Usunięto rejestrację</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">System Windows nie zaakceptował tej zmiany</sys:String>

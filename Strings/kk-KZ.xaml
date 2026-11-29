@@ -371,17 +371,18 @@
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Файл сәйкестіктері</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">KillerShell "Мынамен ашу" мәзірінде, әдепкі қолданбалар параметрлерінде және кез келген қалта мен дискінің оң жақ мәзірінде көрінуі үшін оны Windows-та тіркеңіз.</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">KillerShell-ді "Мынамен ашу" мәзіріне, әдепкі қолданбаларға және қалталардың оң жақ мәзіріне қосады.</sys:String>
     <sys:String x:Key="Str_Assoc_What">МӘТІН ТҮРЛЕРІ</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd және .reg үшін оның орнына "KillerShell-де өңдеу" жолы қосылады. Оларды қос басу бұрынғыдай іске қосады немесе біріктіреді, өйткені мұны үнсіз өзгерту - біреудің жарты күнін алудың сенімді жолы.</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">Осы компьютердің барлық пайдаланушысы үшін тіркеу</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd және .reg орнына "KillerShell-де өңдеу" алады, сондықтан қос басу оларды бұрынғыдай іске қосады.</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">Барлық пайдаланушы үшін тіркеу</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">Барлық пайдаланушы үшін тіркеу мақсатында KillerShell-ді әкімші атынан іске қосыңыз</sys:String>
     <sys:String x:Key="Str_Assoc_Register">Тіркеу</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">Тіркеуді жою</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Windows әдепкі қолданбаларын ашу...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">Тіркелмеген. Windows әзірге KillerShell-ді ешбір файл түріне ұсынбайды.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">Сіздің тіркелгіңіз үшін тіркелген. Windows әдепкіні сіз үшін ауыстырмайды - параметрлерде әр файл түріне KillerShell-ді өзіңіз таңдаңыз.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Осы компьютердің барлық пайдаланушысы үшін тіркелген. Windows әдепкіні сіз үшін ауыстырмайды - параметрлерде әр файл түріне KillerShell-ді өзіңіз таңдаңыз.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Бұл тасымалды көшірме. Сәйкестіктер осы .exe қазір тұрған жерге сілтейді және оны жылжытсаңыз немесе жойсаңыз, істен шығады.</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">Тіркеуден шығару</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">Әдепкі қолданбалар...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">Тіркелмеген.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">Сіз үшін тіркелген. Әдепкілерді параметрлерде таңдаңыз.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Барлық пайдаланушы үшін тіркелген. Әдепкілерді параметрлерде таңдаңыз.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">Тасымалды көшірме, сондықтан бұл .exe-ні жылжытсаңыз, олар істен шығады.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Windows-та тіркелді</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Тіркеу жойылды</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows бұл өзгерісті қабылдамады</sys:String>

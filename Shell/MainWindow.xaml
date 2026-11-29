@@ -900,12 +900,9 @@
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeMourningRadio_Checked"/>
 
-                                    <!-- Film Grain: one switch for the grain texture on every
-                                         surface (Services/FilmGrain.cs). -->
-                                    <CheckBox x:Name="FilmGrainCheck" Content="{DynamicResource Str_Theme_FilmGrain}"
-                                              Style="{StaticResource ThemeCheck}" Margin="0"
-                                              Click="FilmGrainCheck_Click"/>
-                                    <Border Height="1" Margin="0,4,9,4" Opacity="0.18" IsHitTestVisible="False"
+                                    <!-- The theme list ends at the divider, then Film Grain, then Fonts
+                                         (Steve 2026-11-28: always in that order). -->
+                                    <Border x:Name="ThemeListDivider" Height="1" Margin="0,4,9,4" Opacity="0.18" IsHitTestVisible="False"
                                             Background="{DynamicResource TextBrush}">
                                         <Border.OpacityMask>
                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -916,8 +913,13 @@
                                             </LinearGradientBrush>
                                         </Border.OpacityMask>
                                     </Border>
-                                    <!-- Fonts follows the Film Grain divider. File associations moved
-                                         to App Settings, the gear below this button. -->
+                                    <!-- Film Grain: one switch for the grain texture on every
+                                         surface (Services/FilmGrain.cs). -->
+                                    <CheckBox x:Name="FilmGrainCheck" Content="{DynamicResource Str_Theme_FilmGrain}"
+                                              Style="{StaticResource ThemeCheck}" Margin="0"
+                                              Click="FilmGrainCheck_Click"/>
+                                    <!-- Fonts follows Film Grain. File associations moved to App
+                                         Settings, the gear below this button. -->
                                     <!-- Same -8,0,2,0 as a ThemeRadio row so the hover lines up
                                          with the theme rows; the wider left padding keeps the glyph
                                          and label where they were. -->
@@ -1547,7 +1549,7 @@
                            kfc:FooterLink.IsLink="True" ToolTip="{DynamicResource Str_TT_About}" MouseLeftButtonUp="VersionLabel_Click"/>
                 <!-- Shown only on a portable copy (hidden in demo mode); opens the install dialog. -->
                 <TextBlock x:Name="PortableBadge" Visibility="Collapsed" Text="{DynamicResource Str_Portable}"
-                           ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.Click="Install_Click"
+                           ToolTip="{DynamicResource Str_Btn_Install}" kfc:FooterLink.IsLink="True" kfc:FooterLink.Click="Install_Click"
                            Opacity="0.75" Foreground="{DynamicResource TextFooter}" FontFamily="{DynamicResource BrandSansFont}"
                            FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center" Margin="0,0,12,0"/>
                 <!-- 25px trailing margin ends the copyright 8px before the corner grip (family standard) -->

@@ -330,17 +330,18 @@
     <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Povezave vrst datotek</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">Registrirajte KillerShell v sistemu Windows, da bo na voljo v možnosti »Odpri z«, v nastavitvah privzetih aplikacij in v priročnem meniju vsake mape in pogona.</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">Doda KillerShell v »Odpri z«, privzete aplikacije in priročni meni map.</sys:String>
     <sys:String x:Key="Str_Assoc_What">BESEDILNE VRSTE</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">Datoteke .bat, .cmd in .reg dobijo možnost »Uredi s KillerShell«. Dvoklik jih še vedno zažene ali združi, saj lahko tiha sprememba tega vedenja povzroči veliko nevšečnosti.</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">Registriraj za vse uporabnike tega računalnika</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">Datoteke .bat, .cmd in .reg dobijo »Uredi s KillerShell«, zato jih dvoklik še vedno zažene.</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">Registriraj za vse uporabnike</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">Za registracijo za vse uporabnike zaženite KillerShell kot skrbnik</sys:String>
     <sys:String x:Key="Str_Assoc_Register">Registriraj</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">Odstrani registracijo</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Odpri privzete aplikacije sistema Windows...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">Ni registrirano. Windows še ne ponuja KillerShell za nobeno vrsto datoteke.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">Registrirano za vaš račun. Windows privzetih aplikacij ne spremeni sam. V nastavitvah izberite KillerShell za posamezne vrste datotek.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Registrirano za vse uporabnike tega računalnika. Windows privzetih aplikacij ne spremeni sam. V nastavitvah izberite KillerShell za posamezne vrste datotek.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Ta kopija je prenosna. Povezave bodo kazale na trenutno mesto datoteke .exe in prenehale delovati, če jo premaknete ali izbrišete.</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">Prekliči registracijo</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">Privzete aplikacije...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">Ni registrirano.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">Registrirano za vas. Privzete izberite v nastavitvah.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Registrirano za vse uporabnike. Privzete izberite v nastavitvah.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">Prenosna kopija, zato jih premik te datoteke .exe pokvari.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Registrirano v sistemu Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Registracija je odstranjena</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows spremembe ni sprejel</sys:String>

@@ -252,17 +252,18 @@
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dateizuordnungen</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">Registrieren Sie KillerShell bei Windows, damit es unter „Öffnen mit“, in den Einstellungen unter Standard-Apps und im Rechtsklickmenü jedes Ordners und Laufwerks erscheint.</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">Fügt KillerShell zu „Öffnen mit“, den Standard-Apps und dem Rechtsklickmenü von Ordnern hinzu.</sys:String>
     <sys:String x:Key="Str_Assoc_What">TEXTTYPEN</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd und .reg bekommen stattdessen einen Eintrag „Bearbeiten mit KillerShell“. Ihr Doppelklick führt sie weiterhin aus oder trägt sie in die Registrierung ein, denn das stillschweigend zu ändern kostet jemanden einen Nachmittag.</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">Für alle Benutzer dieses PCs registrieren</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd und .reg bekommen stattdessen „Bearbeiten mit KillerShell“, ein Doppelklick führt sie also weiter aus.</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">Für alle Benutzer registrieren</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">Starten Sie KillerShell als Administrator, um es für alle Benutzer zu registrieren</sys:String>
     <sys:String x:Key="Str_Assoc_Register">Registrieren</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">Registrierung entfernen</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Windows-Standard-Apps öffnen...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">Nicht registriert. Windows bietet KillerShell noch für keinen Dateityp an.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">Für Ihr Konto registriert. Windows stellt keine Standard-App für Sie um: Wählen Sie KillerShell in den Einstellungen je Dateityp selbst aus.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Für alle Benutzer dieses PCs registriert. Windows stellt keine Standard-App für Sie um: Wählen Sie KillerShell in den Einstellungen je Dateityp selbst aus.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Diese Kopie ist portabel. Die Zuordnungen zeigen auf den Ort, an dem diese .exe gerade liegt, und gehen ins Leere, wenn Sie sie verschieben oder löschen.</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">Registrierung aufheben</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">Standard-Apps...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">Nicht registriert.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">Für Sie registriert. Standards wählen Sie in den Einstellungen.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Für alle Benutzer registriert. Standards wählen Sie in den Einstellungen.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">Portable Kopie, daher macht ein Verschieben dieser .exe sie ungültig.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Bei Windows registriert</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Registrierung entfernt</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows hat diese Änderung nicht angenommen</sys:String>

@@ -5,32 +5,41 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - App Settings" Width="620" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        Title="KillerShell - App Settings" Width="520" SizeToContent="Height" WindowStartupLocation="CenterOwner"
         WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent" ShowInTaskbar="False"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
     <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice in one
-         ordinary dialog. The window only lays the settings out; Shell/AppSettings.cs fills it each
-         time it opens and acts on every click. It is a plain window: the body sits 8px in from the
-         window's sides, headings sit above their settings with no boxes, and the columns are 16px
-         apart. -->
+         ordinary dialog, laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the
+         window's name in the title bar beside the wordmark, and two columns 4px apart with the body
+         8px in from the window's sides. Shell/AppSettings.cs fills it each time it opens and acts on
+         every click. Headings sit above their settings with no boxes. -->
     <Window.Resources>
         <Style x:Key="SettingsHeading" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
+        <!-- A note under a box starts where the box's label starts. -->
         <Style x:Key="SettingsNote" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
-            <Setter Property="FontSize" Value="10.5"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="24,0,0,4"/>
         </Style>
+        <!-- Plain text in the File associations column: the window's own size and colors, so it reads
+             over the grain like the boxes beside it. -->
+        <Style x:Key="SettingsText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
         <!-- Each option is the theme flyout's on/off row, so it lights up under the pointer. Its hover
              fill reaches 4px past the box on the left and its own padding spaces the rows. Each box
-             sets Foreground itself so the label keeps the text color when ticked. A note under a box
-             starts where the box's label starts. -->
+             sets Foreground itself so the label keeps the text color when ticked. -->
         <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
             <Setter Property="Margin" Value="4,0,0,0"/>
         </Style>
@@ -54,7 +63,8 @@
                     Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
             <Grid Margin="{DynamicResource DialogContentMargin}">
                 <Grid.RowDefinitions><RowDefinition Height="{DynamicResource DialogTitleBarRowHeight}"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                <!-- The caption is the Terminal profiles dialog's, unchanged. -->
+                <!-- The caption is the Terminal profiles dialog's, with this window's name beside the
+                     wordmark as in KillerScan's App Settings. -->
                 <Border Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
@@ -76,9 +86,12 @@
                             <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
                                        Visibility="{DynamicResource DialogWordmarkVisibility}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                         </Grid>
-                            <TextBlock Text="KillerShell" FontFamily="{DynamicResource ChromeFontFamily}" VerticalAlignment="Center"
+                            <TextBlock x:Name="SettingsCaption" Text="{DynamicResource Str_Settings_Title}" Margin="10,0,0,0"
+                                       FontFamily="{DynamicResource BrandSansFont}" FontSize="18" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource MutedTextBrush}" Visibility="{DynamicResource DialogWordmarkVisibility}"/>
+                            <TextBlock FontFamily="{DynamicResource ChromeFontFamily}" VerticalAlignment="Center"
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
-                                       Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
+                                       Visibility="{DynamicResource DialogPlainTitleVisibility}"><Run Text="KillerShell"/><Run Text=" - "/><Run Text="{DynamicResource Str_Settings_Title}"/></TextBlock>
                         </StackPanel>
                             <Button Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click"
                                     ToolTip="{DynamicResource Str_Btn_Close}"
@@ -89,99 +102,95 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="8,8,8,8">
-                    <TextBlock Text="{DynamicResource Str_Settings_Title}" Foreground="{DynamicResource TextBrush}" FontSize="15" Margin="0,0,0,8"/>
+                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and Startup on the left,
+                     File associations on the right. Clear all Data sits at the foot of the left column and
+                     Close, the default button Enter and Esc press, at the foot of the right one. Tab runs
+                     down the left column, then the right. -->
+                <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="4"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 
-                    <!-- Behavior on the left and Startup on the right. Tab runs down the left column, then the right. -->
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="16"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                    <StackPanel x:Name="SettingsLeft" Grid.Column="0">
                         <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
-                            <StackPanel Grid.Row="1">
-                                <!-- Tooltip and enabled state come from AboutController: a disabled box
-                                     still has to say why. The note under each is the same text, shown
-                                     when it says why the box is off or cannot be ticked, because
-                                     keyboard focus never reaches a disabled box. -->
-                                <CheckBox x:Name="DefaultTerminalBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
-                                    <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <TextBlock x:Name="DefaultTerminalNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                                <CheckBox x:Name="OpenFoldersBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
-                                    <TextBlock Text="{DynamicResource Str_About_OpenFolders}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <TextBlock x:Name="OpenFoldersNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                                <CheckBox x:Name="ConfirmFolderDeleteBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                    <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                                          IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
-                                    <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                            </StackPanel>
-
-                        <TextBlock Grid.Column="2" Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                            <StackPanel Grid.Column="2" Grid.Row="1">
-                                <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                    <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                                          ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
-                                    <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                    <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                                <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                    <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                                </CheckBox>
-                            </StackPanel>
-                    </Grid>
-
-                    <!-- File associations, which had a card of its own off the theme menu. Registering
-                         and DEFAULTING are two different things and this box keeps them apart: the
-                         Register button writes the ProgID, the Open With hints and the folder verbs;
-                         only Windows can promote KillerShell to the default, and only when the user
-                         says so in Settings. See Associations.cs for why forging UserChoice is not on
-                         the table. -->
-                    <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}" Margin="0,12,0,6"/>
-                        <StackPanel>
-                            <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Foreground="{DynamicResource MutedTextBrush}"
-                                       FontSize="11.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <TextBlock Text="{DynamicResource Str_Assoc_What}" Foreground="{DynamicResource DimTextBrush}"
-                                       FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,4"/>
-                            <TextBlock x:Name="AssocExtList" Foreground="{DynamicResource MutedTextBrush}"
-                                       FontFamily="{DynamicResource MonoFont}" FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Foreground="{DynamicResource DimTextBrush}"
-                                       FontSize="10.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True" Margin="4,0,0,4">
-                                <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
+                        <!-- Tooltip and enabled state come from AboutController: a disabled box still has to
+                             say why. The note under each is the same text, shown when it says why the box is
+                             off or cannot be ticked, because keyboard focus never reaches a disabled box. -->
+                        <StackPanel x:Name="BehaviorRows">
+                            <CheckBox x:Name="DefaultTerminalBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <TextBlock x:Name="AssocStatus" Foreground="{DynamicResource MutedTextBrush}"
-                                       FontSize="11" TextWrapping="Wrap" Margin="0,0,0,8"/>
-                            <WrapPanel>
-                                <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" Height="28" Margin="0,0,4,0"
-                                        Content="{DynamicResource Str_Assoc_Register}"/>
-                                <Button x:Name="AssocRemoveBtn" Style="{StaticResource SurfaceButton}" Height="28" Margin="0,0,4,0"
-                                        Content="{DynamicResource Str_Assoc_Remove}"/>
-                                <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" Height="28"
-                                        Content="{DynamicResource Str_Assoc_OpenSettings}"/>
-                            </WrapPanel>
+                            <TextBlock x:Name="DefaultTerminalNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
+                            <CheckBox x:Name="OpenFoldersBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_About_OpenFolders}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock x:Name="OpenFoldersNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
+                            <CheckBox x:Name="ConfirmFolderDeleteBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                      IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
+                                <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
+                            </CheckBox>
                         </StackPanel>
 
+                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="StartupRows">
+                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                      ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                                <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- File associations. Registering and DEFAULTING are two different things and this
+                         column keeps them apart: Register writes the ProgID, the Open With hints and the
+                         folder verbs; only Windows can promote KillerShell to the default, and only when the
+                         user says so in Settings. See Associations.cs for why forging UserChoice is not on
+                         the table. The buttons share the window's 12px button text. -->
+                    <StackPanel x:Name="AssocRows" Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}"/>
+                        <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
+                        <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsText}" Margin="0,0,0,2"/>
+                        <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
+                        <WrapPanel x:Name="AssocExtList" Margin="0,0,0,6"/>
+                        <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Style="{StaticResource SettingsText}"/>
+                        <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                            <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
+                        </CheckBox>
+                        <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsText}" Margin="0,4,0,6"/>
+                        <WrapPanel>
+                            <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
+                                    Content="{DynamicResource Str_Assoc_Register}"/>
+                            <Button x:Name="AssocRemoveBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
+                                    Content="{DynamicResource Str_Assoc_Remove}"/>
+                            <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
+                                    Content="{DynamicResource Str_Assoc_OpenSettings}"/>
+                        </WrapPanel>
+                    </StackPanel>
+
                     <!-- Clear all Data, the window's one destructive action, is a button in the danger red
-                         (AppSettingsDialog.xaml.cs paints it) in the footer's left corner, away from Close. It
-                         still asks before it deletes anything. Close is the default button Enter and Esc press. -->
-                    <Grid Margin="0,8,0,0">
-                        <Button x:Name="ClearDataButton" Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
-                                MinWidth="86" HorizontalAlignment="Left" IsDefault="False"/>
-                        <Button Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
-                                MinWidth="86" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
-                    </Grid>
-                </StackPanel>
+                         (AppSettingsDialog.xaml.cs paints it), away from Close. It still asks before it
+                         deletes anything. -->
+                    <Button x:Name="ClearDataButton" Grid.Row="1" Grid.Column="0" Margin="0,8,0,0"
+                            Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
+                            MinWidth="80" HorizontalAlignment="Left" IsDefault="False"/>
+                    <Button Grid.Row="1" Grid.Column="2" Margin="0,8,0,0"
+                            Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
+                            MinWidth="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
+                </Grid>
             </Grid>
         </Grid>
     </picker:PickerBorder>

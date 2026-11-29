@@ -85,10 +85,16 @@ public static class DialogCaptionScenario
                         // The bold plain caption shows only in 98SE. A file picker's plain caption is the
                         // caller's title, because it names the operation, and outside 98SE that title sits
                         // beside the wordmark instead, in the filename font.
+                        // App Settings names itself after the app, as KillerScan's does: "KillerShell - App Settings".
                         bool namesOperation = dialog is FileDialog;
-                        string captionText = namesOperation ? PickerCaption : "KillerShell";
+                        string captionText = namesOperation ? PickerCaption
+                            : dialog is AppSettingsDialog ? "KillerShell - " + (string)dialog.FindResource("Str_Settings_Title")
+                            : "KillerShell";
                         var caption = Descendants(dialog).OfType<TextBlock>()
-                            .SingleOrDefault(text => text.Text == captionText && text.FontWeight == FontWeights.Bold);
+                            .SingleOrDefault(text => (text.Text == captionText
+                                    || string.Concat(text.Inlines.OfType<System.Windows.Documents.Run>().Select(run => run.Text)) == captionText)
+                                && text.FontWeight == FontWeights.Bold);
+                        Assert.True(caption != null, dialog.GetType().Name + " has no bold caption reading \"" + captionText + "\".");
                         Assert.NotNull(caption);
                         Assert.Equal(theme == Theme.SE98, caption!.IsVisible);
                         if (namesOperation && theme != Theme.SE98)

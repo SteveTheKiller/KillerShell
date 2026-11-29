@@ -35,47 +35,56 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("", (string?)gear.Attribute("Content"));
         }
 
-        // Behavior on the left and Startup on the right sit side by side under their headings, and every
-        // option is a SettingsCheck row that lights up under the pointer. File associations follows at full
-        // width, and Clear all Data sits in the footer's left corner with Close on the right.
+        // Laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the window's name in the title bar,
+        // and two columns 4px apart with the body 8px in from the sides. Behavior and Startup stack on the left,
+        // File associations fills the right, and every option is a SettingsCheck row that lights up under the
+        // pointer. Clear all Data sits at the foot of the left column and Close at the foot of the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            string[] left = { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
-                "ConfirmFolderDeleteBox", "ShowShortcutsBox" };
-            string[] right = { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" };
+            Assert.Equal("520", (string?)dialog.Root!.Attribute("Width"));
+            Assert.Equal("Height", (string?)dialog.Root!.Attribute("SizeToContent"));
+
             XElement check = Assert.Single(dialog.Descendants(), e => e.Name.LocalName == "Style"
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsCheck"));
             Assert.Equal("{StaticResource ThemeCheck}", (string?)check.Attribute("BasedOn"));
             Assert.All(dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"),
                 box => Assert.Equal("{StaticResource SettingsCheck}", (string?)box.Attribute("Style")));
-            XElement leftStack = Stack(dialog, left);
-            XElement rightStack = Stack(dialog, right);
+            Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
+                "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
+            Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
 
-            // A plain window: the stacks sit straight in the grid, with no box around them.
-            Assert.Equal("1", (string?)leftStack.Attribute("Grid.Row"));
-            Assert.Equal("1", (string?)rightStack.Attribute("Grid.Row"));
-            Assert.Equal("2", (string?)rightStack.Attribute("Grid.Column"));
-            XElement grid = leftStack.Parent!;
-            Assert.Equal("Grid", grid.Name.LocalName);
-            Assert.Same(grid, rightStack.Parent);
-            var columns = grid.Descendants().Where(e => e.Name.LocalName == "ColumnDefinition").ToList();
-            Assert.Equal(new[] { "*", "16", "*" }, columns.Select(c => (string?)c.Attribute("Width")));
+            // The name sits in the title bar beside the wordmark, not as a heading in the body.
+            XElement caption = Named(dialog, "SettingsCaption");
+            Assert.Equal("{DynamicResource Str_Settings_Title}", (string?)caption.Attribute("Text"));
+            Assert.Contains(caption.Ancestors(), e => (string?)e.Attribute("MouseLeftButtonDown") == "TitleBar_MouseLeftButtonDown");
+
+            XElement body = Named(dialog, "SettingsBody");
+            Assert.Equal("8,6,8,8", (string?)body.Attribute("Margin"));
+            var columns = body.Elements().Where(e => e.Name.LocalName == "Grid.ColumnDefinitions")
+                .Elements().Select(c => (string?)c.Attribute("Width"));
+            Assert.Equal(new[] { "*", "4", "*" }, columns);
+
+            XElement left = Named(dialog, "SettingsLeft");
+            Assert.Same(body, left.Parent);
+            Assert.Same(left, Named(dialog, "BehaviorRows").Parent);
+            Assert.Same(left, Named(dialog, "StartupRows").Parent);
+            XElement assoc = Named(dialog, "AssocRows");
+            Assert.Same(body, assoc.Parent);
+            Assert.Equal("2", (string?)assoc.Attribute("Grid.Column"));
+            Assert.Same(assoc, Named(dialog, "AssocStatus").Parent);
+
+            XElement clear = Named(dialog, "ClearDataButton");
+            Assert.Same(body, clear.Parent);
+            Assert.Equal("1", (string?)clear.Attribute("Grid.Row"));
+            Assert.Equal("0", (string?)clear.Attribute("Grid.Column"));
+            Assert.Equal("Left", (string?)clear.Attribute("HorizontalAlignment"));
+            Assert.Contains(body.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
+                && (string?)e.Attribute("Grid.Row") == "1" && (string?)e.Attribute("Grid.Column") == "2"
+                && (string?)e.Attribute("HorizontalAlignment") == "Right");
             Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Style"
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
-
-            XElement body = grid.Parent!;
-            Assert.Equal("8,8,8,8", (string?)body.Attribute("Margin"));
-            XElement footer = Named(dialog, "ClearDataButton").Parent!;
-            Assert.Same(body, footer.Parent);
-            Assert.Equal("Left", (string?)Named(dialog, "ClearDataButton").Attribute("HorizontalAlignment"));
-            Assert.Contains(footer.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
-                && (string?)e.Attribute("HorizontalAlignment") == "Right");
-
-            XElement assoc = Named(dialog, "AssocStatus").Parent!;
-            Assert.Equal("StackPanel", assoc.Name.LocalName);
-            Assert.Same(body, assoc.Parent);
         }
 
         // Every name sits in the same StackPanel, in the order given, one per child.

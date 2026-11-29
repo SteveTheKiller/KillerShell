@@ -70,13 +70,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The keyboard shortcuts card scrolls as one page, as in KillerPDF.
 - Dialogs and secondary windows have tighter margins, as in KillerPDF.
 - In Blood, Greed and Cyanotic, panes are lighter and their borders brighter.
-- The Performance tiles' graphs run to their edges, and the cards sit 6px apart.
+- The Performance tiles' graphs run to their edges, and the cards sit 4px apart and 8px from the page's edges.
+- Every Performance tile's icon is the same size. In a narrow window a long reading, such as Network's, shrinks its number instead of its icon.
+- The theme menu's divider sits under the themes, above Film Grain and Fonts.
 - The Storage page's bar and status line are darker than the map, and the map has no dark strips between blocks.
 - The pane's top corners curve to match the tabs.
 - The sidebar grip fades out at its ends, as in KillerPDF.
 - The terminal's first row sits 4px below the pane's top edge.
 - The portable copy's PORTABLE link sits in the footer between the version and the copyright, as text instead of a button, and still opens the install dialog.
-- The version, PORTABLE and copyright links in the footer brighten and underline under the pointer and dim while clicked.
+- The version, PORTABLE and copyright links in the footer brighten under the pointer, without an underline, and dim while clicked.
 
 ### Added
 

@@ -724,18 +724,18 @@ namespace KillerShell.Services
             SetIfAbsent("OverflowCornerRadius", new CornerRadius(4));
             SetIfAbsent("OverflowShadowOpacity", 0.5);
             SetIfAbsent("MonitorTileListMargin", new Thickness(8, 0, 4, 8));
-            // The Performance cards sit 6 apart, tighter than the 8 they keep from the pane's edges
-            // (Steve 2026-11-23): 3 around each card, and 5 more inside the pane's edges
+            // The Performance cards sit 4 apart, tighter than the 8 they keep from the pane's edges
+            // (Steve 2026-11-28): 2 around each card, and 6 more inside the pane's edges
             // (MonitorStripMargin above the panels, MonitorPanelsPadding around them), so 8 there.
             // 98SE states its own tile margin and a 0 grid, and both performance insets follow its
             // grid so its cells still run to the pane edge.
             bool gridStated = combined.Contains("MonitorGridMargin");
-            SetIfAbsent("MonitorTileMargin",     new Thickness(3));
+            SetIfAbsent("MonitorTileMargin",     new Thickness(2));
             // The Storage Analyzer map's outer margin. No bottom: the status line under the map is the app
             // footer's height on its own, and 5px more stood it 29px tall beside a 24px footer (Steve, 2026-11-28).
             SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 0));
-            SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(5, 5, 5, 0));
-            SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(5, 0, 5, 5));
+            SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 6, 6, 0));
+            SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 0, 6, 6));
             // The panels' scrollbar lies over that 8px right gutter instead of taking a column of its own, so the
             // cards line up with the strip's tiles above. 98SE's cells run to the pane edge with no gutter, so its
             // Win98 bar keeps its column.

@@ -18,7 +18,15 @@ namespace KillerShell.Shell
         private void SyncAssocCard()
         {
             if (_appSettings is not { } dlg) return;
-            dlg.AssocExtList.Text = string.Join("  ", App.TextExtensions);
+            // One block per extension, so a line only ever breaks between two of them. As one string,
+            // the narrow column broke ".properties" after its "p".
+            dlg.AssocExtList.Children.Clear();
+            foreach (string ext in App.TextExtensions)
+            {
+                var item = new System.Windows.Controls.TextBlock { Text = ext, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
+                item.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TextBrush");
+                dlg.AssocExtList.Children.Add(item);
+            }
 
             bool user    = App.AssociationsRegistered(machine: false);
             bool machine = App.AssociationsRegistered(machine: true);

@@ -47,6 +47,34 @@ namespace KillerShell.Tools
         }
 
         private SummaryTile? _sumCpu, _sumRam, _sumDisk, _sumNet, _sumGpu;
+        private SummaryIconGroup _summaryIcons = new();
+
+        /// <summary>
+        /// The summary icons show together or not at all. SummaryFit keeps each icon at full size and
+        /// shrinks the number beside it, so a box only drops its icon in a very narrow strip, and then
+        /// every box drops it rather than one box standing out (Steve, 2026-11-28).
+        /// A box's own size never depends on the shared one, so the smallest settles in one pass.
+        /// </summary>
+        private sealed class SummaryIconGroup
+        {
+            private readonly List<SummaryHeader> _headers = [];
+            private double _shown = Services.SummaryFit.IconLargest;
+
+            internal void Add(SummaryHeader header) => _headers.Add(header);
+
+            /// <summary>The size every box shows. When it changes, the other boxes measure again.</summary>
+            internal double Settle(SummaryHeader asking)
+            {
+                double smallest = _headers.Min(h => h.WantedIcon);
+                if (smallest != _shown)
+                {
+                    _shown = smallest;
+                    foreach (var other in _headers)
+                        if (!ReferenceEquals(other, asking)) other.InvalidateMeasure();
+                }
+                return _shown;
+            }
+        }
 
         private MetricTile? _cpuTile, _ramTile;
         private readonly List<MetricTile> _diskTiles = [];
@@ -76,7 +104,7 @@ namespace KillerShell.Tools
             };
             // ShadowScrollViewer draws the edge shadows under the scrollbar (Controls.xaml).
             scroller.SetResourceReference(FrameworkElement.StyleProperty, "ShadowScrollViewer");
-            // MonitorPanelsPadding: 5 a side so the cards' own 3px MonitorTileMargin lands their
+            // MonitorPanelsPadding: 6 a side so the cards' own 2px MonitorTileMargin lands their
             // edges at 8; 0 on 98SE so the cards run to the pane edge like every other well (the
             // tab strip above runs to the window edge, and anything short of it reads as the
             // right edge being off). It is the panel stack's Margin, so it scrolls with the cards.
@@ -133,6 +161,7 @@ namespace KillerShell.Tools
         {
             ClearCards();   // PerformanceMonitorCards.cs
             _sumCpu = _sumRam = _sumDisk = _sumNet = _sumGpu = null;
+            _summaryIcons = new SummaryIconGroup();
 
             _cpuTile = _tiles.FirstOrDefault(t => t.Kind == MetricKind.Cpu);
             _ramTile = _tiles.FirstOrDefault(t => t.Kind == MetricKind.Ram);
@@ -196,7 +225,7 @@ namespace KillerShell.Tools
 
             // Sized for the widest reading the box can show rather than the one on screen.
             string widest = kind == MetricKind.Network ? FormatThroughput(999.9 * 1024 * 1024) : FormatPercent(100);
-            var header = new SummaryHeader(label, value, icon, widest);
+            var header = new SummaryHeader(label, value, icon, widest, _summaryIcons);
 
             var trace = new Sparkline(_cadence, HistorySamples, fixedScaleMax, brushKey);
             trace.MakeBare();
@@ -262,12 +291,19 @@ namespace KillerShell.Tools
             private string? _measuredFor;
             private double _readingWidth;
 
-            internal SummaryHeader(TextBlock label, TextBlock value, FrameworkElement icon, string widest)
+            private readonly SummaryIconGroup _group;
+
+            /// <summary>The icon size this box could fit on its own, before the strip shares the smallest.</summary>
+            internal double WantedIcon { get; private set; } = Services.SummaryFit.IconLargest;
+
+            internal SummaryHeader(TextBlock label, TextBlock value, FrameworkElement icon, string widest, SummaryIconGroup group)
             {
                 _label = label;
                 _value = value;
                 _icon = icon;
                 _widest = widest;
+                _group = group;
+                group.Add(this);
                 _reading.Children.Add(label);
                 _reading.Children.Add(value);
                 Children.Add(_reading);
@@ -279,6 +315,8 @@ namespace KillerShell.Tools
                 var (icon, size) = double.IsInfinity(availableSize.Width)
                     ? (Services.SummaryFit.IconLargest, Services.SummaryFit.ValueLargest)
                     : Services.SummaryFit.Choose(availableSize.Width - IconInset.Width, ReadingWidth());
+                WantedIcon = icon;
+                icon = _group.Settle(this);
 
                 // Changed only when they differ: each change costs another layout pass.
                 if (_value.FontSize != size)

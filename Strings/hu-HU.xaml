@@ -387,17 +387,18 @@
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Fájltársítások</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">Regisztrálja a KillerShellt a Windows rendszeren, hogy az megjelenjen a „Megnyitás ezzel”, a Beállítások alatt az Alapértelmezett alkalmazások alatt, és a jobb gombbal kattintva bármely mappa és meghajtó menüjében.</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">Hozzáadja a KillerShellt a „Megnyitás ezzel” listához, az Alapértelmezett alkalmazásokhoz és a mappák jobb gombos menüjéhez.</sys:String>
     <sys:String x:Key="Str_Assoc_What">SZÖVEGTÍPUSOK</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">A .bat, .cmd és .reg ehelyett egy &quot;Szerkesztés KillerShell-lel&quot; sort kap. A dupla kattintásuk továbbra is futtatja vagy összevonja őket, mert csendesen változtatva így veszít valaki egy délutánt.</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">Regisztráljon minden felhasználó számára ezen a számítógépen</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">A .bat, .cmd és .reg helyette &quot;Szerkesztés KillerShell-lel&quot; sort kap, így a dupla kattintás továbbra is futtatja őket.</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">Regisztrálás minden felhasználónak</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">Futtassa a KillerShellt rendszergazdaként az összes felhasználó regisztrálásához</sys:String>
     <sys:String x:Key="Str_Assoc_Register">Regisztráció</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">Regisztráció eltávolítása</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Nyissa meg a Windows alapértelmezett alkalmazásait...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">Nem regisztrált. A Windows még egyetlen fájltípushoz sem kínálja a KillerShellt.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">Regisztrált a fiókjához. A Windows nem vált át az alapértelmezett beállítást - válassza ki a KillerShell-t fájltípusonként a Beállításokban.</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">Regisztrálva minden felhasználó számára ezen a számítógépen. A Windows nem vált át az alapértelmezett beállítást - válassza ki a KillerShell-t fájltípusonként a Beállításokban.</sys:String>    <sys:String x:Key="Str_Assoc_Portable">Ez a példány hordozható. Az asszociációk arra mutatnak, ahol ez az .exe jelenleg található, és megszakad, ha áthelyezi vagy törli.</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">Regisztráció törlése</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">Alapértelmezett alkalmazások...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">Nincs regisztrálva.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">Regisztrálva az Ön számára. Az alapértelmezéseket a Beállításokban válassza ki.</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">Regisztrálva minden felhasználónak. Az alapértelmezéseket a Beállításokban válassza ki.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">Hordozható példány, így az .exe áthelyezése megszakítja őket.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Regisztrálva a Windows rendszerrel</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">Regisztráció eltávolítva</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">A Windows nem fogadja el ezt a változtatást</sys:String>

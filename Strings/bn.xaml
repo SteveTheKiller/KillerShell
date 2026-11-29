@@ -252,17 +252,18 @@
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ফাইল অ্যাসোসিয়েশন</sys:String>
-    <sys:String x:Key="Str_Assoc_Intro">KillerShell-কে Windows-এ নিবন্ধন করুন, যাতে এটি “দিয়ে খুলুন” মেনুতে, সেটিংসের ডিফল্ট অ্যাপ তালিকায় এবং যেকোনো ফোল্ডার ও ড্রাইভের ডান ক্লিক মেনুতে দেখা যায়।</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">KillerShell-কে “দিয়ে খুলুন”, ডিফল্ট অ্যাপ এবং ফোল্ডারের ডান ক্লিক মেনুতে যোগ করে।</sys:String>
     <sys:String x:Key="Str_Assoc_What">টেক্সট ধরন</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd ও .reg-এর জন্য বদলে “KillerShell দিয়ে সম্পাদনা করুন” সারিটি যোগ হয়। এগুলিতে ডাবল ক্লিক আগের মতোই সেগুলি চালায় বা মার্জ করে, কারণ চুপচাপ সেটি বদলে দিলে কারও একটা বিকেল নষ্ট হয়।</sys:String>
-    <sys:String x:Key="Str_Assoc_AllUsers">এই পিসির সব ব্যবহারকারীর জন্য নিবন্ধন করুন</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd ও .reg পায় “KillerShell দিয়ে সম্পাদনা করুন”, তাই ডাবল ক্লিকে সেগুলি আগের মতোই চলে।</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">সব ব্যবহারকারীর জন্য নিবন্ধন করুন</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">সব ব্যবহারকারীর জন্য নিবন্ধন করতে KillerShell প্রশাসক হিসেবে চালান</sys:String>
     <sys:String x:Key="Str_Assoc_Register">নিবন্ধন করুন</sys:String>
-    <sys:String x:Key="Str_Assoc_Remove">নিবন্ধন সরান</sys:String>
-    <sys:String x:Key="Str_Assoc_OpenSettings">Windows-এর ডিফল্ট অ্যাপ খুলুন...</sys:String>
-    <sys:String x:Key="Str_Assoc_StateNone">নিবন্ধিত নয়। Windows এখনো কোনো ফাইল ধরনের জন্য KillerShell দেখায় না।</sys:String>
-    <sys:String x:Key="Str_Assoc_StateUser">আপনার অ্যাকাউন্টের জন্য নিবন্ধিত। Windows আপনার হয়ে ডিফল্ট বদলাবে না; সেটিংসে প্রতিটি ফাইল ধরনের জন্য KillerShell নিজে বেছে নিন।</sys:String>
-    <sys:String x:Key="Str_Assoc_StateMachine">এই পিসির সব ব্যবহারকারীর জন্য নিবন্ধিত। Windows আপনার হয়ে ডিফল্ট বদলাবে না; সেটিংসে প্রতিটি ফাইল ধরনের জন্য KillerShell নিজে বেছে নিন।</sys:String>    <sys:String x:Key="Str_Assoc_Portable">এই কপিটি পোর্টেবল। অ্যাসোসিয়েশনগুলি এই .exe ফাইলটি এখন যেখানে আছে সেখানেই নির্দেশ করবে, আর ফাইলটি সরালে বা মুছলে কাজ করবে না।</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">নিবন্ধন বাতিল</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">ডিফল্ট অ্যাপ...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">নিবন্ধিত নয়।</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">আপনার জন্য নিবন্ধিত। সেটিংসে ডিফল্ট বেছে নিন।</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">সব ব্যবহারকারীর জন্য নিবন্ধিত। সেটিংসে ডিফল্ট বেছে নিন।</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">পোর্টেবল কপি, তাই এই .exe সরালে এগুলি কাজ করবে না।</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">Windows-এ নিবন্ধিত হয়েছে</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">নিবন্ধন সরানো হয়েছে</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows সেই পরিবর্তন গ্রহণ করেনি</sys:String>
