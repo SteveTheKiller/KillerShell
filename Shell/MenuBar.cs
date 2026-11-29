@@ -118,9 +118,9 @@ namespace KillerShell.Shell
             }
             SetLocationRow(pane, hidden, animate);   // keeps its own listing-only guard
             // The terminal path can occupy a second row, so restore its measured height.
-            // The editor still has its fixed 32px bar.
+            // The editor keeps its fixed bar height, the 33 FilePane.xaml authors it at.
             if (pane.TerminalBarRow != null) SetBarRow(pane.TerminalBarRow, hidden, animate, double.NaN);
-            if (pane.EditorBarRow   != null) SetBarRow(pane.EditorBarRow,   hidden, animate, 32);
+            if (pane.EditorBarRow   != null) SetBarRow(pane.EditorBarRow,   hidden, animate, 33);
         }
 
         /// <summary>

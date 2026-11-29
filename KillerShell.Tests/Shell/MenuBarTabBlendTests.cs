@@ -30,6 +30,10 @@ public sealed class MenuBarTabBlendTests
         => RuntimeComponentProcess.Run(nameof(MenuBarAnimationScenario));
 
     [Fact]
+    public Task TheEditorBarSlidesLikeTheFolderBar()
+        => RuntimeComponentProcess.Run(nameof(MenuBarEditorSlideScenario));
+
+    [Fact]
     public Task EveryThemeTracksContentAndKeepsTheOtherPaneIndependent()
         => RuntimeComponentProcess.Run(nameof(MenuBarThemeScenario));
 
@@ -180,6 +184,70 @@ public static class MenuBarAnimationScenario
         Assert.Equal(original, MenuBarTabBlendScenario.Paint(tab.Background));
         Assert.Equal(Visibility.Visible, pane.LocationRow.Visibility);
         Assert.InRange(Math.Abs(pane.LocationRow.ActualHeight - openHeight), 0, 1);
+    }
+}
+
+/// <summary>
+/// Alt+M on a document tab glides the editor bar shut and open, the way it glides the folder bar: the bar's
+/// height and the top of the text both pass through in-between positions instead of jumping.
+/// </summary>
+public static class MenuBarEditorSlideScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        ThemeManager.Apply(Theme.TrashPolka);
+        var pane = (FilePane)window.FindName("LeftPane");
+        var editor = new KillerShell.Editing.EditorControl("slide-test.txt");
+        var tab = new SearchTab("Document") { Editor = editor };
+        var folder = pane.Active;
+        pane.Tabs.Add(tab);
+        var report = new System.Collections.Generic.List<string>();
+
+        // Alt+M the way a person presses it: the document focused, tabs on top and along the bottom. One dispatcher
+        // turn after the key the bar must still be visible, partly open and held by a running height animation; a
+        // snap shows up as a bar already collapsed or set straight to its end height. The folder bar is the control.
+        void Settle(int ms)
+        {
+            var clock = System.Diagnostics.Stopwatch.StartNew();
+            ShellWindowFixture.PumpUntil(() => clock.ElapsedMilliseconds >= ms);
+        }
+
+        string Check(string what, FrameworkElement row, bool hidden)
+        {
+            window.SetMenuBar(pane, hidden, animate: true, persist: false);
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
+            // A show starts at 0, so the height says nothing yet; a hide must not have dropped to 0 already.
+            bool moving = row.HasAnimatedProperties && row.Visibility == Visibility.Visible && (!hidden || row.Height > 0.5);
+            string line = $"{what} {(hidden ? "hide" : "show")}: animated {row.HasAnimatedProperties}, "
+                        + $"{row.Visibility}, height {row.Height:0.#}" + (moving ? "" : "  <-- snapped");
+            Settle(500);
+            return line;
+        }
+
+        foreach (bool bottom in new[] { false, true })
+        {
+            window.SetTabPlacement(bottom, persist: false);
+            string where = bottom ? "tabs below" : "tabs on top";
+
+            MenuBarTabBlendScenario.SelectTab(pane, tab);
+            window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
+            window.UpdateLayout();
+            Settle(300);
+            System.Windows.Input.Keyboard.Focus(editor.TextArea);
+            Settle(100);
+            report.Add(Check(where + ", editor", pane.EditorBarRow, hidden: true));
+            report.Add(Check(where + ", editor", pane.EditorBarRow, hidden: false));
+
+            MenuBarTabBlendScenario.SelectTab(pane, folder);
+            window.UpdateLayout();
+            Settle(300);
+            report.Add(Check(where + ", folder", pane.LocationRow, hidden: true));
+            report.Add(Check(where + ", folder", pane.LocationRow, hidden: false));
+        }
+
+        Assert.False(report.Any(line => line.Contains("snapped")), string.Join(Environment.NewLine, report));
     }
 }
 
