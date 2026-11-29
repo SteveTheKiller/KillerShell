@@ -30,6 +30,64 @@ public sealed class TabCardTests
     [Fact]
     public Task TheOverflowDropdownDoesNotWaitOnReachabilityProbes()
         => RuntimeComponentProcess.Run(nameof(TabOverflowBlockedProbeScenario));
+
+    [Fact]
+    public Task OverflowRowsWithTheSameTitleNameTheirFolder()
+        => RuntimeComponentProcess.Run(nameof(TabOverflowSameTitleScenario));
+}
+
+public static class TabOverflowSameTitleScenario
+{
+    public static void Run()
+    {
+        System.IO.Packaging.PackUriHelper.Create(new Uri("application:///"));
+        var app = RuntimeComponentProcess.StartApplication();
+        MainWindow? window = null;
+        string root = Path.Combine(Path.GetTempPath(), "ks-overflow-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            ThemeManager.GetSetting = key => key switch
+            {
+                "HomeFolder" => Path.GetTempPath(),
+                "RememberTabs" => "0",
+                "CheckForUpdatesOnStartup" => "0",
+                "CloseToTray" => "0",
+                _ => null,
+            };
+            ThemeManager.Initialize();
+            window = new MainWindow();
+            var pane = (FilePane)window.FindName("LeftPane");
+            string first = Directory.CreateDirectory(Path.Combine(root, "one", "Documents")).FullName;
+            string second = Directory.CreateDirectory(Path.Combine(root, "two", "Documents")).FullName;
+            string other = Directory.CreateDirectory(Path.Combine(root, "Pictures")).FullName;
+
+            pane.Tabs.Clear();
+            foreach (var (title, folder) in new[] { ("Documents", first), ("Documents", second), ("Pictures", other) })
+                pane.Tabs.Add(new SearchTab(title) { IsBrowsing = true, CurrentFolder = folder, IsStripVisible = false });
+
+            var menu = window.BuildTabOverflowMenu(pane);
+            string Words(MenuItem item)
+                => string.Concat(((DockPanel)item.Header).Children.OfType<TextBlock>().Single().Inlines
+                    .OfType<System.Windows.Documents.Run>().Select(r => r.Text));
+            var rows = menu.Items.OfType<MenuItem>().Select(Words).ToArray();
+
+            // Home is written as ~, as the tab titles write it.
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            string Short(string path) => path.StartsWith(home, StringComparison.OrdinalIgnoreCase)
+                ? "~" + path.Substring(home.Length) : path;
+            Assert.Equal(3, rows.Length);
+            Assert.Equal("Documents  " + Short(Path.Combine(root, "one")), rows[0]);
+            Assert.Equal("Documents  " + Short(Path.Combine(root, "two")), rows[1]);
+            Assert.Equal("Pictures", rows[2]);
+            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.IsType<Image>(item.Icon));
+        }
+        finally
+        {
+            window?.Close();
+            app.Shutdown();
+            try { Directory.Delete(root, true); } catch (IOException) { }
+        }
+    }
 }
 
 public static class TabOverflowBlockedProbeScenario
@@ -75,7 +133,10 @@ public static class TabOverflowBlockedProbeScenario
             Assert.Equal(20, menu.Items.OfType<MenuItem>().Count());
             Assert.True(elapsed.ElapsedMilliseconds < 100,
                 "The overflow dropdown waited " + elapsed.ElapsedMilliseconds + " ms on reachability probes.");
-            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.IsType<System.Windows.Shapes.Ellipse>(item.Icon));
+            // Each row starts on the folder art the strip uses, never a status dot, and keeps it
+            // while its probe is still out.
+            var folderArt = IconCache.Art("folder_icon");
+            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.Same(folderArt, Assert.IsType<Image>(item.Icon).Source));
         }
         finally
         {

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 using KillerShell.Models;
 
 // Tab lifecycle + the KillerPDF-style tab strip physics. Partial of MainWindow.
@@ -526,28 +527,36 @@ namespace KillerShell.Shell
                 PlacementTarget = p.TabOverflowBtn,
             };
             var pending = new List<(MenuItem Item, SearchTab Tab, int Size)>();
+            var hidden = p.Tabs.Where(t => !t.IsStripVisible).ToList();
+            // Two rows with the same title (two "Documents" folders on different drives) are told
+            // apart by the folder each one sits in, as a muted second part of the row. A title that
+            // already spells out its path ("~\Documents") needs no help.
+            var sharedNames = new HashSet<string>(hidden.GroupBy(t => t.Title.Trim(), StringComparer.OrdinalIgnoreCase)
+                .Where(g => g.Count() > 1).Select(g => g.Key), StringComparer.OrdinalIgnoreCase);
 
-            foreach (var t in p.Tabs)
+            foreach (var t in hidden)
             {
-                if (t.IsStripVisible) continue;
-
                 var tab = t;   // captured per row, not per loop
 
                 // A close X at the END of the row, like KillerPDF's recent-documents dropdown, so
                 // a tab can be shut from the list without switching to it first. The header
                 // becomes a DockPanel rather than a string: the title takes the remaining width
                 // and the X docks right, so every row's X lines up.
+                // The tab's own close: the same "x" at the tab's 17 in its 24px box. The negative
+                // top and bottom margins keep the row as tall as any other menu row, since a 24px
+                // box laid out at full height made every row 38px with the words floating in it.
+                // The lowercase x sits on the text's baseline, 2px under the row's middle, so the
+                // box rides 2px high; and it reaches 8px past the row so the glyph, not its empty
+                // box, ends the same 16px from the card's edge as the icon starts from the other.
                 var closeBtn = new Button
                 {
                     Content = "x",
                     Style = (Style)FindResource("DangerButton"),
-                    // 18px, so a row is as tall as any other menu row: a 26px button made every
-                    // row 38px with the words floating in the middle of it.
-                    Width = 18,
-                    Height = 18,
-                    FontSize = 12,
+                    Width = 24,
+                    Height = 24,
+                    FontSize = 17,
                     Padding = new Thickness(0),
-                    Margin = new Thickness(16, 0, 0, 0),
+                    Margin = new Thickness(12, -6, -8, -2),
                     FocusVisualStyle = null,
                     VerticalAlignment = VerticalAlignment.Center,
                     ToolTip = TryFindResource("Str_TT_CloseTab"),
@@ -562,8 +571,16 @@ namespace KillerShell.Shell
                     // the tab's own icon is already using, and the two cannot both show.
                     FontWeight = tab.IsActive ? FontWeights.Bold : FontWeights.Normal,
                 };
+                if (sharedNames.Contains(tab.Title.Trim()) && OverflowParent(tab) is { } parent)
+                {
+                    var where = new System.Windows.Documents.Run("  " + parent) { FontWeight = FontWeights.Normal };
+                    where.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "MutedTextBrush");
+                    label.Inlines.Add(where);
+                }
 
-                var row = new DockPanel { LastChildFill = true, MinWidth = 160, Margin = new Thickness(8, 0, 0, 0) };
+                // 8px from the icon to the words; the header column sizes to the widest row, so
+                // the X sits 12px past the longest title and every X lines up under it.
+                var row = new DockPanel { LastChildFill = true, Margin = new Thickness(8, 0, 0, 0) };
                 DockPanel.SetDock(closeBtn, Dock.Right);
                 row.Children.Add(closeBtn);
                 row.Children.Add(label);
@@ -571,9 +588,11 @@ namespace KillerShell.Shell
                 var item = new MenuItem
                 {
                     Header = row,
-                    Icon = NeutralTabIcon(tab, 16)   // below
+                    Icon = OverflowArt(tab, out bool folder),   // below
+                    // 8px each side, the same as the menu's 8px around its rows.
+                    Padding = new Thickness(8, 6, 8, 6),
                 };
-                pending.Add((item, tab, 16));
+                if (folder) pending.Add((item, tab, 16));
 
                 var capturedTab = tab;
                 closeBtn.Click += (s, e) =>
@@ -646,6 +665,41 @@ namespace KillerShell.Shell
                 }
                 catch (Exception ex) when (ex is InvalidOperationException or TaskCanceledException) { }
             });
+        }
+
+        private static readonly TabFolderIconConverter StripIcon = new();
+
+        /// <summary>
+        /// An overflow row's icon: the very picture the tab strip gives the tab, at 16. A folder
+        /// tab starts on the generic folder art and is marked so ResolveOverflowIcons swaps in its
+        /// real folder icon off the UI thread, because the strip's converter checks the folder on
+        /// disk and a dead network path would hold the dropdown back.
+        /// </summary>
+        private FrameworkElement OverflowArt(SearchTab tab, out bool folder)
+        {
+            bool tool = tab.IsTerminal || tab.IsEditor || tab.IsProcessList || tab.IsEventViewer
+                || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer;
+            folder = !tool && tab.IsBrowsing && !tab.IsSearching && !string.IsNullOrEmpty(tab.CurrentFolder)
+                && !IsThisPc(tab.CurrentFolder);
+            var source = folder
+                ? Services.IconCache.Art("folder_icon")
+                : StripIcon.Convert(tab, typeof(ImageSource), null!, System.Globalization.CultureInfo.InvariantCulture) as ImageSource;
+            if (source == null) return NeutralTabIcon(tab, 16);
+            var image = new Image { Width = 16, Height = 16, Source = source, Stretch = Stretch.Uniform };
+            RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
+            return image;
+        }
+
+        /// <summary>The folder a browsing tab's folder sits in, home written as ~, or null.</summary>
+        private static string? OverflowParent(SearchTab tab)
+        {
+            if (string.IsNullOrEmpty(tab.CurrentFolder)) return null;
+            string? parent = System.IO.Path.GetDirectoryName(tab.CurrentFolder.TrimEnd('\\'));
+            if (string.IsNullOrEmpty(parent)) return null;
+            string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+            if (home.Length > 0 && parent!.StartsWith(home, StringComparison.OrdinalIgnoreCase))
+                parent = "~" + parent.Substring(home.Length);
+            return parent;
         }
 
         internal Func<string, bool, bool> TabIconPathExists { get; set; } = (path, isDirectory) =>

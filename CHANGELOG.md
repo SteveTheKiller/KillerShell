@@ -79,6 +79,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The pane's top corners curve to match the tabs.
 - The sidebar grip fades out at its ends, as in KillerPDF.
 - The tab overflow chevron is a plain chevron like the sidebar's. It takes the accent color on hover and while its list is open. The list's rows are as tall as other menu rows.
+- The tab overflow list shows each tab's own icon from the tab strip and the tab's close X. Its rows sit 8px in from every edge, centered on one line. Two tabs with the same title show the folder each one is in.
 - Alt+B shows or hides the side panels, beside Alt+M for the menubar, instead of Ctrl+Shift+B.
 - Right-clicking a box in Performance's top row offers only Minimize.
 - The terminal's first row sits 4px below the pane's top edge.
