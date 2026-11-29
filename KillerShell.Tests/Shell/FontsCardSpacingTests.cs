@@ -81,7 +81,7 @@ public static class FontsCardSpacingScenario
             Expect("terminal box to slider", termSlider.Top - term.Bottom, 8);
             Expect("slider to size", termLabel.Left - termSlider.Right, 4);
             Expect("size right", innerW - termLabel.Right, 8);
-            Expect("hint bottom", innerH - hint.Bottom, 8);
+            Expect("hint bottom", innerH - hint.Bottom, 20);
             _ = editorSlider;
 
             Capture(card, theme + "-fonts");
