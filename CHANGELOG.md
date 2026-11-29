@@ -73,6 +73,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The theme menu ends with Fonts, so it is no wider than its theme list. File associations moved to App Settings.
 - Ctrl+, opens App Settings. Editing your PowerShell profile moved to Ctrl+Alt+,.
 - The keyboard shortcuts card scrolls as one page, as in KillerPDF. Its title row and closing hint scroll with the list instead of sitting in fixed bands above and below it.
+- The About card's info panel sits 8px from the card's sides and foot, without the tall gap underneath.
 
 ### Added
 

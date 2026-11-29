@@ -1705,8 +1705,8 @@
                              98SE states extra TOP inset so the wordmark gets breathing room under
                              the caption band. -->
                         <StackPanel Margin="{DynamicResource AboutContentMargin}">
-                        <!-- 4 in from the card's sides, the family gutter (8 until KillerPDF 1.9.7). -->
-                        <StackPanel Margin="4,10,4,12">
+                        <!-- 8 in from the card's sides and foot, as KillerPDF's About: no chin. -->
+                        <StackPanel Margin="8,10,8,8">
                             <!-- Header: icon left, wordmark (links to the site) + tagline right.
                                  Width is pinned to the info panel below so the tagline wraps
                                  instead of widening the card - the SHA-256 line stays the driver. -->
