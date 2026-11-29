@@ -172,10 +172,10 @@
                         </CheckBox>
                         <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsText}" Margin="0,4,0,6"/>
                         <WrapPanel>
+                            <!-- One button: Register while nothing is registered, Unregister once it is
+                                 (AssociationsCard.cs SyncAssocCard sets the label). -->
                             <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
                                     Content="{DynamicResource Str_Assoc_Register}"/>
-                            <Button x:Name="AssocRemoveBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
-                                    Content="{DynamicResource Str_Assoc_Remove}"/>
                             <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
                                     Content="{DynamicResource Str_Assoc_OpenSettings}"/>
                         </WrapPanel>

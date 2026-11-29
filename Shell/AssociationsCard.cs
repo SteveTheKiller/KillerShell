@@ -37,7 +37,9 @@ namespace KillerShell.Shell
             dlg.AssocAllUsers.IsChecked = machine;
             dlg.AssocAllUsers.ToolTip   = IsElevated ? null : Loc("Str_Assoc_NeedsAdmin");
 
-            dlg.AssocRemoveBtn.IsEnabled = user || machine;
+            // One button that says what it will do: Register, or Unregister once either scope holds it.
+            dlg.AssocRegisterBtn.SetResourceReference(System.Windows.Controls.ContentControl.ContentProperty,
+                user || machine ? "Str_Assoc_Remove" : "Str_Assoc_Register");
 
             dlg.AssocStatus.Text =
                 machine ? Loc("Str_Assoc_StateMachine")
@@ -48,6 +50,12 @@ namespace KillerShell.Shell
             // may well delete or move tomorrow. Not blocked - a portable copy on a stick is a
             // legitimate thing to want associations for - but it is worth saying out loud.
             if (App.IsPortable()) dlg.AssocStatus.Text += "\n" + Loc("Str_Assoc_Portable");
+        }
+
+        private void AssocToggle_Click(object sender, RoutedEventArgs e)
+        {
+            if (App.AssociationsRegistered(machine: false) || App.AssociationsRegistered(machine: true)) AssocRemove_Click(sender, e);
+            else AssocRegister_Click(sender, e);
         }
 
         private void AssocRegister_Click(object sender, RoutedEventArgs e)
