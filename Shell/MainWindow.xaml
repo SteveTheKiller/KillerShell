@@ -691,46 +691,24 @@
                          its own - F7 is the editor key and it belongs to the row you have
                          selected; this is the one way in that starts from nothing, and nothing
                          is written to disk until the first save asks where it goes. -->
+                    <!-- Right-click: the editor rail card (EditorTabs.cs FillEditorRailCard). -->
                     <Button x:Name="NewDocRailBtn" Style="{StaticResource RailButton}" Content="&#xE70F;"
-                            FontSize="12" Margin="0,0,0,10" Click="NewDoc_Click"
-                            ToolTip="{DynamicResource Str_TT_NewDoc}"/>
-                    <!-- E756 (command prompt): opens a PowerShell here on a left click, and
-                         right-click picks the shell. Four rows rather than four rail icons -
-                         the rail is family furniture and a column of near-identical prompts
-                         would read as clutter, while the pair you actually reach for most is
-                         one click and one chord away regardless (F8 / Ctrl+F8). -->
+                            FontSize="12" Margin="0,0,0,10" Click="NewDoc_Click" ContextMenuOpening="EditorRail_Opening"
+                            ToolTip="{DynamicResource Str_TT_NewDoc}">
+                        <Button.ContextMenu>
+                            <ContextMenu Style="{StaticResource CardMenu}"/>
+                        </Button.ContextMenu>
+                    </Button>
+                    <!-- E756 (command prompt): opens the default shell here on a left click, and
+                         right-click opens the terminal rail card (TerminalProfiles.cs
+                         FillTerminalRailCard): the profiles, the elevated shells, the PowerShell
+                         profile list and the profile manager, built as it opens so a shell
+                         installed mid-session shows up. -->
                     <Button x:Name="TerminalRailBtn" Style="{StaticResource RailButton}" Content="&#xE756;"
-                            FontSize="12" Margin="0,0,0,10" Click="TerminalRail_Click" ContextMenuOpening="RailMenu_Opening"
+                            FontSize="12" Margin="0,0,0,10" Click="TerminalRail_Click" ContextMenuOpening="TerminalRail_Opening"
                             ToolTip="{DynamicResource Str_TT_Terminal}">
                         <Button.ContextMenu>
-                            <ContextMenu>
-                                <MenuItem Header="{DynamicResource Str_Term_Profiles}" SubmenuOpened="LaunchProfiles_Opened">
-                                    <MenuItem/>
-                                </MenuItem>
-                                <MenuItem Header="{DynamicResource Str_Term_ManageProfiles}" Click="ManageTerminalProfiles_Click"/>
-                                <MenuItem Header="{DynamicResource Str_Term_PowerShellAdmin}" Click="RailShellPsAdmin_Click" InputGestureText="Ctrl+F8">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuGlyph}" Text="&#xE7EF;"/></MenuItem.Icon>
-                                </MenuItem>
-                                <Separator/>
-                                <MenuItem Header="{DynamicResource Str_Term_Cmd}" Click="RailShellCmd_Click" InputGestureText="Shift+F8">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuGlyph}" Text="&#xE756;"/></MenuItem.Icon>
-                                </MenuItem>
-                                <MenuItem Header="{DynamicResource Str_Term_CmdAdmin}" Click="RailShellCmdAdmin_Click" InputGestureText="Ctrl+Shift+F8">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuGlyph}" Text="&#xE7EF;"/></MenuItem.Icon>
-                                </MenuItem>
-                                <Separator/>
-                                <!-- Rows are built as the submenu OPENS (ProfileMenu.cs), from
-                                     the PowerShell hosts actually installed - PowerShell 7 gets
-                                     installed on a machine mid-session often enough that a fixed
-                                     pair would go on lying for the rest of the session. The
-                                     placeholder child is what makes WPF draw the arrow and fire
-                                     SubmenuOpened at all; it is replaced before it is seen. -->
-                                <MenuItem Header="{DynamicResource Str_Prof_Edit}" InputGestureText="Ctrl+Alt+,"
-                                          SubmenuOpened="RailProfileMenu_Opened">
-                                    <MenuItem.Icon><a11y:Glyph Style="{StaticResource MenuGlyph}" Text="&#xE70F;"/></MenuItem.Icon>
-                                    <MenuItem/>
-                                </MenuItem>
-                            </ContextMenu>
+                            <ContextMenu Style="{StaticResource CardMenu}"/>
                         </Button.ContextMenu>
                     </Button>
                     <!-- System tools share one rail button; right-click offers elevated actions. -->

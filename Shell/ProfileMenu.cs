@@ -11,9 +11,9 @@ using KillerFamily.Accessibility;
 // Three ways in, because this is a thing a field tech does on a machine they have just sat down
 // at and does not want to go looking for:
 //
-//   rail button, right-click     the shell menu already there, under the four prompts
+//   rail button, right-click     the terminal rail card's profile tile (TerminalProfiles.cs)
 //   inside a shell, right-click  the terminal's own menu (Terminal/TerminalMenu.cs)
-//   Ctrl+comma                   the settings chord, from anywhere in the window
+//   Ctrl+Alt+comma               from anywhere in the window (plain Ctrl+comma is App Settings)
 //
 // The rows are built from the hosts actually INSTALLED rather than being a fixed pair. On a
 // machine with no PowerShell 7 a "PowerShell 7" row would either open the wrong file or do
@@ -137,15 +137,6 @@ namespace KillerShell.Shell
             if (hosts.Count == 0) { SetTabStatusKey(_active, "Str_Prof_None"); return; }
 
             OpenProfile(hosts[0]);
-        }
-
-        // ═══════════════════════════════════════════════════════════
-        //  THE RAIL MENU
-        // ═══════════════════════════════════════════════════════════
-        /// <summary>Fill the rail button's profile submenu as it opens (MainWindow.xaml).</summary>
-        internal void RailProfileMenu_Opened(object sender, RoutedEventArgs e)
-        {
-            if (sender is MenuItem parent) BuildProfileMenu(parent);
         }
     }
 }

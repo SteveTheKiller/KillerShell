@@ -119,7 +119,7 @@ namespace KillerShell.Shell
 
             var folderVerbs = new[]
             {
-                Tile("explorer", "\uE838", "Str_Menu_ShowExplorer", "Str_Card_Explorer", "F6", MenuShowInExplorer_Click, onItem),
+                Tile("explorer", "\uE838", "Str_Menu_ShowExplorer", "Str_Storage_RevealExplorer", "F6", MenuShowInExplorer_Click, onItem),
                 Tile("terminal", "\uE756", "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", MenuTerminal_Click, folder != null),
                 Tile("search", "\uE721", "Str_Menu_SearchHere", "Str_Card_Search", "F3", MenuSearchHere_Click, folder != null),
             };

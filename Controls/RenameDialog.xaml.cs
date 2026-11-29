@@ -30,6 +30,15 @@ namespace KillerShell
             return dlg;
         }
 
+        /// <summary>The same prompt, naming a file that is about to be made (the editor rail card's New file here).</summary>
+        internal static RenameDialog ForNewFile(string suggestedName)
+        {
+            var dlg = new RenameDialog(suggestedName);
+            dlg.PromptText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, "Str_Fo_NewFileTitle");
+            dlg.OkButton.SetResourceReference(ContentProperty, "Str_Btn_Create");
+            return dlg;
+        }
+
         public RenameDialog(string currentName)
         {
             InitializeComponent();

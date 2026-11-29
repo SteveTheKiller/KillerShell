@@ -26,9 +26,36 @@ namespace KillerShell.Shell
             parent.Items.Add(manage);
         }
 
-        private void LaunchProfiles_Opened(object sender, RoutedEventArgs e)
+        /// <summary>
+        /// The rail terminal button's right-click card, a tile card like the app's others (Steve, 2026-11-28): a tile
+        /// per shown profile, the two elevated shells, the PowerShell profile list and the profile manager.
+        /// </summary>
+        internal void FillTerminalRailCard(ContextMenu menu)
         {
-            if (sender is MenuItem menu) BuildTerminalProfiles(menu, _active.LaunchProfile?.BrowsePath(_active.CurrentFolder) ?? _active.CurrentFolder);
+            string? folder = _active.LaunchProfile?.BrowsePath(_active.CurrentFolder) ?? _active.CurrentFolder;
+            string defaultId = Services.ThemeManager.GetSetting("DefaultTerminalProfile") ?? "pwsh";
+            var card = Controls.CardMenus.Prepare(menu);
+            card.Tag = "terminalrail";
+            Controls.CardMenus.WatchKeyboardStart(card);
+            var shells = TerminalProfileStore.Load().Where(entry => !entry.Hidden).Select(entry =>
+                new KillerFamily.Controls.CardTile("", entry.Name,
+                    entry.Id == defaultId ? "F8" : entry.Id == "cmd" ? "Shift+F8" : null,
+                    () => OpenShell(entry.Resolve(), entry.StartFolder.Length > 0 ? null : folder)) { Id = entry.Id }).ToList();
+            var more = new[]
+            {
+                Controls.CardMenus.Tile("psadmin", 0xE7EF, "Str_Term_PowerShellAdmin", null, "Ctrl+F8", () => RailShellPsAdmin_Click(this, new RoutedEventArgs())),
+                Controls.CardMenus.Tile("cmdadmin", 0xE7EF, "Str_Term_CmdAdmin", null, "Ctrl+Shift+F8", () => RailShellCmdAdmin_Click(this, new RoutedEventArgs())),
+                Controls.CardMenus.LiveFlyout(card, "profile", "", Loc("Str_Prof_Edit"), "Ctrl+Alt+,", BuildProfileMenu),
+                Controls.CardMenus.Tile("manage", 0xE713, "Str_Term_ManageProfiles", "Str_Term_Profiles", null,
+                    () => Dispatcher.BeginInvoke(new System.Action(() => ManageTerminalProfiles_Click(this, new RoutedEventArgs())))),
+            };
+            card.Items.Add(Controls.CardMenus.Tiles(card, shells, more));
+        }
+
+        private void TerminalRail_Opening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+        {
+            FillTerminalRailCard(TerminalRailBtn.ContextMenu);
+            RailMenu_Opening(TerminalRailBtn, e);
         }
 
         private void ManageTerminalProfiles_Click(object sender, RoutedEventArgs e)

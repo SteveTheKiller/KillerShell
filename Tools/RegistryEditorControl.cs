@@ -446,6 +446,7 @@ namespace KillerShell.Tools
                 Background = Brushes.Transparent,
             };
             findBox.SetResourceReference(TextBox.ForegroundProperty, "TextBrush");
+            findBox.SetResourceReference(KillerFamily.Controls.InputContentHost.HintProperty, "Str_Card_Search");
             findBox.TextChanged += (_, _) => { _lastFindNode = null; _lastFindValue = null; };
             findBox.KeyDown += (_, e) =>
             {
@@ -1231,7 +1232,7 @@ namespace KillerShell.Tools
                     NewValue("Str_Menu_RegNewQWord", RegistryValueKind.QWord, "qword"),
                 ]),
                 KillerShell.Controls.CardMenus.Tile("rename", 0xE8AC, "Str_Menu_RegRename", "Str_Card_Rename", "F2", () => RenameKeyNode(node), !node.IsRoot),
-                KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Menu_RegCopyPath", "Str_Card_Path", "Ctrl+C",
+                KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Menu_RegCopyPath", "Str_Storage_CopyPath", "Ctrl+C",
                     () => CopyToClipboard(node.FullPath, "Str_RegEd_PathCopied")),
                 KillerShell.Controls.CardMenus.Tile("copyname", 0xE8C8, "Str_Menu_RegCopyName", "Str_Card_Name", null,
                     () => CopyToClipboard(node.Name, "Str_RegEd_NameCopied")),

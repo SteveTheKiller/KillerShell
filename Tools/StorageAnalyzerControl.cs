@@ -1032,7 +1032,15 @@ namespace KillerShell.Tools
             private sealed class MapLayer : FrameworkElement
             {
                 private readonly StorageAnalyzerControl _o;
-                internal MapLayer(StorageAnalyzerControl o) => _o = o;
+                // Cached as a bitmap: a hover or selection repaints the overlay above, and without the
+                // cache every such repaint made the render thread rasterize the map's 200k+ rectangles
+                // under it again, which showed as a long lag on a click (Steve, 2026-11-28). The cache
+                // is rebuilt only when the map itself is invalidated (a zoom, a filter, a resize).
+                internal MapLayer(StorageAnalyzerControl o)
+                {
+                    _o = o;
+                    CacheMode = new BitmapCache { SnapsToDevicePixels = true };
+                }
                 protected override void OnRender(DrawingContext dc) => _o.RenderMap(dc, RenderSize);
             }
 
@@ -1435,11 +1443,11 @@ namespace KillerShell.Tools
             // them, so both carry it. Tiles for an item stay in place, dimmed, on empty space.
             menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu,
             [
-                KillerShell.Controls.CardMenus.Tile("opentab", 0xE8DA, "Str_Storage_OpenInTab", "Str_Card_NewTab", "Shift+Enter",
+                KillerShell.Controls.CardMenus.Tile("opentab", 0xE8DA, "Str_Storage_OpenInTab", "Str_Card_OpenFolder", "Shift+Enter",
                     () => { if (n != null) OpenNodeInTab(n); }, n != null),
-                KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", "Str_Card_Explorer", "F6",
+                KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", null, "F6",
                     () => { if (n != null) RevealNode(n); }, n != null),
-                KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Storage_CopyPath", "Str_Card_Path", "Ctrl+Shift+C",
+                KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Storage_CopyPath", null, "Ctrl+Shift+C",
                     () => { if (n != null) CopyNodePath(n); }, n != null),
                 KillerShell.Controls.CardMenus.Tile("bytype", 0xE8FD, "Str_Storage_ColorByType", null, "C",
                     () => SetColorMode(byFolder: false), on: !_colorByFolder),

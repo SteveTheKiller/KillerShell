@@ -982,7 +982,8 @@ namespace KillerShell
         // THIS pane, not the focused one: the right-click can land on the unfocused pane's bar,
         // and hiding the other pane's bar in response would be exactly the cross-pane bug class
         // the zoom box already had.
-        // The bars' card: one tile, Hide menu bar, with Alt+M (the only way back) under it.
+        // The bars' card (Steve, 2026-11-28: it held only Hide menu bar): the bar itself, with Alt+M (the only way
+        // back) under it; the window's layout and settings; and Run, the same prompt as the title bar card's.
         private void BarMenu_Opened(object s, RoutedEventArgs e)
         {
             var menu = CardMenus.Prepare((ContextMenu)s);
@@ -990,6 +991,12 @@ namespace KillerShell
             menu.Items.Add(CardMenus.Tiles(menu, new[]
             {
                 CardMenus.Tile("hidemenubar", 0xE7B3, "Str_Menu_HideMenuBar", null, "Alt+M", () => Owner.HideMenuBarFor(this)),
+                CardMenus.Tile("dualpane", 0xE89F, "Str_Menu_DualPane", null, "F10", Owner.ToggleDualPane, on: Owner.DualPane),
+                CardMenus.Tile("newwindow", 0xE78B, "Str_Sys_NewWindow", null, "Ctrl+N", Owner.OpenNewWindow),
+            }, new[]
+            {
+                CardMenus.Tile("run", 0xE7AC, "Str_Run_Tile", null, null, Owner.ShowRunDialog),
+                CardMenus.Tile("settings", 0xE713, "Str_Sys_Settings", null, "Ctrl+,", Owner.ShowAppSettings),
             }));
         }
 

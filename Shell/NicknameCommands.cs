@@ -106,15 +106,15 @@ namespace KillerShell.Shell
                 locked: ["newtab", "remove"],
                 spares: ["terminaladmin", "analyze"],
             [
-                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_NewTab", () => OpenFolderInNewTab(path), folder),
-                Tile("explorer", 0xE838, "Str_Menu_ShowExplorer", "Str_Card_Explorer", () => ShowFolderInExplorer(path), folder),
+                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", () => OpenFolderInNewTab(path), folder),
+                Tile("explorer", 0xE838, "Str_Menu_ShowExplorer", "Str_Storage_RevealExplorer", () => ShowFolderInExplorer(path), folder),
                 Tile("search", 0xE721, "Str_Menu_SearchHere", "Str_Card_Search", () => SearchInFolder(path), folder),
                 Tile("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal",
                     () => OpenShell(Terminal.TerminalProfileStore.ForFolder(path), path), folder),
                 // E7EF (admin shield), not the plain E756: two identical icons on two actions read as one.
                 Tile("terminaladmin", 0xE7EF, "Str_Menu_OpenTerminalAdmin", null, () => BookmarkTerminalAdmin_Click(row, e), folder),
                 Tile("analyze", 0xEDA2, "Str_Menu_AnalyzeStorage", null, () => BookmarkAnalyze_Click(row, e), folder),
-                Tile("copypath", 0xE8C8, "Str_Menu_CopyPath", "Str_Card_Path", () => PutOnClipboard(path, "Str_Status_Copied", "1"), folder),
+                Tile("copypath", 0xE8C8, "Str_Menu_CopyPath", "Str_Storage_CopyPath", () => PutOnClipboard(path, "Str_Status_Copied", "1"), folder),
                 Tile("nick", 0xE8EC, nicknamed ? "Str_Menu_ChangeNickname" : "Str_Menu_AddNickname", null, () => EditNickname(path), folder),
                 Tile("nickdel", 0xE738, "Str_Menu_RemoveNickname", null, () => RemoveNickname(path), nicknamed),
                 Tile("properties", 0xE946, "Str_Menu_Properties", null, () => BookmarkProperties_Click(row, e), folder),

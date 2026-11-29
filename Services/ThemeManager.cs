@@ -731,8 +731,9 @@ namespace KillerShell.Services
             // grid so its cells still run to the pane edge.
             bool gridStated = combined.Contains("MonitorGridMargin");
             SetIfAbsent("MonitorTileMargin",     new Thickness(3));
-            // The Storage Analyzer map's outer margin.
-            SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 5));
+            // The Storage Analyzer map's outer margin. No bottom: the status line under the map is the app
+            // footer's height on its own, and 5px more stood it 29px tall beside a 24px footer (Steve, 2026-11-28).
+            SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 0));
             SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(5, 5, 5, 0));
             SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(5, 0, 5, 5));
             // The panels' scrollbar lies over that 8px right gutter instead of taking a column of its own, so the

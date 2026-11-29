@@ -157,6 +157,53 @@ namespace KillerShell.Shell
 
         internal void NewDocAdmin_Click(object sender, RoutedEventArgs e) => NewDocumentAdmin();
 
+        /// <summary>
+        /// The rail pencil's right-click card (Steve, 2026-11-28): a blank document, the admin-save one, and a new
+        /// text file made in the folder the focused pane is showing and opened straight into the editor.
+        /// </summary>
+        internal void FillEditorRailCard(System.Windows.Controls.ContextMenu menu)
+        {
+            var card = Controls.CardMenus.Prepare(menu);
+            card.Tag = "editorrail";
+            Controls.CardMenus.WatchKeyboardStart(card);
+            card.Items.Add(Controls.CardMenus.Tiles(card, new[]
+            {
+                Controls.CardMenus.Tile("newdoc", 0xE70F, "Str_Rail_NewDoc", null, null, NewDocument),
+                Controls.CardMenus.Tile("newdocadmin", 0xE7EF, "Str_Rail_NewDocAdmin", null, "Ctrl+F7", NewDocumentAdmin),
+                Controls.CardMenus.Tile("newfile", 0xE8A5, "Str_Rail_NewFileHere", null, null, NewFileHere, enabled: TargetFolder() != null),
+            }));
+        }
+
+        private void EditorRail_Opening(object sender, System.Windows.Controls.ContextMenuEventArgs e)
+        {
+            FillEditorRailCard(NewDocRailBtn.ContextMenu);
+            RailMenu_Opening(NewDocRailBtn, e);
+        }
+
+        /// <summary>
+        /// A new text file in the folder the focused pane is showing. The name is asked first, starting from the
+        /// first free "New text document.txt", and the file is then made and opened in the editor.
+        /// </summary>
+        internal void NewFileHere()
+        {
+            string? folder = TargetFolder();
+            if (folder == null) { SetTabStatusKey(_active, "Str_Status_PasteNeedsFolder"); return; }
+            string start = Loc("Str_Fo_NewFileName");
+            string stem = Path.GetFileNameWithoutExtension(start), ext = Path.GetExtension(start);
+            for (int n = 2; File.Exists(Path.Combine(folder, start)) || Directory.Exists(Path.Combine(folder, start)); n++)
+                start = stem + " (" + n + ")" + ext;
+            var dlg = RenameDialog.ForNewFile(start);
+            dlg.Owner = this;
+            dlg.ShowDialog();
+            if (!dlg.Confirmed || dlg.NewName.Length == 0) return;
+            if (dlg.NewName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) { SetTabStatusKey(_active, "Str_Status_NewFileBadName"); return; }
+            string path = Path.Combine(folder, dlg.NewName);
+            // Never opened over a file that is already there: this card makes new files, it does not open old ones.
+            if (File.Exists(path) || Directory.Exists(path)) { SetTabStatusKey(_active, "Str_Status_NewFileExists", dlg.NewName); return; }
+            OpenForEditing(path);
+            _ = RefreshAfterFileOp();
+        }
+
         // ═══════════════════════════════════════════════════════════
         //  BUILD
         // ═══════════════════════════════════════════════════════════

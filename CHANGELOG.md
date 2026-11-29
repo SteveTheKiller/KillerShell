@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 
+- Clicking a folder on the Storage map responds at once instead of after a lag.
 - One mouse wheel notch scrolls 120 pixels and follows the Windows setting, instead of a single row in the file list.
 - Enter in the file dialog opens a highlighted folder or accepts the highlighted files.
 - The file dialog's Open or Save button turns on as soon as the folder is read.
@@ -41,6 +42,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Checkboxes and radio buttons have a dark well on every theme, and their focus ring traces the row.
 - The terminal prompt's end arrow keeps the prompt bar's color.
 - Stacked panes sit 8px apart, the same as side-by-side panes.
+- The Storage page's footer is the same height as the app's.
+- Long tile captions on cards show in full instead of being cut off after two lines.
 
 ### Changed
 
@@ -50,6 +53,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - File tabs take KillerPDF's shape, with rounded top corners, curved feet and an accent line along the foot.
 - Tabs are 165px wide, as in KillerPDF. A long title fades out and scrolls to its end under the pointer.
 - The window menu (Alt+Space) is a card of tiles instead of a text menu.
+- Right-clicking the terminal or editor rail button opens a tile card instead of a text menu.
+- Cards draw a line between their title and their tiles.
+- Folder and Storage cards say Open folder, Open in Explorer and Copy path.
 - With tabs at the bottom, the bars move down with them, so the active tab still joins its bar.
 - The horizontal scrollbar floats over the content like the vertical one. 98SE keeps its Win98 strip.
 - Lists, tables and the editor fade and show a soft shadow at any edge with more to scroll.
@@ -73,6 +79,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 
 - App Settings holds every app-wide choice, from startup and updates to file associations. Open it from the gear on the rail or with Ctrl+,.
+- Run... opens a program, folder, document or address like Windows' Run box. Find it by right-clicking the title bar or a menu bar, and press Ctrl+Shift+Enter to run as administrator.
+- The title bar's card adds New window and Settings. The menu bar's card adds Dual pane, New window, Run and Settings.
+- Search boxes show a dim italic hint until you type.
+- The editor rail button's card can make a new file in the current folder.
 - After an update, a What's new card shows that version's changes once. App Settings can turn it off.
 - Alt+right-drag anywhere in a window resizes it, as on Linux. The shortcuts card and the website list it.
 - Shift+Enter opens selected files with Shift held, so KillerPDF opens several PDFs together in one window.

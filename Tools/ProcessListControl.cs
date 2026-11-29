@@ -248,6 +248,7 @@ namespace KillerShell.Tools
                 FontSize = 12,
             };
             filterBox.SetResourceReference(ToolTipProperty, "Str_TT_ProcFilter");
+            filterBox.SetResourceReference(KillerFamily.Controls.InputContentHost.HintProperty, "Str_Card_Search");
             SetColumn(filterBox, 1);
             bar.Children.Add(filterBox);
 

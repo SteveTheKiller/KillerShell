@@ -315,8 +315,18 @@
                     <Grid x:Name="InputRoot" Tag="{DynamicResource UseDialogCaption}">
                     <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}">
-                        <input:InputContentHost x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
-                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <Grid>
+                            <!-- The field's hint (InputContentHost.Hint): dim italic, under the text, gone
+                                 once the field has text. It stays while the field only has focus, because search
+                                 boxes take focus as their page opens. Padding 2,0 is the text view's own inset. -->
+                            <TextBlock x:Name="HintText" Text="{TemplateBinding input:InputContentHost.Hint}"
+                                       Margin="{TemplateBinding Padding}" Padding="2,0" IsHitTestVisible="False"
+                                       FontStyle="Italic" Foreground="{DynamicResource DimTextBrush}"
+                                       TextTrimming="CharacterEllipsis" Visibility="Collapsed"
+                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <input:InputContentHost x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Grid>
                     </Border>
                     <!-- Recessed field bevel - brushes CROSSED against the thicknesses so it
                          sinks rather than raises. Nothing on any theme but 98SE. -->
@@ -349,7 +359,12 @@
                             <Setter TargetName="PART_ContentHost" Property="Margin" Value="0"/>
                             <Setter TargetName="PART_ContentHost" Property="CompactPadding" Value="{DynamicResource CompactInputPadding}"/>
                             <Setter TargetName="PART_ContentHost" Property="VerticalAlignment" Value="Center"/>
+                            <Setter TargetName="HintText" Property="Margin" Value="{DynamicResource CompactInputPadding}"/>
+                            <Setter TargetName="HintText" Property="VerticalAlignment" Value="Center"/>
                         </MultiDataTrigger>
+                        <Trigger Property="Text" Value="">
+                            <Setter TargetName="HintText" Property="Visibility" Value="Visible"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/></Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
                     </ControlTemplate.Triggers>
@@ -1634,7 +1649,7 @@
                                        HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
                             <TextBlock x:Name="Caption" Text="{TemplateBinding Tag}" FontSize="11" Margin="0,5,0,0"
                                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
-                                       TextTrimming="CharacterEllipsis" MaxHeight="30" MaxWidth="80"/>
+                                       TextTrimming="CharacterEllipsis" MaxWidth="80"/>
                             <!-- The shortcut on its own line, in brackets. AcceleratorKey carries it, so a screen reader
                                  announces the same keys, and Show Shortcuts in Menus hides the line. A long chord splits
                                  onto two lines (TileKeysConverter) instead of widening the tile. -->
