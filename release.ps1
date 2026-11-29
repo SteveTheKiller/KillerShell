@@ -416,8 +416,11 @@ if ($DryRun) {
 $numberWords = @{
     1 = 'one'; 2 = 'two'; 3 = 'three'; 4 = 'four'; 5 = 'five'; 6 = 'six'; 7 = 'seven'
     8 = 'eight'; 9 = 'nine'; 10 = 'ten'; 11 = 'eleven'; 12 = 'twelve'; 13 = 'thirteen'
-    14 = 'fourteen'; 15 = 'fifteen'; 16 = 'sixteen'
+    14 = 'fourteen'; 15 = 'fifteen'; 16 = 'sixteen'; 17 = 'seventeen'; 18 = 'eighteen'
+    19 = 'nineteen'; 20 = 'twenty'; 30 = 'thirty'
 }
+$ones = @('one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine')
+for ($i = 1; $i -le 9; $i++) { $numberWords[20 + $i] = 'twenty-' + $ones[$i - 1] }
 
 function Test-CountClaim {
     param([string]$Label, [int]$Actual, [string]$Noun, [string[]]$Paths)
@@ -433,10 +436,12 @@ function Test-CountClaim {
         # that only looked forwards sailed straight past a stale six on the front page through a
         # whole release (2026-08-10). The reverse form allows a little punctuation between the two,
         # since the list uses a dash and the CJK locales use a full-width colon.
-        $num = '([0-9]+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen)'
-        $numAny = $num.Replace('(', '(?:')
+        # "twenty-two" goes first and no match may start right after a hyphen, so the "two" at
+        # the end of "twenty-two languages" is never read as a claim of its own.
+        $num = '([0-9]+|twenty-(?:one|two|three|four|five|six|seven|eight|nine)|twenty|thirty|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen)'
+        $numAny = '(?:' + $num.Substring(1)
         $patterns = @(
-            "(?i)(?<!\b(?:on|across|of|in)\s+)\b$num\s+(?:killer\s+)?$Noun\b",           # six themes
+            "(?i)(?<!\b(?:on|across|of|in)\s+)(?<!-)\b$num\s+(?:killer\s+)?$Noun\b",           # six themes
             "(?i)(?<!\b$numAny\s+)\b$Noun\b\s*(?:</b>)?\s*[-:,：]\s*$num\b"   # Themes - six
         )
         foreach ($pat in $patterns) {
