@@ -493,19 +493,13 @@ namespace KillerShell.Shell
         //  RAIL BUTTON
         // ═══════════════════════════════════════════════════════════
         // Left click opens the one you want nine times out of ten; right click picks. The rail
-        // button's own ContextMenu (MainWindow.xaml) carries the four, so WPF opens it on right
-        // click with no code here at all.
+        // button's card (TerminalProfiles.cs) lists the profiles, and its two admin tiles call
+        // the handlers below.
         private void TerminalRail_Click(object sender, RoutedEventArgs e)
             => OpenShell(TerminalProfileStore.Default());
 
-        private void RailShellPs_Click(object sender, RoutedEventArgs e)
-            => OpenShell(TerminalProfile.PowerShell());
-
         private void RailShellPsAdmin_Click(object sender, RoutedEventArgs e)
             => OpenShell(TerminalProfile.PowerShell(elevated: true));
-
-        private void RailShellCmd_Click(object sender, RoutedEventArgs e)
-            => OpenShell(TerminalProfile.Cmd());
 
         private void RailShellCmdAdmin_Click(object sender, RoutedEventArgs e)
             => OpenShell(TerminalProfile.Cmd(elevated: true));

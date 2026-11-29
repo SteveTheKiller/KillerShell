@@ -225,7 +225,8 @@ namespace KillerShell.Controls
             var slot = CardBuilder.Slot(ruled, new Thickness(0));
             slot.Tag = "cardtiles";
             // The editor and terminal cards show or hide their header as they open, so the rule follows the item
-            // above it rather than being decided once.
+            // above it rather than being decided once. IsVisibleChanged is the element's own event, so the card and its
+            // header are collected together; a property-descriptor watch would pin every rebuilt card for good.
             UIElement? watched = null;
             void Rule(object? sender, EventArgs e)
             {
@@ -235,8 +236,7 @@ namespace KillerShell.Controls
                 if (above is UIElement element && !ReferenceEquals(element, watched))
                 {
                     watched = element;
-                    System.ComponentModel.DependencyPropertyDescriptor.FromProperty(UIElement.VisibilityProperty, typeof(UIElement))
-                        .AddValueChanged(element, Rule);
+                    element.IsVisibleChanged += (_, _) => Rule(null, EventArgs.Empty);
                 }
                 bool below = above != null && above is not Separator and not UIElement { Visibility: not Visibility.Visible };
                 ruled.BorderThickness = new Thickness(0, below ? 1 : 0, 0, 0);

@@ -53,7 +53,8 @@ public static class DialogCaptionScenario
                 {
                     new RenameDialog("Example.txt"),
                     new RegistryInputDialog("Name", "Example", "Rename"),
-                    new ConfirmDialog("Confirm", "", "OK")
+                    new ConfirmDialog("Confirm", "", "OK"),
+                    new RunDialog(null)
                 };
                 Window[] dialogs = scope == null ? prompts : prompts.Concat(new Window[]
                 {
