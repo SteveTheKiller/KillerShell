@@ -1981,17 +1981,17 @@
                         Margin="{DynamicResource AboutCloseMargin}"/>
                 <Grid Margin="{DynamicResource OverlayCardContentMargin}">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <TextBlock Text="{DynamicResource Str_Fonts_Title}" Margin="24,0,40,14"
+                    <TextBlock Text="{DynamicResource Str_Fonts_Title}" Margin="8,0,40,8"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                Foreground="{DynamicResource PrimaryBrush}" theme:Bevel.Enabled="True"
                                TextWrapping="Wrap" Visibility="{DynamicResource WordmarkVisibility}"/>
 
-                    <ScrollViewer Grid.Row="1" Style="{StaticResource ShadowScrollViewer}" Padding="24,0"
+                    <ScrollViewer Grid.Row="1" Style="{StaticResource ShadowScrollViewer}" Padding="8,0"
                                   VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel>
                     <TextBlock Text="{DynamicResource Str_Fonts_App}" Foreground="{DynamicResource DimTextBrush}"
                                FontFamily="{DynamicResource MonoFont}" FontSize="10" Margin="0,0,0,4"/>
-                    <ComboBox x:Name="FontAppCombo" Height="26" FontSize="12" Margin="0,0,0,14"
+                    <ComboBox x:Name="FontAppCombo" Height="26" FontSize="12" Margin="0,0,0,8"
                               SelectionChanged="FontCombo_Changed" PreviewMouseWheel="FontCombo_Wheel"/>
 
                     <TextBlock Text="{DynamicResource Str_Fonts_Terminal}" Foreground="{DynamicResource DimTextBrush}"
@@ -2004,7 +2004,7 @@
                          the wordmark zoom (AppScale.cs) instead, because a file list wants to
                          stay in proportion with its chrome. Ctrl+wheel inside either still
                          nudges the same value from the keyboard. -->
-                    <Grid Margin="0,10,0,14">
+                    <Grid Margin="0,8,0,8">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -2013,7 +2013,7 @@
                                 Minimum="8" Maximum="28" SmallChange="1" LargeChange="1"
                                 IsSnapToTickEnabled="True" TickFrequency="1"
                                 ValueChanged="FontTermSize_Changed"/>
-                        <TextBlock x:Name="FontTermSizeLabel" Grid.Column="1" Margin="10,0,0,0"
+                        <TextBlock x:Name="FontTermSizeLabel" Grid.Column="1" Margin="4,0,0,0"
                                    MinWidth="26" TextAlignment="Right" VerticalAlignment="Center"
                                    Foreground="{DynamicResource MutedTextBrush}"
                                    FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
@@ -2027,7 +2027,7 @@
                     <ComboBox x:Name="FontEditorCombo" Height="26" FontSize="12"
                               SelectionChanged="FontCombo_Changed" PreviewMouseWheel="FontCombo_Wheel"/>
 
-                    <Grid Margin="0,10,0,0">
+                    <Grid Margin="0,8,0,0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="Auto"/>
@@ -2036,14 +2036,14 @@
                                 Minimum="8" Maximum="28" SmallChange="1" LargeChange="1"
                                 IsSnapToTickEnabled="True" TickFrequency="1"
                                 ValueChanged="FontEditorSize_Changed"/>
-                        <TextBlock x:Name="FontEditorSizeLabel" Grid.Column="1" Margin="10,0,0,0"
+                        <TextBlock x:Name="FontEditorSizeLabel" Grid.Column="1" Margin="4,0,0,0"
                                    MinWidth="26" TextAlignment="Right" VerticalAlignment="Center"
                                    Foreground="{DynamicResource MutedTextBrush}"
                                    FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
                     </Grid>
 
                     <TextBlock Text="{DynamicResource Str_Fonts_Hint}" Foreground="{DynamicResource DimTextBrush}"
-                               FontSize="10.5" TextWrapping="Wrap" Margin="0,14,0,0"/>
+                               FontSize="10.5" TextWrapping="Wrap" Margin="0,8,0,0"/>
                     </StackPanel>
                     </ScrollViewer>
                 </Grid>

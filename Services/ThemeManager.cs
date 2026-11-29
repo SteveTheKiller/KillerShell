@@ -1320,10 +1320,10 @@ namespace KillerShell.Services
                 // The bottom inset is tighter: only the one-line hint sits there.
                 combined["ShortcutsContentMargin"] = flat ? new Thickness(24, 8, 24, 12)
                                                           : new Thickness(24, 18, 24, 10);
-                // The Fonts and File associations cards, which pad their own sides: the same 12px
-                // more at the top clears the caption band.
-                combined["OverlayCardContentMargin"] = flat ? new Thickness(0, 32, 0, 20)
-                                                            : new Thickness(0, 20, 0, 20);
+                // The Fonts card, which pads its own sides: 8px top and bottom by the dialog rule
+                // (8 sides, 4 between side-by-side pieces), and 12px more at the top clears the caption band.
+                combined["OverlayCardContentMargin"] = flat ? new Thickness(0, 20, 0, 8)
+                                                            : new Thickness(0, 8, 0, 8);
 
                 // The details filename's family drop shadow - null on a flat theme, which casts
                 // nothing (its 98SE depth comes from the hard white emboss copy instead).
