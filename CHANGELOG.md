@@ -57,6 +57,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 - Ctrl+, opens App Settings. Editing your PowerShell profile moved to Ctrl+Alt+,.
 - The About card shows the version, publisher and update check. Its settings and Clear all Data moved to App Settings.
+- The About card's info panel has an 18px gap underneath, as in KillerPDF, instead of 12px.
 - File associations moved from the theme menu to App Settings.
 - File tabs take KillerPDF's shape, with rounded top corners, curved feet and an accent line along the foot.
 - Tabs are 165px wide, as in KillerPDF. A long title fades out and scrolls to its end under the pointer.

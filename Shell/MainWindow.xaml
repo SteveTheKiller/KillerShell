@@ -1672,8 +1672,8 @@
                              98SE states extra TOP inset so the wordmark gets breathing room under
                              the caption band. -->
                         <StackPanel Margin="{DynamicResource AboutContentMargin}">
-                        <!-- 8 in from the card's sides and foot, as KillerPDF's About: no chin. -->
-                        <StackPanel Margin="8,10,8,8">
+                        <!-- 8 in from the card's sides with an 18px chin, as KillerPDF's About (Steve 2026-11-29). -->
+                        <StackPanel Margin="8,10,8,18">
                             <!-- Header: icon left, wordmark (links to the site) + tagline right.
                                  Width is pinned to the info panel below so the tagline wraps
                                  instead of widening the card - the SHA-256 line stays the driver. -->
