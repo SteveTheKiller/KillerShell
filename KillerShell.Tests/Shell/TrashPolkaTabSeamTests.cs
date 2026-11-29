@@ -629,11 +629,14 @@ public static class TrashPolkaTabSeamScenario
         }
         // A table row's text can run right down to the join. A seam spans the tab's whole width, so the columns a
         // glyph crosses near the join are left out rather than read as a lighter page. Grain never strays this far.
-        double tabLevel = Median(columns.Select(x => Enumerable.Range(3, 4).Average(o => At(x, -o))));
+        // The tab side is read from its first four rows clear of the accent line, which can sit a row or two off the
+        // join and would otherwise read as a lighter tab.
+        var tabRows = Enumerable.Range(3, 8).Select(o => -o).Where(o => !skip.Contains(o)).Take(4).ToArray();
+        double tabLevel = Median(columns.Select(x => tabRows.Average(o => At(x, o))));
         var clear = columns.Where(x => Enumerable.Range(1, 6).All(o => Math.Abs(At(x, o) - tabLevel) < 60)).ToArray();
         if (clear.Length >= columns.Length / 4) columns = clear;
         double step = Median(columns.Select(x =>
-            Enumerable.Range(2, 4).Average(o => At(x, o)) - Enumerable.Range(3, 4).Average(o => At(x, -o))));
+            Enumerable.Range(2, 4).Average(o => At(x, o)) - tabRows.Average(o => At(x, o))));
         // Signed, so the grain's pixel-to-pixel noise cancels out and only a change most columns share is left. Read
         // through the tab and up to two rows into the page: a line or a shadow at the join sits there, while deeper
         // page rows carry the page's own pattern (the LCD screen's scanlines).
