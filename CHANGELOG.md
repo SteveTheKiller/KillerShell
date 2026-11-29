@@ -96,6 +96,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Shift+Enter opens selected files with Shift held, so KillerPDF opens several PDFs together in one window.
 - Export saves search results as plain text, beside CSV and HTML.
 - A Performance card being dragged moves the other cards out of its way as it goes, like a card menu's tiles, so the page shows where it will land. Escape puts everything back.
+- Drag the gap between the Performance panel columns to widen one and narrow the other, and drag a card's bottom edge to make its graphs taller or shorter. Double-click either one to go back to the default.
 
 ## [1.6.2] - 2026-11-23
 

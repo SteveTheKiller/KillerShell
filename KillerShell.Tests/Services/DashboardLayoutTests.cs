@@ -18,6 +18,39 @@ namespace KillerShell.Tests.Services
             => shown.Split('|').Select(slot => slot.Split('+').ToList()).ToList();
 
         [Fact]
+        public void SplitAndHeights_SurviveTheSettingAndResetClearsThem()
+        {
+            var layout = Parse(null);
+            layout.SetSplit(2, [3, 1]);
+            layout.SetExtraHeight("cpu", 60);
+            layout.SetExtraHeight("gpu:AMD Radeon: RX 7600", -30);
+            Assert.False(layout.IsDefault);
+
+            var back = Parse(layout.Serialize());
+            Assert.Equal(new[] { 0.75, 0.25 }, back.Split(2)!);
+            Assert.Null(back.Split(3));
+            Assert.Equal(60, back.ExtraHeight("cpu"));
+            Assert.Equal(-30, back.ExtraHeight("gpu:AMD Radeon: RX 7600"));
+            Assert.Equal(0, back.ExtraHeight("ram"));
+
+            back.Reset();
+            Assert.True(back.IsDefault);
+            Assert.Null(back.Split(2));
+            Assert.Equal(0, back.ExtraHeight("cpu"));
+        }
+
+        [Fact]
+        public void SplitAndHeights_PutBackByHandReadAsTheDefault()
+        {
+            var layout = Parse("split.2=0.6,0.4;height=cpu:20");
+            layout.SetSplit(2, null);
+            layout.SetExtraHeight("cpu", 0);
+            Assert.True(layout.IsDefault);
+            // Damaged values are left out instead of failing the tab.
+            Assert.True(Parse("split.2=abc,1;split.9=0.5,0.5;height=cpu:x,:5,ram").IsDefault);
+        }
+
+        [Fact]
         public void Slots_WithNothingSavedAreTheDesignedOrderOneCardEach()
         {
             var layout = Parse(null);

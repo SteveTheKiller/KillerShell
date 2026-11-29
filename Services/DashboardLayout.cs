@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 
 // The Performance Monitor's arrangement as the user left it: the order its cards were dragged
@@ -33,8 +34,35 @@ namespace KillerShell.Services
         private readonly Dictionary<string, HashSet<string>> _right = new(StringComparer.Ordinal);
         private readonly Dictionary<string, HashSet<string>> _third = new(StringComparer.Ordinal);    // the third column of a wide page
 
+        // The panels' column widths as the user dragged the dividers, as shares of the page that add up to 1,
+        // one set for two columns and one for three. None saved: each column is as wide as its heaviest card.
+        private readonly Dictionary<int, double[]> _splits = [];
+        // How much taller than designed the user made a panel card's graphs, in DIPs, by its id; below 0 is shorter.
+        private readonly Dictionary<string, double> _heights = new(StringComparer.Ordinal);
+
         internal bool IsDefault => _order.Count == 0 && _stacked.Count == 0 && _folded.Count == 0 && _wide.Count == 0
-                                   && _left.Count == 0 && _right.Count == 0 && _third.Count == 0;
+                                   && _left.Count == 0 && _right.Count == 0 && _third.Count == 0
+                                   && _splits.Count == 0 && _heights.Count == 0;
+
+        /// <summary>The saved shares of the page for <paramref name="count"/> columns, or null for the designed split.</summary>
+        internal double[]? Split(int count) => _splits.TryGetValue(count, out var shares) ? shares : null;
+
+        /// <summary>Saves the column shares for <paramref name="count"/> columns; null goes back to the designed split.</summary>
+        internal void SetSplit(int count, double[]? shares)
+        {
+            if (shares == null || shares.Length != count || shares.Any(s => !(s > 0)) ) { _splits.Remove(count); return; }
+            double total = shares.Sum();
+            _splits[count] = shares.Select(s => s / total).ToArray();
+        }
+
+        /// <summary>The DIPs a panel card was made taller than designed, 0 when it never was.</summary>
+        internal double ExtraHeight(string id) => _heights.TryGetValue(id, out double extra) ? extra : 0;
+
+        internal void SetExtraHeight(string id, double extra)
+        {
+            if (Math.Abs(extra) > 0.5) _heights[id] = Math.Round(extra);
+            else _heights.Remove(id);
+        }
 
         /// <summary>The panel column a card was put in, 0 left, 1 the next and 2 the third of a wide
         /// page, or null when it has never been placed and takes the shortest column of its band.
@@ -233,6 +261,8 @@ namespace KillerShell.Services
             _left.Clear();
             _right.Clear();
             _third.Clear();
+            _splits.Clear();
+            _heights.Clear();
         }
 
         /// <summary>
@@ -291,6 +321,12 @@ namespace KillerShell.Services
             Write(parts, "left.", _left.Select(area => (area.Key, (IEnumerable<string>)area.Value)));
             Write(parts, "right.", _right.Select(area => (area.Key, (IEnumerable<string>)area.Value)));
             Write(parts, "third.", _third.Select(area => (area.Key, (IEnumerable<string>)area.Value)));
+            // "split.2=0.62,0.38" and "height=cpu:40,gpu%3AAMD:24": the id is escaped, so its own ':' is %3A.
+            foreach (var split in _splits.OrderBy(pair => pair.Key))
+                parts.Add("split." + split.Key + "=" + string.Join(",", split.Value.Select(s => s.ToString("0.####", CultureInfo.InvariantCulture))));
+            if (_heights.Count > 0)
+                parts.Add("height=" + string.Join(",", _heights.Select(pair =>
+                    Uri.EscapeDataString(pair.Key) + ":" + pair.Value.ToString("0", CultureInfo.InvariantCulture))));
             return string.Join(";", parts);
         }
 
@@ -311,6 +347,28 @@ namespace KillerShell.Services
                 int eq = part.IndexOf('=');
                 if (eq <= 0) continue;
                 string key = part.Substring(0, eq);
+                string value = part.Substring(eq + 1);
+                if (Area(key, "split.") is { } columns)
+                {
+                    if (int.TryParse(columns, NumberStyles.None, CultureInfo.InvariantCulture, out int count) && count is 2 or 3)
+                    {
+                        var shares = value.Split(',').Select(s => double.TryParse(s, NumberStyles.Float, CultureInfo.InvariantCulture, out double v) ? v : double.NaN).ToArray();
+                        layout.SetSplit(count, shares);
+                    }
+                    continue;
+                }
+                if (key == "height")
+                {
+                    // Split before unescaping, so a ':' in a GPU's name cannot cut its entry short.
+                    foreach (string entry in value.Split(','))
+                    {
+                        int colon = entry.LastIndexOf(':');
+                        if (colon <= 0) continue;
+                        if (double.TryParse(entry.Substring(colon + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out double extra) && extra > -5000 && extra < 5000)
+                            layout.SetExtraHeight(Uri.UnescapeDataString(entry.Substring(0, colon)), extra);
+                    }
+                    continue;
+                }
                 var ids = part.Substring(eq + 1).Split(',')
                     .Where(id => id.Length > 0).Select(Uri.UnescapeDataString).Distinct(StringComparer.Ordinal).ToList();
                 if (ids.Count == 0) continue;

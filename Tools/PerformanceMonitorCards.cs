@@ -107,6 +107,7 @@ namespace KillerShell.Tools
         {
             _panelCards.Add(card);
             WireCard(card);
+            AddHeightGrip(card);
         }
 
         /// <summary>Takes a card out of the panels; ArrangePanels then closes the gap.</summary>
@@ -198,6 +199,7 @@ namespace KillerShell.Tools
             _panelSlots = Slots(Services.DashboardLayout.Panels, _panelCards);
             _panelColumns = new Dictionary<string, int>(StringComparer.Ordinal);
             _emptyColumns.Clear();
+            _splitBands.Clear();
             // A narrow page: one column, every card in the user's order, one band each. A wide
             // page: three columns rather than two (PanelColumnsFor).
             var bands = _panelColumnCount == 1
@@ -215,13 +217,15 @@ namespace KillerShell.Tools
                     _panels.Children.Add(band);
                     continue;
                 }
+                // The columns are as wide as the user dragged the dividers, the same in every band.
+                var split = _layout.Split(columns.Length);
                 for (int c = 0; c < columns.Length; c++)
                 {
                     // An empty column (a lone card, or every card dragged to the other side) is
                     // weighted like any other card, and its whole height takes a drop, so a card
                     // can always be put back in it.
-                    double weight = columns[c].Count == 0 ? 2 : columns[c].SelectMany(slot => slot.Cards).Max(card => card.Weight);
-                    band.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(weight, GridUnitType.Star) });
+                    double weight = split?[c] ?? (columns[c].Count == 0 ? 2 : columns[c].SelectMany(slot => slot.Cards).Max(card => card.Weight));
+                    band.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(weight, GridUnitType.Star), MinWidth = SplitFloor });
                     if (columns[c].Count == 0)
                     {
                         var zone = new Border { Background = Brushes.Transparent, MinHeight = 48 };
@@ -237,8 +241,11 @@ namespace KillerShell.Tools
                     SetColumn(column, c);
                     band.Children.Add(column);
                 }
+                for (int c = 0; c < columns.Length - 1; c++) band.Children.Add(SplitGrip(band, c));
+                _splitBands.Add(band);
                 _panels.Children.Add(band);
             }
+            foreach (var card in _panelCards) ApplyHeight(card);
         }
 
         private bool IsWide(CardSlot slot) => slot.Cards.Any(card => _layout.IsWide(card.Area, card.Id));
@@ -328,6 +335,7 @@ namespace KillerShell.Tools
                 row.Folded = folded;
                 ApplyRowVisibility(row);   // PerformanceMonitorLayout.cs
             }
+            if (_heightGrips.TryGetValue(card, out var grip)) grip.Visibility = folded ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void SetCardFolded(DashboardCard card, bool folded)

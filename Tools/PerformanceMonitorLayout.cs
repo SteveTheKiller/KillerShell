@@ -539,7 +539,7 @@ namespace KillerShell.Tools
             body.Children.Add(header);
 
             var details = new StackPanel();   // everything under the header line, which minimizing folds away
-            cs.AggregateGraph.Host.Height = 132;
+            GraphHeight(cs.AggregateGraph.Host, 132);
             cs.AggregateGraph.Host.Margin = new Thickness(0, 8, 0, 0);
             details.Children.Add(cs.AggregateGraph.Host);
 
@@ -614,7 +614,7 @@ namespace KillerShell.Tools
 
             var details = new StackPanel();   // everything under the header line, which minimizing folds away
             var graph = tile.BigGraphs[0];
-            graph.Host.Height = 132;
+            GraphHeight(graph.Host, 132);
             graph.Host.Margin = new Thickness(0, 8, 0, 0);
             details.Children.Add(graph.Host);
 
@@ -729,7 +729,7 @@ namespace KillerShell.Tools
             header.Children.Add(value);
 
             var graph = tile.BigGraphs[0];
-            graph.Host.Height = 56;
+            GraphHeight(graph.Host, 56);
             graph.Host.Margin = new Thickness(0, 6, 0, 0);
 
             var detail = new StackPanel { Visibility = Visibility.Collapsed };
@@ -802,7 +802,7 @@ namespace KillerShell.Tools
             gs.Card = card;
             if (tile.BigGraphs.Length == 0) return card;
             var util = tile.BigGraphs[0];
-            util.Host.Height = 84;
+            GraphHeight(util.Host, 84);
 
             if (tile.BigGraphs.Length < 2)
             {
@@ -814,7 +814,7 @@ namespace KillerShell.Tools
             // Utilization beside memory rather than stacked: the card is full width, and two
             // wide shallow graphs over each other spend height the panels above want.
             var memory = tile.BigGraphs[1];
-            memory.Host.Height = 84;
+            GraphHeight(memory.Host, 84);
 
             var graphs = new Grid();
             graphs.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
