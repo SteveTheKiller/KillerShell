@@ -87,7 +87,7 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="8,20,8,16">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock x:Name="MsgText" Foreground="{DynamicResource TextBrush}"
                                FontSize="13" TextWrapping="Wrap" Margin="0,0,0,12"/>
                     <TextBox x:Name="InputBox" Style="{StaticResource DarkTextBox}"

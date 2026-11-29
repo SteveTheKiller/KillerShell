@@ -1036,10 +1036,27 @@ namespace KillerShell.Tools
                 // cache every such repaint made the render thread rasterize the map's 200k+ rectangles
                 // under it again, which showed as a long lag on a click (Steve, 2026-11-28). The cache
                 // is rebuilt only when the map itself is invalidated (a zoom, a filter, a resize).
+                // A cache is drawn at the element's own resolution, and the display scale is a transform
+                // above it, so at 110% or 125% a 1x cache would be stretched soft. It renders at the
+                // monitor's scale instead, and follows the window to a monitor with another scale.
+                private readonly BitmapCache _cache = new() { SnapsToDevicePixels = true };
+
                 internal MapLayer(StorageAnalyzerControl o)
                 {
                     _o = o;
-                    CacheMode = new BitmapCache { SnapsToDevicePixels = true };
+                    CacheMode = _cache;
+                    Loaded += (_, _) => MatchScale(VisualTreeHelper.GetDpi(this).DpiScaleX);
+                }
+
+                protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+                {
+                    base.OnDpiChanged(oldDpi, newDpi);
+                    MatchScale(newDpi.DpiScaleX);
+                }
+
+                private void MatchScale(double scale)
+                {
+                    if (scale > 0 && _cache.RenderAtScale != scale) _cache.RenderAtScale = scale;
                 }
                 protected override void OnRender(DrawingContext dc) => _o.RenderMap(dc, RenderSize);
             }

@@ -43,7 +43,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The terminal prompt's end arrow keeps the prompt bar's color.
 - Stacked panes sit 8px apart, the same as side-by-side panes.
 - The Storage page's footer is the same height as the app's.
-- Long tile captions on cards show in full instead of being cut off after two lines.
+- Long tile captions on cards show in full instead of being cut off after two lines. A card widens when one word is too long for its tile.
+- The Storage map stays sharp above 100% Windows scaling.
+- Dialogs sit 8px under the title bar and 8px above their buttons.
 
 ### Changed
 

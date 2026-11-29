@@ -82,9 +82,9 @@
                     </Grid>
                 </Border>
 
-                <StackPanel Grid.Row="1" Margin="8,16,8,12">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock x:Name="PromptText" Text="{DynamicResource Str_Run_Prompt}" TextWrapping="Wrap"
-                               Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,10"/>
+                               Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,8"/>
                     <TextBox x:Name="CommandBox"
                              fam:InputContentHost.Hint="{DynamicResource Str_Run_Hint}"
                              Background="{DynamicResource TextFieldBrush}"

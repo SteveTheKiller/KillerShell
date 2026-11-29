@@ -86,7 +86,7 @@
                         </Grid>
                     </Grid>
                 </Border>
-                <StackPanel Grid.Row="1" Margin="8,12,8,12">
+                <StackPanel Grid.Row="1" Margin="8,8,8,8">
                     <TextBlock Text="{DynamicResource Str_Term_Profiles}" Foreground="{DynamicResource TextBrush}" FontSize="15" Margin="0,0,0,5"/>
                     <TextBlock Text="{DynamicResource Str_Term_ProfileHint}" Foreground="{DynamicResource MutedTextBrush}" FontSize="11" TextWrapping="Wrap"/>
                 </StackPanel>

@@ -220,15 +220,18 @@ namespace KillerShell.Controls
             var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Actions"), tiles.Count > 0 ? new[] { tiles } : Array.Empty<List<CardTile>>(), edit, TileColumns);
             // A rule between the card's title and its tiles (Steve, 2026-11-28), drawn only when something sits above
             // the tiles: a card that is all tiles gets no line along its top edge, and a separator already is one.
-            var ruled = new Border { Child = strip };
+            var ruled = new RuledStrip { Child = strip };
             ruled.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
             var slot = CardBuilder.Slot(ruled, new Thickness(0));
             slot.Tag = "cardtiles";
             // The editor and terminal cards show or hide their header as they open, so the rule follows the item
             // above it rather than being decided once. IsVisibleChanged is the element's own event, so the card and its
             // header are collected together; a property-descriptor watch would pin every rebuilt card for good.
+            // The first decision runs inside the strip's own measure (RuledStrip), not on Loaded: Loaded comes after
+            // the card's first layout, and changing the rule then laid the whole card out twice and resized its
+            // popup, which cost the file card about 50 ms on every open (ResultMenuOpenSpeedTests).
             UIElement? watched = null;
-            void Rule(object? sender, EventArgs e)
+            void Rule()
             {
                 var owner = ItemsControl.ItemsControlFromItemContainer(slot) ?? slot.Parent as ItemsControl;
                 int at = owner?.Items.IndexOf(slot) ?? -1;
@@ -236,19 +239,33 @@ namespace KillerShell.Controls
                 if (above is UIElement element && !ReferenceEquals(element, watched))
                 {
                     watched = element;
-                    element.IsVisibleChanged += (_, _) => Rule(null, EventArgs.Empty);
+                    element.IsVisibleChanged += (_, _) => Rule();
                 }
                 bool below = above != null && above is not Separator and not UIElement { Visibility: not Visibility.Visible };
-                ruled.BorderThickness = new Thickness(0, below ? 1 : 0, 0, 0);
-                ruled.Padding = new Thickness(0, below ? 4 : 0, 0, 0);
+                var thickness = new Thickness(0, below ? 1 : 0, 0, 0);
+                var padding = new Thickness(0, below ? 4 : 0, 0, 0);
+                if (ruled.BorderThickness != thickness) ruled.BorderThickness = thickness;
+                if (ruled.Padding != padding) ruled.Padding = padding;
             }
-            slot.Loaded += (_, _) => Rule(null, EventArgs.Empty);
+            ruled.Decide = Rule;
             AutomationProperties.SetName(slot, Loc("Str_Card_Actions"));
             NameTiles(strip, tiles);
             card.Opened -= RenameOnOpen;
             card.Opened += RenameOnOpen;
             card.SetValue(TileListProperty, tiles);
             return slot;
+        }
+
+        // The tile block's border, which settles whether it draws the title rule just before it measures itself.
+        private sealed class RuledStrip : Border
+        {
+            public Action? Decide { get; set; }
+
+            protected override Size MeasureOverride(Size constraint)
+            {
+                Decide?.Invoke();
+                return base.MeasureOverride(constraint);
+            }
         }
 
         private static readonly DependencyProperty TileListProperty =

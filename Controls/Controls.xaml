@@ -1623,6 +1623,10 @@
         <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
     </Style>
 
+    <!-- The width a tile caption wraps at. A card whose longest single word is wider sets its own copy
+         (CardBuilder.FitLongestWord), so the word never breaks mid-word. -->
+    <sys:Double x:Key="CardCaptionWidth">80</sys:Double>
+
     <!-- Glyph over a short caption. Content is the glyph, Tag is the caption; the tooltip carries
          the full action name and its shortcut (the family shortcut rule). -->
     <Style x:Key="CardQuickButton" TargetType="Button">
@@ -1649,7 +1653,7 @@
                                        HorizontalAlignment="Center" Foreground="{DynamicResource PrimaryBrush}"/>
                             <TextBlock x:Name="Caption" Text="{TemplateBinding Tag}" FontSize="11" Margin="0,5,0,0"
                                        HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
-                                       TextTrimming="CharacterEllipsis" MaxWidth="80"/>
+                                       TextTrimming="CharacterEllipsis" MaxWidth="{DynamicResource CardCaptionWidth}"/>
                             <!-- The shortcut on its own line, in brackets. AcceleratorKey carries it, so a screen reader
                                  announces the same keys, and Show Shortcuts in Menus hides the line. A long chord splits
                                  onto two lines (TileKeysConverter) instead of widening the tile. -->

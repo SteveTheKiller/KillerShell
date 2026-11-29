@@ -116,7 +116,7 @@
                 </Border>
 
                 <!-- ══════════ BODY ══════════ -->
-                <Grid Grid.Row="1" Margin="8,14,8,10">
+                <Grid Grid.Row="1" Margin="8,8,8,8">
 
                     <!-- ── PROGRESS ── -->
                     <StackPanel x:Name="ProgressView">
@@ -160,7 +160,7 @@
                              depends on what you are doing, and a hint here would read as advice. -->
                         <Border Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                CornerRadius="4" Padding="12,9" Margin="0,0,0,8">
+                                CornerRadius="4" Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Str_Fo_Existing}"
                                            Foreground="{DynamicResource DimTextBrush}"
@@ -173,7 +173,7 @@
 
                         <Border Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                CornerRadius="4" Padding="12,9">
+                                CornerRadius="4" Padding="8">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Str_Fo_Incoming}"
                                            Foreground="{DynamicResource DimTextBrush}"
@@ -190,7 +190,7 @@
                 </Grid>
 
                 <!-- ══════════ BUTTONS ══════════ -->
-                <Grid Grid.Row="2" Margin="8,4,8,8">
+                <Grid Grid.Row="2" Margin="8,0,8,8">
                     <!-- Cancel alone while work runs; the four-way choice while a conflict is up.
                          Same cell, swapped - the window must not resize between the two. -->
                     <StackPanel x:Name="ProgressButtons" Orientation="Horizontal" HorizontalAlignment="Right">
