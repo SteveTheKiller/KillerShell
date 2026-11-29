@@ -50,6 +50,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A Performance card's height grip sits on the gap under the card, where it can be grabbed.
 - The right-click menu on a top-row Performance box is just its Minimize or Restore tile.
 - The Storage, Processes, Events and Registry toolbars sit 4px in, the same as the folder toolbar. The Storage bar leaves no gap above its path line.
+- The editor bar's line ending readout sits 4px from the bar's right edge.
 
 ### Changed
 

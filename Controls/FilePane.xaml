@@ -1886,7 +1886,7 @@
                                             Foreground="{DynamicResource DimTextBrush}"
                                             FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                             ToolTip="{DynamicResource Str_TT_EdEncoding}" Click="EditorEncoding_Click"/>
-                                    <TextBlock x:Name="EditorEolText" Margin="10,0,4,0"
+                                    <TextBlock x:Name="EditorEolText" Margin="10,0,0,0"
                                                Foreground="{DynamicResource DimTextBrush}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"/>
                                 </StackPanel>
