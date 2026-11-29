@@ -121,22 +121,21 @@
     var dict = window.I18N && window.I18N[lang];
     if (!dict) return english;
     var captions = [
-      'Trash Polka, ' + dict.ui_size + ' 125%: ' + dict.f_tabs_t + ', ' + dict.f_editor_t + ', ' + dict.f_term_t,
-      dict.theme_cyanotic + ': ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_light + ', ' + dict.site_ui_teal + ': ' + dict.f_editor_t,
-      dict.theme_delirium + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_procsvc_t,
+      'Trash Polka: ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_cyanotic + ', ' + dict.ui_size + ' 110%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
+      dict.theme_light + ', ' + dict.site_ui_teal + ', ' + dict.ui_size + ' 125%: ' + dict.f_editor_t,
+      dict.theme_delirium + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_reg_t,
       dict.theme_greed + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_procsvc_t,
-      'Trash Polka, ' + dict.site_ui_orange + ': ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_procsvc_t,
-      dict.theme_ectoplasm + ': ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_hc + ', ' + dict.site_ui_blue + ': ' + dict.f_storage_t,
-      dict.theme_dark + ', ' + dict.site_ui_magenta + ': ' + dict.f_editor_t + ', ' + dict.f_perf_t + ' (F11)',
+      dict.theme_hc + ', ' + dict.site_ui_blue + ', ' + dict.ui_size + ' 110%: ' + dict.f_perf_t + ' (F11)',
+      dict.theme_dark + ', ' + dict.site_ui_magenta + ': ' + dict.f_panes_t + ', ' + dict.f_editor_t + ', ' + dict.f_procsvc_t,
       dict.theme_98se + ': ' + dict.f_fname_t + ', ' + dict.f_tabs_t,
-      dict.theme_blood + ', ' + dict.ui_size + ' 125%: ' + dict.f_tabs_t + ', ' + dict.f_editor_t + ', ' + dict.f_term_t,
-      dict.theme_sepulchre + ': ' + dict.f_fname_t,
-      'Trash Polka, ' + dict.site_ui_purple + ': ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_reg_t,
-      dict.theme_decay + ': KillerShell (F12), ' + dict.f_browse_t,
-      dict.theme_mourning + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_malaise + ': ' + dict.f_term_t
+      dict.theme_blood + ', ' + dict.ui_size + ' 125%: ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_editor_t,
+      dict.theme_sepulchre + ', ' + dict.ui_size + ' 150%: ' + dict.f_browse_t,
+      dict.theme_ectoplasm + ', ' + dict.ui_size + ' 110%: ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
+      dict.theme_mourning + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_malaise + ': ' + dict.f_panes_t + ', ' + dict.f_perf_t + ' (F11), ' + dict.f_browse_t,
+      dict.theme_decay + ', ' + dict.ui_size + ' 125%: ' + dict.f_evt_t + ' (Ctrl+F12)',
+      'Trash Polka, ' + dict.site_ui_purple + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_editor_t
     ];
     // Demo is a fixed command-line mode; feature and theme names use the site locale.
     var caption = captions[index - 1];

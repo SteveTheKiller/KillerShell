@@ -11,7 +11,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 ## Features
 
 - Browse folders in list, icon, or details view with tabs, favorites, a folder tree, live filesystem updates, and two panes arranged side by side or stacked
-- Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches, and HTML or CSV export
+- Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches, and HTML, CSV, or plain-text export
 - Use saved terminal profiles for PowerShell, CMD, WSL, or custom commands, choose a default shell, and track its working folder live; edit the themed PowerShell or Bash prompt, or your PowerShell profile
 - Browse installed WSL distributions, pin Linux folders, and open a terminal in the selected Linux directory
 - Edit text with syntax highlighting, find, go to line, undo/redo, encoding and line-ending preservation, indentation controls, and a dedicated font setting
@@ -55,8 +55,8 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 
 <table>
 <tr>
-<td width="50%"><img src="shell-landing/screenshots/02.png" alt="Stacked panes with invoice search results and the file card above Pictures, with a photo previewed in the details panel"><br><sub>Stack two panes, each with its own tabs and view, and preview the selected file in the details panel.</sub></td>
-<td width="50%"><img src="shell-landing/screenshots/04.png" alt="Processes beside Registry Editor in side-by-side panes"><br><sub>Open Processes, Services and Registry Editor as tabs, side by side with anything else.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/12.png" alt="Stacked panes with invoice search results in the details view above the Documents folder"><br><sub>Stack two panes, each with its own tabs and view.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/05.png" alt="Registry Editor beside Processes in side-by-side panes"><br><sub>Open Processes, Services and Registry Editor as tabs, side by side with anything else.</sub></td>
 </tr>
 </table>
 

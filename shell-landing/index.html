@@ -248,7 +248,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="feature-card"><h3 data-i18n="f_browse_t">Live folder browsing</h3><p data-i18n="f_browse_d">List, icon and details views, with a folder tree, an address bar, and back / forward / up on Explorer's own keys. A browsed folder tracks the disk, so a file deleted in another window disappears here too. Give files or folders nicknames from their context menu without renaming them on disk.</p></div>
 <div class="feature-card"><h3 data-i18n="f_export_t">HTML &amp; CSV export</h3><p data-i18n="f_export_d">Export results as a self-contained HTML report with matched lines and a built-in theme switcher, or as CSV for spreadsheets. Opens anywhere, no dependencies.</p></div>
 <div class="feature-card"><h3 data-i18n="f_keys_t">Keyboard driven</h3><p data-i18n="f_keys_d">Explorer's conventions where they exist, and single keys rather than chords where they do not. F1 shows every gesture as a list or on a visual keyboard you can hold Ctrl over.</p></div>
-<div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">Run the .exe from anywhere and a <b>PORTABLE</b> badge appears in the title bar. Click it to install: for just your account, which needs no admin rights, or for every user on the PC, which asks for permission once and puts KillerShell in Program Files with a Start Menu and Add/Remove Programs entry for everybody. Requires .NET Framework 4.8 (x64). The app's other dependencies are packaged in one executable.</p></div>
+<div class="feature-card"><h3 data-i18n="f_install_t">Install or run portable</h3><p data-i18n="f_install_d">Run the .exe from anywhere and a <b>PORTABLE</b> link appears in the footer. Click it to install: for just your account, which needs no admin rights, or for every user on the PC, which asks for permission once and puts KillerShell in Program Files with a Start Menu and Add/Remove Programs entry for everybody. Requires .NET Framework 4.8 (x64). The app's other dependencies are packaged in one executable.</p></div>
 <div class="feature-card"><h3 data-i18n="f_private_t">Private by design</h3><p data-i18n="f_private_d">App data is processed locally, with no telemetry or automatic uploads. Update checks, downloads and network features you choose to use make external connections.</p></div>
 <div class="feature-card"><h3 data-i18n="f_themes_t">Themes &amp; accents</h3><p data-i18n="f_themes_d">14 themes, 49 looks: Dark, Light, Black, 98SE and Trash Polka each have 8 accent colors. The other 9 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.</p></div>
 <div class="feature-card"><h3 data-i18n="f_lang_t">Twenty-two languages</h3><p data-i18n="f_lang_d">The interface is localized in twenty-two languages (English, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese and Slovenian), switchable live from the toolbar.</p></div>
@@ -292,23 +292,21 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
   // Screenshot strip: tries screenshots/01.png .. NN.png, drops any that 404, and shows a
   // placeholder until at least one loads. Drop real screenshots into screenshots/ to populate it.
   var descriptions = [
-    "KillerShell Trash Polka theme at 125% app size with the tabs along the bottom: a PowerShell script in the editor beside the terminal in its repo.",
-    "KillerShell Cyanotic theme with side-by-side panes: a PowerShell terminal on the left and Processes on the right.",
-    "KillerShell Light theme with the teal accent: a PowerShell script open in the text editor.",
-    "KillerShell Delirium theme with side-by-side panes: Registry Editor on the left and Processes on the right, with fabricated demo data.",
-    "KillerShell Greed theme with side-by-side panes and the folder tree: Registry Editor on the left and Processes on the right.",
-    "KillerShell Trash Polka theme with the orange accent: Event Viewer stacked above Processes, with the folder tree on the right.",
-    "KillerShell Ectoplasm theme with the tabs along the bottom: a network triage PowerShell session stacked above Processes.",
-    "KillerShell Black theme with the blue accent: the Storage Analyzer treemap of C:\\Program Files, colored by file type.",
-    "KillerShell Dark theme with the magenta accent: a PowerShell script in the editor stacked above the Performance Monitor graphs.",
-    "KillerShell 98SE theme showing invoice search results in the details view, with the tabs along the bottom.",
-    "KillerShell Blood theme at 125% app size with the tabs along the bottom: a PowerShell script in the editor beside the terminal in its repo.",
-    "KillerShell Sepulchre theme showing invoice search results with the file card open on invoice_2026-01.pdf.",
-    "KillerShell Trash Polka theme with the purple accent: Event Viewer stacked above Registry Editor.",
-    "KillerShell Decay theme: the About dialog with the version, publisher, signing thumbprint and EXE SHA-256, over the Demo profile folder.",
-    "KillerShell Mourning theme with stacked panes: invoice search results above the Documents folder in the details view.",
-    "KillerShell Malaise theme: a PowerShell terminal running a network triage session.",
-    "KillerShell Trash Polka theme with side-by-side panes: the Performance Monitor wrapped to a narrow pane beside This PC with drive usage bars."
+    "KillerShell Trash Polka theme with the folder tree: invoice search results in the details view, with the file card open on invoice_2026-05.pdf.",
+    "KillerShell Cyanotic theme at 110% app size with side-by-side panes: a PowerShell terminal in its repo beside Processes.",
+    "KillerShell Light theme with the teal accent at 125% app size and the folder tree on the right: a PowerShell script in the text editor.",
+    "KillerShell Delirium theme at 90% app size with stacked panes: Event Viewer above Registry Editor, with fabricated demo data.",
+    "KillerShell Greed theme with side-by-side panes and the folder tree: Registry Editor beside Processes.",
+    "KillerShell Black theme with the blue accent at 110% app size: the Performance Monitor.",
+    "KillerShell Dark theme with the magenta accent and the folder tree: a PowerShell script in the editor stacked above Processes.",
+    "KillerShell 98SE theme with the tabs along the bottom: invoice search results in the details view.",
+    "KillerShell Blood theme at 125% app size with the tabs along the bottom: the terminal in its repo beside a PowerShell script in the editor.",
+    "KillerShell Sepulchre theme at 150% app size with the folder tree on the right: the Pictures folder with the details pane previewing a photo.",
+    "KillerShell Ectoplasm theme at 110% app size with the tabs along the bottom: a network triage PowerShell session stacked above Processes.",
+    "KillerShell Mourning theme at 90% app size with stacked panes: invoice search results in the details view above the Documents folder.",
+    "KillerShell Malaise theme with side-by-side panes: the Performance Monitor beside the Documents folder in the list view.",
+    "KillerShell Decay theme at 125% app size with the folder tree: Event Viewer.",
+    "KillerShell Trash Polka theme with the purple accent and side-by-side panes: the Documents folder in the details view beside a PowerShell script in the editor."
   ];
   var MAX = descriptions.length;
   var sbThumbs = document.getElementById('sbThumbs');
@@ -366,7 +364,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 
   for (var i = 1; i <= MAX; i++) {
     (function (n) {
-      var src = 'screenshots/' + (n < 10 ? '0' + n : '' + n) + '.png?v=1.6.0-6';
+      var src = 'screenshots/' + (n < 10 ? '0' + n : '' + n) + '.png?v=1.7.0-1';
       var img = new Image();
       img.onload = function () {
         if (empty) { empty.remove(); empty = null; }
