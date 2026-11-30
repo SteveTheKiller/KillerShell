@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
+- A failed Git fetch stops release preparation.
 
 ## [1.7.2] - 2026-11-29
 

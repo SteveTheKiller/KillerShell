@@ -99,6 +99,7 @@ $dirty = git status --porcelain
 if ($dirty) { Fail "Working tree is not clean. Commit or stash first:`n$($dirty -join "`n")" }
 
 git fetch origin $defaultBranch --quiet
+if ($LASTEXITCODE -ne 0) { Fail 'Could not fetch the default branch from origin.' }
 $local = (git rev-parse HEAD).Trim()
 $remote = (git rev-parse "origin/$defaultBranch").Trim()
 if ($local -ne $remote) { Fail "Local $defaultBranch and origin/$defaultBranch differ. Push or pull first." }
