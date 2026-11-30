@@ -497,8 +497,10 @@ namespace KillerShell.Shell
             // width keeps the answer sane instead of capping the strip at one tab and having to
             // be undone by the SizeChanged that follows.
             double avail = p.TabBar.ActualWidth > 0 ? p.TabBar.ActualWidth : p.ActualWidth;
+            // TabEdgeOverhang: 98SE's right edges hang outside the last tab, so the strip leaves room for them.
+            double overhang = p.TryFindResource("TabEdgeOverhang") is double o ? o : 0;
             avail = Math.Max(0, avail - p.NewTabBtn.Width -
-                p.NewTabBtn.Margin.Left - p.NewTabBtn.Margin.Right);
+                p.NewTabBtn.Margin.Left - p.NewTabBtn.Margin.Right - overhang);
 
             // Two passes, because the chevron's width changes the answer that decides whether
             // there is a chevron. Asked without it first: if everything fits there is none, and

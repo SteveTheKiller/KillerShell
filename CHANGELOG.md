@@ -36,6 +36,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On 98SE every tab has the same Win98 bevel, and labels share one baseline. The selected tab covers its neighbors' edges and runs its sides down into the page, as in Windows 98.
 - The 98SE theme menu's radio rings sit on the middle of their labels.
 - The theme and language menus take the new theme's background after a theme switch.
+- On 98SE the last tab keeps its right edge when the tabs fill the strip above 100% app size.
+- On 98SE with the tabs at the bottom, the selected tab opens into its bar with no line between them.
+- The 98SE sort dropdown is 22px tall, the Win98 field height.
 
 ### Changed
 

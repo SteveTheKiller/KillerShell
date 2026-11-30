@@ -984,10 +984,12 @@
                     <!-- RAISED: the pair goes by NAME here - light on the LightThickness. That is
                          the opposite of the content well below, which crosses them to read as
                          pressed in. Menu bar raised, content sunken. -->
-                    <Border Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
+                    <!-- Named so a bar moved below the page turns its edges over with it (TabPlacement.cs
+                         ApplyBarPlacement): 98SE's #808080 foot would otherwise cross the selected tab. -->
+                    <Border x:Name="LocationBarEdge" Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
                             BorderBrush="{DynamicResource BarEdgeBrush}"
                             BorderThickness="{DynamicResource LocationBarEdgeThickness}"/>
-                    <Border Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
+                    <Border x:Name="LocationBarEdgeDark" Grid.ColumnSpan="3" Grid.RowSpan="2" IsHitTestVisible="False" Panel.ZIndex="3"
                             BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                             BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
                     <!-- The divider between the menu bar and the content, the same
@@ -1171,10 +1173,23 @@
                         <Border x:Name="ViewSortSeparator" Width="{DynamicResource BarSepWidth}" Margin="2,3,4,3"
                                 Background="{DynamicResource BarSepBrush}"/>
                         <StackPanel x:Name="SortControlsHost" Orientation="Horizontal" VerticalAlignment="Center">
-                        <ComboBox x:Name="SortChoice" Width="112" Height="24" FontSize="11" Margin="0,0,2,0"
+                        <!-- 98SE (UseDialogCaption) stands the dropdown at the Win98 field height, like the
+                             file dialog's type list (FileDialog.xaml PickerFilterCombo); 24 elsewhere. -->
+                        <ComboBox x:Name="SortChoice" Width="112" FontSize="11" Margin="0,0,2,0"
+                                  Tag="{DynamicResource UseDialogCaption}"
                                   VerticalContentAlignment="Center" ToolTip="{DynamicResource Str_TT_Sort}"
                                   AutomationProperties.Name="{DynamicResource Str_TT_Sort}"
                                   SelectionChanged="SortChoice_SelectionChanged" DropDownClosed="SortChoice_DropDownClosed">
+                            <ComboBox.Style>
+                                <Style TargetType="ComboBox" BasedOn="{StaticResource {x:Type ComboBox}}">
+                                    <Setter Property="Height" Value="24"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource Self}}" Value="True">
+                                            <Setter Property="Height" Value="{DynamicResource CompactInputMinHeight}"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </ComboBox.Style>
                             <ComboBoxItem x:Name="SortFoundChoice" Content="{DynamicResource Str_Sort_Found}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Name}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Folder}"/>
@@ -1691,10 +1706,10 @@
                                  completely flat - no white line down its left continuing the
                                  active tab's bevel, no raised top, no dark right - while a folder
                                  tab looked right. Zero-thickness on every theme but 98SE. -->
-                            <Border IsHitTestVisible="False" Panel.ZIndex="3"
+                            <Border x:Name="TermBarEdge" IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeBrush}"
                                     BorderThickness="{DynamicResource BarEdgeThickness}"/>
-                            <Border IsHitTestVisible="False" Panel.ZIndex="3"
+                            <Border x:Name="TermBarEdgeDark" IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                                     BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
                             <Grid x:Name="TermBarLayout" Margin="4,0,4,0" SizeChanged="TerminalBar_SizeChanged">
@@ -1837,10 +1852,10 @@
                             <!-- Same raised bar edges as the folder LocationRow and the shell bar
                                  above - a DOCUMENT tab's menu bar was the same flat strip the
                                  terminal's was. Zero-thickness off 98SE. -->
-                            <Border IsHitTestVisible="False" Panel.ZIndex="3"
+                            <Border x:Name="EditorBarEdge" IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeBrush}"
                                     BorderThickness="{DynamicResource BarEdgeThickness}"/>
-                            <Border IsHitTestVisible="False" Panel.ZIndex="3"
+                            <Border x:Name="EditorBarEdgeDark" IsHitTestVisible="False" Panel.ZIndex="3"
                                     BorderBrush="{DynamicResource BarEdgeDarkBrush}"
                                     BorderThickness="{DynamicResource BarEdgeDarkThickness}"/>
                             <Grid Margin="4,0,4,0">

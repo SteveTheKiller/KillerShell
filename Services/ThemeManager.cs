@@ -931,6 +931,8 @@ namespace KillerShell.Services
             SetIfAbsent("TabActiveOnlyMargin", new Thickness(0, 3, 0, 0));
             SetIfAbsent("TabActiveOuterOutlineMargin", new Thickness(0));
             SetIfAbsent("TabInactiveOuterOutlineMargin", new Thickness(0));
+            // How far a tab's edges hang past its right side (Tabs.cs ApplyTabWindow). 98SE sets 2.
+            SetIfAbsent("TabEdgeOverhang", 0.0);
             // The retro outer outline's brush and thickness (FilePane.xaml, MainWindow.xaml drag
             // ghost). Defaults are the PaneBorderBrush 1,1,1,0 cap the markup used to hardcode,
             // and the outline is collapsed on every theme but 98SE anyway, so the twelve rounded

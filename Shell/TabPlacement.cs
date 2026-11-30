@@ -275,6 +275,16 @@ namespace KillerShell.Shell
                 rule.SetResourceReference(Border.BorderThicknessProperty, "BarUnderlineThickness");
                 if (bottom) rule.BorderThickness = ReverseVertical(rule.BorderThickness);
             }
+            // The bars' raised edges turn over too. 98SE's #808080 foot divides a bar from the list under it; left
+            // on the foot of a bar below the list, it crossed the selected tab the bar opens into.
+            foreach (var (edge, key) in new[] {
+                (pane.LocationBarEdge, "LocationBarEdgeThickness"), (pane.LocationBarEdgeDark, "BarEdgeDarkThickness"),
+                (pane.TermBarEdge, "BarEdgeThickness"), (pane.TermBarEdgeDark, "BarEdgeDarkThickness"),
+                (pane.EditorBarEdge, "BarEdgeThickness"), (pane.EditorBarEdgeDark, "BarEdgeDarkThickness") })
+            {
+                edge.SetResourceReference(Border.BorderThicknessProperty, key);
+                if (bottom) edge.BorderThickness = ReverseVertical(edge.BorderThickness);
+            }
             // 4px above the 24px buttons and 4px plus the rule below; flipped when the rule is on top.
             pane.NavStrip.Margin = bottom ? new Thickness(4, 5, 0, 4) : new Thickness(4, 4, 0, 5);
             pane.ToolStrip.Margin = bottom ? new Thickness(8, 5, 4, 4) : new Thickness(8, 4, 4, 5);

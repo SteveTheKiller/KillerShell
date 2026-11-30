@@ -160,6 +160,7 @@ namespace KillerShell.Tools
             foreach (UIElement child in root.Children)
             {
                 FitBarMargin(child, bottom);
+                FlipBarEdges(child, bottom);
                 if (Grid.GetRowSpan(child) >= n) continue;
                 Grid.SetRow(child, map(Grid.GetRow(child)));
             }
@@ -274,8 +275,33 @@ namespace KillerShell.Tools
             var b = new Border { IsHitTestVisible = false };
             b.SetResourceReference(Border.BorderBrushProperty, brushKey);
             b.SetResourceReference(Border.BorderThicknessProperty, thicknessKey);
+            b.SetValue(EdgeKeyProperty, thicknessKey);
             Panel.SetZIndex(b, z);
             return b;
+        }
+
+        /// <summary>The thickness key of a bar edge, so PlaceBars can turn the edge over with its bar.</summary>
+        private static readonly DependencyProperty EdgeKeyProperty = DependencyProperty.RegisterAttached(
+            "EdgeKey", typeof(string), typeof(ToolTabChrome), new PropertyMetadata(null));
+
+        /// <summary>
+        /// A bar below the table wears its edges upside down: 98SE's #808080 foot divides the bar from the
+        /// table, so with the bar moved down it belongs on the bar's top, not across the selected tab under it.
+        /// </summary>
+        private static void FlipBarEdges(DependencyObject host, bool bottom)
+        {
+            // Only a bar host: Edge() also draws the table's bevel, which stays the way it is.
+            if (host is not Panel panel || panel.GetValue(BarContentProperty) is null) return;
+            foreach (UIElement child in panel.Children)
+            {
+                if (child is not Border edge || edge.GetValue(EdgeKeyProperty) is not string key) continue;
+                edge.SetResourceReference(Border.BorderThicknessProperty, key);
+                if (bottom)
+                {
+                    var t = edge.BorderThickness;
+                    edge.BorderThickness = new Thickness(t.Left, t.Bottom, t.Right, t.Top);
+                }
+            }
         }
 
         private static Border Inner(string brushKey, string thicknessKey)
