@@ -129,6 +129,10 @@ namespace KillerShell.Services
             finally { handle?.Dispose(); }
         }
 
+        /// <summary>An openable path to the file <paramref name="held"/> has open, from the handle's
+        /// final NT path. While the handle denies writers, that file cannot change under the path.</summary>
+        internal static string HeldPath(FileStream held) => @"\\?\GLOBALROOT" + FinalNtPath(held.SafeFileHandle);
+
         private static string FinalNtPath(SafeFileHandle handle)
         {
             var final = new char[32768];

@@ -109,6 +109,86 @@ public sealed class InstallationImageTests
         finally { Directory.Delete(root, recursive: true); }
     }
 
+    // The elevated silent install checks the signature of the running image it holds open, and that
+    // stream is opened from a handle. On .NET Framework such a stream's Name is the text "[Unknown]",
+    // so checking that name rejected every signed release (1625) and broke the winget validation.
+    // The path checked has to be the held file's own.
+    [Fact]
+    public void TheSignatureCheckReadsTheHeldFileItself()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell-install-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        string file = Path.Combine(root, "held.exe");
+        File.WriteAllText(file, "held image bytes");
+        try
+        {
+            using (var byPath = new FileStream(file, FileMode.Open, FileAccess.Read, FileShare.Read))
+            using (var held = new FileStream(new Microsoft.Win32.SafeHandles.SafeFileHandle(
+                       DuplicateReadHandle(byPath.SafeFileHandle), true), FileAccess.Read))
+            {
+                string path = InstallationImage.SignaturePath(held);
+                Assert.NotEqual("[Unknown]", path);
+                // Readable while the held handle denies writers, and it is the same file.
+                Assert.Equal("held image bytes", File.ReadAllText(path));
+            }
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    // Readiness check for the silent install (winget's validation runs exactly this). The release exe
+    // is only signed inside release.ps1, so this runs the whole publish step on another program that
+    // carries an embedded Authenticode signature, held open from a handle the way the running image
+    // is, with that program's publisher standing in for ours. 1.7.0 failed here with 1625.
+    [Fact]
+    public void TheSilentInstallPublishesARealSignedImageHeldFromAHandle()
+    {
+        string signed = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "dotnet", "dotnet.exe");
+        Assert.True(File.Exists(signed), "The readiness check needs an Authenticode-signed exe at " + signed + ".");
+        string publisher = CodeSignature.GetVerifiedSigner(signed).subject;
+        Assert.NotEqual("(not signed)", publisher);
+
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell-install-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        string target = Path.Combine(root, "KillerShell.exe");
+        try
+        {
+            using (var byPath = new FileStream(signed, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                Assert.Null(InstallationImage.PublishHeldImage(HeldFromHandle(byPath), target,
+                    signer => signer.valid && CodeSignature.SamePublisher(signer.subject, publisher)));
+            }
+            Assert.Equal(File.ReadAllBytes(signed), File.ReadAllBytes(target));
+
+            // A signer the check does not trust publishes nothing.
+            File.Delete(target);
+            using (var byPath = new FileStream(signed, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                Assert.Throws<System.Security.SecurityException>(() =>
+                    InstallationImage.PublishHeldImage(HeldFromHandle(byPath), target, _ => false));
+            }
+            Assert.False(File.Exists(target));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    private static FileStream HeldFromHandle(FileStream byPath)
+        => new(new Microsoft.Win32.SafeHandles.SafeFileHandle(DuplicateReadHandle(byPath.SafeFileHandle), true), FileAccess.Read);
+
+    private static IntPtr DuplicateReadHandle(Microsoft.Win32.SafeHandles.SafeFileHandle source)
+    {
+        IntPtr process = GetCurrentProcess();
+        if (!DuplicateHandle(process, source.DangerousGetHandle(), process, out IntPtr copy, 0, false, 2 /* DUPLICATE_SAME_ACCESS */))
+            throw new System.ComponentModel.Win32Exception(System.Runtime.InteropServices.Marshal.GetLastWin32Error());
+        return copy;
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern IntPtr GetCurrentProcess();
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool DuplicateHandle(IntPtr sourceProcess, IntPtr source, IntPtr targetProcess,
+        out IntPtr target, uint access, bool inherit, uint options);
+
     [Fact]
     public void FreshInstallationPublishesTheCompleteCandidate()
     {

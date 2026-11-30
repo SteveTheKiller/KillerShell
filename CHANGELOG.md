@@ -4,6 +4,14 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.1] - Unreleased
+
+1.7.1 fixes installing KillerShell for all users, which failed in 1.7.0.
+
+### Fixed
+
+- Installing for all users, including through winget, no longer fails with "The running copy is not signed by the publisher." The signature check reads the running exe's real path instead of a placeholder name.
+
 ## [1.7.0] - 2026-11-29
 
 1.7.0 is a UI refresh: tabs, bars, cards and scrollbars take on KillerPDF's look, and App Settings holds every app-wide choice. Updates and admin windows are locked down too.
