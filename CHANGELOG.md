@@ -4,6 +4,13 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.2] - Unreleased
+
+1.7.2 fixes installing KillerShell for all users on a computer that can't reach the internet, which also stopped winget from accepting 1.7.0 and 1.7.1.
+
+### Fixed
+- Installing for all users works without an internet connection, including through winget. The installer refused its own valid signature when it couldn't reach the certificate revocation server. A tampered or revoked copy is still refused.
+
 ## [1.7.1] - 2026-11-29
 
 1.7.1 fixes installing KillerShell for all users, which failed in 1.7.0. The text editor opens files, the divider between two panes is easier to grab, and the Performance numbers hold still.

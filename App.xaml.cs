@@ -676,7 +676,9 @@ namespace KillerShell
 
                 // An unsigned or tampered exe must not be able to write itself into
                 // Program Files, least of all while elevated.
-                var (valid, _, _) = Services.CodeSignature.GetSignerInfo();
+                // Offline is fine here: this is the running exe checking itself (GetOwnImageSigner).
+                var (valid, _, _, _) = Services.CodeSignature.GetOwnImageSigner(
+                    Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty);
                 if (!valid)
                 {
                     Console.Error.WriteLine("Silent install refused: EXE has no valid Authenticode signature.");

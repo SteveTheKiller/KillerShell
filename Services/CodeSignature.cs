@@ -68,6 +68,17 @@ namespace KillerShell.Services
             return (valid, subject, thumb);
         }
 
+        /// <summary>The install's check of its own running exe. It keeps the cache-only retry when
+        /// the revocation server can't be reached, even elevated: the code checking is already running
+        /// as administrator, so refusing it offline protects nothing and only breaks offline installs
+        /// (winget's validation VMs, air-gapped RMM targets). A revoked certificate still fails, and
+        /// downloaded update files keep the strict elevated rule.</summary>
+        internal static (bool valid, string subject, string thumb, string key) GetOwnImageSigner(string exePath)
+        {
+            var (valid, subject, thumb, _, key) = Inspect(exePath, allowOfflineRetry: true);
+            return (valid, subject, thumb, key);
+        }
+
         /// <summary>The signature state of <paramref name="exePath"/> with the SHA-256 of the verified
         /// signer's public key (upper-case hex, empty when there is no signer), read from the same
         /// WinVerifyTrust state that decided the result.</summary>
@@ -320,7 +331,8 @@ namespace KillerShell.Services
             // Only a revocation server that could not be reached permits an integrity and trusted-chain
             // retry. Windows reports that as CRYPT_E_REVOCATION_OFFLINE or, when its offline-OK policy is
             // off, CERT_E_REVOCATION_FAILURE. A revoked certificate is never retried, and an elevated
-            // install or update never retries at all: it waits until revocation can be checked.
+            // update never retries at all: it waits until revocation can be checked. The install's
+            // check of its own running exe passes true (GetOwnImageSigner).
             return allowOfflineRetry && (status == 0x80092013 || status == 0x800B010E) && nativeVerify(0, 0x1010) == 0;
         }
 

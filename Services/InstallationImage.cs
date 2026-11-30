@@ -38,7 +38,7 @@ namespace KillerShell.Services
             byte[] image;
             using (var held = heldImage)
             {
-                if (!trustedSigner(CodeSignature.GetVerifiedSigner(SignaturePath(held))))
+                if (!trustedSigner(CodeSignature.GetOwnImageSigner(SignaturePath(held))))
                     throw new System.Security.SecurityException("The running copy is not signed by the publisher.");
                 using var memory = new MemoryStream();
                 held.CopyTo(memory);
