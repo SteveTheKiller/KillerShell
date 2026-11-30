@@ -41,6 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The 98SE sort dropdown is 22px tall, the Win98 field height.
 - On 98SE the search panel's fields and dropdowns are 22px tall and its buttons 23px, the Win98 sizes.
 - On 98SE every text field keeps its sunken bevel while tabs are open, including the address bar and the Storage path.
+- A tab dragged to the other pane lands where the caret shows when some tabs are in the overflow list.
 
 ### Changed
 
@@ -78,6 +79,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The editor rail button's card can make a new file in the current folder.
 - Export saves search results as plain text, beside CSV and HTML.
 - Search boxes show a dim italic hint until you type.
+- Drag a tab from the overflow list onto the tab strip to put it there, or drop a strip tab on the overflow chevron to send it into the list.
 
 ## [1.6.2] - 2026-11-23
 

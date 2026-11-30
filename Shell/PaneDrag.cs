@@ -96,15 +96,14 @@ namespace KillerShell.Shell
         /// MouseEventArgs - what a CROSS-WINDOW hover has (TabHandoff.cs), since the pointer
         /// dragging the tab is not in this process's input stream at all.
         /// </summary>
-        private static int InsertIndexForPoint(FilePane target, Point p)
+        internal static int InsertIndexForPoint(FilePane target, Point p)
         {
             if (target.TabBar.Visibility != Visibility.Visible) return target.Tabs.Count;
             if (p.Y < 0 || p.Y > target.TabBar.ActualHeight) return target.Tabs.Count;
 
-            double w = target.Tabs.Count > 0 ? target.TabStrip.ActualWidth / target.Tabs.Count : 0;
-            if (w <= 0) return target.Tabs.Count;
-
-            return Math.Max(0, Math.Min(target.Tabs.Count, (int)Math.Round(p.X / w)));
+            // The tabs the strip shows, not all of them: with some in the overflow list, dividing
+            // the strip by every tab put the slot several tabs off (OverflowDrag.cs).
+            return StripSlotIndex(target, p.X, null);
         }
 
         /// <summary>
@@ -117,10 +116,9 @@ namespace KillerShell.Shell
         private void PositionDropCaret(FilePane target, Point stripLocal)
         {
             int idx = InsertIndexForPoint(target, stripLocal);
-            double w = target.Tabs.Count > 0 ? target.TabStrip.ActualWidth / target.Tabs.Count : 0;
 
             var at = target.TabStrip.TransformToVisual(DragLayer)
-                                    .Transform(new Point(idx * w, 0));
+                                    .Transform(new Point(StripSlotX(target, idx), 0));   // OverflowDrag.cs
 
             Canvas.SetLeft(TabDropCaret, at.X - 1);
             Canvas.SetTop(TabDropCaret, at.Y);

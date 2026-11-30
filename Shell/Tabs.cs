@@ -672,6 +672,7 @@ namespace KillerShell.Shell
                 };
 
                 item.Click += (_, _) => { FocusPane(p); SwitchToTab(capturedTab); };
+                WireOverflowRowDrag(p, capturedTab, item, menu);   // OverflowDrag.cs - drag the row onto the strip
                 menu.Items.Add(item);
             }
 
@@ -1542,6 +1543,8 @@ namespace KillerShell.Shell
             // (PaneDrag.cs). Coming back into this pane hands control straight back.
             var over = DropTargetPane(e);
             UpdateDragFeedback(_tabDragTab, e, over);
+            // Over the chevron, it lights to say a drop there sends the tab into the list (OverflowDrag.cs).
+            Pane.TabOverflowBtn.Tag = over == null && OverOverflowChevron(Pane, e) ? "on" : null;
             if (over != null) return;
 
             // Cleared the window's own frame entirely? Tell whichever OTHER KillerShell window
@@ -1594,10 +1597,19 @@ namespace KillerShell.Shell
             bd.ReleaseMouseCapture();
             HideDragFeedback();       // PaneDrag.cs - the ghost goes whatever the drop turns out to be
             ClearCrossWindowHover();  // TabHandoff.cs - and so does any OTHER window's caret
+            Pane.TabOverflowBtn.Tag = null;
 
             if (!wasDragging)
             {
                 if (t != null) SwitchToTab(t);
+                return;
+            }
+
+            // Dropped on the chevron: the tab goes into the overflow list (OverflowDrag.cs).
+            if (t != null && OverOverflowChevron(Pane, e))
+            {
+                DropStripTabOnOverflow(Pane, t);
+                SettleDraggedTab(t);
                 return;
             }
 
@@ -1643,6 +1655,7 @@ namespace KillerShell.Shell
             _tabDragging = false;
             HideDragFeedback();
             ClearCrossWindowHover();
+            Pane.TabOverflowBtn.Tag = null;
             if (!wasDragging) return;
             UpdateTabBar();
             SettleDraggedTab(t);
