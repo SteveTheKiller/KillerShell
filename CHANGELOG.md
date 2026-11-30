@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.7.2] - 2026-11-29
 
-1.7.2 stops KillerShell from rejecting its own signature when it can't reach the certificate revocation server.
+1.7.2 fixes installing KillerShell through winget, which failed in 1.7.0 and 1.7.1.
 
 ### Fixed
 - The all-users install works on a computer without internet, which is how winget tests it. A tampered or revoked copy is still refused.
