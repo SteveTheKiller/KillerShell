@@ -474,6 +474,7 @@
     <sys:String x:Key="Str_Ed_Find">尋找...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">移至行...</sys:String>
     <sys:String x:Key="Str_Ed_Save">儲存</sys:String>
+    <sys:String x:Key="Str_Ed_Open">開啟...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">設定...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">關閉檔案</sys:String>
 

@@ -472,6 +472,7 @@
     <sys:String x:Key="Str_Ed_Find">検索...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">指定行へ移動...</sys:String>
     <sys:String x:Key="Str_Ed_Save">保存</sys:String>
+    <sys:String x:Key="Str_Ed_Open">開く...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">設定...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">ファイルを閉じる</sys:String>
 

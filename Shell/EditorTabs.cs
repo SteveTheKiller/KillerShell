@@ -140,6 +140,50 @@ namespace KillerShell.Shell
         internal void NewDoc_Click(object sender, RoutedEventArgs e) => NewDocument();
 
         /// <summary>
+        /// Stands in for the file picker in tests: given the window and the folder the picker would
+        /// open in, returns the chosen files, or null for Cancel.
+        /// </summary>
+        internal static Func<Window, string, string[]?>? EditorFilePicker { get; set; }
+
+        /// <summary>
+        /// Ctrl+O. On an editor tab it opens a file in the editor; everywhere else it is the folder
+        /// picker, as it has always been (MainWindow.xaml.cs OpenFolderPicker).
+        /// </summary>
+        internal void CtrlO()
+        {
+            if (_active.Editor != null) OpenFileInEditor();
+            else OpenFolderPicker();
+        }
+
+        /// <summary>
+        /// Asks for files in the family file picker and opens each in the editor. The picker starts
+        /// in the open document's folder, or the folder the tab was opened from for a new document.
+        /// A file already open in a tab is brought forward rather than opened twice (OpenForEditing).
+        /// </summary>
+        internal void OpenFileInEditor()
+        {
+            string folder = _active.Editor is { IsUntitled: false } doc
+                ? Path.GetDirectoryName(doc.FilePath) ?? _active.CurrentFolder
+                : _active.CurrentFolder;
+
+            string[]? picked;
+            if (EditorFilePicker != null) picked = EditorFilePicker(this, folder);
+            else
+            {
+                var dlg = new FileDialog(FileDialogMode.Open)
+                {
+                    Title = Loc("Str_Ed_Open"),
+                    InitialDirectory = folder,
+                    Multiselect = true,
+                };
+                picked = dlg.ShowDialog(this) == true ? dlg.FileNames : null;
+            }
+            if (picked == null) return;
+            foreach (string path in picked)
+                if (File.Exists(path)) OpenForEditing(path);
+        }
+
+        /// <summary>
         /// Ctrl+F7: the same blank document as plain F7 (NewDocument), except this tab's save
         /// retries elevated on an access-denied write instead of just failing (SaveActiveEditor /
         /// Elevation.cs RetrySaveElevated). Only THIS tab gets that behavior - a document opened
@@ -265,6 +309,9 @@ namespace KillerShell.Shell
             {
                 switch (cmd)
                 {
+                    case Editing.EditorMenuCommand.Open:
+                        OpenFileInEditor();
+                        break;
                     case Editing.EditorMenuCommand.GoToLine:
                         EditorGoto_Click(this, new RoutedEventArgs());     // EditorBar.cs
                         break;
@@ -552,17 +599,18 @@ namespace KillerShell.Shell
         /// listed here reaches the editor.
         /// </summary>
         /// <remarks>
-        /// The shell's list plus Ctrl+S and Ctrl+G. It reuses the shell's list because the two
+        /// The shell's list plus Ctrl+S, Ctrl+G and Ctrl+O. It reuses the shell's list because the two
         /// surfaces want exactly the same thing from the window - tabs, panes and overlays,
         /// nothing that touches text - and one list means a chord added for one cannot quietly
-        /// go missing in the other. Those two are NOT in the shared list on purpose: over a pty
-        /// Ctrl+S is XOFF, which would freeze the terminal with no obvious way back, and Ctrl+G
-        /// is a bell the shell may well want to ring.
+        /// go missing in the other. Those three are NOT in the shared list on purpose: over a pty
+        /// Ctrl+S is XOFF, which would freeze the terminal with no obvious way back, Ctrl+G
+        /// is a bell the shell may well want to ring, and Ctrl+O is a key shells bind for themselves.
         /// </remarks>
-        private static bool IsEditorChord(System.Windows.Input.KeyEventArgs e, bool ctrl, bool shift, bool alt)
+        internal static bool IsEditorChord(System.Windows.Input.KeyEventArgs e, bool ctrl, bool shift, bool alt)
         {
             if (ctrl && !shift && !alt
-                && (e.Key == System.Windows.Input.Key.S || e.Key == System.Windows.Input.Key.G))
+                && (e.Key == System.Windows.Input.Key.S || e.Key == System.Windows.Input.Key.G
+                    || e.Key == System.Windows.Input.Key.O))
                 return true;
 
             // Alt+Shift+arrows are the editor's column (box) selection: Up/Down by line and

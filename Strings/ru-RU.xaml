@@ -466,6 +466,7 @@
     <sys:String x:Key="Str_Ed_Find">Найти...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Перейти к строке...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Сохранить</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Открыть...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Настройки...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Закрыть файл</sys:String>
 

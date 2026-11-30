@@ -455,6 +455,7 @@
   <sys:String x:Key="Str_Ed_Find">Tìm...</sys:String>
   <sys:String x:Key="Str_Ed_Goto">Đi đến dòng...</sys:String>
   <sys:String x:Key="Str_Ed_Save">Lưu</sys:String>
+  <sys:String x:Key="Str_Ed_Open">Mở...</sys:String>
   <sys:String x:Key="Str_Ed_Settings">Cài đặt...</sys:String>
   <sys:String x:Key="Str_Ed_CloseTab">Đóng tệp</sys:String>
   <!-- Shell bar (TerminalBar.cs) -->

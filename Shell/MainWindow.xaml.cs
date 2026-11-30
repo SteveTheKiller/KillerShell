@@ -1355,8 +1355,9 @@ namespace KillerShell.Shell
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.O)
             {
                 // !shift matters: without it this swallows Ctrl+Shift+O (Open with), because
-                // this branch sits ahead of it in the chain.
-                OpenFolderPicker();
+                // this branch sits ahead of it in the chain. On an editor tab it opens a file
+                // instead (EditorTabs.cs CtrlO).
+                CtrlO();
                 e.Handled = true;
             }
             // ── Shell (TerminalTabs.cs) ─────────────────────────

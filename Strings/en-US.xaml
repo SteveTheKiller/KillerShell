@@ -483,6 +483,7 @@
     <sys:String x:Key="Str_Ed_Find">Find...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Go to line...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Save</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Open...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Settings...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Close file</sys:String>
 

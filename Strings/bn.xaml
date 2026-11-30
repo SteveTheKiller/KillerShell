@@ -474,6 +474,7 @@
     <sys:String x:Key="Str_Ed_Find">খুঁজুন...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">লাইনে যান...</sys:String>
     <sys:String x:Key="Str_Ed_Save">সংরক্ষণ</sys:String>
+    <sys:String x:Key="Str_Ed_Open">খুলুন...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">সেটিংস...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">ফাইল বন্ধ করুন</sys:String>
 

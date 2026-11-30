@@ -483,6 +483,7 @@
     <sys:String x:Key="Str_Ed_Find">Sök...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Gå till rad...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Spara</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Öppna...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Inställningar...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Stäng fil</sys:String>
 

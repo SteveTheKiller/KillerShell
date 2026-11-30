@@ -482,6 +482,7 @@
     <sys:String x:Key="Str_Ed_Find">Keresés...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Ugrás a sorra...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Mentés</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Megnyitás...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Beállítások...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Fájl bezárása</sys:String>
 

@@ -482,6 +482,7 @@
     <sys:String x:Key="Str_Ed_Find">Finn...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Gå til linje...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Lagre</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Åpne...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Innstillinger...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Lukk fil</sys:String>
 

@@ -473,6 +473,7 @@
   <sys:String x:Key="Str_Ed_Find">Znajdź...</sys:String>
   <sys:String x:Key="Str_Ed_Goto">Przejdź do wiersza...</sys:String>
   <sys:String x:Key="Str_Ed_Save">Zapisz</sys:String>
+  <sys:String x:Key="Str_Ed_Open">Otwórz...</sys:String>
   <sys:String x:Key="Str_Ed_Settings">Ustawienia...</sys:String>
   <sys:String x:Key="Str_Ed_CloseTab">Zamknij plik</sys:String>
   <sys:String x:Key="Str_TT_TermCwd">Kliknij, aby edytować - wpisz folder i naciśnij Enter, aby do niego przejść</sys:String>

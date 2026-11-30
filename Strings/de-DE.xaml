@@ -474,6 +474,7 @@
     <sys:String x:Key="Str_Ed_Find">Suchen...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Gehe zu Zeile...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Speichern</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Öffnen...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Einstellungen...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Datei schließen</sys:String>
 

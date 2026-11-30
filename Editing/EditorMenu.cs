@@ -47,14 +47,16 @@ namespace KillerShell.Editing
             KillerShell.Controls.CardMenus.WatchKeyboardStart(m);
 
             // Undo and Redo are wrapped rather than passed as method groups: both return whether there
-            // was anything to undo, and the tile is dimmed otherwise. Save, Go to line, wrap, settings
-            // and close belong to the WINDOW, which owns the bar and the tabs, so they are raised.
-            // Customizable: Save, Copy and Paste always show. Twelve tiles already make four full rows, so
-            // nothing starts in the Hidden drawer.
+            // was anything to undo, and the tile is dimmed otherwise. Open, Save, Go to line, wrap, settings
+            // and close belong to the WINDOW, which owns the file picker, the bar and the tabs, so they are raised.
+            // Customizable: Save, Copy and Paste always show. Select all starts in the Hidden drawer so the
+            // default card is four full rows of three; Ctrl+A does it anywhere.
             m.Items.Add(KillerShell.Controls.CardMenus.EditableTiles(m, "Editor",
                 locked: ["save", "copy", "paste"],
-                spares: [],
+                spares: ["selectall"],
             [
+                KillerShell.Controls.CardMenus.Tile("open", 0xE8E5, "Str_Ed_Open", null, "Ctrl+O",
+                    () => MenuCommand?.Invoke(EditorMenuCommand.Open)),
                 KillerShell.Controls.CardMenus.Tile("undo", 0xE7A7, "Str_Ed_Undo", "Str_Card_Undo", "Ctrl+Z", () => Undo()),
                 KillerShell.Controls.CardMenus.Tile("redo", 0xE7A6, "Str_Ed_Redo", "Str_Card_Redo", "Ctrl+Y", () => Redo()),
                 KillerShell.Controls.CardMenus.Tile("save", 0xE74E, "Str_Ed_Save", "Str_Card_Save", "Ctrl+S",
@@ -111,6 +113,7 @@ namespace KillerShell.Editing
     /// <summary>Menu rows the document cannot carry out on its own.</summary>
     internal enum EditorMenuCommand
     {
+        Open,
         GoToLine,
         ToggleWrap,
         Save,

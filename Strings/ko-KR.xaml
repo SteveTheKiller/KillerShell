@@ -483,6 +483,7 @@
     <sys:String x:Key="Str_Ed_Find">찾기...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">줄로 이동...</sys:String>
     <sys:String x:Key="Str_Ed_Save">저장</sys:String>
+    <sys:String x:Key="Str_Ed_Open">열기...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">설정...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">파일 닫기</sys:String>
 

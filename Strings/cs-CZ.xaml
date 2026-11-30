@@ -472,6 +472,7 @@
     <sys:String x:Key="Str_Ed_Find">Najít...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Přejít na řádek...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Uložit</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Otevřít...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Nastavení...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Zavřít soubor</sys:String>
 

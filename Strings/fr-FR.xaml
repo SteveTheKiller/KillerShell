@@ -474,6 +474,7 @@
     <sys:String x:Key="Str_Ed_Find">Rechercher...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Aller à la ligne...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Enregistrer</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Ouvrir...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Paramètres...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Fermer le fichier</sys:String>
 

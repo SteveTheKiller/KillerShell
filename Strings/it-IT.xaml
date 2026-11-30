@@ -464,6 +464,7 @@
     <sys:String x:Key="Str_Ed_Find">Trova...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Vai alla riga...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Salva</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Apri...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Impostazioni...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Chiudi file</sys:String>
 

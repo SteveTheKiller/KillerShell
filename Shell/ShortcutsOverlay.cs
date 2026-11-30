@@ -316,7 +316,9 @@ namespace KillerShell.Shell
 
             // ══ EDITOR ══════════════════════════════════════════════════════════════════════
             // Reach the document rather than the window (IsEditorChord, EditorTabs.cs): these
-            // two are the exceptions the window keeps hold of even while a document has focus.
+            // three are the exceptions the window keeps hold of even while a document has focus.
+            // Ctrl+O opens a file on an editor tab instead of the folder picker (EditorTabs.cs CtrlO).
+            new(KsScope.Editor, "Edit",  "Ctrl+O",          "Str_Ed_Open",         KbLayer.Ctrl, "O"),
             new(KsScope.Editor, "Edit",  "Ctrl+G",          "Str_Ed_Goto",         KbLayer.Ctrl, "G"),
             new(KsScope.Editor, "Edit",  "Ctrl+S",          "Str_Ed_Save",         KbLayer.Ctrl, "S"),
             // The document's own keys, the rows its right-click menu prints (EditorMenu.cs).

@@ -409,6 +409,7 @@
     <sys:String x:Key="Str_Ed_Find">Poišči...</sys:String>
     <sys:String x:Key="Str_Ed_Goto">Pojdi na vrstico...</sys:String>
     <sys:String x:Key="Str_Ed_Save">Shrani</sys:String>
+    <sys:String x:Key="Str_Ed_Open">Odpri...</sys:String>
     <sys:String x:Key="Str_Ed_Settings">Nastavitve...</sys:String>
     <sys:String x:Key="Str_Ed_CloseTab">Zapri datoteko</sys:String>
     <sys:String x:Key="Str_TT_TermCwd">Kliknite za urejanje, vnesite mapo in pritisnite Enter za prehod z ukazom cd</sys:String>
