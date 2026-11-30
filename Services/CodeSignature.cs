@@ -55,10 +55,15 @@ namespace KillerShell.Services
 
         /// <summary>Reads the running exe's Authenticode certificate for display and validates the
         /// signature, including chain revocation. An offline revocation server permits a second
-        /// cache-only integrity and chain check; other trust failures remain rejected.</summary>
+        /// cache-only integrity and chain check, even elevated, because this is the running exe
+        /// checking itself (see GetOwnImageSigner); other trust failures remain rejected.</summary>
         internal static (bool valid, string subject, string thumb) GetSignerInfo()
         {
-            try { return GetSignerInfo(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty); }
+            try
+            {
+                var (valid, subject, thumb, _) = GetOwnImageSigner(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty);
+                return (valid, subject, thumb);
+            }
             catch { return (false, "(unavailable)", "(none)"); }
         }
 
@@ -112,7 +117,9 @@ namespace KillerShell.Services
                 // Keep the current bytes stable while distinguishing an unsigned local image
                 // from a signed image whose verification failed or could not be completed.
                 using var currentImage = new FileStream(current, FileMode.Open, FileAccess.Read, FileShare.Read);
-                var (currentValid, currentSubject, _, currentPublisher, currentKey) = Inspect(current);
+                // The current copy is the running install checking itself, so it keeps the offline
+                // retry; the candidate is a download and keeps the strict elevated rule.
+                var (currentValid, currentSubject, _, currentPublisher, currentKey) = Inspect(current, allowOfflineRetry: true);
                 if (!currentValid)
                     return currentPublisher.Length == 0 && IsUnsignedImage(currentImage);
                 var (candidateValid, candidateSubject, _, _, candidateKey) = Inspect(candidate);

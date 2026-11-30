@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - Installing for all users works without an internet connection, including through winget. The installer refused its own valid signature when it couldn't reach the certificate revocation server. A tampered or revoked copy is still refused.
+- KillerShell run as administrator without an internet connection shows its signature in About and accepts updates again. It had read its own signature as invalid there.
 
 ## [1.7.1] - 2026-11-29
 
