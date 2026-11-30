@@ -43,6 +43,7 @@ namespace KillerShell.Tools
         private sealed class SummaryTile
         {
             internal TextBlock Value = null!;
+            internal SummaryHeader Header = null!;
             internal Sparkline Trace = null!;
         }
 
@@ -54,13 +55,29 @@ namespace KillerShell.Tools
         /// shrinks the number beside it, so a box only drops its icon in a very narrow strip, and then
         /// every box drops it rather than one box standing out (Steve, 2026-11-28).
         /// A box's own size never depends on the shared one, so the smallest settles in one pass.
+        /// The numbers share the same way: every box shows the smallest size any box needs, so the
+        /// strip's numbers are one size (Steve, 2026-11-29: Network's came out smaller than the rest).
         /// </summary>
         private sealed class SummaryIconGroup
         {
             private readonly List<SummaryHeader> _headers = [];
             private double _shown = Services.SummaryFit.IconLargest;
+            private double _shownValue = Services.SummaryFit.ValueLargest;
 
             internal void Add(SummaryHeader header) => _headers.Add(header);
+
+            /// <summary>The number size every box shows. When it changes, the other boxes measure again.</summary>
+            internal double SettleValue(SummaryHeader asking)
+            {
+                double smallest = _headers.Min(h => h.WantedValue);
+                if (smallest != _shownValue)
+                {
+                    _shownValue = smallest;
+                    foreach (var other in _headers)
+                        if (!ReferenceEquals(other, asking)) other.InvalidateMeasure();
+                }
+                return _shownValue;
+            }
 
             /// <summary>The size every box shows. When it changes, the other boxes measure again.</summary>
             internal double Settle(SummaryHeader asking)
@@ -228,7 +245,8 @@ namespace KillerShell.Tools
 
             // Sized for the widest reading the box can show rather than the one on screen.
             string widest = kind == MetricKind.Network ? FormatThroughput(999.9 * 1024 * 1024) : FormatPercent(100);
-            var header = new SummaryHeader(label, value, icon, widest, _summaryIcons);
+            int numberWidth = kind == MetricKind.Network ? Services.SummaryFit.NetworkNumberWidth : Services.SummaryFit.PercentNumberWidth;
+            var header = new SummaryHeader(label, value, icon, widest, numberWidth, _summaryIcons);
 
             var trace = new Sparkline(_cadence, HistorySamples, fixedScaleMax, brushKey);
             trace.MakeBare();
@@ -251,7 +269,7 @@ namespace KillerShell.Tools
             var frame = BuildCard(body);
             body.Margin = new Thickness(0);   // after BuildCard, which gives every other card its 14,10,14,8 inset
             AddStripCard(new DashboardCard(Services.DashboardLayout.Strip, id, frame, [frame], trace.Host));
-            return new SummaryTile { Value = value, Trace = trace };
+            return new SummaryTile { Value = value, Header = header, Trace = trace };
         }
 
         /// <summary>
@@ -268,21 +286,29 @@ namespace KillerShell.Tools
             if (_sumGpu != null)
             {
                 if (_gpuCounterTiles.Count > 0) SetSummaryPercent(_sumGpu, _gpuCounterTiles.Values.Max(t => t.Primary));
-                else ShowDash(_sumGpu.Value);
+                else
+                {
+                    _readouts.Remove(_sumGpu.Value);
+                    _sumGpu.Header.Show("-");
+                }
             }
             if (_sumNet != null)
             {
                 double total = _netTiles.Sum(t => t.Primary);
-                CountTo(_sumNet.Value, total, FormatThroughput);
+                CountSummary(_sumNet, total, FormatThroughput);
                 _sumNet.Trace.Push(total);
             }
         }
 
         private void SetSummaryPercent(SummaryTile tile, double percent)
         {
-            CountTo(tile.Value, percent, FormatPercent);
+            CountSummary(tile, percent, FormatPercent);
             tile.Trace.Push(percent);
         }
+
+        /// <summary>CountTo for a strip box, whose number and unit are drawn as two sizes.</summary>
+        private void CountSummary(SummaryTile tile, double value, Func<double, string> format)
+            => Blend(tile.Value, value, shown => tile.Header.Show(format(shown)));
 
         /// <summary>
         /// A summary box's top line: the name and the reading on the left, the icon at the right,
@@ -293,25 +319,37 @@ namespace KillerShell.Tools
         private sealed class SummaryHeader : Panel
         {
             private readonly TextBlock _label, _value;
+            // The number at the box's size and its unit smaller beside it (Steve, 2026-11-29).
+            private readonly System.Windows.Documents.Run _number = new("-"), _unit = new();
             private readonly StackPanel _reading = new();
             private readonly FrameworkElement _icon;
             private readonly string _widest;
+            private readonly int _numberWidth;
             private string? _measuredFor;
             private double _readingWidth;
+            private string? _shown;
 
             private readonly SummaryIconGroup _group;
 
             /// <summary>The icon size this box could fit on its own, before the strip shares the smallest.</summary>
             internal double WantedIcon { get; private set; } = Services.SummaryFit.IconLargest;
 
-            internal SummaryHeader(TextBlock label, TextBlock value, FrameworkElement icon, string widest, SummaryIconGroup group)
+            /// <summary>The number size this box could fit on its own, before the strip shares the smallest.</summary>
+            internal double WantedValue { get; private set; } = Services.SummaryFit.ValueLargest;
+
+            internal SummaryHeader(TextBlock label, TextBlock value, FrameworkElement icon, string widest, int numberWidth, SummaryIconGroup group)
             {
                 _label = label;
                 _value = value;
                 _icon = icon;
                 _widest = widest;
+                _numberWidth = numberWidth;
                 _group = group;
                 group.Add(this);
+                value.Inlines.Clear();
+                value.Inlines.Add(_number);
+                value.Inlines.Add(_unit);
+                _unit.FontSize = value.FontSize * Services.SummaryFit.UnitScale;
                 _reading.Children.Add(label);
                 _reading.Children.Add(value);
                 Children.Add(_reading);
@@ -324,12 +362,15 @@ namespace KillerShell.Tools
                     ? (Services.SummaryFit.IconLargest, Services.SummaryFit.ValueLargest)
                     : Services.SummaryFit.Choose(availableSize.Width - IconInset.Width, ReadingWidth());
                 WantedIcon = icon;
+                WantedValue = size;
                 icon = _group.Settle(this);
+                size = _group.SettleValue(this);
 
                 // Changed only when they differ: each change costs another layout pass.
                 if (_value.FontSize != size)
                 {
                     _value.FontSize = size;
+                    _unit.FontSize = size * Services.SummaryFit.UnitScale;
                     _reading.InvalidateMeasure();
                 }
                 var shown = icon > 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -367,10 +408,22 @@ namespace KillerShell.Tools
                 string key = _label.Text + "|" + _label.FontFamily.Source + "|" + _value.FontFamily.Source + "|" + dip;
                 if (key == _measuredFor) return _readingWidth;
                 _measuredFor = key;
-                var widest = Text(_value, _widest, Services.SummaryFit.ValueLargest, dip);
+                var (number, unit) = Services.SummaryFit.Split(_widest, _numberWidth);
+                var widest = Text(_value, number, Services.SummaryFit.ValueLargest, dip);
+                var widestUnit = Text(_value, unit, Services.SummaryFit.ValueLargest * Services.SummaryFit.UnitScale, dip);
                 _valueHeight = widest.Height;
                 return _readingWidth = Math.Max(Text(_label, _label.Text, _label.FontSize, dip).WidthIncludingTrailingWhitespace,
-                    widest.WidthIncludingTrailingWhitespace);
+                    widest.WidthIncludingTrailingWhitespace + widestUnit.WidthIncludingTrailingWhitespace);
+            }
+
+            /// <summary>Shows a reading ("3.9 KB/s", "39 %", "-"): the number at the box's size, the unit smaller.</summary>
+            internal void Show(string reading)
+            {
+                if (reading == _shown) return;   // an unchanged reading costs no layout
+                _shown = reading;
+                var (number, unit) = Services.SummaryFit.Split(reading, _numberWidth);
+                if (_number.Text != number) _number.Text = number;
+                if (_unit.Text != unit) _unit.Text = unit;
             }
 
             private double _valueHeight;
