@@ -4,17 +4,18 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.7.1] - Unreleased
+## [1.7.1] - 2026-11-29
 
-1.7.1 fixes installing KillerShell for all users, which failed in 1.7.0, and the text editor can open files.
+1.7.1 fixes installing KillerShell for all users, which failed in 1.7.0. The text editor opens files, the divider between two panes is easier to grab, and the Performance numbers hold still.
 
 ### Fixed
 
 - Installing for all users, including through winget, no longer fails with "The running copy is not signed by the publisher." The signature check reads the running exe's real path instead of a placeholder name.
-- The caption beside the wordmark, such as "Text Editor", sits on the wordmark's baseline instead of 2 pixels low.
+- The whole gap between two panes grabs the divider. Only its far half did, so a drag often missed.
+- The Performance summary numbers are all one size, with % and KB/s drawn smaller. The percentages and network speed keep their place as their digits change instead of jumping sideways.
 - A new terminal tab no longer shows a shadow at the top. The shadow appears only when there is text to scroll back to.
 - With the bar hidden, a terminal or editor tab takes its screen's color instead of the toolbar's, so it no longer looks like a shadow over the page.
-- The Performance summary numbers are all one size, with % and KB/s drawn smaller. The percentages and network speed keep their place as their digits change instead of jumping sideways.
+- The caption beside the wordmark, such as "Text Editor", sits on the wordmark's baseline instead of 2 pixels low.
 
 ### Added
 
