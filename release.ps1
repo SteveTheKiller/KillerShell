@@ -484,7 +484,7 @@ if ($DryRun) {
         }
         $expectedTree = git write-tree
         if ($LASTEXITCODE -ne 0 -or -not $expectedTree) { Fail 'Could not identify the staged release metadata.' }
-        git commit -m "v${Version}: site and README release info" --quiet
+        git commit -m "v${Version} - docs: site and README release info" --quiet
         if ($LASTEXITCODE -ne 0) { Fail 'Release metadata commit failed. Nothing was published.' }
         $committedTree = git rev-parse 'HEAD^{tree}'
         if ($LASTEXITCODE -ne 0 -or $committedTree -ne $expectedTree) { Fail 'Committed release metadata differs from the staged candidate.' }
