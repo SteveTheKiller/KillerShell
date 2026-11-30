@@ -182,9 +182,24 @@
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
+                <!-- The caption rises with the wordmark: LogoBar sits 2px above KillerPDF's -5, and the
+                     shared FileNameTransform puts the caption on "Killer" at KillerPDF's height, so the
+                     caption takes the same 2px. 98SE collapses the wordmark and keeps its caption put. -->
                 <ContentControl x:Name="TitleContextHost" Grid.Column="1"
                                 VerticalContentAlignment="Center" HorizontalContentAlignment="Stretch" HorizontalAlignment="Left"
-                                Focusable="False" IsHitTestVisible="False"/>
+                                Focusable="False" IsHitTestVisible="False">
+                    <ContentControl.Style>
+                        <Style TargetType="ContentControl">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsVisible, ElementName=LogoBar}" Value="True">
+                                    <Setter Property="RenderTransform">
+                                        <Setter.Value><TranslateTransform Y="-2"/></Setter.Value>
+                                    </Setter>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ContentControl.Style>
+                </ContentControl>
                 <Popup x:Name="TitleSearchPopup" PlacementTarget="{Binding ElementName=SearchPanelBtn}"
                        Placement="Bottom"
                        AllowsTransparency="True" StaysOpen="True" Opened="TitleSearchPopup_Opened" Closed="TitleSearchPopup_Closed">
