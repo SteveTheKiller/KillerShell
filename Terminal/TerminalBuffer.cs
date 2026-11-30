@@ -125,6 +125,21 @@ namespace KillerShell.Terminal
 
         public int TotalLines => _scrollback.Count + Rows;
 
+        /// <summary>
+        /// True when a scrollback row above <paramref name="first"/> holds something to see. Blank rows a
+        /// resize or the shell's startup clear pushed up are nothing to scroll to, so the top shadow skips them.
+        /// Walks up from the nearest row, so it stops at once whenever there is real history.
+        /// </summary>
+        public bool HasTextAbove(int first)
+        {
+            for (int i = Math.Min(first, _scrollback.Count) - 1; i >= 0; i--)
+            {
+                foreach (var cell in _scrollback[i])
+                    if ((cell.Ch != 0 && cell.Ch != ' ') || cell.Combining != null || cell.Bg != DefaultColor) return true;
+            }
+            return false;
+        }
+
         /// <summary>Forget history without changing the screen or the shell's cursor state.</summary>
         public void ClearScrollback()
         {

@@ -50,5 +50,26 @@ namespace KillerShell.Tests.Terminal
             Assert.Equal(1, buffer.ScrollbackCount);
             Assert.Equal('a', buffer.LineAt(0)[0].Ch);
         }
+
+        // The terminal's top shadow says there is more to scroll up to. Blank rows pushed above the
+        // screen (a resize, the shell's startup clear) are nothing to scroll to, so they do not count.
+        [Fact]
+        public void HasTextAbove_IgnoresBlankScrollback()
+        {
+            var buffer = new TerminalBuffer(4, 2);
+            buffer.Execute(0x0A);
+            buffer.Execute(0x0A);
+            buffer.Print(' ');
+            buffer.Execute(0x0A);
+            Assert.True(buffer.ScrollbackCount > 0);
+            Assert.False(buffer.HasTextAbove(buffer.ScrollbackCount));
+
+            buffer.Print('a');
+            buffer.Execute(0x0A);
+            buffer.Execute(0x0A);
+            Assert.True(buffer.HasTextAbove(buffer.ScrollbackCount));
+            // Scrolled back past the text, nothing is above the first visible row again.
+            Assert.False(buffer.HasTextAbove(0));
+        }
     }
 }

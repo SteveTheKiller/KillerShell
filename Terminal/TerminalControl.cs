@@ -683,7 +683,8 @@ namespace KillerShell.Terminal
             // Above means scrollback above the first visible row; below means scrolled back off the live screen.
             // EdgeFadeOpacity is 0 on 98SE, which has neither.
             double edge = TryFindResource("EdgeFadeOpacity") is double e ? e : 1.0;
-            double topCue = first > 0 ? edge * Math.Min(1, first * _cellH / 30.0) : 0;
+            // Above counts only rows with something on them: a fresh tab's blank pushed-up rows get no shadow.
+            double topCue = first > 0 && _buf.HasTextAbove(first) ? edge * Math.Min(1, first * _cellH / 30.0) : 0;
             double bottomCue = _scroll > 0 ? edge * Math.Min(1, _scroll * _cellH / 34.0) : 0;
             var fade = topCue > 0 || bottomCue > 0 ? EdgeFade(ActualHeight, topCue, bottomCue) : null;
             if (fade != null) dc.PushOpacityMask(fade);
