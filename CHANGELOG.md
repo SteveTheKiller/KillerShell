@@ -4,6 +4,11 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.7.3] - Unreleased
+
+### Fixed
+- Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
+
 ## [1.7.2] - 2026-11-29
 
 1.7.2 fixes installing KillerShell through winget, which failed in 1.7.0 and 1.7.1.
