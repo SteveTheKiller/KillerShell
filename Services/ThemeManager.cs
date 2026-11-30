@@ -853,6 +853,12 @@ namespace KillerShell.Services
             SetIfAbsent("PaneBevelLight2Brush", Transparent);
             SetIfAbsent("PaneBevelLightBrush", Transparent);
             SetIfAbsent("PaneBevelLightThickness", new Thickness(0));
+            // The text field's sunken bevel (Controls.xaml TextBox) follows the theme's pane bevel but
+            // has its own keys, so a host that zeroes PaneBevel* to stand its wells down keeps its fields sunken.
+            SetIfAbsent("InputBevelLightThickness", combined["PaneBevelLightThickness"]);
+            SetIfAbsent("InputBevelDarkThickness", combined["PaneBevelDarkThickness"]);
+            SetIfAbsent("InputBevel2LightThickness", combined["PaneBevel2LightThickness"]);
+            SetIfAbsent("InputBevel2DarkThickness", combined["PaneBevel2DarkThickness"]);
             SetIfAbsent("ToolTableInset", new Thickness(0));
             // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
             // tier (Steve, 2026-11-28). 98SE keeps its window-face bars, as its folder bars do (DualPane focus ring).
@@ -1062,6 +1068,11 @@ namespace KillerShell.Services
             // The toolbar buttons' hovered face (Controls.xaml ViewToggleBtn). Mirrors the wash
             // above so it reads its source AFTER it exists; 98SE states the flat button face.
             Mirror("ToolHoverFaceBrush", "SurfaceHoverBrush");
+            // An icon-only SurfaceButton's faces (Controls.xaml): the chip face, hover and pressed fills
+            // every SurfaceButton already had. 98SE states them transparent, a Win98 toolbar button.
+            Mirror("IconButtonFaceBrush", "ChipFaceBrush");
+            Mirror("IconButtonHoverFaceBrush", "ToolHoverFaceBrush");
+            Mirror("IconButtonPressedFaceBrush", "SurfaceBrush");
             // The selection's EXISTING values, moved into the contract rather than replaced by
             // it: DarkTextBox drew a PrimaryBrush selection at 0.3. TextFieldBrush itself is
             // computed further up (before SearchFieldBrush mirrors it), where the gradient
@@ -1097,6 +1108,10 @@ namespace KillerShell.Services
             // Flush right it sat 2px closer to the side than to the top (Steve 2026-11-26).
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
                 !pickerCaption ? 2 : combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
+            // The search panel's rows (MainWindow.xaml SearchPanel). 98SE stands its fields, dropdowns and square
+            // buttons at the Win98 field height and its push buttons at the dialog button height; 32 elsewhere.
+            SetIfAbsent("SearchFieldHeight", pickerCaption && combined["CompactInputMinHeight"] is double sf ? sf : 32.0);
+            SetIfAbsent("SearchActionHeight", pickerCaption && combined["DialogButtonHeight"] is double sa ? sa : 32.0);
             SetIfAbsent("TitleLogoMargin", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fc && fc
                 ? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));
             if (!combined.Contains("TitleLogoTransform"))

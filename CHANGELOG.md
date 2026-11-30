@@ -39,6 +39,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On 98SE the last tab keeps its right edge when the tabs fill the strip above 100% app size.
 - On 98SE with the tabs at the bottom, the selected tab opens into its bar with no line between them.
 - The 98SE sort dropdown is 22px tall, the Win98 field height.
+- On 98SE the search panel's fields and dropdowns are 22px tall and its buttons 23px, the Win98 sizes.
+- On 98SE every text field keeps its sunken bevel while tabs are open, including the address bar and the Storage path.
 
 ### Changed
 
@@ -62,6 +64,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Folder and Storage cards say Open folder, Open in Explorer and Copy path, and Exclude folder from searches has a crossed-out eye icon.
 - The theme menu's divider sits above Film Grain and Fonts, the sidebar grip fades at its ends, and the terminal's first row sits 4px below the pane's top.
 - On 98SE the theme menu's rows have 4px of padding and a 4px gap between them.
+- On 98SE an icon-only button is a flat Win98 toolbar button that raises its edge under the pointer, instead of a raised push button.
 
 ### Added
 

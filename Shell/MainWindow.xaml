@@ -974,7 +974,7 @@
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                         <Button x:Name="SearchButton" Content="{DynamicResource Str_Btn_Search}" Style="{StaticResource OutlineButton}"
-                                MinWidth="90" Height="32" Padding="12,2" Margin="0,0,8,0" Click="Search_Click"
+                                MinWidth="90" Height="{DynamicResource SearchActionHeight}" Padding="12,2" Margin="0,0,8,0" Click="Search_Click"
                                 AutomationProperties.Name="{Binding Content, RelativeSource={RelativeSource Self}}"
                                 AutomationProperties.HelpText="{Binding Content, RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Enter)'}"
                                 ToolTip="{Binding Path=(AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}">
@@ -983,7 +983,7 @@
                              Search beside them. The bevel borders are zero-thickness on other themes. -->
                         <Grid x:Name="SearchClearAction" Grid.Column="1" Margin="0,0,8,0">
                             <Button Content="{DynamicResource Str_Btn_Clear}" Style="{StaticResource SurfaceButton}"
-                                    Background="Transparent" Height="32" Padding="12,2" Click="Clear_Click"
+                                    Background="Transparent" Height="{DynamicResource SearchActionHeight}" Padding="12,2" Click="Clear_Click"
                                     AutomationProperties.Name="{DynamicResource Str_Ks_Clear}"
                                     AutomationProperties.HelpText="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Ctrl+Shift+L)'}"
                                     ToolTip="{Binding Path=(AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}"/>
@@ -992,7 +992,7 @@
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                         </Grid>
                         <Grid x:Name="SearchNewTabAction" Grid.Column="2">
-                            <Button Content="+" Width="32" Height="32" Padding="0" FontSize="15"
+                            <Button Content="+" Width="{DynamicResource SearchActionHeight}" Height="{DynamicResource SearchActionHeight}" Padding="0" FontSize="15"
                                     Style="{StaticResource SurfaceButton}" Background="Transparent"
                                     ToolTip="{DynamicResource Str_TT_NewTab}" Click="NewTab_Click"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
@@ -1039,14 +1039,14 @@
                                                         <ColumnDefinition Width="4"/>
                                                         <ColumnDefinition Width="Auto"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <ComboBox Grid.Column="0" HorizontalAlignment="Left" MinWidth="112" Height="32" VerticalContentAlignment="Center"
+                                                    <ComboBox Grid.Column="0" HorizontalAlignment="Left" MinWidth="112" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center"
                                                               SelectedIndex="{Binding FieldIndex, Mode=TwoWay}">
                                                         <ComboBoxItem Content="{DynamicResource Str_Filter_Ext}"/>
                                                         <ComboBoxItem Content="{DynamicResource Str_Filter_Date}"/>
                                                         <ComboBoxItem Content="{DynamicResource Str_Filter_Size}"/>
                                                     </ComboBox>
                                                     <Button Grid.Column="2" Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12"
-                                                            Style="{StaticResource DangerButton}" Width="32" Height="32" Padding="0"
+                                                            Style="{StaticResource DangerButton}" Width="{DynamicResource SearchFieldHeight}" Height="{DynamicResource SearchFieldHeight}" Padding="0"
                                                             Tag="{Binding}" Click="RemoveFilter_Click"
                                                             ToolTip="{DynamicResource Str_TT_RemoveSearchFilter}"
                                                             AutomationProperties.Name="{DynamicResource Str_TT_RemoveSearchFilter}"/>
@@ -1058,7 +1058,7 @@
                                                         <ColumnDefinition Width="6"/>
                                                         <ColumnDefinition Width="*"/>
                                                     </Grid.ColumnDefinitions>
-                                                    <Button Grid.Column="0" Style="{StaticResource ModeButton}" Width="74" Height="32"
+                                                    <Button Grid.Column="0" Style="{StaticResource ModeButton}" Width="74" Height="{DynamicResource SearchFieldHeight}"
                                                             Tag="{Binding}" Click="ToggleFilterCondition_Click">
                                                         <TextBlock>
                                                             <TextBlock.Style>
@@ -1116,13 +1116,13 @@
                                                             <ColumnDefinition Width="*"/>
                                                             <ColumnDefinition Width="Auto"/>
                                                         </Grid.ColumnDefinitions>
-                                                        <TextBox Grid.ColumnSpan="2" Height="32" VerticalContentAlignment="Center" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
+                                                        <TextBox Grid.ColumnSpan="2" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center" Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}"
                                                                  Visibility="{Binding IsExt, Converter={StaticResource BoolToVis}}"/>
-                                                        <DatePicker Grid.ColumnSpan="2" Height="32" VerticalContentAlignment="Center" SelectedDate="{Binding Date, Mode=TwoWay}"
+                                                        <DatePicker Grid.ColumnSpan="2" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center" SelectedDate="{Binding Date, Mode=TwoWay}"
                                                                     Visibility="{Binding IsDate, Converter={StaticResource BoolToVis}}"/>
-                                                        <TextBox Grid.Column="0" Height="32" VerticalContentAlignment="Center" Text="{Binding SizeText, UpdateSourceTrigger=PropertyChanged}"
+                                                        <TextBox Grid.Column="0" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center" Text="{Binding SizeText, UpdateSourceTrigger=PropertyChanged}"
                                                                  Visibility="{Binding IsSize, Converter={StaticResource BoolToVis}}"/>
-                                                        <ComboBox Grid.Column="1" Width="56" Height="32" VerticalContentAlignment="Center" Margin="4,0,0,0" SelectedIndex="{Binding UnitIndex, Mode=TwoWay}"
+                                                        <ComboBox Grid.Column="1" Width="56" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center" Margin="4,0,0,0" SelectedIndex="{Binding UnitIndex, Mode=TwoWay}"
                                                                   Visibility="{Binding IsSize, Converter={StaticResource BoolToVis}}">
                                                             <ComboBoxItem Content="KB"/>
                                                             <ComboBoxItem Content="MB"/>
@@ -1215,7 +1215,7 @@
                                                 <ItemsControl ItemsSource="{Binding Terms}" Tag="{Binding Tag, RelativeSource={RelativeSource AncestorType=ItemsControl}}">
                                                     <ItemsControl.ItemTemplate>
                                                         <DataTemplate DataType="{x:Type models:SearchTerm}">
-                                                            <Grid Margin="0,0,0,8" MinHeight="32">
+                                                            <Grid Margin="0,0,0,8" MinHeight="{DynamicResource SearchFieldHeight}">
                                                                 <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                                                 <Grid.ColumnDefinitions>
                                                                     <ColumnDefinition Width="76"/>
@@ -1227,12 +1227,12 @@
                                                                     <ColumnDefinition Width="Auto"/>
                                                                 </Grid.ColumnDefinitions>
                                                                 <Button Grid.Column="0" Content="{Binding ModeName, Mode=OneWay}" Style="{StaticResource ModeButton}"
-                                                                        Width="76" Height="32" ToolTip="{Binding ModeTooltip}" Tag="{Binding}" Click="ToggleMode_Click"/>
-                                                                <TextBox x:Name="PatternTextBox" Grid.Column="2" Height="32" VerticalContentAlignment="Center" Text="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding ModeTooltip}"/>
+                                                                        Width="76" Height="{DynamicResource SearchFieldHeight}" ToolTip="{Binding ModeTooltip}" Tag="{Binding}" Click="ToggleMode_Click"/>
+                                                                <TextBox x:Name="PatternTextBox" Grid.Column="2" Height="{DynamicResource SearchFieldHeight}" VerticalContentAlignment="Center" Text="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}" ToolTip="{Binding ModeTooltip}"/>
                                                                 <TextBlock x:Name="MatchBadge" Grid.Column="4" Text="{Binding MatchBadge}" Foreground="{DynamicResource PrimaryBrush}"
                                                                            FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center"/>
                                                                 <Button Grid.Column="6" Content="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12"
-                                                                        Style="{StaticResource DangerButton}" Width="32" Height="32" Padding="0"
+                                                                        Style="{StaticResource DangerButton}" Width="{DynamicResource SearchFieldHeight}" Height="{DynamicResource SearchFieldHeight}" Padding="0"
                                                                         Tag="{Binding}" Click="RemoveTerm_Click"
                                                                         ToolTip="{DynamicResource Str_TT_RemoveSearchTerm}"
                                                                         AutomationProperties.Name="{DynamicResource Str_TT_RemoveSearchTerm}"/>
