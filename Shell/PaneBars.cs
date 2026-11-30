@@ -109,15 +109,15 @@ namespace KillerShell.Shell
                 pane.ClearValue(FilePane.MenuBarContentForegroundProperty);
 
             // The active tab's ink paints the surface it joins: the page's bar (the location, shell or document row)
-            // on either side; a listing whose location row is put away, or any bottom tab with its bar put away,
-            // meets the page.
+            // on either side; a listing, shell or document whose bar is put away, or any bottom tab, meets the page.
+            // A shell or editor with its bar hidden kept the bar's menu ink and read as a shadow over its screen.
             // A bottom listing whose status row or bottom details are showing meets the frame's menu surface, not
             // the list (the frame and DetailsPane are MenuBackgroundBrush, the list is ListPaneBrush).
             bool meetsFrame = bottom && WearsLocationRow(t)
                 && (pane.PaneStatusBar.Visibility == Visibility.Visible
                     || (pane.DetailsPane.Visibility == Visibility.Visible && !pane.DetailsPaneOnRight));
             var (inkBrush, inkScreen) = meetsFrame ? ("MenuBackgroundBrush", false)
-                : TabJoinSurface(t, bottom || (WearsLocationRow(t) && pane.MenuBarHidden));
+                : TabJoinSurface(t, bottom || (pane.MenuBarHidden && (WearsLocationRow(t) || t.Term != null || t.Editor != null)));
             pane.ActiveTabInkBrush = inkBrush;
             pane.ActiveTabInkScreen = inkScreen;
 

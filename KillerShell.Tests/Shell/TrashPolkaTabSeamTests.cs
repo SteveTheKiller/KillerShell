@@ -72,6 +72,17 @@ public sealed class TrashPolkaTabSeamTests
         return RuntimeComponentProcess.Run(nameof(TrashPolkaTabSeamScenario), 180000);
     }
 
+    /// <summary>The shell and the editor with their bar put away: the tab then sits on the screen itself, and it has to
+    /// take the screen's surface, not the bar's darker menu ink, or it reads as a shadow over the screen.</summary>
+    [Theory]
+    [InlineData("top")]
+    [InlineData("bottom")]
+    public Task HiddenBarPagesJoinTheirTabs(string placement)
+    {
+        Environment.SetEnvironmentVariable(CaseVariable, $"Green,{placement},single");
+        return RuntimeComponentProcess.Run(nameof(TrashPolkaHiddenBarSeamScenario), 180000);
+    }
+
     [Fact]
     public Task PerformancePageUsesTheListSurface()
         => RuntimeComponentProcess.Run(nameof(TrashPolkaPerformanceSurfaceScenario));
@@ -342,6 +353,50 @@ public static class TrashPolkaSwitchAwayScenario
         => TrashPolkaTabSeamScenario.Render(window, out width, out height, out stride);
 }
 
+public static class TrashPolkaHiddenBarSeamScenario
+{
+    public static void Run()
+    {
+        string[] parts = (Environment.GetEnvironmentVariable(TrashPolkaTabSeamTests.CaseVariable) ?? "Green,top,single").Split(',');
+        var accent = (Accent)Enum.Parse(typeof(Accent), parts[0]);
+        bool bottom = parts[1] == "bottom";
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var pane = (FilePane)window.FindName("LeftPane");
+        ThemeManager.ApplyAccent(Theme.TrashPolka, accent);
+        ThemeManager.Apply(Theme.TrashPolka);
+        window.SetTabPlacement(bottom, persist: false);
+        if (window.DualPane) window.ToggleDualPane();
+        window.FocusPane(pane);
+
+        // PowerShell on the default skin, as in Steve's shot; the LCD skin's scanlines are the page's own pattern.
+        window.OpenShell(TerminalProfile.PowerShell(), fixture.Root);
+        ShellWindowFixture.PumpUntil(() => pane.Active?.Term != null);
+        var terminal = pane.Active!;
+        string text = Path.Combine(fixture.Root, "seam.txt");
+        File.WriteAllText(text, "seam\r\n");
+        window.OpenForEditing(text);
+        ShellWindowFixture.PumpUntil(() => pane.Active?.Editor != null);
+        var editor = pane.Active!;
+
+        var switchTo = window.GetType().GetMethod("SwitchToTab", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        var failures = new List<string>();
+        foreach (var (name, tab) in new[] { ("terminal", terminal), ("editor", editor) })
+        {
+            switchTo.Invoke(window, new object[] { tab });
+            window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
+            ShellWindowFixture.PumpUntil(() => pane.TerminalBarRow.Visibility != Visibility.Visible
+                                               && pane.EditorBarRow.Visibility != Visibility.Visible);
+            string label = $"seam-hiddenbar-{parts[1]}-{name}";
+            string? failure = TrashPolkaTabSeamScenario.Check(window, pane, tab, bottom, label);
+            Console.WriteLine($"{label} {failure ?? "ok"} ink {pane.ActiveTabInkBrush}");
+            if (failure != null) failures.Add(failure + "; ink brush " + pane.ActiveTabInkBrush);
+            window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
+        }
+        Assert.True(failures.Count == 0, string.Join("\n", failures));
+    }
+}
+
 public static class TrashPolkaPerformanceSurfaceScenario
 {
     public static void Run()
@@ -561,7 +616,7 @@ public static class TrashPolkaTabSeamScenario
     /// different surface as a step. The frame is read only once two renders a moment apart agree, so a blend or a
     /// raster still landing is reported as unstable rather than as a seam.
     /// </summary>
-    private static string? Check(Window window, FilePane pane, SearchTab tab, bool bottom, string label)
+    internal static string? Check(Window window, FilePane pane, SearchTab tab, bool bottom, string label)
     {
         var root = PaneRender.Screen(window);
         double scale = PaneRender.DeviceScale(window);
