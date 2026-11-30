@@ -375,6 +375,14 @@ namespace KillerShell.Shell
             // one of them. Captured once so it can be restored exactly when the split closes.
             UpdatePaneWindowMinimum();
 
+            // The splitter's track is only SplitPx, but the gap between the panes is that plus pane A's
+            // PaneGutter. Each splitter reaches back over the gutter, so the whole gap grabs the divider
+            // instead of only its far half.
+            PaneSplitV.Width  = PaneEdge;
+            PaneSplitV.Margin = new Thickness(-PaneGutter, 0, 0, 0);
+            PaneSplitH.Height = PaneEdge;
+            PaneSplitH.Margin = new Thickness(0, -PaneGutter, 0, 0);
+
             PaneColSplit.Width  = new GridLength(cols ? SplitPx : 0);
             PaneColB.MinWidth   = cols ? MinB : 0;
             if (slideCols) SlidePaneColumn(cols);
