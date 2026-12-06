@@ -57,7 +57,7 @@
   function localizeExtras() {
     document.querySelectorAll('.ol-chev').forEach(function (button) { button.setAttribute('aria-label', chromeText('site_ui_expand')); });
     // Legacy fact labels without explicit translation keys retain their English fallback.
-    document.querySelectorAll('.hero-info .row .k:not([data-i18n])').forEach(function (label) {
+    document.querySelectorAll('.hero-info .row .k:not([data-i18n]), .b-facts .row .k:not([data-i18n])').forEach(function (label) {
       if (!label.hasAttribute('data-en-label')) label.setAttribute('data-en-label', label.textContent.trim());
       var english = label.getAttribute('data-en-label');
       var text = chromeText('ui_' + english);
