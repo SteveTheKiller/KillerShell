@@ -88,6 +88,17 @@
       button.title = description; button.setAttribute('aria-label', description);
       image.alt = description; image.title = description;
     });
+    // Landing hero and feature-tab screenshots: each image carries its own number in data-idx.
+    document.querySelectorAll('.shotfade img[data-idx], .fx-shot img[data-idx]').forEach(function (image) {
+      if (!image.dataset.englishDescription) {
+        if (!image.alt) return;
+        image.dataset.englishDescription = image.alt;
+      }
+      var description = screenshotDescription(+image.dataset.idx, image.dataset.englishDescription);
+      image.alt = description; image.title = description;
+      var shot = image.closest('.fx-shot');
+      if (shot) shot.setAttribute('aria-label', description);
+    });
     var preview = document.getElementById('lightboxImg');
     if (preview && preview.dataset.englishDescription) {
       var match = preview.src.match(/(\d+)\.png(?:[?#].*)?$/);

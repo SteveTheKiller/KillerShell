@@ -14617,3 +14617,32 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
   "t_term_p5": "Windows 콘솔은 <code>HKCU\\Console\\%%Startup</code> 아래의 두 값을 읽습니다. <code>DelegationConsole</code>은 콘솔 프로그램을 처리하는 콘솔 호스트를, <code>DelegationTerminal</code>은 그것을 보여 주는 터미널을 지정합니다. 앱 설정의 <b>KillerShell을 기본 터미널로 사용</b>은 이 값들을 Windows Terminal의 콘솔 호스트(Stable, Preview, Canary 순으로 우선)와 KillerShell의 터미널 클래스 <code>{20CA035E-649B-4288-BB97-19CB0871CD62}</code>로 설정합니다. 대체되는 한 쌍은 <code>HKCU\\Software\\KillerShell</code> 아래에 <code>DefaultTerminalPrevious</code>로 저장되며, 설정을 끄거나 KillerShell을 제거할 때 원래대로 복원됩니다. 다만 두 값이 모두 아직 KillerShell의 것인 동안에만 복원하므로, 그 뒤에 설정에서 고른 선택은 그대로 유지됩니다. 설치된 사본만 이를 켤 수 있습니다."
  }
 });
+
+/* Landing feature tabs: the group labels over the front page's feature cards. */
+(function () {
+  var k = ["grp_browse", "grp_search", "grp_shell", "grp_admin", "grp_setup"];
+  var t = {
+    "ru": ["Обзор &amp; файлы", "Поиск", "Терминал &amp; редактор", "Администрирование", "Установка &amp; настройка"],
+    "it": ["Navigazione &amp; file", "Ricerca", "Terminale &amp; editor", "Amministrazione di sistema", "Installazione &amp; configurazione"],
+    "hu": ["Böngészés &amp; fájlok", "Keresés", "Terminál &amp; szerkesztő", "Rendszerfelügyelet", "Telepítés &amp; beállítás"],
+    "pl": ["Przeglądanie &amp; pliki", "Wyszukiwanie", "Terminal &amp; edytor", "Administracja systemem", "Instalacja &amp; konfiguracja"],
+    "cs": ["Procházení &amp; soubory", "Hledání", "Terminál &amp; editor", "Správa systému", "Instalace &amp; nastavení"],
+    "es": ["Explorar &amp; archivos", "Búsqueda", "Terminal &amp; editor", "Administración del sistema", "Instalación &amp; configuración"],
+    "de": ["Durchsuchen &amp; Dateien", "Suche", "Terminal &amp; Editor", "Systemverwaltung", "Installation &amp; Einrichtung"],
+    "fr": ["Navigation &amp; fichiers", "Recherche", "Terminal &amp; éditeur", "Administration système", "Installation &amp; configuration"],
+    "tr": ["Gezinme &amp; dosyalar", "Arama", "Terminal &amp; düzenleyici", "Sistem yönetimi", "Kurulum &amp; ayarlar"],
+    "zh": ["瀏覽與檔案", "搜尋", "終端機與編輯器", "系統管理", "安裝與設定"],
+    "zh-cn": ["浏览与文件", "搜索", "终端与编辑器", "系统管理", "安装与设置"],
+    "bn": ["ব্রাউজ ও ফাইল", "অনুসন্ধান", "টার্মিনাল ও এডিটর", "সিস্টেম প্রশাসন", "ইনস্টল ও সেটআপ"],
+    "ja": ["閲覧とファイル", "検索", "ターミナルとエディター", "システム管理", "インストールと設定"],
+    "kk": ["Шолу &amp; файлдар", "Іздеу", "Терминал &amp; өңдегіш", "Жүйені басқару", "Орнату &amp; баптау"],
+    "vi": ["Duyệt &amp; tệp", "Tìm kiếm", "Terminal &amp; trình soạn thảo", "Quản trị hệ thống", "Cài đặt &amp; thiết lập"],
+    "uk": ["Огляд &amp; файли", "Пошук", "Термінал &amp; редактор", "Адміністрування", "Встановлення &amp; налаштування"],
+    "nb": ["Bla gjennom &amp; filer", "Søk", "Terminal &amp; redigering", "Systemadministrasjon", "Installasjon &amp; oppsett"],
+    "pt": ["Navegação &amp; arquivos", "Pesquisa", "Terminal &amp; editor", "Administração do sistema", "Instalação &amp; configuração"],
+    "sl": ["Brskanje &amp; datoteke", "Iskanje", "Terminal &amp; urejevalnik", "Skrbništvo sistema", "Namestitev &amp; nastavitev"],
+    "sv": ["Bläddra &amp; filer", "Sök", "Terminal &amp; redigerare", "Systemadministration", "Installation &amp; inställning"],
+    "ko": ["탐색과 파일", "검색", "터미널과 편집기", "시스템 관리", "설치와 설정"]
+  };
+  Object.keys(t).forEach(function (l) { if (I18N[l]) { for (var i = 0; i < k.length; i++) I18N[l][k[i]] = t[l][i]; } });
+})(); /* end landing feature tabs */

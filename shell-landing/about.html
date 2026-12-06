@@ -14,6 +14,7 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#0d0d0d',blood:'#4a1f20',greed:'#0a52
 <meta name="description" content="About KillerShell and its maker, Steve the Killer, a technician who got tired of alt-tabbing between a file browser, a terminal and an editor to do one job.">
 <link rel="icon" type="image/x-icon" href="brand/ksh-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="9cc61d36-68e1-484e-b080-909faa784701"></script>
+<script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="ks.css?v=30">
 <style>
 .page-hero { text-align: center; padding: 44px 16px 8px; }
@@ -42,8 +43,9 @@ html[data-theme="light"] .also-wm.dark { display: none; }
 html[data-theme="light"] .also-wm.light { display: block; }
 .also-tag { font-size: 12.5px; color: var(--muted); }
 </style>
+<link rel="stylesheet" href="landing-tabs.css?v=1">
 </head>
-<body class="compact-sidebar">
+<body class="compact-sidebar" data-tabs="about">
 
 <div class="topbar">
 <a href="index.html" class="tb-home" title="KillerShell home">
@@ -123,6 +125,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <div class="about-card" id="maker">
 <h2 data-i18n="maker_h">The maker</h2>
+<img class="about-portrait" src="brand/profile.jpg" alt="Steve the Killer" width="240" height="280">
 <p class="about-quote" data-i18n="maker_q">"At an MSP the day is not one big problem but a hundred small ones, each with a client waiting. Save a few seconds finding the right file on every ticket and by Friday you have bought back hours."</p>
 <p data-i18n="maker_p1">I'm <b>Steve the Killer</b>. Six years as a full-stack developer, eight years as a field technician across several companies, and now I work on an MSP's internal AI engineering team, so writing the tool I need comes as naturally to me as fixing the machine in front of me.</p>
 <p data-i18n="ak_1">So much of the job is closing tickets while someone waits on the other end of the line, and a surprising number of them come down to one small thing: finding a file by name, or finding every file that contains a certain line. The built-in Windows search made you wait while it built an index, and the heavier tools wanted an install or a license before they would look inside a single folder. Neither respects the fact that a client is on hold.</p>
@@ -229,7 +232,8 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <a class="reddit-community" href="https://www.reddit.com/r/KillerTools/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c2.648 0 5.028 .826 6.675 2.14a2.5 2.5 0 0 1 2.326 4.36c0 3.59 -4.03 6.5 -9 6.5c-4.875 0 -8.845 -2.8 -9 -6.294l-1 -.206a2.5 2.5 0 0 1 2.326 -4.36c1.646 -1.313 4.026 -2.14 6.674 -2.14l.999 0"/><path d="M12 8l1 -5l6 1"/><path d="M18 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M14.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M10 17c.667 .333 1.333 .5 2 .5s1.333 -.167 2 -.5"/></svg><span>r/KillerTools</span></a>
 </footer>
 <div class="egg-toast" id="eggToast"></div>
-<script src="ks-i18n.js?v=22"></script>
+<script src="landing-tabs.js?v=1"></script>
+<script src="ks-i18n.js?v=23"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=23"></script>
 <script>
