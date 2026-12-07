@@ -14646,3 +14646,24 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
   };
   Object.keys(t).forEach(function (l) { if (I18N[l]) { for (var i = 0; i < k.length; i++) I18N[l][k[i]] = t[l][i]; } });
 })(); /* end landing feature tabs */
+if (I18N["sl"]) Object.assign(I18N["sl"], {"legend_topics": "Izberite temo, da jo preberete. Njena bližnjica na tipkovnici je prikazana na desni."});
+if (I18N["vi"]) Object.assign(I18N["vi"], {"legend_topics": "Chọn một chủ đề để đọc. Phím tắt của nó hiển thị ở bên phải."});
+if (I18N["hu"]) Object.assign(I18N["hu"], {"legend_topics": "Válasszon egy témát az elolvasásához. A billentyűparancsa a jobb oldalon látható."});
+if (I18N["pl"]) Object.assign(I18N["pl"], {"legend_topics": "Wybierz temat, aby go przeczytać. Jego skrót klawiszowy jest widoczny po prawej."});
+if (I18N["es"]) Object.assign(I18N["es"], {"legend_topics": "Elija un tema para leerlo. Su atajo de teclado aparece a la derecha."});
+if (I18N["de"]) Object.assign(I18N["de"], {"legend_topics": "Wählen Sie ein Thema, um es zu lesen. Sein Tastenkürzel steht rechts."});
+if (I18N["fr"]) Object.assign(I18N["fr"], {"legend_topics": "Choisissez un sujet pour le lire. Son raccourci clavier s'affiche à droite."});
+if (I18N["tr"]) Object.assign(I18N["tr"], {"legend_topics": "Okumak için bir konu seçin. Klavye kısayolu sağda görünür."});
+if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {"legend_topics": "选择一个主题即可阅读，其键盘快捷键显示在右侧。"});
+if (I18N["zh"]) Object.assign(I18N["zh"], {"legend_topics": "選擇一個主題即可閱讀，其鍵盤快速鍵顯示在右側。"});
+if (I18N["cs"]) Object.assign(I18N["cs"], {"legend_topics": "Vyberte téma, které si chcete přečíst. Jeho klávesová zkratka je zobrazena vpravo."});
+if (I18N["ja"]) Object.assign(I18N["ja"], {"legend_topics": "トピックを選ぶと内容が表示され、キーボード ショートカットは右側に表示されます。"});
+if (I18N["bn"]) Object.assign(I18N["bn"], {"legend_topics": "পড়তে একটি বিষয় বেছে নিন। এর কীবোর্ড শর্টকাট ডানদিকে দেখায়।"});
+if (I18N["it"]) Object.assign(I18N["it"], {"legend_topics": "Scegli un argomento per leggerlo. La sua scorciatoia da tastiera appare a destra."});
+if (I18N["ru"]) Object.assign(I18N["ru"], {"legend_topics": "Выберите тему, чтобы прочитать её. Сочетание клавиш показано справа."});
+if (I18N["kk"]) Object.assign(I18N["kk"], {"legend_topics": "Оқу үшін тақырыпты таңдаңыз. Оның перне тіркесімі оң жақта көрсетіледі."});
+if (I18N["uk"]) Object.assign(I18N["uk"], {"legend_topics": "Виберіть тему, щоб прочитати її. Сполучення клавіш показано праворуч."});
+if (I18N["nb"]) Object.assign(I18N["nb"], {"legend_topics": "Velg et emne for å lese det. Hurtigtasten vises til høyre."});
+if (I18N["pt"]) Object.assign(I18N["pt"], {"legend_topics": "Escolha um tópico para lê-lo. Seu atalho de teclado aparece à direita."});
+if (I18N["sv"]) Object.assign(I18N["sv"], {"legend_topics": "Välj ett ämne för att läsa det. Kortkommandot visas till höger."});
+if (I18N["ko"]) Object.assign(I18N["ko"], {"legend_topics": "주제를 고르면 내용을 읽을 수 있고, 바로 가기 키는 오른쪽에 표시됩니다."});
