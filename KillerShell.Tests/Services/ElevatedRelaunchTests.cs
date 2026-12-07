@@ -59,5 +59,20 @@ namespace KillerShell.Tests.Services
             Assert.Equal(new[] { "APPDOMAIN_MANAGER_ASM", "APPDOMAIN_MANAGER_TYPE", "COMPlus_InstallRoot", "COMPLUS_Version" },
                          ElevatedStart.InjectedVariables(env));
         }
+
+        [Fact]
+        public void InjectedVariables_IgnoresFrameworkKnobsThatLoadNoCode()
+        {
+            // Tracing and tuning knobs a test or monitoring machine may set; a silent install there must not be refused.
+            var env = new System.Collections.Hashtable
+            {
+                ["COMPlus_ETWEnabled"] = "1",
+                ["COMPlus_gcServer"] = "1",
+                ["COMPlus_EnableEventLog"] = "1",
+                ["COMPlus_AltJit"] = "*",
+                ["COMPlus_AltJitName"] = @"C:\Users\x\jit.dll",
+            };
+            Assert.Equal(new[] { "COMPlus_AltJit", "COMPlus_AltJitName" }, ElevatedStart.InjectedVariables(env));
+        }
     }
 }

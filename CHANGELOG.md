@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
+- Silent installation works on computers that set .NET tracing or tuning variables, such as winget's test machines. Variables that load code into the runtime are still refused.
 - A failed Git fetch stops release preparation.
 
 ## [1.7.2] - 2026-11-29
