@@ -129,7 +129,7 @@
                     <StackPanel x:Name="StringPanel" Visibility="Collapsed">
                         <TextBlock Text="{DynamicResource Str_RegEd_ValueData}" FontSize="11"
                                    Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4"/>
-                        <TextBox x:Name="StringBox" Style="{StaticResource DarkTextBox}"
+                        <TextBox x:Name="StringBox" FlowDirection="LeftToRight" Style="{StaticResource DarkTextBox}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="12.5"/>
                     </StackPanel>
 
@@ -137,7 +137,7 @@
                     <StackPanel x:Name="MultiStringPanel" Visibility="Collapsed">
                         <TextBlock Text="{DynamicResource Str_RegEd_MultiHint}" FontSize="11"
                                    Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4"/>
-                        <TextBox x:Name="MultiStringBox" Style="{StaticResource DarkTextBox}"
+                        <TextBox x:Name="MultiStringBox" FlowDirection="LeftToRight" Style="{StaticResource DarkTextBox}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="12.5"
                                  AcceptsReturn="True" TextWrapping="Wrap"
                                  Height="140" VerticalScrollBarVisibility="Auto"
@@ -148,7 +148,7 @@
                     <StackPanel x:Name="NumberPanel" Visibility="Collapsed">
                         <TextBlock Text="{DynamicResource Str_RegEd_ValueData}" FontSize="11"
                                    Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4"/>
-                        <TextBox x:Name="NumberBox" Style="{StaticResource DarkTextBox}"
+                        <TextBox x:Name="NumberBox" FlowDirection="LeftToRight" Style="{StaticResource DarkTextBox}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="12.5" Margin="0,0,0,10"/>
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="{DynamicResource Str_RegEd_Base}" FontSize="11"
@@ -169,7 +169,7 @@
                     <StackPanel x:Name="BinaryPanel" Visibility="Collapsed">
                         <TextBlock Text="{DynamicResource Str_RegEd_BinaryHint}" FontSize="11"
                                    Foreground="{DynamicResource MutedTextBrush}" Margin="0,0,0,4"/>
-                        <TextBox x:Name="BinaryBox" Style="{StaticResource DarkTextBox}"
+                        <TextBox x:Name="BinaryBox" FlowDirection="LeftToRight" Style="{StaticResource DarkTextBox}"
                                  FontFamily="{DynamicResource MonoFont}" FontSize="12.5"
                                  AcceptsReturn="True" TextWrapping="Wrap"
                                  Height="100" VerticalScrollBarVisibility="Auto"

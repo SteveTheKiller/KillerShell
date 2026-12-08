@@ -105,8 +105,9 @@
                            VerticalAlignment="Center"/>
                     <!-- The command box and its drop button, one field: the button stands inside the box's right
                          edge, a raised gray Win98 drop button on 98SE and a plain chevron everywhere else, as
-                         DarkComboBox draws them. -->
-                    <Grid Grid.Row="1" Grid.Column="1">
+                         DarkComboBox draws them. A command reads left to right in every language, so
+                         the box and its button stay left to right in a right-to-left window. -->
+                    <Grid x:Name="CommandRow" Grid.Row="1" Grid.Column="1" FlowDirection="LeftToRight">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*"/>
                             <ColumnDefinition Width="18"/>

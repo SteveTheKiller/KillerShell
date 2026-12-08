@@ -206,6 +206,8 @@ namespace KillerShell.Tools
 
             _targetBox = new TextBox
             {
+                // A path reads left to right in every language.
+                FlowDirection = FlowDirection.LeftToRight,
                 VerticalContentAlignment = VerticalAlignment.Center,
                 Text = !string.IsNullOrEmpty(initialPath) && Directory.Exists(initialPath)
                      ? initialPath!

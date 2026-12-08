@@ -112,6 +112,9 @@ namespace KillerShell.Terminal
         public TerminalControl(TerminalSkin skin, Action<AutomationPeer, AutomationEvents>? automationEventSink = null,
                                Action<string>? clipboardWrite = null)
         {
+            // The terminal draws its own glyph runs on a character grid; a right-to-left interface
+            // language must not mirror it, or every line would read backwards (LayoutDirection.cs).
+            FlowDirection = FlowDirection.LeftToRight;
             _automationEventSink = automationEventSink ?? ((peer, notification) => peer.RaiseAutomationEvent(notification));
             _clipboardWrite = clipboardWrite ?? Clipboard.SetText;
             _palette = TerminalPalette.For(skin);

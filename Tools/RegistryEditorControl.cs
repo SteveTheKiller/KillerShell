@@ -355,6 +355,8 @@ namespace KillerShell.Tools
             pathHost.SetResourceReference(Border.BorderBrushProperty, "InputEdgeBrush");
             pathHost.BorderThickness = new Thickness(1);
             pathHost.CornerRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("SmallCornerRadius", 3));
+            // A key path reads left to right in every language, as Regedit's address bar does.
+            pathHost.FlowDirection = FlowDirection.LeftToRight;
 
             pathDisplay = new TextBlock
             {

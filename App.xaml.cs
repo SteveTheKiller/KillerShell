@@ -145,6 +145,8 @@ namespace KillerShell
                     w.SetResourceReference(System.Windows.Controls.Control.FontFamilyProperty, "UiFont");
             }));
             ContextMenuFlip.Register();   // Controls/ContextMenuFlip.cs - menus that open upward
+            // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
+            Services.LayoutDirection.Install();
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             AppMainWindow.PublishGrainTile();   // install and uninstall dialogs open before any main window

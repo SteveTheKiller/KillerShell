@@ -121,6 +121,9 @@ namespace KillerShell.Editing
         internal EditorControl(string path)
         {
             FilePath = path;
+            // Source and text files keep the layout they were written in when the interface reads
+            // right to left (LayoutDirection.cs).
+            FlowDirection = FlowDirection.LeftToRight;
             _lineWash = new CurrentLineWash(this);
             TextArea.TextView.BackgroundRenderers.Add(_lineWash);
 

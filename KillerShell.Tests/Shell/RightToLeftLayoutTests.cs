@@ -1,0 +1,215 @@
+using System;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Windows;
+using System.Windows.Input;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Shell;
+
+// Arabic, Hebrew, Persian and Urdu turn the interface around, the way File Explorer does in those
+// languages. What has its own direction keeps it: paths, commands, registry data, the terminal,
+// the text editor and the picture of a keyboard read left to right in every language.
+public sealed class RightToLeftLayoutTests
+{
+    [Theory]
+    [InlineData("ar", true)]
+    [InlineData("he-IL", true)]
+    [InlineData("fa-IR", true)]
+    [InlineData("ur-PK", true)]
+    [InlineData("en-US", false)]
+    [InlineData("de-DE", false)]
+    [InlineData("ja-JP", false)]
+    [InlineData("kk-KZ", false)]
+    public void DirectionFollowsTheLanguage(string culture, bool rightToLeft)
+    {
+        Assert.Equal(rightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight,
+            LayoutDirection.For(new CultureInfo(culture)));
+    }
+
+    [Theory]
+    [InlineData("Ar")]
+    [InlineData("HeIL")]
+    [InlineData("FaIR")]
+    [InlineData("UrPK")]
+    public void TheFourNewLanguagesReadRightToLeft(string locale)
+    {
+        var parsed = (Locale)Enum.Parse(typeof(Locale), locale);
+        Assert.Equal(FlowDirection.RightToLeft, LayoutDirection.For(LocaleManager.CultureFor(parsed)));
+    }
+
+    [Fact]
+    public void EveryLanguageShipsInTheBuild()
+    {
+        // The language menu lists only what the app builds in (ShippedLanguages.cs), so a strings file
+        // that never reached the build would quietly drop its row. The kit also knows Hindi and
+        // Indonesian, which KillerShell has no strings for yet; those two stay out of the menu.
+        var names = ShippedLanguages.ResourceNames(typeof(LocaleManager).Assembly);
+        var notYet = new[] { Locale.HiIN, Locale.IdID };
+        int shipped = 0;
+        foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+        {
+            bool ships = ShippedLanguages.Contains(names, LocaleManager.FileFor(locale));
+            Assert.True(ships != notYet.Contains(locale), locale + (ships ? " ships" : " is not in the build"));
+            if (ships) shipped++;
+        }
+        Assert.Equal(26, shipped);
+    }
+
+    [Theory]
+    [InlineData("Ar")]
+    [InlineData("HeIL")]
+    [InlineData("FaIR")]
+    [InlineData("UrPK")]
+    public void EachNewLanguageWearsItsOwnFlag(string name)
+    {
+        // A locale the flag table does not know falls through to the US flag.
+        OnSta(() =>
+        {
+            var draw = typeof(KillerShell.Controls.LanguageFlags).GetMethod("Draw",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            string Picture(Locale locale)
+            {
+                var drawings = new System.Windows.Media.DrawingCollection();
+                draw.Invoke(null, new object[] { locale, drawings });
+                return string.Join(";", drawings.Cast<System.Windows.Media.GeometryDrawing>()
+                    .Select(g => g.Brush + "/" + g.Pen?.Brush + "/" + g.Geometry.Bounds));
+            }
+            Assert.NotEqual(Picture(Locale.EnUS), Picture((Locale)Enum.Parse(typeof(Locale), name)));
+        });
+    }
+
+    [Fact]
+    public void EveryWindowAndPopupTakesTheLanguagesDirection()
+    {
+        string app = Read("App.xaml.cs");
+        int install = app.IndexOf("Services.LayoutDirection.Install();", StringComparison.Ordinal);
+        Assert.True(install > 0, "App.OnStartup does not install the language direction");
+        // Before the install and uninstall prompts, which open ahead of the main window.
+        Assert.True(install < app.IndexOf("// Silent install: KillerShell.exe /silent", StringComparison.Ordinal));
+        string wiring = Read("Services", "LayoutDirection.Wiring.cs");
+        Assert.Contains("typeof(Window), FrameworkElement.LoadedEvent", wiring);
+        Assert.Contains("typeof(ContextMenu), ContextMenu.OpenedEvent", wiring);
+        Assert.Contains("typeof(ToolTip), ToolTip.OpenedEvent", wiring);
+        Assert.Contains("LocaleManager.LocaleChanged += ApplyToOpenWindows;", wiring);
+    }
+
+    [Fact]
+    public void TheLanguageMenuListsShippedLanguagesEachInItsOwnDirection()
+    {
+        string menu = Read("Shell", "Language.cs");
+        Assert.Contains("ShippedLanguages.Ships(LocaleManager.FileFor(l.Loc))", menu);
+        Assert.Contains("nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));", menu);
+    }
+
+    [Fact]
+    public void TheResizeGripDragsTheCornerItSitsIn()
+    {
+        Assert.Equal(16, LayoutDirection.GripHitTest(FlowDirection.RightToLeft));
+        Assert.Equal(17, LayoutDirection.GripHitTest(FlowDirection.LeftToRight));
+        Assert.Equal(Cursors.SizeNESW, LayoutDirection.GripCursor(FlowDirection.RightToLeft));
+        Assert.Equal(Cursors.SizeNWSE, LayoutDirection.GripCursor(FlowDirection.LeftToRight));
+    }
+
+    [Fact]
+    public void AFlyoutBesideARightToLeftTargetOpensOnTheWindow()
+    {
+        // WPF anchors a custom popup at a right-to-left target's visual top-right and still adds
+        // the offset to the right, so every rail menu hung off the window's right edge.
+        OnSta(() =>
+        {
+            var mirrored = new System.Windows.Controls.Border { FlowDirection = FlowDirection.RightToLeft };
+            var plain = new System.Windows.Controls.Border();
+            Assert.Equal(-48.0, KillerShell.Controls.FlyoutPlacement.ScreenX(8, 40, mirrored));
+            Assert.Equal(8.0, KillerShell.Controls.FlyoutPlacement.ScreenX(8, 40, plain));
+            Assert.Equal(8.0, KillerShell.Controls.FlyoutPlacement.ScreenX(8, 40, null));
+        });
+    }
+
+    [Theory]
+    // Paths read left to right in every language, as File Explorer's address bar does.
+    [InlineData("Controls/FilePane.xaml", "ScopePathLabel")]
+    [InlineData("Controls/FilePane.xaml", "RootPathBox")]
+    [InlineData("Controls/FilePane.xaml", "AddressBox")]
+    [InlineData("Controls/FilePane.xaml", "DetailsPathText")]
+    [InlineData("Controls/FilePane.xaml", "EditorPathText")]
+    [InlineData("Controls/FilePane.xaml", "EditorPathBox")]
+    [InlineData("Controls/FolderPickerDialog.xaml", "PathBox")]
+    [InlineData("Controls/TerminalProfilesDialog.xaml", "FolderBox")]
+    // Commands and their arguments are code.
+    [InlineData("Controls/RunDialog.xaml", "CommandRow")]
+    [InlineData("Controls/TerminalProfilesDialog.xaml", "ExeBox")]
+    [InlineData("Controls/TerminalProfilesDialog.xaml", "ArgsBox")]
+    // Registry data: strings are often paths or commands, numbers and bytes are hex.
+    [InlineData("Controls/RegistryValueEditDialog.xaml", "StringBox")]
+    [InlineData("Controls/RegistryValueEditDialog.xaml", "MultiStringBox")]
+    [InlineData("Controls/RegistryValueEditDialog.xaml", "NumberBox")]
+    [InlineData("Controls/RegistryValueEditDialog.xaml", "BinaryBox")]
+    // The English copyright line keeps its own order, so its sign stays in front.
+    [InlineData("Shell/MainWindow.xaml", "FooterCopyright")]
+    public void ThisFieldStaysLeftToRight(string file, string name)
+    {
+        string xaml = Read(file.Split('/'));
+        Match tag = Regex.Match(xaml, "<[A-Za-z:]+\\s[^>]*x:Name=\"" + name + "\"[^>]*>");
+        Assert.True(tag.Success, name + " not found in " + file);
+        Assert.Contains("FlowDirection=\"LeftToRight\"", tag.Value);
+    }
+
+    [Theory]
+    // The terminal draws its own glyph runs; mirrored, every character would read backwards.
+    [InlineData("Terminal/TerminalControl.cs")]
+    // Source code and text files read the way they were written.
+    [InlineData("Editing/EditorControl.cs")]
+    public void ThisControlPinsItselfLeftToRight(string file)
+    {
+        Assert.Matches(new Regex(@"\bFlowDirection = FlowDirection\.LeftToRight;"), Read(file.Split('/')));
+    }
+
+    [Fact]
+    public void CodeBuiltFieldsStayLeftToRight()
+    {
+        // The event's raw XML.
+        Assert.Contains("FlowDirection = FlowDirection.LeftToRight", Between(Read("Controls", "EventDetailsDialog.xaml.cs"), "var editor = new TextEditor", "};"));
+        // The registry key path and the storage target are paths.
+        Assert.Contains("pathHost.FlowDirection = FlowDirection.LeftToRight;", Read("Tools", "RegistryEditorControl.cs"));
+        Assert.Contains("FlowDirection = FlowDirection.LeftToRight", Between(Read("Tools", "StorageAnalyzerControl.cs"), "_targetBox = new TextBox", "};"));
+        // A keyboard's layout is physical, not reading order.
+        Assert.Contains("board.FlowDirection = FlowDirection.LeftToRight;", Read("Shell", "KeyboardMapOverlay.cs"));
+    }
+
+    private static string Between(string text, string start, string end)
+    {
+        int from = text.IndexOf(start, StringComparison.Ordinal);
+        Assert.True(from >= 0, start + " not found");
+        int to = text.IndexOf(end, from, StringComparison.Ordinal);
+        return text.Substring(from, to - from);
+    }
+
+    private static void OnSta(Action action)
+    {
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            try { action(); }
+            catch (Exception ex) { failure = ex; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (failure != null) throw new InvalidOperationException(failure.ToString());
+    }
+
+    private static string Read(params string[] parts) => File.ReadAllText(Path.Combine(RepoRoot(), Path.Combine(parts)));
+
+    private static string RepoRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "KillerShell.csproj")))
+            directory = directory.Parent;
+        return directory?.FullName ?? throw new DirectoryNotFoundException("KillerShell repository root not found.");
+    }
+}

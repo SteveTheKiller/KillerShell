@@ -128,7 +128,7 @@
                         </ControlTemplate>
                     </Button.Template>
                 </Button>
-                <TextBox x:Name="PathBox" Grid.Column="1" Style="{StaticResource DialogPickerTextBox}" VerticalContentAlignment="Center" KeyDown="PathBox_KeyDown"
+                <TextBox x:Name="PathBox" Grid.Column="1" FlowDirection="LeftToRight" Style="{StaticResource DialogPickerTextBox}" VerticalContentAlignment="Center" KeyDown="PathBox_KeyDown"
                          AutomationProperties.Name="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                 <StackPanel Grid.Column="2" Orientation="Horizontal" Margin="8,0,0,0" VerticalAlignment="Center">
                     <Button x:Name="ViewListBtn"    Style="{StaticResource PickerViewBtn}" Content="&#xE8FD;" ToolTip="{DynamicResource Str_TT_ViewList}"    Click="ViewList_Click"/>

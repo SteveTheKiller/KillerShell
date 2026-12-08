@@ -117,15 +117,15 @@
                     </Grid>
                     <StackPanel Grid.Column="2">
                         <TextBlock Text="{DynamicResource Str_Term_ProfileName}" Style="{StaticResource ProfileLabel}" Margin="0,0,0,3"/><TextBox x:Name="NameBox" Style="{StaticResource ProfileField}"/>
-                        <TextBlock Text="{DynamicResource Str_Term_Executable}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="ExeBox" Style="{StaticResource ProfileField}"/>
-                        <TextBlock Text="{DynamicResource Str_Term_Arguments}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="ArgsBox" Style="{StaticResource ProfileField}"/>
+                        <TextBlock Text="{DynamicResource Str_Term_Executable}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="ExeBox" FlowDirection="LeftToRight" Style="{StaticResource ProfileField}"/>
+                        <TextBlock Text="{DynamicResource Str_Term_Arguments}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="ArgsBox" FlowDirection="LeftToRight" Style="{StaticResource ProfileField}"/>
                         <TextBlock Text="{DynamicResource Str_Term_ShellType}" Style="{StaticResource ProfileLabel}"/>
                         <ComboBox x:Name="KindBox" SelectedValuePath="Tag">
                             <ComboBoxItem Content="{DynamicResource Str_Term_Custom}" Tag="Custom"/>
                             <ComboBoxItem Content="{DynamicResource Str_Term_PowerShell}" Tag="PowerShell"/>
                             <ComboBoxItem Content="{DynamicResource Str_Term_Cmd}" Tag="Cmd"/>
                         </ComboBox>
-                        <TextBlock Text="{DynamicResource Str_Term_StartFolder}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="FolderBox" Style="{StaticResource ProfileField}"/>
+                        <TextBlock Text="{DynamicResource Str_Term_StartFolder}" Style="{StaticResource ProfileLabel}"/><TextBox x:Name="FolderBox" FlowDirection="LeftToRight" Style="{StaticResource ProfileField}"/>
                         <CheckBox x:Name="DefaultBox" Content="{DynamicResource Str_Term_DefaultProfile}" Style="{StaticResource ProfileChoice}"/>
                         <CheckBox x:Name="HiddenBox" Content="{DynamicResource Str_Term_HideProfile}" Style="{StaticResource ProfileChoice}"/>
                         <CheckBox x:Name="AdminBox" Content="{DynamicResource Str_Term_RunElevated}" Style="{StaticResource ProfileChoice}"/>

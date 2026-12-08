@@ -90,6 +90,8 @@ namespace KillerShell
         {
             var editor = new TextEditor
             {
+                // The event's raw XML is code and reads left to right in every language.
+                FlowDirection = FlowDirection.LeftToRight,
                 IsReadOnly = true,
                 // Wrapped, not NoWrap - the raw XML is pretty-printed with indentation
                 // (Models/EventLogEntryInfo.cs RawXmlFormatted) but individual lines, attributes

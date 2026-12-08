@@ -15,12 +15,17 @@ namespace KillerShell.Shell
         private static readonly (Locale Loc, string Name, string Code)[] Languages =
         [
             (Locale.EnUS, "English",     "en-US"),
+            (Locale.Ar,   "العربية",      "ar"),
             (Locale.Bn,   "বাংলা",        "bn"),
             (Locale.CsCZ, "Čeština",     "cs-CZ"),
             (Locale.De,   "Deutsch",     "de-DE"),
             (Locale.Es,   "Español",     "es"),
+            (Locale.FaIR, "فارسی",        "fa-IR"),
             (Locale.Fr,   "Français",    "fr-FR"),
+            (Locale.HeIL, "עברית",        "he-IL"),
+            (Locale.HiIN, "हिन्दी",        "hi-IN"),
             (Locale.HuHU, "Magyar",       "hu-HU"),
+            (Locale.IdID, "Bahasa Indonesia", "id-ID"),
             (Locale.ItIT, "Italiano",     "it-IT"),
             (Locale.JaJP, "日本語",       "ja-JP"),
             (Locale.KkKZ, "Қазақша",     "kk-KZ"),
@@ -33,6 +38,7 @@ namespace KillerShell.Shell
             (Locale.SvSE, "Svenska",     "sv-SE"),
             (Locale.TrTR, "Türkçe",      "tr-TR"),
             (Locale.UkUA, "Українська",  "uk-UA"),
+            (Locale.UrPK, "اردو",         "ur-PK"),
             (Locale.ViVN, "Tiếng Việt",  "vi-VN"),
             (Locale.ZhCN, "中文 (简体)",  "zh-CN"),
             (Locale.ZhTW, "中文 (繁體)",  "zh-TW"),
@@ -82,10 +88,12 @@ namespace KillerShell.Shell
             columns.Children.Add(left);
             columns.Children.Add(divider);
             columns.Children.Add(right);
-            int half = (Languages.Length + 1) / 2;
+            // Only the languages this app builds in, so no row leaves it on English (ShippedLanguages.cs).
+            var shipped = Array.FindAll(Languages, l => ShippedLanguages.Ships(LocaleManager.FileFor(l.Loc)));
+            int half = (shipped.Length + 1) / 2;
             int index = 0;
 
-            foreach (var (loc, name, code) in Languages)
+            foreach (var (loc, name, code) in shipped)
             {
                 var grid = new Grid();
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -97,6 +105,9 @@ namespace KillerShell.Shell
                 // The row's own font (UiFont already falls back to Segoe UI, Microsoft JhengHei UI
                 // and Nirmala UI for other scripts), so the ring centers on the label's capitals.
                 var nameBlock = new TextBlock { Text = name, VerticalAlignment = VerticalAlignment.Center };
+                // Each name reads in its own language's direction, so the Brazilian Portuguese name keeps
+                // its parentheses in a right-to-left menu and the Arabic name keeps its order in a left-to-right one.
+                nameBlock.FlowDirection = LayoutDirection.For(new System.Globalization.CultureInfo(code));
                 var codeBlock = new TextBlock
                 {
                     Text = code,

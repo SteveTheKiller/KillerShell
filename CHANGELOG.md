@@ -11,6 +11,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Silent installation works on computers that set .NET tracing or tuning variables, such as winget's test machines. Variables that load code into the runtime are still refused.
 - A failed Git fetch stops release preparation.
 
+### Added
+- Arabic, Hebrew, Persian and Urdu, with the whole interface turned right to left. Paths, commands, registry data, the terminal, the text editor and the keyboard map stay left to right.
+
 ## [1.7.2] - 2026-11-29
 
 1.7.2 fixes installing KillerShell through winget, which failed in 1.7.0 and 1.7.1.

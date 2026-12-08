@@ -256,6 +256,8 @@ namespace KillerShell.Shell
             // introducing a scrollbar across a picture of a keyboard.
             const double U = 46;   // one key unit including its 4px gap
             var board = new StackPanel();
+            // A keyboard's layout is physical, not reading order, so it stays left to right.
+            board.FlowDirection = FlowDirection.LeftToRight;
             foreach (var row in KbRows)
             {
                 var r = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 4) };

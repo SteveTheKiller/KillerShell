@@ -1080,7 +1080,7 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock x:Name="ScopePrefixText" Grid.Column="0" Text="{DynamicResource Str_Lbl_In}" Foreground="{DynamicResource MutedTextBrush}" SizeChanged="ToolStrip_SizeChanged"
                                        FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                            <TextBlock x:Name="ScopePathLabel" Grid.Column="1" Text="{DynamicResource Str_Scope_Empty}"
+                            <TextBlock x:Name="ScopePathLabel" Grid.Column="1" FlowDirection="LeftToRight" Text="{DynamicResource Str_Scope_Empty}"
                                        Foreground="{DynamicResource PrimaryBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
                                        VerticalAlignment="Center" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"
                                        ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}">
@@ -1098,11 +1098,12 @@
                             <!-- Hidden mirror of the tab's search root. Not the address bar -
                                  CaptureTab reads it, so it has to keep meaning "search root"
                                  even while the visible row is being edited. -->
-                            <TextBox x:Name="RootPathBox" Visibility="Collapsed"/>
+                            <TextBox x:Name="RootPathBox" FlowDirection="LeftToRight" Visibility="Collapsed"/>
                             <!-- The editable address bar itself, over the label in the same cell
                                  (AddressBar.cs). Collapsed until you click the row, Ctrl+L or
-                                 Alt+D. -->
-                            <TextBox x:Name="AddressBox" Grid.Column="1" Visibility="Collapsed"
+                                 Alt+D. A path reads left to right in every language, as File
+                                 Explorer's address bar does, so it and the label stay that way. -->
+                            <TextBox x:Name="AddressBox" Grid.Column="1" FlowDirection="LeftToRight" Visibility="Collapsed"
                                      Background="{DynamicResource SearchFieldBrush}"
                                      Foreground="{DynamicResource TextBrush}"
                                      CaretBrush="{DynamicResource PrimaryBrush}"
@@ -1575,7 +1576,7 @@
                             <Grid Margin="0,0,0,0">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{DynamicResource Str_Details_Path}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
-                                <TextBlock x:Name="DetailsPathText" Grid.Column="1" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"
+                                <TextBlock x:Name="DetailsPathText" Grid.Column="1" FlowDirection="LeftToRight" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                            TextWrapping="Wrap" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
                             </Grid>
                         </StackPanel>
@@ -1942,12 +1943,12 @@
                                      they only turn on once the document has a real path; an
                                      untitled document has nothing yet to rename. -->
                                 <Grid x:Name="EditorPathHost" Grid.Column="1">
-                                <TextBlock x:Name="EditorPathText" Margin="10,0,10,0"
+                                <TextBlock x:Name="EditorPathText" FlowDirection="LeftToRight" Margin="10,0,10,0"
                                            Foreground="{DynamicResource MutedTextBrush}"
                                            FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                            MouseLeftButtonUp="EdPath_Click"/>
-                                <TextBox x:Name="EditorPathBox" Visibility="Collapsed"
+                                <TextBox x:Name="EditorPathBox" FlowDirection="LeftToRight" Visibility="Collapsed"
                                          FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                          VerticalContentAlignment="Center"
                                          PreviewKeyDown="EditorPathBox_KeyDown"
