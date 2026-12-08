@@ -1117,6 +1117,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">该名称太长。请使用不超过 255 个字符的名称。</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">此处已存在同名的文件夹或文件。</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">无法创建文件夹：</sys:String>
+    <sys:String x:Key="Str_FD_Sort">排序</sys:String>
+    <sys:String x:Key="Str_FD_Location">位置</sys:String>
+    <sys:String x:Key="Str_FD_Files">文件</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">自定义此卡片</sys:String>
     <sys:String x:Key="Str_Card_EditDone">完成</sys:String>

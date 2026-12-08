@@ -174,6 +174,18 @@ public sealed class RightToLeftLayoutTests
         Assert.Contains("board.FlowDirection = FlowDirection.LeftToRight;", Read("Shell", "KeyboardMapOverlay.cs"));
     }
 
+    [Fact]
+    public void TheFileDialogPathBoxAndChevronStayLeftToRight()
+    {
+        // A folder path reads left to right in every language, and the recent-locations chevron stays on its right.
+        string dialog = Read("Controls", "FileDialog.xaml");
+        int box = dialog.IndexOf("x:Name=\"PathBox\"", StringComparison.Ordinal);
+        Assert.True(box > 0, "PathBox not found in FileDialog.xaml");
+        int host = dialog.LastIndexOf("<Grid", box, StringComparison.Ordinal);
+        int end = dialog.IndexOf('>', host);
+        Assert.Contains("FlowDirection=\"LeftToRight\"", dialog.Substring(host, end - host));
+    }
+
     private static string Between(string text, string start, string end)
     {
         int from = text.IndexOf(start, StringComparison.Ordinal);

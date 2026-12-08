@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">Bu ad çok uzun. En fazla 255 karakter kullanın.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Burada bu adda bir klasör veya dosya zaten var.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Klasör oluşturulamadı:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sırala</sys:String>
+    <sys:String x:Key="Str_FD_Location">Konum</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dosyalar</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">Bu kartı özelleştir</sys:String>
     <sys:String x:Key="Str_Card_EditDone">Bitti</sys:String>

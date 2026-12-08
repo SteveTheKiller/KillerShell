@@ -1166,6 +1166,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">این نام بسیار طولانی است. حداکثر 255 نویسه استفاده کنید.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">از قبل یک پوشه یا فایل با این نام اینجا وجود دارد.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">پوشه ایجاد نشد:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">مرتب&#x200C;سازی</sys:String>
+    <sys:String x:Key="Str_FD_Location">مکان</sys:String>
+    <sys:String x:Key="Str_FD_Files">فایل&#x200C;ها</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">سفارشی‌سازی این کارت</sys:String>
     <sys:String x:Key="Str_Card_EditDone">انجام شد</sys:String>

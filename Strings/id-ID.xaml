@@ -1166,6 +1166,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">Nama itu terlalu panjang. Gunakan maksimal 255 karakter.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Sudah ada folder atau file dengan nama itu di sini.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Folder tidak dapat dibuat:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Urutkan</sys:String>
+    <sys:String x:Key="Str_FD_Location">Lokasi</sys:String>
+    <sys:String x:Key="Str_FD_Files">File</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">Sesuaikan kartu ini</sys:String>
     <sys:String x:Key="Str_Card_EditDone">Selesai</sys:String>

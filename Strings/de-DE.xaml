@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">Dieser Name ist zu lang. Verwenden Sie höchstens 255 Zeichen.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">Hier gibt es bereits einen Ordner oder eine Datei mit diesem Namen.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">Der Ordner konnte nicht erstellt werden:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">Sortieren</sys:String>
+    <sys:String x:Key="Str_FD_Location">Speicherort</sys:String>
+    <sys:String x:Key="Str_FD_Files">Dateien</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">Diese Karte anpassen</sys:String>
     <sys:String x:Key="Str_Card_EditDone">Fertig</sys:String>

@@ -1166,6 +1166,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">هذا الاسم طويل جدًا. استخدم 255 حرفًا أو أقل.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">يوجد هنا بالفعل مجلد أو ملف بهذا الاسم.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">تعذّر إنشاء المجلد:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">ترتيب</sys:String>
+    <sys:String x:Key="Str_FD_Location">الموقع</sys:String>
+    <sys:String x:Key="Str_FD_Files">الملفات</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">تخصيص هذه البطاقة</sys:String>
     <sys:String x:Key="Str_Card_EditDone">تم</sys:String>

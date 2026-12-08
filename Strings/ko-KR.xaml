@@ -1166,6 +1166,9 @@
     <sys:String x:Key="Str_FD_FolderTooLong">이름이 너무 깁니다. 255자 이하로 입력하세요.</sys:String>
     <sys:String x:Key="Str_FD_FolderExists">이 위치에 같은 이름의 폴더나 파일이 이미 있습니다.</sys:String>
     <sys:String x:Key="Str_FD_FolderFailed">폴더를 만들 수 없습니다:</sys:String>
+    <sys:String x:Key="Str_FD_Sort">정렬</sys:String>
+    <sys:String x:Key="Str_FD_Location">위치</sys:String>
+    <sys:String x:Key="Str_FD_Files">파일</sys:String>
     <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
     <sys:String x:Key="Str_Card_Customize">이 카드 사용자 지정</sys:String>
     <sys:String x:Key="Str_Card_EditDone">완료</sys:String>
