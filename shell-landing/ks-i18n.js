@@ -4722,7 +4722,7 @@ window.I18N["ru"] = {
   "package_install_intro": "Или установите через терминал:",
  "nav_dl": "Скачать",
  "nav_howto": "Справка",
- "nav_tech": "Технически",
+ "nav_tech": "Технические детали",
  "nav_about": "О программе",
  "accent_label": "акцент:",
  "footer_src": "Исходный код на GitHub",
@@ -4730,7 +4730,7 @@ window.I18N["ru"] = {
  "b1_t": "Полный набор возможностей",
  "b1_d": "\n<li><b>Обзор</b> - список, значки и таблица</li>\n<li><b>Поиск</b> - по именам или содержимому, без индекса</li>\n<li><b>Терминал</b> - PowerShell, CMD, WSL и пользовательские профили</li>\n<li><b>Редактор</b> - F7, с подсветкой синтаксиса</li>\n<li><b>Файлы</b> - копирование, перемещение, переименование, удаление</li>\n<li><b>Вкладки</b> - папки, поиски, оболочки, файлы</li>\n<li><b>Экспорт</b> - HTML-отчёт или CSV</li>\n<li><b>Процессы</b> - F9, со службами и живыми CPU/RAM</li>\n<li><b>Реестр</b> - Ctrl+F11, лениво загружаемое дерево с поиском</li>\n<li><b>Хранилище</b> - F4, карта того, куда ушло место</li>\n<li><b>Темы</b> - 14 тем, 8 акцентных цветов на пяти темах (49 вариантов)</li>\n",
  "b2_t": "Написано с нуля",
- "b2_d": "KillerShell написан на C# и WPF на .NET Framework 4.8, поэтому запускается как один самодостаточный нативный .exe без установки среды выполнения. Браузер файлов, терминал и редактор - это не три программы, скрученные вместе: это один процесс с одной полосой вкладок, поэтому переход между ними не стоит ничего. Никакого индекса, никакого фонового агента, ничего не остаётся работать после закрытия окна. Внутри также полный набор инструментов администратора - управление процессами и службами, живой монитор быстродействия, Просмотр событий и редактор реестра, каждый в одной клавише от вас.<br><br>Страница <a href=\"technical.html\">Технически</a> разбирает, как это работает, а <a href=\"help.html\">Справка</a> охватывает каждую клавишу и жест.",
+ "b2_d": "KillerShell написан на C# и WPF на .NET Framework 4.8, поэтому запускается как один самодостаточный нативный .exe без установки среды выполнения. Браузер файлов, терминал и редактор - это не три программы, скрученные вместе: это один процесс с одной полосой вкладок, поэтому переход между ними не стоит ничего. Никакого индекса, никакого фонового агента, ничего не остаётся работать после закрытия окна. Внутри также полный набор инструментов администратора - управление процессами и службами, живой монитор быстродействия, Просмотр событий и редактор реестра, каждый в одной клавише от вас.<br><br>Страница <a href=\"technical.html\">Технические детали</a> разбирает, как это работает, а <a href=\"help.html\">Справка</a> охватывает каждую клавишу и жест.",
  "b3_t": "Техником, для опытных пользователей",
  "b3_d": "Создано во время повседневной работы по системному администрированию в крупном MSP, где весь день повторялся один и тот же цикл: найти файл, открыть терминал в этой папке, что-то отредактировать. Три приложения, три полосы вкладок и куча переключений между ними ради одной задачи.",
  "b3_d2": "Программа была сделана, чтобы свернуть этот цикл в одно окно: найдите нужное, перейдите в оболочку, уже открытую в правильной папке, отредактируйте файл, закройте заявку, идите дальше.",
@@ -4788,7 +4788,7 @@ window.I18N["ru"] = {
  "app_p2": "Поисковая часть построена под то, как на самом деле работают техники и опытные пользователи: она сопоставляет имена файлов с подстановочными шаблонами, ищет внутри файлов по одной строке за раз, поэтому никогда не загружает файл целиком в память, выполняет несколько запросов за один проход и выдаёт совпадения потоком по мере нахождения. Как и всё остальное в KillerShell, она работает локально, без индекса, без телеметрии и без рекламы.",
  "app_p4": "Начиналось всё с одного поля поиска, и не более того. Но найти файл никогда не было концом работы: я находил его, потом тянулся к Проводнику, чтобы посмотреть папку, потом к терминалу, чтобы что-то с ним сделать, потом к Блокноту, чтобы его прочитать, и каждое из этого было отдельным окном со своим набором клавиш. Так что я тащил эти инструменты внутрь, пока весь цикл не оказался в одном месте. Теперь вкладка - это папка, поиск, приглашение PowerShell или CMD, открытое там, где я стоял, сам файл с подсветкой синтаксиса или живой взгляд на процессы, службы, хранилище и реестр, работающие под всем этим.",
  "app_p5": "Правило, которого я держался, пока это росло, было такое: у всего есть клавиша. Не сочетание, закопанное в меню, а настоящая привязка, одиночные клавиши там, где я мог найти свободную, и собственные соглашения Проводника везде, где они уже существовали, чтобы ничего не приходилось переучивать. F7 открывает файл, F8 открывает в нём оболочку, F10 делит окно. Инструмент, который приходится искать мышью, - это инструмент, который отнимает у вас то, ради чего он был сделан.",
- "app_p3": "Многое из того, что она умеет, продиктовано теми заявками, которые она помогла закрыть. Страница <a href=\"https://github.com/SteveTheKiller/KillerShell/issues\" target=\"_blank\" rel=\"noopener\">задач на GitHub</a> открыта для всех, и ваши предложения по-настоящему определяют, куда она пойдёт дальше. KillerShell - свободное программное обеспечение под лицензией <b>GPL-3.0</b>. Страница <a href=\"help.html\">Справка</a> проводит по всему, что она делает, а страница <a href=\"technical.html\">Технически</a> содержит подробности изнутри.",
+ "app_p3": "Многое из того, что она умеет, продиктовано теми заявками, которые она помогла закрыть. Страница <a href=\"https://github.com/SteveTheKiller/KillerShell/issues\" target=\"_blank\" rel=\"noopener\">задач на GitHub</a> открыта для всех, и ваши предложения по-настоящему определяют, куда она пойдёт дальше. KillerShell - свободное программное обеспечение под лицензией <b>GPL-3.0</b>. Страница <a href=\"help.html\">Справка</a> проводит по всему, что она делает, а страница <a href=\"technical.html\">Технические детали</a> содержит подробности изнутри.",
  "contact_h": "Контакты и ссылки",
  "contact_p": "Найдите меня, сообщите об ошибке или просто поздоровайтесь:",
  "ak_2": "Попробуйте также...",
@@ -8896,7 +8896,7 @@ Object.assign(I18N["it"], {
   "f_themes_d": "14 temi, 49 aspetti: Dark, Light, Black, 98SE e Trash Polka hanno 8 colori di accento ciascuno. Gli altri 9 hanno tavolozze fisse. Cambia senza riavviare. Il menu dei temi permette di attivare o disattivare la grana della pellicola."
 });
 Object.assign(I18N["ru"], {
-  "b2_d": "C# / WPF. Требуется .NET Framework 4.8 (x64). Остальные зависимости приложения включены в один исполняемый файл.<br><br>Страница <a href=\"technical.html\">Технически</a> разбирает, как это работает, а <a href=\"help.html\">Справка</a> охватывает каждую клавишу и жест.",
+  "b2_d": "C# / WPF. Требуется .NET Framework 4.8 (x64). Остальные зависимости приложения включены в один исполняемый файл.<br><br>Страница <a href=\"technical.html\">Технические детали</a> разбирает, как это работает, а <a href=\"help.html\">Справка</a> охватывает каждую клавишу и жест.",
   "t_stack_p": "Требуется .NET Framework 4.8 (x64). Остальные зависимости приложения включены в один исполняемый файл.",
   "f_install_d": "Запустите .exe откуда угодно, и в нижней строке окна появится ссылка <b>ПОРТАТИВНАЯ</b>. Щёлкните по ней, чтобы установить: только для вашей учётной записи, что не требует прав администратора, либо для всех пользователей компьютера, что один раз запросит разрешение и поместит KillerShell в Program Files с записью в меню Пуск и в списке установки и удаления программ для всех. Требуется .NET Framework 4.8 (x64). Остальные зависимости приложения включены в один исполняемый файл.",
   "t_install_p1": "Запустите .exe откуда угодно, и в нижней строке окна появится ссылка <b>ПОРТАТИВНАЯ</b>. Щёлкните по ней, чтобы установить: только для вашей учётной записи, что не требует прав администратора, либо для всех пользователей компьютера, что один раз запросит разрешение и поместит KillerShell в Program Files с записью в меню Пуск и в списке установки и удаления программ для всех. Установка для всех пользователей удаляет существующую копию, установленную для одного пользователя, поэтому всегда есть только одна установка и одна запись удаления, а ваша тема, акцент, язык и вкладки сохраняются. Настройки живут в реестре под вашей учётной записью, а не рядом с .exe, поэтому программа остаётся одним файлом, который можно переносить. Требуется .NET Framework 4.8 (x64). Остальные зависимости приложения включены в один исполняемый файл.",
@@ -14627,7 +14627,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
     "hu": ["Böngészés &amp; fájlok", "Keresés", "Terminál &amp; szerkesztő", "Rendszerfelügyelet", "Telepítés &amp; beállítás"],
     "pl": ["Przeglądanie &amp; pliki", "Wyszukiwanie", "Terminal &amp; edytor", "Administracja systemem", "Instalacja &amp; konfiguracja"],
     "cs": ["Procházení &amp; soubory", "Hledání", "Terminál &amp; editor", "Správa systému", "Instalace &amp; nastavení"],
-    "es": ["Explorar &amp; archivos", "Búsqueda", "Terminal &amp; editor", "Administración del sistema", "Instalación &amp; configuración"],
+    "es": ["Explorar &amp; archivos", "Búsqueda", "Terminal y editor", "Administración del sistema", "Instalación &amp; configuración"],
     "de": ["Durchsuchen &amp; Dateien", "Suche", "Terminal &amp; Editor", "Systemverwaltung", "Installation &amp; Einrichtung"],
     "fr": ["Navigation &amp; fichiers", "Recherche", "Terminal &amp; éditeur", "Administration système", "Installation &amp; configuration"],
     "tr": ["Gezinme &amp; dosyalar", "Arama", "Terminal &amp; düzenleyici", "Sistem yönetimi", "Kurulum &amp; ayarlar"],
@@ -14639,7 +14639,7 @@ Object.assign(I18N["ko"] || (I18N["ko"] = {}), {
     "vi": ["Duyệt &amp; tệp", "Tìm kiếm", "Terminal &amp; trình soạn thảo", "Quản trị hệ thống", "Cài đặt &amp; thiết lập"],
     "uk": ["Огляд &amp; файли", "Пошук", "Термінал &amp; редактор", "Адміністрування", "Встановлення &amp; налаштування"],
     "nb": ["Bla gjennom &amp; filer", "Søk", "Terminal &amp; redigering", "Systemadministrasjon", "Installasjon &amp; oppsett"],
-    "pt": ["Navegação &amp; arquivos", "Pesquisa", "Terminal &amp; editor", "Administração do sistema", "Instalação &amp; configuração"],
+    "pt": ["Navegação &amp; arquivos", "Pesquisa", "Terminal e editor", "Administração do sistema", "Instalação &amp; configuração"],
     "sl": ["Brskanje &amp; datoteke", "Iskanje", "Terminal &amp; urejevalnik", "Skrbništvo sistema", "Namestitev &amp; nastavitev"],
     "sv": ["Bläddra &amp; filer", "Sök", "Terminal &amp; redigerare", "Systemadministration", "Installation &amp; inställning"],
     "ko": ["탐색과 파일", "검색", "터미널과 편집기", "시스템 관리", "설치와 설정"]
@@ -14689,3 +14689,31 @@ Object.assign(window.I18N["nb"], {"f_lang_t": "Tjueåtte språk", "f_lang_d": "G
 Object.assign(window.I18N["pt"], {"f_lang_t": "Vinte e oito idiomas", "f_lang_d": "A interface está localizada em vinte e oito idiomas (inglês, esloveno, espanhol, alemão, francês, húngaro, italiano, turco, vietnamita, polonês, tcheco, japonês, chinês tradicional e simplificado, bengali, russo, cazaque, coreano, ucraniano, norueguês bokmål, sueco, português do Brasil, árabe, hebraico, persa, urdu, híndi e indonésio), com troca ao vivo pela barra de ferramentas. Árabe, hebraico, persa e urdu colocam toda a interface da direita para a esquerda.", "h_look_p4": "O menu de idioma é o globo na barra lateral, acima do botão de tema. Vinte e oito idiomas, com troca ao vivo: inglês, esloveno, espanhol, alemão, francês, húngaro, italiano, turco, vietnamita, polonês, tcheco, japonês, chinês tanto tradicional quanto simplificado, bengali, russo, cazaque, coreano, ucraniano, norueguês bokmål, sueco, português do Brasil, árabe, hebraico, persa, urdu, híndi e indonésio. Árabe, hebraico, persa e urdu colocam toda a interface da direita para a esquerda.", "t_themes_p3": "A interface está traduzida para vinte e oito idiomas e muda ao vivo pelo menu do globo. Árabe, hebraico, persa e urdu a colocam da direita para a esquerda. Qualquer texto que uma tradução ainda não cubra aparece em inglês."});
 Object.assign(window.I18N["sv"], {"f_lang_t": "Tjugoåtta språk", "f_lang_d": "Gränssnittet är lokaliserat till tjugoåtta språk (engelska, spanska, tyska, franska, ungerska, italienska, turkiska, vietnamesiska, polska, tjeckiska, japanska, traditionell och förenklad kinesiska, bengali, ryska, kazakiska, koreanska, ukrainska, norska (bokmål), svenska, brasiliansk portugisiska, slovenska, arabiska, hebreiska, persiska, urdu, hindi och indonesiska), och kan växlas live från verktygsfältet. Arabiska, hebreiska, persiska och urdu vänder hela gränssnittet från höger till vänster.", "h_look_p4": "Språkmenyn är jordgloben i sidlisten, ovanför temaknappen. Tjugoåtta språk, som växlas direkt: engelska, spanska, tyska, franska, ungerska, italienska, turkiska, vietnamesiska, polska, tjeckiska, japanska, kinesiska i både traditionell och förenklad form, bengali, ryska, kazakiska, koreanska, ukrainska, norska (bokmål), svenska, brasiliansk portugisiska, slovenska, arabiska, hebreiska, persiska, urdu, hindi och indonesiska. Arabiska, hebreiska, persiska och urdu vänder hela gränssnittet från höger till vänster.", "t_themes_p3": "Gränssnittet är översatt till tjugoåtta språk och växlar direkt från jordglobsmenyn. Arabiska, hebreiska, persiska och urdu vänder det från höger till vänster. Alla strängar som en översättning ännu inte täcker visas på engelska."});
 Object.assign(window.I18N["ko"], {"f_lang_t": "28개 언어", "f_lang_d": "인터페이스는 28개 언어(영어, 스페인어, 독일어, 프랑스어, 헝가리어, 이탈리아어, 튀르키예어, 베트남어, 폴란드어, 체코어, 일본어, 중국어 번체 및 간체, 벵골어, 러시아어, 카자흐어, 한국어, 우크라이나어, 노르웨이어(보크몰), 스웨덴어, 브라질 포르투갈어, 슬로베니아어, 아랍어, 히브리어, 페르시아어, 우르두어, 힌디어, 인도네시아어)로 현지화되어 있으며, 도구 모음에서 즉시 전환할 수 있습니다. 아랍어, 히브리어, 페르시아어, 우르두어는 인터페이스 전체를 오른쪽에서 왼쪽으로 표시합니다.", "h_look_p4": "언어 메뉴는 레일에서 테마 버튼 위에 있는 지구본입니다. 28개 언어를 실시간으로 전환할 수 있습니다. 영어, 스페인어, 독일어, 프랑스어, 헝가리어, 이탈리아어, 튀르키예어, 베트남어, 폴란드어, 체코어, 일본어, 번체와 간체 중국어, 벵골어, 러시아어, 카자흐어, 한국어, 우크라이나어, 노르웨이어(보크몰), 스웨덴어, 브라질 포르투갈어, 슬로베니아어, 아랍어, 히브리어, 페르시아어, 우르두어, 힌디어, 인도네시아어입니다. 아랍어, 히브리어, 페르시아어, 우르두어는 인터페이스 전체를 오른쪽에서 왼쪽으로 표시합니다.", "t_themes_p3": "인터페이스는 28개 언어로 번역되어 있으며 지구본 메뉴에서 실시간으로 전환됩니다. 아랍어, 히브리어, 페르시아어, 우르두어는 오른쪽에서 왼쪽으로 표시됩니다. 아직 번역되지 않은 문자열은 영어로 표시됩니다."});
+
+/* Front page browser title: ks.js sets it to "KillerShell - " plus this phrase. */
+(function () {
+  var t = {
+    "sl": "Brskalnik datotek, terminal, urejevalnik besedil in skrbniška orodja",
+    "vi": "Trình duyệt tệp, terminal, trình soạn thảo văn bản và bộ công cụ quản trị",
+    "hu": "Fájlböngésző, terminál, szövegszerkesztő és rendszergazdai eszköztár",
+    "pl": "Przeglądarka plików, terminal, edytor tekstu i narzędzia administratora",
+    "es": "Explorador de archivos, terminal, editor de texto y herramientas de administración",
+    "de": "Dateibrowser, Terminal, Texteditor und Admin-Werkzeugkasten",
+    "fr": "Explorateur de fichiers, terminal, éditeur de texte et boîte à outils d'administration",
+    "tr": "Dosya tarayıcı, terminal, metin düzenleyici ve yönetim araç seti",
+    "zh-cn": "文件浏览器、终端、文本编辑器和管理工具箱",
+    "zh": "檔案瀏覽器、終端機、文字編輯器和管理工具箱",
+    "cs": "Prohlížeč souborů, terminál, textový editor a nástroje pro správu",
+    "ja": "ファイル ブラウザー、ターミナル、テキスト エディター、管理ツールキット",
+    "bn": "ফাইল ব্রাউজার, টার্মিনাল, টেক্সট এডিটর ও অ্যাডমিন টুলকিট",
+    "it": "Gestore di file, terminale, editor di testo e strumenti di amministrazione",
+    "ru": "Файловый менеджер, терминал, текстовый редактор и инструменты администратора",
+    "kk": "Файл шолғышы, терминал, мәтін өңдегіші және әкімші құралдары",
+    "uk": "Файловий менеджер, термінал, текстовий редактор та інструменти адміністратора",
+    "nb": "Filbehandler, terminal, tekstredigerer og administrasjonsverktøy",
+    "pt": "Navegador de arquivos, terminal, editor de texto e ferramentas de administração",
+    "sv": "Filbläddrare, terminal, textredigerare och administratörsverktyg",
+    "ko": "파일 브라우저, 터미널, 텍스트 편집기, 관리 도구 모음"
+  };
+  Object.keys(t).forEach(function (l) { if (I18N[l]) I18N[l].index_title = t[l]; });
+})();

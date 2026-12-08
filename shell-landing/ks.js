@@ -5,6 +5,7 @@
   var chromeEnglish = {"site_ui_theme":"Theme","site_ui_choose_theme":"Choose theme","site_ui_accent":"Accent color","site_ui_close":"Close","site_ui_language":"Language","site_ui_copy":"Copy to clipboard","site_ui_copied":"Copied","site_ui_click":"Click me","site_ui_home":"Home","site_ui_shortcuts":"Shortcut view","site_ui_screenshot":"Screenshot","site_ui_red":"Red","site_ui_orange":"Orange","site_ui_yellow":"Yellow","site_ui_green":"Green","site_ui_teal":"Teal","site_ui_blue":"Blue","site_ui_purple":"Purple","site_ui_magenta":"Magenta","site_ui_expand":"Expand section","site_ui_collapse":"Collapse section","site_ui_family":"Part of","footer_src":"Source on GitHub"};
   chromeEnglish.site_ui_more = 'More';
   chromeEnglish.site_ui_store = 'Get KillerShell from the Microsoft Store';
+  chromeEnglish.index_title = 'File browser, terminal, text editor and admin toolkit';
   function chromeText(key) {
     var lang = root.getAttribute('lang') || 'en';
     if (lang === 'zh-Hant') lang = 'zh';
@@ -121,6 +122,9 @@
     if (heading) {
       var titleKey = document.querySelector('[data-i18n="t_hero_kicker"]') ? 'nav_tech' : document.querySelector('[data-i18n="h_hero_kicker"]') ? 'nav_howto' : document.querySelector('[data-i18n="about_kicker"]') ? 'nav_about' : null;
       document.title = 'KillerShell: ' + (titleKey ? chromeText(titleKey) : heading.textContent.trim());
+      document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) { meta.content = document.title; });
+    } else if (document.querySelector('.hero2 [data-i18n="tagline"]')) {
+      document.title = 'KillerShell - ' + chromeText('index_title');
       document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(function (meta) { meta.content = document.title; });
     }
     if (intro) document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (meta) { meta.content = intro.textContent.trim(); });
