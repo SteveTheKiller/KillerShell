@@ -21,11 +21,7 @@ public sealed class LocaleWiringTests
             string? file = LocaleManager.FileFor(locale);
             if (locale == Locale.EnUS) { Assert.Null(file); continue; }
             Assert.NotNull(file);
-            // The kit knows Hindi and Indonesian; KillerShell has no strings for them yet, so the
-            // language menu leaves them out (ShippedLanguages.cs).
-            bool notYet = locale is Locale.HiIN or Locale.IdID;
-            Assert.True(File.Exists(Path.Combine(strings, file + ".xaml")) != notYet,
-                locale + (notYet ? " has a strings file; take it out of the not-yet list" : " has no Strings/" + file + ".xaml"));
+            Assert.True(File.Exists(Path.Combine(strings, file + ".xaml")), locale + " has no Strings/" + file + ".xaml");
             Assert.NotEqual("en-US", LocaleManager.CultureFor(locale).Name);
         }
     }
@@ -64,6 +60,8 @@ public sealed class LocaleWiringTests
     [InlineData("he-IL", "HeIL")]
     [InlineData("fa-IR", "FaIR")]
     [InlineData("ur-PK", "UrPK")]
+    [InlineData("hi-IN", "HiIN")]
+    [InlineData("id-ID", "IdID")]
     public void WindowsDisplayLanguageMapsToTheLocale(string culture, string expected)
     {
         Assert.Equal(expected, LocaleManager.LocaleForCulture(CultureInfo.GetCultureInfo(culture)).ToString());

@@ -15,7 +15,9 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - `Strings/fa-IR.xaml` - Persian
 - `Strings/fr-FR.xaml` - French
 - `Strings/he-IL.xaml` - Hebrew
+- `Strings/hi-IN.xaml` - Hindi
 - `Strings/hu-HU.xaml` - Hungarian
+- `Strings/id-ID.xaml` - Indonesian
 - `Strings/it-IT.xaml` - Italian
 - `Strings/ja-JP.xaml` - Japanese
 - `Strings/kk-KZ.xaml` - Kazakh
@@ -62,6 +64,7 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - Missing keys always fall back to `Strings/en-US.xaml`, so you never have to keep a file fully in sync.
 - The Chinese and Bengali files are a machine-assisted first pass - native corrections are very welcome.
 - The Arabic, Hebrew, Persian and Urdu files are a machine-assisted first pass too. Those four languages turn the whole interface right to left; paths, commands, registry data, the terminal and the editor stay left to right.
+- The Hindi and Indonesian files are a machine-assisted first pass as well.
 
 ## Questions
 

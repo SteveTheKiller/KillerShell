@@ -7,6 +7,7 @@ using System.Windows.Media.Imaging;
 using KillerShell.Controls;
 using KillerShell.Models;
 using KillerShell.Services;
+using KillerShell.Shell;
 using KillerShell.Terminal;
 using Xunit;
 
@@ -18,6 +19,44 @@ public sealed class RightToLeftWindowTests
     [Fact]
     public Task SwitchingToArabicTurnsTheOpenWindowAndKeepsPathsLeftToRight()
         => RuntimeComponentProcess.Run(nameof(RightToLeftWindowScenario), 120000);
+
+    [Fact]
+    public Task EachNewLanguageTurnsTheWindowItsOwnWay()
+        => RuntimeComponentProcess.Run(nameof(NewLanguagesWindowScenario), 120000);
+}
+
+/// <summary>
+/// The languages added since 1.7.2 each set the window's direction and fill the About card in their own
+/// words. With KILLERSHELL_UI_EVIDENCE set, each is saved as a picture: the file view and the About card,
+/// whose sentence is built from two strings around the Killer Tools link.
+/// </summary>
+public static class NewLanguagesWindowScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        window.Width = 1280;
+        window.Height = 800;
+        LayoutDirection.Install();
+        foreach (var (locale, code, direction) in new[]
+        {
+            (Locale.Ar, "ar", FlowDirection.RightToLeft), (Locale.HeIL, "he-IL", FlowDirection.RightToLeft),
+            (Locale.FaIR, "fa-IR", FlowDirection.RightToLeft), (Locale.UrPK, "ur-PK", FlowDirection.RightToLeft),
+            (Locale.HiIN, "hi-IN", FlowDirection.LeftToRight), (Locale.IdID, "id-ID", FlowDirection.LeftToRight),
+        })
+        {
+            LocaleManager.Apply(locale);
+            ShellWindowFixture.PumpUntil(() => window.FlowDirection == direction);
+            Assert.Equal(code, LocaleManager.LanguageTag);
+            window.UpdateLayout();
+            RightToLeftWindowScenario.Capture(window, code + "-files");
+            RightToLeftWindowScenario.CaptureAbout(window, code + "-about");
+            if (locale == Locale.HiIN) RightToLeftWindowScenario.CaptureLanguageMenu(window, "hi-IN-language-menu");
+        }
+        LocaleManager.Apply(Locale.EnUS);
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);
+    }
 }
 
 /// <summary>
@@ -53,22 +92,7 @@ public static class RightToLeftWindowScenario
         Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)window.FindName("FooterCopyright")).FlowDirection);
         Capture(window, "ar-files");
 
-        // The language menu lists the 26 languages KillerShell ships, each behind its own flag.
-        var menu = (System.Windows.Controls.ContextMenu)window.FindName("LangMenu");
-        ShellWindowFixture.Click(window, "LangButton");
-        ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.IsLoaded);
-        menu.UpdateLayout();
-        int rows = 0;
-        foreach (var radio in Descendants<System.Windows.Controls.RadioButton>(menu))
-        {
-            rows++;
-            string code = ((System.Windows.Controls.TextBlock)((System.Windows.Controls.Grid)radio.Content).Children[2]).Text;
-            Assert.DoesNotContain(code, new[] { "hi-IN", "id-ID" });
-        }
-        Assert.Equal(26, rows);
-        // A menu turns itself inside its own popup, so its picture already reads the right way.
-        Capture(menu, FlowDirection.LeftToRight, "ar-language-menu");
-        menu.IsOpen = false;
+        CaptureLanguageMenu(window, "ar-language-menu");
 
         foreach (Theme theme in new[] { Theme.Light, Theme.SE98, Theme.TrashPolka })
         {
@@ -93,6 +117,36 @@ public static class RightToLeftWindowScenario
         ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);
     }
 
+    /// <summary>The language menu lists all 28 languages KillerShell ships, each behind its own flag.</summary>
+    internal static void CaptureLanguageMenu(MainWindow window, string name)
+    {
+        var menu = (System.Windows.Controls.ContextMenu)window.FindName("LangMenu");
+        ShellWindowFixture.Click(window, "LangButton");
+        ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.IsLoaded);
+        menu.UpdateLayout();
+        var codes = new System.Collections.Generic.List<string>();
+        foreach (var radio in Descendants<System.Windows.Controls.RadioButton>(menu))
+            codes.Add(((System.Windows.Controls.TextBlock)((System.Windows.Controls.Grid)radio.Content).Children[2]).Text);
+        Assert.Equal(28, codes.Count);
+        Assert.Contains("hi-IN", codes);
+        Assert.Contains("id-ID", codes);
+        // A menu turns itself inside its own popup, so its picture already reads the right way.
+        Capture(menu, FlowDirection.LeftToRight, name);
+        menu.IsOpen = false;
+    }
+
+    /// <summary>Opens the About card, saves the window with it, and closes it again.</summary>
+    internal static void CaptureAbout(MainWindow window, string name)
+    {
+        var overlay = (FrameworkElement)window.FindName("AboutOverlay");
+        typeof(MainWindow).GetMethod("ShowAboutOverlay", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
+            .Invoke(window, null);
+        ShellWindowFixture.PumpUntil(() => overlay.Visibility == Visibility.Visible && overlay.Opacity >= 1, limitMilliseconds: 3000);
+        Capture(window, name);
+        overlay.BeginAnimation(UIElement.OpacityProperty, null);
+        overlay.Visibility = Visibility.Collapsed;
+    }
+
     private static System.Collections.Generic.IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
@@ -104,7 +158,7 @@ public static class RightToLeftWindowScenario
     }
 
     // The window itself sits at opacity 0 in tests, so draw its content, which is fully opaque.
-    private static void Capture(Window window, string name)
+    internal static void Capture(Window window, string name)
         => Capture((FrameworkElement)window.Content, window.FlowDirection, name);
 
     private static void Capture(FrameworkElement root, FlowDirection direction, string name)

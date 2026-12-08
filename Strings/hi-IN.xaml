@@ -1,0 +1,1188 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- ================================================================
+         KillerShell - Hindi (hi-IN) strings. x:Key values are looked up at
+         runtime; never change them. Other locales layer over this file; any
+         key they omit falls back here. {0}/{1} placeholders are filled by the
+         app - keep them.
+         ================================================================ -->
+
+    <!-- Title bar / flyout -->
+    <sys:String x:Key="Str_TT_Language">भाषा  (Alt+L)</sys:String>
+    <sys:String x:Key="Str_TT_Theme">थीम  (Alt+T)</sys:String>
+    <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
+    <sys:String x:Key="Str_TT_AppSize">ऐप का आकार बदलने के लिए वर्डमार्क पर स्क्रॉल करें  (Ctrl+Shift +/- / 0)</sys:String>
+    <sys:String x:Key="Str_St_AppSize">ऐप का आकार {0}%</sys:String>
+    <sys:String x:Key="Str_Lbl_Theme">थीम</sys:String>
+    <sys:String x:Key="Str_Lbl_Accent">एक्सेंट</sys:String>
+    <sys:String x:Key="Str_Theme_Dark">गहरा</sys:String>
+    <sys:String x:Key="Str_Theme_Light">हल्का</sys:String>
+    <sys:String x:Key="Str_Theme_Black">काला</sys:String>
+    <sys:String x:Key="Str_Theme_Blood">रक्त</sys:String>
+    <sys:String x:Key="Str_Theme_Greed">लालच</sys:String>
+    <sys:String x:Key="Str_Theme_Cyanotic">नीलाभ</sys:String>
+    <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
+    <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
+    <sys:String x:Key="Str_Theme_Ectoplasm">एक्टोप्लाज़्म</sys:String>
+    <sys:String x:Key="Str_Theme_Decay">क्षय</sys:String>
+    <sys:String x:Key="Str_Theme_Mourning">शोक</sys:String>
+    <sys:String x:Key="Str_Theme_FilmGrain">फ़िल्म ग्रेन</sys:String>
+    <!-- Key names in the Film Grain tooltip chord (Shell/ThemeFlyout.cs). -->
+    <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
+    <sys:String x:Key="Str_Key_Shift">Shift</sys:String>
+    <sys:String x:Key="Str_Theme_Sepulchre">समाधि</sys:String>
+    <sys:String x:Key="Str_Theme_Delirium">प्रलाप</sys:String>
+    <sys:String x:Key="Str_Theme_Malaise">बेचैनी</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+
+    <!-- Scope bar -->
+    <sys:String x:Key="Str_Lbl_In">में:</sys:String>
+    <sys:String x:Key="Str_Scope_Empty">(कोई फ़ोल्डर चुना नहीं गया, चुनने के लिए क्लिक करें)</sys:String>
+    <!-- Source name in the scope breadcrumb when a tab was made by dropping files on the window -->
+    <sys:String x:Key="Str_Scope_Dropped">छोड़ी गई फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_TT_Scope">खोज का फ़ोल्डर बदलने के लिए क्लिक करें  (Ctrl+L)</sys:String>
+    <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_TT_SearchPanel">खोज पैनल दिखाएँ या छिपाएँ  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_TreePanel">फ़ोल्डर ट्री दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_TT_CollapseSidebar">साइड पैनल समेटें  (Alt+B)</sys:String>
+    <!-- Bookmarks (Bookmarks.cs) -->
+    <sys:String x:Key="Str_TT_Bookmarks">बुकमार्क  (Ctrl+B)</sys:String>
+    <sys:String x:Key="Str_TT_Favorite">इस फ़ोल्डर को बुकमार्क करें  (Ctrl+D)</sys:String>
+    <sys:String x:Key="Str_TT_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ  (Ctrl+H)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsPane">नीचे विवरण / दाईं ओर विवरण / विवरण बंद (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_FoldersTop">फ़ोल्डर को फ़ाइलों के ऊपर रखें  (Alt+O)</sys:String>
+    <sys:String x:Key="Str_Menu_AddFavorite">बुकमार्क में जोड़ें</sys:String>
+    <sys:String x:Key="Str_Menu_RemoveFavorite">बुकमार्क से हटाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_AddNickname">उपनाम जोड़ें</sys:String>
+    <sys:String x:Key="Str_Menu_ChangeNickname">उपनाम बदलें</sys:String>
+    <sys:String x:Key="Str_Menu_RemoveNickname">उपनाम हटाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_HideMenuBar">मेनू बार छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Bookmarks">बुकमार्क दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_JumpBookmark">बुकमार्क 1-10 पर जाएँ (0 = दसवाँ)</sys:String>
+    <sys:String x:Key="Str_TT_Back">वापस  (Alt+बायाँ तीर)</sys:String>
+    <sys:String x:Key="Str_TT_Forward">आगे  (Alt+दायाँ तीर)</sys:String>
+    <!-- Up reuses the folder picker's own Str_TT_Up, further down this file -->
+    <sys:String x:Key="Str_Status_Listing">{0} खोला जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Status_Listed">{0} आइटम</sys:String>
+    <sys:String x:Key="Str_Status_BadPath">{0} खोला नहीं जा सकता</sys:String>
+    <sys:String x:Key="Str_Dlg_SelectFolder">खोज का मूल फ़ोल्डर चुनें</sys:String>
+
+    <!-- Search config -->
+    <sys:String x:Key="Str_Lbl_Filters">फ़िल्टर</sys:String>
+    <sys:String x:Key="Str_Lbl_Include">शामिल करें</sys:String>
+    <sys:String x:Key="Str_Lbl_Exclude">बाहर रखें</sys:String>
+    <sys:String x:Key="Str_TT_Include">अर्धविराम से अलग किए गए पैटर्न, जैसे *.txt;*.log</sys:String>
+    <sys:String x:Key="Str_TT_Exclude">छोड़ने के लिए अर्धविराम से अलग किए गए पाथ या पैटर्न</sys:String>
+    <sys:String x:Key="Str_Chk_CaseSensitive">अक्षर-भेद</sys:String>
+    <sys:String x:Key="Str_Btn_AddFilter">+ फ़िल्टर जोड़ें</sys:String>
+    <sys:String x:Key="Str_Lbl_Advanced">उन्नत</sys:String>
+    <sys:String x:Key="Str_Filter_Ext">एक्सटेंशन</sys:String>
+    <sys:String x:Key="Str_Filter_Date">संशोधन की तारीख़</sys:String>
+    <sys:String x:Key="Str_Filter_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Cond_Is">है</sys:String>
+    <sys:String x:Key="Str_Cond_IsNot">नहीं है</sys:String>
+    <sys:String x:Key="Str_Cond_Before">से पहले</sys:String>
+    <sys:String x:Key="Str_Cond_After">के बाद</sys:String>
+    <sys:String x:Key="Str_Cond_Larger">से अधिक</sys:String>
+    <sys:String x:Key="Str_Cond_Smaller">से कम</sys:String>
+
+    <!-- Pattern help card -->
+    <sys:String x:Key="Str_TT_PatternHelp">पैटर्न सहायता</sys:String>
+    <sys:String x:Key="Str_Help_Title">पैटर्न</sys:String>
+    <sys:String x:Key="Str_Help_Star">.log पर समाप्त होने वाली हर चीज़</sys:String>
+    <sys:String x:Key="Str_Help_Prefix">report से शुरू होने वाले नाम</sys:String>
+    <sys:String x:Key="Str_Help_Middle">2024 वाले नाम</sys:String>
+    <sys:String x:Key="Str_Help_Q">? ठीक एक वर्ण दर्शाता है</sys:String>
+    <sys:String x:Key="Str_Help_List">कई पैटर्न के बीच ; लगाकर उनकी सूची बनाएँ</sys:String>
+    <sys:String x:Key="Str_Help_Plain">सादा टेक्स्ट भी चलता है: उसे शामिल करने वाले नाम मिलते हैं</sys:String>
+    <sys:String x:Key="Str_Help_Exclude">बाहर रखने पर पूरे फ़ोल्डर भी नाम से छूट जाते हैं</sys:String>
+
+    <!-- Tabs -->
+    <sys:String x:Key="Str_Tab_New">नई खोज</sys:String>
+    <!-- Tab title for a tab created by dropping files on the window; {0} = file count -->
+    <sys:String x:Key="Str_Tab_Dropped">छोड़ी गई ({0})</sys:String>
+    <sys:String x:Key="Str_TT_NewTab">नया टैब  (Ctrl+T)</sys:String>
+    <sys:String x:Key="Str_TT_CloseTab">टैब बंद करें  (Ctrl+W)</sys:String>
+
+    <!-- Folder picker -->
+    <sys:String x:Key="Str_Btn_Cancel">रद्द करें</sys:String>
+    <sys:String x:Key="Str_Btn_Select">चुनें</sys:String>
+    <sys:String x:Key="Str_QA_Home">होम</sys:String>
+    <sys:String x:Key="Str_QA_Desktop">डेस्कटॉप</sys:String>
+    <sys:String x:Key="Str_QA_Documents">दस्तावेज़</sys:String>
+    <sys:String x:Key="Str_QA_Downloads">डाउनलोड</sys:String>
+    <sys:String x:Key="Str_QA_Pictures">चित्र</sys:String>
+    <sys:String x:Key="Str_TT_Up">एक फ़ोल्डर ऊपर</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSubfolders">(कोई उप-फ़ोल्डर नहीं, इस फ़ोल्डर का उपयोग करने के लिए चुनें पर क्लिक करें)</sys:String>
+    <sys:String x:Key="Str_Col_Name">नाम</sys:String>
+    <sys:String x:Key="Str_Col_Folder">स्थान</sys:String>
+    <sys:String x:Key="Str_Sort_Found">जैसा मिला</sys:String>
+    <sys:String x:Key="Str_TT_FilterResults">इन परिणामों को फ़िल्टर करें (Ctrl+F)</sys:String>
+    <sys:String x:Key="Str_TT_Pipe">इन परिणामों में खोजें  (Ctrl+Shift+F)</sys:String>
+    <sys:String x:Key="Str_TT_MoreTools">और टूल</sys:String>
+    <sys:String x:Key="Str_TT_SystemTools">सिस्टम टूल</sys:String>
+    <sys:String x:Key="Str_TT_Sort">इसके अनुसार क्रमबद्ध करें  (Alt+S)</sys:String>
+    <sys:String x:Key="Str_Nav_ThisPc">यह PC</sys:String>
+    <sys:String x:Key="Str_Drive_FreeOf">{1} में से {0} खाली</sys:String>
+    <sys:String x:Key="Str_Nav_RecycleBin">रीसायकल बिन</sys:String>
+    <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;अभी पहुँच से बाहर है। जाँचें कि ड्राइव जुड़ी है या शेयर ऑनलाइन है।</sys:String>
+    <sys:String x:Key="Str_Menu_PipeTab">इन परिणामों में खोजें</sys:String>
+    <sys:String x:Key="Str_Pipe_Scope">{1} से {0} परिणाम  |  {2}</sys:String>
+    <sys:String x:Key="Str_Status_NoPipe">अभी खोजने के लिए कोई परिणाम नहीं है।</sys:String>
+
+    <sys:String x:Key="Str_Status_ElevateFailed">उन्नत शेल शुरू नहीं हो सका: {0}</sys:String>
+    <sys:String x:Key="Str_Status_TearOutHandoff">Windows द्वारा KillerShell को सौंपा गया प्रोग्राम अपनी ही विंडो में रहता है</sys:String>
+    <sys:String x:Key="Str_Status_TearOutNeedsSave">दस्तावेज़ को दूसरी विंडो में खींचने से पहले सहेजें</sys:String>
+    <sys:String x:Key="Str_Status_TermCwdNotFound">{0} ऐसा फ़ोल्डर नहीं है जो मौजूद हो</sys:String>
+    <sys:String x:Key="Str_Status_EdPathNotFound">{0} ऐसा स्थान नहीं है जो मौजूद हो</sys:String>
+
+    <!-- Portable install + quit dialog -->
+    <sys:String x:Key="Str_Portable">पोर्टेबल</sys:String>
+    <sys:String x:Key="Str_Btn_Install">KillerShell इंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Btn_DoInstall">इंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Btn_DoUpdate">अपडेट करें</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallMsg">इस कंप्यूटर पर KillerShell इंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallBullets">पोर्टेबल ऐप आपके Programs फ़ोल्डर में कॉपी हो जाता है। स्टार्ट मेनू शॉर्टकट और ऐड/रिमूव प्रोग्राम्स की प्रविष्टि जुड़ जाती है। बाद में आप इस पोर्टेबल फ़ाइल को रख सकते हैं या हटा सकते हैं।</sys:String>
+    <sys:String x:Key="Str_Dlg_UpdateUserMsg">आपका मौजूदा KillerShell इंस्टॉलेशन अपडेट करें?</sys:String>
+    <sys:String x:Key="Str_Dlg_UpdateUserBullets">इससे आपके खाते की इंस्टॉल की गई कॉपी बदल जाती है। आपकी सेटिंग और सहेजा गया सत्र बने रहते हैं। बाद में आप इस पोर्टेबल फ़ाइल को रख सकते हैं या हटा सकते हैं।</sys:String>
+    <sys:String x:Key="Str_Dlg_UpdateMachineMsg">KillerShell का मौजूदा सभी-उपयोगकर्ता इंस्टॉलेशन अपडेट करें?</sys:String>
+    <sys:String x:Key="Str_Dlg_UpdateMachineBullets">इससे Program Files की कॉपी बदल जाती है। इस खाते की प्रति-उपयोगकर्ता कॉपी हटा दी जाती है ताकि KillerShell केवल एक बार दिखे। आपकी सेटिंग और सहेजा गया सत्र बने रहते हैं।</sys:String>
+    <sys:String x:Key="Str_Chk_Desktop">डेस्कटॉप शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_Chk_AllUsers">सभी उपयोगकर्ताओं के लिए इंस्टॉल करें (व्यवस्थापक आवश्यक)</sys:String>
+    <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell इस PC पर सभी उपयोगकर्ताओं के लिए पहले से इंस्टॉल है, इसलिए यह उसी कॉपी को अपडेट करेगा। Windows अनुमति माँगेगा।</sys:String>
+    <sys:String x:Key="Str_St_InstallCanceled">इंस्टॉलेशन रद्द किया गया</sys:String>
+    <sys:String x:Key="Str_About_UpdateHeading">{0} {1} डाउनलोड और इंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_About_UpdateDetail">ऐप अपने आप बंद होकर फिर से खुलेगा।</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateCheck">शुरू होते समय अपडेट जाँचें</sys:String>
+    <sys:String x:Key="Str_About_StartWithWindows">Windows के साथ शुरू करें</sys:String>
+    <sys:String x:Key="Str_About_CloseToTray">बंद करने पर सिस्टम ट्रे में रखें</sys:String>
+    <sys:String x:Key="Str_About_ShowShortcutsInMenus">मेनू में शॉर्टकट दिखाएँ</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminal">KillerShell को डिफ़ॉल्ट टर्मिनल के रूप में उपयोग करें</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">Explorer, Run या किसी शॉर्टकट से शुरू किए गए कंसोल प्रोग्राम KillerShell विंडो में खुलते हैं। इसे बंद करने पर पहले वाला टर्मिनल वापस आ जाता है।</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalPortable">इसे डिफ़ॉल्ट टर्मिनल के रूप में उपयोग करने के लिए KillerShell इंस्टॉल करें।</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalNoHost">Windows Terminal चाहिए, जो कंसोल प्रोग्राम KillerShell को सौंपता है।</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalChanged">इसके बाद कोई दूसरा डिफ़ॉल्ट टर्मिनल चुना गया, जैसे Windows सेटिंग में।</sys:String>
+    <sys:String x:Key="Str_About_OpenFolders">फ़ोल्डर KillerShell में खोलें</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">Explorer या कहीं और किसी फ़ोल्डर या ड्राइव पर डबल-क्लिक करने से वह KillerShell विंडो में खुलता है। यह PC, रीसायकल बिन, कंट्रोल पैनल और डेस्कटॉप Explorer के पास ही रहते हैं। इसे बंद करने पर फ़ोल्डर खोलने वाली पहले की व्यवस्था वापस आ जाती है।</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersPortable">फ़ोल्डर खोलने के लिए KillerShell इंस्टॉल करें। पोर्टेबल कॉपी को हटाया या स्थानांतरित किया जा सकता है।</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersChanged">इसके बाद फ़ोल्डर खोलने के लिए कुछ और सेट किया गया।</sys:String>
+    <sys:String x:Key="Str_About_CloseToTrayHint">इसके चालू होने पर, विंडो बंद करने से ऐप सूचना क्षेत्र में चलता रहता है।</sys:String>
+    <sys:String x:Key="Str_Tray_Open">{0} खोलें</sys:String>
+    <sys:String x:Key="Str_Tray_Exit">बाहर निकलें</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateHeading">{0} {1} उपलब्ध है</sys:String>
+    <sys:String x:Key="Str_About_StartupUpdateDetail">क्या आप इसे अभी डाउनलोड और इंस्टॉल करना चाहेंगे? ऐप अपने आप बंद होकर फिर से खुलेगा।</sys:String>
+    <sys:String x:Key="Str_About_UpdateNow">अपडेट करें</sys:String>
+    <sys:String x:Key="Str_About_NotNow">अभी नहीं</sys:String>
+    <sys:String x:Key="Str_About_AlwaysCheckOnStartup">शुरू होते समय हमेशा जाँचें</sys:String>
+    <sys:String x:Key="Str_Dlg_QuitMsg">KillerShell से बाहर निकलें?</sys:String>
+    <sys:String x:Key="Str_Chk_RememberTabs">मेरे खुले टैब याद रखें</sys:String>
+    <sys:String x:Key="Str_Chk_RememberChoice">मेरा चुनाव याद रखें</sys:String>
+    <sys:String x:Key="Str_Btn_Quit">बाहर निकलें</sys:String>
+    <sys:String x:Key="Str_Col_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Col_Modified">संशोधित</sys:String>
+    <sys:String x:Key="Str_Col_Type">प्रकार</sys:String>
+    <sys:String x:Key="Str_Col_Created">बनाया गया</sys:String>
+    <sys:String x:Key="Str_GroupByDate">तारीख़ के अनुसार समूहित करें</sys:String>
+    <sys:String x:Key="Str_DateGroup_Today">आज</sys:String>
+    <sys:String x:Key="Str_DateGroup_Yesterday">कल</sys:String>
+    <sys:String x:Key="Str_DateGroup_ThisWeek">इस सप्ताह पहले</sys:String>
+    <sys:String x:Key="Str_DateGroup_LastWeek">पिछला सप्ताह</sys:String>
+    <sys:String x:Key="Str_DateGroup_ThisMonth">इस महीने पहले</sys:String>
+    <sys:String x:Key="Str_DateGroup_LastMonth">पिछला महीना</sys:String>
+    <sys:String x:Key="Str_DateGroup_ThisYear">इस साल पहले</sys:String>
+    <sys:String x:Key="Str_DateGroup_LongAgo">बहुत पहले</sys:String>
+    <sys:String x:Key="Str_Details_Empty">कोई आइटम चुना नहीं गया</sys:String>
+    <sys:String x:Key="Str_Details_Created">बनाया गया</sys:String>
+    <sys:String x:Key="Str_Details_Type">प्रकार</sys:String>
+    <sys:String x:Key="Str_Details_Attributes">विशेषताएँ</sys:String>
+    <sys:String x:Key="Str_Details_Path">पाथ</sys:String>
+    <sys:String x:Key="Str_Details_Folder">फ़ाइल फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Details_NoExt">फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Details_ExtFile">{0} फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Details_AttrReadOnly">केवल-पठन</sys:String>
+    <sys:String x:Key="Str_Details_AttrHidden">छिपा हुआ</sys:String>
+    <sys:String x:Key="Str_Details_AttrSystem">सिस्टम</sys:String>
+    <sys:String x:Key="Str_Sum_Counts">{0} फ़ोल्डर, {1} फ़ाइल</sys:String>
+    <sys:String x:Key="Str_TT_ViewList">सूची दृश्य</sys:String>
+    <sys:String x:Key="Str_TT_ViewIcons">आइकन दृश्य</sys:String>
+    <sys:String x:Key="Str_TT_ViewDetails">विवरण दृश्य</sys:String>
+    <sys:String x:Key="Str_Lbl_SearchTerms">खोज शब्द</sys:String>
+    <sys:String x:Key="Str_Btn_AddTerm">+ शब्द जोड़ें</sys:String>
+    <sys:String x:Key="Str_Btn_AddGroup">+ समूह जोड़ें</sys:String>
+    <sys:String x:Key="Str_Btn_Clear">साफ़ करें</sys:String>
+
+    <!-- Search button (code-behind swaps idle/stop; keep the brackets) -->
+    <sys:String x:Key="Str_Btn_Search">खोजें</sys:String>
+    <sys:String x:Key="Str_Btn_Stop">रोकें</sys:String>
+
+    <!-- Results -->
+    <sys:String x:Key="Str_Lbl_Results">परिणाम</sys:String>
+    <sys:String x:Key="Str_Lbl_ResultsCount">परिणाम  ({0})</sys:String>
+    <sys:String x:Key="Str_Btn_Export">परिणाम निर्यात करें  (Ctrl+Alt+E)  |  CSV के लिए Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_TT_Result">फैलाने के लिए क्लिक करें  |  Explorer में दिखाने के लिए डबल-क्लिक करें  |  और विकल्पों के लिए राइट-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_Btn_ExpandAll">सभी फैलाएँ</sys:String>
+    <sys:String x:Key="Str_Btn_CollapseAll">सभी समेटें</sys:String>
+    <sys:String x:Key="Str_Menu_OpenFile">फ़ाइल खोलें</sys:String>
+    <sys:String x:Key="Str_Menu_OpenWith">इसके साथ खोलें...</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">Explorer में दिखाएँ</sys:String>
+    <!-- Results context menu (ResultsMenu.cs). Copy commands act on the whole selection. -->
+    <sys:String x:Key="Str_Menu_OpenAdmin">व्यवस्थापक के रूप में खोलें</sys:String>
+    <sys:String x:Key="Str_Menu_SearchHere">इस फ़ोल्डर के अंदर खोजें</sys:String>
+    <sys:String x:Key="Str_Menu_AnalyzeStorage">संग्रहण का विश्लेषण करें</sys:String>
+    <sys:String x:Key="Str_Menu_TreeShowHidden">छिपे हुए और डॉट-फ़ोल्डर दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_OpenInNewTab">नए टैब में खोलें</sys:String>
+    <sys:String x:Key="Str_Status_TreeHiddenOn">ट्री: छिपे हुए और डॉट-फ़ोल्डर दिखाए जा रहे हैं</sys:String>
+    <sys:String x:Key="Str_Status_TreeHiddenOff">ट्री: छिपे हुए और डॉट-फ़ोल्डर छिपाए जा रहे हैं</sys:String>
+    <sys:String x:Key="Str_Ks_TreeHidden">ट्री में छिपे हुए और डॉट-फ़ोल्डर दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_OpenTerminal">यहाँ टर्मिनल खोलें</sys:String>
+    <sys:String x:Key="Str_Menu_OpenTerminalAdmin">यहाँ व्यवस्थापक के रूप में टर्मिनल खोलें</sys:String>
+    <sys:String x:Key="Str_Menu_ExcludeFolder">फ़ोल्डर को खोजों से बाहर रखें</sys:String>
+    <sys:String x:Key="Str_Menu_ArchiveOptions">संग्रह विकल्प</sys:String>
+    <sys:String x:Key="Str_Menu_CopySpecial">कॉपी करें...</sys:String>
+    <sys:String x:Key="Str_Menu_AddToArchive">{0} में जोड़ें</sys:String>
+    <sys:String x:Key="Str_Menu_CopyPath">पूरा पाथ कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_CopyName">फ़ाइल का नाम कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_CopyFolder">फ़ोल्डर का पाथ कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_CopyLines">मिली हुई पंक्तियाँ कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_CopyHash">SHA-256 कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_Properties">गुण</sys:String>
+    <sys:String x:Key="Str_Menu_ShellMenu">Windows के और विकल्प...</sys:String>
+    <!-- Status lines those commands write; {0} is a count or a file name -->
+    <sys:String x:Key="Str_Status_Copied">{0} क्लिपबोर्ड पर कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_Status_CopiedLines">{0} मिली हुई पंक्तियाँ कॉपी की गईं</sys:String>
+    <sys:String x:Key="Str_Status_CopiedFiles">{0} फ़ाइल कॉपी की गई, Explorer में पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Status_NoLines">कॉपी करने के लिए कोई मिली हुई पंक्ति नहीं है (नाम से मिले परिणामों में पंक्तियाँ नहीं होतीं)</sys:String>
+    <sys:String x:Key="Str_Status_ClipboardBusy">क्लिपबोर्ड तक नहीं पहुँचा जा सका, कोई दूसरा ऐप उसे थामे हुए है</sys:String>
+    <sys:String x:Key="Str_Status_Hashing">{0} का हैश निकाला जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Status_HashCopied">{0} का SHA-256 कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_Status_HashFailed">हैश निकालने के लिए फ़ाइल पढ़ी नहीं जा सकी</sys:String>
+    <sys:String x:Key="Str_Status_ElevationDeclined">उन्नयन अस्वीकार किया गया</sys:String>
+    <sys:String x:Key="Str_Status_FileOnly">यह कमांड केवल फ़ाइलों पर काम करती है, फ़ोल्डरों पर नहीं</sys:String>
+    <sys:String x:Key="Str_Status_ShellFailed">Windows ने उसे नहीं खोला</sys:String>
+    <sys:String x:Key="Str_Status_ShellSelectionNeedsOneFolder">Windows मेनू के लिए एक ही फ़ोल्डर से आइटम चुनें</sys:String>
+    <sys:String x:Key="Str_Status_Excluded">{0} को बाहर रखा जा रहा है, लागू करने के लिए खोज फिर से चलाएँ</sys:String>
+    <sys:String x:Key="Str_Status_AlreadyExcluded">{0} पहले से बाहर रखा गया है</sys:String>
+    <sys:String x:Key="Str_Menu_Minimize">छोटा करें</sys:String>
+    <sys:String x:Key="Str_Menu_Maximize">बड़ा करें</sys:String>
+    <sys:String x:Key="Str_Sys_Restore">पुनर्स्थापित करें</sys:String>
+    <sys:String x:Key="Str_Sys_Move">ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Sys_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Sys_Minimize">छोटा करें</sys:String>
+    <sys:String x:Key="Str_Sys_Maximize">बड़ा करें</sys:String>
+    <sys:String x:Key="Str_Sys_Close">बंद करें</sys:String>
+    <sys:String x:Key="Str_Menu_Restore">पुनर्स्थापित करें</sys:String>
+    <sys:String x:Key="Str_Menu_Close">बंद करें</sys:String>
+
+    <!-- Status messages -->
+    <sys:String x:Key="Str_Status_Ready">तैयार</sys:String>
+    <sys:String x:Key="Str_Status_InvalidRoot">मूल पाथ अमान्य है या नहीं मिला।</sys:String>
+    <sys:String x:Key="Str_Status_NoTerms">कम से कम एक खोज शब्द या फ़िल्टर जोड़ें।</sys:String>
+    <sys:String x:Key="Str_Status_Done">{0} सेकंड में पूरा हुआ, {1} फ़ाइल मिलीं।</sys:String>
+    <sys:String x:Key="Str_Status_Stopped">रुका।</sys:String>
+    <sys:String x:Key="Str_Status_Cleared">साफ़ किया गया।</sys:String>
+    <sys:String x:Key="Str_Status_NothingExport">अभी निर्यात करने के लिए कुछ नहीं है।</sys:String>
+    <sys:String x:Key="Str_Status_Exported">निर्यात किया गया: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ExportFailed">निर्यात विफल रहा: {0}</sys:String>
+    <sys:String x:Key="Str_Status_Scanned">{0} फ़ाइलें स्कैन की गईं</sys:String>
+    <sys:String x:Key="Str_Count_Match">{0} मिलान</sys:String>
+    <sys:String x:Key="Str_Count_Matches">{0} मिलान</sys:String>
+
+    <!-- About overlay -->
+    <!-- Tagline is composed in XAML: DescA + "GPLv3 " + [Killer Tools link] + DescB.
+         GPLv3 and the product name stay out of the translatable text (family standard). -->
+    <sys:String x:Key="Str_About_Title">KillerShell के बारे में</sys:String>
+    <sys:String x:Key="Str_Status_TextSize">टेक्स्ट का आकार: {0}%</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">पावर उपयोगकर्ताओं के लिए एक उन्नत फ़ाइल ब्राउज़र, जिसमें टर्मिनल, टेक्स्ट एडिटर और एडमिन टूल हैं। एक </sys:String>
+    <sys:String x:Key="Str_About_DescB" xml:space="preserve"> यूटिलिटी।</sys:String>
+    <sys:String x:Key="Str_About_Version">संस्करण</sys:String>
+    <sys:String x:Key="Str_About_Publisher">प्रकाशक</sys:String>
+    <sys:String x:Key="Str_About_Thumbprint">थंबप्रिंट</sys:String>
+    <sys:String x:Key="Str_About_Sha">EXE SHA-256</sys:String>
+    <sys:String x:Key="Str_About_ConfirmFolderDelete">फ़ोल्डर को रीसायकल बिन में भेजने से पहले पूछें</sys:String>
+    <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
+         split across three sections - one feature, and a translator needs to see them together. -->
+    <sys:String x:Key="Str_About_ClearData">सारा डेटा साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">इससे हर सहेजी गई सेटिंग (थीम, भाषा, फ़ॉन्ट, सहेजे गए स्थान, हाल की सूची और सत्र) और संग्रहों से निकाली गई अस्थायी फ़ाइलें हट जाती हैं। आपकी अपनी फ़ाइलों को छुआ नहीं जाता। जारी रखें?</sys:String>
+    <sys:String x:Key="Str_Status_DataCleared">डेटा साफ़ किया गया, जो अब भी उपयोग में है उसे साफ़ करने के लिए KillerShell पुनः आरंभ करें</sys:String>
+    <sys:String x:Key="Str_About_Footer">GPLv3  |  एक फ़ील्ड टेक द्वारा बनाया गया</sys:String>
+
+    <!-- HTML report (exported in the app's current language) -->
+    <sys:String x:Key="Str_Rpt_Meta">{0} को बनाया गया · {1} फ़ाइलें · {2} मिलान</sys:String>
+    <!-- Browsing export: a folder listing counts items and has no matches or query -->
+    <sys:String x:Key="Str_Rpt_MetaList">{0} को बनाया गया · {1} आइटम</sys:String>
+    <sys:String x:Key="Str_Rpt_Listing">{0} की सूची।</sys:String>
+    <sys:String x:Key="Str_Rpt_Query">{0} में {1} खोजा गया।</sys:String>
+    <sys:String x:Key="Str_Rpt_TermName">फ़ाइल नाम जिनमें {0} है</sys:String>
+    <sys:String x:Key="Str_Rpt_TermContent">फ़ाइल सामग्री जिनमें {0} है</sys:String>
+    <sys:String x:Key="Str_Rpt_Everything">सब कुछ</sys:String>
+    <sys:String x:Key="Str_Rpt_Or">या</sys:String>
+    <sys:String x:Key="Str_Rpt_Found">इससे मिला</sys:String>
+    <sys:String x:Key="Str_Rpt_More">... +{0} और</sys:String>
+    <sys:String x:Key="Str_Rpt_GenBy">{0} द्वारा बनाया गया</sys:String>
+
+    <!-- Term/group chips + tooltips (computed in the models, re-raised on language switch) -->
+    <sys:String x:Key="Str_Mode_Name">नाम</sys:String>
+    <sys:String x:Key="Str_Mode_Content">सामग्री</sys:String>
+    <sys:String x:Key="Str_TT_ModeName">फ़ाइल नाम / वाइल्डकार्ड  (जैसे *.log)</sys:String>
+    <sys:String x:Key="Str_TT_ModeContent">सामग्री खोज  (फ़ाइलों के अंदर का टेक्स्ट)</sys:String>
+    <sys:String x:Key="Str_Group_Any">कोई भी</sys:String>
+    <sys:String x:Key="Str_Group_All">सभी</sys:String>
+    <sys:String x:Key="Str_TT_GroupAny">कोई भी: इस समूह का कोई भी शब्द मिलने पर फ़ाइल मेल खाती है</sys:String>
+    <sys:String x:Key="Str_TT_GroupAll">सभी: फ़ाइल को इस समूह के हर शब्द से मेल खाना चाहिए</sys:String>
+    <sys:String x:Key="Str_Join_And">और</sys:String>
+    <sys:String x:Key="Str_Join_Or">या</sys:String>
+    <!-- Quit dialog: opt-out tab checkbox (unchecked = tabs are remembered) -->
+    <sys:String x:Key="Str_Chk_CloseTabs">मेरे खुले टैब बंद करें</sys:String>
+
+    <!-- Help card: keyboard shortcuts section (F1) -->
+    <sys:String x:Key="Str_Help_Shortcuts">शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_Ks_Run">खोज चलाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">पॉपअप बंद करें, खोज रोकें, फिर बाहर निकलने का विकल्प दें</sys:String>
+    <sys:String x:Key="Str_Ks_FilterResults">परिणाम फ़िल्टर करें</sys:String>
+    <sys:String x:Key="Str_Ks_NewTab">होम पर नया टैब खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_CloseTab">मौजूदा टैब बंद करें</sys:String>
+    <sys:String x:Key="Str_Ks_NextTab">अगला टैब (Shift: पिछला)</sys:String>
+    <sys:String x:Key="Str_Ks_JumpTab">टैब 1-9 पर जाएँ (9 = अंतिम)</sys:String>
+    <sys:String x:Key="Str_Ks_AddTerm">खोज शब्द जोड़ें</sys:String>
+    <sys:String x:Key="Str_Ks_AddFilter">फ़िल्टर जोड़ें</sys:String>
+    <sys:String x:Key="Str_Ks_Folder">फ़ोल्डर चुनें</sys:String>
+    <sys:String x:Key="Str_Ks_Help">यह कार्ड दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_CaseSensitive">अक्षर-भेद वाला मिलान चालू या बंद करें</sys:String>
+    <sys:String x:Key="Str_Ks_Clear">परिणाम साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Ks_Address">स्थान संपादित करें: पाथ टाइप करें और Enter दबाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Pipe">इन परिणामों में नए टैब में खोजें</sys:String>
+    <sys:String x:Key="Str_Ks_SearchPanel">खोज पैनल दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_ExpandAll">हर परिणाम फैलाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_CollapseAll">हर परिणाम समेटें</sys:String>
+    <sys:String x:Key="Str_Ks_Shell">डिफ़ॉल्ट प्रोफ़ाइल से टर्मिनल खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ShellCmd">इस फ़ोल्डर में CMD टैब खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ShellAdmin">PowerShell को व्यवस्थापक के रूप में खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ShellCmdAdmin">CMD को व्यवस्थापक के रूप में खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ExportHtml">परिणाम HTML के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Ks_ExportCsv">परिणाम CSV के रूप में निर्यात करें</sys:String>
+    <sys:String x:Key="Str_Ks_TaskManager">प्रोसेस/सेवाएँ टैब खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_TaskManagerAdmin">प्रोसेस/सेवाएँ टैब व्यवस्थापक के रूप में खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_Performance">परफ़ॉर्मेंस टैब खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ProcToggle">प्रोसेस और सेवाओं के बीच बदलें</sys:String>
+    <sys:String x:Key="Str_Ks_EventViewer">इवेंट व्यूअर टैब खोलें (हमेशा उन्नत)</sys:String>
+    <sys:String x:Key="Str_Ks_RegistryEditor">रजिस्ट्री एडिटर टैब खोलें (हमेशा उन्नत)</sys:String>
+    <sys:String x:Key="Str_Ks_RegFind">कुंजी या मान का नाम खोजें (रजिस्ट्री एडिटर टैब)</sys:String>
+    <sys:String x:Key="Str_Ks_Hint">शॉर्टकट विंडो में कहीं भी काम करते हैं। खुले ड्रॉपडाउन, तारीख़ बॉक्स और परिणाम फ़िल्टर Enter को अपने लिए रखते हैं।</sys:String>
+
+    <!-- Font dialog, reached from the row under the theme flyout -->
+    <sys:String x:Key="Str_Fonts_Row">फ़ॉन्ट</sys:String>
+    <sys:String x:Key="Str_Fonts_Title">फ़ॉन्ट</sys:String>
+    <sys:String x:Key="Str_Fonts_App">ऐप</sys:String>
+    <sys:String x:Key="Str_Fonts_Terminal">टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Fonts_Editor">एडिटर टेक्स्ट</sys:String>
+    <sys:String x:Key="Str_Fonts_Default">डिफ़ॉल्ट</sys:String>
+    <sys:String x:Key="Str_Fonts_Hint">फ़ॉन्ट देखने के लिए सूची पर व्हील घुमाएँ। हर बदलाव तुरंत लागू होता है।</sys:String>
+    <sys:String x:Key="Str_Fonts_Unreadable">{0} में पढ़ने योग्य अक्षर नहीं हैं, पिछला फ़ॉन्ट रखा जा रहा है</sys:String>
+
+    <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
+         can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
+         two apart or the card is promising something Windows will not let it deliver. -->
+    <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
+    <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
+    <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
+    <sys:String x:Key="Str_Settings_Associations">फ़ाइल संबद्धताएँ</sys:String>
+    <sys:String x:Key="Str_Assoc_Intro">KillerShell को इसके साथ खोलें, डिफ़ॉल्ट ऐप और फ़ोल्डर के राइट-क्लिक मेनू में जोड़ता है।</sys:String>
+    <sys:String x:Key="Str_Assoc_What">टेक्स्ट प्रकार</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">.bat, .cmd और .reg को KillerShell से संपादित करें विकल्प मिलता है, ताकि डबल-क्लिक से वे चलते रहें।</sys:String>
+    <sys:String x:Key="Str_Assoc_AllUsers">सभी उपयोगकर्ताओं के लिए पंजीकृत करें</sys:String>
+    <sys:String x:Key="Str_Assoc_NeedsAdmin">सभी उपयोगकर्ताओं के लिए पंजीकृत करने हेतु KillerShell को व्यवस्थापक के रूप में चलाएँ</sys:String>
+    <sys:String x:Key="Str_Assoc_Register">पंजीकृत करें</sys:String>
+    <sys:String x:Key="Str_Assoc_Remove">पंजीकरण हटाएँ</sys:String>
+    <sys:String x:Key="Str_Assoc_OpenSettings">डिफ़ॉल्ट ऐप...</sys:String>
+    <sys:String x:Key="Str_Assoc_StateNone">पंजीकृत नहीं है।</sys:String>
+    <sys:String x:Key="Str_Assoc_StateUser">आपके लिए पंजीकृत है। डिफ़ॉल्ट सेटिंग में चुनें।</sys:String>
+    <sys:String x:Key="Str_Assoc_StateMachine">सभी उपयोगकर्ताओं के लिए पंजीकृत है। डिफ़ॉल्ट सेटिंग में चुनें।</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">पोर्टेबल कॉपी है, इसलिए इस .exe को हटाने से ये टूट जाएँगे।</sys:String>
+    <sys:String x:Key="Str_Assoc_Registered">Windows में पंजीकृत किया गया</sys:String>
+    <sys:String x:Key="Str_Assoc_Removed">पंजीकरण हटाया गया</sys:String>
+    <sys:String x:Key="Str_Assoc_Failed">Windows ने वह बदलाव स्वीकार नहीं किया</sys:String>
+
+    <!-- Title-bar caption on an elevated window, beside the wordmark -->
+    <sys:String x:Key="Str_Title_Elevated">उन्नत अधिकार</sys:String>
+    <sys:String x:Key="Str_Ks_MenuBar">पैन का मेनू बार छिपाएँ या दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_NewWindow">नई विंडो खोलें</sys:String>
+
+    <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
+    <sys:String x:Key="Str_TT_Recents">हाल में देखे गए फ़ोल्डर  (Alt+R)</sys:String>
+    <sys:String x:Key="Str_Recents_Empty">अभी कोई हाल का फ़ोल्डर नहीं</sys:String>
+    <sys:String x:Key="Str_Recents_Clear">सूची साफ़ करें</sys:String>
+
+    <!-- Results density, on the rail (Density.cs) -->
+    <sys:String x:Key="Str_TT_Density">परिणामों का घनत्व - बदलने के लिए क्लिक करें, चरण बदलने के लिए व्हील घुमाएँ  (Ctrl+Shift+4)</sys:String>
+    <sys:String x:Key="Str_St_DensityRoomy">घनत्व: खुला</sys:String>
+    <sys:String x:Key="Str_St_DensityFull">घनत्व: आरामदायक</sys:String>
+    <sys:String x:Key="Str_St_DensityCompact">घनत्व: सघन</sys:String>
+    <sys:String x:Key="Str_St_DensityTight">घनत्व: कसा हुआ</sys:String>
+    <sys:String x:Key="Str_St_DensityMin">घनत्व: न्यूनतम</sys:String>
+
+    <!-- Terminal right-click menu (Terminal/TerminalMenu.cs) -->
+    <sys:String x:Key="Str_Term_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Term_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Term_SelectAll">सभी चुनें</sys:String>
+    <sys:String x:Key="Str_Term_Clear">स्क्रॉलबैक साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Term_NewShell">नया टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Term_OpenFolder">फ़ोल्डर यहाँ खोलें</sys:String>
+    <sys:String x:Key="Str_Term_Fonts">फ़ॉन्ट...</sys:String>
+    <sys:String x:Key="Str_Term_EditPrompt">प्रॉम्प्ट संपादित करें...</sys:String>
+    <sys:String x:Key="Str_Term_ResetPrompt">प्रॉम्प्ट रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Term_Close">टर्मिनल बंद करें</sys:String>
+    <sys:String x:Key="Str_Dlg_ResetPromptMsg">मूल प्रॉम्प्ट स्क्रिप्ट वापस रखें? इस फ़ाइल में आपके संपादन खो जाएँगे।</sys:String>
+    <sys:String x:Key="Str_Btn_Reset">रीसेट करें</sys:String>
+
+    <!-- PowerShell $PROFILE (ProfileMenu.cs, Terminal/ShellProfiles.cs) -->
+    <sys:String x:Key="Str_Prof_Reload">PowerShell प्रोफ़ाइल फिर से लोड करें</sys:String>
+    <sys:String x:Key="Str_Prof_Edit">PowerShell प्रोफ़ाइल संपादित करें</sys:String>
+    <sys:String x:Key="Str_Prof_Asking">{0} से उसकी प्रोफ़ाइल का स्थान पूछा जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Prof_Failed">{0} ने उत्तर नहीं दिया, उसकी प्रोफ़ाइल नहीं मिली।</sys:String>
+    <sys:String x:Key="Str_Prof_None">कोई PowerShell नहीं मिला</sys:String>
+
+    <!-- Editor tabs (EditorTabs.cs, Editing/EditorControl.cs) -->
+    <sys:String x:Key="Str_Menu_Edit">संपादित करें</sys:String>
+    <sys:String x:Key="Str_Ed_TooBig">{0} संपादित करने के लिए बहुत बड़ी है ({1} MB)।</sys:String>
+    <sys:String x:Key="Str_Ed_BadEncoding">इसके बाइट मान्य {0} टेक्स्ट नहीं हैं। फ़ाइल बदली नहीं गई।</sys:String>
+    <sys:String x:Key="Str_Ed_IncompleteSnapshot">फ़ाइल खोलते समय वह अब भी लिखी जा रही थी। सहेजने से पहले उसे फिर से लोड करें।</sys:String>
+    <sys:String x:Key="Str_Ed_LossyEncoding">चुनी गई एन्कोडिंग इस टेक्स्ट के सभी वर्ण नहीं दर्शा सकती। UTF-8 चुनें और फिर से सहेजें।</sys:String>
+    <sys:String x:Key="Str_TT_EdSave">सहेजें  (Ctrl+S)</sys:String>
+    <sys:String x:Key="Str_TT_EdUndo">पूर्ववत करें  (Ctrl+Z)</sys:String>
+    <sys:String x:Key="Str_TT_EdRedo">फिर से करें  (Ctrl+Y)</sys:String>
+    <sys:String x:Key="Str_TT_EdFind">खोजें  (Ctrl+F)</sys:String>
+    <sys:String x:Key="Str_TT_EdGoto">पंक्ति पर जाएँ  (Ctrl+G)</sys:String>
+    <sys:String x:Key="Str_TT_EdWrap">वर्ड रैप  (Alt+Z)</sys:String>
+    <sys:String x:Key="Str_TT_EdSettings">एडिटर सेटिंग</sys:String>
+    <sys:String x:Key="Str_TT_EdEncoding">अगली बार सहेजने पर लिखी जाने वाली एन्कोडिंग बदलने के लिए क्लिक करें</sys:String>
+    <sys:String x:Key="Str_Ed_GotoLabel">पंक्ति</sys:String>
+    <sys:String x:Key="Str_Ed_EncUtf8">UTF-8</sys:String>
+    <sys:String x:Key="Str_Ed_EncUtf8Bom">BOM सहित UTF-8</sys:String>
+    <sys:String x:Key="Str_Ed_EncUtf16Le">UTF-16 LE</sys:String>
+    <sys:String x:Key="Str_Ed_EncUtf16Be">UTF-16 BE</sys:String>
+    <sys:String x:Key="Str_Ed_EncAnsi">ANSI (Windows-1252)</sys:String>
+
+    <!-- Gear flyout -->
+    <sys:String x:Key="Str_Ed_OptLineNumbers">पंक्ति संख्याएँ</sys:String>
+    <sys:String x:Key="Str_Ed_OptCurrentLine">मौजूदा पंक्ति हाइलाइट करें</sys:String>
+    <sys:String x:Key="Str_Ed_OptWhitespace">स्पेस और टैब दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ed_OptSpaces">टैब की जगह स्पेस डालें</sys:String>
+    <sys:String x:Key="Str_Ed_OptWrap">वर्ड रैप</sys:String>
+    <sys:String x:Key="Str_Ed_OptIndent">इंडेंट</sys:String>
+    <sys:String x:Key="Str_Ed_OptFonts">फ़ॉन्ट और आकार...</sys:String>
+
+    <!-- Right-click menu (Editing/EditorMenu.cs) -->
+    <sys:String x:Key="Str_Ed_Undo">पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Ed_Redo">फिर से करें</sys:String>
+    <sys:String x:Key="Str_Ed_Cut">काटें</sys:String>
+    <sys:String x:Key="Str_Ed_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ed_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Ed_SelectAll">सभी चुनें</sys:String>
+    <sys:String x:Key="Str_Ed_Find">खोजें...</sys:String>
+    <sys:String x:Key="Str_Ed_Goto">पंक्ति पर जाएँ...</sys:String>
+    <sys:String x:Key="Str_Ed_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_Ed_Open">खोलें...</sys:String>
+    <sys:String x:Key="Str_Ed_Settings">सेटिंग...</sys:String>
+    <sys:String x:Key="Str_Ed_CloseTab">फ़ाइल बंद करें</sys:String>
+
+    <!-- Shell bar (TerminalBar.cs) -->
+    <sys:String x:Key="Str_TT_TermCwd">संपादित करने के लिए क्लिक करें: फ़ोल्डर टाइप करें और वहाँ cd करने के लिए Enter दबाएँ</sys:String>
+    <sys:String x:Key="Str_TT_TermNew">नया टर्मिनल  (F8)</sys:String>
+    <sys:String x:Key="Str_TT_TermAdmin">व्यवस्थापक के रूप में नया टर्मिनल  (Ctrl+F8)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">इस फ़ोल्डर को टैब में खोलें  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermClear">स्क्रॉलबैक साफ़ करें  (Ctrl+Shift+L)</sys:String>
+    <sys:String x:Key="Str_TT_TermFonts">फ़ॉन्ट...  (Ctrl+Shift+,)</sys:String>
+    <sys:String x:Key="Str_TT_EdPath">संपादित करने के लिए क्लिक करें: फ़ाइल का नाम बदलने या उसे ले जाने के लिए पाथ टाइप करें और Enter दबाएँ। कोई मौजूदा फ़ाइल टाइप करने पर वह खुल जाती है।</sys:String>
+    <sys:String x:Key="Str_Ed_WrapOn">वर्ड रैप चालू।</sys:String>
+    <sys:String x:Key="Str_Ed_WrapOff">वर्ड रैप बंद, लंबी पंक्तियाँ देखने के लिए स्क्रॉल करें।</sys:String>
+    <sys:String x:Key="Str_Ed_Saved">{0} सहेजा गया।</sys:String>
+    <sys:String x:Key="Str_Ed_SaveFailed">{0} सहेजी नहीं जा सकी: {1}</sys:String>
+    <sys:String x:Key="Str_Ed_ChangedOnDisk">{0} डिस्क पर बदल गई</sys:String>
+    <sys:String x:Key="Str_Ed_ChangedOnDiskDetail">आपके फ़ाइल खोलने के बाद किसी दूसरे प्रोग्राम ने इसे सहेजा। चुनें कि कौन सा संस्करण रखना है।</sys:String>
+    <sys:String x:Key="Str_Btn_Reload">फिर लोड करें</sys:String>
+    <sys:String x:Key="Str_Ed_Reloaded">{0} डिस्क से फिर से लोड की गई।</sys:String>
+    <sys:String x:Key="Str_Ed_ChangedBeforeAdminSave">व्यवस्थापक के रूप में सहेजने से पहले {0} डिस्क पर बदल गई। कुछ भी सहेजा नहीं गया। क्या रखना है यह चुनने के लिए फिर से सहेजें।</sys:String>
+    <sys:String x:Key="Str_Ed_OpenFailed">{0} खोली नहीं जा सकी: {1}</sys:String>
+
+    <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
+    <sys:String x:Key="Str_TT_TabOverflow">सभी टैब</sys:String>
+    <sys:String x:Key="Str_TT_ColResize">आकार बदलने के लिए खींचें  -  रीसेट करने के लिए डबल-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_TT_NewDoc">नया दस्तावेज़  (F7)  |  व्यवस्थापक के रूप में सहेजना अस्वीकृत होने पर Ctrl+F7 उसे फिर आज़माता है</sys:String>
+    <sys:String x:Key="Str_TT_NewDocAdmin">नया दस्तावेज़, व्यवस्थापक सेव पुनः प्रयास  (Ctrl+F7)</sys:String>
+    <sys:String x:Key="Str_Ed_Untitled">शीर्षकहीन</sys:String>
+    <sys:String x:Key="Str_Ed_SaveAs">इस रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Ed_AllFiles">सभी फ़ाइलें</sys:String>
+
+    <sys:String x:Key="Str_Dlg_DiscardMsg">इस फ़ाइल को बिना सहेजे बंद करें? आपके बदलाव खो जाएँगे।</sys:String>
+    <sys:String x:Key="Str_Btn_Discard">छोड़ दें</sys:String>
+
+    <!-- Rail button: left click opens PowerShell, right click picks -->
+    <sys:String x:Key="Str_TT_Terminal">टर्मिनल खोलें  (F8)  |  चुनने के लिए राइट-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_Term_PowerShell">PowerShell</sys:String>
+    <sys:String x:Key="Str_Term_PowerShellAdmin">व्यवस्थापक के रूप में PowerShell</sys:String>
+    <sys:String x:Key="Str_Term_Cmd">कमांड प्रॉम्प्ट</sys:String>
+    <sys:String x:Key="Str_Term_CmdAdmin">व्यवस्थापक के रूप में कमांड प्रॉम्प्ट</sys:String>
+
+    <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Ks_About">परिचय कार्ड दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_CatSearch">खोज</sys:String>
+    <sys:String x:Key="Str_Ks_CatNav">नेविगेशन</sys:String>
+    <sys:String x:Key="Str_Ks_CatTabs">टैब</sys:String>
+    <sys:String x:Key="Str_Ks_CatView">देखें</sys:String>
+    <sys:String x:Key="Str_Ks_CatFile">फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Ks_CatEdit">संपादन</sys:String>
+    <sys:String x:Key="Str_Ks_CatHelp">सहायता</sys:String>
+    <sys:String x:Key="Str_Ks_ViewList">सूची</sys:String>
+    <sys:String x:Key="Str_Ks_ViewKeyboard">कीबोर्ड</sys:String>
+    <sys:String x:Key="Str_Ks_HoldHint">उस परत का पूर्वावलोकन देखने के लिए Ctrl, Shift या Alt दबाए रखें</sys:String>
+    <!-- Shortcuts card: SCOPE section headings. A binding belongs to one applet or to the whole
+         window, which is a separate question from its category (SEARCH/NAVIGATION/...) and gets
+         its own headings. Only four are here: the Processes, Event Viewer, Registry Editor and
+         Storage Analyzer sections reuse those tabs' own Str_TabTitle_* strings rather than
+         translating the same nouns a second time. Str_Ks_ScopeShown labels the applet name above
+         the keyboard map, which can only draw one meaning per keycap and so has to say which. -->
+    <sys:String x:Key="Str_Ks_ScopeGlobal">हर जगह</sys:String>
+    <sys:String x:Key="Str_Ks_ScopeFiles">फ़ाइल ब्राउज़र</sys:String>
+    <sys:String x:Key="Str_Ks_ScopeTerminal">टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Ks_ScopeEditor">एडिटर</sys:String>
+    <sys:String x:Key="Str_Ks_ScopeShown">इनकी कुंजियाँ दिखाई जा रही हैं:</sys:String>
+
+    <!-- Explorer-convention bindings -->
+    <sys:String x:Key="Str_Ks_BackForward">पीछे / आगे जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Back">पीछे जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Up">एक फ़ोल्डर ऊपर जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Refresh">रीफ़्रेश करें: फ़ोल्डर की सूची फिर बनाएँ या खोज फिर चलाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_SelectAll">हर परिणाम चुनें</sys:String>
+    <sys:String x:Key="Str_Ks_FocusSearch">कर्सर को खोज बॉक्स में रखें</sys:String>
+
+    <!-- File operations: progress, conflicts, and their buttons -->
+    <sys:String x:Key="Str_Fo_Copying">कॉपी हो रहा है...</sys:String>
+    <sys:String x:Key="Str_Fo_Moving">ले जाया जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Fo_Deleting">हटाया जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Fo_OfCount">{1} में से {0}</sys:String>
+    <sys:String x:Key="Str_Fo_ConflictTitle">{0} यहाँ पहले से मौजूद है। आप कौन सा रखना चाहते हैं?</sys:String>
+    <sys:String x:Key="Str_Fo_Existing">पहले से मौजूद</sys:String>
+    <sys:String x:Key="Str_Fo_Incoming">कॉपी होकर आ रहा है</sys:String>
+    <sys:String x:Key="Str_Fo_ApplyAll">इस बैच की बाकी सभी चीज़ों के लिए यही करें</sys:String>
+    <sys:String x:Key="Str_Btn_Replace">बदलें</sys:String>
+    <sys:String x:Key="Str_Btn_Skip">छोड़ें</sys:String>
+    <sys:String x:Key="Str_Btn_KeepBoth">दोनों रखें</sys:String>
+    <sys:String x:Key="Str_Btn_Rename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Btn_Delete">हटाएँ</sys:String>
+    <sys:String x:Key="Str_Fo_RenameTitle">नया नाम</sys:String>
+    <sys:String x:Key="Str_Fo_NicknameTitle">उपनाम</sys:String>
+    <sys:String x:Key="Str_Fo_NewFolderName">नया फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteMsg">{0} आइटम स्थायी रूप से हटाएँ? इसे पूर्ववत नहीं किया जा सकता, वे रीसायकल बिन में नहीं जाते।</sys:String>
+    <sys:String x:Key="Str_Dlg_RecycleFolderMsg">{0} आइटम रीसायकल बिन में भेजें? चयन में एक फ़ोल्डर शामिल है, और उसके अंदर का सब कुछ भी चला जाएगा।</sys:String>
+    <sys:String x:Key="Str_Chk_DontAskAgain">दोबारा न पूछें</sys:String>
+    <sys:String x:Key="Str_Dlg_DeleteDeniedMsg">Windows ने इसे हटाने से मना कर दिया। यदि नियंत्रित फ़ोल्डर एक्सेस चालू है, तो व्यवस्थापक के रूप में फिर कोशिश करने से मदद नहीं मिलेगी: वह अनुमति स्तर से नहीं, ऐप के आधार पर रोकता है, और KillerShell को Windows सुरक्षा में उसकी अनुमत ऐप सूची में जोड़ना होगा। फिर भी व्यवस्थापक के रूप में दोबारा कोशिश करें?</sys:String>
+    <sys:String x:Key="Str_Btn_RetryAdmin">व्यवस्थापक के रूप में फिर कोशिश करें</sys:String>
+    <sys:String x:Key="Str_Status_DeleteDenied">हटाने से मना किया गया: अनुमति नहीं मिली</sys:String>
+    <sys:String x:Key="Str_Status_Selected">{0} आइटम चुने गए</sys:String>
+    <sys:String x:Key="Str_Status_ElevatedDeleteFailed">उन्नत हटाना भी अस्वीकार किया गया, Windows सुरक्षा में नियंत्रित फ़ोल्डर एक्सेस जाँचें</sys:String>
+    <sys:String x:Key="Str_Status_ElevatedSaveFailed">{0} का उन्नत सेव भी अस्वीकार किया गया, Windows सुरक्षा में नियंत्रित फ़ोल्डर एक्सेस जाँचें</sys:String>
+
+    <!-- File-operation shortcuts and their outcomes -->
+    <sys:String x:Key="Str_Ks_CutCopyPaste">फ़ाइलें काटें / कॉपी करें / पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Ks_Rename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Ks_Recycle">रीसायकल बिन में भेजें</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteForever">स्थायी रूप से हटाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_NewFolder">नया फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Status_PasteNeedsFolder">पहले कोई फ़ोल्डर खोलें, खोज टैब पर इन्हें रखने की कोई जगह नहीं है</sys:String>
+    <sys:String x:Key="Str_Status_DropIntoSelf">फ़ोल्डर को उसी के अंदर नहीं छोड़ा जा सकता</sys:String>
+    <sys:String x:Key="Str_Status_OpDone">हो गया - {0} आइटम</sys:String>
+    <sys:String x:Key="Str_Status_OpCanceled">{0} आइटम के बाद रद्द किया गया</sys:String>
+    <sys:String x:Key="Str_Status_OpPartial">{0} पूरे, {1} विफल</sys:String>
+    <sys:String x:Key="Str_Status_OpFailed">यह काम नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_Status_RenameFailed">नाम नहीं बदला जा सका - {0}</sys:String>
+
+    <!-- File-operation context menu -->
+    <sys:String x:Key="Str_Menu_Cut">काटें</sys:String>
+    <sys:String x:Key="Str_Menu_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Menu_Rename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Menu_Delete">हटाएँ  (Shift: स्थायी रूप से)</sys:String>
+    <sys:String x:Key="Str_Menu_NewFolder">नया फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Menu_Compress">ZIP में संपीड़ित करें</sys:String>
+    <sys:String x:Key="Str_Menu_ExtractHere">यहाँ निकालें</sys:String>
+    <sys:String x:Key="Str_Menu_ExtractTo">"{0}" में निकालें</sys:String>
+
+
+    <!-- Themed file dialog (FileDialog.xaml): replaces the Win32 open/save boxes. -->
+    <sys:String x:Key="Str_Btn_Open">खोलें</sys:String>
+    <sys:String x:Key="Str_Btn_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_Dlg_FileName">फ़ाइल का नाम:</sys:String>
+    <sys:String x:Key="Str_Dlg_FileType">फ़ाइल का प्रकार:</sys:String>
+    <sys:String x:Key="Str_Dlg_Places">स्थान</sys:String>
+    <sys:String x:Key="Str_Dlg_AllFiles">सभी फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_Dlg_NoMatchingFiles">यहाँ कुछ भी मौजूदा फ़ाइल प्रकार से मेल नहीं खाता।</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFolder">वह फ़ोल्डर मौजूद नहीं है।</sys:String>
+    <sys:String x:Key="Str_Dlg_InvalidPath">मान्य फ़ाइल नाम या पाथ दर्ज करें।</sys:String>
+    <sys:String x:Key="Str_Dlg_ListingTooMany">पहले {0:N0} आइटम दिखाए जा रहे हैं। बाकी तक पहुँचने के लिए नाम या पाथ टाइप करें।</sys:String>
+    <sys:String x:Key="Str_Dlg_ListingTooSlow">यह फ़ोल्डर पढ़ने में धीमा था। 10 सेकंड में जो आया वह दिखाया जा रहा है।</sys:String>
+    <sys:String x:Key="Str_Dlg_NoSuchFile">वह फ़ाइल मौजूद नहीं है।</sys:String>
+    <sys:String x:Key="Str_Dlg_OverwriteMsg">{0} को बदलें?</sys:String>
+
+    <!-- Processes/Services tab (Shell/ProcessTabs.cs, Tools/ProcessListControl.cs). The tab's
+         user-facing label is "Processes/Services" now that it shows a Services view too - the
+         underlying mechanism (ProcessListControl, OpenTaskManager, RelaunchElevatedProcesses, the
+         command-line flag that opens it directly) all keep their existing "Process"/"TaskManager"
+         names, unchanged. -->
+    <sys:String x:Key="Str_TT_TaskManager">प्रोसेस/सेवाएँ  (F9)  |  चुनने के लिए राइट-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_TabTitle_TaskManager">प्रोसेस/सेवाएँ</sys:String>
+    <!-- The tab shows ONE of the two views at a time, so its title names that one. The combined
+         key above is still used for the rail button and its tooltips, where it describes the
+         tool rather than the current view. -->
+    <sys:String x:Key="Str_TabTitle_Processes">प्रोसेस</sys:String>
+    <sys:String x:Key="Str_TabTitle_Services">सेवाएँ</sys:String>
+    <sys:String x:Key="Str_Rail_ProcessesOpen">प्रोसेस/सेवाएँ</sys:String>
+    <sys:String x:Key="Str_Rail_ProcessesAdmin">व्यवस्थापक के रूप में प्रोसेस/सेवाएँ</sys:String>
+    <sys:String x:Key="Str_TT_ProcFilter">नाम, पाथ या उपयोगकर्ता से फ़िल्टर करें</sys:String>
+    <sys:String x:Key="Str_Col_ProcName">नाम</sys:String>
+    <sys:String x:Key="Str_Col_ProcPid">PID</sys:String>
+    <sys:String x:Key="Str_Col_ProcUser">उपयोगकर्ता</sys:String>
+    <sys:String x:Key="Str_Col_ProcCpu">CPU %</sys:String>
+    <sys:String x:Key="Str_Col_ProcMemory">मेमोरी</sys:String>
+    <sys:String x:Key="Str_Col_ProcCommandLine">कमांड लाइन</sys:String>
+    <sys:String x:Key="Str_Col_ProcPath">पाथ</sys:String>
+    <sys:String x:Key="Str_Menu_ProcOpenLocation">फ़ाइल का स्थान खोलें</sys:String>
+    <sys:String x:Key="Str_Menu_ProcKill">प्रोसेस समाप्त करें</sys:String>
+    <sys:String x:Key="Str_Menu_ProcRestart">पुनः आरंभ करें</sys:String>
+    <sys:String x:Key="Str_Menu_ProcRunAsAdmin">व्यवस्थापक के रूप में पुनः आरंभ करें</sys:String>
+    <sys:String x:Key="Str_Dlg_ProcKillMsg">{0} (PID {1}) समाप्त करें? उस प्रोसेस का बिना सहेजा काम खो जाएगा।</sys:String>
+    <sys:String x:Key="Str_Proc_Killed">{0} समाप्त किया गया</sys:String>
+    <sys:String x:Key="Str_Proc_AlreadyExited">{0} पहले ही बाहर निकल चुका था</sys:String>
+    <sys:String x:Key="Str_Proc_KillFailed">{0} समाप्त नहीं किया जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Proc_Restarted">{0} पुनः आरंभ किया गया</sys:String>
+    <sys:String x:Key="Str_Proc_RestartFailed">{0} पुनः आरंभ नहीं किया जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Proc_RefreshFailed">प्रोसेस सूची रीफ़्रेश नहीं हो सकी: {0}</sys:String>
+    <sys:String x:Key="Str_Proc_Loading">प्रोसेस सूची लोड हो रही है...</sys:String>
+    <sys:String x:Key="Str_Proc_DetailsTitle">प्रोसेस विवरण</sys:String>
+    <sys:String x:Key="Str_Proc_DetailsParentPid">पैरेंट PID</sys:String>
+    <sys:String x:Key="Str_Proc_DetailsStartTime">प्रारंभ समय</sys:String>
+    <sys:String x:Key="Str_TT_ProcPrev">पिछला प्रोसेस  (Left arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcNext">अगला प्रोसेस  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcCopyDetails">विवरण कॉपी करें  (Ctrl+C)</sys:String>
+    <sys:String x:Key="Str_TT_ProcClose">बंद करें  (Esc)</sys:String>
+
+    <!-- The Processes/Services mode toggle above the filter box: one icon button, its glyph the
+         current mode, its tooltip naming what clicking switches TO next. -->
+    <sys:String x:Key="Str_TT_ProcToggleToServices">सेवाओं पर जाएँ  (Ctrl+.)</sys:String>
+    <sys:String x:Key="Str_TT_ProcToggleToProcesses">प्रोसेस पर जाएँ  (Ctrl+.)</sys:String>
+
+    <!-- The Services view of the same tab. -->
+    <sys:String x:Key="Str_TT_SvcFilter">नाम, प्रदर्शित नाम, पाथ या खाते से फ़िल्टर करें</sys:String>
+    <sys:String x:Key="Str_Col_SvcName">नाम</sys:String>
+    <sys:String x:Key="Str_Col_SvcDisplayName">प्रदर्शित नाम</sys:String>
+    <sys:String x:Key="Str_Col_SvcStatus">स्थिति</sys:String>
+    <sys:String x:Key="Str_Col_SvcStartType">स्टार्टअप प्रकार</sys:String>
+    <sys:String x:Key="Str_Col_SvcLogOnAs">लॉग ऑन खाता</sys:String>
+    <sys:String x:Key="Str_Col_SvcPath">पाथ</sys:String>
+    <sys:String x:Key="Str_Col_SvcDescription">विवरण</sys:String>
+    <sys:String x:Key="Str_Menu_SvcStart">शुरुआत</sys:String>
+    <sys:String x:Key="Str_Menu_SvcStop">बंद करें</sys:String>
+    <sys:String x:Key="Str_Dlg_SvcStartMsg">{0} ({1}) शुरू करें?</sys:String>
+    <sys:String x:Key="Str_Dlg_SvcStopMsg">{0} ({1}) रोकें? इस पर निर्भर हर चीज़ काम करना बंद कर सकती है।</sys:String>
+    <sys:String x:Key="Str_Dlg_SvcRestartMsg">{0} ({1}) पुनः आरंभ करें? इस पर निर्भर हर चीज़ थोड़ी देर के लिए अनुपलब्ध रहेगी।</sys:String>
+    <sys:String x:Key="Str_Svc_Started">{0} शुरू किया गया</sys:String>
+    <sys:String x:Key="Str_Svc_StartFailed">{0} शुरू नहीं किया जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Svc_Stopped">{0} रोका गया</sys:String>
+    <sys:String x:Key="Str_Svc_StopFailed">{0} रोका नहीं जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Svc_Restarted">{0} पुनः आरंभ किया गया</sys:String>
+    <sys:String x:Key="Str_Svc_RestartFailed">{0} पुनः आरंभ नहीं किया जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Svc_RefreshFailed">सेवा सूची रीफ़्रेश नहीं हो सकी: {0}</sys:String>
+    <sys:String x:Key="Str_Svc_Loading">सेवा सूची लोड हो रही है...</sys:String>
+    <sys:String x:Key="Str_Svc_DetailsTitle">सेवा विवरण</sys:String>
+    <sys:String x:Key="Str_TT_SvcPrev">पिछली सेवा  (Left arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcNext">अगली सेवा  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcCopyDetails">विवरण कॉपी करें  (Ctrl+C)</sys:String>
+    <sys:String x:Key="Str_TT_SvcClose">बंद करें  (Esc)</sys:String>
+
+    <!-- Event Viewer tab (Shell/EventViewerTabs.cs, Tools/EventViewerControl.cs) -->
+    <sys:String x:Key="Str_TT_EventViewer">इवेंट व्यूअर  (Ctrl+F12)</sys:String>
+    <sys:String x:Key="Str_TabTitle_EventViewer">इवेंट व्यूअर</sys:String>
+    <sys:String x:Key="Str_TT_EvtFilter">स्रोत, संदेश, श्रेणी या इवेंट ID से फ़िल्टर करें</sys:String>
+    <sys:String x:Key="Str_TT_EvtLogPicker">कौन सा लॉग पढ़ना है</sys:String>
+    <sys:String x:Key="Str_TT_EvtLevelPicker">कौन से स्तर दिखाने हैं</sys:String>
+    <sys:String x:Key="Str_TT_EvtRefresh">मौजूदा लॉग और स्तर फिर से लोड करें</sys:String>
+    <sys:String x:Key="Str_Col_EvtLevel">स्तर</sys:String>
+    <sys:String x:Key="Str_Col_EvtLog">लॉग</sys:String>
+    <sys:String x:Key="Str_Col_EvtTime">तारीख़ और समय</sys:String>
+    <sys:String x:Key="Str_Col_EvtSource">स्रोत</sys:String>
+    <sys:String x:Key="Str_Col_EvtId">इवेंट ID</sys:String>
+    <sys:String x:Key="Str_Col_EvtCategory">कार्य श्रेणी</sys:String>
+    <sys:String x:Key="Str_Col_EvtMessage">संदेश</sys:String>
+    <sys:String x:Key="Str_EvtLog_Application">ऐप्लिकेशन</sys:String>
+    <sys:String x:Key="Str_EvtLog_System">सिस्टम</sys:String>
+    <sys:String x:Key="Str_EvtLog_Security">सुरक्षा</sys:String>
+    <sys:String x:Key="Str_EvtLog_All">सभी लॉग</sys:String>
+    <sys:String x:Key="Str_EvtLevel_All">सभी स्तर</sys:String>
+    <sys:String x:Key="Str_EvtLevel_Error">त्रुटि</sys:String>
+    <sys:String x:Key="Str_EvtLevel_Warning">चेतावनी</sys:String>
+    <sys:String x:Key="Str_EvtLevel_Information">जानकारी</sys:String>
+    <sys:String x:Key="Str_Menu_EvtCopyMessage">संदेश कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_EvtCopyDetails">विवरण कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Evt_Loading">इवेंट लॉग लोड हो रहा है...</sys:String>
+    <sys:String x:Key="Str_Evt_RefreshFailed">इवेंट लॉग पढ़ा नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_Evt_AccessDenied">सुरक्षा लॉग पढ़ने के लिए उन्नत विंडो चाहिए, कुछ प्रविष्टियाँ छूट सकती हैं</sys:String>
+    <sys:String x:Key="Str_Evt_NoMessage">(संदेश का डेटा उपलब्ध नहीं है)</sys:String>
+    <sys:String x:Key="Str_Evt_MessageCopied">संदेश कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsCopied">विवरण कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_Evt_CopyFailed">क्लिपबोर्ड पर कॉपी नहीं किया जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsLevel">स्तर</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsTime">समय</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsSource">स्रोत</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsId">इवेंट ID</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsCategory">कार्य श्रेणी</sys:String>
+    <sys:String x:Key="Str_Evt_DetailsMessage">संदेश</sys:String>
+
+    <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
+    <sys:String x:Key="Str_TT_Performance">परफ़ॉर्मेंस  (F11)</sys:String>
+    <sys:String x:Key="Str_TabTitle_Performance">परफ़ॉर्मेंस</sys:String>
+    <sys:String x:Key="Str_Perf_Gathering">हार्डवेयर जानकारी पढ़ी जा रही है...</sys:String>
+    <sys:String x:Key="Str_Perf_GatherFailed">हार्डवेयर जानकारी पढ़ी नहीं जा सकी: {0}</sys:String>
+    <sys:String x:Key="Str_Perf_CountersUnavailable">परफ़ॉर्मेंस काउंटर उपलब्ध नहीं हैं: {0}</sys:String>
+    <sys:String x:Key="Str_Perf_Cpu">CPU</sys:String>
+    <sys:String x:Key="Str_Perf_Ram">RAM</sys:String>
+    <sys:String x:Key="Str_Perf_Network">नेटवर्क</sys:String>
+    <sys:String x:Key="Str_Perf_Disk">डिस्क</sys:String>
+    <sys:String x:Key="Str_Perf_Gpu">GPU</sys:String>
+    <sys:String x:Key="Str_Perf_GpuUnassigned">अनिर्धारित GPU काउंटर</sys:String>
+    <sys:String x:Key="Str_Perf_ResetLayout">लेआउट रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Perf_OneColumn">एक कॉलम</sys:String>
+    <sys:String x:Key="Str_Perf_MultiColumn">कई कॉलम</sys:String>
+    <sys:String x:Key="Str_Perf_Cached">कैश्ड</sys:String>
+    <sys:String x:Key="Str_Perf_Utilization">उपयोग</sys:String>
+    <sys:String x:Key="Str_Perf_Throughput">थ्रूपुट</sys:String>
+    <sys:String x:Key="Str_Perf_Send">भेजें</sys:String>
+    <sys:String x:Key="Str_Perf_Receive">प्राप्त करें</sys:String>
+    <sys:String x:Key="Str_Perf_ActiveTime">सक्रिय समय</sys:String>
+    <sys:String x:Key="Str_Perf_TransferRate">स्थानांतरण दर</sys:String>
+    <sys:String x:Key="Str_Perf_ReadSpeed">पढ़ने की गति</sys:String>
+    <sys:String x:Key="Str_Perf_WriteSpeed">लिखने की गति</sys:String>
+    <sys:String x:Key="Str_Perf_DedicatedMemory">समर्पित GPU मेमोरी</sys:String>
+    <sys:String x:Key="Str_Perf_SharedMemory">साझा GPU मेमोरी</sys:String>
+    <sys:String x:Key="Str_Perf_InUse">उपयोग में</sys:String>
+    <sys:String x:Key="Str_Perf_Available">उपलब्ध</sys:String>
+    <sys:String x:Key="Str_Perf_Committed">प्रतिबद्ध</sys:String>
+    <sys:String x:Key="Str_Perf_Cores">कोर</sys:String>
+    <sys:String x:Key="Str_Perf_LogicalProcessors">लॉजिकल प्रोसेसर</sys:String>
+    <sys:String x:Key="Str_Perf_BaseSpeed">बेस गति</sys:String>
+    <sys:String x:Key="Str_Perf_Speed">गति</sys:String>
+    <sys:String x:Key="Str_Perf_Processes">प्रोसेस</sys:String>
+    <sys:String x:Key="Str_Perf_Threads">थ्रेड</sys:String>
+    <sys:String x:Key="Str_Perf_UpTime">चालू रहने का समय</sys:String>
+    <sys:String x:Key="Str_Perf_Free">खाली</sys:String>
+    <sys:String x:Key="Str_About_Computing">गणना हो रही है...</sys:String>
+    <sys:String x:Key="Str_About_Downloading">डाउनलोड हो रहा है...</sys:String>
+    <sys:String x:Key="Str_About_UpdateAvailable">अपडेट उपलब्ध है: {0}</sys:String>
+    <sys:String x:Key="Str_About_UpdateNotVerified">डाउनलोड किए गए अपडेट की पुष्टि नहीं हो सकी और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">अपडेट शुरू नहीं हो सका।&#10;{0}&#10;&#10;खुद डाउनलोड करने के लिए रिलीज़ पेज खोलें?</sys:String>
+    <sys:String x:Key="Str_About_UpdateHelperRefused">अपडेट अस्वीकार कर दिया गया क्योंकि डाउनलोड या इंस्टॉलेशन फ़ोल्डर सुरक्षा जाँच में विफल रहा। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHelperBusy">KillerShell का कोई दूसरा इंस्टॉलेशन या अपडेट चल रहा है। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHelperDiskFull">अपडेट इंस्टॉल करने के लिए डिस्क में पर्याप्त जगह नहीं है।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHelperDenied">Windows ने इंस्टॉलेशन फ़ोल्डर तक पहुँच देने से मना कर दिया।</sys:String>
+    <sys:String x:Key="Str_About_UpdateHelperFailed">अपडेट हेल्पर कोड {0} के साथ रुक गया।</sys:String>
+    <sys:String x:Key="Str_TT_RecentLocations">हाल के स्थान</sys:String>
+    <sys:String x:Key="Str_Dlg_Preview">पूर्वावलोकन</sys:String>
+    <sys:String x:Key="Str_About_Unsigned">(हस्ताक्षरित नहीं है या श्रृंखला विफल रही)</sys:String>
+    <sys:String x:Key="Str_About_None">(कोई नहीं)</sys:String>
+    <sys:String x:Key="Str_About_Unavailable">(उपलब्ध नहीं)</sys:String>
+    <sys:String x:Key="Str_TT_About">परिचय  (F12)</sys:String>
+    <sys:String x:Key="Str_Export_TitleCsv">परिणाम CSV के रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Export_TitleTxt">परिणाम टेक्स्ट के रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Export_TitleHtml">परिणाम HTML के रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Export_TitleStorage">संग्रहण रिपोर्ट HTML के रूप में सहेजें</sys:String>
+    <sys:String x:Key="Str_Dlg_SelectFile">फ़ाइल चुनें</sys:String>
+    <sys:String x:Key="Str_Term_StartFailed">शेल शुरू नहीं हो सका।</sys:String>
+    <sys:String x:Key="Str_Term_InputBusy">इनपुट व्यस्त है। नया टेक्स्ट भेजा नहीं गया। प्रतीक्षा करें और फिर कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Term_Exited">[प्रोसेस कोड {0} के साथ बाहर निकला]</sys:String>
+    <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell प्रोफ़ाइल फिर से लोड की गई।</sys:String>
+    <sys:String x:Key="Str_StRpt_Title">KillerShell संग्रहण रिपोर्ट</sys:String>
+    <sys:String x:Key="Str_StRpt_Generated">{0} को बनाया गया</sys:String>
+    <sys:String x:Key="Str_StRpt_Partial">आंशिक स्कैन: स्कैन जल्दी रुक गया या कुछ फ़ोल्डर पढ़े नहीं जा सके, इसलिए कुल मान कम हो सकते हैं। न पढ़े गए फ़ोल्डर: {0}</sys:String>
+    <sys:String x:Key="Str_StRpt_View">दृश्य: {0}</sys:String>
+    <sys:String x:Key="Str_StRpt_ScanRoot">स्कैन का मूल: {0}</sys:String>
+    <sys:String x:Key="Str_StRpt_TotalShown">दिखाया गया कुल</sys:String>
+    <sys:String x:Key="Str_StRpt_DepthFilter">गहराई फ़िल्टर</sys:String>
+    <sys:String x:Key="Str_StRpt_MinSize">न्यूनतम आकार</sys:String>
+    <sys:String x:Key="Str_StRpt_Treemap">ट्रीमैप</sys:String>
+    <sys:String x:Key="Str_StRpt_BigFolders">सबसे बड़े फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_StRpt_BigFiles">सबसे बड़ी फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_StRpt_Path">पाथ</sys:String>
+    <sys:String x:Key="Str_StRpt_Size">आकार</sys:String>
+    <sys:String x:Key="Str_StRpt_Percent">प्रतिशत</sys:String>
+    <sys:String x:Key="Str_Err_EmptyName">खाली नाम</sys:String>
+    <sys:String x:Key="Str_Err_InvalidChars">अमान्य वर्ण</sys:String>
+    <sys:String x:Key="Str_Err_AlreadyExists">पहले से मौजूद है</sys:String>
+    <sys:String x:Key="Str_Err_NoFileName">फ़ाइल का नाम नहीं है</sys:String>
+    <sys:String x:Key="Str_Err_NoFolderName">फ़ोल्डर का नाम नहीं है</sys:String>
+    <sys:String x:Key="Str_Err_EntryNotFound">प्रविष्टि नहीं मिली</sys:String>
+    <sys:String x:Key="Str_Err_EntryEscaped">प्रविष्टि निकालने वाले फ़ोल्डर से बाहर निकल गई</sys:String>
+    <sys:String x:Key="Str_Err_ArchiveSamePath">दो प्रविष्टियाँ एक ही फ़ाइल में निकलती हैं</sys:String>
+    <sys:String x:Key="Str_Err_ArchiveNamesCollide">इसमें पहले से ऐसे नाम हैं जिन्हें Windows अलग फ़ाइलों के रूप में नहीं लिख सकता: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell दो बार इंस्टॉल है। दूसरी प्रति-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell दो बार इंस्टॉल है। दूसरी सभी-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed">इंस्टॉलेशन विफल रहा:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Btn_Yes">हाँ</sys:String>
+    <sys:String x:Key="Str_Btn_OK">ठीक है</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">अनइंस्टॉल व्यवस्थापक एक्सेस का अनुरोध नहीं कर सका:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallConfirm">इस कंप्यूटर से KillerShell अनइंस्टॉल करें?</sys:String>
+    <sys:String x:Key="Str_Btn_Uninstall">अनइंस्टॉल करें</sys:String>
+    <sys:String x:Key="Str_Perf_MbFree">{0} MB खाली</sys:String>
+    <sys:String x:Key="Str_Perf_Idle">निष्क्रिय</sys:String>
+
+    <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
+    <sys:String x:Key="Str_TT_Storage">संग्रहण विश्लेषक  (F4)</sys:String>
+    <sys:String x:Key="Str_TabTitle_Storage">संग्रहण विश्लेषक</sys:String>
+    <sys:String x:Key="Str_Rail_StorageOpen">संग्रहण विश्लेषक</sys:String>
+    <sys:String x:Key="Str_Rail_StorageAdmin">संग्रहण विश्लेषक (उन्नत स्कैन)</sys:String>
+    <sys:String x:Key="Str_Ks_Storage">संग्रहण विश्लेषक</sys:String>
+    <sys:String x:Key="Str_Ks_StorageAdmin">संग्रहण विश्लेषक, उन्नत स्कैन</sys:String>
+    <!-- Local to the Storage Analyzer tab, only while it has focus -->
+    <sys:String x:Key="Str_Ks_StorageScan">स्कैन शुरू करें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageDepth">ट्रीमैप की गहराई बदलें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageMin">दिखाया जाने वाला न्यूनतम आकार बदलें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageColor">रंग प्रकार या फ़ोल्डर के अनुसार बदलें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageZoomIn">चुने हुए फ़ोल्डर में ज़ूम करें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageZoomOut">एक स्तर ज़ूम आउट करें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageHome">स्कैन के मूल पर वापस जाएँ (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_StorageRecycle">चुने हुए आइटम को रीसायकल बिन में भेजें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Ks_AppSize">पूरे ऐप को ज़ूम करें (0 से रीसेट होता है)</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragMove">विंडो ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_AltDragResize">सबसे नज़दीकी किनारे या कोने से विंडो का आकार बदलें</sys:String>
+    <sys:String x:Key="Str_Ks_Sidebar">साइड पैनल दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Sidebar">साइडबार</sys:String>
+    <sys:String x:Key="Str_Sidebar_Left">बाएँ</sys:String>
+    <sys:String x:Key="Str_Sidebar_Right">दाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_TreeSide">फ़ोल्डर ट्री को बाएँ या दाएँ ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Theme">थीम और एक्सेंट चुनने वाला खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_Language">भाषा चुनने वाला खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_FilmGrain">फ़िल्म ग्रेन चालू या बंद करें</sys:String>
+    <sys:String x:Key="Str_Ks_DualPane">दूसरा पैन खोलें या बंद करें</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">दूसरे पैन पर जाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ या छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">नीचे विवरण / दाईं ओर विवरण / विवरण बंद</sys:String>
+    <sys:String x:Key="Str_Ks_ResultsViews">सूची, आइकन या विवरण दृश्य</sys:String>
+    <sys:String x:Key="Str_Ks_Density">परिणामों का घनत्व बदलें</sys:String>
+    <sys:String x:Key="Str_Ks_IconSize">बड़े या छोटे आइकन, Ctrl+व्हील की तरह</sys:String>
+    <sys:String x:Key="Str_Ks_Sort">क्रमबद्ध करने का क्रम चुनें</sys:String>
+    <sys:String x:Key="Str_Ks_SortDir">क्रमबद्ध करने का क्रम उलटें</sys:String>
+    <sys:String x:Key="Str_Ks_FoldersTop">फ़ोल्डर को फ़ाइलों के ऊपर रखें</sys:String>
+    <sys:String x:Key="Str_Ks_Recents">हाल में देखे गए फ़ोल्डर दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_ExtractTo">हर संग्रह को उसके अपने फ़ोल्डर में निकालें</sys:String>
+    <sys:String x:Key="Str_Ks_NewDocAdmin">नया दस्तावेज़, व्यवस्थापक सेव पुनः प्रयास</sys:String>
+    <sys:String x:Key="Str_Ks_TermTextSize">टेक्स्ट बड़ा, छोटा या डिफ़ॉल्ट आकार का करें</sys:String>
+    <sys:String x:Key="Str_Ks_TermScroll">आउटपुट को एक पंक्ति या एक पृष्ठ स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Ks_TermScrollEnds">आउटपुट के शीर्ष या अंत तक स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Ks_OpenDetails">विवरण कार्ड खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_RegRefresh">चुनी हुई कुंजी डिस्क से फिर से लोड करें</sys:String>
+    <sys:String x:Key="Str_Ks_StorageCancel">चल रहा स्कैन रोकें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_TT_SortDir">क्रमबद्ध करने का क्रम उलटें  (Alt+Shift+S)</sys:String>
+    <sys:String x:Key="Str_A11y_SortAsc">आरोही</sys:String>
+    <sys:String x:Key="Str_A11y_SortDesc">अवरोही</sys:String>
+    <sys:String x:Key="Str_Storage_Scan">स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Storage_Stop">बंद करें</sys:String>
+    <sys:String x:Key="Str_Storage_Browse">स्कैन करने के लिए फ़ोल्डर या ड्राइव चुनें</sys:String>
+    <sys:String x:Key="Str_Storage_Prompt">फ़ोल्डर या ड्राइव चुनें, फिर स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Storage_BadTarget">वह फ़ोल्डर मौजूद नहीं है</sys:String>
+    <sys:String x:Key="Str_Storage_Stopped">स्कैन रोका गया, जितना पढ़ा गया वह दिखाया जा रहा है</sys:String>
+    <sys:String x:Key="Str_Storage_Skipped">छोड़ा गया</sys:String>
+    <sys:String x:Key="Str_Storage_ScanCounts" xml:space="preserve">{0} फ़ोल्डर  {1} फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_Storage_OpenInTab">नए टैब में खोलें</sys:String>
+    <sys:String x:Key="Str_Storage_RevealExplorer">Explorer में खोलें</sys:String>
+    <sys:String x:Key="Str_Storage_CopyPath">पाथ कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Storage_Delete">हटाएँ (रीसायकल बिन)</sys:String>
+    <sys:String x:Key="Str_Storage_Rescan">फिर से स्कैन करें</sys:String>
+    <sys:String x:Key="Str_Storage_ColorByType">फ़ाइल प्रकार के अनुसार रंग</sys:String>
+    <sys:String x:Key="Str_Storage_ColorByFolder">शीर्ष फ़ोल्डर के अनुसार रंग</sys:String>
+    <sys:String x:Key="Str_Storage_Depth">गहराई</sys:String>
+    <sys:String x:Key="Str_Storage_DepthAll">सभी</sys:String>
+    <sys:String x:Key="Str_Storage_DepthTip">कितने फ़ोल्डर स्तरों को अपने आयत मिलें: कम करने पर नक्शा बड़े फ़ोल्डरों तक सिमट जाता है</sys:String>
+    <sys:String x:Key="Str_Storage_Min">न्यूनतम</sys:String>
+    <sys:String x:Key="Str_Storage_MinAll">सभी</sys:String>
+    <sys:String x:Key="Str_Storage_MinSizeTip">इससे छोटी हर चीज़ छिपाएँ: उनके बाइट फिर भी उस फ़ोल्डर में गिने जाते हैं जिसमें वे हैं</sys:String>
+    <sys:String x:Key="Str_Storage_Total">कुल</sys:String>
+
+    <!-- Archives browsed as folders (Services/ArchiveProvider.cs, Shell/Browse.cs) -->
+    <sys:String x:Key="Str_Status_Extracting">{0} निकाला जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Status_ExtractFailed">{0} निकाला नहीं जा सका</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveFailed">संग्रह पढ़ा नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveReadOnly">केवल .zip संग्रह बदले जा सकते हैं, यह केवल-पठन के रूप में खुलता है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveNoDrag">संग्रह से केवल फ़ाइलें खींची जा सकती हैं, फ़ोल्डर खोलें और उसके अंदर की चीज़ें खींचें</sys:String>
+
+    <!-- Writing inside an archive (Services/ArchiveWriter.cs, Shell/ArchiveEdit.cs) -->
+    <sys:String x:Key="Str_Status_ArchiveWriting">संग्रह फिर से लिखा जा रहा है: {0}%</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveAdded">{0} को संग्रह में जोड़ा गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveDeleted">{0} को संग्रह से हटाया गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveRenamed">नाम बदलकर {0} किया गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveSomeRejected">{0} जोड़ा गया, {1} को मान्य नाम नहीं दिया जा सका और उन्हें छोड़ दिया गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveWriteFailed">संग्रह अपडेट नहीं किया जा सका: {0}। मूल फ़ाइल जैसी थी वैसी ही है।</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveCompressed">{0} बनाया गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveExtracted">{0} में निकाला गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveExtractFailed">{0} निकाला नहीं जा सका: {1}</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveExtracting">संग्रह निकाला जा रहा है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveFileReadOnly">वह संग्रह फ़ाइल केवल-पठन चिह्नित है, उसे हटाकर फिर कोशिश करें</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveInUse">वह संग्रह किसी दूसरे प्रोग्राम में खुला है, उसे बंद करके फिर कोशिश करें</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveDenied">उस संग्रह में लिखने की अनुमति नहीं है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveNameTaken">संग्रह में उस नाम की कोई चीज़ पहले से है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveEntryGone">वह प्रविष्टि अब संग्रह में नहीं है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveBadName">संग्रह के अंदर वह नाम उपयोग नहीं किया जा सकता</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveNothingAdded">जोड़ने के लिए वहाँ कुछ नहीं है</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveCanceled">संग्रह में कोई बदलाव नहीं किया गया</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveCollide">इनमें से कुछ पहले से संग्रह में हैं</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveDragCopy">संग्रह से कॉपी किया गया, प्रविष्टि अब भी उसमें है</sys:String>
+    <sys:String x:Key="Str_Dlg_ArchiveCollideMsg">इनमें से {0} पहले से संग्रह में हैं।</sys:String>
+    <sys:String x:Key="Str_Dlg_ArchiveDeleteMsg">संग्रह से {0} आइटम हटाएँ? पूरा संग्रह फिर से लिखा जाता है और इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+    <sys:String x:Key="Str_Chk_ArchiveReplace">दोनों रखने की जगह उन्हें बदलें</sys:String>
+    <sys:String x:Key="Str_Btn_ArchiveAdd">जोड़ें</sys:String>
+
+    <sys:String x:Key="Str_Storage_Free">खाली</sys:String>
+
+    <!-- Registry Editor tab (Shell/RegistryEditorTabs.cs, Tools/RegistryEditorControl.cs) -->
+    <sys:String x:Key="Str_TT_RegistryEditor">रजिस्ट्री एडिटर  (Ctrl+F11)</sys:String>
+    <sys:String x:Key="Str_TabTitle_RegistryEditor">रजिस्ट्री एडिटर</sys:String>
+    <sys:String x:Key="Str_TT_RegFind">कुंजी या मान का नाम खोजें  (Ctrl+F)</sys:String>
+    <sys:String x:Key="Str_TT_RegRefresh">चुनी हुई कुंजी डिस्क से फिर से लोड करें  (F5)</sys:String>
+    <sys:String x:Key="Str_RegEd_FindNext">अगला खोजें</sys:String>
+    <sys:String x:Key="Str_RegEd_ComputerRoot">कंप्यूटर</sys:String>
+    <sys:String x:Key="Str_RegEd_PathNotFound">वह कुंजी मौजूद नहीं है</sys:String>
+    <sys:String x:Key="Str_RegEd_AccessDenied">पहुँच अस्वीकृत, इस कुंजी के लिए इस उन्नत विंडो से भी ऊँचे स्तर की पहुँच चाहिए</sys:String>
+    <sys:String x:Key="Str_RegEd_NothingSelected">पहले कोई कुंजी चुनें</sys:String>
+    <sys:String x:Key="Str_RegEd_Refreshed">रीफ़्रेश किया गया</sys:String>
+    <sys:String x:Key="Str_RegEd_NoMatches">ट्री के अभी लोड हिस्से में कोई मिलान नहीं मिला</sys:String>
+    <sys:String x:Key="Str_RegEd_NameEmpty">नाम दर्ज करें</sys:String>
+    <sys:String x:Key="Str_RegEd_NameHasBackslash">नाम में बैकस्लैश नहीं हो सकता</sys:String>
+    <sys:String x:Key="Str_RegEd_NameExists">उस नाम की कुंजी या मान यहाँ पहले से मौजूद है</sys:String>
+    <sys:String x:Key="Str_RegEd_NewKeyDefaultName">नई कुंजी #1</sys:String>
+    <sys:String x:Key="Str_RegEd_NewValueDefaultName">नया मान</sys:String>
+    <sys:String x:Key="Str_RegEd_CreateFailed">इसे बनाया नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_RegEd_RenameFailed">इसका नाम नहीं बदला जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_RegEd_DeleteFailed">इसे हटाया नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_RegEd_SaveFailed">मान सहेजा नहीं जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_RegEd_KeyDeleted">"{0}" और उसके अंदर का सब कुछ हटा दिया गया</sys:String>
+    <sys:String x:Key="Str_RegEd_ValueDeleted">"{0}" हटा दिया गया</sys:String>
+    <sys:String x:Key="Str_RegEd_ValueSaved">"{0}" सहेजा गया</sys:String>
+    <sys:String x:Key="Str_RegEd_KindReadOnly">"{0}" का मान प्रकार ऐसा है जिसे KillerShell वापस नहीं लिख सकता, इसलिए इसे बदला नहीं जा सकता</sys:String>
+    <sys:String x:Key="Str_RegEd_NameCopied">नाम कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_RegEd_PathCopied">पाथ कॉपी किया गया</sys:String>
+    <sys:String x:Key="Str_RegEd_CopyFailed">क्लिपबोर्ड पर कॉपी नहीं किया जा सका: {0}</sys:String>
+    <sys:String x:Key="Str_Col_RegName">नाम</sys:String>
+    <sys:String x:Key="Str_Col_RegType">प्रकार</sys:String>
+    <sys:String x:Key="Str_Col_RegData">डेटा</sys:String>
+    <sys:String x:Key="Str_Menu_RegNew">नया</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewKey">कुंजी</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewString">स्ट्रिंग मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewExpandString">विस्तार योग्य स्ट्रिंग मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewMultiString">बहु-स्ट्रिंग मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewBinary">बाइनरी मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewDWord">DWORD मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegNewQWord">QWORD मान</sys:String>
+    <sys:String x:Key="Str_Menu_RegModify">बदलें...</sys:String>
+    <sys:String x:Key="Str_Menu_RegRename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Menu_RegDelete">हटाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_RegCopyName">नाम कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Menu_RegCopyPath">पूरा पाथ कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Dlg_RegNewKeyMsg">नई कुंजी का नाम रखें</sys:String>
+    <sys:String x:Key="Str_Dlg_RegNewValueMsg">नए मान का नाम रखें</sys:String>
+    <sys:String x:Key="Str_Dlg_RegRenameKeyMsg">कुंजी "{0}" का नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Dlg_RegRenameValueMsg">मान "{0}" का नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Dlg_RegDeleteKeyMsg">कुंजी "{0}" और उसके अंदर का सब कुछ स्थायी रूप से हटाएँ? इससे उसके नीचे की हर उपकुंजी और हर मान भी हट जाता है, केवल यही एक कुंजी नहीं। इसे पूर्ववत नहीं किया जा सकता, और गलत कुंजी हटाने से कोई प्रोग्राम शुरू होना बंद हो सकता है या Windows ही खराब हो सकता है।</sys:String>
+    <sys:String x:Key="Str_Dlg_RegDeleteValueMsg">मान "{0}" स्थायी रूप से हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+    <!-- Value edit dialog (Controls/RegistryValueEditDialog.xaml) - adapts its input to the
+         value's RegistryValueKind, one dialog for all six editable types. -->
+    <sys:String x:Key="Str_RegEd_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_RegEd_ValueData">मान डेटा</sys:String>
+    <sys:String x:Key="Str_RegEd_MultiHint">हर पंक्ति में एक प्रविष्टि</sys:String>
+    <sys:String x:Key="Str_RegEd_BinaryHint">स्पेस से अलग किए गए हेक्स बाइट जोड़े (जैसे 01 A4 FF 00)</sys:String>
+    <sys:String x:Key="Str_RegEd_Base">आधार:</sys:String>
+    <sys:String x:Key="Str_RegEd_Hexadecimal">हेक्साडेसिमल</sys:String>
+    <sys:String x:Key="Str_RegEd_Decimal">दशमलव</sys:String>
+    <sys:String x:Key="Str_RegEd_InvalidNumber">यह चुने हुए आधार के लिए मान्य संख्या नहीं है</sys:String>
+    <sys:String x:Key="Str_RegEd_OutOfRangeDword">यह मान 32-बिट DWORD के लिए बहुत बड़ा है</sys:String>
+    <sys:String x:Key="Str_RegEd_InvalidByte">"{0}" मान्य हेक्स बाइट नहीं है</sys:String>
+
+    <!-- Event details dialog (Controls/EventDetailsDialog.xaml) - double-click a row -->
+    <sys:String x:Key="Str_Evt_DetailsTitle">इवेंट विवरण</sys:String>
+    <sys:String x:Key="Str_Evt_Keywords">कीवर्ड</sys:String>
+    <sys:String x:Key="Str_Evt_Computer">कंप्यूटर</sys:String>
+    <sys:String x:Key="Str_Evt_User">उपयोगकर्ता / SID</sys:String>
+    <sys:String x:Key="Str_Evt_ProcessId">प्रोसेस ID</sys:String>
+    <sys:String x:Key="Str_Evt_ThreadId">थ्रेड ID</sys:String>
+    <sys:String x:Key="Str_Evt_ActivityId">गतिविधि ID</sys:String>
+    <sys:String x:Key="Str_Evt_RecordId">इवेंट रिकॉर्ड ID</sys:String>
+    <sys:String x:Key="Str_Evt_Opcode">ऑपकोड</sys:String>
+    <sys:String x:Key="Str_Evt_ViewXml">रॉ XML देखें</sys:String>
+    <sys:String x:Key="Str_Evt_ViewFormatted">स्वरूपित रूप में देखें</sys:String>
+    <sys:String x:Key="Str_Evt_SearchOnline">इस इवेंट को ऑनलाइन खोजें</sys:String>
+    <sys:String x:Key="Str_Btn_Close">बंद करें</sys:String>
+    <sys:String x:Key="Str_TT_EvtPrev">पिछला इवेंट  (Left arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtNext">अगला इवेंट  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtViewXml">रॉ XML देखें  (Alt+X)</sys:String>
+    <sys:String x:Key="Str_TT_EvtViewFormatted">स्वरूपित रूप में देखें  (Alt+X)</sys:String>
+    <sys:String x:Key="Str_TT_EvtSearchOnline">इस इवेंट को ऑनलाइन खोजें  (Alt+S)</sys:String>
+    <sys:String x:Key="Str_TT_EvtCopyDetails">विवरण कॉपी करें  (Ctrl+C)</sys:String>
+    <sys:String x:Key="Str_TT_EvtClose">बंद करें  (Esc)</sys:String>
+
+    <sys:String x:Key="Str_Term_Profiles">टर्मिनल प्रोफ़ाइल</sys:String>
+    <sys:String x:Key="Str_Term_ManageProfiles">टर्मिनल प्रोफ़ाइल प्रबंधित करें...</sys:String>
+    <sys:String x:Key="Str_Term_ProfileName">नाम</sys:String>
+    <sys:String x:Key="Str_Term_Executable">निष्पादन योग्य फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Term_Arguments">आर्ग्युमेंट</sys:String>
+    <sys:String x:Key="Str_Term_StartFolder">प्रारंभिक फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Term_DefaultProfile">डिफ़ॉल्ट टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Term_HideProfile">मेनू से छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Term_RunElevated">व्यवस्थापक के रूप में चलाएँ</sys:String>
+    <sys:String x:Key="Str_Term_AddProfile">प्रोफ़ाइल जोड़ें</sys:String>
+    <sys:String x:Key="Str_Term_RemoveProfile">प्रोफ़ाइल हटाएँ</sys:String>
+    <sys:String x:Key="Str_Term_MoveUp">ऊपर ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Term_MoveDown">नीचे ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Term_ProfileInvalid">नाम और निष्पादन योग्य फ़ाइल दर्ज करें। हर प्रोफ़ाइल का नाम अलग होना चाहिए।</sys:String>
+    <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Term_ProfileSave">सहेजें</sys:String>
+    <sys:String x:Key="Str_Term_ProfileHint">PowerShell और कमांड प्रॉम्प्ट पहले से शामिल हैं। इंस्टॉल की गई WSL डिस्ट्रीब्यूशन अपने आप दिखती हैं और Bash का उपयोग करती हैं।</sys:String>
+    <sys:String x:Key="Str_Term_ShellType">शेल प्रकार</sys:String>
+    <sys:String x:Key="Str_Term_Custom">कस्टम</sys:String>
+
+    <sys:String x:Key="Str_Menu_PinPlace">स्थानों में पिन करें</sys:String>
+    <sys:String x:Key="Str_Menu_UnpinPlace">स्थानों से हटाएँ</sys:String>
+    <sys:String x:Key="Str_KS_OnlineHelp">पूरी गाइड और ऑनलाइन निर्देश</sys:String>
+    <sys:String x:Key="Str_Scroll_Up">ऊपर स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Cal_PrevMonth">पिछला महीना</sys:String>
+    <sys:String x:Key="Str_Cal_NextMonth">अगला महीना</sys:String>
+    <sys:String x:Key="Str_Scroll_Down">नीचे स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_Left">बाएँ स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_Right">दाएँ स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Scroll_PageUp">पृष्ठ ऊपर</sys:String>
+    <sys:String x:Key="Str_Scroll_PageDown">पृष्ठ नीचे</sys:String>
+    <sys:String x:Key="Str_Scroll_PageLeft">पृष्ठ बाएँ</sys:String>
+    <sys:String x:Key="Str_Scroll_PageRight">पृष्ठ दाएँ</sys:String>
+    <sys:String x:Key="Str_Status_SearchPartial">आंशिक परिणाम: {0} फ़ाइल मिलीं; {1} पाथ पूरी तरह खोजे नहीं जा सके; {2} डायरेक्टरी लिंक छोड़े गए।</sys:String>
+    <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} डायरेक्टरी लिंक छोड़े गए।</sys:String>
+    <sys:String x:Key="Str_TT_PanesTopBottom">ऊपर और नीचे के पैन (Ctrl+Alt+Up)</sys:String>
+    <sys:String x:Key="Str_TT_PanesLeftRight">बाएँ और दाएँ के पैन (Ctrl+Alt+Left)</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">नीचे विवरण</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">दाईं ओर विवरण</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">विवरण बंद</sys:String>
+    <sys:String x:Key="Str_Layout_OnePane">एकल पैन</sys:String>
+    <sys:String x:Key="Str_Layout_TabsTop">टैब ऊपर</sys:String>
+    <sys:String x:Key="Str_Layout_TabsBottom">टैब नीचे</sys:String>
+    <sys:String x:Key="Str_Layout_LeftRight">बाएँ और दाएँ पैन</sys:String>
+    <sys:String x:Key="Str_Layout_TopBottom">ऊपर और नीचे के पैन</sys:String>
+    <sys:String x:Key="Str_Layout_Panes">पैन लेआउट</sys:String>
+    <sys:String x:Key="Str_TitleKind_FileBrowser">फ़ाइल ब्राउज़र</sys:String>
+    <sys:String x:Key="Str_TitleKind_Search">खोज परिणाम</sys:String>
+    <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell टर्मिनल</sys:String>
+    <sys:String x:Key="Str_TitleKind_Cmd">CMD टर्मिनल</sys:String>
+    <sys:String x:Key="Str_TitleKind_Wsl">WSL टर्मिनल</sys:String>
+    <sys:String x:Key="Str_TitleKind_Editor">टेक्स्ट एडिटर</sys:String>
+    <sys:String x:Key="Str_TitleKind_Performance">परफ़ॉर्मेंस मॉनिटर</sys:String>
+    <sys:String x:Key="Str_SearchScope_Window">इस विंडो में खोजें</sys:String>
+    <sys:String x:Key="Str_SearchScope_Tabs">सभी खुले टैब में खोजें</sys:String>
+    <sys:String x:Key="Str_SearchScope_Computer">पूरे कंप्यूटर में खोजें</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">नीचे विवरण (Ctrl+Alt+Down; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">दाईं ओर विवरण (Ctrl+Alt+Right; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">विवरण बंद (Ctrl+Alt+0; Alt+P)</sys:String>
+    <!-- File-specific details -->
+    <sys:String x:Key="Str_Details_Dimensions">आयाम</sys:String>
+    <sys:String x:Key="Str_Details_AspectRatio">आस्पेक्ट रेशियो</sys:String>
+    <sys:String x:Key="Str_Details_ColorDepth">रंग गहराई</sys:String>
+    <sys:String x:Key="Str_Details_Transparency">पारदर्शिता</sys:String>
+    <sys:String x:Key="Str_Details_TransparencySupported">समर्थित</sys:String>
+    <sys:String x:Key="Str_Details_TransparencyNone">कोई नहीं</sys:String>
+    <sys:String x:Key="Str_Details_Pages">पृष्ठ</sys:String>
+    <sys:String x:Key="Str_Details_Duration">अवधि</sys:String>
+    <sys:String x:Key="Str_Details_FileVersion">फ़ाइल संस्करण</sys:String>
+    <!-- File card (FilePane.xaml ResultMenu) -->
+    <sys:String x:Key="Str_Card_Actions">क्रियाएँ</sys:String>
+    <sys:String x:Key="Str_Card_Delete">हटाएँ</sys:String>
+    <sys:String x:Key="Str_Card_CopyLabel">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Card_Path">पाथ</sys:String>
+    <sys:String x:Key="Str_Card_Name">नाम</sys:String>
+    <sys:String x:Key="Str_Card_Folder">फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_Card_Lines">पंक्तियाँ</sys:String>
+    <sys:String x:Key="Str_Card_FolderOptions">फ़ोल्डर विकल्प</sys:String>
+    <sys:String x:Key="Str_Card_FilesFolders">फ़ाइलें: {0}, फ़ोल्डर: {1}</sys:String>
+    <sys:String x:Key="Str_Card_NewTab">नया टैब</sys:String>
+    <sys:String x:Key="Str_Card_OpenFolder">फोल्डर खोलें</sys:String>
+    <sys:String x:Key="Str_Sys_NewWindow">नई विंडो</sys:String>
+    <sys:String x:Key="Str_Sys_Settings">सेटिंग</sys:String>
+    <sys:String x:Key="Str_Menu_DualPane">दोहरा पैन</sys:String>
+    <sys:String x:Key="Str_Rail_NewDoc">नया दस्तावेज़</sys:String>
+    <sys:String x:Key="Str_Rail_NewDocAdmin">नया दस्तावेज़ (व्यवस्थापक सेव)</sys:String>
+    <sys:String x:Key="Str_Rail_NewFileHere">यहाँ नई फ़ाइल</sys:String>
+    <sys:String x:Key="Str_Fo_NewFileTitle">नई फ़ाइल का नाम रखें</sys:String>
+    <sys:String x:Key="Str_Fo_NewFileName">नया टेक्स्ट दस्तावेज़.txt</sys:String>
+    <sys:String x:Key="Str_Btn_Create">बनाएँ</sys:String>
+    <sys:String x:Key="Str_Status_NewFileBadName">यह मान्य फ़ाइल नाम नहीं है।</sys:String>
+    <sys:String x:Key="Str_Status_NewFileExists">यहाँ {0} नाम की फ़ाइल पहले से है।</sys:String>
+    <sys:String x:Key="Str_Run_Tile">चलाएँ...</sys:String>
+    <sys:String x:Key="Str_Run_Prompt">किसी प्रोग्राम, फ़ोल्डर, दस्तावेज़ या वेब पते का नाम टाइप करें, और KillerShell उसे खोल देगा।</sys:String>
+    <sys:String x:Key="Str_Run_Hint">प्रोग्राम, फ़ोल्डर, दस्तावेज़ या पता</sys:String>
+    <sys:String x:Key="Str_Run_AdminNote">Ctrl+Shift+Enter इसे व्यवस्थापक के रूप में चलाता है।</sys:String>
+    <sys:String x:Key="Str_Run_Browse">ब्राउज़ करें...</sys:String>
+    <sys:String x:Key="Str_Run_Open">खोलें (_O):</sys:String>
+    <sys:String x:Key="Str_Run_History">हाल की कमांड</sys:String>
+    <sys:String x:Key="Str_Run_Failed">{0} खोला नहीं जा सका। नाम जाँचें और फिर कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Run_BrowseTitle">चलाने के लिए प्रोग्राम चुनें</sys:String>
+    <sys:String x:Key="Str_Run_BrowseFilter">प्रोग्राम|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|सभी फ़ाइलें|*.*</sys:String>
+    <sys:String x:Key="Str_Card_OtherPane">दूसरा पैन</sys:String>
+    <sys:String x:Key="Str_Card_NewWindow">नई विंडो</sys:String>
+    <sys:String x:Key="Str_Card_Close">बंद करें</sys:String>
+    <sys:String x:Key="Str_Card_MoveOtherPane">दूसरे पैन में ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Card_MoveNewWindow">नई विंडो में ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Terminal">टर्मिनल</sys:String>
+    <sys:String x:Key="Str_Card_Search">खोजें</sys:String>
+    <sys:String x:Key="Str_Card_Undo">पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Card_Redo">फिर से करें</sys:String>
+    <sys:String x:Key="Str_Card_Save">सहेजें</sys:String>
+    <sys:String x:Key="Str_Card_Cut">काटें</sys:String>
+    <sys:String x:Key="Str_Card_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Card_Edit">संपादित करें</sys:String>
+    <sys:String x:Key="Str_Card_Rename">नाम बदलें</sys:String>
+    <sys:String x:Key="Str_Card_SelectAll">सभी चुनें</sys:String>
+    <sys:String x:Key="Str_Card_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Card_Clear">साफ़ करें</sys:String>
+    <sys:String x:Key="Str_Card_AsAdmin">व्यवस्थापक के रूप में</sys:String>
+    <sys:String x:Key="Str_Ks_ContextMenu">संदर्भ मेनू खोलें</sys:String>
+    <sys:String x:Key="Str_TT_RemoveSearchTerm">खोज शब्द हटाएँ</sys:String>
+    <sys:String x:Key="Str_TT_RemoveSearchFilter">फ़िल्टर हटाएँ</sys:String>
+    <sys:String x:Key="Str_A11y_ColumnHeadings">कॉलम शीर्षक</sys:String>
+    <sys:String x:Key="Str_A11y_ColumnHeadingsHelp">दिखने वाले कॉलम चुनने के लिए Menu (Apps) दबाएँ।</sys:String>
+    <!-- Text box menu and the file pickers' New folder button (KillerUI kit). -->
+    <sys:String x:Key="Str_Ctx_Cut">काटें</sys:String>
+    <sys:String x:Key="Str_Ctx_Copy">कॉपी करें</sys:String>
+    <sys:String x:Key="Str_Ctx_Paste">पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">सभी चुनें</sys:String>
+    <sys:String x:Key="Str_TT_NewFolder">नया फ़ोल्डर (Ctrl+Shift+N)</sys:String>
+    <sys:String x:Key="Str_FD_NewFolder">नया फ़ोल्डर</sys:String>
+    <sys:String x:Key="Str_FD_FolderEmpty">फ़ोल्डर का नाम टाइप करें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderInvalid">फ़ोल्डर के नाम में इनमें से कोई वर्ण नहीं हो सकता: \ / : * ? " &lt; &gt; |</sys:String>
+    <sys:String x:Key="Str_FD_FolderReserved">Windows ने वह नाम आरक्षित रखा है। कोई दूसरा चुनें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderTrailing">फ़ोल्डर का नाम बिंदु या स्पेस पर समाप्त नहीं हो सकता।</sys:String>
+    <sys:String x:Key="Str_FD_FolderTooLong">वह नाम बहुत लंबा है। 255 या उससे कम वर्ण इस्तेमाल करें।</sys:String>
+    <sys:String x:Key="Str_FD_FolderExists">यहाँ उस नाम का फ़ोल्डर या फ़ाइल पहले से मौजूद है।</sys:String>
+    <sys:String x:Key="Str_FD_FolderFailed">फ़ोल्डर बनाया नहीं जा सका:</sys:String>
+    <!-- Tile cards (Controls/CardMenus.cs): the customize pencil, its drawer, and the file card's copy flyout. -->
+    <sys:String x:Key="Str_Card_Customize">इस कार्ड को कस्टमाइज़ करें</sys:String>
+    <sys:String x:Key="Str_Card_EditDone">हो गया</sys:String>
+    <sys:String x:Key="Str_Card_EditReset">डिफ़ॉल्ट पर रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Card_EditResetShort">रीसेट करें</sys:String>
+    <sys:String x:Key="Str_Card_Hidden">छिपा हुआ</sys:String>
+    <sys:String x:Key="Str_Card_HiddenHint">किसी टाइल को छिपाने के लिए यहाँ खींचें</sys:String>
+    <sys:String x:Key="Str_Card_AlwaysShown">हमेशा दिखता है</sys:String>
+    <sys:String x:Key="Str_Card_TileMoved">{0}, {2} में से स्थिति {1}</sys:String>
+    <sys:String x:Key="Str_Card_CopyAs">इस रूप में कॉपी करें</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Title">{0} में नया क्या है</sys:String>
+    <sys:String x:Key="Str_WhatsNew_GotIt">समझ गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Security">सुरक्षा</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Fixed">ठीक किया गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Changed">बदला गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Added">जोड़ा गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Removed">हटाया गया</sys:String>
+    <sys:String x:Key="Str_WhatsNew_Deprecated">अप्रचलित</sys:String>
+    <sys:String x:Key="Str_WhatsNew_ShowAfterUpdates">अपडेट के बाद परिवर्तन-सूची दिखाएँ</sys:String>
+</ResourceDictionary>

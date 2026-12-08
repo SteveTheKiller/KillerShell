@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Arabic, Hebrew, Persian and Urdu, with the whole interface turned right to left. Paths, commands, registry data, the terminal, the text editor and the keyboard map stay left to right.
+- Hindi and Indonesian.
 
 ## [1.7.2] - 2026-11-29
 

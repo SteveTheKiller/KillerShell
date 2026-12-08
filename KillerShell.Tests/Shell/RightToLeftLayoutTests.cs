@@ -46,18 +46,11 @@ public sealed class RightToLeftLayoutTests
     public void EveryLanguageShipsInTheBuild()
     {
         // The language menu lists only what the app builds in (ShippedLanguages.cs), so a strings file
-        // that never reached the build would quietly drop its row. The kit also knows Hindi and
-        // Indonesian, which KillerShell has no strings for yet; those two stay out of the menu.
+        // that never reached the build would quietly drop its row.
         var names = ShippedLanguages.ResourceNames(typeof(LocaleManager).Assembly);
-        var notYet = new[] { Locale.HiIN, Locale.IdID };
-        int shipped = 0;
         foreach (Locale locale in Enum.GetValues(typeof(Locale)))
-        {
-            bool ships = ShippedLanguages.Contains(names, LocaleManager.FileFor(locale));
-            Assert.True(ships != notYet.Contains(locale), locale + (ships ? " ships" : " is not in the build"));
-            if (ships) shipped++;
-        }
-        Assert.Equal(26, shipped);
+            Assert.True(ShippedLanguages.Contains(names, LocaleManager.FileFor(locale)), locale + " is not in the build");
+        Assert.Equal(28, Enum.GetValues(typeof(Locale)).Length);
     }
 
     [Theory]
