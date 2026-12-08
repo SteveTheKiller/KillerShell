@@ -12,6 +12,7 @@ $localeFiles = [ordered]@{
     es = 'es.xaml'; de = 'de-DE.xaml'; fr = 'fr-FR.xaml'; tr = 'tr-TR.xaml'
     'zh-cn' = 'zh-CN.xaml'; zh = 'zh-TW.xaml'; bn = 'bn.xaml'; ja = 'ja-JP.xaml'
     it = 'it-IT.xaml'; ru = 'ru-RU.xaml'; kk = 'kk-KZ.xaml'; vi = 'vi-VN.xaml'; uk = 'uk-UA.xaml'; nb = 'nb-NO.xaml'; pt = 'pt-BR.xaml'; sl = 'sl-SI.xaml'; sv = 'sv-SE.xaml'; ko = 'ko-KR.xaml'
+    ar = 'ar.xaml'; he = 'he-IL.xaml'; fa = 'fa-IR.xaml'; ur = 'ur-PK.xaml'; hi = 'hi-IN.xaml'; id = 'id-ID.xaml'
 }
 $labels = [ordered]@{}
 foreach ($locale in $localeFiles.Keys) {

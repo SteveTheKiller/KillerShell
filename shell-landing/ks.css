@@ -87,6 +87,28 @@ a:hover { filter: brightness(1.15); }
   --kt-font-section: var(--kt-font-accent);      /* small accent subheadings and labels */
   --kt-font-ui: var(--kt-font-killer);           /* top bar navigation and the KillerMCP link */
 }
+/* The brand faces only carry Latin, so each non-Latin script gets a system face that draws it
+   ahead of the Courier New fallback: Latin text such as "KillerShell" still sets in the brand faces. */
+html:lang(ar), html:lang(fa), html:lang(ur) { --kt-script: 'Segoe UI', Tahoma, 'Noto Sans Arabic', 'Noto Naskh Arabic'; }
+html:lang(he) { --kt-script: 'Segoe UI', Arial, 'Noto Sans Hebrew'; }
+html:lang(hi) { --kt-script: 'Nirmala UI', 'Noto Sans Devanagari', Mangal; }
+html:lang(ar), html:lang(fa), html:lang(ur), html:lang(he), html:lang(hi) {
+  --kt-font-killer: 'KtKiller', var(--kt-script), sans-serif;
+  --kt-font-wordmark: 'KtPunk', 'KtKiller', var(--kt-script), sans-serif;
+  --kt-font-accent: 'KtAccent', 'KtKiller', var(--kt-script), sans-serif;
+}
+/* Right to left (ar, he, fa, ur): flex and grid mirror on their own. Wordmarks, code, key
+   chords, paths, versions and hashes are left-to-right islands inside the mirrored page. */
+html[dir="rtl"] .wm-logo, html[dir="rtl"] .tb-mcp-wordmark, html[dir="rtl"] .killermcp-wordmark,
+html[dir="rtl"] .b-facts .v, html[dir="rtl"] kbd, html[dir="rtl"] .kbd, html[dir="rtl"] .kbd-row .k,
+html[dir="rtl"] code, html[dir="rtl"] .statusbar .right { direction: ltr; unicode-bidi: isolate; }
+html[dir="rtl"] pre, html[dir="rtl"] .codeblock { direction: ltr; text-align: left; }
+/* Monospace labels keep Consolas for Latin and take the script face for translated words, so they
+   never fall back to a fixed-width face that draws Arabic, Hebrew or Devanagari in cells. */
+html:is(:lang(ar), :lang(fa), :lang(ur), :lang(he), :lang(hi)) :is(.tb-sub, .tlabel, .statusbar, .acc-pop .acc-pop-label, .hero-info, .contact-grid .sub, .accent-bar .pill .lbl, .b-facts) { font-family: Consolas, var(--kt-script), monospace; }
+/* Arabic script is cursive: any letter-spacing pulls the joined letters apart. */
+html:lang(ar) *, html:lang(fa) *, html:lang(ur) * { letter-spacing: 0 !important; }
+html:lang(ar) body, html:lang(fa) body, html:lang(ur) body, html:lang(he) body, html:lang(hi) body { font-family: -apple-system, BlinkMacSystemFont, var(--kt-script), 'Segoe UI', Roboto, sans-serif; }
 .wm-logo { display: inline-block; width: auto; white-space: nowrap; line-height: 1; font-family: var(--kt-font-wordmark); font-weight: normal; letter-spacing: 1px;
   text-shadow: 0 3px 8px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
 .wm-logo .wmk { color: var(--text); }
