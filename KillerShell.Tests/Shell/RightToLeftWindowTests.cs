@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
@@ -94,6 +95,14 @@ public static class RightToLeftWindowScenario
 
         CaptureLanguageMenu(window, "ar-language-menu");
 
+        // The family rule (2026-12-08): a pick leaves the menu open, and a pick across reading directions turns the
+        // open menu with the window and moves it beside the rail's new side.
+        PickInOpenMenu(window, Locale.FaIR, FlowDirection.RightToLeft, "fa-from-ar-language-menu");
+        PickInOpenMenu(window, Locale.Fr, FlowDirection.RightToLeft, "fr-from-fa-language-menu");
+        PickInOpenMenu(window, Locale.HeIL, FlowDirection.LeftToRight, "he-from-fr-language-menu");
+        LocaleManager.Apply(Locale.Ar);
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.RightToLeft);
+
         foreach (Theme theme in new[] { Theme.Light, Theme.SE98, Theme.TrashPolka })
         {
             ThemeManager.Apply(theme);
@@ -136,6 +145,30 @@ public static class RightToLeftWindowScenario
     }
 
     /// <summary>Opens the About card, saves the window with it, and closes it again.</summary>
+    /// <summary>
+    /// Opens the language menu, picks a language in it as a person would, and checks the menu is still open, faces
+    /// the window's new direction and sits on the rail's side of the window.
+    /// </summary>
+    internal static void PickInOpenMenu(MainWindow window, Locale locale, FlowDirection startDirection, string name)
+    {
+        var menu = (System.Windows.Controls.ContextMenu)window.FindName("LangMenu");
+        Assert.Equal(startDirection, window.FlowDirection);
+        ShellWindowFixture.Click(window, "LangButton");
+        ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.IsLoaded);
+        var row = Descendants<System.Windows.Controls.RadioButton>(menu).First(r => (string)r.Tag == locale.ToString());
+        row.IsChecked = true;
+        var expected = LayoutDirection.Current;
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == expected && menu.IsOpen && menu.FlowDirection == expected);
+        menu.UpdateLayout();
+        Assert.True(menu.IsOpen, locale + ": the language menu stays open after the pick.");
+        Assert.Equal(expected, menu.FlowDirection);
+        double middle = menu.PointToScreen(new Point(menu.ActualWidth / 2, 0)).X - window.PointToScreen(new Point()).X;
+        Assert.True((middle < window.ActualWidth / 2) == (expected == FlowDirection.LeftToRight),
+            locale + ": the open language menu sits on the rail's side of the window.");
+        Capture(menu, FlowDirection.LeftToRight, name);
+        menu.IsOpen = false;
+    }
+
     internal static void CaptureAbout(MainWindow window, string name)
     {
         var overlay = (FrameworkElement)window.FindName("AboutOverlay");

@@ -151,9 +151,36 @@ namespace KillerShell.Shell
         {
             if (sender is RadioButton rb && rb.Tag is string tag && Enum.TryParse<Locale>(tag, out var loc))
             {
+                var before = LayoutDirection.Current;
                 LocaleManager.Apply(loc);
                 RelocalizeDynamicUi();
+                // The family rule: the menu stays open after a pick, so languages can be compared without reopening
+                // it. The window turns with the language, but the open menu is a popup of its own that keeps its old
+                // direction and corner, so a pick across reading directions reopens it on the rail's new side.
+                if (LayoutDirection.Current != before && LangMenu.IsOpen)
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                    {
+                        if (!LangMenu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
+                        LangMenu.IsOpen = false;
+                        BuildLanguageMenu(LangMenu);
+                        ToggleRailFlyout(LangMenu);
+                        LangMenu.BeginAnimation(UIElement.OpacityProperty, null);   // a turn, not a fresh open
+                        // Keyboard users keep their place on the language they just picked.
+                        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                            CheckedLanguageRow(LangMenu)?.Focus());
+                    });
             }
+        }
+
+        private static RadioButton? CheckedLanguageRow(DependencyObject root)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if (child is RadioButton { IsChecked: true } hit) return hit;
+                if (CheckedLanguageRow(child) is { } deeper) return deeper;
+            }
+            return null;
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>
