@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file dialog's recent locations open with F4 or Alt+Down and the arrow keys walk them. Its path box, sort button and file list have their own screen reader names.
 - The file dialog lists OneDrive below Pictures with Explorer's icon, but only while Explorer shows the account.
 - A new folder made on a slow share after the timeout still opens.
+- The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
 
 ### Added
 - Arabic, Hebrew, Persian and Urdu, with the whole interface turned right to left. Paths, commands, registry data, the terminal, the text editor and the keyboard map stay left to right.
