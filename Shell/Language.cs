@@ -3,6 +3,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using KillerShell.Controls;
 using KillerShell.Services;
 
 // KillerUI / Grunge - title-bar language picker. Partial of MainWindow.
@@ -156,31 +157,21 @@ namespace KillerShell.Shell
                 RelocalizeDynamicUi();
                 // The family rule: the menu stays open after a pick, so languages can be compared without reopening
                 // it. The window turns with the language, but the open menu is a popup of its own that keeps its old
-                // direction and corner, so a pick across reading directions reopens it on the rail's new side.
+                // direction and corner, so a pick across reading directions turns it and places it again on the
+                // rail's new side, still open. It is never closed and reopened for this: reopened under the click
+                // that picked, it came back on screen with IsOpen already false, so nothing could close it.
                 if (LayoutDirection.Current != before && LangMenu.IsOpen)
-                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
+                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
                     {
                         if (!LangMenu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
-                        LangMenu.IsOpen = false;
-                        BuildLanguageMenu(LangMenu);
-                        ToggleRailFlyout(LangMenu);
-                        LangMenu.BeginAnimation(UIElement.OpacityProperty, null);   // a turn, not a fresh open
-                        // Keyboard users keep their place on the language they just picked.
-                        Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, () =>
-                            CheckedLanguageRow(LangMenu)?.Focus());
+                        LangMenu.FlowDirection = LayoutDirection.Current;
+                        FlyoutPlacement.UsePane(PaneHost, _treeRight ? SidebarSide.Right : SidebarSide.Left);
+                        FlyoutPlacement.Attach(LangMenu, null);
+                        // A popup works out its place again whenever an offset changes.
+                        LangMenu.HorizontalOffset = 1;
+                        LangMenu.HorizontalOffset = 0;
                     });
             }
-        }
-
-        private static RadioButton? CheckedLanguageRow(DependencyObject root)
-        {
-            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
-            {
-                var child = VisualTreeHelper.GetChild(root, i);
-                if (child is RadioButton { IsChecked: true } hit) return hit;
-                if (CheckedLanguageRow(child) is { } deeper) return deeper;
-            }
-            return null;
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>
