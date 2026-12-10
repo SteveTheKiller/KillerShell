@@ -242,7 +242,11 @@ namespace KillerShell
                           HTTOPRIGHT = 14, HTBOTTOM = 15, HTBOTTOMLEFT = 16, HTBOTTOMRIGHT = 17;
         private const double ResizeEdge = 8;
 
-        private int HitTestEdge(Point p)
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes: the
+        /// position is measured in this window's layout, which a right-to-left language mirrors.</summary>
+        private int HitTestEdge(Point p) => Services.LayoutDirection.MirrorHit(LayoutEdge(p), FlowDirection);
+
+        private int LayoutEdge(Point p)
         {
             bool left   = p.X <= ResizeEdge;
             bool right  = p.X >= ActualWidth - ResizeEdge;

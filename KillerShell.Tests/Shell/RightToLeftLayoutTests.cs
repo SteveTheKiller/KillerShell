@@ -111,6 +111,32 @@ public sealed class RightToLeftLayoutTests
         Assert.Equal(Cursors.SizeNWSE, LayoutDirection.GripCursor(FlowDirection.LeftToRight));
     }
 
+    // A dialog that sizes itself from its own edges measures the pointer in its mirrored layout,
+    // where the left edge is on screen at the right, but Windows' hit-test codes name screen sides.
+    [Theory]
+    [InlineData(10, 11)] [InlineData(11, 10)]   // left, right
+    [InlineData(13, 14)] [InlineData(14, 13)]   // top left, top right
+    [InlineData(16, 17)] [InlineData(17, 16)]   // bottom left, bottom right
+    [InlineData(12, 12)] [InlineData(15, 15)]   // top, bottom
+    [InlineData(1, 1)]                          // client
+    public void AnEdgeHitIsMirroredOnlyRightToLeft(int layout, int screen)
+    {
+        Assert.Equal(screen, LayoutDirection.MirrorHit(layout, FlowDirection.RightToLeft));
+        Assert.Equal(layout, LayoutDirection.MirrorHit(layout, FlowDirection.LeftToRight));
+    }
+
+    [Fact]
+    public void EveryHandMadeResizeDragsTheSideUnderThePointer()
+    {
+        foreach (string dialog in new[] { "FileDialog.xaml.cs", "EventDetailsDialog.xaml.cs" })
+            Assert.Contains("LayoutDirection.MirrorHit(", Read("Controls", dialog));
+        string picker = Read("Controls", "FolderPickerDialog.xaml.cs");
+        Assert.Contains("LayoutDirection.GripHitTest(", picker);
+        Assert.Contains("LayoutDirection.GripCursor(", picker);
+        Assert.DoesNotContain("new IntPtr(17 /* HTBOTTOMRIGHT */)", picker);
+        Assert.Contains("\"ResizeGripLines\"", Read("Shell", "Chrome.cs"));
+    }
+
     [Fact]
     public void AFlyoutBesideARightToLeftTargetOpensOnTheWindow()
     {

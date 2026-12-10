@@ -443,14 +443,24 @@ namespace KillerShell
         // ── Chrome / confirm ─────────────────────────────────────────────────────
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
 
-        // The status bar's size grip (98SE): hand the drag to Windows as a bottom-right resize,
-        // the same as the main window footer's grip (Chrome.cs).
+        // The status bar's size grip (98SE): hand the drag to Windows as a resize of the corner the
+        // grip sits in, the same as the main window footer's grip (Chrome.cs). A right-to-left
+        // language mirrors it into the bottom-left corner.
         private void ResizeGrip_MouseDown(object sender, MouseButtonEventArgs e)
         {
             if (WindowState != WindowState.Normal) return;
             e.Handled = true;
+            var direction = (sender as FrameworkElement)?.FlowDirection ?? FlowDirection;
             SendMessage(new System.Windows.Interop.WindowInteropHelper(this).Handle,
-                        0x00A1 /* WM_NCLBUTTONDOWN */, new IntPtr(17 /* HTBOTTOMRIGHT */), IntPtr.Zero);
+                        0x00A1 /* WM_NCLBUTTONDOWN */, new IntPtr(Services.LayoutDirection.GripHitTest(direction)), IntPtr.Zero);
+        }
+
+        // WPF mirrors the grip but not its diagonal cursor.
+        private void ResizeGrip_QueryCursor(object sender, QueryCursorEventArgs e)
+        {
+            if (sender is not FrameworkElement grip) return;
+            e.Cursor = Services.LayoutDirection.GripCursor(grip.FlowDirection);
+            e.Handled = true;
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]

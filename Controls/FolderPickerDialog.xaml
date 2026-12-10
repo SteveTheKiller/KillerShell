@@ -311,7 +311,7 @@
                                 Visibility="{DynamicResource GripDotsVisibility}"
                                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1"
                                 Background="Transparent" Cursor="SizeNWSE"
-                                MouseLeftButtonDown="ResizeGrip_MouseDown">
+                                MouseLeftButtonDown="ResizeGrip_MouseDown" QueryCursor="ResizeGrip_QueryCursor">
                             <Rectangle Canvas.Left="10" Canvas.Top="2"  Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
                             <Rectangle Canvas.Left="6"  Canvas.Top="6"  Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
                             <Rectangle Canvas.Left="10" Canvas.Top="6"  Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
@@ -323,7 +323,7 @@
                                 Visibility="{DynamicResource GripLinesVisibility}"
                                 HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,1,1"
                                 Background="Transparent" Cursor="SizeNWSE" SnapsToDevicePixels="True"
-                                MouseLeftButtonDown="ResizeGrip_MouseDown">
+                                MouseLeftButtonDown="ResizeGrip_MouseDown" QueryCursor="ResizeGrip_QueryCursor">
                             <Line X1="12" Y1="1"  X2="1"  Y2="12" Stroke="{DynamicResource FrameOuterDarkBrush}"  StrokeThickness="1"/>
                             <Line X1="11" Y1="1"  X2="1"  Y2="11" Stroke="{DynamicResource FrameOuterLightBrush}" StrokeThickness="1"/>
                             <Line X1="12" Y1="5"  X2="5"  Y2="12" Stroke="{DynamicResource FrameOuterDarkBrush}"  StrokeThickness="1"/>

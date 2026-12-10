@@ -2005,8 +2005,11 @@ namespace KillerShell.Controls
         /// whole shadow halo outside the card.</summary>
         private const double ResizeGrabInside = 4;
 
-        /// <summary>Which edge the pointer is in, or 0 for none.</summary>
-        private int HitTestEdge(Point p)
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes: the
+        /// position is measured in this window's layout, which a right-to-left language mirrors.</summary>
+        private int HitTestEdge(Point p) => Services.LayoutDirection.MirrorHit(LayoutEdge(p), FlowDirection);
+
+        private int LayoutEdge(Point p)
         {
             // An 8 band from the window's edge sat wholly in the 10 halo, so a drag had to start
             // out in the shadow, past the card's visible edge.

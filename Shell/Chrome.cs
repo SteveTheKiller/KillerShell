@@ -42,7 +42,9 @@ namespace KillerShell.Shell
             WorkAreaFit.Fit(this);
             DwmChrome.SetRoundedCorners(this, rounded: RoundedCornersWanted());
             DwmChrome.SetThemeBorder(this);
-            if (FindName("ResizeGripDots") is FrameworkElement grip) grip.QueryCursor += ResizeGrip_QueryCursor;
+            // Both grips: the dots, and the lines the 98SE theme shows instead.
+            foreach (string name in new[] { "ResizeGripDots", "ResizeGripLines" })
+                if (FindName(name) is FrameworkElement grip) grip.QueryCursor += ResizeGrip_QueryCursor;
         }
 
         private void ApplyGrainTexture() => GrainTexture.Apply(this, GrainBrushNames);
