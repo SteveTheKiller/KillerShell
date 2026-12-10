@@ -171,14 +171,17 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// A maximized window fills the work area exactly, so its 1px edge would sit on the screen
-        /// edge and take the corner pixel from Close. It goes while maximized and comes back after.
+        /// A window that fills the screen, maximized or snapped to the whole work area, would put
+        /// its 1px edge on the screen edge and take the corner pixel from Close, so it goes there
+        /// and comes back after. A half or quarter snap keeps it (kit DwmChrome.ShowsClientEdge).
         /// 98SE's admin band stays: on that theme it is the only sign the window is elevated.
         /// </summary>
         private void SyncWindowEdge()
         {
             if (WindowFrame == null) return;
-            if (WindowState == WindowState.Maximized && !(IsElevated && FlatChrome))
+            bool snapped = IsSnapped(out bool fillsScreen);
+            if (!Controls.DwmChrome.ShowsClientEdge(WindowState == WindowState.Maximized, snapped, fillsScreen, floatingEdge: true)
+                && !(IsElevated && FlatChrome))
                 WindowFrame.BorderThickness = new Thickness(0);
             else
                 WindowFrame.SetResourceReference(System.Windows.Controls.Border.BorderThicknessProperty,

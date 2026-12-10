@@ -58,33 +58,28 @@ namespace KillerShell.Shell
         /// on mixed-DPI monitors, called a floating window snapped, and squared it, and a square
         /// window gets no Windows 11 drop shadow.
         /// </summary>
-        private bool IsSnapped()
+        private bool IsSnapped() => IsSnapped(out _);
+
+        /// <param name="fillsScreen">Snapped to the whole work area, which gets no edge.</param>
+        private bool IsSnapped(out bool fillsScreen)
         {
-            if (WindowState != WindowState.Normal || !IsLoaded) return false;
-            try
-            {
-                var hwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-                if (hwnd == IntPtr.Zero) return false;
-                IntPtr monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
-                if (monitor == IntPtr.Zero) return false;
-                var info = new MONITORINFO { cbSize = System.Runtime.InteropServices.Marshal.SizeOf(typeof(MONITORINFO)) };
-                if (!GetMonitorInfo(monitor, ref info) || !GetWindowRect(hwnd, out RECT wr)) return false;
-                return Math.Abs(wr.top - info.rcWork.top) <= 2
-                    && Math.Abs(wr.bottom - info.rcWork.bottom) <= 2
-                    && (Math.Abs(wr.left - info.rcWork.left) <= 2
-                        || Math.Abs(wr.right - info.rcWork.right) <= 2);
-            }
-            catch { return false; }
+            fillsScreen = false;
+            return IsLoaded && Controls.DwmChrome.IsSnapped(this, out fillsScreen);
         }
 
-        /// <summary>Square window corners and close hover while maximized or snapped, rounded otherwise.</summary>
+        private bool _snappedFillsScreen;
+
+        /// <summary>Square window corners and close hover while maximized or snapped, rounded otherwise.
+        /// Also re-checks the window edge, since a snap changes it without a state change.</summary>
         private void SyncWindowCorners(bool force = false)
         {
-            bool square = WindowState == WindowState.Maximized || IsSnapped();
-            if (!force && square == _squareCorners) return;
+            bool square = WindowState == WindowState.Maximized | IsSnapped(out bool fillsScreen);
+            if (!force && square == _squareCorners && fillsScreen == _snappedFillsScreen) return;
             _squareCorners = square;
+            _snappedFillsScreen = fillsScreen;
             ApplyWindowCorners(this, rounded: !square && WindowState == WindowState.Normal);
             SyncElevationHaloCorners();   // Elevation.cs - the admin ring squares with the window
+            SyncWindowEdge();             // Chrome.Extras.cs
             if (CloseBtn == null) return;
             if (square) CloseBtn.Resources["CaptionCloseCornerRadius"] = new CornerRadius(0);
             else CloseBtn.Resources.Remove("CaptionCloseCornerRadius");
