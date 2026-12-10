@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.7.3] - Unreleased
 
-1.7.3 makes KillerShell install through winget again and adds six languages, four of them right to left.
+1.7.3 makes KillerShell install through winget again, adds six languages, four of them right to left, and lists network places in the sidebar tree.
 
 ### Fixed
 - Installing through winget works again. The silent install is back to the 1.6.2 install that winget last accepted: it checks the exe's signature and copies it, without the extra environment, DLL search and pinned-key checks that 1.7.0 added.
@@ -23,6 +23,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Arabic, Hebrew, Persian and Urdu, with the whole interface turned right to left, the open language menu included. Paths, commands, registry data, the terminal, the text editor and the keyboard map stay left to right.
 - Hindi and Indonesian.
+- The sidebar tree lists your network places, the shares Explorer shows under Network locations, in a Network group below the drives. Each opens like any other folder.
 
 ## [1.7.2] - 2026-11-29
 

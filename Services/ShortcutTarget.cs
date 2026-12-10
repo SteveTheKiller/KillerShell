@@ -44,6 +44,27 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>The link's stored target path, read without resolving it, or null when the link
+        /// has no path target (a web place, for one) or cannot be read.</summary>
+        internal static string? RawPath(string lnkPath)
+        {
+            object? link = null;
+            try
+            {
+                link = new CShellLink();
+                ((IPersistFile)link).Load(lnkPath, 0);   // STGM_READ
+                var sb = new StringBuilder(1024);
+                ((IShellLinkW)link).GetPath(sb, sb.Capacity, IntPtr.Zero, SLGP_RAWPATH);
+                string path = Environment.ExpandEnvironmentVariables(sb.ToString());
+                return path.Length == 0 ? null : path;
+            }
+            catch { return null; }
+            finally
+            {
+                if (link != null) Marshal.ReleaseComObject(link);
+            }
+        }
+
         internal static bool IsRemote(string? location)
         {
             if (string.IsNullOrWhiteSpace(location)) return false;

@@ -399,7 +399,7 @@ namespace KillerShell.Shell
             if (distros.Count > 0)
             {
                 const string linuxRoot = @"\\wsl.localhost\";
-                var linux = _treeRoots.FirstOrDefault(n => n.IsGroup) ?? new FolderNode(linuxRoot, Loc("Str_Term_Linux"), false, isGroup: true);
+                var linux = _treeRoots.FirstOrDefault(n => n.IsGroup && n.Path == linuxRoot) ?? new FolderNode(linuxRoot, Loc("Str_Term_Linux"), false, isGroup: true);
                 linux.RefreshGroupName(Loc("Str_Term_Linux"));
                 foreach (var old in linux.Children.ToArray())
                     if (!distros.Any(d => Services.WslDistributions.Root(d) == old.Path)) linux.Children.Remove(old);
@@ -407,6 +407,29 @@ namespace KillerShell.Shell
                     if (!linux.Children.Any(n => n.Path == Services.WslDistributions.Root(distro)))
                         linux.Children.Add(new FolderNode(Services.WslDistributions.Root(distro), distro, true));
                 wanted.Add(linux);
+            }
+
+            // Network places, Explorer's "Network locations" (Services/NetworkPlaces.cs), last. Read
+            // from their local shortcut files only, so a share that is down costs nothing until opened.
+            var places = Services.NetworkPlaces.Read();
+            if (places.Count > 0)
+            {
+                string label = Loc("Str_Perf_Network");
+                var network = _treeRoots.FirstOrDefault(n => n.IsGroup && n.Path == Services.NetworkPlaces.GroupPath)
+                              ?? new FolderNode(Services.NetworkPlaces.GroupPath, label, false, isGroup: true);
+                network.RefreshGroupName(label);
+                foreach (var old in network.Children.ToArray())
+                    if (!places.Any(p => p.Name == old.Name && string.Equals(p.Path, old.Path, StringComparison.OrdinalIgnoreCase)))
+                        network.Children.Remove(old);
+                for (int i = 0; i < places.Count; i++)
+                {
+                    var (name, path) = places[i];
+                    var existing = network.Children.FirstOrDefault(
+                        n => n.Name == name && string.Equals(n.Path, path, StringComparison.OrdinalIgnoreCase));
+                    if (existing == null) network.Children.Insert(i, new FolderNode(path, name, mayHaveChildren: true));
+                    else if (network.Children.IndexOf(existing) != i) network.Children.Move(network.Children.IndexOf(existing), i);
+                }
+                wanted.Add(network);
             }
 
             var wantedPaths = new HashSet<string>(wanted.Select(n => n.Path),
@@ -768,9 +791,9 @@ namespace KillerShell.Shell
             try { full = System.IO.Path.GetFullPath(folder); }
             catch { return; }
 
-            var root = _treeRoots.FirstOrDefault(
-                r => full.StartsWith(r.Path, StringComparison.OrdinalIgnoreCase));
+            var (group, root) = TreeRootFor(full);
             if (root == null) return;   // drive gone since last run
+            if (group != null) group.IsExpanded = true;
 
             var current = root;
             await current.LoadChildrenAsync();
@@ -824,14 +847,19 @@ namespace KillerShell.Shell
 
             // Root first, then each ancestor in turn. Every step has to await its own load or
             // the next segment has nothing to match against.
-            var root = _treeRoots.FirstOrDefault(
-                r => full.StartsWith(r.Path, StringComparison.OrdinalIgnoreCase));
+            var (group, root) = TreeRootFor(full);
             if (root == null) return;
 
             var segments = RelativeSegments(root.Path, full).ToList();
 
             var current = root;
             var chain = new List<FolderNode> { root };
+            if (group != null)
+            {
+                // A network place sits one level down, inside the Network group.
+                group.IsExpanded = true;
+                chain.Insert(0, group);
+            }
             if (segments.Count > 0)
             {
                 await current.LoadChildrenAsync();
@@ -939,8 +967,7 @@ namespace KillerShell.Shell
             try { full = System.IO.Path.GetFullPath(folder); }
             catch { return null; }
 
-            var current = _treeRoots.FirstOrDefault(
-                r => full.StartsWith(r.Path, StringComparison.OrdinalIgnoreCase));
+            var (_, current) = TreeRootFor(full);
             if (current == null) return null;
 
             foreach (string seg in RelativeSegments(current.Path, full))
@@ -952,6 +979,24 @@ namespace KillerShell.Shell
                 current = next;
             }
             return current;
+        }
+
+        /// <summary>
+        /// The tree node a path falls under at the top: a root whose path starts it, or else a
+        /// network place inside the Network group, returned with that group. The group's own path
+        /// is not a real one, so a folder inside a place is matched at a folder boundary instead.
+        /// </summary>
+        private (FolderNode? group, FolderNode? root) TreeRootFor(string full)
+        {
+            var root = _treeRoots.FirstOrDefault(
+                r => full.StartsWith(r.Path, StringComparison.OrdinalIgnoreCase));
+            if (root != null) return (null, root);
+            var network = _treeRoots.FirstOrDefault(r => r.IsGroup && r.Path == Services.NetworkPlaces.GroupPath);
+            var place = network?.Children
+                .Where(c => Services.NetworkPlaces.Contains(c.Path, full.TrimEnd('\\')))
+                .OrderByDescending(c => c.Path.Length)
+                .FirstOrDefault();
+            return place == null ? (null, null) : (network, place);
         }
 
         private static string[] RelativeSegments(string rootPath, string fullPath)
