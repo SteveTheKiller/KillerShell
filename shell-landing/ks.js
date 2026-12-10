@@ -150,7 +150,8 @@
       dict.theme_mourning + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
       dict.theme_malaise + ': ' + dict.f_panes_t + ', ' + dict.f_perf_t + ' (F11), ' + dict.f_browse_t,
       dict.theme_decay + ', ' + dict.ui_size + ' 125%: ' + dict.f_evt_t + ' (Ctrl+F12)',
-      'Trash Polka, ' + dict.site_ui_purple + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_editor_t
+      'Trash Polka, ' + dict.site_ui_purple + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_editor_t,
+      'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t
     ];
     // Demo is a fixed command-line mode; feature and theme names use the site locale.
     var caption = captions[index - 1];
