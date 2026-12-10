@@ -6,14 +6,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.7.3] - Unreleased
 
+1.7.3 makes KillerShell install through winget again and adds six languages, four of them right to left.
+
 ### Fixed
 - Installing through winget works again. The silent install is back to the 1.6.2 install that winget last accepted: it checks the exe's signature and copies it, without the extra environment, DLL search and pinned-key checks that 1.7.0 added.
-- A failed Git fetch stops release preparation.
+- Right-click menus open 5 pixels from the pointer, and to the left of it in a right-to-left language, at a screen edge too.
 - In the file dialog, the path box reads left to right in a right-to-left language, and on 98SE the path row no longer climbs into the caption band.
 - The file dialog's recent locations open with F4 or Alt+Down and the arrow keys walk them. Its path box, sort button and file list have their own screen reader names.
 - The file dialog lists OneDrive below Pictures with Explorer's icon, but only while Explorer shows the account.
 - A new folder made on a slow share after the timeout still opens.
 - The language menu shows Brazil's flag for Português (Brasil) instead of Portugal's.
+
+### Changed
+- The language menu stays open after a pick, so you can try another language without reopening it.
 
 ### Added
 - Arabic, Hebrew, Persian and Urdu, with the whole interface turned right to left, the open language menu included. Paths, commands, registry data, the terminal, the text editor and the keyboard map stay left to right.
