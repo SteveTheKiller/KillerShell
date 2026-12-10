@@ -533,7 +533,7 @@
                                             <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
                                                     kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
                                                 <StackPanel Orientation="Horizontal">
-                                                    <TextBlock x:Name="tabLbl" Text="{Binding Title}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
+                                                    <TextBlock x:Name="tabLbl" Text="{Binding Title, Converter={x:Static svc:BidiText.Converter}}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
                                                                Foreground="{DynamicResource MutedTextBrush}" HorizontalAlignment="Left"
                                                                TextTrimming="None" TextWrapping="NoWrap">
                                                         <TextBlock.RenderTransform><TranslateTransform/></TextBlock.RenderTransform>
@@ -2283,7 +2283,7 @@
                                          the default text color. Scoped to this tile template only;
                                          the details/list view's Name column still uses ResultText
                                          and keeps its selected-row-turns-green behavior. -->
-                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource TileResultText}"
+                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource TileResultText}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5"
                                                TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                                MaxHeight="30"
@@ -2329,7 +2329,7 @@
                                            shellns:TileArt.IsDirectory="True"
                                            shellns:TileArt.Size="48"/>
                                     <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
+                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
                                                    TextTrimming="CharacterEllipsis"/>
                                         <Border Height="12" Margin="0,4,0,3" BorderThickness="1"
                                                 BorderBrush="{DynamicResource PaneBorderBrush}"
@@ -2416,7 +2416,7 @@
                                            shellns:TileArt.Path="{Binding FilePath}"
                                            shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
-                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
+                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
                                                Margin="6,0,0,0" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"/>
                                 </StackPanel>
@@ -2474,7 +2474,7 @@
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            HorizontalAlignment="Left" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
+                                    <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                     <TextBlock Grid.Column="2" Text="{Binding Directory}" Style="{StaticResource ResultDim}"
@@ -2618,7 +2618,7 @@
                                                    shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                                    shellns:TileArt.Size="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                            <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay}" Foreground="{DynamicResource TextBrush}"
+                                            <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Foreground="{DynamicResource TextBrush}"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                             <!-- Size / modified columns so the sort keys are visible -->
                                             <TextBlock Grid.Column="2" Text="{Binding SizeLabel}" Foreground="{DynamicResource MutedTextBrush}"

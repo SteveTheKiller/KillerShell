@@ -8,6 +8,7 @@
         xmlns:kfc="clr-namespace:KillerFamily.Controls"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:local="clr-namespace:KillerShell"
+        xmlns:svc="clr-namespace:KillerShell.Services"
         xmlns:shellns="clr-namespace:KillerShell.Shell"
         xmlns:models="clr-namespace:KillerShell.Models"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
@@ -430,7 +431,7 @@
                                          FolderTreeItem's selected trigger can turn it white on a
                                          solid selection (98SE) - a local TextBrush here was what
                                          kept selected rows black-on-navy. -->
-                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay}" VerticalAlignment="Center"
+                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" VerticalAlignment="Center"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                                TextTrimming="CharacterEllipsis"
                                                ToolTip="{Binding Path}"/>
@@ -615,7 +616,7 @@
                                             <!-- No Foreground here: it inherits TextElement.Foreground
                                                  from the row Border, which flips to SelectionFg when
                                                  the row is the active one. -->
-                                            <TextBlock Text="{Binding NameLabel, Mode=OneWay}" VerticalAlignment="Center"
+                                            <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" VerticalAlignment="Center"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                                        TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
