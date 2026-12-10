@@ -7,8 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [1.7.3] - Unreleased
 
 ### Fixed
-- Silent installation works when the installer is first started through an 8.3 short path, as winget can do.
-- Silent installation works on computers that set .NET tracing or tuning variables, such as winget's test machines. Variables that load code into the runtime are still refused.
+- Installing through winget works again. The silent install is back to the 1.6.2 install that winget last accepted: it checks the exe's signature and copies it, without the extra environment, DLL search and pinned-key checks that 1.7.0 added.
 - A failed Git fetch stops release preparation.
 - In the file dialog, the path box reads left to right in a right-to-left language, and on 98SE the path row no longer climbs into the caption band.
 - The file dialog's recent locations open with F4 or Alt+Down and the arrow keys walk them. Its path box, sort button and file list have their own screen reader names.

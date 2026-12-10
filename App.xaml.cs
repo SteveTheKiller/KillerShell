@@ -130,6 +130,19 @@ namespace KillerShell
             }
 
             base.OnStartup(e);
+
+            // Silent install: KillerShell.exe /silent
+            // No UI. With admin rights (winget/choco/RMM) it installs machine-wide to Program
+            // Files; without them (the Microsoft Store) it installs for the current user.
+            // Dispatched before any window, theme or layout hook is registered: the install needs
+            // none of them, and winget's validation runs exactly this path.
+            if (e.Args.Length > 0 &&
+                string.Equals(e.Args[0], "/silent", StringComparison.OrdinalIgnoreCase))
+            {
+                Shutdown(DoSilentInstall());
+                return;
+            }
+
             // Card header lines fade at the card's edge, scroll to their end once a second after the card opens,
             // and again under the pointer, like a tab title.
             KillerFamily.Controls.CardBuilder.LineScroll = clip =>
@@ -154,16 +167,6 @@ namespace KillerShell
             // The GPU draws unless a remote session or a screen-sharing agent is running, where a
             // hardware-rendered window can come up black (Services/RenderModeService.cs).
             Services.RenderModeService.Apply();
-
-            // Silent install: KillerShell.exe /silent
-            // No UI. With admin rights (winget/choco/RMM) it installs machine-wide to Program
-            // Files; without them (the Microsoft Store) it installs for the current user.
-            if (e.Args.Length > 0 &&
-                string.Equals(e.Args[0], "/silent", StringComparison.OrdinalIgnoreCase))
-            {
-                Shutdown(DoSilentInstall());
-                return;
-            }
 
             // Standalone installer dialogs need the saved language before their early return.
             // The kit's LocaleManager persists through the ThemeManager hooks.
@@ -538,7 +541,6 @@ namespace KillerShell
             {
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                     return KillerFamily.Deployment.InstallerExitCodes.AccessDenied;
-                Services.ElevatedStart.Enter();
                 RemoveInstallConflict(machine: true);
                 return KillerFamily.Deployment.InstallerExitCodes.Success;
             }
@@ -670,7 +672,6 @@ namespace KillerShell
         {
             try
             {
-                if (KillerFamily.Deployment.InstallerExitCodes.IsElevated()) Services.ElevatedStart.Enter();
                 // The same per-folder lease the update helpers take, so an install and an update of
                 // one folder never publish over each other. With admin rights it is the machine folder.
                 using var installLease = KillerFamily.Deployment.InstallerExitCodes.Acquire(AppName,
@@ -678,9 +679,7 @@ namespace KillerShell
 
                 // An unsigned or tampered exe must not be able to write itself into
                 // Program Files, least of all while elevated.
-                // Offline is fine here: this is the running exe checking itself (GetOwnImageSigner).
-                var (valid, _, _, _) = Services.CodeSignature.GetOwnImageSigner(
-                    Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty);
+                var (valid, _, _) = Services.CodeSignature.GetSignerInfo();
                 if (!valid)
                 {
                     Console.Error.WriteLine("Silent install refused: EXE has no valid Authenticode signature.");
@@ -703,7 +702,8 @@ namespace KillerShell
                 string startMenuLnk = Path.Combine(startMenuDir, $"{AppName}.lnk");
 
                 Directory.CreateDirectory(installDir);
-                string? leftover = Services.InstallationImage.PublishRunningImage(installExe);
+                string src = Process.GetCurrentProcess().MainModule!.FileName;
+                string? leftover = Services.InstallationImage.Publish(src, installExe);
                 if (leftover != null) Console.Error.WriteLine(leftover);
                 Services.CommandLinePath.Register(installDir, machine: true);
 
@@ -928,7 +928,6 @@ namespace KillerShell
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
                 if (relayed && (!machine || !KillerFamily.Deployment.InstallerExitCodes.IsElevated()))
                     return KillerFamily.Deployment.InstallerExitCodes.SecurityRejected;
-                if (machine && KillerFamily.Deployment.InstallerExitCodes.IsElevated()) Services.ElevatedStart.Enter();
                 if (machine) Services.UninstallRemoval.ValidateMachineImage(MachineInstallExe);
                 using var coordinator = relayed
                     ? Services.UninstallRelay.ConnectCoordinator(arguments[2], MachineInstallExe) : null;

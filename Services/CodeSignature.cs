@@ -263,6 +263,7 @@ namespace KillerShell.Services
                 // The signer is read from the state of the verification that decides the result (the
                 // last call, which is the cache-only retry after an offline revocation server), and
                 // the state is closed straight after, so nothing re-reads the file by path.
+                bool offlineRetry = allowOfflineRetry ?? !IsElevated();
                 bool valid = VerifyTrust((revocation, flags) =>
                 {
                     Marshal.StructureToPtr(new WINTRUST_DATA
@@ -282,11 +283,13 @@ namespace KillerShell.Services
                         signer = fresh;
                         // Only the whole-chain revocation call is read this way; the cache-only retry
                         // asked for no revocation check, so its chain is expected to say unknown.
-                        if (revocation == 1) status = EffectiveStatus(status, ReadSignerChainErrors(dataPtr));
+                        // With the offline retry allowed (the running exe checking itself, as the
+                        // silent install does) Windows' own answer stands, exactly as in 1.6.2.
+                        if (revocation == 1 && !offlineRetry) status = EffectiveStatus(status, ReadSignerChainErrors(dataPtr));
                     }
                     finally { CloseVerification(dataPtr); }
                     return status;
-                }, allowOfflineRetry ?? !IsElevated());
+                }, offlineRetry);
                 return Describe(valid, signer);
             }
             catch { return Describe(false, signer); }
