@@ -82,8 +82,11 @@ public sealed class RightToLeftLayoutTests
         string app = Read("App.xaml.cs");
         int install = app.IndexOf("Services.LayoutDirection.Install();", StringComparison.Ordinal);
         Assert.True(install > 0, "App.OnStartup does not install the language direction");
-        // Before the install and uninstall prompts, which open ahead of the main window.
-        Assert.True(install < app.IndexOf("// Silent install: KillerShell.exe /silent", StringComparison.Ordinal));
+        // Before the uninstall prompts, which open ahead of the main window. The silent install shows
+        // no window and is dispatched earlier on purpose, ahead of every UI hook.
+        int prompts = app.IndexOf("// Uninstall flags", StringComparison.Ordinal);
+        Assert.True(prompts > 0, "App.OnStartup no longer marks the uninstall prompts");
+        Assert.True(install < prompts);
         string wiring = Read("Services", "LayoutDirection.Wiring.cs");
         Assert.Contains("typeof(Window), FrameworkElement.LoadedEvent", wiring);
         Assert.Contains("typeof(ContextMenu), ContextMenu.OpenedEvent", wiring);

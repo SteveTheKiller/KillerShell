@@ -30,7 +30,11 @@ public static class DriveNameCopyScenario
         if (previous != null)
             foreach (string format in previous.GetFormats(false))
             {
-                object? value = previous.GetData(format, false);
+                // Another program's clipboard can list a format it then fails to render
+                // (CLIPBRD_E_BAD_DATA); that one cannot be saved, so it is skipped.
+                object? value;
+                try { value = previous.GetData(format, false); }
+                catch (System.Runtime.InteropServices.COMException) { continue; }
                 if (value != null) saved.SetData(format, value, false);
             }
         try
