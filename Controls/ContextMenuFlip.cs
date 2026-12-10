@@ -7,19 +7,19 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Threading;
 
-namespace KillerShell
+namespace KillerShell.Controls
 {
     // The shared ContextMenu template (Controls.xaml) wraps the card in a transparent shadow
     // halo, and the style's HorizontalOffset/VerticalOffset pull the popup back so the CARD
-    // lands just off the pointer tip. Those offsets only line up when the menu opens down and
-    // to the right. Near the bottom or right screen edge WPF opens the menu the other way, the
-    // offsets are not mirrored, and the halo ends up between the card and the pointer: the
-    // menu floated about 40px above a saved place at the bottom of the sidebar.
+    // lands 5px off the pointer tip. Those offsets only line up when the menu opens the usual
+    // way: down, and away from the reading start. Near a screen edge WPF opens the menu the other
+    // way, the offsets are not mirrored, and the halo ends up between the card and the pointer:
+    // the card floated about 40px off the pointer.
     //
-    // Registered once for every ContextMenu (App.OnStartup). When a mouse-opened menu has
-    // flipped, the offset on the flipped axis is corrected so that card edge sits on the
-    // pointer. Menus that open normally, keyboard-opened menus and menus with an explicit
-    // placement are left alone. Closing restores the offsets the menu had before.
+    // Register once at startup (App.OnStartup), for every ContextMenu. When a mouse-opened menu
+    // has flipped, the offset on the flipped axis is corrected so that card edge sits the same
+    // 5px from the pointer. Menus that open normally, keyboard-opened menus and menus with an
+    // explicit placement are left alone. Closing restores the offsets the menu had before.
     internal static class ContextMenuFlip
     {
         internal static void Register()
@@ -56,33 +56,50 @@ namespace KillerShell
             var source = PresentationSource.FromVisual(card);
             if (source?.CompositionTarget == null || !GetCursorPos(out var cursor)) return;
 
-            Point bottomRight = card.PointToScreen(new Point(card.ActualWidth, card.ActualHeight));
+            // The card's screen edges from two opposite corners. A right-to-left card is mirrored,
+            // so its own (width, height) corner is its bottom-LEFT on screen; reading that as the
+            // bottom-right makes every ordinary right-to-left menu look flipped.
+            Point a = card.PointToScreen(new Point(0, 0));
+            Point b = card.PointToScreen(new Point(card.ActualWidth, card.ActualHeight));
+            double left = Math.Min(a.X, b.X), right = Math.Max(a.X, b.X), bottom = Math.Max(a.Y, b.Y);
             var toDip = source.CompositionTarget.TransformFromDevice;
+            // The family gap between the pointer and the card's near edge (the style's offsets give
+            // the same 5 to a menu that opens the usual way).
+            double gap = Gap * source.CompositionTarget.TransformToDevice.M11;
 
-            bool flipUp   = bottomRight.Y <= cursor.Y;
-            bool flipLeft = bottomRight.X <= cursor.X;
-            if (!flipUp && !flipLeft) return;
+            // A menu opens away from the reading start: rightward left to right, leftward right to
+            // left. Flipped means WPF had to open it the other way at a screen edge.
+            bool rightToLeft = cm.FlowDirection == FlowDirection.RightToLeft;
+            bool flipUp   = bottom <= cursor.Y;
+            bool flipSide = rightToLeft ? left >= cursor.X : right <= cursor.X;
+            if (!flipUp && !flipSide) return;
 
             // Remember whatever the menu had before, so closing puts exactly that back.
             Saved.Remove(cm);
-            Saved.Add(cm, [cm.ReadLocalValue(ContextMenu.HorizontalOffsetProperty),
-                           cm.ReadLocalValue(ContextMenu.VerticalOffsetProperty)]);
+            Saved.Add(cm, new object[] { cm.ReadLocalValue(ContextMenu.HorizontalOffsetProperty),
+                                         cm.ReadLocalValue(ContextMenu.VerticalOffsetProperty) });
 
             // Flipped up: the whole card sits above the pointer. Move it down so its bottom
-            // edge meets the pointer tip.
+            // edge sits the gap above the pointer tip.
             if (flipUp)
             {
-                double dy = toDip.Transform(new Vector(0, cursor.Y - bottomRight.Y)).Y;
+                double dy = toDip.Transform(new Vector(0, cursor.Y - gap - bottom)).Y;
                 cm.VerticalOffset += dy;
             }
 
-            // Flipped left: the whole card sits left of the pointer. Same correction sideways.
-            if (flipLeft)
+            // Flipped sideways: the whole card sits on the far side of the pointer. Same
+            // correction across. WPF adds a mouse menu's offset unmirrored, so a plain screen
+            // difference moves it in either direction.
+            if (flipSide)
             {
-                double dx = toDip.Transform(new Vector(cursor.X - bottomRight.X, 0)).X;
+                double edge = rightToLeft ? left - gap : right + gap;
+                double dx = toDip.Transform(new Vector(cursor.X - edge, 0)).X;
                 cm.HorizontalOffset += dx;
             }
         }
+
+        /// <summary>The family gap between the pointer and a menu card, in device-independent pixels.</summary>
+        internal const double Gap = 5;
 
         private static void OnClosed(object sender, RoutedEventArgs e)
         {
