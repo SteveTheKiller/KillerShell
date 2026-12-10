@@ -4,7 +4,7 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.7.3] - Unreleased
+## [1.7.3] - 2026-12-10
 
 1.7.3 makes KillerShell install through winget again, adds six languages, four of them right to left, and lists network places in the sidebar tree.
 
