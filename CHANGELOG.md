@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 
+### Changed
+- Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
+
 ## [1.7.3] - 2026-12-10
 
 1.7.3 makes KillerShell install through winget again, adds six languages, four of them right to left, and lists network places in the sidebar tree.
