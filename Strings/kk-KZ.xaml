@@ -374,6 +374,7 @@
 
     <!-- Associations card -->
     <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell тапсырмалар тақтасы қайта-қайта істен шыққандықтан өшірілді. Оны «Қолданба параметрлері» бөлімінде қайта қосуға болады.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Файл сәйкестіктері</sys:String>

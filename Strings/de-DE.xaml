@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Die KillerShell-Taskleiste ist wiederholt ausgefallen und wurde deshalb ausgeschaltet. Sie können sie in den App-Einstellungen wieder einschalten.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dateizuordnungen</sys:String>

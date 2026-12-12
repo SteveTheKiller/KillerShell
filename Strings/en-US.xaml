@@ -391,6 +391,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
     <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">The KillerShell taskbar kept failing, so it was turned off. You can turn it back on in App Settings.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_Settings_Associations">File associations</sys:String>

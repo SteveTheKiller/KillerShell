@@ -304,6 +304,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell のタスク バーで問題が繰り返し発生したため、オフにしました。「アプリの設定」でもう一度オンにできます。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ファイルの関連付け</sys:String>

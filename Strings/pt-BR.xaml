@@ -390,6 +390,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
     <sys:String x:Key="Str_Settings_Title">Configurações do aplicativo</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">A barra de tarefas do KillerShell falhou várias vezes e foi desativada. Você pode ativá-la de novo em Configurações do aplicativo.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Associações de arquivo</sys:String>

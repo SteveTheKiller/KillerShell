@@ -1,0 +1,275 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using KillerShell.Desktop;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Desktop;
+
+/// <summary>The keeper's rules, with a bar that is not a process and a clock the test moves.</summary>
+public sealed class KeeperTests
+{
+    private static readonly DateTime Noon = new(2026, 12, 12, 12, 0, 0, DateTimeKind.Utc);
+
+    [Fact]
+    public void ThreeFailuresInFiveMinutesAreTooMany()
+    {
+        string? saved = null;
+        DateTime now = Noon;
+        FailureLog Log() => new(() => saved, value => saved = value, () => now);
+
+        Assert.True(Log().Record());
+        now = now.AddMinutes(4);
+        // Another process reads what the first one saved, so a keeper and a bar that keep
+        // restarting each other run into the same limit.
+        Assert.True(Log().Record());
+        now = now.AddSeconds(59);
+        Assert.False(Log().Record());
+        // Having given up, the next start begins with a clean slate.
+        Assert.True(Log().Record());
+    }
+
+    [Fact]
+    public void FailuresOlderThanFiveMinutesAreForgotten()
+    {
+        string? saved = null;
+        DateTime now = Noon;
+        var log = new FailureLog(() => saved, value => saved = value, () => now);
+        for (int i = 0; i < 10; i++)
+        {
+            Assert.True(log.Record());
+            now = now.AddMinutes(2.6);
+        }
+    }
+
+    [Theory]
+    [InlineData("nonsense")]
+    [InlineData("1,2,x")]
+    [InlineData("")]
+    public void ADamagedFailureListCountsAsEmpty(string damaged)
+    {
+        string? saved = damaged;
+        var log = new FailureLog(() => saved, value => saved = value, () => Noon);
+        Assert.True(log.Record());
+        Assert.True(log.Record());
+        Assert.False(log.Record());
+    }
+
+    [Fact]
+    public void ACrashedBarIsStartedAgainUntilTheLimit()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar => bar.Crash();
+        Assert.Equal(KeeperResult.GaveUp, rig.Run());
+        Assert.Equal(3, rig.Bars.Count);
+    }
+
+    [Fact]
+    public void ABarThatWontStartCountsAsACrash()
+    {
+        using var rig = new Rig();
+        rig.OnStart = _ => throw new System.ComponentModel.Win32Exception(5);
+        Assert.Equal(KeeperResult.GaveUp, rig.Run());
+        Assert.Equal(3, rig.Bars.Count);
+    }
+
+    [Fact]
+    public void ASilentBarIsReplaced()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar =>
+        {
+            if (rig.Bars.Count == 1) rig.Beat.Set();      // alive once, then frozen
+            else rig.Exit.Set();
+        };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(2, rig.Bars.Count);
+        Assert.True(rig.Bars[0].Killed);
+        Assert.Equal(1 + Keeper.SilentPollsAllowed, rig.Bars[0].Polls);   // the beat, then the silence
+    }
+
+    [Fact]
+    public void ABarStillStartingGetsLongerThanAFrozenOne()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar => { if (rig.Bars.Count == 2) rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(Keeper.StartPollsAllowed, rig.Bars[0].Polls);
+        Assert.True(Keeper.StartPollsAllowed > Keeper.SilentPollsAllowed);
+    }
+
+    [Fact]
+    public void ABeatingBarIsLeftAlone()
+    {
+        using var rig = new Rig();
+        rig.OnPoll = bar => { if (bar.Polls < 40) rig.Beat.Set(); else rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Single(rig.Bars);
+    }
+
+    [Fact]
+    public void AskedToExitItEndsTheBarAndDoesNotStartAnother()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar => { bar.ExitsOnRequest = false; rig.Exit.Set(); bar.Crash(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Single(rig.Bars);
+    }
+
+    [Fact]
+    public void ABarThatIgnoresTheExitIsEnded()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar => { bar.ExitsOnRequest = false; rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.True(rig.Bars[0].Killed);
+    }
+
+    [Fact]
+    public void ANewExeEndsTheBarToo()
+    {
+        using var rig = new Rig { Replaced = true };
+        Assert.Equal(KeeperResult.Replaced, rig.Run());
+        Assert.True(rig.Exit.WaitOne(0));
+        Assert.Single(rig.Bars);
+    }
+
+    [Fact]
+    public void TheExeCountsAsNewOnceItStopsChanging()
+    {
+        string path = Path.Combine(Path.GetTempPath(), "keeper-image-" + Guid.NewGuid().ToString("N"));
+        try
+        {
+            File.WriteAllText(path, "one");
+            var image = new ImageWatch(path);
+            Assert.False(image.Replaced());
+            File.Delete(path);                    // an uninstall, or the moment between two moves
+            Assert.False(image.Replaced());
+            Assert.False(image.Replaced());
+            File.WriteAllText(path, "half of");
+            Assert.False(image.Replaced());
+            File.WriteAllText(path, "the whole new one");
+            Assert.False(image.Replaced());
+            Assert.True(image.Replaced());
+        }
+        finally { File.Delete(path); }
+    }
+
+    private sealed class Rig : IDisposable
+    {
+        internal readonly ManualResetEvent Exit = new(false);
+        internal readonly AutoResetEvent Beat = new(false);
+        internal readonly List<FakeBar> Bars = [];
+        internal Action<FakeBar> OnStart = _ => { };
+        internal Action<FakeBar> OnPoll = _ => { };
+        internal bool Replaced;
+        private string? _failures;
+
+        internal KeeperResult Run()
+        {
+            var keeper = new Keeper(
+                () => { var bar = new FakeBar(); Bars.Add(bar); OnStart(bar); return bar; },
+                Exit, Beat, new FailureLog(() => _failures, v => _failures = v, () => Noon),
+                () => { var bar = Bars[Bars.Count - 1]; bar.Polls++; OnPoll(bar); return Replaced; },
+                pollMilliseconds: 1, exitMilliseconds: 20);
+            var run = Task.Run(keeper.Run);
+            Assert.True(run.Wait(10000), "The keeper never finished.");
+            return run.Result;
+        }
+
+        public void Dispose() { Exit.Dispose(); Beat.Dispose(); }
+    }
+
+    private sealed class FakeBar : IBar
+    {
+        private readonly ManualResetEvent _exited = new(false);
+        internal bool Killed, ExitsOnRequest = true;
+        internal int Polls;
+        internal void Crash() => _exited.Set();
+        public WaitHandle Exited => _exited;
+        public void Kill() { Killed = true; _exited.Set(); }
+        public bool WaitForExit(int milliseconds) => ExitsOnRequest || _exited.WaitOne(milliseconds);
+        public void Dispose() { }
+    }
+}
+
+/// <summary>The uninstaller refuses while KillerShell is running. The keeper and the bar always are, so it
+/// asks those two to leave instead.</summary>
+public sealed class DesktopRemovalTests
+{
+    /// <summary>A keeper restarts the bar at any moment, so a removal meets processes this new.</summary>
+    [Fact]
+    public void AProcessThatHasOnlyJustStartedStillNamesItsExe()
+    {
+        string ping = Path.Combine(Environment.SystemDirectory, "PING.EXE");
+        for (int i = 0; i < 20; i++)
+        {
+            using var process = Process.Start(new ProcessStartInfo(ping, "-n 120 127.0.0.1")
+                { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
+            try { Assert.Equal(ping, UninstallRemoval.LoadedImage(process), ignoreCase: true); }
+            finally { process.Kill(); process.WaitForExit(5000); }
+        }
+    }
+
+    [Fact]
+    public void TheKeeperIsAskedToLeaveAndAnOpenWindowStillRefuses()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell-keeper-" + Guid.NewGuid().ToString("N"));
+        string image = Path.Combine(root, nameof(Environment.SpecialFolder.LocalApplicationData), "Programs", "KillerShell", "KillerShell.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(image)!);
+        // Any program that stays open without a window, run from the install folder.
+        File.Copy(Path.Combine(Environment.SystemDirectory, "PING.EXE"), image);
+        Process Start() => Process.Start(new ProcessStartInfo(image, "-n 120 127.0.0.1")
+            { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
+        Process keeper = Start(), window = Start();
+        try
+        {
+            int stops = 0, starts = 0;
+            var environment = new UninstallRemoval.EnvironmentBoundary
+            {
+                Folder = folder => Path.Combine(root, folder.ToString()),
+                Cleanup = File.Delete,
+                Processes = () => [Process.GetProcessById(keeper.Id), .. window.HasExited ? Array.Empty<Process>() : [Process.GetProcessById(window.Id)]],
+                IsDesktopProcess = process => process.Id == keeper.Id,
+                StopDesktop = path =>
+                {
+                    Assert.Equal(image, path);
+                    stops++;
+                    keeper.Kill();
+                    return keeper.WaitForExit(5000);
+                },
+                StartDesktop = path => { Assert.Equal(image, path); starts++; },
+            };
+
+            // A window is open, so nothing happens and the bar stays up.
+            var busy = Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, environment));
+            Assert.Equal(KillerFamily.Deployment.InstallerExitCodes.Busy, busy.NativeErrorCode);
+            Assert.Equal(0, stops);
+            Assert.False(keeper.HasExited);
+
+            window.Kill();
+            Assert.True(window.WaitForExit(5000));
+            // Backed out: the files come back, and so does the bar.
+            UninstallRemoval.Begin(false, environment).Dispose();
+            Assert.Equal((1, 1), (stops, starts));
+            Assert.True(File.Exists(image));
+
+            keeper.Dispose();
+            keeper = Start();
+            UninstallRemoval.Begin(false, environment).Commit();
+            Assert.Equal((2, 1), (stops, starts));
+            Assert.False(File.Exists(image));
+        }
+        finally
+        {
+            foreach (var process in new[] { keeper, window })
+                using (process)
+                    if (!process.HasExited) { process.Kill(); process.WaitForExit(5000); }
+            Directory.Delete(root, recursive: true);
+        }
+    }
+}

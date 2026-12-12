@@ -29,6 +29,10 @@ namespace KillerShell.Services
                 using var identity = WindowsIdentity.GetCurrent();
                 return identity.Owner;
             };
+            // This user's keeper and taskbar (Desktop/DesktopSession.cs).
+            internal Func<Process, bool> IsDesktopProcess = Desktop.DesktopSession.IsMember;
+            internal Func<string, bool> StopDesktop = image => Desktop.DesktopSession.Stop(image);
+            internal Action<string> StartDesktop = image => Desktop.DesktopSession.Start(image);
         }
 
         internal static void Remove(bool machine)
@@ -67,18 +71,31 @@ namespace KillerShell.Services
                     && !string.Equals(entry, icon, StringComparison.OrdinalIgnoreCase)
                     && !ownedRecovery.Contains(entry))
                     throw new IOException("The installation contains unrelated files. They were preserved.");
+            // The keeper and the taskbar run all the time and restart each other, so they are asked to
+            // leave, and only once nothing else is in the way.
+            bool desktop = false;
             foreach (var process in environment.Processes())
                 using (process)
                 {
                     if (process.Id == Process.GetCurrentProcess().Id) continue;
                     try
                     {
-                        if (string.Equals(process.MainModule?.FileName, image, StringComparison.OrdinalIgnoreCase)
+                        if (string.Equals(LoadedImage(process), image, StringComparison.OrdinalIgnoreCase)
                             && !IsAuthenticatedCoordinator(process, authenticatedCoordinator, image))
-                            throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+                        {
+                            if (!environment.IsDesktopProcess(process))
+                                throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+                            desktop = true;
+                        }
                     }
                     catch (InvalidOperationException) { /* Exited before inspection. */ }
                 }
+            if (desktop)
+            {
+                if (!environment.StopDesktop(image))
+                    throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+                transaction.RestartDesktop = environment.StartDesktop;
+            }
             try
             {
                 // Uninstall explicitly retires failed candidates too. Finish this before
@@ -106,6 +123,21 @@ namespace KillerShell.Services
             {
                 transaction.Rollback(error);
                 throw;
+            }
+        }
+
+        /// <summary>The exe a process was started from. For its first few milliseconds a process has no
+        /// module list yet and .NET throws a null reference, so this asks again until it has one.</summary>
+        internal static string? LoadedImage(Process process)
+        {
+            for (int attempt = 0; ; attempt++)
+            {
+                try { return process.MainModule?.FileName; }
+                catch (NullReferenceException) when (attempt < 100)
+                {
+                    System.Threading.Thread.Sleep(20);
+                    process.Refresh();   // the empty list is kept until then
+                }
             }
         }
 
@@ -199,6 +231,8 @@ namespace KillerShell.Services
             private string? _detachedImage, _detachedIcon;
             private byte[]? _iconRecoveryBytes;
             private bool _finished;
+            /// <summary>Set when the taskbar was stopped for this: a removal that backs out starts it again.</summary>
+            internal Action<string>? RestartDesktop;
             internal string? RecoveryImagePath => _detachedImage != null && File.Exists(_detachedImage) ? _detachedImage : null;
             internal Transaction(string directory, string image, string icon, string parent, Action<string> cleanup)
             { _directory=directory; _image=image; _icon=icon; _parent=parent; _cleanup=cleanup; }
@@ -254,6 +288,7 @@ namespace KillerShell.Services
                     }
                 }
                 catch (Exception error) { recoveryError = recoveryError == null ? error : new AggregateException(recoveryError, error); }
+                if (File.Exists(_image)) RestartDesktop?.Invoke(_image);
                 if (recoveryError != null)
                     throw new IOException("Uninstall recovery is incomplete. Image recovery location: "
                         + (RecoveryImagePath ?? (File.Exists(_image) ? _image : "none"))

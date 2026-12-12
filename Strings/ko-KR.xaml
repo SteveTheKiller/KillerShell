@@ -391,6 +391,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
     <sys:String x:Key="Str_Settings_Title">앱 설정</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 작업 표시줄에 문제가 반복되어 꺼졌습니다. 앱 설정에서 다시 켤 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
     <sys:String x:Key="Str_Settings_Associations">파일 연결</sys:String>

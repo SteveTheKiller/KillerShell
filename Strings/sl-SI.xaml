@@ -333,6 +333,7 @@
     <sys:String x:Key="Str_Fonts_Hint">Zavrtite kolešček nad seznamom za pregled pisav. Vsaka sprememba se uporabi takoj.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nima berljivih črk, zato ostane prejšnja pisava</sys:String>
     <sys:String x:Key="Str_Settings_Title">Nastavitve aplikacije</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Opravilna vrstica KillerShell je večkrat odpovedala, zato je izklopljena. Znova jo lahko vklopite v nastavitvah aplikacije.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Vedenje</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Povezave vrst datotek</sys:String>

@@ -390,6 +390,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
     <sys:String x:Key="Str_Settings_Title">Appinnstillinger</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Oppgavelinjen i KillerShell sviktet gang på gang, så den er slått av. Du kan slå den på igjen i Appinnstillinger.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Filtilknytninger</sys:String>

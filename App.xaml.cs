@@ -110,6 +110,8 @@ namespace KillerShell
                 Shutdown(builderExit);
                 return;
             }
+            // The background keeper, the taskbar and the request to stop them (Desktop/DesktopStart.cs).
+            if (Desktop.DesktopStart.TryRun(this, e.Args)) return;
             Services.TrayWake.UseForUpdateRelaunch();   // the updated app opens a window, never wakes a tray copy
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
@@ -327,6 +329,15 @@ namespace KillerShell
             KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
             Services.FilmGrain.Initialize();       // then the Film Grain choice, which outranks it
 
+            // The taskbar failed too often and was turned off (Desktop/DesktopSession.cs).
+            if (e.Args.Length > 0 && e.Args[0] == Desktop.DesktopSession.StoppedArgument)
+            {
+                new ConfirmDialog(AppMainWindow.LocStatic("Str_Taskbar_Stopped"), "", AppMainWindow.LocStatic("Str_Btn_OK"),
+                    installer: true, notice: true).ShowDialog();
+                Shutdown();
+                return;
+            }
+
             // Keep text-file.ico in sync with whatever THIS build embeds. EnsureFileIcon
             // otherwise only ever runs from RegisterAssociations (Associations.cs), so anyone who
             // registered under an older build and never opens the Associations card again would
@@ -355,6 +366,7 @@ namespace KillerShell
             OfferInstallConflictRepair();
             // Start with Windows (About card): keep the Run value pointing at this exe.
             KillerFamily.Deployment.StartupRegistration.Refresh(Services.AppInfo.DisplayName);
+            KillerFamily.Deployment.StartupRegistration.Refresh(Desktop.DesktopSession.RunEntry, Desktop.DesktopSession.KeeperArgument);
 
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new MainWindow();
@@ -525,10 +537,18 @@ namespace KillerShell
                 if (runningMachine) RemovePerUserInstall();
                 else
                 {
-                    using var p = Process.Start(Services.ElevatedRelaunch.Info(current, "/remove-machine-conflict"));
-                    if (p == null) throw new IOException("The installation repair helper could not start.");
-                    p.WaitForExit();
-                    if (p.ExitCode != 0) throw new System.ComponentModel.Win32Exception(p.ExitCode);
+                    // This user's taskbar moves to this copy, which keeps its Run entry from here on. The
+                    // elevated helper can't see it when it runs as another account.
+                    bool taskbar = Desktop.DesktopSession.IsRunningFrom(MachineInstallExe)
+                        && Desktop.DesktopSession.Stop(MachineInstallExe);
+                    try
+                    {
+                        using var p = Process.Start(Services.ElevatedRelaunch.Info(current, "/remove-machine-conflict"));
+                        if (p == null) throw new IOException("The installation repair helper could not start.");
+                        p.WaitForExit();
+                        if (p.ExitCode != 0) throw new System.ComponentModel.Win32Exception(p.ExitCode);
+                    }
+                    finally { if (taskbar) Desktop.DesktopSession.Start(current); }
                 }
             }
             catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 1223) { }
@@ -615,7 +635,12 @@ namespace KillerShell
         /// Settings under the app's own registry key are deliberately left alone so theme,
         /// accent, locale and window placement survive the move to a machine-wide install.</summary>
         private static void RemovePerUserInstall()
-            => RemoveInstallConflict(machine: false);
+        {
+            bool taskbar = Desktop.DesktopSession.IsRunningFrom(InstallExe);
+            RemoveInstallConflict(machine: false);
+            Desktop.DesktopSession.MoveRunEntry(MachineInstallExe);
+            if (taskbar) Desktop.DesktopSession.Start(MachineInstallExe);
+        }
 
         private static void RemoveInstallConflict(bool machine)
         {
@@ -866,6 +891,9 @@ namespace KillerShell
         private static int? RelaunchMachineUninstallElevatedIfNeeded(bool machine, bool silent)
         {
             if (!machine) return null;
+            // The elevated child may run as another account, which can't reach this user's taskbar, so
+            // it is stopped from here and comes back if nothing was uninstalled.
+            bool taskbarStopped = false, removed = false;
             try
             {
                 using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
@@ -874,6 +902,8 @@ namespace KillerShell
                     return null;
 
                 Services.UninstallRemoval.ValidateMachineImage(MachineInstallExe);
+                if (Desktop.DesktopSession.IsRunningFrom(MachineInstallExe))
+                    taskbarStopped = Desktop.DesktopSession.Stop(MachineInstallExe);
                 using var relay = new Services.UninstallRelay();
                 using var child = Process.Start(Services.ElevatedRelaunch.Info(
                     MachineInstallExe, (silent ? "/uninstall-silent" : "/uninstall") + " --uninstall-relay " + relay.Name));
@@ -893,11 +923,13 @@ namespace KillerShell
                 // user who turned them on.
                 if (child.ExitCode == 0)
                 {
+                    removed = true;
                     RemoveTerminalClass(machine: false, restoreDefault: true);   // DefaultTerminal.cs
                     try { FolderOpenerSetting().TurnOff(); } catch { }
                     // Likewise "Start with Windows": the child removed the Run value from the
                     // administrator's hive, and this user's still names the deleted exe.
                     try { KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false); } catch { }
+                    KillerFamily.Deployment.StartupRegistration.Set(Desktop.DesktopSession.RunEntry, false);
                 }
                 return child.ExitCode;
             }
@@ -912,6 +944,10 @@ namespace KillerShell
                 if (silent) Console.Error.WriteLine(message);
                 else new ConfirmDialog(message, "", AppMainWindow.LocStatic("Str_Btn_OK"), installer: true, notice: true).ShowDialog();
                 return KillerFamily.Deployment.InstallerExitCodes.FromException(ex);
+            }
+            finally
+            {
+                if (taskbarStopped && !removed && File.Exists(MachineInstallExe)) Desktop.DesktopSession.Start(MachineInstallExe);
             }
         }
 
@@ -962,7 +998,8 @@ namespace KillerShell
                     try { File.Delete(DesktopLnk); }
                     catch (DirectoryNotFoundException) { /* The desktop folder is already absent. */ }
                     Services.CommandLinePath.UnregisterRequired(targetDir, machine);
-                    if (!KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false))
+                    if (!KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false)
+                        || !KillerFamily.Deployment.StartupRegistration.Set(Desktop.DesktopSession.RunEntry, false))
                         throw new UnauthorizedAccessException();
                     if (!UnregisterAssociations(machine)) throw new UnauthorizedAccessException();
                     if (machine) UnregisterAssociations(machine: false);

@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 任务栏反复出现故障，因此已将其关闭。您可以在“应用设置”中重新打开它。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
     <sys:String x:Key="Str_Settings_Associations">文件关联</sys:String>

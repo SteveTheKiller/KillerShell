@@ -371,6 +371,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
   <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
+  <sys:String x:Key="Str_Taskbar_Stopped">Thanh tác vụ KillerShell liên tục gặp lỗi nên đã bị tắt. Bạn có thể bật lại trong Cài đặt ứng dụng.</sys:String>
   <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
   <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
   <sys:String x:Key="Str_Settings_Associations">Liên kết tệp</sys:String>

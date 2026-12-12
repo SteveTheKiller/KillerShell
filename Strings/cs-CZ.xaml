@@ -304,6 +304,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Hlavní panel KillerShell opakovaně selhával, proto byl vypnut. Znovu ho můžete zapnout v Nastavení aplikace.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Přiřazení souborů</sys:String>

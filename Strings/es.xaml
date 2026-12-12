@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">Configuración de la aplicación</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">La barra de tareas de KillerShell fallaba una y otra vez, así que se ha desactivado. Puede volver a activarla en Configuración de la aplicación.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicio</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamiento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Asociaciones de archivo</sys:String>

@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell görev çubuğu sürekli hata verdiği için kapatıldı. Uygulama Ayarları'ndan yeniden açabilirsiniz.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dosya ilişkilendirmeleri</sys:String>

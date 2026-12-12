@@ -391,6 +391,7 @@
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
     <sys:String x:Key="Str_Settings_Title">הגדרות היישום</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">שורת המשימות של KillerShell קרסה שוב ושוב, ולכן היא כובתה. אפשר להפעיל אותה מחדש בהגדרות היישום.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
     <sys:String x:Key="Str_Settings_Associations">שיוכי קבצים</sys:String>

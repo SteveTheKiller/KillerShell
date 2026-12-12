@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell টাস্কবার ক্রমাগত বিকল হচ্ছিল, তাই সেটি বন্ধ করা হয়েছে। অ্যাপ সেটিংস থেকে আবার চালু করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ফাইল অ্যাসোসিয়েশন</sys:String>

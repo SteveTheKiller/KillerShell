@@ -249,6 +249,7 @@
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
     <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 工作列反覆發生問題，因此已關閉。您可以在「應用程式設定」中重新開啟。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
     <sys:String x:Key="Str_Settings_Associations">檔案關聯</sys:String>
