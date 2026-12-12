@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell görev çubuğu sürekli hata verdiği için kapatıldı. Uygulama Ayarları'ndan yeniden açabilirsiniz.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Görev çubuğu</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell görev çubuğunu göster</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S klavyeyi görev çubuğuna taşır.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Bunu yönetici olarak çalışmayan bir KillerShell penceresinden açın.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitör {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitör {0} (ana), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Başlat</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dosya ilişkilendirmeleri</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell'i "Birlikte aç" listesine, Varsayılan uygulamalara ve klasörlerin sağ tık menüsüne ekler.</sys:String>

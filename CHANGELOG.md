@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.0] - Unreleased
 
-1.8.0 turns the two fixed panes into a tiling layout you build by dragging tabs, and adds a search for the app's tools to the title bar.
+1.8.0 turns the two fixed panes into a tiling layout you build by dragging tabs, adds a search for the app's tools to the title bar, and brings a KillerShell taskbar you can turn on.
 
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
@@ -24,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
+- Show the KillerShell taskbar, under Taskbar in App Settings, puts a bar along the bottom of each monitor you choose. It's off until you turn it on, and the Windows taskbar stays where it is. Each bar has the date and time and a button for every window on its monitor: click to switch or minimize, middle-click to close. The KillerShell button opens a new window, a terminal, the process list, the settings or the Windows Start menu. Win+Alt+S moves the keyboard to the bar.
 
 ## [1.7.3] - 2026-12-10
 

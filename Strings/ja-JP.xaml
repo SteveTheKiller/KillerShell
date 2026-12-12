@@ -306,6 +306,13 @@
     <sys:String x:Key="Str_Settings_Title">アプリの設定</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell のタスク バーで問題が繰り返し発生したため、オフにしました。「アプリの設定」でもう一度オンにできます。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">タスク バー</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell のタスク バーを表示する</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S でキーボード操作をタスク バーに移します。</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">管理者として実行していない KillerShell ウィンドウからオンにしてください。</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">モニター {0}、{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">モニター {0} (メイン)、{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows スタート</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ファイルの関連付け</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell を「プログラムから開く」、既定のアプリ、フォルダーの右クリック メニューに追加します。</sys:String>

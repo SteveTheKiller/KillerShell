@@ -54,6 +54,7 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
+            Assert.Same(Named(dialog, "SettingsLeft"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarScreens" }).Parent);
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");

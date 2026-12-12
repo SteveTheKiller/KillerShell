@@ -111,7 +111,9 @@ namespace KillerShell.Desktop
 
         /// <summary>The failure list both processes add to.</summary>
         internal static FailureLog Failures()
-            => new(() => App.GetSetting("DesktopFailures"), value => App.SetSetting("DesktopFailures", value), () => DateTime.UtcNow);
+            => new(() => App.GetSetting(FailuresSetting), value => App.SetSetting(FailuresSetting, value), () => DateTime.UtcNow);
+
+        internal const string FailuresSetting = "DesktopFailures";
 
         /// <summary>Too many failures: the taskbar goes off and one KillerShell window says so.</summary>
         internal static void GiveUp(string image)

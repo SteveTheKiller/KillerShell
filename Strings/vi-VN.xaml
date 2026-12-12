@@ -373,6 +373,13 @@
   <sys:String x:Key="Str_Settings_Title">Cài đặt ứng dụng</sys:String>
   <sys:String x:Key="Str_Taskbar_Stopped">Thanh tác vụ KillerShell liên tục gặp lỗi nên đã bị tắt. Bạn có thể bật lại trong Cài đặt ứng dụng.</sys:String>
   <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
+  <sys:String x:Key="Str_Settings_Taskbar">Thanh tác vụ</sys:String>
+  <sys:String x:Key="Str_Taskbar_Show">Hiện thanh tác vụ KillerShell</sys:String>
+  <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S chuyển bàn phím đến đó.</sys:String>
+  <sys:String x:Key="Str_Taskbar_NotAdmin">Hãy bật mục này từ một cửa sổ KillerShell không chạy với quyền quản trị viên.</sys:String>
+  <sys:String x:Key="Str_Taskbar_Monitor">Màn hình {0}, {1}</sys:String>
+  <sys:String x:Key="Str_Taskbar_MainMonitor">Màn hình {0} (chính), {1}</sys:String>
+  <sys:String x:Key="Str_Taskbar_WindowsStart">Bắt đầu của Windows</sys:String>
   <sys:String x:Key="Str_Settings_Behavior">Hành vi</sys:String>
   <sys:String x:Key="Str_Settings_Associations">Liên kết tệp</sys:String>
   <sys:String x:Key="Str_Assoc_Intro">Thêm KillerShell vào "Mở bằng", Ứng dụng mặc định và menu chuột phải của thư mục.</sys:String>

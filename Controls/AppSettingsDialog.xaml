@@ -153,6 +153,16 @@
                                 <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
+
+                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="TaskbarRows">
+                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
+                            <!-- One box per monitor while the taskbar is on (Shell/AppSettings.cs). -->
+                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
+                        </StackPanel>
                     </StackPanel>
 
                     <!-- File associations. Registering and DEFAULTING are two different things and this

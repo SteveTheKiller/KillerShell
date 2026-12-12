@@ -164,6 +164,7 @@ namespace KillerShell.Desktop
                 using var self = Process.GetCurrentProcess();   // frozen, and nobody is left to end it
                 self.Kill();
             }) { IsBackground = true, Name = "Desktop bar watch" }.Start();
+            Bars.Start(app);
             return true;
         }
 

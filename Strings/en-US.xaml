@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">App Settings</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">The KillerShell taskbar kept failing, so it was turned off. You can turn it back on in App Settings.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Taskbar</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Show the KillerShell taskbar</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S moves the keyboard to it.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Turn this on from a KillerShell window that isn't running as administrator.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (main), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_Settings_Associations">File associations</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Adds KillerShell to Open with, Default apps and the folder right-click menu.</sys:String>

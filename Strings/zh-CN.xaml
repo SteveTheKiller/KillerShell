@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 任务栏反复出现故障，因此已将其关闭。您可以在“应用设置”中重新打开它。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">任务栏</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">显示 KillerShell 任务栏</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">按 Win+Alt+S 可将键盘焦点移到任务栏。</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">请在未以管理员身份运行的 KillerShell 窗口中打开此选项。</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">显示器 {0}，{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">显示器 {0}（主），{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 开始菜单</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行为</sys:String>
     <sys:String x:Key="Str_Settings_Associations">文件关联</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">将 KillerShell 加入“打开方式”、默认应用和文件夹右键菜单。</sys:String>

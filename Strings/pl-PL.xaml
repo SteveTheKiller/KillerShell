@@ -399,6 +399,13 @@
     <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">Pasek zadań KillerShell ciągle ulegał awarii, więc został wyłączony. Możesz go ponownie włączyć w Ustawieniach aplikacji.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Pasek zadań</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Pokaż pasek zadań KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S przenosi na niego klawiaturę.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Włącz tę opcję w oknie KillerShell, które nie działa jako administrator.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (główny), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Start systemu Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Zachowanie</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Skojarzenia plików</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Dodaje KillerShell do „Otwórz za pomocą”, Aplikacji domyślnych i menu prawego przycisku folderów.</sys:String>

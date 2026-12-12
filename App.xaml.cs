@@ -52,7 +52,7 @@ namespace KillerShell
             catch { /* an older framework without the switch: the selection just stays as it was */ }
         }
 
-        private const string RegKey = @"Software\KillerShell";
+        internal const string RegKey = @"Software\KillerShell";
 
         // ============================================================
         // Paths (install system ported from KillerScan)

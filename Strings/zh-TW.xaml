@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">應用程式設定</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 工作列反覆發生問題，因此已關閉。您可以在「應用程式設定」中重新開啟。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">啟動</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">工作列</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">顯示 KillerShell 工作列</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">按 Win+Alt+S 可將鍵盤焦點移到工作列。</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">請在未以系統管理員身分執行的 KillerShell 視窗中開啟此選項。</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">顯示器 {0}，{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">顯示器 {0}（主要），{1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 開始功能表</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">行為</sys:String>
     <sys:String x:Key="Str_Settings_Associations">檔案關聯</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">將 KillerShell 加入「開啟方式」、預設應用程式和資料夾右鍵選單。</sys:String>

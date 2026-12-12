@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">Die KillerShell-Taskleiste ist wiederholt ausgefallen und wurde deshalb ausgeschaltet. Sie können sie in den App-Einstellungen wieder einschalten.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Taskleiste</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell-Taskleiste anzeigen</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S setzt die Tastatur darauf.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Schalten Sie dies in einem KillerShell-Fenster ein, das nicht als Administrator läuft.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (Hauptmonitor), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows-Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dateizuordnungen</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Fügt KillerShell zu „Öffnen mit“, den Standard-Apps und dem Rechtsklickmenü von Ordnern hinzu.</sys:String>

@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">إعدادات التطبيق</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">تكرر تعطل شريط مهام KillerShell، لذلك تم إيقافه. يمكنك تشغيله مجددًا من إعدادات التطبيق.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">شريط المهام</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">إظهار شريط مهام KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">ينقل Win+Alt+S لوحة المفاتيح إليه.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">شغّل هذا الخيار من نافذة KillerShell لا تعمل كمسؤول.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">الشاشة {0}، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">الشاشة {0} (الرئيسية)، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">قائمة ابدأ في Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ارتباطات الملفات</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">يضيف KillerShell إلى فتح باستخدام والتطبيقات الافتراضية وقائمة النقر بزر الماوس الأيمن للمجلد.</sys:String>

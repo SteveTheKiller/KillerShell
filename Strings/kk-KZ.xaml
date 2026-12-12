@@ -376,6 +376,13 @@
     <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell тапсырмалар тақтасы қайта-қайта істен шыққандықтан өшірілді. Оны «Қолданба параметрлері» бөлімінде қайта қосуға болады.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Тапсырмалар тақтасы</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell тапсырмалар тақтасын көрсету</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S пернетақтаны соған ауыстырады.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Мұны әкімші ретінде іске қосылмаған KillerShell терезесінен қосыңыз.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">{0}-монитор, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">{0}-монитор (негізгі), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Бастау мәзірі</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Файл сәйкестіктері</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell-ді "Мынамен ашу" мәзіріне, әдепкі қолданбаларға және қалталардың оң жақ мәзіріне қосады.</sys:String>

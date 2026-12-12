@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell টাস্কবার ক্রমাগত বিকল হচ্ছিল, তাই সেটি বন্ধ করা হয়েছে। অ্যাপ সেটিংস থেকে আবার চালু করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">টাস্কবার</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell টাস্কবার দেখান</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S চাপলে কীবোর্ড সেখানে যায়।</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">প্রশাসক হিসেবে চলছে না এমন একটি KillerShell উইন্ডো থেকে এটি চালু করুন।</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">মনিটর {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">মনিটর {0} (প্রধান), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows স্টার্ট</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ফাইল অ্যাসোসিয়েশন</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell-কে “দিয়ে খুলুন”, ডিফল্ট অ্যাপ এবং ফোল্ডারের ডান ক্লিক মেনুতে যোগ করে।</sys:String>

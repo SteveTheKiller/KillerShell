@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">تنظیمات برنامه</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">نوار وظیفه KillerShell پی‌درپی از کار می‌افتاد، بنابراین خاموش شد. می‌توانید آن را دوباره در تنظیمات برنامه روشن کنید.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">نوار وظیفه</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">نمایش نوار وظیفه KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S صفحه‌کلید را به آن می‌برد.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">این گزینه را از پنجره‌ای از KillerShell روشن کنید که به‌عنوان مدیر اجرا نشده باشد.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">نمایشگر {0}، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">نمایشگر {0} (اصلی)، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">منوی شروع Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
     <sys:String x:Key="Str_Settings_Associations">وابستگی فایل‌ها</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell را به Open with، Default apps و منوی کلیک راست پوشه‌ها اضافه می‌کند.</sys:String>

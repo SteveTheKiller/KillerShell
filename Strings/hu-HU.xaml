@@ -392,6 +392,13 @@
     <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">A KillerShell tálcája többször leállt, ezért ki lett kapcsolva. Az Alkalmazásbeállításokban újra bekapcsolható.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Tálca</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">A KillerShell tálcájának megjelenítése</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">A Win+Alt+S a tálcára viszi a billentyűzetet.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Olyan KillerShell-ablakból kapcsolja be, amely nem rendszergazdaként fut.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">{0}. monitor, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">{0}. monitor (fő), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start menü</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Fájltársítások</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Hozzáadja a KillerShellt a „Megnyitás ezzel” listához, az Alapértelmezett alkalmazásokhoz és a mappák jobb gombos menüjéhez.</sys:String>

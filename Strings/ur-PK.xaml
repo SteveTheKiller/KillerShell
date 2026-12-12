@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">ایپ کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell ٹاسک بار مسلسل ناکام ہو رہی تھی، اس لیے اسے بند کر دیا گیا۔ آپ اسے ایپ کی ترتیبات میں دوبارہ آن کر سکتے ہیں۔</sys:String>
     <sys:String x:Key="Str_Settings_Startup">آغاز</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">ٹاسک بار</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell ٹاسک بار دکھائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S کی بورڈ کو اس پر لے جاتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">اسے KillerShell کی ایسی ونڈو سے آن کریں جو ایڈمنسٹریٹر کے طور پر نہ چل رہی ہو۔</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">مانیٹر {0}، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">مانیٹر {0} (مرکزی)، {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows اسٹارٹ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">برتاؤ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">فائل ایسوسی ایشنز</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell کو اس کے ساتھ کھولیں، طے شدہ ایپس اور فولڈر کے رائٹ کلک مینیو میں شامل کرتا ہے۔</sys:String>

@@ -251,6 +251,13 @@
     <sys:String x:Key="Str_Settings_Title">Configuración de la aplicación</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">La barra de tareas de KillerShell fallaba una y otra vez, así que se ha desactivado. Puede volver a activarla en Configuración de la aplicación.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicio</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Barra de tareas</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Mostrar la barra de tareas de KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S lleva el teclado a ella.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Actívela desde una ventana de KillerShell que no se ejecute como administrador.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principal), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Inicio de Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamiento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Asociaciones de archivo</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Añade KillerShell a «Abrir con», Aplicaciones predeterminadas y el menú del clic derecho de las carpetas.</sys:String>

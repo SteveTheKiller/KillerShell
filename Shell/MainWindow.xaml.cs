@@ -245,6 +245,7 @@ namespace KillerShell.Shell
                 ApplyStartupShell();    // and open the shell an elevated relaunch asked for
                 ApplyStartupTearOut();  // TabTearOut.cs - or the Processes/document tab a tear-out asked for
                 ApplyConsoleHandoff();  // ConsoleHandoff.cs - or the console program Windows handed over
+                ApplyStartupSettings(); // AppSettings.cs - or App Settings, asked for from the taskbar
 
                 // Once after an update, the new version's changelog (Shell/WhatsNew.cs), ahead of
                 // the update check. Queued for every window so both settings boxes read the saved

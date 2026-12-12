@@ -1,7 +1,10 @@
+using System;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
 using KillerShell.Controls;
+using KillerShell.Desktop;
 using KillerShell.Features.About;
 
 // APP-OWNED: the App Settings window (Controls/AppSettingsDialog.xaml), opened by Ctrl+, or the
@@ -42,6 +45,8 @@ namespace KillerShell.Shell
             // Ask before recycling a folder. This is the only way back after the delete prompt's
             // don't-ask-again box has been ticked.
             dlg.ConfirmFolderDeleteBox.Click += (_, _) => ConfirmFolderDelete = dlg.ConfirmFolderDeleteBox.IsChecked == true;   // FileCommands.cs
+            dlg.TaskbarBox.Checked += TaskbarBox_Changed;     // not Click: Narrator ticks a box without one
+            dlg.TaskbarBox.Unchecked += TaskbarBox_Changed;
             dlg.AssocRegisterBtn.Click += AssocToggle_Click;     // AssociationsCard.cs
             dlg.AssocSettingsBtn.Click += AssocSettings_Click;
             dlg.ClearDataButton.Click += ClearData_Click;
@@ -67,7 +72,65 @@ namespace KillerShell.Shell
             _about.ShowSettings();                                 // Features/About/AboutController.Extras.cs
             SyncWhatsNewChecks();                                  // WhatsNew.cs
             dlg.ConfirmFolderDeleteBox.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
+            SyncTaskbarRows();
             SyncAssocCard();                                       // AssociationsCard.cs
+        }
+
+        /// <summary>Opens the window when KillerShell was started with --settings, as the KillerShell
+        /// taskbar's menu does.</summary>
+        private void ApplyStartupSettings()
+        {
+            if (Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--settings", StringComparison.OrdinalIgnoreCase)))
+                Dispatcher.BeginInvoke(new Action(ShowAppSettings), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+        }
+
+        // ---- The KillerShell taskbar (Desktop/) ----
+
+        private async void TaskbarBox_Changed(object sender, RoutedEventArgs e)
+        {
+            if (_appSettings is not { } dlg) return;
+            bool on = dlg.TaskbarBox.IsChecked == true;
+            if (on == TaskbarSwitch.IsOn) return;   // SyncTaskbarRows showing what is already so
+            dlg.TaskbarBox.IsEnabled = false;   // until the taskbar has really come or gone
+            await System.Threading.Tasks.Task.Run(() => TaskbarSwitch.Set(on));
+            SyncTaskbarRows();
+        }
+
+        private void SyncTaskbarRows()
+        {
+            if (_appSettings is not { } dlg) return;
+            bool on = TaskbarSwitch.IsOn, allowed = on || TaskbarSwitch.CanTurnOn;
+            dlg.TaskbarBox.IsChecked = on;
+            dlg.TaskbarBox.IsEnabled = allowed;
+            dlg.TaskbarNote.Text = Loc(allowed ? "Str_Taskbar_Keyboard" : "Str_Taskbar_NotAdmin");
+            System.Windows.Automation.AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
+
+            dlg.TaskbarScreens.Children.Clear();
+            var screens = DesktopNative.Screens();
+            if (!on || screens.Count < 2) return;
+            var chosen = BarScreens.Pick(screens, App.GetSetting(BarScreens.Setting));
+            foreach (var screen in screens.OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase))
+            {
+                var (width, height) = DesktopNative.ResolutionOf(screen);
+                var box = new CheckBox
+                {
+                    IsChecked = chosen.Contains(screen),
+                    Style = (Style)dlg.FindResource("SettingsCheck"),
+                    Content = new TextBlock
+                    {
+                        Text = string.Format(Loc(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),
+                            screen.Device.TrimStart('\\', '.').Replace("DISPLAY", ""), width + " x " + height),
+                        TextWrapping = TextWrapping.Wrap,
+                    },
+                };
+                box.SetResourceReference(ForegroundProperty, "TextBrush");
+                // The taskbar watches the settings and moves by itself (Desktop/Bars.cs).
+                void Choose(object? _, RoutedEventArgs __) => App.SetSetting(BarScreens.Setting, BarScreens.Choose(
+                    DesktopNative.Screens(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
+                box.Checked += Choose;
+                box.Unchecked += Choose;
+                dlg.TaskbarScreens.Children.Add(box);
+            }
         }
 
         /// <summary>Clear all Data. Wipes every saved preference and the temp files extracted from

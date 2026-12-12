@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>The Windows calls the taskbar makes about screens, scaling and its own edge.</summary>
+    internal static class DesktopNative
+    {
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct Rect
+        {
+            internal int Left, Top, Right, Bottom;
+            internal readonly int Width => Right - Left;
+            internal readonly int Height => Bottom - Top;
+        }
+
+        /// <summary>One screen, in real pixels. Device (\\.\DISPLAY1) is renumbered as screens come and
+        /// go; Id names the monitor and the socket it is plugged into, so it is what gets saved.</summary>
+        internal sealed record Screen(IntPtr Handle, string Device, string Id, Rect Bounds, Rect WorkArea, bool IsMain);
+
+        internal const int AbmNew = 0, AbmRemove = 1, AbmQueryPos = 2, AbmSetPos = 3;
+        internal const int AbnPosChanged = 1, AbnFullScreenApp = 2;
+        internal const int EdgeBottom = 3;
+
+        [StructLayout(LayoutKind.Sequential)]
+        internal struct AppBarData
+        {
+            internal int Size;
+            internal IntPtr Window;
+            internal int Callback;
+            internal int Edge;
+            internal Rect Bounds;
+            internal IntPtr Parameter;
+        }
+
+        /// <summary>Has this process draw each window at its own screen's scaling. Only works before WPF
+        /// loads (EntryPoint.cs).</summary>
+        internal static void UseEachScreensScaling() => SetProcessDpiAwarenessContext(new IntPtr(-4));   // per monitor, version 2
+
+        internal static double ScaleOf(IntPtr window) => GetDpiForWindow(window) is var dpi && dpi > 0 ? dpi / 96.0 : 1;
+
+        internal static IReadOnlyList<Screen> Screens()
+        {
+            var screens = new List<Screen>();
+            EnumDisplayMonitors(IntPtr.Zero, IntPtr.Zero, (IntPtr monitor, IntPtr _, ref Rect _, IntPtr _) =>
+            {
+                var info = new MonitorInfo { Size = Marshal.SizeOf(typeof(MonitorInfo)) };
+                if (GetMonitorInfo(monitor, ref info))
+                    screens.Add(new Screen(monitor, info.Device, IdOf(info.Device), info.Bounds, info.WorkArea, (info.Flags & 1) != 0));
+                return true;
+            }, IntPtr.Zero);
+            return screens;
+        }
+
+        private static string IdOf(string device)
+        {
+            var display = new DisplayDevice { Size = Marshal.SizeOf(typeof(DisplayDevice)) };
+            return EnumDisplayDevices(device, 0, ref display, 1) && display.Id.Length > 0 ? display.Id : device;
+        }
+
+        /// <summary>A screen's resolution. Asked of the display itself, because Windows gives a window
+        /// that isn't scaled per monitor adjusted sizes for the others.</summary>
+        internal static (int Width, int Height) ResolutionOf(Screen screen)
+        {
+            var mode = new DisplayMode { Size = (short)Marshal.SizeOf(typeof(DisplayMode)) };
+            return EnumDisplaySettings(screen.Device, -1, ref mode) ? (mode.Width, mode.Height) : (screen.Bounds.Width, screen.Bounds.Height);
+        }
+
+        /// <summary>Presses and lets go of the Windows key, which is how anything but Explorer opens Start.</summary>
+        internal static void PressWindowsKey()
+        {
+            var down = new Input { Type = 1, Key = 0x5B };
+            var up = new Input { Type = 1, Key = 0x5B, Flags = 2 };
+            SendInput(2, [down, up], Marshal.SizeOf(typeof(Input)));
+        }
+
+        internal static long ExtendedStyle(IntPtr window) => GetWindowLongPtr(window, -20).ToInt64();
+
+        internal static void AddExtendedStyle(IntPtr window, long style)
+            => SetWindowLongPtr(window, -20, new IntPtr(ExtendedStyle(window) | style));
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct MonitorInfo
+        {
+            internal int Size;
+            internal Rect Bounds, WorkArea;
+            internal int Flags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] internal string Device;
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DisplayDevice
+        {
+            internal int Size;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] internal string Name;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] internal string Description;
+            internal int State;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] internal string Id;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] internal string Key;
+        }
+
+        // DEVMODEW, with only the members read here.
+        [StructLayout(LayoutKind.Explicit, Size = 220)]
+        private struct DisplayMode
+        {
+            [FieldOffset(68)] internal short Size;
+            [FieldOffset(172)] internal int Width;
+            [FieldOffset(176)] internal int Height;
+        }
+
+        // INPUT on 64-bit Windows, with its keyboard member. 40 bytes, the size of the mouse one.
+        [StructLayout(LayoutKind.Explicit, Size = 40)]
+        private struct Input
+        {
+            [FieldOffset(0)] internal int Type;
+            [FieldOffset(8)] internal ushort Key;
+            [FieldOffset(12)] internal int Flags;
+        }
+
+        private delegate bool MonitorCallback(IntPtr monitor, IntPtr dc, ref Rect bounds, IntPtr parameter);
+
+        [DllImport("user32.dll")] private static extern bool SetProcessDpiAwarenessContext(IntPtr context);
+        [DllImport("user32.dll")] private static extern int GetDpiForWindow(IntPtr window);
+        [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(IntPtr dc, IntPtr clip, MonitorCallback callback, IntPtr parameter);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool EnumDisplayDevices(string device, int index, ref DisplayDevice display, int flags);
+        [DllImport("user32.dll", EntryPoint = "EnumDisplaySettingsW", CharSet = CharSet.Unicode)] private static extern bool EnumDisplaySettings(string device, int mode, ref DisplayMode settings);
+        [DllImport("user32.dll")] internal static extern bool RegisterHotKey(IntPtr window, int id, int modifiers, int key);
+        [DllImport("user32.dll")] private static extern int SendInput(int count, Input[] inputs, int size);
+        [DllImport("user32.dll")] internal static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] internal static extern bool SetForegroundWindow(IntPtr window);
+        [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr window, int index);
+        [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLongPtr(IntPtr window, int index, IntPtr value);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] internal static extern int RegisterWindowMessage(string name);
+        [DllImport("user32.dll")] internal static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, int flags);
+        [DllImport("shell32.dll")] internal static extern IntPtr SHAppBarMessage(int message, ref AppBarData data);
+    }
+}

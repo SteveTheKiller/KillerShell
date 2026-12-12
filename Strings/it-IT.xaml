@@ -374,6 +374,13 @@
     <sys:String x:Key="Str_Settings_Title">Impostazioni app</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">La barra delle applicazioni di KillerShell continuava a bloccarsi, quindi è stata disattivata. Puoi riattivarla in Impostazioni app.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Barra delle applicazioni</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Mostra la barra delle applicazioni di KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S vi porta la tastiera.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Attivala da una finestra di KillerShell non eseguita come amministratore.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principale), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Start di Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Associazioni file</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Aggiunge KillerShell ad "Apri con", alle App predefinite e al menu del clic destro delle cartelle.</sys:String>

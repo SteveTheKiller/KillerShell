@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">Appinställningar</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShells aktivitetsfält slutade fungera gång på gång och har stängts av. Du kan slå på det igen i Appinställningar.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Aktivitetsfält</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Visa KillerShells aktivitetsfält</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S flyttar tangentbordet dit.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Slå på detta från ett KillerShell-fönster som inte körs som administratör.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Skärm {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Skärm {0} (huvudskärm), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Filassociationer</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Lägger till KillerShell i "Öppna med", Standardappar och högerklicksmenyn för mappar.</sys:String>

@@ -376,6 +376,13 @@
     <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">Панель задач KillerShell несколько раз подряд давала сбой, поэтому она отключена. Включить её снова можно в параметрах приложения.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">Панель задач</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">Показывать панель задач KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S переводит на неё клавиатуру.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">Включите это в окне KillerShell, запущенном без прав администратора.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">Монитор {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">Монитор {0} (основной), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведение</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Сопоставления файлов</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Добавляет KillerShell в "Открыть с помощью", приложения по умолчанию и контекстное меню папок.</sys:String>

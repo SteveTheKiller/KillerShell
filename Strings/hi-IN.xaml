@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">ऐप सेटिंग</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell टास्कबार लगातार विफल हो रहा था, इसलिए उसे बंद कर दिया गया। आप उसे ऐप सेटिंग में फिर से चालू कर सकते हैं।</sys:String>
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">टास्कबार</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">KillerShell टास्कबार दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S कीबोर्ड को उस पर ले जाता है।</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">इसे ऐसी KillerShell विंडो से चालू करें जो व्यवस्थापक के रूप में नहीं चल रही हो।</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">मॉनिटर {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">मॉनिटर {0} (मुख्य), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">Windows प्रारंभ</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
     <sys:String x:Key="Str_Settings_Associations">फ़ाइल संबद्धताएँ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell को इसके साथ खोलें, डिफ़ॉल्ट ऐप और फ़ोल्डर के राइट-क्लिक मेनू में जोड़ता है।</sys:String>

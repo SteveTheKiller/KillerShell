@@ -393,6 +393,13 @@
     <sys:String x:Key="Str_Settings_Title">הגדרות היישום</sys:String>
     <sys:String x:Key="Str_Taskbar_Stopped">שורת המשימות של KillerShell קרסה שוב ושוב, ולכן היא כובתה. אפשר להפעיל אותה מחדש בהגדרות היישום.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
+    <sys:String x:Key="Str_Settings_Taskbar">שורת המשימות</sys:String>
+    <sys:String x:Key="Str_Taskbar_Show">הצגת שורת המשימות של KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S מעביר אליה את המקלדת.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NotAdmin">יש להפעיל זאת מחלון KillerShell שאינו פועל כמנהל מערכת.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Monitor">צג {0}, {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_MainMonitor">צג {0} (ראשי), {1}</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsStart">תפריט התחל של Windows</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
     <sys:String x:Key="Str_Settings_Associations">שיוכי קבצים</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">מוסיף את KillerShell אל 'פתיחה באמצעות', 'יישומי ברירת מחדל' ותפריט הלחיצה הימנית של תיקיות.</sys:String>
