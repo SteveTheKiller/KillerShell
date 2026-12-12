@@ -39,6 +39,7 @@ namespace KillerShell.Services
     internal static class ToolSearchCatalog
     {
         internal const string Tools = "Tools", Terminal = "Terminal", Editor = "Editor";
+        internal const string FileSearch = "filesearch";
 
         private const int PerGroup = 8, MostResults = 15;
 
@@ -64,7 +65,7 @@ namespace KillerShell.Services
             new("newdocadmin", Editor, "Str_Rail_NewDocAdmin", "Str_Ks_NewDocAdmin", "admin elevated administrator text editor notepad hosts"),
             new("newfile", Editor, "Str_Rail_NewFileHere", "", "create text file"),
 
-            new("filesearch", "Search", "Str_Ks_SearchPanel", "Str_Ks_SearchPanel", "killersearch find files"),
+            new(FileSearch, "Search", "Str_ToolSearch_Files", "Str_Ks_SearchPanel", "killersearch find files search panel"),
             new("bookmarks", "Nav", "Str_Ks_Bookmarks", "Str_Ks_Bookmarks", "favorites saved folders"),
             new("newtab", "Tabs", "Str_Ks_NewTab", "Str_Ks_NewTab", "file browser explorer"),
             new("newwindow", "Tabs", "Str_Ks_NewWindow", "Str_Ks_NewWindow", ""),
@@ -106,6 +107,16 @@ namespace KillerShell.Services
                 .Take(MostResults)
                 .Select(match => match.Entry)
                 .ToList();
+        }
+
+        /// <summary>
+        /// The found rows with the file search always among them, because the title bar has no other
+        /// button for it. It leads the list of an empty box and follows whatever matched the text.
+        /// </summary>
+        internal static List<ToolSearchEntry> WithFileSearch(string query, List<ToolSearchEntry> found, IReadOnlyList<ToolSearchEntry> entries)
+        {
+            var files = entries.Where(entry => entry.Id == FileSearch && !found.Contains(entry));
+            return string.IsNullOrWhiteSpace(query) ? [.. files, .. found] : [.. found, .. files];
         }
     }
 }

@@ -175,8 +175,7 @@ public static class SearchFlyoutEscapeScenario
         var popup = (Popup)window.FindName("TitleSearchPopup");
         var help = (FrameworkElement)window.FindName("PatternHelpOverlay");
         var surface = (FrameworkElement)window.FindName("TitleSearchSurface");
-        ShellWindowFixture.Click(window, "SearchPanelBtn");
-        ShellWindowFixture.PumpUntil(() => popup.IsOpen);
+        ToolSearchBox.OpenFileSearch(window);
         ShellWindowFixture.Click(window, "PatternHelpButton");
         ShellWindowFixture.PumpUntil(() => help.Visibility == Visibility.Visible);
 

@@ -45,6 +45,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_ToolSearch">Eszközök keresése</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Nincs egyező eszköz vagy parancs</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Fájlok keresése</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Eszközök keresése  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">A keresőpanel megjelenítése vagy elrejtése (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">A mappafa megjelenítése vagy elrejtése</sys:String>

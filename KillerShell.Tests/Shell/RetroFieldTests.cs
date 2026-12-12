@@ -34,11 +34,9 @@ public static class RetroSearchRowScenario
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
-        var popup = (Popup)window.FindName("TitleSearchPopup");
         var surface = (FrameworkElement)window.FindName("TitleSearchSurface");
         var search = (FrameworkElement)window.FindName("SearchButton");
-        ShellWindowFixture.Click(window, "SearchPanelBtn");
-        ShellWindowFixture.PumpUntil(() => popup.IsOpen);
+        ToolSearchBox.OpenFileSearch(window);
 
         foreach (var (theme, field, action) in new[] { (Theme.SE98, 22.0, 23.0), (Theme.Dark, 32.0, 32.0), (Theme.SE98, 22.0, 23.0) })
         {

@@ -4,9 +4,9 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.7.4] - Unreleased
+## [1.8.0] - Unreleased
 
-1.7.4 turns the two fixed panes into a tiling layout you build by dragging tabs, and adds a search for the app's tools to the title bar.
+1.8.0 turns the two fixed panes into a tiling layout you build by dragging tabs, and adds a search for the app's tools to the title bar.
 
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
@@ -20,7 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
-- The wrench in the title bar opens a search for the admin tools, terminals, text editor and window commands. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
+- The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
 
 ## [1.7.3] - 2026-12-10
 

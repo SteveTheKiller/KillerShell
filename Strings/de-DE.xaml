@@ -311,6 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">abgelegt ({0})</sys:String>
     <sys:String x:Key="Str_ToolSearch">Werkzeuge suchen</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Keine passenden Werkzeuge oder Befehle</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Dateien suchen</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Werkzeuge suchen  (Strg+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Suchbereich ein- oder ausblenden  (Strg+Umschalt+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Ordnerbaum ein- oder ausblenden</sys:String>

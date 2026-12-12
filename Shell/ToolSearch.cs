@@ -17,10 +17,10 @@ using KillerShell.Services;
 namespace KillerShell.Shell
 {
     // ============================================================
-    // Tool search in the title bar, left of the file search. The wrench, Ctrl+K or Alt+K opens a
-    // box that grows out of it; typing lists matching tools and commands in a list under the box,
-    // with their shortcuts, and Enter or a click runs one. It is KillerPDF's tool search, with the
-    // wrench the rail's System tools button already wears, because the magnifier beside it searches files.
+    // Tool search in the title bar. The search button, Ctrl+K or Alt+K opens a box that grows out
+    // of the button and takes its place; typing lists matching tools and commands in a list under
+    // the box, with their shortcuts, and Enter or a click runs one. It is KillerPDF's tool search.
+    // The file search panel (SearchPanel.cs) has no button of its own, so its row is always listed.
     //
     // What is listed and how it ranks is ToolSearchCatalog (Services). Each row runs the same
     // handler its rail button or menu row runs.
@@ -54,8 +54,6 @@ namespace KillerShell.Shell
                 if (_toolSearchOpen && !ToolSearchInput.IsKeyboardFocusWithin) CloseToolSearch(restoreFocus: false);
             }));
         }
-
-        private void ToolSearchBtn_Click(object sender, RoutedEventArgs e) => ToggleToolSearch();
 
         private void ToolSearchInput_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -109,11 +107,9 @@ namespace KillerShell.Shell
             ToolSearchInput.Text = "";
             RefreshToolSearchResults();
 
-            // The box takes the place of both search buttons and leaves the wordmark alone in a narrow
-            // window. The file search is a row in the list, and its button is back when the box closes.
-            double fileSearch = SearchPanelBtn.ActualWidth + SearchPanelBtn.Margin.Left + SearchPanelBtn.Margin.Right;
-            double buttonWidth = ToolSearchBtn.ActualWidth + fileSearch;
-            double others = ((FrameworkElement)ToolSearchHost.Parent).ActualWidth - ToolSearchHost.ActualWidth - fileSearch;
+            // The box takes the search button's place and leaves the wordmark alone in a narrow window.
+            double buttonWidth = SearchPanelBtn.ActualWidth + SearchPanelBtn.Margin.Left + SearchPanelBtn.Margin.Right;
+            double others = ((FrameworkElement)ToolSearchHost.Parent).ActualWidth - ToolSearchHost.ActualWidth - buttonWidth;
             double logo = LogoBar.IsVisible ? LogoBar.ActualWidth : PlainTitle.ActualWidth;
             double room = ActualWidth - others - logo - 56;
             // In a narrow administrator window the tag steps aside, so the Close button stays in view
@@ -125,7 +121,6 @@ namespace KillerShell.Shell
                 _toolSearchHidTag = true;
             }
             double width = Math.Max(ToolSearchNarrowest, Math.Min(ToolSearchBoxWidth, room));
-            ToolSearchBtn.Visibility = Visibility.Collapsed;
             SearchPanelBtn.Visibility = Visibility.Collapsed;
             ToolSearchBox.Visibility = Visibility.Visible;
 
@@ -134,7 +129,7 @@ namespace KillerShell.Shell
             // Every row shows when the window is tall enough; a shorter one scrolls the list.
             ToolSearchScroll.MaxHeight = Math.Max(80, (ActualHeight - 80) / scale);
 
-            // The box grows out of the buttons, then the list drops from it.
+            // The box grows out of the button, then the list drops from it.
             if (SystemParameters.ClientAreaAnimation)
             {
                 var grow = new DoubleAnimation(buttonWidth, width, TimeSpan.FromMilliseconds(140))
@@ -168,7 +163,6 @@ namespace KillerShell.Shell
             ToolSearchBox.BeginAnimation(WidthProperty, null);
             ToolSearchBox.Width = 0;
             ToolSearchBox.Visibility = Visibility.Collapsed;
-            ToolSearchBtn.Visibility = Visibility.Visible;
             SearchPanelBtn.Visibility = Visibility.Visible;
             if (_toolSearchHidTag) ElevatedTag.Visibility = Visibility.Visible;
             _toolSearchHidTag = false;
@@ -331,8 +325,8 @@ namespace KillerShell.Shell
                 var none = ToolSearchText(Loc("Str_ToolSearch_None"), 12, "MutedTextBrush");
                 none.Margin = new Thickness(8, 6, 8, 6);
                 ToolSearchList.Children.Add(none);
-                return;
             }
+            shown = ToolSearchCatalog.WithFileSearch(ToolSearchInput.Text, shown, _toolSearchEntries);
             string? group = null;
             foreach (var entry in shown)
             {

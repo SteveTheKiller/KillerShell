@@ -81,7 +81,7 @@ namespace KillerShell.Shell
             _searchOpen = false;
             SearchPanelBtn.Tag = null;
             SearchPanelBtn.Content = "\uE721";
-            SearchPanelBtn.SetResourceReference(ToolTipProperty, "Str_TT_SearchPanel");
+            SearchPanelBtn.SetResourceReference(ToolTipProperty, "Str_TT_ToolSearch");
             TitleSearchSurface.BeginAnimation(OpacityProperty, null);
             TitleSearchSurface.Opacity = 0;
         }

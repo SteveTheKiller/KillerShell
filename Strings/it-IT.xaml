@@ -40,6 +40,7 @@
     <sys:String x:Key="Str_TT_Scope">Clicca per cambiare la cartella di ricerca  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_ToolSearch">Cerca strumenti</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Nessuno strumento o comando corrispondente</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Cerca file</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Cerca strumenti  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Mostra o nascondi il pannello di ricerca  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostra o nascondi l'albero delle cartelle</sys:String>

@@ -42,6 +42,7 @@
     <sys:String x:Key="Str_TT_Scope">Нажмите, чтобы сменить папку поиска  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_ToolSearch">Поиск инструментов</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Нет подходящих инструментов или команд</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Поиск файлов</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Поиск инструментов  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Показать или скрыть панель поиска  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Показать или скрыть дерево папок</sys:String>

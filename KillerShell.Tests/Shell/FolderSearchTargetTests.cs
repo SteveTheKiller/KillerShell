@@ -106,10 +106,7 @@ public static class ResultFolderSearchScopeScenario
         File.WriteAllText(Path.Combine(folderB, "needle-B.txt"), "sample");
         pane.Active.Groups[0].Terms[0].Pattern = "needle";
         pane.Tabs.Add(new SearchTab("Other folder B") { RootPath = folderB, CurrentFolder = folderB });
-        var scopeMenu = ((Button)window.FindName("SearchPanelBtn")).ContextMenu;
-        scopeMenu.IsOpen = true;
-        ((MenuItem)scopeMenu.Items[1]).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
-        scopeMenu.IsOpen = false;
+        ToolSearchBox.ChooseAllTabsScope(window);
         pane.Active.Results.Clear();
         var folder = new SearchResult { FilePath = folderA, FileName = "A", Directory = fixture.Root, IsDirectory = true };
         pane.Active.Results.Add(folder);
@@ -208,10 +205,7 @@ public static class SavedPlaceAllTabsSearchScenario
         File.WriteAllText(Path.Combine(folderB, "needle-B.txt"), "sample");
         pane.Active.Groups[0].Terms[0].Pattern = "needle";
         pane.Tabs.Add(new SearchTab("Other folder B") { RootPath = folderB, CurrentFolder = folderB });
-        var scopeMenu = ((Button)window.FindName("SearchPanelBtn")).ContextMenu;
-        scopeMenu.IsOpen = true;
-        ((MenuItem)scopeMenu.Items[1]).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
-        scopeMenu.IsOpen = false;
+        ToolSearchBox.ChooseAllTabsScope(window);
 
         SavedPlaceFolderSearchScenario.ChooseSavedPlaceSearch(window, folderA);
         ShellWindowFixture.Click(window, "SearchButton");

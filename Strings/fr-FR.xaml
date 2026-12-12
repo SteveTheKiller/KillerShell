@@ -311,6 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">déposés ({0})</sys:String>
     <sys:String x:Key="Str_ToolSearch">Rechercher des outils</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Aucun outil ni aucune commande ne correspond</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Rechercher des fichiers</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Rechercher des outils  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Afficher ou masquer le panneau de recherche  (Ctrl+Maj+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Afficher ou masquer l'arborescence des dossiers</sys:String>

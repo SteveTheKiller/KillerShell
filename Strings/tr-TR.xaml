@@ -311,6 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">bırakılan ({0})</sys:String>
     <sys:String x:Key="Str_ToolSearch">Araç ara</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Eşleşen araç veya komut yok</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Dosya ara</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Araç ara  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Arama panelini göster veya gizle  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Klasör ağacını göster veya gizle</sys:String>

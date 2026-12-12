@@ -79,9 +79,10 @@ public static class TitlebarContextScenario
 
         double paneWidth = right.ActualWidth;
         var search = (Button)window.FindName("SearchPanelBtn");
-        search.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        // The new tab takes the keyboard a moment after it opens, which would close the box again.
+        ShellWindowFixture.PumpUntil(() => right.IsKeyboardFocusWithin);
+        ToolSearchBox.OpenFileSearch(window);
         var popup = (Popup)window.FindName("TitleSearchPopup");
-        ShellWindowFixture.PumpUntil(() => popup.IsOpen);
         window.UpdateLayout();
         Assert.Equal(paneWidth, right.ActualWidth, 2);
         Assert.Equal(0, ((ColumnDefinition)window.FindName("SearchCol")).ActualWidth);
@@ -107,9 +108,9 @@ public static class TitlebarContextScenario
         }
         popup.IsOpen = false;
         window.ApplyAppScale(1);
-        search.ContextMenu.IsOpen = true;
-        Assert.Equal(3, search.ContextMenu.Items.Count);
-        foreach (MenuItem item in search.ContextMenu.Items) Assert.NotNull(item.Icon);
-        search.ContextMenu.IsOpen = false;
+        // The right-click card, filled the way its ContextMenuOpening fills it.
+        var card = window.SearchScopeCard(search.ContextMenu);
+        foreach (string scope in new[] { "window", "tabs", "computer" })
+            Assert.NotNull(KillerShell.Controls.CardMenus.TileButton(card, scope));
     }
 }

@@ -57,6 +57,23 @@ internal static class ToolSearchBox
         Assert.True(PaneKeyboardScenario.Raise(Input(window), Key.Enter, ModifierKeys.None).Handled);
         ShellWindowFixture.PumpUntil(() => !Popup(window).IsOpen);
     }
+
+    /// <summary>The file search the way a person opens it: the title bar's button, then the first tool listed.</summary>
+    internal static void OpenFileSearch(MainWindow window)
+    {
+        ShellWindowFixture.Click(window, "SearchPanelBtn");
+        ShellWindowFixture.PumpUntil(() => Popup(window).IsOpen);
+        Assert.Equal(ToolSearchCatalog.FileSearch, Rows(window)[0].Tag);
+        Assert.True(PaneKeyboardScenario.Raise(Input(window), Key.Enter, ModifierKeys.None).Handled);
+        ShellWindowFixture.PumpUntil(() => !Popup(window).IsOpen && ((Popup)window.FindName("TitleSearchPopup")).IsOpen);
+    }
+
+    /// <summary>The all-tabs tile of the button's right-click card, filled the way its ContextMenuOpening fills it.</summary>
+    internal static void ChooseAllTabsScope(MainWindow window)
+    {
+        var card = window.SearchScopeCard(((Button)window.FindName("SearchPanelBtn")).ContextMenu);
+        KillerShell.Controls.CardMenus.TileButton(card, "tabs")!.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+    }
 }
 
 public static class ToolSearchScenario
@@ -74,13 +91,13 @@ public static class ToolSearchScenario
         // An empty box lists the tools; Down moves on; Esc closes the box, gives the keyboard back
         // and is not read as the window's own Esc, which would offer to quit.
         ToolSearchBox.Open(window);
-        Assert.Equal("processes", ToolSearchBox.Rows(window)[0].Tag);
+        Assert.Equal(new[] { ToolSearchCatalog.FileSearch, "processes" }, ToolSearchBox.Rows(window).Take(2).Select(row => (string)row.Tag));
         Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.Down, ModifierKeys.None).Handled);
         Assert.Equal(Brushes.Transparent, ToolSearchBox.Rows(window)[0].Background);
         Assert.NotEqual(Brushes.Transparent, ToolSearchBox.Rows(window)[1].Background);
         Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.Escape, ModifierKeys.None).Handled);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen);
-        Assert.Equal(Visibility.Visible, ((Button)window.FindName("ToolSearchBtn")).Visibility);
+        Assert.Equal(Visibility.Visible, ((Button)window.FindName("SearchPanelBtn")).Visibility);
         Assert.Same(before, Keyboard.FocusedElement);
         Assert.True(window.IsVisible);
 
@@ -89,17 +106,21 @@ public static class ToolSearchScenario
         Assert.False(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.Back, ModifierKeys.None).Handled);
         Assert.False(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.A, ModifierKeys.Control).Handled);
         ToolSearchBox.Input(window).Text = "zzqx";
-        Assert.Empty(ToolSearchBox.Rows(window));
+        Assert.Equal(ToolSearchCatalog.FileSearch, Assert.Single(ToolSearchBox.Rows(window)).Tag);
         Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.K, ModifierKeys.Control).Handled);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen);
         Assert.Equal(tabs, window.Pane.Tabs.Count);
 
-        // Each title bar flyout closes the other.
-        ShellWindowFixture.Click(window, "SearchPanelBtn");
+        // The one button opens the tool search, whose first tool is the file search. While that is
+        // open the same button closes it, and each title bar flyout closes the other.
         var search = (Popup)window.FindName("TitleSearchPopup");
-        ShellWindowFixture.PumpUntil(() => search.IsOpen);
-        ShellWindowFixture.Click(window, "ToolSearchBtn");
-        ShellWindowFixture.PumpUntil(() => ToolSearchBox.Popup(window).IsOpen && !search.IsOpen);
+        ToolSearchBox.OpenFileSearch(window);
+        ShellWindowFixture.Click(window, "SearchPanelBtn");
+        ShellWindowFixture.PumpUntil(() => !search.IsOpen);
+        Assert.False(ToolSearchBox.Popup(window).IsOpen);
+        ToolSearchBox.OpenFileSearch(window);
+        ToolSearchBox.Open(window);
+        Assert.False(search.IsOpen);
         PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.S, ModifierKeys.Control | ModifierKeys.Shift);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen && search.IsOpen);
         // The panel hangs from its button, which was hidden until this moment.

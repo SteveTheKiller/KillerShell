@@ -228,7 +228,7 @@ internal sealed class SearchFlyoutLayoutProbe
 
     internal void Open()
     {
-        if (!Popup.IsOpen) ShellWindowFixture.Click(_window, "SearchPanelBtn");
+        if (!Popup.IsOpen) ToolSearchBox.OpenFileSearch(_window);
         Refresh();
         ShellWindowFixture.PumpUntil(() => Popup.IsOpen && Root.ActualHeight > 0 && Viewport.ActualHeight > 0 && Root.Opacity >= 0.99,
             diagnostic: () => "Popup open=" + Popup.IsOpen + "; opacity=" + Root.Opacity

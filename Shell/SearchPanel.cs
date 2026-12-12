@@ -62,7 +62,13 @@ namespace KillerShell.Shell
             return false;
         }
 
-        private void SearchPanel_Click(object sender, RoutedEventArgs e) => ToggleSearchPanel();
+        // The one search button opens the tool search, which lists this panel. While the panel is
+        // open the button is its X.
+        private void SearchPanel_Click(object sender, RoutedEventArgs e)
+        {
+            if (_searchOpen) ToggleSearchPanel();
+            else ToggleToolSearch();   // ToolSearch.cs
+        }
 
         internal void ToggleSearchPanel()
         {
@@ -81,6 +87,7 @@ namespace KillerShell.Shell
         {
             SearchPanelBtn.Tag = _searchOpen ? "on" : null;
             SearchPanelBtn.Content = _searchOpen ? "\uE8BB" : "\uE721";
+            SearchPanelBtn.SetResourceReference(ToolTipProperty, _searchOpen ? "Str_TT_SearchPanel" : "Str_TT_ToolSearch");
             SearchCol.Width = new GridLength(0);
             SearchCol.MinWidth = 0;
             UpdateTitleSearchSize();

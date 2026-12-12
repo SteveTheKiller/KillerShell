@@ -311,6 +311,7 @@
     <sys:String x:Key="Str_Tab_Dropped">soltados ({0})</sys:String>
     <sys:String x:Key="Str_ToolSearch">Buscar herramientas</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">No hay herramientas ni comandos que coincidan</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Buscar archivos</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Buscar herramientas  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Mostrar u ocultar el panel de búsqueda  (Ctrl+Mayús+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostrar u ocultar el árbol de carpetas</sys:String>

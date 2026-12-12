@@ -41,6 +41,7 @@
   <!-- Browsing (Browse.cs) -->
   <sys:String x:Key="Str_ToolSearch">Tìm công cụ</sys:String>
   <sys:String x:Key="Str_ToolSearch_None">Không có công cụ hoặc lệnh phù hợp</sys:String>
+  <sys:String x:Key="Str_ToolSearch_Files">Tìm tệp</sys:String>
   <sys:String x:Key="Str_TT_ToolSearch">Tìm công cụ  (Ctrl+K)</sys:String>
   <sys:String x:Key="Str_TT_SearchPanel">Hiện hoặc ẩn bảng tìm kiếm  (Ctrl+Shift+S)</sys:String>
   <sys:String x:Key="Str_TT_TreePanel">Hiện hoặc ẩn cây thư mục</sys:String>

@@ -49,6 +49,20 @@ public sealed class ToolSearchCatalogTests
     public void NonsenseFindsNothing()
         => Assert.Empty(ToolSearchCatalog.Find("zzqx", English()));
 
+    [Theory]
+    [InlineData("", 0)]          // an empty box starts with it
+    [InlineData("regedit", 1)]   // text that names another tool leaves it last
+    [InlineData("zzqx", 0)]
+    [InlineData("search for files", 0)]
+    public void TheFileSearchIsListedOnceWhateverIsTyped(string query, int place)
+    {
+        var entries = English();
+        var ids = ToolSearchCatalog.WithFileSearch(query, ToolSearchCatalog.Find(query, entries), entries)
+            .Select(entry => entry.Id).ToList();
+        Assert.Single(ids, ToolSearchCatalog.FileSearch);
+        Assert.Equal(place, ids.IndexOf(ToolSearchCatalog.FileSearch));
+    }
+
     [Fact]
     public void EveryEntryHasANameAndAnIdOfItsOwn()
     {

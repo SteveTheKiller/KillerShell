@@ -24,6 +24,7 @@
     <sys:String x:Key="Str_TT_Scope">Kliknutím změníte prohledávanou složku  (Ctrl+L)</sys:String>
     <sys:String x:Key="Str_ToolSearch">Hledat nástroje</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Žádné odpovídající nástroje ani příkazy</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Hledat soubory</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Hledat nástroje  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Zobrazit nebo skrýt panel hledání  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Zobrazit nebo skrýt strom složek</sys:String>

@@ -45,6 +45,7 @@
     <!-- Browsing (Browse.cs) -->
     <sys:String x:Key="Str_ToolSearch">Søk i verktøy</sys:String>
     <sys:String x:Key="Str_ToolSearch_None">Ingen samsvarende verktøy eller kommandoer</sys:String>
+    <sys:String x:Key="Str_ToolSearch_Files">Søk etter filer</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Søk i verktøy  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Vis eller skjul søkepanelet  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Vis eller skjul mappetreet</sys:String>
