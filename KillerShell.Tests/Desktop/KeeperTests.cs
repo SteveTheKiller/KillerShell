@@ -206,13 +206,14 @@ public sealed class DesktopRemovalTests
     public void AProcessThatHasOnlyJustStartedStillNamesItsExe()
     {
         string ping = Path.Combine(Environment.SystemDirectory, "PING.EXE");
-        for (int i = 0; i < 20; i++)
+        // Side by side, because a busy computer is slower to finish starting each one.
+        System.Threading.Tasks.Parallel.For(0, 400, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = 16 }, _ =>
         {
             using var process = Process.Start(new ProcessStartInfo(ping, "-n 120 127.0.0.1")
                 { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
             try { Assert.Equal(ping, UninstallRemoval.LoadedImage(process), ignoreCase: true); }
             finally { process.Kill(); process.WaitForExit(5000); }
-        }
+        });
     }
 
     [Fact]

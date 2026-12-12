@@ -127,18 +127,24 @@ namespace KillerShell.Services
         }
 
         /// <summary>The exe a process was started from. For its first few milliseconds a process has no
-        /// module list yet and .NET throws a null reference, so this asks again until it has one.</summary>
+        /// module list yet and .NET throws a null reference, or the list has ntdll.dll and not the exe, so
+        /// this asks again until the exe is there. QueryFullProcessImageName is never early, but it gives
+        /// the new name of an exe an update has renamed.</summary>
         internal static string? LoadedImage(Process process)
         {
-            for (int attempt = 0; ; attempt++)
+            for (int attempt = 0; attempt < 100; attempt++)
             {
-                try { return process.MainModule?.FileName; }
-                catch (NullReferenceException) when (attempt < 100)
+                try
                 {
-                    System.Threading.Thread.Sleep(20);
-                    process.Refresh();   // the empty list is kept until then
+                    string? image = process.MainModule?.FileName;
+                    if (!string.Equals(Path.GetExtension(image), ".dll", StringComparison.OrdinalIgnoreCase)) return image;
                 }
+                catch (NullReferenceException) { /* no list yet */ }
+                System.Threading.Thread.Sleep(20);
+                process.Refresh();   // the unfinished list is kept until then
             }
+            // Still no answer, so it can't be ruled out either.
+            throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
         }
 
         private static bool IsAuthenticatedCoordinator(Process candidate, Process? coordinator, string image)
