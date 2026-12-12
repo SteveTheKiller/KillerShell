@@ -1,0 +1,276 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Animation;
+using KillerShell.Services;
+
+namespace KillerShell.Controls
+{
+    /// <summary>
+    /// Lays the panes out the way its <see cref="PaneTree{T}"/> says, with a draggable divider in every gap. A pane
+    /// is added once and shown or hidden from then on, so no layout change rebuilds one or costs it a tab or a scroll
+    /// position. Which pane goes where is Shell/Tiling.cs's business.
+    /// </summary>
+    public sealed class PaneTiles : Panel
+    {
+        /// <summary>The gap between two panes, all of which grabs the divider.</summary>
+        internal const double Gap = 8;
+
+        /// <summary>The smallest a pane gets: a name and a column or two across, a few rows down.</summary>
+        internal static readonly Size LeastPane = new(300, 120);
+        internal static Size Least(FilePane pane) => LeastPane;
+
+        private const int SlideMs = 160;
+        private const double KeyStep = 10;
+
+        private PaneTree<FilePane>? _tree;
+        private readonly List<Thumb> _dividers = [];
+        private readonly Dictionary<FilePane, Rect> _drawn = [];
+        private Size _size;
+
+        internal PaneTree<FilePane> Tree => _tree ??= new PaneTree<FilePane>(InternalChildren.OfType<FilePane>().First());
+
+        /// <summary>The dividers on screen. Read by tests.</summary>
+        internal IReadOnlyList<Thumb> Dividers => _dividers;
+
+        // A panel laid out a fraction of a pixel short gets a layout clip that cuts the panes' shadows off
+        // (KillerFamily.Layout.UnclippedGrid has the same rule).
+        protected override Geometry? GetLayoutClip(Size layoutSlotSize)
+            => ClipToBounds ? base.GetLayoutClip(layoutSlotSize) : null;
+
+        // ── Changing the layout ─────────────────────────────────
+
+        /// <summary>
+        /// Changes the layout and slides the panes to their new places. A pane that was not on screen is uncovered
+        /// where it will stay, and <paramref name="leaving"/> is covered where it was; neither is squeezed on the way,
+        /// because a list that is laid out again at every width on the way down empties long before it is gone.
+        /// </summary>
+        internal void Change(Action<PaneTree<FilePane>> change, FilePane? leaving = null, bool animate = true)
+        {
+            var from = new Dictionary<FilePane, Rect>(_drawn);
+            change(Tree);
+            Start(from, leaving, animate);
+        }
+
+        /// <summary>Puts a whole saved layout on screen.</summary>
+        internal void Show(PaneTree<FilePane> tree)
+        {
+            _tree = tree;
+            Start([], null, animate: false);
+        }
+
+        private void Start(Dictionary<FilePane, Rect> from, FilePane? leaving, bool animate)
+        {
+            _edgeFrom = null;
+            animate &= IsVisible && from.Count > 0;
+            _from = animate ? from : null;
+            _leaving = animate && leaving != null && from.ContainsKey(leaving) ? leaving : null;
+            foreach (var pane in InternalChildren.OfType<FilePane>())
+                pane.Visibility = Tree.Contains(pane) || ReferenceEquals(pane, _leaving) ? Visibility.Visible : Visibility.Collapsed;
+            SyncDividers();
+
+            // Replacing the clock drops the old slide, whose Completed then never comes; everything it would have
+            // settled was set again above.
+            if (!animate) { Land(); return; }
+            var slide = new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(SlideMs)))
+                { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
+            slide.Completed += (_, _) => { if (ReferenceEquals(_from, from)) Land(); };
+            BeginAnimation(ProgressProperty, slide);
+        }
+
+        // ── The slide ───────────────────────────────────────────
+
+        private static readonly DependencyProperty ProgressProperty = DependencyProperty.Register(
+            "Progress", typeof(double), typeof(PaneTiles),
+            new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        private Dictionary<FilePane, Rect>? _from;
+        private FilePane? _leaving;
+
+        /// <summary>Ends a slide at once, with every pane where it was going.</summary>
+        internal void Land()
+        {
+            if (_leaving is { } gone && !Tree.Contains(gone)) gone.Visibility = Visibility.Collapsed;
+            _from = null;
+            _leaving = null;
+            BeginAnimation(ProgressProperty, null);
+            foreach (var pane in InternalChildren.OfType<FilePane>()) pane.ClearValue(ClipProperty);
+            InvalidateMeasure();
+        }
+
+        private static Rect Between(Rect a, Rect b, double at) => new(
+            a.X + (b.X - a.X) * at, a.Y + (b.Y - a.Y) * at,
+            a.Width + (b.Width - a.Width) * at, a.Height + (b.Height - a.Height) * at);
+
+        // What the moving panes leave uncovered of a pane that is coming or going. The shadow's reach is inside the
+        // clip, so a pane at the edge of the window keeps the shadow it casts over the footer while it slides.
+        private Geometry Uncovered(FilePane pane, Rect place)
+        {
+            const double shadow = 24;
+            var all = place;
+            all.Inflate(shadow, shadow);
+            Geometry clip = new RectangleGeometry(Local(all));
+            foreach (var pair in _drawn)
+            {
+                if (ReferenceEquals(pair.Key, pane) || _from == null || !_from.ContainsKey(pair.Key)
+                    || ReferenceEquals(pair.Key, _leaving)) continue;
+                var cover = pair.Value;
+                cover.Inflate(Gap, Gap);
+                clip = new CombinedGeometry(GeometryCombineMode.Exclude, clip, new RectangleGeometry(Local(cover)));
+            }
+            clip.Freeze();
+            return clip;
+
+            Rect Local(Rect r) { r.Offset(-place.X, -place.Y); return r; }
+        }
+
+        // ── The window edge ─────────────────────────────────────
+
+        private (PaneTree<FilePane> Tree, Size Size)? _edgeFrom;
+
+        /// <summary>
+        /// Set while the user drags the window's edge. The panes along that edge then take the change and the others
+        /// hold still; a snap, a maximize or the sidebar opening keeps every pane's share instead. Worked out from
+        /// where the drag began, so going in and back out again leaves the layout as it was.
+        /// </summary>
+        internal void SetEdgeDragging(bool dragging)
+        {
+            if (!dragging) _edgeFrom = null;
+            else if (_edgeFrom == null && _size.Width > 0 && _size.Height > 0) _edgeFrom = (Tree.Map(pane => pane), _size);
+        }
+
+        // ── Layout ──────────────────────────────────────────────
+
+        protected override Size MeasureOverride(Size availableSize)
+        {
+            var least = Tree.Minimum(Least, Gap);
+            var size = new Size(double.IsInfinity(availableSize.Width) ? least.Width : availableSize.Width,
+                double.IsInfinity(availableSize.Height) ? least.Height : availableSize.Height);
+            if (_edgeFrom is { } edge && size != _size)
+            {
+                _tree = edge.Tree.Map(pane => pane);
+                _tree.Absorb(new Rect(edge.Size), new Rect(size), Least, Gap);
+            }
+            _size = size;
+            var bars = Place(size);
+            foreach (var pair in _drawn) pair.Key.Measure(pair.Value.Size);
+            for (int i = 0; i < _dividers.Count; i++) _dividers[i].Measure(bars[i].Size);
+            // Nothing asked for: the panes fill what they are given, and the window's own minimum keeps that enough.
+            return default;
+        }
+
+        protected override Size ArrangeOverride(Size finalSize)
+        {
+            var bars = Place(finalSize);
+            foreach (var pair in _drawn)
+            {
+                if (_from != null)
+                {
+                    if (ReferenceEquals(pair.Key, _leaving) || !_from.ContainsKey(pair.Key)) pair.Key.Clip = Uncovered(pair.Key, pair.Value);
+                    else pair.Key.ClearValue(ClipProperty);
+                }
+                pair.Key.Arrange(pair.Value);
+            }
+            for (int i = 0; i < _dividers.Count; i++) _dividers[i].Arrange(bars[i]);
+            return finalSize;
+        }
+
+        // Works out where everything is drawn right now and points each divider at the gap it moves.
+        private List<Rect> Place(Size size)
+        {
+            var arrangement = Tree.Arrange(new Rect(size), Least, Gap);
+            double progress = _from == null ? 1 : (double)GetValue(ProgressProperty);
+            _drawn.Clear();
+            foreach (var pair in arrangement.Panes)
+            {
+                var to = Snap(pair.Value);
+                _drawn[pair.Key] = _from != null && _from.TryGetValue(pair.Key, out var was) ? Between(was, to, progress) : to;
+            }
+            if (_leaving != null && _from != null && !_drawn.ContainsKey(_leaving)) _drawn[_leaving] = _from[_leaving];
+
+            var bars = new List<Rect>();
+            for (int i = 0; i < _dividers.Count; i++)
+            {
+                var divider = arrangement.Dividers[i];
+                _dividers[i].Tag = divider;
+                _dividers[i].Cursor = divider.Columns ? Cursors.SizeWE : Cursors.SizeNS;
+                bars.Add(Snap(divider.Bounds));
+            }
+            return bars;
+        }
+
+        // Edges on whole pixels, worked out from the edge and not the size, so the gaps all come out the same.
+        private Rect Snap(Rect r)
+        {
+            var dpi = VisualTreeHelper.GetDpi(this);
+            double X(double v) => Math.Round(v * dpi.DpiScaleX) / dpi.DpiScaleX;
+            double Y(double v) => Math.Round(v * dpi.DpiScaleY) / dpi.DpiScaleY;
+            return new Rect(new Point(X(r.Left), Y(r.Top)), new Point(X(r.Right), Y(r.Bottom)));
+        }
+
+        // ── Dividers ────────────────────────────────────────────
+
+        // One per gap, which is always one fewer than the panes.
+        private void SyncDividers()
+        {
+            int wanted = Tree.Count - 1;
+            while (_dividers.Count > wanted)
+            {
+                InternalChildren.Remove(_dividers[^1]);
+                _dividers.RemoveAt(_dividers.Count - 1);
+            }
+            while (_dividers.Count < wanted)
+            {
+                var surface = new FrameworkElementFactory(typeof(Border));
+                surface.SetValue(Border.BackgroundProperty, Brushes.Transparent);
+                var divider = new Thumb
+                {
+                    Template = new ControlTemplate(typeof(Thumb)) { VisualTree = surface },
+                    Focusable = true,
+                    // It keeps focus after a drag, and the stock dotted focus box read as a dashed line between the panes.
+                    FocusVisualStyle = null,
+                };
+                divider.DragStarted += (_, _) => Land();
+                divider.DragDelta += (_, e) => Move(divider, e.HorizontalChange, e.VerticalChange);
+                divider.KeyDown += Divider_KeyDown;
+                SetZIndex(divider, 1);
+                _dividers.Add(divider);
+                InternalChildren.Add(divider);
+            }
+        }
+
+        private void Move(Thumb divider, double across, double down)
+        {
+            if (divider.Tag is not PaneTree<FilePane>.Divider gap) return;
+            var area = new Rect(_size);
+            var now = Tree.Arrange(area, Least, Gap).Dividers.First(d => ReferenceEquals(d.Branch, gap.Branch) && d.Index == gap.Index).Bounds;
+            // A Thumb reports the pointer against where it is drawn, and two moves can arrive before the next layout.
+            var drawn = VisualTreeHelper.GetOffset(divider);
+            Tree.MoveDivider(gap, gap.Columns ? drawn.X + across - now.X : drawn.Y + down - now.Y, area, Least, Gap);
+            InvalidateMeasure();
+        }
+
+        private void Divider_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers != ModifierKeys.None || sender is not Thumb { Tag: PaneTree<FilePane>.Divider gap } divider) return;
+            double step = e.Key switch
+            {
+                Key.Left when gap.Columns => -KeyStep,
+                Key.Right when gap.Columns => KeyStep,
+                Key.Up when !gap.Columns => -KeyStep,
+                Key.Down when !gap.Columns => KeyStep,
+                _ => 0,
+            };
+            if (step == 0) return;
+            // The layout mirrors with the language, and the arrow still has to move the divider its own way.
+            if (gap.Columns && FlowDirection == FlowDirection.RightToLeft) step = -step;
+            Move(divider, step, step);
+            e.Handled = true;
+        }
+    }
+}

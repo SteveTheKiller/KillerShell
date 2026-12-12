@@ -49,7 +49,7 @@ public static class SearchScopeRuntimeScenario
         Assert.False(search.IsBrowsing);
         Assert.Equal("needle.txt", search.Results[0].FileName);
 
-        ShellWindowFixture.SelectLayout(window, "PaneLeftRightBtn");
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.IsVisible && right.Active.IsBrowsing);
         window.FocusPane(right);
         window.FocusPane(left);

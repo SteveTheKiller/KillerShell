@@ -37,7 +37,6 @@ namespace KillerShell.Shell
         public MainWindow()
         {
             InitializeComponent();
-            Controls.ThemeMotif.SetSecondPane(RightPane, true);
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc,
                 () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmShutdown,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Shell"));
@@ -51,7 +50,7 @@ namespace KillerShell.Shell
             ApplyGrainTexture();                                // Chrome.cs
             Loaded += (_, _) => FadeInContent();                 // Chrome.cs
             // The tab tuck follows the monitor's scaling, known once the window is on screen and again when it
-            // moves to another monitor (DualPane.SetPaneMargin, KillerUI TabTuck).
+            // moves to another monitor (Tiling.SetPaneMargin, KillerUI TabTuck).
             Loaded += (_, _) => ApplyPaneMargins();
             DpiChanged += (_, _) => ApplyPaneMargins();
             UpdateThemeSwatchSelection();                        // ThemeFlyout.cs
@@ -78,18 +77,17 @@ namespace KillerShell.Shell
             {
                 RebuildFlyoutCards();                            // ThemeFlyout.cs
                 UpdateThemeSwatchSelection(); UpdateAccentStrip(animate: false); SyncTitleBarMetrics();
-                UpdateTabBar(); LeftPane?.RefreshPaneClip(); RightPane?.RefreshPaneClip();
+                UpdateTabBar();
+                foreach (var pane in AllPanes) pane.RefreshPaneClip();
                 SyncTreeFade();
                 Controls.TreeSideFade.Refresh(FolderTree);
                 SyncBookmarksEdgeFades();
-                SyncPaneLayoutDivider();
                 // Timed so one theme click prints this next to CrossfadeSwap's heavy work and the
                 // slow half of the pause before the fade can be identified instead of guessed at
                 // (ThemeFlyout.cs TimedStep). DEBUG only; a release build prints nothing.
                 Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background,
                     (Action)(() => TimedStep("RepaintIcons", RepaintIcons)));
             };
-            SyncPaneLayoutDivider();
 
             var ver = Assembly.GetExecutingAssembly()
                 .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "1.0.0";
@@ -176,7 +174,7 @@ namespace KillerShell.Shell
 
             // Results density used to be restored here (Density.cs) - it is per-pane now, one
             // more field on the same ViewState as zoom and column widths, so InitResultsView
-            // above restores it for both panes in the same pass.
+            // above restores it for every pane in the same pass.
 
             // Show-hidden and folders-on-top (ViewOptions.cs). Before nothing in particular -
             // they are read by the listing and the tree, both of which run later.
@@ -189,6 +187,7 @@ namespace KillerShell.Shell
             // Menubar hidden or showing (MenuBar.cs). After the panes exist and before the
             // first listing, so a hidden bar never flashes on screen at launch.
             InitMenuBar();
+            PanesReady();   // Tiling.cs - a pane opened from here on reads its own settings
 
             // Chosen typefaces for the app and the terminal (Fonts.cs). The app slot overrides
             // the MonoFont resource, so this only has to beat the first render, not any
@@ -203,6 +202,8 @@ namespace KillerShell.Shell
                 // Demo mode: no install badge (and fabricated tabs, DemoMode.cs).
                 if (App.IsPortable() && !DemoMode) PortableBadge.Visibility = Visibility.Visible;
                 if (DemoMode) GenerateDemoData();
+
+                ListRestoredPanes();   // Session.cs
 
                 // A first-run tab starts at Home rather than as an empty search form. Deferred
                 // to Loaded rather than done in the ctor because navigating reveals the folder
@@ -314,13 +315,11 @@ namespace KillerShell.Shell
             if (flat == _iconPackFlat) return;   // same art either side of the switch
             _iconPackFlat = flat;
 
-            // Per pane: the listing and the tab strip both live on FilePane, and dual pane means
-            // both of them exist twice. RightPane is declared in the XAML so it is never null, only
-            // collapsed while the split is closed - refreshing it costs nothing and means the icons
-            // are already right the first time it is shown.
-            foreach (var pane in new[] { LeftPane, RightPane })
+            // Per pane: the listing and the tab strip both live on FilePane. The ones put away are
+            // included - refreshing them costs nothing and means the icons are already right the
+            // next time one is shown.
+            foreach (var pane in AllPanes)
             {
-                if (pane == null) continue;
                 try
                 {
                     pane.ResultsList?.Items.Refresh();
@@ -329,7 +328,7 @@ namespace KillerShell.Shell
                 catch { /* a list mid-rebuild refuses Refresh; the rebuild draws the new art anyway */ }
             }
 
-            // Window-level: the tree and the saved locations are shared by both panes.
+            // Window-level: the tree and the saved locations are shared by every pane.
             try { FolderTree?.Items.Refresh();    } catch { }
             try { BookmarksList?.Items.Refresh(); } catch { }
         }
@@ -609,7 +608,7 @@ namespace KillerShell.Shell
             StopWatching();
             if (tab.IsBrowsing) UseSearchSort(tab);   // ResultsView.cs - search results keep the pane's sort
             tab.IsBrowsing = false;
-            _listCts?.Cancel();
+            Pane.ListCts?.Cancel();
             UpdateLocationColumn();
             tab.Results.Clear();
             foreach (var t in tab.Groups.SelectMany(g => g.Terms)) t.ResetCount();
@@ -846,7 +845,7 @@ namespace KillerShell.Shell
             }
 
             if (e.Key is System.Windows.Input.Key.Enter or System.Windows.Input.Key.Escape)
-                foreach (var pane in new[] { LeftPane, RightPane })
+                foreach (var pane in LivePanes())
                     foreach (var box in new[] { pane.AddressBox, pane.TermCwdBox, pane.EditorPathBox })
                         if (ReferenceEquals(e.OriginalSource, box) || box.IsKeyboardFocusWithin) return;
 
@@ -1209,11 +1208,10 @@ namespace KillerShell.Shell
             }
             else if (IsF10(e) && !ctrl && !shift && !alt)
             {
-                // Plain F10: the second pane, or close it. Was F11 until the Processes tab
-                // needed a home; handling the bare key also stops WPF
+                // Plain F10: split the focused pane. Handling the bare key also stops WPF
                 // entering its native menu-activation mode, which is what F10 otherwise means to
                 // a window. Ctrl+Shift+P stays as a legacy alias for anyone who learned it.
-                ToggleDualPane();   // DualPane.cs
+                SplitPane();   // Tiling.cs
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F11 && ctrl && !shift && !alt)
@@ -1412,14 +1410,12 @@ namespace KillerShell.Shell
             // on that method about the stale right-click seed.
             else if (ctrl && shift && e.Key == System.Windows.Input.Key.P)
             {
-                // Second pane. This was the PROVISIONAL chord before bare F10 took over dual
-                // pane; kept as a legacy alias now that F10 is primary, for
-                // anyone whose hand already learned it, and listed on the F10 row in KsAll
-                // (ShortcutsOverlay.cs) rather than as a row of its own - it does light its own
-                // keycap on the Ctrl+Shift layer, through that row's empty-Keys alias entry.
-                // Right-clicking the toolbar button flips the orientation; that has no key yet
-                // on purpose.
-                ToggleDualPane();   // DualPane.cs
+                // Split the focused pane. This was the PROVISIONAL chord before bare F10; kept as
+                // a legacy alias for anyone whose hand already learned it, and listed on the F10
+                // row in KsAll (ShortcutsOverlay.cs) rather than as a row of its own - it does
+                // light its own keycap on the Ctrl+Shift layer, through that row's empty-Keys
+                // alias entry.
+                SplitPane();   // Tiling.cs
                 e.Handled = true;
             }
             else if (IsF10(e) && shift)
@@ -1647,12 +1643,6 @@ namespace KillerShell.Shell
         //
         // Called from every place that writes those three fields; cheap enough to sit on the
         // progress callback.
-        // 98SE's footer is a row of sunken cells, which already divide the layout buttons from the version, so the
-        // family's thin divider would be a second line in the same place.
-        private void SyncPaneLayoutDivider()
-            => PaneLayoutDivider.Visibility = Services.ThemeManager.Current == Services.Theme.SE98
-                ? Visibility.Collapsed : Visibility.Visible;
-
         private void UpdatePaneStatusBar()
         {
             // This bar belongs to the FILE BROWSER - item counts, the search query, "No item

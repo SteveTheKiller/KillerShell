@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">buka pemilih tema dan aksen</sys:String>
     <sys:String x:Key="Str_Ks_Language">buka pemilih bahasa</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">aktifkan atau nonaktifkan butiran film</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">buka atau tutup panel kedua</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">beralih ke panel lainnya</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">bagi panel</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">beralih ke panel berikutnya</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">tampilkan atau sembunyikan item tersembunyi dan sistem</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Detail di bawah / Detail di kanan / Detail mati</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">tampilan daftar, ikon, atau detail</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Detail di bawah</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Detail di kanan</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Detail mati</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Panel tunggal</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tab di atas</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tab di bawah</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Panel kiri dan kanan</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Panel atas dan bawah</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Tata letak panel</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Penjelajah File</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Hasil Pencarian</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Terminal PowerShell</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Buka folder</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Jendela baru</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Pengaturan</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Panel ganda</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Bagi panel</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Dokumen baru</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Dokumen baru (simpan admin)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">File baru di sini</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">Tidak dapat membuka {0}. Periksa namanya lalu coba lagi.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Pilih program untuk dijalankan</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Program|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Semua file|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Panel lainnya</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Panel berikutnya</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Jendela baru</sys:String>
     <sys:String x:Key="Str_Card_Close">Tutup</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Pindahkan ke panel lainnya</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Pindahkan ke panel berikutnya</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Pindahkan ke jendela baru</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

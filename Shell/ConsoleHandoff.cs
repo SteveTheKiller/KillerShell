@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using KillerShell.Terminal;
 
 // The window a console program opens in when KillerShell is the default terminal
@@ -48,7 +49,7 @@ namespace KillerShell.Shell
             tab.Term!.Exited += code => Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (code != 0) return;
-                if (LeftPane.Tabs.Count + RightPane.Tabs.Count <= 1) Close();
+                if (AllPanes.Sum(p => p.Tabs.Count) <= 1) Close();
                 else CloseTab(tab);   // Tabs.cs
             }));
 

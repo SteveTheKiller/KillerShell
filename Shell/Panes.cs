@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Linq;
 using KillerShell.Models;
 
 namespace KillerShell.Shell
@@ -7,9 +8,8 @@ namespace KillerShell.Shell
     //
     // The focused pane moves with the click and every command keeps working untouched, which is
     // why the named controls are reached through this one property rather than being referenced
-    // directly at 133 call sites. Landing that indirection BEFORE the split is what made dual
-    // pane a layout change instead of another sweep through every file - Tabs.cs, Results.cs and
-    // FileCommands.cs needed nothing, because they were already asking for "the focused pane".
+    // directly at 133 call sites. Tabs.cs, Results.cs and FileCommands.cs never had to learn how
+    // many panes there are, because they were already asking for "the focused pane".
     public partial class MainWindow
     {
         private FilePane? _focus;
@@ -27,7 +27,8 @@ namespace KillerShell.Shell
         /// </summary>
         internal void FocusPane(FilePane pane)
         {
-            if (_focus == pane) return;
+            // A pane on its way out still takes clicks until its slide ends (Tiling.cs ClosePane).
+            if (_focus == pane || !PaneHost.Tree.Contains(pane)) return;
             CaptureTab(_active);
             _focus = pane;
 
@@ -35,15 +36,16 @@ namespace KillerShell.Shell
             // pane's tab, so moving focus has to re-point it at that pane's active tab.
             if (pane.Active != null) ActivateTab(pane.Active);
 
-            UpdatePaneFocusRing();   // DualPane.cs - the accent ring follows focus
+            UpdatePaneFocusRing();   // Tiling.cs - the accent ring follows focus
         }
 
+        /// <summary>Ctrl+F6: on to the next pane in reading order, and round to the first again.</summary>
         private void SwitchFocusedPane()
         {
-            if (!DualPane || ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
+            if (!Tiled || ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
                 || PatternHelpOverlay.IsVisible) return;
 
-            var target = ReferenceEquals(Pane, LeftPane) ? RightPane : LeftPane;
+            var target = NextPane(Pane);
             if (!target.IsVisible || target.Active == null) return;
             if (Pane.AddressBox.IsVisible) EndEditAddress();
             FocusPane(target);
@@ -61,11 +63,17 @@ namespace KillerShell.Shell
             });
         }
 
+        private FilePane NextPane(FilePane pane)
+        {
+            var panes = PaneHost.Tree.Panes.ToList();
+            return panes[(panes.IndexOf(pane) + 1) % panes.Count];
+        }
+
         /// <summary>
         /// Move focus WITHOUT re-pointing the window chrome or the focus ring. Used only while
-        /// seeding a pane that is not the one the user is looking at (DualPane.cs): the point is
-        /// to run Tabs.cs's own CreateTab/ActivateTab against a chosen pane and then put focus
-        /// straight back, so the visible chrome must not follow the detour.
+        /// working on a pane that is not the one the user is looking at (Tiling.cs SeedPane): the
+        /// point is to run Tabs.cs's own CreateTab/ActivateTab against a chosen pane and then put
+        /// focus straight back, so the visible chrome must not follow the detour.
         /// </summary>
         private void FocusPaneQuiet(FilePane pane) => _focus = pane;
 
@@ -79,32 +87,25 @@ namespace KillerShell.Shell
             }));
         }
 
-        /// <summary>Panes currently on screen. Just the left one until the second pane opens.</summary>
-        private System.Collections.Generic.IEnumerable<FilePane> LivePanes()
-        {
-            yield return LeftPane;
-            if (DualPane) yield return RightPane;   // DualPane.cs
-        }
+        /// <summary>The panes on screen, in reading order.</summary>
+        private System.Collections.Generic.IEnumerable<FilePane> LivePanes() => PaneHost.Tree.Panes;
 
         /// <summary>
-        /// A stable per-pane settings-key suffix, for state that used to be one shared instance
-        /// and is now one per pane (FilePane.ViewState - zoom, density, column widths) but still
-        /// has to persist across restarts (2026-08-03).
-        /// LeftPane always exists; RightPane does too (DualPane only shows/hides it, never
-        /// creates or destroys it), so both keys are valid to read/write whether or not the
-        /// second pane is currently open.
+        /// A stable settings-key suffix for what each pane keeps for itself across restarts (zoom, density,
+        /// column widths, its details strip and its bar). It goes with the pane's slot, so a layout that comes
+        /// back finds every pane the way it was; the first two keep the names they had when there were only two.
         /// </summary>
-        private string PaneKey(FilePane p) => ReferenceEquals(p, RightPane) ? "R" : "L";
+        private static string PaneKey(FilePane p) => p.Slot switch { 0 => "L", 1 => "R", _ => "P" + (p.Slot + 1) };
 
         /// <summary>
         /// Run <paramref name="apply"/> once per live pane, with focus pointed at each in turn,
         /// then hand focus back.
         ///
         /// This exists for WINDOW-WIDE settings that are mirrored into per-pane controls - the
-        /// show-hidden and folders-on-top toggles, and (at startup / when DualPane first reveals
-        /// the second pane) applying each pane's own already-per-pane results view mode so
-        /// neither one is left sitting on whatever its XAML happened to default to. Those write
-        /// through `Pane`, so on their own they only ever reached the focused pane.
+        /// show-hidden and folders-on-top toggles, and (at startup / when a new pane opens)
+        /// applying each pane's own results view mode so none is left sitting on whatever its
+        /// XAML happened to default to. Those write through `Pane`, so on their own they only
+        /// ever reached the focused pane.
         ///
         /// The results view mode itself is NOT window-wide any more (2026-08-03) - each
         /// pane keeps its own (FilePane.ViewMode) and changing it now only touches the pane you

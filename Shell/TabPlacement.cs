@@ -19,19 +19,22 @@ namespace KillerShell.Shell
 
         private void InitTabPlacement()
         {
-            // The details rule's break follows the active tab (Tabs.cs UpdateDetailsTabJoin), so it
-            // is redrawn whenever the panel, the strip or the search summary changes size or shows.
-            foreach (var pane in new[] { LeftPane, RightPane })
-            {
-                var p = pane;
-                p.DetailsPaneBottomEdge.SizeChanged += (_, _) => UpdateDetailsTabJoin(p);
-                p.TabStrip.SizeChanged += (_, _) => UpdateDetailsTabJoin(p);
-                p.PaneStatusBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
-                p.TabBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
-            }
-            SetTabPlacement(GetWindowViewSetting("TabsAtBottom") == "1", persist: false);
+            TabsAtBottom = GetWindowViewSetting("TabsAtBottom") == "1";
+            AllPanes.ForEach(InitTabPlacement);
+            SetTabPlacement(TabsAtBottom, persist: false);
             // The rail flyouts' corner sits above the bottom tab row instead of over it.
             Controls.FlyoutPlacement.SetVisibleFoot(PaneHost, BottomTabsTop);
+        }
+
+        private void InitTabPlacement(FilePane p)
+        {
+            // The details rule's break follows the active tab (Tabs.cs UpdateDetailsTabJoin), so it
+            // is redrawn whenever the panel, the strip or the search summary changes size or shows.
+            p.DetailsPaneBottomEdge.SizeChanged += (_, _) => UpdateDetailsTabJoin(p);
+            p.TabStrip.SizeChanged += (_, _) => UpdateDetailsTabJoin(p);
+            p.PaneStatusBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
+            p.TabBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
+            Grid.SetRow(p.TabBar, TabsAtBottom ? 2 : 0);
         }
 
         /// <summary>
@@ -43,12 +46,12 @@ namespace KillerShell.Shell
             if (!TabsAtBottom || !PaneHost.IsDescendantOf(root)) return double.NaN;
             Rect host = PaneHost.TransformToAncestor(root).TransformBounds(new Rect(PaneHost.RenderSize));
             double top = double.NaN;
-            foreach (var pane in new[] { LeftPane, RightPane })
+            foreach (var pane in LivePanes())
             {
                 if (!pane.IsVisible || !pane.TabBar.IsVisible || !pane.IsDescendantOf(root)) continue;
                 Rect bar = pane.TabBar.TransformToAncestor(root).TransformBounds(new Rect(pane.TabBar.RenderSize));
-                // Only a tab row along the host's foot, on the rail's side, is under the corner: the top pane of a
-                // stacked pair and the far pane of a side-by-side pair are clear of it.
+                // Only a tab row along the host's foot, on the rail's side, is under the corner: a pane with
+                // another below it, or between it and the rail, is clear of it.
                 if (bar.Bottom < host.Bottom - 4) continue;
                 Rect p = pane.TransformToAncestor(root).TransformBounds(new Rect(pane.RenderSize));
                 if (_treeRight ? p.Right < host.Right - 4 : p.Left > host.Left + 4) continue;
@@ -60,12 +63,10 @@ namespace KillerShell.Shell
         internal void SetTabPlacement(bool bottom, bool persist = true)
         {
             TabsAtBottom = bottom;
-            Grid.SetRow(LeftPane.TabBar, bottom ? 2 : 0);
-            Grid.SetRow(RightPane.TabBar, bottom ? 2 : 0);
+            foreach (var pane in AllPanes) Grid.SetRow(pane.TabBar, bottom ? 2 : 0);
             if (persist) SetWindowViewSetting("TabsAtBottom", bottom ? "1" : "0");
             UpdateTabBar();
-            RefreshActiveTabSurface(LeftPane);
-            RefreshActiveTabSurface(RightPane);
+            foreach (var pane in AllPanes) RefreshActiveTabSurface(pane);
         }
 
         internal void TabPlacementMenu_Opened(object sender, RoutedEventArgs e)
@@ -101,9 +102,8 @@ namespace KillerShell.Shell
         /// </summary>
         private KillerFamily.Controls.CardTile[]? FillTabCard(ContextMenu card, Models.SearchTab tab)
         {
-            var pane = LeftPane.Tabs.Contains(tab) ? LeftPane : RightPane.Tabs.Contains(tab) ? RightPane : null;
+            var pane = PaneOf(tab);
             if (pane == null) return null;
-            var other = ReferenceEquals(pane, LeftPane) ? RightPane : LeftPane;
 
             var head = Controls.CardMenus.Slot();
             head.Tag = "cardhead";
@@ -121,13 +121,15 @@ namespace KillerShell.Shell
                     FocusPane(pane);
                     NewTab_Click(this, new RoutedEventArgs());   // Tabs.cs
                 }),
-                // The same move a drag across makes (PaneDrag.cs), appended to the other pane's strip.
-                Controls.CardMenus.Tile("otherpane", 0xE8AB, "Str_Card_MoveOtherPane", "Str_Card_OtherPane", null, () =>
+                // The same move a drag across makes (PaneDrag.cs), appended to the next pane's strip, in the
+                // order Ctrl+F6 goes round them.
+                Controls.CardMenus.Tile("otherpane", 0xE8AB, "Str_Card_MoveNextPane", "Str_Card_NextPane", null, () =>
                 {
-                    if (!DualPane || !pane.Tabs.Contains(tab)) return;
+                    if (!Tiled || !pane.Tabs.Contains(tab)) return;
                     FocusPane(pane);
-                    MoveTabToPaneAt(tab, other, other.Tabs.Count);
-                }, DualPane),
+                    var next = NextPane(pane);   // Panes.cs
+                    MoveTabToPaneAt(tab, next, next.Tabs.Count);
+                }, Tiled),
                 Controls.CardMenus.Tile("newwindow", 0xE8A7, "Str_Card_MoveNewWindow", "Str_Card_NewWindow", null, () =>
                 {
                     FocusPane(pane);

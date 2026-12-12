@@ -155,7 +155,7 @@
                      different texture than the main bg. The ACTIVE tab still carries
                      its own layer, because its opaque fill hides the shared one. -->
                 <!-- The line across the top of the pane: PaneBorderBrush normally, the accent
-                     when this pane has focus (DualPane.cs), exactly mirroring the pane border
+                     when this pane has focus (Tiling.cs), exactly mirroring the pane border
                      it continues.
                      A 1px strip INSIDE the band, not a BorderThickness on TabBar itself: a
                      Border draws its own border outside the content area, so the active tab
@@ -936,7 +936,7 @@
                         BorderThickness="{DynamicResource PaneEdgeBottomThickness}"
                         CornerRadius="{DynamicResource PanelCornerRadius}"/>
                 <!-- The selected-pane ring overlays the permanent bottom frame.
-                     DualPane.UpdatePaneFocusRing shows this segment only on the focused half;
+                     UpdatePaneFocusRing (Tiling.cs) keeps this segment collapsed;
                      keeping it separate prevents scroll-chrome changes from breaking the ring. -->
                 <Border x:Name="PaneFocusBottomEdge" IsHitTestVisible="False" Panel.ZIndex="101"
                         Visibility="Collapsed"
@@ -2064,8 +2064,8 @@
                     <!-- Actual reserved page-frame geometry: the black monitor is inset inside a
                          full-width gray host, so the top strip cannot be covered or clipped away. -->
                     <Grid Background="{DynamicResource PerformancePageFrameBrush}">
-                        <!-- No sideways scroll: the pane itself stops at the page's minimum width
-                             (DualPane.cs PaneMinimum), so the page always fits its pane. -->
+                        <!-- No sideways scroll: the page wraps to the width it gets
+                             (PerformanceMonitorLayout.cs), so it always fits its pane. -->
                         <ContentControl x:Name="PerformanceSlot" Focusable="False"
                                         Margin="{DynamicResource PerformanceContentInset}"/>
                         <!-- No sunken well around the page. On 98SE the tab page is already a

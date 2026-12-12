@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">باز کردن انتخابگر زمینه و رنگ تأکید</sys:String>
     <sys:String x:Key="Str_Ks_Language">باز کردن انتخابگر زبان</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">روشن یا خاموش کردن دانه فیلم</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">باز یا بسته کردن قاب دوم</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">رفتن به قاب دیگر</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">تقسیم قاب</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">رفتن به قاب بعدی</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">نمایش یا پنهان کردن موارد پنهان و سیستمی</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">جزئیات در پایین / جزئیات در چپ / جزئیات خاموش</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">نمای فهرست، نمادها یا جزئیات</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">جزئیات در پایین</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">جزئیات در چپ</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">جزئیات خاموش</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">قاب واحد</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">زبانه‌ها در بالا</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">زبانه‌ها در پایین</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">قاب‌های چپ و راست</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">قاب‌های بالا و پایین</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">چیدمان قاب‌ها</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">مرورگر فایل</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">نتایج جست‌وجو</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">ترمینال PowerShell</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">باز کردن پوشه</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">پنجره جدید</sys:String>
     <sys:String x:Key="Str_Sys_Settings">تنظیمات</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">قاب دوگانه</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">تقسیم قاب</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">سند جدید</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">سند جدید (ذخیره با دسترسی مدیر)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">فایل جدید در اینجا</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">باز کردن {0} ممکن نشد. نام را بررسی کنید و دوباره امتحان کنید.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">انتخاب برنامه برای اجرا</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">برنامه‌ها|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|همه فایل‌ها|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">قاب دیگر</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">قاب بعدی</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">پنجره جدید</sys:String>
     <sys:String x:Key="Str_Card_Close">بستن</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">انتقال به قاب دیگر</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">انتقال به قاب بعدی</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">انتقال به پنجره جدید</sys:String>
     <sys:String x:Key="Str_Card_Explorer">کاوشگر</sys:String>
     <sys:String x:Key="Str_Card_Terminal">ترمینال</sys:String>

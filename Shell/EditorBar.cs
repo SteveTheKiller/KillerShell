@@ -88,7 +88,7 @@ namespace KillerShell.Shell
         {
             EditorOptions.Save();
 
-            foreach (var p in new[] { LeftPane, RightPane })
+            foreach (var p in AllPanes)
                 foreach (var tab in p.Tabs)
                     if (tab.Editor != null) EditorOptions.Apply(tab.Editor);
 

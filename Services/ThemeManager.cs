@@ -427,8 +427,8 @@ namespace KillerShell.Services
             // twelve rounded themes are unaffected; a flat theme states a 1px foot instead of the
             // shared 2px, because a doubled rule under the tab strip reads as a sunken menu bar.
             SetIfAbsent("TabInactiveBevelDarkThickness", new Thickness(0));
-            // The tab band's ring line when the pane is NOT the lit half of a dual pane - which in
-            // a single-pane window is always. UpdatePaneFocusRing (DualPane.cs) used to hardcode
+            // The tab band's ring line when the pane is NOT the lit one of several - which in
+            // a single-pane window is always. UpdatePaneFocusRing (Tiling.cs) used to hardcode
             // PaneBorderBrush here, overriding the transparent PaneEdgeBrush the markup asks for,
             // so on 98SE the ring drew a gray rule at the foot of the tab strip AND two 1px
             // verticals hanging 6px into the top of the pane - the line under the active tab and
@@ -861,7 +861,7 @@ namespace KillerShell.Services
             SetIfAbsent("InputBevel2DarkThickness", combined["PaneBevel2DarkThickness"]);
             SetIfAbsent("ToolTableInset", new Thickness(0));
             // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
-            // tier (Steve, 2026-11-28). 98SE keeps its window-face bars, as its folder bars do (DualPane focus ring).
+            // tier (Steve, 2026-11-28). 98SE keeps its window-face bars, as its folder bars do (Tiling.cs focus ring).
             Mirror("ToolBarBrush", theme == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush");
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);

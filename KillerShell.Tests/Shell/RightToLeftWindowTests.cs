@@ -112,7 +112,7 @@ public static class RightToLeftWindowScenario
         ThemeManager.Apply(Theme.Dark);
 
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active != null && right.Active.IsBrowsing);
         var terminal = new TerminalControl(TerminalSkin.Default);
         left.Tabs.Add(new SearchTab("Terminal") { Term = terminal });

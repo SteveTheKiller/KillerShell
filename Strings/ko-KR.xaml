@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">테마 및 강조색 선택기 열기</sys:String>
     <sys:String x:Key="Str_Ks_Language">언어 선택기 열기</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">필름 그레인 켜기 또는 끄기</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">두 번째 창 열기 또는 닫기</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">다른 창으로 전환</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">창 분할</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">다음 창으로 전환</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">숨겨진 항목 및 시스템 항목 표시 또는 숨기기</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">아래쪽에 세부 정보 / 오른쪽에 세부 정보 / 세부 정보 끄기</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">목록, 아이콘 또는 자세히 보기</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">아래쪽에 세부 정보</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">오른쪽에 세부 정보</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">세부 정보 끄기</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">단일 창</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">위쪽에 탭</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">아래쪽에 탭</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">왼쪽과 오른쪽 창</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">위쪽과 아래쪽 창</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">창 레이아웃</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">파일 브라우저</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">검색 결과</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell 터미널</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">폴더 열기</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">새 창</sys:String>
     <sys:String x:Key="Str_Sys_Settings">설정</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">두 창</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">창 분할</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">새 문서</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">새 문서 (관리자로 저장)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">여기에 새 파일</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">열 수 없습니다: {0}. 이름을 확인하고 다시 시도하세요.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">실행할 프로그램 선택</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">프로그램|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|모든 파일|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">다른 창</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">다음 창</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">새 창</sys:String>
     <sys:String x:Key="Str_Card_Close">닫기</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">다른 창으로 이동</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">다음 창으로 이동</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">새 창으로 이동</sys:String>
     <sys:String x:Key="Str_Card_Explorer">파일 탐색기</sys:String>
     <sys:String x:Key="Str_Card_Terminal">터미널</sys:String>

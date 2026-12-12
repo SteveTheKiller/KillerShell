@@ -207,10 +207,10 @@ namespace KillerShell.Shell
             if (!SendHandoffArgs(args, targetHwnd)) return;
 
             // Same rule TearOutTab follows: only close it here once the handoff is actually on
-            // its way, and never leave a pane with zero tabs behind - CloseTab would just spawn
-            // a fresh blank one in its place (Tabs.cs), which makes "move my only tab" read as
-            // "clone this window" instead of moving it.
-            if (_tabs.Count > 1) CloseTab(t);   // Tabs.cs
+            // its way, and leave the window's only tab alone - CloseTab would just spawn a fresh
+            // blank one in its place (Tabs.cs), which makes "move my only tab" read as "clone
+            // this window" instead of moving it.
+            if (_tabs.Count > 1 || Tiled) CloseTab(t);   // Tabs.cs
         }
 
         /// <summary>

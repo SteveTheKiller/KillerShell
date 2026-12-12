@@ -219,7 +219,7 @@ namespace KillerShell.Shell
         /// re-rendered from their stored resource key + raw args.</summary>
         private void RelocalizeDynamicUi()
         {
-            foreach (var pane in new[] { LeftPane, RightPane })
+            foreach (var pane in AllPanes)
             {
                 UpdateDetailsPaneButton(pane);
                 ApplyContentDensity(pane);
@@ -229,8 +229,7 @@ namespace KillerShell.Shell
             foreach (var bookmark in _bookmarks) bookmark.NotifyLocalized();   // Bookmarks.cs
             SearchButton.Content = Loc(_active.IsSearching ? "Str_Btn_Stop" : "Str_Btn_Search");
 
-            // Hidden panes retain their tabs, so their stored text must change too.
-            foreach (var tab in new[] { LeftPane, RightPane }.SelectMany(pane => pane.Tabs))
+            foreach (var tab in AllPanes.SelectMany(pane => pane.Tabs))
             {
                 // ANY/ALL chips, name/content chips, and their tooltips (INPC re-raise).
                 foreach (var g in tab.Groups)

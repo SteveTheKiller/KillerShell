@@ -1,0 +1,312 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+using KillerShell.Controls;
+using KillerShell.Models;
+using KillerShell.Services;
+using KillerShell.Shell;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+// The tiled panes in a real window. The arithmetic of the layout itself is PaneTreeTests.
+[Collection(NativeAccessibilityCollection.Name)]
+[Trait("Category", "Window")]
+public sealed class PaneTilingTests
+{
+    [Fact]
+    public Task DroppingTabsOnEdgesMakesQuartersAndThreeOverOne()
+        => RuntimeComponentProcess.Run(nameof(PaneDropScenario), timeoutMilliseconds: 180000);
+
+    [Fact]
+    public Task TheKeyboardSplitsAndTurnsPanes()
+        => RuntimeComponentProcess.Run(nameof(PaneSplitKeysScenario));
+
+    [Fact]
+    public Task SplittingTurningAndClosingPreserveTheWindowSize()
+        => RuntimeComponentProcess.Run(nameof(PaneSizeScenario), timeoutMilliseconds: 180000);
+
+    [Fact]
+    public Task AFolderLandsInItsOwnPaneAfterFocusMovesOn()
+        => RuntimeComponentProcess.Run(nameof(PaneListingScenario));
+}
+
+internal static class PaneTiling
+{
+    /// <summary>Where a pane stands among the panes, with any slide finished.</summary>
+    internal static Rect Place(MainWindow window, FilePane pane)
+    {
+        var tiles = ShellWindowFixture.Tiles(window);
+        return pane.TransformToAncestor(tiles).TransformBounds(new Rect(pane.RenderSize));
+    }
+
+    internal static void Settle(MainWindow window)
+    {
+        ShellWindowFixture.Tiles(window).Land();
+        TrashPolkaTabSeamScenario.Settle(window, 250);
+    }
+
+    /// <summary>Lets go of a tab at a share of the way across and down a pane's page, as the mouse would.</summary>
+    internal static void Drop(MainWindow window, SearchTab tab, FilePane onto, double across, double down, string? picture = null)
+    {
+        var tiles = ShellWindowFixture.Tiles(window);
+        var source = tiles.Tree.Panes.Single(pane => pane.Tabs.Contains(tab));
+        window.FocusPane(source);
+        var page = onto.ResultsPane.TransformToVisual(tiles).TransformBounds(new Rect(onto.ResultsPane.RenderSize));
+        var drop = window.DropAt(source, new Point(page.X + page.Width * across, page.Y + page.Height * down));
+        Assert.NotNull(drop);
+        if (picture != null)
+        {
+            var layer = (UIElement)window.FindName("DragLayer");
+            layer.Visibility = Visibility.Visible;
+            window.ShowDropPreview(drop!.Preview);
+            RightToLeftWindowScenario.Capture(window, picture);
+            ((UIElement)window.FindName("TabDropPreview")).Visibility = Visibility.Collapsed;
+            layer.Visibility = Visibility.Collapsed;
+        }
+        window.DropTab(tab, drop!, new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount));
+        Settle(window);
+        // The preview promised the exact place the tab's pane then took.
+        var home = tiles.Tree.Panes.Single(pane => pane.Tabs.Contains(tab));
+        if (drop!.Side != null) AssertRect(drop.Preview, Place(window, home));
+        Assert.Same(home, window.Pane);
+        Assert.Same(tab, home.Active);
+    }
+
+    internal static void AssertRect(Rect expected, Rect actual)
+    {
+        Assert.True(Math.Abs(expected.X - actual.X) <= 1 && Math.Abs(expected.Y - actual.Y) <= 1
+            && Math.Abs(expected.Width - actual.Width) <= 1.5 && Math.Abs(expected.Height - actual.Height) <= 1.5,
+            "Expected " + expected + " but the pane is at " + actual);
+    }
+}
+
+public static class PaneDropScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var tiles = ShellWindowFixture.Tiles(window);
+        window.Left = SystemParameters.WorkArea.Left;
+        window.Top = SystemParameters.WorkArea.Top;
+        window.Width = 1500;
+        window.Height = 800;
+        window.UpdateLayout();
+        var first = window.Pane;
+        var tabs = new List<SearchTab> { first.Active! };
+        foreach (string name in new[] { "Music", "Photos", "Projects", "Scripts", "Archive" })
+        {
+            string folder = Path.Combine(fixture.Root, name);
+            Directory.CreateDirectory(folder);
+            foreach (string file in new[] { "one.txt", "two.log", "three.csv" }) File.WriteAllText(Path.Combine(folder, name + "-" + file), name);
+            window.OpenFolderTabLeft(folder);
+            ShellWindowFixture.PumpUntil(() => first.Active?.Title == name && first.Active.Results.Count == 3);
+            tabs.Add(first.Active!);
+        }
+
+        // Nothing to split off and nowhere to go: the middle of a tab's own pane is not a drop.
+        Assert.Null(window.DropAt(first, new Point(tiles.ActualWidth / 2, tiles.ActualHeight / 2)));
+
+        // Bottom half, then each half again: quarters.
+        PaneTiling.Drop(window, tabs[1], first, 0.5, 0.95, "drop-preview-bottom-half");
+        var lower = window.Pane;
+        Assert.NotSame(first, lower);
+        PaneTiling.Drop(window, tabs[2], lower, 0.9, 0.4, "drop-preview-quarter");
+        PaneTiling.Drop(window, tabs[3], first, 0.9, 0.5);
+        RightToLeftWindowScenario.Capture(window, "tiles-quarters");
+        Assert.Equal(4, tiles.Tree.Count);
+        double half = (tiles.ActualWidth - PaneTiles.Gap) / 2, tall = (tiles.ActualHeight - PaneTiles.Gap) / 2;
+        foreach (var pane in tiles.Tree.Panes)
+        {
+            var place = PaneTiling.Place(window, pane);
+            Assert.InRange(place.Width, half - 1.5, half + 1.5);
+            Assert.InRange(place.Height, tall - 1.5, tall + 1.5);
+        }
+        // Each is a working pane with its own rows, and every one of them shows its strip.
+        foreach (var pane in tiles.Tree.Panes)
+        {
+            Assert.Equal(Visibility.Visible, pane.TabBar.Visibility);
+            Assert.Same(pane.Active!.Results, pane.ResultsList.ItemsSource);
+        }
+        Assert.Equal(3, tiles.Dividers.Count);
+
+        // A third one on top, beside the other two: real thirds.
+        PaneTiling.Drop(window, tabs[4], first, 0.1, 0.5);
+        var top = tiles.Tree.Panes.Where(pane => PaneTiling.Place(window, pane).Y < 1).ToArray();
+        Assert.Equal(3, top.Length);
+        double third = (tiles.ActualWidth - 2 * PaneTiles.Gap) / 3;
+        Assert.All(top, pane => Assert.InRange(PaneTiling.Place(window, pane).Width, third - 1.5, third + 1.5));
+
+        // The two below become one: a tab dropped in the middle of a pane joins it, and the pane it emptied goes.
+        var below = tiles.Tree.Panes.Except(top).ToArray();
+        Assert.Equal(2, below.Length);
+        PaneTiling.Drop(window, below[1].Active!, below[0], 0.5, 0.5);
+        Assert.Equal(4, tiles.Tree.Count);
+        Assert.Equal(2, below[0].Tabs.Count);
+        Assert.InRange(PaneTiling.Place(window, below[0]).Width, tiles.ActualWidth - 1.5, tiles.ActualWidth + 1.5);
+        foreach (var theme in new[] { Theme.Dark, Theme.TrashPolka, Theme.SE98 })
+        {
+            ThemeManager.Apply(theme);
+            PaneTiling.Settle(window);
+            RightToLeftWindowScenario.Capture(window, "tiles-three-over-one-" + theme);
+        }
+        window.SetTabPlacement(true, persist: false);
+        ThemeManager.Apply(Theme.Dark);
+        PaneTiling.Settle(window);
+        RightToLeftWindowScenario.Capture(window, "tiles-three-over-one-bottom-tabs");
+        window.SetTabPlacement(false, persist: false);
+
+        // The window's own edge: the tab takes that whole side, whatever stood along it.
+        var spare = first.Tabs.First(tab => !ReferenceEquals(tab, first.Active));
+        var edge = tiles.Tree.Panes.Single(pane => ReferenceEquals(pane, below[0]));
+        var page = edge.ResultsPane.TransformToVisual(tiles).TransformBounds(new Rect(edge.ResultsPane.RenderSize));
+        var whole = window.DropAt(first, new Point(page.X + page.Width / 2, page.Bottom - 5));
+        Assert.NotNull(whole);
+        Assert.Null(whole!.Pane);
+        Assert.Equal(PaneSide.Bottom, whole.Side);
+        window.FocusPane(first);
+        window.DropTab(spare, whole, new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount));
+        PaneTiling.Settle(window);
+        Assert.InRange(PaneTiling.Place(window, window.Pane).Width, tiles.ActualWidth - 1.5, tiles.ActualWidth + 1.5);
+        Assert.InRange(PaneTiling.Place(window, window.Pane).Bottom, tiles.ActualHeight - 1.5, tiles.ActualHeight + 1.5);
+        Assert.Equal(5, tiles.Tree.Count);
+
+        // Every tab is still in exactly one pane.
+        Assert.Equal(tabs.OrderBy(tab => tab.Title), tiles.Tree.Panes.SelectMany(pane => pane.Tabs).OrderBy(tab => tab.Title));
+
+        // Closing them all but one gives that one the window, and a lone tab loses its strip again.
+        while (tiles.Tree.Count > 1) ShellWindowFixture.ClosePane(window, tiles.Tree.Panes[tiles.Tree.Count - 1]);
+        PaneTiling.Settle(window);
+        PaneTiling.AssertRect(new Rect(tiles.RenderSize), PaneTiling.Place(window, window.Pane));
+        Assert.Empty(tiles.Dividers);
+    }
+}
+
+public static class PaneSplitKeysScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var tiles = ShellWindowFixture.Tiles(window);
+        var left = (FilePane)window.FindName("LeftPane");
+        var right = (FilePane)window.FindName("RightPane");
+
+        // The footer no longer carries a layout switch.
+        foreach (string gone in new[] { "PaneOneBtn", "PaneLeftRightBtn", "PaneTopBottomBtn", "PaneLayoutSwitch" })
+            Assert.Null(window.FindName(gone));
+
+        // F10 puts a second pane beside this one, on the same folder, and goes to it.
+        Assert.True(PaneKeyboardScenario.Raise(window, Key.F10, ModifierKeys.None).Handled);
+        ShellWindowFixture.PumpUntil(() => right.Active?.IsBrowsing == true);
+        Assert.Same(right, window.Pane);
+        Assert.Equal(left.Active!.CurrentFolder, right.Active!.CurrentFolder);
+        var kept = right.Active;
+        PaneTiling.Settle(window);
+        SideBySide();
+
+        // Ctrl+Alt+Up and Left turn the two without touching their tabs.
+        PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Control | ModifierKeys.Alt);
+        PaneTiling.Settle(window);
+        Assert.Equal(PaneTiling.Place(window, left).X, PaneTiling.Place(window, right).X, 0);
+        Assert.True(PaneTiling.Place(window, right).Y > PaneTiling.Place(window, left).Bottom);
+        PaneKeyboardScenario.Raise(window, Key.Left, ModifierKeys.Control | ModifierKeys.Alt);
+        PaneTiling.Settle(window);
+        SideBySide();
+        Assert.Same(kept, right.Active);
+
+        // F10 again splits the focused pane and closes nothing, even on top of an unfinished slide.
+        window.SetPaneOrientation(sideBySide: false);
+        window.SplitPane();
+        Assert.Equal(3, tiles.Tree.Count);
+        PaneTiling.Settle(window);
+        Assert.All(tiles.Tree.Panes, pane => Assert.True(pane.IsVisible && pane.ActualWidth >= PaneTiles.LeastPane.Width - 1));
+        Assert.Same(kept, right.Active);
+
+        // Ctrl+F6 walks every pane in reading order and comes back round.
+        var order = new List<FilePane>();
+        for (int i = 0; i < 3; i++)
+        {
+            order.Add(window.Pane);
+            PaneKeyboardScenario.Raise(window, Key.F6, ModifierKeys.Control);
+        }
+        Assert.Equal(3, order.Distinct().Count());
+        Assert.Same(order[0], window.Pane);
+
+        void SideBySide()
+        {
+            Rect a = PaneTiling.Place(window, left), b = PaneTiling.Place(window, right);
+            Assert.Equal(a.Y, b.Y, 0);
+            Assert.InRange(b.X - a.Right, PaneTiles.Gap - 1, PaneTiles.Gap + 1);
+            Assert.InRange(a.Width - b.Width, -1.5, 1.5);
+        }
+    }
+}
+
+public static class PaneSizeScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var right = (FilePane)window.FindName("RightPane");
+        window.Left = SystemParameters.WorkArea.Left + 32;
+        window.UpdateLayout();
+        TrashPolkaTabSeamScenario.Settle(window, 200);
+        Rect before = new(window.Left, window.Top, window.ActualWidth, window.ActualHeight);
+        double least = window.MinWidth;
+
+        for (int cycle = 0; cycle < 4; cycle++)
+        {
+            window.SplitPane();
+            if (cycle % 2 == 0) PaneTiling.Settle(window);   // and with the slides cut short
+            window.SetPaneOrientation(sideBySide: false);
+            if (cycle % 2 == 0) PaneTiling.Settle(window);
+            window.SetPaneOrientation(sideBySide: true);
+            PaneTiling.Settle(window);
+            Assert.Equal(before, new Rect(window.Left, window.Top, window.ActualWidth, window.ActualHeight));
+            Assert.True(window.MinWidth > 2 * PaneTiles.LeastPane.Width);
+            ShellWindowFixture.ClosePane(window, right);
+            PaneTiling.Settle(window);
+            Assert.Equal(before, new Rect(window.Left, window.Top, window.ActualWidth, window.ActualHeight));
+            Assert.Equal(least, window.MinWidth);
+        }
+    }
+}
+
+public static class PaneListingScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var left = (FilePane)window.FindName("LeftPane");
+        var right = (FilePane)window.FindName("RightPane");
+        string busy = Path.Combine(fixture.Root, "busy");
+        Directory.CreateDirectory(busy);
+        for (int i = 0; i < 40; i++) File.WriteAllText(Path.Combine(busy, i + ".txt"), "");
+        window.SplitPane();
+        ShellWindowFixture.PumpUntil(() => right.Active?.IsBrowsing == true);
+
+        // The left pane opens a folder and the user is already in the other pane when the files come back.
+        window.FocusPane(left);
+        TitlePathInputScenario.Invoke(window, "NavigateTo", busy, true, false, false);
+        var tab = left.Active!;
+        window.FocusPane(right);
+        ShellWindowFixture.PumpUntil(() => tab.Results.Count == 40 && left.ResultsList.Items.Count == 40,
+            diagnostic: () => "rows=" + tab.Results.Count + "; status=" + tab.StatusKey);
+        Assert.Same(right, window.Pane);
+        Assert.Equal(busy, tab.CurrentFolder);
+        Assert.Equal(busy, left.ScopePathLabel.Text);
+        Assert.Equal(fixture.Root, right.Active!.CurrentFolder);
+        Assert.Equal(fixture.Root, right.ScopePathLabel.Text);
+        Assert.Single(right.Active.Results);
+    }
+}

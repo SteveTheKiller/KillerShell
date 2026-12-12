@@ -12739,7 +12739,7 @@ if (I18N["hu"]) Object.assign(I18N["hu"], {"hx_067":"<b>Alt+P</b>: Részletek al
 if (I18N["pl"]) Object.assign(I18N["pl"], {"hx_067":"<b>Alt+P</b>: Szczegóły na dole &rarr; Szczegóły po prawej &rarr; Ukryj szczegóły.<br><b>Ctrl+Alt+Down</b>: Szczegóły na dole; <b>Ctrl+Alt+Right</b>: Szczegóły po prawej; <b>Ctrl+Alt+0</b>: Ukryj szczegóły; <b>Ctrl+Alt+Left</b>: Panele obok siebie; <b>Ctrl+Alt+Up</b>: Panele jeden nad drugim.<br>Kliknij przycisk szczegółów, aby przełączać, lub kliknij przycisk układu prawym przyciskiem myszy, aby wybrać. Przeciągnij granicę, aby zmienić rozmiar. Każdy panel pamięta własne położenie i rozmiar szczegółów."});
 if (I18N["cs"]) Object.assign(I18N["cs"], {"hx_067":"<b>Alt+P</b>: Podrobnosti dole &rarr; Podrobnosti vpravo &rarr; Vypnout podrobnosti.<br><b>Ctrl+Alt+Down</b>: Podrobnosti dole; <b>Ctrl+Alt+Right</b>: Podrobnosti vpravo; <b>Ctrl+Alt+0</b>: Vypnout podrobnosti; <b>Ctrl+Alt+Left</b>: Panely vlevo a vpravo; <b>Ctrl+Alt+Up</b>: Panely nahoře a dole.<br>Kliknutím na tlačítko podrobností přepínáte možnosti, pravým tlačítkem vyberete rozložení. Tažením hranice změníte velikost. Každý panel si pamatuje vlastní polohu a velikost podrobností."});
 if (I18N["es"]) Object.assign(I18N["es"], {"hx_067":"<b>Alt+P</b>: Detalles abajo &rarr; Detalles a la derecha &rarr; Ocultar detalles.<br><b>Ctrl+Alt+Down</b>: Detalles abajo; <b>Ctrl+Alt+Right</b>: Detalles a la derecha; <b>Ctrl+Alt+0</b>: Ocultar detalles; <b>Ctrl+Alt+Left</b>: Paneles izquierdo y derecho; <b>Ctrl+Alt+Up</b>: Paneles superior e inferior.<br>Haz clic en el botón de detalles para alternar o haz clic derecho en un botón de disposición para elegir. Arrastra el borde para cambiar el tamaño. Cada panel recuerda su posición y tamaño de detalles."});
-if (I18N["de"]) Object.assign(I18N["de"], {"hx_067":"<b>Alt+P</b>: Details unten &rarr; Details rechts &rarr; Details aus.<br><b>Ctrl+Alt+Down</b>: Details unten; <b>Ctrl+Alt+Right</b>: Details rechts; <b>Ctrl+Alt+0</b>: Details aus; <b>Ctrl+Alt+Left</b>: Fenster links und rechts; <b>Ctrl+Alt+Up</b>: Fenster oben und unten.<br>Klicken Sie auf die Details-Schaltfläche zum Wechseln oder mit der rechten Maustaste auf eine Layout-Schaltfläche zur Auswahl. Ziehen Sie die Trennlinie zum Ändern der Größe. Jedes Fenster merkt sich seine eigene Position und Größe der Details."});
+if (I18N["de"]) Object.assign(I18N["de"], {"hx_067":"<b>Alt+P</b>: Details unten &rarr; Details rechts &rarr; Details aus.<br><b>Ctrl+Alt+Down</b>: Details unten; <b>Ctrl+Alt+Right</b>: Details rechts; <b>Ctrl+Alt+0</b>: Details aus; <b>Ctrl+Alt+Left</b>: Bereiche links und rechts; <b>Ctrl+Alt+Up</b>: Bereiche oben und unten.<br>Klicken Sie auf die Details-Schaltfläche zum Wechseln oder mit der rechten Maustaste auf eine Layout-Schaltfläche zur Auswahl. Ziehen Sie die Trennlinie zum Ändern der Größe. Jeder Bereich merkt sich seine eigene Position und Größe der Details."});
 if (I18N["fr"]) Object.assign(I18N["fr"], {"hx_067":"<b>Alt+P</b>: Détails en bas &rarr; Détails à droite &rarr; Masquer les détails.<br><b>Ctrl+Alt+Down</b>: Détails en bas; <b>Ctrl+Alt+Right</b>: Détails à droite; <b>Ctrl+Alt+0</b>: Masquer les détails; <b>Ctrl+Alt+Left</b>: Volets gauche et droit; <b>Ctrl+Alt+Up</b>: Volets supérieur et inférieur.<br>Cliquez sur le bouton des détails pour changer de position, ou faites un clic droit sur un bouton de disposition pour choisir. Faites glisser la séparation pour redimensionner. Chaque volet conserve sa position et la taille des détails."});
 if (I18N["tr"]) Object.assign(I18N["tr"], {"hx_067":"<b>Alt+P</b>: Ayrıntılar altta &rarr; Ayrıntılar sağda &rarr; Ayrıntıları gizle.<br><b>Ctrl+Alt+Down</b>: Ayrıntılar altta; <b>Ctrl+Alt+Right</b>: Ayrıntılar sağda; <b>Ctrl+Alt+0</b>: Ayrıntıları gizle; <b>Ctrl+Alt+Left</b>: Sol ve sağ bölmeler; <b>Ctrl+Alt+Up</b>: Üst ve alt bölmeler.<br>Geçiş yapmak için ayrıntı düğmesine tıklayın veya seçim yapmak için düzen düğmesine sağ tıklayın. Boyutu değiştirmek için sınırı sürükleyin. Her bölme kendi ayrıntı konumunu ve boyutunu hatırlar."});
 if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {"hx_067":"<b>Alt+P</b>: 在底部显示详细信息 &rarr; 在右侧显示详细信息 &rarr; 隐藏详细信息.<br><b>Ctrl+Alt+Down</b>: 在底部显示详细信息; <b>Ctrl+Alt+Right</b>: 在右侧显示详细信息; <b>Ctrl+Alt+0</b>: 隐藏详细信息; <b>Ctrl+Alt+Left</b>: 左右窗格; <b>Ctrl+Alt+Up</b>: 上下窗格.<br>单击详细信息按钮可循环切换，右键单击布局按钮可直接选择。拖动分隔线可调整大小。每个窗格分别记住详细信息的位置和大小。"});
@@ -12759,7 +12759,7 @@ if (I18N["vi"]) Object.assign(I18N["vi"], {"shot_tabs_bottom":"Tab ở dưới",
 if (I18N["hu"]) Object.assign(I18N["hu"], {"shot_tabs_bottom":"Lapok alul","shot_panes_top_bottom":"Felső és alsó panel"});
 if (I18N["pl"]) Object.assign(I18N["pl"], {"shot_tabs_bottom":"Karty u dołu","shot_panes_top_bottom":"Panele jeden nad drugim"});
 if (I18N["es"]) Object.assign(I18N["es"], {"shot_tabs_bottom":"Pestañas abajo","shot_panes_top_bottom":"Paneles superior e inferior"});
-if (I18N["de"]) Object.assign(I18N["de"], {"shot_tabs_bottom":"Tabs unten","shot_panes_top_bottom":"Fenster oben und unten"});
+if (I18N["de"]) Object.assign(I18N["de"], {"shot_tabs_bottom":"Tabs unten","shot_panes_top_bottom":"Bereiche oben und unten"});
 if (I18N["fr"]) Object.assign(I18N["fr"], {"shot_tabs_bottom":"Onglets en bas","shot_panes_top_bottom":"Volets supérieur et inférieur"});
 if (I18N["tr"]) Object.assign(I18N["tr"], {"shot_tabs_bottom":"Sekmeler altta","shot_panes_top_bottom":"Üst ve alt bölmeler"});
 if (I18N["zh-cn"]) Object.assign(I18N["zh-cn"], {"shot_tabs_bottom":"标签页置底","shot_panes_top_bottom":"上下窗格"});
@@ -14716,4 +14716,146 @@ Object.assign(window.I18N["ko"], {"f_lang_t": "28개 언어", "f_lang_d": "인�
     "ko": "파일 브라우저, 터미널, 텍스트 편집기, 관리 도구 모음"
   };
   Object.keys(t).forEach(function (l) { if (I18N[l]) I18N[l].index_title = t[l]; });
+})();
+
+/* Tiled panes: the feature card, then the help topic's heading and its two paragraphs. */
+(function () {
+  var t = {
+    "sl": ["Razporejena podokna",
+      "Povlecite zavihek na rob podokna in ga razdelite na polovici, četrtine ali tri nad enim. Vsako podokno ima svoje zavihke, datoteke lahko vlečete med njimi, razporeditev pa se naslednjič vrne.",
+      "Povlecite zavihek na rob podokna, da ga razdelite, na sredino, da se mu pridruži, ali na rob okna, da zavzame vso tisto stran. Osenčeno območje pokaže, kam bo zavihek pristal. <b>F10</b> razdeli trenutno podokno z isto mapo. <b>Ctrl+Alt+Left</b> postavi podokni eno ob drugo, <b>Ctrl+Alt+Up</b> pa eno nad drugo. Velikost spremenite z vlečenjem presledka med podokni. Podokno se zapre z zadnjim zavihkom.",
+      "Vsako podokno ima svoje zavihke, mapo, pogled in trak s podrobnostmi, datoteke pa lahko vlečete med podokni. Podokno brez fokusa nekoliko potemni. Če si KillerShell zapomni zavihke, se vrne tudi razporeditev z velikostmi."],
+    "vi": ["Xếp ngăn",
+      "Kéo một tab tới cạnh của ngăn để chia thành hai nửa, bốn phần hoặc ba trên một. Mỗi ngăn có các tab riêng, kéo được tệp giữa các ngăn, và bố cục sẽ trở lại ở lần mở sau.",
+      "Kéo một tab tới cạnh của ngăn để chia ngăn đó, vào giữa để nhập vào ngăn, hoặc tới mép cửa sổ để chiếm cả phía đó. Vùng tô màu cho biết tab sẽ nằm ở đâu. <b>F10</b> chia ngăn hiện tại với cùng thư mục. <b>Ctrl+Alt+Left</b> đặt các ngăn cạnh nhau và <b>Ctrl+Alt+Up</b> xếp chồng chúng. Kéo khoảng trống giữa các ngăn để đổi kích thước. Ngăn đóng lại khi tab cuối cùng của nó đóng.",
+      "Mỗi ngăn có tab, thư mục, chế độ xem và dải chi tiết riêng, và bạn có thể kéo tệp giữa các ngăn. Ngăn không có tiêu điểm sẽ tối đi một chút. Khi KillerShell nhớ các tab của bạn, bố cục và kích thước cũng trở lại."],
+    "hu": ["Csempézett panelek",
+      "Húzzon egy lapot a panel széléhez, és ossza fel felekre, negyedekre vagy három az egy felett elrendezésre. Minden panelnek saját lapjai vannak, a fájlok áthúzhatók közöttük, és az elrendezés legközelebb visszatér.",
+      "Húzzon egy lapot a panel széléhez a felosztásához, a közepére a csatlakozáshoz, vagy az ablak széléhez, hogy az egész oldalt elfoglalja. Az árnyékolt terület mutatja, hová kerül a lap. Az <b>F10</b> felosztja az aktuális panelt ugyanazzal a mappával. A <b>Ctrl+Alt+Left</b> egymás mellé, a <b>Ctrl+Alt+Up</b> egymás alá teszi a paneleket. Az átméretezéshez húzza a panelek közötti rést. A panel az utolsó lapjával együtt bezárul.",
+      "Minden panelnek saját lapjai, mappája, nézete és részletező sávja van, és a fájlok áthúzhatók a panelek között. A fókusz nélküli panel kissé elsötétül. Ha a KillerShell megjegyzi a lapokat, az elrendezés és a méretek is visszatérnek."],
+    "pl": ["Panele w kafelkach",
+      "Przeciągnij kartę na krawędź panelu, aby podzielić go na połowy, ćwiartki albo trzy nad jednym. Każdy panel ma własne karty, pliki można przeciągać między nimi, a układ wraca przy następnym uruchomieniu.",
+      "Przeciągnij kartę na krawędź panelu, aby go podzielić, na środek, aby do niego dołączyć, albo na krawędź okna, aby zająć cały ten bok. Zacieniony obszar pokazuje, gdzie trafi karta. <b>F10</b> dzieli bieżący panel z tym samym folderem. <b>Ctrl+Alt+Left</b> ustawia panele obok siebie, a <b>Ctrl+Alt+Up</b> jeden nad drugim. Przeciągnij przerwę między panelami, aby zmienić ich rozmiar. Panel zamyka się razem z ostatnią kartą.",
+      "Każdy panel ma własne karty, folder, widok i pasek szczegółów, a pliki można przeciągać między panelami. Panel bez fokusu jest lekko przyciemniony. Gdy KillerShell pamięta karty, wraca też układ wraz z rozmiarami."],
+    "es": ["Paneles en mosaico",
+      "Arrastra una pestaña al borde de un panel para dividirlo en mitades, cuartos o tres sobre uno. Cada panel tiene sus propias pestañas, los archivos se arrastran de uno a otro y la distribución vuelve la próxima vez.",
+      "Arrastra una pestaña al borde de un panel para dividirlo, al centro para unirla a él, o al borde de la ventana para ocupar todo ese lado. La zona sombreada muestra dónde quedará. <b>F10</b> divide el panel actual en la misma carpeta. <b>Ctrl+Alt+Left</b> pone los paneles en paralelo y <b>Ctrl+Alt+Up</b> los apila. Arrastra el espacio entre paneles para cambiar su tamaño. Un panel se cierra con su última pestaña.",
+      "Cada panel tiene sus propias pestañas, carpeta, vista y franja de detalles, y puedes arrastrar archivos entre ellos. El panel sin foco se atenúa un poco. Cuando KillerShell recuerda tus pestañas, también vuelven la distribución y sus tamaños."],
+    "de": ["Gekachelte Bereiche",
+      "Ziehe einen Tab an den Rand eines Bereichs und teile ihn in Hälften, Viertel oder drei über einem. Jeder Bereich hat eigene Tabs, Dateien lassen sich dazwischen ziehen, und die Aufteilung ist beim nächsten Start wieder da.",
+      "Ziehe einen Tab an den Rand eines Bereichs, um ihn zu teilen, in die Mitte, um ihn dort einzufügen, oder an den Fensterrand, um die ganze Seite zu belegen. Die schattierte Fläche zeigt, wo der Tab landet. <b>F10</b> teilt den aktuellen Bereich mit demselben Ordner. <b>Ctrl+Alt+Left</b> ordnet Bereiche nebeneinander an, <b>Ctrl+Alt+Up</b> übereinander. Ziehe den Zwischenraum, um die Größe zu ändern. Ein Bereich schließt sich mit seinem letzten Tab.",
+      "Jeder Bereich hat eigene Tabs, einen eigenen Ordner, eine eigene Ansicht und einen eigenen Detailstreifen, und du kannst Dateien zwischen den Bereichen ziehen. Der Bereich ohne Fokus wird leicht abgedunkelt. Wenn sich KillerShell deine Tabs merkt, kommt auch die Aufteilung samt Größen zurück."],
+    "fr": ["Volets en mosaïque",
+      "Faites glisser un onglet vers le bord d'un volet pour le diviser en moitiés, en quarts ou en trois sur un. Chaque volet a ses propres onglets, les fichiers se glissent de l'un à l'autre et la disposition revient la fois suivante.",
+      "Faites glisser un onglet vers le bord d'un volet pour diviser ce volet, vers son centre pour l'y ajouter, ou vers le bord de la fenêtre pour occuper tout ce côté. La zone ombrée montre où l'onglet se placera. <b>F10</b> divise le volet actuel sur le même dossier. <b>Ctrl+Alt+Left</b> place les volets côte à côte et <b>Ctrl+Alt+Up</b> les superpose. Faites glisser l'espace entre les volets pour les redimensionner. Un volet se ferme avec son dernier onglet.",
+      "Chaque volet possède ses propres onglets, son dossier, son affichage et sa bande de détails, et vous pouvez faire glisser des fichiers entre les volets. Le volet sans focus s'assombrit légèrement. Quand KillerShell mémorise vos onglets, la disposition et ses tailles reviennent aussi."],
+    "tr": ["Döşenmiş bölmeler",
+      "Bir sekmeyi bölmenin kenarına sürükleyerek yarıya, dörde veya bir üstünde üç olacak şekilde bölün. Her bölmenin kendi sekmeleri vardır, dosyalar aralarında sürüklenir ve düzen bir sonraki açılışta geri gelir.",
+      "Bir sekmeyi bölmek için bölmenin kenarına, o bölmeye katmak için ortasına, bütün bir tarafı kaplamak için pencerenin kenarına sürükleyin. Gölgeli alan sekmenin nereye yerleşeceğini gösterir. <b>F10</b> geçerli bölmeyi aynı klasörle böler. <b>Ctrl+Alt+Left</b> bölmeleri yan yana, <b>Ctrl+Alt+Up</b> üst üste koyar. Boyutlandırmak için bölmeler arasındaki boşluğu sürükleyin. Bir bölme son sekmesiyle birlikte kapanır.",
+      "Her bölmenin kendi sekmeleri, klasörü, görünümü ve ayrıntı şeridi vardır ve bölmeler arasında dosya sürükleyebilirsiniz. Odakta olmayan bölme biraz kararır. KillerShell sekmelerinizi hatırladığında düzen ve boyutları da geri gelir."],
+    "zh-cn": ["平铺窗格",
+      "把标签页拖到窗格边缘即可拆分：两半、四分之一，或上三下一。每个窗格有自己的标签页，文件可以在窗格之间拖动，布局下次会原样恢复。",
+      "把标签页拖到窗格边缘可拆分该窗格，拖到中间可并入该窗格，拖到窗口边缘可占据整个一侧。阴影区域会显示标签页将落在哪里。<b>F10</b> 以同一文件夹拆分当前窗格。<b>Ctrl+Alt+Left</b> 让窗格左右并排，<b>Ctrl+Alt+Up</b> 让窗格上下堆叠。拖动窗格之间的空隙可调整大小。关闭最后一个标签页时，窗格随之关闭。",
+      "每个窗格都有自己的标签页、文件夹、视图和详细信息栏，文件可以在窗格之间拖动。没有焦点的窗格会略微变暗。当 KillerShell 记住标签页时，布局和大小也会一并恢复。"],
+    "zh": ["並排窗格",
+      "把分頁拖到窗格邊緣即可分割：兩半、四分之一，或上三下一。每個窗格有自己的分頁，檔案可以在窗格之間拖曳，版面下次會原樣恢復。",
+      "把分頁拖到窗格邊緣可分割該窗格，拖到中間可併入該窗格，拖到視窗邊緣可佔據整個一側。陰影區域會顯示分頁將落在哪裡。<b>F10</b> 以同一資料夾分割目前窗格。<b>Ctrl+Alt+Left</b> 讓窗格左右並排，<b>Ctrl+Alt+Up</b> 讓窗格上下堆疊。拖曳窗格之間的空隙可調整大小。關閉最後一個分頁時，窗格隨之關閉。",
+      "每個窗格都有自己的分頁、資料夾、檢視和詳細資料列，檔案可以在窗格之間拖曳。沒有焦點的窗格會略微變暗。當 KillerShell 記住分頁時，版面和大小也會一併恢復。"],
+    "cs": ["Dlaždicové panely",
+      "Přetáhněte kartu k okraji panelu a rozdělte ho na poloviny, čtvrtiny nebo tři nad jedním. Každý panel má vlastní karty, soubory lze mezi nimi přetahovat a rozložení se příště vrátí.",
+      "Přetáhněte kartu k okraji panelu, chcete-li ho rozdělit, doprostřed, chcete-li ji k němu přidat, nebo k okraji okna, aby zabrala celou stranu. Stínovaná oblast ukazuje, kam karta dopadne. <b>F10</b> rozdělí aktuální panel se stejnou složkou. <b>Ctrl+Alt+Left</b> dá panely vedle sebe a <b>Ctrl+Alt+Up</b> nad sebe. Velikost změníte tažením mezery mezi panely. Panel se zavře s poslední kartou.",
+      "Každý panel má vlastní karty, složku, zobrazení a pruh podrobností a soubory lze mezi panely přetahovat. Panel bez fokusu mírně ztmavne. Když si KillerShell pamatuje karty, vrátí se i rozložení s velikostmi."],
+    "ja": ["タイル表示のペイン",
+      "タブをペインの端へドラッグすると、2 分割、4 分割、上に 3 つ下に 1 つなどに分けられます。各ペインは自分のタブを持ち、ファイルはペイン間でドラッグでき、レイアウトは次回も元どおりです。",
+      "タブをペインの端へドラッグするとそのペインを分割し、中央へドラッグするとそのペインに加わり、ウィンドウの端へドラッグするとその側全体を使います。色の付いた領域がタブの移動先です。<b>F10</b> は現在のペインを同じフォルダーで分割します。<b>Ctrl+Alt+Left</b> は左右に、<b>Ctrl+Alt+Up</b> は上下に並べます。サイズはペインの間をドラッグして変えられます。最後のタブを閉じるとペインも閉じます。",
+      "各ペインには独自のタブ、フォルダー、表示、詳細ストリップがあり、ペイン間でファイルをドラッグできます。フォーカスのないペインは少し暗くなります。KillerShell がタブを記憶しているときは、レイアウトとサイズも元に戻ります。"],
+    "bn": ["টাইল করা প্যান",
+      "একটি ট্যাব প্যানের কিনারায় টেনে আনলে সেটি দুই ভাগ, চার ভাগ বা উপরে তিন নিচে এক হিসেবে ভাগ হয়। প্রতিটি প্যানের নিজস্ব ট্যাব আছে, এক প্যান থেকে অন্যটিতে ফাইল টেনে নেওয়া যায়, আর বিন্যাসটি পরের বার ফিরে আসে।",
+      "প্যান ভাগ করতে ট্যাবটি তার কিনারায়, তাতে যোগ করতে মাঝখানে, আর পুরো একটি পাশ নিতে উইন্ডোর কিনারায় টেনে আনুন। ট্যাবটি কোথায় বসবে তা ছায়াযুক্ত জায়গা দেখায়। <b>F10</b> একই ফোল্ডার নিয়ে বর্তমান প্যানটি ভাগ করে। <b>Ctrl+Alt+Left</b> প্যানগুলো পাশাপাশি এবং <b>Ctrl+Alt+Up</b> উপর-নিচে সাজায়। আকার বদলাতে প্যানগুলোর মাঝের ফাঁক টানুন। শেষ ট্যাব বন্ধ হলে প্যানটিও বন্ধ হয়।",
+      "প্রতিটি প্যানের নিজস্ব ট্যাব, ফোল্ডার, ভিউ ও বিবরণ স্ট্রিপ আছে, আর প্যানগুলোর মধ্যে ফাইল টেনে নেওয়া যায়। ফোকাস না থাকা প্যান একটু ম্লান হয়। KillerShell আপনার ট্যাব মনে রাখলে বিন্যাস ও আকারও ফিরে আসে।"],
+    "it": ["Riquadri affiancabili",
+      "Trascina una scheda sul bordo di un riquadro per dividerlo a metà, in quarti o in tre sopra uno. Ogni riquadro ha le proprie schede, i file si trascinano dall'uno all'altro e la disposizione torna la volta dopo.",
+      "Trascina una scheda sul bordo di un riquadro per dividerlo, al centro per aggiungerla, o sul bordo della finestra per occupare tutto quel lato. L'area ombreggiata mostra dove finirà la scheda. <b>F10</b> divide il riquadro attuale sulla stessa cartella. <b>Ctrl+Alt+Left</b> affianca i riquadri e <b>Ctrl+Alt+Up</b> li sovrappone. Trascina lo spazio tra i riquadri per ridimensionarli. Un riquadro si chiude con la sua ultima scheda.",
+      "Ogni riquadro ha le proprie schede, la propria cartella, la propria vista e la propria striscia dei dettagli, e puoi trascinare file tra i riquadri. Il riquadro senza focus si oscura leggermente. Quando KillerShell ricorda le schede, tornano anche la disposizione e le dimensioni."],
+    "ru": ["Панели плиткой",
+      "Перетащите вкладку к краю панели, чтобы разделить её пополам, на четверти или на три над одной. У каждой панели свои вкладки, файлы перетаскиваются между ними, а раскладка вернётся при следующем запуске.",
+      "Перетащите вкладку к краю панели, чтобы разделить её, в середину, чтобы присоединить вкладку, или к краю окна, чтобы занять всю эту сторону. Затенённая область показывает, куда попадёт вкладка. <b>F10</b> делит текущую панель с той же папкой. <b>Ctrl+Alt+Left</b> ставит панели рядом, а <b>Ctrl+Alt+Up</b> друг над другом. Размер меняется перетаскиванием промежутка между панелями. Панель закрывается вместе с последней вкладкой.",
+      "У каждой панели свои вкладки, папка, вид и полоса сведений, а файлы можно перетаскивать между панелями. Панель без фокуса немного затемняется. Если KillerShell запоминает вкладки, возвращается и раскладка с размерами."],
+    "kk": ["Плитка түріндегі тақталар",
+      "Қойындыны тақтаның шетіне сүйреп, оны жартыға, төртке немесе бірінің үстінде үшеу етіп бөліңіз. Әр тақтаның өз қойындылары бар, файлдар олардың арасында сүйреледі, ал орналасу келесі жолы қайтып келеді.",
+      "Тақтаны бөлу үшін қойындыны оның шетіне, оған қосу үшін ортасына, ал бүкіл жақты алу үшін терезенің шетіне сүйреңіз. Көлеңкеленген аймақ қойындының қайда түсетінін көрсетеді. <b>F10</b> ағымдағы тақтаны сол қалтамен бөледі. <b>Ctrl+Alt+Left</b> тақталарды қатар, ал <b>Ctrl+Alt+Up</b> бірінің үстіне бірін қояды. Өлшемін өзгерту үшін тақталар арасындағы саңылауды сүйреңіз. Тақта соңғы қойындысымен бірге жабылады.",
+      "Әр тақтаның өз қойындылары, қалтасы, көрінісі және мәліметтер жолағы бар, файлдарды тақталар арасында сүйреуге болады. Фокусы жоқ тақта сәл күңгірттенеді. KillerShell қойындыларды есте сақтаса, орналасу мен өлшемдер де қайтып келеді."],
+    "uk": ["Панелі плиткою",
+      "Перетягніть вкладку до краю панелі, щоб поділити її навпіл, на чверті або на три над однією. Кожна панель має власні вкладки, файли перетягуються між ними, а розкладка повернеться наступного разу.",
+      "Перетягніть вкладку до краю панелі, щоб розділити її, у середину, щоб приєднати вкладку, або до краю вікна, щоб зайняти весь цей бік. Затінена ділянка показує, куди потрапить вкладка. <b>F10</b> ділить поточну панель з тією самою папкою. <b>Ctrl+Alt+Left</b> ставить панелі поруч, а <b>Ctrl+Alt+Up</b> одну над одною. Розмір змінюється перетягуванням проміжку між панелями. Панель закривається разом з останньою вкладкою.",
+      "Кожна панель має власні вкладки, папку, подання та смугу подробиць, а файли можна перетягувати між панелями. Панель без фокуса трохи тьмяніє. Якщо KillerShell запам'ятовує вкладки, повертається й розкладка з розмірами."],
+    "nb": ["Flislagte ruter",
+      "Dra en fane til kanten av en rute for å dele den i halvdeler, kvarte eller tre over én. Hver rute har egne faner, filer kan dras mellom dem, og oppsettet kommer tilbake neste gang.",
+      "Dra en fane til kanten av en rute for å dele den, til midten for å legge fanen der, eller til kanten av vinduet for å ta hele den siden. Det skyggelagte området viser hvor fanen havner. <b>F10</b> deler den gjeldende ruten med samme mappe. <b>Ctrl+Alt+Left</b> legger ruter side ved side, og <b>Ctrl+Alt+Up</b> stabler dem. Dra mellomrommet mellom rutene for å endre størrelsen. En rute lukkes med den siste fanen sin.",
+      "Hver rute har egne faner, egen mappe, egen visning og egen detaljstripe, og du kan dra filer mellom rutene. Ruten uten fokus dempes litt. Når KillerShell husker fanene dine, kommer også oppsettet og størrelsene tilbake."],
+    "pt": ["Painéis em mosaico",
+      "Arraste uma aba até a borda de um painel para dividi-lo em metades, quartos ou três sobre um. Cada painel tem suas próprias abas, os arquivos são arrastados de um para o outro e o layout volta na próxima vez.",
+      "Arraste uma aba até a borda de um painel para dividi-lo, até o meio para juntá-la a ele, ou até a borda da janela para ocupar todo aquele lado. A área sombreada mostra onde a aba vai ficar. <b>F10</b> divide o painel atual na mesma pasta. <b>Ctrl+Alt+Left</b> coloca os painéis lado a lado e <b>Ctrl+Alt+Up</b> os empilha. Arraste o espaço entre os painéis para redimensioná-los. Um painel se fecha com sua última aba.",
+      "Cada painel tem suas próprias abas, pasta, exibição e faixa de detalhes, e você pode arrastar arquivos entre os painéis. O painel sem foco escurece um pouco. Quando o KillerShell lembra suas abas, o layout e os tamanhos também voltam."],
+    "sv": ["Paneler i rutnät",
+      "Dra en flik till kanten av en panel för att dela den i halvor, fjärdedelar eller tre över en. Varje panel har egna flikar, filer kan dras mellan dem och layouten kommer tillbaka nästa gång.",
+      "Dra en flik till kanten av en panel för att dela den, till mitten för att lägga fliken där, eller till fönstrets kant för att ta hela den sidan. Det skuggade området visar var fliken hamnar. <b>F10</b> delar den aktuella panelen med samma mapp. <b>Ctrl+Alt+Left</b> lägger paneler sida vid sida och <b>Ctrl+Alt+Up</b> staplar dem. Dra i mellanrummet mellan panelerna för att ändra storlek. En panel stängs med sin sista flik.",
+      "Varje panel har egna flikar, egen mapp, egen vy och egen detaljremsa, och du kan dra filer mellan panelerna. Panelen utan fokus tonas ned något. När KillerShell kommer ihåg dina flikar kommer även layouten och storlekarna tillbaka."],
+    "ko": ["타일식 창",
+      "탭을 창 가장자리로 끌면 반으로, 네 칸으로, 또는 위에 셋 아래에 하나로 나뉩니다. 각 창에는 자체 탭이 있고 창 사이에서 파일을 끌 수 있으며, 배치는 다음에 그대로 돌아옵니다.",
+      "탭을 창 가장자리로 끌면 그 창이 나뉘고, 가운데로 끌면 그 창에 합쳐지며, KillerShell 바깥쪽 가장자리로 끌면 그쪽 전체를 차지합니다. 음영 영역이 탭이 놓일 자리를 보여 줍니다. <b>F10</b>은 같은 폴더로 현재 창을 나눕니다. <b>Ctrl+Alt+Left</b>는 창을 좌우로, <b>Ctrl+Alt+Up</b>은 위아래로 놓습니다. 창 사이의 틈을 끌어 크기를 조절합니다. 마지막 탭을 닫으면 창도 닫힙니다.",
+      "각 창에는 자체 탭, 폴더, 보기, 세부 정보 띠가 있으며 창 사이에서 파일을 끌 수 있습니다. 포커스가 없는 창은 약간 어두워집니다. KillerShell이 탭을 기억하면 배치와 크기도 함께 돌아옵니다."]
+  };
+  var f10 = "<span class=\"kbd\">F10</span><span class=\"chev\">&#9656;</span>";
+  Object.keys(t).forEach(function (l) {
+    if (I18N[l]) Object.assign(I18N[l], { f_panes_t: t[l][0], f_panes_d: t[l][1], hx_057: t[l][0] + f10, hx_058: t[l][2], hx_059: t[l][3] });
+  });
+
+  /* Two older help lines: when the tab strip shows, and that the details button itself holds the choices. */
+  var swaps = {
+    "sl": ["ko ima podokno vsaj dva zavihka", "ko sta odprta vsaj dva zavihka ali podokni", "ali z desnim klikom gumba za postavitev izberite možnost", "ali ga kliknite z desnim gumbom in izberite možnost"],
+    "vi": ["khi một ngăn có từ hai tab trở lên", "khi có từ hai tab hoặc hai ngăn trở lên", "bấm chuột phải vào nút bố trí để chọn", "bấm chuột phải vào nút đó để chọn"],
+    "hu": ["ha egy panelen legalább két lap van", "ha legalább két lap vagy két panel van nyitva", "a jobb gombbal pedig kiválaszthatja az elrendezést", "a jobb gombbal pedig közvetlenül választhat"],
+    "pl": ["gdy panel ma co najmniej dwie karty", "gdy są co najmniej dwie karty lub dwa panele", "lub kliknij przycisk układu prawym przyciskiem myszy", "lub kliknij go prawym przyciskiem myszy"],
+    "es": ["cuando un panel tiene dos o más pestañas", "cuando hay dos o más pestañas o paneles", "haz clic derecho en un botón de disposición para elegir", "haz clic derecho en él para elegir"],
+    "de": ["sobald ein Bereich mindestens zwei Tabs hat", "sobald es mindestens zwei Tabs oder zwei Bereiche gibt", "oder mit der rechten Maustaste auf eine Layout-Schaltfläche zur Auswahl", "oder mit der rechten Maustaste darauf zur Auswahl"],
+    "fr": ["lorsqu'un volet contient au moins deux onglets", "dès qu'il y a au moins deux onglets ou deux volets", "faites un clic droit sur un bouton de disposition pour choisir", "faites un clic droit dessus pour choisir"],
+    "tr": ["bir bölmede iki veya daha fazla sekme olduğunda görünür", "iki veya daha fazla sekme ya da bölme olduğunda görünür", "seçim yapmak için düzen düğmesine sağ tıklayın", "seçim yapmak için ona sağ tıklayın"],
+    "zh-cn": ["窗格中有两个或更多标签页时", "有两个或更多标签页或窗格时", "右键单击布局按钮可直接选择", "右键单击该按钮可直接选择"],
+    "zh": ["窗格中有兩個或更多分頁時", "有兩個或更多分頁或窗格時", "右鍵按一下版面配置按鈕可直接選擇", "右鍵按一下該按鈕可直接選擇"],
+    "cs": ["když má panel alespoň dvě karty", "když jsou otevřené alespoň dvě karty nebo dva panely", "pravým tlačítkem vyberete rozložení", "pravým tlačítkem na něm vyberete přímo"],
+    "ja": ["ペインにタブが2つ以上ある場合に", "タブまたはペインが2つ以上ある場合に", "レイアウトボタンを右クリックして選択します", "同じボタンを右クリックして選択します"],
+    "bn": ["কোনো প্যানেলে দুই বা তার বেশি ট্যাব থাকলে", "দুই বা তার বেশি ট্যাব বা প্যান থাকলে", "বিন্যাসের বোতামে ডান ক্লিক করে বেছে নিন", "সেটিতে ডান ক্লিক করে বেছে নিন"],
+    "it": ["quando un pannello ha almeno due schede", "quando ci sono almeno due schede o due riquadri", "fai clic destro su un pulsante di disposizione per scegliere", "fai clic destro su di esso per scegliere"],
+    "ru": ["когда в панели есть две вкладки или больше", "когда открыто не меньше двух вкладок или панелей", "щелкните кнопку расположения правой кнопкой мыши", "щелкните её правой кнопкой мыши"],
+    "kk": ["тақтада екі не одан көп қойынды болғанда", "екі не одан көп қойынды немесе тақта болғанда", "орналасу түймесін тінтуірдің оң жақ түймесімен", "оны тінтуірдің оң жақ түймесімен"],
+    "uk": ["коли панель має дві вкладки або більше", "коли відкрито щонайменше дві вкладки або панелі", "клацніть кнопку розташування правою кнопкою миші", "клацніть її правою кнопкою миші"],
+    "nb": ["når en rute har to eller flere faner", "når det er to eller flere faner eller ruter", "høyreklikk på en oppsettknapp for å velge", "høyreklikk på den for å velge"],
+    "pt": ["quando um painel tem duas ou mais abas", "quando há duas ou mais abas ou painéis", "clique com o botão direito em um botão de disposição para escolher", "clique nele com o botão direito para escolher"],
+    "sv": ["när en panel har två eller fler flikar", "när det finns två eller fler flikar eller paneler", "högerklicka på en layoutknapp för att välja", "högerklicka på den för att välja"],
+    "ko": ["창에 탭이 둘 이상일 때", "탭이나 창이 둘 이상일 때", "레이아웃 단추를 마우스 오른쪽 단추로 클릭해", "같은 단추를 마우스 오른쪽 단추로 클릭해"]
+  };
+  Object.keys(swaps).forEach(function (l) {
+    var s = swaps[l], d = I18N[l];
+    if (!d) return;
+    d.h_tabs_p1 = d.h_tabs_p1.replace(s[0], s[1]);
+    d.hx_067 = d.hx_067.replace(s[2], s[3]);
+  });
+
+  /* The tool icons count every pane, not only a second one. */
+  var every = {
+    "sl": ["v drugem podoknu", "v drugih podoknih"], "vi": ["khung thứ hai", "mọi ngăn"],
+    "hu": ["a második panel is számít", "minden panel számít"], "pl": ["drugi panel", "wszystkie panele"],
+    "es": ["el segundo panel cuentan", "todos los paneles cuentan"], "de": ["der zweite Bereich zählen", "alle Bereiche zählen"],
+    "fr": ["le deuxième volet comptent", "tous les volets comptent"], "tr": ["ikinci bölme de", "bütün bölmeler de"],
+    "zh-cn": ["第二个窗格", "所有窗格"], "zh": ["第二個窗格", "所有窗格"], "cs": ["druhý panel", "všechny panely"],
+    "ja": ["2 つ目のペインも", "ほかのペインも"], "bn": ["দ্বিতীয় প্যানও", "সব প্যানও"],
+    "it": ["il secondo pannello", "tutti i riquadri"], "ru": ["вторая панель тоже считаются", "все панели тоже считаются"],
+    "kk": ["екінші тақта да", "барлық тақта да"], "uk": ["друга панель", "усі панелі"],
+    "nb": ["den andre ruten", "alle rutene"], "pt": ["o segundo painel contam", "todos os painéis contam"],
+    "sv": ["den andra panelen", "alla paneler"], "ko": ["두 번째 창도", "모든 창도"]
+  };
+  Object.keys(every).forEach(function (l) {
+    if (I18N[l]) I18N[l].hx_109 = I18N[l].hx_109.replace(every[l][0], every[l][1]);
+  });
 })();

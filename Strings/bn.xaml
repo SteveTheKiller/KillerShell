@@ -931,8 +931,8 @@
     <sys:String x:Key="Str_Ks_Theme">থিম ও অ্যাকসেন্ট বেছে নেওয়ার প্যানেল খুলুন</sys:String>
     <sys:String x:Key="Str_Ks_Language">ভাষা বেছে নেওয়ার তালিকা খুলুন</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">ফিল্ম গ্রেইন চালু বা বন্ধ করুন</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">দ্বিতীয় প্যান খুলুন বা বন্ধ করুন</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">অন্য প্যানে যান</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">প্যান ভাগ করুন</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">পরের প্যানে যান</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">লুকানো ও সিস্টেম আইটেম দেখান বা লুকান</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">নিচে বিবরণ / ডান দিকে বিবরণ / বিবরণ বন্ধ</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">তালিকা, আইকন বা বিস্তারিত ভিউ</sys:String>
@@ -1016,12 +1016,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">নিচে বিবরণ</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">ডান দিকে বিবরণ</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">বিবরণ বন্ধ</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">একটি প্যান</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">ট্যাব উপরে</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">ট্যাব নিচে</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">বাম ও ডান প্যান</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">উপর ও নিচের প্যান</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">প্যান বিন্যাস</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">ফাইল ব্রাউজার</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">অনুসন্ধানের ফলাফল</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell টার্মিনাল</sys:String>
@@ -1060,7 +1058,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">ফোল্ডার খুলুন</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">নতুন উইন্ডো</sys:String>
     <sys:String x:Key="Str_Sys_Settings">সেটিংস</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">দুটি প্যানেল</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">প্যান ভাগ করুন</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">নতুন নথি</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">নতুন নথি (অ্যাডমিন হিসেবে সংরক্ষণ)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">এখানে নতুন ফাইল</sys:String>
@@ -1079,10 +1077,10 @@
     <sys:String x:Key="Str_Run_Failed">খোলা যায়নি: {0}। নামটি দেখে আবার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">চালানোর জন্য একটি প্রোগ্রাম বেছে নিন</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">প্রোগ্রাম|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|সব ফাইল|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">অন্য প্যান</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">পরের প্যান</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">নতুন উইন্ডো</sys:String>
     <sys:String x:Key="Str_Card_Close">বন্ধ করুন</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">অন্য প্যানে সরান</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">পরের প্যানে সরান</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">নতুন উইন্ডোতে সরান</sys:String>
     <sys:String x:Key="Str_Card_Explorer">এক্সপ্লোরার</sys:String>
     <sys:String x:Key="Str_Card_Terminal">টার্মিনাল</sys:String>

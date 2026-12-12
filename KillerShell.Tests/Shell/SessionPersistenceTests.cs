@@ -26,8 +26,13 @@ public sealed class SessionPersistenceTests
     [Theory]
     [InlineData("left")]
     [InlineData("right")]
-    [InlineData("hidden")]
     public Task AllPaneTabsSurviveCloseAndReopen(string scenario) => RunScenario(scenario);
+
+    [Fact]
+    public Task TheWholeLayoutAndItsSizesSurviveCloseAndReopen() => RunScenario("layout");
+
+    [Fact]
+    public Task AClosedPaneStaysClosedAfterReopen() => RunScenario("layout-closed");
 
     [Fact]
     public Task OptingOutClearsBothPaneSessions() => RunScenario("opt-out");
@@ -192,9 +197,8 @@ public static class SessionPersistenceScenario
                     Assert.Equal(folders[0], Assert.Single(Tabs(restored, "LeftPane")).CurrentFolder);
                     Assert.Equal(folders.Skip(2), Tabs(restored, "RightPane").Select(tab => tab.CurrentFolder));
                     Assert.DoesNotContain(Tabs(restored, "RightPane"), tab => tab.IsEditor);
-                    Assert.False(Pane(restored, "RightPane").IsVisible);
-                    restored.ToggleDualPane();
-                    Pump(TimeSpan.FromMilliseconds(300));
+                    // Saved before layouts were: a second pane with tabs comes back beside the first.
+                    Assert.True(Pane(restored, "RightPane").IsVisible);
                     Assert.True(Tabs(restored, "RightPane")[0].IsActive);
                     Assert.Equal(folders[2], ((TextBlock)Pane(restored, "RightPane").FindName("ScopePathLabel")).Text);
                     if (missingDocument) Assert.False(File.Exists(document));
@@ -245,7 +249,7 @@ public static class SessionPersistenceScenario
             {
                 var original = ShowWindow();
                 SetSearchOptions(original, "*.before", "*.before-tmp", true);
-                original.ToggleDualPane();
+                original.SplitPane();
                 FocusPane(original, "LeftPane");
                 Pump(TimeSpan.FromMilliseconds(300));
                 AssertSearchOptions(original, "*.before", "*.before-tmp", true);
@@ -273,7 +277,6 @@ public static class SessionPersistenceScenario
                     Assert.Equal("needle", Assert.Single(Assert.Single(tab.Groups).Terms).Pattern);
                     Assert.Equal(TermGroup.GroupMode.Or, Assert.Single(tab.Groups).Mode);
                     Assert.True(Assert.Single(Tabs(restored, "RightPane")).IsEditor);
-                    restored.ToggleDualPane();
                     var editor = (TextEditor)((ContentControl)Pane(restored, "RightPane").FindName("EditorSlot")).Content;
                     Assert.Equal("session fixture", editor.Text);
                     Assert.False(editor.IsModified);
@@ -282,11 +285,70 @@ public static class SessionPersistenceScenario
                 return;
             }
 
+            if (scenario == "layout")
+            {
+                var original = ShowWindow();
+                original.Width = 1400;
+                // Two over one, with the lower pane made shorter than its half.
+                Navigate(original, "LeftPane", folders[0]);
+                original.SplitPane();
+                original.SetPaneOrientation(sideBySide: false);
+                Navigate(original, "RightPane", folders[1]);
+                FocusPane(original, "LeftPane");
+                original.SplitPane();
+                Pump(TimeSpan.FromMilliseconds(300));
+                var tiles = (KillerShell.Controls.PaneTiles)original.FindName("PaneHost");
+                var third = original.Pane;
+                Navigate(original, third, folders[2]);
+                var below = tiles.Dividers.Single(divider => divider.ActualWidth > divider.ActualHeight);
+                below.RaiseEvent(new System.Windows.Controls.Primitives.DragDeltaEventArgs(0, 90)
+                    { RoutedEvent = System.Windows.Controls.Primitives.Thumb.DragDeltaEvent });
+                Pump(TimeSpan.FromMilliseconds(300));
+                var places = Places(original);
+                Assert.Equal(3, places.Length);
+                Assert.True(places[0].Place.Height > places[2].Place.Height + 100);
+                CloseWindow(original);
+
+                var again = ShowWindow();
+                again.Width = 1400;
+                Pump(TimeSpan.FromMilliseconds(600));
+                var back = Places(again);
+                Assert.Equal(places.Select(place => place.Folder), back.Select(place => place.Folder));
+                for (int i = 0; i < places.Length; i++)
+                {
+                    Assert.Equal(places[i].Place.X, back[i].Place.X, 0);
+                    Assert.Equal(places[i].Place.Y, back[i].Place.Y, 0);
+                    Assert.InRange(back[i].Place.Width - places[i].Place.Width, -1.5, 1.5);
+                    Assert.InRange(back[i].Place.Height - places[i].Place.Height, -1.5, 1.5);
+                }
+                // Every pane lists its folder, not only the one with focus.
+                foreach (var pane in ((KillerShell.Controls.PaneTiles)again.FindName("PaneHost")).Tree.Panes)
+                    Assert.Equal("fixture.txt", Assert.Single(pane.Active!.Results).FileName);
+                CloseWindow(again);
+                return;
+            }
+            if (scenario == "layout-closed")
+            {
+                // The first pane closes and the second has the window to itself: that is all that comes back.
+                var original = ShowWindow();
+                Navigate(original, "LeftPane", folders[0]);
+                original.SplitPane();
+                Navigate(original, "RightPane", folders[1]);
+                original.CloseTab_Click(new Button { Tag = Tabs(original, "LeftPane").Single() }, new RoutedEventArgs(Button.ClickEvent));
+                Pump(TimeSpan.FromMilliseconds(600));
+                Assert.Equal(folders[1], Assert.Single(Places(original)).Folder);
+                CloseWindow(original);
+                var single = ShowWindow();
+                Assert.Equal(folders[1], Assert.Single(Places(single)).Folder);
+                CloseWindow(single);
+                return;
+            }
+
             var window = ShowWindow();
             Navigate(window, "LeftPane", folders[0]);
             NewTab(window);
             Navigate(window, "LeftPane", folders[1]);
-            window.ToggleDualPane();
+            window.SplitPane();
             Pump(TimeSpan.FromMilliseconds(300));
             Navigate(window, "RightPane", folders[2]);
             NewTab(window);
@@ -297,11 +359,8 @@ public static class SessionPersistenceScenario
                 FocusPane(window, "LeftPane");
                 SetSearchOptions(window, "*.left", "*.left-tmp", true);
                 FocusPane(window, "RightPane");
-                window.ToggleDualPane();
-                Pump(TimeSpan.FromMilliseconds(300));
             }
             if (scenario == "left") FocusPane(window, "LeftPane");
-            if (scenario == "hidden") window.ToggleDualPane();
             if (scenario == "opt-out") settings["RememberTabs"] = "0";
             CloseWindow(window);
 
@@ -318,7 +377,7 @@ public static class SessionPersistenceScenario
             Assert.Equal(folders.Skip(2), Tabs(reopened, "RightPane").Select(tab => tab.CurrentFolder));
             Assert.Equal(folders.Take(2), Tabs(reopened, "LeftPane").Select(tab => tab.RootPath));
             Assert.Equal(folders.Skip(2), Tabs(reopened, "RightPane").Select(tab => tab.RootPath));
-            Assert.False(((FrameworkElement)reopened.FindName("RightPane")).IsVisible);
+            Assert.True(((FrameworkElement)reopened.FindName("RightPane")).IsVisible);
             if (scenario == "options")
             {
                 Assert.Equal("*.left", Tabs(reopened, "LeftPane")[1].IncludePatterns);
@@ -326,9 +385,6 @@ public static class SessionPersistenceScenario
                 SelectTab(reopened, "LeftPane", 1);
                 AssertSearchOptions(reopened, "*.left", "*.left-tmp", true);
             }
-            reopened.ToggleDualPane();
-            Pump(TimeSpan.FromMilliseconds(300));
-            Assert.Equal(folders.Skip(2), Tabs(reopened, "RightPane").Select(tab => tab.CurrentFolder));
             Assert.Equal(folders[2], ((TextBlock)Pane(reopened, "RightPane").FindName("ScopePathLabel")).Text);
             if (scenario == "options")
             {
@@ -395,17 +451,30 @@ public static class SessionPersistenceScenario
             RoutedEvent = UIElement.PreviewMouseDownEvent
         });
 
+    private static (string Folder, Rect Place)[] Places(MainWindow window)
+    {
+        var tiles = (KillerShell.Controls.PaneTiles)window.FindName("PaneHost");
+        return tiles.Tree.Panes.Select(pane => (pane.Active!.CurrentFolder,
+            pane.TransformToAncestor(tiles).TransformBounds(new Rect(pane.RenderSize)))).ToArray();
+    }
+
     private static void Navigate(MainWindow window, string paneName, string folder)
     {
-        FocusPane(window, paneName);
-        var address = (TextBox)Pane(window, paneName).FindName("AddressBox");
+        Navigate(window, (FilePane)Pane(window, paneName), folder);
+        Assert.Equal(folder, Tabs(window, paneName).Single(tab => tab.IsActive).CurrentFolder);
+    }
+
+    private static void Navigate(MainWindow window, FilePane pane, string folder)
+    {
+        window.FocusPane(pane);
+        var address = pane.AddressBox;
         address.Text = folder;
         address.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(window), Environment.TickCount, Key.Enter)
         {
             RoutedEvent = Keyboard.KeyDownEvent
         });
         Pump(TimeSpan.FromMilliseconds(300));
-        Assert.Equal(folder, Tabs(window, paneName).Single(tab => tab.IsActive).CurrentFolder);
+        Assert.Equal(folder, pane.Active!.CurrentFolder);
     }
 
     private static void NewTab(MainWindow window)

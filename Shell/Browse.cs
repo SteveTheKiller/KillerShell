@@ -23,8 +23,6 @@ namespace KillerShell.Shell
     // dispatcher would freeze the window the same way unbounded result batches used to.
     public partial class MainWindow
     {
-        private CancellationTokenSource? _listCts;
-
         /// <summary>
         /// Show <paramref name="folder"/>. Records history unless this IS a history move, which
         /// is what stops Back from pushing the place you just came from and trapping you.
@@ -42,7 +40,12 @@ namespace KillerShell.Shell
             // observes a fault. Without this, an exception partway through left the tab on its
             // placeholder with no folder and no message. Report it on the tab's status line.
             var tab = _active;
-            try { await NavigateToCore(folder, record, keepSelection, backgroundRefresh); }
+            await ReportListing(NavigateToCore(folder, record, keepSelection, backgroundRefresh), tab, folder);
+        }
+
+        private async Task ReportListing(Task listing, SearchTab tab, string folder)
+        {
+            try { await listing; }
             catch (OperationCanceledException) { }
             catch (Exception ex)
             {
@@ -51,8 +54,25 @@ namespace KillerShell.Shell
             }
         }
 
+        /// <summary>
+        /// Lists a folder in a pane that is not the focused one. Focus is only borrowed for the first step, never
+        /// across the wait, so a slow share cannot point the user's next command at the wrong pane.
+        /// </summary>
+        private Task ListInPane(FilePane pane, string folder, bool keepSelection = false)
+        {
+            var keep = Pane;
+            if (ReferenceEquals(pane, keep)) return NavigateTo(folder, record: false, keepSelection);
+            Task listing;
+            FocusPaneQuiet(pane);   // Panes.cs
+            try { listing = NavigateToCore(folder, record: false, keepSelection, backgroundRefresh: false, behind: true); }
+            finally { FocusPaneQuiet(keep); }
+            return ReportListing(listing, pane.Active, folder);
+        }
+
+        // The listing belongs to the pane it started in and lands there even when focus has moved on. `behind` says
+        // that pane was never the focused one, so the footer, the watcher and the tree stay where they are.
         private async Task NavigateToCore(string folder, bool record, bool keepSelection,
-                                          bool backgroundRefresh)
+                                          bool backgroundRefresh, bool behind = false)
         {
             if (string.IsNullOrWhiteSpace(folder)) return;
 
@@ -87,8 +107,9 @@ namespace KillerShell.Shell
                 }
             }
 
+            var pane = Pane;
             var tab = _active;
-            bool quiet = backgroundRefresh && tab.IsBrowsing
+            bool quiet =backgroundRefresh && tab.IsBrowsing
                          && string.Equals(tab.CurrentFolder, folder, StringComparison.Ordinal)
                          && tab.StatusKey != "Str_Status_Listing";
 
@@ -132,10 +153,10 @@ namespace KillerShell.Shell
 
             // Cancel a listing still running for the folder we just left, or a slow network
             // share would land its results on top of the folder you moved to.
-            StopWatching();
-            _listCts?.Cancel();
-            _listCts = new CancellationTokenSource();
-            var ct = _listCts.Token;
+            if (!behind) StopWatching();
+            pane.ListCts?.Cancel();
+            pane.ListCts = new CancellationTokenSource();
+            var ct = pane.ListCts.Token;
 
             // The sentinel is never shown: the address row reads "This PC" the way Explorer's
             // does. It is what CaptureTab stores as the tab's search root too, which is not a
@@ -144,7 +165,7 @@ namespace KillerShell.Shell
             Pane.RootPathBox.Text    = shown;
             Pane.ScopePathLabel.Text = shown;
             UpdateNavButtons();
-            if (!quiet) SetTabStatusKey(tab, "Str_Status_Listing", shown);
+            if (!quiet && !behind) SetTabStatusKey(tab, "Str_Status_Listing", shown);
 
             List<SearchResult> entries;
             bool listingFailed = false;
@@ -190,63 +211,14 @@ namespace KillerShell.Shell
                 catch (OperationCanceledException) { return; }
             }
 
-            if (ct.IsCancellationRequested || tab != _active) return;
+            if (ct.IsCancellationRequested || !ReferenceEquals(tab, pane.Active)) return;
 
-            // The rows selected RIGHT NOW, read one statement before they are destroyed.
-            //
-            // The refill below is what breaks a selection: Clear() drops every SearchResult the
-            // list is holding and the folder is re-listed into brand new instances, so the objects
-            // the ListBox had selected are not in the collection any more. That is why the silent
-            // refresh a browsing tab gets on activation emptied the selection of a tab that was
-            // ALREADY on screen - clicking the other pane and clicking back re-activates the same
-            // tab, which refreshes it, which wiped the row that was selected and blanked the
-            // details strip with it.
-            //
-            // Captured HERE, and NOT before the listing task was awaited, which is the trap. A
-            // pane takes focus on PreviewMouseDown (FilePane's ctor), so the whole activation -
-            // and this navigation with it - starts BEFORE the click reaches the row underneath and
-            // changes the selection. A snapshot taken back there is the selection the user just
-            // clicked AWAY from, and re-applying it after the refill would undo their click. Read
-            // at the last possible instant it is whatever is genuinely selected when the listing
-            // lands: a plain refocus keeps the rows it had, a click on a row keeps that row.
-            var keptPaths = keepSelection ? LiveSelectedPaths(Pane, tab) : null;   // Tabs.cs
-
-            // The strip must not blink through the refill either. Clearing the collection raises
-            // SelectionChanged with nothing selected, and the details pane keys off exactly that
-            // (DetailsPane.cs, forwarded by FilePane.xaml.cs) - so without the flag it would
-            // collapse to its empty state and grow straight back a moment later, for a selection
-            // that never actually went away. Same flag and the same reason as RestoreTabSelection
-            // (Tabs.cs); ApplySelectionByPath below repaints the strip ONCE at the end.
-            //
-            // Only while a selection is being carried. Every other navigation goes through
-            // untouched, selection changes and all - a move to a new folder SHOULD blank the strip.
-            bool keeping = keptPaths != null;
-            // Clearing the collection collapses the list's extent to nothing, which pins the scroll
-            // offset to the top, so the refill came back at the top or wherever the restored
-            // selection pulled it. Read the offset before the refill and put it back after.
-            var scroller = relisting && tab == _active ? FindDescendant<System.Windows.Controls.ScrollViewer>(Pane.ResultsList) : null;
-            double keptX = scroller?.HorizontalOffset ?? 0, keptY = scroller?.VerticalOffset ?? 0;
-            if (keeping) _restoringSelection = true;
-            try
-            {
-                tab.Results.Clear();
-                foreach (var e in entries) tab.Results.Add(e);
-
-                ApplySort(tab);       // Results.cs - folders-first is added there while browsing
-                ApplyFilter(tab);
-            }
-            finally { if (keeping) _restoringSelection = false; }
-
-            // ...and the carried rows go back on, matched by path (Tabs.cs). AFTER the sort and
-            // the filter, never between them and the refill: both re-shape the collection view the
-            // list is bound to, and a selection applied first would be re-evaluated underneath it.
-            if (keptPaths != null && keptPaths.Count > 0) ApplySelectionByPath(Pane, tab, keptPaths);
-            if (scroller != null && (keptX > 0 || keptY > 0))
-            {
-                Pane.ResultsList.UpdateLayout();
-                scroller.ScrollToHorizontalOffset(keptX);
-                scroller.ScrollToVerticalOffset(keptY);
-            }
+            // Nothing below waits, so pointing the window at this pane and back is one step to everyone else.
+            var focused = Pane;
+            bool front = ReferenceEquals(pane, focused);
+            FocusPaneQuiet(pane);   // Panes.cs
+            try { FillListing(); }
+            finally { FocusPaneQuiet(focused); }
 
             // Watch AFTER the listing lands, so the first events cannot arrive against a
             // collection that is still being filled (BrowseWatcher.cs). There is no directory
@@ -258,26 +230,25 @@ namespace KillerShell.Shell
             // Nothing to watch inside an archive either - the entries are not files on disk, and
             // pointing the watcher at the archive's own folder would have a save two folders
             // away reconcile the listing against the disk and delete every row on screen.
-            if (thisPc || archive || DemoMode) StopWatching();
-            else                               StartWatching(folder);
+            // The focused pane's folder is the watched one, whichever listing lands last.
+            if (front && (thisPc || archive || DemoMode)) StopWatching();
+            else if (front) StartWatching(folder);
 
-            Pane.ResultsHeader.Text = string.Format(Loc("Str_Lbl_ResultsCount"), tab.Results.Count);
             if (archiveError != null) SetTabStatusKey(tab, "Str_Status_ArchiveFailed", archiveError);
             else if (listingFailed) SetTabStatusKey(tab, "Str_Status_BadPath", shown);
             else
             {
                 SetTabStatusKey(tab, "Str_Status_Listed", entries.Count.ToString("N0"));
-                if (quiet && Pane.ResultsList.SelectedItems.Count == 1
-                          && Pane.ResultsList.SelectedItem is SearchResult selected)
+                if (front && quiet && pane.ResultsList.SelectedItems.Count == 1
+                          && pane.ResultsList.SelectedItem is SearchResult selected)
                     SetFooterStatus(selected.FilePath);
-                else if (quiet && Pane.ResultsList.SelectedItems.Count > 1)
+                else if (front && quiet && pane.ResultsList.SelectedItems.Count > 1)
                     SetFooterStatus(string.Format(Loc("Str_Status_Selected"),
-                        Pane.ResultsList.SelectedItems.Count.ToString("N0")));
+                        pane.ResultsList.SelectedItems.Count.ToString("N0")));
             }
             UpdateTabBar();
 
             UpdateFavoriteStar();   // Bookmarks.cs - a new folder changes what the star means
-            UpdateLocationColumn();  // ViewOptions.cs - browsing needs no per-row folder
             UpdateRecentsButton();   // Recents.cs - the chevron is browse-only
 
             // Recorded AFTER the listing succeeded, not before: a path that turned out to be
@@ -286,7 +257,7 @@ namespace KillerShell.Shell
             // Archive locations are deliberately NOT recorded: the recents menu drops any row
             // that fails Directory.Exists, so every one of them would be filtered out on the
             // next open anyway - a list entry that can never appear is worse than none.
-            if (!archive && !listingFailed) RecordRecent(folder);   // Recents.cs
+            if (!behind && !archive && !listingFailed) RecordRecent(folder);   // Recents.cs
 
             // Point the tree at where we landed, whichever route got us here - the tree's own
             // selection handler is what called this in the first place when it was the route,
@@ -297,7 +268,70 @@ namespace KillerShell.Shell
             // The tree shows directories, and nothing inside an archive is one.
             // A re-list of the folder already on screen is not a move: the tree already shows it,
             // and revealing it again scrolled the tree back to it while you were scrolled away.
-            if (!thisPc && !archive && !relisting) _ = RevealInTree(folder);
+            if (front && !thisPc && !archive && !relisting) _ = RevealInTree(folder);
+            return;
+
+            void FillListing()
+            {
+                // The rows selected RIGHT NOW, read one statement before they are destroyed.
+                //
+                // The refill below is what breaks a selection: Clear() drops every SearchResult the
+                // list is holding and the folder is re-listed into brand new instances, so the objects
+                // the ListBox had selected are not in the collection any more. That is why the silent
+                // refresh a browsing tab gets on activation emptied the selection of a tab that was
+                // ALREADY on screen - clicking the other pane and clicking back re-activates the same
+                // tab, which refreshes it, which wiped the row that was selected and blanked the
+                // details strip with it.
+                //
+                // Captured HERE, and NOT before the listing task was awaited, which is the trap. A
+                // pane takes focus on PreviewMouseDown (FilePane's ctor), so the whole activation -
+                // and this navigation with it - starts BEFORE the click reaches the row underneath and
+                // changes the selection. A snapshot taken back there is the selection the user just
+                // clicked AWAY from, and re-applying it after the refill would undo their click. Read
+                // at the last possible instant it is whatever is genuinely selected when the listing
+                // lands: a plain refocus keeps the rows it had, a click on a row keeps that row.
+                var keptPaths = keepSelection ? LiveSelectedPaths(pane, tab) : null;   // Tabs.cs
+
+                // The strip must not blink through the refill either. Clearing the collection raises
+                // SelectionChanged with nothing selected, and the details pane keys off exactly that
+                // (DetailsPane.cs, forwarded by FilePane.xaml.cs) - so without the flag it would
+                // collapse to its empty state and grow straight back a moment later, for a selection
+                // that never actually went away. Same flag and the same reason as RestoreTabSelection
+                // (Tabs.cs); ApplySelectionByPath below repaints the strip ONCE at the end.
+                //
+                // Only while a selection is being carried. Every other navigation goes through
+                // untouched, selection changes and all - a move to a new folder SHOULD blank the strip.
+                bool keeping = keptPaths != null;
+                // Clearing the collection collapses the list's extent to nothing, which pins the scroll
+                // offset to the top, so the refill came back at the top or wherever the restored
+                // selection pulled it. Read the offset before the refill and put it back after.
+                var scroller = relisting ? FindDescendant<System.Windows.Controls.ScrollViewer>(pane.ResultsList) : null;
+                double keptX = scroller?.HorizontalOffset ?? 0, keptY = scroller?.VerticalOffset ?? 0;
+                if (keeping) _restoringSelection = true;
+                try
+                {
+                    tab.Results.Clear();
+                    foreach (var e in entries) tab.Results.Add(e);
+
+                    ApplySort(tab);       // Results.cs - folders-first is added there while browsing
+                    ApplyFilter(tab);
+                }
+                finally { if (keeping) _restoringSelection = false; }
+
+                // ...and the carried rows go back on, matched by path (Tabs.cs). AFTER the sort and
+                // the filter, never between them and the refill: both re-shape the collection view the
+                // list is bound to, and a selection applied first would be re-evaluated underneath it.
+                if (keptPaths != null && keptPaths.Count > 0) ApplySelectionByPath(pane, tab, keptPaths);
+                if (scroller != null && (keptX > 0 || keptY > 0))
+                {
+                    pane.ResultsList.UpdateLayout();
+                    scroller.ScrollToHorizontalOffset(keptX);
+                    scroller.ScrollToVerticalOffset(keptY);
+                }
+
+                pane.ResultsHeader.Text = string.Format(Loc("Str_Lbl_ResultsCount"), tab.Results.Count);
+                UpdateLocationColumn();  // ViewOptions.cs - browsing needs no per-row folder
+            }
         }
 
         // ── Archives as folders ──────────────────────────────────

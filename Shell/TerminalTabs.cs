@@ -469,21 +469,16 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// Open <paramref name="folder"/> as a folder tab in the LEFT pane.
+        /// Open <paramref name="folder"/> as a folder tab in the first pane, top left. Sending it to the pane
+        /// the shell is in would cover the shell you asked the question from.
         /// </summary>
-        /// <remarks>
-        /// Always the left pane, the mirror of shells always opening in the right one. The two
-        /// rules together are the whole layout: folders left, shells right, and either side can
-        /// send the other where it is. Sending it to the pane the shell is in would cover the
-        /// shell you asked the question from.
-        /// </remarks>
         internal void OpenFolderTabLeft(string? folder)
         {
             if (string.IsNullOrEmpty(folder) || !System.IO.Directory.Exists(folder)) return;
 
             // Focus moves for real, not quietly: the folder is what you just asked to see, so
             // the tree, the search panel and every command should now be pointed at it.
-            FocusPane(LeftPane);        // Panes.cs
+            FocusPane(PaneHost.Tree.Panes[0]);   // Panes.cs
             ActivateTab(CreateTab());   // Tabs.cs
             _ = NavigateTo(folder!);    // Browse.cs
         }
@@ -506,7 +501,7 @@ namespace KillerShell.Shell
         /// <summary>Re-color every open shell after a theme or accent switch.</summary>
         private void RefreshTerminalThemes()
         {
-            foreach (var p in new[] { LeftPane, RightPane })
+            foreach (var p in AllPanes)
                 foreach (var t in p.Tabs)
                     t.Term?.RefreshTheme();
         }

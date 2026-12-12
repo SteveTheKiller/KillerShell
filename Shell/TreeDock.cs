@@ -38,7 +38,7 @@ namespace KillerShell.Shell
             _treeRight = right;
             Services.ThemeManager.SetSetting(TreeSideKey, right ? "Right" : "Left");
             ApplyTreeSide();
-            ApplyPaneMargins();   // DualPane.cs - the window-edge inset changed sides
+            ApplyPaneMargins();   // Tiling.cs - the window-edge inset changed sides
         }
 
         /// <summary>Alt+Shift+Left / Right. The arrow of the side the tree is already on opens
@@ -54,8 +54,7 @@ namespace KillerShell.Shell
 
         private void ApplyTreeSide()
         {
-            LeftPane.QueueSnap();    // the panes move to the other side at the same width
-            RightPane.QueueSnap();
+            foreach (var pane in AllPanes) pane.QueueSnap();    // the panes move to the other side at the same width
             if (_treeMirrored != _treeRight)
             {
                 MirrorColumns(ScaleHost);

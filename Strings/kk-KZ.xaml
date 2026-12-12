@@ -828,8 +828,8 @@
     <sys:String x:Key="Str_Ks_Theme">тақырып пен екпін түсін таңдауды ашу</sys:String>
     <sys:String x:Key="Str_Ks_Language">тіл таңдауды ашу</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">пленка түйіршігін қосу немесе өшіру</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">екінші тақтаны ашу немесе жабу</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">басқа тақтаға ауысу</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">тақтаны бөлу</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">келесі тақтаға ауысу</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">жасырын және жүйелік элементтерді көрсету немесе жасыру</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Мәліметтер төменде / Мәліметтер оң жақта / Мәліметтерді жасыру</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">тізім, таңбашалар немесе кесте көрінісі</sys:String>
@@ -1031,12 +1031,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Мәліметтер төменде</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Мәліметтер оң жақта</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Мәліметтерді жасыру</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Бір тақта</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Қойындылар жоғарыда</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Қойындылар төменде</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Сол және оң жақ тақталар</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Жоғарғы және төменгі тақталар</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Тақталар орналасуы</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Файл шолғышы</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Іздеу нәтижелері</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell терминалы</sys:String>
@@ -1074,7 +1072,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Қалтаны ашу</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Жаңа терезе</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Параметрлер</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Екі тақта</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Тақтаны бөлу</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Жаңа құжат</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Жаңа құжат (әкімші ретінде сақтау)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Осында жаңа файл</sys:String>
@@ -1093,10 +1091,10 @@
     <sys:String x:Key="Str_Run_Failed">Ашу мүмкін болмады: {0}. Атауды тексеріп, қайталап көріңіз.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Іске қосатын бағдарламаны таңдаңыз</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Бағдарламалар|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Барлық файлдар|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Басқа тақта</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Келесі тақта</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Жаңа терезе</sys:String>
     <sys:String x:Key="Str_Card_Close">Жабу</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Басқа тақтаға жылжыту</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Келесі тақтаға жылжыту</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Жаңа терезеге жылжыту</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Терминал</sys:String>

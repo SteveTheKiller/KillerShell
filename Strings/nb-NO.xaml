@@ -860,8 +860,8 @@
     <sys:String x:Key="Str_Ks_Theme">åpne valg av tema og aksentfarge</sys:String>
     <sys:String x:Key="Str_Ks_Language">åpne språkvalget</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">slå filmkorn på eller av</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">åpne eller lukk det andre panelet</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">bytt til det andre panelet</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">del ruten</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">bytt til neste rute</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">vis eller skjul skjulte elementer og systemelementer</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Detaljer nederst / Detaljer til høyre / Skjul detaljer</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">liste-, ikon- eller detaljvisning</sys:String>
@@ -1065,12 +1065,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Detaljer nederst</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Detaljer til høyre</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Skjul detaljer</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Én rute</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Faner øverst</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Faner nederst</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Ruter til venstre og høyre</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Ruter øverst og nederst</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Ruteoppsett</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Filutforsker</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Søkeresultater</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell-terminal</sys:String>
@@ -1108,7 +1106,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Åpne mappe</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Nytt vindu</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Innstillinger</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">To ruter</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Del ruten</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Nytt dokument</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Nytt dokument (lagre som admin)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Ny fil her</sys:String>
@@ -1127,10 +1125,10 @@
     <sys:String x:Key="Str_Run_Failed">Kunne ikke åpne {0}. Sjekk navnet og prøv igjen.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Velg et program å kjøre</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programmer|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alle filer|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Annen rute</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Neste rute</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Nytt vindu</sys:String>
     <sys:String x:Key="Str_Card_Close">Lukk</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Flytt til den andre ruten</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Flytt til neste rute</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Flytt til et nytt vindu</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Filutforsker</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

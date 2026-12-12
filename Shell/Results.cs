@@ -199,10 +199,9 @@ namespace KillerShell.Shell
         {
             if (t.SortIndex != 4 && t.SortIndex != 6) return null;
 
-            // A tab still being built is not in either strip yet; it is headed for the focused
+            // A tab still being built is not in any strip yet; it is headed for the focused
             // pane, so that pane's settings are the ones that will apply to it.
-            FilePane pane = LeftPane.Tabs.Contains(t) ? LeftPane
-                          : RightPane.Tabs.Contains(t) ? RightPane : Pane;
+            FilePane pane = PaneOf(t) ?? Pane;
             if (pane.ViewMode != 2 || !pane.ViewState.DateGroups) return null;
 
             return t.SortIndex == 4 ? nameof(SearchResult.ModifiedGroup)

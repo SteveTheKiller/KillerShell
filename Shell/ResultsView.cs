@@ -693,64 +693,61 @@ namespace KillerShell.Shell
         {
             _listTemplate ??= Pane.ResultsList.ItemTemplate;
 
-            // Tile/row zoom, density and the dragged column widths are per-PANE now (see the
-            // remark on ResultsViewState), so both panes are restored here
-            // independently under their own settings keys - LeftPane and RightPane both exist
-            // from InitializeComponent regardless of whether the second pane is currently open,
-            // so there is always something to restore into.
-            foreach (var p in new[] { LeftPane, RightPane })
-            {
-                string key = PaneKey(p);
-
-                if (int.TryParse(GetWindowViewSetting("ResultsView" + key), out int v) && v >= 0 && v <= 2)
-                    p.ViewMode = v;
-
-                if (int.TryParse(GetWindowViewSetting("ResultsTileSize" + key), NumberStyles.Integer,
-                                 CultureInfo.InvariantCulture, out int px))
-                    p.ViewState.TileSize = px;
-
-                if (int.TryParse(GetWindowViewSetting("ResultsRowIconSize" + key), NumberStyles.Integer,
-                                 CultureInfo.InvariantCulture, out int rowPx))
-                    p.ViewState.RowIconSize = rowPx;
-
-                if (int.TryParse(GetWindowViewSetting(SetDensity + key), out int d))
-                    p.ViewState.Density = d;
-                ApplyContentDensity(p);
-
-                // Dragged details-column widths. Each restored independently, so one bad or
-                // missing value leaves the others alone rather than resetting the whole row.
-                foreach (int col in new[] { 1, 2, 3, 4, 5, 6 })
-                    if (double.TryParse(GetWindowViewSetting(ColSettingKey(col) + key), NumberStyles.Float,
-                                        CultureInfo.InvariantCulture, out double w))
-                        p.ViewState.SetColumnWidth(col, w);
-
-                // Size/Modified show-or-hide (right-click the details header - Services/
-                // ColumnVisibilityMenu.cs), persisted the same way the dragged widths above are.
-                // Name is not offered (see the remark on ResultsViewState.SizeVisible); Location
-                // already has its own context-driven show/hide and is left out of this menu so
-                // the two mechanisms cannot fight over the same column.
-                string columnsKey = WindowViewSettingKey("ResultsDetails" + key);
-                foreach (var entry in DetailsColumnEntries(p))
-                    WindowViews.MigrateColumn("ColVis_" + columnsKey + "_" + entry.Key,
-                        "ColVis_ResultsDetails" + key + "_" + entry.Key);
-                Services.ColumnVisibilityMenu.RestoreVisibility(columnsKey, DetailsColumnEntries(p));
-                p.OverflowPopup.Closed += (_, _) => ReflowToolStrip(p);
-
-                // The header menu flips DateGroups on the pane's state; grouping lives on each
-                // tab's collection view, so the tabs have to be re-sorted for it to show.
-                var pane = p;
-                p.ViewState.PropertyChanged += (_, e) =>
-                {
-                    if (e.PropertyName == nameof(ResultsViewState.DateGroups)) ReapplyDateSorts(pane);
-                };
-            }
+            AllPanes.ForEach(InitPaneResultsView);
 
             ApplyResultsView();
 
             // Tab restore sorted its tabs before the view mode and the group setting above were
             // known, and date groups depend on both.
-            ReapplyDateSorts(LeftPane);
-            ReapplyDateSorts(RightPane);
+            AllPanes.ForEach(ReapplyDateSorts);
+        }
+
+        // Tile/row zoom, density and the dragged column widths are per-PANE (see the remark on
+        // ResultsViewState), so each pane is restored independently under its own settings keys.
+        private void InitPaneResultsView(FilePane p)
+        {
+            string key = PaneKey(p);
+
+            if (int.TryParse(GetWindowViewSetting("ResultsView" + key), out int v) && v >= 0 && v <= 2)
+                p.ViewMode = v;
+
+            if (int.TryParse(GetWindowViewSetting("ResultsTileSize" + key), NumberStyles.Integer,
+                             CultureInfo.InvariantCulture, out int px))
+                p.ViewState.TileSize = px;
+
+            if (int.TryParse(GetWindowViewSetting("ResultsRowIconSize" + key), NumberStyles.Integer,
+                             CultureInfo.InvariantCulture, out int rowPx))
+                p.ViewState.RowIconSize = rowPx;
+
+            if (int.TryParse(GetWindowViewSetting(SetDensity + key), out int d))
+                p.ViewState.Density = d;
+            ApplyContentDensity(p);
+
+            // Dragged details-column widths. Each restored independently, so one bad or
+            // missing value leaves the others alone rather than resetting the whole row.
+            foreach (int col in new[] { 1, 2, 3, 4, 5, 6 })
+                if (double.TryParse(GetWindowViewSetting(ColSettingKey(col) + key), NumberStyles.Float,
+                                    CultureInfo.InvariantCulture, out double w))
+                    p.ViewState.SetColumnWidth(col, w);
+
+            // Size/Modified show-or-hide (right-click the details header - Services/
+            // ColumnVisibilityMenu.cs), persisted the same way the dragged widths above are.
+            // Name is not offered (see the remark on ResultsViewState.SizeVisible); Location
+            // already has its own context-driven show/hide and is left out of this menu so
+            // the two mechanisms cannot fight over the same column.
+            string columnsKey = WindowViewSettingKey("ResultsDetails" + key);
+            foreach (var entry in DetailsColumnEntries(p))
+                WindowViews.MigrateColumn("ColVis_" + columnsKey + "_" + entry.Key,
+                    "ColVis_ResultsDetails" + key + "_" + entry.Key);
+            Services.ColumnVisibilityMenu.RestoreVisibility(columnsKey, DetailsColumnEntries(p));
+            p.OverflowPopup.Closed += (_, _) => ReflowToolStrip(p);
+
+            // The header menu flips DateGroups on the pane's state; grouping lives on each
+            // tab's collection view, so the tabs have to be re-sorted for it to show.
+            p.ViewState.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(ResultsViewState.DateGroups)) ReapplyDateSorts(p);
+            };
         }
 
         /// <summary>Re-sort the tabs whose date groups a view or setting change can add or remove.
@@ -814,12 +811,10 @@ namespace KillerShell.Shell
             SetWindowViewSetting("ResultsView" + PaneKey(Pane), mode.ToString(CultureInfo.InvariantCulture));
         }
 
-        // Each pane keeps its own view mode now - changing one pane's view used to change
-        // both panes. ApplyResultsView still exists for the
-        // places that need to (re)apply BOTH panes' own current mode at once - startup (before
-        // dual pane may even be open) and DualPane.cs revealing the second pane for the first
-        // time, whose ItemsPanel/ItemTemplate have never been set up yet and would otherwise sit
-        // on whatever its XAML happened to default to.
+        // Each pane keeps its own view mode. ApplyResultsView exists for the places that need to
+        // (re)apply every pane's own current mode at once - startup, and Tiling.cs showing a pane
+        // for the first time, whose ItemsPanel/ItemTemplate have never been set up yet and would
+        // otherwise sit on whatever its XAML happened to default to.
         private void ApplyResultsView() => ForEachPane(ApplyResultsViewToPane);
 
         // Swap the panel and the template, then light the button that is now active. Same shape

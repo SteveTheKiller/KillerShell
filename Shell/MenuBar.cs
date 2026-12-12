@@ -18,7 +18,7 @@ using System.Windows.Media.Animation;
 // to consolidate the concept across the family and to work uniformly whether the current tab is
 // a listing, a shell, or an editor. Alt-chords are forwarded to the window from inside a shell
 // by IsWindowChord (TerminalTabs.cs), so Alt+M still works while a shell has focus. Bare F10
-// stays the dual-pane toggle (MainWindow.xaml.cs) and Shift+F10 keeps its own meaning as
+// splits the pane (MainWindow.xaml.cs) and Shift+F10 keeps its own meaning as
 // Windows' context-menu key.
 namespace KillerShell.Shell
 {
@@ -44,21 +44,18 @@ namespace KillerShell.Shell
             || (e.Key == System.Windows.Input.Key.System
                 && e.SystemKey == System.Windows.Input.Key.F10);
 
-        // One key per pane. The right pane is not the left one's mirror - it is opened and closed
-        // independently and often holds a shell while the left holds a listing - so a single
+        // One key per pane. One often holds a shell while the next holds a listing, so a single
         // shared setting would restore the wrong thing for one of them every time.
-        private static string MenuBarKey(FilePane pane) =>
-            "MenuBarHidden" + (pane.Name == "RightPane" ? "R" : "L");
+        private static string MenuBarKey(FilePane pane) => "MenuBarHidden" + PaneKey(pane);
 
-        /// <summary>Restore both panes. No animation on the way in - it would play at launch.</summary>
-        private void InitMenuBar()
+        /// <summary>Restore every pane. No animation on the way in - it would play at launch.</summary>
+        private void InitMenuBar() => AllPanes.ForEach(InitMenuBar);
+
+        private void InitMenuBar(FilePane p)
         {
-            foreach (var p in new[] { LeftPane, RightPane })
-            {
-                if (Services.ThemeManager.GetSetting(MenuBarKey(p)) != "1") continue;
-                p.MenuBarHidden = true;
-                ApplyMenuBar(p, animate: false);
-            }
+            if (Services.ThemeManager.GetSetting(MenuBarKey(p)) != "1") return;
+            p.MenuBarHidden = true;
+            ApplyMenuBar(p, animate: false);
         }
 
         /// <summary>Toggle the FOCUSED pane's menubar. Bound to Alt+M.</summary>

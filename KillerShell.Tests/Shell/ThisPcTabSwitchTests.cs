@@ -31,7 +31,7 @@ public static class ThisPcTabSwitchScenario
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active != null && right.Active.IsBrowsing);
         window.FocusPane(left);
 

@@ -694,6 +694,13 @@ namespace KillerShell
 
         internal SearchTab Active { get; set; } = null!;   // set before anything reads it
 
+        /// <summary>Which set of saved settings this pane reads and writes (Shell/Panes.cs PaneKey), and its number in
+        /// a saved layout. The first pane is 0.</summary>
+        internal int Slot { get; set; }
+
+        /// <summary>The folder listing this pane is waiting for (Shell/Browse.cs).</summary>
+        internal System.Threading.CancellationTokenSource? ListCts { get; set; }
+
         // ── Per-pane results view state ──────────────────────────
         // Tile/row icon size, density, and the details-view column widths used to be ONE
         // instance shared by both panes (ResultsViewState.Current) - zooming one pane zoomed
@@ -816,8 +823,8 @@ namespace KillerShell
         internal bool DetailsPaneOnRight { get; set; }
         internal double DetailsPaneWidth { get; set; } = 320;
 
-        /// <summary>The opacity this pane is fading to: below 1 while the other pane has focus
-        /// (DualPane.cs SetPaneDim), so a repeated focus pass does not restart the fade.</summary>
+        /// <summary>The opacity this pane is fading to: below 1 while another pane has focus
+        /// (Tiling.cs SetPaneDim), so a repeated focus pass does not restart the fade.</summary>
         internal double DimTarget { get; set; } = 1;
 
         /// <summary>Whether THIS pane's user has ever dragged its details grip - once true, its
@@ -1024,7 +1031,7 @@ namespace KillerShell
             menu.Items.Add(CardMenus.Tiles(menu, new[]
             {
                 CardMenus.Tile("hidemenubar", 0xE7B3, "Str_Menu_HideMenuBar", null, "Alt+M", () => Owner.HideMenuBarFor(this)),
-                CardMenus.Tile("dualpane", 0xE89F, "Str_Menu_DualPane", null, "F10", Owner.ToggleDualPane, on: Owner.DualPane),
+                CardMenus.Tile("dualpane", 0xE89F, "Str_Menu_SplitPane", null, "F10", Owner.SplitPane),
                 CardMenus.Tile("newwindow", 0xE78B, "Str_Sys_NewWindow", null, "Ctrl+N", Owner.OpenNewWindow),
             }, new[]
             {

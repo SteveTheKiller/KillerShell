@@ -315,19 +315,18 @@ public static class PerformanceMinimumWidthScenario
     }
 
     /// <summary>Dual pane with the page on the right: the page wraps instead of holding a
-    /// minimum (8699069), so pane B keeps the ordinary pane minimum and the page fits its slot.</summary>
+    /// minimum (8699069), so the window's minimum does not change for it and the page fits its slot.</summary>
     public static void RunDual()
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         window.Width = 1100; window.Height = 600;
         window.UpdateLayout();
-        window.ToggleDualPane();
+        window.SplitPane();
         var right = (FilePane)window.FindName("RightPane");
-        var colA = (ColumnDefinition)window.FindName("PaneColA");
-        var colB = (ColumnDefinition)window.FindName("PaneColB");
-        ShellWindowFixture.PumpUntil(() => right.ActualWidth > 100 && colB.MinWidth > 0);
-        double ordinaryMin = colB.MinWidth;
+        ShellWindowFixture.PumpUntil(() => right.ActualWidth > 100);
+        Settle(window);
+        double ordinaryMin = window.MinWidth;
         window.FocusPane(right);
         window.OpenPerformanceMonitor();
         ShellWindowFixture.PumpUntil(() => right.Active?.Perf != null);
@@ -337,8 +336,8 @@ public static class PerformanceMinimumWidthScenario
             .Invoke(perfB, new object[] { hardware });
         window.UpdateLayout();
         Settle(window);
-        Assert.InRange(colB.MinWidth, ordinaryMin - 0.5, ordinaryMin + 0.5);
-        Assert.True(window.MinWidth > colA.MinWidth + colB.MinWidth,
+        Assert.InRange(window.MinWidth, ordinaryMin - 0.5, ordinaryMin + 0.5);
+        Assert.True(window.MinWidth > 2 * KillerShell.Controls.PaneTiles.LeastPane.Width,
             "The window's minimum must hold both panes at their minimums: " + window.MinWidth);
 
         // Squeeze: the window at its floor wraps the right page into its slot.
@@ -350,11 +349,11 @@ public static class PerformanceMinimumWidthScenario
         PaneRender.Pixels(window, "perf-min-dual", out _, out _, out _);
         AssertLabelsFit(window, perfB);
 
-        // A file listing in pane B again: the minimum stays the ordinary pane minimum.
+        // A file listing in the second pane again: the minimum has not moved.
         window.FocusPane(right);
         right.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => right.PerformanceHost.Visibility != Visibility.Visible && Math.Abs(colB.MinWidth - ordinaryMin) < 0.5,
-            diagnostic: () => "B MinWidth " + colB.MinWidth);
+        ShellWindowFixture.PumpUntil(() => right.PerformanceHost.Visibility != Visibility.Visible && Math.Abs(window.MinWidth - ordinaryMin) < 0.5,
+            diagnostic: () => "MinWidth " + window.MinWidth + " was " + ordinaryMin);
     }
 
     private static void Settle(Window window)

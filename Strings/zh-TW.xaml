@@ -931,8 +931,8 @@
     <sys:String x:Key="Str_Ks_Theme">開啟佈景主題與強調色選擇器</sys:String>
     <sys:String x:Key="Str_Ks_Language">開啟語言選擇器</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">開啟或關閉底片顆粒</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">開啟或關閉第二個窗格</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">切換到另一個窗格</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">分割窗格</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">切換到下一個窗格</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">顯示或隱藏隱藏和系統項目</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">在底部顯示詳細資料 / 在右側顯示詳細資料 / 隱藏詳細資料</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">清單、圖示或詳細資料檢視</sys:String>
@@ -1016,12 +1016,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">在底部顯示詳細資料</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">在右側顯示詳細資料</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">隱藏詳細資料</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">單一窗格</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">分頁置頂</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">分頁置底</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">左右窗格</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">上下窗格</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">窗格配置</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">檔案瀏覽器</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">搜尋結果</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell 終端機</sys:String>
@@ -1060,7 +1058,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">開啟資料夾</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">新增視窗</sys:String>
     <sys:String x:Key="Str_Sys_Settings">設定</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">雙窗格</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">分割窗格</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">新增文件</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">新增文件（以系統管理員身分儲存）</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">在此新增檔案</sys:String>
@@ -1079,10 +1077,10 @@
     <sys:String x:Key="Str_Run_Failed">無法開啟 {0}。請檢查名稱後再試一次。</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">選擇要執行的程式</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">程式|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|所有檔案|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">另一窗格</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">下一個窗格</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">新視窗</sys:String>
     <sys:String x:Key="Str_Card_Close">關閉</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">移至另一窗格</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">移至下一個窗格</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">移至新視窗</sys:String>
     <sys:String x:Key="Str_Card_Explorer">檔案總管</sys:String>
     <sys:String x:Key="Str_Card_Terminal">終端機</sys:String>

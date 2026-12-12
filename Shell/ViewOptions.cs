@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 
 namespace KillerShell.Shell
@@ -8,7 +9,7 @@ namespace KillerShell.Shell
     // system entries are shown, and whether folders are pinned above files. Partial of MainWindow.
     //
     // Window-wide on purpose. Explorer and Total Commander both treat these as view settings
-    // rather than per-location state. Both live panes are refreshed from the same setting, so
+    // rather than per-location state. Every live pane is refreshed from the same setting, so
     // the button cannot claim one state while a background pane still shows the other.
     public partial class MainWindow
     {
@@ -100,34 +101,11 @@ namespace KillerShell.Shell
             // FolderTree.cs). The tree does not read ShowHidden at all now, so refreshing it
             // here changed nothing about what it contained and only made the sidebar visibly
             // reflow on a toggle that is none of its business.
-            // The setting and both toolbar buttons are window-wide, so both visible listings
-            // must change with them. Refresh the other pane first and the focused pane last: a
-            // navigation writes through the Pane indirection, and finishing on the original pane
-            // leaves the shared window chrome describing the place the user is actually in.
-            var keep = Pane;
-            try
-            {
-                foreach (var pane in LivePanes())
-                {
-                    if (ReferenceEquals(pane, keep)) continue;
-                    FocusPaneQuiet(pane);
-                    var tab = pane.Active;
-                    if (tab?.IsBrowsing == true && !string.IsNullOrEmpty(tab.CurrentFolder))
-                        await NavigateTo(tab.CurrentFolder, record: false, keepSelection: true); // Browse.cs
-                }
-
-                FocusPaneQuiet(keep);
-                var active = keep.Active;
-                if (active?.IsBrowsing == true && !string.IsNullOrEmpty(active.CurrentFolder))
-                    await NavigateTo(active.CurrentFolder, record: false, keepSelection: true); // Browse.cs
-                else if (active != null)
-                    ActivateTab(active);   // restore shared chrome after refreshing the other pane
-            }
-            finally
-            {
-                FocusPaneQuiet(keep);
-                UpdatePaneFocusRing();
-            }
+            // The setting and its toolbar buttons are window-wide, so every visible listing must
+            // change with them.
+            await System.Threading.Tasks.Task.WhenAll(LivePanes()
+                .Where(pane => pane.Active is { IsBrowsing: true, CurrentFolder.Length: > 0 })
+                .Select(pane => ListInPane(pane, pane.Active.CurrentFolder, keepSelection: true)));   // Browse.cs
         }
 
         internal void FoldersTop_Click(object sender, RoutedEventArgs e)

@@ -10,7 +10,7 @@ using KillerShell.Terminal;
 // becoming its own window. Partial of MainWindow.
 //
 // Each window is its own OS process (NewWindow.cs), not a second Window in this one - so a torn-
-// out tab cannot literally travel across the boundary the way MoveTabToPane moves one between
+// out tab cannot literally travel across the boundary the way MoveTabToPaneAt moves one between
 // panes in the SAME process (PaneDrag.cs). What crosses instead is enough startup state to
 // rebuild the tab, the same --new-window / --cwd / --shell mechanism NewWindow.cs and Elevation.cs
 // already use to seed a fresh process: a folder tears out exactly like Ctrl+N, a shell tab tears
@@ -70,10 +70,10 @@ namespace KillerShell.Shell
 
             // Only close it here once the new window is actually on its way - a launch failure
             // above returns before this, so a tab is never lost on a tear-out that did not work.
-            // If it was the ONLY tab in this pane, leave it: CloseTab would just spawn a fresh
+            // If it was the ONLY tab in the window, leave it: CloseTab would just spawn a fresh
             // blank tab in its place (Tabs.cs), which makes tearing out your one tab read as
             // "clone this window" rather than "move it" - not what the gesture means.
-            if (_tabs.Count > 1) CloseTab(t);   // Tabs.cs
+            if (_tabs.Count > 1 || Tiled) CloseTab(t);   // Tabs.cs
         }
 
         /// <summary>

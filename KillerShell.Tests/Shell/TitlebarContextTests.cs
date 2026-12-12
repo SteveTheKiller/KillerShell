@@ -51,11 +51,10 @@ public static class TitlebarContextScenario
         ShellWindowFixture.PumpUntil(() => left.RecentsMenu.IsOpen);
         left.RecentsMenu.IsOpen = false;
 
-        ShellWindowFixture.SelectLayout(window, "PaneLeftRightBtn");
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.IsVisible && right.Active != null);
-        // The opening slide freezes the pane at a pixel width and releases it when it lands;
-        // measuring before then compares a mid-slide width with the settled one.
-        ShellWindowFixture.PumpUntil(() => right.ReadLocalValue(FrameworkElement.WidthProperty) == DependencyProperty.UnsetValue);
+        // Measuring during the opening slide would compare a width on the way with the settled one.
+        ShellWindowFixture.Tiles(window).Land();
         window.UpdateLayout();
         window.FocusPane(right);
         Assert.Same(right.LocationRow, right.ScopeBar.Parent);

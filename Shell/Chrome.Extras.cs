@@ -12,7 +12,7 @@ namespace KillerShell.Shell
     /// window bounds, the title bar and footer metrics, the themed frame border and corners that
     /// every KillerShell popup shares, square corners while snapped or on a flat theme, the
     /// elevation edge, the extra window messages (system menu, session end, PATH changes, mouse
-    /// history buttons, tab handoff) and the monitor measurements DualPane uses.
+    /// history buttons, tab handoff) and the monitor measurements Tiling.cs uses.
     /// </summary>
     public partial class MainWindow
     {
@@ -234,6 +234,11 @@ namespace KillerShell.Shell
             // called off, so its document confirmations are void (Session.cs).
             if (msg == 0x0016 && wParam == IntPtr.Zero) SessionEndCancelled();
 
+            // WM_SIZING comes only while the user drags an edge: never for a snap, a maximize or the
+            // window growing on its own, which share the new room between the panes instead.
+            if (msg == 0x0214) PaneHost.SetEdgeDragging(true);          // PaneTiles.cs
+            else if (msg == WM_EXITSIZEMOVE) PaneHost.SetEdgeDragging(false);
+
             if (msg == WM_SETTINGCHANGE)
             {
                 string? area = null;
@@ -271,32 +276,24 @@ namespace KillerShell.Shell
             return IntPtr.Zero;
         }
 
-        /// <summary>Work-area width of the monitor this window is currently on, in DIP, so
-        /// DualPane.cs (F10 open, gutter drag) can ask "is there room to grow the window".
-        /// Returns double.MaxValue on failure so a lookup miss never blocks a grow/split decision -
-        /// the caller's own fallback (split-in-place) is a safe default either way.</summary>
-        internal double MonitorWorkAreaWidthDip()
+        /// <summary>The work area of the monitor this window is on, in DIP: the most the panes may ask the window
+        /// to hold (Tiling.cs). Without limit when it cannot be read.</summary>
+        internal Size MonitorWorkAreaDip()
         {
             try
             {
-                var hwnd = new WindowInteropHelper(this).Handle;
-                if (hwnd == IntPtr.Zero) return double.MaxValue;
-                IntPtr monitor = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
-                if (monitor == IntPtr.Zero) return double.MaxValue;
-                var info = new MONITORINFO { cbSize = Marshal.SizeOf<MONITORINFO>() };
-                if (!GetMonitorInfo(monitor, ref info)) return double.MaxValue;
-                double workWidthPx = Math.Abs(info.rcWork.right - info.rcWork.left);
-                var dpi = VisualTreeHelper.GetDpi(this);
-                return workWidthPx / dpi.DpiScaleX;
+                if (TryGetWindowAndWork(out _, out RECT work))
+                {
+                    var dpi = VisualTreeHelper.GetDpi(this);
+                    return new Size((work.right - work.left) / dpi.DpiScaleX, (work.bottom - work.top) / dpi.DpiScaleY);
+                }
             }
-            catch
-            {
-                return double.MaxValue;
-            }
+            catch { }
+            return new Size(double.MaxValue, double.MaxValue);
         }
 
         /// <summary>How much further this window's RIGHT edge could move before leaving its
-        /// monitor's work area, in DIP - what DualPane.cs's F10-grow decision actually needs.
+        /// monitor's work area, in DIP - what opening a pane beside another needs (Tiling.cs MakeRoom).
         /// Growing happens IN PLACE (Left never moves, only the right edge does), so this measures
         /// the actual gap between the right edge and the work area's own right edge. Both edges
         /// are read in native pixels and converted once, so WPF's Left never mixes with a

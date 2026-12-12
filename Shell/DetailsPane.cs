@@ -66,39 +66,33 @@ namespace KillerShell.Shell
         // (DetailsPaneOpen/DetailsPaneUserSized/DetailsPaneHeight) - each pane opens, closes and
         // remembers its own. Settings persist per pane under a PaneKey-
         // suffixed key, same convention as the view-state settings in ResultsView.cs.
-        private void InitDetailsPane()
+        private void InitDetailsPane() => AllPanes.ForEach(InitDetailsPane);
+
+        private void InitDetailsPane(FilePane p)
         {
-            foreach (var p in new[] { LeftPane, RightPane })
+            string key = PaneKey(p);
+            p.DetailsPaneOpen = Services.ThemeManager.GetSetting("DetailsPaneOpen" + key) == "1";
+            p.DetailsPaneOnRight = Services.ThemeManager.GetSetting("DetailsPanePosition" + key) == "right";
+            p.DetailsPaneUserSized = Services.ThemeManager.GetSetting("DetailsPaneUserSized" + key) == "1";
+            if (double.TryParse(Services.ThemeManager.GetSetting("DetailsPaneWidth" + key),
+                System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double width)
+                && !double.IsNaN(width) && !double.IsInfinity(width)) p.DetailsPaneWidth = width;
+
+            string? rawHeight = Services.ThemeManager.GetSetting("DetailsPaneHeight" + key);
+            if (!string.IsNullOrEmpty(rawHeight) &&
+                double.TryParse(rawHeight, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double parsed)
+                && !double.IsNaN(parsed) && !double.IsInfinity(parsed) && parsed >= 0)
             {
-                string key = PaneKey(p);
-
-                // A second pane that has never saved its own choice starts from the first pane's,
-                // so a fresh split does not open with the details on a different side.
-                string? Saved(string name) => Services.ThemeManager.GetSetting(name + key)
-                    ?? (p == RightPane ? Services.ThemeManager.GetSetting(name + PaneKey(LeftPane)) : null);
-                p.DetailsPaneOpen = Saved("DetailsPaneOpen") == "1";
-                p.DetailsPaneOnRight = Saved("DetailsPanePosition") == "right";
-                p.DetailsPaneUserSized = Services.ThemeManager.GetSetting("DetailsPaneUserSized" + key) == "1";
-                if (double.TryParse(Services.ThemeManager.GetSetting("DetailsPaneWidth" + key),
-                    System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double width)
-                    && !double.IsNaN(width) && !double.IsInfinity(width)) p.DetailsPaneWidth = width;
-
-                string? rawHeight = Services.ThemeManager.GetSetting("DetailsPaneHeight" + key);
-                if (!string.IsNullOrEmpty(rawHeight) &&
-                    double.TryParse(rawHeight, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double parsed)
-                    && !double.IsNaN(parsed) && !double.IsInfinity(parsed) && parsed >= 0)
-                {
-                    p.DetailsPaneHeight = parsed;   // re-clamped against the live pane in ApplyDetailsPane
-                }
-
-                p.DetailsPaneBtn.ContextMenu = new System.Windows.Controls.ContextMenu();
-                p.DetailsPaneBtn.ContextMenu.Opened += (_, _) => PopulateDetailsPaneMenu(p);
-                p.DetailsPane.IsVisibleChanged += (_, _) => RefreshActiveTabSurface(p);
-                p.ResultsPane.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
-                p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
-                p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
-                ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
+                p.DetailsPaneHeight = parsed;   // re-clamped against the live pane in ApplyDetailsPane
             }
+
+            p.DetailsPaneBtn.ContextMenu = new System.Windows.Controls.ContextMenu();
+            p.DetailsPaneBtn.ContextMenu.Opened += (_, _) => PopulateDetailsPaneMenu(p);
+            p.DetailsPane.IsVisibleChanged += (_, _) => RefreshActiveTabSurface(p);
+            p.ResultsPane.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
+            p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
+            p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
+            ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
         }
 
         internal void DetailsPaneToggle_Click(FilePane pane)
@@ -342,7 +336,7 @@ namespace KillerShell.Shell
         ///
         /// It was in a caller: ApplyPaneToolbarMode(true) collapses the whole ListingOnlyTools set
         /// on a shell tab. That works right up until anything calls ApplyDetailsPane afterwards -
-        /// InitDetailsPane at startup, or DualPane's per-pane push when the split opens - because
+        /// InitDetailsPane at startup, or Tiling.cs's push into a new pane - because
         /// this method looked only at DetailsPaneOpen and cheerfully put the strip back. With the
         /// setting remembered as open from a previous session, a shell tab came up carrying a
         /// "No item selected" strip along its bottom edge, and it survived three attempts at

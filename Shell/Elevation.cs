@@ -275,7 +275,7 @@ namespace KillerShell.Shell
                 Action? queued = _pendingEditorSaves[originalEditor];
                 _pendingEditorSaves.Remove(originalEditor);
                 if (ReferenceEquals(t.Editor, originalEditor)
-                    && (LeftPane.Tabs.Contains(t) || RightPane.Tabs.Contains(t))) queued?.Invoke();
+                    && PaneOf(t) != null) queued?.Invoke();
             }
 
             string tempFile = string.Empty;
@@ -370,8 +370,7 @@ namespace KillerShell.Shell
         internal void CompleteElevatedSave(SearchTab t, Editing.EditorControl originalEditor, string name,
             string stagedText, System.Text.Encoding stagedEncoding, string stagedPath, int code, string? diagnostic)
         {
-            if (!ReferenceEquals(t.Editor, originalEditor)
-                || (!LeftPane.Tabs.Contains(t) && !RightPane.Tabs.Contains(t)))
+            if (!ReferenceEquals(t.Editor, originalEditor) || PaneOf(t) == null)
             {
                 if (code != 0)
                 {

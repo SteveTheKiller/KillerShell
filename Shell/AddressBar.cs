@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -156,7 +157,7 @@ namespace KillerShell.Shell
         // navigate somewhere half-typed.
         internal void AddressBox_LostFocus(object sender, RoutedEventArgs e)
         {
-            var owner = ReferenceEquals(sender, RightPane.AddressBox) ? RightPane : LeftPane;
+            if (AllPanes.FirstOrDefault(p => ReferenceEquals(sender, p.AddressBox)) is not { } owner) return;
             owner.AddressBox.Visibility = Visibility.Collapsed;
             owner.ScopePathLabel.Visibility = Visibility.Visible;
         }

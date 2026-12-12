@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">فتح منتقي السمة ولون التمييز</sys:String>
     <sys:String x:Key="Str_Ks_Language">فتح منتقي اللغة</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">تشغيل حبيبات الفيلم أو إيقافها</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">فتح اللوحة الثانية أو إغلاقها</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">التبديل إلى اللوحة الأخرى</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">تقسيم اللوحة</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">التبديل إلى اللوحة التالية</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">إظهار العناصر المخفية وعناصر النظام أو إخفاؤها</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">التفاصيل في الأسفل / التفاصيل على اليسار / إيقاف التفاصيل</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">عرض القائمة أو الأيقونات أو التفاصيل</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">التفاصيل في الأسفل</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">التفاصيل على اليسار</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">إيقاف التفاصيل</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">لوحة واحدة</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">علامات التبويب في الأعلى</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">علامات التبويب في الأسفل</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">اللوحتان اليسرى واليمنى</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">اللوحتان العلوية والسفلية</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">تخطيط اللوحات</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">مستعرض الملفات</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">نتائج البحث</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">محطة PowerShell الطرفية</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">فتح المجلد</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">نافذة جديدة</sys:String>
     <sys:String x:Key="Str_Sys_Settings">الإعدادات</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">لوحة مزدوجة</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">تقسيم اللوحة</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">مستند جديد</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">مستند جديد (حفظ كمسؤول)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">ملف جديد هنا</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">تعذّر فتح {0}. تحقق من الاسم وحاول مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">اختر برنامجًا لتشغيله</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">البرامج|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|كل الملفات|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">اللوحة الأخرى</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">اللوحة التالية</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">نافذة جديدة</sys:String>
     <sys:String x:Key="Str_Card_Close">إغلاق</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">النقل إلى اللوحة الأخرى</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">النقل إلى اللوحة التالية</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">النقل إلى نافذة جديدة</sys:String>
     <sys:String x:Key="Str_Card_Explorer">المستكشف</sys:String>
     <sys:String x:Key="Str_Card_Terminal">المحطة الطرفية</sys:String>

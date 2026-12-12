@@ -934,8 +934,8 @@
     <sys:String x:Key="Str_Ks_Theme">Design- und Akzentauswahl öffnen</sys:String>
     <sys:String x:Key="Str_Ks_Language">Sprachauswahl öffnen</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">Filmkorn ein- oder ausschalten</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">zweiten Bereich öffnen oder schließen</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">zum anderen Bereich wechseln</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">Bereich teilen</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">zum nächsten Bereich wechseln</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">versteckte und Systemelemente ein- oder ausblenden</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Details unten / Details rechts / Details aus</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">Listen-, Symbol- oder Detailansicht</sys:String>
@@ -1019,12 +1019,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Details unten</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Details rechts</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Details aus</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Ein Fenster</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tabs oben</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tabs unten</sys:String>
-    <sys:String x:Key="Str_Layout_LeftRight">Fenster links und rechts</sys:String>
-    <sys:String x:Key="Str_Layout_TopBottom">Fenster oben und unten</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Fensteraufteilung</sys:String>
+    <sys:String x:Key="Str_Layout_LeftRight">Bereiche links und rechts</sys:String>
+    <sys:String x:Key="Str_Layout_TopBottom">Bereiche oben und unten</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Dateibrowser</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Suchergebnisse</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell-Terminal</sys:String>
@@ -1063,7 +1061,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Ordner öffnen</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Neues Fenster</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Einstellungen</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Zwei Bereiche</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Bereich teilen</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Neues Dokument</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Neues Dokument (als Admin speichern)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Neue Datei hier</sys:String>
@@ -1082,10 +1080,10 @@
     <sys:String x:Key="Str_Run_Failed">Konnte {0} nicht öffnen. Prüfen Sie den Namen und versuchen Sie es erneut.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Programm zum Ausführen wählen</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programme|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alle Dateien|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Anderer Bereich</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Nächster Bereich</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Neues Fenster</sys:String>
     <sys:String x:Key="Str_Card_Close">Schließen</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">In den anderen Bereich verschieben</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">In den nächsten Bereich verschieben</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">In ein neues Fenster verschieben</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

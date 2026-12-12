@@ -14,7 +14,12 @@ $appNs = New-Object System.Xml.XmlNamespaceManager($appXaml.NameTable)
 $appNs.AddNamespace('p', 'http://schemas.microsoft.com/winfx/2006/xaml/presentation')
 $appResources = New-Object System.Windows.ResourceDictionary
 foreach ($source in $appXaml.SelectNodes('//p:ResourceDictionary.MergedDictionaries/p:ResourceDictionary/@Source', $appNs)) {
-    $appResources.MergedDictionaries.Add([Windows.Application]::LoadComponent([Uri]::new('/KillerShell;component/' + $source.Value, [UriKind]::Relative)))
+    # By Source, as App.xaml does: LocaleManager finds the English strings by it, and without one it
+    # swaps out the app's own styles in their place.
+    $dictionary = New-Object System.Windows.ResourceDictionary
+    # Through the property itself: on a dictionary, PowerShell's .Source = would add a key named Source.
+    [Windows.ResourceDictionary].GetProperty('Source').SetValue($dictionary, [Uri]::new('pack://application:,,,/KillerShell;component/' + $source.Value), $null)
+    $appResources.MergedDictionaries.Add($dictionary)
 }
 $app.Resources = $appResources
 $app.ShutdownMode = [Windows.ShutdownMode]::OnExplicitShutdown
@@ -48,10 +53,15 @@ function Layout($width) {
     }
 }
 function Set-Dual($dual, $columns = $true) {
-    $type.GetField('<DualPane>k__BackingField', $flags).SetValue($window, $dual)
-    $type.GetField('_paneSideBySide', $flags).SetValue($window, $columns)
-    (Field 'RightPane').Visibility = $(if ($dual) { [Windows.Visibility]::Visible } else { [Windows.Visibility]::Collapsed })
-    Call 'ApplyPaneLayout' @($false)
+    $tiles = Field 'PaneHost'
+    $treeType = $tiles.GetType().GetProperty('Tree', $flags).PropertyType
+    $tree = [Activator]::CreateInstance($treeType, $flags, $null, [object[]]@((Field 'LeftPane')), $null)
+    if ($dual) {
+        $side = [Enum]::Parse($assembly.GetType('KillerShell.Services.PaneSide'), $(if ($columns) { 'Right' } else { 'Bottom' }))
+        $treeType.GetMethod('Split', $flags).Invoke($tree, [object[]]@((Field 'LeftPane'), $side, (Field 'RightPane'))) | Out-Null
+    }
+    $tiles.GetType().GetMethod('Show', $flags).Invoke($tiles, [object[]]@($tree)) | Out-Null
+    Call 'TilesChanged' | Out-Null
 }
 function Capture($name, $element) {
     $width = [int][Math]::Ceiling($element.ActualWidth)
@@ -88,14 +98,14 @@ Set-Dual $false
 Layout 1200
 Check ([Windows.Controls.Grid]::GetRow($path) -eq 0) 'Wide file pane did not use one row'
 Check ($label.ActualWidth -ge 259) 'Wide filename lost its minimum readable width'
-Check ([Math]::Abs((PaneField $left 'LocationRow').ActualHeight - 32) -lt 1) 'Wide file toolbar height changed'
+Check ([Math]::Abs((PaneField $left 'LocationRow').ActualHeight - 33) -lt 1) 'Wide file toolbar height changed'
 Capture 'file-wide' (PaneField $left 'LocationRow')
 Layout 600
 Check ([Windows.Controls.Grid]::GetRow($path) -eq 0) 'Narrow file pane stopped using one row'
 Check ($overflow.Children.Count -gt 0) 'Narrow toolbar did not move secondary commands into overflow'
 Check ($label.ActualWidth -ge 259) 'Narrow toolbar squeezed the address before its commands overflowed'
 Check ($label.FontSize -eq 12) 'Filename font was shrunk'
-Check ([Math]::Abs((PaneField $left 'LocationRow').ActualHeight - 32) -lt 1) 'Narrow file toolbar height changed'
+Check ([Math]::Abs((PaneField $left 'LocationRow').ActualHeight - 33) -lt 1) 'Narrow file toolbar height changed'
 Capture 'file-narrow' (PaneField $left 'LocationRow')
 Call 'BeginEditAddress'
 # BeginEditAddress queues its own focus and select-all; let that run before setting the edit state.
@@ -172,7 +182,7 @@ Call 'SetMenuBar' @($right, $true, $false, $false)
 Call 'SetMenuBar' @($right, $false, $false, $false)
 Layout 650
 Check ([double]::IsNaN((PaneField $right 'TerminalBarRow').Height)) 'Alt+M restoration froze responsive terminal height'
-Check ([Math]::Abs((PaneField $right 'TerminalBarRow').ActualHeight - 32) -lt 1) 'Restored terminal stopped using one row'
+Check ([Math]::Abs((PaneField $right 'TerminalBarRow').ActualHeight - 33) -lt 1) 'Restored terminal stopped using one row'
 Check ((PaneField $left 'SortChoice') -is [Windows.Controls.ComboBox]) 'Sort dropdown was replaced during reflow'
 Check ((PaneField $left 'ExportBtn') -is [Windows.Controls.Button]) 'Export button was replaced during reflow'
 Call 'DisposeShellEnv'

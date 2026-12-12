@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">تھیم اور نمایاں رنگ کا انتخاب کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_Language">زبان کا انتخاب کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">فلمی دانے آن یا آف کریں</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">دوسرا پین کھولیں یا بند کریں</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">دوسرے پین پر جائیں</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">پین تقسیم کریں</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">اگلے پین پر جائیں</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">پوشیدہ اور سسٹم آئٹمز دکھائیں یا چھپائیں</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">تفصیلات نیچے / تفصیلات بائیں / تفصیلات بند</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">فہرست، آئیکن یا تفصیلی منظر</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">تفصیلات نیچے</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">تفصیلات بائیں</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">تفصیلات بند</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">ایک پین</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">ٹیبز اوپر</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">ٹیبز نیچے</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">دائیں اور بائیں کے پین</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">اوپر اور نیچے کے پین</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">پین کی ترتیب</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">فائل براؤزر</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">تلاش کے نتائج</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell ٹرمینل</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">فولڈر کھولیں</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">نئی ونڈو</sys:String>
     <sys:String x:Key="Str_Sys_Settings">ترتیبات</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">دو پین</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">پین تقسیم کریں</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">نئی دستاویز</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">نئی دستاویز (ایڈمن کے طور پر محفوظ)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">یہاں نئی فائل</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">{0} نہیں کھولا جا سکا۔ نام جانچیں اور دوبارہ کوشش کریں۔</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">چلانے کے لیے پروگرام منتخب کریں</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">پروگرامز|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|تمام فائلیں|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">دوسرا پین</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">اگلا پین</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">نئی ونڈو</sys:String>
     <sys:String x:Key="Str_Card_Close">بند کریں</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">دوسرے پین میں منتقل کریں</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">اگلے پین میں منتقل کریں</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">نئی ونڈو میں منتقل کریں</sys:String>
     <sys:String x:Key="Str_Card_Explorer">ایکسپلورر</sys:String>
     <sys:String x:Key="Str_Card_Terminal">ٹرمینل</sys:String>

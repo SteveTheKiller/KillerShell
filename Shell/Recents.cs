@@ -173,7 +173,7 @@ namespace KillerShell.Shell
         /// <summary>Hide the chevron on a search tab, where there is no folder history to show.</summary>
         internal void UpdateRecentsButton()
         {
-            foreach (var p in new[] { LeftPane, RightPane })
+            foreach (var p in AllPanes)
                 p.RecentsBtn.Visibility = p.Active?.IsBrowsing == true
                                         ? Visibility.Visible : Visibility.Collapsed;
         }

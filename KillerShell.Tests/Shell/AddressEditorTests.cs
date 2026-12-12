@@ -26,7 +26,7 @@ public static class AddressEditorScenario
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(right);
         var search = new SearchTab("Search results") { CurrentFolder = "", RootPath = fixture.Root };

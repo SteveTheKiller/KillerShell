@@ -172,7 +172,7 @@ public static class FixedTabRingScenario
     {
         using var fixture = new ShellWindowFixture();
         var app = Application.Current;
-        ShellWindowFixture.SelectLayout(fixture.Window, "PaneLeftRightBtn");
+        fixture.Window.SplitPane();
         foreach (var theme in new[] { Theme.Blood, Theme.Greed, Theme.Cyanotic })
         {
             ThemeManager.Apply(theme);

@@ -932,8 +932,8 @@
     <sys:String x:Key="Str_Ks_Theme">otevřít výběr motivu a barvy zvýraznění</sys:String>
     <sys:String x:Key="Str_Ks_Language">otevřít výběr jazyka</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">zapnout nebo vypnout filmové zrno</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">otevřít nebo zavřít druhý panel</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">přepnout na druhý panel</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">rozdělit panel</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">přepnout na další panel</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">zobrazit nebo skrýt skryté a systémové položky</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Podrobnosti dole / Podrobnosti vpravo / Vypnout podrobnosti</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">zobrazení seznamu, ikon nebo podrobností</sys:String>
@@ -1017,12 +1017,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Podrobnosti dole</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Podrobnosti vpravo</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Vypnout podrobnosti</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Jeden panel</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Karty nahoře</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Karty dole</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Panely vlevo a vpravo</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Panely nahoře a dole</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Rozložení panelů</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Prohlížeč souborů</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Výsledky hledání</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Terminál PowerShell</sys:String>
@@ -1061,7 +1059,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Otevřít složku</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Nové okno</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Nastavení</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Dva panely</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Rozdělit panel</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Nový dokument</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Nový dokument (uložení jako správce)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Nový soubor zde</sys:String>
@@ -1080,10 +1078,10 @@
     <sys:String x:Key="Str_Run_Failed">Nepodařilo se otevřít {0}. Zkontrolujte název a zkuste to znovu.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Vyberte program ke spuštění</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programy|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Všechny soubory|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Druhý panel</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Další panel</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Nové okno</sys:String>
     <sys:String x:Key="Str_Card_Close">Zavřít</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Přesunout do druhého panelu</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Přesunout do dalšího panelu</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Přesunout do nového okna</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Průzkumník</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminál</sys:String>

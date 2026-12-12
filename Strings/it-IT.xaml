@@ -825,8 +825,8 @@
     <sys:String x:Key="Str_Ks_Theme">aprire la scelta del tema e del colore d'accento</sys:String>
     <sys:String x:Key="Str_Ks_Language">aprire la scelta della lingua</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">attivare o disattivare la grana pellicola</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">aprire o chiudere il secondo pannello</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">passare all'altro pannello</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">dividere il riquadro</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">passare al riquadro successivo</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrare o nascondere gli elementi nascosti e di sistema</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Dettagli in basso / Dettagli a destra / Nascondi dettagli</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">vista elenco, icone o dettagli</sys:String>
@@ -1028,12 +1028,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Dettagli in basso</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Dettagli a destra</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Nascondi dettagli</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Un riquadro</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Schede in alto</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Schede in basso</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Riquadri affiancati</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Riquadri sovrapposti</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Disposizione dei riquadri</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Esplora file</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Risultati della ricerca</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Terminale PowerShell</sys:String>
@@ -1071,7 +1069,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Apri cartella</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Nuova finestra</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Impostazioni</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Due riquadri</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Dividi riquadro</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Nuovo documento</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Nuovo documento (salvataggio admin)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Nuovo file qui</sys:String>
@@ -1090,10 +1088,10 @@
     <sys:String x:Key="Str_Run_Failed">Impossibile aprire {0}. Controlla il nome e riprova.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Scegli un programma da eseguire</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programmi|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tutti i file|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Altro riquadro</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Riquadro successivo</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Nuova finestra</sys:String>
     <sys:String x:Key="Str_Card_Close">Chiudi</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Sposta nell’altro riquadro</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Sposta nel riquadro successivo</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Sposta in una nuova finestra</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminale</sys:String>

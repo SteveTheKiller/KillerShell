@@ -38,19 +38,20 @@ public static class TabCloseLifecycleScenario
         var tab = new SearchTab("Closing performance") { Perf = tool };
         try
         {
-            window.ToggleDualPane();
-            ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
-            window.ToggleDualPane();
-            // No item container exists in a hidden pane: this close must finish synchronously.
+            // A pane on its own hides a lone tab's strip, so a tab added behind it has no item container: its close
+            // must finish synchronously.
             var hidden = new SearchTab("Unrealized tool") { Events = new EventViewerControl() };
-            right.Tabs.Add(hidden);
-            Assert.Null(right.TabStrip.ItemContainerGenerator.ContainerFromItem(hidden));
+            left.Tabs.Add(hidden);
+            Assert.Null(left.TabStrip.ItemContainerGenerator.ContainerFromItem(hidden));
             window.CloseTab_Click(new Button { Tag = hidden }, new RoutedEventArgs(Button.ClickEvent));
-            Assert.DoesNotContain(hidden, right.Tabs);
+            Assert.DoesNotContain(hidden, left.Tabs);
             Assert.Null(hidden.Events);
             Assert.Same(left, window.Pane);
 
-            window.ToggleDualPane();
+            window.SplitPane();
+            window.FocusPane(left);
+
+            ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
             right.Tabs.Add(tab);
             right.Active = tab;
             window.FocusPane(left);

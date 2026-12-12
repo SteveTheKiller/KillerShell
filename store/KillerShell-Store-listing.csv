@@ -19,8 +19,8 @@ Open any file with F7. Syntax highlighting, line numbers, find and go to line, w
 Search within results
 Pipe one search's results into a new tab and search inside just those files. Chain as deep as you like; each pass only touches the survivors of the last.
 
-Two panes
-F10 splits the window side by side or stacked, each pane with its own tabs. Drag files from one to the other, or keep a search on the left and a shell on the right.
+Tiled panes
+Drag a tab to the edge of a pane to split it into halves, quarters, or three over one. Each pane has its own tabs, files drag from one to another, and the layout comes back next time.
 
 Storage analyzer
 F4 draws a treemap of any folder or drive: one rectangle per file, sized by how much space it takes. Zoom into a folder, filter by depth or minimum size, and send what you find to the Recycle Bin.
@@ -87,8 +87,8 @@ F7 চেপে যেকোনো ফাইল খুলুন। সিনট�
 ফলাফলের ভেতরে সার্চ
 এক সার্চের ফলাফল নতুন ট্যাবে পাঠিয়ে শুধু সেই ফাইলগুলোর ভেতরে খুঁজুন। যত খুশি শৃঙ্খল করুন; প্রতিটি পাস শুধু আগেরটির টিকে থাকা ফাইলগুলো ছোঁয়।
 
-দুই পেন
-F10 উইন্ডোটিকে পাশাপাশি বা উপর-নিচে ভাগ করে, প্রতিটি পেনের নিজস্ব ট্যাবসহ। এক পেন থেকে আরেক পেনে ফাইল টেনে আনুন, বা বাঁয়ে একটি সার্চ আর ডানে একটি শেল খুলে রাখুন।
+টাইল করা প্যান
+একটি ট্যাব প্যানের কিনারায় টেনে আনলে সেটি দুই ভাগ, চার ভাগ বা উপরে তিন নিচে এক হিসেবে ভাগ হয়। প্রতিটি প্যানের নিজস্ব ট্যাব আছে, এক প্যান থেকে অন্যটিতে ফাইল টেনে নেওয়া যায়, আর বিন্যাসটি পরের বার ফিরে আসে।
 
 স্টোরেজ অ্যানালাইজার
 F4 যেকোনো ফোল্ডার বা ড্রাইভের একটি ট্রিম্যাপ আঁকে: প্রতিটি ফাইল একটি আয়তক্ষেত্র, যতটা জায়গা নেয় সেই মাপে। ফোল্ডারে জুম করুন, গভীরতা বা ন্যূনতম আকারে ফিল্টার করুন, আর যা পাবেন তা রিসাইকেল বিনে পাঠান।
@@ -155,8 +155,8 @@ Otevřete libovolný soubor klávesou F7. Zvýraznění syntaxe, čísla řádk�
 Hledání uvnitř výsledků
 Pošlete výsledky jednoho hledání do nové karty a hledejte jen v těchto souborech. Řetězte, jak hluboko chcete; každý průchod se dotkne jen souborů, které přežily ten minulý.
 
-Dva panely
-F10 rozdělí okno vedle sebe nebo pod sebou, každý panel s vlastními kartami. Přetahujte soubory z jednoho do druhého, nebo mějte vlevo hledání a vpravo shell.
+Dlaždicové panely
+Přetáhněte kartu k okraji panelu a rozdělte ho na poloviny, čtvrtiny nebo tři nad jedním. Každý panel má vlastní karty, soubory lze mezi nimi přetahovat a rozložení se příště vrátí.
 
 Analyzátor úložiště
 F4 vykreslí treemapu libovolné složky nebo disku: jeden obdélník na soubor, velikostí podle zabraného místa. Přibližte si složku, filtrujte podle hloubky nebo minimální velikosti a pošlete nalezené do Koše.
@@ -223,8 +223,8 @@ Editor in einem Tab
 In Ergebnissen suchen
 Leite die Ergebnisse einer Suche in einen neuen Tab und suche nur in diesen Dateien. Beliebig tief verkettbar; jeder Durchlauf berührt nur die Überlebenden des letzten.
 
-Zwei Bereiche
-F10 teilt das Fenster, nebeneinander oder übereinander, und jeder Bereich hat eigene Tabs. Ziehe Dateien von einem in den anderen, oder halte links eine Suche und rechts eine Shell.
+Gekachelte Bereiche
+Ziehe einen Tab an den Rand eines Bereichs und teile ihn in Hälften, Viertel oder drei über einem. Jeder Bereich hat eigene Tabs, Dateien lassen sich dazwischen ziehen, und die Aufteilung ist beim nächsten Start wieder da.
 
 Speicher-Analysator
 F4 zeichnet eine Treemap eines beliebigen Ordners oder Laufwerks: ein Rechteck je Datei, dimensioniert nach ihrem Platzbedarf. In einen Ordner zoomen, nach Tiefe oder Mindestgröße filtern und Gefundenes in den Papierkorb schicken.
@@ -291,8 +291,8 @@ Abre cualquier archivo con F7. Resaltado de sintaxis, numeros de línea, buscar 
 Buscar dentro de los resultados
 Canaliza los resultados de una búsqueda a una nueva pestaña y busca sólo dentro de esos archivos. Encadena tanto cómo quieras; cada pasada sólo toca los supervivientes de la anterior.
 
-Dos paneles
-F10 divide la ventana, lado a lado o apilada, y cada panel tiene sus propias pestañas. Arrastra archivos de uno a otro, o mantén una búsqueda a la izquierda y un shell a la derecha.
+Paneles en mosaico
+Arrastra una pestaña al borde de un panel para dividirlo en mitades, cuartos o tres sobre uno. Cada panel tiene sus propias pestañas, los archivos se arrastran de uno a otro y la distribución vuelve la próxima vez.
 
 Analizador de almacenamiento
 F4 dibuja un treemap de cualquier carpeta o unidad: un rectángulo por archivo, dimensionado por el espacio que ocupa. Entra en una carpeta, filtra por profundidad o tamaño mínimo y manda lo que encuentres a la Papelera de reciclaje.
@@ -359,8 +359,8 @@ Ouvrez n'importe quel fichier avec F7. Coloration syntaxique, numeros de ligne, 
 Rechercher dans les résultats
 Envoyez les résultats d'une recherché vers un nouvel onglet et cherchez uniquement dans ces fichiers. Enchainez autant que nécessaire ; chaque passé ne touché que les survivants de la precedente.
 
-Deux volets
-F10 divise la fenêtre cote a cote ou l'un au-dessus de l'autre, chaque volet avec ses propres onglets. Glissez les fichiers de l'un a l'autre, ou gardez une recherché a gauche et un shell a droite.
+Volets en mosaïque
+Faites glisser un onglet vers le bord d'un volet pour le diviser en moitiés, en quarts ou en trois sur un. Chaque volet a ses propres onglets, les fichiers se glissent de l'un à l'autre et la disposition revient la fois suivante.
 
 Analyseur de stockage
 F4 dessine un treemap de n'importe quel dossier ou lecteur : un rectangle par fichier, dimensionné selon la place qu'il occupe. Zoomez dans un dossier, filtrez par profondeur ou taille minimale, et envoyez ce que vous trouvez à la Corbeille.
@@ -427,8 +427,8 @@ Nyissa meg bármelyik fájlt az F7 billentyűvel. Szintaxis kiemelés, sorszámo
 Keresés a találatok között
 Az egyik keresés eredményeit áthelyezheti egy új lapra, és csak ezekben a fájlokban kereshet. Olyan mély lánc, amilyen mélyre tetszik; minden egyes hágó csak az utolsó túlélőit érinti.
 
-Két ablaktábla
-Az F10 az ablakot egymás mellett vagy egymásra rakva osztja fel, mindegyik ablaktáblának saját fülei vannak. Húzza át a fájlokat egyikről a másikra, vagy tartson keresést a bal oldalon, és egy shellt a jobb oldalon.
+Csempézett panelek
+Húzzon egy lapot a panel széléhez, és ossza fel felekre, negyedekre vagy három az egy felett elrendezésre. Minden panelnek saját lapjai vannak, a fájlok áthúzhatók közöttük, és az elrendezés legközelebb visszatér.
 
 Tároló elemző
 Az F4 bármely mappáról vagy meghajtóról fatérképet rajzol: fájlonként egy téglalapot, aszerint méretezve, hogy mennyi helyet foglal. Nagyítson rá egy mappára, szűrjön mélység vagy minimális méret szerint, és küldje el a talált tartalmat a Lomtárba.
@@ -495,8 +495,8 @@ Apri qualsiasi file con F7. Evidenziazione della sintassi, numeri di riga, trova
 Cercare dentro i risultati
 Convoglia i risultati di una ricerca in una nuova scheda e cerca solo dentro quei file. Concatena quanto vuoi; ogni passaggio tocca solo i sopravvissuti del precedente.
 
-Due pannelli
-F10 divide la finestra affiancata o impilata, ogni pannello con le proprie schede. Trascina file dall'uno all'altro, o tieni una ricerca a sinistra e una shell a destra.
+Riquadri affiancabili
+Trascina una scheda sul bordo di un riquadro per dividerlo a metà, in quarti o in tre sopra uno. Ogni riquadro ha le proprie schede, i file si trascinano dall'uno all'altro e la disposizione torna la volta dopo.
 
 Analizzatore di spazio
 F4 disegna una treemap di qualsiasi cartella o unità: un rettangolo per file, dimensionato in base allo spazio che occupa. Entra in una cartella, filtra per profondità o dimensione minima, e manda quello che trovi al Cestino.
@@ -563,8 +563,8 @@ F7 でどんなファイルでも開けます。構文ハイライト、行番�
 結果の中を検索
 ある検索の結果を新しいタブへ渡し、そのファイルの中だけを検索できます。好きなだけ連鎖でき、各回は前回を生き残ったファイルだけに触れます。
 
-二つのペイン
-F10 でウィンドウを左右または上下に分割し、各ペインは自分のタブを持ちます。ファイルを一方から他方へドラッグしたり、左に検索、右にシェルを置いたりできます。
+タイル表示のペイン
+タブをペインの端へドラッグすると、2 分割、4 分割、上に 3 つ下に 1 つなどに分けられます。各ペインは自分のタブを持ち、ファイルはペイン間でドラッグでき、レイアウトは次回も元どおりです。
 
 ストレージ アナライザー
 F4 で任意のフォルダーやドライブのツリーマップを描きます。ファイルごとに占有量に応じた大きさの長方形が並び、フォルダーへのズーム、深さや最小サイズでのフィルター、見つけたもののごみ箱送りができます。
@@ -631,8 +631,8 @@ PowerShell, CMD, WSL және жеке пәрмендер ортақ қойын�
 Нәтижелердің ішінен іздеу
 Бір іздеудің нәтижелерін жаңа қойындыға беріп, тек сол файлдардың ішінен іздеңіз. Тізбекті қалағаныңызша тереңдетіңіз; әрбір өту тек алдыңғысынан аман қалғандарын ғана қозғайды.
 
-Екі тақта
-F10 терезені қатар немесе үстіңгі-астыңғы етіп бөледі, әр тақтаның өз қойындылары болады. Файлдарды бірінен екіншісіне сүйреңіз немесе солда іздеуді, оңда қабықшаны ұстаңыз.
+Плитка түріндегі тақталар
+Қойындыны тақтаның шетіне сүйреп, оны жартыға, төртке немесе бірінің үстінде үшеу етіп бөліңіз. Әр тақтаның өз қойындылары бар, файлдар олардың арасында сүйреледі, ал орналасу келесі жолы қайтып келеді.
 
 Жинақтауыш талдағышы
 F4 кез келген қалтаның немесе дискінің картасын салады: әр файлға бір тіктөртбұрыш, өлшемі алатын орнына сай. Қалтаға тереңдеп кіріңіз, тереңдігі немесе ең аз өлшемі бойынша сүзіңіз және тапқаныңызды себетке жіберіңіз.
@@ -699,8 +699,8 @@ Redigering i en fane
 Søk i resultater
 Send resultatene fra ett søk til en ny fane og søk bare i disse filene. Kjed så dypt du vil; hvert gjennomløp rører bare de som overlevde det forrige.
 
-To ruter
-F10 deler vinduet side ved side eller stablet, hver rute med egne faner. Dra filer fra den ene til den andre, eller ha et søk til venstre og et skall til høyre.
+Flislagte ruter
+Dra en fane til kanten av en rute for å dele den i halvdeler, kvarte eller tre over én. Hver rute har egne faner, filer kan dras mellom dem, og oppsettet kommer tilbake neste gang.
 
 Lagringsanalyse
 F4 tegner et trekart over en hvilken som helst mappe eller stasjon: ett rektangel per fil, dimensjonert etter hvor mye plass den tar. Zoom inn i en mappe, filtrer etter dybde eller minstestørrelse, og send det du finner til Papirkurven.
@@ -767,8 +767,8 @@ Otwórz dowolny plik klawiszem F7. Podświetlanie składni, numery wierszy, wysz
 Wyszukiwanie w wynikach
 Przekaż wyniki jednego wyszukiwania do nowej karty i szukaj tylko w tych plikach. Łącz w łańcuch tak głęboko, jak chcesz; każdy przebieg dotyka wyłącznie plików, które przetrwały poprzedni.
 
-Dwa panele
-F10 dzieli okno obok siebie lub jeden panel nad drugim, a każdy panel ma własne karty. Przeciągaj pliki z jednego do drugiego albo trzymaj wyszukiwanie po lewej i powłokę po prawej.
+Panele w kafelkach
+Przeciągnij kartę na krawędź panelu, aby podzielić go na połowy, ćwiartki albo trzy nad jednym. Każdy panel ma własne karty, pliki można przeciągać między nimi, a układ wraca przy następnym uruchomieniu.
 
 Analizator pamięci masowej
 F4 rysuje mapę drzewa dowolnego folderu lub dysku: jeden prostokąt na plik, wielkości zajmowanego miejsca. Wejdź w folder, filtruj po głębokości lub minimalnym rozmiarze i wyślij znalezione do Kosza.
@@ -835,8 +835,8 @@ Abra qualquer arquivo com F7. Realce de sintaxe, números de linha, localizar e 
 Pesquisar nos resultados
 Envie os resultados de uma pesquisa para uma nova aba e pesquise apenas dentro desses arquivos. Encadeie quantas vezes quiser; cada passagem toca apenas os sobreviventes da anterior.
 
-Dois painéis
-F10 divide a janela lado a lado ou empilhada, cada painel com suas próprias abas. Arraste arquivos de um para o outro, ou mantenha uma pesquisa à esquerda e um shell à direita.
+Painéis em mosaico
+Arraste uma aba até a borda de um painel para dividi-lo em metades, quartos ou três sobre um. Cada painel tem suas próprias abas, os arquivos são arrastados de um para o outro e o layout volta na próxima vez.
 
 Analisador de armazenamento
 F4 desenha um treemap de qualquer pasta ou unidade: um retângulo por arquivo, dimensionado pelo espaço que ocupa. Aproxime uma pasta, filtre por profundidade ou tamanho mínimo e envie o que encontrar para a Lixeira.
@@ -903,8 +903,8 @@ PowerShell, CMD, WSL и пользовательские команды рабо
 Поиск внутри результатов
 Передайте результаты одного поиска в новую вкладку и ищите только внутри этих файлов. Стройте цепочку любой глубины; каждый проход касается только того, что уцелело в предыдущем.
 
-Две панели
-F10 делит окно по горизонтали или вертикали, и у каждой панели свои вкладки. Перетаскивайте файлы из одной в другую или держите поиск слева, а оболочку справа.
+Панели плиткой
+Перетащите вкладку к краю панели, чтобы разделить её пополам, на четверти или на три над одной. У каждой панели свои вкладки, файлы перетаскиваются между ними, а раскладка вернётся при следующем запуске.
 
 Анализатор хранилища
 F4 рисует карту любой папки или диска: по прямоугольнику на файл, размером в занятое место. Углубляйтесь в папку, фильтруйте по глубине или минимальному размеру и отправляйте найденное в корзину.
@@ -971,8 +971,8 @@ F7 ile herhangi bir dosyayi acin. Sözdizimi vurgulama, satir numaralari, bulma 
 Sonuclarin icinde arama
 Bir aramanin sonuclarini yeni bir sekmeye aktarin ve yalnizca o dosyalarin icinde arayin. Istediğiniz kadar zincirleyin; her geçiş yalnizca oncekinden sag kalanlara dokunur.
 
-Iki bölme
-F10 pencereyi yan yana ya da ust üste boler; her bolmenin kendi sekmeleri olur. Dosyalari birinden digerine sürükleyin ya da solda bir arama, sağda bir kabuk tutun.
+Döşenmiş bölmeler
+Bir sekmeyi bölmenin kenarına sürükleyerek yarıya, dörde veya bir üstünde üç olacak şekilde bölün. Her bölmenin kendi sekmeleri vardır, dosyalar aralarında sürüklenir ve düzen bir sonraki açılışta geri gelir.
 
 Depolama Çözümleyici
 F4, herhangi bir klasörün veya sürücünün ağaç haritasını çizer: dosya başına, kapladığı yere göre boyutlanan bir dikdörtgen. Bir klasöre yakınlaşın, derinliğe veya en küçük boyuta göre filtreleyin ve bulduklarınızı Geri Dönüşüm Kutusuna gönderin.
@@ -1039,8 +1039,8 @@ PowerShell, CMD, WSL і власні команди працюють у спіл
 Пошук у результатах
 Передайте результати одного пошуку в нову вкладку й шукайте лише серед цих файлів. Ланцюжок може бути як завгодно глибоким: кожен прохід зачіпає лише те, що лишилося після попереднього.
 
-Дві панелі
-F10 розділяє вікно поруч або одну під одною, кожна панель має власні вкладки. Перетягуйте файли з однієї в іншу або тримайте пошук ліворуч, а оболонку праворуч.
+Панелі плиткою
+Перетягніть вкладку до краю панелі, щоб поділити її навпіл, на чверті або на три над однією. Кожна панель має власні вкладки, файли перетягуються між ними, а розкладка повернеться наступного разу.
 
 Аналізатор сховища
 F4 малює карту будь-якої папки чи диска: один прямокутник на файл, розміром відповідно до зайнятого місця. Наближайте папку, фільтруйте за глибиною або мінімальним розміром і надсилайте знайдене до Кошика.
@@ -1107,8 +1107,8 @@ Mở bất kỳ tệp nào bằng F7. Có tô sáng cú pháp, số dòng, tìm 
 Tìm kiếm trong kết quả
 Chuyển kết quả của một lượt tìm kiếm sang tab mới rồi chỉ tìm kiếm bên trong những tệp đó. Bạn có thể nối chuỗi sâu tùy ý; mỗi lượt chỉ xử lý các tệp còn lại sau lượt trước.
 
-Hai khung
-F10 chia cửa sổ thành hai khung nằm cạnh nhau hoặc xếp chồng, mỗi khung có các tab riêng. Kéo tệp từ khung này sang khung kia hoặc giữ kết quả tìm kiếm ở bên trái và shell ở bên phải.
+Xếp ngăn
+Kéo một tab tới cạnh của ngăn để chia thành hai nửa, bốn phần hoặc ba trên một. Mỗi ngăn có các tab riêng, kéo được tệp giữa các ngăn, và bố cục sẽ trở lại ở lần mở sau.
 
 Trình phân tích lưu trữ
 F4 vẽ sơ đồ cây của bất kỳ thư mục hoặc ổ đĩa nào: mỗi tệp là một hình chữ nhật có kích thước tương ứng với dung lượng tệp chiếm dụng. Phóng to một thư mục, lọc theo độ sâu hoặc kích thước tối thiểu rồi chuyển nội dung tìm được vào Recycle Bin.
@@ -1175,8 +1175,8 @@ PowerShell、CMD、WSL 和自定义命令共用标签栏。保存终端配置，
 在结果中搜索
 把一次搜索的结果导入新标签页，只在这些文件里继续搜索。想串多深就串多深；每一轮只处理上一轮的幸存者。
 
-双面板
-F10 把窗口左右并排或上下堆叠地分成两半，每个面板有自己的标签页。可以把文件从一边拖到另一边，也可以左边放搜索、右边放一个 shell。
+平铺窗格
+把标签页拖到窗格边缘即可拆分：两半、四分之一，或上三下一。每个窗格有自己的标签页，文件可以在窗格之间拖动，布局下次会原样恢复。
 
 存储分析器
 F4 为任意文件夹或驱动器绘制矩形树图：每个文件一个矩形，按占用空间定大小。可缩放进文件夹，按深度或最小尺寸筛选，并把找到的东西送进回收站。
@@ -1243,8 +1243,8 @@ PowerShell、CMD、WSL 與自訂命令共用分頁列。儲存終端設定檔，
 在結果中搜尋
 把一次搜尋的結果導入新分頁，只在這些檔案裡繼續搜尋。要串多深都行；每一輪只處理上一輪的倖存者。
 
-雙窗格
-F10 把視窗左右並排或上下堆疊地分成兩半，每個窗格有自己的分頁。可以把檔案從一邊拖到另一邊，也可以左邊放搜尋、右邊放一個 shell。
+並排窗格
+把分頁拖到窗格邊緣即可分割：兩半、四分之一，或上三下一。每個窗格有自己的分頁，檔案可以在窗格之間拖曳，版面下次會原樣恢復。
 
 儲存分析器
 F4 為任何資料夾或磁碟機繪製矩形樹狀圖：每個檔案一個矩形，依佔用空間定大小。可縮放進資料夾，依深度或最小尺寸篩選，並把找到的東西送進資源回收筒。
@@ -1311,8 +1311,8 @@ S F7 odprite katero koli datoteko. Označevanje skladnje, številke vrstic, iska
 Iskanje znotraj rezultatov
 Prenesite rezultate iskanja v nov zavihek in iščite samo po teh datotekah. Korake poljubno povezujte, saj vsak naslednji obravnava le preostale datoteke prejšnjega.
 
-Dve podokni
-F10 razdeli okno na dve podokni, drugo ob drugem ali drugo nad drugim. Vsako ima svoje zavihke. Vlecite datoteke med njima ali obdržite iskanje na levi in lupino na desni.
+Razporejena podokna
+Povlecite zavihek na rob podokna in ga razdelite na polovici, četrtine ali tri nad enim. Vsako podokno ima svoje zavihke, datoteke lahko vlečete med njimi, razporeditev pa se naslednjič vrne.
 
 Analiza shrambe
 F4 izriše drevesni zemljevid mape ali pogona: vsak pravokotnik predstavlja datoteko z velikostjo glede na porabo prostora. Povečajte mapo, filtrirajte po globini ali najmanjši velikosti in najdene elemente pošljite v koš.
@@ -1379,8 +1379,8 @@ Redigerare i en flik
 Sök i resultaten
 Skicka en söknings resultat till en ny flik och sök bara i de filerna. Kedja så djupt du vill - varje omgång rör bara de som överlevde den förra.
 
-Två paneler
-F10 delar fönstret sida vid sida eller staplat, med egna flikar i varje panel. Dra filer från den ena till den andra, eller ha en sökning till vänster och ett skal till höger.
+Paneler i rutnät
+Dra en flik till kanten av en panel för att dela den i halvor, fjärdedelar eller tre över en. Varje panel har egna flikar, filer kan dras mellan dem och layouten kommer tillbaka nästa gång.
 
 Lagringsanalys
 F4 ritar en trädkarta över valfri mapp eller enhet: en rektangel per fil, dimensionerad efter hur mycket utrymme den tar. Zooma in i en mapp, filtrera efter djup eller minsta storlek och skicka det du hittar till Papperskorgen.
@@ -1447,8 +1447,8 @@ F7로 아무 파일이나 엽니다. 구문 강조, 줄 번호, 찾기와 줄 �
 결과 내 검색
 한 검색의 결과를 새 탭으로 넘기고 그 파일들 안에서만 검색합니다. 원하는 만큼 계속 이어 갈 수 있으며, 각 단계는 직전 단계에서 남은 파일만 처리합니다.
 
-두 개의 창 영역
-F10은 창을 좌우 또는 상하로 분할하며, 각 영역에 자체 탭이 있습니다. 한쪽에서 다른 쪽으로 파일을 끌어다 놓거나, 왼쪽에는 검색을 두고 오른쪽에는 셸을 둘 수 있습니다.
+타일식 창
+탭을 창 가장자리로 끌면 반으로, 네 칸으로, 또는 위에 셋 아래에 하나로 나뉩니다. 각 창에는 자체 탭이 있고 창 사이에서 파일을 끌 수 있으며, 배치는 다음에 그대로 돌아옵니다.
 
 저장 공간 분석기
 F4는 폴더나 드라이브의 트리맵을 그립니다. 파일마다 사각형 하나이며, 차지하는 공간만큼 크기가 정해집니다. 폴더를 확대하고, 깊이나 최소 크기로 필터링하고, 찾은 항목을 휴지통으로 보낼 수 있습니다.
@@ -1515,8 +1515,8 @@ HTML 및 CSV 내보내기
 البحث ضمن النتائج
 مرّر نتائج بحث إلى علامة تبويب جديدة وابحث داخل تلك الملفات فقط. يمكنك التسلسل بعمق ما تشاء؛ فكل مرحلة لا تتعامل إلا مع ما تبقّى من سابقتها.
 
-لوحتان
-يقسّم F10 النافذة جنبًا إلى جنب أو أفقيًا، ولكل لوحة علامات تبويبها. اسحب الملفات من لوحة إلى أخرى، أو أبقِ البحث على اليسار والطرفية على اليمين.
+لوحات متجانبة
+اسحب علامة تبويب إلى حافة لوحة لتقسيمها إلى نصفين أو أرباع أو ثلاث فوق واحدة. لكل لوحة علامات تبويبها، وتُسحب الملفات بينها، ويعود التخطيط في المرة التالية.
 
 محلل التخزين
 يرسم F4 خريطة شجرية لأي مجلد أو قرص: مستطيل لكل ملف بحجم يتناسب مع المساحة التي يشغلها. قرّب على مجلد، وصفِّ حسب العمق أو الحد الأدنى للحجم، وأرسل ما تجده إلى سلة المحذوفات.
@@ -1583,8 +1583,8 @@ PowerShell, CMD, WSL ופקודות מותאמות אישית חולקים רצ�
 חיפוש בתוך תוצאות
 מעבירים את תוצאות חיפוש אחד ללשונית חדשה ומחפשים רק בתוך הקבצים האלה. אפשר לשרשר לעומק כרצונכם; כל סבב נוגע רק במה ששרד את הקודם.
 
-שני חלונות
-F10 מפצל את החלון זה לצד זה או זה מעל זה, ולכל חלונית כרטיסיות משלה. גוררים קבצים מצד לצד, או משאירים חיפוש בצד אחד ומעטפת בצד השני.
+חלוניות באריחים
+גוררים כרטיסייה לקצה של חלונית כדי לפצל אותה לחצאים, לרבעים או לשלוש מעל אחת. לכל חלונית כרטיסיות משלה, אפשר לגרור קבצים ביניהן, והפריסה חוזרת בפעם הבאה.
 
 מנתח אחסון
 F4 מצייר מפת עץ של כל תיקייה או כונן: מלבן אחד לכל קובץ, בגודל לפי המקום שהוא תופס. אפשר להתקרב לתיקייה, לסנן לפי עומק או גודל מינימלי, ולשלוח את מה שמצאתם לסל המחזור.
@@ -1651,8 +1651,8 @@ PowerShell، CMD، WSL و دستورهای سفارشی در یک نوار زب�
 جست‌وجو در نتایج
 نتایج یک جست‌وجو را در زبانه تازه‌ای باز کنید و فقط درون همان فایل‌ها جست‌وجو کنید. هر چقدر خواستید این کار را زنجیره‌وار ادامه دهید؛ هر مرحله فقط روی بازمانده‌های مرحله قبل کار می‌کند.
 
-دو پنل
-F10 پنجره را کنار هم یا بالا و پایین تقسیم می‌کند و هر پنل زبانه‌های خودش را دارد. فایل‌ها را از یکی به دیگری بکشید، یا جست‌وجو را در یک طرف و شل را در طرف دیگر نگه دارید.
+پنل‌های کاشی‌شده
+زبانه‌ای را به لبه پنل بکشید تا آن را به دو نیمه، چهار قسمت یا سه تا بالای یکی تقسیم کنید. هر پنل زبانه‌های خودش را دارد، فایل‌ها میان آن‌ها کشیده می‌شوند و چیدمان دفعه بعد برمی‌گردد.
 
 تحلیلگر فضای ذخیره‌سازی
 F4 برای هر پوشه یا درایو یک نقشه درختی (treemap) می‌کشد: برای هر فایل یک مستطیل، به اندازه فضایی که اشغال می‌کند. روی یک پوشه زوم کنید، بر اساس عمق یا حداقل اندازه فیلتر کنید و آنچه پیدا کردید را به سطل بازیافت بفرستید.
@@ -1719,8 +1719,8 @@ F7 سے کوئی بھی فائل کھولیں۔ سنٹیکس ہائی لائٹن
 نتائج میں تلاش
 ایک تلاش کے نتائج کو نئے ٹیب میں بھیجیں اور صرف انہی فائلوں کے اندر تلاش کریں۔ جتنی گہرائی تک چاہیں زنجیر بنائیں، ہر مرحلہ پچھلے مرحلے میں بچ جانے والی فائلوں ہی کو دیکھتا ہے۔
 
-دو پین
-F10 ونڈو کو پہلو بہ پہلو یا اوپر نیچے تقسیم کرتا ہے، ہر پین کے اپنے ٹیبز کے ساتھ۔ فائلیں ایک سے دوسرے میں گھسیٹیں، یا بائیں طرف تلاش اور دائیں طرف شیل رکھیں۔
+ٹائل شدہ پین
+کسی ٹیب کو پین کے کنارے تک گھسیٹ کر اسے آدھے حصوں، چوتھائیوں یا ایک کے اوپر تین میں تقسیم کریں۔ ہر پین کے اپنے ٹیبز ہیں، فائلیں ایک سے دوسرے میں گھسیٹی جا سکتی ہیں، اور ترتیب اگلی بار واپس آ جاتی ہے۔
 
 اسٹوریج اینالائزر
 F4 کسی بھی فولڈر یا ڈرائیو کا ٹری میپ بناتا ہے: ہر فائل کے لیے ایک مستطیل، جس کا سائز اس کی گھیری ہوئی جگہ کے مطابق ہوتا ہے۔ فولڈر میں زوم کریں، گہرائی یا کم از کم سائز سے فلٹر کریں، اور جو ملے اسے ری سائیکل بن میں بھیجیں۔
@@ -1787,8 +1787,8 @@ F7 से कोई भी फ़ाइल खोलें। सिंटैक
 नतीजों के भीतर खोज
 एक खोज के नतीजों को नए टैब में भेजें और केवल उन्हीं फ़ाइलों में खोजें। जितनी गहराई तक चाहें श्रृंखला बनाएँ; हर चरण पिछले चरण में बचे हुए नतीजों को ही छूता है।
 
-दो पैन
-F10 विंडो को अगल-बगल या ऊपर-नीचे बाँट देता है, और हर पैन के अपने टैब होते हैं। फ़ाइलें एक से दूसरे में खींचें, या बाईं ओर खोज और दाईं ओर शेल रखें।
+टाइल किए गए पैन
+किसी टैब को पैन के किनारे तक खींचकर उसे आधे, चौथाई या एक के ऊपर तीन हिस्सों में बाँटें। हर पैन के अपने टैब हैं, फ़ाइलें एक से दूसरे में खींची जा सकती हैं, और लेआउट अगली बार लौट आता है।
 
 स्टोरेज विश्लेषक
 F4 किसी भी फ़ोल्डर या ड्राइव का ट्रीमैप बनाता है: हर फ़ाइल के लिए एक आयत, जिसका आकार उसके घेरे गए स्थान के अनुसार होता है। किसी फ़ोल्डर में ज़ूम करें, गहराई या न्यूनतम आकार से फ़िल्टर करें, और जो मिले उसे रीसायकल बिन में भेजें।
@@ -1855,8 +1855,8 @@ Buka file apa saja dengan F7. Penyorotan sintaks, nomor baris, cari dan buka bar
 Cari di dalam hasil
 Alirkan hasil satu pencarian ke tab baru lalu cari hanya di dalam file-file tersebut. Rangkai sedalam yang Anda mau; setiap putaran hanya menyentuh sisa dari putaran sebelumnya.
 
-Dua panel
-F10 membagi jendela berdampingan atau bertumpuk, dan setiap panel memiliki tab sendiri. Seret file dari satu panel ke panel lain, atau biarkan pencarian di kiri dan shell di kanan.
+Panel berpetak
+Seret tab ke tepi panel untuk membaginya menjadi dua, empat, atau tiga di atas satu. Setiap panel punya tab sendiri, file bisa diseret antarpanel, dan tata letaknya kembali di lain waktu.
 
 Penganalisis penyimpanan
 F4 menggambar treemap dari folder atau drive mana pun: satu persegi panjang per file, ukurannya sesuai ruang yang dipakai. Zoom ke dalam folder, saring menurut kedalaman atau ukuran minimum, lalu kirim temuan Anda ke Recycle Bin.

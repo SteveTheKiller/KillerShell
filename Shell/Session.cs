@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using KillerShell.Controls;
 using KillerShell.Models;
+using KillerShell.Services;
 using KillerShell.Tools;
 
 // Session concerns: the portable Install flow, the smart-Esc quit prompt, and tab
@@ -111,7 +112,7 @@ namespace KillerShell.Shell
             _confirmingEditorClose = true;
             try
             {
-                foreach (var tab in LeftPane.Tabs.Concat(RightPane.Tabs).ToArray())
+                foreach (var tab in AllPanes.SelectMany(pane => pane.Tabs).ToArray())
                     if (!ConfirmDiscard(tab))
                     {
                         _closeConfirmed = false;
@@ -277,17 +278,32 @@ namespace KillerShell.Shell
             // open tabs" (RememberTabs == "0"). Unset means remember.
             if (Services.ThemeManager.GetSetting("RememberTabs") == "0")
             {
-                Services.ThemeManager.SetSetting("Tabs", string.Empty);
-                Services.ThemeManager.SetSetting("TabsRight", string.Empty);
+                ForgetSession();
                 return;
             }
             // Only the focused tab owns the window-wide search fields. Each pane keeps its
-            // own root box, including the right pane while it is hidden.
+            // own root box.
             CaptureTab(_active);
-            foreach (var pane in new[] { LeftPane, RightPane })
+            foreach (var pane in LivePanes())
                 if (pane.Active != null) pane.Active.RootPath = pane.RootPathBox.Text;
-            Services.ThemeManager.SetSetting("Tabs", SerializeTabs(LeftPane.Tabs));
-            Services.ThemeManager.SetSetting("TabsRight", SerializeTabs(RightPane.Tabs));
+            ForgetSession();
+            foreach (var pane in LivePanes())
+                Services.ThemeManager.SetSetting(TabsKey(pane.Slot), SerializeTabs(pane.Tabs));
+            Services.ThemeManager.SetSetting(LayoutKey, PaneHost.Tree.Serialize(pane => pane.Slot));
+        }
+
+        // How the window was divided (PaneTree.cs Serialize), by slot number. The first two slots keep the keys their
+        // tabs had when there were only two panes.
+        private const string LayoutKey = "PaneLayout";
+
+        private static string TabsKey(int slot) => slot switch { 0 => "Tabs", 1 => "TabsRight", _ => "TabsPane" + (slot + 1) };
+
+        private static void ForgetSession()
+        {
+            Services.ThemeManager.SetSetting(LayoutKey, string.Empty);
+            for (int slot = 0; slot < PaneTree<FilePane>.MaxSlots; slot++)
+                if (slot < 2 || !string.IsNullOrEmpty(Services.ThemeManager.GetSetting(TabsKey(slot))))
+                    Services.ThemeManager.SetSetting(TabsKey(slot), string.Empty);
         }
 
         private string SerializeTabs(IEnumerable<SearchTab> tabs)
@@ -369,21 +385,41 @@ namespace KillerShell.Shell
             // happened, so it never repeats and never touches tabs saved AFTER this shipped.
             if (Services.ThemeManager.GetSetting("SessionSchema") != "2")
             {
-                Services.ThemeManager.SetSetting("Tabs", string.Empty);
-                Services.ThemeManager.SetSetting("TabsRight", string.Empty);
+                ForgetSession();
                 Services.ThemeManager.SetSetting("SessionSchema", "2");
                 return false;
             }
 
-            // The row schema and fresh-reopen path are shared by both panes. Restore the
-            // hidden right pane first so startup still finishes on the left pane.
-            try
-            {
-                RestoreTabsInPane(RightPane, Services.ThemeManager.GetSetting("TabsRight"));
-                RestoreTabsInPane(LeftPane, Services.ThemeManager.GetSetting("Tabs"));
-            }
-            finally { FocusPaneQuiet(LeftPane); }
-            return LeftPane.Tabs.Count > 0;
+            // A session from before the layout was saved has at most a second pane's tabs, and those panes stood
+            // side by side.
+            string second = Services.ThemeManager.GetSetting(TabsKey(1)) ?? string.Empty;
+            PaneHost.Show(PaneTree<FilePane>.TryParse(Services.ThemeManager.GetSetting(LayoutKey), PaneInSlot)
+                ?? PaneTree<FilePane>.TryParse(second.Length > 0 ? "c(0.5:0,0.5:1)" : "0", PaneInSlot)!);
+
+            // The first pane last, so startup finishes on it.
+            foreach (var pane in LivePanes().Reverse())
+                RestoreTabsInPane(pane, Services.ThemeManager.GetSetting(TabsKey(pane.Slot)));
+
+            // A pane whose tabs could not come back (a document that is gone, a damaged row) gives up its place.
+            foreach (var pane in LivePanes().Where(pane => pane.Tabs.Count == 0))
+                if (Tiled) PaneHost.Change(tree => tree.Remove(pane), animate: false);
+            var first = PaneHost.Tree.Panes[0];
+            FocusPaneQuiet(first);
+            if (first.Tabs.Count == 0) return false;
+
+            TilesChanged();   // Tiling.cs
+            return true;
+        }
+
+        /// <summary>
+        /// Lists the folders in the restored panes beside the focused one, once the window is up. The focused
+        /// pane's own comes with the rest of startup.
+        /// </summary>
+        private void ListRestoredPanes()
+        {
+            foreach (var pane in LivePanes())
+                if (!ReferenceEquals(pane, Pane) && pane.Active is { IsBrowsing: true, CurrentFolder.Length: > 0 } tab)
+                    _ = ListInPane(pane, tab.CurrentFolder);   // Browse.cs
         }
 
         private void RestoreTabsInPane(FilePane pane, string? raw)

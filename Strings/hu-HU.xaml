@@ -860,8 +860,8 @@
     <sys:String x:Key="Str_Ks_Theme">a téma- és kiemelőszín-választó megnyitása</sys:String>
     <sys:String x:Key="Str_Ks_Language">a nyelvválasztó megnyitása</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">a filmszemcse be- vagy kikapcsolása</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">a második ablaktábla megnyitása vagy bezárása</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">váltás a másik ablaktáblára</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">a panel felosztása</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">váltás a következő panelre</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">rejtett és rendszerelemek megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Részletek alul / Részletek jobb oldalon / Részletek kikapcsolása</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">lista, ikon vagy részletek nézet</sys:String>
@@ -1065,12 +1065,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Részletek alul</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Részletek jobb oldalon</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Részletek kikapcsolása</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Egy panel</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Lapok felül</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Lapok alul</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Bal és jobb oldali panel</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Felső és alsó panel</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Panelelrendezés</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Fájlböngésző</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Keresési eredmények</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell terminál</sys:String>
@@ -1108,7 +1106,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Mappa megnyitása</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Új ablak</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Beállítások</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Két panel</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Panel felosztása</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Új dokumentum</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Új dokumentum (mentés rendszergazdaként)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Új fájl itt</sys:String>
@@ -1127,10 +1125,10 @@
     <sys:String x:Key="Str_Run_Failed">Nem sikerült megnyitni: {0}. Ellenőrizze a nevet, és próbálja újra.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Válasszon futtatandó programot</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programok|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Minden fájl|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Másik panel</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Következő panel</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Új ablak</sys:String>
     <sys:String x:Key="Str_Card_Close">Bezárás</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Áthelyezés a másik panelre</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Áthelyezés a következő panelre</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Áthelyezés új ablakba</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminál</sys:String>

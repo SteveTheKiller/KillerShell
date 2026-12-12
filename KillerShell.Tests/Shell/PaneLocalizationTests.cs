@@ -30,7 +30,7 @@ public static class PaneLocalizationScenario
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         var leftTab = AddTab(left, "Left query");
         var rightTab = AddTab(right, "Right query");
@@ -71,12 +71,10 @@ public static class PaneLocalizationScenario
             Assert.Same(right, window.Pane);
             VerifyPane(left, leftTab);
             VerifyPane(right, rightTab);
-            window.ToggleDualPane();
-            Assert.Same(left, window.Pane);
+            window.FocusPane(left);
             Switch(window, Locale.Es);
             Verify(all, notifications);
             Assert.Same(left, window.Pane);
-            window.ToggleDualPane();
             VerifyPane(right, rightTab);
             Assert.True(leftTab.IsSearching);
         }

@@ -934,8 +934,8 @@
     <sys:String x:Key="Str_Ks_Theme">tema ve vurgu rengi seçicisini aç</sys:String>
     <sys:String x:Key="Str_Ks_Language">dil seçicisini aç</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">film grenini aç veya kapat</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">ikinci bölmeyi aç veya kapat</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">diğer bölmeye geç</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">bölmeyi böl</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">sonraki bölmeye geç</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">gizli ve sistem öğelerini göster veya gizle</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Ayrıntılar altta / Ayrıntılar sağda / Ayrıntıları gizle</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">liste, simge veya ayrıntı görünümü</sys:String>
@@ -1019,12 +1019,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Ayrıntılar altta</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Ayrıntılar sağda</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Ayrıntıları gizle</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Tek bölme</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Sekmeler üstte</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Sekmeler altta</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Sol ve sağ bölmeler</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Üst ve alt bölmeler</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Bölme düzeni</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Dosya Tarayıcısı</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Arama Sonuçları</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell Terminali</sys:String>
@@ -1063,7 +1061,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Klasörü aç</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Yeni pencere</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Ayarlar</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">İki bölme</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Bölmeyi böl</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Yeni belge</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Yeni belge (yönetici olarak kaydet)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Buraya yeni dosya</sys:String>
@@ -1082,10 +1080,10 @@
     <sys:String x:Key="Str_Run_Failed">Açılamadı: {0}. Adı kontrol edip yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Çalıştırılacak programı seçin</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programlar|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tüm dosyalar|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Diğer bölme</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Sonraki bölme</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Yeni pencere</sys:String>
     <sys:String x:Key="Str_Card_Close">Kapat</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Diğer bölmeye taşı</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Sonraki bölmeye taşı</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Yeni pencereye taşı</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

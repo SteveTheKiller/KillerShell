@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">öppna väljaren för tema och accent</sys:String>
     <sys:String x:Key="Str_Ks_Language">öppna språkväljaren</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">slå på eller av filmkorn</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">öppna eller stäng den andra panelen</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">växla till den andra panelen</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">dela panelen</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">växla till nästa panel</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">visa eller dölj dolda objekt och systemobjekt</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Detaljer nederst / Detaljer till höger / Detaljer av</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">list-, ikon- eller detaljvy</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Detaljer nederst</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Detaljer till höger</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Detaljer av</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">En panel</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Flikar överst</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Flikar nederst</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Paneler till vänster och höger</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Paneler överst och nederst</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Panellayout</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Filhanterare</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Sökresultat</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell-terminal</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Öppna mapp</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Nytt fönster</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Inställningar</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Två fönsterrutor</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Dela panelen</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Nytt dokument</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Nytt dokument (spara som admin)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Ny fil här</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">Det gick inte att öppna {0}. Kontrollera namnet och försök igen.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Välj ett program att köra</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Program|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Alla filer|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Andra panelen</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Nästa panel</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Nytt fönster</sys:String>
     <sys:String x:Key="Str_Card_Close">Stäng</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Flytta till andra panelen</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Flytta till nästa panel</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Flytta till ett nytt fönster</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Utforskaren</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

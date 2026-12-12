@@ -100,7 +100,7 @@ public static class TabPlacementScenario
             window = Open();
             var left = (FilePane)window.FindName("LeftPane");
             var right = (FilePane)window.FindName("RightPane");
-            window.ToggleDualPane();
+            window.SplitPane();
             ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
             window.FocusPane(left);
             for (int index = 0; index < 8; index++) left.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

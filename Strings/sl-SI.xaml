@@ -746,8 +746,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ks_Theme">odpri izbirnik teme in poudarka</sys:String>
     <sys:String x:Key="Str_Ks_Language">odpri izbirnik jezika</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">vklopi ali izklopi filmsko zrnatost</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">odpri ali zapri drugo podokno</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">preklopi na drugo podokno</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">razdeli podokno</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">preklopi na naslednje podokno</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">prikaži ali skrij skrite in sistemske elemente</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Podrobnosti spodaj / Podrobnosti desno / Izklopi podrobnosti</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">pogled seznama, ikon ali podrobnosti</sys:String>
@@ -938,12 +938,10 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Layout_DetailsBottom">Podrobnosti spodaj</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Podrobnosti desno</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Izklopi podrobnosti</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Eno podokno</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Zavihki zgoraj</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Zavihki spodaj</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Podokni levo in desno</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Podokni zgoraj in spodaj</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Postavitev podoken</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Brskalnik datotek</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Rezultati iskanja</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Terminal PowerShell</sys:String>
@@ -981,7 +979,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Card_OpenFolder">Odpri mapo</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Novo okno</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Nastavitve</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Dve podokni</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Razdeli podokno</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Nov dokument</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Nov dokument (shranjevanje kot skrbnik)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Nova datoteka tukaj</sys:String>
@@ -1000,10 +998,10 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Run_Failed">Ni bilo mogoče odpreti {0}. Preverite ime in poskusite znova.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Izberite program za zagon</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programi|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Vse datoteke|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Drugo podokno</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Naslednje podokno</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Novo okno</sys:String>
     <sys:String x:Key="Str_Card_Close">Zapri</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Premakni v drugo podokno</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Premakni v naslednje podokno</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Premakni v novo okno</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Raziskovalec</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

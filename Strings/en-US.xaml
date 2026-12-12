@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">open the theme and accent picker</sys:String>
     <sys:String x:Key="Str_Ks_Language">open the language picker</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">turn film grain on or off</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">open or close the second pane</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">switch to the other pane</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">split the pane</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">switch to the next pane</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">show or hide hidden and system items</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Details at bottom / Details on right / Details off</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">list, icon or details view</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Details at bottom</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Details on right</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Details off</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Single pane</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tabs on top</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tabs on bottom</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Left and right panes</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Top and bottom panes</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Pane layout</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">File Browser</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Search Results</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">PowerShell Terminal</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Open folder</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">New window</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Settings</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Dual pane</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Split pane</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">New document</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">New document (admin save)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">New file here</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">Couldn't open {0}. Check the name and try again.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Choose a program to run</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Programs|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|All files|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Other pane</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Next pane</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">New window</sys:String>
     <sys:String x:Key="Str_Card_Close">Close</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Move to the other pane</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Move to the next pane</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Move to a new window</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

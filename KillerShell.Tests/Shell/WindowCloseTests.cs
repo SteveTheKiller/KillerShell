@@ -29,7 +29,6 @@ public sealed class WindowCloseTests
     [InlineData("window")]
     [InlineData("tray")]
     [InlineData("two-panes")]
-    [InlineData("hidden-pane")]
     [InlineData("discard")]
     [InlineData("clean")]
     [InlineData("generic")]
@@ -78,7 +77,7 @@ public static class WindowCloseScenario
         var originalContext = SynchronizationContext.Current;
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
         bool trayExit = scenario == "tray";
-        bool twoPanes = scenario == "two-panes" || scenario == "hidden-pane";
+        bool twoPanes = scenario == "two-panes";
         bool acceptClose = scenario == "discard" || scenario == "clean";
         var settings = new Dictionary<string, string>
         {
@@ -141,9 +140,8 @@ public static class WindowCloseScenario
             editors.Add(NewDocument(window, "LeftPane"));
             if (twoPanes)
             {
-                window.ToggleDualPane();
+                window.SplitPane();
                 editors.Add(NewDocument(window, "RightPane"));
-                if (scenario == "hidden-pane") window.ToggleDualPane();
                 Pump(TimeSpan.FromMilliseconds(500));
             }
             if (scenario == "clean") editors[0].IsModified = false;

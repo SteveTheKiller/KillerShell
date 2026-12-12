@@ -1289,57 +1289,16 @@
             <!-- COLUMN 3 - THE PANES. One tab = one whole search or one folder. Tab visuals
                  mirror KillerPDF: active tab takes the pane background with a 3px accent
                  stripe on top and a soft shadow.
-                 PaneHost carries BOTH panes on one 3x3 grid rather than one grid per
-                 orientation. Side-by-side uses the columns and collapses the rows; stacked
-                 uses the rows and collapses the columns; DualPane.cs moves RightPane and the
-                 splitter between the two slots. One host means the panes are never rebuilt
-                 when the orientation flips, so neither one loses its tabs or its scroll
-                 position. Second pane is Collapsed until asked for, and its column/row is 0
-                 wide, so a single-pane window lays out exactly as it did before. -->
+                 PaneHost tiles every pane on screen (Controls/PaneTiles.cs), and Shell/Tiling.cs says
+                 how the window is divided. These two are the panes every window has; any more are
+                 made when a split first needs them, and a pane is kept from then on, so no change
+                 of layout costs one its tabs or its scroll position. -->
             <!-- ContentPaneMargin: 0 everywhere, 0,5,0,0 on 98SE, which drops the content clear of
                  the menu bar's raised bottom edge instead of butting straight against it. -->
-            <!-- UnclippedGrid for the same reason as ScaleHost: a star column laid out a fraction
-                 of a pixel short got a layout clip that cut pane A's shadow off on the left and
-                 over the footer. -->
-            <kl:UnclippedGrid Grid.Column="3" x:Name="PaneHost" Margin="{DynamicResource ContentPaneMargin}">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition x:Name="PaneColA" Width="*" MinWidth="300"/>
-                    <ColumnDefinition x:Name="PaneColSplit" Width="0"/>
-                    <ColumnDefinition x:Name="PaneColB" Width="0" MinWidth="0"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition x:Name="PaneRowA" Height="*" MinHeight="120"/>
-                    <RowDefinition x:Name="PaneRowSplit" Height="0"/>
-                    <RowDefinition x:Name="PaneRowB" Height="0" MinHeight="0"/>
-                </Grid.RowDefinitions>
-
-                <local:FilePane x:Name="LeftPane" Grid.Column="0" Grid.Row="0"/>
-
-                <!-- Both splitters exist; DualPane.cs shows whichever the orientation needs.
-                     PaneSplitV's ResizeBehavior is set in code (DualPane.cs PaneSplitV_DragStarted)
-                     rather than fixed here: floating windows use PreviousOnly so the drag only ever
-                     touches pane A (pane B's own width never changes - the window grows/shrinks
-                     instead), maximized/snapped windows fall back to the PreviousAndNext trade
-                     below because there is no room left to grow. -->
-                <!-- FocusVisualStyle nulled on both: a GridSplitter is focusable and KEEPS focus
-                     after a drag, and WPF's stock focus visual is a dotted rectangle - which is
-                     the full-height dashed line that sat between the panes after any resize
-                     (dual pane). Same fix the tab strip's ScrollViewer has. -->
-                <GridSplitter x:Name="PaneSplitV" Grid.Column="1" Grid.Row="0" Width="6"
-                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                              Background="Transparent" Cursor="SizeWE" Visibility="Collapsed"
-                              FocusVisualStyle="{x:Null}"
-                              ResizeBehavior="PreviousAndNext" ResizeDirection="Columns"
-                              DragStarted="PaneSplitV_DragStarted" DragDelta="PaneSplitV_DragDelta"/>
-                <GridSplitter x:Name="PaneSplitH" Grid.Row="1" Grid.Column="0" Height="6"
-                              HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
-                              Background="Transparent" Cursor="SizeNS" Visibility="Collapsed"
-                              FocusVisualStyle="{x:Null}"
-                              ResizeBehavior="PreviousAndNext" ResizeDirection="Rows"/>
-
-                <local:FilePane x:Name="RightPane" Grid.Column="2" Grid.Row="0"
-                                Visibility="Collapsed"/>
-            </kl:UnclippedGrid>
+            <icons:PaneTiles Grid.Column="3" x:Name="PaneHost" Margin="{DynamicResource ContentPaneMargin}">
+                <local:FilePane x:Name="LeftPane"/>
+                <local:FilePane x:Name="RightPane" Visibility="Collapsed"/>
+            </icons:PaneTiles>
         </kl:UnclippedGrid>
 
         <!-- ══════════ ROW 2 - FOOTER (blends with the sidebar/panes, no divider line) ══════════ -->
@@ -1385,9 +1344,8 @@
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <Border Grid.ColumnSpan="3" IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+            <Border Grid.ColumnSpan="2" IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
             <!-- 10.5 left, not the 16 the rest of the family uses: the status dot is the first
                  thing in this row and it should sit on the same vertical line as the icon rail
                  above it (RailCol, 24 wide, so its icons center at 12). The dot is 3 wide, so
@@ -1452,89 +1410,6 @@
                            SizeChanged="StatusText_SizeChanged"/>
             </Grid>
             </Grid>
-            <!-- The pane layout switch: one pane, panes side by side, panes stacked. Three
-                 buttons in a sunken cell of their own, the way KillerPDF's footer carries its view
-                 modes, so every layout is one click and the current one is always lit. Checked
-                 rather than Click drives them, so a screen reader selecting one switches the
-                 layout too; ApplyPaneLayout (DualPane.cs) sets the checked one from the real
-                 state, which also covers F10 and Ctrl+Alt+Left/Up. -->
-            <!-- The 10 is the gap between this cell and the version cell, outside both. -->
-            <Border Grid.Column="1" Margin="0,0,10,0">
-            <Grid x:Name="PaneLayoutSwitch" Margin="{DynamicResource FooterCellMargin}"
-                  AutomationProperties.Name="{DynamicResource Str_Layout_Panes}">
-                <Grid.Resources>
-                    <Style x:Key="PaneLayoutButton" TargetType="RadioButton">
-                        <Setter Property="GroupName" Value="PaneLayout"/>
-                        <Setter Property="Width" Value="25"/>
-                        <Setter Property="Height" Value="20"/>
-                        <Setter Property="Padding" Value="0"/>
-                        <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Foreground" Value="{DynamicResource TextFooter}"/>
-                        <Setter Property="Cursor" Value="Hand"/>
-                        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-                        <Setter Property="VerticalAlignment" Value="Center"/>
-                        <Setter Property="Template">
-                            <Setter.Value>
-                                <ControlTemplate TargetType="RadioButton">
-                                    <Border x:Name="Bd" Background="{TemplateBinding Background}"
-                                            BorderBrush="Transparent" BorderThickness="0,0,0,2"
-                                            CornerRadius="{DynamicResource ControlCornerRadius}">
-                                        <Path x:Name="Icon" Data="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" Width="14" Height="14"
-                                              Stretch="Uniform" StrokeThickness="1" Margin="0,2,0,0"
-                                              Stroke="{TemplateBinding Foreground}" Opacity="0.75"
-                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                    </Border>
-                                    <ControlTemplate.Triggers>
-                                        <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="Icon" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
-                                            <Setter TargetName="Icon" Property="Opacity" Value="1"/>
-                                        </Trigger>
-                                        <!-- Focus lights the icon, as hover does. It used to fill the cell with
-                                             MenuHoverBrush, which a click also triggers, and on 98SE the green
-                                             icon vanished into the fill. -->
-                                        <Trigger Property="IsKeyboardFocused" Value="True">
-                                            <Setter TargetName="Icon" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
-                                            <Setter TargetName="Icon" Property="Opacity" Value="1"/>
-                                        </Trigger>
-                                        <Trigger Property="IsChecked" Value="True">
-                                            <Setter TargetName="Icon" Property="Stroke" Value="{DynamicResource PrimaryBrush}"/>
-                                            <Setter TargetName="Icon" Property="Opacity" Value="1"/>
-                                            <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        </Trigger>
-                                    </ControlTemplate.Triggers>
-                                </ControlTemplate>
-                            </Setter.Value>
-                        </Setter>
-                    </Style>
-                </Grid.Resources>
-                <Border IsHitTestVisible="False" Panel.ZIndex="2"
-                        BorderBrush="{DynamicResource FooterBevelDarkBrush}"  BorderThickness="{DynamicResource FooterCellLightThickness}"/>
-                <Border IsHitTestVisible="False" Panel.ZIndex="2"
-                        BorderBrush="{DynamicResource FooterBevelLightBrush}" BorderThickness="{DynamicResource FooterCellDarkThickness}"/>
-                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource FooterCellPadding}">
-                    <!-- The same three outlines the old layout menu drew (PaneLayoutMenu.cs). -->
-                    <RadioButton x:Name="PaneOneBtn" Style="{StaticResource PaneLayoutButton}" Tag="0"
-                                 Content="M0,0 H14 V14 H0 Z" Checked="PaneLayoutSwitch_Checked" IsChecked="True"
-                                 AutomationProperties.Name="{DynamicResource Str_Layout_OnePane}">
-                        <RadioButton.ToolTip><TextBlock><Run Text="{DynamicResource Str_Layout_OnePane}"/><Run Text="  (F10)"/></TextBlock></RadioButton.ToolTip>
-                    </RadioButton>
-                    <RadioButton x:Name="PaneLeftRightBtn" Style="{StaticResource PaneLayoutButton}" Tag="1"
-                                 Content="M0,0 H6 V14 H0 Z M8,0 H14 V14 H8 Z" Checked="PaneLayoutSwitch_Checked"
-                                 AutomationProperties.Name="{DynamicResource Str_Layout_LeftRight}">
-                        <RadioButton.ToolTip><TextBlock><Run Text="{DynamicResource Str_Layout_LeftRight}"/><Run Text="  (Ctrl+Alt+Left)"/></TextBlock></RadioButton.ToolTip>
-                    </RadioButton>
-                    <RadioButton x:Name="PaneTopBottomBtn" Style="{StaticResource PaneLayoutButton}" Tag="2"
-                                 Content="M0,0 H14 V6 H0 Z M0,8 H14 V14 H0 Z" Checked="PaneLayoutSwitch_Checked"
-                                 AutomationProperties.Name="{DynamicResource Str_Layout_TopBottom}">
-                        <RadioButton.ToolTip><TextBlock><Run Text="{DynamicResource Str_Layout_TopBottom}"/><Run Text="  (Ctrl+Alt+Up)"/></TextBlock></RadioButton.ToolTip>
-                    </RadioButton>
-                    <!-- The family's divider between the view buttons and the version, as in KillerNotes.
-                         Hidden on 98SE, whose sunken cells already divide them (MainWindow.xaml.cs). -->
-                    <Border x:Name="PaneLayoutDivider" Width="1" Height="12" Margin="4,0,8,0" VerticalAlignment="Center" IsHitTestVisible="False"
-                            Background="{DynamicResource TextFooter}" Opacity="0.35"/>
-                </StackPanel>
-            </Grid>
-            </Border>
             <!-- On 98SE a status bar is a row of sunken CELLS rather than plain text on a strip,
                  so the version block gets a margin and padding of its own there. Both are 0
                  elsewhere, leaving the existing 0,0,16,0 to position it as before. -->
@@ -1546,7 +1421,7 @@
                  height could fix that - the cell was not short because of its own numbers, it was
                  short because its PARENT refused to give it the row's height. The inner content
                  keeps its own VerticalAlignment="Center" below, so the text still centers. -->
-            <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Stretch">
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Stretch">
                 <!-- A Win98 status cell is SUNKEN: dark along the top and left, light along the
                      bottom and right. Only the dark half was here, which drew half a box round
                      the version text. Both are zero-thickness elsewhere. -->
@@ -1578,7 +1453,7 @@
             </StackPanel>
             <!-- Bottom-right resize grip: dotted triangle at the content corner, forwards a
                  HTBOTTOMRIGHT resize to Windows on drag (same as KillerPDF/KillerScan). -->
-            <Canvas x:Name="ResizeGripDots" Grid.ColumnSpan="3" Width="13" Height="13"
+            <Canvas x:Name="ResizeGripDots" Grid.ColumnSpan="2" Width="13" Height="13"
                     Visibility="{DynamicResource GripDotsVisibility}"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
                     Background="Transparent" Cursor="SizeNWSE"
@@ -1599,7 +1474,7 @@
                  hairlines to read, and SnapsToDevicePixels keeps them from smearing across two
                  rows. Drawn shadow-first so the white sits on top where they touch, which is the
                  order that makes the ridge read as raised. -->
-            <Canvas x:Name="ResizeGripLines" Grid.ColumnSpan="3" Width="13" Height="13"
+            <Canvas x:Name="ResizeGripLines" Grid.ColumnSpan="2" Width="13" Height="13"
                     Visibility="{DynamicResource GripLinesVisibility}"
                     HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,4,4"
                     Background="Transparent" Cursor="SizeNWSE"
@@ -2248,6 +2123,15 @@
              the drop from ever finding the pane beneath it. -->
         <Canvas x:Name="DragLayer" Grid.RowSpan="3" Panel.ZIndex="90"
                 IsHitTestVisible="False" Visibility="Collapsed">
+            <!-- The area the tab would fill: tinted on a layer of its own, so the outline keeps the
+                 accent's full strength. Under the ghost, which it must not wash out. -->
+            <Border x:Name="TabDropPreview" Visibility="Collapsed" SnapsToDevicePixels="True"
+                    BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"
+                    CornerRadius="{DynamicResource PanelCornerRadius}">
+                <Border Background="{DynamicResource PrimaryBrush}" Opacity="0.2"
+                        CornerRadius="{DynamicResource PanelCornerRadius}"/>
+            </Border>
+
             <snap:TabDragPreview x:Name="TabDragGhost" Opacity="0.82"/>
 
             <!-- Where it would land. Only shown over the target strip, because anywhere else

@@ -822,8 +822,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Ks_Theme">mở bộ chọn giao diện và màu nhấn</sys:String>
   <sys:String x:Key="Str_Ks_Language">mở bộ chọn ngôn ngữ</sys:String>
   <sys:String x:Key="Str_Ks_FilmGrain">bật hoặc tắt hạt phim</sys:String>
-  <sys:String x:Key="Str_Ks_DualPane">mở hoặc đóng ngăn thứ hai</sys:String>
-  <sys:String x:Key="Str_Ks_SwitchPane">chuyển sang ngăn còn lại</sys:String>
+  <sys:String x:Key="Str_Ks_SplitPane">chia ngăn</sys:String>
+  <sys:String x:Key="Str_Ks_SwitchPane">chuyển sang ngăn tiếp theo</sys:String>
   <sys:String x:Key="Str_Ks_ShowHidden">hiện hoặc ẩn các mục ẩn và mục hệ thống</sys:String>
   <sys:String x:Key="Str_Ks_DetailsPane">Chi tiết ở dưới / Chi tiết bên phải / Ẩn chi tiết</sys:String>
   <sys:String x:Key="Str_Ks_ResultsViews">dạng xem danh sách, biểu tượng hoặc chi tiết</sys:String>
@@ -1021,12 +1021,10 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Layout_DetailsBottom">Chi tiết ở dưới</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Chi tiết bên phải</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Ẩn chi tiết</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Một ngăn</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tab ở trên</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tab ở dưới</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Ngăn trái và phải</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Ngăn trên và dưới</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Bố cục ngăn</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Trình duyệt tệp</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Kết quả tìm kiếm</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Terminal PowerShell</sys:String>
@@ -1064,7 +1062,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Card_OpenFolder">Mở thư mục</sys:String>
   <sys:String x:Key="Str_Sys_NewWindow">Cửa sổ mới</sys:String>
   <sys:String x:Key="Str_Sys_Settings">Cài đặt</sys:String>
-  <sys:String x:Key="Str_Menu_DualPane">Hai ngăn</sys:String>
+  <sys:String x:Key="Str_Menu_SplitPane">Chia ngăn</sys:String>
   <sys:String x:Key="Str_Rail_NewDoc">Tài liệu mới</sys:String>
   <sys:String x:Key="Str_Rail_NewDocAdmin">Tài liệu mới (lưu với quyền quản trị)</sys:String>
   <sys:String x:Key="Str_Rail_NewFileHere">Tệp mới tại đây</sys:String>
@@ -1083,10 +1081,10 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Run_Failed">Không mở được {0}. Hãy kiểm tra tên và thử lại.</sys:String>
   <sys:String x:Key="Str_Run_BrowseTitle">Chọn chương trình để chạy</sys:String>
   <sys:String x:Key="Str_Run_BrowseFilter">Chương trình|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Tất cả tệp|*.*</sys:String>
-  <sys:String x:Key="Str_Card_OtherPane">Ngăn kia</sys:String>
+  <sys:String x:Key="Str_Card_NextPane">Ngăn tiếp theo</sys:String>
   <sys:String x:Key="Str_Card_NewWindow">Cửa sổ mới</sys:String>
   <sys:String x:Key="Str_Card_Close">Đóng</sys:String>
-  <sys:String x:Key="Str_Card_MoveOtherPane">Chuyển sang ngăn kia</sys:String>
+  <sys:String x:Key="Str_Card_MoveNextPane">Chuyển sang ngăn tiếp theo</sys:String>
   <sys:String x:Key="Str_Card_MoveNewWindow">Chuyển sang cửa sổ mới</sys:String>
   <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
   <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>

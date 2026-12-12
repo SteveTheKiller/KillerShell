@@ -224,7 +224,7 @@ public static class TabCardScenario
         ShellWindowFixture.PumpUntil(() => left.Tabs.Count == 2 && left.Tabs[1].IsBrowsing);
         var tab = left.Tabs[1];
 
-        // One pane: the card names the tab, its tiles keep their places with Other pane dimmed, a
+        // One pane: the card names the tab, its tiles keep their places with Next pane dimmed, a
         // folder tab can pipe its rows, and the strip placement tiles follow.
         var card = OpenCard(window, left, tab);
         var head = Tagged(card, "cardhead");
@@ -235,8 +235,8 @@ public static class TabCardScenario
         Assert.False(KillerShell.Controls.CardMenus.TileButton(card, "otherpane")!.IsEnabled);
         Assert.Equal("Alt+Shift+Down", AutomationProperties.GetAcceleratorKey(KillerShell.Controls.CardMenus.TileButton(card, "tabsbottom")!));
 
-        // Two panes: Other pane appears and moves the tab across.
-        window.ToggleDualPane();
+        // Two panes: Next pane lights up and moves the tab across.
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active != null && right.Active.IsBrowsing);
         window.FocusPane(left);
         card = OpenCard(window, left, tab);

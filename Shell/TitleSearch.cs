@@ -124,7 +124,7 @@ namespace KillerShell.Shell
             if (_titleSearchScope == 2)
                 roots = DemoMode ? new[] { @"C:\", @"D:\" } : DriveInfo.GetDrives().Select(d => d.Name);
             else if (_titleSearchScope == 1)
-                roots = new[] { LeftPane, RightPane }.SelectMany(p => p.Tabs)
+                roots = LivePanes().SelectMany(p => p.Tabs)
                     .Where(t => t.Procs == null && t.Events == null && t.Registry == null && t.Perf == null && t.Storage == null)
                     .Select(SearchFolderFor);
             else

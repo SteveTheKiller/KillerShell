@@ -31,7 +31,7 @@ public static class PaneKeyboardScenario
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         foreach (var pane in new[] { left, right })
         {
@@ -86,8 +86,7 @@ public static class PaneKeyboardScenario
         Raise(window, Key.Escape, ModifierKeys.None);
         ShellWindowFixture.PumpUntil(() => !((UIElement)window.FindName("ShortcutsOverlay")).IsVisible);
 
-        window.ToggleDualPane();
-        ShellWindowFixture.PumpUntil(() => !right.IsVisible);
+        ShellWindowFixture.ClosePane(window, right);
         left.ResultsList.Focus();
         Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.Control).Handled);
         Assert.Same(left, window.Pane);

@@ -828,8 +828,8 @@
     <sys:String x:Key="Str_Ks_Theme">открыть выбор темы и акцентного цвета</sys:String>
     <sys:String x:Key="Str_Ks_Language">открыть выбор языка</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">включить или выключить зернистость плёнки</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">открыть или закрыть вторую панель</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">переключиться на другую панель</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">разделить панель</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">переключиться на следующую панель</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">показать или скрыть скрытые и системные элементы</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Сведения снизу / Сведения справа / Скрыть сведения</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">вид: список, значки или таблица</sys:String>
@@ -1031,12 +1031,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">Сведения снизу</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">Сведения справа</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">Скрыть сведения</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">Одна панель</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Вкладки сверху</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Вкладки снизу</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Панели слева и справа</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">Панели сверху и снизу</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">Расположение панелей</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">Обозреватель файлов</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">Результаты поиска</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">Терминал PowerShell</sys:String>
@@ -1074,7 +1072,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">Открыть папку</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">Новое окно</sys:String>
     <sys:String x:Key="Str_Sys_Settings">Параметры</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">Две панели</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">Разделить панель</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">Новый документ</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">Новый документ (сохранение от администратора)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">Новый файл здесь</sys:String>
@@ -1093,10 +1091,10 @@
     <sys:String x:Key="Str_Run_Failed">Не удалось открыть {0}. Проверьте имя и попробуйте снова.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">Выберите программу для запуска</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">Программы|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|Все файлы|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">Другая панель</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">Следующая панель</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">Новое окно</sys:String>
     <sys:String x:Key="Str_Card_Close">Закрыть</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">Переместить на другую панель</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">Переместить на следующую панель</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Переместить в новое окно</sys:String>
     <sys:String x:Key="Str_Card_Explorer">Проводник</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Терминал</sys:String>

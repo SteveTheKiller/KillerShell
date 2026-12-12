@@ -1,62 +1,69 @@
 using KillerShell.Controls;
+using KillerShell.Models;
+using KillerShell.Services;
 using System;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using KillerShell.Models;
+using System.Windows.Media.Animation;
 
-// Moving a tab from one pane to the other. Partial of MainWindow.
+// Dragging a tab onto another pane, or onto an edge to give it a pane of its own. Partial of MainWindow.
 //
 // A tab is already self-contained: it owns its results, its history, its search config and,
 // for a shell tab, a live pty. So a move is a move - take it out of one pane's collection and
-// put it in the other's. Nothing is rebuilt, which is what lets a running command carry on
+// put it in another's. Nothing is rebuilt, which is what lets a running command carry on
 // through the drag without noticing.
 //
 // The reorder-within-a-pane drag lives in Tabs.cs and is untouched; this only takes over when
-// the drop lands somewhere that pane is not.
+// the drop would land somewhere else.
 namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
+        // How far off its own strip a tab can wander and still be reordering. Right beside the strip is also the
+        // pane's nearest edge, and a hand that dips a little while reordering did not ask for a split.
+        private const double ReorderSlack = 24;
+
         /// <summary>
-        /// The pane a drop landed on, or null when it landed on the pane it came from (or on
-        /// nothing). Only ever returns the OTHER pane, so a drop inside the source pane still
-        /// goes through the normal reorder path.
+        /// What letting go here would do with a tab of <paramref name="source"/>: join another pane, split one, or
+        /// take a whole side of the window. Null where the drag is still the strip's own business, or means nothing.
         /// </summary>
-        private FilePane? DropTargetPane(MouseEventArgs e)
+        private PaneDrop<FilePane>? DropAt(FilePane source, MouseEventArgs e)
         {
-            if (!DualPane) return null;
-
-            var other = ReferenceEquals(Pane, LeftPane) ? RightPane : LeftPane;
-            if (other.Visibility != Visibility.Visible) return null;
-
-            // Generous on purpose: anywhere in the other pane counts, not just its tab strip.
-            // A tab strip is a 24px target, and aiming for it while dragging is fussy - if you
-            // let go over the other pane, you meant the other pane.
-            var p = e.GetPosition(other);
-            return p.X >= 0 && p.Y >= 0 && p.X <= other.ActualWidth && p.Y <= other.ActualHeight
-                ? other
-                : null;
+            if (source.TabBar.Visibility == Visibility.Visible)
+            {
+                var strip = e.GetPosition(source.TabBar);
+                if (strip.X >= 0 && strip.X <= source.TabBar.ActualWidth
+                    && strip.Y >= -ReorderSlack && strip.Y <= source.TabBar.ActualHeight + ReorderSlack) return null;
+            }
+            return DropAt(source, e.GetPosition(PaneHost));
         }
+
+        /// <summary>The same for a point among the panes, with the strip's own reordering out of the picture.</summary>
+        internal PaneDrop<FilePane>? DropAt(FilePane source, Point at)
+            => PaneDrop<FilePane>.Find(PaneHost.Tree, source, source.Tabs.Count == 1, at,
+                new Rect(PaneHost.RenderSize), PaneBody, PaneTiles.Least, PaneTiles.LeastPane, PaneTiles.Gap);
+
+        private Rect PaneBody(FilePane pane)
+            => pane.ResultsPane.TransformToVisual(PaneHost).TransformBounds(new Rect(pane.ResultsPane.RenderSize));
 
         // ═══════════════════════════════════════════════════════════
         //  DRAG FEEDBACK
         // ═══════════════════════════════════════════════════════════
-        // Within a pane the REAL tab slides under the pointer, which is feedback enough. The
-        // moment the pointer crosses into the other pane that stops working: the tab is still
-        // parked in the strip it came from, and nothing follows the hand. So a ghost takes over
-        // for the journey, and a caret shows where it would land.
+        // Within a strip the REAL tab slides under the pointer, which is feedback enough. Anywhere
+        // else the tab is still parked in the strip it came from, and nothing follows the hand. So
+        // a ghost takes over for the journey, the area the tab would fill is shaded, and over a
+        // strip a caret shows the slot it would take.
         private bool _ghostShown;
+        private Rect _previewAt = Rect.Empty;
 
         /// <summary>
-        /// Called on every drag move. Shows the ghost while the pointer is over the other pane
-        /// and hides it again the moment it comes home, so a drag that wanders out and back
-        /// hands control cleanly to the in-strip reorder.
+        /// Called on every drag move. Shows the feedback while letting go would move the tab and hides it again the
+        /// moment it would not, so a drag that wanders out and back hands control cleanly to the in-strip reorder.
         /// </summary>
-        private void UpdateDragFeedback(SearchTab t, MouseEventArgs e, FilePane? over)
+        private void UpdateDragFeedback(SearchTab t, MouseEventArgs e, PaneDrop<FilePane>? drop)
         {
-            if (over == null) { HideDragFeedback(); return; }
+            if (drop == null) { HideDragFeedback(); return; }
 
             if (!_ghostShown)
             {
@@ -72,7 +79,41 @@ namespace KillerShell.Shell
             Canvas.SetLeft(TabDragGhost, p.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, p.Y - 10);
 
-            ShowDropCaret(over, e);
+            ShowDrop(drop, e);
+        }
+
+        /// <summary>Shades where the tab would go, with the caret as well when that is a slot in a strip.</summary>
+        private void ShowDrop(PaneDrop<FilePane> drop, MouseEventArgs e)
+        {
+            ShowDropPreview(drop.Preview);
+            if (drop is { Side: null, Pane: { } target }) ShowDropCaret(target, e);
+            else TabDropCaret.Visibility = Visibility.Collapsed;
+        }
+
+        internal void ShowDropPreview(Rect place)
+        {
+            // A pane at the window's edge is drawn short of its place by that inset, so the shade stops there too.
+            var (left, right) = PaneEdgeInsets();   // Tiling.cs
+            if (place.Left > 0.5) left = 0;
+            if (place.Right < PaneHost.ActualWidth - 0.5) right = 0;
+            place = new Rect(place.X + left, place.Y, Math.Max(0, place.Width - left - right), place.Height);
+
+            var at =PaneHost.TransformToVisual(DragLayer).TransformBounds(place);
+            if (at == _previewAt) return;
+            bool slide = !_previewAt.IsEmpty;
+            _previewAt = at;
+            TabDropPreview.Visibility = Visibility.Visible;
+            foreach (var (property, value) in new[]
+            {
+                (Canvas.LeftProperty, at.X), (Canvas.TopProperty, at.Y),
+                (WidthProperty, at.Width), (HeightProperty, at.Height),
+            })
+            {
+                // Glides from one place to the next, so the eye can follow which one is meant.
+                if (!slide) { TabDropPreview.BeginAnimation(property, null); TabDropPreview.SetValue(property, value); continue; }
+                TabDropPreview.BeginAnimation(property, new DoubleAnimation(value, new Duration(TimeSpan.FromMilliseconds(90)))
+                    { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+            }
         }
 
         private void ShowDropCaret(FilePane target, MouseEventArgs e)
@@ -133,23 +174,58 @@ namespace KillerShell.Shell
             TabDragGhost.Source = null;
             DragLayer.Visibility = Visibility.Collapsed;
             TabDropCaret.Visibility = Visibility.Collapsed;
+            HideDropPreview();
+        }
+
+        private void HideDropPreview()
+        {
+            TabDropPreview.Visibility = Visibility.Collapsed;
+            _previewAt = Rect.Empty;
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        //  THE DROP
+        // ═══════════════════════════════════════════════════════════
+        /// <summary>Carries out a drop. The focused pane is the one the tab came from.</summary>
+        internal void DropTab(SearchTab t, PaneDrop<FilePane> drop, MouseEventArgs e)
+        {
+            if (drop.Side is not { } side) { MoveTabToPaneAt(t, drop.Pane!, InsertIndexFor(drop.Pane!, e)); return; }
+
+            var source = Pane;
+            // A pane's only tab takes its pane along: there is nothing to leave behind.
+            if (source.Tabs.Count == 1)
+            {
+                ChangeTiles(tree => { tree.Remove(source); Add(tree, source); });
+                CleanupTabTransforms();
+                return;
+            }
+
+            var pane = SparePane();          // Tiling.cs
+            CopyPaneSettings(source, pane);
+            ChangeTiles(tree => Add(tree, pane));
+            MoveTabToPaneAt(t, pane, 0);
+            PaintNewPane();
+
+            void Add(PaneTree<FilePane> tree, FilePane added)
+            {
+                if (drop.Pane == null) tree.SplitEdge(side, added);
+                else tree.Split(drop.Pane, side, added);
+            }
         }
 
         /// <summary>
-        /// Move <paramref name="t"/> into <paramref name="target"/>, at the position the drop
-        /// implies, and leave it active and focused there.
-        /// </summary>
-        private void MoveTabToPane(SearchTab t, FilePane target, MouseEventArgs e)
-            => MoveTabToPaneAt(t, target, InsertIndexFor(target, e));
-
-        /// <summary>
-        /// The move itself, at a known position: the drag above, and the tab card's Other pane
-        /// button, which appends. The focused pane is the source.
+        /// Moves a tab into another pane at a known position: the drag above, and the tab card's Next pane
+        /// button, which appends. The focused pane is the source. A pane left with nothing in it closes.
         /// </summary>
         private void MoveTabToPaneAt(SearchTab t, FilePane target, int insert)
         {
             var source = Pane;
             if (ReferenceEquals(source, target)) return;
+
+            bool wasActive = ReferenceEquals(source.Active, t);
+            int wasAt = source.Tabs.IndexOf(t);
+            // The search boxes belong to the window, so what is typed in them goes with the tab it was typed for.
+            if (wasActive) CaptureTab(t);
 
             // The control has to leave the old pane's slot BEFORE the tab does. A
             // TerminalControl can only have one visual parent, and leaving it parented to the
@@ -157,23 +233,16 @@ namespace KillerShell.Shell
             if (t.Term != null && ReferenceEquals(source.TerminalSlot.Content, t.Term))
                 source.TerminalSlot.Content = null;
 
-            bool wasActive = ReferenceEquals(source.Active, t);
-            int wasAt = source.Tabs.IndexOf(t);
-
             source.Tabs.Remove(t);
             target.Tabs.Insert(Math.Min(insert, target.Tabs.Count), t);
 
-            // Emptying EITHER pane collapses the window back to one. An empty pane is not a
-            // thing you can look at, and the alternative for the left pane - handing it a fresh
-            // blank tab - leaves you staring at a search form you never asked for while your
-            // actual tabs sit in the other half.
             if (source.Tabs.Count == 0)
             {
-                CollapseToSinglePane(t);
-                return;
+                ClosePane(source, focusNext: false);   // Tiling.cs
+                // Quiet: the boxes still show the moved tab's search, which the pane passed on the way must not take.
+                FocusPaneQuiet(target);
             }
-
-            if (wasActive)
+            else if (wasActive)
             {
                 FocusPaneQuiet(source);
                 // The neighbor that slid into the gap, the same choice closing a tab makes.
@@ -181,46 +250,6 @@ namespace KillerShell.Shell
             }
 
             LandOn(target, t);
-        }
-
-        /// <summary>
-        /// Fold the window back to one pane, leaving <paramref name="keep"/> active.
-        /// </summary>
-        /// <remarks>
-        /// The layout has a primary side: LeftPane is the one that survives, and
-        /// CloseSecondPane hides the right. So emptying the RIGHT pane is just a close, while
-        /// emptying the LEFT one means the right pane's tabs have to come home first. Both end
-        /// at the same place - one pane holding everything that was open.
-        /// </remarks>
-        private void CollapseToSinglePane(SearchTab keep)
-        {
-            if (LeftPane.Tabs.Count == 0)
-            {
-                // Detach before moving: a control can only have one visual parent, and the left
-                // pane is about to be asked to show whichever one the right pane was showing.
-                // Every slot, not just the terminal's: a Performance or Registry tab arrives too.
-                RightPane.TerminalSlot.Content       = null;
-                RightPane.EditorSlot.Content         = null;
-                RightPane.PerformanceSlot.Content    = null;
-                RightPane.ProcessListSlot.Content    = null;
-                RightPane.EventViewerSlot.Content    = null;
-                RightPane.RegistryEditorSlot.Content = null;
-                RightPane.StorageSlot.Content        = null;
-
-                foreach (var tab in RightPane.Tabs.ToList()) LeftPane.Tabs.Add(tab);
-                RightPane.Tabs.Clear();
-            }
-
-            LeftPane.Active = keep;
-
-            // Quiet, so CloseSecondPane's own FocusPane call sees no change and does not
-            // activate a tab we are about to replace anyway.
-            FocusPaneQuiet(LeftPane);
-            CloseSecondPane();            // DualPane.cs
-
-            ActivateTab(keep);            // Tabs.cs
-            UpdateTabBar();
-            CleanupTabTransforms();
         }
 
         /// <summary>Make the moved tab the active, focused one in its new home.</summary>

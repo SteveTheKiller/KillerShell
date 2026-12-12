@@ -20,14 +20,13 @@ namespace KillerShell.Shell
 
         partial void ApplyAppScaleTo(double scale, ref bool handled)
         {
-            // DualPane.cs: the tab tuck depends on the scale. The kit sets the new transform after this
+            // Tiling.cs: the tab tuck depends on the scale. The kit sets the new transform after this
             // hook, and the strip reads its old size until layout runs, so the tuck is measured once the
             // new size is laid out, still before that frame is drawn (KillerUI TabTuck).
             EventHandler? tuck = null;
             tuck = (_, _) => { LayoutUpdated -= tuck; ApplyPaneMargins(); };
             LayoutUpdated += tuck;
-            LeftPane.QueueSnap();    // FilePane.xaml.cs: the panes' edges move to new device pixels
-            RightPane.QueueSnap();
+            foreach (var pane in AllPanes) pane.QueueSnap();    // FilePane.xaml.cs: the panes' edges move to new device pixels
         }
 
         partial void ShowAppScaleReadout(double scale, ref bool handled)

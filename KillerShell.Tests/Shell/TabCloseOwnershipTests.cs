@@ -33,7 +33,7 @@ public static class TabCloseOwnershipScenario
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active != null && right.Active.IsBrowsing);
         window.FocusPane(left);
         var survivor = new SearchTab("survivor") { StatusMessage = "left survivor" };
@@ -95,21 +95,16 @@ public static class TabCloseOwnershipScenario
         File.WriteAllText(watched, "fixture");
         ShellWindowFixture.PumpUntil(() => active.Results.Any(r => r.FilePath == watched), diagnostic: WatchDiagnostics);
 
-        // A right pane can be hidden while its loaded tab chip is fading.
+        // A pane closes with its last tab, however many of them are still fading at once.
         window.FocusPane(right);
-        var hidden = new SearchTab("hidden close");
-        right.Tabs.Add(hidden);
-        // Each pane shows its own strip only from its second tab, so re-activate the right pane
-        // for its strip to come up around the tab added behind the window's back.
-        window.FocusPane(left);
-        window.FocusPane(right);
+        var last = new SearchTab("last close");
+        right.Tabs.Add(last);
         window.UpdateLayout();
-        ShellWindowFixture.PumpUntil(() => right.TabStrip.ItemContainerGenerator.ContainerFromItem(hidden) is FrameworkElement);
-        window.CloseTab_Click(new Button { Tag = hidden }, new RoutedEventArgs(Button.ClickEvent));
-        window.ToggleDualPane();
-        ShellWindowFixture.PumpUntil(() => !right.Tabs.Contains(hidden));
+        ShellWindowFixture.PumpUntil(() => right.TabStrip.ItemContainerGenerator.ContainerFromItem(last) is FrameworkElement);
+        ShellWindowFixture.ClosePane(window, right);
+        Assert.False(window.Tiled);
         Assert.Same(left, window.Pane);
-        Assert.Same(active, right.Active);
+        Assert.Same(survivor, left.Active);
     }
 }
 
@@ -147,17 +142,16 @@ internal sealed class ShellWindowFixture : IDisposable
     internal static void Click(MainWindow window, string name)
         => ((Button)window.FindName(name)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
-    /// <summary>
-    /// Pick a pane layout in the footer the way a click or a screen reader does: through the
-    /// radio button's automation peer, which checks it and raises Checked.
-    /// </summary>
-    internal static void SelectLayout(MainWindow window, string name)
+    internal static KillerShell.Controls.PaneTiles Tiles(MainWindow window)
+        => (KillerShell.Controls.PaneTiles)window.FindName("PaneHost");
+
+    /// <summary>Closes every tab in a pane by its own x, which is what closes the pane.</summary>
+    internal static void ClosePane(MainWindow window, FilePane pane)
     {
-        var radio = (System.Windows.Controls.RadioButton)window.FindName(name);
-        var peer = System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(radio);
-        var item = (System.Windows.Automation.Provider.ISelectionItemProvider)
-            peer.GetPattern(System.Windows.Automation.Peers.PatternInterface.SelectionItem);
-        item.Select();
+        foreach (var tab in pane.Tabs.ToArray())
+            window.CloseTab_Click(new Button { Tag = tab }, new RoutedEventArgs(Button.ClickEvent));
+        PumpUntil(() => pane.Tabs.Count == 0 && !pane.IsVisible,
+            diagnostic: () => "tabs=" + pane.Tabs.Count + "; visible=" + pane.IsVisible);
     }
 
     internal static void PumpUntil(Func<bool> done, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0,

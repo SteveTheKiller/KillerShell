@@ -347,7 +347,7 @@ namespace KillerShell.Shell
             Services.ThemeManager.SetSetting(SetFontTermSize,
                 TerminalFontSize.ToString("0", CultureInfo.InvariantCulture));
 
-            foreach (var p in new[] { LeftPane, RightPane })
+            foreach (var p in AllPanes)
                 foreach (var t in p.Tabs)
                     t.Term?.SetFontSize(TerminalFontSize);
         }
@@ -397,7 +397,7 @@ namespace KillerShell.Shell
 
                 // Live, like the app slot: every open shell re-resolves its typeface and
                 // repaints, rather than the choice only taking effect on the next tab.
-                foreach (var p in new[] { LeftPane, RightPane })
+                foreach (var p in AllPanes)
                     foreach (var t in p.Tabs)
                         t.Term?.ReloadFont();
             }

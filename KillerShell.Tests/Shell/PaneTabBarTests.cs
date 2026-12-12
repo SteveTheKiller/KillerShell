@@ -10,12 +10,14 @@ namespace KillerShell.Tests.Terminal;
 public sealed class PaneTabBarRuleTests
 {
     [Theory]
-    [InlineData(0, false)]
-    [InlineData(1, false)]
-    [InlineData(2, true)]
-    [InlineData(7, true)]
-    public void APaneShowsItsStripOnlyWithASecondTab(int tabs, bool shown)
-        => Assert.Equal(shown, MainWindow.ShowsTabBar(tabs));
+    [InlineData(0, false, false)]
+    [InlineData(1, false, false)]
+    [InlineData(2, false, true)]
+    [InlineData(7, false, true)]
+    [InlineData(1, true, true)]
+    [InlineData(2, true, true)]
+    public void ALoneTabShowsItsStripOnlyBesideAnotherPane(int tabs, bool tiled, bool shown)
+        => Assert.Equal(shown, MainWindow.ShowsTabBar(tabs, tiled));
 }
 
 [Collection(NativeAccessibilityCollection.Name)]
@@ -23,7 +25,7 @@ public sealed class PaneTabBarRuleTests
 public sealed class PaneTabBarTests
 {
     [Fact]
-    public Task EachPaneShowsItsOwnStripInDualPane()
+    public Task EveryPaneShowsItsStripWhileTheWindowIsSplit()
         => RuntimeComponentProcess.Run(nameof(PaneTabBarScenario));
 
     [Fact]
@@ -40,17 +42,17 @@ public sealed class PaneTabBarTests
     public Task ClosingADocumentShowsTheRemainingPerformanceTabEveryWay(string scenario)
         => RuntimeComponentProcess.Run(scenario);
 
-    // The left pane's ONLY tab closing folds the window to one pane holding the right pane's
-    // tabs, the same as dragging that tab out does, instead of opening a blank tab there.
+    // The left pane's ONLY tab closing closes that pane and gives the right one the window, the
+    // same as dragging that tab out does, instead of opening a blank tab there.
     [Theory]
     [InlineData(nameof(CloseLastLeftTabFromLeftScenario))]
     [InlineData(nameof(CloseLastLeftTabFromRightScenario))]
     public Task ClosingTheLeftPanesLastTabKeepsTheRightPanesTabs(string scenario)
         => RuntimeComponentProcess.Run(scenario);
 
-    // A right-pane tab still fading out when the fold moves it to the left pane still closes.
+    // A right-pane tab still fading out when the left pane closes still closes.
     [Fact]
-    public Task AFadingTabClosesAfterTheFoldMovesIt()
+    public Task AFadingTabClosesAfterItsNeighborPaneDoes()
         => RuntimeComponentProcess.Run(nameof(CloseDuringFoldScenario));
 
     // Every right tab mid-fade when the left pane's last tab closes: nothing comes back.
@@ -68,7 +70,7 @@ public static class CloseAllDuringFoldScenario
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(right);
         var folder = right.Active;
@@ -84,17 +86,14 @@ public static class CloseAllDuringFoldScenario
         Assert.Equal(2, right.Tabs.Count);   // both still in their fades
         window.CloseTab_Click(new Button { Tag = leftTab }, new RoutedEventArgs(Button.ClickEvent));
 
-        ShellWindowFixture.PumpUntil(() => !window.DualPane
-                                        && left.Tabs.Count == 1
-                                        && !left.Tabs.Contains(perf) && !left.Tabs.Contains(folder) && !left.Tabs.Contains(leftTab)
-                                        && ReferenceEquals(window.Pane, left)
-                                        && right.Tabs.Count == 0,
-            diagnostic: () => "dual=" + window.DualPane + "; left=" + string.Join(",", System.Linq.Enumerable.Select(left.Tabs, t => t.Title))
-                              + "; right=" + right.Tabs.Count);
+        var old = new[] { perf, folder, leftTab };
+        ShellWindowFixture.PumpUntil(() => !window.Tiled && window.Pane.Tabs.Count == 1 && !System.Linq.Enumerable.Contains(old, window.Pane.Tabs[0]),
+            diagnostic: () => "tiled=" + window.Tiled + "; left=" + string.Join(",", System.Linq.Enumerable.Select(left.Tabs, t => t.Title))
+                              + "; right=" + string.Join(",", System.Linq.Enumerable.Select(right.Tabs, t => t.Title)));
         // And it stays that way once the fades would have ended.
-        ShellWindowFixture.PumpUntil(() => true);
-        Assert.Single(left.Tabs);
-        Assert.Empty(right.Tabs);
+        TrashPolkaTabSeamScenario.Settle(window, 500);
+        Assert.Equal(1, left.Tabs.Count + right.Tabs.Count);
+        Assert.Single(window.Pane.Tabs);
     }
 }
 
@@ -107,7 +106,7 @@ public static class CloseDuringFoldScenario
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(right);
         var folder = right.Active;
@@ -121,12 +120,12 @@ public static class CloseDuringFoldScenario
         Assert.Contains(perf, right.Tabs);
         window.CloseTab_Click(new Button { Tag = left.Tabs[0] }, new RoutedEventArgs(Button.ClickEvent));
 
-        ShellWindowFixture.PumpUntil(() => !window.DualPane
-                                        && !left.Tabs.Contains(perf)
-                                        && left.Tabs.Count == 1
-                                        && ReferenceEquals(left.Active, folder)
-                                        && right.Tabs.Count == 0,
-            diagnostic: () => "dual=" + window.DualPane + "; left=" + string.Join(",", System.Linq.Enumerable.Select(left.Tabs, t => t.Title))
+        ShellWindowFixture.PumpUntil(() => !window.Tiled
+                                        && ReferenceEquals(window.Pane, right)
+                                        && right.Tabs.Count == 1
+                                        && ReferenceEquals(right.Active, folder)
+                                        && left.Tabs.Count == 0,
+            diagnostic: () => "tiled=" + window.Tiled + "; left=" + string.Join(",", System.Linq.Enumerable.Select(left.Tabs, t => t.Title))
                               + "; right=" + right.Tabs.Count);
     }
 }
@@ -140,22 +139,20 @@ public static class PaneTabBarScenario
         var left = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
 
-        window.ToggleDualPane();
-        ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
+        // Alone, one tab needs no strip.
         Assert.Equal(Visibility.Collapsed, left.TabBar.Visibility);
-        Assert.Equal(Visibility.Collapsed, right.TabBar.Visibility);
 
-        // A second tab in the left pane shows the left strip only.
-        window.FocusPane(left);
-        left.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => left.Tabs.Count == 2,
-            diagnostic: () => "left tabs=" + left.Tabs.Count);
+        // Beside another pane it does: the strip is what the tab is picked up by.
+        window.SplitPane();
+        ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
+        Assert.Single(left.Tabs);
+        Assert.Single(right.Tabs);
         Assert.Equal(Visibility.Visible, left.TabBar.Visibility);
-        Assert.Equal(Visibility.Collapsed, right.TabBar.Visibility);
+        Assert.Equal(Visibility.Visible, right.TabBar.Visibility);
 
-        // Closing it hides the strip again.
-        window.CloseTab_Click(new Button { Tag = left.Active }, new RoutedEventArgs(Button.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => left.Tabs.Count == 1 && left.TabBar.Visibility == Visibility.Collapsed,
+        // One pane again, and its strip goes.
+        ShellWindowFixture.ClosePane(window, right);
+        ShellWindowFixture.PumpUntil(() => left.TabBar.Visibility == Visibility.Collapsed,
             diagnostic: () => "left tabs=" + left.Tabs.Count + "; bar=" + left.TabBar.Visibility);
     }
 }
@@ -171,7 +168,7 @@ public static class CloseDocumentScenario
         string file = Path.Combine(fixture.Root, "notes.txt");
         File.WriteAllText(file, "notes");
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(right);
         window.OpenPerformanceMonitor();
@@ -209,7 +206,7 @@ internal static class CloseDocumentVariants
         string file = Path.Combine(fixture.Root, "notes.txt");
         File.WriteAllText(file, "notes");
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         var owner = variant.StartsWith("left") ? left : right;
         var other = owner == left ? right : left;
@@ -261,7 +258,7 @@ internal static class CloseLastLeftTab
         string file = Path.Combine(fixture.Root, "notes.txt");
         File.WriteAllText(file, "notes");
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
 
         // Right: a folder and Performance, with Performance showing.
@@ -280,16 +277,16 @@ internal static class CloseLastLeftTab
         if (!focusLeft) window.FocusPane(right);
         window.CloseTab_Click(new Button { Tag = editorTab }, new RoutedEventArgs(Button.ClickEvent));
 
-        ShellWindowFixture.PumpUntil(() => !window.DualPane
-                                        && ReferenceEquals(window.Pane, left)
-                                        && ReferenceEquals(left.Active, perf)
-                                        && left.Tabs.Count == 2
-                                        && right.Tabs.Count == 0
-                                        && left.PerformanceHost.Visibility == Visibility.Visible
-                                        && ReferenceEquals(left.PerformanceSlot.Content, perf.Perf)
-                                        && left.EditorHost.Visibility == Visibility.Collapsed,
-            diagnostic: () => "dual=" + window.DualPane + "; left=" + string.Join(",", System.Linq.Enumerable.Select(left.Tabs, t => t.Title))
-                              + "; active=" + left.Active?.Title + "; right=" + right.Tabs.Count
-                              + "; perf=" + left.PerformanceHost.Visibility + "; editor=" + left.EditorHost.Visibility);
+        ShellWindowFixture.PumpUntil(() => !window.Tiled
+                                        && ReferenceEquals(window.Pane, right)
+                                        && ReferenceEquals(right.Active, perf)
+                                        && right.Tabs.Count == 2
+                                        && left.Tabs.Count == 0 && !left.IsVisible
+                                        && right.PerformanceHost.Visibility == Visibility.Visible
+                                        && ReferenceEquals(right.PerformanceSlot.Content, perf.Perf)
+                                        && right.EditorHost.Visibility == Visibility.Collapsed,
+            diagnostic: () => "tiled=" + window.Tiled + "; right=" + string.Join(",", System.Linq.Enumerable.Select(right.Tabs, t => t.Title))
+                              + "; active=" + right.Active?.Title + "; left=" + left.Tabs.Count
+                              + "; perf=" + right.PerformanceHost.Visibility + "; editor=" + right.EditorHost.Visibility);
     }
 }

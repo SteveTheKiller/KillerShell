@@ -12,8 +12,8 @@ using KillerShell.Models;
 //
 // Out of the list: pressing a row and moving past the drag threshold closes the list and carries
 // a picture of the row under the pointer. Let go on the strip and the tab lands at the caret and
-// becomes the active tab; let go over the other pane and it moves there (PaneDrag.cs); let go
-// anywhere else and it stays in the list.
+// becomes the active tab; let go over another pane or an edge and it goes there, as any dragged
+// tab does (PaneDrag.cs); let go anywhere else and it stays in the list.
 //
 // Into the list: a strip tab dragged onto the chevron lights it, and letting go there sends the
 // tab into the list (Tabs.cs Tab_DragUp). The strip keeps its length, so the next tab along takes
@@ -87,20 +87,26 @@ namespace KillerShell.Shell
             var at = e.GetPosition(DragLayer);
             Canvas.SetLeft(TabDragGhost, at.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, at.Y - 10);
-            ShowDropCaret(DropTargetPane(e) ?? p, e);   // PaneDrag.cs - only over a strip
+            if (DropAt(p, e) is { } drop) { ShowDrop(drop, e); return; }   // PaneDrag.cs
+            HideDropPreview();
+            ShowDropCaret(p, e);   // only over the strip
         }
 
         private void OverflowDrag_Up(object sender, MouseButtonEventArgs e)
         {
             if (_overflowDragTab is not { } t || _overflowDragPane is not { } p) return;
             e.Handled = true;
-            var other = DropTargetPane(e);
+            var drop = DropAt(p, e);
             var strip = e.GetPosition(p.TabStrip);
             var band = e.GetPosition(p.TabBar);
             bool onStrip = band.X >= 0 && band.X <= p.TabBar.ActualWidth && band.Y >= 0 && band.Y <= p.TabBar.ActualHeight;
             EndOverflowDrag();
 
-            if (other != null) MoveTabToPaneAt(t, other, InsertIndexForPoint(other, e.GetPosition(other.TabStrip)));   // PaneDrag.cs
+            if (drop != null)
+            {
+                FocusPane(p);          // Panes.cs - a move starts from the focused pane
+                DropTab(t, drop, e);   // PaneDrag.cs
+            }
             else if (onStrip) DropOverflowTabOnStrip(p, t, strip);
         }
 

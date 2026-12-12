@@ -106,7 +106,6 @@ public static class TrashPolkaSwitchAwayScenario
         ThemeManager.ApplyAccent(Theme.TrashPolka, Accent.Orange);
         ThemeManager.Apply(Theme.TrashPolka);
         window.SetTabPlacement(false, persist: false);
-        if (window.DualPane) window.ToggleDualPane();
         window.FocusPane(pane);
         // The fixture hides its window (Opacity 0); this check reads the composited screen, so it has to be drawn.
         window.Opacity = 1;
@@ -366,7 +365,6 @@ public static class TrashPolkaHiddenBarSeamScenario
         ThemeManager.ApplyAccent(Theme.TrashPolka, accent);
         ThemeManager.Apply(Theme.TrashPolka);
         window.SetTabPlacement(bottom, persist: false);
-        if (window.DualPane) window.ToggleDualPane();
         window.FocusPane(pane);
 
         // PowerShell on the default skin, as in Steve's shot; the LCD skin's scanlines are the page's own pattern.
@@ -441,8 +439,8 @@ public static class TrashPolkaTabSeamScenario
         ThemeManager.ApplyAccent(Theme.TrashPolka, accent);
         ThemeManager.Apply(Theme.TrashPolka);
         window.SetTabPlacement(bottom, persist: false);
-        if (window.DualPane != dual) window.ToggleDualPane();
-        if (stacked) window.TogglePaneOrientation();
+        if (dual) window.SplitPane();
+        if (stacked) window.SetPaneOrientation(sideBySide: false);
         double appScale = parts.Length > 3 ? double.Parse(parts[3], System.Globalization.CultureInfo.InvariantCulture) : 1.0;
         if (appScale != 1.0) window.ApplyAppScale(appScale);
         window.FocusPane(pane);
@@ -512,8 +510,7 @@ public static class TrashPolkaTabSeamScenario
         {
             window.FocusPane(otherPane);
             Settle(window, 300);
-            // One tab alone shows no strip, so the second pane gets a second page before either is read.
-            // Performance moves over from the first pane, the way the tab card's Other pane button sends it.
+            // Performance moves over from the first pane, the way the tab card's Next pane button sends it.
             var files = otherPane.Active!;
             var performance = pages.Single(p => p.Name == "performance").Tab;
             window.FocusPane(pane);

@@ -18,7 +18,7 @@ $app.ShutdownMode = [Windows.ShutdownMode]::OnExplicitShutdown
 $manager = $assembly.GetType('KillerShell.Services.ThemeManager')
 $themeType = $assembly.GetType('KillerShell.Services.Theme')
 $static = [Reflection.BindingFlags]'Static,NonPublic,Public'
-$manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Malaise')))
+$manager.GetMethod('LoadDict', $static).Invoke($null, @([Enum]::Parse($themeType, 'Malaise'), $null)) | Out-Null
 foreach ($pair in @(@('ListPaneBrush', '#FF303638'), @('TerminalBackgroundBrush', '#FF303638'), @('MenuBackgroundBrush', '#FF171C1D'), @('TabActiveBrush', '#FF171C1D'))) {
     if ($app.FindResource($pair[0]).Color.ToString() -ne $pair[1]) { throw "Malaise surface changed: $($pair[0])" }
 }
@@ -40,22 +40,35 @@ function Layout($width, [bool]$drain = $true) {
         $root.UpdateLayout()
     }
 }
+$tiles = Field 'PaneHost'
+$treeType = $tiles.GetType().GetProperty('Tree', $flags).PropertyType
+function Set-Panes($first, $second = $null, $side = 'Right') {
+    $tree = [Activator]::CreateInstance($treeType, $flags, $null, [object[]]@($first), $null)
+    if ($second) {
+        $place = [Enum]::Parse($assembly.GetType('KillerShell.Services.PaneSide'), $side)
+        $treeType.GetMethod('Split', $flags).Invoke($tree, [object[]]@($first, $place, $second)) | Out-Null
+    }
+    $tiles.GetType().GetMethod('Show', $flags).Invoke($tiles, [object[]]@($tree)) | Out-Null
+    Call 'TilesChanged' | Out-Null
+}
 function Set-Dual($dual, $columns = $true) {
-    $type.GetField('<DualPane>k__BackingField', $flags).SetValue($window, $dual)
-    Set-Field '_paneSideBySide' $columns
-    (Field 'RightPane').Visibility = $(if ($dual) { [Windows.Visibility]::Visible } else { [Windows.Visibility]::Collapsed })
-    Call 'ApplyPaneLayout' @($false)
+    if ($dual) { Set-Panes (Field 'LeftPane') (Field 'RightPane') $(if ($columns) { 'Right' } else { 'Bottom' }) }
+    else { Set-Panes (Field 'LeftPane') }
+}
+# Takes the divider as far as it goes: to the left pane's minimum, or to the right pane's.
+function Push-Divider($toLeft) {
+    $divider = $tiles.GetType().GetProperty('Dividers', $flags).GetValue($tiles, $null)[0]
+    $distance = [double]$(if ($toLeft) { -8000 } else { 8000 })
+    $tiles.GetType().GetMethod('Move', $flags).Invoke($tiles, [object[]]@($divider, $distance, [double]0)) | Out-Null
 }
 function Check-Bounds {
     $pane = Field 'RightPane'
     $right = $pane.TranslatePoint([Windows.Point]::new($pane.ActualWidth, 0), $root).X
     $margin = (Field 'RootGrid').Margin.Right + (Field 'WindowFrame').BorderThickness.Right
     Check ($right -le $root.ActualWidth - $margin + 1) "Pane B escaped the viewport: $right"
-    Check ((Field 'PaneColA').ActualWidth -ge 299.5) 'Pane A lost its minimum'
-    Check ((Field 'PaneColB').ActualWidth -ge 299.5) 'Pane B lost its minimum'
+    Check ((Field 'LeftPane').ActualWidth -ge 299) 'Pane A lost its minimum'
+    Check ($pane.ActualWidth -ge 299) 'Pane B lost its minimum'
 }
-Call 'HookPaneRatio'
-Set-Field '_inWindowSizeMove' $true
 Set-Dual $true
 foreach ($scale in @(0.7, 1.0, 1.5, 2.5)) {
     Call 'ApplyAppScale' @([double]$scale, $false)
@@ -66,9 +79,9 @@ foreach ($scale in @(0.7, 1.0, 1.5, 2.5)) {
         foreach ($search in @(0, 265)) {
             (Field 'SearchCol').MinWidth = 0
             (Field 'SearchCol').Width = [Windows.GridLength]::new($search)
-            foreach ($ratio in @(0.05, 0.95)) {
+            foreach ($toLeft in @($true, $false)) {
                 Layout 4000
-                (Field 'PaneColA').Width = [Windows.GridLength]::new([Math]::Max(300, (Field 'PaneHost').ActualWidth * $ratio))
+                Push-Divider $toLeft
                 Layout $window.MinWidth
                 Check-Bounds
             }
@@ -82,7 +95,7 @@ Call 'ApplyAppScale' @([double]1.5, $false)
 Layout 4000
 Layout $window.MinWidth
 Check-Bounds
-Check ([Math]::Abs((Field 'PaneHost').ActualWidth - 604) -le 1) 'Frame or host margins were counted twice'
+Check ([Math]::Abs((Field 'PaneHost').ActualWidth - 608) -le 1) 'Frame or host margins were counted twice'
 (Field 'PaneHost').Margin = [Windows.Thickness]::new(0)
 (Field 'RootGrid').Margin = [Windows.Thickness]::new(0)
 (Field 'WindowFrame').BorderThickness = [Windows.Thickness]::new(0)
@@ -99,22 +112,23 @@ Set-Dual $false
 Layout 1000
 Check ($window.MinWidth -eq 600) 'A queued resize changed the single-pane minimum'
 Set-Dual $true
-Set-Field '_inWindowSizeMove' $false
-foreach ($ratio in @(0.05, 0.95)) {
-    Set-Field '_paneARatio' ([double]$ratio)
+foreach ($toLeft in @($true, $false)) {
+    Layout 1200
+    Push-Divider $toLeft
     Layout 1200
     Check-Bounds
     Layout 1000
     Check-Bounds
 }
-Set-Field '_inWindowSizeMove' $true
+Set-Dual $true
 Layout 1000
 foreach ($side in @('RightPane', 'LeftPane')) {
     Call 'FocusPane' @((Field $side))
     foreach ($name in @('LeftPane', 'RightPane')) {
         $pane = Field $name
-        $edge = $pane.GetType().GetField('PaneFocusBottomEdge', $flags).GetValue($pane)
-        Check (($edge.Visibility -eq [Windows.Visibility]::Visible) -eq ($name -eq $side)) "Focus ring mismatch: requested=$side pane=$name edge=$($edge.Visibility) focused=$((Field '_focus').Name)"
+        $frame = $pane.GetType().GetField('ResultsPane', $flags).GetValue($pane)
+        $lit = [object]::ReferenceEquals($frame.BorderBrush, $pane.FindResource('TabActiveRingBrush'))
+        Check ($lit -eq ($name -eq $side)) "Focus ring mismatch: requested=$side pane=$name lit=$lit focused=$((Field '_focus').Name)"
     }
 }
 $script:posted = 0
@@ -130,9 +144,8 @@ $right = Field 'RightPane'
 $strip = $right.GetType().GetField('TabStrip', $flags).GetValue($right)
 $strip.ItemsSource = $right.GetType().GetProperty('Tabs', $flags).GetValue($right, $null)
 Call 'ActivateTab' @($terminalTab, $true)
-Call 'FocusPane' @((Field 'LeftPane'))
-Set-Dual $true
-Call 'UpdateTabBar'
+# A lone tab has no strip only while its pane is the only one.
+Set-Panes $right
 Layout 1000
 $page = $right.GetType().GetField('ResultsPane', $flags).GetValue($right)
 Check ($page.CornerRadius.TopLeft -eq 6) 'A hidden tab strip left the terminal corner square'
@@ -156,11 +169,11 @@ function Check-RoundedPixels($element) {
     } finally { $element.Effect = $effect }
 }
 Check-RoundedPixels $page
-Call 'CreateTab' | Out-Null
-Call 'UpdateTabBar'
+Set-Dual $true
+Call 'FocusPane' @((Field 'LeftPane'))
 Layout 1000
 $band = $right.GetType().GetField('TabBar', $flags).GetValue($right)
-Check ($strip.Items.Count -eq 1 -and $band.ActualHeight -gt 0) 'The single terminal tab was not rendered beside multiple file tabs'
+Check ($strip.Items.Count -eq 1 -and $band.ActualHeight -gt 0) 'A lone tab has no strip beside another pane'
 $container = $strip.ItemContainerGenerator.ContainerFromIndex(0)
 $tabBorder = $strip.ItemTemplate.FindName('tabBd', $container)
 Check ($tabBorder.CornerRadius.TopLeft -gt 0) 'The visible terminal tab lost its rounded top-left corner'
@@ -179,17 +192,18 @@ function Pump($milliseconds) {
     try { [Windows.Threading.Dispatcher]::PushFrame($frame) } finally { $timer.Stop() }
 }
 for ($i = 0; $i -lt 8; $i++) {
-    Call 'ToggleDualPane'
+    $tree = $tiles.GetType().GetProperty('Tree', $flags).GetValue($tiles, $null)
+    if ($i % 2) { Call 'ClosePane' ([object[]]@(@($treeType.GetProperty('Panes', $flags).GetValue($tree, $null))[1], $true)) }
+    else { Call 'SplitPane' }
     Pump 20
 }
 Pump 250
 Layout $window.Width
-Check (-not $type.GetProperty('DualPane', $flags).GetValue($window, $null)) 'Interrupted toggles left dual mode enabled'
+Check (-not $type.GetProperty('Tiled', $flags).GetValue($window, $null)) 'Interrupted splits left a second pane'
 Check ((Field 'RightPane').Visibility -eq [Windows.Visibility]::Collapsed) 'Interrupted close left pane B visible'
-Check (-not (Field 'PaneHost').ClipToBounds) 'Interrupted close left the host clipped'
-Check ([double]::IsNaN((Field 'RightPane').Width)) 'Interrupted close left pane B frozen'
-Check ($window.MinWidth -eq 600) 'Interrupted close retained the dual minimum'
-Check ($null -eq (Field '_paneSlideSettle')) 'Interrupted close never settled'
+Check ($null -eq (Field 'RightPane').Clip) 'Interrupted close left pane B clipped'
+Check ($null -eq $tiles.GetType().GetField('_from', $flags).GetValue($tiles)) 'Interrupted close never settled'
+Check ($window.MinWidth -eq 600) 'Interrupted close retained the two-pane minimum'
 Call 'DisposeShellEnv'
-Write-Output 'PASS: Malaise surfaces, 48 sizing cases, extreme restore ratios, focus, scale and margin bounds, stacked/single restoration, queued callbacks, unchanged-layout scheduling, rounded terminal pixels with hidden/visible tabs, and eight interrupted animated toggles.'
+Write-Output 'PASS: Malaise surfaces, 48 sizing cases, dividers at both ends, focus, scale and margin bounds, stacked/single restoration, queued callbacks, unchanged-layout scheduling, rounded terminal pixels with hidden/visible tabs, and eight interrupted splits and closes.'
 [Environment]::Exit(0)

@@ -106,14 +106,6 @@ namespace KillerShell.Tools
 
         internal bool IsSampling => _timer.IsEnabled;
 
-        /// <summary>The narrowest the page goes: the pane holding it stops here (DualPane.cs
-        /// PaneMinimum). Measured with the widest readings ("999.9 MB/s", "100 %"), counting text
-        /// a card edge or grid column cuts as well as text cut in its own box: every reading and
-        /// label fits from a 600px page up. Hardware names shorten with an ellipsis, as they are
-        /// built to. The GPU card moves its memory graph under utilization when a legend item
-        /// would not fit beside it (PerformanceMonitorLayout.cs BuildGpuPanel).</summary>
-        internal const double MinPageWidth = 0;
-
         /// <summary>Every card fits two across, and all five summary tiles fit in one row, from a
         /// 600px page up (measured with the widest readings). Narrower than that the panels go to
         /// one column and the strip wraps, so the page always fits its pane.</summary>

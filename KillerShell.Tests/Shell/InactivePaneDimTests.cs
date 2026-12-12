@@ -24,7 +24,7 @@ public static class InactivePaneDimScenario
         var right = (FilePane)window.FindName("RightPane");
         Assert.Equal(1, left.Opacity, 3);
 
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(left);
         ShellWindowFixture.PumpUntil(() => Dimmed(right) && Bright(left),
@@ -35,7 +35,7 @@ public static class InactivePaneDimScenario
             diagnostic: () => "left=" + left.Opacity + "; right=" + right.Opacity);
 
         // One pane again: nothing to tell apart, so nothing is dimmed.
-        window.ToggleDualPane();
+        ShellWindowFixture.ClosePane(window, right);
         ShellWindowFixture.PumpUntil(() => Bright(left) && !right.IsVisible,
             diagnostic: () => "left=" + left.Opacity + "; right visible=" + right.IsVisible);
     }

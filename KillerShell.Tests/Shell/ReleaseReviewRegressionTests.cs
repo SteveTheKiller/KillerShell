@@ -143,7 +143,7 @@ public static class EditorColumnSelectionScenario
         var right = (FilePane)window.FindName("RightPane");
         var editor = new SearchTab("Editor") { Editor = new EditorControl("") };
         // The same route as PaneKeyboardScenario: focus moves into the editor on pane focus.
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
         window.FocusPane(pane);
         right.Tabs.Add(editor);

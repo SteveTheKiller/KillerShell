@@ -99,7 +99,7 @@ public static class MenuBarThemeScenario
         var window = fixture.Window;
         var pane = (FilePane)window.FindName("LeftPane");
         var right = (FilePane)window.FindName("RightPane");
-        window.ToggleDualPane();
+        window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active != null && right.Active.IsBrowsing);
         window.Pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         window.FocusPane(pane);
@@ -115,6 +115,7 @@ public static class MenuBarThemeScenario
             terminal.RefreshTheme();
             MenuBarTabBlendScenario.SelectTab(pane, tab);
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
+            LandArtwork(window);
             var border = MenuBarTabBlendScenario.TabBorder(pane, tab);
             Color original = MenuBarTabBlendScenario.Paint(border.Background);
             Color rightOriginal = MenuBarTabBlendScenario.Paint(MenuBarTabBlendScenario.TabBorder(right, right.Active).Background);
@@ -134,9 +135,18 @@ public static class MenuBarThemeScenario
             Capture(pane, theme + "-files");
             MenuBarTabBlendScenario.SelectTab(pane, tab);
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
-            window.UpdateLayout();
+            LandArtwork(window);
             Assert.Equal(original, MenuBarTabBlendScenario.Paint(MenuBarTabBlendScenario.TabBorder(pane, tab).Background));
         }
+    }
+
+    // Trash Polka composes its artwork in the background, so a bar and its tab are a plain shade until it lands.
+    private static void LandArtwork(Window window)
+    {
+        window.UpdateLayout();
+        window.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => { }));
+        ShellWindowFixture.PumpUntil(() => KillerShell.Controls.ThemeMotif.ComposesPending == 0);
+        window.UpdateLayout();
     }
 
     private static void Capture(FilePane pane, string name)
@@ -348,10 +358,10 @@ public static class MenuBarTabBlendScenario
     internal static void SelectTab(FilePane pane, SearchTab tab)
     {
         var window = (KillerShell.Shell.MainWindow)Window.GetWindow(pane);
-        // The fixture owns the tab model; refocusing installs its normal live content hosts.
-        window.FocusPane((FilePane)window.FindName("RightPane"));
-        pane.Active = tab;
+        // What a click on the tab does. Setting the model alone would leave the old tab's content up.
         window.FocusPane(pane);
+        TitlePathInputScenario.Invoke(window, "CaptureTab", pane.Active);
+        TitlePathInputScenario.Invoke(window, "ActivateTab", tab, true);
         window.UpdateLayout();
     }
 

@@ -6,11 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.7.4] - Unreleased
 
+1.7.4 turns the two fixed panes into a tiling layout you build by dragging tabs.
+
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
+- A folder that is still loading finishes in its own pane when you move to another one.
 
 ### Changed
+- The three pane buttons in the footer are gone. F10 splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
+- With two or more panes, each one shows its tab strip, even for a single tab.
 - Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
+
+### Added
+- Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
+- The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 
 ## [1.7.3] - 2026-12-10
 

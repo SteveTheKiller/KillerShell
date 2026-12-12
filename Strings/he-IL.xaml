@@ -861,8 +861,8 @@
     <sys:String x:Key="Str_Ks_Theme">פתיחת בורר ערכת הנושא וצבע ההדגשה</sys:String>
     <sys:String x:Key="Str_Ks_Language">פתיחת בורר השפה</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">הפעלה או כיבוי של גרגר הפילם</sys:String>
-    <sys:String x:Key="Str_Ks_DualPane">פתיחה או סגירה של החלונית השנייה</sys:String>
-    <sys:String x:Key="Str_Ks_SwitchPane">מעבר לחלונית השנייה</sys:String>
+    <sys:String x:Key="Str_Ks_SplitPane">פיצול החלונית</sys:String>
+    <sys:String x:Key="Str_Ks_SwitchPane">מעבר לחלונית הבאה</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">הצגה או הסתרה של פריטים מוסתרים ופריטי מערכת</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">פרטים בתחתית / פרטים בצד / פרטים כבויים</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">תצוגת רשימה, סמלים או פרטים</sys:String>
@@ -1066,12 +1066,10 @@
     <sys:String x:Key="Str_Layout_DetailsBottom">פרטים בתחתית</sys:String>
     <sys:String x:Key="Str_Layout_DetailsRight">פרטים בצד</sys:String>
     <sys:String x:Key="Str_Layout_DetailsOff">פרטים כבויים</sys:String>
-    <sys:String x:Key="Str_Layout_OnePane">חלונית יחידה</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">כרטיסיות למעלה</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">כרטיסיות למטה</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">חלוניות ימנית ושמאלית</sys:String>
     <sys:String x:Key="Str_Layout_TopBottom">חלוניות עליונה ותחתונה</sys:String>
-    <sys:String x:Key="Str_Layout_Panes">פריסת חלוניות</sys:String>
     <sys:String x:Key="Str_TitleKind_FileBrowser">דפדפן קבצים</sys:String>
     <sys:String x:Key="Str_TitleKind_Search">תוצאות חיפוש</sys:String>
     <sys:String x:Key="Str_TitleKind_PowerShell">מסוף PowerShell</sys:String>
@@ -1109,7 +1107,7 @@
     <sys:String x:Key="Str_Card_OpenFolder">פתיחת תיקייה</sys:String>
     <sys:String x:Key="Str_Sys_NewWindow">חלון חדש</sys:String>
     <sys:String x:Key="Str_Sys_Settings">הגדרות</sys:String>
-    <sys:String x:Key="Str_Menu_DualPane">חלונית כפולה</sys:String>
+    <sys:String x:Key="Str_Menu_SplitPane">פיצול החלונית</sys:String>
     <sys:String x:Key="Str_Rail_NewDoc">מסמך חדש</sys:String>
     <sys:String x:Key="Str_Rail_NewDocAdmin">מסמך חדש (שמירה כמנהל)</sys:String>
     <sys:String x:Key="Str_Rail_NewFileHere">קובץ חדש כאן</sys:String>
@@ -1128,10 +1126,10 @@
     <sys:String x:Key="Str_Run_Failed">לא ניתן היה לפתוח את {0}. יש לבדוק את השם ולנסות שוב.</sys:String>
     <sys:String x:Key="Str_Run_BrowseTitle">בחירת תוכנית להפעלה</sys:String>
     <sys:String x:Key="Str_Run_BrowseFilter">תוכניות|*.exe;*.com;*.bat;*.cmd;*.ps1;*.msc;*.lnk|כל הקבצים|*.*</sys:String>
-    <sys:String x:Key="Str_Card_OtherPane">החלונית השנייה</sys:String>
+    <sys:String x:Key="Str_Card_NextPane">החלונית הבאה</sys:String>
     <sys:String x:Key="Str_Card_NewWindow">חלון חדש</sys:String>
     <sys:String x:Key="Str_Card_Close">סגירה</sys:String>
-    <sys:String x:Key="Str_Card_MoveOtherPane">העברה לחלונית השנייה</sys:String>
+    <sys:String x:Key="Str_Card_MoveNextPane">העברה לחלונית הבאה</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">העברה לחלון חדש</sys:String>
     <sys:String x:Key="Str_Card_Explorer">סייר</sys:String>
     <sys:String x:Key="Str_Card_Terminal">מסוף</sys:String>

@@ -57,7 +57,7 @@ namespace KillerShell.Shell
             ForEachPane(UpdateTabBarInPane);   // Panes.cs
 
             // The pane's top margin depends on whether the strip is showing, which is exactly
-            // what just changed (DualPane.cs).
+            // what just changed (Tiling.cs).
             ApplyPaneMargins();
 
             // Which tab owns the strip's left and right edge can change on any add, close or
@@ -65,17 +65,13 @@ namespace KillerShell.Shell
             UpdatePaneFocusRing();
         }
 
-        /// <summary>A pane shows its tab strip only while it holds more than one tab.</summary>
-        internal static bool ShowsTabBar(int tabsInPane) => tabsInPane > 1;
+        /// <summary>With one pane, a lone tab needs no strip. With more, every pane shows one: its tab is the handle that
+        /// moves the pane, and the pane tops line up.</summary>
+        internal static bool ShowsTabBar(int tabsInPane, bool tiled) => tiled || tabsInPane > 1;
 
         private void UpdateTabBarInPane()
         {
-            // Each pane decides for itself, in dual pane too: the band shows once that pane has a
-            // second tab and goes again when it is back to one. A tab dragged in from the other
-            // pane is that second tab, so the band appears as it lands (2026-11-11, Steve's call:
-            // a single tab sitting in a strip of its own was clutter, and the tops of the two
-            // panes differing by the band's height is the accepted cost).
-            bool show = ShowsTabBar(Pane.Tabs.Count);
+            bool show = ShowsTabBar(Pane.Tabs.Count, Tiled);
             Pane.TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
 
             bool retroTheme = Services.ThemeManager.Current == Services.Theme.SE98;
@@ -1187,9 +1183,7 @@ namespace KillerShell.Shell
         // sitting behind another tab, or in the other pane, is still open; an icon that went dark
         // every time you clicked a different tab would read as the tool having closed.
         //
-        // LivePanes() (Panes.cs) is what makes "in the window" mean on screen: while the split is
-        // shut RightPane keeps its tabs but shows none of them, so it yields only LeftPane.
-        // Reopening the split runs FocusPane -> ActivateTab, which lands back here.
+        // LivePanes() (Panes.cs) is every pane on screen, and a pane that is not on screen holds no tabs.
         private void UpdateToolRailLights()
         {
             bool procs = false, events = false, perf = false, registry = false, storage = false;
@@ -1307,7 +1301,7 @@ namespace KillerShell.Shell
 
         private void CloseTab(SearchTab t)
         {
-            var owner = LeftPane.Tabs.Contains(t) ? LeftPane : RightPane.Tabs.Contains(t) ? RightPane : null;
+            var owner = PaneOf(t);   // Tiling.cs
             if (owner == null || _closingTabs.Contains(t)) return;
             // The one close that can destroy something: unsaved typing exists nowhere else, so
             // a document tab gets asked first (EditorTabs.cs). Ahead of the fade, because the
@@ -1336,9 +1330,8 @@ namespace KillerShell.Shell
 
         private void FinishCloseTab(FilePane owner, SearchTab t)
         {
-            // The pane is looked up again at the end of a fade: closing the left pane's last tab
-            // folds the window and moves the right pane's tabs, a fading one included, to the left.
-            owner = LeftPane.Tabs.Contains(t) ? LeftPane : RightPane.Tabs.Contains(t) ? RightPane : owner;
+            // Looked up again at the end of a fade: the tab may have been dragged to another pane meanwhile.
+            owner = PaneOf(t) ?? owner;
             var focused = Pane;
             bool background = !ReferenceEquals(owner, focused);
             FocusPaneQuiet(owner);
@@ -1346,9 +1339,7 @@ namespace KillerShell.Shell
             finally
             {
                 _closingTabs.Remove(t);
-                // With one pane left, focus belongs to LeftPane whichever pane had it: the close
-                // may have folded the window, or the second pane may have closed mid-fade.
-                if (background) FocusPaneQuiet(DualPane ? focused : LeftPane);
+                if (background) FocusPaneQuiet(focused);
                 UpdatePaneFocusRing();
             }
         }
@@ -1380,52 +1371,12 @@ namespace KillerShell.Shell
 
             if (_tabs.Count == 0)
             {
-                // Closing the LAST tab of the second pane closes the pane. A pane with nothing
-                // in it is not a thing you can be looking at, and handing back a fresh blank tab
-                // instead left the only way out of dual pane being to go and find the toggle.
-                // The first pane keeps the always-one-tab rule - there is nothing to fall back
-                // to there. CloseSecondPane moves focus to the survivor before it hides this one.
-                if (DualPane && ReferenceEquals(Pane, RightPane))
+                // A pane closes with its last tab. One with nothing in it is not a thing you can be
+                // looking at, and a fresh blank tab would leave a folder you never opened beside the
+                // tabs you were working in. The last pane keeps the always-one-tab rule.
+                if (Tiled)
                 {
-                    if (!updateShared) FocusPaneQuiet(LeftPane);
-                    CloseSecondPane();   // DualPane.cs
-                    return;
-                }
-
-                // The FIRST pane's last tab: the right pane's tabs come home and the window folds
-                // to one pane, the same way dragging that last tab out does (PaneDrag.cs). A fresh
-                // blank tab here left you looking at a folder you never opened while the tab you
-                // were working in sat in the other half (2026-11-11).
-                // A right-pane tab still fading out of its own close finishes closing FIRST, so
-                // the fold never moves a tab the user already closed. Left to its fade, the close
-                // rode on an animation of a chip the fold had just taken off the strip, and in a
-                // loaded full test run that tab came back to life in the folded pane. Only while
-                // a tab stays behind: the right pane emptying here is not a fold any more.
-                //
-                // When every right tab is fading, nothing on the right survives: this pane takes
-                // its fresh tab FIRST, so closing the right pane's last tab has a tab to focus,
-                // and the window ends as one pane holding that tab.
-                if (DualPane)
-                {
-                    var fading = RightPane.Tabs.Where(_closingTabs.Contains).ToList();
-                    if (fading.Count > 0)
-                    {
-                        bool none = fading.Count == RightPane.Tabs.Count;
-                        if (none) ActivateTab(CreateTab(), updateShared);
-                        foreach (var closing in fading) FinishCloseTab(RightPane, closing);
-                        FocusPaneQuiet(LeftPane);
-                        if (none)
-                        {
-                            UpdateTabBar();
-                            RunPaneCrossfade(snap);
-                            return;
-                        }
-                    }
-                }
-
-                if (DualPane && RightPane.Active is { } keep)
-                {
-                    CollapseToSinglePane(keep);   // PaneDrag.cs
+                    ClosePane(Pane, focusNext: updateShared);   // Tiling.cs
                     return;
                 }
 
@@ -1538,19 +1489,18 @@ namespace KillerShell.Shell
             _tabDragging = true;
             Panel.SetZIndex(cont, 3);   // grabbed tab rides above its neighbors
 
-            // Over the other pane the real tab cannot follow the hand - it is still parked in
-            // the strip it came from - so a ghost takes over and the reorder stands down
-            // (PaneDrag.cs). Coming back into this pane hands control straight back.
-            var over = DropTargetPane(e);
-            UpdateDragFeedback(_tabDragTab, e, over);
+            // Away from its strip the real tab cannot follow the hand, so where a drop would move
+            // it a ghost takes over and the reorder stands down (PaneDrag.cs). Coming back to the
+            // strip hands control straight back.
+            var drop = DropAt(Pane, e);
+            UpdateDragFeedback(_tabDragTab, e, drop);
             // Over the chevron, it lights to say a drop there sends the tab into the list (OverflowDrag.cs).
-            Pane.TabOverflowBtn.Tag = over == null && OverOverflowChevron(Pane, e) ? "on" : null;
-            if (over != null) return;
+            Pane.TabOverflowBtn.Tag = drop == null && OverOverflowChevron(Pane, e) ? "on" : null;
+            if (drop != null) return;
 
             // Cleared the window's own frame entirely? Tell whichever OTHER KillerShell window
             // is under the pointer to light up its own drop caret, live (TabHandoff.cs) - the
-            // cross-window twin of the ghost/caret feedback UpdateDragFeedback just gave for the
-            // in-process other-pane case above.
+            // cross-window twin of the feedback UpdateDragFeedback gives inside this one.
             UpdateCrossWindowHover(e);   // TabHandoff.cs
 
             int cur = _tabs.IndexOf(_tabDragTab);
@@ -1613,21 +1563,21 @@ namespace KillerShell.Shell
                 return;
             }
 
-            // Dropped over the OTHER pane? Then this was a move, not a reorder (PaneDrag.cs).
+            // Dropped on another pane or on an edge? Then this was a move, not a reorder (PaneDrag.cs).
             // Checked on release rather than mid-drag on purpose: moving a tab between panes
             // rebuilds its container, which would pull the mouse capture out from under the
             // drag that is still running.
-            if (t != null && DropTargetPane(e) is { } target)
+            if (t != null && DropAt(Pane, e) is { } drop)
             {
-                MoveTabToPane(t, target, e);
+                DropTab(t, drop, e);
                 return;
             }
 
             // Let go outside the window entirely? Browser-style, same as a browser tab: land on
             // another KillerShell window and the tab MERGES into it (TabHandoff.cs); land on
             // nothing recognized and it tears out into a new window instead (TabTearOut.cs).
-            // Checked after the other-pane case for the same reason as above - and because a
-            // drop truly outside the window can never also land on the other pane.
+            // Checked after the pane drop for the same reason as above - and because a drop truly
+            // outside the window can never also land on a pane.
             if (t != null && OutsideWindow(e))
             {
                 var screenPt = PointToScreen(e.GetPosition(this));

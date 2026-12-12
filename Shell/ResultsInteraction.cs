@@ -770,19 +770,12 @@ namespace KillerShell.Shell
         private async System.Threading.Tasks.Task RefreshSourcePaneIfStale(FilePane? sourcePane)
         {
             if (sourcePane == null || sourcePane == Pane) return;
-            if (!DualPane && sourcePane == RightPane) return;   // not actually on screen
+            if (!PaneHost.Tree.Contains(sourcePane)) return;   // closed since
 
             var tab = sourcePane.Active;
             if (tab == null || !tab.IsBrowsing || string.IsNullOrEmpty(tab.CurrentFolder)) return;
 
-            var keep = Pane;
-            FocusPaneQuiet(sourcePane);
-            // Awaited before restoring focus - NavigateTo checks "tab != _active" once its
-            // listing comes back (Browse.cs), so quiet-restoring focus before this finishes
-            // made it discard its own results, which is why the pane looked like it refreshed
-            // a whole drag late instead of right away.
-            await NavigateTo(tab.CurrentFolder, record: false);   // Browse.cs
-            FocusPaneQuiet(keep);
+            await ListInPane(sourcePane, tab.CurrentFolder);   // Browse.cs
         }
 
         private void ScopeToFolder(string folder)
