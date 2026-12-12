@@ -50,6 +50,15 @@ namespace KillerShell.Shell
             }
             dlg.TaskbarSameAccent.Checked += SameAccent;
             dlg.TaskbarSameAccent.Unchecked += SameAccent;
+
+            void Saves(CheckBox box, string setting)
+            {
+                void Save(object? _, RoutedEventArgs __) { if (!_showingTaskbarRows) App.SetSetting(setting, box.IsChecked == true ? "1" : "0"); }
+                box.Checked += Save;
+                box.Unchecked += Save;
+            }
+            Saves(dlg.TaskbarGroup, TaskGroups.Setting);
+            Saves(dlg.TaskbarAutoHide, BarShape.HidesSetting);
         }
 
         private async void TaskbarBox_Changed(object sender, RoutedEventArgs e)
@@ -77,17 +86,21 @@ namespace KillerShell.Shell
             dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
             dlg.TaskbarNote.Visibility = Shown(dlg.TaskbarNote.Text.Length > 0);
             AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
-            ShowTaskbarScreens(dlg, on);
+            dlg.TaskbarOptions.IsEnabled = on;
+            dlg.TaskbarOptions.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
+            ShowTaskbarScreens(dlg);
 
             var shape = BarShape.Read(App.GetSetting);
-            dlg.TaskbarLook.Visibility = Shown(on);
             dlg.TaskbarSize.Value = shape.Size;
             dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture);
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
 
+            dlg.TaskbarAutoHide.IsChecked = shape.Hides;
+            dlg.TaskbarGroup.IsChecked = App.GetSetting(TaskGroups.Setting) == "1";
+
             // Five themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);
-            bool takesAccents = on && ThemeManager.SupportsAccents(ThemeManager.Current);
+            bool takesAccents = ThemeManager.SupportsAccents(ThemeManager.Current);
             dlg.TaskbarSameAccent.Visibility = Shown(takesAccents);
             dlg.TaskbarSameAccent.IsChecked = own == null;
             dlg.TaskbarAccents.Visibility = Shown(takesAccents && own != null);
@@ -129,11 +142,11 @@ namespace KillerShell.Shell
         private static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>One box per monitor, when there is more than one.</summary>
-        private static void ShowTaskbarScreens(Controls.AppSettingsDialog dlg, bool on)
+        private static void ShowTaskbarScreens(Controls.AppSettingsDialog dlg)
         {
             dlg.TaskbarScreens.Children.Clear();
             var screens = BarScreens.Connected();
-            if (!on || screens.Count < 2) return;
+            if (screens.Count < 2) return;
             var chosen = BarScreens.Pick(screens, App.GetSetting(BarScreens.Setting));
             foreach (var screen in screens.OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase))
             {

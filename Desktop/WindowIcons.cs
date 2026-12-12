@@ -19,22 +19,50 @@ namespace KillerShell.Desktop
     {
         private const int GetIcon = 0x7F, AnswerWithin = 500;
 
-        private readonly BlockingCollection<(IntPtr Window, int Pixels, Action<ImageSource?> Found)> _wanted = [];
+        private readonly BlockingCollection<(IntPtr Window, TaskApp App, int Pixels, Action<ImageSource?> Found)> _wanted = [];
 
         internal WindowIcons()
         {
             var thread = new Thread(() =>
             {
-                foreach (var (window, pixels, found) in _wanted.GetConsumingEnumerable()) found(Find(window, pixels));
+                foreach (var (window, app, pixels, found) in _wanted.GetConsumingEnumerable())
+                    found(window == IntPtr.Zero || IsStoreFrame(window) && app.Known ? OfApp(app, pixels) : Find(window, pixels));
             }) { IsBackground = true, Name = "Taskbar icons" };
             thread.SetApartmentState(ApartmentState.STA);   // the shell's icon lookup expects one
             thread.Start();
         }
 
-        /// <summary><paramref name="found"/> is called on the icon thread.</summary>
-        internal void Ask(IntPtr window, int pixels, Action<ImageSource?> found) => _wanted.Add((window, pixels, found));
+        /// <summary>A window's icon, or with no window its program's. <paramref name="found"/> is called on the icon thread.</summary>
+        internal void Ask(IntPtr window, TaskApp app, int pixels, Action<ImageSource?> found) => _wanted.Add((window, app, pixels, found));
 
         public void Dispose() => _wanted.CompleteAdding();
+
+        /// <summary>A Store app's window belongs to Windows, and so does the icon it answers with.</summary>
+        private static bool IsStoreFrame(IntPtr window)
+        {
+            var text = new StringBuilder(64);
+            return GetClassName(window, text, text.Capacity) > 0 && text.ToString() == "ApplicationFrameWindow";
+        }
+
+        /// <summary>The icon the Start menu has for the program, or the one in its file.</summary>
+        private static ImageSource? OfApp(TaskApp app, int pixels)
+        {
+            Guid iid = typeof(IShellItemImageFactory).GUID;
+            if (SHCreateItemFromParsingName(@"shell:AppsFolder\" + app.Id, IntPtr.Zero, ref iid, out var item) == 0)
+                try
+                {
+                    if (item.GetImage(new ImageSize { Width = pixels, Height = pixels }, 4, out IntPtr bitmap) == 0)   // an icon, never a thumbnail
+                        try
+                        {
+                            var image = Imaging.CreateBitmapSourceFromHBitmap(bitmap, IntPtr.Zero, Int32Rect.Empty, BitmapSizeOptions.FromEmptyOptions());
+                            image.Freeze();
+                            return image;
+                        }
+                        finally { DeleteObject(bitmap); }
+                }
+                finally { Marshal.ReleaseComObject(item); }
+            return IconCache.ForProgram(app.Path, Math.Max(pixels, 32));
+        }
 
         private static ImageSource? Find(IntPtr window, int pixels)
         {
@@ -78,6 +106,19 @@ namespace KillerShell.Desktop
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessageTimeout(IntPtr window, int message, IntPtr wParam, IntPtr lParam, int flags, int milliseconds, out IntPtr result);
+        [StructLayout(LayoutKind.Sequential)]
+        private struct ImageSize { internal int Width, Height; }
+
+        [ComImport, Guid("BCC18B79-BA16-442F-80C4-8A59C30C463B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IShellItemImageFactory
+        {
+            [PreserveSig] int GetImage(ImageSize size, int flags, out IntPtr bitmap);
+        }
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern int SHCreateItemFromParsingName(string path, IntPtr context, ref Guid iid, out IShellItemImageFactory item);
+        [DllImport("gdi32.dll")] private static extern bool DeleteObject(IntPtr handle);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr window, StringBuilder text, int length);
         [DllImport("user32.dll", EntryPoint = "GetClassLongPtrW")] private static extern IntPtr GetClassLongPtr(IntPtr window, int index);
         [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);
         [DllImport("kernel32.dll")] private static extern IntPtr OpenProcess(int access, bool inherit, int process);

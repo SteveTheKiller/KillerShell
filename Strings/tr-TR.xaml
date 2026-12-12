@@ -273,6 +273,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Monitör {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitör {0} (ana), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Başlat</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Her program için tek düğme</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">İşaretçi kenarına ulaşana kadar görev çubuğunu gizle</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Görev çubuğuna sabitle</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Görev çubuğundan kaldır</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Tüm pencereleri kapat</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Davranış</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dosya ilişkilendirmeleri</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell'i "Birlikte aç" listesine, Varsayılan uygulamalara ve klasörlerin sağ tık menüsüne ekler.</sys:String>

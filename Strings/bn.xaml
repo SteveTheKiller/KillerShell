@@ -273,6 +273,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">মনিটর {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">মনিটর {0} (প্রধান), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows স্টার্ট</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">প্রতিটি প্রোগ্রামের জন্য একটি বোতাম</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">পয়েন্টার কিনারায় না পৌঁছানো পর্যন্ত টাস্কবার লুকিয়ে রাখুন</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">টাস্কবারে পিন করুন</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">টাস্কবার থেকে আনপিন করুন</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">সব উইন্ডো বন্ধ করুন</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">আচরণ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ফাইল অ্যাসোসিয়েশন</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell-কে “দিয়ে খুলুন”, ডিফল্ট অ্যাপ এবং ফোল্ডারের ডান ক্লিক মেনুতে যোগ করে।</sys:String>

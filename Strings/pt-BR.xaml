@@ -414,6 +414,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principal), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Iniciar do Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Um botão para cada programa</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Ocultar a barra de tarefas até o ponteiro chegar à borda</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Fixar na barra de tarefas</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Desafixar da barra de tarefas</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Fechar todas as janelas</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Associações de arquivo</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Adiciona o KillerShell a “Abrir com”, Aplicativos padrão e ao menu de clique com o botão direito das pastas.</sys:String>

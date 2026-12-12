@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">نمایشگر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">نمایشگر {0} (اصلی)، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">منوی شروع Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">یک دکمه برای هر برنامه</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">پنهان کردن نوار وظیفه تا رسیدن اشاره‌گر به لبه آن</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">سنجاق کردن به نوار وظیفه</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">برداشتن سنجاق از نوار وظیفه</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">بستن همه پنجره‌ها</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
     <sys:String x:Key="Str_Settings_Associations">وابستگی فایل‌ها</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell را به Open with، Default apps و منوی کلیک راست پوشه‌ها اضافه می‌کند.</sys:String>

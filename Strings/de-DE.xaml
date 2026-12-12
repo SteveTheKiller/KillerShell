@@ -273,6 +273,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (Hauptmonitor), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows-Start</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Eine Schaltfläche pro Programm</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Taskleiste ausblenden, bis der Zeiger ihren Rand erreicht</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">An Taskleiste anheften</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Von Taskleiste lösen</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Alle Fenster schließen</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Verhalten</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Dateizuordnungen</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Fügt KillerShell zu „Öffnen mit“, den Standard-Apps und dem Rechtsklickmenü von Ordnern hinzu.</sys:String>

@@ -36,8 +36,8 @@ namespace KillerShell.Tests.Shell
         }
 
         // Laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the window's name in the title bar,
-        // and two columns 4px apart with the body 8px in from the sides. Behavior and Startup stack on the left,
-        // File associations fills the right, and every option is a SettingsCheck row that lights up under the
+        // and two columns 4px apart with the body 8px in from the sides. Behavior and File associations stack on the
+        // left, Startup and Taskbar on the right, and every option is a SettingsCheck row that lights up under the
         // pointer. Clear all Data sits at the foot of the left column and Close at the foot of the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
@@ -54,8 +54,8 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
-            Assert.Same(Named(dialog, "SettingsLeft"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarScreens",
-                "TaskbarLook", "TaskbarSameAccent", "TaskbarAccents" }).Parent);
+            Assert.Same(Named(dialog, "SettingsRight"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" }).Parent);
+            Stack(dialog, new[] { "TaskbarScreens", "TaskbarLook", "TaskbarSameAccent", "TaskbarAccents", "TaskbarGroup", "TaskbarAutoHide" });
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
@@ -76,7 +76,7 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("2", (string?)right.Attribute("Grid.Column"));
             Assert.Same(right, Named(dialog, "StartupRows").Parent);
             XElement assoc = Named(dialog, "AssocRows");
-            Assert.Same(right, assoc.Parent);
+            Assert.Same(left, assoc.Parent);
             Assert.Same(assoc, Named(dialog, "AssocStatus").Parent);
 
             XElement clear = Named(dialog, "ClearDataButton");

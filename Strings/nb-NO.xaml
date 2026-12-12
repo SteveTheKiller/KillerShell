@@ -414,6 +414,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Skjerm {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skjerm {0} (hovedskjerm), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Én knapp for hvert program</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Skjul oppgavelinjen til pekeren når kanten</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Fest til oppgavelinjen</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Løsne fra oppgavelinjen</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Lukk alle vinduer</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Filtilknytninger</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Legger KillerShell til i «Åpne med», Standardapper og høyreklikkmenyen for mapper.</sys:String>

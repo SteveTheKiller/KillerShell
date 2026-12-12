@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">모니터 {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">모니터 {0}(주), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 시작</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">프로그램마다 단추 하나로 묶기</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">포인터가 가장자리에 닿을 때까지 작업 표시줄 숨기기</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">작업 표시줄에 고정</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">작업 표시줄에서 제거</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">모든 창 닫기</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">동작</sys:String>
     <sys:String x:Key="Str_Settings_Associations">파일 연결</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell을 "연결 프로그램", 기본 앱, 폴더 오른쪽 클릭 메뉴에 추가합니다.</sys:String>

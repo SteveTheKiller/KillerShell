@@ -40,7 +40,7 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting }
+        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -54,6 +54,8 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarShape.SizeSetting, "48");
             App.SetSetting(BarShape.EdgeSetting, "Left");
             App.SetSetting(BarAccent.Setting, "Teal");
+            App.SetSetting(TaskGroups.Setting, "1");
+            App.SetSetting(BarShape.HidesSetting, "0");
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
@@ -94,6 +96,11 @@ public static class TaskbarSettingsScenario
                 Assert.Equal("two|three|one", App.GetSetting(BarScreens.Setting));
                 boxes[1].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal("three|one", App.GetSetting(BarScreens.Setting));
+
+                Assert.Equal((true, false), (dialog.TaskbarGroup.IsChecked, dialog.TaskbarAutoHide.IsChecked));
+                dialog.TaskbarGroup.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+                dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
+                Assert.Equal(("0", "1"), (App.GetSetting(TaskGroups.Setting), App.GetSetting(BarShape.HidesSetting)));
             });
 
             // Another program has the shortcut, so nothing names it.
@@ -102,6 +109,15 @@ public static class TaskbarSettingsScenario
             {
                 Assert.Equal(Visibility.Collapsed, dialog.TaskbarNote.Visibility);
                 Assert.Equal("", AutomationProperties.GetHelpText(dialog.TaskbarBox));
+            });
+
+            // Off, its options stay where they were, gray.
+            Assert.True(StartupRegistration.Set(DesktopSession.RunEntry, false, DesktopSession.KeeperArgument));
+            Open(fixture.Window, dialog =>
+            {
+                Save(dialog, "settings-off");
+                Assert.Equal((false, false, Visibility.Visible), (dialog.TaskbarBox.IsChecked, dialog.TaskbarEdge.IsEnabled, dialog.TaskbarLook.Visibility));
+                Assert.Equal(3, dialog.TaskbarScreens.Children.Count);
             });
         }
         finally
@@ -117,6 +133,7 @@ public static class TaskbarSettingsScenario
         var body = dialog.SettingsBody;
         Assert.Equal((name, 3, 8), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
         Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");
+        Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAutoHide, body), name + ": the buttons sit on the last box.");
         Assert.True(Bottom(dialog.ClearDataButton, body) <= body.ActualHeight + 0.5, name + ": the window cuts off its foot.");
         Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
         foreach (CheckBox box in dialog.TaskbarScreens.Children)

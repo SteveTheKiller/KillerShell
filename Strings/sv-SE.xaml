@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Skärm {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skärm {0} (huvudskärm), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">En knapp för varje program</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Dölj aktivitetsfältet tills pekaren når kanten</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Fäst i aktivitetsfältet</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Ta bort från aktivitetsfältet</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Stäng alla fönster</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Beteende</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Filassociationer</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Lägger till KillerShell i "Öppna med", Standardappar och högerklicksmenyn för mappar.</sys:String>

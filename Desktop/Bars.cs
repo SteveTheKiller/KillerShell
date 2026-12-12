@@ -19,6 +19,8 @@ namespace KillerShell.Desktop
         private static IOpenWindows _windows = null!;
         private static WindowIcons _icons = null!;
         private static DispatcherTimer _settle = null!;
+        private static IReadOnlyList<TaskApp> _pins = [];
+        private static bool _grouped;
         private static string _look = "";
 
         internal static void Start(Application app)
@@ -26,7 +28,7 @@ namespace KillerShell.Desktop
             LoadLook();
             _windows = new OpenWindows();
             _icons = new WindowIcons();
-            _windows.Changed += () => { foreach (var bar in Open) bar.ShowWindows(_windows); };
+            _windows.Changed += ShowWindows;
 
             // Screens and settings both change in bursts. The last of a burst is the one to act on.
             _settle = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
@@ -96,11 +98,31 @@ namespace KillerShell.Desktop
             foreach (var bar in Open) bar.Place(shape);
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))
             {
-                var bar = new BarWindow(screen, shape, _icons);
+                var bar = new BarWindow(screen, shape, _icons, Move);
                 Open.Add(bar);
                 bar.Show();
             }
-            foreach (var bar in Open) bar.ShowWindows(_windows);
+            _grouped = App.GetSetting(TaskGroups.Setting) == "1";
+            _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
+            ShowWindows();
+        }
+
+        /// <summary>A button was dragged past another. The pinned ones stay together at the start of the bar.</summary>
+        private static void Move(TaskGroup moved, TaskGroup beside, bool after)
+        {
+            bool Pinned(TaskGroup group) => _pins.Any(pin => pin.Id == group.App.Id);
+            if (TaskMoves.Pins(_pins, moved.App, beside.App, after) is { } pins)
+            {
+                _pins = pins;
+                App.SetSetting(TaskPins.Setting, TaskPins.Save(pins));
+                ShowWindows();
+            }
+            else if (Pinned(moved) == Pinned(beside)) _windows.Move(moved, beside, after);
+        }
+
+        private static void ShowWindows()
+        {
+            foreach (var bar in Open) bar.ShowWindows(_windows, _grouped, _pins);
         }
     }
 }

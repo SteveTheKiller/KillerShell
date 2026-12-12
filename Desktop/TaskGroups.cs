@@ -1,0 +1,104 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>The program a window belongs to. Id is what tells one from another, Name is for people, and
+    /// Path is the file it runs from, when Windows will say.</summary>
+    internal sealed record TaskApp(string Id, string Name, string Path)
+    {
+        /// <summary>A window nobody has answered for yet.</summary>
+        internal static readonly TaskApp Unknown = new("", "", "");
+
+        internal bool Known => Id.Length > 0;
+
+        /// <summary>A window can name an app of its own, as each browser profile does. After that comes the app
+        /// Windows started the program as, and after that the program's file.</summary>
+        internal static string IdFrom(string window, string process, string file)
+            => window.Length > 0 ? window : process.Length > 0 ? process : file.ToLowerInvariant();
+    }
+
+    /// <summary>One taskbar button: a window, all of one program's windows, or a pinned program with none open.</summary>
+    internal sealed record TaskGroup(string Key, TaskApp App, IReadOnlyList<OpenWindow> Windows)
+    {
+        internal string Title => Windows.Count == 1 ? Windows[0].Title : App.Name;
+        internal bool Flashing => Windows.Any(w => w.Flashing);
+    }
+
+    /// <summary>Shares the windows out over buttons. Free of Windows calls and of WPF, like TaskWindows.</summary>
+    internal static class TaskGroups
+    {
+        internal const string Setting = "TaskbarGroup";
+
+        /// <summary>The pinned programs first, each with its windows, then the rest in the order they opened.
+        /// Grouped, a program's button sits where its first window is.</summary>
+        internal static IReadOnlyList<TaskGroup> Of(IReadOnlyList<OpenWindow> windows, bool grouped, IReadOnlyList<TaskApp> pins)
+        {
+            var buttons = new List<TaskGroup>();
+            foreach (var pin in pins)
+            {
+                var own = windows.Where(w => w.App.Id == pin.Id).ToList();
+                if (own.Count == 0) buttons.Add(new TaskGroup(KeyOf(pin), pin, []));
+                else buttons.AddRange(Share(own, grouped));
+            }
+            buttons.AddRange(Share(windows.Where(w => pins.All(pin => pin.Id != w.App.Id)), grouped));
+            return buttons;
+        }
+
+        private static IEnumerable<TaskGroup> Share(IEnumerable<OpenWindow> windows, bool grouped)
+            => windows.GroupBy(w => grouped && w.App.Known ? KeyOf(w.App) : "window " + w.Handle)
+                .Select(same => new TaskGroup(same.Key, same.First().App, [.. same]));
+
+        private static string KeyOf(TaskApp app) => "app " + app.Id;
+    }
+
+    /// <summary>Where a dragged button goes.</summary>
+    internal static class TaskMoves
+    {
+        /// <summary>The open windows with a button's own put before or after another button's.</summary>
+        internal static IReadOnlyList<IntPtr> Windows(IReadOnlyList<IntPtr> order, TaskGroup moved, TaskGroup beside, bool after)
+        {
+            var own = moved.Windows.Select(w => w.Handle).ToList();
+            var others = beside.Windows.Select(w => w.Handle).Except(own).ToList();
+            if (own.Count == 0 || others.Count == 0) return order;
+            var rest = order.Except(own).ToList();
+            int at = after ? others.Max(w => rest.IndexOf(w)) + 1 : others.Min(w => rest.IndexOf(w));
+            rest.InsertRange(Math.Max(0, at), own);
+            return rest;
+        }
+
+        /// <summary>The pinned programs in their new order, or null when either button isn't one of them.</summary>
+        internal static IReadOnlyList<TaskApp>? Pins(IReadOnlyList<TaskApp> pins, TaskApp moved, TaskApp beside, bool after)
+        {
+            if (moved.Id == beside.Id || pins.All(pin => pin.Id != beside.Id) || pins.FirstOrDefault(pin => pin.Id == moved.Id) is not { } own) return null;
+            var rest = pins.Where(pin => pin.Id != moved.Id).ToList();
+            rest.Insert(rest.FindIndex(pin => pin.Id == beside.Id) + (after ? 1 : 0), own);
+            return rest;
+        }
+    }
+
+    /// <summary>The programs pinned to the bar, as they are saved: one to a line, its name last.</summary>
+    internal static class TaskPins
+    {
+        internal const string Setting = "TaskbarPins";
+
+        internal static IReadOnlyList<TaskApp> Load(string? saved)
+            => [.. (saved ?? "").Split(['\n'], StringSplitOptions.RemoveEmptyEntries)
+                .Select(line => line.Split(['|'], 3))
+                .Where(parts => parts.Length == 3 && parts[0].Length > 0)
+                .Select(parts => new TaskApp(parts[0], parts[2], parts[1]))
+                .GroupBy(app => app.Id).Select(same => same.First())];
+
+        // Neither a file's path nor the id Windows gives an app can hold a bar character or a line break.
+        internal static string Save(IEnumerable<TaskApp> pins)
+            => string.Join("\n", pins.Select(app => app.Id + "|" + app.Path + "|" + app.Name.Replace('\n', ' ')));
+
+        /// <summary>What to save after a program is pinned, or taken off.</summary>
+        internal static string Toggle(string? saved, TaskApp app)
+        {
+            var pins = Load(saved);
+            return Save(pins.Any(pin => pin.Id == app.Id) ? pins.Where(pin => pin.Id != app.Id) : pins.Append(app));
+        }
+    }
+}

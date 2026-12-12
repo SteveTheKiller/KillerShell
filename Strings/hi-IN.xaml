@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">मॉनिटर {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">मॉनिटर {0} (मुख्य), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows प्रारंभ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">हर प्रोग्राम के लिए एक बटन</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">पॉइंटर के किनारे तक पहुँचने तक टास्कबार छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">टास्कबार में पिन करें</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">टास्कबार से अनपिन करें</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">सभी विंडो बंद करें</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">व्यवहार</sys:String>
     <sys:String x:Key="Str_Settings_Associations">फ़ाइल संबद्धताएँ</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell को इसके साथ खोलें, डिफ़ॉल्ट ऐप और फ़ोल्डर के राइट-क्लिक मेनू में जोड़ता है।</sys:String>

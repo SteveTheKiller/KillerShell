@@ -398,6 +398,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">{0}-монитор, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}-монитор (негізгі), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Бастау мәзірі</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Әр бағдарламаға бір түйме</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Меңзер шетіне жеткенше тапсырмалар тақтасын жасыру</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Тапсырмалар тақтасына бекіту</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Тапсырмалар тақтасынан босату</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Барлық терезені жабу</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Әрекет</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Файл сәйкестіктері</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell-ді "Мынамен ашу" мәзіріне, әдепкі қолданбаларға және қалталардың оң жақ мәзіріне қосады.</sys:String>

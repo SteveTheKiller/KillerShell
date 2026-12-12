@@ -53,6 +53,15 @@ namespace KillerShell.Desktop
             return screens;
         }
 
+        internal static Rect BoundsOf(IntPtr window) => GetWindowRect(window, out var bounds) ? bounds : default;
+
+        /// <summary>The whole of the screen a rectangle is on, or most of it.</summary>
+        internal static Rect ScreenOf(Rect place)
+        {
+            var info = new MonitorInfo { Size = Marshal.SizeOf(typeof(MonitorInfo)) };
+            return GetMonitorInfo(MonitorFromRect(ref place, 2), ref info) ? info.Bounds : place;
+        }
+
         private static string IdOf(string device)
         {
             var display = new DisplayDevice { Size = Marshal.SizeOf(typeof(DisplayDevice)) };
@@ -122,6 +131,8 @@ namespace KillerShell.Desktop
 
         [DllImport("user32.dll")] private static extern bool SetProcessDpiAwarenessContext(IntPtr context);
         [DllImport("user32.dll")] private static extern int GetDpiForWindow(IntPtr window);
+        [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr window, out Rect bounds);
+        [DllImport("user32.dll")] private static extern IntPtr MonitorFromRect(ref Rect place, int fallback);
         [DllImport("user32.dll")] private static extern bool EnumDisplayMonitors(IntPtr dc, IntPtr clip, MonitorCallback callback, IntPtr parameter);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool GetMonitorInfo(IntPtr monitor, ref MonitorInfo info);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool EnumDisplayDevices(string device, int index, ref DisplayDevice display, int flags);

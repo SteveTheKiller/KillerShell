@@ -414,6 +414,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">{0}. monitor, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}. monitor (fő), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start menü</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Programonként egy gomb</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">A tálca elrejtése, amíg a mutató el nem éri a szélét</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Rögzítés a tálcára</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Rögzítés feloldása a tálcáról</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Minden ablak bezárása</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Működés</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Fájltársítások</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Hozzáadja a KillerShellt a „Megnyitás ezzel” listához, az Alapértelmezett alkalmazásokhoz és a mappák jobb gombos menüjéhez.</sys:String>

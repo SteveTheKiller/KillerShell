@@ -1,0 +1,102 @@
+using System;
+using System.Linq;
+using KillerShell.Desktop;
+using Xunit;
+
+namespace KillerShell.Tests.Desktop;
+
+/// <summary>Which windows share a taskbar button, what is pinned, and how one program is told from another.</summary>
+public sealed class TaskGroupsTests
+{
+    private static readonly TaskApp Notes = new("notes", "Notes", @"C:\Apps\notes.exe"), Mail = new("mail", "Mail", @"C:\Apps\mail.exe");
+
+    private static OpenWindow Window(int handle, TaskApp app, bool flashing = false)
+        => new(new IntPtr(handle), "Window " + handle, IntPtr.Zero, flashing, app);
+
+    private static TaskGroup[] Buttons(bool grouped, params OpenWindow[] windows) => [.. TaskGroups.Of(windows, grouped, [])];
+
+    private static string Shape(OpenWindow[] windows, bool grouped, params TaskApp[] pins)
+        => string.Join(" ", TaskGroups.Of(windows, grouped, pins).Select(g => g.Windows.Count == 0 ? g.App.Name : string.Join("+", g.Windows.Select(w => w.Handle.ToInt32()))));
+
+    [Fact]
+    public void UngroupedEveryWindowHasItsOwnButton()
+        => Assert.Equal("1 2 3", Shape([Window(1, Notes), Window(2, Mail), Window(3, Notes)], grouped: false));
+
+    [Fact]
+    public void GroupedAProgramsWindowsShareTheButtonOfItsFirst()
+        => Assert.Equal("1+3 2", Shape([Window(1, Notes), Window(2, Mail), Window(3, Notes)], grouped: true));
+
+    [Fact]
+    public void WindowsWhoseProgramIsNotKnownYetAreNeverPutTogether()
+        => Assert.Equal("1 2", Shape([Window(1, TaskApp.Unknown), Window(2, TaskApp.Unknown)], grouped: true));
+
+    [Fact]
+    public void PinnedProgramsComeFirstAndStayWhenTheyAreClosed()
+    {
+        Assert.Equal("Mail 1", Shape([Window(1, Notes)], grouped: false, Mail));
+        Assert.Equal("2 1", Shape([Window(1, Notes), Window(2, Mail)], grouped: false, Mail));
+        Assert.Equal("2 3 1", Shape([Window(1, Notes), Window(2, Mail), Window(3, Mail)], grouped: false, Mail));
+        Assert.Equal("2+3 1", Shape([Window(1, Notes), Window(2, Mail), Window(3, Mail)], grouped: true, Mail));
+    }
+
+    [Fact]
+    public void AButtonKeepsItsKeyWhileItsProgramOpensAndClosesWindows()
+    {
+        Assert.Equal(Buttons(true, Window(1, Notes), Window(2, Notes))[0].Key, Buttons(true, Window(2, Notes))[0].Key);
+        Assert.NotEqual(Buttons(false, Window(1, Notes))[0].Key, Buttons(false, Window(2, Notes))[0].Key);
+    }
+
+    [Fact]
+    public void AGroupAsksForAttentionWhenAnyOfItsWindowsDoes()
+        => Assert.True(Buttons(true, Window(1, Notes), Window(2, Notes, flashing: true))[0].Flashing);
+
+    [Fact]
+    public void AGroupsButtonShowsTheProgramsNameAndASingleWindowItsTitle()
+    {
+        Assert.Equal("Notes", Buttons(true, Window(1, Notes), Window(2, Notes))[0].Title);
+        Assert.Equal("Window 1", Buttons(true, Window(1, Notes))[0].Title);
+    }
+
+    [Theory]
+    [InlineData("Chrome.Profile1", "Chrome.Process", @"C:\Apps\chrome.exe", "Chrome.Profile1")]   // the window's own answer wins
+    [InlineData("", "Microsoft.WindowsNotepad_x!App", @"C:\Program Files\WindowsApps\Notepad.exe", "Microsoft.WindowsNotepad_x!App")]
+    [InlineData("", "", @"C:\Apps\Notes.EXE", @"c:\apps\notes.exe")]
+    [InlineData("", "", "", "")]
+    public void AProgramIsNamedByItsWindowThenItsProcessThenItsFile(string window, string process, string file, string id)
+        => Assert.Equal(id, TaskApp.IdFrom(window, process, file));
+
+    [Fact]
+    public void PinsAreSavedAndReadBackInOrder()
+    {
+        string saved = TaskPins.Toggle(TaskPins.Toggle(null, Notes), Mail);
+        Assert.Equal([Notes, Mail], TaskPins.Load(saved));
+        Assert.Equal([Mail], TaskPins.Load(TaskPins.Toggle(saved, Notes)));
+        Assert.Empty(TaskPins.Load(null));
+    }
+
+    [Fact]
+    public void ADraggedButtonLandsBesideTheOneItIsOver()
+    {
+        TaskGroup Group(params int[] handles) => new("key", Notes, [.. handles.Select(h => Window(h, Notes))]);
+        int[] Order(TaskGroup moved, TaskGroup beside, bool after)
+            => [.. TaskMoves.Windows([new(1), new(2), new(3), new(4)], moved, beside, after).Select(h => h.ToInt32())];
+        Assert.Equal([2, 1, 3, 4], Order(Group(1), Group(2), after: true));
+        Assert.Equal([4, 1, 2, 3], Order(Group(4), Group(1), after: false));
+        Assert.Equal([2, 1, 3, 4], Order(Group(1, 3), Group(2), after: true));   // a whole group moves together
+        Assert.Equal([1, 2, 3, 4], Order(Group(1), Group(1), after: true));
+    }
+
+    [Fact]
+    public void PinnedProgramsMoveAmongThemselves()
+    {
+        var third = new TaskApp("calc", "Calc", "");
+        Assert.Equal([Mail, third, Notes], TaskMoves.Pins([Notes, Mail, third], Notes, third, after: true));
+        Assert.Null(TaskMoves.Pins([Notes, Mail], Notes, third, after: true));   // past the pins
+        Assert.Null(TaskMoves.Pins([Notes, Mail], third, Notes, after: true));   // among them
+    }
+
+    [Theory]
+    [InlineData("nonsense")]
+    [InlineData("||\n\n|")]
+    public void ADamagedListOfPinsNeverBreaksTheBar(string saved) => Assert.Empty(TaskPins.Load(saved));
+}

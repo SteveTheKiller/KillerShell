@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">مانیٹر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">مانیٹر {0} (مرکزی)، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows اسٹارٹ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">ہر پروگرام کے لیے ایک بٹن</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">پوائنٹر کے کنارے تک پہنچنے تک ٹاسک بار چھپائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">ٹاسک بار پر پن کریں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">ٹاسک بار سے ان پن کریں</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">تمام ونڈوز بند کریں</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">برتاؤ</sys:String>
     <sys:String x:Key="Str_Settings_Associations">فائل ایسوسی ایشنز</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell کو اس کے ساتھ کھولیں، طے شدہ ایپس اور فولڈر کے رائٹ کلک مینیو میں شامل کرتا ہے۔</sys:String>

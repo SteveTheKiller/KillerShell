@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShell.Controls;
 
@@ -33,7 +36,17 @@ namespace KillerShell.Desktop
         private IntPtr _handle, _monitor, _before;
         private int _rows = 1;
 
-        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons)
+        // Hiding. The bar shrinks to a sliver instead of sliding off the edge, where the next screen would show it.
+        private const double Sliver = 2, GlideTime = 160;
+        private readonly Border _face = new();
+        private readonly DispatcherTimer _watch = new() { Interval = TimeSpan.FromMilliseconds(200) };
+        private readonly Stopwatch _glide = new();
+        private DesktopNative.Rect _place;
+        private double _out = 1, _from;
+        private bool _wantOut = true;
+        private int _idle;
+
+        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons, Action<TaskGroup, TaskGroup, bool> move)
         {
             ScreenId = screen.Id;
             _monitor = screen.Handle;
@@ -54,16 +67,15 @@ namespace KillerShell.Desktop
             Height = start.Height;
             SetResourceReference(BackgroundProperty, "BackgroundBrush");
 
-            var face = new Border();
-            face.SetResourceReference(Border.BackgroundProperty, "FooterBackgroundBrush");
-            ThemeMotif.SetPart(face, MotifPart.Chrome);
-            ThemeMotif.SetBaseBrush(face, "FooterBackgroundBrush");
+            _face.SetResourceReference(Border.BackgroundProperty, "FooterBackgroundBrush");
+            ThemeMotif.SetPart(_face, MotifPart.Chrome);
+            ThemeMotif.SetBaseBrush(_face, "FooterBackgroundBrush");
             var grain = new Border { IsHitTestVisible = false };
             grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
             grain.SetResourceReference(OpacityProperty, "GrainOpacity");
             _menu = new BarMenu();
             _clock = new BarClock();
-            _tasks = new TaskStrip(icons);
+            _tasks = new TaskStrip(icons, move);
             _tasks.NeedsRows += rows =>
             {
                 if (rows == _rows) return;
@@ -78,8 +90,13 @@ namespace KillerShell.Desktop
             var layers = new Grid();
             layers.Children.Add(grain);
             layers.Children.Add(row);
-            face.Child = layers;
-            Content = face;
+            _face.Child = layers;
+            Content = _face;
+            MouseEnter += (_, _) => Reveal();
+            DragEnter += (_, _) => Reveal();
+            Activated += (_, _) => Reveal();
+            AllowDrop = true;
+            _watch.Tick += (_, _) => Watch();
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
@@ -92,7 +109,7 @@ namespace KillerShell.Desktop
             };
 
             SourceInitialized += (_, _) => Claim();
-            Closed += (_, _) => { var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
+            Closed += (_, _) => { _watch.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
         }
 
         internal string ScreenId { get; }
@@ -107,9 +124,12 @@ namespace KillerShell.Desktop
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
         }
 
-        /// <summary>The windows on this bar's screen.</summary>
-        internal void ShowWindows(IOpenWindows open)
-            => _tasks.Show([.. open.Windows.Where(w => w.Screen == _monitor)], open.InFront);
+        /// <summary>The windows on this bar's screen, and the pinned programs.</summary>
+        internal void ShowWindows(IOpenWindows open, bool grouped, IReadOnlyList<TaskApp> pins)
+        {
+            _tasks.Show(TaskGroups.Of([.. open.Windows.Where(w => w.Screen == _monitor)], grouped, pins), open.InFront);
+            if (_shape.Hides && _tasks.Busy) Reveal();   // a window wants attention
+        }
 
         private void Claim()
         {
@@ -140,6 +160,65 @@ namespace KillerShell.Desktop
             DockPanel.SetDock(_menu, shape.Upright ? Dock.Top : Dock.Left);
             DockPanel.SetDock(_clock, shape.Upright ? Dock.Bottom : Dock.Right);
             _menu.Shape = _tasks.Shape = _clock.Shape = shape;
+            _wantOut = true;
+            _out = 1;
+            _idle = 0;
+            CompositionTarget.Rendering -= Glide;
+            _watch.IsEnabled = shape.Hides;
+        }
+
+        private void Reveal()
+        {
+            _idle = 0;
+            if (!_shape.Hides) return;
+            _watch.Start();
+            Go(true);
+        }
+
+        /// <summary>Puts the bar away once nothing has needed it for a moment.</summary>
+        private void Watch()
+        {
+            if (IsMouseOver || IsActive || _tasks.Busy) { _idle = 0; return; }
+            if (++_idle < 3) return;
+            _watch.Stop();
+            Go(false);
+        }
+
+        private void Go(bool wantOut)
+        {
+            if (_wantOut == wantOut) return;
+            _wantOut = wantOut;
+            _from = _out;
+            _glide.Restart();
+            CompositionTarget.Rendering -= Glide;
+            CompositionTarget.Rendering += Glide;
+        }
+
+        private void Glide(object? sender, EventArgs e)
+        {
+            double done = SystemParameters.ClientAreaAnimation ? Math.Min(1, _glide.Elapsed.TotalMilliseconds / GlideTime) : 1;
+            double target = _wantOut ? 1 : 0;
+            _out = _from + (target - _from) * (1 - Math.Pow(1 - done, 3));
+            if (done >= 1) { _out = target; CompositionTarget.Rendering -= Glide; }
+            Fit();
+        }
+
+        /// <summary>The window at as much of the bar's thickness as is out. The bar itself keeps its size and stays at
+        /// the side that moves, so it comes in from the edge.</summary>
+        private void Fit()
+        {
+            double scale = DesktopNative.ScaleOf(_handle);
+            int full = _shape.Upright ? _place.Width : _place.Height, sliver = (int)Math.Round(Sliver * scale);
+            var bounds = _shape.Strip(_place, (int)Math.Round(sliver + (full - sliver) * _out));
+            bool away = _shape.Hides && _out < 1;
+            _face.Width = away && _shape.Upright ? full / scale : double.NaN;
+            _face.Height = away && !_shape.Upright ? full / scale : double.NaN;
+            bool mirrored = FlowDirection == FlowDirection.RightToLeft;
+            _face.HorizontalAlignment = !away || !_shape.Upright ? HorizontalAlignment.Stretch
+                : _shape.Edge == BarEdge.Left == mirrored ? HorizontalAlignment.Left : HorizontalAlignment.Right;
+            _face.VerticalAlignment = !away || _shape.Upright ? VerticalAlignment.Stretch
+                : _shape.Edge == BarEdge.Top ? VerticalAlignment.Bottom : VerticalAlignment.Top;
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, bounds.Left, bounds.Top, bounds.Width, bounds.Height, 0x14);   // order kept: a full-screen app may be over it
         }
 
         /// <summary>Asks Windows for the edge and moves there. Windows moves the bar in past its own
@@ -153,9 +232,12 @@ namespace KillerShell.Desktop
             var data = Data();
             data.Bounds = _shape.Strip(screen.Bounds, thickness);
             DesktopNative.SHAppBarMessage(DesktopNative.AbmQueryPos, ref data);
-            data.Bounds = _shape.Strip(data.Bounds, thickness);
+            _place = data.Bounds = _shape.Strip(data.Bounds, thickness);
+            if (_shape.Hides) data.Bounds = _shape.Strip(data.Bounds, 0);   // claims nothing, but still hears about full screen
             DesktopNative.SHAppBarMessage(DesktopNative.AbmSetPos, ref data);
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, data.Bounds.Left, data.Bounds.Top, data.Bounds.Width, data.Bounds.Height, 0x10);
+            if (!_shape.Hides) _place = data.Bounds;
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+            Fit();
         }
 
         private IntPtr Hook(IntPtr window, int message, IntPtr wParam, IntPtr lParam, ref bool handled)

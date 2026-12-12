@@ -4,24 +4,29 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
+using System.Windows.Threading;
 using KillerShell.Services;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>One bar's window buttons, all the same length along the bar. They shorten together as
-    /// windows open, so every one stays on the bar, and a full bar grows another row (BarRows.cs). An upright bar
-    /// shows their icons alone.</summary>
+    /// <summary>One bar's window buttons and pinned programs. The buttons shorten together as windows open, so every
+    /// one stays on the bar, and a full bar grows another row (BarRows.cs). An upright bar shows icons alone.</summary>
     internal sealed class TaskStrip : Panel
     {
-        private const double LongestButton = 190;
-
         private readonly WindowIcons _icons;
-        private readonly Dictionary<IntPtr, Button> _buttons = [];
+        private readonly Dictionary<string, TaskButton> _buttons = [];
         private BarShape _shape = null!;
+        private TaskPreviews? _previews;
         private IntPtr _inFront;
         private int _rows = 1;
+
+        private readonly Action<TaskGroup, TaskGroup, bool> _move;
+        private readonly DispatcherTimer _dragRest = new() { Interval = TimeSpan.FromMilliseconds(600) };
+        private TaskButton? _pressed, _dragged, _dragOver;
+        private Point _pressedAt;
 
         /// <summary>The buttons need this many rows now. The bar answers by setting <see cref="Rows"/>.</summary>
         internal event Action<int>? NeedsRows;
@@ -35,134 +40,284 @@ namespace KillerShell.Desktop
             }
         }
 
-        internal TaskStrip(WindowIcons icons)
+        /// <param name="move">Puts the first button's windows or pin before the second's, or after them.</param>
+        internal TaskStrip(WindowIcons icons, Action<TaskGroup, TaskGroup, bool> move)
         {
             _icons = icons;
+            _move = move;
             ClipToBounds = true;
+            _dragRest.Tick += (_, _) =>
+            {
+                _dragRest.Stop();
+                if (_dragOver == null) return;
+                var group = _dragOver.Group;
+                if (group.Windows.Count == 1) WindowControl.Show(group.Windows[0].Handle);
+                else if (group.Windows.Count > 1) Previews().Toggle(_dragOver, group, _shape, keyboard: false);
+            };
         }
+
+        /// <summary>Something here needs the bar to stay out.</summary>
+        internal bool Busy => _dragged != null || _dragOver != null || _previews?.IsUp == true || _buttons.Values.Any(b => b.Group.Flashing);
 
         internal BarShape Shape
         {
             set
             {
                 _shape = value;
-                foreach (var button in _buttons.Values) Fit(button);
+                _previews?.Dismiss();
+                foreach (var button in _buttons.Values) button.Fit(_shape);
                 RefreshIcons();
                 InvalidateMeasure();
             }
         }
 
-        internal void Show(IReadOnlyList<OpenWindow> windows, IntPtr inFront)
+        internal void Show(IReadOnlyList<TaskGroup> groups, IntPtr inFront)
         {
             _inFront = inFront;
-            foreach (var gone in _buttons.Keys.Except(windows.Select(w => w.Handle)).ToList())
+            foreach (var gone in _buttons.Keys.Except(groups.Select(g => g.Key)).ToList())
             {
+                if (_previews?.IsFor(_buttons[gone]) == true) _previews.Dismiss();
                 Children.Remove(_buttons[gone]);
                 _buttons.Remove(gone);
             }
-            for (int i = 0; i < windows.Count; i++)
+            for (int i = 0; i < groups.Count; i++)
             {
-                var window = windows[i];
-                if (!_buttons.TryGetValue(window.Handle, out var button)) _buttons[window.Handle] = button = NewButton(window.Handle);
+                if (!_buttons.TryGetValue(groups[i].Key, out var button)) _buttons[groups[i].Key] = button = NewButton();
                 int at = Children.IndexOf(button);
                 if (at != i)
                 {
                     if (at >= 0) Children.RemoveAt(at);
                     Children.Insert(i, button);
                 }
-                Update(button, window);
+                if (button.Take(groups[i], inFront)) AskForIcon(button);
+                _previews?.Follow(button, groups[i]);
             }
+            InvalidateMeasure();   // a pinned program's button changes length when it opens
         }
 
         /// <summary>The icons again, at the size a new scaling needs.</summary>
         internal void RefreshIcons()
         {
-            foreach (var pair in _buttons) AskForIcon(pair.Key, pair.Value);
+            foreach (var button in _buttons.Values) AskForIcon(button);
         }
 
-        private Button NewButton(IntPtr window)
+        private TaskButton NewButton()
         {
-            var icon = new Image { VerticalAlignment = VerticalAlignment.Center };
-            RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
-            var title = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
-            var row = new DockPanel();
-            DockPanel.SetDock(icon, Dock.Left);
-            row.Children.Add(icon);
-            row.Children.Add(title);
-
-            var button = new Button { Content = row };
-            button.SetResourceReference(StyleProperty, "BarButton");
-            button.Click += (_, _) => WindowControl.Click(window, _inFront);
+            var button = new TaskButton();
+            button.Fit(_shape);
+            button.Click += (_, _) =>
+            {
+                var group = button.Group;
+                if (group.Windows.Count > 1) { Previews().Toggle(button, group, _shape, keyboard: button.IsKeyboardFocused); return; }
+                _previews?.Dismiss();
+                if (group.Windows.Count == 0) TaskCard.Start(group.App);
+                else WindowControl.Click(group.Windows[0].Handle, _inFront);
+            };
             button.MouseUp += (_, e) =>
             {
-                if (e.ChangedButton != MouseButton.Middle) return;
-                WindowControl.Close(window);
+                if (e.ChangedButton == MouseButton.Right) OpenCard(button);
+                else if (e.ChangedButton == MouseButton.Middle && button.Group.Windows.Count == 1) WindowControl.Close(button.Group.Windows[0].Handle);
+                else return;
                 e.Handled = true;
             };
-            Fit(button);
-            AskForIcon(window, button);
+            button.KeyDown += (_, e) =>
+            {
+                var key = e.Key == Key.System ? e.SystemKey : e.Key;
+                if (key != Key.Apps && (key != Key.F10 || Keyboard.Modifiers != ModifierKeys.Shift)) return;
+                OpenCard(button);
+                e.Handled = true;
+            };
+            button.MouseEnter += (_, _) => Previews().Rest(button, button.Group, _shape);
+            button.MouseLeave += (_, _) => _previews?.Leave();
+            button.PreviewMouseLeftButtonDown += (_, e) => { _pressed = button; _pressedAt = e.GetPosition(this); };
+
+            // A file dragged from another program can't be dropped here. Resting on a button brings its window
+            // forward, to drop it there.
+            button.AllowDrop = true;
+            button.DragEnter += (_, _) => { _dragOver = button; _dragRest.Stop(); _dragRest.Start(); };
+            button.DragLeave += (_, _) => { _dragOver = null; _dragRest.Stop(); };
+            button.DragOver += (_, e) => { e.Effects = DragDropEffects.None; e.Handled = true; };
+            button.Drop += (_, e) => { _dragOver = null; _dragRest.Stop(); e.Handled = true; };
             return button;
         }
 
-        private void Fit(Button button)
+        /// <summary>A press that moves along the bar drags the button. The strip holds the mouse from there, so the
+        /// button's own click never comes.</summary>
+        protected override void OnPreviewMouseMove(MouseEventArgs e)
         {
-            var row = (DockPanel)button.Content;
-            var icon = (Image)row.Children[0];
-            icon.Width = icon.Height = _shape.IconSize;
-            row.Children[1].Visibility = _shape.Upright ? Visibility.Collapsed : Visibility.Visible;
-            button.FontSize = _shape.TextSize;
+            base.OnPreviewMouseMove(e);
+            if (e.LeftButton != MouseButtonState.Pressed || _dragged != null && !Children.Contains(_dragged)) { EndDrag(); return; }   // its window closed
+            var at = e.GetPosition(this);
+            if (_dragged == null)
+            {
+                if (_pressed == null || !Children.Contains(_pressed)
+                    || Math.Abs(at.X - _pressedAt.X) < 2 * SystemParameters.MinimumHorizontalDragDistance && Math.Abs(at.Y - _pressedAt.Y) < 2 * SystemParameters.MinimumVerticalDragDistance) return;
+                _dragged = _pressed;
+                _previews?.Dismiss();
+                _dragged.Opacity = 0.6;
+                CaptureMouse();
+            }
+            var over = InternalChildren.Cast<TaskButton>().FirstOrDefault(b => b != _dragged && BoxOf(b).Contains(at));
+            if (over == null) return;
+            // Past its middle, so two buttons of different lengths can't keep swapping under a still pointer.
+            var box = BoxOf(over);
+            bool after = InternalChildren.IndexOf(over) > InternalChildren.IndexOf(_dragged), otherRow = BoxOf(_dragged) is var own && (_shape.Upright ? own.X != box.X : own.Y != box.Y);
+            double along = _shape.Upright ? (at.Y - box.Y) / box.Height : (at.X - box.X) / box.Width;
+            if (otherRow || (after ? along > 0.5 : along < 0.5)) _move(_dragged.Group, over.Group, after);
         }
 
-        private void AskForIcon(IntPtr window, Button button)
+        protected override void OnPreviewMouseLeftButtonUp(MouseButtonEventArgs e)
+        {
+            base.OnPreviewMouseLeftButtonUp(e);
+            if (_dragged != null) e.Handled = true;
+            EndDrag();
+        }
+
+        protected override void OnLostMouseCapture(MouseEventArgs e)
+        {
+            base.OnLostMouseCapture(e);
+            if (e.OriginalSource == this) EndDrag();
+        }
+
+        private void EndDrag()
+        {
+            _pressed = null;
+            if (_dragged == null) return;
+            _dragged.ClearValue(OpacityProperty);
+            _dragged = null;
+            if (IsMouseCaptured) ReleaseMouseCapture();
+        }
+
+        private static Rect BoxOf(UIElement button) => LayoutInformation.GetLayoutSlot((FrameworkElement)button);
+
+        private void OpenCard(TaskButton button)
+        {
+            _previews?.Dismiss();
+            BarCard.Open(button, _shape, opened => TaskCard.Build(opened, button.Group, button.Icon));
+        }
+
+        private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);
+
+        private void AskForIcon(TaskButton button)
         {
             double scale = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
-            _icons.Ask(window, (int)Math.Round(_shape.IconSize * scale), found => Dispatcher.BeginInvoke(new Action(() =>
-                ((Image)((DockPanel)button.Content).Children[0]).Source = found)));
+            var group = button.Group;
+            _icons.Ask(group.Windows.Count > 0 ? group.Windows[0].Handle : IntPtr.Zero, group.App, (int)Math.Round(_shape.IconSize * scale),
+                found => Dispatcher.BeginInvoke(new Action(() => button.Icon = found)));
         }
 
-        private void Update(Button button, OpenWindow window)
-        {
-            button.Tag = window.Flashing ? "attention" : window.Handle == _inFront ? "front" : null;
-            var title = (TextBlock)((DockPanel)button.Content).Children[1];
-            string shown = BidiText.Isolate(window.Title) ?? "";
-            if (title.Text != shown)
-            {
-                title.Text = shown;
-                button.ToolTip = shown;
-                AutomationProperties.SetName(button, window.Title);
-            }
-        }
+        private bool[] IconsAlone() => [.. InternalChildren.Cast<TaskButton>().Select(button => button.Group.Windows.Count == 0)];
 
-        /// <summary>One button's size in the room there is. An upright bar's are square while they fit.</summary>
-        private Size ButtonSize(Size room)
-        {
-            double along = _shape.Upright ? room.Height : room.Width, longest = _shape.Upright ? _shape.Size : LongestButton;
-            double length = InternalChildren.Count == 0 || double.IsInfinity(along) ? longest : Math.Min(longest, along / PerRow);
-            return _shape.Upright ? new Size(room.Width / _rows, length) : new Size(length, room.Height / _rows);
-        }
+        private double Along(Size room) => _shape.Upright ? room.Height : room.Width;
 
-        private int PerRow => BarRows.Longest(InternalChildren.Count, _rows);
+        private Rect RectOf((int Row, double Start, double Length) place, Size room) => _shape.Upright
+            ? new Rect(place.Row * room.Width / _rows, place.Start, room.Width / _rows, place.Length)
+            : new Rect(place.Start, place.Row * room.Height / _rows, place.Length, room.Height / _rows);
 
         protected override Size MeasureOverride(Size available)
         {
-            var each = ButtonSize(available);
-            foreach (UIElement child in InternalChildren) child.Measure(each);
-            return _shape.Upright ? new Size(0, each.Height * PerRow) : new Size(each.Width * PerRow, 0);
+            var places = BarRows.Places(IconsAlone(), Along(available), _shape, _rows);
+            for (int i = 0; i < places.Count; i++) InternalChildren[i].Measure(RectOf(places[i], available).Size);
+            double longest = places.Count == 0 ? 0 : places.Max(p => p.Start + p.Length);
+            return _shape.Upright ? new Size(0, longest) : new Size(longest, 0);
         }
 
         protected override Size ArrangeOverride(Size final)
         {
-            var each = ButtonSize(final);
-            for (int i = 0; i < InternalChildren.Count; i++)
-            {
-                int row = i / PerRow, at = i % PerRow;
-                InternalChildren[i].Arrange(new Rect(_shape.Upright
-                    ? new Point(row * each.Width, at * each.Height)
-                    : new Point(at * each.Width, row * each.Height), each));
-            }
-            int needed = BarRows.Needed(InternalChildren.Count, _shape.Upright ? final.Height : final.Width, _shape, _rows);
+            bool[] alone = IconsAlone();
+            var places = BarRows.Places(alone, Along(final), _shape, _rows);
+            for (int i = 0; i < places.Count; i++) InternalChildren[i].Arrange(RectOf(places[i], final));
+            int needed = BarRows.Needed(alone, Along(final), _shape, _rows);
             if (needed != _rows) Dispatcher.BeginInvoke(new Action(() => NeedsRows?.Invoke(needed)));
             return final;
+        }
+    }
+
+    /// <summary>One button: an icon, a title, and how many windows are behind it when there is more than one.</summary>
+    internal sealed class TaskButton : Button
+    {
+        private readonly Image _icon = new() { VerticalAlignment = VerticalAlignment.Center };
+        private readonly TextBlock _title = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly TextBlock _count = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
+        // The count on an upright bar, which has no room beside the icon.
+        private readonly Border _badge = new()
+        {
+            Padding = new Thickness(3, 0, 3, 0), Margin = new Thickness(0, 0, -5, -4), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
+            Child = new TextBlock { FontSize = 10, FontWeight = FontWeights.SemiBold },
+        };
+        private BarShape _shape = null!;
+
+        internal TaskButton()
+        {
+            RenderOptions.SetBitmapScalingMode(_icon, BitmapScalingMode.HighQuality);
+            var row = new DockPanel();
+            DockPanel.SetDock(_icon, Dock.Left);
+            DockPanel.SetDock(_count, Dock.Right);
+            _count.Margin = new Thickness(6, 0, 0, 0);
+            row.Children.Add(_icon);
+            row.Children.Add(_count);
+            row.Children.Add(_title);
+            _badge.SetResourceReference(Border.BackgroundProperty, "FooterBackgroundBrush");
+            _badge.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
+            var layers = new Grid();
+            layers.Children.Add(row);
+            layers.Children.Add(_badge);
+            Content = layers;
+            SetResourceReference(StyleProperty, "BarButton");
+        }
+
+        internal TaskGroup Group { get; private set; } = null!;
+
+        internal ImageSource? Icon
+        {
+            get => _icon.Source;
+            set => _icon.Source = value;
+        }
+
+        internal void Fit(BarShape shape)
+        {
+            _shape = shape;
+            _icon.Width = _icon.Height = shape.IconSize;
+            FontSize = shape.TextSize;
+            if (Group != null) Arrange();
+        }
+
+        /// <summary>Takes what it should show now. True when that needs another icon.</summary>
+        internal bool Take(TaskGroup group, IntPtr inFront)
+        {
+            var before = Group;
+            Group = group;
+            Tag = group.Flashing ? "attention" : group.Windows.Any(w => w.Handle == inFront) ? "front" : null;
+            string shown = BidiText.Isolate(group.Title) ?? "", count = group.Windows.Count > 1 ? group.Windows.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
+            if (_title.Text != shown || _count.Text != count || before == null || before.Windows.Count == 0 != (group.Windows.Count == 0))
+            {
+                _title.Text = shown;
+                _count.Text = count;
+                ToolTip = group.Windows.Count == 0 ? shown : null;   // an open window has its preview
+                AutomationProperties.SetName(this, count.Length > 0 ? group.Title + " (" + count + ")" : group.Title);
+                Arrange();
+            }
+            return before == null || before.App.Id != group.App.Id || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
+        }
+
+        private void Arrange()
+        {
+            bool iconAlone = _shape.Upright || Group.Windows.Count == 0;
+            _title.Visibility = iconAlone ? Visibility.Collapsed : Visibility.Visible;
+            bool counted = _count.Text.Length > 0;
+            _count.Visibility = counted && !iconAlone ? Visibility.Visible : Visibility.Collapsed;
+            _badge.Visibility = counted && iconAlone ? Visibility.Visible : Visibility.Collapsed;
+            ((TextBlock)_badge.Child).Text = _count.Text;
+            if (!_shape.Upright && Group.Windows.Count == 0)
+            {
+                Padding = new Thickness(0);
+                HorizontalContentAlignment = HorizontalAlignment.Center;
+            }
+            else
+            {
+                ClearValue(PaddingProperty);
+                ClearValue(HorizontalContentAlignmentProperty);
+            }
         }
     }
 }

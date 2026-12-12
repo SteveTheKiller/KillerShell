@@ -9,7 +9,7 @@ using System.Windows.Threading;
 namespace KillerShell.Desktop
 {
     /// <summary>One window with a button. Equal when nothing a button shows has changed.</summary>
-    internal sealed record OpenWindow(IntPtr Handle, string Title, IntPtr Screen, bool Flashing);
+    internal sealed record OpenWindow(IntPtr Handle, string Title, IntPtr Screen, bool Flashing, TaskApp App);
 
     /// <summary>What the bars need to know about other programs' windows.</summary>
     internal interface IOpenWindows : IDisposable
@@ -19,6 +19,9 @@ namespace KillerShell.Desktop
         /// <summary>The button's window that is in front, or zero.</summary>
         IntPtr InFront { get; }
         event Action? Changed;
+
+        /// <summary>Puts one button's windows before or after another's.</summary>
+        void Move(TaskGroup moved, TaskGroup beside, bool after);
     }
 
     /// <summary>
@@ -41,6 +44,7 @@ namespace KillerShell.Desktop
         private readonly WinEventCallback _callback;   // held, or the collector takes it from under Windows
         private readonly List<IntPtr> _hooks = [];
         private readonly HashSet<IntPtr> _flashing = [];
+        private readonly WindowApps _apps;
         private IReadOnlyList<IntPtr> _order = [];
 
         internal OpenWindows()
@@ -58,6 +62,7 @@ namespace KillerShell.Desktop
             // A program starting up sends dozens of these. One look answers them all.
             _soon = new DispatcherTimer(DispatcherPriority.Normal) { Interval = TimeSpan.FromMilliseconds(60) };
             _soon.Tick += (_, _) => { _soon.Stop(); Look(); };
+            _apps = new WindowApps(() => _soon.Dispatcher.BeginInvoke(new Action(Ask)));
             Look();
         }
 
@@ -68,6 +73,7 @@ namespace KillerShell.Desktop
         public void Dispose()
         {
             _soon.Stop();
+            _apps.Dispose();
             foreach (var hook in _hooks) UnhookWinEvent(hook);
             DeregisterShellHookWindow(_listener.Handle);
             _listener.Dispose();
@@ -93,6 +99,12 @@ namespace KillerShell.Desktop
             Ask();
         }
 
+        public void Move(TaskGroup moved, TaskGroup beside, bool after)
+        {
+            _order = TaskMoves.Windows(_order, moved, beside, after);
+            Look();
+        }
+
         private void Ask() { if (!_soon.IsEnabled) _soon.Start(); }
 
         private void Look()
@@ -108,9 +120,10 @@ namespace KillerShell.Desktop
 
             _order = TaskWindows.Order(_order, found);
             _flashing.IntersectWith(_order);
+            _apps.Keep(_order);
             IntPtr front = OwnerWithButton(GetForegroundWindow());
             _flashing.Remove(front);
-            List<OpenWindow> now = [.. _order.Select(w => new OpenWindow(w, titles[w], MonitorFromWindow(w, 2), _flashing.Contains(w)))];
+            List<OpenWindow> now = [.. _order.Select(w => new OpenWindow(w, titles[w], MonitorFromWindow(w, 2), _flashing.Contains(w), _apps.Of(w)))];
             if (front == InFront && now.SequenceEqual(Windows)) return;
             InFront = front;
             Windows = now;

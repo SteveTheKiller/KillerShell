@@ -328,6 +328,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">モニター {0}、{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">モニター {0} (メイン)、{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows スタート</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">プログラムごとに 1 つのボタンにまとめる</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">ポインターが端に届くまでタスク バーを隠す</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">タスク バーにピン留めする</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">タスク バーからピン留めを外す</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">すべてのウィンドウを閉じる</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">動作</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ファイルの関連付け</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell を「プログラムから開く」、既定のアプリ、フォルダーの右クリック メニューに追加します。</sys:String>

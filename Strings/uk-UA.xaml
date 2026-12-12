@@ -414,6 +414,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Монітор {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монітор {0} (основний), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Одна кнопка для кожної програми</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Приховувати панель завдань, доки вказівник не дійде до її краю</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Закріпити на панелі завдань</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Відкріпити від панелі завдань</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Закрити всі вікна</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Поведінка</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Асоціації файлів</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Додає KillerShell у «Відкрити за допомогою», «Типові програми» та контекстне меню папок.</sys:String>

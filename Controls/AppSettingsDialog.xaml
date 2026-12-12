@@ -102,10 +102,10 @@
                     </Grid>
                 </Border>
 
-                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and Taskbar on the left,
-                     Startup and File associations on the right, which keeps the two closest in height. Clear all Data sits at the foot of the left column and
-                     Close, the default button Enter and Esc press, at the foot of the right one. Tab runs
-                     down the left column, then the right. -->
+                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and File associations on the
+                     left, Startup and Taskbar on the right, which keeps the two closest in height. Clear all
+                     Data sits at the foot of the left column and Close, the default button Enter and Esc
+                     press, at the foot of the right one. Tab runs down the left column, then the right. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"/>
@@ -137,56 +137,6 @@
                             </CheckBox>
                         </StackPanel>
 
-                        <!-- The KillerShell taskbar. The rows under the first box show while it is on
-                             (Shell/TaskbarSettings.cs). -->
-                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                        <StackPanel x:Name="TaskbarRows">
-                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
-                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
-                            <Grid x:Name="TaskbarLook" Margin="24,4,0,4">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="Auto"/>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                <TextBlock Text="{DynamicResource Str_Taskbar_Size}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <Slider x:Name="TaskbarSize" Grid.Column="1" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
-                                        AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
-                                <TextBlock x:Name="TaskbarSizeValue" Grid.Column="2" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
-                                           MinWidth="22" TextAlignment="Right"/>
-                                <TextBlock Grid.Row="2" Text="{DynamicResource Str_Taskbar_Edge}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
-                            </Grid>
-                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <WrapPanel x:Name="TaskbarAccents" Margin="44,0,0,0"/>
-                        </StackPanel>
-                    </StackPanel>
-
-                    <StackPanel x:Name="SettingsRight" Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                        <StackPanel x:Name="StartupRows">
-                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                                      ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
-                                <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                        </StackPanel>
-
                         <!-- File associations. Registering and DEFAULTING are two different things and this
                              section keeps them apart: Register writes the ProgID, the Open With hints and the
                              folder verbs; only Windows can promote KillerShell to the default, and only when the
@@ -211,6 +161,64 @@
                                 <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
                                         Content="{DynamicResource Str_Assoc_OpenSettings}"/>
                             </WrapPanel>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="SettingsRight" Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <StackPanel x:Name="StartupRows">
+                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                      ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                                <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+
+                        <!-- The KillerShell taskbar. Its options are gray while it is off instead of hidden, so
+                             the columns stay level (Shell/TaskbarSettings.cs). -->
+                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="TaskbarRows">
+                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
+                            <StackPanel x:Name="TaskbarOptions">
+                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
+                            <Grid x:Name="TaskbarLook" Margin="24,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Size}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <Slider x:Name="TaskbarSize" Grid.Column="1" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
+                                <TextBlock x:Name="TaskbarSizeValue" Grid.Column="2" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
+                                           MinWidth="22" TextAlignment="Right"/>
+                                <TextBlock Grid.Row="2" Text="{DynamicResource Str_Taskbar_Edge}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
+                            </Grid>
+                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <WrapPanel x:Name="TaskbarAccents" Margin="44,0,0,0"/>
+                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            </StackPanel>
                         </StackPanel>
                     </StackPanel>
 

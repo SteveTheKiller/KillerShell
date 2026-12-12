@@ -415,6 +415,11 @@
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (utama), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Menu Mulai Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Group">Satu tombol untuk setiap program</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHide">Sembunyikan bilah tugas sampai penunjuk mencapai tepinya</sys:String>
+    <sys:String x:Key="Str_Taskbar_Pin">Sematkan ke bilah tugas</sys:String>
+    <sys:String x:Key="Str_Taskbar_Unpin">Lepas sematan dari bilah tugas</sys:String>
+    <sys:String x:Key="Str_Taskbar_CloseAll">Tutup semua jendela</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Perilaku</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Asosiasi file</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Menambahkan KillerShell ke Buka dengan, Aplikasi default, dan menu klik kanan folder.</sys:String>
