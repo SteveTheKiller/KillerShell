@@ -66,6 +66,12 @@ namespace KillerShell.Shell
 
         internal void ToggleSearchPanel()
         {
+            // The open tool search sits where this panel's button goes, and the panel hangs from the button.
+            if (_toolSearchOpen)
+            {
+                CloseToolSearch(restoreFocus: false);   // ToolSearch.cs
+                UpdateLayout();
+            }
             _searchOpen = !_searchOpen;
             ApplySearchPanel(false);
             if (_searchOpen) FocusFirstTerm();

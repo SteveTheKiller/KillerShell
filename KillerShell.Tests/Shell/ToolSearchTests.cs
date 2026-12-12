@@ -100,8 +100,13 @@ public static class ToolSearchScenario
         ShellWindowFixture.PumpUntil(() => search.IsOpen);
         ShellWindowFixture.Click(window, "ToolSearchBtn");
         ShellWindowFixture.PumpUntil(() => ToolSearchBox.Popup(window).IsOpen && !search.IsOpen);
-        ShellWindowFixture.Click(window, "SearchPanelBtn");
+        PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.S, ModifierKeys.Control | ModifierKeys.Shift);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen && search.IsOpen);
+        // The panel hangs from its button, which was hidden until this moment.
+        var fileSearch = (Button)window.FindName("SearchPanelBtn");
+        var surface = (FrameworkElement)window.FindName("TitleSearchSurface");
+        ShellWindowFixture.PumpUntil(() => fileSearch.IsVisible && Math.Abs(surface.PointToScreen(new Point(surface.ActualWidth, 0)).X
+            - fileSearch.PointToScreen(new Point(fileSearch.ActualWidth, 0)).X) <= 2);
         search.IsOpen = false;
 
         ToolSearchBox.Run(window, "task manager");
@@ -212,6 +217,9 @@ public static class ToolSearchLooksScenario
     {
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => true);
+        var content = (FrameworkElement)window.Content;
+        var fileSearch = (FrameworkElement)window.FindName("SearchPanelBtn");
+        var buttonPlace = fileSearch.TransformToVisual(content).TransformBounds(new Rect(fileSearch.RenderSize));
         ToolSearchBox.Open(window);
         ToolSearchBox.Input(window).Text = text;
         ShellWindowFixture.PumpUntil(() => ToolSearchBox.Rows(window).All(row => row.ActualHeight > 0));
@@ -222,10 +230,13 @@ public static class ToolSearchLooksScenario
         // The box stays clear of the wordmark.
         var logo = (FrameworkElement)window.FindName(((FrameworkElement)window.FindName("LogoBar")).IsVisible ? "LogoBar" : "PlainTitle");
         // Measured inside the content, which reads left to right before the window mirrors it.
-        var content = (FrameworkElement)window.Content;
         var boxPlace = box.TransformToVisual(content).TransformBounds(new Rect(box.RenderSize));
         var logoPlace = logo.TransformToVisual(content).TransformBounds(new Rect(logo.RenderSize));
         Assert.True(logoPlace.Right <= boxPlace.Left, name + ": the box covers the wordmark");
+        // It takes the file search button's place instead of sitting beside it.
+        Assert.False(fileSearch.IsVisible, name + ": the file search button is still beside the box");
+        Assert.True(boxPlace.Left <= buttonPlace.Left && boxPlace.Right >= buttonPlace.Left + buttonPlace.Width / 2,
+            name + ": box " + boxPlace + ", button was at " + buttonPlace);
         // And the row still ends inside the window, so Close stays in reach.
         var row = (FrameworkElement)((FrameworkElement)window.FindName("ToolSearchHost")).Parent;
         var rowPlace = row.TransformToVisual(content).TransformBounds(new Rect(row.RenderSize));
@@ -241,8 +252,12 @@ public static class ToolSearchLooksScenario
         Assert.True(clip.Width >= card.ActualWidth - 1 && clip.Height >= card.ActualHeight - 1, name + ": the list is cut to " + clip + " of " + card.RenderSize);
         var far = card.PointToScreen(new Point(card.ActualWidth, 0));
         Assert.True(Math.Abs(far.X - first.X) >= box.ActualWidth - 1, name + ": the list runs from " + first.X + " to " + far.X);
+        double start = content.PointToScreen(new Point(0, 0)).X, end = content.PointToScreen(new Point(content.ActualWidth, 0)).X;
+        Assert.True(Math.Min(first.X, far.X) >= Math.Min(start, end) && Math.Max(first.X, far.X) <= Math.Max(start, end),
+            name + ": the list runs from " + first.X + " to " + far.X + " in a window from " + start + " to " + end);
 
         PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.Escape, ModifierKeys.None);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen);
+        Assert.True(fileSearch.IsVisible, name + ": the file search button did not come back");
     }
 }
