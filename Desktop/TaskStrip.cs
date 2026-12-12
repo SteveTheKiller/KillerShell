@@ -11,7 +11,8 @@ using KillerShell.Services;
 namespace KillerShell.Desktop
 {
     /// <summary>One bar's window buttons, all the same length along the bar. They shorten together as
-    /// windows open, so every one stays on the bar. An upright bar shows their icons alone.</summary>
+    /// windows open, so every one stays on the bar, and a full bar grows another row (BarRows.cs). An upright bar
+    /// shows their icons alone.</summary>
     internal sealed class TaskStrip : Panel
     {
         private const double LongestButton = 190;
@@ -20,6 +21,19 @@ namespace KillerShell.Desktop
         private readonly Dictionary<IntPtr, Button> _buttons = [];
         private BarShape _shape = null!;
         private IntPtr _inFront;
+        private int _rows = 1;
+
+        /// <summary>The buttons need this many rows now. The bar answers by setting <see cref="Rows"/>.</summary>
+        internal event Action<int>? NeedsRows;
+
+        internal int Rows
+        {
+            set
+            {
+                _rows = value;
+                InvalidateMeasure();
+            }
+        }
 
         internal TaskStrip(WindowIcons icons)
         {
@@ -123,26 +137,31 @@ namespace KillerShell.Desktop
         private Size ButtonSize(Size room)
         {
             double along = _shape.Upright ? room.Height : room.Width, longest = _shape.Upright ? _shape.Size : LongestButton;
-            double length = InternalChildren.Count == 0 || double.IsInfinity(along) ? longest : Math.Min(longest, along / InternalChildren.Count);
-            return _shape.Upright ? new Size(room.Width, length) : new Size(length, room.Height);
+            double length = InternalChildren.Count == 0 || double.IsInfinity(along) ? longest : Math.Min(longest, along / PerRow);
+            return _shape.Upright ? new Size(room.Width / _rows, length) : new Size(length, room.Height / _rows);
         }
+
+        private int PerRow => BarRows.Longest(InternalChildren.Count, _rows);
 
         protected override Size MeasureOverride(Size available)
         {
             var each = ButtonSize(available);
             foreach (UIElement child in InternalChildren) child.Measure(each);
-            return _shape.Upright ? new Size(0, each.Height * InternalChildren.Count) : new Size(each.Width * InternalChildren.Count, 0);
+            return _shape.Upright ? new Size(0, each.Height * PerRow) : new Size(each.Width * PerRow, 0);
         }
 
         protected override Size ArrangeOverride(Size final)
         {
-            var place = new Rect(ButtonSize(final));
-            foreach (UIElement child in InternalChildren)
+            var each = ButtonSize(final);
+            for (int i = 0; i < InternalChildren.Count; i++)
             {
-                child.Arrange(place);
-                if (_shape.Upright) place.Y += place.Height;
-                else place.X += place.Width;
+                int row = i / PerRow, at = i % PerRow;
+                InternalChildren[i].Arrange(new Rect(_shape.Upright
+                    ? new Point(row * each.Width, at * each.Height)
+                    : new Point(at * each.Width, row * each.Height), each));
             }
+            int needed = BarRows.Needed(InternalChildren.Count, _shape.Upright ? final.Height : final.Width, _shape, _rows);
+            if (needed != _rows) Dispatcher.BeginInvoke(new Action(() => NeedsRows?.Invoke(needed)));
             return final;
         }
     }

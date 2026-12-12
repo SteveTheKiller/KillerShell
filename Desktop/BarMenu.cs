@@ -129,7 +129,9 @@ namespace KillerShell.Desktop
                 bool mirrored = FlowDirection == FlowDirection.RightToLeft;
                 double haloLeft = mirrored ? halo.Right : halo.Left, haloRight = mirrored ? halo.Left : halo.Right;
                 // Where the popup's corner goes, measured from the button's own top left corner.
-                double gap = Margin.Left + Inset;
+                // The button stays in the middle of a bar that has grown a row, so the way out of the bar is longer.
+                var bar = Window.GetWindow(this)!;
+                double gap = Inset + (_shape.Upright ? bar.ActualWidth - ActualWidth : bar.ActualHeight - ActualHeight) / 2;
                 double x = _shape.Edge == BarEdge.Left ? target.Width + (gap - haloLeft) * scale
                          : _shape.Edge == BarEdge.Right ? (haloRight - gap) * scale - popup.Width
                          : mirrored ? target.Width + Margin.Left * scale - popup.Width : -Margin.Left * scale;

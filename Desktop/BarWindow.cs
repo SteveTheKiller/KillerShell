@@ -31,6 +31,7 @@ namespace KillerShell.Desktop
         private readonly BarClock _clock;
         private BarShape _shape = null!;
         private IntPtr _handle, _monitor, _before;
+        private int _rows = 1;
 
         internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons)
         {
@@ -63,6 +64,12 @@ namespace KillerShell.Desktop
             _menu = new BarMenu();
             _clock = new BarClock();
             _tasks = new TaskStrip(icons);
+            _tasks.NeedsRows += rows =>
+            {
+                if (rows == _rows) return;
+                _rows = _tasks.Rows = rows;
+                Place();
+            };
             Take(shape);
             var row = new DockPanel();
             row.Children.Add(_menu);
@@ -142,7 +149,7 @@ namespace KillerShell.Desktop
             var screen = DesktopNative.Screens().FirstOrDefault(s => s.Id == ScreenId);
             if (screen == null || _handle == IntPtr.Zero) return;   // unplugged; Bars.cs is about to close this one
             _monitor = screen.Handle;
-            int thickness = (int)Math.Round(_shape.Size * DesktopNative.ScaleOf(_handle));
+            int thickness = (int)Math.Round(_shape.Size * _rows * DesktopNative.ScaleOf(_handle));
             var data = Data();
             data.Bounds = _shape.Strip(screen.Bounds, thickness);
             DesktopNative.SHAppBarMessage(DesktopNative.AbmQueryPos, ref data);
