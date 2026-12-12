@@ -196,12 +196,21 @@ namespace KillerShell.Shell
         }
 
         /// <summary>The chevron points where the tree is going: toward the window edge to tuck
-        /// it away, back toward the results to bring it out, on whichever side it docks.
+        /// it away, back toward the results to bring it out, on whichever side it docks. A
+        /// right-to-left window shows the tree on its other side but draws the icon font's arrows
+        /// as they are, so the arrow swaps there.
         /// Codepoints keep the source ASCII, as everywhere else in this project.</summary>
         private void UpdateTreeChevron()
         {
-            bool pointRight = _treeOpen == _treeRight;
+            bool pointRight = (_treeOpen == _treeRight) != (FlowDirection == FlowDirection.RightToLeft);
             SidebarToggleBtn.Content = ((char)(pointRight ? 0xE76C : 0xE76B)).ToString();
+        }
+
+        /// <summary>A language switch turned the window, so the chevron turns with it.</summary>
+        protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
+        {
+            base.OnPropertyChanged(e);
+            if (e.Property == FlowDirectionProperty) UpdateTreeChevron();
         }
     }
 }

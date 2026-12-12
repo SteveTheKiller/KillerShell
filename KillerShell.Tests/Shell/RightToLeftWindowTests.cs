@@ -92,6 +92,7 @@ public static class RightToLeftWindowScenario
             Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)left.FindName(name)).FlowDirection);
         Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)window.FindName("FooterCopyright")).FlowDirection);
         Capture(window, "ar-files");
+        CheckSidebarChevron(window);
 
         CaptureLanguageMenu(window, "ar-language-menu");
 
@@ -124,6 +125,29 @@ public static class RightToLeftWindowScenario
 
         LocaleManager.Apply(Locale.EnUS);
         ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);
+    }
+
+    /// <summary>The folder tree's chevron points where the tree goes on screen, open and shut, and a live language
+    /// switch turns it with the window. Starts and ends in Arabic, with the tree as it was.</summary>
+    private static void CheckSidebarChevron(MainWindow window)
+    {
+        const string left = "", right = "";
+        var toggle = (System.Windows.Controls.Button)window.FindName("SidebarToggleBtn");
+        string arabic = (string)toggle.Content;
+        bool open = ((FrameworkElement)window.FindName("TreePanel")).ActualWidth > 40;
+        // The tree docks left in a new profile, which an Arabic window shows on the right.
+        Assert.False(window.TreeDockedRight);
+        Assert.Equal(open ? right : left, arabic);
+        LocaleManager.Apply(Locale.EnUS);
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);
+        Assert.Equal(open ? left : right, toggle.Content);
+        LocaleManager.Apply(Locale.Ar);
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.RightToLeft);
+        Assert.Equal(arabic, toggle.Content);
+        ShellWindowFixture.Click(window, "SidebarToggleBtn");
+        Assert.Equal(open ? left : right, toggle.Content);
+        ShellWindowFixture.Click(window, "SidebarToggleBtn");
+        Assert.Equal(arabic, toggle.Content);
     }
 
     /// <summary>The language menu lists all 28 languages KillerShell ships, each behind its own flag.</summary>

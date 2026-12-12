@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 - A folder that is still loading finishes in its own pane when you move to another one.
+- In Arabic, Hebrew, Persian and Urdu, the sidebar's arrow points the way the folder tree opens and closes.
 
 ### Changed
 - The three pane buttons in the footer are gone. F10 splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
