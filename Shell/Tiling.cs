@@ -337,7 +337,7 @@ namespace KillerShell.Shell
         // and there the focused ring showed as a faint accent line over a bottom tab at 110%. Windows scaling
         // lands the foot on a part-covered row the same way (a 4K monitor at 150%), so the test is the strip's
         // real device scale (KillerUI TabTuck), checked again on Loaded and DpiChanged.
-        private static void SetPaneMargin(FilePane p, double left, double right)
+        private void SetPaneMargin(FilePane p, double left, double right)
         {
             // Top and bottom come from PaneOuterMargin and TabBarMargin, not from literals: how far the pane has to ride
             // up for the tab's fill to cover its top edge is a per-theme number, -1 on most and -2 on 98SE.
@@ -353,8 +353,10 @@ namespace KillerShell.Shell
             p.ResultsPane.Margin  = new Thickness(left, bottom ? 0 : overlap, right,
                 om.Bottom + (bottom ? overlap : 0));
             p.TabFadeGhost.Margin = p.ResultsPane.Margin;
-            p.TabBar.Margin       = new Thickness(tm.Left + left - om.Left,
-                bottom ? tm.Bottom : tm.Top, right, bottom ? tm.Top : tm.Bottom);
+            // In the title bar the strip also clears the wordmark and the caption buttons (TitleTabs.cs).
+            var held = _titleTabs.TryGetValue(p, out var insets) ? insets : default;
+            p.TabBar.Margin       = new Thickness(Math.Max(tm.Left + left - om.Left, held.Left),
+                bottom ? tm.Bottom : tm.Top, Math.Max(right, held.Right), bottom ? tm.Top : tm.Bottom);
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -407,8 +409,9 @@ namespace KillerShell.Shell
 
                 // A pane without focus recedes a little, toward the window behind it, so the
                 // one taking keys stands out. Not under a Windows contrast theme, where text
-                // keeps its full system colors.
-                SetPaneDim(p, tiled && !lit && !SystemParameters.HighContrast);
+                // keeps its full system colors. Not over 98SE's colored title bar either, which
+                // would show through the tabs in it; its unfocused panes have a darker face anyway.
+                SetPaneDim(p, tiled && !lit && !SystemParameters.HighContrast && !(retro && TabsInTitleBar));
             }
         }
 

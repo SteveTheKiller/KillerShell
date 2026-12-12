@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
+- In a maximized window the tabs move up into the title bar. With panes side by side along the top, each one's tabs sit above it. Tabs set to the bottom stay there, and so do all of them when the window is too narrow.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
 

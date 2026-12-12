@@ -22,6 +22,7 @@ namespace KillerShell.Shell
             TabsAtBottom = GetWindowViewSetting("TabsAtBottom") == "1";
             AllPanes.ForEach(InitTabPlacement);
             SetTabPlacement(TabsAtBottom, persist: false);
+            InitTitleTabs();   // TitleTabs.cs
             // The rail flyouts' corner sits above the bottom tab row instead of over it.
             Controls.FlyoutPlacement.SetVisibleFoot(PaneHost, BottomTabsTop);
         }

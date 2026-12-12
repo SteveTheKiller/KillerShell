@@ -88,7 +88,7 @@ namespace KillerShell.Shell
         /// </summary>
         private void SyncTitleBarMetrics()
         {
-            double h = TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0;
+            double h = Math.Max(TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0, TitleTabsHeight);   // TitleTabs.cs
 
             TitleRow?.Height = new GridLength(h);
             UpdateCaptionGlyphs();

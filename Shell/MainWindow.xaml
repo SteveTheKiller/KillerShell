@@ -96,7 +96,9 @@
              over the frame's inner bevel, the way a Win98 title bar meets its frame with no gap.
              Zero everywhere else. -->
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the row below. -->
-        <Grid Grid.Row="0" Height="{DynamicResource TitleBarHeight}" Panel.ZIndex="1"
+        <!-- No height of its own: it fills the row, which grows for a tab strip taller than the theme's
+             title bar (TitleTabs.cs). -->
+        <Grid Grid.Row="0" Panel.ZIndex="1"
               Margin="{DynamicResource TitleBarBleed}"
               Background="{DynamicResource TitleBarBrush}"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
@@ -115,7 +117,7 @@
             <!-- App icon + wordmark, exactly like KillerScan: icon in the corner, then the
                  typewriter wordmark with a blurred dark copy behind the crisp text
                  (faded by WordmarkEmbossOpacity; off on 98SE). -->
-            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
+            <StackPanel x:Name="TitleLogoPanel" Orientation="Horizontal" VerticalAlignment="Center" Margin="{DynamicResource TitleLogoMargin}"
                         RenderTransform="{DynamicResource TitleLogoTransform}">
                 <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
@@ -254,7 +256,7 @@
                 </Popup>
             </Grid>
 
-            <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
+            <StackPanel x:Name="CaptionPanel" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right"
                         Margin="{DynamicResource CaptionButtonsMargin}"
                         shell:WindowChrome.IsHitTestVisibleInChrome="True">
                 <TextBlock x:Name="ElevatedTag" Visibility="Collapsed" VerticalAlignment="Center"
