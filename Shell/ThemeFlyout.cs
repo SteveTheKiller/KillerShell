@@ -242,6 +242,7 @@ namespace KillerShell.Shell
             CrossfadeSwap(() => FilmGrain.Set(enabled),
                           () => { RefreshTerminalThemes(); RefreshEditorThemes(); },
                           () => ApplyThemeBorder(this));
+            ShareTheme();   // SharedTheme.cs
             if (wasOpen)
                 Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background,
                     (Action)(() => { if (ThemeFlyout is not null && !ThemeFlyout.IsOpen) ThemeFlyout.IsOpen = true; }));
@@ -277,6 +278,9 @@ namespace KillerShell.Shell
 
         private void SelectTheme(Theme theme)
         {
+            // Opening the menu checks the current theme's radio, which lands here. That is not a
+            // pick, and saving it would write this window's theme over another one's.
+            if (theme == ThemeManager.Current) return;
             bool wasOpen = ThemeFlyout is not null && ThemeFlyout.IsOpen;
             // A shell resolves its colors ONCE, when its palette is built - it has to, since
             // it paints thousands of cells a frame and cannot carry a DynamicResource per
@@ -307,6 +311,7 @@ namespace KillerShell.Shell
             // Radios are already synced by WPF's GroupName. The right-side accent strip is the
             // only secondary picker and owns both its family repaint and slide animation.
             UpdateAccentStrip(animate: true);
+            ShareTheme();   // SharedTheme.cs
 
             // Intentionally leave the flyout open so the user can try another theme right away,
             // same as PDF - a theme swap's side effects can knock the popup closed behind our
@@ -325,6 +330,7 @@ namespace KillerShell.Shell
             CrossfadeSwap(() => ThemeManager.ApplyAccent(family, accent),
                           () => { RefreshTerminalThemes(); RefreshEditorThemes(); });
             RingAccentStrip();
+            ShareTheme();   // SharedTheme.cs
         }
 
         private void ThemeButton_Click(object sender, RoutedEventArgs e)
@@ -354,6 +360,7 @@ namespace KillerShell.Shell
             FilmGrainCheck.IsChecked      = FilmGrain.Enabled;
             FilmGrainCheck.ToolTip        = KillerFamily.Layout.ShortcutHints.WithHint(Loc("Str_Theme_FilmGrain"),
                 Loc("Str_Key_Alt") + "+" + Loc("Str_Key_Shift") + "+G");   // German reads Alt+Umschalt+G
+            SyncSharedThemeCheck();   // SharedTheme.cs
             if (ThemeFlyout.IsOpen) RingAccentStrip();
         }
 

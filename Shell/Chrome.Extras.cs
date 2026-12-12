@@ -234,6 +234,8 @@ namespace KillerShell.Shell
             // called off, so its document confirmations are void (Session.cs).
             if (msg == 0x0016 && wParam == IntPtr.Zero) SessionEndCancelled();
 
+            if (unchecked((uint)msg) == WM_KS_THEMECHANGED) ThemeArrived(wParam);   // SharedTheme.cs
+
             // WM_SIZING comes only while the user drags an edge: never for a snap, a maximize or the
             // window growing on its own, which share the new room between the panes instead.
             if (msg == 0x0214) PaneHost.SetEdgeDragging(true);          // PaneTiles.cs

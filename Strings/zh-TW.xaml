@@ -835,6 +835,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">靈質</sys:String>
     <sys:String x:Key="Str_Theme_Decay">腐朽</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">哀悼</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">套用到所有視窗</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">此處的變更會套用到所有開啟的 KillerShell 視窗。系統管理員視窗保留自己的佈景主題。</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">底片顆粒</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>

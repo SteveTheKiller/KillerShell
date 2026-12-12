@@ -834,6 +834,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">エクトプラズム</sys:String>
     <sys:String x:Key="Str_Theme_Decay">ディケイ</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">モーニング</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">すべてのウィンドウに適用</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">ここでの変更は、開いているすべての KillerShell ウィンドウに反映されます。管理者ウィンドウは独自のテーマを維持します。</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">フィルムグレイン</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>

@@ -1,0 +1,161 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Xml.Linq;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+/// <summary>The theme menu's "Theme all windows" box: every KillerShell window follows a theme change, or each keeps its own.</summary>
+public sealed class SharedThemeMenuTests
+{
+    [Fact]
+    public void TheBoxSitsBetweenFilmGrainAndFonts()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir is not null && !File.Exists(Path.Combine(dir.FullName, "Shell", "MainWindow.xaml"))) dir = dir.Parent;
+        XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
+        var grain = XDocument.Load(Path.Combine(dir!.FullName, "Shell", "MainWindow.xaml")).Descendants()
+            .Single(e => (string?)e.Attribute(x + "Name") == "FilmGrainCheck");
+        Assert.Equal(new[] { "SharedThemeCheck", "FontsRowBtn" },
+            grain.ElementsAfterSelf().Select(e => (string?)e.Attribute(x + "Name")));
+    }
+}
+
+[Collection(NativeAccessibilityCollection.Name)]
+[Trait("Category", "Window")]
+public sealed class SharedThemeTests
+{
+    [Fact]
+    public Task AWindowFollowsAnotherOnesThemeOnlyWhenTheBoxIsOn()
+        => RuntimeComponentProcess.Run(nameof(SharedThemeScenario));
+}
+
+public static class SharedThemeScenario
+{
+    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+    private static extern uint RegisterWindowMessage(string name);
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr SendMessage(IntPtr window, uint message, IntPtr wParam, IntPtr lParam);
+
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var box = (CheckBox)window.FindName("SharedThemeCheck");
+        var themeButton = (Button)window.FindName("ThemeButton");
+        var menu = (ContextMenu)window.FindName("ThemeFlyout");
+        IntPtr handle = new WindowInteropHelper(window).Handle;
+        uint changed = RegisterWindowMessage("KillerShell_ThemeChanged");
+        // Process 0 is never a KillerShell, so the window takes these as another one's.
+        void FromAnotherWindow() => SendMessage(handle, changed, IntPtr.Zero, IntPtr.Zero);
+        void OpenMenu()
+        {
+            themeButton.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.ActualHeight > 0);
+        }
+        void CloseMenu()
+        {
+            menu.IsOpen = false;
+            ShellWindowFixture.PumpUntil(() => !menu.IsOpen);
+        }
+        void Settle() => Assert.Throws<Xunit.Sdk.TrueException>(() =>
+            ShellWindowFixture.PumpUntil(() => false, limitMilliseconds: 600));
+        Theme start = ThemeManager.Current;
+        Theme other = start == Theme.Greed ? Theme.Decay : Theme.Greed;
+
+        // Off until it is ticked: a theme another window saved stays with that window, and opening
+        // this one's menu does not write its own theme over it.
+        ThemeManager.SetSetting("Theme", other.ToString());
+        FromAnotherWindow();
+        Settle();
+        Assert.Equal(start, ThemeManager.Current);
+        OpenMenu();
+        Settle();
+        Assert.False(box.IsChecked);
+        Assert.Equal(other.ToString(), ThemeManager.GetSetting("Theme"));
+
+        // Ticking it hands this window's look to the rest.
+        box.IsChecked = true;
+        box.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert.Equal("1", ThemeManager.GetSetting("ThemeAllWindows"));
+        Assert.Equal(start.ToString(), ThemeManager.GetSetting("Theme"));
+        CloseMenu();
+
+        // Now another window's theme, accent and film grain arrive, 98SE's odd saved name included.
+        foreach (var (name, theme) in new[] { (other.ToString(), other), ("98SE", Theme.SE98), ("Light", Theme.Light) })
+        {
+            ThemeManager.SetSetting("Theme", name);
+            ThemeManager.SetSetting("LightAccent", "Purple");
+            ThemeManager.SetSetting("FilmGrain", theme == Theme.Light ? "0" : "1");
+            FromAnotherWindow();
+            ShellWindowFixture.PumpUntil(() => ThemeManager.Current == theme);
+            Settle();
+            Assert.Equal(name, ThemeManager.GetSetting("Theme"));
+        }
+        Assert.Equal(Accent.Purple, ThemeManager.AccentChoiceFor(Theme.Light));
+        Assert.False(FilmGrain.Enabled);
+
+        // The menu shows what arrived, ticked, without saving anything else.
+        OpenMenu();
+        Settle();
+        Assert.True(box.IsChecked);
+        Assert.True(((RadioButton)window.FindName("ThemeLightRadio")).IsChecked);
+        Assert.Equal("Light", ThemeManager.GetSetting("Theme"));
+        CloseMenu();
+
+        // An administrator window keeps its own theme and has no box to tick.
+        ThemeManager.Elevated = true;
+        ThemeManager.SetSetting("Theme", "Dark");
+        FromAnotherWindow();
+        Settle();
+        Assert.Equal(Theme.Light, ThemeManager.Current);
+        OpenMenu();
+        Assert.Equal(Visibility.Collapsed, box.Visibility);
+        CloseMenu();
+        ThemeManager.Elevated = false;
+        FilmGrain.Set(true);
+
+        foreach (Theme theme in Enum.GetValues(typeof(Theme)))
+        {
+            ThemeManager.Apply(theme);
+            OpenMenu();
+            Settle();
+            Assert.Equal(Visibility.Visible, box.Visibility);
+            Capture(menu, "shared-theme-" + theme);
+            CloseMenu();
+        }
+        foreach (var locale in new[] { Locale.De, Locale.HuHU, Locale.Ar })
+        {
+            LocaleManager.Apply(locale);
+            ThemeManager.Apply(Theme.Dark);
+            OpenMenu();
+            Settle();
+            Capture(menu, "shared-theme-" + locale);
+            CloseMenu();
+        }
+    }
+
+    private static void Capture(FrameworkElement menu, string name)
+    {
+        string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
+        if (string.IsNullOrEmpty(directory)) return;
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(menu.ActualWidth), (int)Math.Ceiling(menu.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(menu);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        Directory.CreateDirectory(directory);
+        using var file = File.Create(Path.Combine(directory, name + ".png"));
+        encoder.Save(file);
+    }
+}

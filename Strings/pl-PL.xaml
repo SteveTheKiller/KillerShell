@@ -63,6 +63,8 @@
     <sys:String x:Key="Str_Theme_Sepulchre">Grobowiec</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">Delirium</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Żałoba</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">Motyw dla wszystkich okien</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">Zmiana obejmuje wszystkie otwarte okna KillerShell. Okna administratora zachowują własny motyw.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Ziarno filmowe</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>

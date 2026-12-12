@@ -28,6 +28,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">الإكتوبلازم</sys:String>
     <sys:String x:Key="Str_Theme_Decay">التعفن</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">الحداد</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">سمة واحدة لكل النوافذ</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">يسري أي تغيير هنا على كل نوافذ KillerShell المفتوحة. تحتفظ نوافذ المسؤول بسمتها الخاصة.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">حبيبات الفيلم</sys:String>
     <!-- Key names in the Film Grain tooltip chord (Shell/ThemeFlyout.cs). -->
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>

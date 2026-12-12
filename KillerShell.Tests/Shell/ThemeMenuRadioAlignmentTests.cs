@@ -52,7 +52,10 @@ public static class ThemeMenuRadioAlignmentScenario
     {
         // Only the rings and the labels are colored, so the render shows nothing else in pure red or blue.
         // Every label reads HHHH: capitals only, so a descender never stretches the measured rows.
+        // 98SE's unticked box is the sunken edge drawn over the ring, so that is red as well.
         menu.Resources["DimTextBrush"] = new SolidColorBrush(Color.FromRgb(255, 0, 0));
+        menu.Resources["PaneBevelDarkBrush"] = menu.Resources["DimTextBrush"];
+        menu.Resources["PaneBevelLightBrush"] = menu.Resources["DimTextBrush"];
         menu.Resources["TextBrush"] = new SolidColorBrush(Color.FromRgb(0, 0, 255));
         menu.Resources["RadioWellBrush"] = Brushes.Transparent;
         menu.Resources["MenuBackgroundBrush"] = Brushes.White;
@@ -96,6 +99,8 @@ public static class ThemeMenuRadioAlignmentScenario
         }
         if (measured == 0) failures.Add($"{theme}: no theme menu rows measured");
         menu.Resources.Remove("DimTextBrush");
+        menu.Resources.Remove("PaneBevelDarkBrush");
+        menu.Resources.Remove("PaneBevelLightBrush");
         menu.Resources.Remove("TextBrush");
         menu.Resources.Remove("RadioWellBrush");
         menu.Resources.Remove("MenuBackgroundBrush");

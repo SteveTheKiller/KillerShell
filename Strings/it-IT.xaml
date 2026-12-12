@@ -25,6 +25,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>
     <sys:String x:Key="Str_Theme_Decay">Decadenza</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">Lutto</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">Tema per tutte le finestre</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">Le modifiche valgono per tutte le finestre di KillerShell aperte. Le finestre di amministratore mantengono il proprio tema.</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">Grana pellicola</sys:String>
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>
     <sys:String x:Key="Str_Key_Shift">Shift</sys:String>

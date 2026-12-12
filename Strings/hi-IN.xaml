@@ -28,6 +28,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">एक्टोप्लाज़्म</sys:String>
     <sys:String x:Key="Str_Theme_Decay">क्षय</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">शोक</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">सभी विंडो में एक थीम</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">यहाँ किया गया बदलाव KillerShell की सभी खुली विंडो पर लागू होता है। व्यवस्थापक विंडो अपनी थीम रखती हैं।</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">फ़िल्म ग्रेन</sys:String>
     <!-- Key names in the Film Grain tooltip chord (Shell/ThemeFlyout.cs). -->
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>

@@ -28,6 +28,8 @@
     <sys:String x:Key="Str_Theme_Ectoplasm">ایکٹوپلازم</sys:String>
     <sys:String x:Key="Str_Theme_Decay">زوال</sys:String>
     <sys:String x:Key="Str_Theme_Mourning">سوگ</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindows">تمام ونڈوز میں ایک تھیم</sys:String>
+    <sys:String x:Key="Str_Theme_AllWindowsHint">یہاں کی تبدیلی KillerShell کی تمام کھلی ونڈوز پر لاگو ہوتی ہے۔ ایڈمنسٹریٹر ونڈوز اپنی تھیم برقرار رکھتی ہیں۔</sys:String>
     <sys:String x:Key="Str_Theme_FilmGrain">فلمی دانے</sys:String>
     <!-- Key names in the Film Grain tooltip chord (Shell/ThemeFlyout.cs). -->
     <sys:String x:Key="Str_Key_Alt">Alt</sys:String>

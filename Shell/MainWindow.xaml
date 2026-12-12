@@ -988,7 +988,12 @@
                                     <CheckBox x:Name="FilmGrainCheck" Content="{DynamicResource Str_Theme_FilmGrain}"
                                               Style="{StaticResource ThemeCheck}" Margin="0"
                                               Click="FilmGrainCheck_Click"/>
-                                    <!-- Fonts follows Film Grain. File associations moved to App
+                                    <!-- Whether a change here reaches every window (SharedTheme.cs). -->
+                                    <CheckBox x:Name="SharedThemeCheck" Content="{DynamicResource Str_Theme_AllWindows}"
+                                              ToolTip="{DynamicResource Str_Theme_AllWindowsHint}"
+                                              Style="{StaticResource ThemeCheck}" Margin="0"
+                                              Click="SharedThemeCheck_Click"/>
+                                    <!-- Fonts comes last. File associations moved to App
                                          Settings, the gear below this button. -->
                                     <!-- Same -8,0,2,0 as a ThemeRadio row so the hover lines up
                                          with the theme rows; the wider left padding keeps the glyph
