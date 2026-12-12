@@ -1225,7 +1225,20 @@
                             <Border Background="Transparent" Cursor="Hand" MouseLeftButtonUp="AdvancedToggle_Click">
                                 <StackPanel Orientation="Horizontal">
                                     <a11y:Glyph x:Name="AdvancedChevron" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="9"
-                                               Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" Margin="0,1,7,0"/>
+                                               Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" Margin="0,1,7,0"
+                                               RenderTransformOrigin="0.5,0.5">
+                                        <a11y:Glyph.Style>
+                                            <Style TargetType="a11y:Glyph">
+                                                <!-- Right to left, the words are on its left, so the shut arrow points there. The open
+                                                     one points down and looks the same flipped. -->
+                                                <Style.Triggers>
+                                                    <Trigger Property="FlowDirection" Value="RightToLeft">
+                                                        <Setter Property="RenderTransform"><Setter.Value><ScaleTransform ScaleX="-1"/></Setter.Value></Setter>
+                                                    </Trigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </a11y:Glyph.Style>
+                                    </a11y:Glyph>
                                     <TextBlock Text="{DynamicResource Str_Lbl_Advanced}" Foreground="{DynamicResource DimTextBrush}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center"/>
                                 </StackPanel>

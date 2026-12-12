@@ -119,8 +119,10 @@ namespace KillerShell
         {
             if (Keyboard.Modifiers == ModifierKeys.None)
             {
-                if (e.Key == Key.Left && PrevBtn.IsEnabled) { Prev_Click(this, new RoutedEventArgs()); e.Handled = true; return; }
-                if (e.Key == Key.Right && NextBtn.IsEnabled) { Next_Click(this, new RoutedEventArgs()); e.Handled = true; return; }
+                // Right to left, the two buttons trade sides, and each key still presses the button on its side.
+                bool mirrored = FlowDirection == FlowDirection.RightToLeft;
+                if (e.Key == (mirrored ? Key.Right : Key.Left) && PrevBtn.IsEnabled) { Prev_Click(this, new RoutedEventArgs()); e.Handled = true; return; }
+                if (e.Key == (mirrored ? Key.Left : Key.Right) && NextBtn.IsEnabled) { Next_Click(this, new RoutedEventArgs()); e.Handled = true; return; }
             }
 
             base.OnPreviewKeyDown(e);

@@ -93,6 +93,9 @@ public static class RightToLeftWindowScenario
         Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)window.FindName("FooterCopyright")).FlowDirection);
         Capture(window, "ar-files");
         CheckSidebarChevron(window);
+        CheckAdvancedChevron(window);
+        CheckMenuArrow(window);
+        CheckDetailsArrows(FlowDirection.RightToLeft);
 
         CaptureLanguageMenu(window, "ar-language-menu");
 
@@ -125,6 +128,80 @@ public static class RightToLeftWindowScenario
 
         LocaleManager.Apply(Locale.EnUS);
         ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);
+        CheckAdvancedChevron(window);
+        CheckMenuArrow(window);
+        CheckDetailsArrows(FlowDirection.LeftToRight);
+    }
+
+    /// <summary>The arrow beside Advanced points down when the section is open, and toward the words beside it, the way
+    /// the language reads, when it is shut.</summary>
+    private static void CheckAdvancedChevron(MainWindow window)
+    {
+        var chevron = (System.Windows.Controls.TextBlock)window.FindName("AdvancedChevron");
+        bool mirrored = window.FlowDirection == FlowDirection.RightToLeft;
+        Assert.Equal("", chevron.Text);
+        bool flipped = chevron.RenderTransform.Value.M11 < 0;
+        Assert.Equal(mirrored, flipped);
+        Assert.Equal(new Point(0.5, 0.5), chevron.RenderTransformOrigin);
+    }
+
+    /// <summary>A submenu's arrow points to the side the submenu opens on.</summary>
+    private static void CheckMenuArrow(MainWindow window)
+    {
+        var submenu = new System.Windows.Controls.MenuItem { Header = "Submenu" };
+        submenu.Items.Add(new System.Windows.Controls.MenuItem { Header = "Item" });
+        var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = window };
+        menu.Items.Add(submenu);
+        menu.IsOpen = true;
+        ShellWindowFixture.PumpUntil(() => menu.IsLoaded && submenu.Template?.FindName("SubArrow", submenu) != null);
+        var arrow = (System.Windows.Controls.TextBlock)submenu.Template.FindName("SubArrow", submenu);
+        Assert.Equal(window.FlowDirection == FlowDirection.RightToLeft ? "" : "", arrow.Text);
+        menu.IsOpen = false;
+    }
+
+    /// <summary>The process, service and event details windows step through the list with two buttons and the Left and
+    /// Right keys. The button further right points right, the Right key presses it, and its tooltip names that key.</summary>
+    private static void CheckDetailsArrows(FlowDirection expected)
+    {
+        EventLogEntryInfo Event(string source) => new EventLogEntryInfo("Application", "Information", new DateTime(2026, 1, 1),
+            source, 1, "", "Message", "", "", "", "", "", "", "", "", "<Event/>");
+        foreach (Window dialog in new Window[]
+        {
+            new ProcessDetailsDialog(new[] { new ProcessInfo(41) { Name = "One" }, new ProcessInfo(42) { Name = "Two" }, new ProcessInfo(43) { Name = "Three" } }, 1),
+            new ServiceDetailsDialog(new[] { new ServiceInfo("One"), new ServiceInfo("Two"), new ServiceInfo("Three") }, 1),
+            new EventDetailsDialog(new[] { Event("One"), Event("Two"), Event("Three") }, 1),
+        })
+        {
+            string name = dialog.GetType().Name;
+            dialog.WindowStartupLocation = WindowStartupLocation.Manual;
+            dialog.Left = dialog.Top = -24000;
+            dialog.ShowActivated = false;
+            dialog.ShowInTaskbar = false;
+            dialog.Show();
+            dialog.UpdateLayout();
+            try
+            {
+                Assert.Equal(expected, dialog.FlowDirection);
+                var back = (System.Windows.Controls.Button)dialog.FindName("PrevBtn");
+                var on = (System.Windows.Controls.Button)dialog.FindName("NextBtn");
+                bool onIsRight = on.PointToScreen(new Point(on.ActualWidth / 2, 0)).X > back.PointToScreen(new Point(back.ActualWidth / 2, 0)).X;
+                Assert.Equal(expected == FlowDirection.LeftToRight, onIsRight);
+                Capture(dialog, name + (onIsRight ? "-en" : "-ar"));
+                Assert.Equal((name, onIsRight ? "" : ""), (name, (string)back.Content));
+                Assert.Equal((name, onIsRight ? "" : ""), (name, (string)on.Content));
+                Assert.Contains(onIsRight ? "(Left arrow)" : "(Right arrow)", (string)back.ToolTip);
+                Assert.Contains(onIsRight ? "(Right arrow)" : "(Left arrow)", (string)on.ToolTip);
+
+                // From the middle of three, Right goes to the last when it presses Next and to the first when it
+                // presses Previous, and the button that ran out is the one that greys out.
+                var source = PresentationSource.FromVisual(dialog);
+                dialog.RaiseEvent(new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, source, 0, System.Windows.Input.Key.Right)
+                    { RoutedEvent = System.Windows.Input.Keyboard.PreviewKeyDownEvent });
+                Assert.Equal((name, !onIsRight), (name, on.IsEnabled));
+                Assert.Equal((name, onIsRight), (name, back.IsEnabled));
+            }
+            finally { dialog.Close(); }
+        }
     }
 
     /// <summary>The folder tree's chevron points where the tree goes on screen, open and shut, and a live language

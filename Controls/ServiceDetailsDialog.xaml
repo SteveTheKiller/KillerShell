@@ -81,10 +81,10 @@
                     </StackPanel>
                     <StackPanel x:Name="NavPanel" Orientation="Horizontal" VerticalAlignment="Center"
                                 HorizontalAlignment="Right" Margin="0,0,40,0">
-                        <Button x:Name="PrevBtn" Content="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                        <Button x:Name="PrevBtn" icons:SideArrow.Glyph="&#xE76B;" FontFamily="Segoe MDL2 Assets" FontSize="13"
                                 Width="26" Height="26" Padding="0" Style="{StaticResource SurfaceButton}"
                                 ToolTip="{DynamicResource Str_TT_SvcPrev}" Margin="0,0,4,0" Click="Prev_Click"/>
-                        <Button x:Name="NextBtn" Content="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                        <Button x:Name="NextBtn" icons:SideArrow.Glyph="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="13"
                                 Width="26" Height="26" Padding="0" Style="{StaticResource SurfaceButton}"
                                 ToolTip="{DynamicResource Str_TT_SvcNext}" Click="Next_Click"/>
                     </StackPanel>
