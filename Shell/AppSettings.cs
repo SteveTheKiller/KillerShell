@@ -102,11 +102,12 @@ namespace KillerShell.Shell
             bool on = TaskbarSwitch.IsOn, allowed = on || TaskbarSwitch.CanTurnOn;
             dlg.TaskbarBox.IsChecked = on;
             dlg.TaskbarBox.IsEnabled = allowed;
-            dlg.TaskbarNote.Text = Loc(allowed ? "Str_Taskbar_Keyboard" : "Str_Taskbar_NotAdmin");
+            dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
+            dlg.TaskbarNote.Visibility = dlg.TaskbarNote.Text.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
             System.Windows.Automation.AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
 
             dlg.TaskbarScreens.Children.Clear();
-            var screens = DesktopNative.Screens();
+            var screens = BarScreens.Connected();
             if (!on || screens.Count < 2) return;
             var chosen = BarScreens.Pick(screens, App.GetSetting(BarScreens.Setting));
             foreach (var screen in screens.OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase))
@@ -119,14 +120,14 @@ namespace KillerShell.Shell
                     Content = new TextBlock
                     {
                         Text = string.Format(Loc(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),
-                            screen.Device.TrimStart('\\', '.').Replace("DISPLAY", ""), width + " x " + height),
+                            screen.Device.TrimStart('\\', '.').Replace("DISPLAY", ""), Services.BidiText.Isolate(width + " x " + height)),
                         TextWrapping = TextWrapping.Wrap,
                     },
                 };
                 box.SetResourceReference(ForegroundProperty, "TextBrush");
                 // The taskbar watches the settings and moves by itself (Desktop/Bars.cs).
                 void Choose(object? _, RoutedEventArgs __) => App.SetSetting(BarScreens.Setting, BarScreens.Choose(
-                    DesktopNative.Screens(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
+                    BarScreens.Connected(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
                 box.Checked += Choose;
                 box.Unchecked += Choose;
                 dlg.TaskbarScreens.Children.Add(box);

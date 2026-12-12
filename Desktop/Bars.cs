@@ -37,13 +37,11 @@ namespace KillerShell.Desktop
             SettingsWatch.Start(App.RegKey, Ask);
             ShowBars();
 
-            // Win+Alt+S. Win+T is Windows' own taskbar, and Win+Alt+T belongs to its Game Bar. Again
-            // moves to the next bar.
-            const int Hotkey = 0x312, AltWindowsOnce = 0x4009;
-            DesktopNative.RegisterHotKey(IntPtr.Zero, 1, AltWindowsOnce, 'S');
+            // Pressed again, the shortcut moves to the next bar.
+            BarShortcut.Claim();
             ComponentDispatcher.ThreadPreprocessMessage += (ref MSG message, ref bool handled) =>
             {
-                if (message.message != Hotkey || Open.Count == 0) return;
+                if (message.message != BarShortcut.Message || Open.Count == 0) return;
                 int current = Open.FindIndex(bar => bar.IsActive);
                 Open[(current + 1) % Open.Count].TakeKeyboard();
                 handled = true;

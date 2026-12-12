@@ -9,6 +9,9 @@ namespace KillerShell.Desktop
     {
         internal const string Setting = "TaskbarScreens";
 
+        /// <summary>The screens App Settings offers. The tests put their own here.</summary>
+        internal static Func<IReadOnlyList<DesktopNative.Screen>> Connected = DesktopNative.Screens;
+
         /// <summary>The chosen screens that are connected. Until one is chosen, every screen but the
         /// main one, where the Windows taskbar is, or the only screen there is.</summary>
         internal static IReadOnlyList<DesktopNative.Screen> Pick(IReadOnlyList<DesktopNative.Screen> connected, string? saved)

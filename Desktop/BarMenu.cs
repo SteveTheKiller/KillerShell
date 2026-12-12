@@ -17,12 +17,14 @@ namespace KillerShell.Desktop
 
         internal BarMenu()
         {
-            var icon = new Controls.AppIcon { Width = 24, Height = 24 };
+            // The shell nearly fills the bar, with two pixels above and below it.
+            const double Edge = 2, IconSize = BarWindow.BarHeight - 2 * Edge;
+            var icon = new Controls.AppIcon { Width = IconSize, Height = IconSize };
             Controls.DialogChrome.SetTitleIcon(icon);
             Content = icon;
-            Width = 40;
+            Width = IconSize + 2 * Edge;
             Padding = new Thickness(0);
-            Margin = new Thickness(4);
+            Margin = new Thickness(Edge);
             HorizontalContentAlignment = HorizontalAlignment.Center;
             ToolTip = "KillerShell";
             AutomationProperties.SetName(this, "KillerShell");
