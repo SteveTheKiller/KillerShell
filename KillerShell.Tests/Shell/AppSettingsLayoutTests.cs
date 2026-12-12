@@ -54,7 +54,8 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
-            Assert.Same(Named(dialog, "SettingsLeft"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarScreens" }).Parent);
+            Assert.Same(Named(dialog, "SettingsLeft"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarScreens",
+                "TaskbarLook", "TaskbarSameAccent", "TaskbarAccents" }).Parent);
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
@@ -70,10 +71,12 @@ namespace KillerShell.Tests.Shell
             XElement left = Named(dialog, "SettingsLeft");
             Assert.Same(body, left.Parent);
             Assert.Same(left, Named(dialog, "BehaviorRows").Parent);
-            Assert.Same(left, Named(dialog, "StartupRows").Parent);
+            XElement right = Named(dialog, "SettingsRight");
+            Assert.Same(body, right.Parent);
+            Assert.Equal("2", (string?)right.Attribute("Grid.Column"));
+            Assert.Same(right, Named(dialog, "StartupRows").Parent);
             XElement assoc = Named(dialog, "AssocRows");
-            Assert.Same(body, assoc.Parent);
-            Assert.Equal("2", (string?)assoc.Attribute("Grid.Column"));
+            Assert.Same(right, assoc.Parent);
             Assert.Same(assoc, Named(dialog, "AssocStatus").Parent);
 
             XElement clear = Named(dialog, "ClearDataButton");

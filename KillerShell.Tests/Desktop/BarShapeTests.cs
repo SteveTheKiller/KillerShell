@@ -1,0 +1,64 @@
+using System;
+using System.Collections.Generic;
+using KillerShell.Desktop;
+using Xunit;
+
+namespace KillerShell.Tests.Desktop;
+
+/// <summary>The taskbar's size, screen edge and accent as they are saved and read back.</summary>
+public sealed class BarShapeTests
+{
+    private static BarShape Read(string? edge, string? size)
+        => BarShape.Read(name => name == BarShape.EdgeSetting ? edge : name == BarShape.SizeSetting ? size : null);
+
+    private static BarEdge Edge(string name) => (BarEdge)Enum.Parse(typeof(BarEdge), name);
+
+    [Fact]
+    public void WithNothingSavedItIsTheBottomEdge()
+        => Assert.Equal(new BarShape(BarEdge.Bottom, 40), Read(null, null));
+
+    [Theory]
+    [InlineData("Left", "64", "Left", 64)]
+    [InlineData("Top", "32", "Top", 32)]
+    [InlineData("Right", "5", "Right", 32)]
+    [InlineData("Right", "900", "Right", 72)]
+    [InlineData("7", "tall", "Bottom", 40)]
+    [InlineData("Middle", "", "Bottom", 40)]
+    public void ADamagedSettingNeverBreaksTheBar(string edge, string size, string readEdge, int readSize)
+        => Assert.Equal(new BarShape(Edge(readEdge), readSize), Read(edge, size));
+
+    [Theory]
+    [InlineData("Left", -1920, 0, -1860, 1080)]
+    [InlineData("Top", -1920, 0, 0, 60)]
+    [InlineData("Right", -60, 0, 0, 1080)]
+    [InlineData("Bottom", -1920, 1020, 0, 1080)]
+    public void TheStripSitsOnItsEdgeOfAScreenLeftOfTheMainOne(string edge, int left, int top, int right, int bottom)
+    {
+        var strip = new BarShape(Edge(edge), 40).Strip(new DesktopNative.Rect { Left = -1920, Top = 0, Right = 0, Bottom = 1080 }, 60);
+        Assert.Equal((left, top, right, bottom), (strip.Left, strip.Top, strip.Right, strip.Bottom));
+    }
+
+    [Fact]
+    public void TheBarsOwnAccentStandsInForEveryThemesAccent()
+    {
+        var saved = new Dictionary<string, string> { [BarAccent.Setting] = "Teal", ["DarkAccent"] = "Red", ["Theme"] = "Light" };
+        string? Saved(string name) => saved.TryGetValue(name, out var value) ? value : null;
+        Assert.Equal("Teal", BarAccent.Read("DarkAccent", Saved));
+        Assert.Equal("Teal", BarAccent.Read("TrashPolkaAccent", Saved));
+        Assert.Equal("Light", BarAccent.Read("Theme", Saved));
+
+        // Cleared or damaged, each theme goes back to the windows' accent.
+        saved[BarAccent.Setting] = "";
+        Assert.Equal("Red", BarAccent.Read("DarkAccent", Saved));
+        saved[BarAccent.Setting] = "Plaid";
+        Assert.Equal("Red", BarAccent.Read("DarkAccent", Saved));
+    }
+
+    [Fact]
+    public void AThemeWithNoSavedAccentStillAnswersWithOne()
+    {
+        // ThemeManager keeps the accent it last had when nothing is saved, which would leave the bar's own one on.
+        Assert.NotNull(BarAccent.Read("BlackAccent", _ => null));
+        Assert.Equal("Purple", BarAccent.Read("98SEAccent", name => name == "SE98Accent" ? "Purple" : null));
+    }
+}

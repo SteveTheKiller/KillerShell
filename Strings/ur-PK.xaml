@@ -395,7 +395,22 @@
     <sys:String x:Key="Str_Settings_Startup">آغاز</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">ٹاسک بار</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell ٹاسک بار دکھائیں</sys:String>
-    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S کی بورڈ کو اس پر لے جاتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X کی بورڈ کو اس پر لے جاتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Color_Red">سرخ</sys:String>
+    <sys:String x:Key="Str_Color_Orange">نارنجی</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">پیلا</sys:String>
+    <sys:String x:Key="Str_Color_Green">سبز</sys:String>
+    <sys:String x:Key="Str_Color_Teal">ٹیل</sys:String>
+    <sys:String x:Key="Str_Color_Blue">نیلا</sys:String>
+    <sys:String x:Key="Str_Color_Purple">جامنی</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">میجنٹا</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">سائز</sys:String>
+    <sys:String x:Key="Str_Taskbar_Edge">اسکرین کا کنارہ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Left">بایاں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Top">اوپری</sys:String>
+    <sys:String x:Key="Str_Taskbar_Right">دایاں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Bottom">نچلا</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAccent">ونڈوز کے نمایاں رنگ جیسا رکھیں</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">اسے KillerShell کی ایسی ونڈو سے آن کریں جو ایڈمنسٹریٹر کے طور پر نہ چل رہی ہو۔</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">مانیٹر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">مانیٹر {0} (مرکزی)، {1}</sys:String>
@@ -676,8 +691,8 @@
     <sys:String x:Key="Str_Proc_DetailsTitle">پروسیس کی تفصیلات</sys:String>
     <sys:String x:Key="Str_Proc_DetailsParentPid">پیرنٹ PID</sys:String>
     <sys:String x:Key="Str_Proc_DetailsStartTime">آغاز کا وقت</sys:String>
-    <sys:String x:Key="Str_TT_ProcPrev">پچھلا پروسیس  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_ProcNext">اگلا پروسیس  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcPrev">پچھلا پروسیس  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcNext">اگلا پروسیس  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">تفصیلات کاپی کریں  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">بند کریں  (Esc)</sys:String>
 
@@ -709,8 +724,8 @@
     <sys:String x:Key="Str_Svc_RefreshFailed">سروس کی فہرست ریفریش نہیں ہو سکی: {0}</sys:String>
     <sys:String x:Key="Str_Svc_Loading">سروس کی فہرست لوڈ ہو رہی ہے...</sys:String>
     <sys:String x:Key="Str_Svc_DetailsTitle">سروس کی تفصیلات</sys:String>
-    <sys:String x:Key="Str_TT_SvcPrev">پچھلی سروس  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_SvcNext">اگلی سروس  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcPrev">پچھلی سروس  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcNext">اگلی سروس  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_SvcCopyDetails">تفصیلات کاپی کریں  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_SvcClose">بند کریں  (Esc)</sys:String>
 
@@ -1032,8 +1047,8 @@
     <sys:String x:Key="Str_Evt_ViewFormatted">فارمیٹ شدہ دیکھیں</sys:String>
     <sys:String x:Key="Str_Evt_SearchOnline">اس ایونٹ کو آن لائن تلاش کریں</sys:String>
     <sys:String x:Key="Str_Btn_Close">بند کریں</sys:String>
-    <sys:String x:Key="Str_TT_EvtPrev">پچھلا ایونٹ  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_EvtNext">اگلا ایونٹ  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtPrev">پچھلا ایونٹ  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtNext">اگلا ایونٹ  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">خام XML دیکھیں  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewFormatted">فارمیٹ شدہ دیکھیں  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtSearchOnline">اس ایونٹ کو آن لائن تلاش کریں  (Alt+S)</sys:String>

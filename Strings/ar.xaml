@@ -395,7 +395,22 @@
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">شريط المهام</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">إظهار شريط مهام KillerShell</sys:String>
-    <sys:String x:Key="Str_Taskbar_Keyboard">ينقل Win+Alt+S لوحة المفاتيح إليه.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">ينقل Win+Alt+X لوحة المفاتيح إليه.</sys:String>
+    <sys:String x:Key="Str_Color_Red">أحمر</sys:String>
+    <sys:String x:Key="Str_Color_Orange">برتقالي</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">أصفر</sys:String>
+    <sys:String x:Key="Str_Color_Green">أخضر</sys:String>
+    <sys:String x:Key="Str_Color_Teal">أزرق مخضر</sys:String>
+    <sys:String x:Key="Str_Color_Blue">أزرق</sys:String>
+    <sys:String x:Key="Str_Color_Purple">أرجواني</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">أرجواني فاتح</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">الحجم</sys:String>
+    <sys:String x:Key="Str_Taskbar_Edge">حافة الشاشة</sys:String>
+    <sys:String x:Key="Str_Taskbar_Left">اليسرى</sys:String>
+    <sys:String x:Key="Str_Taskbar_Top">العلوية</sys:String>
+    <sys:String x:Key="Str_Taskbar_Right">اليمنى</sys:String>
+    <sys:String x:Key="Str_Taskbar_Bottom">السفلية</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAccent">مطابقة لون التمييز في النوافذ</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">شغّل هذا الخيار من نافذة KillerShell لا تعمل كمسؤول.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">الشاشة {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">الشاشة {0} (الرئيسية)، {1}</sys:String>
@@ -676,8 +691,8 @@
     <sys:String x:Key="Str_Proc_DetailsTitle">تفاصيل العملية</sys:String>
     <sys:String x:Key="Str_Proc_DetailsParentPid">PID الأصلي</sys:String>
     <sys:String x:Key="Str_Proc_DetailsStartTime">وقت البدء</sys:String>
-    <sys:String x:Key="Str_TT_ProcPrev">العملية السابقة  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_ProcNext">العملية التالية  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcPrev">العملية السابقة  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcNext">العملية التالية  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">نسخ التفاصيل  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">إغلاق  (Esc)</sys:String>
 
@@ -709,8 +724,8 @@
     <sys:String x:Key="Str_Svc_RefreshFailed">تعذّر تحديث قائمة الخدمات: {0}</sys:String>
     <sys:String x:Key="Str_Svc_Loading">جارٍ تحميل قائمة الخدمات...</sys:String>
     <sys:String x:Key="Str_Svc_DetailsTitle">تفاصيل الخدمة</sys:String>
-    <sys:String x:Key="Str_TT_SvcPrev">الخدمة السابقة  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_SvcNext">الخدمة التالية  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcPrev">الخدمة السابقة  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcNext">الخدمة التالية  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_SvcCopyDetails">نسخ التفاصيل  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_SvcClose">إغلاق  (Esc)</sys:String>
 
@@ -1032,8 +1047,8 @@
     <sys:String x:Key="Str_Evt_ViewFormatted">عرض منسّق</sys:String>
     <sys:String x:Key="Str_Evt_SearchOnline">البحث عن هذا الحدث عبر الإنترنت</sys:String>
     <sys:String x:Key="Str_Btn_Close">إغلاق</sys:String>
-    <sys:String x:Key="Str_TT_EvtPrev">الحدث السابق  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_EvtNext">الحدث التالي  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtPrev">الحدث السابق  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtNext">الحدث التالي  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">عرض XML الخام  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewFormatted">عرض منسّق  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtSearchOnline">البحث عن هذا الحدث عبر الإنترنت  (Alt+S)</sys:String>

@@ -22,7 +22,6 @@ namespace KillerShell.Desktop
 
         internal const int AbmNew = 0, AbmRemove = 1, AbmQueryPos = 2, AbmSetPos = 3;
         internal const int AbnPosChanged = 1, AbnFullScreenApp = 2;
-        internal const int EdgeBottom = 3;
 
         [StructLayout(LayoutKind.Sequential)]
         internal struct AppBarData

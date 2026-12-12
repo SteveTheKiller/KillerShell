@@ -10,20 +10,32 @@ using KillerShell.Services;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>One bar's window buttons, all the same width. They narrow together as windows open, so
-    /// every one stays on the bar.</summary>
+    /// <summary>One bar's window buttons, all the same length along the bar. They shorten together as
+    /// windows open, so every one stays on the bar. An upright bar shows their icons alone.</summary>
     internal sealed class TaskStrip : Panel
     {
-        private const double WidestButton = 190;
+        private const double LongestButton = 190;
 
         private readonly WindowIcons _icons;
         private readonly Dictionary<IntPtr, Button> _buttons = [];
+        private BarShape _shape = null!;
         private IntPtr _inFront;
 
         internal TaskStrip(WindowIcons icons)
         {
             _icons = icons;
             ClipToBounds = true;
+        }
+
+        internal BarShape Shape
+        {
+            set
+            {
+                _shape = value;
+                foreach (var button in _buttons.Values) Fit(button);
+                RefreshIcons();
+                InvalidateMeasure();
+            }
         }
 
         internal void Show(IReadOnlyList<OpenWindow> windows, IntPtr inFront)
@@ -56,7 +68,7 @@ namespace KillerShell.Desktop
 
         private Button NewButton(IntPtr window)
         {
-            var icon = new Image { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
+            var icon = new Image { VerticalAlignment = VerticalAlignment.Center };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
             var title = new TextBlock { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
             var row = new DockPanel();
@@ -73,14 +85,24 @@ namespace KillerShell.Desktop
                 WindowControl.Close(window);
                 e.Handled = true;
             };
+            Fit(button);
             AskForIcon(window, button);
             return button;
+        }
+
+        private void Fit(Button button)
+        {
+            var row = (DockPanel)button.Content;
+            var icon = (Image)row.Children[0];
+            icon.Width = icon.Height = _shape.IconSize;
+            row.Children[1].Visibility = _shape.Upright ? Visibility.Collapsed : Visibility.Visible;
+            button.FontSize = _shape.TextSize;
         }
 
         private void AskForIcon(IntPtr window, Button button)
         {
             double scale = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
-            _icons.Ask(window, (int)Math.Round(16 * scale), found => Dispatcher.BeginInvoke(new Action(() =>
+            _icons.Ask(window, (int)Math.Round(_shape.IconSize * scale), found => Dispatcher.BeginInvoke(new Action(() =>
                 ((Image)((DockPanel)button.Content).Children[0]).Source = found)));
         }
 
@@ -97,23 +119,29 @@ namespace KillerShell.Desktop
             }
         }
 
-        private double ButtonWidth(double room)
-            => InternalChildren.Count == 0 || double.IsInfinity(room) ? WidestButton : Math.Min(WidestButton, room / InternalChildren.Count);
+        /// <summary>One button's size in the room there is. An upright bar's are square while they fit.</summary>
+        private Size ButtonSize(Size room)
+        {
+            double along = _shape.Upright ? room.Height : room.Width, longest = _shape.Upright ? _shape.Size : LongestButton;
+            double length = InternalChildren.Count == 0 || double.IsInfinity(along) ? longest : Math.Min(longest, along / InternalChildren.Count);
+            return _shape.Upright ? new Size(room.Width, length) : new Size(length, room.Height);
+        }
 
         protected override Size MeasureOverride(Size available)
         {
-            double width = ButtonWidth(available.Width);
-            foreach (UIElement child in InternalChildren) child.Measure(new Size(width, available.Height));
-            return new Size(width * InternalChildren.Count, 0);
+            var each = ButtonSize(available);
+            foreach (UIElement child in InternalChildren) child.Measure(each);
+            return _shape.Upright ? new Size(0, each.Height * InternalChildren.Count) : new Size(each.Width * InternalChildren.Count, 0);
         }
 
         protected override Size ArrangeOverride(Size final)
         {
-            double width = ButtonWidth(final.Width), left = 0;
+            var place = new Rect(ButtonSize(final));
             foreach (UIElement child in InternalChildren)
             {
-                child.Arrange(new Rect(left, 0, width, final.Height));
-                left += width;
+                child.Arrange(place);
+                if (_shape.Upright) place.Y += place.Height;
+                else place.X += place.Width;
             }
             return final;
         }

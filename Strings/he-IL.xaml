@@ -395,7 +395,22 @@
     <sys:String x:Key="Str_Settings_Startup">הפעלה</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">שורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">הצגת שורת המשימות של KillerShell</sys:String>
-    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S מעביר אליה את המקלדת.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X מעביר אליה את המקלדת.</sys:String>
+    <sys:String x:Key="Str_Color_Red">אדום</sys:String>
+    <sys:String x:Key="Str_Color_Orange">כתום</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">צהוב</sys:String>
+    <sys:String x:Key="Str_Color_Green">ירוק</sys:String>
+    <sys:String x:Key="Str_Color_Teal">טורקיז</sys:String>
+    <sys:String x:Key="Str_Color_Blue">כחול</sys:String>
+    <sys:String x:Key="Str_Color_Purple">סגול</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">מגנטה</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">גודל</sys:String>
+    <sys:String x:Key="Str_Taskbar_Edge">קצה המסך</sys:String>
+    <sys:String x:Key="Str_Taskbar_Left">שמאל</sys:String>
+    <sys:String x:Key="Str_Taskbar_Top">למעלה</sys:String>
+    <sys:String x:Key="Str_Taskbar_Right">ימין</sys:String>
+    <sys:String x:Key="Str_Taskbar_Bottom">למטה</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAccent">התאמה לצבע ההדגשה של החלונות</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">יש להפעיל זאת מחלון KillerShell שאינו פועל כמנהל מערכת.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">צג {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">צג {0} (ראשי), {1}</sys:String>
@@ -676,8 +691,8 @@
     <sys:String x:Key="Str_Proc_DetailsTitle">פרטי התהליך</sys:String>
     <sys:String x:Key="Str_Proc_DetailsParentPid">PID של תהליך האב</sys:String>
     <sys:String x:Key="Str_Proc_DetailsStartTime">שעת התחלה</sys:String>
-    <sys:String x:Key="Str_TT_ProcPrev">התהליך הקודם  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_ProcNext">התהליך הבא  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcPrev">התהליך הקודם  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcNext">התהליך הבא  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">העתקת הפרטים  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">סגירה  (Esc)</sys:String>
 
@@ -709,8 +724,8 @@
     <sys:String x:Key="Str_Svc_RefreshFailed">לא ניתן היה לרענן את רשימת השירותים: {0}</sys:String>
     <sys:String x:Key="Str_Svc_Loading">טוען את רשימת השירותים...</sys:String>
     <sys:String x:Key="Str_Svc_DetailsTitle">פרטי השירות</sys:String>
-    <sys:String x:Key="Str_TT_SvcPrev">השירות הקודם  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_SvcNext">השירות הבא  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcPrev">השירות הקודם  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcNext">השירות הבא  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_SvcCopyDetails">העתקת הפרטים  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_SvcClose">סגירה  (Esc)</sys:String>
 
@@ -1032,8 +1047,8 @@
     <sys:String x:Key="Str_Evt_ViewFormatted">הצגה מעוצבת</sys:String>
     <sys:String x:Key="Str_Evt_SearchOnline">חיפוש האירוע הזה באינטרנט</sys:String>
     <sys:String x:Key="Str_Btn_Close">סגירה</sys:String>
-    <sys:String x:Key="Str_TT_EvtPrev">האירוע הקודם  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_EvtNext">האירוע הבא  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtPrev">האירוע הקודם  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtNext">האירוע הבא  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">הצגת XML גולמי  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewFormatted">הצגה מעוצבת  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtSearchOnline">חיפוש האירוע הזה באינטרנט  (Alt+S)</sys:String>

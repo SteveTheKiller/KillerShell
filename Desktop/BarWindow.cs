@@ -11,12 +11,14 @@ using KillerShell.Controls;
 namespace KillerShell.Desktop
 {
     /// <summary>
-    /// The taskbar on one screen. It claims the screen's bottom edge, so maximized windows stop above
-    /// it, and it never takes the focus from the window being typed in.
+    /// The taskbar on one screen. It claims an edge of the screen, so maximized windows stop at it, and
+    /// it never takes the focus from the window being typed in.
     /// </summary>
     internal sealed class BarWindow : Window
     {
-        internal const double BarHeight = 40;
+        /// <summary>True on the left and right edges. BarStyles.xaml turns the buttons by it.</summary>
+        internal static readonly DependencyProperty UprightProperty =
+            DependencyProperty.Register("Upright", typeof(bool), typeof(BarWindow), new PropertyMetadata(false));
 
         private const int AppBarMessage = 0x8001;   // WM_APP + 1
         private const int WmMouseActivate = 0x21, WmDpiChanged = 0x2E0, WmDisplayChange = 0x7E;
@@ -26,9 +28,11 @@ namespace KillerShell.Desktop
 
         private readonly TaskStrip _tasks;
         private readonly BarMenu _menu;
+        private readonly BarClock _clock;
+        private BarShape _shape = null!;
         private IntPtr _handle, _monitor, _before;
 
-        internal BarWindow(DesktopNative.Screen screen, WindowIcons icons)
+        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons)
         {
             ScreenId = screen.Id;
             _monitor = screen.Handle;
@@ -42,10 +46,11 @@ namespace KillerShell.Desktop
             UseLayoutRounding = true;
             SnapsToDevicePixels = true;
             WindowStartupLocation = WindowStartupLocation.Manual;
-            Left = screen.Bounds.Left;
-            Top = screen.Bounds.Bottom - BarHeight;
-            Height = BarHeight;
-            Width = 400;
+            var start = shape.Strip(screen.Bounds, shape.Size);   // until Place has asked Windows
+            Left = start.Left;
+            Top = start.Top;
+            Width = start.Width;
+            Height = start.Height;
             SetResourceReference(BackgroundProperty, "BackgroundBrush");
 
             var face = new Border();
@@ -56,13 +61,12 @@ namespace KillerShell.Desktop
             grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
             grain.SetResourceReference(OpacityProperty, "GrainOpacity");
             _menu = new BarMenu();
-            DockPanel.SetDock(_menu, Dock.Left);
-            var clock = new BarClock();
-            DockPanel.SetDock(clock, Dock.Right);
+            _clock = new BarClock();
             _tasks = new TaskStrip(icons);
+            Take(shape);
             var row = new DockPanel();
             row.Children.Add(_menu);
-            row.Children.Add(clock);
+            row.Children.Add(_clock);
             row.Children.Add(_tasks);
             var layers = new Grid();
             layers.Children.Add(grain);
@@ -70,7 +74,7 @@ namespace KillerShell.Desktop
             face.Child = layers;
             Content = face;
 
-            // Left, Right and Tab go round the bar, and Escape goes back to where the keyboard was.
+            // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
             KeyboardNavigation.SetTabNavigation(row, KeyboardNavigationMode.Cycle);
             PreviewKeyDown += (_, e) =>
@@ -115,19 +119,34 @@ namespace KillerShell.Desktop
             Place();
         }
 
-        /// <summary>Asks Windows for the edge and moves there. Windows lifts the bar past its own
-        /// taskbar when there is one on this screen.</summary>
-        internal void Place()
+        /// <summary>Takes a size and edge chosen in App Settings, and moves there.</summary>
+        internal void Place(BarShape shape)
+        {
+            if (shape != _shape) Take(shape);
+            Place();
+        }
+
+        private void Take(BarShape shape)
+        {
+            _shape = shape;
+            SetValue(UprightProperty, shape.Upright);
+            DockPanel.SetDock(_menu, shape.Upright ? Dock.Top : Dock.Left);
+            DockPanel.SetDock(_clock, shape.Upright ? Dock.Bottom : Dock.Right);
+            _menu.Shape = _tasks.Shape = _clock.Shape = shape;
+        }
+
+        /// <summary>Asks Windows for the edge and moves there. Windows moves the bar in past its own
+        /// taskbar when both are on one edge. Asking for another edge gives the old one back.</summary>
+        private void Place()
         {
             var screen = DesktopNative.Screens().FirstOrDefault(s => s.Id == ScreenId);
             if (screen == null || _handle == IntPtr.Zero) return;   // unplugged; Bars.cs is about to close this one
             _monitor = screen.Handle;
-            int height = (int)Math.Round(BarHeight * DesktopNative.ScaleOf(_handle));
+            int thickness = (int)Math.Round(_shape.Size * DesktopNative.ScaleOf(_handle));
             var data = Data();
-            data.Bounds = screen.Bounds;
-            data.Bounds.Top = data.Bounds.Bottom - height;
+            data.Bounds = _shape.Strip(screen.Bounds, thickness);
             DesktopNative.SHAppBarMessage(DesktopNative.AbmQueryPos, ref data);
-            data.Bounds.Top = data.Bounds.Bottom - height;
+            data.Bounds = _shape.Strip(data.Bounds, thickness);
             DesktopNative.SHAppBarMessage(DesktopNative.AbmSetPos, ref data);
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, data.Bounds.Left, data.Bounds.Top, data.Bounds.Width, data.Bounds.Height, 0x10);
         }
@@ -160,7 +179,7 @@ namespace KillerShell.Desktop
             Size = Marshal.SizeOf(typeof(DesktopNative.AppBarData)),
             Window = _handle,
             Callback = AppBarMessage,
-            Edge = DesktopNative.EdgeBottom,
+            Edge = (int)_shape.Edge,
         };
     }
 }

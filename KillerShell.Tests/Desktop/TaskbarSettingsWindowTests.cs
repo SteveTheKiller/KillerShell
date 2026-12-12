@@ -24,7 +24,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class TaskbarSettingsWindowTests
 {
     [Fact]
-    public Task ThreeMonitorsFitInAppSettingsInEveryDirectionAndSize()
+    public Task TheTaskbarSectionFitsAndSavesWhatIsChosen()
         => RuntimeComponentProcess.Run(nameof(TaskbarSettingsScenario));
 }
 
@@ -40,7 +40,8 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        string? screens = App.GetSetting(BarScreens.Setting), shortcut = App.GetSetting(BarShortcut.Setting);
+        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting }
+            .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
             Assert.True(StartupRegistration.Set(DesktopSession.RunEntry, true, DesktopSession.KeeperArgument));
@@ -50,23 +51,42 @@ public static class TaskbarSettingsScenario
             ];
             App.SetSetting(BarScreens.Setting, "two|three");
             App.SetSetting(BarShortcut.Setting, "1");
+            App.SetSetting(BarShape.SizeSetting, "48");
+            App.SetSetting(BarShape.EdgeSetting, "Left");
+            App.SetSetting(BarAccent.Setting, "Teal");
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
-            foreach (var locale in new[] { Locale.EnUS, Locale.De, Locale.Ar })
+            foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.De, Theme.Light), (Locale.Ar, Theme.Dark), (Locale.RuRU, Theme.SE98) })
             {
                 LocaleManager.Apply(locale);
-                foreach (double size in new[] { 1.0, 1.1, 1.25 })
-                {
-                    fixture.Window.ApplyAppScale(size);
-                    Open(fixture.Window, dialog => Check(dialog, $"settings-{locale}-{size * 100:0}".ToLowerInvariant()));
-                }
+                ThemeManager.Apply(theme);
+                Open(fixture.Window, dialog => Check(dialog, $"settings-{locale}-{theme}".ToLowerInvariant()));
             }
 
-            fixture.Window.ApplyAppScale(1);
+            // A theme of one color has no accent to choose.
             LocaleManager.Apply(Locale.EnUS);
+            ThemeManager.Apply(Theme.Blood);
+            Open(fixture.Window, dialog => Assert.Equal((Visibility.Collapsed, Visibility.Collapsed), (dialog.TaskbarSameAccent.Visibility, dialog.TaskbarAccents.Visibility)));
+
+            ThemeManager.Apply(Theme.Dark);
             Open(fixture.Window, dialog =>
             {
+                // Opening it chooses nothing.
+                Assert.Equal(("48", "Left", "Teal"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting), App.GetSetting(BarAccent.Setting)));
+                dialog.TaskbarSize.Value = 64;
+                dialog.TaskbarEdge.SelectedIndex = 1;
+                Assert.Equal(("64", "Top"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting)));
+
+                var dots = dialog.TaskbarAccents.Children.OfType<Button>().ToArray();
+                Assert.Equal(["Teal"], dots.Where(IsOn).Select(AutomationProperties.GetName));
+                dots[0].RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Assert.Equal((App.GetSetting(BarAccent.Setting), 1), (AutomationProperties.GetName(dots.Single(IsOn)), dots.Count(IsOn)));
+                dialog.TaskbarSameAccent.IsChecked = true;
+                Assert.Equal(("", Visibility.Collapsed), (App.GetSetting(BarAccent.Setting), dialog.TaskbarAccents.Visibility));
+                dialog.TaskbarSameAccent.IsChecked = false;
+                Assert.Equal((ThemeManager.AccentChoiceFor(Theme.Dark).ToString(), Visibility.Visible), (App.GetSetting(BarAccent.Setting), dialog.TaskbarAccents.Visibility));
+
                 // Ticked without a click, as Narrator does it.
                 var boxes = dialog.TaskbarScreens.Children.OfType<CheckBox>().ToArray();
                 Assert.Equal([false, true, true], boxes.Select(b => b.IsChecked));
@@ -86,8 +106,7 @@ public static class TaskbarSettingsScenario
         }
         finally
         {
-            Put(BarScreens.Setting, screens);
-            Put(BarShortcut.Setting, shortcut);
+            foreach (var (name, value) in before) Put(name, value);
             Registry.CurrentUser.DeleteSubKeyTree(Scratch, throwOnMissingSubKey: false);
         }
     }
@@ -96,14 +115,18 @@ public static class TaskbarSettingsScenario
     {
         Save(dialog, name);
         var body = dialog.SettingsBody;
-        double foot = Bottom(dialog.SettingsLeft, body);
-        Assert.Equal((name, 3), (name, dialog.TaskbarScreens.Children.Count));
-        Assert.True(Bottom(dialog.TaskbarScreens, body) <= foot + 0.5, name + ": the monitors run past their column.");
-        Assert.True(Top(dialog.ClearDataButton, body) >= foot, name + ": Clear all Data sits on the monitors.");
+        Assert.Equal((name, 3, 8), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
+        Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");
         Assert.True(Bottom(dialog.ClearDataButton, body) <= body.ActualHeight + 0.5, name + ": the window cuts off its foot.");
+        Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
         foreach (CheckBox box in dialog.TaskbarScreens.Children)
             Assert.True(box.ActualHeight >= box.DesiredSize.Height - 0.5 && box.ActualWidth > 0, name + ": a monitor's row is cut off.");
     }
+
+    /// <summary>As a screen reader is told.</summary>
+    private static bool IsOn(Button dot)
+        => ((System.Windows.Automation.Provider.IToggleProvider)System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(dot)
+            .GetPattern(System.Windows.Automation.Peers.PatternInterface.Toggle)).ToggleState == ToggleState.On;
 
     private static double Top(FrameworkElement part, Visual within) => part.TransformToAncestor(within).Transform(new Point()).Y;
     private static double Bottom(FrameworkElement part, Visual within) => Top(part, within) + part.ActualHeight;

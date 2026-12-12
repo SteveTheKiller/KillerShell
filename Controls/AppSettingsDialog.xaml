@@ -102,8 +102,8 @@
                     </Grid>
                 </Border>
 
-                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and Startup on the left,
-                     File associations on the right. Clear all Data sits at the foot of the left column and
+                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and Taskbar on the left,
+                     Startup and File associations on the right, which keeps the two closest in height. Clear all Data sits at the foot of the left column and
                      Close, the default button Enter and Esc press, at the foot of the right one. Tab runs
                      down the left column, then the right. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
@@ -137,7 +137,40 @@
                             </CheckBox>
                         </StackPanel>
 
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <!-- The KillerShell taskbar. The rows under the first box show while it is on
+                             (Shell/TaskbarSettings.cs). -->
+                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="TaskbarRows">
+                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
+                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
+                            <Grid x:Name="TaskbarLook" Margin="24,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Size}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <Slider x:Name="TaskbarSize" Grid.Column="1" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
+                                <TextBlock x:Name="TaskbarSizeValue" Grid.Column="2" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
+                                           MinWidth="22" TextAlignment="Right"/>
+                                <TextBlock Grid.Row="2" Text="{DynamicResource Str_Taskbar_Edge}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
+                            </Grid>
+                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <WrapPanel x:Name="TaskbarAccents" Margin="44,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel x:Name="SettingsRight" Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
                         <StackPanel x:Name="StartupRows">
                             <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
@@ -154,41 +187,31 @@
                             </CheckBox>
                         </StackPanel>
 
-                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                        <StackPanel x:Name="TaskbarRows">
-                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
+                        <!-- File associations. Registering and DEFAULTING are two different things and this
+                             section keeps them apart: Register writes the ProgID, the Open With hints and the
+                             folder verbs; only Windows can promote KillerShell to the default, and only when the
+                             user says so in Settings. See Associations.cs for why forging UserChoice is not on
+                             the table. The buttons share the window's 12px button text. -->
+                        <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
+                        <StackPanel x:Name="AssocRows">
+                            <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
+                            <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsText}" Margin="0,0,0,2"/>
+                            <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
+                            <WrapPanel x:Name="AssocExtList" Margin="0,0,0,6"/>
+                            <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Style="{StaticResource SettingsText}"/>
+                            <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                                <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
-                            <!-- One box per monitor while the taskbar is on (Shell/AppSettings.cs). -->
-                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
+                            <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsText}" Margin="0,4,0,6"/>
+                            <WrapPanel>
+                                <!-- One button: Register while nothing is registered, Unregister once it is
+                                     (AssociationsCard.cs SyncAssocCard sets the label). -->
+                                <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
+                                        Content="{DynamicResource Str_Assoc_Register}"/>
+                                <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
+                                        Content="{DynamicResource Str_Assoc_OpenSettings}"/>
+                            </WrapPanel>
                         </StackPanel>
-                    </StackPanel>
-
-                    <!-- File associations. Registering and DEFAULTING are two different things and this
-                         column keeps them apart: Register writes the ProgID, the Open With hints and the
-                         folder verbs; only Windows can promote KillerShell to the default, and only when the
-                         user says so in Settings. See Associations.cs for why forging UserChoice is not on
-                         the table. The buttons share the window's 12px button text. -->
-                    <StackPanel x:Name="AssocRows" Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}"/>
-                        <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
-                        <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsText}" Margin="0,0,0,2"/>
-                        <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
-                        <WrapPanel x:Name="AssocExtList" Margin="0,0,0,6"/>
-                        <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Style="{StaticResource SettingsText}"/>
-                        <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
-                            <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
-                        </CheckBox>
-                        <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsText}" Margin="0,4,0,6"/>
-                        <WrapPanel>
-                            <!-- One button: Register while nothing is registered, Unregister once it is
-                                 (AssociationsCard.cs SyncAssocCard sets the label). -->
-                            <Button x:Name="AssocRegisterBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
-                                    Content="{DynamicResource Str_Assoc_Register}"/>
-                            <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
-                                    Content="{DynamicResource Str_Assoc_OpenSettings}"/>
-                        </WrapPanel>
                     </StackPanel>
 
                     <!-- Clear all Data, the window's one destructive action, is a button in the danger red

@@ -34,6 +34,14 @@
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
                     </Grid>
                     <ControlTemplate.Triggers>
+                        <!-- On an upright bar the line runs down the button's side. -->
+                        <DataTrigger Binding="{Binding Upright, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                            <Setter TargetName="line" Property="Width" Value="2"/>
+                            <Setter TargetName="line" Property="Height" Value="Auto"/>
+                            <Setter TargetName="line" Property="HorizontalAlignment" Value="Left"/>
+                            <Setter TargetName="line" Property="VerticalAlignment" Value="Stretch"/>
+                            <Setter TargetName="line" Property="Margin" Value="0,6"/>
+                        </DataTrigger>
                         <Trigger Property="Tag" Value="front">
                             <Setter TargetName="face" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
@@ -65,6 +73,11 @@
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
                 <Setter Property="Focusable" Value="True"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Upright, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                <Setter Property="Margin" Value="4,2"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>

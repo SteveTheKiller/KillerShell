@@ -395,7 +395,22 @@
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">نمایش نوار وظیفه KillerShell</sys:String>
-    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+S صفحه‌کلید را به آن می‌برد.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X صفحه‌کلید را به آن می‌برد.</sys:String>
+    <sys:String x:Key="Str_Color_Red">قرمز</sys:String>
+    <sys:String x:Key="Str_Color_Orange">نارنجی</sys:String>
+    <sys:String x:Key="Str_Color_Yellow">زرد</sys:String>
+    <sys:String x:Key="Str_Color_Green">سبز</sys:String>
+    <sys:String x:Key="Str_Color_Teal">سبزآبی</sys:String>
+    <sys:String x:Key="Str_Color_Blue">آبی</sys:String>
+    <sys:String x:Key="Str_Color_Purple">بنفش</sys:String>
+    <sys:String x:Key="Str_Color_Magenta">سرخابی</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Taskbar_Edge">لبه صفحه</sys:String>
+    <sys:String x:Key="Str_Taskbar_Left">چپ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Top">بالا</sys:String>
+    <sys:String x:Key="Str_Taskbar_Right">راست</sys:String>
+    <sys:String x:Key="Str_Taskbar_Bottom">پایین</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAccent">هماهنگ با رنگ تأکید پنجره‌ها</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">این گزینه را از پنجره‌ای از KillerShell روشن کنید که به‌عنوان مدیر اجرا نشده باشد.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">نمایشگر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">نمایشگر {0} (اصلی)، {1}</sys:String>
@@ -676,8 +691,8 @@
     <sys:String x:Key="Str_Proc_DetailsTitle">جزئیات فرایند</sys:String>
     <sys:String x:Key="Str_Proc_DetailsParentPid">PID والد</sys:String>
     <sys:String x:Key="Str_Proc_DetailsStartTime">زمان شروع</sys:String>
-    <sys:String x:Key="Str_TT_ProcPrev">فرایند قبلی  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_ProcNext">فرایند بعدی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcPrev">فرایند قبلی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_ProcNext">فرایند بعدی  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">کپی جزئیات  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">بستن  (Esc)</sys:String>
 
@@ -709,8 +724,8 @@
     <sys:String x:Key="Str_Svc_RefreshFailed">تازه‌سازی فهرست سرویس‌ها ممکن نشد: {0}</sys:String>
     <sys:String x:Key="Str_Svc_Loading">در حال بارگذاری فهرست سرویس‌ها...</sys:String>
     <sys:String x:Key="Str_Svc_DetailsTitle">جزئیات سرویس</sys:String>
-    <sys:String x:Key="Str_TT_SvcPrev">سرویس قبلی  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_SvcNext">سرویس بعدی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcPrev">سرویس قبلی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_SvcNext">سرویس بعدی  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_SvcCopyDetails">کپی جزئیات  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_SvcClose">بستن  (Esc)</sys:String>
 
@@ -1032,8 +1047,8 @@
     <sys:String x:Key="Str_Evt_ViewFormatted">نمایش قالب‌بندی‌شده</sys:String>
     <sys:String x:Key="Str_Evt_SearchOnline">جست‌وجوی این رویداد به‌صورت آنلاین</sys:String>
     <sys:String x:Key="Str_Btn_Close">بستن</sys:String>
-    <sys:String x:Key="Str_TT_EvtPrev">رویداد قبلی  (Left arrow)</sys:String>
-    <sys:String x:Key="Str_TT_EvtNext">رویداد بعدی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtPrev">رویداد قبلی  (Right arrow)</sys:String>
+    <sys:String x:Key="Str_TT_EvtNext">رویداد بعدی  (Left arrow)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">نمایش XML خام  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewFormatted">نمایش قالب‌بندی‌شده  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtSearchOnline">جست‌وجوی این رویداد به‌صورت آنلاین  (Alt+S)</sys:String>

@@ -13,8 +13,7 @@ namespace KillerShell.Desktop
     /// open windows and all following the theme, language and screens as they change.</summary>
     internal static class Bars
     {
-        private static readonly string[] Look =
-            ["Theme", "DarkAccent", "LightAccent", "BlackAccent", "98SEAccent", ThemeAccentRules.SettingKey("TrashPolka"), "FilmGrain", "Locale"];
+        private static readonly string[] Look = ["Theme", .. BarAccent.Keys, "FilmGrain", "Locale"];
 
         private static readonly List<BarWindow> Open = [];
         private static IOpenWindows _windows = null!;
@@ -48,14 +47,16 @@ namespace KillerShell.Desktop
             };
         }
 
-        private static string Saved() => string.Join("|", Look.Select(name => App.GetSetting(name) ?? ""));
+        private static string? Read(string name) => BarAccent.Read(name, App.GetSetting);
+
+        private static string Saved() => string.Join("|", Look.Select(name => Read(name) ?? ""));
 
         /// <summary>The saved theme and language. Nothing is saved back (ThemeManager.SetSetting stays
         /// unset here), so a bar starting at sign-in can't overwrite what a window just chose.</summary>
         private static void LoadLook()
         {
             _look = Saved();
-            ThemeManager.GetSetting = App.GetSetting;
+            ThemeManager.GetSetting = Read;
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             LayoutDirection.Install();
             RenderModeService.Apply();
@@ -91,10 +92,11 @@ namespace KillerShell.Desktop
                 Open.Remove(bar);
                 bar.Close();
             }
-            foreach (var bar in Open) bar.Place();
+            var shape = BarShape.Read(App.GetSetting);
+            foreach (var bar in Open) bar.Place(shape);
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))
             {
-                var bar = new BarWindow(screen, _icons);
+                var bar = new BarWindow(screen, shape, _icons);
                 Open.Add(bar);
                 bar.Show();
             }
