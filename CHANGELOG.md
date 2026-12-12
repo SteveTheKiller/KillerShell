@@ -20,7 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
-- The wrench in the title bar, Ctrl+K or Alt+K searches the admin tools, terminals, text editor and window commands. The names Windows uses work too, such as task manager, regedit or notepad. In a terminal, use Alt+K, because the shell keeps Ctrl+K.
+- The wrench in the title bar opens a search for the admin tools, terminals, text editor and window commands. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
 
 ## [1.7.3] - 2026-12-10
 
