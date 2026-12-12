@@ -44,6 +44,9 @@
     <sys:String x:Key="Str_Scope_Dropped">الملفات المُفلتة</sys:String>
     <sys:String x:Key="Str_TT_Scope">انقر لتغيير مجلد البحث  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">بحث في الأدوات</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">لا توجد أدوات أو أوامر مطابقة</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">بحث في الأدوات  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">إظهار لوحة البحث أو إخفاؤها  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">إظهار شجرة المجلدات أو إخفاؤها</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">طي اللوحات الجانبية  (Alt+B)</sys:String>

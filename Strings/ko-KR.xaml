@@ -44,6 +44,9 @@
     <sys:String x:Key="Str_Scope_Dropped">끌어 놓은 파일</sys:String>
     <sys:String x:Key="Str_TT_Scope">클릭하여 검색 폴더 변경  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">도구 검색</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">일치하는 도구나 명령이 없습니다</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">도구 검색  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">검색 패널 표시 또는 숨기기  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">폴더 트리 표시 또는 숨기기</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">사이드 패널 접기  (Alt+B)</sys:String>

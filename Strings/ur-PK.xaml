@@ -44,6 +44,9 @@
     <sys:String x:Key="Str_Scope_Dropped">چھوڑی گئی فائلیں</sys:String>
     <sys:String x:Key="Str_TT_Scope">تلاش کا فولڈر بدلنے کے لیے کلک کریں  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">ٹولز تلاش کریں</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">کوئی مطابق ٹول یا کمانڈ نہیں ملی</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">ٹولز تلاش کریں  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">تلاش کا پینل دکھائیں یا چھپائیں  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">فولڈر ٹری دکھائیں یا چھپائیں</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">سائیڈ پینلز سمیٹیں  (Alt+B)</sys:String>

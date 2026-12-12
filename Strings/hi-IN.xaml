@@ -44,6 +44,9 @@
     <sys:String x:Key="Str_Scope_Dropped">छोड़ी गई फ़ाइलें</sys:String>
     <sys:String x:Key="Str_TT_Scope">खोज का फ़ोल्डर बदलने के लिए क्लिक करें  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">टूल खोजें</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">कोई मेल खाता टूल या कमांड नहीं</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">टूल खोजें  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">खोज पैनल दिखाएँ या छिपाएँ  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">फ़ोल्डर ट्री दिखाएँ या छिपाएँ</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">साइड पैनल समेटें  (Alt+B)</sys:String>

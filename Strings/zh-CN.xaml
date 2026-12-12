@@ -309,6 +309,9 @@
     <!-- Browsing, drop targets and the results context menu (2.0) -->
     <sys:String x:Key="Str_Scope_Dropped">拖入的文件</sys:String>
     <sys:String x:Key="Str_Tab_Dropped">拖入 ({0})</sys:String>
+    <sys:String x:Key="Str_ToolSearch">搜索工具</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">没有匹配的工具或命令</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">搜索工具  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">显示或隐藏搜索面板  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">显示或隐藏文件夹树</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">折叠侧边面板  (Alt+B)</sys:String>

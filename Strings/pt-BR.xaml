@@ -43,6 +43,9 @@
     <sys:String x:Key="Str_Scope_Dropped">arquivos soltos</sys:String>
     <sys:String x:Key="Str_TT_Scope">Clique para alterar a pasta de pesquisa  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">Pesquisar ferramentas</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">Nenhuma ferramenta ou comando correspondente</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">Pesquisar ferramentas  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Mostrar ou ocultar o painel de pesquisa  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostrar ou ocultar a árvore de pastas</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Recolher os painéis laterais  (Alt+B)</sys:String>

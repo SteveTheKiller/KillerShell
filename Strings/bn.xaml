@@ -309,6 +309,9 @@
     <!-- Browsing, drop targets and the results context menu (2.0) -->
     <sys:String x:Key="Str_Scope_Dropped">ড্রপ করা ফাইল</sys:String>
     <sys:String x:Key="Str_Tab_Dropped">ড্রপ করা ({0})</sys:String>
+    <sys:String x:Key="Str_ToolSearch">টুল খুঁজুন</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">মিলে যাওয়া কোনো টুল বা কমান্ড নেই</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">টুল খুঁজুন  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">সার্চ প্যানেল দেখান বা লুকান  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">ফোল্ডার ট্রি দেখান বা লুকান</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">পাশের প্যানেলগুলো বন্ধ করুন  (Alt+B)</sys:String>

@@ -93,6 +93,9 @@ namespace KillerShell.Shell
             // The window runs these on the tabs that do not own the keyboard. A focused applet
             // keeps its keys and lets through only the chords IsWindowChord (TerminalTabs.cs)
             // lists, so a Global row is not promised inside an applet unless that list has it.
+            // Alt+K as well, because a focused shell keeps Ctrl+K for itself (ToolSearch.cs).
+            new(KsScope.Global, "Search", "Ctrl+K / Alt+K", "Str_ToolSearch",      KbLayer.Ctrl, "K"),
+            new(KsScope.Global, "Search", "",               "Str_ToolSearch",      KbLayer.Alt, "K"),
             new(KsScope.Global, "Search", "Enter",          "Str_Ks_Run",          KbLayer.Base, "Enter"),
             new(KsScope.Global, "Search", "Ctrl+E",         "Str_Ks_FocusSearch",  KbLayer.Ctrl, "E"),
             new(KsScope.Global, "Search", "Ctrl+Shift+A",   "Str_Ks_AddTerm",      KbLayer.CtrlShift, "A"),

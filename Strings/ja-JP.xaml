@@ -22,6 +22,9 @@
     <sys:String x:Key="Str_Scope_Empty">(フォルダーが未選択です - クリックして選択)</sys:String>
     <sys:String x:Key="Str_Scope_Dropped">ドロップされたファイル</sys:String>
     <sys:String x:Key="Str_TT_Scope">クリックして検索フォルダーを変更  (Ctrl+L)</sys:String>
+    <sys:String x:Key="Str_ToolSearch">ツールを検索</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">一致するツールやコマンドはありません</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">ツールを検索  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">検索パネルの表示・非表示  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">フォルダー ツリーの表示・非表示</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">サイドパネルを折りたたむ  (Alt+B)</sys:String>

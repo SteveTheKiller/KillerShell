@@ -40,6 +40,9 @@
     <sys:String x:Key="Str_Scope_Empty">(қалта таңдалмаған - таңдау үшін басыңыз)</sys:String>
     <sys:String x:Key="Str_Scope_Dropped">тасталған файлдар</sys:String>
     <sys:String x:Key="Str_TT_Scope">Іздеу қалтасын ауыстыру үшін басыңыз  (Ctrl+L)</sys:String>
+    <sys:String x:Key="Str_ToolSearch">Құралдарды іздеу</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">Сәйкес құралдар немесе пәрмендер жоқ</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">Құралдарды іздеу  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Іздеу тақтасын көрсету немесе жасыру  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Қалталар ағашын көрсету немесе жасыру</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Бүйір тақталарды жию  (Alt+B)</sys:String>

@@ -44,6 +44,9 @@
     <sys:String x:Key="Str_Scope_Dropped">file yang diseret</sys:String>
     <sys:String x:Key="Str_TT_Scope">Klik untuk mengubah folder pencarian  (Ctrl+L)</sys:String>
     <!-- Browsing (Browse.cs) -->
+    <sys:String x:Key="Str_ToolSearch">Cari Alat</sys:String>
+    <sys:String x:Key="Str_ToolSearch_None">Tidak ada alat atau perintah yang cocok</sys:String>
+    <sys:String x:Key="Str_TT_ToolSearch">Cari Alat  (Ctrl+K)</sys:String>
     <sys:String x:Key="Str_TT_SearchPanel">Tampilkan atau sembunyikan panel pencarian  (Ctrl+Shift+S)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Tampilkan atau sembunyikan pohon folder</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Ciutkan bilah sisi  (Alt+B)</sys:String>

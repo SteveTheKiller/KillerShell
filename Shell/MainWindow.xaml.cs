@@ -152,6 +152,7 @@ namespace KillerShell.Shell
 
             // Search is an optional panel now, closed unless it was left open (SearchPanel.cs).
             InitSearchPanel();
+            InitToolSearch();   // ToolSearch.cs
 
             // Folder tree on the left, open unless it was closed (TreePanel.cs). Roots are the
             // ready drives; everything below loads on expand (FolderTree.cs).
@@ -829,6 +830,10 @@ namespace KillerShell.Shell
 
             // The What's new card is modal: Esc closes it and the app's shortcuts wait behind it.
             if (WhatsNewOwnsKey(e)) return;
+
+            // The title bar's tool search: the key that opens it, then its own keys while the caret
+            // is in it. Ahead of every Enter and Esc below (ToolSearch.cs).
+            if (HandleToolSearchKey(e)) return;
 
             // AltGr is text on every focus target, a terminal included, so it leaves before any
             // chord gate or branch below can read it as Ctrl+Alt (AltGrKey.cs). Whether it is
