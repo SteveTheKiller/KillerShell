@@ -103,6 +103,26 @@ public static class TaskbarSettingsScenario
                 Assert.Equal(("0", "1"), (App.GetSetting(TaskGroups.Setting), App.GetSetting(BarShape.HidesSetting)));
             });
 
+            // Every other box saves without a click too, both ways. App.OnStartup is what normally connects these two.
+            var saved = new System.Collections.Generic.Dictionary<string, string>();
+            string? Saved(string name) => saved.TryGetValue(name, out string value) ? value : null;
+            var (get, set) = (ThemeManager.GetSetting, ThemeManager.SetSetting);
+            ThemeManager.GetSetting = Saved;
+            ThemeManager.SetSetting = (name, value) => saved[name] = value;
+            try
+            {
+                Open(fixture.Window, dialog =>
+                {
+                    Assert.Empty(saved);   // opening it chooses nothing
+                    Saves(dialog.ConfirmFolderDeleteBox, () => Saved("ConfirmFolderDelete") != "0");
+                    Saves(dialog.StartupUpdateCheckBox, () => Saved("CheckForUpdatesOnStartup") != "0");
+                    Saves(dialog.WhatsNewBox, () => Saved("ShowWhatsNew") != "0");
+                    Saves(dialog.CloseToTrayBox, () => Saved(KillerFamily.Shell.CloseToTray.SettingName) == "1");
+                    Saves(dialog.StartWithWindowsBox, () => StartupRegistration.IsEnabled("KillerShell"));
+                });
+            }
+            finally { (ThemeManager.GetSetting, ThemeManager.SetSetting) = (get, set); }
+
             // Another program has the shortcut, so nothing names it.
             App.SetSetting(BarShortcut.Setting, "0");
             Open(fixture.Window, dialog =>
@@ -138,6 +158,20 @@ public static class TaskbarSettingsScenario
         Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
         foreach (CheckBox box in dialog.TaskbarScreens.Children)
             Assert.True(box.ActualHeight >= box.DesiredSize.Height - 0.5 && box.ActualWidth > 0, name + ": a monitor's row is cut off.");
+    }
+
+    /// <summary>Toggled the way a screen reader does it, which raises no Click.</summary>
+    private static void Saves(CheckBox box, Func<bool> saved)
+    {
+        var toggle = (System.Windows.Automation.Provider.IToggleProvider)System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(box)
+            .GetPattern(System.Windows.Automation.Peers.PatternInterface.Toggle);
+        bool start = saved();
+        Assert.Equal((box.Name, (bool?)start), (box.Name, box.IsChecked));
+        foreach (bool expected in new[] { !start, start })
+        {
+            toggle.Toggle();
+            Assert.Equal((box.Name, expected, (bool?)expected), (box.Name, saved(), box.IsChecked));
+        }
     }
 
     /// <summary>As a screen reader is told.</summary>

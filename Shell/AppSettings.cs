@@ -36,15 +36,15 @@ namespace KillerShell.Shell
             var dlg = new AppSettingsDialog { Owner = this };
             Bind(dlg.StartupUpdateCheckBox, AboutStartupUpdateCheck);
             Bind(dlg.WhatsNewBox, AboutWhatsNewCheck);
-            dlg.StartupUpdateCheckBox.Click += AboutStartupUpdateCheck_Click;   // Shell/About.cs
-            dlg.WhatsNewBox.Click += AboutWhatsNewCheck_Click;                 // Shell/WhatsNew.cs
-            dlg.StartWithWindowsBox.Click += (_, _) => _about.SetStartWithWindows(dlg.StartWithWindowsBox.IsChecked == true);
-            dlg.CloseToTrayBox.Click += (_, _) => _about.SetCloseToTray(dlg.CloseToTrayBox.IsChecked == true);
-            dlg.DefaultTerminalBox.Click += (_, _) => _about.SetDefaultTerminal(dlg.DefaultTerminalBox.IsChecked == true);   // DefaultTerminal.cs
-            dlg.OpenFoldersBox.Click += (_, _) => _about.SetOpenFolders(dlg.OpenFoldersBox.IsChecked == true);               // Services/FolderOpenerSetting.cs
+            OnChoice(dlg.StartupUpdateCheckBox, _about.SetStartupCheck);
+            OnChoice(dlg.WhatsNewBox, SetWhatsNewEnabled);                  // Shell/WhatsNew.cs
+            OnChoice(dlg.StartWithWindowsBox, _about.SetStartWithWindows);
+            OnChoice(dlg.CloseToTrayBox, _about.SetCloseToTray);
+            OnChoice(dlg.DefaultTerminalBox, _about.SetDefaultTerminal);    // DefaultTerminal.cs
+            OnChoice(dlg.OpenFoldersBox, _about.SetOpenFolders);            // Services/FolderOpenerSetting.cs
             // Ask before recycling a folder. This is the only way back after the delete prompt's
             // don't-ask-again box has been ticked.
-            dlg.ConfirmFolderDeleteBox.Click += (_, _) => ConfirmFolderDelete = dlg.ConfirmFolderDeleteBox.IsChecked == true;   // FileCommands.cs
+            OnChoice(dlg.ConfirmFolderDeleteBox, on => ConfirmFolderDelete = on);   // FileCommands.cs
             WireTaskbarRows(dlg);                                // TaskbarSettings.cs
             dlg.AssocRegisterBtn.Click += AssocToggle_Click;     // AssociationsCard.cs
             dlg.AssocSettingsBtn.Click += AssocSettings_Click;
@@ -59,6 +59,22 @@ namespace KillerShell.Shell
             finally { _appSettings = null; }
         }
 
+        private bool _showingChoices;   // a box is being set to what is saved, which is not a choice
+
+        /// <summary>Checked and Unchecked, not Click: Narrator ticks a box without one.</summary>
+        private void OnChoice(CheckBox box, Action<bool> save)
+        {
+            void Save(object? _, RoutedEventArgs __)
+            {
+                if (_showingChoices) return;
+                _showingChoices = true;   // saving shows what was really kept, so a refused choice goes back
+                try { save(box.IsChecked == true); }
+                finally { _showingChoices = false; }
+            }
+            box.Checked += Save;
+            box.Unchecked += Save;
+        }
+
         private static void Bind(CheckBox shown, CheckBox value)
             => shown.SetBinding(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty,
                 new Binding(nameof(CheckBox.IsChecked)) { Source = value, Mode = BindingMode.TwoWay });
@@ -68,9 +84,14 @@ namespace KillerShell.Shell
         private void FillAppSettings()
         {
             if (_appSettings is not { } dlg) return;
-            _about.ShowSettings();                                 // Features/About/AboutController.Extras.cs
-            SyncWhatsNewChecks();                                  // WhatsNew.cs
-            dlg.ConfirmFolderDeleteBox.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
+            _showingChoices = true;
+            try
+            {
+                _about.ShowSettings();                                 // Features/About/AboutController.Extras.cs
+                SyncWhatsNewChecks();                                  // WhatsNew.cs
+                dlg.ConfirmFolderDeleteBox.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
+            }
+            finally { _showingChoices = false; }
             SyncTaskbarRows();
             SyncAssocCard();                                       // AssociationsCard.cs
         }
