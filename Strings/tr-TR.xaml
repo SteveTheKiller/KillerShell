@@ -294,6 +294,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Yükseltilmiş ayrıcalıklar</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">bölme çubuğunu göster veya gizle</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">kompakt mod</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">yeni pencere aç</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

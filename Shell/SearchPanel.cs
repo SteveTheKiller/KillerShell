@@ -79,6 +79,7 @@ namespace KillerShell.Shell
                 UpdateLayout();
             }
             _searchOpen = !_searchOpen;
+            if (_searchOpen) ShowTitleBarForSearch();   // CompactMode.cs
             ApplySearchPanel(false);
             if (_searchOpen) FocusFirstTerm();
         }

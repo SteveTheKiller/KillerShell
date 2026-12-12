@@ -72,6 +72,7 @@ namespace KillerShell.Services
             new("splitpane", "View", "Str_Ks_SplitPane", "Str_Ks_SplitPane", "tile side by side"),
             new("sidebar", "View", "Str_Ks_Sidebar", "Str_Ks_Sidebar", "folder tree sidebar"),
             new("menubar", "View", "Str_Ks_MenuBar", "Str_Ks_MenuBar", "toolbar"),
+            new("compact", "View", "Str_Ks_Compact", "Str_Ks_Compact", "full screen fullscreen hide title bar footer"),
             new("hidden", "View", "Str_Ks_ShowHidden", "Str_Ks_ShowHidden", "dotfiles"),
             new("theme", "View", "Str_Ks_Theme", "Str_Ks_Theme", "dark mode light mode appearance colors"),
             new("language", "View", "Str_Ks_Language", "Str_Ks_Language", "translation"),

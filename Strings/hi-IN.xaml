@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">उन्नत अधिकार</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">पैन का मेनू बार छिपाएँ या दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">कॉम्पैक्ट मोड</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">नई विंडो खोलें</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

@@ -27,6 +27,7 @@ namespace KillerShell.Shell
         private readonly Dictionary<FilePane, (double Left, double Right)> _titleTabs = [];
         private double _titleTabsRise;
         private bool _titleTabsFlat;
+        private (double Title, double Footer) _titleTabsAway;
 
         /// <summary>True while the top panes' tabs are in the title bar.</summary>
         internal bool TabsInTitleBar => _titleTabs.Count > 0;
@@ -46,7 +47,8 @@ namespace KillerShell.Shell
         {
             var strips = TitleTabStrips();
             double rise = strips.Count == 0 ? 0 : strips.Keys.Max(pane => pane.TabBar.ActualHeight);
-            if (strips.Count == _titleTabs.Count && Math.Abs(rise - _titleTabsRise) < 0.01 && _titleTabsFlat == FlatChrome
+            var away = (TitleAway, FooterAway);   // CompactMode.cs
+            if (strips.Count == _titleTabs.Count && Math.Abs(rise - _titleTabsRise) < 0.01 && _titleTabsFlat == FlatChrome && _titleTabsAway == away
                 && strips.All(now => _titleTabs.TryGetValue(now.Key, out var was)
                     && Math.Abs(was.Left - now.Value.Left) < 0.5 && Math.Abs(was.Right - now.Value.Right) < 0.5))
                 return;
@@ -60,11 +62,15 @@ namespace KillerShell.Shell
             }
             _titleTabsRise = rise;
             _titleTabsFlat = FlatChrome;
+            _titleTabsAway = away;
 
-            if (rise > 0)
+            if (rise > 0 || FooterAway > 0)
             {
                 var own = TryFindResource("ContentPaneMargin") as Thickness? ?? new Thickness(0);
-                PaneHost.Margin = new Thickness(own.Left, -rise, own.Right, own.Bottom);
+                // With the footer gone the panes keep the same gutter at the foot as at the side. As the title bar
+                // slides away the strips in it come down to the top of the window.
+                double foot = (TryFindResource("PaneOuterMargin") as Thickness? ?? new Thickness(0, -1, 4, 0)).Right * FooterAway;
+                PaneHost.Margin = new Thickness(own.Left, rise > 0 ? -rise * (1 - TitleAway) : own.Top, own.Right, own.Bottom + foot);
             }
             else PaneHost.SetResourceReference(MarginProperty, "ContentPaneMargin");
             // The tab beside it says what the caption would.
@@ -76,13 +82,15 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// The panes along the top and how far each one's strip is held in from its pane's sides, in the pane's own
-        /// units. Empty when the tabs stay with their panes: the window is not maximized, the tabs are along the
-        /// bottom, a strip is not shown, or one of them would be left too little of the title bar to be read.
+        /// units. Empty when the tabs stay with their panes: the window is not maximized, the title bar is put away,
+        /// the tabs are along the bottom, a strip is not shown, or one of them would be left too little of the title
+        /// bar to be read.
         /// </summary>
         private Dictionary<FilePane, (double Left, double Right)> TitleTabStrips()
         {
             var strips = new Dictionary<FilePane, (double Left, double Right)>();
-            if (WindowState != WindowState.Maximized || TabsAtBottom || !PaneHost.IsVisible || PaneHost.ActualWidth <= 0) return strips;
+            double shown = 1 - TitleAway;
+            if (shown <= 0 || WindowState != WindowState.Maximized || TabsAtBottom || !PaneHost.IsVisible || PaneHost.ActualWidth <= 0) return strips;
 
             // In RootGrid's own space, which a right-to-left language mirrors along with everything in it.
             double free = TitleLogoPanel.TranslatePoint(new Point(TitleLogoPanel.ActualWidth, 0), RootGrid).X + TitleTabsGap;
@@ -99,7 +107,7 @@ namespace KillerShell.Shell
                 double insetLeft = Math.Max(0, free - left) / _appScale, insetRight = Math.Max(0, right - end) / _appScale;
                 // The open tool search box takes room for a moment, and the tabs must not jump out of the title bar for it.
                 if (!_toolSearchOpen && pane.ActualWidth - insetLeft - insetRight < least) return [];
-                strips[pane] = (insetLeft, Math.Min(insetRight, Math.Max(0, pane.ActualWidth - insetLeft)));
+                strips[pane] = (insetLeft * shown, Math.Min(insetRight, Math.Max(0, pane.ActualWidth - insetLeft)) * shown);
             }
             return strips;
         }

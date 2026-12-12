@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Escalated Privileges</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">hide or show the pane menubar</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">compact mode</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">open a new window</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

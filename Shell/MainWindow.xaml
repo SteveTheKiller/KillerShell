@@ -97,8 +97,9 @@
              Zero everywhere else. -->
         <!-- ZIndex 1 so the wordmark's drips can hang into the top of the row below. -->
         <!-- No height of its own: it fills the row, which grows for a tab strip taller than the theme's
-             title bar (TitleTabs.cs). -->
-        <Grid Grid.Row="0" Panel.ZIndex="1"
+             title bar (TitleTabs.cs). In compact mode the row closes over it from below, and it slides up
+             (CompactMode.cs). -->
+        <Grid x:Name="TitleBarGrid" Grid.Row="0" Panel.ZIndex="1"
               Margin="{DynamicResource TitleBarBleed}"
               Background="{DynamicResource TitleBarBrush}"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
@@ -1389,7 +1390,7 @@
              inner bevel, which only a margin can do.
              Trash Polka: the footer carries the window's Chrome ink, pinned to the window, so the art
              runs on under the status line instead of stopping at a flat black bar. -->
-        <Border Grid.Row="2" Background="{DynamicResource FooterBackgroundBrush}"
+        <Border x:Name="FooterBar" Grid.Row="2" Background="{DynamicResource FooterBackgroundBrush}"
                 Margin="{DynamicResource FooterPadding}"
                 icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="FooterBackgroundBrush">
           <Grid x:Name="FooterLayout">

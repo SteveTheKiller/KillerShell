@@ -415,6 +415,7 @@
   <!-- Title-bar caption on an elevated window, beside the wordmark -->
   <sys:String x:Key="Str_Title_Elevated">Đặc quyền nâng cao</sys:String>
   <sys:String x:Key="Str_Ks_MenuBar">ẩn hoặc hiện thanh menu của ngăn</sys:String>
+  <sys:String x:Key="Str_Ks_Compact">chế độ thu gọn</sys:String>
   <sys:String x:Key="Str_Ks_NewWindow">mở cửa sổ mới</sys:String>
   <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
   <sys:String x:Key="Str_TT_Recents">Các thư mục đã truy cập gần đây  (Alt+R)</sys:String>

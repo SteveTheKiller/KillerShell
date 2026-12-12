@@ -23,6 +23,7 @@ namespace KillerShell.Shell
             AllPanes.ForEach(InitTabPlacement);
             SetTabPlacement(TabsAtBottom, persist: false);
             InitTitleTabs();   // TitleTabs.cs
+            InitCompactMode();   // CompactMode.cs
             // The rail flyouts' corner sits above the bottom tab row instead of over it.
             Controls.FlyoutPlacement.SetVisibleFoot(PaneHost, BottomTabsTop);
         }
@@ -36,6 +37,7 @@ namespace KillerShell.Shell
             p.PaneStatusBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
             p.TabBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
             Grid.SetRow(p.TabBar, TabsAtBottom ? 2 : 0);
+            WireCompactStrip(p);   // CompactMode.cs
         }
 
         /// <summary>

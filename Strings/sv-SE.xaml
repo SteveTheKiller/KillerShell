@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Upphöjd behörighet</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">dölj eller visa panelens menyrad</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">kompakt läge</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">öppna ett nytt fönster</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

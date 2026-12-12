@@ -435,6 +435,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Підвищені права</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">сховати або показати рядок меню панелі</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">компактний режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">відкрити нове вікно</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

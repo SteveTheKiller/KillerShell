@@ -4,8 +4,8 @@ using KillerFamily.Controls;
 // The title bar card's app tiles and the Run prompt behind one of them. Partial of MainWindow.
 //
 // The kit's window card (SystemMenu.cs) leaves three spots for the app: one after Move and Size, two before Close.
-// Steve, 2026-11-28: right-clicking the title bar should offer more than the window states, Run included. So the
-// spots hold Run (Windows' Win+R box, Controls/RunDialog.xaml), New window (Ctrl+N) and App Settings (Ctrl+,).
+// They hold Run (Windows' Win+R box, Controls/RunDialog.xaml), New window (Ctrl+N) and App Settings (Ctrl+,), and
+// Compact mode (CompactMode.cs) follows them.
 namespace KillerShell.Shell
 {
     public partial class MainWindow
@@ -17,6 +17,7 @@ namespace KillerShell.Shell
             [
                 new CardTile(char.ConvertFromUtf32(0xE78B), Loc("Str_Sys_NewWindow"), "Ctrl+N", OpenNewWindow) { Id = "newwindow" },
                 new CardTile(char.ConvertFromUtf32(0xE713), Loc("Str_Sys_Settings"), "Ctrl+,", ShowAppSettings) { Id = "settings" },
+                new CardTile(char.ConvertFromUtf32(0xE740), Sentence(Loc("Str_Ks_Compact")), "Shift+F11", ToggleCompactMode) { Id = "compact", Checked = Compact },
             ]);
         }
 

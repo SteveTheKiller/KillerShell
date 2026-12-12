@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">امتيازات مرتفعة</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">إخفاء شريط قوائم اللوحة أو إظهاره</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">الوضع المضغوط</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">فتح نافذة جديدة</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

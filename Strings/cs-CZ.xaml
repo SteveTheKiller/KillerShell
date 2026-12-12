@@ -349,6 +349,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Zvýšená oprávnění</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">zobrazit nebo skrýt lištu panelu</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">kompaktní režim</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">otevřít nové okno</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

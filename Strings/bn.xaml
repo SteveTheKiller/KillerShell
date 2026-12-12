@@ -294,6 +294,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">উন্নীত অধিকার</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">প্যানেলের বার দেখান বা লুকান</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">কমপ্যাক্ট মোড</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">নতুন উইন্ডো খুলুন</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

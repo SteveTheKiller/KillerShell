@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">دسترسی ارتقایافته</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">پنهان یا نمایان کردن نوار منوی قاب</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">حالت فشرده</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">باز کردن پنجره جدید</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

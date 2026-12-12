@@ -1123,6 +1123,11 @@ namespace KillerShell.Shell
                 RelaunchElevatedProcesses();   // Elevation.cs
                 e.Handled = true;
             }
+            else if (e.Key == System.Windows.Input.Key.F11 && shift && !ctrl && !alt)
+            {
+                ToggleCompactMode();   // CompactMode.cs
+                e.Handled = true;
+            }
             else if (e.Key == System.Windows.Input.Key.F11 && !ctrl && !shift && !alt)
             {
                 // Plain F11: the Performance Monitor tab, singleton same as the rail icon

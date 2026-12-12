@@ -417,6 +417,7 @@
     <!-- Title-bar caption on an elevated window -->
     <sys:String x:Key="Str_Title_Elevated">Privilegi elevati</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">nascondere o mostrare la barra dei menu del pannello</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">modalità compatta</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">aprire una nuova finestra</sys:String>
 
     <!-- Recently visited folders -->

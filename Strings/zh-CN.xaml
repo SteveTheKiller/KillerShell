@@ -294,6 +294,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">已提升权限</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">显示或隐藏窗格菜单栏</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">紧凑模式</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">打开新窗口</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

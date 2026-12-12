@@ -71,7 +71,7 @@ namespace KillerShell.Shell
 
         private void UpdateTabBarInPane()
         {
-            bool show = ShowsTabBar(Pane.Tabs.Count, Tiled);
+            bool show = Compact || FooterAway > 0 || ShowsTabBar(Pane.Tabs.Count, Tiled);   // CompactMode.cs: it stands in for the title bar
             Pane.TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
 
             bool retroTheme = Services.ThemeManager.Current == Services.Theme.SE98;

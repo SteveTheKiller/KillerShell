@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Hak Istimewa Ditingkatkan</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">sembunyikan atau tampilkan bilah menu panel</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">mode ringkas</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">buka jendela baru</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

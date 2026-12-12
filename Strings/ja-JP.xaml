@@ -349,6 +349,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">昇格された特権</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">ペインのバーの表示を切り替え</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">コンパクトモード</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">新しいウィンドウを開く</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

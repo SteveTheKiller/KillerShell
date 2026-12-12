@@ -294,6 +294,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Privilèges élevés</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">afficher ou masquer la barre du panneau</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">mode compact</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">ouvrir une nouvelle fenêtre</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

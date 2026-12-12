@@ -90,7 +90,7 @@ namespace KillerShell.Shell
         {
             double h = Math.Max(TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0, TitleTabsHeight);   // TitleTabs.cs
 
-            TitleRow?.Height = new GridLength(h);
+            if (TitleRow != null) SizeCompactRow(TitleRow, TitleBarGrid, h, TitleAway);   // CompactMode.cs
             UpdateCaptionGlyphs();
 
             // Same treatment for the footer. 98SE's sunken cells need more room than the 24px the
@@ -98,10 +98,10 @@ namespace KillerShell.Shell
             // borders paint OVER the content rather than reserving space, so at 24 the status and
             // version text ran into the cell edges.
             double fh = TryFindResource("FooterHeight") is double fd && fd > 0 ? fd : 24.0;
-            FooterRow?.Height = new GridLength(fh);
+            if (FooterRow != null) SizeCompactRow(FooterRow, FooterBar, fh, FooterAway);
 
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
-            chrome?.CaptionHeight = h;
+            chrome?.CaptionHeight = h * (1 - TitleAway);
         }
 
         [DllImport("dwmapi.dll")]

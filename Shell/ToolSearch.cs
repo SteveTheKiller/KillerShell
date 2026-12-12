@@ -100,6 +100,7 @@ namespace KillerShell.Shell
         {
             if (_searchOpen) TitleSearchPopup.IsOpen = false;   // TitleSearch.cs: one title bar flyout at a time
             _toolSearchOpen = true;
+            ShowTitleBarForSearch();   // CompactMode.cs
             _toolSearchReturn = Keyboard.FocusedElement;
             _toolSearchEntries = BuildToolSearchEntries();
             double caption = TryFindResource("CaptionButtonHeight") is double height ? height : 32;
@@ -173,6 +174,7 @@ namespace KillerShell.Shell
                     Keyboard.Focus(this);
             }
             _toolSearchReturn = null;
+            SyncCompactBars(animate: true);   // CompactMode.cs
         }
 
         // The key that opens the box, and the keys typed into it. Arrows move through the list, Enter
@@ -254,6 +256,7 @@ namespace KillerShell.Shell
                 ["bookmarks"] = () => BookmarksBtn_Click(this, none),
                 ["sidebar"] = ToggleTreePanel,
                 ["menubar"] = ToggleMenuBar,
+                ["compact"] = ToggleCompactMode,
                 ["theme"] = () => ThemeButton_Click(this, none),
                 ["language"] = () => LangButton_Click(this, none),
                 ["settings"] = ShowAppSettings,

@@ -419,6 +419,7 @@
     <!-- Title-bar caption on an elevated window -->
     <sys:String x:Key="Str_Title_Elevated">Жоғары құқықтар</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">тақта мәзір жолағын жасыру немесе көрсету</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">ықшам режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">жаңа терезе ашу</sys:String>
 
     <!-- Recently visited folders -->

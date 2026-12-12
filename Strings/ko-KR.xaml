@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">상승된 권한</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">창 메뉴 모음 숨기기 또는 표시</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">컴팩트 모드</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">새 창 열기</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->

@@ -84,6 +84,7 @@ namespace KillerShell.Shell
             SearchPanelBtn.SetResourceReference(ToolTipProperty, "Str_TT_ToolSearch");
             TitleSearchSurface.BeginAnimation(OpacityProperty, null);
             TitleSearchSurface.Opacity = 0;
+            SyncCompactBars(animate: true);   // CompactMode.cs
         }
 
         private void TitleSearch_KeyDown(object sender, KeyEventArgs e)

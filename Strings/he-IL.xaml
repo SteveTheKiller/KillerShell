@@ -436,6 +436,7 @@
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">הרשאות מוגברות</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">הסתרה או הצגה של סרגל התפריטים בחלונית</sys:String>
+    <sys:String x:Key="Str_Ks_Compact">מצב קומפקטי</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">פתיחת חלון חדש</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
