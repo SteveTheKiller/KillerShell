@@ -17,6 +17,34 @@ using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
+/// <summary>The seam reader on made-up frames: artwork over most of the tab is no seam, and a real one is found
+/// under the same artwork.</summary>
+public sealed class TabSeamReaderTests
+{
+    [Theory]
+    [InlineData(0, 0, false)]
+    [InlineData(0, 0.6, false)]
+    [InlineData(8, 0, true)]
+    [InlineData(8, 0.6, true)]
+    [InlineData(-8, 0.6, true)]
+    public void InkIsNotASeamAndASeamIsNotHidden(int pageLevel, double inked, bool seam)
+    {
+        const int width = 160, height = 40, join = 20, stride = width * 4;
+        var grain = new Random(7);
+        var frame = new byte[stride * height];
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                // Ink fills the tab down to three rows above the join, like the solid hexagons.
+                bool ink = x < width * inked && y < join - 2;
+                int level = 26 + grain.Next(-8, 9) + (ink ? 40 : 0) + (y >= join ? pageLevel : 0);
+                for (int c = 0; c < 3; c++) frame[y * stride + x * 4 + c] = (byte)Math.Max(0, level);
+            }
+        string? found = TrashPolkaTabSeamScenario.Join(frame, stride, height, join, 0, width, bottom: false);
+        Assert.Equal(seam, found != null);
+    }
+}
+
 /// <summary>
 /// Trash Polka: the active tab and the page it opens are one surface. Every page that can be the active tab is
 /// rendered in every accent, with the tabs on top and on the bottom, in one pane and in two, and the rows of
@@ -654,8 +682,34 @@ public static class TrashPolkaTabSeamScenario
             int into = bottom ? -1 : 1;
             for (int y = (int)Math.Floor(line.Top); y < (int)Math.Ceiling(line.Bottom); y++) accentRows.Add((y - seam) * into);
         }
+        // A tool page's toolbar controls are not the page surface. From a control's edge on, the rows are the
+        // control's. Nothing may start in the first two rows, where a line at the join would be.
+        if ((tab.Procs ?? tab.Events ?? tab.Registry ?? (DependencyObject?)tab.Storage) is { } tool)
+            foreach (var control in Visuals(tool).OfType<FrameworkElement>().Where(e => e.IsVisible && e.ActualWidth > 0
+                && e is TextBox or System.Windows.Controls.Primitives.ButtonBase or Border { BorderThickness.Top: > 0, Background: not null }))
+            {
+                var area = PaneRender.Device(PaneRender.BoundsIn(control, root), scale);
+                if (area.Right <= left || area.Left >= right) continue;
+                int edge = bottom ? seam - (int)Math.Ceiling(area.Bottom) : (int)Math.Floor(area.Top) - seam;
+                // One row early: a box's outline is drawn by a frame around it.
+                if (edge is >= 3 and <= 6) for (int y = edge - 1; y <= 6; y++) accentRows.Add(y);
+            }
+        Console.WriteLine($"{label} rows left out {string.Join(",", accentRows.OrderBy(y => y))}");
         string? rendered = Join(pixels!, stride, height, seam, left, right, bottom, accentRows);
-        if (stable && rendered == null) return null;
+        if (stable && rendered == null)
+        {
+            // The same frame with the page made a little lighter or darker has to fail, or the pass says nothing.
+            bool sees = new[] { 8, -8 }.Any(by =>
+            {
+                var moved = (byte[])pixels!.Clone();
+                for (int y = bottom ? 0 : seam; y < (bottom ? seam + 1 : height); y++)
+                    for (int x = left; x < right; x++)
+                        for (int c = 0; c < 3; c++)
+                            moved[y * stride + x * 4 + c] = (byte)Math.Max(0, Math.Min(255, moved[y * stride + x * 4 + c] + by));
+                return Join(moved, stride, height, seam, left, right, bottom, accentRows) != null;
+            });
+            return sees ? null : $"{label}: the reader misses a seam put into this frame";
+        }
         SaveMagnified(pixels!, stride, width, height,
             new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
         return $"{label}: {(stable ? "" : "UNSTABLE ")}{rendered ?? "no seam in the last frame"}; {inkState}";
@@ -665,7 +719,7 @@ public static class TrashPolkaTabSeamScenario
     /// The join test itself on one frame: the rows across the join inside the tab's width, column by column, medians
     /// over the columns. Null when the tab and the page are one surface, otherwise what the rows read.
     /// </summary>
-    private static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom,
+    internal static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom,
         ISet<int>? skip = null)
     {
         skip ??= new HashSet<int>();
@@ -687,19 +741,45 @@ public static class TrashPolkaTabSeamScenario
         double tabLevel = Median(columns.Select(x => tabRows.Average(o => At(x, o))));
         var clear = columns.Where(x => Enumerable.Range(1, 6).All(o => Math.Abs(At(x, o) - tabLevel) < 60)).ToArray();
         if (clear.Length >= columns.Length / 4) columns = clear;
-        double step = Median(columns.Select(x =>
-            Enumerable.Range(2, 4).Average(o => At(x, o)) - tabRows.Average(o => At(x, o))));
+        // A control standing right under the tab (the Search box of the tool pages, at 110%) takes its rows out.
+        var pageSide = Enumerable.Range(2, 4).Where(o => !skip.Contains(o)).ToArray();
+        // One row of grain can sit three levels off the next, so a level needs four of them. The two rows at the join
+        // make up the number when a control has taken some.
+        if (pageSide.Length < 4) pageSide = [.. Enumerable.Range(0, 2).Where(o => !skip.Contains(o)), .. pageSide];
+        if (pageSide.Length == 0) pageSide = [1];
+        // Rows in skip (the accent line) are stepped over: each row is compared with the next row outside them.
+        var read = Enumerable.Range(-6, 9).Where(o => !skip.Contains(o)).ToArray();
+        // Solid ink that ends near the join can cover most of a tab and is no seam. The columns without any are the
+        // bare surface, and a seam runs through those too. When hardly any are bare, every column is read.
+        bool Inked(int x, int offset)
+        {
+            int i = Math.Max(0, Math.Min(height - 1, seam + offset * into)) * stride + x * 4;
+            int high = Math.Max(frame[i], Math.Max(frame[i + 1], frame[i + 2]));
+            int low = Math.Min(frame[i], Math.Min(frame[i + 1], frame[i + 2]));
+            return high > 48 || high - low > 14;
+        }
+        int[] near = [.. tabRows.Concat(read).Concat(pageSide).Distinct()];
+        var bare = columns.Where(x => !near.Any(o => Inked(x, o))).ToArray();
+        if (bare.Length >= (right - left) / 4) columns = bare;
+        double step = Median(columns.Select(x => pageSide.Average(o => At(x, o)) - tabRows.Average(o => At(x, o))));
+        // Ink that crosses most columns somewhere near the join leaves too few of them bare from end to end, and ink
+        // that stops there then reads as a step. The bare pixels of each side say whether the surface itself changes.
+        if (Math.Abs(step) >= 6 && columns != bare)
+        {
+            double[] Bare(int[] rows) => [.. from o in rows from x in columns where !Inked(x, o) select At(x, o)];
+            double[] page = Bare(pageSide), tab = Bare(tabRows);
+            if (page.Length >= pageSide.Length * columns.Length / 4 && tab.Length >= tabRows.Length * columns.Length / 4 && tab.Length > 0)
+                step = page.Average() - tab.Average();
+        }
         // Signed, so the grain's pixel-to-pixel noise cancels out and only a change most columns share is left. Read
         // through the tab and up to two rows into the page: a line or a shadow at the join sits there, while deeper
         // page rows carry the page's own pattern (the LCD screen's scanlines).
-        // Rows in skip (the accent line) are stepped over: each row is compared with the next row outside them.
-        var read = Enumerable.Range(-6, 9).Where(o => !skip.Contains(o)).ToArray();
         double jump = Enumerable.Range(0, read.Length - 1)
             .Max(i => Math.Abs(Median(columns.Select(x => At(x, read[i + 1]) - At(x, read[i])))));
         // A different surface is a level change with flat sides. The soft edge of a brush stroke lying along the join
         // (Yellow's wide stroke under a bottom Performance tab) ramps the page rows themselves by more than the step,
         // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.
-        var pageRows = Enumerable.Range(2, 4).Select(o => Median(columns.Select(x => At(x, o)))).ToArray();
+        var pageRows = pageSide.Select(o => Median(columns.Select(x => At(x, o)))).ToArray();
         bool pageRamps = pageRows.Max() - pageRows.Min() > Math.Abs(step);
         if ((Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
         string rows = string.Join(" ", Enumerable.Range(-6, 12).Select(o => $"{o}:{Median(columns.Select(x => At(x, o))):0}"));
