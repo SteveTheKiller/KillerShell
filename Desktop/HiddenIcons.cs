@@ -30,6 +30,7 @@ namespace KillerShell.Desktop
                     Until(() => (arrow = Arrow()) != null);
                     if (arrow == null)
                     {
+                        lent.Reveal();
                         while (DesktopNative.GetForegroundWindow() == WindowsTaskbar.Tray()) Thread.Sleep(100);   // in use, from the keyboard
                         return;
                     }

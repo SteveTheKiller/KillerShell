@@ -8,6 +8,9 @@ using System.Threading;
 
 namespace KillerShell.Desktop
 {
+    /// <summary>Clear is there with nothing of it to see, Gone is off the screen, and Back is how Windows has it.</summary>
+    internal enum TaskbarView { Clear, Gone, Back }
+
     /// <summary>
     /// Takes the Windows taskbar off the screen while the KillerShell one is in use, and puts it back. It also goes on
     /// auto-hide, which is what gives its room to the windows. What it was is saved before anything changes, so any
@@ -35,21 +38,23 @@ namespace KillerShell.Desktop
         private readonly Func<long> _explorer;    // a different number for every Explorer
         private readonly Func<string, string?> _read;
         private readonly Action<string, string> _write;
-        private readonly Action<bool> _away;      // off the screen, or back on it
+        private readonly Action<TaskbarView> _look;
         private readonly int _wait;
 
         internal WindowsTaskbar(Func<int?> state, Action<int> set, Func<long> explorer,
-            Func<string, string?> read, Action<string, string> write, Action<bool> away, int waitMilliseconds = 2000)
+            Func<string, string?> read, Action<string, string> write, Action<TaskbarView> look, int waitMilliseconds = 2000)
         {
-            _state = state; _set = set; _explorer = explorer; _read = read; _write = write; _away = away; _wait = waitMilliseconds;
+            _state = state; _set = set; _explorer = explorer; _read = read; _write = write; _look = look; _wait = waitMilliseconds;
         }
 
         internal void Hide()
         {
             if (_state() is not int now) return;
-            Tuck(now);   // first, because Windows shows it for a moment when this changes
             if (_read(Gone) != "1") _write(Gone, "1");
-            if (_read(Gone) == "1") _away(true);
+            bool kept = _read(Gone) == "1";
+            if (kept && (now & AutoHide) == 0) _look(TaskbarView.Clear);   // Windows shows it and slides it out when this changes
+            Tuck(now);
+            if (kept) _look(TaskbarView.Gone);
         }
 
         private void Tuck(int now)
@@ -69,11 +74,19 @@ namespace KillerShell.Desktop
         /// <summary>True when there is nothing left to put back.</summary>
         internal bool Restore()
         {
-            if (_read(Gone) == "1")
+            bool gone = _read(Gone) == "1";
+            if (gone) _look(TaskbarView.Clear);
+            bool restored = Untuck();   // while there is nothing to see, so it comes back already in its place
+            if (gone)
             {
                 _write(Gone, "");   // first, or a bar that is still running takes it away again
-                _away(false);
+                _look(TaskbarView.Back);
             }
+            return restored;
+        }
+
+        private bool Untuck()
+        {
             var (kind, original, explorer) = Saved();
             if (kind == "") return true;
             if (_state() is not int now) return false;
@@ -92,9 +105,9 @@ namespace KillerShell.Desktop
         /// <summary>For --restore-taskbar, which has to work even when the record is gone.</summary>
         internal bool ShowAnyway()
         {
-            bool restored = Restore();
-            _away(false);
-            return restored && _state() is int now && ((now & AutoHide) == 0 || Put(now & ~AutoHide));
+            bool restored = Restore() && _state() is int now && ((now & AutoHide) == 0 || Put(now & ~AutoHide));
+            _look(TaskbarView.Back);
+            return restored;
         }
 
         private bool Put(int state)
@@ -130,7 +143,7 @@ namespace KillerShell.Desktop
 
         // The real one.
 
-        private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting, WindowsTaskbarWindows.Away);
+        private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting, WindowsTaskbarWindows.Look);
 
         /// <summary>From the running bar: hides the Windows taskbar or puts it back, as the setting says.</summary>
         internal static void Follow()

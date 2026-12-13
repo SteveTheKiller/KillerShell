@@ -127,6 +127,9 @@ namespace KillerShell.Desktop
         internal static void AddExtendedStyle(IntPtr window, long style)
             => SetWindowLongPtr(window, -20, new IntPtr(ExtendedStyle(window) | style));
 
+        internal static void RemoveExtendedStyle(IntPtr window, long style)
+            => SetWindowLongPtr(window, -20, new IntPtr(ExtendedStyle(window) & ~style));
+
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct MonitorInfo
         {

@@ -14,17 +14,27 @@ public sealed class WindowsTaskbarTests
     {
         internal int State, Saved, Writes, Saves;
         internal long Id = 1;
-        internal bool Running = true, Listens = true, KeepsSettings = true, Away;
+        internal bool Running = true, Listens = true, KeepsSettings = true, Away, Slid;
+        private bool _clear;
         internal readonly Dictionary<string, string> Settings = [];
 
         internal WindowsTaskbar Taskbar() => new(
             () => Running ? State : null,
-            state => { Writes++; if (Running && Listens) State = state; },
+            Set,
             () => Running ? Id : 0,
             name => Settings.TryGetValue(name, out string value) ? value : null,
             (name, value) => { Saves++; if (KeepsSettings) Settings[name] = value; },
-            away => { if (Running) Away = away; },
+            view => { if (Running) (Away, _clear) = (view == TaskbarView.Gone, view == TaskbarView.Clear); },
             waitMilliseconds: 30);
+
+        /// <summary>When auto-hide changes, Windows shows a hidden taskbar too and slides it, for everyone to see unless it is see-through.</summary>
+        private void Set(int state)
+        {
+            Writes++;
+            if (!Running || !Listens) return;
+            if (((State ^ state) & AutoHide) != 0 && !_clear) Slid = true;
+            State = state;
+        }
 
         /// <summary>Windows writes the state down only when Explorer closes cleanly.</summary>
         internal void Restart(bool cleanly)
@@ -47,6 +57,16 @@ public sealed class WindowsTaskbarTests
         // Another process, after a crash.
         Assert.True(explorer.Taskbar().Restore());
         Assert.Equal((false, original), (explorer.Away, explorer.State));
+    }
+
+    [Fact]
+    public void NobodySeesItSlideAwayOrBack()
+    {
+        var explorer = new Explorer();
+        explorer.Taskbar().Hide();
+        Assert.Equal((AutoHide, false), (explorer.State, explorer.Slid));
+        Assert.True(explorer.Taskbar().Restore());
+        Assert.Equal((Plain, false, false), (explorer.State, explorer.Away, explorer.Slid));
     }
 
     [Fact]
