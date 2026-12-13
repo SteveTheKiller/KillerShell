@@ -58,20 +58,26 @@ namespace KillerShell.Desktop
         {
             string own = IdOfWindow(window);
             IntPtr inside = ClassOf(window) == "ApplicationFrameWindow" ? FindWindowEx(window, IntPtr.Zero, "Windows.UI.Core.CoreWindow", null) : window;
+            int id = 0;
+            if (inside != IntPtr.Zero) GetWindowThreadProcessId(inside, out id);
+            return Find(own, id);
+        }
+
+        /// <summary>The program a process belongs to, whether or not it has a window.</summary>
+        internal static TaskApp OfProcess(int process) => Find("", process);
+
+        private static TaskApp Find(string own, int id)
+        {
             string process = "", path = "";
-            if (inside != IntPtr.Zero)
+            IntPtr handle = id == 0 ? IntPtr.Zero : OpenProcess(0x1000, false, id);   // limited information, granted even for an administrator's
+            if (handle != IntPtr.Zero)
             {
-                GetWindowThreadProcessId(inside, out int id);
-                IntPtr handle = OpenProcess(0x1000, false, id);   // limited information, granted even for an administrator's
-                if (handle != IntPtr.Zero)
+                try
                 {
-                    try
-                    {
-                        process = Read((StringBuilder text, ref int length) => GetApplicationUserModelId(handle, ref length, text) == 0);
-                        path = Read((StringBuilder text, ref int length) => QueryFullProcessImageName(handle, 0, text, ref length));
-                    }
-                    finally { CloseHandle(handle); }
+                    process = Read((StringBuilder text, ref int length) => GetApplicationUserModelId(handle, ref length, text) == 0);
+                    path = Read((StringBuilder text, ref int length) => QueryFullProcessImageName(handle, 0, text, ref length));
                 }
+                finally { CloseHandle(handle); }
             }
             string app = TaskApp.IdFrom(own, process, path);
             return app.Length == 0 ? TaskApp.Unknown : new TaskApp(app, NameOf(own.Length > 0 ? own : process, path), path);

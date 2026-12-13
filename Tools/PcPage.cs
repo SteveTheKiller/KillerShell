@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 
 namespace KillerShell.Tools
 {
@@ -106,13 +107,21 @@ namespace KillerShell.Tools
         /// <summary>A setting's name with its control beside it, the controls lined up down the page.</summary>
         protected static Grid Row(string key, FrameworkElement control)
         {
+            var row = NamedRow("", control);
+            ((TextBlock)row.Children[0]).SetResourceReference(TextBlock.TextProperty, key);
+            return row;
+        }
+
+        /// <summary>A row for something that has a name of its own, such as a program.</summary>
+        protected static Grid NamedRow(string name, FrameworkElement control)
+        {
             var row = new Grid { Margin = new Thickness(0, 4, 0, 4) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
-            var label = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
-            label.SetResourceReference(TextBlock.TextProperty, key);
+            var label = new TextBlock { Text = name, FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            AutomationProperties.SetLabeledBy(control, label);
+            // LabeledBy gives no name until something has asked about the label, so a control reached first would have none.
+            control.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(TextBlock.Text)) { Source = label });
             Grid.SetColumn(control, 1);
             row.Children.Add(label);
             row.Children.Add(control);

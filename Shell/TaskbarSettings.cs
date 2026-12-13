@@ -157,8 +157,8 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>A color to pick, which tells a screen reader whether it is the one in use.</summary>
-        private sealed class AccentDot : Button
+        /// <summary>A button that is on or off by its Tag, such as a color to pick, and tells a screen reader which.</summary>
+        internal sealed class AccentDot : Button
         {
             protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);
 
@@ -187,7 +187,7 @@ namespace KillerShell.Shell
 
         private static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
-        private static string NameOf(DesktopNative.Screen screen)
+        internal static string NameOf(DesktopNative.Screen screen)
         {
             var (width, height) = DesktopNative.ResolutionOf(screen);
             return string.Format(LocStatic(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),

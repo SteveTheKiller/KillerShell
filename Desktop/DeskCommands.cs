@@ -86,9 +86,6 @@ namespace KillerShell.Desktop
         internal static void OpenTerminal()
             => BarMenu.Start("--new-window --terminal-profile " + TerminalProfileStore.ForFolder(Desks.Folders().Mine).HandoffToken() + " --cwd " + Quoted(Desks.Folders().Mine));
 
-        /// <summary>A page of Windows Settings.</summary>
-        internal static void OpenSettings(DeskWindow desk, string page) => Start(desk, "ms-settings:" + page);
-
         private static void Start(DeskWindow desk, string path, string? verb = null)
         {
             if (ShellOpen.Open(path, verb) == ShellOpenResult.Failed) Say(desk, "Str_Status_ShellFailed", path);

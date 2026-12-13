@@ -123,7 +123,7 @@ namespace KillerShell.Desktop
         /// <summary>A slider that follows the volume while the card is open. Up, Down and the wheel move it too.</summary>
         private ContextMenu SoundCard(BarCard opened)
         {
-            var settings = Settings(opened, 0xE713, "Str_Tray_SoundSettings", "sound");
+            var settings = OurSettings(opened, 0xE713, "Str_Tray_SoundSettings", "sound");
             if (_status.Sound.Device.Length == 0) return Card(Text("Str_Tray_NoDevice"), null, [QuickSettings(opened), settings]);
 
             var mute = new CardTile(Symbol(0xE74F), Text("Str_Tray_Mute"), null, () => _status.Mute(!_status.Sound.Muted))

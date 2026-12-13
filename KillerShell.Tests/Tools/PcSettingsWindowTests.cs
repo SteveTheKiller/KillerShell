@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using KillerShell.Controls;
 using KillerShell.Models;
@@ -54,6 +55,7 @@ public static class PowerPageScenario
             new[] { "ScreenPluggedIn", "ScreenOnBattery", "SleepPluggedIn", "SleepOnBattery" }.Select(id => Chosen(Box(page, id)!)));
         Assert.Equal(MainWindow.LocStatic("Str_Status_Ready"), window.StatusText.Text);   // not the last tab's line
         Assert.Equal(0, windows.Writes);   // filling the boxes chooses nothing
+        Assert.DoesNotContain(Boxes(page), unnamed => UIElementAutomationPeer.CreatePeerForElement(unnamed).GetName().Length == 0);
 
         // The keyboard stays in the box the change was made in.
         var box = Box(page, "SleepPluggedIn")!;

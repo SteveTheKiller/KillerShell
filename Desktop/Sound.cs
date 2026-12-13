@@ -9,13 +9,14 @@ namespace KillerShell.Desktop
     /// The volume of the device sound comes out of, read and set through Windows' Core Audio. Everything happens on a
     /// thread of its own, so an audio service that stops answering can't hold up the bar.
     /// </summary>
-    internal sealed class Sound
+    internal sealed partial class Sound : ISound
     {
         private readonly BlockingCollection<Action> _work = [];
         private readonly Action<SoundState> _changed;
         private readonly DeviceWatch _devices;
         private readonly VolumeWatch _volume;
         private IMMDeviceEnumerator? _all;
+        private IMMDevice? _device;
         private IAudioEndpointVolume? _endpoint;
         private string _name = "";
 
@@ -23,9 +24,9 @@ namespace KillerShell.Desktop
         internal Sound(Action<SoundState> changed)
         {
             _changed = changed;
-            _devices = new DeviceWatch(() => _work.Add(Attach));
-            _volume = new VolumeWatch(() => _work.Add(Tell));
-            _work.Add(Attach);
+            _devices = new DeviceWatch(() => Do(Attach));
+            _volume = new VolumeWatch(() => Do(Tell));
+            Do(Attach);
             var thread = new Thread(() =>
             {
                 foreach (var job in _work.GetConsumingEnumerable())
@@ -38,11 +39,28 @@ namespace KillerShell.Desktop
             thread.Start();
         }
 
+        /// <summary>Tells Windows to stop calling, and ends the thread. The bar's own runs as long as the bar does.</summary>
+        public void Stop() => Do(() =>
+        {
+            try
+            {
+                _endpoint?.UnregisterControlChangeNotify(_volume);
+                _all?.UnregisterEndpointNotificationCallback(_devices);
+            }
+            finally { _work.CompleteAdding(); }
+        });
+
+        private void Do(Action job)
+        {
+            try { _work.Add(job); }
+            catch (InvalidOperationException) { /* stopped, with a last call from Windows on its way */ }
+        }
+
         /// <summary>Looks again, for a device or service that came back without saying so.</summary>
-        internal void Check() => _work.Add(() => { if (_endpoint == null) Attach(); });
+        public void Check() => Do(() => { if (_endpoint == null) Attach(); });
 
         /// <summary>Sets the volume. Turning it up or down also ends a mute, as it does everywhere in Windows.</summary>
-        internal void Set(int percent) => _work.Add(() =>
+        public void Set(int percent) => Do(() =>
         {
             if (_endpoint == null) return;
             var ours = Guid.Empty;
@@ -50,7 +68,7 @@ namespace KillerShell.Desktop
             Ask(_endpoint.SetMute(false, ref ours));
         });
 
-        internal void Mute(bool muted) => _work.Add(() =>
+        public void Mute(bool muted) => Do(() =>
         {
             if (_endpoint == null) return;
             var ours = Guid.Empty;
@@ -70,6 +88,7 @@ namespace KillerShell.Desktop
             var volume = typeof(IAudioEndpointVolume).GUID;
             Ask(device.Activate(ref volume, 23, IntPtr.Zero, out object endpoint));
             _name = NameOf(device);
+            _device = device;
             _endpoint = (IAudioEndpointVolume)endpoint;
             Ask(_endpoint.RegisterControlChangeNotify(_volume));
             Tell();
@@ -133,6 +152,7 @@ namespace KillerShell.Desktop
             [PreserveSig] int GetDefaultAudioEndpoint(int flow, int role, out IMMDevice device);
             [PreserveSig] int GetDevice([MarshalAs(UnmanagedType.LPWStr)] string id, out IMMDevice device);
             [PreserveSig] int RegisterEndpointNotificationCallback(IMMNotificationClient client);
+            [PreserveSig] int UnregisterEndpointNotificationCallback(IMMNotificationClient client);
         }
 
         [ComImport, Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

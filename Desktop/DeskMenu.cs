@@ -77,7 +77,7 @@ namespace KillerShell.Desktop
                 Act("undo", 0xE7A7, last is { } kind ? MainWindow.UndoLabelKey(kind) : "Str_Card_Undo", null, null, () => DeskCommands.Undo(desk), last != null),
                 Act("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", DeskCommands.OpenTerminal),
                 Act("folder", 0xE838, "Str_Card_OpenFolder", null, null, () => DeskCommands.OpenFolder(Desks.Folders().Mine)),
-                Act("background", 0xEB9F, "Str_Desk_Background", null, null, () => DeskCommands.OpenSettings(desk, "personalization-background")),
+                Act("background", 0xEB9F, "Str_Desk_Background", null, null, () => BarMenu.OpenPcSettings("background")),
                 Act("display", 0xE7F4, "Str_Desk_Display", null, null, () => BarMenu.OpenPcSettings("display")),
             ]));
             return card;
