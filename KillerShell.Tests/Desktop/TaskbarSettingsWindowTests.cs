@@ -26,6 +26,15 @@ public sealed class TaskbarSettingsWindowTests
     [Fact]
     public Task TheTaskbarSectionFitsAndSavesWhatIsChosen()
         => RuntimeComponentProcess.Run(nameof(TaskbarSettingsScenario));
+
+    [Fact]
+    public Task TheTabsStandOnTheirPaneInEveryThemeAndLanguage()
+        => RuntimeComponentProcess.Run(nameof(SettingsTabsScenario));
+}
+
+public static class SettingsTabsScenario
+{
+    public static void Run() => TaskbarSettingsScenario.CheckTabs();
 }
 
 /// <summary>
@@ -173,6 +182,101 @@ public static class TaskbarSettingsScenario
         }
     }
 
+    internal static void CheckTabs()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        // The open tab and its pane are one surface in every theme.
+        foreach (Theme theme in Enum.GetValues(typeof(Theme)))
+        {
+            LocaleManager.Apply(theme == Theme.Cyanotic ? Locale.Ar : Locale.EnUS);
+            ThemeManager.Apply(theme);
+            Open(fixture.Window, dialog => CheckJoins(dialog, "join-" + theme.ToString().ToLowerInvariant()));
+        }
+
+        // The three tabs stand on the pane in every language, in the family's font and in 98SE's.
+        LocaleManager.Apply(Locale.EnUS);
+        foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
+        {
+            ThemeManager.Apply(theme);
+            Open(fixture.Window, dialog =>
+            {
+                foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+                {
+                    LocaleManager.Apply(locale);
+                    dialog.UpdateLayout();
+                    Assert.True(dialog.SettingsTabs.ActualWidth <= dialog.SettingsPane.ActualWidth - 8,
+                        $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide on a pane of {dialog.SettingsPane.ActualWidth:0}.");
+                }
+            });
+        }
+    }
+
+    /// <summary>
+    /// The pane's top line runs under the closed tabs and breaks under the open one. It is looked at without grain, which
+    /// is noise on purpose, and at the display scales in use.
+    /// </summary>
+    private static void CheckJoins(AppSettingsDialog dialog, string name)
+    {
+        // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
+        var root = (FrameworkElement)dialog.Content;
+        Point offset = new(root.Margin.Left, root.Margin.Top);
+        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.AssociationsTab };
+        bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
+        foreach (var open in tabs)
+        {
+            open.IsChecked = true;
+            dialog.UpdateLayout();
+            // Trash Polka's artwork is put together on another thread and painted when it is ready.
+            do
+            {
+                dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+                ThemeMotif.FinishComposes();
+                dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            } while (ThemeMotif.ComposesPending > 0);
+            Save(dialog, name + "-" + open.Name.ToLowerInvariant());
+            dialog.Resources["GrainOpacity"] = 0.0;
+            dialog.UpdateLayout();
+            foreach (double scale in new[] { 1, 1.1, 1.25 })
+            {
+                var picture = Picture(dialog, scale);
+                if (scale > 1) Write(picture, $"{name}-{open.Name}-{scale * 100:0}".ToLowerInvariant());
+                int line = (int)Math.Round((Top(dialog.SettingsPane, root) + offset.Y) * scale), face = line + (int)(5 * scale);
+                foreach (var tab in tabs)
+                {
+                    Rect at = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
+                    int middle = (int)((offset.X + at.Left + at.Width / 2) * scale);
+                    // Under a closed tab the edge may round up a row, so the look starts on the background above it.
+                    int first = tab == open ? line : line - 2;
+                    int step = Enumerable.Range(middle - 12, 24).Max(x => Enumerable.Range(first, face - first)
+                        .Max(y => Distance(Pixel(picture, x, y), Pixel(picture, x, face))));
+                    string state = $"{name}, {open.Name} open, {scale:P0}";
+                    // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels.
+                    int seam = scale > 1 ? 8 : 3;
+                    if (inked && tab == open)
+                    {
+                        // The artwork crosses the join, so a seam is most of the columns changing on one row.
+                        seam = 12;
+                        step = Enumerable.Range(line, face - line).Max(y => Enumerable.Range(middle - 50, 100)
+                            .Select(x => Distance(Pixel(picture, x, y), Pixel(picture, x, y + 1))).OrderBy(d => d).ElementAt(50));
+                    }
+                    if (tab == open) Assert.True(step <= seam, $"{state}: a step of {step} where the open tab meets the pane.");
+                    else if (!inked && scale == 1) Assert.True(step > 5, $"{state}: only a step of {step} under {tab.Name}, so the pane has no edge there.");
+                }
+            }
+            dialog.Resources.Remove("GrainOpacity");
+        }
+    }
+
+    private static int Distance(Color a, Color b) => Math.Max(Math.Abs(a.R - b.R), Math.Max(Math.Abs(a.G - b.G), Math.Abs(a.B - b.B)));
+
+    private static Color Pixel(BitmapSource picture, int x, int y)
+    {
+        var bytes = new byte[4];
+        picture.CopyPixels(new Int32Rect(x, y, 1, 1), bytes, 4, 0);
+        return Color.FromRgb(bytes[2], bytes[1], bytes[0]);
+    }
+
     private static void Check(AppSettingsDialog dialog, string name)
     {
         // Every tab keeps the window's size, shows its own page alone and fits across the window.
@@ -189,7 +293,8 @@ public static class TaskbarSettingsScenario
             Assert.Equal((name, tab.Name, size), (name, tab.Name, new Size(dialog.ActualWidth, dialog.ActualHeight)));
             Assert.Equal([page], tabs.Select(t => t.Page).Where(p => p.IsVisible));
             Assert.True(tab.TransformToAncestor(body).TransformBounds(new Rect(tab.RenderSize)).Right <= body.ActualWidth, name + ": the tabs run off the window.");
-            Assert.True(Bottom(page, body) <= Top(dialog.ClearDataButton, body), name + ": " + page.Name + " reaches the buttons.");
+            Assert.True(Bottom(page, body) <= Bottom(dialog.SettingsPane, body), name + ": " + page.Name + " runs out of its pane.");
+            Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.ClearDataButton, body), name + ": the pane reaches the buttons.");
         }
         bool accents = ThemeManager.SupportsAccents(ThemeManager.Current);
         Assert.Equal((name, 3, accents ? 8 : 0), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
@@ -251,12 +356,22 @@ public static class TaskbarSettingsScenario
 
     private static void Save(Window dialog, string name)
     {
+        var picture = Picture(dialog, 1);
+        Write(dialog.FlowDirection == FlowDirection.RightToLeft ? new TransformedBitmap(picture, new ScaleTransform(-1, 1)) : picture, name);
+    }
+
+    private static BitmapSource Picture(Window dialog, double scale)
+    {
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(dialog.ActualWidth * scale), (int)Math.Ceiling(dialog.ActualHeight * scale),
+            96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        bitmap.Render((FrameworkElement)dialog.Content);
+        return bitmap;
+    }
+
+    private static void Write(BitmapSource picture, string name)
+    {
         string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (string.IsNullOrEmpty(directory)) return;
-        var root = (FrameworkElement)dialog.Content;
-        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(dialog.ActualWidth), (int)Math.Ceiling(dialog.ActualHeight), 96, 96, PixelFormats.Pbgra32);
-        bitmap.Render(root);
-        BitmapSource picture = dialog.FlowDirection == FlowDirection.RightToLeft ? new TransformedBitmap(bitmap, new ScaleTransform(-1, 1)) : bitmap;
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(picture));
         Directory.CreateDirectory(directory);

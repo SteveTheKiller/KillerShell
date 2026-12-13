@@ -80,8 +80,9 @@ namespace KillerShell.Tests.Shell
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
         }
 
-        // Three tabs on the kit's segmented switch, one page each. A page that is not open is hidden rather than
-        // collapsed, so the window is as tall as its tallest page and never jumps when the tab changes.
+        // The main window's tabs standing on a content pane, with the window's background around both, one page each. A
+        // page that is not open is hidden rather than collapsed, so the window is as tall as its tallest page and never
+        // jumps when the tab changes.
         [Theory]
         [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
         [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
@@ -90,15 +91,20 @@ namespace KillerShell.Tests.Shell
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
             XElement tab = Named(dialog, tabName);
-            Assert.Equal("{StaticResource CardSegment}", (string?)tab.Attribute("Style"));
+            Assert.Equal("{StaticResource SettingsTab}", (string?)tab.Attribute("Style"));
+            Assert.Same(Named(dialog, "SettingsTabs"), tab.Parent);
             Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
             Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
             Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
             Assert.Equal(3, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
 
             XElement page = Named(dialog, pageName);
-            Assert.Same(Named(dialog, "SettingsBody"), page.Parent);
-            Assert.Equal("1", (string?)page.Attribute("Grid.Row"));
+            XElement pane = Named(dialog, "SettingsPane");
+            Assert.Same(Named(dialog, "SettingsBody"), pane.Parent);
+            Assert.Equal("1", (string?)pane.Attribute("Grid.Row"));
+            Assert.Equal("{DynamicResource ContentPaneBrush}", (string?)pane.Attribute("Background"));
+            Assert.Same(Named(dialog, "SettingsPages"), page.Parent);
+            Assert.Contains(pane, page.Ancestors());
             var setters = page.Descendants().Where(e => e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "Visibility");
             Assert.Equal(new[] { "Hidden", "Visible" }, setters.Select(s => (string?)s.Attribute("Value")));
             Assert.Equal("{Binding IsChecked, ElementName=" + tabName + "}",
