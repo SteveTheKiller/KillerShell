@@ -700,6 +700,8 @@
     <sys:String x:Key="Str_Map_Keep">Reconectar quando eu entrar</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Usar outra conta</sys:String>
     <sys:String x:Key="Str_Net_Looking">Procurando computadores na rede...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Isso só funciona com um arquivo deste PC. Copie-o para cá primeiro.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Ainda não há nada para mostrar. Desbloqueie o dispositivo e permita o acesso aos arquivos dele.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Nenhum computador respondeu. Você ainda pode digitar \\computador na barra de endereços.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Ainda há algo aberto nela. Desconectar agora pode causar a perda de alterações não salvas.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} foi desconectada</sys:String>

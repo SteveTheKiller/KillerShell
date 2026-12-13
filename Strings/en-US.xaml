@@ -702,6 +702,8 @@
     <sys:String x:Key="Str_Map_Keep">Reconnect when I sign in</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Use a different account</sys:String>
     <sys:String x:Key="Str_Net_Looking">Looking for computers on the network...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">This only works on a file on this PC. Copy it here first.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Nothing to show yet. Unlock the device and allow access to its files.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">No computers answered. You can still type \\computer in the address bar.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Something on it is still open. Disconnecting now can lose changes that aren't saved.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} was disconnected</sys:String>

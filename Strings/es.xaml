@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">Volver a conectar al iniciar sesión</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Usar otra cuenta</sys:String>
     <sys:String x:Key="Str_Net_Looking">Buscando equipos en la red...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Esto solo funciona con un archivo de este equipo. Cópialo aquí primero.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Todavía no hay nada que mostrar. Desbloquea el dispositivo y permite el acceso a sus archivos.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">No respondió ningún equipo. Aun así puedes escribir \\equipo en la barra de direcciones.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Todavía hay algo abierto en ella. Si la desconectas ahora, puedes perder cambios sin guardar.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Se desconectó {0}</sys:String>

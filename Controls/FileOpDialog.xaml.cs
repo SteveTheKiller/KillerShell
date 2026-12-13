@@ -96,7 +96,7 @@ namespace KillerShell
         internal static FileOpResult Undo(Window owner, UndoStep step, IRecycleBin bin)
         {
             var dlg = new FileOpDialog(Shell.MainWindow.UndoLabelKey(step.Kind)) { Owner = owner };
-            dlg.Start(() => FileUndo.Run(step, bin, paths => RecycleBin.OnShellThread(() => FileOps.Recycle(paths)),
+            dlg.Start(() => FileUndo.Run(step, bin, paths => ShellOperation.OnShellThread(() => FileOps.Recycle(paths)),
                                          dlg.ReportProgress, dlg._cts.Token));
             return dlg.Result;
         }

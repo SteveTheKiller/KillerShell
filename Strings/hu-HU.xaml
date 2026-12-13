@@ -700,6 +700,8 @@
     <sys:String x:Key="Str_Map_Keep">Újracsatlakozás bejelentkezéskor</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Másik fiók használata</sys:String>
     <sys:String x:Key="Str_Net_Looking">Számítógépek keresése a hálózaton...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Ez csak ezen a gépen lévő fájllal működik. Előbb másolja ide.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Még nincs mit megjeleníteni. Oldja fel az eszközt, és engedélyezze a fájljai elérését.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Egy számítógép sem válaszolt. A címsorba ettől még beírható: \\számítógép.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Valami még meg van nyitva rajta. Ha most leválasztod, a nem mentett módosítások elveszhetnek.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} leválasztva</sys:String>

@@ -665,6 +665,8 @@
   <sys:String x:Key="Str_Map_Keep">Kết nối lại khi tôi đăng nhập</sys:String>
   <sys:String x:Key="Str_Map_OtherAccount">Dùng tài khoản khác</sys:String>
   <sys:String x:Key="Str_Net_Looking">Đang tìm máy tính trên mạng...</sys:String>
+  <sys:String x:Key="Str_Device_CopyFirst">Thao tác này chỉ dùng được với tệp trên PC này. Trước tiên, hãy sao chép tệp vào đây.</sys:String>
+  <sys:String x:Key="Str_Device_Locked">Chưa có gì để hiển thị. Hãy mở khóa thiết bị và cho phép truy cập các tệp trên đó.</sys:String>
   <sys:String x:Key="Str_Net_NoneFound">Không có máy tính nào trả lời. Bạn vẫn có thể nhập \\máy-tính vào thanh địa chỉ.</sys:String>
   <sys:String x:Key="Str_Net_InUse">Vẫn còn mục đang mở trên đó. Ngắt kết nối bây giờ có thể làm mất các thay đổi chưa lưu.</sys:String>
   <sys:String x:Key="Str_Net_Disconnected">Đã ngắt kết nối {0}</sys:String>

@@ -45,6 +45,7 @@ namespace KillerShell.Shell
         {
             _menuSeed = null;
             _menuBackground = false;
+            if (!WorksOnDevice(cmd.Method.Name) && OnlyOnDevice()) return;   // DeviceView.cs
             cmd(this, new RoutedEventArgs());
         }
 
@@ -102,6 +103,7 @@ namespace KillerShell.Shell
             Controls.CardMenus.Prepare(card);
             var rows = onItem ? MenuRows() : [];
             if (InBin(Pane)) { FillBinCard(card, rows); return; }   // RecycleBinView.cs
+            if (InDevice(Pane) || rows.Any(row => Services.DevicePath.Is(row.FilePath))) { FillDeviceCard(card, rows); return; }   // DeviceView.cs
             bool whole = rows.Any(row => Services.FileOps.IsWhole(row.FilePath));   // a drive or a share: never cut, renamed or deleted
             bool filesOnly = rows.Count > 0 && rows.All(row => !row.IsDirectory);
             bool lines = filesOnly && rows.Any(row => row.Matches.Any(match => match.Lines.Count > 0));
@@ -612,7 +614,7 @@ namespace KillerShell.Shell
         // a level, which is the opposite of what the command says.
         private string? MenuFolder()
         {
-            if (InBin(Pane)) return null;
+            if (InBin(Pane) || InDevice(Pane) || DeviceSelection().Count > 0) return null;
             if (_menuBackground) return _active.IsBrowsing ? _active.CurrentFolder : null;
             string? p = MenuFile();
             if (p == null) return null;

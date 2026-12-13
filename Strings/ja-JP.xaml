@@ -516,6 +516,8 @@
     <sys:String x:Key="Str_Map_Keep">サインイン時に再接続する</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">別のアカウントを使用する</sys:String>
     <sys:String x:Key="Str_Net_Looking">ネットワーク上のコンピューターを検索しています...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">この操作はこの PC にあるファイルでのみ使えます。先にここへコピーしてください。</sys:String>
+    <sys:String x:Key="Str_Device_Locked">まだ表示できるものがありません。デバイスのロックを解除し、ファイルへのアクセスを許可してください。</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">応答したコンピューターはありません。アドレス バーに \\コンピューター名 と入力して開くこともできます。</sys:String>
     <sys:String x:Key="Str_Net_InUse">まだ開いているものがあります。今切断すると、保存していない変更が失われることがあります。</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} を切断しました</sys:String>

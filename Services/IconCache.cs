@@ -39,7 +39,7 @@ namespace KillerShell.Services
         /// <summary>True when For() answers this path with a real picture thumbnail rather than a
         /// shared file-type icon - the tiles use it to decide which art casts a drop shadow.</summary>
         public static bool IsPhoto(string filePath, bool isDirectory)
-            => !isDirectory && ImageExtensions.Contains(System.IO.Path.GetExtension(filePath));
+            => !isDirectory && !DevicePath.Is(filePath) && ImageExtensions.Contains(System.IO.Path.GetExtension(filePath));
 
         // ── Brand icon pack (brand\icons, normalized into Resources\icons) ───────────────
         //
@@ -186,7 +186,7 @@ namespace KillerShell.Services
         {
             if (string.IsNullOrEmpty(path)) return null;
             if (MainWindow.IsThisPc(path) || WindowsNetwork.ComputerOf(path) != null) return Art("my_pc_icon", pixels);
-            if (path.Length <= 3) return Art("drive_icon", pixels);
+            if (path.Length <= 3 || (DevicePath.Is(path) && !DevicePath.CanHold(path))) return Art("drive_icon", pixels);   // a drive, or a phone
             var generic = Art("folder_icon", pixels);
 
             // --demo answers from the fabricated machine's own table instead (DemoFileSystem.cs
@@ -247,8 +247,8 @@ namespace KillerShell.Services
             bool shortcut = ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase);
             bool ownIcon = shortcut || ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
                                     || ext.Equals(".ico", StringComparison.OrdinalIgnoreCase);
-            // Reading a file that is only online would download it, so it keeps its type's icon.
-            if (!isDirectory && (photo || ownIcon) && !MainWindow.DemoMode && CloudFiles.IsOnlineOnly(filePath))
+            // Reading a file that is only online would download it, and one on a phone can't be read here, so both keep their type's icon.
+            if (!isDirectory && (photo || ownIcon) && !MainWindow.DemoMode && (DevicePath.Is(filePath) || CloudFiles.IsOnlineOnly(filePath)))
                 photo = ownIcon = false;
             bool perFile = isDirectory
                         || (ownIcon && (!shortcut || MainWindow.DemoMode || !ShortcutReachesRemote(filePath)));

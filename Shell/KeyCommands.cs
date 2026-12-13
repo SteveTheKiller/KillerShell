@@ -217,7 +217,8 @@ namespace KillerShell.Shell
                         // stands in for it here.
                         _menuSeed = Pane.ResultsList.SelectedItem as SearchResult;
                         if (_menuSeed == null) return false;
-                        if (shift) MenuNicknameRemove_Click(this, new RoutedEventArgs());   // NicknameCommands.cs
+                        if (OnlyOnDevice()) { }   // DeviceView.cs
+                        else if (shift) MenuNicknameRemove_Click(this, new RoutedEventArgs());   // NicknameCommands.cs
                         else       MenuNickname_Click(this, new RoutedEventArgs());
                         _menuSeed = null;
                         e.Handled = true; return true;
@@ -272,6 +273,11 @@ namespace KillerShell.Shell
             }
 
             if (cmd == null) return false;
+            if (Services.DevicePath.Is(node.Path) && cmd.Method.Name is not (nameof(TreeOpenNewTab_Click) or nameof(TreeCopyPath_Click)))
+            {
+                SetTabStatusKey(_active, "Str_Device_CopyFirst");   // DeviceView.cs: nothing else has a folder to work on
+                return true;
+            }
             _treeMenuNode = node;   // FolderTree.cs - what the menu rows act on
             cmd(this, new RoutedEventArgs());
             return true;

@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">登录时重新连接</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">使用其他帐户</sys:String>
     <sys:String x:Key="Str_Net_Looking">正在查找网络上的计算机...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">此操作仅适用于这台电脑上的文件。请先将其复制到这里。</sys:String>
+    <sys:String x:Key="Str_Device_Locked">暂时没有可显示的内容。请解锁设备并允许访问其文件。</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">没有计算机响应。您仍可在地址栏中输入 \\计算机名。</sys:String>
     <sys:String x:Key="Str_Net_InUse">其中仍有内容处于打开状态。现在断开连接可能会丢失未保存的更改。</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">已断开 {0}</sys:String>

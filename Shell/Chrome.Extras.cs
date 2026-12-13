@@ -30,6 +30,7 @@ namespace KillerShell.Shell
                 // Added after the kit's WndProc, so it sees these messages first.
                 HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ExtrasWndProc);
                 HoldWatchedDrives();   // Drives.cs: anything watched before there was a window to tell
+                WatchForDevices();     // DeviceView.cs
             };
         }
 

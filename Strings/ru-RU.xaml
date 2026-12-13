@@ -678,6 +678,8 @@
     <sys:String x:Key="Str_Map_Keep">Подключать снова при входе в систему</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Использовать другую учётную запись</sys:String>
     <sys:String x:Key="Str_Net_Looking">Поиск компьютеров в сети...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Это работает только с файлом на этом компьютере. Сначала скопируйте его сюда.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Пока показывать нечего. Разблокируйте устройство и разрешите доступ к его файлам.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Ни один компьютер не ответил. Можно ввести \\компьютер в адресной строке.</sys:String>
     <sys:String x:Key="Str_Net_InUse">На нём ещё что-то открыто. Если отключить сейчас, несохранённые изменения могут пропасть.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Отключено: {0}</sys:String>

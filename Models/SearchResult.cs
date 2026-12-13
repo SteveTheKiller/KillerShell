@@ -19,8 +19,8 @@ namespace KillerShell.Models
         /// <summary>What this row is in the Recycle Bin, or null everywhere else (Shell/RecycleBinView.cs).</summary>
         internal Services.BinItem? Binned { get; set; }
 
-        /// <summary>The path to show for the row: its own, or where an item in the Recycle Bin came from.</summary>
-        public string ShownPath => Binned?.OriginalPath ?? FilePath;
+        /// <summary>The path to show for the row: its own, the readable one on a phone, or where an item in the Recycle Bin came from.</summary>
+        public string ShownPath => Binned?.OriginalPath ?? (Services.DevicePath.Is(FilePath) ? Services.DevicePath.Shown(FilePath) : FilePath);
 
         /// <summary>The file the row's picture is read from.</summary>
         public string ArtPath => Binned?.Id ?? FilePath;
@@ -145,8 +145,9 @@ namespace KillerShell.Models
         public string CreatedLabel => DateLabel(Created);
 
         /// <summary>The shell's name for this kind of file ("PDF Document", "File folder"),
-        /// cached per extension (Services/ShellTypeNames.cs).</summary>
-        public string TypeName => Services.ShellTypeNames.For(FilePath, IsDirectory);
+        /// cached per extension (Services/ShellTypeNames.cs). A phone or camera itself has none.</summary>
+        public string TypeName => Services.DevicePath.Is(FilePath) && !Services.DevicePath.CanHold(FilePath) ? string.Empty
+            : Services.ShellTypeNames.For(FilePath, IsDirectory);
 
         // Explorer's date buckets, as the key the details view groups on (DateGroups.cs).
         public int ModifiedGroup => Services.DateGroups.KeyFor(Modified);

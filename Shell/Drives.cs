@@ -109,6 +109,11 @@ namespace KillerShell.Shell
                 if (change is DeviceArrival or DeviceRemoveComplete) DrivesChanged();
                 return;
             }
+            if (type == DeviceTypeInterface)
+            {
+                if (change is DeviceArrival or DeviceRemoveComplete) DevicesChanged();   // DeviceView.cs
+                return;
+            }
             if (type != DeviceTypeHandle) return;
 
             var news = Marshal.PtrToStructure<DeviceHandle>(data);

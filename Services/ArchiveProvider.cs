@@ -131,7 +131,7 @@ namespace KillerShell.Services
         internal static bool TrySplit(string? virtualPath, out string archivePath, out string entryPath)
         {
             archivePath = ""; entryPath = "";
-            if (string.IsNullOrEmpty(virtualPath)) return false;
+            if (string.IsNullOrEmpty(virtualPath) || DevicePath.Is(virtualPath)) return false;   // one on a phone has to be copied off first
 
             int i = virtualPath!.IndexOf(ArchiveSep);
             if (i < 0)

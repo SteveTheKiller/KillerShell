@@ -606,6 +606,8 @@
     <sys:String x:Key="Str_Map_Keep">Znova poveži ob prijavi</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Uporabi drug račun</sys:String>
     <sys:String x:Key="Str_Net_Looking">Iskanje računalnikov v omrežju...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">To deluje le z datoteko v tem računalniku. Najprej jo kopirajte sem.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Zaenkrat ni ničesar za prikaz. Odklenite napravo in dovolite dostop do njenih datotek.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Noben računalnik se ni odzval. V naslovno vrstico lahko vseeno vnesete \\računalnik.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Na njem je še nekaj odprto. Če zdaj prekinete povezavo, lahko izgubite neshranjene spremembe.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Povezava je prekinjena: {0}</sys:String>

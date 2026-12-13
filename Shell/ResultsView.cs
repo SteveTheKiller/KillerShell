@@ -725,8 +725,9 @@ namespace KillerShell.Shell
         private void ApplyFolderSort(Models.SearchTab tab, string folder)
         {
             var (index, asc) = FolderSorts.For(folder);
-            // Computers and shares have no dates, so newest first would leave them in no order at all.
-            if (index == Services.FolderSortMemory.DefaultIndex && !asc && (IsNetwork(folder) || Services.WindowsNetwork.ComputerOf(folder) != null)) (index, asc) = (1, true);
+            // Computers, shares and a phone's storages have no dates, so newest first would leave them in no order at all.
+            bool undated = IsNetwork(folder) || Services.WindowsNetwork.ComputerOf(folder) != null || (Services.DevicePath.Is(folder) && !Services.DevicePath.CanHold(folder));
+            if (index == Services.FolderSortMemory.DefaultIndex && !asc && undated) (index, asc) = (1, true);
             tab.SortIndex = index;
             tab.SortAsc = asc;
         }

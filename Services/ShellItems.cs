@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 
 namespace KillerShell.Services
 {
-    /// <summary>The folders only Windows can list: the apps of the Start menu (Desktop/InstalledApps.cs) and the Recycle Bin (RecycleBin.cs).</summary>
+    /// <summary>The folders only Windows can list: the apps of the Start menu (Desktop/InstalledApps.cs), the Recycle Bin (RecycleBin.cs), and phones (PortableDevices.cs).</summary>
     internal static class ShellItems
     {
         internal const int FileSystemPath = unchecked((int)0x80058000), ParsingName = unchecked((int)0x80018001);
@@ -12,20 +12,26 @@ namespace KillerShell.Services
         /// <summary>The items of a shell folder. Each one belongs to the caller for the length of its turn. Needs an STA thread.</summary>
         internal static IEnumerable<IShellItem2> In(string folder)
         {
-            Guid itemId = typeof(IShellItem2).GUID, listId = typeof(IEnumShellItems).GUID, enumItems = new("94F60519-2850-4924-AA5A-D15E84868039");
-            if (SHCreateItemFromParsingName(folder, IntPtr.Zero, ref itemId, out var parent) != 0) yield break;
+            if (At(folder) is not { } parent) yield break;
             try
             {
-                if (parent.BindToHandler(IntPtr.Zero, ref enumItems, ref listId, out object? found) != 0 || found is not IEnumShellItems items) yield break;
-                try
-                {
-                    while (items.Next(1, out var item, out _) == 0 && item != null)
-                        try { yield return item; }
-                        finally { Marshal.ReleaseComObject(item); }
-                }
-                finally { Marshal.ReleaseComObject(items); }
+                foreach (var item in Children(parent))
+                    try { yield return item; }
+                    finally { Marshal.ReleaseComObject(item); }
             }
             finally { Marshal.ReleaseComObject(parent); }
+        }
+
+        /// <summary>The items of a folder already in hand. The caller releases each one.</summary>
+        internal static IEnumerable<IShellItem2> Children(IShellItem2 parent)
+        {
+            Guid listId = typeof(IEnumShellItems).GUID, enumItems = new("94F60519-2850-4924-AA5A-D15E84868039");
+            if (parent.BindToHandler(IntPtr.Zero, ref enumItems, ref listId, out object? found) != 0 || found is not IEnumShellItems items) yield break;
+            try
+            {
+                while (items.Next(1, out var item, out _) == 0 && item != null) yield return item;
+            }
+            finally { Marshal.ReleaseComObject(items); }
         }
 
         internal static IShellItem2? At(string path)
@@ -67,7 +73,7 @@ namespace KillerShell.Services
             [PreserveSig] int BindToHandler(IntPtr context, ref Guid handler, ref Guid iid, [MarshalAs(UnmanagedType.IUnknown)] out object? result);
             [PreserveSig] int GetParent();
             [PreserveSig] int GetDisplayName(int kind, [MarshalAs(UnmanagedType.LPWStr)] out string name);
-            [PreserveSig] int GetAttributes();
+            [PreserveSig] int GetAttributes(uint wanted, out uint found);
             [PreserveSig] int Compare();
             [PreserveSig] int GetPropertyStore();
             [PreserveSig] int GetPropertyStoreWithCreateObject();

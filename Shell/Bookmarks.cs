@@ -560,7 +560,7 @@ namespace KillerShell.Shell
         // handled here so the card stays open: a card's own button handlers close it first.
         internal System.Windows.Controls.Primitives.ToggleButton? CardFavoriteStar(string? path)
         {
-            if (string.IsNullOrEmpty(path) || Services.ArchiveProvider.TrySplit(path!, out _, out _)) return null;
+            if (string.IsNullOrEmpty(path) || Services.DevicePath.Is(path) || Services.ArchiveProvider.TrySplit(path!, out _, out _)) return null;
             var star = new System.Windows.Controls.Primitives.ToggleButton();
             star.SetResourceReference(StyleProperty, "CardFavoriteStar");
             bool syncing = false;
@@ -600,6 +600,7 @@ namespace KillerShell.Shell
             // same as a path would (Browse.cs).
             string? here = _active.CurrentFolder;
             if (string.IsNullOrEmpty(here)) return;
+            if (OnlyOnDevice()) return;   // DeviceView.cs: a saved phone would be a dead place whenever it's unplugged
 
             if (IsBookmarked(here)) RemoveBookmark(here);
             else                    AddBookmark(here);

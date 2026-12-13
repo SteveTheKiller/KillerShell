@@ -757,7 +757,8 @@ namespace KillerShell.Shell
         private static string? OverflowParent(SearchTab tab)
         {
             if (string.IsNullOrEmpty(tab.CurrentFolder)) return null;
-            string? parent = System.IO.Path.GetDirectoryName(tab.CurrentFolder.TrimEnd('\\'));
+            string folder = Services.DevicePath.Is(tab.CurrentFolder) ? Services.DevicePath.Shown(tab.CurrentFolder) : tab.CurrentFolder;
+            string? parent = System.IO.Path.GetDirectoryName(folder.TrimEnd('\\'));
             if (string.IsNullOrEmpty(parent)) return null;
             string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
             if (home.Length > 0 && parent!.StartsWith(home, StringComparison.OrdinalIgnoreCase))

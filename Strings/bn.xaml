@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">সাইন ইন করলে আবার সংযোগ করুন</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">অন্য অ্যাকাউন্ট ব্যবহার করুন</sys:String>
     <sys:String x:Key="Str_Net_Looking">নেটওয়ার্কে কম্পিউটার খোঁজা হচ্ছে...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">এটি শুধু এই পিসিতে থাকা ফাইলে কাজ করে। আগে এখানে কপি করুন।</sys:String>
+    <sys:String x:Key="Str_Device_Locked">এখনও দেখানোর মতো কিছু নেই। ডিভাইসটি আনলক করে এর ফাইলগুলোতে অ্যাক্সেসের অনুমতি দিন।</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">কোনো কম্পিউটার সাড়া দেয়নি। আপনি তবুও ঠিকানা বারে \\computer টাইপ করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Net_InUse">এতে এখনও কিছু খোলা আছে। এখন সংযোগ বিচ্ছিন্ন করলে সংরক্ষণ না করা পরিবর্তন হারিয়ে যেতে পারে।</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} বিচ্ছিন্ন করা হয়েছে</sys:String>

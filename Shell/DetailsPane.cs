@@ -547,8 +547,8 @@ namespace KillerShell.Shell
             // swallowed by the catches below, which is exception-driven control flow for a
             // case that is known up front. Size and modified are already on the row, straight
             // out of the archive's own directory (Services/ArchiveProvider.cs).
-            // An item in the Recycle Bin is the same: its row carries everything there is to say.
-            bool archiveEntry = r.Binned != null
+            // An item in the Recycle Bin or on a phone is the same: its row carries everything there is to say.
+            bool archiveEntry = r.Binned != null || Services.DevicePath.Is(path)
                                 || (Services.ArchiveProvider.TrySplit(path, out _, out string arcEntry) && arcEntry.Length > 0);
             if (archiveEntry)
             {

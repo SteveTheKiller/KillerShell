@@ -122,7 +122,7 @@ namespace KillerShell.Shell
                 // Browsing tabs take their path from CurrentFolder, not the search panel's
                 // root box - that box is empty while browsing, so the report used to head
                 // itself "Searched  for everything."
-                string root = tab.IsBrowsing ? tab.CurrentFolder ?? string.Empty : Pane.RootPathBox.Text;
+                string root = tab.IsBrowsing && !Services.DevicePath.Is(tab.CurrentFolder) ? tab.CurrentFolder ?? string.Empty : Pane.RootPathBox.Text;
                 var terms = tab.Groups.SelectMany(g => g.Terms).ToList();
                 ReportExport(tab, dlg.FileName, ExportAndOpen.Run(
                     () => Services.HtmlExporter.Export(dlg.FileName, tab.Results, [.. terms], root, tab.IsBrowsing),

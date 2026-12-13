@@ -328,6 +328,8 @@ namespace KillerShell.Shell
             _dragSeed ??= DataFor(_dragSeedItem);
             System.Diagnostics.Debug.WriteLine($"[DragDiag] StartFileDrag: late-resolved seed={_dragSeed?.FilePath ?? "still null"}");
 
+            if (FilesForDrag() is { Count: > 0 } dragged && dragged.Any(Services.DevicePath.Is)) { DragFromDevice(dragged); return; }   // DeviceView.cs
+
             // Nothing inside an archive exists on disk, so the File.Exists filter would remove
             // every row and the drag would do nothing at all. Dragging out extracts temp copies
             // first and drags those instead (ArchiveEdit.cs).
@@ -514,6 +516,14 @@ namespace KillerShell.Shell
         {
             _dragOverWindow = true;   // see Window_DragLeave - proves the drag is still inside
 
+            if (DragWithDevice(e, out _, out string? onDevice))   // DeviceView.cs
+            {
+                e.Effects = onDevice == null ? DragDropEffects.None : DragDropEffects.Copy;
+                e.Handled = true;
+                _dropImageHelper?.Over(PointToScreen(e.GetPosition(this)), EffectsToNative(e.Effects));
+                return;
+            }
+
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
             {
                 DragTrace("Window_DragOver: no FileDrop data present - Effects=None");
@@ -667,6 +677,13 @@ namespace KillerShell.Shell
                 _dropImageHelper?.Drop(comData, PointToScreen(e.GetPosition(this)), EffectsToNative(e.Effects));
             _dropImageHelper?.Dispose();
             _dropImageHelper = null;
+            if (DragWithDevice(e, out string[] carried, out string? onDevice))   // DeviceView.cs
+            {
+                if (onDevice == null) return;
+                if (PaneUnder(e.OriginalSource as DependencyObject) is { } under && under != Pane) FocusPane(under);
+                await CopyWithDevice(carried, onDevice);
+                return;
+            }
             if (e.Data.GetData(DataFormats.FileDrop) is not string[] dropped || dropped.Length == 0)
             {
                 System.Diagnostics.Debug.WriteLine("[DragDiag] Window_Drop: no FileDrop data - bailing");

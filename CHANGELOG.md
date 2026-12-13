@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.
 - A box ticked in App Settings through Narrator or another screen reader saves.
 - Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
-- Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open.
+- Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open. It no longer adds a match count under a folder.
 - Files that arrive in a folder that was empty when you opened it fill the row in icons view and the column in list view, instead of stacking up in the middle.
 - Open with and Give access to are filled in on Windows' own right-click menu, instead of opening with one blank entry.
 - A folder can be renamed to change only its capital letters.
@@ -37,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Eject, on the right-click menu of a USB drive, memory card, disc or mounted disc image, in This PC and in the sidebar. When a drive is still in use, KillerShell names the program that has it open, if Windows says, and lets you try again.
 - Network, in the sidebar, lists the computers on your network as they answer, and a computer lists its shared folders. Right-click a shared folder to give it a drive letter, or a network drive to disconnect it. When a share wants an account, Windows asks for it.
 - Videos, PDFs, Office files and anything else Explorer has a thumbnail for show one in the icons view and the details strip. They are drawn outside the window, so a bad file can't freeze or crash it.
+- Phones and cameras show up in This PC and the sidebar while they're plugged in. Open, copy either way, rename, delete, and make folders on them. Nothing on the device is ever replaced, and other commands ask you to copy the file to the PC first.
 - Files in OneDrive, and in other folders that sync through Windows, are marked as online only, on this PC, always kept on this PC, or not synced yet. The mark follows along while the folder is open, and the details strip says it in words.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.

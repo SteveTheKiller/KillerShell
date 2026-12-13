@@ -136,12 +136,12 @@ namespace KillerShell.Shell
 
             if (t.IsSearching) return;   // deferred - re-applied when the search finishes
 
-            // This PC lists its drives by letter, whatever the folder sort is, and never groups:
+            // This PC lists its drives by letter and then its phones and cameras, whatever the folder sort is, and never groups:
             // the tiles lay out in a wrap panel (ResultsView.cs), which cannot hold groups.
             if (t.IsBrowsing && IsThisPc(t.CurrentFolder))
             {
                 view.SortDescriptions.Add(new System.ComponentModel.SortDescription(
-                    nameof(SearchResult.FilePath), System.ComponentModel.ListSortDirection.Ascending));
+                    nameof(SearchResult.Seq), System.ComponentModel.ListSortDirection.Ascending));
                 return;
             }
 

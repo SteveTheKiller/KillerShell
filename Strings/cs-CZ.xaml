@@ -516,6 +516,8 @@
     <sys:String x:Key="Str_Map_Keep">Znovu připojit po přihlášení</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Použít jiný účet</sys:String>
     <sys:String x:Key="Str_Net_Looking">Hledání počítačů v síti...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Tohle funguje jen se souborem v tomto počítači. Nejprve ho sem zkopírujte.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Zatím není co zobrazit. Odemkněte zařízení a povolte přístup k jeho souborům.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Žádný počítač neodpověděl. Do adresního řádku můžete i tak napsat \\počítač.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Něco je na ní stále otevřené. Když ji teď odpojíte, můžete přijít o neuložené změny.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Odpojeno: {0}</sys:String>

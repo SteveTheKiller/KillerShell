@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">Se reconnecter à l'ouverture de session</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Utiliser un autre compte</sys:String>
     <sys:String x:Key="Str_Net_Looking">Recherche des ordinateurs du réseau...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Cela ne fonctionne qu'avec un fichier de ce PC. Copiez-le d'abord ici.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Rien à afficher pour l'instant. Déverrouillez l'appareil et autorisez l'accès à ses fichiers.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Aucun ordinateur n'a répondu. Vous pouvez quand même saisir \\ordinateur dans la barre d'adresse.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Un élément y est encore ouvert. Une déconnexion maintenant peut faire perdre les modifications non enregistrées.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} a été déconnecté</sys:String>

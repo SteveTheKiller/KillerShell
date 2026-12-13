@@ -68,7 +68,7 @@ namespace KillerShell.Services
         /// An administrator window asks for none, so that no other program's code runs as administrator.</summary>
         internal static bool Wanted(string path, bool directory, int px)
         {
-            if (directory || px < SmallestUseful || Shell.MainWindow.DemoMode || IconCache.IsPhoto(path, directory)) return false;
+            if (directory || px < SmallestUseful || Shell.MainWindow.DemoMode || DevicePath.Is(path) || IconCache.IsPhoto(path, directory)) return false;
             string extension;
             try { extension = Path.GetExtension(path); } catch (ArgumentException) { return false; }
             return extension.Length > 1 && HasHandler(extension) && !AdministratorHalf.Value;

@@ -94,6 +94,7 @@ namespace KillerShell.Shell
 
         private void PutFilesOnClipboard(DragDropEffects effect)
         {
+            if (effect == DragDropEffects.Copy && DeviceSelection() is { Count: > 0 } onDevice) { PutDevicesOnClipboard(onDevice); return; }   // DeviceView.cs
             var files = effect == DragDropEffects.Move ? MovablePaths() : SelectedPaths();
             if (files.Count == 0) return;
 
@@ -121,6 +122,7 @@ namespace KillerShell.Shell
         /// </summary>
         internal void PasteIntoCurrentFolder()
         {
+            if (PastedWithDevice()) return;   // DeviceView.cs
             string? target = TargetFolder();
 
             // Inside an archive TargetFolder() is null - nothing in there passes Directory.Exists
@@ -237,6 +239,7 @@ namespace KillerShell.Shell
 
             // From the Recycle Bin there is only for good, so both routes ask (RecycleBinView.cs).
             if (InBin(Pane)) { _ = DeleteFromBin(); return; }
+            if (DeviceSelection() is { Count: > 0 } onDevice) { DeleteFromDevice(onDevice); return; }   // no bin there either (DeviceView.cs)
 
             DeletePaths(MovablePaths(), permanent);
         }
@@ -329,6 +332,7 @@ namespace KillerShell.Shell
         internal void NewFolderHere()
         {
             if (ArchiveTarget(out _, out _)) { _ = ArchiveNewFolder(); return; }
+            if (InDevice(Pane)) { _ = NewFolderOnDevice(); return; }   // DeviceView.cs
 
             string? target = TargetFolder();
             if (target == null) { SetTabStatusKey(_active, "Str_Status_PasteNeedsFolder"); return; }
@@ -349,6 +353,7 @@ namespace KillerShell.Shell
             // Same reason as DeleteSelection: an archive entry is not on disk, so it has to be
             // routed before SelectedPaths() filters it away (ArchiveEdit.cs).
             if (ArchiveSelection() is { Count: > 0 } inArchive) { _ = ArchiveRename(inArchive[0]); return; }
+            if (DeviceSelection() is { Count: > 0 } onDevice) { _ = RenameOnDevice(onDevice[0]); return; }   // DeviceView.cs
 
             string? p = MovablePaths().FirstOrDefault();
             if (p == null) return;

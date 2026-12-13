@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">登入時重新連線</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">使用其他帳戶</sys:String>
     <sys:String x:Key="Str_Net_Looking">正在尋找網路上的電腦...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">此操作僅適用於這台電腦上的檔案。請先將其複製到這裡。</sys:String>
+    <sys:String x:Key="Str_Device_Locked">目前沒有可顯示的內容。請解鎖裝置並允許存取其檔案。</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">沒有電腦回應。您仍可在網址列輸入 \\電腦名稱。</sys:String>
     <sys:String x:Key="Str_Net_InUse">其中仍有項目開啟中。現在中斷連線可能會遺失未儲存的變更。</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">已中斷 {0} 的連線</sys:String>

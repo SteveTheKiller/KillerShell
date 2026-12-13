@@ -701,6 +701,8 @@
     <sys:String x:Key="Str_Map_Keep">התחברות מחדש בעת הכניסה</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">שימוש בחשבון אחר</sys:String>
     <sys:String x:Key="Str_Net_Looking">מתבצע חיפוש מחשבים ברשת...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">זה פועל רק על קובץ במחשב הזה. יש להעתיק אותו לכאן קודם.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">אין עדיין מה להציג. יש לבטל את נעילת המכשיר ולאשר גישה לקבצים שלו.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">אף מחשב לא השיב. עדיין אפשר להקליד &#x200E;\\computer&#x200E; בשורת הכתובת.</sys:String>
     <sys:String x:Key="Str_Net_InUse">משהו עדיין פתוח בו. ניתוק עכשיו עלול לגרום לאובדן שינויים שלא נשמרו.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} נותק</sys:String>

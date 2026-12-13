@@ -518,6 +518,8 @@
     <sys:String x:Key="Str_Map_Keep">Beim Anmelden wieder verbinden</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Anderes Konto verwenden</sys:String>
     <sys:String x:Key="Str_Net_Looking">Computer im Netzwerk werden gesucht...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Das geht nur mit einer Datei auf diesem PC. Kopieren Sie sie zuerst hierher.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Noch nichts zu sehen. Entsperren Sie das Gerät und erlauben Sie den Zugriff auf seine Dateien.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Kein Computer hat geantwortet. In der Adressleiste funktioniert \\Computer trotzdem.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Darauf ist noch etwas geöffnet. Beim Trennen können nicht gespeicherte Änderungen verloren gehen.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} wurde getrennt</sys:String>

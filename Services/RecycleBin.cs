@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
-using System.Threading;
 
 namespace KillerShell.Services
 {
@@ -34,8 +33,6 @@ namespace KillerShell.Services
         private static ShellItems.PropertyKey FileName => new("41CF5AE0-F75A-4806-BD87-59C7D9248EB9", 100);   // the display name can come without its extension
         private static ShellItems.PropertyKey Size => new("B725F130-47EF-101A-A5F1-02608C9EEBAC", 12);
 
-        private const uint Silent = 0x4, RenameOnCollision = 0x8, NoConfirmation = 0x10, NoConfirmMakeFolder = 0x200, NoErrorUi = 0x400;
-
         /// <summary>Where an item goes back to: its old place, or a numbered name beside whatever has that place now.</summary>
         internal static string PlaceFor(BinItem item)
         {
@@ -48,7 +45,7 @@ namespace KillerShell.Services
             => bin.Where(item => string.Equals(item.OriginalPath, path, StringComparison.OrdinalIgnoreCase) && item.DeletedUtc >= sinceUtc.AddSeconds(-1))
                   .OrderByDescending(item => item.DeletedUtc).FirstOrDefault();
 
-        public IReadOnlyList<BinItem> List() => OnShellThread(() =>
+        public IReadOnlyList<BinItem> List() => ShellOperation.OnShellThread(() =>
         {
             var items = new List<BinItem>();
             foreach (var item in ShellItems.In("shell:RecycleBinFolder"))
@@ -61,14 +58,14 @@ namespace KillerShell.Services
             Directory.CreateDirectory(item.Folder);   // it may have gone since
             string place = PlaceFor(item);
             var folder = ShellItems.At(item.Folder) ?? throw new DirectoryNotFoundException(item.Folder);
-            try { Run(operation => operation.MoveItem(found, folder, Path.GetFileName(place), IntPtr.Zero)); }
+            try { Run(operation => operation.MoveItem(found, folder, Path.GetFileName(place), null)); }
             finally { Marshal.ReleaseComObject(folder); }
             result.SucceededTargets.Add(place);
         });
 
-        public FileOpResult Delete(IReadOnlyList<BinItem> items) => Act(items, (_, found, _) => Run(operation => operation.DeleteItem(found, IntPtr.Zero)));
+        public FileOpResult Delete(IReadOnlyList<BinItem> items) => Act(items, (_, found, _) => Run(operation => operation.DeleteItem(found, null)));
 
-        public bool Empty() => OnShellThread(() => SHEmptyRecycleBin(IntPtr.Zero, null, 0x1 | 0x2 | 0x4) == 0);   // no question, progress or sound: the caller asked
+        public bool Empty() => ShellOperation.OnShellThread(() => SHEmptyRecycleBin(IntPtr.Zero, null, 0x1 | 0x2 | 0x4) == 0);   // no question, progress or sound: the caller asked
 
         private static BinItem? Read(ShellItems.IShellItem2 item)
         {
@@ -80,7 +77,7 @@ namespace KillerShell.Services
         }
 
         /// <summary>Does something to each wanted item that is still in the bin. One that isn't there any more counts as failed.</summary>
-        private static FileOpResult Act(IReadOnlyList<BinItem> items, Action<BinItem, ShellItems.IShellItem2, FileOpResult> act) => OnShellThread(() =>
+        private static FileOpResult Act(IReadOnlyList<BinItem> items, Action<BinItem, ShellItems.IShellItem2, FileOpResult> act) => ShellOperation.OnShellThread(() =>
         {
             var result = new FileOpResult();
             var wanted = items.ToDictionary(item => item.Id, StringComparer.OrdinalIgnoreCase);
@@ -103,63 +100,14 @@ namespace KillerShell.Services
             return result;
         });
 
-        private static void Run(Func<IFileOperation, int> queue)
+        // Renaming on a clash is the net under PlaceFor: something can take the name in between.
+        private static void Run(Func<ShellOperation.IFileOperation, int> queue)
         {
-            var operation = (IFileOperation)Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("3AD05575-8857-4850-9277-11B85BDB8E09"))!)!;
-            try
-            {
-                // Renaming on a clash is the net under PlaceFor: something can take the name in between.
-                Marshal.ThrowExceptionForHR(operation.SetOperationFlags(Silent | RenameOnCollision | NoConfirmation | NoConfirmMakeFolder | NoErrorUi));
-                Marshal.ThrowExceptionForHR(queue(operation));
-                Marshal.ThrowExceptionForHR(operation.PerformOperations());
-                if (operation.GetAnyOperationsAborted(out bool aborted) == 0 && aborted) throw new IOException("Windows stopped it");
-            }
-            finally { Marshal.ReleaseComObject(operation); }
-        }
-
-        /// <summary>The shell's folders expect an STA thread, and the callers are on background threads that aren't.</summary>
-        internal static T OnShellThread<T>(Func<T> work)
-        {
-            T result = default!;
-            Exception? failure = null;
-            var thread = new Thread(() =>
-            {
-                try { result = work(); }
-                catch (Exception ex) { failure = ex; }
-            }) { IsBackground = true, Name = "Recycle Bin" };
-            thread.SetApartmentState(ApartmentState.STA);
-            thread.Start();
-            thread.Join();
-            return failure == null ? result : throw new IOException(failure.Message, failure);
+            const uint flags = ShellOperation.Silent | ShellOperation.RenameOnCollision | ShellOperation.NoConfirmation | ShellOperation.NoConfirmMakeFolder | ShellOperation.NoErrorUi;
+            if (!ShellOperation.Run(flags, IntPtr.Zero, operation => Marshal.ThrowExceptionForHR(queue(operation)))) throw new IOException("Windows stopped it");
         }
 
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHEmptyRecycleBin(IntPtr owner, string? root, uint flags);
-
-        // The members called here, with the ones between them standing in for their places.
-        [ComImport, Guid("947AAB5F-0A5C-4C13-B4D6-4BF7836FC9F8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IFileOperation
-        {
-            [PreserveSig] int Advise();
-            [PreserveSig] int Unadvise();
-            [PreserveSig] int SetOperationFlags(uint flags);
-            [PreserveSig] int SetProgressMessage();
-            [PreserveSig] int SetProgressDialog();
-            [PreserveSig] int SetProperties();
-            [PreserveSig] int SetOwnerWindow();
-            [PreserveSig] int ApplyPropertiesToItem();
-            [PreserveSig] int ApplyPropertiesToItems();
-            [PreserveSig] int RenameItem();
-            [PreserveSig] int RenameItems();
-            [PreserveSig] int MoveItem(ShellItems.IShellItem2 item, ShellItems.IShellItem2 folder, [MarshalAs(UnmanagedType.LPWStr)] string? name, IntPtr sink);
-            [PreserveSig] int MoveItems();
-            [PreserveSig] int CopyItem();
-            [PreserveSig] int CopyItems();
-            [PreserveSig] int DeleteItem(ShellItems.IShellItem2 item, IntPtr sink);
-            [PreserveSig] int DeleteItems();
-            [PreserveSig] int NewItem();
-            [PreserveSig] int PerformOperations();
-            [PreserveSig] int GetAnyOperationsAborted([MarshalAs(UnmanagedType.Bool)] out bool aborted);
-        }
     }
 }

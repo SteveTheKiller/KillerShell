@@ -676,6 +676,8 @@
     <sys:String x:Key="Str_Map_Keep">Riconnetti all'accesso</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Usa un altro account</sys:String>
     <sys:String x:Key="Str_Net_Looking">Ricerca dei computer in rete...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Funziona solo con un file su questo PC. Prima copialo qui.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Ancora niente da mostrare. Sblocca il dispositivo e consenti l'accesso ai suoi file.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Nessun computer ha risposto. Puoi comunque digitare \\computer nella barra degli indirizzi.</sys:String>
     <sys:String x:Key="Str_Net_InUse">C'è ancora qualcosa di aperto. Disconnettendola ora si possono perdere le modifiche non salvate.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0}: disconnessione completata</sys:String>

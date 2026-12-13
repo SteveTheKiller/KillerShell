@@ -700,6 +700,8 @@
     <sys:String x:Key="Str_Map_Keep">Koble til igjen når jeg logger på</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Bruk en annen konto</sys:String>
     <sys:String x:Key="Str_Net_Looking">Ser etter datamaskiner på nettverket...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Dette virker bare på en fil på denne PC-en. Kopier den hit først.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Ingenting å vise ennå. Lås opp enheten og gi tilgang til filene på den.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Ingen datamaskiner svarte. Du kan likevel skrive \\datamaskin i adresselinjen.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Noe er fortsatt åpent på den. Kobler du fra nå, kan endringer som ikke er lagret, gå tapt.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} ble koblet fra</sys:String>

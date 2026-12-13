@@ -701,6 +701,8 @@
     <sys:String x:Key="Str_Map_Keep">Sambungkan lagi saat saya masuk</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Gunakan akun lain</sys:String>
     <sys:String x:Key="Str_Net_Looking">Mencari komputer di jaringan...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Ini hanya berfungsi pada file di PC ini. Salin ke sini dulu.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Belum ada yang bisa ditampilkan. Buka kunci perangkat dan izinkan akses ke file-filenya.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Tidak ada komputer yang menjawab. Anda tetap bisa mengetik \\komputer di bilah alamat.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Masih ada yang terbuka di dalamnya. Jika diputuskan sekarang, perubahan yang belum disimpan bisa hilang.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Sambungan {0} telah diputuskan</sys:String>

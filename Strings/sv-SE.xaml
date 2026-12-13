@@ -701,6 +701,8 @@
     <sys:String x:Key="Str_Map_Keep">Återanslut när jag loggar in</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Använd ett annat konto</sys:String>
     <sys:String x:Key="Str_Net_Looking">Söker efter datorer i nätverket...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Det här fungerar bara med en fil på den här datorn. Kopiera den hit först.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Inget att visa ännu. Lås upp enheten och tillåt åtkomst till dess filer.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Inga datorer svarade. Du kan ändå skriva \\dator i adressfältet.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Något är fortfarande öppet på den. Om du kopplar från nu kan ändringar som inte sparats gå förlorade.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} kopplades från</sys:String>

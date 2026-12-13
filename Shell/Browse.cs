@@ -97,7 +97,8 @@ namespace KillerShell.Shell
             bool network = IsNetwork(folder);
             string? computer = Services.WindowsNetwork.ComputerOf(folder);
             if (computer != null) folder = computer;
-            bool noFolder = thisPc || archive || bin || network || computer != null;
+            bool device = Services.DevicePath.Is(folder);   // a phone or a camera (DeviceView.cs)
+            bool noFolder = thisPc || archive || bin || network || device || computer != null;
 
             if (!noFolder)
             {
@@ -175,7 +176,7 @@ namespace KillerShell.Shell
             // The sentinel is never shown: the address row reads "This PC" the way Explorer's
             // does. It is what CaptureTab stores as the tab's search root too, which is not a
             // directory, so pressing Search here opens the folder picker instead of scanning.
-            string shown = IsPlaceSentinel(folder) ? tab.Title : folder;
+            string shown = device ? Services.DevicePath.Shown(folder) : IsPlaceSentinel(folder) ? tab.Title : folder;
             Pane.RootPathBox.Text    = shown;
             Pane.ScopePathLabel.Text = shown;
             UpdateNavButtons();
@@ -190,6 +191,23 @@ namespace KillerShell.Shell
             {
                 try { entries = await Task.Run(ListDrives, ct); }
                 catch (OperationCanceledException) { return; }
+                entries.AddRange(DevicesInThisPc());   // DeviceView.cs
+            }
+            else if (device)
+            {
+                List<SearchResult>? found = null;
+                try { found = await Task.Run(() => Devices.List(folder) is { } items ? DeviceRows(folder, items) : null, ct); }
+                catch (OperationCanceledException) { return; }
+                catch (IOException) { listingFailed = true; }
+                if (found == null && !listingFailed)
+                {
+                    // Deleted, or the cable is out, so the tab shows the nearest place that is left.
+                    if (ct.IsCancellationRequested || !ReferenceEquals(tab, pane.Active)) return;
+                    await ListInPane(pane, ParentOf(folder)!);
+                    if (record) SetTabStatusKey(tab, "Str_Status_BadPath", shown);
+                    return;
+                }
+                entries = found ?? [];
             }
             else if (bin)
             {
@@ -276,6 +294,8 @@ namespace KillerShell.Shell
             }
             else if (archiveError != null) SetTabStatusKey(tab, "Str_Status_ArchiveFailed", archiveError);
             else if (listingFailed) SetTabStatusKey(tab, "Str_Status_BadPath", shown);
+            // A locked phone is there, and shows nothing until it's unlocked.
+            else if (device && entries.Count == 0 && !Services.DevicePath.IsItem(folder)) SetTabStatusKey(tab, "Str_Device_Locked");
             else
             {
                 SetTabStatusKey(tab, "Str_Status_Listed", entries.Count.ToString("N0"));
@@ -433,7 +453,7 @@ namespace KillerShell.Shell
         internal static bool IsRecycleBin(string? path) => string.Equals(path, RecycleBin, StringComparison.Ordinal);
 
         /// <summary>A saved place that is not a folder on disk.</summary>
-        internal static bool IsPlaceSentinel(string? path) => IsThisPc(path) || IsRecycleBin(path) || IsNetwork(path);
+        internal static bool IsPlaceSentinel(string? path) => IsThisPc(path) || IsRecycleBin(path) || IsNetwork(path) || Services.DevicePath.Is(path);
 
         /// <summary>
         /// The drives, as browse entries, each with its capacity and free space for the This PC
@@ -648,6 +668,7 @@ namespace KillerShell.Shell
         internal static string? ParentOf(string folder)
         {
             if (string.IsNullOrEmpty(folder)) return null;
+            if (Services.DevicePath.Is(folder)) return Services.DevicePath.ParentOf(folder) ?? ThisPc;
             if (IsPlaceSentinel(folder)) return null;
             if (Services.WindowsNetwork.ComputerOf(folder) != null) return NetworkPlace;
             if (Services.WindowsNetwork.ShareOf(folder) is { } share && string.Equals(share, folder.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
@@ -683,6 +704,7 @@ namespace KillerShell.Shell
         {
             if (r.Binned != null) return;   // nothing in the Recycle Bin opens before it is restored
             if (r.IsDirectory) { await NavigateTo(r.FilePath); return; }
+            if (Services.DevicePath.Is(r.FilePath)) { await OpenFromDevice(r); return; }   // DeviceView.cs
 
             // A zip or a tarball is a place, not a document: entering it is what a file browser
             // is for, and launching it would hand the job to whatever else is installed. Only

@@ -700,6 +700,8 @@
     <sys:String x:Key="Str_Map_Keep">Підключати знову під час входу</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Використати інший обліковий запис</sys:String>
     <sys:String x:Key="Str_Net_Looking">Пошук комп'ютерів у мережі...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Це працює лише з файлом на цьому комп'ютері. Спершу скопіюйте його сюди.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Поки що немає чого показати. Розблокуйте пристрій і дозвольте доступ до його файлів.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Жоден комп'ютер не відповів. Можна ввести \\комп'ютер в адресному рядку.</sys:String>
     <sys:String x:Key="Str_Net_InUse">На ньому ще щось відкрито. Якщо відключити зараз, незбережені зміни можуть зникнути.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">Відключено: {0}</sys:String>

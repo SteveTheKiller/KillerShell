@@ -701,6 +701,8 @@
     <sys:String x:Key="Str_Map_Keep">साइन इन करने पर फिर कनेक्ट करें</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">दूसरे खाते का उपयोग करें</sys:String>
     <sys:String x:Key="Str_Net_Looking">नेटवर्क पर कंप्यूटर खोजे जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">यह केवल इस पीसी की फ़ाइल पर काम करता है। पहले उसे यहाँ कॉपी करें।</sys:String>
+    <sys:String x:Key="Str_Device_Locked">अभी दिखाने के लिए कुछ नहीं है। डिवाइस अनलॉक करें और उसकी फ़ाइलों तक पहुँच की अनुमति दें।</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">किसी कंप्यूटर ने जवाब नहीं दिया। आप फिर भी पता बार में \\computer टाइप कर सकते हैं।</sys:String>
     <sys:String x:Key="Str_Net_InUse">इस पर अब भी कुछ खुला है। अभी डिस्कनेक्ट करने पर बिना सहेजे गए बदलाव खो सकते हैं।</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} डिस्कनेक्ट हो गया</sys:String>

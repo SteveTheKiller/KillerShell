@@ -393,7 +393,7 @@ namespace KillerShell.Shell
             wanted = [.. wanted
                 .OrderBy(n => string.Equals(n.Path, systemRoot, StringComparison.OrdinalIgnoreCase) ? 0
                             : n.Path.StartsWith(@"\\", StringComparison.Ordinal) ? 2 : 1)
-                .ThenBy(n => n.Path, StringComparer.OrdinalIgnoreCase)];
+                .ThenBy(n => n.Path, StringComparer.OrdinalIgnoreCase), .. DeviceNodes()];   // DeviceView.cs
 
             var distros = Services.WslDistributions.Installed();
             if (distros.Count > 0)
@@ -487,10 +487,12 @@ namespace KillerShell.Shell
             // meant shows up before anything runs. The tree draws its icons at 16; the header
             // asks the cache for a real 32 rather than stretching that one.
             var icon = new Image { Source = Services.IconCache.For(path, 32, isDirectory: true), Width = 32, Height = 32 };
-            var header = Controls.CardMenus.Header(icon.Source == null ? null : icon, _treeMenuNode.NameLabel, path);
+            bool device = Services.DevicePath.Is(path);
+            var header = Controls.CardMenus.Header(icon.Source == null ? null : icon, _treeMenuNode.NameLabel, device ? string.Empty : path);
             if (CardFavoriteStar(path) is { } star) Controls.CardMenus.AddTrailing(header, star);
             card.Items.Add(Controls.CardMenus.HeaderSlot(card, header));
-            card.Items.Add(TreeCardTiles(card, path));
+            if (device) FillDeviceTreeCard(card, path);   // DeviceView.cs
+            else card.Items.Add(TreeCardTiles(card, path));
         }
 
         // The tile grid is kept and reused while what it shows is the same: the commands read the
@@ -635,7 +637,7 @@ namespace KillerShell.Shell
         private void TreeCopyPath_Click(object sender, RoutedEventArgs e)
         {
             string? p = TreeMenuPath();
-            if (p != null) PutOnClipboard(p, "Str_Status_Copied", "1");   // ResultsMenu.cs
+            if (p != null) PutOnClipboard(Services.DevicePath.Is(p) ? Services.DevicePath.Shown(p) : p, "Str_Status_Copied", "1");   // ResultsMenu.cs
         }
 
         private void TreeProperties_Click(object sender, RoutedEventArgs e)

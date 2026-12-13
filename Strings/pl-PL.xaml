@@ -670,6 +670,8 @@
   <sys:String x:Key="Str_Map_Keep">Połącz ponownie po zalogowaniu</sys:String>
   <sys:String x:Key="Str_Map_OtherAccount">Użyj innego konta</sys:String>
   <sys:String x:Key="Str_Net_Looking">Szukanie komputerów w sieci...</sys:String>
+  <sys:String x:Key="Str_Device_CopyFirst">To działa tylko z plikiem na tym komputerze. Najpierw skopiuj go tutaj.</sys:String>
+  <sys:String x:Key="Str_Device_Locked">Na razie nie ma czego pokazać. Odblokuj urządzenie i zezwól na dostęp do jego plików.</sys:String>
   <sys:String x:Key="Str_Net_NoneFound">Żaden komputer nie odpowiedział. Nadal możesz wpisać \\komputer na pasku adresu.</sys:String>
   <sys:String x:Key="Str_Net_InUse">Coś jest na nim nadal otwarte. Odłączenie teraz może spowodować utratę niezapisanych zmian.</sys:String>
   <sys:String x:Key="Str_Net_Disconnected">Odłączono {0}</sys:String>

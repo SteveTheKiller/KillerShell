@@ -678,6 +678,8 @@
     <sys:String x:Key="Str_Map_Keep">Жүйеге кіргенде қайта қосу</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">Басқа тіркелгіні пайдалану</sys:String>
     <sys:String x:Key="Str_Net_Looking">Желідегі компьютерлер ізделуде...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">Бұл тек осы компьютердегі файлмен жұмыс істейді. Алдымен оны осында көшіріңіз.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">Әзірге көрсететін ештеңе жоқ. Құрылғының құлпын ашып, файлдарына қол жеткізуге рұқсат беріңіз.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">Ешбір компьютер жауап бермеді. Мекенжай жолағына \\компьютер деп теруге болады.</sys:String>
     <sys:String x:Key="Str_Net_InUse">Онда әлі бірдеңе ашық тұр. Қазір ажыратсаңыз, сақталмаған өзгерістер жоғалуы мүмкін.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">{0} ажыратылды</sys:String>

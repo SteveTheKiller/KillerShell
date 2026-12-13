@@ -701,6 +701,8 @@
     <sys:String x:Key="Str_Map_Keep">اتصال دوباره هنگام ورود</sys:String>
     <sys:String x:Key="Str_Map_OtherAccount">استفاده از حساب دیگر</sys:String>
     <sys:String x:Key="Str_Net_Looking">در حال جستجوی رایانه‌های شبکه...</sys:String>
+    <sys:String x:Key="Str_Device_CopyFirst">این کار فقط روی فایلی در همین رایانه ممکن است. ابتدا آن را اینجا کپی کنید.</sys:String>
+    <sys:String x:Key="Str_Device_Locked">هنوز چیزی برای نمایش نیست. قفل دستگاه را باز کنید و اجازه دسترسی به فایل‌های آن را بدهید.</sys:String>
     <sys:String x:Key="Str_Net_NoneFound">هیچ رایانه‌ای پاسخ نداد. همچنان می‌توانید &#x200E;\\computer&#x200E; را در نوار نشانی بنویسید.</sys:String>
     <sys:String x:Key="Str_Net_InUse">هنوز چیزی روی آن باز است. با قطع اتصال در این لحظه ممکن است تغییرات ذخیره‌نشده از دست برود.</sys:String>
     <sys:String x:Key="Str_Net_Disconnected">اتصال {0} قطع شد</sys:String>

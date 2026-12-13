@@ -245,7 +245,7 @@ namespace KillerShell.Shell
                     RefreshTabStatus(tab);
                 if (tab.ScannedCount >= 0)
                     tab.ScannedLabel = string.Format(Loc("Str_Status_Scanned"), tab.ScannedCount.ToString("N0"));
-                if (tab.Results.Count > 0)
+                if (!string.IsNullOrEmpty(tab.StatsLabel))   // only a search has one
                     tab.StatsLabel = FormatMatchCount(tab.Results.Count);
                 if (!string.IsNullOrEmpty(tab.QueryLabel))
                     tab.QueryLabel = BuildQueryLabel(
