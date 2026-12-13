@@ -19,6 +19,20 @@ public sealed class DeviceRulesTests
     [InlineData(@":Device:\Phone", MainWindow.ThisPc)]
     public void UpClimbsTheDeviceAndThenReachesThisPc(string folder, string parent) => Assert.Equal(parent, MainWindow.ParentOf(folder));
 
+    [Theory]
+    [InlineData(@"Phone\Internal storage\DCIM", @":Device:\Phone\Internal storage\DCIM")]   // what the address row shows
+    [InlineData("phone", @":Device:\Phone")]
+    [InlineData("Holiday", @":Device:\Phone\Internal storage\DCIM\Holiday")]
+    [InlineData("Holiday/Beach/", @":Device:\Phone\Internal storage\DCIM\Holiday\Beach")]
+    [InlineData("..", @":Device:\Phone\Internal storage")]
+    [InlineData(@"..\..\SD card", @":Device:\Phone\SD card")]
+    [InlineData(@"\SD card", @":Device:\Phone\SD card")]
+    [InlineData(@"..\..\..", MainWindow.ThisPc)]
+    [InlineData(@"C:\Windows", @"C:\Windows")]
+    [InlineData(@"\\NAS\Music", @"\\NAS\Music")]
+    public void AnAddressTypedOnADeviceIsOnTheDevice(string typed, string folder)
+        => Assert.Equal(folder, AddressTarget.ResolveTyped(typed, @":Device:\Phone\Internal storage\DCIM"));
+
     [Fact]
     public void ADeviceIsAPlaceThatIsListedAndNeverLookedForOnDisk()
     {

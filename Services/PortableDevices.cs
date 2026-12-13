@@ -50,6 +50,23 @@ namespace KillerShell.Services
         /// <summary>The folder above, or null above the device itself.</summary>
         internal static string? ParentOf(string path) => Parts(path) is { Length: > 1 } parts ? Root + string.Join("\\", parts.Take(parts.Length - 1)) : null;
 
+        /// <summary>An address typed in a folder of a device. It can be the whole path as shown, or start from the folder.</summary>
+        internal static string Resolve(string typed, string folder)
+        {
+            typed = typed.Replace('/', '\\');
+            string[] here = Parts(folder), names = typed.Split(['\\'], StringSplitOptions.RemoveEmptyEntries);
+            bool whole = names.Length > 0 && string.Equals(names[0], here[0], StringComparison.OrdinalIgnoreCase);
+            List<string> path = whole || typed.StartsWith("\\", StringComparison.Ordinal) ? [here[0]] : [.. here];
+            foreach (string name in names.Skip(whole ? 1 : 0))
+            {
+                if (name == ".") continue;
+                if (name != "..") path.Add(name);
+                else if (path.Count == 1) return Shell.MainWindow.ThisPc;   // above the device
+                else path.RemoveAt(path.Count - 1);
+            }
+            return Root + string.Join("\\", path);
+        }
+
         /// <summary>A file or folder that can be renamed or deleted, and not the phone or one of its storages.</summary>
         internal static bool IsItem(string? path) => Is(path) && Parts(path!).Length > 2;
 

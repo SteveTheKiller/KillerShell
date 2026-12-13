@@ -57,6 +57,7 @@ namespace KillerShell.Services
                 if (typed.StartsWith(@"\\", StringComparison.Ordinal) || typed.StartsWith("//", StringComparison.Ordinal))
                     return typed;
                 if (typed.IndexOf(':') >= 0) return typed;   // a place sentinel or a scheme
+                if (DevicePath.Is(tabFolder)) return DevicePath.Resolve(typed, tabFolder);
 
                 bool folderBehind = tabFolder.Length > 0 && !tabFolder.StartsWith(":", StringComparison.Ordinal)
                     && Path.IsPathRooted(tabFolder);

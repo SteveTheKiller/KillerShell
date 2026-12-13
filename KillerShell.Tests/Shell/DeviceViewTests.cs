@@ -128,6 +128,11 @@ public static class DeviceViewScenario
             Assert.Equal("DCIM", pane.Active.Title);
             Assert.Equal(@"Pixel 9\Internal storage\DCIM", pane.RootPathBox.Text);
             Assert.True(Shows(pane, "songs.zip"));
+
+            // The address row can be typed in: as it stands, from this folder, and back.
+            TypeAddress(window, pane, null, PretendDevices.Camera);
+            TypeAddress(window, pane, "Holiday", PretendDevices.Camera + @"\Holiday");
+            TypeAddress(window, pane, "..", PretendDevices.Camera);
             foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
             {
                 ThemeManager.Apply(theme);
@@ -319,6 +324,16 @@ public static class DeviceViewScenario
         var row = pane.Active.Results.Single(each => each.FileName == name);
         window.ActivateEntry(row);
         ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == row.FilePath && pane.Active.StatusKey == "Str_Status_Listed");
+    }
+
+    /// <summary>Types an address and presses Enter. Null leaves what the box starts with.</summary>
+    private static void TypeAddress(MainWindow window, FilePane pane, string? typed, string folder)
+    {
+        window.BeginEditAddress();
+        Assert.Equal(DevicePath.Shown(pane.Active.CurrentFolder), pane.AddressBox.Text);
+        if (typed != null) pane.AddressBox.Text = typed;
+        window.AddressBox_KeyDown(pane.AddressBox, new KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, PresentationSource.FromVisual(pane), 0, Key.Enter) { RoutedEvent = System.Windows.Input.Keyboard.KeyDownEvent });
+        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == folder && pane.Active.StatusKey == "Str_Status_Listed", diagnostic: () => pane.Active.CurrentFolder + " status=" + pane.Active.StatusKey);
     }
 
     private static void GoToCamera(MainWindow window, FilePane pane)
