@@ -15,7 +15,7 @@ namespace KillerShell.Tools
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
-        private readonly PcPage[] _pages = [new PowerPage()];
+        private readonly PcPage[] _pages = [new DisplayPage(), new PowerPage()];
         private readonly ListBox _list = new();
         private readonly TextBlock _name = new();
         private readonly ScrollViewer _view;

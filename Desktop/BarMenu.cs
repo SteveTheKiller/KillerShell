@@ -70,6 +70,9 @@ namespace KillerShell.Desktop
         /// <summary>Opens the menu as a click does, or puts it away again.</summary>
         internal void Toggle() => _launcher.Toggle(this, _shape);
 
+        /// <summary>Opens a page of KillerShell's own PC Settings tab.</summary>
+        internal static void OpenPcSettings(string page) => Start("--new-window " + Shell.MainWindow.PcSettingsFlag + ":" + page);
+
         internal static void Start(string arguments)
         {
             try

@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -22,7 +24,57 @@ namespace KillerShell.Tools
         /// and other programs change the same things.</summary>
         internal abstract void Refresh();
 
-        internal virtual void Shutdown() { }
+        internal virtual void Shutdown() => Closed = true;
+
+        protected volatile bool Closed;
+
+        // Windows' services answer these, so they stay off the window's own thread and in the order they were made.
+        private Task _work = Task.CompletedTask;
+        private bool _filling, _refused;
+        private int _latest;
+
+        /// <summary>Makes a change, reads everything again, and shows it. A refusal goes on the status line until something works.</summary>
+        protected void Run<T>(Func<bool> change, Func<T> read, Action<T> show)
+        {
+            int turn = ++_latest;
+            _work = _work.ContinueWith(_ =>
+            {
+                bool done = change();
+                var state = read();
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (Closed) return;
+                    if (!done || _refused) Report(done ? "Str_Status_Ready" : "Str_Assoc_Failed");
+                    _refused = !done;
+                    if (turn != _latest) return;   // a later change is still on its way
+                    _filling = true;
+                    try { show(state); }
+                    finally { _filling = false; }
+                }));
+            }, TaskScheduler.Default);
+        }
+
+        /// <summary>A box whose choices carry a value. <paramref name="chosen"/> hears of the user's choices only.</summary>
+        protected ComboBox Box<T>(string id, Action<T> chosen)
+        {
+            var box = new ComboBox();
+            AutomationProperties.SetAutomationId(box, id);
+            box.SelectionChanged += (_, _) => { if (!_filling && (box.SelectedItem as ComboBoxItem)?.Tag is T value) chosen(value); };
+            return box;
+        }
+
+        protected static void Fill(ComboBox box, IEnumerable<(string Name, object Value)> choices, object? current)
+        {
+            box.Items.Clear();
+            foreach (var (name, value) in choices)
+            {
+                var item = new ComboBoxItem { Content = name, Tag = value };
+                box.Items.Add(item);
+                if (value.Equals(current)) box.SelectedItem = item;
+            }
+        }
+
+        protected static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
         protected static string Loc(string key) => Shell.MainWindow.LocStatic(key);
 
@@ -40,6 +92,15 @@ namespace KillerShell.Tools
             note.SetResourceReference(TextBlock.TextProperty, key);
             note.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             return note;
+        }
+
+        protected static Button Action(string id, string key, Action click)
+        {
+            var button = new Button { Style = (Style)Application.Current.FindResource("OutlineButton"), MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Left };
+            button.SetResourceReference(ContentControl.ContentProperty, key);
+            AutomationProperties.SetAutomationId(button, id);
+            button.Click += (_, _) => click();
+            return button;
         }
 
         /// <summary>A setting's name with its control beside it, the controls lined up down the page.</summary>

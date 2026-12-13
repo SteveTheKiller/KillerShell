@@ -1,9 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Automation;
 using System.Windows.Controls;
 using KillerShell.Services;
 
@@ -15,25 +13,17 @@ namespace KillerShell.Tools
         /// <summary>Where the power plans come from. Tests put their own here.</summary>
         internal static Func<IPowerStore> Store { get; set; } = () => new WindowsPower();
 
-        private readonly ComboBox _plans = new();
+        private readonly ComboBox _plans;
         private readonly StackPanel _times = new();
         private readonly Grid _planRow;
-
-        // Windows' power service answers these, so they stay off the window's own thread and in the order they were made.
-        private Task _work = Task.CompletedTask;
         private PowerSettings? _settings;
-        private bool _filling, _closed, _refused;
-        private int _latest;
 
         internal PowerPage()
         {
+            _plans = Box<Guid>("PowerPlan", plan => Change(settings => settings.Use(plan)));
             _planRow = Row("Str_Pc_PowerPlan", _plans);
             Children.Add(_planRow);
             Children.Add(_times);
-            _plans.SelectionChanged += (_, _) =>
-            {
-                if (!_filling && (_plans.SelectedItem as ComboBoxItem)?.Tag is Guid plan) Change(settings => settings.Use(plan));
-            };
         }
 
         internal override string Id => "power";
@@ -41,39 +31,16 @@ namespace KillerShell.Tools
         internal override int Glyph => 0xE945;
         internal override string WindowsPage => "powersleep";
 
-        internal override void Refresh() => Run(_ => true);
-        internal override void Shutdown() => _closed = true;
+        internal override void Refresh() => Change(_ => true);
 
-        private void Change(Func<PowerSettings, bool> change) => Run(change);
-
-        private void Run(Func<PowerSettings, bool> change)
-        {
-            int turn = ++_latest;
-            _work = _work.ContinueWith(_ =>
-            {
-                _settings ??= new PowerSettings(Store());
-                bool done = change(_settings);
-                var state = _settings.Read();
-                Dispatcher.BeginInvoke(new Action(() =>
-                {
-                    if (_closed) return;
-                    if (!done || _refused) Report(done ? "Str_Status_Ready" : "Str_Assoc_Failed");
-                    _refused = !done;
-                    if (turn == _latest) Show(state);   // a later change is still on its way
-                }));
-            }, TaskScheduler.Default);
-        }
+        private void Change(Func<PowerSettings, bool> change)
+            => Run(() => change(_settings ??= new PowerSettings(Store())), () => _settings!.Read(), Show);
 
         private void Show(PowerState state)
         {
-            _filling = true;
-            try
-            {
-                Fill(_plans, state.Plans.Select(plan => (plan.Name, (object)plan.Id)), state.Active);
-                _planRow.Visibility = state.Plans.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-                ShowTimes(state.Rows);
-            }
-            finally { _filling = false; }
+            Fill(_plans, state.Plans.Select(plan => (plan.Name, (object)plan.Id)), state.Active);
+            _planRow.Visibility = Shown(state.Plans.Count > 0);
+            ShowTimes(state.Rows);
         }
 
         private IReadOnlyList<(PowerTime, bool)> _shown = [];
@@ -102,31 +69,16 @@ namespace KillerShell.Tools
                 Fill(box, PowerSettings.Choices(row.Seconds).Select(seconds => (PowerSettings.Words(seconds, Loc), (object)seconds)), row.Seconds);
                 box.IsEnabled = row.Allowed;
             }
-            if (_times.Children.Count > 0) _times.Children[_times.Children.Count - 1].Visibility = rows.All(row => row.Allowed) ? Visibility.Collapsed : Visibility.Visible;
+            if (_times.Children.Count > 0) _times.Children[_times.Children.Count - 1].Visibility = Shown(rows.Any(row => !row.Allowed));
         }
 
         private IEnumerable<ComboBox> Boxes => _times.Children.OfType<Grid>().SelectMany(row => row.Children.OfType<ComboBox>());
 
         private ComboBox TimeBox(PowerRow row)
         {
-            var box = new ComboBox { Tag = (row.Time, row.OnBattery) };
-            AutomationProperties.SetAutomationId(box, row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"));
-            box.SelectionChanged += (_, _) =>
-            {
-                if (!_filling && (box.SelectedItem as ComboBoxItem)?.Tag is uint seconds) Change(settings => settings.Set(row.Time, row.OnBattery, seconds));
-            };
+            var box = Box<uint>(row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"), seconds => Change(settings => settings.Set(row.Time, row.OnBattery, seconds)));
+            box.Tag = (row.Time, row.OnBattery);
             return box;
-        }
-
-        private static void Fill(ComboBox box, IEnumerable<(string Name, object Value)> choices, object? current)
-        {
-            box.Items.Clear();
-            foreach (var (name, value) in choices)
-            {
-                var item = new ComboBoxItem { Content = name, Tag = value };
-                box.Items.Add(item);
-                if (value.Equals(current)) box.SelectedItem = item;
-            }
         }
     }
 }
