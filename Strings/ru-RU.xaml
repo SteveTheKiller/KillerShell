@@ -417,6 +417,19 @@
     <sys:String x:Key="Str_Desk_Background">Изменить фон</sys:String>
     <sys:String x:Key="Str_Desk_Display">Параметры экрана</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Панель управления</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Параметры компьютера</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Открыть параметры Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Питание</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Схема питания</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Отключать экран через</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Переходить в спящий режим через</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">От батареи</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Никогда</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} ч</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} мин</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} с</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Некоторыми из этих параметров управляет ваша организация.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Автоматически скрывать панель задач Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">У того же края панель задач KillerShell закрывает область уведомлений и часы Windows. Чтобы увидеть их, нажмите Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Показывать область уведомлений</sys:String>

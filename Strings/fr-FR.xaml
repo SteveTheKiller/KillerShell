@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">Changer l'arrière-plan</sys:String>
     <sys:String x:Key="Str_Desk_Display">Paramètres d'affichage</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Panneau de configuration</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Paramètres du PC</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Ouvrir les paramètres Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Alimentation</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Mode de gestion de l'alimentation</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Éteindre l'écran après</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Mettre en veille après</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Sur batterie</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Jamais</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} h</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Votre organisation gère certains de ces paramètres.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Masquer automatiquement la barre des tâches Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Sur le même bord, la barre des tâches KillerShell recouvre la zone de notification et l'horloge de Windows. Appuyez sur Win+B pour les afficher.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Afficher la zone de notification</sys:String>

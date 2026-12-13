@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">Cambiar el fondo</sys:String>
     <sys:String x:Key="Str_Desk_Display">Configuración de pantalla</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Panel de control</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Configuración del PC</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Abrir Configuración de Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Energía</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Plan de energía</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Apagar la pantalla después de</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Suspender después de</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Con batería</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Nunca</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} h</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Tu organización administra algunos de estos ajustes.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar automáticamente la barra de tareas de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">En el mismo borde, la barra de tareas de KillerShell tapa la bandeja y el reloj de Windows. Pulsa Win+B para verlos.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostrar la bandeja del sistema</sys:String>

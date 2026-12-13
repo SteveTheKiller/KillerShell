@@ -433,6 +433,19 @@
     <sys:String x:Key="Str_Desk_Background">Háttér módosítása</sys:String>
     <sys:String x:Key="Str_Desk_Display">Megjelenítési beállítások</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Vezérlőpult</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Számítógép beállításai</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">A Windows beállításainak megnyitása</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Energiaellátás</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Energiaséma</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Képernyő kikapcsolása ennyi idő után</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Alvó állapot ennyi idő után</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Akkumulátorról</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Soha</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} óra</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} perc</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} mp</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">E beállítások egy részét a szervezete kezeli.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">A Windows tálcájának automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Ugyanazon a szélen a KillerShell tálcája eltakarja a Windows értesítési területét és óráját. A Win+B billentyűkkel előhozhatók.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Értesítési terület megjelenítése</sys:String>

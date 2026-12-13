@@ -595,7 +595,7 @@ namespace KillerShell.Shell
             }
 
             if (tab.Term != null || tab.Editor != null || tab.Procs != null || tab.Events != null
-                || tab.Registry != null || tab.Perf != null || tab.Storage != null)
+                || tab.Registry != null || tab.Perf != null || tab.Storage != null || tab.PcSettings != null)
             {
                 tab = CreateSearchFromTab(tab, searchRoots.Count == 1 ? searchRoots[0] : SearchFolderFor(tab));
                 activeGroups = tab.Groups.Where(g => g.Terms.Any(t => !string.IsNullOrWhiteSpace(t.Pattern))).ToList();
@@ -922,6 +922,7 @@ namespace KillerShell.Shell
             // (StorageAnalyzerControl.OnPreviewKeyDown). Same handover the three tool tabs
             // above already use (StorageTabs.cs).
             if (StorageAnalyzerHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            if (PcSettingsHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;   // PcSettingsTabs.cs
 
             // Commands that had no key before 1.5.0, and the folder tree's own menu keys
             // (KeyCommands.cs). Ahead of the chain below so a focused tree can claim F3, F6,
@@ -1734,6 +1735,8 @@ namespace KillerShell.Shell
             "Str_Status_BadPath", "Str_Status_ShellFailed", "Str_Status_ArchiveFailed",
             // A service action that failed after its Services tab closed (ProcessTabs.cs).
             "Str_Svc_StartFailed", "Str_Svc_StopFailed", "Str_Svc_RestartFailed",
+            // A change Windows refused on a PC Settings page.
+            "Str_Assoc_Failed",
         ];
 
         private void ApplyStatusTone(string? key)

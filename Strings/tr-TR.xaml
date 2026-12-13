@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">Arka planı değiştir</sys:String>
     <sys:String x:Key="Str_Desk_Display">Ekran ayarları</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Denetim Masası</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Bilgisayar Ayarları</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows Ayarlarını aç</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Güç</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Güç planı</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Ekranı kapatma süresi</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Uykuya geçme süresi</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Pilde</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Hiçbir zaman</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} sa</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} dk</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} sn</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Bu ayarların bazılarını kuruluşunuz yönetiyor.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows görev çubuğunu otomatik gizle</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Aynı kenarda KillerShell görev çubuğu, Windows bildirim alanını ve saatini örter. Görmek için Win+B tuşlarına basın.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Sistem tepsisini göster</sys:String>

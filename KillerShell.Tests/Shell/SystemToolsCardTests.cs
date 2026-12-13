@@ -8,7 +8,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>
 /// The System Tools rail button opens a tile card like the app's other 1.6.1 menus, not a row list:
-/// the click card holds the five tools, the right-click card holds the elevated ones. Filled without
+/// the click card holds the six tools, the right-click card holds the elevated ones. Filled without
 /// opening, so no popup is shown.
 /// </summary>
 [Trait("Category", "Window")]
@@ -28,7 +28,7 @@ public static class SystemToolsCardScenario
 
         var tools = (ContextMenu)button.Resources["SystemToolsMenu"];
         window.FillSystemToolsCard(tools, admin: false);
-        AssertCard(tools, "processes", "performance", "storage", "registry", "eventviewer");
+        AssertCard(tools, "processes", "performance", "storage", "pcsettings", "registry", "eventviewer");
 
         window.FillSystemToolsCard(button.ContextMenu, admin: true);
         AssertCard(button.ContextMenu, "processesadmin", "storageadmin", "registry", "eventviewer");

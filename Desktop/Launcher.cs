@@ -478,6 +478,7 @@ namespace KillerShell.Desktop
                 Tool("processes", 0xE8FD, "--processes", "Str_TabTitle_Processes"),
                 Tool("performance", 0xE9D9, "--performance"),
                 Tool("storage", 0xEDA2, "--storage"),
+                Tool("pcsettings", 0xE7F4, Shell.MainWindow.PcSettingsFlag),
                 Tool("registry", 0xE74C, "--registry"),
                 Tool("eventviewer", 0xE81C, "--eventviewer"),
                 Tool("settings", 0xE713, "--settings", "Str_Sys_Settings"),

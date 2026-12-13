@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">تغییر پس‌زمینه</sys:String>
     <sys:String x:Key="Str_Desk_Display">تنظیمات نمایشگر</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">کنترل پنل</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">تنظیمات رایانه</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">باز کردن تنظیمات Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">برق</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">طرح مصرف برق</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">خاموش شدن صفحه پس از</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">رفتن به خواب پس از</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">با باتری</sys:String>
+    <sys:String x:Key="Str_Pc_Never">هرگز</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} ساعت</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} دقیقه</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} ثانیه</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">سازمان شما برخی از این تنظیمات را مدیریت می‌کند.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">پنهان کردن خودکار نوار وظیفه Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">در لبه یکسان، نوار وظیفه KillerShell سینی سیستم و ساعت Windows را می‌پوشاند. برای دیدن آن‌ها Win+B را فشار دهید.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">نمایش سینی سیستم</sys:String>

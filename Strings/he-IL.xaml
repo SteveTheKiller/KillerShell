@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">שינוי הרקע</sys:String>
     <sys:String x:Key="Str_Desk_Display">הגדרות תצוגה</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">לוח הבקרה</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">הגדרות המחשב</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">פתיחת הגדרות Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">צריכת חשמל</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">תוכנית צריכת חשמל</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">כיבוי המסך לאחר</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">מעבר לשינה לאחר</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">בסוללה</sys:String>
+    <sys:String x:Key="Str_Pc_Never">אף פעם</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} שע'</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} דק'</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} שנ'</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">הארגון שלך מנהל חלק מההגדרות האלה.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">הסתרה אוטומטית של שורת המשימות של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">באותו קצה, שורת המשימות של KillerShell מכסה את מגש המערכת והשעון של Windows. הקשה על Win+B מציגה אותם.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">הצגת מגש המערכת</sys:String>

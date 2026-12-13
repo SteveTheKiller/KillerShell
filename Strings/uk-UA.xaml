@@ -433,6 +433,19 @@
     <sys:String x:Key="Str_Desk_Background">Змінити тло</sys:String>
     <sys:String x:Key="Str_Desk_Display">Параметри дисплея</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Панель керування</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Налаштування комп'ютера</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Відкрити налаштування Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Живлення</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">План живлення</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Вимикати екран через</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Переходити в режим сну через</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Від батареї</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Ніколи</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} год</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} хв</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} с</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Деякими з цих налаштувань керує ваша організація.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Автоматично приховувати панель завдань Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Біля того самого краю панель завдань KillerShell закриває область сповіщень і годинник Windows. Щоб побачити їх, натисніть Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Показувати область сповіщень</sys:String>

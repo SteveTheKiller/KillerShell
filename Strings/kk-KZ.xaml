@@ -417,6 +417,19 @@
     <sys:String x:Key="Str_Desk_Background">Фонды өзгерту</sys:String>
     <sys:String x:Key="Str_Desk_Display">Экран параметрлері</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Басқару тақтасы</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Компьютер параметрлері</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows параметрлерін ашу</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Қуат</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Қуат жоспары</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Экранды өшіру уақыты</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Ұйқы режиміне өту уақыты</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Батареядан</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Ешқашан</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} сағ</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} мин</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} с</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Бұл параметрлердің кейбірін ұйымыңыз басқарады.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows тапсырмалар тақтасын автоматты түрде жасыру</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Бір жиекте болса, KillerShell тапсырмалар тақтасы Windows хабарландыру аймағы мен сағатын жауып тұрады. Оларды көру үшін Win+B пернелерін басыңыз.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Жүйелік науаны көрсету</sys:String>

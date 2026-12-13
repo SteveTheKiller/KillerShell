@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">پس منظر تبدیل کریں</sys:String>
     <sys:String x:Key="Str_Desk_Display">ڈسپلے کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">کنٹرول پینل</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">کمپیوٹر کی ترتیبات</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows کی ترتیبات کھولیں</sys:String>
+    <sys:String x:Key="Str_Pc_Power">پاور</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">پاور پلان</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">اسکرین بند ہونے کا وقت</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">سلیپ میں جانے کا وقت</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">بیٹری پر</sys:String>
+    <sys:String x:Key="Str_Pc_Never">کبھی نہیں</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} گھنٹے</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} منٹ</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} سیکنڈ</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">ان میں سے کچھ ترتیبات آپ کا ادارہ سنبھالتا ہے۔</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows ٹاسک بار خودکار طور پر چھپائیں</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">ایک ہی کنارے پر KillerShell ٹاسک بار Windows کی ٹرے اور گھڑی کو ڈھانپ لیتا ہے۔ انہیں دیکھنے کے لیے Win+B دبائیں۔</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">سسٹم ٹرے دکھائیں</sys:String>

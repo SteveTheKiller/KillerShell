@@ -240,6 +240,7 @@ namespace KillerShell.Shell
                 ["processesadmin"] = () => RailProcessesAdmin_Click(this, none),
                 ["performance"] = () => PerformanceRail_Click(this, none),
                 ["storage"] = () => RailStorageOpen_Click(this, none),
+                ["pcsettings"] = () => OpenPcSettings(),
                 ["storageadmin"] = () => RailStorageAdmin_Click(this, none),
                 ["registry"] = () => RegistryEditorRail_Click(this, none),
                 ["eventviewer"] = () => EventViewerRail_Click(this, none),

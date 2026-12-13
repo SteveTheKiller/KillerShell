@@ -251,6 +251,11 @@ namespace KillerShell.Shell
                     tab.QueryLabel = BuildQueryLabel(
                         [.. tab.Groups.Where(g => g.Terms.Any(t => !string.IsNullOrWhiteSpace(t.Pattern)))],
                         [.. tab.Filters.Where(f => f.IsActive)]);
+                if (tab.PcSettings is { } settings)
+                {
+                    tab.Title = Loc("Str_TabTitle_PcSettings");
+                    settings.Relocalize();
+                }
                 if (tab.PipeArgs is { Length: 3 })
                     tab.PipeLabel = string.Format(Loc("Str_Pipe_Scope"), tab.PipeArgs);
             }

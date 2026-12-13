@@ -415,6 +415,19 @@
     <sys:String x:Key="Str_Desk_Background">Cambia lo sfondo</sys:String>
     <sys:String x:Key="Str_Desk_Display">Impostazioni dello schermo</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Pannello di controllo</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Impostazioni PC</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Apri Impostazioni di Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Alimentazione</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Combinazione per il risparmio di energia</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Spegni lo schermo dopo</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Sospendi dopo</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">A batteria</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Mai</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} h</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Alcune di queste impostazioni sono gestite dalla tua organizzazione.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Nascondi automaticamente la barra delle applicazioni di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Sullo stesso bordo, la barra delle applicazioni di KillerShell copre l'area di notifica e l'orologio di Windows. Premi Win+B per vederli.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostra l'area di notifica</sys:String>

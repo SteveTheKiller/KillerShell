@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">更改背景</sys:String>
     <sys:String x:Key="Str_Desk_Display">显示设置</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">控制面板</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">电脑设置</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">打开 Windows 设置</sys:String>
+    <sys:String x:Key="Str_Pc_Power">电源</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">电源计划</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">关闭屏幕前等待</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">进入睡眠前等待</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">使用电池</sys:String>
+    <sys:String x:Key="Str_Pc_Never">从不</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} 小时</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} 分钟</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} 秒</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">其中部分设置由你的组织管理。</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">自动隐藏 Windows 任务栏</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">位于同一边缘时，KillerShell 任务栏会遮住 Windows 的通知区域和时钟。按 Win+B 即可显示。</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">显示系统托盘</sys:String>

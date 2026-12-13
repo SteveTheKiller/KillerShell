@@ -64,6 +64,7 @@ namespace KillerShell.Shell
             if (tab.Perf != null) return Loc("Str_TitleKind_Performance");
             if (tab.Registry != null) return Loc("Str_TabTitle_RegistryEditor");
             if (tab.Storage != null) return Loc("Str_TabTitle_Storage");
+            if (tab.PcSettings != null) return Loc("Str_TabTitle_PcSettings");
             return Loc(tab.IsBrowsing ? "Str_TitleKind_FileBrowser" : "Str_TitleKind_Search");
         }
 

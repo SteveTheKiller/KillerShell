@@ -342,6 +342,19 @@
     <sys:String x:Key="Str_Desk_Background">Změnit pozadí</sys:String>
     <sys:String x:Key="Str_Desk_Display">Nastavení zobrazení</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Ovládací panely</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Nastavení počítače</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Otevřít nastavení Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Napájení</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Schéma napájení</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Vypnout obrazovku za</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Uspat za</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Na baterii</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Nikdy</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} h</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Některá z těchto nastavení spravuje vaše organizace.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Automaticky skrývat hlavní panel Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na stejném okraji hlavní panel KillerShell zakryje oznamovací oblast a hodiny Windows. Zobrazíte je klávesami Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Zobrazit oznamovací oblast</sys:String>

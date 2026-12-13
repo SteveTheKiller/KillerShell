@@ -153,6 +153,16 @@ namespace KillerShell.Models
         /// <summary>True when this tab is the Storage Analyzer rather than any other kind.</summary>
         public bool IsStorageAnalyzer => Storage != null;
 
+        // ── PC Settings (Tools/PcSettingsControl.cs) ─────────────
+        internal KillerShell.Tools.PcSettingsControl? PcSettings
+        {
+            get => _pcSettings;
+            set { _pcSettings = value; Notify(nameof(IsPcSettings)); }
+        }
+        private KillerShell.Tools.PcSettingsControl? _pcSettings;
+
+        public bool IsPcSettings => PcSettings != null;
+
         // ── Browsing (Browse.cs) ─────────────────────────────────
         // A tab is either showing a folder's contents or a search's results, in the same
         // Results collection. IsBrowsing says which, so the sort can put folders first and the

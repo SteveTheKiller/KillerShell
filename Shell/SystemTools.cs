@@ -41,6 +41,7 @@ namespace KillerShell.Shell
                     CardMenus.Tile("processes", 0xE8FD, "Str_Rail_ProcessesOpen", null, "F9", () => RailProcessesOpen_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("performance", 0xE9D9, "Str_TabTitle_Performance", null, "F11", () => PerformanceRail_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("storage", 0xEDA2, "Str_Rail_StorageOpen", null, "F4", () => RailStorageOpen_Click(this, new RoutedEventArgs())),
+                    CardMenus.Tile("pcsettings", 0xE7F4, "Str_TabTitle_PcSettings", null, null, () => OpenPcSettings()),
                 };
             card.Items.Add(CardMenus.Tiles(card, tools, elevated));
         }

@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">Hintergrund ändern</sys:String>
     <sys:String x:Key="Str_Desk_Display">Anzeigeeinstellungen</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Systemsteuerung</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">PC-Einstellungen</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows-Einstellungen öffnen</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Energie</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Energiesparplan</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Bildschirm ausschalten nach</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Energie sparen nach</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Akkubetrieb</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Nie</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} Std.</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} Min.</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} Sek.</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Einige dieser Einstellungen werden von Ihrer Organisation verwaltet.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows-Taskleiste automatisch ausblenden</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Am selben Rand verdeckt die KillerShell-Taskleiste den Infobereich und die Uhr von Windows. Mit Win+B erscheinen sie.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Infobereich anzeigen</sys:String>

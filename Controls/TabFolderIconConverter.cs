@@ -54,6 +54,7 @@ namespace KillerShell
             // The analyzer represents disk usage, so use the exact theme-aware hard-drive art
             // the folder tree uses for drive roots instead of its old generic MDL2 dash.
             if (t.IsStorageAnalyzer)    return IconCache.Art("drive_icon");
+            if (t.IsPcSettings)         return IconCache.Art("my_pc_icon");
 
             // A SEARCH tab. Tested on IsSearching, NOT on !IsBrowsing: a fresh or Home tab is
             // also not browsing, and keying off that would have stamped the search icon on every

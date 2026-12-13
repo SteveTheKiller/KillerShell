@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">पृष्ठभूमि बदलें</sys:String>
     <sys:String x:Key="Str_Desk_Display">डिस्प्ले सेटिंग्स</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">कंट्रोल पैनल</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">पीसी सेटिंग्स</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows सेटिंग्स खोलें</sys:String>
+    <sys:String x:Key="Str_Pc_Power">पावर</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">पावर प्लान</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">स्क्रीन बंद होने का समय</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">स्लीप में जाने का समय</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">बैटरी पर</sys:String>
+    <sys:String x:Key="Str_Pc_Never">कभी नहीं</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} घंटे</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} मिनट</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} सेकंड</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">इनमें से कुछ सेटिंग्स आपका संगठन प्रबंधित करता है।</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows टास्कबार अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">एक ही किनारे पर KillerShell टास्कबार Windows की ट्रे और घड़ी को ढक देता है। उन्हें देखने के लिए Win+B दबाएँ।</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">सिस्टम ट्रे दिखाएँ</sys:String>

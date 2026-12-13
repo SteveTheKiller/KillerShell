@@ -376,6 +376,19 @@
     <sys:String x:Key="Str_Desk_Background">Spremeni ozadje</sys:String>
     <sys:String x:Key="Str_Desk_Display">Nastavitve zaslona</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Nadzorna plošča</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Nastavitve računalnika</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Odpri nastavitve sistema Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Napajanje</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Načrt porabe energije</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Izklopi zaslon po</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Preklopi v spanje po</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Pri uporabi baterije</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Nikoli</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} h</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Nekatere od teh nastavitev upravlja vaša organizacija.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Samodejno skrij opravilno vrstico Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na istem robu opravilna vrstica KillerShell prekrije področje za obvestila in uro sistema Windows. Prikažete ju s tipkama Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Pokaži področje za obvestila</sys:String>

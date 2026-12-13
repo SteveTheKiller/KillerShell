@@ -414,6 +414,19 @@
   <sys:String x:Key="Str_Desk_Background">Đổi hình nền</sys:String>
   <sys:String x:Key="Str_Desk_Display">Cài đặt hiển thị</sys:String>
   <sys:String x:Key="Str_Desk_ControlPanel">Bảng điều khiển</sys:String>
+  <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+  <sys:String x:Key="Str_TabTitle_PcSettings">Cài đặt PC</sys:String>
+  <sys:String x:Key="Str_Pc_OpenWindows">Mở Cài đặt Windows</sys:String>
+  <sys:String x:Key="Str_Pc_Power">Nguồn điện</sys:String>
+  <sys:String x:Key="Str_Pc_PowerPlan">Gói nguồn điện</sys:String>
+  <sys:String x:Key="Str_Pc_ScreenOff">Tắt màn hình sau</sys:String>
+  <sys:String x:Key="Str_Pc_SleepAfter">Ngủ sau</sys:String>
+  <sys:String x:Key="Str_Pc_OnBattery">Dùng pin</sys:String>
+  <sys:String x:Key="Str_Pc_Never">Không bao giờ</sys:String>
+  <sys:String x:Key="Str_Pc_Hours">{0} giờ</sys:String>
+  <sys:String x:Key="Str_Pc_Minutes">{0} phút</sys:String>
+  <sys:String x:Key="Str_Pc_Seconds">{0} giây</sys:String>
+  <sys:String x:Key="Str_Pc_Policy">Tổ chức của bạn quản lý một số cài đặt này.</sys:String>
   <sys:String x:Key="Str_Taskbar_HideWindows">Tự động ẩn thanh tác vụ Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Covers">Ở cùng một cạnh, thanh tác vụ KillerShell che khay hệ thống và đồng hồ của Windows. Nhấn Win+B để xem.</sys:String>
   <sys:String x:Key="Str_Taskbar_Tray">Hiện khay hệ thống</sys:String>

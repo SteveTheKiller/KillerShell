@@ -231,6 +231,7 @@ namespace KillerShell.Shell
                 ShutdownAllPerformanceMonitors();// PerformanceTabs.cs
                 ShutdownAllRegistryEditors();    // RegistryEditorTabs.cs
                 ShutdownAllStorageAnalyzers();   // StorageTabs.cs
+                ShutdownAllPcSettings();         // PcSettingsTabs.cs
                 var fade = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(140))
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
@@ -335,7 +336,7 @@ namespace KillerShell.Shell
                 // the two ever colliding - Uri.EscapeDataString never emits a raw \x01 byte, so no
                 // real Title can produce one by accident.
                 if (t.IsTerminal || t.IsEditor || t.IsProcessList || t.IsEventViewer || t.IsPerformanceMonitor
-                    || t.IsRegistryEditor || t.IsStorageAnalyzer)
+                    || t.IsRegistryEditor || t.IsStorageAnalyzer || t.IsPcSettings)
                 {
                     string? flags = BuildRelaunchArgs(t, out _);   // TabTearOut.cs
                     if (flags != null) lines.Add("\x01" + flags);

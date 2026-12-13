@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">Change background</sys:String>
     <sys:String x:Key="Str_Desk_Display">Display settings</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Control Panel</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">PC Settings</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Open Windows Settings</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Power</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Power plan</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Turn off the screen after</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Sleep after</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">On battery</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Never</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} hr</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} sec</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Your organization manages some of these settings.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Auto-hide the Windows taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press Win+B to see them.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Show the system tray</sys:String>

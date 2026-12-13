@@ -287,6 +287,19 @@
     <sys:String x:Key="Str_Desk_Background">পটভূমি পরিবর্তন করুন</sys:String>
     <sys:String x:Key="Str_Desk_Display">ডিসপ্লে সেটিংস</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">কন্ট্রোল প্যানেল</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">পিসি সেটিংস</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Windows সেটিংস খুলুন</sys:String>
+    <sys:String x:Key="Str_Pc_Power">পাওয়ার</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">পাওয়ার প্ল্যান</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">স্ক্রিন বন্ধ হওয়ার সময়</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">স্লিপে যাওয়ার সময়</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">ব্যাটারিতে</sys:String>
+    <sys:String x:Key="Str_Pc_Never">কখনও না</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} ঘণ্টা</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} মিনিট</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} সেকেন্ড</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">এই সেটিংসগুলোর কয়েকটি আপনার প্রতিষ্ঠান পরিচালনা করে।</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows টাস্কবার স্বয়ংক্রিয়ভাবে লুকান</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">একই প্রান্তে থাকলে KillerShell টাস্কবার Windows-এর ট্রে ও ঘড়ি ঢেকে দেয়। সেগুলো দেখতে Win+B চাপুন।</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">সিস্টেম ট্রে দেখান</sys:String>

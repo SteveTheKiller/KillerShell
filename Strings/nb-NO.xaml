@@ -433,6 +433,19 @@
     <sys:String x:Key="Str_Desk_Background">Endre bakgrunn</sys:String>
     <sys:String x:Key="Str_Desk_Display">Skjerminnstillinger</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Kontrollpanel</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">PC-innstillinger</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Åpne Windows-innstillinger</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Strøm</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Strømstyringsplan</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Slå av skjermen etter</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Hvilemodus etter</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">På batteri</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Aldri</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} t</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Organisasjonen din administrerer noen av disse innstillingene.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Skjul oppgavelinjen i Windows automatisk</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">På samme kant dekker oppgavelinjen i KillerShell systemstatusfeltet og klokken i Windows. Trykk på Win+B for å se dem.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Vis systemstatusfeltet</sys:String>

@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">Ubah latar belakang</sys:String>
     <sys:String x:Key="Str_Desk_Display">Pengaturan tampilan</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Panel Kontrol</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Pengaturan PC</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Buka Pengaturan Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Daya</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Paket daya</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Matikan layar setelah</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Tidur setelah</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">Dengan baterai</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Tidak pernah</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} jam</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} mnt</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} dtk</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Organisasi Anda mengelola beberapa pengaturan ini.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Sembunyikan bilah tugas Windows secara otomatis</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Di tepi yang sama, bilah tugas KillerShell menutupi baki sistem dan jam Windows. Tekan Win+B untuk melihatnya.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Tampilkan baki sistem</sys:String>

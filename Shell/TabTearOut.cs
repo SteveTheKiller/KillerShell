@@ -100,6 +100,7 @@ namespace KillerShell.Shell
             if (t.IsEventViewer) return "--eventviewer";
             if (t.IsPerformanceMonitor) return "--performance";
             if (t.IsStorageAnalyzer) return "--storage";
+            if (t.PcSettings is { } settings) return PcSettingsFlag + ":" + settings.Page.Id;   // PcSettingsTabs.cs
             // Only ever arrives here from an already-elevated window - RegistryEditorTabs.cs has
             // no unelevated entry point at all, so a torn-out or restored Registry tab can only
             // ever have existed inside a process that was already admin, the same reasoning
@@ -225,6 +226,11 @@ namespace KillerShell.Shell
             else if (Array.Exists(args, a => string.Equals(a, "--storage", StringComparison.OrdinalIgnoreCase)))
             {
                 OpenStorageAnalyzer();   // StorageTabs.cs - singleton; fine even as the window's first tab
+                acted = true;
+            }
+            else if (PcSettingsPage(args) is { } page)
+            {
+                OpenPcSettings(page);   // PcSettingsTabs.cs
                 acted = true;
             }
             else if (Array.Exists(args, a => string.Equals(a, "--registry", StringComparison.OrdinalIgnoreCase)))

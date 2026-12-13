@@ -301,6 +301,10 @@ namespace KillerShell.Shell
             {
                 OpenStorageAnalyzer();   // StorageTabs.cs - singleton; fine even as an extra tab
             }
+            else if (PcSettingsPage(tok) is { } page)
+            {
+                OpenPcSettings(page);   // PcSettingsTabs.cs
+            }
             else if (tok.Exists(a => string.Equals(a, "--registry", StringComparison.OrdinalIgnoreCase)))
             {
                 // Same integrity-level reasoning as --eventviewer above.

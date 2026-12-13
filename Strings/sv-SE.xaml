@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">Ändra bakgrund</sys:String>
     <sys:String x:Key="Str_Desk_Display">Bildskärmsinställningar</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">Kontrollpanelen</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">Datorinställningar</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">Öppna Windows-inställningar</sys:String>
+    <sys:String x:Key="Str_Pc_Power">Energi</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">Energischema</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">Stäng av skärmen efter</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">Viloläge efter</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">På batteri</sys:String>
+    <sys:String x:Key="Str_Pc_Never">Aldrig</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} tim</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} min</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} s</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">Din organisation hanterar några av de här inställningarna.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Dölj Windows aktivitetsfält automatiskt</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">På samma kant täcker KillerShells aktivitetsfält systemfältet och klockan i Windows. Tryck på Win+B för att se dem.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Visa systemfältet</sys:String>

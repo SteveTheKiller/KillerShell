@@ -434,6 +434,19 @@
     <sys:String x:Key="Str_Desk_Background">تغيير الخلفية</sys:String>
     <sys:String x:Key="Str_Desk_Display">إعدادات العرض</sys:String>
     <sys:String x:Key="Str_Desk_ControlPanel">لوحة التحكم</sys:String>
+    <!-- PC Settings tab (Tools/PcSettingsControl.cs) -->
+    <sys:String x:Key="Str_TabTitle_PcSettings">إعدادات الكمبيوتر</sys:String>
+    <sys:String x:Key="Str_Pc_OpenWindows">فتح إعدادات Windows</sys:String>
+    <sys:String x:Key="Str_Pc_Power">الطاقة</sys:String>
+    <sys:String x:Key="Str_Pc_PowerPlan">خطة الطاقة</sys:String>
+    <sys:String x:Key="Str_Pc_ScreenOff">إيقاف تشغيل الشاشة بعد</sys:String>
+    <sys:String x:Key="Str_Pc_SleepAfter">السكون بعد</sys:String>
+    <sys:String x:Key="Str_Pc_OnBattery">على البطارية</sys:String>
+    <sys:String x:Key="Str_Pc_Never">أبدًا</sys:String>
+    <sys:String x:Key="Str_Pc_Hours">{0} س</sys:String>
+    <sys:String x:Key="Str_Pc_Minutes">{0} د</sys:String>
+    <sys:String x:Key="Str_Pc_Seconds">{0} ث</sys:String>
+    <sys:String x:Key="Str_Pc_Policy">تدير مؤسستك بعض هذه الإعدادات.</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">إخفاء شريط مهام Windows تلقائيًا</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">على الحافة نفسها، يغطي شريط مهام KillerShell علبة النظام والساعة في Windows. اضغط على Win+B لرؤيتهما.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">إظهار علبة النظام</sys:String>
