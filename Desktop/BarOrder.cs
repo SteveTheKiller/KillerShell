@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Windows.Threading;
 
 namespace KillerShell.Desktop
 {
@@ -19,16 +20,22 @@ namespace KillerShell.Desktop
         private static IntPtr _front, _order, _move;
         private static int _thread;
 
-        // The window that last came to the front, and whether the Windows taskbar was brought there on purpose.
-        private static IntPtr _last;
-        private static bool _askedFor;
+        // The window in front, and the one that was there before it.
+        private static IntPtr _last, _before;
+
+        // A closing window is still there for a moment after it has lost the keyboard, so each change is looked at twice.
+        private static readonly DispatcherTimer Again = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
         /// <summary>Calls <paramref name="look"/> whenever the Windows taskbar moves or another window comes to the front.</summary>
         internal static void Start(Action look)
         {
             _look = look;
             _last = DesktopNative.GetForegroundWindow();
-            if (_front == IntPtr.Zero) _front = SetWinEventHook(Foreground, Foreground, IntPtr.Zero, Seen, 0, 0, 0);
+            if (_front == IntPtr.Zero)
+            {
+                _front = SetWinEventHook(Foreground, Foreground, IntPtr.Zero, Seen, 0, 0, 0);
+                Again.Tick += (_, _) => { Again.Stop(); _look(); };
+            }
             FollowExplorer();
         }
 
@@ -48,12 +55,10 @@ namespace KillerShell.Desktop
         private static void OnEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
         {
             // Win+B goes to a part of the Windows taskbar first, and then to the whole.
-            if (what == Foreground && (window = GetAncestor(window, 2)) != _last)   // GA_ROOT
-            {
-                _askedFor = IsWindowsTaskbar(window) && IsWindowVisible(_last) && !IsIconic(_last);
-                _last = window;
-            }
-            if (what == Foreground || (item == 0 && child == 0 && IsWindowsTaskbar(window))) _look?.Invoke();
+            if (what == Foreground && (window = GetAncestor(window, 2)) != _last) (_before, _last) = (_last, window);   // GA_ROOT
+            if (what != Foreground && (item != 0 || child != 0 || !IsWindowsTaskbar(window))) return;
+            _look?.Invoke();
+            if (!Again.IsEnabled) Again.Start();
         }
 
         /// <summary>True while the Windows taskbar is in front of this bar and wasn't asked for. Win+B asks for it, and
@@ -61,7 +66,7 @@ namespace KillerShell.Desktop
         /// had nothing else to give the keyboard to.</summary>
         internal static bool IsUnderWindowsTaskbar(IntPtr bar)
         {
-            if (_askedFor && IsWindowsTaskbar(DesktopNative.GetForegroundWindow())) return false;
+            if (IsWindowsTaskbar(DesktopNative.GetForegroundWindow()) && IsWindowVisible(_before) && !IsIconic(_before)) return false;
             for (var above = GetWindow(bar, 3); above != IntPtr.Zero; above = GetWindow(above, 3))   // GW_HWNDPREV
                 if (IsWindowsTaskbar(above) && IsWindowVisible(above)) return true;
             return false;
