@@ -20,14 +20,22 @@ public sealed class BarRowsTests
     [InlineData(21, 3)]
     [InlineData(200, 3)]
     public void TheBarGrowsARowWhenTheButtonsWouldGetTooShort(int buttons, int rows)
-        => Assert.Equal(rows, BarRows.Needed(Windows(buttons), 880, Flat, 1));   // ten buttons of 88
+        => Assert.Equal(rows, BarRows.Needed(Windows(buttons), 960, Flat, 1));   // ten buttons of 96
 
     [Fact]
     public void ARowGoesOnlyOnceThereIsRoomToSpare()
     {
-        Assert.Equal(2, BarRows.Needed(Windows(10), 880, Flat, 2));
-        Assert.Equal(1, BarRows.Needed(Windows(9), 880, Flat, 2));
+        Assert.Equal(2, BarRows.Needed(Windows(10), 960, Flat, 2));
+        Assert.Equal(1, BarRows.Needed(Windows(9), 960, Flat, 2));
     }
+
+    [Theory]
+    [InlineData(32, 20)]
+    [InlineData(40, 24)]
+    [InlineData(56, 24)]
+    [InlineData(60, 32)]
+    public void IconsAreOneSizeOnEveryEdge(int bar, int icon)
+        => Assert.All(new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }, edge => Assert.Equal(icon, new BarShape(edge, bar).IconSize));
 
     [Fact]
     public void AnUprightBarFitsMoreBecauseItShowsIconsAlone()

@@ -33,10 +33,8 @@ namespace KillerShell.Desktop
         /// <summary>On the left or right edge, where there is only room for the windows' icons.</summary>
         internal bool Upright => Edge is BarEdge.Left or BarEdge.Right;
 
-        internal int IconSize => Size >= 60 ? 32 : Size >= (Upright ? 40 : 48) ? 24 : 16;
-
-        /// <summary>An icon with no title beside it gets more of the button.</summary>
-        internal int LoneIconSize => Upright ? IconSize : Math.Max(IconSize, Size >= 40 ? 24 : 20);
+        /// <summary>The same for every button, whether its program is running or only pinned.</summary>
+        internal int IconSize => Size >= 60 ? 32 : Size >= 40 ? 24 : 20;
 
         internal double TextSize => Size >= 60 ? 14 : Size >= 48 ? 13 : 12;
 
