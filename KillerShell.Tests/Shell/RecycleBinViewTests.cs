@@ -217,7 +217,11 @@ public static class RecycleBinViewScenario
         var size = part.RenderSize;
         var drawing = new DrawingVisual();
         using (var context = drawing.RenderOpen())
+        {
+            // WPF turns a right-to-left window round above its content, so the content alone has to be turned back.
+            if (part.Parent is Window { FlowDirection: FlowDirection.RightToLeft }) context.PushTransform(new ScaleTransform(-1, 1, size.Width / 2, 0));
             context.DrawRectangle(new VisualBrush(part) { Stretch = Stretch.Fill, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect((Point)VisualTreeHelper.GetOffset(part), size) }, null, new Rect(size));
+        }
         var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(drawing);
         var encoder = new PngBitmapEncoder();
