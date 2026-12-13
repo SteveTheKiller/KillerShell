@@ -148,8 +148,15 @@ namespace KillerShell.Services
                 if (GetMenuItemCount(_hMenu) <= 0) return false;
                 SetForegroundWindow(owner);
                 GetCursorPos(out POINT pt);
-                int chosen = TrackPopupMenuEx(_hMenu, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_RIGHTBUTTON,
-                    pt.X, pt.Y, owner, IntPtr.Zero);
+                var window = HwndSource.FromHwnd(owner);
+                window?.AddHook(PassOn);
+                int chosen;
+                try
+                {
+                    chosen = TrackPopupMenuEx(_hMenu, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_RIGHTBUTTON,
+                        pt.X, pt.Y, owner, IntPtr.Zero);
+                }
+                finally { window?.RemoveHook(PassOn); }
                 if (chosen <= 0) return true;
                 var info = new CMINVOKECOMMANDINFOEX
                 {
@@ -160,6 +167,29 @@ namespace KillerShell.Services
                 };
                 _menu.InvokeCommand(ref info);
                 return true;
+            }
+
+            /// <summary>Some submenus, Open with among them, are filled in only as they open, and some entries
+            /// draw themselves. Windows tells the owning window, and only the menu's own code can answer.</summary>
+            private IntPtr PassOn(IntPtr window, int message, IntPtr first, IntPtr second, ref bool handled)
+            {
+                const int DrawItem = 0x2B, MeasureItem = 0x2C, InitMenuPopup = 0x117, MenuCharacter = 0x120;
+                if (message is not (DrawItem or MeasureItem or InitMenuPopup or MenuCharacter)) return IntPtr.Zero;
+                // For these two, anything but zero means the message came from a control and not from a menu.
+                if (message is DrawItem or MeasureItem && first != IntPtr.Zero) return IntPtr.Zero;
+                try
+                {
+                    if (_menu is IContextMenu3 newer)
+                    {
+                        if (newer.HandleMenuMsg2((uint)message, first, second, out IntPtr answer) != 0) return IntPtr.Zero;
+                        handled = true;
+                        return answer;
+                    }
+                    if (message != MenuCharacter && _menu is IContextMenu2 older
+                        && older.HandleMenuMsg((uint)message, first, second) == 0) handled = true;
+                }
+                catch (Exception error) when (error is COMException or InvalidCastException) { }
+                return IntPtr.Zero;
             }
 
             public bool InvokeDefault(IntPtr owner, bool shiftDown)
@@ -314,6 +344,31 @@ namespace KillerShell.Services
             [PreserveSig] int InvokeCommand(ref CMINVOKECOMMANDINFOEX pici);
             [PreserveSig] int GetCommandString(IntPtr idCmd, uint uType, IntPtr pwReserved,
                 IntPtr pszName, uint cchMax);
+        }
+
+        [ComImport, Guid("000214F4-0000-0000-C000-000000000046"),
+         InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IContextMenu2
+        {
+            [PreserveSig] int QueryContextMenu(IntPtr hMenu, uint indexMenu,
+                uint idCmdFirst, uint idCmdLast, uint uFlags);
+            [PreserveSig] int InvokeCommand(ref CMINVOKECOMMANDINFOEX pici);
+            [PreserveSig] int GetCommandString(IntPtr idCmd, uint uType, IntPtr pwReserved,
+                IntPtr pszName, uint cchMax);
+            [PreserveSig] int HandleMenuMsg(uint message, IntPtr wParam, IntPtr lParam);
+        }
+
+        [ComImport, Guid("BCFCE0A0-EC17-11D0-8D10-00A0C90F2719"),
+         InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IContextMenu3
+        {
+            [PreserveSig] int QueryContextMenu(IntPtr hMenu, uint indexMenu,
+                uint idCmdFirst, uint idCmdLast, uint uFlags);
+            [PreserveSig] int InvokeCommand(ref CMINVOKECOMMANDINFOEX pici);
+            [PreserveSig] int GetCommandString(IntPtr idCmd, uint uType, IntPtr pwReserved,
+                IntPtr pszName, uint cchMax);
+            [PreserveSig] int HandleMenuMsg(uint message, IntPtr wParam, IntPtr lParam);
+            [PreserveSig] int HandleMenuMsg2(uint message, IntPtr wParam, IntPtr lParam, out IntPtr result);
         }
 
         [DllImport("shell32.dll")]

@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
 - Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open.
 - Files that arrive in a folder that was empty when you opened it fill the row in icons view and the column in list view, instead of stacking up in the middle.
+- Open with and Give access to are filled in on Windows' own right-click menu, instead of opening with one blank entry.
 - A folder can be renamed to change only its capital letters.
 
 ### Changed
