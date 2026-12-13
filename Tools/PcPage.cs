@@ -82,10 +82,35 @@ namespace KillerShell.Tools
 
         protected static TextBlock Heading(string key)
         {
-            var heading = new TextBlock { FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 16, 0, 4) };
+            var heading = NamedHeading("");
             heading.SetResourceReference(TextBlock.TextProperty, key);
+            return heading;
+        }
+
+        /// <summary>A heading for something that has a name of its own, such as a connection.</summary>
+        protected static TextBlock NamedHeading(string name)
+        {
+            var heading = new TextBlock { Text = BidiText.Isolate(name), FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 16, 0, 4) };
             heading.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             return heading;
+        }
+
+        /// <summary>Something to read that can be selected and copied, such as an address.</summary>
+        protected static TextBox Value(string text)
+        {
+            var host = new FrameworkElementFactory(typeof(ScrollViewer), "PART_ContentHost");
+            host.SetValue(FocusableProperty, false);
+            var value = new TextBox
+            {
+                Style = new Style(typeof(TextBox)), Template = new ControlTemplate(typeof(TextBox)) { VisualTree = host },
+                Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(-2, 0, 0, 0),
+                VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
+                FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
+                ContextMenu = (ContextMenu)Application.Current.FindResource("TextInputContextMenu"),
+            };
+            value.SetResourceReference(Control.ForegroundProperty, "TextBrush");
+            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "PrimaryBrush");
+            return value;
         }
 
         protected static TextBlock Note(string key)

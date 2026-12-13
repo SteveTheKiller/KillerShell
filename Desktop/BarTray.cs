@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Diagnostics;
 using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
@@ -108,7 +106,7 @@ namespace KillerShell.Desktop
         private ContextMenu NetworkCard(BarCard opened)
             => Card(_status.Network.Name.Length > 0 ? _status.Network.Name : TrayLook.Words(_status.Network, Text),
                 _status.Network.Name.Length > 0 ? TrayLook.Words(_status.Network, Text) : null,
-                [QuickSettings(opened), Settings(opened, 0xE713, "Str_Tray_NetworkSettings", "network-status")]);
+                [QuickSettings(opened), OurSettings(opened, 0xE713, "Str_Tray_NetworkSettings", "network")]);
 
         private ContextMenu BatteryCard(BarCard opened)
         {
@@ -174,14 +172,6 @@ namespace KillerShell.Desktop
 
         private static CardTile QuickSettings(BarCard opened)
             => new(Symbol(0xE9E9), Text("Str_Tray_QuickSettings"), null, () => { opened.HandOn(); DesktopNative.PressWindowsKey(0x41); });   // Win+A
-
-        private static CardTile Settings(BarCard opened, int glyph, string caption, string page)
-            => new(Symbol(glyph), Text(caption), null, () =>
-            {
-                opened.HandOn();
-                try { using var started = Process.Start(new ProcessStartInfo("ms-settings:" + page) { UseShellExecute = true, ErrorDialog = false }); }
-                catch (Exception error) when (error is Win32Exception or InvalidOperationException) { /* the Settings app is turned off by policy */ }
-            });
 
         private static IEnumerable<T> Inside<T>(DependencyObject from) where T : DependencyObject
         {
