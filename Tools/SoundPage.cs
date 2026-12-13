@@ -74,7 +74,7 @@ namespace KillerShell.Tools
             bool any = sound.Device.Length > 0;
             _settings.Visibility = Shown(any);
             _noDevice.Visibility = Shown(!any);
-            _device.Text = sound.Device;
+            _device.Text = Services.BidiText.Isolate(sound.Device);
             _device.ToolTip = any ? sound.Device : null;
             _volume.Show(sound.Percent, sound.Muted);
         }

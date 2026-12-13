@@ -44,6 +44,10 @@ public static class SoundPageScenario
         Assert.Empty(sound!.Changes);   // showing a volume doesn't set it
         Assert.Equal(["Volume", "System sounds", "Browser", "Music player"], Sliders().Select(slider => UIElementAutomationPeer.CreatePeerForElement(slider).GetName()));
 
+        // Names that aren't KillerShell's own keep their reading order in a window that reads the other way.
+        foreach (string name in new[] { "Speakers (High Definition Audio Device)", "Browser" })
+            Assert.Contains(MenuBarTabBlendScenario.Descendants<TextBlock>(page), text => text.IsVisible && text.Text == BidiText.Isolate(name));
+
         // The device, one program, and a mute each go to their own place.
         Slider("Volume").Value = 55;
         Slider("player").Value = 60;

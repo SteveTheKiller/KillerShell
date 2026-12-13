@@ -5,6 +5,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
+using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
@@ -108,7 +109,23 @@ namespace KillerShell.Tools
         protected static Grid Row(string key, FrameworkElement control)
         {
             var row = NamedRow("", control);
-            ((TextBlock)row.Children[0]).SetResourceReference(TextBlock.TextProperty, key);
+            var label = (TextBlock)row.Children[0];
+            label.SetResourceReference(TextBlock.TextProperty, key);
+            // LabeledBy gives no name until something has asked about the label, so a control reached first would have none.
+            control.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(TextBlock.Text)) { Source = label });
+            return row;
+        }
+
+        /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
+        protected static Grid Stacked(string key, FrameworkElement control)
+        {
+            var row = Row(key, control);
+            row.ColumnDefinitions.Clear();
+            row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            ((TextBlock)row.Children[0]).Margin = new Thickness(0, 0, 0, 4);
+            Grid.SetColumn(control, 0);
+            Grid.SetRow(control, 1);
             return row;
         }
 
@@ -118,10 +135,9 @@ namespace KillerShell.Tools
             var row = new Grid { Margin = new Thickness(0, 4, 0, 4) };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
-            var label = new TextBlock { Text = name, FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+            var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            // LabeledBy gives no name until something has asked about the label, so a control reached first would have none.
-            control.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(TextBlock.Text)) { Source = label });
+            AutomationProperties.SetName(control, name);
             Grid.SetColumn(control, 1);
             row.Children.Add(label);
             row.Children.Add(control);

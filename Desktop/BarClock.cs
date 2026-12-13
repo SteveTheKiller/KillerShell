@@ -5,6 +5,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using KillerShell.Services;
+using Microsoft.Win32;
 
 namespace KillerShell.Desktop
 {
@@ -25,8 +26,24 @@ namespace KillerShell.Desktop
             SetResourceReference(FontFamilyProperty, "UiFont");
             AutomationProperties.SetAutomationId(this, "BarClock");
             _timer.Tick += (_, _) => Tick();
-            Loaded += (_, _) => Tick();
-            Unloaded += (_, _) => _timer.Stop();
+            Loaded += (_, _) =>
+            {
+                SystemEvents.TimeChanged -= Changed;   // a bar can be loaded twice without being unloaded
+                SystemEvents.TimeChanged += Changed;
+                Tick();
+            };
+            Unloaded += (_, _) =>
+            {
+                SystemEvents.TimeChanged -= Changed;
+                _timer.Stop();
+            };
+        }
+
+        /// <summary>The clock was set or the time zone changed. .NET keeps the zone it started with until it is told to look again.</summary>
+        private void Changed(object? sender, EventArgs e)
+        {
+            TimeZoneInfo.ClearCachedData();
+            Dispatcher.BeginInvoke(new Action(() => { if (IsLoaded) Tick(); }));
         }
 
         internal BarShape Shape

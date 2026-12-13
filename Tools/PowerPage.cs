@@ -38,7 +38,7 @@ namespace KillerShell.Tools
 
         private void Show(PowerState state)
         {
-            Fill(_plans, state.Plans.Select(plan => (plan.Name, (object)plan.Id)), state.Active);
+            Fill(_plans, state.Plans.Select(plan => (BidiText.Isolate(plan.Name)!, (object)plan.Id)), state.Active);
             _planRow.Visibility = Shown(state.Plans.Count > 0);
             ShowTimes(state.Rows);
         }
