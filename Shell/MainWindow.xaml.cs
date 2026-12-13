@@ -220,7 +220,7 @@ namespace KillerShell.Shell
                     // RootPath used to be enough to skip this block entirely.
                     string back = _active.CurrentFolder;
                     bool resume = _active.IsBrowsing && back.Length > 0
-                                  && (IsPlaceSentinel(back) || Directory.Exists(back));
+                                  && (IsListingOnly(back) || Directory.Exists(back));
 
                     // A session written before the browse fields existed has no CurrentFolder at
                     // all, only the RootPath that CaptureTab left behind - so the test for "is
@@ -1750,7 +1750,7 @@ namespace KillerShell.Shell
             // "working" rather than "fine" while it is still going. An error KEY still wins over
             // that: something failing mid-run must not be downgraded to merely busy.
             return key != null && System.Array.IndexOf(ErrorKeys, key) >= 0 ? "DangerRed"
-                 : searching || key == "Str_Status_Listing"               ? "WarnBrush"
+                 : searching || key is "Str_Status_Listing" or "Str_Net_Looking" ? "WarnBrush"
                  : key != null && System.Array.IndexOf(WarnKeys, key) >= 0 ? "WarnBrush"
                  : "OkBrush";
         }

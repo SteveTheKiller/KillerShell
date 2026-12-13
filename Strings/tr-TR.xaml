@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Henüz sökmeyin. Sürücü şurada hâlâ açık: {0}. Orada kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Henüz sökmeyin. Sürücüdeki bir dosyayı veya klasörü açık tutan her şeyi kapatıp yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Yeniden dene</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Ağ sürücüsüne bağlan...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Bağlantıyı kes</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Paylaşılan bir klasöre kendi sürücü harfini verin.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Sürücü:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Klasör:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\bilgisayar\klasör</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Oturum açtığımda yeniden bağlan</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Farklı bir hesap kullan</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Ağdaki bilgisayarlar aranıyor...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Yanıt veren bilgisayar yok. Yine de adres çubuğuna \\bilgisayar yazabilirsiniz.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Üzerinde hâlâ açık bir şey var. Bağlantıyı şimdi keserseniz kaydedilmemiş değişiklikler kaybolabilir.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} bağlantısı kesildi</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} geri alındı, {1} olduğu gibi bırakıldı, çünkü sonradan bir şey değişti</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Yeniden adlandırılamadı - {0}</sys:String>
 

@@ -13,9 +13,9 @@ namespace KillerShell.Services
     /// </summary>
     internal static class NetworkPlaces
     {
-        /// <summary>The tree's Network group. Not a real path, so no folder ever falls under it by
-        /// prefix; a folder inside a place is matched through <see cref="Contains"/>.</summary>
-        internal const string GroupPath = "::network-places";
+        /// <summary>The tree's Network group, and the Network listing it opens (Shell/NetworkView.cs). Not a real
+        /// path, so no folder ever falls under it by prefix; a folder inside a place is matched through <see cref="Contains"/>.</summary>
+        internal const string GroupPath = ":Network:";
 
         internal static string Folder => Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Microsoft\Windows\Network Shortcuts");

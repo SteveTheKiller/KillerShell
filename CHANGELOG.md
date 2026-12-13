@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A box ticked in App Settings through Narrator or another screen reader saves.
 - Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
 - Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open.
+- Files that arrive in a folder that was empty when you opened it fill the row in icons view and the column in list view, instead of stacking up in the middle.
 - A folder can be renamed to change only its capital letters.
 
 ### Changed
@@ -32,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Recycle Bin opens in a tab instead of an Explorer window, with each item's old folder and the date it was deleted. Right-click to restore an item, or to empty the bin. If a restored file's old name is taken, it comes back under a numbered name and the newer file stays as it is.
 - Undo takes back a copy, move, rename, new folder or delete, up to the last 20. Right-click the empty part of a folder, or type undo in the title bar search. It never overwrites a file or removes one that changed since, and a permanent delete can't be undone.
 - Eject, on the right-click menu of a USB drive, memory card, disc or mounted disc image, in This PC and in the sidebar. When a drive is still in use, KillerShell names the program that has it open, if Windows says, and lets you try again.
+- Network, in the sidebar, lists the computers on your network as they answer, and a computer lists its shared folders. Right-click a shared folder to give it a drive letter, or a network drive to disconnect it. When a share wants an account, Windows asks for it.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.

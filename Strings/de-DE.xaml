@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Noch nicht abziehen. Das Laufwerk ist noch geöffnet in: {0}. Schließen Sie es dort und versuchen Sie es erneut.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Noch nicht abziehen. Schließen Sie alles, was dort eine Datei oder einen Ordner geöffnet hat, und versuchen Sie es erneut.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Erneut versuchen</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Netzlaufwerk verbinden...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Trennen</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Gib einem freigegebenen Ordner einen eigenen Laufwerksbuchstaben.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Laufwerk:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Ordner:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\Computer\Ordner</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Beim Anmelden wieder verbinden</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Anderes Konto verwenden</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Computer im Netzwerk werden gesucht...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Kein Computer hat geantwortet. In der Adressleiste funktioniert \\Computer trotzdem.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Darauf ist noch etwas geöffnet. Beim Trennen können nicht gespeicherte Änderungen verloren gehen.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} wurde getrennt</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} rückgängig gemacht, {1} unverändert gelassen, weil sich seitdem etwas geändert hat</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Umbenennen nicht möglich - {0}</sys:String>
 

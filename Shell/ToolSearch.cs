@@ -265,6 +265,8 @@ namespace KillerShell.Shell
             };
             // These need a folder: a new file goes into it, and the rest act on its listing.
             if (TargetFolder() != null) run["newfile"] = NewFileHere;
+            if (!DemoMode) run["network"] = () => GoToFolder(NetworkPlace);
+            if (CanMapDrives) run["mapdrive"] = () => MapDrive();   // NetworkView.cs
             if (_active != null && CanShowListing(_active))
             {
                 run["hidden"] = () => ShowHidden_Click(this, none);

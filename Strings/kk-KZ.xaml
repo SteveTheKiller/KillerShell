@@ -664,6 +664,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Әзірге ажыратпаңыз. Ол мына жерде әлі ашық: {0}. Сол жерде жауып, қайталап көріңіз.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Әзірге ажыратпаңыз. Ондағы файлды немесе қалтаны ашып тұрғанның бәрін жауып, қайталап көріңіз.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Қайталау</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Желілік дискіні қосу...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Ажырату</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Ортақ қалтаға өз диск әрпін беріңіз.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Диск:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Қалта:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\компьютер\қалта</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Жүйеге кіргенде қайта қосу</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Басқа тіркелгіні пайдалану</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Желідегі компьютерлер ізделуде...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Ешбір компьютер жауап бермеді. Мекенжай жолағына \\компьютер деп теруге болады.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Онда әлі бірдеңе ашық тұр. Қазір ажыратсаңыз, сақталмаған өзгерістер жоғалуы мүмкін.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} ажыратылды</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} қайтарылды, {1} сол күйінде қалды, себебі содан бері бірдеңе өзгерген</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Атын өзгерту мүмкін болмады - {0}</sys:String>
 

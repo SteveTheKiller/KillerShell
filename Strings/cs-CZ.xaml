@@ -507,6 +507,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Zatím neodpojujte. Stále je otevřeno v: {0}. Zavřete to tam a zkuste to znovu.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Zatím neodpojujte. Zavřete vše, co tam má otevřený soubor nebo složku, a zkuste to znovu.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Zkusit znovu</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Připojit síťovou jednotku...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Odpojit</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Přiřaďte sdílené složce vlastní písmeno jednotky.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Jednotka:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Složka:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\počítač\složka</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Znovu připojit po přihlášení</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Použít jiný účet</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Hledání počítačů v síti...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Žádný počítač neodpověděl. Do adresního řádku můžete i tak napsat \\počítač.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Něco je na ní stále otevřené. Když ji teď odpojíte, můžete přijít o neuložené změny.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">Odpojeno: {0}</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Vráceno: {0}, ponecháno: {1}, protože se mezitím něco změnilo</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nelze přejmenovat - {0}</sys:String>
 

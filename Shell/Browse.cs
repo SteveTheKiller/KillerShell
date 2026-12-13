@@ -93,7 +93,13 @@ namespace KillerShell.Shell
             // The Recycle Bin is another listing with no folder of its own (RecycleBinView.cs).
             bool bin = IsRecycleBin(folder);
 
-            if (!thisPc && !archive && !bin)
+            // So are the network and a computer on it, which is listed by its shares (NetworkView.cs).
+            bool network = IsNetwork(folder);
+            string? computer = Services.WindowsNetwork.ComputerOf(folder);
+            if (computer != null) folder = computer;
+            bool noFolder = thisPc || archive || bin || network || computer != null;
+
+            if (!noFolder)
             {
                 try { folder = Path.GetFullPath(folder); }
                 catch { SetTabStatusKey(_active, "Str_Status_BadPath", folder); return; }
@@ -105,8 +111,11 @@ namespace KillerShell.Shell
                 // which every fabricated path is.
                 if (!DemoMode && !Directory.Exists(folder))
                 {
-                    SetTabStatusKey(_active, "Str_Status_BadPath", folder);
-                    return;
+                    // A share may only want an account. Asked when you go there, never for a refresh or a restored tab.
+                    var asking = _active;
+                    bool opens = record && await SignedInFor(folder);   // NetworkView.cs
+                    if (!opens) SetTabStatusKey(asking, "Str_Status_BadPath", folder);
+                    if (!opens || !ReferenceEquals(asking, _active)) return;
                 }
             }
 
@@ -152,6 +161,7 @@ namespace KillerShell.Shell
             ApplyFolderSort(tab, folder);
             tab.Title         = thisPc  ? Loc("Str_Nav_ThisPc")
                               : bin     ? Loc("Str_Nav_RecycleBin")
+                              : network ? Loc("Str_Perf_Network")
                               : archive ? ArchiveTitle(arcPath, arcEntry)
                               : FolderTitle(folder);
 
@@ -165,7 +175,7 @@ namespace KillerShell.Shell
             // The sentinel is never shown: the address row reads "This PC" the way Explorer's
             // does. It is what CaptureTab stores as the tab's search root too, which is not a
             // directory, so pressing Search here opens the folder picker instead of scanning.
-            string shown = thisPc || bin ? tab.Title : folder;
+            string shown = IsPlaceSentinel(folder) ? tab.Title : folder;
             Pane.RootPathBox.Text    = shown;
             Pane.ScopePathLabel.Text = shown;
             UpdateNavButtons();
@@ -188,6 +198,19 @@ namespace KillerShell.Shell
                 try { if (!DemoMode) entries = await Task.Run(() => BinRows(Bin.List()), ct); }
                 catch (OperationCanceledException) { return; }
                 catch (IOException) { listingFailed = true; }
+            }
+            else if (network)
+            {
+                // The ones found before show at once, and the rest are added as they answer.
+                var known = _computers.ToList();
+                try { entries = await Task.Run(() => NetworkRows(known), ct); }
+                catch (OperationCanceledException) { return; }
+            }
+            else if (computer != null)
+            {
+                var shares = await ListShares(computer, mayAsk: record);
+                entries = shares ?? [];
+                listingFailed = shares == null;
             }
             else if (archive && DemoMode)
                 entries = ArchiveRows(arcPath, Services.DemoArchives.List(arcPath, arcEntry));
@@ -243,10 +266,15 @@ namespace KillerShell.Shell
             // pointing the watcher at the archive's own folder would have a save two folders
             // away reconcile the listing against the disk and delete every row on screen.
             // The focused pane's folder is the watched one, whichever listing lands last.
-            if (front && (thisPc || archive || bin || DemoMode)) StopWatching();
+            if (front && (noFolder || DemoMode)) StopWatching();
             else if (front) StartWatching(folder);
 
-            if (archiveError != null) SetTabStatusKey(tab, "Str_Status_ArchiveFailed", archiveError);
+            if (network)
+            {
+                FindComputers();   // NetworkView.cs
+                ShowNetworkStatus(tab);
+            }
+            else if (archiveError != null) SetTabStatusKey(tab, "Str_Status_ArchiveFailed", archiveError);
             else if (listingFailed) SetTabStatusKey(tab, "Str_Status_BadPath", shown);
             else
             {
@@ -269,7 +297,8 @@ namespace KillerShell.Shell
             // Archive locations are deliberately NOT recorded: the recents menu drops any row
             // that fails Directory.Exists, so every one of them would be filtered out on the
             // next open anyway - a list entry that can never appear is worse than none.
-            if (!behind && !archive && !listingFailed) RecordRecent(folder);   // Recents.cs
+            // A computer is left out for the same reason.
+            if (!behind && !noFolder && !listingFailed) RecordRecent(folder);   // Recents.cs
 
             // Point the tree at where we landed, whichever route got us here - the tree's own
             // selection handler is what called this in the first place when it was the route,
@@ -280,7 +309,7 @@ namespace KillerShell.Shell
             // The tree shows directories, and nothing inside an archive is one.
             // A re-list of the folder already on screen is not a move: the tree already shows it,
             // and revealing it again scrolled the tree back to it while you were scrolled away.
-            if (front && !thisPc && !archive && !bin && !relisting) _ = RevealInTree(folder);
+            if (front && !noFolder && !relisting) _ = RevealInTree(folder);
             return;
 
             void FillListing()
@@ -404,7 +433,7 @@ namespace KillerShell.Shell
         internal static bool IsRecycleBin(string? path) => string.Equals(path, RecycleBin, StringComparison.Ordinal);
 
         /// <summary>A saved place that is not a folder on disk.</summary>
-        internal static bool IsPlaceSentinel(string? path) => IsThisPc(path) || IsRecycleBin(path);
+        internal static bool IsPlaceSentinel(string? path) => IsThisPc(path) || IsRecycleBin(path) || IsNetwork(path);
 
         /// <summary>
         /// The drives, as browse entries, each with its capacity and free space for the This PC
@@ -613,10 +642,13 @@ namespace KillerShell.Shell
         // returns null, which is exactly the drive-root signal wanted here. Nothing else can
         // arrive with a trailing separator: NavigateTo runs every path through GetFullPath,
         // which only leaves one on a drive root.
-        private static string? ParentOf(string folder)
+        internal static string? ParentOf(string folder)
         {
             if (string.IsNullOrEmpty(folder)) return null;
             if (IsPlaceSentinel(folder)) return null;
+            if (Services.WindowsNetwork.ComputerOf(folder) != null) return NetworkPlace;
+            if (Services.WindowsNetwork.ShareOf(folder) is { } share && string.Equals(share, folder.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase))
+                return share.Substring(0, share.LastIndexOf('\\'));   // the computer
 
             // Inside an archive, Up walks the entry path first and then steps OUT of the
             // archive into the folder holding it, so climbing never dead-ends at the archive

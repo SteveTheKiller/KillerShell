@@ -687,6 +687,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">אין לנתק עדיין. הכונן עדיין פתוח ב: {0}. יש לסגור אותו שם ולנסות שוב.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">אין לנתק עדיין. יש לסגור כל מה שפתח בכונן קובץ או תיקייה ולנסות שוב.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">ניסיון חוזר</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">מיפוי כונן רשת...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">ניתוק</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">אפשר לתת לתיקייה משותפת אות כונן משלה.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">כונן:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">תיקייה:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">התחברות מחדש בעת הכניסה</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">שימוש בחשבון אחר</sys:String>
+    <sys:String x:Key="Str_Net_Looking">מתבצע חיפוש מחשבים ברשת...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">אף מחשב לא השיב. עדיין אפשר להקליד &#x200E;\\computer&#x200E; בשורת הכתובת.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">משהו עדיין פתוח בו. ניתוק עכשיו עלול לגרום לאובדן שינויים שלא נשמרו.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} נותק</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} בוטלו, {1} נשארו כפי שהם כי משהו השתנה מאז</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">לא ניתן היה לשנות שם - {0}</sys:String>
 

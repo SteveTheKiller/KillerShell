@@ -651,6 +651,18 @@
   <sys:String x:Key="Str_Eject_HeldBy">Đừng rút ra vội. Ổ đĩa vẫn đang mở trong {0}. Hãy đóng ở đó rồi thử lại.</sys:String>
   <sys:String x:Key="Str_Eject_HeldByUnknown">Đừng rút ra vội. Hãy đóng mọi thứ đang mở tệp hoặc thư mục trên ổ đĩa rồi thử lại.</sys:String>
   <sys:String x:Key="Str_Btn_TryAgain">Thử lại</sys:String>
+  <sys:String x:Key="Str_Menu_MapDrive">Ánh xạ ổ đĩa mạng...</sys:String>
+  <sys:String x:Key="Str_Menu_Disconnect">Ngắt kết nối</sys:String>
+  <sys:String x:Key="Str_Map_Prompt">Gán cho thư mục chia sẻ một ký tự ổ đĩa riêng.</sys:String>
+  <sys:String x:Key="Str_Map_Letter">Ổ đĩa:</sys:String>
+  <sys:String x:Key="Str_Map_Folder">Thư mục:</sys:String>
+  <sys:String x:Key="Str_Map_Hint">\\máy-tính\thư-mục</sys:String>
+  <sys:String x:Key="Str_Map_Keep">Kết nối lại khi tôi đăng nhập</sys:String>
+  <sys:String x:Key="Str_Map_OtherAccount">Dùng tài khoản khác</sys:String>
+  <sys:String x:Key="Str_Net_Looking">Đang tìm máy tính trên mạng...</sys:String>
+  <sys:String x:Key="Str_Net_NoneFound">Không có máy tính nào trả lời. Bạn vẫn có thể nhập \\máy-tính vào thanh địa chỉ.</sys:String>
+  <sys:String x:Key="Str_Net_InUse">Vẫn còn mục đang mở trên đó. Ngắt kết nối bây giờ có thể làm mất các thay đổi chưa lưu.</sys:String>
+  <sys:String x:Key="Str_Net_Disconnected">Đã ngắt kết nối {0}</sys:String>
   <sys:String x:Key="Str_Status_UndoPartly">Đã hoàn tác {0}, giữ nguyên {1} vì có thay đổi sau đó</sys:String>
   <sys:String x:Key="Str_Status_RenameFailed">Không thể đổi tên. {0}</sys:String>
   <!-- File-operation context menu -->

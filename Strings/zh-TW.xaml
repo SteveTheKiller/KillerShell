@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">請先不要拔除。它仍在下列程式中開啟：{0}。請在那裡關閉，然後再試一次。</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">請先不要拔除。關閉所有開啟了其中檔案或資料夾的程式，然後再試一次。</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">再試一次</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">連線網路磁碟機...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">中斷連線</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">為共用資料夾指派專屬的磁碟機代號。</sys:String>
+    <sys:String x:Key="Str_Map_Letter">磁碟機：</sys:String>
+    <sys:String x:Key="Str_Map_Folder">資料夾：</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\電腦\資料夾</sys:String>
+    <sys:String x:Key="Str_Map_Keep">登入時重新連線</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">使用其他帳戶</sys:String>
+    <sys:String x:Key="Str_Net_Looking">正在尋找網路上的電腦...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">沒有電腦回應。您仍可在網址列輸入 \\電腦名稱。</sys:String>
+    <sys:String x:Key="Str_Net_InUse">其中仍有項目開啟中。現在中斷連線可能會遺失未儲存的變更。</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">已中斷 {0} 的連線</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">已復原 {0} 個，{1} 個維持原樣，因為之後有變更</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">無法重新命名 - {0}</sys:String>
 

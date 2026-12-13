@@ -507,6 +507,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">まだ取り外さないでください。{0} で開かれています。そちらで閉じてから、もう一度お試しください。</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">まだ取り外さないでください。このドライブのファイルやフォルダーを開いているものをすべて閉じてから、もう一度お試しください。</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">再試行</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">ネットワーク ドライブの割り当て...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">切断</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">共有フォルダーにドライブ文字を割り当てます。</sys:String>
+    <sys:String x:Key="Str_Map_Letter">ドライブ:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">フォルダー:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\コンピューター\フォルダー</sys:String>
+    <sys:String x:Key="Str_Map_Keep">サインイン時に再接続する</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">別のアカウントを使用する</sys:String>
+    <sys:String x:Key="Str_Net_Looking">ネットワーク上のコンピューターを検索しています...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">応答したコンピューターはありません。アドレス バーに \\コンピューター名 と入力して開くこともできます。</sys:String>
+    <sys:String x:Key="Str_Net_InUse">まだ開いているものがあります。今切断すると、保存していない変更が失われることがあります。</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} を切断しました</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} 件を元に戻しました。{1} 件はその後に変更があったため、そのままです</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">名前を変更できません - {0}</sys:String>
 

@@ -687,6 +687,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">इसे अभी न निकालें। यह अभी भी {0} में खुला है। इसे वहाँ बंद करें, फिर दोबारा कोशिश करें।</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">इसे अभी न निकालें। जिस भी प्रोग्राम में इसकी कोई फ़ाइल या फ़ोल्डर खुला है, उसे बंद करें, फिर दोबारा कोशिश करें।</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">फिर कोशिश करें</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">नेटवर्क ड्राइव मैप करें...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">डिस्कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">किसी साझा फ़ोल्डर को उसका अपना ड्राइव अक्षर दें।</sys:String>
+    <sys:String x:Key="Str_Map_Letter">ड्राइव:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">फ़ोल्डर:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">साइन इन करने पर फिर कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">दूसरे खाते का उपयोग करें</sys:String>
+    <sys:String x:Key="Str_Net_Looking">नेटवर्क पर कंप्यूटर खोजे जा रहे हैं...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">किसी कंप्यूटर ने जवाब नहीं दिया। आप फिर भी पता बार में \\computer टाइप कर सकते हैं।</sys:String>
+    <sys:String x:Key="Str_Net_InUse">इस पर अब भी कुछ खुला है। अभी डिस्कनेक्ट करने पर बिना सहेजे गए बदलाव खो सकते हैं।</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} डिस्कनेक्ट हो गया</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} पूर्ववत हुए, {1} वैसे ही छोड़े गए क्योंकि उसके बाद कुछ बदल गया</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">नाम नहीं बदला जा सका - {0}</sys:String>
 

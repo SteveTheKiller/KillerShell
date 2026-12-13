@@ -166,8 +166,8 @@ namespace KillerShell.Shell
         internal static string? NearestSurvivingAncestor(string folder, Func<string, bool> exists)
         {
             string? up = folder;
-            while (up != null && !IsThisPc(up) && !exists(up)) up = ParentOf(up);
-            return up;
+            while (up != null && !IsPlaceSentinel(up) && !exists(up)) up = ParentOf(up);
+            return IsNetwork(up) ? ThisPc : up;   // a computer that is gone has nothing to offer there either
         }
 
         private async void FlushWatchChanges()

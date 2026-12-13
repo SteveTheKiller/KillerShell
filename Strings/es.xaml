@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">No desconecte la unidad todavía. Sigue abierta en {0}. Ciérrela ahí y vuelva a intentarlo.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">No desconecte la unidad todavía. Cierre todo lo que tenga abierto un archivo o una carpeta en ella y vuelva a intentarlo.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Reintentar</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Conectar a unidad de red...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Desconectar</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Asigna a una carpeta compartida su propia letra de unidad.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Unidad:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Carpeta:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\equipo\carpeta</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Volver a conectar al iniciar sesión</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Usar otra cuenta</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Buscando equipos en la red...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">No respondió ningún equipo. Aun así puedes escribir \\equipo en la barra de direcciones.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Todavía hay algo abierto en ella. Si la desconectas ahora, puedes perder cambios sin guardar.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">Se desconectó {0}</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} deshechos, {1} sin tocar porque algo cambió después</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">No se pudo renombrar - {0}</sys:String>
 

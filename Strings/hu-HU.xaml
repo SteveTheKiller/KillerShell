@@ -686,6 +686,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Még ne húzza ki. Itt még meg van nyitva: {0}. Zárja be ott, majd próbálja újra.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Még ne húzza ki. Zárjon be mindent, ami fájlt vagy mappát nyitott meg rajta, majd próbálja újra.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Újra</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Hálózati meghajtó csatlakoztatása...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Leválasztás</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Adj saját meghajtóbetűjelet egy megosztott mappának.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Meghajtó:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Mappa:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\számítógép\mappa</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Újracsatlakozás bejelentkezéskor</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Másik fiók használata</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Számítógépek keresése a hálózaton...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Egy számítógép sem válaszolt. A címsorba ettől még beírható: \\számítógép.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Valami még meg van nyitva rajta. Ha most leválasztod, a nem mentett módosítások elveszhetnek.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} leválasztva</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} visszavonva, {1} változatlanul maradt, mert azóta valami megváltozott</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nem sikerült átnevezni - {0}</sys:String>
 

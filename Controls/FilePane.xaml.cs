@@ -718,6 +718,9 @@ namespace KillerShell
         /// run shows, and icon view is the intended default.</summary>
         internal int ViewMode { get; set; } = 1;
 
+        /// <summary>The date headings declared on the list, kept while a view without them is showing (ResultsView.cs).</summary>
+        internal System.Windows.Controls.GroupStyle? DateHeadings;
+
         /// <summary>
         /// Index of the leftmost tab currently in the strip. 0 whenever they all fit.
         /// </summary>

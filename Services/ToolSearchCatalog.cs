@@ -66,6 +66,8 @@ namespace KillerShell.Services
             new("newfile", Editor, "Str_Rail_NewFileHere", "", "create text file"),
 
             new(FileSearch, "Search", "Str_ToolSearch_Files", "Str_Ks_SearchPanel", "killersearch find files search panel"),
+            new("network", "Nav", "Str_Perf_Network", "", "computers shares shared folders nas smb lan neighborhood"),
+            new("mapdrive", "Nav", "Str_Menu_MapDrive", "", "map network drive letter share nas smb net use connect"),
             new("bookmarks", "Nav", "Str_Ks_Bookmarks", "Str_Ks_Bookmarks", "favorites saved folders"),
             new("newtab", "Tabs", "Str_Ks_NewTab", "Str_Ks_NewTab", "file browser explorer"),
             new("newwindow", "Tabs", "Str_Ks_NewWindow", "Str_Ks_NewWindow", ""),

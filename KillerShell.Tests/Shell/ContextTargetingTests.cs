@@ -42,7 +42,7 @@ public static class KeyboardRegistryTargetScenario
         {
             Content = registry, Width = 700, Height = 400,
             Left = SystemParameters.WorkArea.Left + 20, Top = SystemParameters.WorkArea.Top + 20,
-            ShowInTaskbar = false
+            ShowInTaskbar = false, Topmost = true   // the real pointer has to land on it, whatever else is open
         };
         try
         {
@@ -124,6 +124,7 @@ public static class KeyboardTreeTargetScenario
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         window.Opacity = 1;
+        window.Topmost = true;   // the real pointer has to land on it, whatever else is open
         window.WindowState = WindowState.Normal;
         window.Left = SystemParameters.WorkArea.Left + 20;
         window.Top = SystemParameters.WorkArea.Top + 20;

@@ -687,6 +687,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">아직 분리하지 마세요. 다음 프로그램에서 아직 열려 있습니다: {0}. 거기서 닫은 후 다시 시도하세요.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">아직 분리하지 마세요. 이 드라이브의 파일이나 폴더를 열고 있는 프로그램을 모두 닫은 후 다시 시도하세요.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">다시 시도</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">네트워크 드라이브 연결...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">연결 끊기</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">공유 폴더에 드라이브 문자를 지정합니다.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">드라이브:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">폴더:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\컴퓨터\폴더</sys:String>
+    <sys:String x:Key="Str_Map_Keep">로그인할 때 다시 연결</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">다른 계정 사용</sys:String>
+    <sys:String x:Key="Str_Net_Looking">네트워크에서 컴퓨터를 찾는 중...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">응답한 컴퓨터가 없습니다. 주소 표시줄에 \\컴퓨터를 직접 입력할 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">아직 열려 있는 항목이 있습니다. 지금 연결을 끊으면 저장하지 않은 변경 내용이 사라질 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} 연결 끊김</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0}개 실행 취소됨, {1}개는 그 후 변경된 내용이 있어 그대로 두었습니다</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">이름을 바꿀 수 없습니다 - {0}</sys:String>
 

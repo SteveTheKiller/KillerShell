@@ -148,10 +148,14 @@ namespace KillerShell.Shell
                 var undo = Undoable.Next is { } last
                     ? new[] { Tile("undo", "", UndoLabelKey(last), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles())) }
                     : [];
+                // Where the drives and the shares are listed, one can become the other (NetworkView.cs).
+                var map = browsing && CanMapDrives && IsListingOnly(_active.CurrentFolder)
+                    ? new[] { Tile("map", ((char)0xE8CE).ToString(), "Str_Menu_MapDrive", null, null, (_, _) => AfterMenuCloses(() => MapDrive())) }
+                    : [];
                 card.Items.Add(Controls.CardMenus.EditableTiles(card, "Folder",
-                    locked: ["paste", "newfolder"],
+                    locked: ["map", "paste", "newfolder"],
                     spares: ["terminaladmin", "analyze"],
-                    create, folderVerbs.Skip(1), folderMore, undo));
+                    map, create, folderVerbs.Skip(1), folderMore, undo));
                 return;
             }
 
@@ -189,7 +193,9 @@ namespace KillerShell.Shell
             // changes, so a grid built for the same answers is put back instead of built again. The
             // tiles' commands read the selection when they run, so a kept grid acts on the new one.
             string? drive = rows.Count == 1 ? EjectableDrive(rows[0].FilePath) : null;   // Drives.cs
-            string signature = string.Join("|", drive, whole, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
+            string? mapped = rows.Count == 1 ? MappedDrive(rows[0].FilePath) : null, mappable = rows.Count == 1 ? MappableShare(rows[0].FilePath) : null;   // NetworkView.cs
+            // A list that starts with null joins to nothing at all on .NET Framework, so the drives come after a value that is always there.
+            string signature = string.Join("|", whole, drive, mapped, mappable, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
                 string.IsNullOrEmpty(seedPath), DemoMode, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Results.Hidden"),
                 string.Join(";", copyRows.OfType<MenuItem>().Select(row => row.Tag)),
@@ -203,9 +209,12 @@ namespace KillerShell.Shell
                 return;
             }
             var tiles = Controls.CardMenus.EditableTiles(card, "Results",
-                locked: ["eject", "open", "copy"],
+                locked: ["eject", "disconnect", "map", "open", "copy"],
                 spares: ["openadmin", "paste", "newfolder", "terminaladmin", "analyze", "exclude", "fav", "nick", "nickdel", "archive"],
-                drive == null ? [] : [Tile("eject", ((char)0xF847).ToString(), "Str_Menu_Eject", null, null, (_, _) => AfterMenuCloses(() => _ = EjectDrive(drive)))],
+                drive != null ? [Tile("eject", ((char)0xF847).ToString(), "Str_Menu_Eject", null, null, (_, _) => AfterMenuCloses(() => _ = EjectDrive(drive)))]
+                    : mapped != null ? [Tile("disconnect", ((char)0xE8CD).ToString(), "Str_Menu_Disconnect", null, null, (_, _) => AfterMenuCloses(() => _ = DisconnectDrive(mapped)))]
+                    : mappable != null ? [Tile("map", ((char)0xE8CE).ToString(), "Str_Menu_MapDrive", null, null, (_, _) => AfterMenuCloses(() => MapDrive(mappable)))]
+                    : [],
                 [
                     Tile("open", "\uE8E5", "Str_Btn_Open", null, "Enter", MenuOpen_Click),
                     // Edit opens the file in a TAB rather than through its association, which is the

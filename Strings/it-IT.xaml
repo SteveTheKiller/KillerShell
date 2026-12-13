@@ -662,6 +662,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Non scollegare ancora l'unità. È ancora aperta in {0}. Chiudila lì, poi riprova.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Non scollegare ancora l'unità. Chiudi tutto ciò che vi tiene aperto un file o una cartella, poi riprova.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Riprova</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Connetti unità di rete...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Disconnetti</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Assegna a una cartella condivisa una lettera di unità.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Unità:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Cartella:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\cartella</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Riconnetti all'accesso</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Usa un altro account</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Ricerca dei computer in rete...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Nessun computer ha risposto. Puoi comunque digitare \\computer nella barra degli indirizzi.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">C'è ancora qualcosa di aperto. Disconnettendola ora si possono perdere le modifiche non salvate.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0}: disconnessione completata</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} annullati, {1} lasciati come sono perché nel frattempo qualcosa è cambiato</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Impossibile rinominare - {0}</sys:String>
 

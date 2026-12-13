@@ -1012,7 +1012,7 @@ namespace KillerShell.Shell
             // This PC has no directory behind it, so it is named here too: without it a This PC
             // tab restored from the session was never listed and sat empty.
             if (updateShared && t.IsBrowsing && (System.IO.Directory.Exists(t.CurrentFolder)
-                                || IsPlaceSentinel(t.CurrentFolder)
+                                || IsListingOnly(t.CurrentFolder)
                                 || (DemoMode && Services.DemoFs.Has(t.CurrentFolder))))
                 _ = RefreshBrowsingTab(Pane, t, restoreSelection: rebound);
 

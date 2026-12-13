@@ -664,6 +664,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Пока не отключайте диск. Он ещё открыт в: {0}. Закройте его там и попробуйте снова.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Пока не отключайте диск. Закройте всё, где открыт файл или папка с него, и попробуйте снова.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Повторить</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Подключить сетевой диск...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Отключить</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Назначьте общей папке отдельную букву диска.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Диск:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Папка:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\компьютер\папка</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Подключать снова при входе в систему</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Использовать другую учётную запись</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Поиск компьютеров в сети...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Ни один компьютер не ответил. Можно ввести \\компьютер в адресной строке.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">На нём ещё что-то открыто. Если отключить сейчас, несохранённые изменения могут пропасть.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">Отключено: {0}</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Отменено: {0}, оставлено как есть: {1}, потому что с тех пор что-то изменилось</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Не удалось переименовать - {0}</sys:String>
 

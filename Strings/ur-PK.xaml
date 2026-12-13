@@ -687,6 +687,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">اسے ابھی الگ نہ کریں۔ یہ ابھی {0} میں کھلا ہے۔ اسے وہاں بند کریں، پھر دوبارہ کوشش کریں۔</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">اسے ابھی الگ نہ کریں۔ جس پروگرام میں اس کی کوئی فائل یا فولڈر کھلا ہے اسے بند کریں، پھر دوبارہ کوشش کریں۔</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">دوبارہ کوشش کریں</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">نیٹ ورک ڈرائیو میپ کریں...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">رابطہ منقطع کریں</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">کسی مشترکہ فولڈر کو اس کا اپنا ڈرائیو حرف دیں۔</sys:String>
+    <sys:String x:Key="Str_Map_Letter">ڈرائیو:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">فولڈر:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">سائن ان کرنے پر دوبارہ جوڑیں</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">دوسرا اکاؤنٹ استعمال کریں</sys:String>
+    <sys:String x:Key="Str_Net_Looking">نیٹ ورک پر کمپیوٹر تلاش کیے جا رہے ہیں...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">کسی کمپیوٹر نے جواب نہیں دیا۔ آپ پھر بھی ایڈریس بار میں &#x200E;\\computer&#x200E; لکھ سکتے ہیں۔</sys:String>
+    <sys:String x:Key="Str_Net_InUse">اس پر ابھی کچھ کھلا ہے۔ ابھی رابطہ منقطع کرنے سے غیر محفوظ تبدیلیاں ضائع ہو سکتی ہیں۔</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} کا رابطہ منقطع کر دیا گیا</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} کالعدم ہوئے، {1} ویسے ہی چھوڑ دیے گئے کیونکہ اس کے بعد کچھ بدل گیا</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">نام نہیں بدلا جا سکا - {0}</sys:String>
 

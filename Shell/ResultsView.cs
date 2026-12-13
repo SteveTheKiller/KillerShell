@@ -685,6 +685,8 @@ namespace KillerShell.Shell
         private void ApplyFolderSort(Models.SearchTab tab, string folder)
         {
             var (index, asc) = FolderSorts.For(folder);
+            // Computers and shares have no dates, so newest first would leave them in no order at all.
+            if (index == Services.FolderSortMemory.DefaultIndex && !asc && (IsNetwork(folder) || Services.WindowsNetwork.ComputerOf(folder) != null)) (index, asc) = (1, true);
             tab.SortIndex = index;
             tab.SortAsc = asc;
         }
@@ -844,6 +846,14 @@ namespace KillerShell.Shell
             // This PC shows Explorer's drive tiles in every mode: a list of three drive names
             // with a blank size column says nothing a drive tile does not say better.
             bool drives = Pane.Active is { IsBrowsing: true } a && IsThisPc(a.CurrentFolder);   // Browse.cs
+
+            // The date headings belong to details view. WPF lays an empty list that has a group style out as a
+            // plain stack, grouped or not, and keeps it that way when rows arrive, so in the other views a file
+            // put into an empty folder came up in a centered column. Off before the panel changes below.
+            var headings = Pane.ResultsList.GroupStyle;
+            Pane.DateHeadings ??= headings[0];
+            if (mode != 2 || drives) headings.Clear();
+            else if (headings.Count == 0) headings.Add(Pane.DateHeadings);
 
             // mode 0 = Compact List (Explorer's List): wrap panel that flows top-to-bottom into
             // vertical columns. mode 1 = Icons (tile grid). mode 2 = Details (sortable columns).

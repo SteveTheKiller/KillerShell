@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">এখনই খুলবেন না। এটি এখনও {0}-এ খোলা আছে। সেখানে বন্ধ করে আবার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">এখনই খুলবেন না। এর কোনো ফাইল বা ফোল্ডার যেখানে খোলা আছে তা বন্ধ করে আবার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">আবার চেষ্টা করুন</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">নেটওয়ার্ক ড্রাইভ ম্যাপ করুন...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">সংযোগ বিচ্ছিন্ন করুন</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">একটি শেয়ার করা ফোল্ডারকে তার নিজস্ব ড্রাইভ অক্ষর দিন।</sys:String>
+    <sys:String x:Key="Str_Map_Letter">ড্রাইভ:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">ফোল্ডার:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">সাইন ইন করলে আবার সংযোগ করুন</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">অন্য অ্যাকাউন্ট ব্যবহার করুন</sys:String>
+    <sys:String x:Key="Str_Net_Looking">নেটওয়ার্কে কম্পিউটার খোঁজা হচ্ছে...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">কোনো কম্পিউটার সাড়া দেয়নি। আপনি তবুও ঠিকানা বারে \\computer টাইপ করতে পারেন।</sys:String>
+    <sys:String x:Key="Str_Net_InUse">এতে এখনও কিছু খোলা আছে। এখন সংযোগ বিচ্ছিন্ন করলে সংরক্ষণ না করা পরিবর্তন হারিয়ে যেতে পারে।</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} বিচ্ছিন্ন করা হয়েছে</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} টি ফেরানো হয়েছে, {1} টি যেমন ছিল তেমনই আছে, কারণ পরে কিছু বদলেছে</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">নাম পরিবর্তন করা যায়নি - {0}</sys:String>
 

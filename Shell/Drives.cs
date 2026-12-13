@@ -120,24 +120,34 @@ namespace KillerShell.Shell
 
         private void LetGo(HeldDrive drive)
         {
-            if (_watcher is { } watcher && IsOn(drive, watcher.Path)) StopWatching();   // BrowseWatcher.cs
-            foreach (string folder in _treeWatchers.Keys.Where(folder => IsOn(drive, folder)).ToList())
+            StopWatchingDrive(drive.Root);
+            drive.Handle.Dispose();
+        }
+
+        private void StopWatchingDrive(string root)
+        {
+            if (_watcher is { } watcher && IsOn(root, watcher.Path)) StopWatching();   // BrowseWatcher.cs
+            foreach (string folder in _treeWatchers.Keys.Where(folder => IsOn(root, folder)).ToList())
             {
-                DisposeTreeWatcher(_treeWatchers[folder]);                              // TreeWatcher.cs
+                DisposeTreeWatcher(_treeWatchers[folder]);                             // TreeWatcher.cs
                 _treeWatchers.Remove(folder);
             }
-            drive.Handle.Dispose();
+        }
+
+        private void WatchDriveAgain(string root)
+        {
+            if (_watcher == null && _active is { IsBrowsing: true } tab && IsOn(root, tab.CurrentFolder)) StartWatching(tab.CurrentFolder);
+            SyncTreeWatchers();
         }
 
         private void TakeBack(IntPtr notification, HeldDrive drive)
         {
             if (!drive.Handle.IsClosed) return;
             Forget(notification);
-            if (_watcher == null && _active is { IsBrowsing: true } tab && IsOn(drive, tab.CurrentFolder)) StartWatching(tab.CurrentFolder);
-            SyncTreeWatchers();
+            WatchDriveAgain(drive.Root);
         }
 
-        private static bool IsOn(HeldDrive drive, string folder) => folder.StartsWith(drive.Root, StringComparison.OrdinalIgnoreCase);
+        private static bool IsOn(string root, string folder) => folder.StartsWith(root, StringComparison.OrdinalIgnoreCase);
 
         // ── The list of drives ───────────────────────────────────
 

@@ -409,11 +409,10 @@ namespace KillerShell.Shell
                 wanted.Add(linux);
             }
 
-            // Network places, Explorer's "Network locations" (Services/NetworkPlaces.cs), last. Read
-            // from their local shortcut files only, so a share that is down costs nothing until opened.
-            var places = Services.NetworkPlaces.Read();
-            if (places.Count > 0)
+            // Network, last, with Explorer's "Network locations" (Services/NetworkPlaces.cs) inside it. Those are
+            // read from their local shortcut files only, so a share that is down costs nothing until opened.
             {
+                var places = Services.NetworkPlaces.Read();
                 string label = Loc("Str_Perf_Network");
                 var network = _treeRoots.FirstOrDefault(n => n.IsGroup && n.Path == Services.NetworkPlaces.GroupPath)
                               ?? new FolderNode(Services.NetworkPlaces.GroupPath, label, false, isGroup: true);
@@ -503,7 +502,8 @@ namespace KillerShell.Shell
             bool favorite = IsBookmarked(path);
             bool nicknamed = Services.Nicknames.Get(path).Length > 0;
             bool ejectable = EjectableDrive(path) != null;   // Drives.cs
-            string signature = string.Join("|", ejectable, favorite, nicknamed, TreeShowHidden, Services.LocaleManager.Current,
+            bool mapped = MappedDrive(path) != null, mappable = MappableShare(path) != null;   // NetworkView.cs
+            string signature = string.Join("|", ejectable, mapped, mappable, favorite, nicknamed, TreeShowHidden, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Tree.Hidden"));
             if (_treeTiles is { } kept && kept.Signature == signature) return kept.Slot;
 
@@ -518,9 +518,12 @@ namespace KillerShell.Shell
             // two nickname tiles start in the Hidden drawer, as on the file card, so the default card is three
             // full rows.
             var slot = Controls.CardMenus.EditableTiles(card, "Tree",
-                locked: ["eject", "newtab", "explorer"],
+                locked: ["eject", "disconnect", "map", "newtab", "explorer"],
                 spares: ["terminaladmin", "analyze", "nick", "nickdel"],
-            ejectable ? [Tile("eject", 0xF847, "Str_Menu_Eject", null, null, (_, _) => { if (EjectableDrive(TreeMenuPath()) is { } drive) _ = EjectDrive(drive); })] : [],
+            ejectable ? [Tile("eject", 0xF847, "Str_Menu_Eject", null, null, (_, _) => { if (EjectableDrive(TreeMenuPath()) is { } drive) _ = EjectDrive(drive); })]
+                : mapped ? [Tile("disconnect", 0xE8CD, "Str_Menu_Disconnect", null, null, (_, _) => { if (MappedDrive(TreeMenuPath()) is { } drive) _ = DisconnectDrive(drive); })]
+                : mappable ? [Tile("map", 0xE8CE, "Str_Menu_MapDrive", null, null, (_, _) => { if (MappableShare(TreeMenuPath()) is { } share) MapDrive(share); })]
+                : [],
             [
                 // "Open in new tab", not Str_Tab_New ("new search"): this opens the node in a NEW TAB.
                 Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", "Ctrl+Enter", TreeOpenNewTab_Click),
@@ -821,7 +824,12 @@ namespace KillerShell.Shell
                 previous.IsSelected = false;
             if (_treeSyncing) return;
             if (e.NewValue is not FolderNode node) return;
-            if (node.IsGroup) { node.IsExpanded = true; return; }
+            if (node.IsGroup)
+            {
+                node.IsExpanded = true;
+                if (IsNetwork(node.Path)) GoToFolder(node.Path);   // NetworkView.cs
+                return;
+            }
             if (string.IsNullOrEmpty(node.Path)) return;   // the placeholder, mid-load
 
             // GoToFolder, not NavigateTo: with a tool tab open there is no listing to navigate

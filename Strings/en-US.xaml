@@ -688,6 +688,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Don't unplug it yet. It's still open in {0}. Close it there, then try again.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Don't unplug it yet. Close anything that has a file or folder open on it, then try again.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Try again</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Map network drive...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Disconnect</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Give a shared folder its own drive letter.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Drive:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Folder:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Reconnect when I sign in</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Use a different account</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Looking for computers on the network...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">No computers answered. You can still type \\computer in the address bar.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Something on it is still open. Disconnecting now can lose changes that aren't saved.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} was disconnected</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} undone, {1} left alone because something changed since</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Could not rename - {0}</sys:String>
 

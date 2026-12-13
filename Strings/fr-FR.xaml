@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Ne débranchez pas encore le lecteur. Il est toujours ouvert dans {0}. Fermez-le là-bas, puis réessayez.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Ne débranchez pas encore le lecteur. Fermez tout ce qui y a ouvert un fichier ou un dossier, puis réessayez.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Réessayer</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Connecter un lecteur réseau...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Déconnecter</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Donnez à un dossier partagé sa propre lettre de lecteur.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Lecteur :</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Dossier :</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\ordinateur\dossier</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Se reconnecter à l'ouverture de session</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Utiliser un autre compte</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Recherche des ordinateurs du réseau...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Aucun ordinateur n'a répondu. Vous pouvez quand même saisir \\ordinateur dans la barre d'adresse.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Un élément y est encore ouvert. Une déconnexion maintenant peut faire perdre les modifications non enregistrées.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} a été déconnecté</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} annulé(s), {1} laissé(s) en l'état, car quelque chose a changé depuis</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Renommage impossible - {0}</sys:String>
 

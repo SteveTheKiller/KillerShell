@@ -66,6 +66,8 @@ namespace KillerShell.Shell
                             ? MainWindow.LocStatic("Str_Nav_ThisPc")
                             : MainWindow.IsRecycleBin(Path)
                             ? MainWindow.LocStatic("Str_Nav_RecycleBin")
+                            : MainWindow.IsNetwork(Path)
+                            ? MainWindow.LocStatic("Str_Perf_Network")
                             : System.IO.Path.GetFileName(Path.TrimEnd('\\')) is { Length: > 0 } n
                                 ? n
                                 : Path.TrimEnd('\\');   // a drive root has no file name part
@@ -529,7 +531,7 @@ namespace KillerShell.Shell
             // dead control everywhere in --demo, on the one screen whose saved places are the
             // thing being demonstrated.
             if (string.IsNullOrEmpty(path)) return;
-            if (!IsPlaceSentinel(path) && !Services.WslDistributions.TryParsePath(path!, out _, out _) && !Directory.Exists(path)
+            if (!IsListingOnly(path) && !Services.WslDistributions.TryParsePath(path!, out _, out _) && !Directory.Exists(path)
                 && !(DemoMode && Services.DemoFs.Has(path!))) return; // Browse.cs, DemoFileSystem.cs
             if (IsBookmarked(path)) return;
 

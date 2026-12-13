@@ -686,6 +686,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">Ikke koble fra ennå. Stasjonen er fortsatt åpen i {0}. Lukk den der, og prøv igjen.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">Ikke koble fra ennå. Lukk alt som har en fil eller mappe åpen på stasjonen, og prøv igjen.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">Prøv igjen</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">Koble til nettverksstasjon...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">Koble fra</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">Gi en delt mappe sin egen stasjonsbokstav.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">Stasjon:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">Mappe:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\datamaskin\mappe</sys:String>
+    <sys:String x:Key="Str_Map_Keep">Koble til igjen når jeg logger på</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">Bruk en annen konto</sys:String>
+    <sys:String x:Key="Str_Net_Looking">Ser etter datamaskiner på nettverket...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">Ingen datamaskiner svarte. Du kan likevel skrive \\datamaskin i adresselinjen.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">Noe er fortsatt åpent på den. Kobler du fra nå, kan endringer som ikke er lagret, gå tapt.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">{0} ble koblet fra</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} angret, {1} står urørt fordi noe er endret siden</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Kunne ikke gi nytt navn - {0}</sys:String>
 

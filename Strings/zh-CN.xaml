@@ -509,6 +509,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">请先不要拔出。它仍在以下程序中打开：{0}。请在那里关闭，然后重试。</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">请先不要拔出。关闭所有打开了其中文件或文件夹的程序，然后重试。</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">重试</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">映射网络驱动器...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">断开连接</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">为共享文件夹分配一个驱动器号。</sys:String>
+    <sys:String x:Key="Str_Map_Letter">驱动器：</sys:String>
+    <sys:String x:Key="Str_Map_Folder">文件夹：</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\计算机\文件夹</sys:String>
+    <sys:String x:Key="Str_Map_Keep">登录时重新连接</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">使用其他帐户</sys:String>
+    <sys:String x:Key="Str_Net_Looking">正在查找网络上的计算机...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">没有计算机响应。您仍可在地址栏中输入 \\计算机名。</sys:String>
+    <sys:String x:Key="Str_Net_InUse">其中仍有内容处于打开状态。现在断开连接可能会丢失未保存的更改。</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">已断开 {0}</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">已撤销 {0} 个，{1} 个保持原样，因为之后有改动</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">无法重命名 - {0}</sys:String>
 

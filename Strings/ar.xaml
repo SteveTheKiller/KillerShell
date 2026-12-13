@@ -687,6 +687,18 @@
     <sys:String x:Key="Str_Eject_HeldBy">لا تفصله بعد. لا يزال مفتوحًا في {0}. أغلقه هناك ثم حاول مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Eject_HeldByUnknown">لا تفصله بعد. أغلق كل ما يفتح ملفًا أو مجلدًا عليه ثم حاول مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Btn_TryAgain">حاول مرة أخرى</sys:String>
+    <sys:String x:Key="Str_Menu_MapDrive">تعيين محرك أقراص الشبكة...</sys:String>
+    <sys:String x:Key="Str_Menu_Disconnect">قطع الاتصال</sys:String>
+    <sys:String x:Key="Str_Map_Prompt">امنح مجلدًا مشتركًا حرف محرك أقراص خاصًا به.</sys:String>
+    <sys:String x:Key="Str_Map_Letter">محرك الأقراص:</sys:String>
+    <sys:String x:Key="Str_Map_Folder">المجلد:</sys:String>
+    <sys:String x:Key="Str_Map_Hint">\\computer\folder</sys:String>
+    <sys:String x:Key="Str_Map_Keep">إعادة الاتصال عند تسجيل الدخول</sys:String>
+    <sys:String x:Key="Str_Map_OtherAccount">استخدام حساب آخر</sys:String>
+    <sys:String x:Key="Str_Net_Looking">جارٍ البحث عن أجهزة الكمبيوتر على الشبكة...</sys:String>
+    <sys:String x:Key="Str_Net_NoneFound">لم يستجب أي جهاز كمبيوتر. لا يزال بإمكانك كتابة &#x200E;\\computer&#x200E; في شريط العنوان.</sys:String>
+    <sys:String x:Key="Str_Net_InUse">لا يزال هناك شيء مفتوح عليه. قد يؤدي قطع الاتصال الآن إلى فقدان التغييرات غير المحفوظة.</sys:String>
+    <sys:String x:Key="Str_Net_Disconnected">تم قطع الاتصال بـ {0}</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">تم التراجع عن {0}، وتُرك {1} كما هو لأن شيئًا تغيّر بعد ذلك</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">تعذّرت إعادة التسمية - {0}</sys:String>
 

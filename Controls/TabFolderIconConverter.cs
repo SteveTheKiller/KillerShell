@@ -69,7 +69,7 @@ namespace KillerShell
             if (Shell.MainWindow.IsRecycleBin(t.CurrentFolder)) return IconCache.ForRecycleBin(20);
             // A --demo folder is fabricated (DemoFileSystem.cs) and not on disk, so ask the demo
             // table too; IconCache answers demo paths from the same table the folder tree uses.
-            if (!Directory.Exists(t.CurrentFolder)
+            if (!Shell.MainWindow.IsListingOnly(t.CurrentFolder) && !Directory.Exists(t.CurrentFolder)
                 && !(Shell.MainWindow.DemoMode && DemoFs.Has(t.CurrentFolder))) return null;
 
             // Matches the Image's draw size (FilePane.xaml tabFolderIcon). Note the px argument

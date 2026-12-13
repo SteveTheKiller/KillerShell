@@ -185,7 +185,7 @@ namespace KillerShell.Services
         private static ImageSource? FolderArtFor(string path, int pixels)
         {
             if (string.IsNullOrEmpty(path)) return null;
-            if (MainWindow.IsThisPc(path)) return Art("my_pc_icon", pixels);
+            if (MainWindow.IsThisPc(path) || WindowsNetwork.ComputerOf(path) != null) return Art("my_pc_icon", pixels);
             if (path.Length <= 3) return Art("drive_icon", pixels);
             var generic = Art("folder_icon", pixels);
 
