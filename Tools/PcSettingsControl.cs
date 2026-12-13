@@ -15,7 +15,7 @@ namespace KillerShell.Tools
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
-        private readonly PcPage[] _pages = [new DisplayPage(), new SoundPage(), new PowerPage(), new NetworkPage(), new BackgroundPage(), new TimePage()];
+        private readonly PcPage[] _pages = [new DisplayPage(), new SoundPage(), new PowerPage(), new NetworkPage(), new BackgroundPage(), new TimePage(), new StartupPage(), new DefaultAppsPage()];
         private readonly ListBox _list = new();
         private readonly TextBlock _name = new();
         private readonly ScrollViewer _view;

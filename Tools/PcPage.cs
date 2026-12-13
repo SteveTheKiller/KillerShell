@@ -142,9 +142,12 @@ namespace KillerShell.Tools
         }
 
         /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
-        protected static Grid Stacked(string key, FrameworkElement control)
+        protected static Grid Stacked(string key, FrameworkElement control) => Stack(Row(key, control), control);
+
+        protected static Grid NamedStacked(string name, FrameworkElement control) => Stack(NamedRow(name, control), control);
+
+        private static Grid Stack(Grid row, FrameworkElement control)
         {
-            var row = Row(key, control);
             row.ColumnDefinitions.Clear();
             row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
