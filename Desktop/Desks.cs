@@ -100,8 +100,8 @@ namespace KillerShell.Desktop
         {
             if (_cover == cover) return;
             _cover = cover;
-            if (cover) KeyboardGuard.Start();
-            else KeyboardGuard.Stop();
+            if (cover) Guard.Start();
+            else Guard.Stop();
             CoverChanged();
         }
 
@@ -263,22 +263,40 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>
-        /// Explorer's desktop is hidden and still the one Windows gives the keyboard to when Win+D shows the desktop. Ours takes
-        /// it from there.
+        /// Keeps ours the desktop. Explorer's is hidden and still the one Windows gives the keyboard to when Win+D shows the
+        /// desktop, so ours takes it from there, and a new Explorer shows its own again. Windows also opens a program it won't
+        /// bring to the front right behind the window in use, and behind the desktop nobody would find it.
         /// </summary>
-        private static class KeyboardGuard
+        private static class Guard
         {
+            private const int Foreground = 3, Shown = 0x8002, Uncloaked = 0x8018;
+
             private delegate void WinEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time);
 
-            private static readonly WinEvent Seen = OnForeground;   // Windows keeps only the address
-            private static IntPtr _hook;
+            private static readonly WinEvent Seen = OnEvent;   // Windows keeps only the address
+            private static IntPtr[] _hooks = [];
 
-            internal static void Start() { if (_hook == IntPtr.Zero) _hook = SetWinEventHook(3, 3, IntPtr.Zero, Seen, 0, 0, 0); }   // EVENT_SYSTEM_FOREGROUND
-            internal static void Stop() { if (_hook != IntPtr.Zero) UnhookWinEvent(_hook); _hook = IntPtr.Zero; }
-
-            private static void OnForeground(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
+            internal static void Start()
             {
-                if (_cover && WindowsDesktop.Is(window)) (Open.FirstOrDefault(desk => desk.IsMain) ?? Open.FirstOrDefault())?.TakeKeyboard();
+                if (_hooks.Length == 0) _hooks = [.. new[] { Foreground, Shown, Uncloaked }.Select(what => SetWinEventHook(what, what, IntPtr.Zero, Seen, 0, 0, 0))];
+            }
+
+            internal static void Stop()
+            {
+                foreach (var hook in _hooks) UnhookWinEvent(hook);
+                _hooks = [];
+            }
+
+            private static void OnEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
+            {
+                if (!_cover || window == IntPtr.Zero || item != 0 || child != 0) return;   // a caret or a button, not a window
+                if (what == Foreground)
+                {
+                    if (WindowsDesktop.Is(window)) (Open.FirstOrDefault(desk => desk.IsMain) ?? Open.FirstOrDefault())?.TakeKeyboard();
+                }
+                else if (what == Shown && WindowsDesktop.Is(window)) CoverChanged();
+                else if (Open.Any(desk => desk.IsInFrontOf(window)))
+                    foreach (var desk in Open) desk.GoBack();
             }
 
             [DllImport("user32.dll")] private static extern IntPtr SetWinEventHook(int first, int last, IntPtr module, WinEvent seen, int process, int thread, int flags);

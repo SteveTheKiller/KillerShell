@@ -37,6 +37,7 @@ namespace KillerShell.Desktop
         internal static Mutex KeeperLock() => new(false, Prefix + "Keeper");
         internal static Mutex BarLock() => new(false, Prefix + "Bar");
         internal static Mutex WindowsTaskbarLock() => new(false, Prefix + "WindowsTaskbar");
+        internal static Mutex WindowsDesktopLock() => new(false, Prefix + "WindowsDesktop");
         internal static EventWaitHandle ExitSignal() => new(false, EventResetMode.ManualReset, Prefix + "Exit");
         internal static EventWaitHandle Beat() => new(false, EventResetMode.AutoReset, Prefix + "Beat");
 

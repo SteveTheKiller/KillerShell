@@ -125,6 +125,17 @@ namespace KillerShell.Desktop
         private double CellWidth => (double)GetValue(CellWidthProperty);
         private double CellHeight => (double)GetValue(CellHeightProperty);
 
+        /// <summary>The two desktops of a PC with two screens are in front of each other, which does no harm.</summary>
+        internal bool IsInFrontOf(IntPtr window)
+        {
+            if (Desks.Windows.Any(desk => desk._handle == window)) return false;
+            for (var next = GetWindow(_handle, 2); next != IntPtr.Zero; next = GetWindow(next, 2))   // GW_HWNDNEXT
+                if (next == window) return true;
+            return false;
+        }
+
+        internal void GoBack() => DesktopNative.SetWindowPos(_handle, AtTheBack, 0, 0, 0, 0, 0x13);   // neither moved, resized nor brought into use
+
         internal void Place(DesktopNative.Screen screen)
         {
             _screen = screen;
@@ -538,6 +549,7 @@ namespace KillerShell.Desktop
         [StructLayout(LayoutKind.Sequential)]
         private struct WindowPlace { internal IntPtr Window, After; internal int X, Y, Width, Height, Flags; }
 
+        [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr window, uint which);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool SetProp(IntPtr window, string name, IntPtr value);
     }
 }

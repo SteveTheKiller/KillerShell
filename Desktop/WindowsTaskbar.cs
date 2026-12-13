@@ -113,26 +113,36 @@ namespace KillerShell.Desktop
         private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting);
 
         /// <summary>From the running bar: hides the Windows taskbar or puts it back, as the setting says.</summary>
-        internal static void Follow() => Alone(() =>
+        internal static void Follow()
         {
-            if (_leaving) return true;
-            if (Wanted(App.GetSetting(Setting), DesktopNative.Screens(), App.GetSetting(BarScreens.Setting))) Real().Hide();
-            else Real().Restore();
-            if (Desks.Cover) WindowsDesktop.Real.Hide();
-            else WindowsDesktop.Real.Restore();
-            return true;
-        });
+            // An Explorer that is starting shows its desktop seconds before it answers about its taskbar, so the desktop goes
+            // first, and has a turn of its own that nobody waiting for that answer is holding.
+            AloneWithDesktop(() =>
+            {
+                if (_leaving) return true;
+                if (Desks.Cover) WindowsDesktop.Real.Hide();
+                else WindowsDesktop.Real.Restore();
+                return true;
+            });
+            Alone(() =>
+            {
+                if (_leaving) return true;
+                if (Wanted(App.GetSetting(Setting), DesktopNative.Screens(), App.GetSetting(BarScreens.Setting))) Real().Hide();
+                else Real().Restore();
+                return true;
+            });
+        }
 
-        private static bool _leaving;   // read and set only while holding the lock
+        private static volatile bool _leaving;   // looked at only once it is this process's turn
 
         /// <summary>The last thing a keeper or bar does. This process won't hide it again.</summary>
-        internal static bool PutBack() => Alone(() =>
+        internal static bool PutBack()
         {
             _leaving = true;
-            return RestoreBoth();
-        });
+            return Alone(RestoreBoth);
+        }
 
-        private static bool RestoreBoth() => WindowsDesktop.Real.Restore() & Real().Restore();   // both, whatever the first one says
+        private static bool RestoreBoth() => AloneWithDesktop(WindowsDesktop.Real.Restore) & Real().Restore();   // both, whatever the first one says
 
         /// <summary>From an ordinary start, or after everything was asked to stop: puts back what a crash left
         /// hidden, unless a keeper or bar is running and still wants it so.</summary>
@@ -144,7 +154,7 @@ namespace KillerShell.Desktop
         {
             if (App.GetSetting(Setting) == "1") App.SetSetting(Setting, "0");
             if (App.GetSetting(Desks.Setting) == "1") App.SetSetting(Desks.Setting, "0");
-            return Alone(() => WindowsDesktop.Real.Restore() & Real().ShowAnyway());
+            return Alone(() => AloneWithDesktop(WindowsDesktop.Real.Restore) & Real().ShowAnyway());
         }
 
         /// <summary>The edge the Windows taskbar is on.</summary>
@@ -154,9 +164,14 @@ namespace KillerShell.Desktop
             return DesktopNative.SHAppBarMessage(5, ref data) != IntPtr.Zero && Enum.IsDefined(typeof(BarEdge), data.Edge) ? (BarEdge)data.Edge : BarEdge.Bottom;
         }
 
-        private static bool Alone(Func<bool> work)
+        private static bool Alone(Func<bool> work) => Alone(DesktopSession.WindowsTaskbarLock(), work);
+
+        /// <summary>Asked for while holding the taskbar's turn, and never the other way around, so the two can't wait for each other.</summary>
+        private static bool AloneWithDesktop(Func<bool> work) => Alone(DesktopSession.WindowsDesktopLock(), work);
+
+        private static bool Alone(System.Threading.Mutex mutex, Func<bool> work)
         {
-            using var turn = DesktopSession.WindowsTaskbarLock();
+            using var turn = mutex;
             if (!DesktopStart.Acquire(turn, 10000)) return false;
             try { return work(); }
             finally { turn.ReleaseMutex(); }

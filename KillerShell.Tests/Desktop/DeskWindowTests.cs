@@ -86,8 +86,21 @@ public static class DeskWindowScenario
         Views.Pump(200);
         Assert.NotEqual(IntPtr.Zero, above);
         Assert.NotEqual(IntPtr.Zero, GetWindow(handle, 3));
+
+        // Windows opens a program it won't bring to the front behind the window in use. Behind the desktop, nobody would find it.
+        using var opened = new HwndSource(new HwndSourceParameters("opened behind") { WindowStyle = 0, ExtendedWindowStyle = 0x80, Width = 200, Height = 100 });
+        DesktopNative.SetWindowPos(opened.Handle, new IntPtr(1), 300, 300, 200, 100, 0x10 | 0x40);   // shown at the very back, without the focus
+        Until(() => InFrontOf(handle, opened.Handle), "the window that opened behind the desktop");
+
         desk.Close();
         Assert.True(desk.IsVisible, "Alt+F4 closed the desktop.");
+    }
+
+    private static bool InFrontOf(IntPtr desk, IntPtr window)
+    {
+        for (var next = GetWindow(desk, 3); next != IntPtr.Zero; next = GetWindow(next, 3))
+            if (next == window) return true;
+        return false;
     }
 
     private static void Keys(DeskWindow desk)
