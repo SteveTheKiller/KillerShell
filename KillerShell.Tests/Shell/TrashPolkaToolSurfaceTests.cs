@@ -138,10 +138,11 @@ public static class TrashPolkaToolSurfaceScenario
                 Assert.NotEmpty(steps);
                 return steps.Average();
             }
-            double beside = Step(w + 1, w + r - 1), face = Step(w - 10, w - 2);
-            reports.Add($"{label}: past the line against the pane further in, beside the right foot {beside:+0.0;-0.0}, on the tab {face:+0.0;-0.0} (device rows {y0}-{y1 - 1})");
-            return Math.Abs(beside - face) >= 5
-                ? $"past the pane's line the right foot steps {beside:+0.0;-0.0} beside the tab against {face:+0.0;-0.0} on it"
+            // Read beside the tab only: on it, the tail of the accent line crosses these rows.
+            double beside = Step(w + 1, w + r - 1);
+            reports.Add($"{label}: past the line against the pane further in, beside the right foot {beside:+0.0;-0.0} (device rows {y0}-{y1 - 1})");
+            return Math.Abs(beside) >= 5
+                ? $"past the pane's line the right foot steps {beside:+0.0;-0.0} beside the tab"
                 : null;
         }
 

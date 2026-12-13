@@ -682,6 +682,8 @@ public static class TrashPolkaTabSeamScenario
             var line = PaneRender.Device(PaneRender.BoundsIn(accent, root), scale);
             int into = bottom ? -1 : 1;
             for (int y = (int)Math.Floor(line.Top); y < (int)Math.Ceiling(line.Bottom); y++) accentRows.Add((y - seam) * into);
+            // Its soft edge spills one row further into the tab. The rows at the join itself are always read.
+            if (accentRows.Min() < 0) accentRows.Add(accentRows.Min() - 1);
         }
         // A tool page's toolbar controls are not the page surface. From a control's edge on, the rows are the
         // control's. Nothing may start in the first two rows, where a line at the join would be.
