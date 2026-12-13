@@ -217,6 +217,73 @@ public sealed class DesktopRemovalTests
         });
     }
 
+    /// <summary>A program can close between being listed and being looked at. It's no longer in the way then.</summary>
+    [Fact]
+    public void AProgramThatClosesWhileItIsCheckedDoesNotStopTheRemoval()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell-closing-" + Guid.NewGuid().ToString("N"));
+        string ping = Path.Combine(Environment.SystemDirectory, "PING.EXE");
+        var failures = new System.Collections.Concurrent.ConcurrentBag<string>();
+        try
+        {
+            Parallel.For(0, 100, new ParallelOptions { MaxDegreeOfParallelism = 16 }, turn =>
+            {
+                string home = Path.Combine(root, turn.ToString());
+                string image = Path.Combine(home, nameof(Environment.SpecialFolder.LocalApplicationData), "Programs", "KillerShell", "KillerShell.exe");
+                Directory.CreateDirectory(Path.GetDirectoryName(image)!);
+                File.WriteAllText(image, "installed");
+                var closing = Process.Start(new ProcessStartInfo(ping, "-n 120 127.0.0.1")
+                    { UseShellExecute = false, CreateNoWindow = true, RedirectStandardOutput = true })!;
+                _ = UninstallRemoval.LoadedImage(closing);   // up and running
+                closing.Refresh();
+                closing.Kill();
+                // Some are gone by the time they're looked at, and the rest are still on their way out.
+                if (turn % 4 == 0) closing.WaitForExit(5000);
+                try
+                {
+                    UninstallRemoval.Begin(false, new UninstallRemoval.EnvironmentBoundary
+                    {
+                        Folder = folder => Path.Combine(home, folder.ToString()),
+                        Cleanup = File.Delete,
+                        Processes = () => [closing],
+                        IsDesktopProcess = _ => false,
+                    }).Commit();
+                    if (File.Exists(image)) failures.Add("still installed");
+                }
+                catch (Exception error)
+                {
+                    failures.Add((turn % 4 == 0 ? "gone: " : "closing: ") + error.GetType().Name + " "
+                        + (error as System.ComponentModel.Win32Exception)?.NativeErrorCode + " " + error.Message);
+                }
+            });
+            Assert.True(failures.IsEmpty, failures.Count + " of 100: " + string.Join(" | ", new HashSet<string>(failures)));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
+    /// <summary>A program that can't be looked at and hasn't closed could be the installed one.</summary>
+    [Fact]
+    public void AProgramThatCannotBeCheckedStillStopsTheRemoval()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell-unknown-" + Guid.NewGuid().ToString("N"));
+        string image = Path.Combine(root, nameof(Environment.SpecialFolder.LocalApplicationData), "Programs", "KillerShell", "KillerShell.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(image)!);
+        File.WriteAllText(image, "installed");
+        try
+        {
+            // Windows never lets a program read the System process.
+            Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, new UninstallRemoval.EnvironmentBoundary
+            {
+                Folder = folder => Path.Combine(root, folder.ToString()),
+                Cleanup = File.Delete,
+                Processes = () => [Process.GetProcessById(4)],
+                IsDesktopProcess = _ => false,
+            }));
+            Assert.True(File.Exists(image));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
+
     [Fact]
     public void TheKeeperIsAskedToLeaveAndAnOpenWindowStillRefuses()
     {

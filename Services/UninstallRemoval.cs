@@ -83,9 +83,9 @@ namespace KillerShell.Services
                         if (string.Equals(LoadedImage(process), image, StringComparison.OrdinalIgnoreCase)
                             && !IsAuthenticatedCoordinator(process, authenticatedCoordinator, image))
                         {
-                            if (!environment.IsDesktopProcess(process))
+                            if (environment.IsDesktopProcess(process)) desktop = true;
+                            else if (!HasClosed(process))
                                 throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
-                            desktop = true;
                         }
                     }
                     catch (InvalidOperationException) { /* Exited before inspection. */ }
@@ -128,11 +128,12 @@ namespace KillerShell.Services
 
         /// <summary>The exe a process was started from. For its first few milliseconds a process has no
         /// module list yet and .NET throws a null reference, or the list has ntdll.dll and not the exe, so
-        /// this asks again until the exe is there. QueryFullProcessImageName is never early, but it gives
-        /// the new name of an exe an update has renamed.</summary>
+        /// this asks again until the exe is there. One that is closing can't be read either, and the answer
+        /// is null once it has. QueryFullProcessImageName is never early, but it gives the new name of an
+        /// exe an update has renamed.</summary>
         internal static string? LoadedImage(Process process)
         {
-            for (int attempt = 0; attempt < 100; attempt++)
+            for (int attempt = 0; ; attempt++)
             {
                 try
                 {
@@ -140,11 +141,23 @@ namespace KillerShell.Services
                     if (!string.Equals(Path.GetExtension(image), ".dll", StringComparison.OrdinalIgnoreCase)) return image;
                 }
                 catch (NullReferenceException) { /* no list yet */ }
+                catch (System.ComponentModel.Win32Exception)
+                {
+                    if (HasClosed(process)) return null;
+                    if (attempt >= 100) throw;
+                }
+                // Still no answer, so it can't be ruled out either.
+                if (attempt >= 100) throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
                 System.Threading.Thread.Sleep(20);
                 process.Refresh();   // the unfinished list is kept until then
             }
-            // Still no answer, so it can't be ruled out either.
-            throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+        }
+
+        /// <summary>False for a program Windows won't say this about.</summary>
+        private static bool HasClosed(Process process)
+        {
+            try { return process.HasExited; }
+            catch (System.ComponentModel.Win32Exception) { return false; }
         }
 
         private static bool IsAuthenticatedCoordinator(Process candidate, Process? coordinator, string image)
