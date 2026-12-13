@@ -7,8 +7,14 @@ namespace KillerShell.Tests
     {
         // ThemeManager builds pack:// URIs in its static fields. WPF registers the pack scheme
         // only when an Application starts, so the test host registers it before any test runs.
+        // Loading from such an address needs Application's own setup too, or a test that does it
+        // passes only after another one has used Application.
         [ModuleInitializer]
-        internal static void RegisterPackUriScheme() => _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
+        internal static void RegisterPackUriScheme()
+        {
+            _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
+            RuntimeHelpers.RunClassConstructor(typeof(System.Windows.Application).TypeHandle);
+        }
     }
 }
 
