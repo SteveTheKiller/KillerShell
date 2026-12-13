@@ -683,6 +683,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">skrytý</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">jen pro čtení</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">systémový</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">cloud</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Pouze online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">V tomto počítači</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Vždy uloženo v tomto počítači</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Zatím nesynchronizováno</sys:String>
     <sys:String x:Key="Str_Details_Attributes">atributy</sys:String>
     <sys:String x:Key="Str_Details_Created">vytvořeno</sys:String>
     <sys:String x:Key="Str_Details_Empty">Není vybrána žádná položka</sys:String>

@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">فقط خواندنی</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">پنهان</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">سیستمی</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">فضای ابری</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">فقط آنلاین</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">روی این رایانه</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">همیشه روی این رایانه نگه داشته می‌شود</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">هنوز همگام نشده</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} پوشه، {1} فایل</sys:String>
     <sys:String x:Key="Str_TT_ViewList">نمای فهرست</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">نمای نمادها</sys:String>

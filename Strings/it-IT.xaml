@@ -206,6 +206,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">sola lettura</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">nascosto</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">sistema</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">cloud</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Solo online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Su questo PC</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Sempre disponibile su questo PC</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Non ancora sincronizzato</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} cartella/e, {1} file</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Vista elenco</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Vista icone</sys:String>

@@ -25,6 +25,37 @@ namespace KillerShell.Models
         /// <summary>The file the row's picture is read from.</summary>
         public string ArtPath => Binned?.Id ?? FilePath;
 
+        private Services.CloudState _cloud;
+
+        /// <summary>Where the file is when its folder is synced (Services/CloudFiles.cs). It changes in
+        /// place, because keeping a file or freeing its space alters nothing else about the row.</summary>
+        public Services.CloudState Cloud
+        {
+            get => _cloud;
+            set
+            {
+                if (_cloud == value) return;
+                _cloud = value;
+                foreach (string name in new[] { nameof(Cloud), nameof(CloudGlyph), nameof(CloudLabel), nameof(IsOnlineOnly) })
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            }
+        }
+
+        public bool IsOnlineOnly => _cloud == Services.CloudState.OnlineOnly;
+
+        public string CloudGlyph => _cloud switch
+        {
+            Services.CloudState.OnlineOnly => ((char)0xE753).ToString(),
+            Services.CloudState.OnThisPc => ((char)0xE930).ToString(),
+            Services.CloudState.AlwaysKept => ((char)0xEC61).ToString(),
+            Services.CloudState.NotSynced => ((char)0xE895).ToString(),
+            _ => string.Empty,
+        };
+
+        /// <summary>The mark in words, for its tooltip, a screen reader and the details strip.</summary>
+        public string CloudLabel => _cloud == Services.CloudState.None ? string.Empty
+            : Shell.MainWindow.LocStatic("Str_Cloud_" + _cloud);
+
         /// <summary>The list item's accessible name, which UI Automation takes from the item.</summary>
         public override string ToString() => NameLabel;
 

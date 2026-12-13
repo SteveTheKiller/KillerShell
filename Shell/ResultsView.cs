@@ -545,6 +545,14 @@ namespace KillerShell.Shell
         public static bool GetIsDirectory(DependencyObject d) => (bool)d.GetValue(IsDirectoryProperty);
         public static void SetIsDirectory(DependencyObject d, bool v) => d.SetValue(IsDirectoryProperty, v);
 
+        // A synced file has no picture until it is downloaded, so it is drawn again when that changes.
+        public static readonly DependencyProperty OnlineOnlyProperty =
+            DependencyProperty.RegisterAttached("OnlineOnly", typeof(bool), typeof(TileArt),
+                new PropertyMetadata(false, OnChanged));
+
+        public static bool GetOnlineOnly(DependencyObject d) => (bool)d.GetValue(OnlineOnlyProperty);
+        public static void SetOnlineOnly(DependencyObject d, bool v) => d.SetValue(OnlineOnlyProperty, v);
+
         public static string? GetPath(DependencyObject d) => (string?)d.GetValue(PathProperty);
         public static void   SetPath(DependencyObject d, string? v) => d.SetValue(PathProperty, v);
 
@@ -596,7 +604,7 @@ namespace KillerShell.Shell
             // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
             // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this
             // follows a theme switch on its own - a hard-coded effect here would not.
-            if (Services.IconCache.IsPhoto(path!, GetIsDirectory(img)))
+            if (!GetOnlineOnly(img) && Services.IconCache.IsPhoto(path!, GetIsDirectory(img)))
                 img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
             else
                 img.ClearValue(UIElement.EffectProperty);

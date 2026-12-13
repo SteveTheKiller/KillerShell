@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">केवल-पठन</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">छिपा हुआ</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">सिस्टम</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">क्लाउड</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">केवल ऑनलाइन</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">इस PC पर</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">हमेशा इस PC पर रखा जाता है</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">अभी सिंक नहीं हुआ</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} फ़ोल्डर, {1} फ़ाइल</sys:String>
     <sys:String x:Key="Str_TT_ViewList">सूची दृश्य</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">आइकन दृश्य</sys:String>

@@ -10,6 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - A whole drive or network share can't be deleted, cut, moved or renamed from a file list. Deleting a mapped drive from This PC would have erased everything on it.
+- Opening a OneDrive folder no longer downloads the online-only pictures in it to draw their thumbnails, and neither does selecting one. A search inside files skips online-only files and counts them with the ones it couldn't read.
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 - A folder that is still loading finishes in its own pane when you move to another one.
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.
@@ -36,6 +37,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Eject, on the right-click menu of a USB drive, memory card, disc or mounted disc image, in This PC and in the sidebar. When a drive is still in use, KillerShell names the program that has it open, if Windows says, and lets you try again.
 - Network, in the sidebar, lists the computers on your network as they answer, and a computer lists its shared folders. Right-click a shared folder to give it a drive letter, or a network drive to disconnect it. When a share wants an account, Windows asks for it.
 - Videos, PDFs, Office files and anything else Explorer has a thumbnail for show one in the icons view and the details strip. They are drawn outside the window, so a bad file can't freeze or crash it.
+- Files in OneDrive, and in other folders that sync through Windows, are marked as online only, on this PC, always kept on this PC, or not synced yet. The mark follows along while the folder is open, and the details strip says it in words.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.

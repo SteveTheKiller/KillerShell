@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">صرف پڑھنے کے لیے</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">پوشیدہ</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">سسٹم</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">کلاؤڈ</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">صرف آن لائن</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">اس پی سی پر</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">ہمیشہ اس پی سی پر رکھا جاتا ہے</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">ابھی ہم آہنگ نہیں ہوا</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} فولڈر، {1} فائلیں</sys:String>
     <sys:String x:Key="Str_TT_ViewList">فہرست منظر</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">آئیکن منظر</sys:String>

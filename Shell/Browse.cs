@@ -582,6 +582,9 @@ namespace KillerShell.Shell
             catch (UnauthorizedAccessException) { failed = true; }
             catch (IOException) { failed = true; }
 
+            if (list.Count > 0 && Services.CloudFiles.Read(folder) is { Count: > 0 } marks)
+                foreach (var row in list)
+                    if (marks.TryGetValue(row.FileName, out var mark)) row.Cloud = mark;
             return list;
         }
 

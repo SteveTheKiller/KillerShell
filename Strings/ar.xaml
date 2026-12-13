@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">للقراءة فقط</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">مخفي</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">النظام</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">السحابة</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">عبر الإنترنت فقط</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">على هذا الكمبيوتر</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">محفوظ دائمًا على هذا الكمبيوتر</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">لم تتم مزامنته بعد</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} مجلد، {1} ملف</sys:String>
     <sys:String x:Key="Str_TT_ViewList">عرض القائمة</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">عرض الأيقونات</sys:String>

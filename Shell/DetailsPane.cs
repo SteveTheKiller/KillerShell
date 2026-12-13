@@ -604,7 +604,7 @@ namespace KillerShell.Shell
                     if (gen != pane.DetailsGen) return;   // a newer selection already landed
                     pane.DetailsCreatedText.Text = created == default ? "-" : Models.SearchResult.DateLabel(created);
                     pane.DetailsAttrText.Text = attrs.Length > 0 ? attrs : "-";
-                    ApplyDetailsMetadata(pane, metadata);
+                    ApplyDetailsMetadata(pane, metadata, r.CloudLabel);
                     CorrectDetailsPaneHeight(pane);
                 }));
             });
@@ -644,7 +644,7 @@ namespace KillerShell.Shell
             }));
         }
 
-        private static void ApplyDetailsMetadata(FilePane pane, Services.FileDetailsMetadata details)
+        private static void ApplyDetailsMetadata(FilePane pane, Services.FileDetailsMetadata details, string cloud = "")
         {
             pane.DetailsMetadataRows.Children.Clear();
             void Row(string key, string value)
@@ -672,6 +672,7 @@ namespace KillerShell.Shell
                 pane.DetailsMetadataRows.Children.Add(row);
             }
 
+            Row("Str_Details_Cloud", cloud);
             if (details.PixelWidth > 0 && details.PixelHeight > 0)
             {
                 Row("Str_Details_Dimensions", details.PixelWidth + " × " + details.PixelHeight + " px");
@@ -750,7 +751,7 @@ namespace KillerShell.Shell
         /// own, so the preview used to show it on its side (Services/ImageOrientation.cs).
         /// </summary>
         private static BitmapSource? DecodeDetailsPreview(string path, int px)
-            => Services.ImageOrientation.Load(path, px, ignoreColorProfile: false);
+            => Services.CloudFiles.IsOnlineOnly(path) ? null : Services.ImageOrientation.Load(path, px, ignoreColorProfile: false);
 
         private static string DetailsFormatBytes(long b)
         {

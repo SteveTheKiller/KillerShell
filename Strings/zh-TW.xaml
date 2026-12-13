@@ -682,6 +682,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">隱藏</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">唯讀</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">系統</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">雲端</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">僅限線上</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">在本機上</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">一律保留在本機上</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">尚未同步</sys:String>
     <sys:String x:Key="Str_Details_Attributes">屬性</sys:String>
     <sys:String x:Key="Str_Details_Created">建立時間</sys:String>
     <sys:String x:Key="Str_Details_Empty">未選取任何項目</sys:String>

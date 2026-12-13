@@ -56,6 +56,8 @@ namespace KillerShell.Services
             string extension;
             try { extension = Path.GetExtension(path).ToLowerInvariant(); }
             catch { return details; }
+            // Nothing is worth downloading the file for.
+            if (CloudFiles.IsOnlineOnly(path)) return details;
             if (extension == ".exe" || extension == ".dll")
             {
                 try { details.FileVersion = FileVersionInfo.GetVersionInfo(path).FileVersion ?? string.Empty; }

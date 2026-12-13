@@ -277,6 +277,9 @@ namespace KillerShell.Shell
                 byPath[newPath] = existing;
             }
 
+            // Keeping a synced file, freeing its space or sending it changes only its mark.
+            bool synced = paths.Count > 0 && Services.CloudFiles.IsSynced(tab.CurrentFolder);
+
             foreach (var path in paths)
             {
                 // Only entries directly in this folder. A watcher is not recursive, but a rename
@@ -307,8 +310,23 @@ namespace KillerShell.Shell
                 if (existing == null)
                 {
                     var entry = MakeEntry(path, tab.CurrentFolder, isDir, nextSeq++);
-                    if (entry != null) { tab.Results.Add(entry); changed = true; }
+                    if (entry != null)
+                    {
+                        if (synced) entry.Cloud = Services.CloudFiles.ReadOne(path);
+                        tab.Results.Add(entry);
+                        changed = true;
+                    }
                     continue;
+                }
+
+                if (synced)
+                {
+                    var mark = Services.CloudFiles.ReadOne(path);
+                    if (mark != existing.Cloud)
+                    {
+                        existing.Cloud = mark;
+                        if (ReferenceEquals(Pane.ResultsList?.SelectedItem, existing)) selectionChanged = true;
+                    }
                 }
 
                 // Already listed: refresh the columns that can move under us. Size and date are
@@ -320,6 +338,7 @@ namespace KillerShell.Shell
                     if (fresh != null && (fresh.SizeBytes != existing.SizeBytes ||
                                           fresh.Modified  != existing.Modified))
                     {
+                        fresh.Cloud = existing.Cloud;
                         // Replacing drops the row from the list's selection, so a selected file
                         // that grew is selected again (RowReplace.cs). Only for the tab on screen:
                         // the list's selection belongs to it, not to a tab in the background.

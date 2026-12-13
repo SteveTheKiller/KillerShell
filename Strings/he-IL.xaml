@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">לקריאה בלבד</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">מוסתר</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">מערכת</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">ענן</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">מקוון בלבד</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">במחשב הזה</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">נשמר תמיד במחשב הזה</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">עדיין לא סונכרן</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} תיקיות, {1} קבצים</sys:String>
     <sys:String x:Key="Str_TT_ViewList">תצוגת רשימה</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">תצוגת סמלים</sys:String>

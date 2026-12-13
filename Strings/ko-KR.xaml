@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">읽기 전용</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">숨김</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">시스템</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">클라우드</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">온라인 전용</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">이 PC에 있음</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">항상 이 PC에 보관</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">아직 동기화되지 않음</sys:String>
     <sys:String x:Key="Str_Sum_Counts">폴더 {0}개, 파일 {1}개</sys:String>
     <sys:String x:Key="Str_TT_ViewList">목록 보기</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">아이콘 보기</sys:String>

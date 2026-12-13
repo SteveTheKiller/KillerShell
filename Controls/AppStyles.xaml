@@ -234,6 +234,37 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Where a file in a synced folder is (Services/CloudFiles.cs), in every listing view. Nothing is
+         drawn, and no room is taken, for a file outside one. -->
+    <Style x:Key="CloudMark" TargetType="TextBlock">
+        <Setter Property="Text" Value="{Binding CloudGlyph, Mode=OneWay}"/>
+        <Setter Property="ToolTip" Value="{Binding CloudLabel, Mode=OneWay}"/>
+        <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding Cloud}" Value="None">
+                <Setter Property="Visibility" Value="Collapsed"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Cloud}" Value="OnThisPc">
+                <Setter Property="Foreground" Value="{DynamicResource OkBrush}"/>
+            </DataTrigger>
+            <DataTrigger Binding="{Binding Cloud}" Value="AlwaysKept">
+                <Setter Property="Foreground" Value="{DynamicResource OkBrush}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
+    <!-- The same mark on a row, where the selection's fill is behind it. -->
+    <Style x:Key="CloudMarkRow" TargetType="TextBlock" BasedOn="{StaticResource CloudMark}">
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Value="True">
+                <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
+
     <!-- The star at the top right of a folder's card header (Bookmarks.cs CardFavoriteStar). The
          same scheme as the location bar's star: a muted outline when the folder is not saved, the
          accent fill once it is, the accent outline on hover. No face, no shadow. -->

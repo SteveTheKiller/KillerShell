@@ -208,6 +208,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">тек оқуға</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">жасырын</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">жүйелік</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">бұлт</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Тек онлайн</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Осы компьютерде</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Әрдайым осы компьютерде сақталады</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Әлі синхрондалмаған</sys:String>
     <sys:String x:Key="Str_Sum_Counts">қалталар: {0}, файлдар: {1}</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Тізім</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Таңбашалар</sys:String>

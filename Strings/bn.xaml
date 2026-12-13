@@ -682,6 +682,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">লুকানো</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">শুধু পড়া যায়</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">সিস্টেম</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">ক্লাউড</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">শুধু অনলাইনে</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">এই পিসিতে আছে</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">সবসময় এই পিসিতে রাখা হয়</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">এখনও সিঙ্ক হয়নি</sys:String>
     <sys:String x:Key="Str_Details_Attributes">বৈশিষ্ট্য</sys:String>
     <sys:String x:Key="Str_Details_Created">তৈরি</sys:String>
     <sys:String x:Key="Str_Details_Empty">কোনো আইটেম নির্বাচিত নয়</sys:String>

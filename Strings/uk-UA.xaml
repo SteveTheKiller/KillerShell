@@ -214,6 +214,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">лише для читання</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">прихований</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">системний</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">хмара</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Лише онлайн</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">На цьому ПК</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Завжди зберігається на цьому ПК</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Ще не синхронізовано</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Папок: {0}, файлів: {1}</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Список</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Значки</sys:String>

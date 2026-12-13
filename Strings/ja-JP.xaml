@@ -680,6 +680,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">隠しファイル</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">読み取り専用</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">システム</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">クラウド</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">オンラインのみ</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">この PC にあります</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">常にこの PC に保存</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">まだ同期されていません</sys:String>
     <sys:String x:Key="Str_Details_Attributes">属性</sys:String>
     <sys:String x:Key="Str_Details_Created">作成日時</sys:String>
     <sys:String x:Key="Str_Details_Empty">項目が選択されていません</sys:String>

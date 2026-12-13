@@ -2297,7 +2297,7 @@
                                            MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            shellns:TileArt.Path="{Binding ArtPath}"
-                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}"
+                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                            shellns:TileArt.Size="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                     <!-- TileResultText, not the shared ResultText: the filename here
                                          turns accent-green on HOVER, not on selection
@@ -2311,6 +2311,20 @@
                                                MaxHeight="30"
                                                Margin="{Binding Tag.TileNamePad, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                 </StackPanel>
+                                <!-- On a chip of its own, since a photo can fill the corner it sits in. -->
+                                <Border Width="18" Height="18" CornerRadius="9" Margin="3" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Cloud}" Value="None">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Style="{StaticResource CloudMark}" FontSize="10" HorizontalAlignment="Center"/>
+                                </Border>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -2436,11 +2450,12 @@
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            shellns:TileArt.Path="{Binding ArtPath}"
-                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}"
+                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                     <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
                                                Margin="6,0,0,0" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Style="{StaticResource CloudMarkRow}" Margin="8,0,4,0"/>
                                 </StackPanel>
                                 </Grid>
                             </Border>
@@ -2492,13 +2507,16 @@
                                            Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            shellns:TileArt.Path="{Binding ArtPath}"
-                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}"
+                                           shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            HorizontalAlignment="Left" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
-                                               FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                    <DockPanel Grid.Column="1" Margin="0,0,10,0">
+                                        <TextBlock DockPanel.Dock="Right" Style="{StaticResource CloudMarkRow}" Margin="8,0,0,0"/>
+                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
+                                                   FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"
+                                                   TextTrimming="CharacterEllipsis"/>
+                                    </DockPanel>
                                     <TextBlock Grid.Column="2" Text="{Binding Directory}" Style="{StaticResource ResultDim}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
@@ -2597,6 +2615,7 @@
                             <Setter Property="Padding" Value="0"/>
                             <Setter Property="Margin" Value="0"/>
                             <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="AutomationProperties.ItemStatus" Value="{Binding CloudLabel, Mode=OneWay}"/>
                             <Setter Property="Template">
                                 <Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value>
                             </Setter>
@@ -2637,11 +2656,14 @@
                                                    Width="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Height="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    shellns:TileArt.Path="{Binding ArtPath}"
-                                                   shellns:TileArt.IsDirectory="{Binding IsDirectory}"
+                                                   shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                                    shellns:TileArt.Size="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                            <TextBlock Grid.Column="1" Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Foreground="{DynamicResource TextBrush}"
-                                                       FontFamily="{DynamicResource MonoFont}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            <DockPanel Grid.Column="1">
+                                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource CloudMark}" Margin="8,0,0,0"/>
+                                                <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Foreground="{DynamicResource TextBrush}"
+                                                           FontFamily="{DynamicResource MonoFont}" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                            </DockPanel>
                                             <!-- Size / modified columns so the sort keys are visible -->
                                             <TextBlock Grid.Column="2" Text="{Binding SizeLabel}" Foreground="{DynamicResource MutedTextBrush}"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"

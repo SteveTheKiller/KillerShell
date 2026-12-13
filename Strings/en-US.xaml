@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">read-only</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">hidden</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">system</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">cloud</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Online only</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">On this PC</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Always kept on this PC</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Not synced yet</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} folder(s), {1} file(s)</sys:String>
     <sys:String x:Key="Str_TT_ViewList">List view</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Icon view</sys:String>

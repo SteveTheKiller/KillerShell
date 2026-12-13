@@ -685,6 +685,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">gizli</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">salt okunur</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">sistem</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">bulut</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Yalnızca çevrimiçi</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Bu bilgisayarda</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Her zaman bu bilgisayarda tutulur</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Henüz eşitlenmedi</sys:String>
     <sys:String x:Key="Str_Details_Attributes">öznitelikler</sys:String>
     <sys:String x:Key="Str_Details_Created">oluşturulma</sys:String>
     <sys:String x:Key="Str_Details_Empty">Öğe seçilmedi</sys:String>

@@ -204,6 +204,11 @@
   <sys:String x:Key="Str_Details_AttrReadOnly">chỉ đọc</sys:String>
   <sys:String x:Key="Str_Details_AttrHidden">ẩn</sys:String>
   <sys:String x:Key="Str_Details_AttrSystem">hệ thống</sys:String>
+  <sys:String x:Key="Str_Details_Cloud">đám mây</sys:String>
+  <sys:String x:Key="Str_Cloud_OnlineOnly">Chỉ có trực tuyến</sys:String>
+  <sys:String x:Key="Str_Cloud_OnThisPc">Trên PC này</sys:String>
+  <sys:String x:Key="Str_Cloud_AlwaysKept">Luôn giữ trên PC này</sys:String>
+  <sys:String x:Key="Str_Cloud_NotSynced">Chưa đồng bộ</sys:String>
   <sys:String x:Key="Str_Sum_Counts">{0} thư mục, {1} tệp</sys:String>
   <sys:String x:Key="Str_TT_ViewList">Dạng xem danh sách</sys:String>
   <sys:String x:Key="Str_TT_ViewIcons">Dạng xem biểu tượng</sys:String>

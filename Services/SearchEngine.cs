@@ -384,6 +384,8 @@ namespace KillerShell.Services
                 ct.ThrowIfCancellationRequested();
                 // Matching state is bounded by this limit, independent of logical line length.
                 if (pattern.Length > 65536) throw new NotSupportedException("Content pattern exceeds the streaming limit.");
+                // Searching a synced folder would otherwise download everything in it. These are counted as not read.
+                if (CloudFiles.IsOnlineOnly(filePath)) { incomplete(); return matches; }
                 using var fs = _openContent(filePath);
 
                 // Check decoded characters so UTF-16/32 padding bytes are not mistaken

@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">hanya-baca</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">tersembunyi</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">sistem</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">cloud</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Hanya online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Di PC ini</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Selalu disimpan di PC ini</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Belum disinkronkan</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} folder, {1} file</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Tampilan daftar</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Tampilan ikon</sys:String>

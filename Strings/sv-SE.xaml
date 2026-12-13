@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">skrivskyddad</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">dold</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">system</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">moln</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Endast online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">På den här datorn</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Behålls alltid på den här datorn</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Inte synkroniserad än</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mapp(ar), {1} fil(er)</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Listvy</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Ikonvy</sys:String>

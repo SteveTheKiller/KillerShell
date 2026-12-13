@@ -682,6 +682,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">隐藏</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">只读</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">系统</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">云</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">仅联机可用</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">在此电脑上</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">始终保留在此电脑上</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">尚未同步</sys:String>
     <sys:String x:Key="Str_Details_Attributes">属性</sys:String>
     <sys:String x:Key="Str_Details_Created">创建时间</sys:String>
     <sys:String x:Key="Str_Details_Empty">未选择任何项目</sys:String>

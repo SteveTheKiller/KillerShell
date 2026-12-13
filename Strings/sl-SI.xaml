@@ -185,6 +185,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">samo za branje</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">skrito</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">sistem</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">oblak</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Samo v spletu</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">V tem računalniku</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Vedno shranjeno v tem računalniku</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Še ni sinhronizirano</sys:String>
     <sys:String x:Key="Str_Sum_Counts">Mape: {0}, datoteke: {1}</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Seznam</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Pogled z ikonami</sys:String>

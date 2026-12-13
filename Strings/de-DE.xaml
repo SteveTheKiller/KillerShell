@@ -685,6 +685,11 @@
     <sys:String x:Key="Str_Details_AttrHidden">versteckt</sys:String>
     <sys:String x:Key="Str_Details_AttrReadOnly">schreibgeschützt</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">System</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">Cloud</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Nur online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Auf diesem PC</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Immer auf diesem PC behalten</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Noch nicht synchronisiert</sys:String>
     <sys:String x:Key="Str_Details_Attributes">Attribute</sys:String>
     <sys:String x:Key="Str_Details_Created">erstellt</sys:String>
     <sys:String x:Key="Str_Details_Empty">Kein Element ausgewählt</sys:String>

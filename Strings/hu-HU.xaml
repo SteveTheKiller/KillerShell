@@ -214,6 +214,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">csak olvasható</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">rejtett</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">rendszer</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">felhő</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Csak online</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">Ezen a PC-n</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Mindig ezen a PC-n marad</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Még nincs szinkronizálva</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mappa, {1} fájl</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Lista nézet</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Ikon nézet</sys:String>

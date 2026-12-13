@@ -214,6 +214,11 @@
     <sys:String x:Key="Str_Details_AttrReadOnly">skrivebeskyttet</sys:String>
     <sys:String x:Key="Str_Details_AttrHidden">skjult</sys:String>
     <sys:String x:Key="Str_Details_AttrSystem">system</sys:String>
+    <sys:String x:Key="Str_Details_Cloud">sky</sys:String>
+    <sys:String x:Key="Str_Cloud_OnlineOnly">Bare på nettet</sys:String>
+    <sys:String x:Key="Str_Cloud_OnThisPc">På denne PC-en</sys:String>
+    <sys:String x:Key="Str_Cloud_AlwaysKept">Beholdes alltid på denne PC-en</sys:String>
+    <sys:String x:Key="Str_Cloud_NotSynced">Ikke synkronisert ennå</sys:String>
     <sys:String x:Key="Str_Sum_Counts">{0} mappe(r), {1} fil(er)</sys:String>
     <sys:String x:Key="Str_TT_ViewList">Listevisning</sys:String>
     <sys:String x:Key="Str_TT_ViewIcons">Ikonvisning</sys:String>

@@ -243,11 +243,15 @@ namespace KillerShell.Services
             // Per-file: types whose icon is baked into the file itself rather than shared by
             // every file of that type. Folders can carry a custom icon too (desktop.ini), so a
             // browsed directory is resolved by path rather than as one shared folder glyph.
+            bool photo = !isDirectory && ImageExtensions.Contains(ext);
+            bool shortcut = ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase);
+            bool ownIcon = shortcut || ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
+                                    || ext.Equals(".ico", StringComparison.OrdinalIgnoreCase);
+            // Reading a file that is only online would download it, so it keeps its type's icon.
+            if (!isDirectory && (photo || ownIcon) && !MainWindow.DemoMode && CloudFiles.IsOnlineOnly(filePath))
+                photo = ownIcon = false;
             bool perFile = isDirectory
-                        || ext.Equals(".exe", StringComparison.OrdinalIgnoreCase)
-                        || ext.Equals(".ico", StringComparison.OrdinalIgnoreCase)
-                        || (ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase)
-                            && (MainWindow.DemoMode || !ShortcutReachesRemote(filePath)));
+                        || (ownIcon && (!shortcut || MainWindow.DemoMode || !ShortcutReachesRemote(filePath)));
 
             int shil = ShilFor(px);
 
@@ -261,7 +265,7 @@ namespace KillerShell.Services
             // from the path when there is not. Either way the icon view shows a grid of real
             // pictures in a capture without a single photograph being shipped. A path that is not
             // one of the fabricated pictures answers null and falls through to the generic icon.
-            if (!isDirectory && ImageExtensions.Contains(ext))
+            if (photo)
             {
                 if (MainWindow.DemoMode)
                 {
