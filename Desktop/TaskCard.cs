@@ -13,7 +13,7 @@ namespace KillerShell.Desktop
     {
         internal static ContextMenu Build(BarCard opened, TaskGroup group, ImageSource? icon)
         {
-            var card = CardBuilder.Menu();
+            var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             var picture = new Image { Source = icon, Width = 24, Height = 24 };
             card.Items.Add(CardBuilder.Header(group.Title, group.Windows.Count == 1 && group.App.Known && group.App.Name != group.Title ? group.App.Name : null,
                 icon == null ? null : picture));

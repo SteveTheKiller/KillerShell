@@ -202,7 +202,7 @@ namespace KillerShell.Desktop
         {
             double scale = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
             var group = button.Group;
-            _icons.Ask(group.Windows.Count > 0 ? group.Windows[0].Handle : IntPtr.Zero, group.App, (int)Math.Round(_shape.IconSize * scale),
+            _icons.Ask(group.Windows.Count > 0 ? group.Windows[0].Handle : IntPtr.Zero, group.App, (int)Math.Round((group.Windows.Count > 0 ? _shape.IconSize : _shape.LoneIconSize) * scale),
                 found => Dispatcher.BeginInvoke(new Action(() => button.Icon = found)));
         }
 
@@ -277,7 +277,6 @@ namespace KillerShell.Desktop
         internal void Fit(BarShape shape)
         {
             _shape = shape;
-            _icon.Width = _icon.Height = shape.IconSize;
             FontSize = shape.TextSize;
             if (Group != null) Arrange();
         }
@@ -303,6 +302,7 @@ namespace KillerShell.Desktop
         private void Arrange()
         {
             bool iconAlone = _shape.Upright || Group.Windows.Count == 0;
+            _icon.Width = _icon.Height = iconAlone ? _shape.LoneIconSize : _shape.IconSize;
             _title.Visibility = iconAlone ? Visibility.Collapsed : Visibility.Visible;
             bool counted = _count.Text.Length > 0;
             _count.Visibility = counted && !iconAlone ? Visibility.Visible : Visibility.Collapsed;

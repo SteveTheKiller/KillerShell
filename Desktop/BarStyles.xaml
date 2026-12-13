@@ -7,7 +7,7 @@
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="FontSize" Value="12"/>
-        <Setter Property="Margin" Value="2,4"/>
+        <Setter Property="Margin" Value="2"/>
         <Setter Property="Padding" Value="8,0"/>
         <Setter Property="HorizontalContentAlignment" Value="Left"/>
         <Setter Property="Focusable" Value="False"/>
@@ -75,7 +75,6 @@
                 <Setter Property="Focusable" Value="True"/>
             </DataTrigger>
             <DataTrigger Binding="{Binding Upright, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
-                <Setter Property="Margin" Value="4,2"/>
                 <Setter Property="Padding" Value="0"/>
                 <Setter Property="HorizontalContentAlignment" Value="Center"/>
             </DataTrigger>

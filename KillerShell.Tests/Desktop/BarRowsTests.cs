@@ -53,7 +53,7 @@ public sealed class BarRowsTests
     public void APinnedProgramThatIsNotRunningTakesOnlyItsIconsRoom()
     {
         var places = BarRows.Places([true, false, true], 880, Flat, 1);
-        Assert.Equal([0, 36, 226], places.Select(p => Math.Round(p.Start)));
-        Assert.Equal([36, 190, 36], places.Select(p => Math.Round(p.Length)));
+        Assert.Equal([0, 44, 234], places.Select(p => Math.Round(p.Start)));
+        Assert.Equal([44, 190, 44], places.Select(p => Math.Round(p.Length)));
     }
 }

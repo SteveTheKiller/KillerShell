@@ -180,6 +180,7 @@ public static class LauncherScenario
         Pump(350);
         var card = Card();
         Save(CardRoot(card), "launcher-card-app");
+        Assert.InRange(CardRoot(card).ActualWidth, 200, KillerShell.Controls.CardMenus.TileWidth);   // no wider than the file cards
         // A made-up app with no program file can't run as administrator and has no folder to open.
         var tiles = Inside<ButtonBase>(card).Where(tile => tile.IsVisible).ToList();
         Assert.Equal(5, tiles.Count);

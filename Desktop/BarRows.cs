@@ -19,7 +19,7 @@ namespace KillerShell.Desktop
         private static double Longest(BarShape shape) => shape.Upright ? shape.Size : LongestButton;
 
         /// <summary>A button that is an icon and nothing else.</summary>
-        private static double IconAlone(BarShape shape) => shape.Upright ? Shortest(shape) : shape.IconSize + 20;
+        private static double IconAlone(BarShape shape) => shape.Upright ? Shortest(shape) : shape.LoneIconSize + 20;
 
         /// <summary>The rows for these buttons in the room <paramref name="along"/> the bar. It gives a row back only
         /// once there is a button's room to spare, so opening and closing one window can't make the bar, and every

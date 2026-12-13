@@ -380,7 +380,7 @@ namespace KillerShell.Desktop
 
         private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place)
         {
-            var card = CardBuilder.Menu();
+            var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             var picture = new Image { Width = 24, Height = 24 };
             FindIcon(app, TileIcon, icon => picture.Source = icon);
             card.Items.Add(CardBuilder.Header(app.Name, null, picture));
@@ -416,7 +416,7 @@ namespace KillerShell.Desktop
 
         private void OpenPower(Button button)
         {
-            var card = CardBuilder.Menu();
+            var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             card.Items.Add(CardBuilder.Header(Text("Str_Launcher_Power")));
             CardTile Act(int glyph, PowerAction action) => new(char.ConvertFromUtf32(glyph), Text("Str_Launcher_" + action), null, () => { Dismiss(giveBack: false); Power.Do(action); });
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Power",
