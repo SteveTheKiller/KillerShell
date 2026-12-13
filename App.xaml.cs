@@ -120,6 +120,12 @@ namespace KillerShell
                 Shutdown(builderExit);
                 return;
             }
+            // Pictures of videos and documents, drawn away from any window (Services/FileThumbnailHelper.cs).
+            if (Services.FileThumbnailHelper.TryRun(e.Args) is int thumbnailExit)
+            {
+                Shutdown(thumbnailExit);
+                return;
+            }
             // The background keeper, the taskbar and the request to stop them (Desktop/DesktopStart.cs).
             if (Desktop.DesktopStart.TryRun(this, e.Args)) return;
             Services.TrayWake.UseForUpdateRelaunch();   // the updated app opens a window, never wakes a tray copy

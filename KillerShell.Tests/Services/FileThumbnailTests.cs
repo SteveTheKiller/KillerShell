@@ -1,0 +1,155 @@
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Threading;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Services;
+
+/// <summary>Pictures of videos and documents come from another process, and whatever that process does, the
+/// caller gets an answer. The pretend ones here are small PowerShell programs with no window.</summary>
+public sealed class FileThumbnailTests : IDisposable
+{
+    private readonly string _folder = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "ks-thumbs-" + Guid.NewGuid().ToString("N"))).FullName;
+
+    public void Dispose() => Directory.Delete(_folder, true);
+
+    [Theory]
+    [InlineData(@"C:\a\paper.pdf", false, 96, true)]
+    [InlineData(@"C:\a\paper.PDF", false, 48, true)]
+    [InlineData(@"C:\a\paper.pdf", false, 32, false)]     // too small to tell one page from another
+    [InlineData(@"C:\a\folder.pdf", true, 96, false)]
+    [InlineData(@"C:\a\photo.jpg", false, 96, false)]     // the window draws pictures itself
+    [InlineData(@"C:\a\program.lnk", false, 96, false)]
+    [InlineData(@"C:\a\none.ks-no-such-type", false, 96, false)]
+    [InlineData(@"C:\a\LICENSE", false, 96, false)]
+    [InlineData("", false, 96, false)]
+    public void OnlyFilesWithAPictureToShowAreAskedFor(string path, bool folder, int px, bool wanted)
+        => Assert.Equal(wanted, FileThumbnails.Wanted(path, folder, px));
+
+    [Theory]
+    [InlineData(48, 1.0, 96)]
+    [InlineData(96, 1.0, 96)]
+    [InlineData(96, 1.25, 256)]
+    [InlineData(220, 1.0, 256)]
+    [InlineData(256, 1.5, 512)]
+    [InlineData(256, 3.0, 512)]
+    public void SizesAreSharedSoZoomingDoesNotAskForEachOne(int px, double scale, int expected)
+        => Assert.Equal(expected, FileThumbnails.Bucket(px, scale));
+
+    [Fact]
+    public void APictureWithNoTransparencyAtAllIsSolid()
+    {
+        var picture = FileThumbnails.Picture(1, 1, [10, 20, 30, 0])!;
+        Assert.Equal(PixelFormats.Bgr32, picture.Format);
+        Assert.True(picture.IsFrozen);
+    }
+
+    [Fact]
+    public void TransparencyIsKeptWhicheverWayItWasStored()
+    {
+        Assert.Equal(PixelFormats.Pbgra32, FileThumbnails.Picture(1, 2, [10, 20, 30, 128, 0, 0, 0, 0])!.Format);
+        Assert.Equal(PixelFormats.Bgra32, FileThumbnails.Picture(1, 1, [200, 20, 30, 128])!.Format);
+    }
+
+    [Theory]
+    [InlineData(0, 4)]
+    [InlineData(5000, 1)]
+    [InlineData(-1, 1)]
+    public void ASizeThatMakesNoSenseIsNotAPicture(int width, int height)
+        => Assert.Null(FileThumbnails.Picture(width, height, [1, 2, 3, 4]));
+
+    [Fact]
+    public void AnAnswerIsDrawnAndRemembered()
+    {
+        int started = 0;
+        using var thumbnails = Pretend(() => started++, Answer);
+        string file = Make("a.pdf");
+        Assert.Equal(2, Ask(thumbnails, file)!.PixelWidth);
+        Assert.NotNull(thumbnails.Cached(file, 96));
+        Assert.NotNull(Ask(thumbnails, file));
+        Assert.Equal(1, started);
+    }
+
+    [Fact]
+    public void AHelperThatHangsIsEndedAndTheNextFileGetsAFreshOne()
+    {
+        int started = 0;
+        using var thumbnails = Pretend(() => started++, () => started == 1 ? "Start-Sleep 60" : Answer());
+        var clock = Stopwatch.StartNew();
+        Assert.Null(Ask(thumbnails, Make("stuck.pdf")));
+        Assert.True(clock.Elapsed < TimeSpan.FromSeconds(30), clock.Elapsed.ToString());
+        Assert.NotNull(Ask(thumbnails, Make("fine.pdf")));
+        Assert.Equal(2, started);
+    }
+
+    [Fact]
+    public void ATypeThatKeepsBreakingTheHelperIsLeftAlone()
+    {
+        int started = 0;
+        using var thumbnails = Pretend(() => started++, () => "exit 5");
+        for (int file = 0; file < 4; file++) Assert.Null(Ask(thumbnails, Make($"bad{file}.pdf")));
+        Assert.Equal(2, started);
+    }
+
+    [Fact]
+    public void ARequestNobodyWantsAnyMoreIsNotRun()
+    {
+        int started = 0;
+        using var thumbnails = Pretend(() => started++, Answer);
+        using var answered = new ManualResetEventSlim();
+        var ticket = thumbnails.Load(Make("first.pdf"), 96, _ => answered.Set());
+        bool second = false;
+        var dropped = thumbnails.Load(Make("second.pdf"), 96, _ => second = true);
+        dropped.Cancel();
+        Assert.True(answered.Wait(30000));
+        Assert.NotNull(Ask(thumbnails, Make("third.pdf")));
+        Assert.False(second);
+        Assert.False(ticket.Cancelled);
+    }
+
+    [Fact]
+    public void AFileThatIsNotThereNeverStartsTheHelper()
+    {
+        int started = 0;
+        using var thumbnails = Pretend(() => started++, Answer);
+        Assert.Null(Ask(thumbnails, Path.Combine(_folder, "gone.pdf")));
+        Assert.Equal(0, started);
+    }
+
+    private static string Answer() => "$o.Write([int]2); $o.Write([int]1); $o.Write([byte[]](1,2,3,255,4,5,6,255)); $o.Flush()";
+
+    private FileThumbnails Pretend(Action starting, Func<string> afterEachRequest) => new(arguments =>
+    {
+        starting();
+        string[] handles = arguments.Split(' ');
+        string script = Path.Combine(_folder, Guid.NewGuid().ToString("N") + ".ps1");
+        File.WriteAllText(script, $$"""
+            $i=New-Object IO.BinaryReader (New-Object IO.Pipes.AnonymousPipeClientStream ([IO.Pipes.PipeDirection]::In,'{{handles[1]}}'))
+            $o=New-Object IO.BinaryWriter (New-Object IO.Pipes.AnonymousPipeClientStream ([IO.Pipes.PipeDirection]::Out,'{{handles[2]}}'))
+            $o.Write([byte]1); $o.Flush()
+            while($true){ try { $px=$i.ReadInt32(); $path=$i.ReadString() } catch { exit 0 }
+            {{afterEachRequest()}} }
+            """);
+        return new ProcessStartInfo("powershell.exe", $"-NoProfile -ExecutionPolicy Bypass -File \"{script}\"") { UseShellExecute = false, CreateNoWindow = true };
+    }, TimeSpan.FromSeconds(3));
+
+    private string Make(string name)
+    {
+        string path = Path.Combine(_folder, name);
+        File.WriteAllText(path, "x");
+        return path;
+    }
+
+    private static BitmapSource? Ask(FileThumbnails thumbnails, string path)
+    {
+        using var answered = new ManualResetEventSlim();
+        BitmapSource? picture = null;
+        thumbnails.Load(path, 96, result => { picture = result; answered.Set(); });
+        Assert.True(answered.Wait(40000), "no answer at all");
+        return picture;
+    }
+}

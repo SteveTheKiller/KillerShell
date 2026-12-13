@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Media;
 using System.Windows.Media.Animation;
 using System.Windows.Media.Imaging;
 using KillerShell.Models;
@@ -476,6 +477,8 @@ namespace KillerShell.Shell
             var list = pane.ResultsList;
             int count = list?.SelectedItems.Count ?? 0;
             int gen = ++pane.DetailsGen;   // invalidates any async stat/decode already in flight
+            pane.DetailsThumbnail?.Cancel();
+            pane.DetailsThumbnail = null;
 
             pane.DetailsMetadataRows.Children.Clear();
             pane.DetailsPreviewImage.Source = null;
@@ -624,16 +627,21 @@ namespace KillerShell.Shell
                     BitmapSource? bmp = DemoMode
                         ? Services.DemoImages.Render(path, DetailsPreviewPx)
                         : DecodeDetailsPreview(path, DetailsPreviewPx);
-                    Dispatcher.BeginInvoke(new Action(() =>
-                    {
-                        if (gen != pane.DetailsGen || bmp == null) return;
-                        pane.DetailsPreviewImage.Source = bmp;
-                        pane.DetailsPreviewImage.Visibility = Visibility.Visible;
-                        pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
-                        CorrectDetailsPaneHeight(pane);
-                    }));
+                    Show(bmp);
                 });
             }
+            else if (Services.FileThumbnails.Wanted(path, isDir, DetailsPreviewPx))
+                pane.DetailsThumbnail = Services.FileThumbnails.Shared.Load(path,
+                    Services.FileThumbnails.Bucket(DetailsPreviewPx, VisualTreeHelper.GetDpi(pane).DpiScaleX), Show);
+
+            void Show(BitmapSource? picture) => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (gen != pane.DetailsGen || picture == null) return;
+                pane.DetailsPreviewImage.Source = picture;
+                pane.DetailsPreviewImage.Visibility = Visibility.Visible;
+                pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
+                CorrectDetailsPaneHeight(pane);
+            }));
         }
 
         private static void ApplyDetailsMetadata(FilePane pane, Services.FileDetailsMetadata details)

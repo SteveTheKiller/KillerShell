@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace KillerShell.Shell
 {
@@ -550,9 +551,38 @@ namespace KillerShell.Shell
         public static int  GetSize(DependencyObject d) => (int)d.GetValue(SizeProperty);
         public static void SetSize(DependencyObject d, int v) => d.SetValue(SizeProperty, v);
 
+        /// <summary>The picture this Image is waiting for (Services/FileThumbnails.cs).</summary>
+        private static readonly DependencyProperty WaitingProperty =
+            DependencyProperty.RegisterAttached("Waiting", typeof(Services.ThumbnailTicket), typeof(TileArt));
+
+        /// <summary>A video or a document keeps its ordinary icon until its picture is ready, and for good when
+        /// it has none. A tile that has been handed another file by then drops the answer.</summary>
+        private static void ShowThumbnail(Image img, string path, int size)
+        {
+            int px = Services.FileThumbnails.Bucket(size, VisualTreeHelper.GetDpi(img).DpiScaleX);
+            if (Services.FileThumbnails.Shared.Cached(path, px) is { } known) Show(known);
+            Services.ThumbnailTicket? ticket = null;
+            ticket = Services.FileThumbnails.Shared.Load(path, px, picture => img.Dispatcher.BeginInvoke(new Action(() =>
+            {
+                if (img.GetValue(WaitingProperty) != ticket) return;
+                if (picture != null) Show(picture);
+                else { img.Source = Services.IconCache.For(path, size); img.ClearValue(UIElement.EffectProperty); }
+            })));
+            img.SetValue(WaitingProperty, ticket);
+
+            void Show(ImageSource picture)
+            {
+                img.Source = picture;
+                img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
+            }
+        }
+
         private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is not Image img) return;
+
+            (img.GetValue(WaitingProperty) as Services.ThumbnailTicket)?.Cancel();
+            img.ClearValue(WaitingProperty);
 
             string? path = GetPath(img);
             int     size = GetSize(img);
@@ -570,6 +600,8 @@ namespace KillerShell.Shell
                 img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
             else
                 img.ClearValue(UIElement.EffectProperty);
+
+            if (Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)) ShowThumbnail(img, path!, size);
         }
     }
 

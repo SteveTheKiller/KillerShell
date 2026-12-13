@@ -810,6 +810,9 @@ namespace KillerShell
         /// </summary>
         internal int DetailsGen;
 
+        /// <summary>The picture of a video or document the details strip is waiting for (Shell/DetailsPane.cs).</summary>
+        internal Services.ThumbnailTicket? DetailsThumbnail;
+
         /// <summary>Whether THIS pane's details strip is currently showing its thin collapsed
         /// line - per pane, not per window, since each pane tracks its own selection (Shell/
         /// DetailsPane.cs SyncDetailsPaneCollapse).</summary>
