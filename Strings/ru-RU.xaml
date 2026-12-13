@@ -478,8 +478,7 @@
     <sys:String x:Key="Str_Color_Black">Чёрный</sys:String>
     <sys:String x:Key="Str_Color_Gray">Серый</sys:String>
     <sys:String x:Key="Str_Color_White">Белый</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Автоматически скрывать панель задач Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">У того же края панель задач KillerShell закрывает область уведомлений и часы Windows. Чтобы увидеть их, нажмите Win+B.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Скрыть панель задач Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Показывать область уведомлений</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Скрытые значки</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Уведомления</sys:String>

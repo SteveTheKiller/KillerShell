@@ -494,8 +494,7 @@
     <sys:String x:Key="Str_Color_Black">Preto</sys:String>
     <sys:String x:Key="Str_Color_Gray">Cinza</sys:String>
     <sys:String x:Key="Str_Color_White">Branco</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar automaticamente a barra de tarefas do Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Na mesma borda, a barra de tarefas do KillerShell cobre a bandeja e o relógio do Windows. Pressione Win+B para vê-los.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar a barra de tarefas do Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostrar a bandeja do sistema</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Ícones ocultos</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Notificações</sys:String>

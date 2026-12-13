@@ -348,8 +348,7 @@
     <sys:String x:Key="Str_Color_Black">Noir</sys:String>
     <sys:String x:Key="Str_Color_Gray">Gris</sys:String>
     <sys:String x:Key="Str_Color_White">Blanc</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Masquer automatiquement la barre des tâches Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Sur le même bord, la barre des tâches KillerShell recouvre la zone de notification et l'horloge de Windows. Appuyez sur Win+B pour les afficher.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Masquer la barre des tâches Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Afficher la zone de notification</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Icônes cachées</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Notifications</sys:String>

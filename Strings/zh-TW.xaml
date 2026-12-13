@@ -348,8 +348,7 @@
     <sys:String x:Key="Str_Color_Black">黑色</sys:String>
     <sys:String x:Key="Str_Color_Gray">灰色</sys:String>
     <sys:String x:Key="Str_Color_White">白色</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">自動隱藏 Windows 工作列</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">位於同一邊緣時，KillerShell 工作列會遮住 Windows 的通知區域和時鐘。按 Win+B 即可顯示。</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">隱藏 Windows 工作列</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">顯示系統匣</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">隱藏的圖示</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">通知</sys:String>

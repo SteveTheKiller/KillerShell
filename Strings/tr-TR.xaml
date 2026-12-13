@@ -348,8 +348,7 @@
     <sys:String x:Key="Str_Color_Black">Siyah</sys:String>
     <sys:String x:Key="Str_Color_Gray">Gri</sys:String>
     <sys:String x:Key="Str_Color_White">Beyaz</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Windows görev çubuğunu otomatik gizle</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Aynı kenarda KillerShell görev çubuğu, Windows bildirim alanını ve saatini örter. Görmek için Win+B tuşlarına basın.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows görev çubuğunu gizle</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Sistem tepsisini göster</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Gizli simgeler</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Bildirimler</sys:String>

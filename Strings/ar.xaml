@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">أسود</sys:String>
     <sys:String x:Key="Str_Color_Gray">رمادي</sys:String>
     <sys:String x:Key="Str_Color_White">أبيض</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">إخفاء شريط مهام Windows تلقائيًا</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">على الحافة نفسها، يغطي شريط مهام KillerShell علبة النظام والساعة في Windows. اضغط على Win+B لرؤيتهما.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">إخفاء شريط مهام Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">إظهار علبة النظام</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">الأيقونات المخفية</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">الإشعارات</sys:String>

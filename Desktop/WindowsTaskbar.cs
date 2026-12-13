@@ -9,9 +9,9 @@ using System.Threading;
 namespace KillerShell.Desktop
 {
     /// <summary>
-    /// Puts the Windows taskbar on auto-hide while the KillerShell one is in use, and puts it back.
-    /// What it was is saved before anything changes, so any KillerShell process can put it back after
-    /// the one that hid it has crashed.
+    /// Takes the Windows taskbar off the screen while the KillerShell one is in use, and puts it back. It also goes on
+    /// auto-hide, which is what gives its room to the windows. What it was is saved before anything changes, so any
+    /// KillerShell process can put it back after the one that hid it has crashed.
     /// </summary>
     /// <remarks>
     /// Windows writes this setting down only when Explorer closes cleanly. After a restore, an Explorer
@@ -25,6 +25,9 @@ namespace KillerShell.Desktop
         /// <summary>"hidden:state" while it is hidden, "restored:state:explorer" once it is back.</summary>
         internal const string Record = "WindowsTaskbar";
 
+        /// <summary>"1" while it is off the screen, which says nothing about auto-hide: the user may have had that on.</summary>
+        internal const string Gone = "WindowsTaskbarGone";
+
         private const int AutoHide = 1;
 
         private readonly Func<int?> _state;       // null while Explorer isn't running
@@ -32,17 +35,25 @@ namespace KillerShell.Desktop
         private readonly Func<long> _explorer;    // a different number for every Explorer
         private readonly Func<string, string?> _read;
         private readonly Action<string, string> _write;
+        private readonly Action<bool> _away;      // off the screen, or back on it
         private readonly int _wait;
 
         internal WindowsTaskbar(Func<int?> state, Action<int> set, Func<long> explorer,
-            Func<string, string?> read, Action<string, string> write, int waitMilliseconds = 2000)
+            Func<string, string?> read, Action<string, string> write, Action<bool> away, int waitMilliseconds = 2000)
         {
-            _state = state; _set = set; _explorer = explorer; _read = read; _write = write; _wait = waitMilliseconds;
+            _state = state; _set = set; _explorer = explorer; _read = read; _write = write; _away = away; _wait = waitMilliseconds;
         }
 
         internal void Hide()
         {
             if (_state() is not int now) return;
+            Tuck(now);   // first, because Windows shows it for a moment when this changes
+            if (_read(Gone) != "1") _write(Gone, "1");
+            if (_read(Gone) == "1") _away(true);
+        }
+
+        private void Tuck(int now)
+        {
             var (kind, original, explorer) = Saved();
             bool leftover = kind == "restored" && explorer != _explorer();   // hidden by us, brought back by a crash
             if (kind != "hidden" && !leftover)
@@ -58,6 +69,11 @@ namespace KillerShell.Desktop
         /// <summary>True when there is nothing left to put back.</summary>
         internal bool Restore()
         {
+            if (_read(Gone) == "1")
+            {
+                _write(Gone, "");   // first, or a bar that is still running takes it away again
+                _away(false);
+            }
             var (kind, original, explorer) = Saved();
             if (kind == "") return true;
             if (_state() is not int now) return false;
@@ -75,7 +91,11 @@ namespace KillerShell.Desktop
 
         /// <summary>For --restore-taskbar, which has to work even when the record is gone.</summary>
         internal bool ShowAnyway()
-            => Restore() && (_state() is int now && ((now & AutoHide) == 0 || Put(now & ~AutoHide)));
+        {
+            bool restored = Restore();
+            _away(false);
+            return restored && _state() is int now && ((now & AutoHide) == 0 || Put(now & ~AutoHide));
+        }
 
         private bool Put(int state)
         {
@@ -110,7 +130,7 @@ namespace KillerShell.Desktop
 
         // The real one.
 
-        private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting);
+        private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting, WindowsTaskbarWindows.Away);
 
         /// <summary>From the running bar: hides the Windows taskbar or puts it back, as the setting says.</summary>
         internal static void Follow()
@@ -128,7 +148,11 @@ namespace KillerShell.Desktop
             {
                 if (_leaving) return true;
                 if (Wanted(App.GetSetting(Setting), DesktopNative.Screens(), App.GetSetting(BarScreens.Setting))) Real().Hide();
-                else Real().Restore();
+                else
+                {
+                    Real().Restore();
+                    WindowsTaskbarWindows.LetGo();   // --restore-taskbar may have put it back, and this bar taken it away once more
+                }
                 return true;
             });
         }
@@ -147,7 +171,7 @@ namespace KillerShell.Desktop
         /// <summary>From an ordinary start, or after everything was asked to stop: puts back what a crash left
         /// hidden, unless a keeper or bar is running and still wants it so.</summary>
         internal static bool PutBackIfNobodyElseWill()
-            => (string.IsNullOrEmpty(App.GetSetting(Record)) && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
+            => (string.IsNullOrEmpty(App.GetSetting(Record)) && App.GetSetting(Gone) != "1" && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
 
         /// <summary>By hand. The settings go off too, or a running bar would hide them again.</summary>
         internal static bool PutBackByHand()
@@ -155,13 +179,6 @@ namespace KillerShell.Desktop
             if (App.GetSetting(Setting) == "1") App.SetSetting(Setting, "0");
             if (App.GetSetting(Desks.Setting) == "1") App.SetSetting(Desks.Setting, "0");
             return Alone(() => AloneWithDesktop(WindowsDesktop.Real.Restore) & Real().ShowAnyway());
-        }
-
-        /// <summary>The edge the Windows taskbar is on.</summary>
-        internal static BarEdge Edge()
-        {
-            var data = new DesktopNative.AppBarData { Size = Marshal.SizeOf(typeof(DesktopNative.AppBarData)) };
-            return DesktopNative.SHAppBarMessage(5, ref data) != IntPtr.Zero && Enum.IsDefined(typeof(BarEdge), data.Edge) ? (BarEdge)data.Edge : BarEdge.Bottom;
         }
 
         private static bool Alone(Func<bool> work) => Alone(DesktopSession.WindowsTaskbarLock(), work);

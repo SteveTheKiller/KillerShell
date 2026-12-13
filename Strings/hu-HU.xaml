@@ -494,8 +494,7 @@
     <sys:String x:Key="Str_Color_Black">Fekete</sys:String>
     <sys:String x:Key="Str_Color_Gray">Szürke</sys:String>
     <sys:String x:Key="Str_Color_White">Fehér</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">A Windows tálcájának automatikus elrejtése</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Ugyanazon a szélen a KillerShell tálcája eltakarja a Windows értesítési területét és óráját. A Win+B billentyűkkel előhozhatók.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">A Windows tálcájának elrejtése</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Értesítési terület megjelenítése</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Rejtett ikonok</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Értesítések</sys:String>

@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">Black</sys:String>
     <sys:String x:Key="Str_Color_Gray">Gray</sys:String>
     <sys:String x:Key="Str_Color_White">White</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Auto-hide the Windows taskbar</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press Win+B to see them.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Hide the Windows taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Show the system tray</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Hidden icons</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Notifications</sys:String>

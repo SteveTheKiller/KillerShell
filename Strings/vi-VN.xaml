@@ -475,8 +475,7 @@
   <sys:String x:Key="Str_Color_Black">Đen</sys:String>
   <sys:String x:Key="Str_Color_Gray">Xám</sys:String>
   <sys:String x:Key="Str_Color_White">Trắng</sys:String>
-  <sys:String x:Key="Str_Taskbar_HideWindows">Tự động ẩn thanh tác vụ Windows</sys:String>
-  <sys:String x:Key="Str_Taskbar_Covers">Ở cùng một cạnh, thanh tác vụ KillerShell che khay hệ thống và đồng hồ của Windows. Nhấn Win+B để xem.</sys:String>
+  <sys:String x:Key="Str_Taskbar_HideWindows">Ẩn thanh tác vụ Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Tray">Hiện khay hệ thống</sys:String>
   <sys:String x:Key="Str_Tray_HiddenIcons">Biểu tượng ẩn</sys:String>
   <sys:String x:Key="Str_Tray_Notifications">Thông báo</sys:String>

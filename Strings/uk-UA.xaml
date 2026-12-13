@@ -494,8 +494,7 @@
     <sys:String x:Key="Str_Color_Black">Чорний</sys:String>
     <sys:String x:Key="Str_Color_Gray">Сірий</sys:String>
     <sys:String x:Key="Str_Color_White">Білий</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Автоматично приховувати панель завдань Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Біля того самого краю панель завдань KillerShell закриває область сповіщень і годинник Windows. Щоб побачити їх, натисніть Win+B.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Приховати панель завдань Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Показувати область сповіщень</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Приховані піктограми</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Сповіщення</sys:String>

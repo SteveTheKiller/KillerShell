@@ -434,6 +434,7 @@ namespace KillerShell
         internal static bool SurvivesClearAllData(string valueName)
             => Array.IndexOf(InstallMarkers, valueName) >= 0 ||
                string.Equals(valueName, Desktop.WindowsTaskbar.Record, StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(valueName, Desktop.WindowsTaskbar.Gone, StringComparison.OrdinalIgnoreCase) ||
                string.Equals(valueName, Services.DefaultTerminalSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase) ||
                valueName.StartsWith(Services.FolderOpenerSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase);
 

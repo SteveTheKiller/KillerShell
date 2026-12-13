@@ -348,8 +348,7 @@
     <sys:String x:Key="Str_Color_Black">Schwarz</sys:String>
     <sys:String x:Key="Str_Color_Gray">Grau</sys:String>
     <sys:String x:Key="Str_Color_White">Weiß</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Windows-Taskleiste automatisch ausblenden</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Am selben Rand verdeckt die KillerShell-Taskleiste den Infobereich und die Uhr von Windows. Mit Win+B erscheinen sie.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows-Taskleiste ausblenden</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Infobereich anzeigen</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Ausgeblendete Symbole</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Benachrichtigungen</sys:String>

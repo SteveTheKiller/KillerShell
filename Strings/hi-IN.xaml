@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">काला</sys:String>
     <sys:String x:Key="Str_Color_Gray">धूसर</sys:String>
     <sys:String x:Key="Str_Color_White">सफ़ेद</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Windows टास्कबार अपने आप छिपाएँ</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">एक ही किनारे पर KillerShell टास्कबार Windows की ट्रे और घड़ी को ढक देता है। उन्हें देखने के लिए Win+B दबाएँ।</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows टास्कबार छिपाएँ</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">सिस्टम ट्रे दिखाएँ</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">छिपे हुए आइकन</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">सूचनाएँ</sys:String>

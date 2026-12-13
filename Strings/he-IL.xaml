@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">שחור</sys:String>
     <sys:String x:Key="Str_Color_Gray">אפור</sys:String>
     <sys:String x:Key="Str_Color_White">לבן</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">הסתרה אוטומטית של שורת המשימות של Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">באותו קצה, שורת המשימות של KillerShell מכסה את מגש המערכת והשעון של Windows. הקשה על Win+B מציגה אותם.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">הסתרת שורת המשימות של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">הצגת מגש המערכת</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">סמלים מוסתרים</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">התראות</sys:String>

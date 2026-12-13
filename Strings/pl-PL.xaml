@@ -501,8 +501,7 @@
     <sys:String x:Key="Str_Color_Black">Czarny</sys:String>
     <sys:String x:Key="Str_Color_Gray">Szary</sys:String>
     <sys:String x:Key="Str_Color_White">Biały</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Automatycznie ukrywaj pasek zadań Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Przy tej samej krawędzi pasek zadań KillerShell zasłania zasobnik i zegar Windows. Naciśnij Win+B, aby je zobaczyć.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Ukryj pasek zadań Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Pokaż zasobnik systemowy</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Ukryte ikony</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Powiadomienia</sys:String>

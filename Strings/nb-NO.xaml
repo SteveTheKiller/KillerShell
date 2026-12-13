@@ -494,8 +494,7 @@
     <sys:String x:Key="Str_Color_Black">Svart</sys:String>
     <sys:String x:Key="Str_Color_Gray">Grå</sys:String>
     <sys:String x:Key="Str_Color_White">Hvit</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Skjul oppgavelinjen i Windows automatisk</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">På samme kant dekker oppgavelinjen i KillerShell systemstatusfeltet og klokken i Windows. Trykk på Win+B for å se dem.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Skjul oppgavelinjen i Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Vis systemstatusfeltet</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Skjulte ikoner</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Varsler</sys:String>

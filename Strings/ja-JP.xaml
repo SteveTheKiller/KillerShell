@@ -403,8 +403,7 @@
     <sys:String x:Key="Str_Color_Black">黒</sys:String>
     <sys:String x:Key="Str_Color_Gray">グレー</sys:String>
     <sys:String x:Key="Str_Color_White">白</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Windows のタスク バーを自動的に隠す</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">同じ端にあると、KillerShell のタスク バーが Windows の通知領域と時計を覆います。Win+B を押すと表示されます。</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows のタスク バーを隠す</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">システム トレイを表示する</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">隠れているアイコン</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">通知</sys:String>

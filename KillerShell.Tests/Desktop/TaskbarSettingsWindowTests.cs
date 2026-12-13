@@ -113,19 +113,9 @@ public static class TaskbarSettingsScenario
                 boxes[0].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal("two|three|one", App.GetSetting(BarScreens.Setting));
 
-                // With one there, the note is for both bars being on one edge.
                 Assert.Equal((true, Visibility.Collapsed), (dialog.TaskbarHideWindows.IsEnabled, dialog.TaskbarHideNote.Visibility));
                 Saves(dialog.TaskbarHideWindows, () => App.GetSetting(WindowsTaskbar.Setting) == "1");
                 dialog.TaskbarHideWindows.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
-                foreach (ComboBoxItem edge in dialog.TaskbarEdge.Items)
-                {
-                    dialog.TaskbarEdge.SelectedItem = edge;
-                    Assert.Equal((BarEdge)edge.Tag == WindowsTaskbar.Edge(), dialog.TaskbarHideNote.Visibility == Visibility.Visible);
-                    if (dialog.TaskbarHideNote.Visibility != Visibility.Visible) continue;
-                    dialog.TaskbarTab.IsChecked = true;
-                    dialog.UpdateLayout();
-                    Save(dialog, "settings-covered");
-                }
                 dialog.TaskbarEdge.SelectedIndex = 1;
                 boxes[1].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal("three|one", App.GetSetting(BarScreens.Setting));

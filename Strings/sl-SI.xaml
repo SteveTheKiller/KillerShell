@@ -437,8 +437,7 @@
     <sys:String x:Key="Str_Color_Black">Črna</sys:String>
     <sys:String x:Key="Str_Color_Gray">Siva</sys:String>
     <sys:String x:Key="Str_Color_White">Bela</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Samodejno skrij opravilno vrstico Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Na istem robu opravilna vrstica KillerShell prekrije področje za obvestila in uro sistema Windows. Prikažete ju s tipkama Win+B.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Skrij opravilno vrstico Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Pokaži področje za obvestila</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Skrite ikone</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Obvestila</sys:String>

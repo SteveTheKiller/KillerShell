@@ -476,8 +476,7 @@
     <sys:String x:Key="Str_Color_Black">Nero</sys:String>
     <sys:String x:Key="Str_Color_Gray">Grigio</sys:String>
     <sys:String x:Key="Str_Color_White">Bianco</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Nascondi automaticamente la barra delle applicazioni di Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Sullo stesso bordo, la barra delle applicazioni di KillerShell copre l'area di notifica e l'orologio di Windows. Premi Win+B per vederli.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Nascondi la barra delle applicazioni di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostra l'area di notifica</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Icone nascoste</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Notifiche</sys:String>

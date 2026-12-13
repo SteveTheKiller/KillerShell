@@ -403,8 +403,7 @@
     <sys:String x:Key="Str_Color_Black">Černá</sys:String>
     <sys:String x:Key="Str_Color_Gray">Šedá</sys:String>
     <sys:String x:Key="Str_Color_White">Bílá</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Automaticky skrývat hlavní panel Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Na stejném okraji hlavní panel KillerShell zakryje oznamovací oblast a hodiny Windows. Zobrazíte je klávesami Win+B.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Skrýt hlavní panel Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Zobrazit oznamovací oblast</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Skryté ikony</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Oznámení</sys:String>

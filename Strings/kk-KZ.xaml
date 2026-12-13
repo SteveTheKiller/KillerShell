@@ -478,8 +478,7 @@
     <sys:String x:Key="Str_Color_Black">Қара</sys:String>
     <sys:String x:Key="Str_Color_Gray">Сұр</sys:String>
     <sys:String x:Key="Str_Color_White">Ақ</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Windows тапсырмалар тақтасын автоматты түрде жасыру</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">Бір жиекте болса, KillerShell тапсырмалар тақтасы Windows хабарландыру аймағы мен сағатын жауып тұрады. Оларды көру үшін Win+B пернелерін басыңыз.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows тапсырмалар тақтасын жасыру</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Жүйелік науаны көрсету</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Жасырын белгішелер</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Хабарландырулар</sys:String>

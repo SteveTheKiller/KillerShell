@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">سیاه</sys:String>
     <sys:String x:Key="Str_Color_Gray">خاکستری</sys:String>
     <sys:String x:Key="Str_Color_White">سفید</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">پنهان کردن خودکار نوار وظیفه Windows</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">در لبه یکسان، نوار وظیفه KillerShell سینی سیستم و ساعت Windows را می‌پوشاند. برای دیدن آن‌ها Win+B را فشار دهید.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">پنهان کردن نوار وظیفه Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">نمایش سینی سیستم</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">نمادهای پنهان</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">اعلان‌ها</sys:String>

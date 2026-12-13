@@ -14,7 +14,7 @@ public sealed class WindowsTaskbarTests
     {
         internal int State, Saved, Writes, Saves;
         internal long Id = 1;
-        internal bool Running = true, Listens = true, KeepsSettings = true;
+        internal bool Running = true, Listens = true, KeepsSettings = true, Away;
         internal readonly Dictionary<string, string> Settings = [];
 
         internal WindowsTaskbar Taskbar() => new(
@@ -23,6 +23,7 @@ public sealed class WindowsTaskbarTests
             () => Running ? Id : 0,
             name => Settings.TryGetValue(name, out string value) ? value : null,
             (name, value) => { Saves++; if (KeepsSettings) Settings[name] = value; },
+            away => { if (Running) Away = away; },
             waitMilliseconds: 30);
 
         /// <summary>Windows writes the state down only when Explorer closes cleanly.</summary>
@@ -30,9 +31,67 @@ public sealed class WindowsTaskbarTests
         {
             if (cleanly) Saved = State;
             State = Saved;
+            Away = false;   // a new one always shows its taskbar
             Id++;
         }
     }
+
+    [Theory]
+    [InlineData(Plain)]
+    [InlineData(AutoHide)]      // the user's own choice, which nothing is recorded for
+    public void ItIsNotOnTheScreenAtAllUntilItIsPutBack(int original)
+    {
+        var explorer = new Explorer { State = original };
+        explorer.Taskbar().Hide();
+        Assert.True(explorer.Away);
+        // Another process, after a crash.
+        Assert.True(explorer.Taskbar().Restore());
+        Assert.Equal((false, original), (explorer.Away, explorer.State));
+    }
+
+    [Fact]
+    public void ANewExplorerLosesItsTaskbarToo()
+    {
+        var explorer = new Explorer();
+        explorer.Taskbar().Hide();
+        explorer.Restart(cleanly: false);
+        explorer.Taskbar().Hide();
+        Assert.True(explorer.Away);
+    }
+
+    [Fact]
+    public void ItIsBackOnTheScreenEvenWhenWindowsIgnoresTheRest()
+    {
+        var explorer = new Explorer();
+        explorer.Taskbar().Hide();
+        explorer.Listens = false;
+        Assert.False(explorer.Taskbar().Restore());
+        Assert.False(explorer.Away);
+    }
+
+    [Fact]
+    public void AskedForByHandItComesBackOnTheScreenWithNoRecordLeft()
+    {
+        var explorer = new Explorer { Away = true };
+        Assert.True(explorer.Taskbar().ShowAnyway());
+        Assert.False(explorer.Away);
+    }
+
+    // Two screens side by side, and one below the first. On auto-hide most of a taskbar lies past its own screen's
+    // edge, on whatever is there, and only a sliver is still on its own.
+    [Theory]
+    [InlineData(0, 1032, 1920, 1080, 0)]        // in view
+    [InlineData(0, 1078, 1920, 1126, 0)]        // slid away, onto the screen below
+    [InlineData(1920, 1078, 3840, 1126, 1)]     // slid away, with nothing below
+    [InlineData(0, 2158, 1920, 2206, 2)]
+    [InlineData(1918, 0, 1966, 1080, 0)]        // upright on the right edge, onto the screen beside it
+    public void ATaskbarBelongsToTheScreenItSlidesOutOn(int left, int top, int right, int bottom, int expected)
+    {
+        DesktopNative.Rect[] screens = [Rect(0, 0, 1920, 1080), Rect(1920, 0, 3840, 1080), Rect(0, 1080, 1920, 2160)];
+        Assert.Equal(expected, WindowsTaskbarWindows.ScreenOf(Rect(left, top, right, bottom), screens));
+    }
+
+    private static DesktopNative.Rect Rect(int left, int top, int right, int bottom) => new() { Left = left, Top = top, Right = right, Bottom = bottom };
 
     [Theory]
     [InlineData(Plain)]
@@ -197,5 +256,6 @@ public sealed class WindowsTaskbarTests
     private static DesktopNative.Screen Screen(string id, bool main) => new(default, @"\\.\DISPLAY1", id, default, default, main);
 
     [Fact]
-    public void ClearAllDataKeepsTheWayBack() => Assert.True(App.SurvivesClearAllData(WindowsTaskbar.Record));
+    public void ClearAllDataKeepsTheWayBack()
+        => Assert.True(App.SurvivesClearAllData(WindowsTaskbar.Record) && App.SurvivesClearAllData(WindowsTaskbar.Gone));
 }

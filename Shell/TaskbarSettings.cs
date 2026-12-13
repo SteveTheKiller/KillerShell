@@ -171,16 +171,13 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>Gray without a bar of ours on the main monitor, where it does nothing, and the note says so. It also covers a shared edge,
-        /// where pointing at the edge doesn't bring the Windows taskbar out from behind ours.</summary>
+        /// <summary>Gray without a bar of ours on the main monitor, where it does nothing, and the note says so.</summary>
         private static void ShowWindowsTaskbarRow(Controls.AppSettingsDialog dlg)
         {
             var main = BarScreens.Pick(BarScreens.Connected(), App.GetSetting(BarScreens.Setting)).FirstOrDefault(s => s.IsMain);
             dlg.TaskbarHideWindows.IsEnabled = main != null;
             dlg.TaskbarHideWindows.Opacity = main != null ? 1 : 0.4;
-            bool covered = main != null && dlg.TaskbarHideWindows.IsChecked == true
-                && BarShape.Read(App.GetSetting, main.Id).Edge == WindowsTaskbar.Edge();
-            dlg.TaskbarHideNote.Text = main == null ? LocStatic("Str_Taskbar_NeedsMain") : covered ? LocStatic("Str_Taskbar_Covers") : "";
+            dlg.TaskbarHideNote.Text = main == null ? LocStatic("Str_Taskbar_NeedsMain") : "";
             dlg.TaskbarHideNote.Visibility = Shown(dlg.TaskbarHideNote.Text.Length > 0);
             AutomationProperties.SetHelpText(dlg.TaskbarHideWindows, dlg.TaskbarHideNote.Text);
         }

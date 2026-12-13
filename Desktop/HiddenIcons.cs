@@ -17,6 +17,7 @@ namespace KillerShell.Desktop
         /// <param name="closed">Called on that thread once they close. The Windows taskbar may be lying over the bar.</param>
         internal static void Show(Action closed) => Task.Run(() =>
         {
+            using var lent = WindowsTaskbarWindows.Lend();
             try
             {
                 IntPtr before = DesktopNative.GetForegroundWindow();
@@ -27,7 +28,11 @@ namespace KillerShell.Desktop
                     // the arrow, which is also as far as it gets on a Windows without one to press.
                     DesktopNative.PressWindowsKey(0x42);   // Win+B
                     Until(() => (arrow = Arrow()) != null);
-                    if (arrow == null) return;
+                    if (arrow == null)
+                    {
+                        while (DesktopNative.GetForegroundWindow() == WindowsTaskbar.Tray()) Thread.Sleep(100);   // in use, from the keyboard
+                        return;
+                    }
                     Thread.Sleep(200);   // it takes no press while it slides out
                 }
                 if (arrow.TryGetCurrentPattern(InvokePattern.Pattern, out object press)) ((InvokePattern)press).Invoke();

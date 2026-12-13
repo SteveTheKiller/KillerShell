@@ -495,8 +495,7 @@
     <sys:String x:Key="Str_Color_Black">Svart</sys:String>
     <sys:String x:Key="Str_Color_Gray">Grå</sys:String>
     <sys:String x:Key="Str_Color_White">Vit</sys:String>
-    <sys:String x:Key="Str_Taskbar_HideWindows">Dölj Windows aktivitetsfält automatiskt</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">På samma kant täcker KillerShells aktivitetsfält systemfältet och klockan i Windows. Tryck på Win+B för att se dem.</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Dölj Windows aktivitetsfält</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Visa systemfältet</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Dolda ikoner</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Aviseringar</sys:String>

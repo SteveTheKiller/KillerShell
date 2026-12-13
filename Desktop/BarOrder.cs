@@ -11,13 +11,13 @@ namespace KillerShell.Desktop
     /// </summary>
     internal static class BarOrder
     {
-        private const int Foreground = 3, Reordered = 0x8004, Moved = 0x800B;
+        private const int Foreground = 3, Shown = 0x8002, Reordered = 0x8004, Moved = 0x800B;
 
         private delegate void WinEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time);
 
         private static readonly WinEvent Seen = OnEvent;   // Windows keeps only the address
         private static Action? _look;
-        private static IntPtr _front, _order, _move;
+        private static IntPtr _front, _show, _order, _move;
         private static int _thread;
 
         // The window in front, and the one that was there before it.
@@ -26,7 +26,7 @@ namespace KillerShell.Desktop
         // A closing window is still there for a moment after it has lost the keyboard, so each change is looked at twice.
         private static readonly DispatcherTimer Again = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
-        /// <summary>Calls <paramref name="look"/> whenever the Windows taskbar moves or another window comes to the front.</summary>
+        /// <summary>Calls <paramref name="look"/> whenever the Windows taskbar moves or is shown, or another window comes to the front.</summary>
         internal static void Start(Action look)
         {
             _look = look;
@@ -45,9 +45,11 @@ namespace KillerShell.Desktop
         {
             int thread = GetWindowThreadProcessId(WindowsTaskbar.Tray(), out int process);
             if (_look == null || thread == 0 || thread == _thread) return;
+            if (_show != IntPtr.Zero) UnhookWinEvent(_show);
             if (_order != IntPtr.Zero) UnhookWinEvent(_order);
             if (_move != IntPtr.Zero) UnhookWinEvent(_move);
             _thread = thread;
+            _show = SetWinEventHook(Shown, Shown, IntPtr.Zero, Seen, process, thread, 0);
             _order = SetWinEventHook(Reordered, Reordered, IntPtr.Zero, Seen, process, thread, 0);
             _move = SetWinEventHook(Moved, Moved, IntPtr.Zero, Seen, process, thread, 0);
         }

@@ -51,7 +51,11 @@ namespace KillerShell.Desktop
             SettingsWatch.Start(App.RegKey, Ask);
             Desks.CoverChanged = FollowWindowsTaskbar;
             ShowBars();
-            BarOrder.Start(() => { foreach (var bar in Open) bar.StayOnTop(); });
+            BarOrder.Start(() =>
+            {
+                WindowsTaskbarWindows.LookAgain();
+                foreach (var bar in Open) bar.StayOnTop();
+            });
 
             // Pressed again, the shortcut moves to the next bar.
             BarShortcut.Claim();
