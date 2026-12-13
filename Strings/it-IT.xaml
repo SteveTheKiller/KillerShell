@@ -399,6 +399,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Un pulsante per ogni programma</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Nascondi automaticamente la barra delle applicazioni di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Sullo stesso bordo, la barra delle applicazioni di KillerShell copre l'area di notifica e l'orologio di Windows. Premi il tasto Windows per vederli.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Richiede una barra delle applicazioni di KillerShell sul monitor principale.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Nascondi la barra delle applicazioni finché il puntatore non raggiunge il bordo</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Mostra tutte le finestre su ogni barra delle applicazioni</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Dimensioni, bordo e opzione Nascondi uguali su tutti i monitor</sys:String>

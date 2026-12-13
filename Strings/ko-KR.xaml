@@ -418,6 +418,7 @@
     <sys:String x:Key="Str_Taskbar_Group">프로그램마다 단추 하나로 묶기</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows 작업 표시줄 자동 숨기기</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">같은 가장자리에 있으면 KillerShell 작업 표시줄이 Windows 알림 영역과 시계를 가립니다. Windows 키를 누르면 나타납니다.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">주 모니터에 KillerShell 작업 표시줄이 있어야 합니다.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">포인터가 가장자리에 닿을 때까지 작업 표시줄 숨기기</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">모든 작업 표시줄에 모든 창 표시</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">모든 모니터에서 크기, 가장자리, 숨기기를 같게</sys:String>

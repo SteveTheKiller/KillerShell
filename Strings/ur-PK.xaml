@@ -418,6 +418,7 @@
     <sys:String x:Key="Str_Taskbar_Group">ہر پروگرام کے لیے ایک بٹن</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows ٹاسک بار خودکار طور پر چھپائیں</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">ایک ہی کنارے پر KillerShell ٹاسک بار Windows کی ٹرے اور گھڑی کو ڈھانپ لیتا ہے۔ انہیں دیکھنے کے لیے Windows کلید دبائیں۔</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">مرکزی مانیٹر پر KillerShell ٹاسک بار ہونا ضروری ہے۔</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">پوائنٹر کے کنارے تک پہنچنے تک ٹاسک بار چھپائیں</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">ہر ٹاسک بار پر تمام ونڈوز دکھائیں</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">تمام مانیٹرز پر ایک جیسا سائز، کنارہ اور چھپنا</sys:String>

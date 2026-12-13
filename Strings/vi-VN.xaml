@@ -398,6 +398,7 @@
   <sys:String x:Key="Str_Taskbar_Group">Một nút cho mỗi chương trình</sys:String>
   <sys:String x:Key="Str_Taskbar_HideWindows">Tự động ẩn thanh tác vụ Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Covers">Ở cùng một cạnh, thanh tác vụ KillerShell che khay hệ thống và đồng hồ của Windows. Nhấn phím Windows để xem.</sys:String>
+  <sys:String x:Key="Str_Taskbar_NeedsMain">Cần có thanh tác vụ KillerShell trên màn hình chính.</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHide">Ẩn thanh tác vụ cho đến khi con trỏ chạm cạnh của nó</sys:String>
   <sys:String x:Key="Str_Taskbar_AllWindows">Hiện mọi cửa sổ trên từng thanh tác vụ</sys:String>
   <sys:String x:Key="Str_Taskbar_SameEverywhere">Cùng kích thước, cạnh và cách ẩn trên mọi màn hình</sys:String>

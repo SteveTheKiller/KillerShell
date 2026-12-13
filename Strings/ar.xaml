@@ -418,6 +418,7 @@
     <sys:String x:Key="Str_Taskbar_Group">زر واحد لكل برنامج</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">إخفاء شريط مهام Windows تلقائيًا</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">على الحافة نفسها، يغطي شريط مهام KillerShell علبة النظام والساعة في Windows. اضغط على مفتاح Windows لرؤيتهما.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">يتطلب وجود شريط مهام KillerShell على الشاشة الرئيسية.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">إخفاء شريط المهام حتى يصل المؤشر إلى حافته</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">إظهار كل النوافذ في كل شريط مهام</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">الحجم والحافة والإخفاء نفسها على كل الشاشات</sys:String>

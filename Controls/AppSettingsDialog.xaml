@@ -433,7 +433,7 @@
                             <CheckBox x:Name="TaskbarHideWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_HideWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <TextBlock x:Name="TaskbarCovers" Style="{StaticResource SettingsNote}" Text="{DynamicResource Str_Taskbar_Covers}"/>
+                            <TextBlock x:Name="TaskbarHideNote" Style="{StaticResource SettingsNote}"/>
                             <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>

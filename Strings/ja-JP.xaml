@@ -331,6 +331,7 @@
     <sys:String x:Key="Str_Taskbar_Group">プログラムごとに 1 つのボタンにまとめる</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows のタスク バーを自動的に隠す</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">同じ端にあると、KillerShell のタスク バーが Windows の通知領域と時計を覆います。Windows キーを押すと表示されます。</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">メイン モニターに KillerShell のタスク バーが必要です。</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">ポインターが端に届くまでタスク バーを隠す</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">すべてのタスク バーにすべてのウィンドウを表示する</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">サイズ、端、自動的に隠す設定を全モニターで同じにする</sys:String>

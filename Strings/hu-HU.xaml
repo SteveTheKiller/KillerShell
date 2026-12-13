@@ -417,6 +417,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Programonként egy gomb</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">A Windows tálcájának automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Ugyanazon a szélen a KillerShell tálcája eltakarja a Windows értesítési területét és óráját. A Windows billentyűvel előhozhatók.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Ehhez KillerShell-tálca kell a fő monitoron.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">A tálca elrejtése, amíg a mutató el nem éri a szélét</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Minden ablak megjelenítése minden tálcán</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Azonos méret, képernyőszél és elrejtés minden monitoron</sys:String>

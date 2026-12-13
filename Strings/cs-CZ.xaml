@@ -331,6 +331,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Jedno tlačítko pro každý program</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Automaticky skrývat hlavní panel Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na stejném okraji hlavní panel KillerShell zakryje oznamovací oblast a hodiny Windows. Zobrazíte je klávesou Windows.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Vyžaduje hlavní panel KillerShell na hlavním monitoru.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrýt hlavní panel, dokud ukazatel nedosáhne jeho okraje</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Zobrazit všechna okna na každém hlavním panelu</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Stejná velikost, okraj a skrývání na všech monitorech</sys:String>

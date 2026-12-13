@@ -418,6 +418,7 @@
     <sys:String x:Key="Str_Taskbar_Group">یک دکمه برای هر برنامه</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">پنهان کردن خودکار نوار وظیفه Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">در لبه یکسان، نوار وظیفه KillerShell سینی سیستم و ساعت Windows را می‌پوشاند. برای دیدن آن‌ها کلید Windows را فشار دهید.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">به نوار وظیفه KillerShell روی نمایشگر اصلی نیاز دارد.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">پنهان کردن نوار وظیفه تا رسیدن اشاره‌گر به لبه آن</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">نمایش همه پنجره‌ها در همه نوارهای وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">اندازه، لبه و پنهان شدن یکسان در همه نمایشگرها</sys:String>

@@ -424,6 +424,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Jeden przycisk dla każdego programu</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Automatycznie ukrywaj pasek zadań Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Przy tej samej krawędzi pasek zadań KillerShell zasłania zasobnik i zegar Windows. Naciśnij klawisz Windows, aby je zobaczyć.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Wymaga paska zadań KillerShell na głównym monitorze.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ukryj pasek zadań, dopóki wskaźnik nie dotrze do jego krawędzi</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Pokaż wszystkie okna na każdym pasku zadań</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Ten sam rozmiar, krawędź i ukrywanie na wszystkich monitorach</sys:String>

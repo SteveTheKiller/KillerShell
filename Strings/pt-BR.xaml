@@ -417,6 +417,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Um botão para cada programa</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar automaticamente a barra de tarefas do Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na mesma borda, a barra de tarefas do KillerShell cobre a bandeja e o relógio do Windows. Pressione a tecla Windows para vê-los.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Requer uma barra de tarefas do KillerShell no monitor principal.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ocultar a barra de tarefas até o ponteiro chegar à borda</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Mostrar todas as janelas em cada barra de tarefas</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Mesmo tamanho, borda e ocultação em todos os monitores</sys:String>

@@ -106,19 +106,20 @@ public static class TaskbarSettingsScenario
                 // Ticked without a click, as Narrator does it.
                 var boxes = dialog.TaskbarScreens.Children.OfType<CheckBox>().ToArray();
                 Assert.Equal([false, true, true], boxes.Select(b => b.IsChecked));
-                Assert.False(dialog.TaskbarHideWindows.IsEnabled);   // no bar on the main monitor yet
+                // No bar on the main monitor yet, and the note says that's why the box is gray.
+                Assert.Equal((false, Visibility.Visible), (dialog.TaskbarHideWindows.IsEnabled, dialog.TaskbarHideNote.Visibility));
                 boxes[0].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal("two|three|one", App.GetSetting(BarScreens.Setting));
 
-                // The note is there only while both bars are on one edge.
-                Assert.Equal((true, Visibility.Collapsed), (dialog.TaskbarHideWindows.IsEnabled, dialog.TaskbarCovers.Visibility));
+                // With one there, the note is for both bars being on one edge.
+                Assert.Equal((true, Visibility.Collapsed), (dialog.TaskbarHideWindows.IsEnabled, dialog.TaskbarHideNote.Visibility));
                 Saves(dialog.TaskbarHideWindows, () => App.GetSetting(WindowsTaskbar.Setting) == "1");
                 dialog.TaskbarHideWindows.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 foreach (ComboBoxItem edge in dialog.TaskbarEdge.Items)
                 {
                     dialog.TaskbarEdge.SelectedItem = edge;
-                    Assert.Equal((BarEdge)edge.Tag == WindowsTaskbar.Edge(), dialog.TaskbarCovers.Visibility == Visibility.Visible);
-                    if (dialog.TaskbarCovers.Visibility != Visibility.Visible) continue;
+                    Assert.Equal((BarEdge)edge.Tag == WindowsTaskbar.Edge(), dialog.TaskbarHideNote.Visibility == Visibility.Visible);
+                    if (dialog.TaskbarHideNote.Visibility != Visibility.Visible) continue;
                     dialog.TaskbarTab.IsChecked = true;
                     dialog.UpdateLayout();
                     Save(dialog, "settings-covered");

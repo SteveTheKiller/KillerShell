@@ -418,6 +418,7 @@
     <sys:String x:Key="Str_Taskbar_Group">לחצן אחד לכל תוכנית</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">הסתרה אוטומטית של שורת המשימות של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">באותו קצה, שורת המשימות של KillerShell מכסה את מגש המערכת והשעון של Windows. מקש Windows מציג אותם.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">נדרשת שורת משימות של KillerShell במסך הראשי.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">הסתרת שורת המשימות עד שהמצביע מגיע לקצה שלה</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">הצגת כל החלונות בכל שורת משימות</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">אותם גודל, קצה והסתרה בכל הצגים</sys:String>

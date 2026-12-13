@@ -54,7 +54,7 @@ namespace KillerShell.Tests.Shell
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
-            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarCovers", "TaskbarAllWindows", "TaskbarGroup" });
+            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", "TaskbarAllWindows", "TaskbarGroup" });
             // What each monitor can have of its own sits together, under the monitor it is for. The accent is every bar's.
             Stack(dialog, new[] { "TaskbarSameAccent", "TaskbarAccents", "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
 

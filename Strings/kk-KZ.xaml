@@ -401,6 +401,7 @@
     <sys:String x:Key="Str_Taskbar_Group">Әр бағдарламаға бір түйме</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows тапсырмалар тақтасын автоматты түрде жасыру</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Бір жиекте болса, KillerShell тапсырмалар тақтасы Windows хабарландыру аймағы мен сағатын жауып тұрады. Оларды көру үшін Windows пернесін басыңыз.</sys:String>
+    <sys:String x:Key="Str_Taskbar_NeedsMain">Негізгі мониторда KillerShell тапсырмалар тақтасы болуы керек.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Меңзер шетіне жеткенше тапсырмалар тақтасын жасыру</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Әр тапсырмалар тақтасында барлық терезені көрсету</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Барлық мониторда өлшемі, жиегі және жасырылуы бірдей</sys:String>
