@@ -46,17 +46,6 @@ def widest(plane):
 
 def parts(name):
     art, plain = load('brand', 'icons', name + '.png'), load('brand', 'icons', 'folder_icon.png')
-    stray = np.zeros((160, 160, 3))
-    if name == 'pictures_folder_icon':
-        # This one has a dark bar down its front that belongs to no shape. Every other color goes without it.
-        rows, columns = np.where((art[..., :3] == 32).all(2) & (art[..., 3] == 255))
-        wide = np.flatnonzero(np.bincount(columns) > 60)
-        if len(wide):
-            bar = (slice(rows.min() - 2, rows.max() + 3), slice(wide.min() - 2, wide.max() + 3))
-            clean = art.copy()
-            clean[bar] = plain[bar]
-            stray = np.dstack([shrink((clean - art)[..., part]) for part in range(3)])
-            art = clean
     rgb, solid = art[..., :3], art[..., 3] >= 250
     light = rgb.max(2)
     fill = np.where((widest((solid & (light <= 3)) * 255) > 0) & solid, 1 - light / np.maximum(widest(light), 1), 0)
@@ -66,7 +55,7 @@ def parts(name):
     drip[drip < .06] = 0
     own = widest((abs(rgb - plain[..., :3]).max(2) > 6) * 255) > 0
     symbol = np.where(own & solid, np.clip(rgb.min(2) / SYMBOL, 0, 1), 0)
-    return [np.clip(shrink(part), 0, 1)[..., None] for part in (fill, drip, symbol)] + [stray]
+    return [np.clip(shrink(part), 0, 1)[..., None] for part in (fill, drip, symbol)]
 
 
 def color_of(text):
@@ -76,10 +65,10 @@ def color_of(text):
 def main(out):
     down = np.clip((np.arange(160) - TOP) / (BOTTOM - TOP), 0, 1)[:, None, None]
     for name in ICONS:
-        black, (fill, drip, symbol, stray) = load('Resources', 'icons', name + '.png'), parts(name)
+        black, (fill, drip, symbol) = load('Resources', 'icons', name + '.png'), parts(name)
         for color, (top, bottom) in COLORS.items():
             icon = black.copy()
-            icon[..., :3] += stray + fill * (color_of(top) * (1 - down) + color_of(bottom) * down)
+            icon[..., :3] += fill * (color_of(top) * (1 - down) + color_of(bottom) * down)
             if color in DARK_DRIP:
                 icon[..., :3] += drip * (np.array(DARK_DRIP[color], float) - DRIP)
             if color in DARK_SYMBOL:
