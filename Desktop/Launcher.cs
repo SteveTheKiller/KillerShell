@@ -24,9 +24,9 @@ namespace KillerShell.Desktop
     /// searches them. The keyboard stays in the box while the arrows move through the list. What is listed and how it
     /// ranks is LauncherList.
     /// </summary>
-    internal sealed class Launcher : Window
+    internal sealed partial class Launcher : Window
     {
-        private const double Gap = 8, Wide = 640, High = 620, ListWidth = 290;
+        private const double Gap = 8, Wide = 640 + Gap + RailWidth, High = 620, ListWidth = 290;
         private const int RowIcon = 20, TileIcon = 32;
         private static readonly IntPtr AlwaysOnTop = new(-1);
 
@@ -98,9 +98,12 @@ namespace KillerShell.Desktop
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
             var left = new Grid { Width = ListWidth, Margin = new Thickness(Gap, 0, 0, Gap) };
             left.Children.Add(_list);
+            BuildRail();
             var body = new DockPanel();
+            DockPanel.SetDock(_rail, Dock.Left);
             DockPanel.SetDock(top, Dock.Top);
             DockPanel.SetDock(left, Dock.Left);
+            body.Children.Add(_rail);
             body.Children.Add(top);
             body.Children.Add(left);
             body.Children.Add(right);
@@ -108,6 +111,8 @@ namespace KillerShell.Desktop
             KeyboardNavigation.SetTabIndex(_box, 0);
             KeyboardNavigation.SetTabIndex(_buttons, 1);
             KeyboardNavigation.SetTabNavigation(_buttons, KeyboardNavigationMode.Local);
+            KeyboardNavigation.SetTabNavigation(_rail, KeyboardNavigationMode.Local);   // after the tiles
+            KeyboardNavigation.SetDirectionalNavigation(_rail, KeyboardNavigationMode.Contained);
             var layers = new Grid();
             layers.Children.Add(grain);
             layers.Children.Add(body);
@@ -190,6 +195,7 @@ namespace KillerShell.Desktop
             if (_saved(WinKeys.RunSetting) == "1") run.ToolTip += " (Win+R)";
             _buttons.Children.Add(run);
             _buttons.Children.Add(TopButton("LauncherPower", 0xE7E8, "Str_Launcher_Power", OpenPower));
+            FillRail();
             ShowTiles();
             if (_box.Text.Length == 0) ShowRows();
             else _box.Text = "";   // which shows them
@@ -399,12 +405,7 @@ namespace KillerShell.Desktop
                 [
                     Act(0xE8A7, "Str_Btn_Open", true, () => Open(new LauncherRow(app.Name, app)), "Enter"),
                     Act(0xE7EF, "Str_Menu_OpenAdmin", app.IsProgramFile, () => Open(new LauncherRow(app.Name, app), asAdministrator: true), "Ctrl+Shift+Enter"),
-                    Act(0xE838, "Str_Menu_ProcOpenLocation", File.Exists(app.Target), () =>
-                    {
-                        Dismiss(giveBack: false);
-                        string folder = Path.GetDirectoryName(app.Target)!;
-                        BarMenu.Start("--new-window --cwd \"" + folder + (folder.EndsWith("\\", StringComparison.Ordinal) ? "\\" : "") + "\"");   // C:\ needs its slash, and the quote needs it doubled
-                    }),
+                    Act(0xE838, "Str_Menu_ProcOpenLocation", File.Exists(app.Target), () => OpenFolder(Path.GetDirectoryName(app.Target)!)),
                 ],
                 [
                     Pin(LauncherList.PinsSetting, new TaskApp(app.Id, app.Name, app.Target), "Str_Launcher_Pin", "Str_Launcher_Unpin"),

@@ -24,7 +24,7 @@ public sealed class LauncherWindowTests
 {
     [Fact]
     public Task TheMenuOpensBesideTheBarAndRunsFromTheKeyboard()
-        => RuntimeComponentProcess.Run(nameof(LauncherScenario), 240000);
+        => RuntimeComponentProcess.Run(nameof(LauncherScenario), 360000);
 }
 
 /// <summary>
@@ -71,6 +71,14 @@ public static class LauncherScenario
         LocaleManager.Apply(Locale.EnUS);
         Open(screen, new BarShape(BarEdge.Bottom, 48), CheckKeys);
         Open(screen, new BarShape(BarEdge.Bottom, 48), CheckCards);
+        foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
+            foreach (var locale in new[] { Locale.EnUS, Locale.Ar })
+            {
+                LocaleManager.Apply(locale);
+                Open(screen, new BarShape(edge, 48), (_, launcher) => CheckRail(launcher, screen, $"{edge}-{locale}".ToLowerInvariant()));
+            }
+        LocaleManager.Apply(Locale.EnUS);
+        Open(screen, new BarShape(BarEdge.Bottom, 48), CheckPicks);
 
         Pin(Apps[0], Apps[7], Apps[2], Apps[9]);
         Settings[LauncherList.RecentSetting] = LauncherList.Remember(LauncherList.Remember(null, Apps[1].Id), Apps[7].Id);
@@ -203,6 +211,97 @@ public static class LauncherScenario
         Assert.Equal(5, Inside<ButtonBase>(card).Count(tile => tile.IsVisible && tile.IsEnabled));   // looked at, never pressed
         card.IsOpen = false;
         Pump(250);
+    }
+
+    /// <summary>The windows' rail, in its order. Each button with a card opens it beside itself, all of it on the screen.</summary>
+    private static void CheckRail(Launcher launcher, DesktopNative.Screen screen, string name)
+    {
+        var rail = Inside<Button>(launcher).Where(button => AutomationProperties.GetAutomationId(button).StartsWith("LauncherRail", StringComparison.Ordinal)).ToList();
+        Assert.Equal(["Bookmarks", "NewDocument", "Terminal", "SystemTools", "Shortcuts", "Language", "Theme", "Settings"],
+            rail.Select(button => AutomationProperties.GetAutomationId(button).Substring("LauncherRail".Length)));
+        if (LocaleManager.Current == Locale.EnUS)
+            Assert.Equal(["Bookmarks", "New document", "Terminal", "System tools", "Shortcuts", "Language", "Theme", "App Settings"], rail.Select(AutomationProperties.GetName));
+
+        foreach (string id in new[] { "Bookmarks", "Terminal", "SystemTools", "Language", "Theme" })
+        {
+            var button = Find(launcher, "LauncherRail" + id);
+            if (id == "Terminal") button.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = UIElement.MouseUpEvent });
+            else button.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            Pump(350);
+            var card = Card();
+            var root = CardRoot(card);
+            Save(root, $"launcher-rail-{id}-{name}".ToLowerInvariant());
+            Rect at = OnScreen(root), over = OnScreen(button);
+            string places = $"{name} {id}: card {at}, button {over}, screen {screen.Bounds.Left},{screen.Bounds.Top},{screen.Bounds.Right},{screen.Bounds.Bottom}";
+            Assert.True(at.Left >= screen.Bounds.Left && at.Top >= screen.Bounds.Top && at.Right <= screen.Bounds.Right && at.Bottom <= screen.Bounds.Bottom, places);
+            at.Inflate(-1, -1);
+            Assert.False(at.IntersectsWith(over), places);
+            if (id == "Bookmarks")
+                foreach (var row in Inside<MenuItem>(card))
+                {
+                    Rect icon = OnScreen((FrameworkElement)row.Icon), words = OnScreen((FrameworkElement)row.Header);
+                    double gap = Math.Max(words.Left - icon.Right, icon.Left - words.Right);
+                    Assert.True(gap >= 5, $"{places}: {gap} between a picture and its name.");
+                }
+            card.IsOpen = false;
+            Pump(250);
+            Assert.True(launcher.IsUp, places + " closed the menu.");
+        }
+    }
+
+    private static Rect OnScreen(FrameworkElement part)
+        => new(part.PointToScreen(new Point()), part.PointToScreen(new Point(part.ActualWidth, part.ActualHeight)));
+
+    /// <summary>A pick is saved for the bar and the windows to follow, and its card stays open for the next one.</summary>
+    private static void CheckPicks(BarWindow bar, Launcher launcher)
+    {
+        void Click(string id) { Find(launcher, "LauncherRail" + id).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent)); Pump(350); }
+
+        Click("Theme");
+        var card = Card();
+        Assert.Equal("Dark", (string)Inside<RadioButton>(card).Single(radio => radio.IsChecked == true).Tag);
+        Assert.Equal(14, Inside<RadioButton>(card).Count());
+        Assert.Equal(8, Inside<Button>(card).Count());
+        Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "Blood").IsChecked = true;
+        Pump(50);
+        Assert.Equal(("Blood", 0, true), (Settings["Theme"], Inside<Button>(card).Count(), card.IsOpen));
+        Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "SE98").IsChecked = true;
+        Pump(50);
+        var green = Inside<Button>(card).Single(dot => AutomationProperties.GetName(dot) == "Green");
+        green.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert.Equal(("98SE", "Green", "on", true), (Settings["Theme"], Settings["98SEAccent"], green.Tag, card.IsOpen));
+        card.IsOpen = false;
+        Pump(250);
+
+        Click("Language");
+        card = Card();
+        Assert.Equal(28, Inside<RadioButton>(card).Count());
+        Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "De").IsChecked = true;
+        Assert.Equal(("De", true), (Settings["Locale"], card.IsOpen));
+        LocaleManager.Apply(Locale.De);   // as the bar does once it is saved
+        Pump(250);
+        Assert.Equal(("Design", true, true), (AutomationProperties.GetName(Find(launcher, "LauncherRailTheme")), card.IsOpen, launcher.IsUp));
+        LocaleManager.Apply(Locale.Ar);   // the bar turns around, and the menu with it
+        Pump(250);
+        Assert.Equal((false, false), (card.IsOpen, launcher.IsUp));
+        LocaleManager.Apply(Locale.EnUS);
+        Pump(100);
+
+        // A saved place that isn't there says so instead of opening something else.
+        Settings["Bookmarks"] = @":ThisPC:|C:\Windows|C:\KillerShell.Tests\not here";
+        LauncherScenario.Click(bar);
+        Click("Bookmarks");
+        card = Card();
+        Pump(1500);
+        var rows = card.Items.OfType<MenuItem>().ToList();
+        Assert.Equal([("This PC", true), ("Windows", true), ("not here", false)], rows.Select(row => (AutomationProperties.GetName(row), row.IsEnabled)));
+        card.IsOpen = false;
+        Pump(250);
+        Settings["Bookmarks"] = "";
+        LauncherScenario.Click(bar);
+        LauncherScenario.Click(bar);
+        Assert.Equal(Visibility.Collapsed, Find(launcher, "LauncherRailBookmarks").Visibility);
+        Settings.Clear();
     }
 
     private static void Open(DesktopNative.Screen screen, BarShape shape, Action<BarWindow, Launcher> check)

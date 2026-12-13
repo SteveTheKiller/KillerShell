@@ -240,6 +240,11 @@ namespace KillerShell.Shell
                 OpenRegistryEditor();   // RegistryEditorTabs.cs - singleton; fine even as the window's first tab
                 acted = true;
             }
+            else if (Array.Exists(args, a => string.Equals(a, "--new-document", StringComparison.OrdinalIgnoreCase)))
+            {
+                NewDocument();   // EditorTabs.cs - from the KillerShell menu (Desktop/LauncherRail.cs)
+                acted = true;
+            }
             else
             {
                 for (int i = 1; i < args.Length - 1; i++)

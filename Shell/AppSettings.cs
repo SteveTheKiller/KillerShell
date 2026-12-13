@@ -99,11 +99,13 @@ namespace KillerShell.Shell
         }
 
         /// <summary>Opens the window when KillerShell was started with --settings, as the KillerShell
-        /// taskbar's menu does.</summary>
+        /// taskbar's menu does, or the shortcuts card for --shortcuts.</summary>
         private void ApplyStartupSettings()
         {
             if (Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--settings", StringComparison.OrdinalIgnoreCase)))
                 Dispatcher.BeginInvoke(new Action(ShowAppSettings), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            else if (Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--shortcuts", StringComparison.OrdinalIgnoreCase)))
+                Dispatcher.BeginInvoke(new Action(() => Shortcuts_Click(this, new RoutedEventArgs())), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         }
 
         /// <summary>Clear all Data. Wipes every saved preference and the temp files extracted from

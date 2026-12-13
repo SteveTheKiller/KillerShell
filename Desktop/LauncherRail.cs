@@ -1,0 +1,251 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Media;
+using KillerFamily.Controls;
+using KillerShell.Services;
+using KillerShell.Shell;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>The sidebar rail's buttons, down the side of the KillerShell menu in the order the windows have them.
+    /// What a window would show in itself opens in a new one, and the rest are cards here.</summary>
+    internal sealed partial class Launcher
+    {
+        private const double RailWidth = 36;
+
+        // As the windows' theme menu lists them, which isn't the order they are numbered in.
+        private static readonly Theme[] Themes =
+        [
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Blood, Theme.Greed, Theme.Cyanotic,
+            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
+        ];
+
+        private readonly StackPanel _rail = new() { Width = RailWidth, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(Gap, 0, 0, Gap - 4) };
+        private readonly List<(Button Button, string Key)> _railNames = [];
+        private ContextMenu? _railCard;
+        private Locale _locale = LocaleManager.Current;
+        private FlowDirection _reads = LayoutDirection.Current;
+
+        private void BuildRail()
+        {
+            Rail("Bookmarks", 0xE734, "Str_TT_Bookmarks", OpenBookmarks);
+            Rail("NewDocument", 0xE70F, "Str_Rail_NewDoc", _ => OpenWindow("--new-document"));
+            BarCard.OnRightClick(Rail("Terminal", 0xE756, "Str_Ks_ScopeTerminal", _ => OpenTool("terminal")), OpenTerminals);
+            Rail("SystemTools", 0xE90F, "Str_TT_SystemTools", OpenSystemTools);
+            var keys = Rail("Shortcuts", '?', "Str_Help_Shortcuts", _ => OpenWindow("--shortcuts"));
+            ((TextBlock)keys.Content).FontFamily = new FontFamily("Consolas");
+            ((TextBlock)keys.Content).FontSize = 20;
+            Rail("Language", 0xF2B7, "Str_TT_Language", OpenLanguages);
+            Rail("Theme", 0xE790, "Str_TT_Theme", OpenThemes);
+            Rail("Settings", 0xE713, "Str_Settings_Title", _ => OpenTool("settings"));
+            LocaleManager.LocaleChanged += LanguageChanged;
+            Closed += (_, _) => LocaleManager.LocaleChanged -= LanguageChanged;
+        }
+
+        private Button Rail(string id, int glyph, string key, Action<Button> run)
+        {
+            var button = TopButton("LauncherRail" + id, glyph, key, run);
+            button.Margin = new Thickness(0, 0, 0, 4);
+            _railNames.Add((button, key));
+            _rail.Children.Add(button);
+            return button;
+        }
+
+        private void FillRail()
+        {
+            foreach (var (button, key) in _railNames)
+            {
+                button.ToolTip = WithoutShortcut(Text(key));
+                AutomationProperties.SetName(button, (string)button.ToolTip);
+            }
+            _rail.Children[0].Visibility = Places().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        /// <summary>The windows' tooltips end with a shortcut in parentheses that does nothing in this menu.</summary>
+        internal static string WithoutShortcut(string tip)
+        {
+            int at = tip.IndexOf('(');
+            return (at > 0 ? tip.Substring(0, at) : tip).Trim();
+        }
+
+        /// <summary>A language picked in the card here, or in a window, while this is up.</summary>
+        private void LanguageChanged() => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            if (_locale == LocaleManager.Current) return;
+            _locale = LocaleManager.Current;
+            bool turned = _reads != LayoutDirection.Current;
+            _reads = LayoutDirection.Current;
+            if (!IsUp) return;
+            if (turned)
+            {
+                // The bar turned around with the language, so this is at the wrong end of it now.
+                if (_railCard != null) _railCard.IsOpen = false;
+                Dismiss(giveBack: true);
+                return;
+            }
+            _tools = Tools();
+            Fill();
+        }));
+
+        private void OpenTool(string id)
+        {
+            var tool = _tools.First(tool => tool.Id == id);
+            Open(new LauncherRow(tool.Name, Tool: tool));
+        }
+
+        private void OpenWindow(string arguments)
+        {
+            Dismiss(giveBack: false);
+            BarMenu.Start("--new-window " + arguments);
+        }
+
+        private void OpenFolder(string folder)
+            => OpenWindow("--cwd \"" + folder + (folder.EndsWith("\\", StringComparison.Ordinal) ? "\\" : "") + "\"");   // C:\ needs its slash, and the quote needs it doubled
+
+        /// <summary>Beside the button, on the side the menu's own content is.</summary>
+        private void OpenBeside(ContextMenu card, Button button)
+        {
+            _railCard = card;
+            card.Closed += (_, _) => { if (_railCard == card) _railCard = null; };
+            CardBuilder.Open(card, button, keyboard: true, new Rect(button.ActualWidth, 0, 0, 0));
+        }
+
+        private void OpenTiles(Button button, string key, IEnumerable<LauncherTool> tools)
+        {
+            var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
+            card.Items.Add(CardBuilder.Header(Text(key)));
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Launcher",
+                [tools.Select(tool => new CardTile(char.ConvertFromUtf32(tool.Glyph), tool.Name, null, () => Open(new LauncherRow(tool.Name, Tool: tool))))]), new Thickness(0)));
+            OpenBeside(card, button);
+        }
+
+        private void OpenSystemTools(Button button)
+        {
+            string[] ids = ["processes", "performance", "storage", "pcsettings", "registry", "eventviewer"];
+            OpenTiles(button, "Str_TT_SystemTools", ids.Select(id => _tools.First(tool => tool.Id == id)));
+        }
+
+        private void OpenTerminals()
+            => OpenTiles(_railNames.First(entry => entry.Key == "Str_Ks_ScopeTerminal").Button, "Str_Ks_ScopeTerminal",
+                _tools.Where(tool => tool.Id.StartsWith("shell:", StringComparison.Ordinal)));
+
+        // ── Bookmarks ───────────────────────────────────────────────────────────────────────────
+
+        /// <summary>The saved places, or the ones a window starts with when none were ever saved.</summary>
+        private IReadOnlyList<string> Places()
+            => _saved("Bookmarks") is { } saved ? SavedBookmarks.Paths(saved)
+                : [Shell.MainWindow.ThisPc, Shell.MainWindow.RecycleBin, Environment.GetFolderPath(Environment.SpecialFolder.UserProfile)];
+
+        private void OpenBookmarks(Button button)
+        {
+            var menu = new ContextMenu();
+            var rows = new Dictionary<string, MenuItem>(StringComparer.OrdinalIgnoreCase);
+            foreach (string path in Places())
+            {
+                var place = new Bookmark { Path = path };
+                var row = new MenuItem
+                {
+                    // A menu's icon column is as wide as a picture, so the space between the two is the name's.
+                    Header = new TextBlock { Text = BidiText.Isolate(place.NameLabel), Margin = new Thickness(6, 0, 0, 0) },
+                    Icon = new Image { Width = 16, Height = 16, Source = place.Icon },
+                    ToolTip = place.Tip,
+                };
+                AutomationProperties.SetName(row, place.NameLabel);
+                row.Click += (_, _) => OpenFolder(path);
+                menu.Items.Add(row);
+                if (!Shell.MainWindow.IsPlaceSentinel(path)) rows[path] = row;
+            }
+            OpenBeside(menu, button);
+
+            // A share that is switched off takes a while to say so, and the menu doesn't wait for it.
+            Task.Run(() => SavedBookmarks.Live([.. rows.Keys], paths => Reachability.Reachable(paths, Directory.Exists, TimeSpan.FromSeconds(1))))
+                .ContinueWith(checking => Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    foreach (var missing in rows.Where(row => !checking.Result.Contains(row.Key)))
+                    {
+                        missing.Value.IsEnabled = false;
+                        missing.Value.ToolTip = new Bookmark { Path = missing.Key, Unreachable = true }.Tip;
+                        ToolTipService.SetShowOnDisabled(missing.Value, true);
+                    }
+                })), TaskContinuationOptions.OnlyOnRanToCompletion);
+        }
+
+        // ── Language and theme ──────────────────────────────────────────────────────────────────
+
+        // Both stay open after a pick, as the windows' own do. Nothing is applied here: the bar follows what is saved
+        // (Bars.CatchUp), and this menu is part of the bar.
+
+        private void OpenLanguages(Button button)
+            => OpenBeside(Panel(Shell.MainWindow.LanguageRows(locale => _save("Locale", locale.ToString()))), button);
+
+        private void OpenThemes(Button button)
+        {
+            var chosen = ThemeManager.Current;
+            var accents = new StackPanel { Margin = new Thickness(8, 0, 0, 0) };
+            var names = new StackPanel { MinWidth = 150 };
+            foreach (var theme in Themes)
+            {
+                var radio = new RadioButton
+                {
+                    Style = (Style)FindResource("ThemeRadio"), GroupName = "LauncherTheme", Content = Text("Str_Theme_" + theme),
+                    IsChecked = theme == chosen, Tag = theme.ToString(),
+                };
+                radio.Checked += (_, _) =>
+                {
+                    chosen = theme;
+                    _save("Theme", theme == Theme.SE98 ? "98SE" : theme.ToString());   // as ThemeManager saves it
+                    Shell.MainWindow.AnnounceTheme();
+                    ShowAccents();
+                };
+                names.Children.Add(radio);
+            }
+            ((FrameworkElement)names.Children[names.Children.Count - 1]).Margin = new Thickness(0);
+
+            void ShowAccents()
+            {
+                accents.Children.Clear();
+                if (!ThemeManager.SupportsAccents(chosen)) return;
+                var family = chosen;
+                string key = BarAccent.KeyOf(family), current = _saved(key) ?? ThemeManager.AccentChoiceFor(family).ToString();
+                foreach (var (accent, hex) in Shell.MainWindow.StripColorsFor(family))
+                {
+                    var dot = new Shell.MainWindow.AccentDot
+                    {
+                        Style = (Style)FindResource("CardSwatch"), Background = Shell.MainWindow.AccentStripBrush(family, accent, hex),
+                        Tag = accent.ToString() == current ? "on" : null, ToolTip = Text("Str_Color_" + accent),
+                    };
+                    AutomationProperties.SetName(dot, Text("Str_Color_" + accent));
+                    dot.Click += (_, _) =>
+                    {
+                        _save(key, accent.ToString());
+                        Shell.MainWindow.AnnounceTheme();
+                        foreach (Button other in accents.Children) other.Tag = other == dot ? "on" : null;
+                    };
+                    accents.Children.Add(dot);
+                }
+            }
+            ShowAccents();
+
+            var both = new StackPanel { Orientation = Orientation.Horizontal };
+            both.SetResourceReference(MarginProperty, "ThemeFlyoutInnerMargin");
+            both.Children.Add(names);
+            both.Children.Add(accents);
+            OpenBeside(Panel(both), button);
+        }
+
+        private ContextMenu Panel(FrameworkElement content)
+        {
+            var card = CardBuilder.Menu();
+            card.MinWidth = 0;
+            card.MaxWidth = double.PositiveInfinity;
+            card.Items.Add(new MenuItem { Header = content, StaysOpenOnClick = true, Style = (Style)FindResource("PanelMenuItem") });
+            return card;
+        }
+    }
+}

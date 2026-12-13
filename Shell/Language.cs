@@ -59,6 +59,18 @@ namespace KillerShell.Shell
         private void BuildLanguageMenu(ContextMenu menu)
         {
             menu.Items.Clear();
+            // PanelMenuItem is the gutter-free container for custom menu panels, as in KillerUI.
+            menu.Items.Add(new MenuItem
+            {
+                Header = LanguageRows(PickLanguage),
+                StaysOpenOnClick = true,
+                Style = (Style)FindResource("PanelMenuItem"),
+            });
+        }
+
+        /// <summary>Every language to pick from, for this menu and the one in the KillerShell menu (Desktop/LauncherRail.cs).</summary>
+        internal static FrameworkElement LanguageRows(Action<Locale> pick)
+        {
             var current = LocaleManager.Current;
 
             // KillerUI's language menu: each hover row sits 8px from the card's outer edge, and the
@@ -126,52 +138,42 @@ namespace KillerShell.Shell
                 var radio = new RadioButton
                 {
                     GroupName = "LangGroup",
-                    Style = (Style)FindResource("ThemeRadio"),
+                    Style = (Style)Application.Current.FindResource("ThemeRadio"),
                     Content = grid,
                     IsChecked = loc == current,
                     Tag = loc.ToString(),
                 };
-                radio.Checked += Lang_Checked;
+                radio.Checked += (_, _) => pick(loc);
                 (index++ < half ? left : right).Children.Add(radio);
             }
             // The rows' 8px gap is for between rows; under the last one it would double the bottom edge.
             foreach (var column in new[] { left, right })
                 if (column.Children.Count > 0 && column.Children[column.Children.Count - 1] is FrameworkElement last)
                     last.Margin = new Thickness(last.Margin.Left, last.Margin.Top, last.Margin.Right, 0);
-
-            // PanelMenuItem is the gutter-free container for custom menu panels, as in KillerUI.
-            menu.Items.Add(new MenuItem
-            {
-                Header = columns,
-                StaysOpenOnClick = true,
-                Style = (Style)FindResource("PanelMenuItem"),
-            });
+            return columns;
         }
 
-        private void Lang_Checked(object sender, RoutedEventArgs e)
+        private void PickLanguage(Locale loc)
         {
-            if (sender is RadioButton rb && rb.Tag is string tag && Enum.TryParse<Locale>(tag, out var loc))
-            {
-                var before = LayoutDirection.Current;
-                LocaleManager.Apply(loc);
-                RelocalizeDynamicUi();
-                // The family rule: the menu stays open after a pick, so languages can be compared without reopening
-                // it. The window turns with the language, but the open menu is a popup of its own that keeps its old
-                // direction and corner, so a pick across reading directions turns it and places it again on the
-                // rail's new side, still open. It is never closed and reopened for this: reopened under the click
-                // that picked, it came back on screen with IsOpen already false, so nothing could close it.
-                if (LayoutDirection.Current != before && LangMenu.IsOpen)
-                    Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
-                    {
-                        if (!LangMenu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
-                        LangMenu.FlowDirection = LayoutDirection.Current;
-                        FlyoutPlacement.UsePane(PaneHost, _treeRight ? SidebarSide.Right : SidebarSide.Left);
-                        FlyoutPlacement.Attach(LangMenu, null);
-                        // A popup works out its place again whenever an offset changes.
-                        LangMenu.HorizontalOffset = 1;
-                        LangMenu.HorizontalOffset = 0;
-                    });
-            }
+            var before = LayoutDirection.Current;
+            LocaleManager.Apply(loc);
+            RelocalizeDynamicUi();
+            // The family rule: the menu stays open after a pick, so languages can be compared without reopening
+            // it. The window turns with the language, but the open menu is a popup of its own that keeps its old
+            // direction and corner, so a pick across reading directions turns it and places it again on the
+            // rail's new side, still open. It is never closed and reopened for this: reopened under the click
+            // that picked, it came back on screen with IsOpen already false, so nothing could close it.
+            if (LayoutDirection.Current != before && LangMenu.IsOpen)
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, () =>
+                {
+                    if (!LangMenu.IsOpen) return;   // closed meanwhile (Esc, a click away): leave it closed
+                    LangMenu.FlowDirection = LayoutDirection.Current;
+                    FlyoutPlacement.UsePane(PaneHost, _treeRight ? SidebarSide.Right : SidebarSide.Left);
+                    FlyoutPlacement.Attach(LangMenu, null);
+                    // A popup works out its place again whenever an offset changes.
+                    LangMenu.HorizontalOffset = 1;
+                    LangMenu.HorizontalOffset = 0;
+                });
         }
 
         /// <summary>Look up a localized string; falls back to the key name if missing.</summary>

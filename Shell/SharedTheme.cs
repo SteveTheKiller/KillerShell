@@ -47,9 +47,13 @@ namespace KillerShell.Shell
             if (ThemeManager.SupportsAccents(theme))
                 ThemeManager.SetSetting(ThemeAccentRules.SettingKey(family), ThemeManager.AccentChoiceFor(theme).ToString());
             ThemeManager.SetSetting("FilmGrain", FilmGrain.Enabled ? "1" : "0");
-            PostMessage(AllTopLevelWindows, WM_KS_THEMECHANGED,
-                new IntPtr(System.Diagnostics.Process.GetCurrentProcess().Id), IntPtr.Zero);
+            AnnounceTheme();
         }
+
+        /// <summary>Tells every window that another look was saved. Each one follows only while the box is ticked.</summary>
+        internal static void AnnounceTheme()
+            => PostMessage(AllTopLevelWindows, WM_KS_THEMECHANGED,
+                new IntPtr(System.Diagnostics.Process.GetCurrentProcess().Id), IntPtr.Zero);
 
         /// <summary>Another window changed its theme. Quick changes in a row arrive as one.</summary>
         private void ThemeArrived(IntPtr sender)

@@ -384,7 +384,7 @@ namespace KillerShell.Shell
             [(Accent.Red, "#D7263D"), (Accent.Orange, "#EE7B22"), (Accent.Yellow, "#EED500"), (Accent.Green, "#7A9A3A"),
              (Accent.Teal, "#1E9A96"), (Accent.Blue, "#3A6FD0"), (Accent.Purple, "#8A4CC2"), (Accent.Magenta, "#E4588E")];
 
-        private static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
+        internal static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Theme.Light => LightStripColors,
             Theme.Black => BlackStripColors,
@@ -406,7 +406,7 @@ namespace KillerShell.Shell
         // gradient, read from that accent's theme file. 98SE keeps its flat Win98 swatches.
         private static readonly Dictionary<(Theme, Accent), Brush> AccentStripBrushes = [];
 
-        private static Brush AccentStripBrush(Theme family, Accent accent, string flatHex)
+        internal static Brush AccentStripBrush(Theme family, Accent accent, string flatHex)
         {
             if (AccentStripBrushes.TryGetValue((family, accent), out var cached)) return cached;
             Brush brush;
