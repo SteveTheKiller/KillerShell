@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The three pane buttons in the footer are gone. F10 splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
 - With two or more panes, each one shows its tab strip, even for a single tab.
 - Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
+- In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
 - On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
 
 ### Added
