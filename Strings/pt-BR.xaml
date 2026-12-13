@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Taskbar_Unpin">Desafixar da barra de tarefas</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Fechar todas as janelas</sys:String>
     <sys:String x:Key="Str_Settings_General">Geral</sys:String>
+    <sys:String x:Key="Str_Settings_FolderColor">Cor das pastas</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Comportamento</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Associações de arquivo</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Adiciona o KillerShell a “Abrir com”, Aplicativos padrão e ao menu de clique com o botão direito das pastas.</sys:String>

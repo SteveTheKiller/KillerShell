@@ -537,6 +537,7 @@
     <sys:String x:Key="Str_Taskbar_Unpin">برداشتن سنجاق از نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">بستن همه پنجره‌ها</sys:String>
     <sys:String x:Key="Str_Settings_General">عمومی</sys:String>
+    <sys:String x:Key="Str_Settings_FolderColor">رنگ پوشه‌ها</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">رفتار</sys:String>
     <sys:String x:Key="Str_Settings_Associations">وابستگی فایل‌ها</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">KillerShell را به Open with، Default apps و منوی کلیک راست پوشه‌ها اضافه می‌کند.</sys:String>

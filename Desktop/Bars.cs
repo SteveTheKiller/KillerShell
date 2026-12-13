@@ -93,7 +93,9 @@ namespace KillerShell.Desktop
         private static void CatchUp()
         {
             string saved = Saved();
-            if (saved != _look)
+            bool folders = FolderColors.Refresh();
+            if (saved == _look) { if (folders) Desks.Redraw(); }
+            else
             {
                 _look = saved;
                 LocaleManager.Initialize();

@@ -336,7 +336,7 @@ public static class TaskbarSettingsScenario
     }
 
     /// <summary>As a screen reader is told.</summary>
-    private static bool IsOn(Button dot)
+    internal static bool IsOn(Button dot)
         => ((System.Windows.Automation.Provider.IToggleProvider)System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(dot)
             .GetPattern(System.Windows.Automation.Peers.PatternInterface.Toggle)).ToggleState == ToggleState.On;
 
@@ -350,7 +350,7 @@ public static class TaskbarSettingsScenario
     }
 
     /// <summary>App Settings is modal, so what looks at it runs from inside and then closes it.</summary>
-    private static void Open(MainWindow window, Action<AppSettingsDialog> look)
+    internal static void Open(MainWindow window, Action<AppSettingsDialog> look)
     {
         Exception? failed = null;
         window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
@@ -369,7 +369,7 @@ public static class TaskbarSettingsScenario
         if (failed != null) throw new Xunit.Sdk.XunitException(failed.ToString());
     }
 
-    private static void Save(Window dialog, string name)
+    internal static void Save(Window dialog, string name)
     {
         var picture = Picture(dialog, 1);
         Write(dialog.FlowDirection == FlowDirection.RightToLeft ? new TransformedBitmap(picture, new ScaleTransform(-1, 1)) : picture, name);

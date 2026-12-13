@@ -56,7 +56,8 @@
          Generated from brand\icons: each is cropped to its ink, squared and written at 128px,
          which covers the 20px draw size up to the 250% app-scale ceiling and gives folders the
          same optical weight as the tool icons (the source folder art carries 70px of padding the
-         others do not). Regenerate rather than hand-editing anything in Resources\icons. -->
+         others do not). Regenerate rather than hand-editing anything in Resources\icons. The
+         folders in other colors are in here too, made by scripts\make-folder-colors.py. -->
     <Resource Include="Resources\icons\*.png" />
     <!-- The period icon pack the 98SE theme draws from, same 24 filenames as the brand pack above
          so IconCache only has to swap a path prefix. Chicago95 art (GPL-3.0+/MIT), upscaled 5x

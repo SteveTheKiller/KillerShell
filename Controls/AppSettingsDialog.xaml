@@ -345,6 +345,11 @@
                                 <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
+                        <!-- Filled by Shell/FolderColorPicker.cs. -->
+                        <StackPanel x:Name="FolderColorRows" Margin="0,10,0,0">
+                            <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsHeading}"/>
+                            <WrapPanel x:Name="FolderColorDots"/>
+                        </StackPanel>
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">

@@ -536,6 +536,7 @@
     <sys:String x:Key="Str_Taskbar_Unpin">Løsne fra oppgavelinjen</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Lukk alle vinduer</sys:String>
     <sys:String x:Key="Str_Settings_General">Generelt</sys:String>
+    <sys:String x:Key="Str_Settings_FolderColor">Mappefarge</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Virkemåte</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Filtilknytninger</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Legger KillerShell til i «Åpne med», Standardapper og høyreklikkmenyen for mapper.</sys:String>

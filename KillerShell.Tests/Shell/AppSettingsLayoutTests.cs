@@ -52,6 +52,7 @@ namespace KillerShell.Tests.Shell
                 box => Assert.Equal("{StaticResource SettingsCheck}", (string?)box.Attribute("Style")));
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
+            Assert.Same(Named(dialog, "BehaviorRows").ElementsAfterSelf().First(), Named(dialog, "FolderColorRows"));
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
             Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", "DesktopBox", "TaskbarAllWindows", "TaskbarWinKey", "TaskbarWinR" });

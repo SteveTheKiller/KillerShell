@@ -92,6 +92,8 @@ namespace KillerShell.Shell
                 dlg.ConfirmFolderDeleteBox.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
             }
             finally { _showingChoices = false; }
+            FolderColorChanged();                                  // FolderColorPicker.cs, back to black after Clear all Data
+            ShowFolderColors(dlg);
             SyncTaskbarRows();
             SyncAssocCard();                                       // AssociationsCard.cs
         }

@@ -72,7 +72,7 @@ namespace KillerShell.Shell
             // rather than at the field, because the field initializer runs before
             // InitializeComponent and this has to read the palette App already loaded
             // (App.xaml.cs calls ThemeManager.Initialize before the window is constructed).
-            _iconPackFlat = FlatChrome;   // Chrome.cs
+            _iconLook = Services.IconCache.Look;
             Services.ThemeManager.ThemeChanged += () =>
             {
                 RebuildFlyoutCards();                            // ThemeFlyout.cs
@@ -281,13 +281,14 @@ namespace KillerShell.Shell
             // needed is gone along with the Popup.
         }
 
-        /// <summary>Whether the icon art on screen came from the flat theme's pack. Seeded in the
+        /// <summary>What the icon art on screen was drawn from (IconCache.Look). Seeded in the
         /// constructor and only ever written by RepaintIcons below.</summary>
-        private bool _iconPackFlat;
+        private string _iconLook;
 
         /// <summary>
         /// Redraw every surface that gets its art from IconCache, after a theme change has moved
-        /// the app between the brand pack and the period 98 pack (IconCache.Pack).
+        /// the app between the brand pack and the period 98 pack (IconCache.Pack), or the folders
+        /// have another color (FolderColorPicker.cs).
         ///
         /// Needed because IconCache is asked through value converters and one-way bindings on the
         /// row objects. Nothing about a row CHANGES when the theme does - the same folder is still
@@ -313,9 +314,9 @@ namespace KillerShell.Shell
         /// </summary>
         private void RepaintIcons()
         {
-            bool flat = FlatChrome;              // Chrome.cs - the only thing IconCache.Pack reads
-            if (flat == _iconPackFlat) return;   // same art either side of the switch
-            _iconPackFlat = flat;
+            string look = Services.IconCache.Look;
+            if (look == _iconLook) return;   // same art either side of the switch
+            _iconLook = look;
 
             // Per pane: the listing and the tab strip both live on FilePane. The ones put away are
             // included - refreshing them costs nothing and means the icons are already right the
@@ -328,6 +329,7 @@ namespace KillerShell.Shell
                     pane.TabStrip?.Items.Refresh();
                 }
                 catch { /* a list mid-rebuild refuses Refresh; the rebuild draws the new art anyway */ }
+                if (pane.RecentsBtn?.Content is Image recents) recents.Source = Services.IconCache.RecentsArt;
             }
 
             // Window-level: the tree and the saved locations are shared by every pane.

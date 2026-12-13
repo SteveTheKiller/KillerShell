@@ -537,6 +537,7 @@
     <sys:String x:Key="Str_Taskbar_Unpin">إزالة التثبيت من شريط المهام</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">إغلاق كل النوافذ</sys:String>
     <sys:String x:Key="Str_Settings_General">عام</sys:String>
+    <sys:String x:Key="Str_Settings_FolderColor">لون المجلدات</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ارتباطات الملفات</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">يضيف KillerShell إلى فتح باستخدام والتطبيقات الافتراضية وقائمة النقر بزر الماوس الأيمن للمجلد.</sys:String>

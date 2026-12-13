@@ -73,6 +73,9 @@ namespace KillerShell.Services
         /// </summary>
         private static string Pack => MainWindow.FlatChrome ? "98/" : string.Empty;
 
+        /// <summary>Changes whenever the art does: the period pack, or the brand pack in a folder color.</summary>
+        internal static string Look => MainWindow.FlatChrome ? "98" : FolderColors.Current;
+
         public static ImageSource? Art(string name, int pixels = 16)
         {
             string pack = Pack;
@@ -83,7 +86,9 @@ namespace KillerShell.Services
             // missing resource costs one failed load rather than one per frame. Keying the pack in
             // lets both sets sit in the cache at once, so switching theme and back does not redecode
             // and cannot hand back the other theme's art.
-            string key = pack + (small ? "small_" : string.Empty) + name;
+            // A folder in a color is a file of its own (FolderColors.cs), so it has a key of its own too.
+            string file = pack.Length > 0 ? pack + name : FolderColors.FileOf(name, FolderColors.Current);
+            string key = small ? pack + "small_" + name : file;
 
             lock (ArtCache)
             {
@@ -91,12 +96,12 @@ namespace KillerShell.Services
 
                 // Native small artwork retains details lost by shrinking dithered 32px art.
                 var img = small ? Load(pack + "small_" + name) : null;
-                img ??= Load(pack + name);
+                img ??= Load(file);
 
                 // A 98 pack that is missing one of the names falls back to the brand art rather
                 // than drawing blank. Nothing is missing today; this is so adding a 25th brand icon
                 // cannot silently break the flat theme before its period version is drawn.
-                if (img == null && pack.Length > 0) img = Load(name);
+                if (img == null && file != name) img = Load(name);
 
                 ArtCache[key] = img;
                 return img;
@@ -118,7 +123,7 @@ namespace KillerShell.Services
             catch { return null; }     // missing or unreadable - the caller caches the null
         }
 
-        /// <summary>The recents button's art, bound straight from FilePane.xaml.</summary>
+        /// <summary>The recents button's art, read once by FilePane.xaml and again by MainWindow.RepaintIcons.</summary>
         public static ImageSource? RecentsArt => Art("recents_icon");
 
         // Properties, NOT static readonly fields. A field would resolve the pack once at type
