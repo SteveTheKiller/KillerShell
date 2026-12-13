@@ -280,7 +280,10 @@ namespace KillerShell.Shell
             else
             {
                 // No progress dialog: the shell owns this one and shows its own if it is slow.
+                var since = DateTime.UtcNow;
                 var r = FileOps.Recycle(paths);
+                // Some can go before the shell refuses the rest, so undo is told about the ones that did.
+                Undoable.Push(UndoKind.Delete, [.. paths.Where(p => !File.Exists(p) && !Directory.Exists(p)).Select(p => FileChange.Recycled(p.TrimEnd('\\'), since))]);
 
                 // The shell's Access Denied box is suppressed now (FOF_NOERRORUI), so a refusal
                 // arrives as a flag and is answered in our own dialog instead. Skipping the
@@ -328,8 +331,9 @@ namespace KillerShell.Shell
             _ = RefreshAfterFileOp();
 
             // Straight into a rename, the way Explorer does - a folder called "New folder" is
-            // never what anyone wanted, it is just the fastest way to get to naming one.
-            RenamePath(made);
+            // never what anyone wanted, it is just the fastest way to get to naming one. Making it and
+            // naming it is one thing to undo.
+            Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(made) ?? made)]);
         }
 
         internal void RenameSelection()
@@ -345,17 +349,25 @@ namespace KillerShell.Shell
 
         private void RenamePath(string path)
         {
+            if (AskForName(path) is { } renamed && !string.Equals(path, renamed, StringComparison.Ordinal))
+                Undoable.Push(UndoKind.Rename, [FileChange.Moved(path, renamed, Directory.Exists(renamed))]);
+        }
+
+        /// <summary>Asks for a new name and gives it. Returns the new path, or null when nothing was renamed.</summary>
+        private string? AskForName(string path)
+        {
             var dlg = new RenameDialog(Path.GetFileName(path)) { Owner = this };
             dlg.ShowDialog();
-            if (!dlg.Confirmed) return;
+            if (!dlg.Confirmed) return null;
 
             string? err = FileOps.Rename(path, dlg.NewName);
-            if (err != null) { SetTabStatusKey(_active, "Str_Status_RenameFailed", LocReason(err)); return; }
+            if (err != null) { SetTabStatusKey(_active, "Str_Status_RenameFailed", LocReason(err)); return null; }
 
             // A nickname follows its item to the new name (Services/Nicknames.cs).
-            string? dir = Path.GetDirectoryName(path.TrimEnd('\\'));
-            if (dir != null) Services.Nicknames.Move(path, Path.Combine(dir, dlg.NewName));
+            string renamed = Path.Combine(Path.GetDirectoryName(path.TrimEnd('\\')) ?? "", dlg.NewName);
+            Services.Nicknames.Move(path, renamed);
             _ = RefreshAfterFileOp();
+            return renamed;
         }
 
         // ── Shared plumbing ──────────────────────────────────────
@@ -364,6 +376,7 @@ namespace KillerShell.Shell
         {
             var tab = _active;
             var r = FileOpDialog.CopyOrMove(this, sources, target, move);
+            Undoable.Push(move ? UndoKind.Move : UndoKind.Copy, r.Changes);   // UndoFiles.cs
             await RefreshAfterFileOp();
 
             // The watcher only follows the focused pane, so the other pane sat stale when it was

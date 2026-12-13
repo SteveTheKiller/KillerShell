@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Cancelado tras {0} elemento(s)</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} hechos, {1} fallidos</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Eso no funcionó</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Deshacer copia</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Deshacer movimiento</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Deshacer cambio de nombre</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Deshacer nueva carpeta</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Deshacer eliminación</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} deshechos, {1} sin tocar porque algo cambió después</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">No se pudo renombrar - {0}</sys:String>
 
     <!-- Menu contextual de operaciones de archivo -->

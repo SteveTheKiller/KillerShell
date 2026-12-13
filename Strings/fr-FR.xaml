@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Annulé après {0} élément(s)</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} traité(s), {1} en échec</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Cela n'a pas fonctionné</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Annuler la copie</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Annuler le déplacement</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Annuler le changement de nom</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Annuler le nouveau dossier</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Annuler la suppression</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} annulé(s), {1} laissé(s) en l'état, car quelque chose a changé depuis</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Renommage impossible - {0}</sys:String>
 
     <!-- Menu contextuel des operations sur les fichiers -->

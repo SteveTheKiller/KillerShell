@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Dibatalkan setelah {0} item</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} selesai, {1} gagal</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Itu tidak berhasil</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Urungkan salin</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Urungkan pindah</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Urungkan ganti nama</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Urungkan folder baru</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Urungkan hapus</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} diurungkan, {1} dibiarkan karena ada yang berubah setelahnya</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Tidak dapat mengganti nama - {0}</sys:String>
 
     <!-- File-operation context menu -->

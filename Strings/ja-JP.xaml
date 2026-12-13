@@ -495,6 +495,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} 件で中止しました</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} 件完了、{1} 件失敗</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">実行できませんでした</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">コピーを元に戻す</sys:String>
+    <sys:String x:Key="Str_Undo_Move">移動を元に戻す</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">名前の変更を元に戻す</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">新しいフォルダーを元に戻す</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">削除を元に戻す</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} 件を元に戻しました。{1} 件はその後に変更があったため、そのままです</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">名前を変更できません - {0}</sys:String>
 
     <!-- ファイル操作のコンテキストメニュー -->

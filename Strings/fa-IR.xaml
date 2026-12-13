@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">پس از {0} مورد لغو شد</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} انجام شد، {1} ناموفق بود</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">انجام نشد</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">واگرد کپی</sys:String>
+    <sys:String x:Key="Str_Undo_Move">واگرد انتقال</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">واگرد تغییر نام</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">واگرد پوشه جدید</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">واگرد حذف</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} مورد واگرد شد، {1} مورد دست‌نخورده ماند چون پس از آن چیزی تغییر کرده است</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">تغییر نام ممکن نشد - {0}</sys:String>
 
     <!-- File-operation context menu -->

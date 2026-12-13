@@ -277,6 +277,11 @@ namespace KillerShell.Shell
                     EnglishText(item.LabelKey), item.Keywords, ShortcutKeysFor(item.ShortcutLabel), run[item.Id]))
                 .ToList();
 
+            // Named for what it would undo, so it can't be taken for the text editor's Undo.
+            if (Undoable.Next is { } last)
+                entries.Add(new ToolSearchEntry("undo", "File", Loc(UndoLabelKey(last)), EnglishText(UndoLabelKey(last)),
+                    "undo revert take back restore copy move rename new folder delete", run: () => _ = UndoFiles()));
+
             // The shells this computer has, as the rail's terminal card lists them, ahead of the
             // fixed terminal rows. The default one answers to plain "terminal".
             string? folder = _active?.LaunchProfile?.BrowsePath(_active.CurrentFolder) ?? _active?.CurrentFolder;

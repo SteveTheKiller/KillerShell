@@ -674,6 +674,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Avbrutt etter {0} element(er)</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} ferdig, {1} mislyktes</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Det fungerte ikke</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Angre kopiering</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Angre flytting</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Angre navneendring</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Angre ny mappe</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Angre sletting</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} angret, {1} står urørt fordi noe er endret siden</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Kunne ikke gi nytt navn - {0}</sys:String>
 
     <!-- File-operation context menu -->

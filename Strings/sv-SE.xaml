@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Avbröts efter {0} objekt</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} klara, {1} misslyckades</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Det fungerade inte</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Ångra kopiering</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Ångra flytt</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Ångra namnbyte</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Ångra ny mapp</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Ångra borttagning</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} ångrade, {1} lämnade som de är eftersom något har ändrats sedan dess</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Det gick inte att byta namn - {0}</sys:String>
 
     <!-- File-operation context menu -->

@@ -1,0 +1,293 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Services
+{
+    /// <summary>Undo against real files in a temp folder. What gets recycled goes to a folder beside them, never to the real bin.</summary>
+    public sealed class FileUndoTests : IDisposable
+    {
+        private readonly string _root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "ks-undo-" + Guid.NewGuid().ToString("N"))).FullName;
+        private readonly string _from, _to;
+        private readonly PretendBin _bin;
+
+        public FileUndoTests()
+        {
+            _from = Folder("from");
+            _to = Folder("to");
+            _bin = new PretendBin(Folder("bin"));
+        }
+
+        public void Dispose() => Directory.Delete(_root, true);
+
+        [Fact]
+        public void ACopyGoesToTheBinAndTheOriginalsStay()
+        {
+            string file = Write(_from, "a.txt", "a"), folder = Folder(@"from\album");
+            Write(folder, "b.txt", "b");
+            Write(Folder(@"from\album\deep"), "c.txt", "c");
+
+            var undone = Undo(UndoKind.Copy, Copy(file, folder));
+
+            Assert.Equal(3, undone.Succeeded);
+            Assert.Empty(undone.Failed);
+            Assert.Empty(Directory.GetFileSystemEntries(_to));
+            Assert.Equal(["a", "b", "c"], AllText(_from));
+            // The copied folder went in one piece, as a person would have deleted it.
+            Assert.Equal([Path.Combine(_to, "a.txt"), Path.Combine(_to, "album")], _bin.Recycled.OrderBy(path => path));
+        }
+
+        [Fact]
+        public void WhatChangedSinceTheCopyIsLeftAlone()
+        {
+            string folder = Folder(@"from\album");
+            Write(folder, "kept.txt", "k");
+            Write(folder, "edited.txt", "e");
+            var copy = Copy(folder);
+            string album = Path.Combine(_to, "album");
+            Write(album, "edited.txt", "edited since");
+            Write(album, "mine.txt", "made since");
+
+            var undone = Undo(UndoKind.Copy, copy);
+
+            Assert.Equal(1, undone.Succeeded);
+            Assert.Equal(Path.Combine(album, "edited.txt"), Assert.Single(undone.Failed).Path);
+            Assert.Equal(["edited since", "made since"], AllText(album));
+        }
+
+        [Fact]
+        public void ACopyThatReplacedAFileCannotBeUndone()
+        {
+            string file = Write(_from, "a.txt", "new");
+            Write(_to, "a.txt", "old");
+            var copy = FileOps.CopyOrMove([file], _to, false, _ => ConflictChoice.Replace, _ => { }, CancellationToken.None);
+            var stack = new UndoStack();
+
+            stack.Push(UndoKind.Copy, copy.Changes);
+
+            Assert.Null(stack.Next);
+            Assert.Equal("new", File.ReadAllText(Path.Combine(_to, "a.txt")));
+        }
+
+        [Fact]
+        public void AMoveGoesBackWhereItWas()
+        {
+            string file = Write(_from, "a.txt", "a"), folder = Folder(@"from\album");
+            Write(folder, "b.txt", "b");
+            Write(_to, "a.txt", "already here");
+            var move = FileOps.CopyOrMove([file], _to, true, _ => ConflictChoice.KeepBoth, _ => { }, CancellationToken.None);
+            var second = Move(folder);
+
+            Undo(UndoKind.Move, second);
+            var undone = Undo(UndoKind.Move, move);
+
+            Assert.Equal(1, undone.Succeeded);
+            Assert.Equal([file], undone.SucceededTargets);
+            Assert.Equal(["a", "b"], AllText(_from));
+            Assert.Equal(["already here"], AllText(_to));
+            Assert.Empty(_bin.Recycled);
+        }
+
+        [Fact]
+        public void AMoveToAnotherDriveBringsItsEmptyFoldersBackToo()
+        {
+            string folder = Folder(@"from\album");
+            Write(folder, "b.txt", "b");
+            Folder(@"from\album\empty");
+            var move = FileOps.CopyOrMove([folder], _to, true, _ => ConflictChoice.Cancel, _ => { }, CancellationToken.None, File.Replace,
+                (_, _) => throw new IOException("another drive", unchecked((int)0x80070011)));
+            Assert.False(Directory.Exists(folder));
+
+            var undone = Undo(UndoKind.Move, move);
+
+            Assert.Empty(undone.Failed);
+            Assert.True(Directory.Exists(Path.Combine(folder, "empty")));
+            Assert.Equal("b", File.ReadAllText(Path.Combine(folder, "b.txt")));
+            Assert.Empty(Directory.GetFileSystemEntries(_to));
+        }
+
+        [Fact]
+        public void AMoveMergedIntoAFolderTakesBackOnlyItsOwn()
+        {
+            string folder = Folder(@"from\album");
+            Write(folder, "b.txt", "b");
+            Write(Folder(@"to\album"), "theirs.txt", "theirs");
+            var move = FileOps.CopyOrMove([folder], _to, true, _ => ConflictChoice.Replace, _ => { }, CancellationToken.None);
+
+            Undo(UndoKind.Move, move);
+
+            Assert.Equal(["b"], AllText(_from));
+            Assert.Equal(["theirs"], AllText(_to));
+        }
+
+        [Fact]
+        public void NothingIsMovedBackOverAFileMadeSince()
+        {
+            string file = Write(_from, "a.txt", "a");
+            var move = Move(file);
+            Write(_from, "a.txt", "made since");
+
+            var undone = Undo(UndoKind.Move, move);
+
+            Assert.Equal(0, undone.Succeeded);
+            Assert.Equal(Path.Combine(_to, "a.txt"), Assert.Single(undone.Failed).Path);
+            Assert.Equal("made since", File.ReadAllText(file));
+            Assert.Equal("a", File.ReadAllText(Path.Combine(_to, "a.txt")));
+        }
+
+        [Theory]
+        [InlineData("second.txt")]
+        [InlineData("FIRST.txt")]
+        public void ARenameGetsItsOldNameBack(string renamed)
+        {
+            string old = Write(_from, "first.txt", "a"), now = Path.Combine(_from, renamed);
+            Assert.Null(FileOps.Rename(old, renamed));
+
+            var undone = Undo(UndoKind.Rename, [FileChange.Moved(old, now, folder: false)]);
+
+            Assert.Equal(1, undone.Succeeded);
+            Assert.Equal("first.txt", Path.GetFileName(Assert.Single(Directory.GetFiles(_from))));
+        }
+
+        [Fact]
+        public void AFolderCanChangeOnlyItsCapitalsAndChangeBack()
+        {
+            string old = Folder(@"from\photos");
+            Write(old, "a.txt", "a");
+
+            Assert.Null(FileOps.Rename(old, "Photos"));
+            Assert.Equal("Photos", Path.GetFileName(Assert.Single(Directory.GetDirectories(_from))));
+            Undo(UndoKind.Rename, [FileChange.Moved(old, Path.Combine(_from, "Photos"), folder: true)]);
+
+            Assert.Equal("photos", Path.GetFileName(Assert.Single(Directory.GetDirectories(_from))));
+            Assert.Equal(["a"], AllText(_from));
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ANewFolderGoesOnlyWhileItIsEmpty(bool used)
+        {
+            string made = Folder(@"from\New folder");
+            if (used) Write(made, "a.txt", "a");
+
+            var undone = Undo(UndoKind.NewFolder, [FileChange.Made("", made)]);
+
+            Assert.Equal(used, Directory.Exists(made));
+            Assert.Equal(used ? 0 : 1, undone.Succeeded);
+            Assert.Equal(used ? 1 : 0, undone.Failed.Count);
+        }
+
+        [Fact]
+        public void ADeleteComesBackFromTheBin()
+        {
+            string file = Write(_from, "a.txt", "a"), emptied = Write(_from, "b.txt", "b");
+            var since = DateTime.UtcNow;
+            _bin.Recycle([file, emptied]);
+            _bin.Items.RemoveAll(item => item.Name == "b.txt");   // gone from the bin since
+            _bin.Items.Add(new BinItem("older", "b.txt", _from, since.AddDays(-2), 1, false));
+
+            var undone = Undo(UndoKind.Delete, [FileChange.Recycled(file, since), FileChange.Recycled(emptied, since)]);
+
+            Assert.Equal(1, undone.Succeeded);
+            Assert.Equal("a", File.ReadAllText(file));
+            Assert.Equal(emptied, Assert.Single(undone.Failed).Path);
+        }
+
+        [Fact]
+        public void StoppingHalfwayKeepsTheRestForLater()
+        {
+            var move = Move(Write(_from, "a.txt", "a"), Write(_from, "b.txt", "b"));
+            using var stop = new CancellationTokenSource();
+            var step = new UndoStep(UndoKind.Move, move);
+
+            var first = FileUndo.Run(step, _bin, _bin.Recycle, progress => { if (progress.ItemsDone == 1) stop.Cancel(); }, stop.Token);
+
+            Assert.True(first.Canceled);
+            Assert.Equal(1, first.Succeeded);
+            Undo(UndoKind.Move, first.Changes);
+            Assert.Equal(["a", "b"], AllText(_from));
+        }
+
+        [Fact]
+        public void TheLastThingDoneIsTheFirstUndone()
+        {
+            var stack = new UndoStack();
+            Assert.Null(stack.Next);
+            for (int i = 0; i < UndoStack.Most + 5; i++) stack.Push(UndoKind.NewFolder, [FileChange.Made("", "folder " + i)]);
+            stack.Push(UndoKind.Copy, []);   // canceled before anything happened
+
+            Assert.Equal(UndoKind.NewFolder, stack.Next);
+            Assert.Equal("folder " + (UndoStack.Most + 4), stack.Take()!.Changes[0].To);
+            int left = 0;
+            while (stack.Take() != null) left++;
+            Assert.Equal(UndoStack.Most - 1, left);
+        }
+
+        private FileOpResult Undo(UndoKind kind, IReadOnlyList<FileChange> changes)
+            => FileUndo.Run(new UndoStep(kind, changes), _bin, _bin.Recycle, _ => { }, CancellationToken.None);
+
+        private IReadOnlyList<FileChange> Undoable(bool move, string[] sources)
+        {
+            var result = FileOps.CopyOrMove(sources, _to, move, _ => ConflictChoice.Cancel, _ => { }, CancellationToken.None);
+            Assert.Empty(result.Failed);
+            return result.Changes;
+        }
+
+        private FileOpResult Undo(UndoKind kind, FileOpResult done) => Undo(kind, done.Changes);
+        private IReadOnlyList<FileChange> Copy(params string[] sources) => Undoable(false, sources);
+        private IReadOnlyList<FileChange> Move(params string[] sources) => Undoable(true, sources);
+        private string Folder(string name) => Directory.CreateDirectory(Path.Combine(_root, name)).FullName;
+
+        private static string Write(string folder, string name, string text)
+        {
+            string path = Path.Combine(folder, name);
+            File.WriteAllText(path, text);
+            return path;
+        }
+
+        private static string[] AllText(string folder)
+            => [.. Directory.GetFiles(folder, "*", SearchOption.AllDirectories).Select(File.ReadAllText).OrderBy(text => text, StringComparer.Ordinal)];
+
+        private sealed class PretendBin(string place) : IRecycleBin
+        {
+            internal readonly List<BinItem> Items = [];
+            internal readonly List<string> Recycled = [];
+
+            internal FileOpResult Recycle(IReadOnlyList<string> paths)
+            {
+                foreach (string path in paths)
+                {
+                    string id = Path.Combine(place, Guid.NewGuid().ToString("N"));
+                    bool folder = Directory.Exists(path);
+                    if (folder) Directory.Move(path, id); else File.Move(path, id);
+                    Recycled.Add(path);
+                    Items.Add(new BinItem(id, Path.GetFileName(path), Path.GetDirectoryName(path)!, DateTime.UtcNow, 0, folder));
+                }
+                return new FileOpResult { Succeeded = paths.Count };
+            }
+
+            public IReadOnlyList<BinItem> List() => Items;
+
+            public FileOpResult Restore(IReadOnlyList<BinItem> items)
+            {
+                var result = new FileOpResult();
+                foreach (var item in items.ToList())
+                {
+                    File.Move(item.Id, item.OriginalPath);
+                    Items.Remove(item);
+                    result.Succeeded++;
+                    result.SucceededTargets.Add(item.OriginalPath);
+                }
+                return result;
+            }
+
+            public FileOpResult Delete(IReadOnlyList<BinItem> items) => throw new InvalidOperationException("undo never deletes from the bin");
+            public bool Empty() => throw new InvalidOperationException("undo never empties the bin");
+        }
+    }
+}

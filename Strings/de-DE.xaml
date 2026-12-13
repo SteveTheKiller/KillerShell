@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Nach {0} Element(en) abgebrochen</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} erledigt, {1} fehlgeschlagen</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Das hat nicht funktioniert</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Kopieren rückgängig</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Verschieben rückgängig</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Umbenennen rückgängig</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Neuen Ordner rückgängig</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Löschen rückgängig</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} rückgängig gemacht, {1} unverändert gelassen, weil sich seitdem etwas geändert hat</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Umbenennen nicht möglich - {0}</sys:String>
 
     <!-- Kontextmenue fuer Dateioperationen -->

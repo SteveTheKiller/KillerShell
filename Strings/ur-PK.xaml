@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} آئٹم(ز) کے بعد منسوخ کر دیا گیا</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} مکمل، {1} ناکام</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">یہ کام نہیں ہوا</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">کاپی کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Undo_Move">منتقلی کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">نام کی تبدیلی کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">نیا فولڈر کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">حذف کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} کالعدم ہوئے، {1} ویسے ہی چھوڑ دیے گئے کیونکہ اس کے بعد کچھ بدل گیا</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">نام نہیں بدلا جا سکا - {0}</sys:String>
 
     <!-- File-operation context menu -->

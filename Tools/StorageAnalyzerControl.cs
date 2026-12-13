@@ -1546,8 +1546,10 @@ namespace KillerShell.Tools
                 pFrom = path + "\0\0",           // double-null-terminated list of one
                 fFlags = 0x40,                   // FOF_ALLOWUNDO
             };
+            var since = DateTime.UtcNow;
             int rc = SHFileOperationW(ref op);
             if (rc != 0 || op.fAnyOperationsAborted) return;
+            MainWindow.Undoable.Push(Services.UndoKind.Delete, [Services.FileChange.Recycled(path, since)]);   // Shell/UndoFiles.cs
 
             // Peel the node out of the tree and roll its bytes out of every ancestor - no
             // rescan needed for the map to be truthful again.

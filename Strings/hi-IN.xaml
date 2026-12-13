@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} आइटम के बाद रद्द किया गया</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} पूरे, {1} विफल</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">यह काम नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">कॉपी पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Undo_Move">ले जाना पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">नाम बदलना पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">नया फ़ोल्डर पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">हटाना पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} पूर्ववत हुए, {1} वैसे ही छोड़े गए क्योंकि उसके बाद कुछ बदल गया</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">नाम नहीं बदला जा सका - {0}</sys:String>
 
     <!-- File-operation context menu -->

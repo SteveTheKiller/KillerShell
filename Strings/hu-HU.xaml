@@ -674,6 +674,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Megszakítva {0} elem után</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} kész, {1} sikertelen</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Ez nem működött</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Másolás visszavonása</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Áthelyezés visszavonása</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Átnevezés visszavonása</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Új mappa visszavonása</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Törlés visszavonása</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} visszavonva, {1} változatlanul maradt, mert azóta valami megváltozott</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nem sikerült átnevezni - {0}</sys:String>
 
     <!-- File-operation context menu -->

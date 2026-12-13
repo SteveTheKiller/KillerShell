@@ -674,6 +674,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Cancelado após {0} item(ns)</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} concluído(s), {1} com falha</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Isso não funcionou</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Desfazer cópia</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Desfazer movimentação</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Desfazer renomeação</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Desfazer nova pasta</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Desfazer exclusão</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} desfeito(s), {1} mantido(s) como está, porque algo mudou desde então</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Não foi possível renomear - {0}</sys:String>
 
     <!-- File-operation context menu -->

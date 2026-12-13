@@ -75,6 +75,9 @@ namespace KillerShell.Services
         /// wants to select/scroll to what actually landed needs the real name, not a guess.
         /// </summary>
         public readonly List<string> SucceededTargets = [];
+
+        /// <summary>What a copy or move did, in order, for taking it back (FileUndo.cs). One that failed or was canceled partway lists what it got done.</summary>
+        internal readonly List<FileChange> Changes = [];
     }
 
     public static class FileOps
@@ -108,7 +111,7 @@ namespace KillerShell.Services
         /// a progress bar that discovers its own length as it goes is not a progress bar.
         /// </summary>
         private static List<WorkItem> Plan(IEnumerable<string> sources, string targetDir, bool move,
-                                           List<string> dirsToCreate, FileOpResult result, CancellationToken ct,
+                                           List<(string From, string To)> dirsToCreate, FileOpResult result, CancellationToken ct,
                                            string? directoryTarget = null)
         {
             var work = new List<WorkItem>();
@@ -137,7 +140,7 @@ namespace KillerShell.Services
                         else { result.Skipped++; result.SkippedDirectoryLinks++; }
                         continue;
                     }
-                    dirsToCreate.Add(root);
+                    dirsToCreate.Add((src, root));
                     WalkDirectory(src, root, move, work, dirsToCreate, result, ct);
                 }
                 // Vanished between selection and the drop: nothing to do, and not an error worth
@@ -148,7 +151,7 @@ namespace KillerShell.Services
         }
 
         private static void WalkDirectory(string srcDir, string dstDir, bool move, List<WorkItem> work,
-                                          List<string> dirsToCreate, FileOpResult result, CancellationToken ct)
+                                          List<(string From, string To)> dirsToCreate, FileOpResult result, CancellationToken ct)
         {
             ct.ThrowIfCancellationRequested();
 
@@ -164,7 +167,7 @@ namespace KillerShell.Services
                         else { result.Skipped++; result.SkippedDirectoryLinks++; }
                         continue;
                     }
-                    dirsToCreate.Add(sub);
+                    dirsToCreate.Add((d, sub));
                     WalkDirectory(d, sub, move, work, dirsToCreate, result, ct);
                 }
 
@@ -229,7 +232,7 @@ namespace KillerShell.Services
                                                    string? directoryTarget = null)
         {
             var result = new FileOpResult();
-            var dirsToCreate = new List<string>();
+            var dirsToCreate = new List<(string From, string To)>();
             List<WorkItem> work;
 
             // A folder into itself or its own child: copy would chase its own output and move
@@ -253,10 +256,15 @@ namespace KillerShell.Services
             try { work = Plan(sources, targetDir, move, dirsToCreate, result, ct, directoryTarget); }
             catch (OperationCanceledException) { result.Canceled = true; return result; }
 
-            foreach (string d in dirsToCreate)
+            foreach (var (from, to) in dirsToCreate)
             {
-                try { Directory.CreateDirectory(d); }
-                catch (Exception ex) { result.Failed.Add((d, ex.Message)); }
+                try
+                {
+                    if (Directory.Exists(to)) continue;   // merged into, and not ours to take away again
+                    Directory.CreateDirectory(to);
+                    result.Changes.Add(FileChange.Made(move ? from : "", to));
+                }
+                catch (Exception ex) { result.Failed.Add((to, ex.Message)); }
             }
 
             long bytesTotal = 0;
@@ -285,11 +293,13 @@ namespace KillerShell.Services
                 try
                 {
                     ct.ThrowIfCancellationRequested();
+                    bool replaces = File.Exists(target);
                     if (item.IsLink) MoveLink(item.Source, target);
                     else if (move) MoveFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
                     else      CopyFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
                     result.Succeeded++;
                     result.SucceededTargets.Add(target);
+                    result.Changes.Add(move ? FileChange.Moved(item.Source, target, item.IsLink, replaces) : FileChange.Copied(item.Source, target, replaces));
                 }
                 catch (OperationCanceledException) { result.Canceled = true; return result; }
                 catch (Exception ex) { result.Failed.Add((item.Source, ex.Message)); }
@@ -359,10 +369,17 @@ namespace KillerShell.Services
                     result.Skipped += merged.Skipped;
                     result.Failed.AddRange(merged.Failed);
                     result.SucceededTargets.AddRange(merged.SucceededTargets);
+                    result.Changes.AddRange(merged.Changes);
                     if (merged.Canceled) { result.Canceled = true; return true; }
                     continue;
                 }
-                try { (moveDirectory ?? Directory.Move)(item.Source, item.Target); result.Succeeded++; result.SucceededTargets.Add(item.Target); }
+                try
+                {
+                    (moveDirectory ?? Directory.Move)(item.Source, item.Target);
+                    result.Succeeded++;
+                    result.SucceededTargets.Add(item.Target);
+                    result.Changes.Add(FileChange.Moved(item.Source, item.Target, folder: true));
+                }
                 catch (IOException ex) when (ex.HResult == unchecked((int)0x80070011) && !IsLink(item.Source))
                 {
                     FileOpResult copied = CopyOrMoveCore([item.Source], targetDir, true,
@@ -371,12 +388,26 @@ namespace KillerShell.Services
                     result.Skipped += copied.Skipped;
                     result.Failed.AddRange(copied.Failed);
                     result.SucceededTargets.AddRange(copied.SucceededTargets);
+                    result.Changes.AddRange(copied.Changes);
                     if (copied.Canceled) { result.Canceled = true; return true; }
                 }
                 catch (Exception ex) { result.Failed.Add((item.Source, ex.Message)); }
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// Puts something that was moved or renamed back under its old name, which the caller has checked is free. A folder only
+        /// ever moved by a rename, so it goes back by one.
+        /// </summary>
+        internal static void MoveBack(string path, string oldPath, bool folder, ref FileOpProgress progress,
+                                      Action<FileOpProgress> onProgress, CancellationToken ct)
+        {
+            if (folder && string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) RenameFile(path, oldPath, 0);   // Directory.Move refuses a change of capitals
+            else if (folder) Directory.Move(path, oldPath);
+            else if (string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) File.Move(path, oldPath);
+            else MoveFile(path, oldPath, ref progress, onProgress, ct);
         }
 
         private static void CopyFile(string src, string dst, ref FileOpProgress progress,
@@ -740,8 +771,9 @@ namespace KillerShell.Services
 
             try
             {
-                if (Directory.Exists(path)) Directory.Move(path, target);
-                else File.Move(path, target);
+                if (!Directory.Exists(path)) File.Move(path, target);
+                else if (caseOnly) RenameFile(path, target, 0);   // Directory.Move refuses a change of capitals
+                else Directory.Move(path, target);
                 return null;
             }
             catch (Exception ex) { return ex.Message; }

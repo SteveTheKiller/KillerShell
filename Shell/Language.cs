@@ -217,12 +217,13 @@ namespace KillerShell.Shell
         /// Static {DynamicResource Str_*} XAML refreshes itself; everything below is the
         /// dynamic remainder: model-computed chips/tooltips, and per-tab status lines
         /// re-rendered from their stored resource key + raw args.</summary>
-        private void RelocalizeDynamicUi()
+        internal void RelocalizeDynamicUi()
         {
             foreach (var pane in AllPanes)
             {
                 UpdateDetailsPaneButton(pane);
                 ApplyContentDensity(pane);
+                ReapplyDateSorts(pane);   // ResultsView.cs: its date headings are drawn once
             }
             foreach (var root in _treeRoots)
                 root.RefreshGroupName(Loc(root.Path == Services.NetworkPlaces.GroupPath ? "Str_Perf_Network" : "Str_Term_Linux"));

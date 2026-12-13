@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">בוטל לאחר {0} פריטים</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} הושלמו, {1} נכשלו</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">הפעולה נכשלה</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">ביטול ההעתקה</sys:String>
+    <sys:String x:Key="Str_Undo_Move">ביטול ההעברה</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">ביטול שינוי השם</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">ביטול התיקייה החדשה</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">ביטול המחיקה</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} בוטלו, {1} נשארו כפי שהם כי משהו השתנה מאז</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">לא ניתן היה לשנות שם - {0}</sys:String>
 
     <!-- File-operation context menu -->

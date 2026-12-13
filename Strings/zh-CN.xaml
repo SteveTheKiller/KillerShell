@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">在 {0} 个项目后取消</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} 个完成，{1} 个失败</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">操作未能完成</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">撤销复制</sys:String>
+    <sys:String x:Key="Str_Undo_Move">撤销移动</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">撤销重命名</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">撤销新建文件夹</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">撤销删除</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">已撤销 {0} 个，{1} 个保持原样，因为之后有改动</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">无法重命名 - {0}</sys:String>
 
     <!-- 文件操作右键菜单 -->

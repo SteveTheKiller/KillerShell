@@ -652,6 +652,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} элементтен кейін болдырылмады</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} орындалды, {1} сәтсіз</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Бұл орындалмады</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Көшіруді болдырмау</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Жылжытуды болдырмау</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Атын өзгертуді болдырмау</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Жаңа қалтаны болдырмау</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Жоюды болдырмау</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} қайтарылды, {1} сол күйінде қалды, себебі содан бері бірдеңе өзгерген</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Атын өзгерту мүмкін болмады - {0}</sys:String>
 
     <!-- File-operation context menu -->

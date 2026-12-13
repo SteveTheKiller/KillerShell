@@ -118,7 +118,7 @@ namespace KillerShell.Services
         }
 
         /// <summary>The shell's folders expect an STA thread, and the callers are on background threads that aren't.</summary>
-        private static T OnShellThread<T>(Func<T> work)
+        internal static T OnShellThread<T>(Func<T> work)
         {
             T result = default!;
             Exception? failure = null;

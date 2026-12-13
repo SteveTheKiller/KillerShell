@@ -675,6 +675,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">항목 {0}개 처리 후 취소됨</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0}개 완료, {1}개 실패</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">작업에 실패했습니다</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">복사 실행 취소</sys:String>
+    <sys:String x:Key="Str_Undo_Move">이동 실행 취소</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">이름 바꾸기 실행 취소</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">새 폴더 실행 취소</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">삭제 실행 취소</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0}개 실행 취소됨, {1}개는 그 후 변경된 내용이 있어 그대로 두었습니다</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">이름을 바꿀 수 없습니다 - {0}</sys:String>
 
     <!-- File-operation context menu -->

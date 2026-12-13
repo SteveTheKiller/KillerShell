@@ -495,6 +495,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Zrušeno po {0} položkách</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} hotovo, {1} selhalo</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">To se nepovedlo</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Vrátit kopírování</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Vrátit přesun</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Vrátit přejmenování</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Vrátit novou složku</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Vrátit smazání</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">Vráceno: {0}, ponecháno: {1}, protože se mezitím něco změnilo</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nelze přejmenovat - {0}</sys:String>
 
     <!-- Mistni nabidka souborovych operaci -->

@@ -13,6 +13,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A folder that is still loading finishes in its own pane when you move to another one.
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.
 - A box ticked in App Settings through Narrator or another screen reader saves.
+- Changing the language also changes the date headings in a file list that's already open.
+- A folder can be renamed to change only its capital letters.
 
 ### Changed
 - App Settings is split into three tabs: General, Taskbar and File associations.
@@ -26,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In a maximized window the tabs move up into the title bar. With panes side by side along the top, each one's tabs sit above it. Tabs set to the bottom stay there, and so do all of them when the window is too narrow.
 - Compact mode slides a window's title bar and footer away and leaves the tabs along the top. Shift+F11 switches it, as does the menu you get by right-clicking the empty part of the tab strip, and that part moves and maximizes the window like a title bar. The title bar comes back while a search in it is open. Each window remembers its own.
 - The Recycle Bin opens in a tab instead of an Explorer window, with each item's old folder and the date it was deleted. Right-click to restore an item, or to empty the bin. If a restored file's old name is taken, it comes back under a numbered name and the newer file stays as it is.
+- Undo takes back a copy, move, rename, new folder or delete, up to the last 20. Right-click the empty part of a folder, or type undo in the title bar search. It never overwrites a file or removes one that changed since, and a permanent delete can't be undone.
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.

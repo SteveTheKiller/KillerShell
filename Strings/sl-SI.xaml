@@ -580,6 +580,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Preklicano po {0} elementih</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">Dokončanih: {0}, neuspešnih: {1}</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">To ni uspelo</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Razveljavi kopiranje</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Razveljavi premik</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Razveljavi preimenovanje</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Razveljavi novo mapo</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Razveljavi brisanje</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">Razveljavljenih: {0}, nespremenjenih: {1}, ker se je od takrat nekaj spremenilo</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Preimenovanje ni uspelo: {0}</sys:String>
     <sys:String x:Key="Str_Menu_Cut">Izreži</sys:String>
     <sys:String x:Key="Str_Menu_Copy">Kopiraj</sys:String>

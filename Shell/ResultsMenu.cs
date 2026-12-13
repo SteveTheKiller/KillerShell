@@ -142,11 +142,15 @@ namespace KillerShell.Shell
             {
                 // Empty space in a folder: the card names the folder, and its own verbs lead.
                 // Customizable: Paste and New folder always show, and the admin terminal and Analyze storage
-                // start in the Hidden drawer so the default card is two full rows.
+                // start in the Hidden drawer so the default card is two full rows. Undo comes after them, and only
+                // while there is something to undo.
+                var undo = Undoable.Next is { } last
+                    ? new[] { Tile("undo", "", UndoLabelKey(last), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles())) }
+                    : [];
                 card.Items.Add(Controls.CardMenus.EditableTiles(card, "Folder",
                     locked: ["paste", "newfolder"],
                     spares: ["terminaladmin", "analyze"],
-                    create, folderVerbs.Skip(1), folderMore));
+                    create, folderVerbs.Skip(1), folderMore, undo));
                 return;
             }
 

@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} öğeden sonra iptal edildi</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} tamam, {1} başarısız</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Bu işe yaramadı</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Kopyalamayı geri al</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Taşımayı geri al</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Adlandırmayı geri al</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Yeni klasörü geri al</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Silmeyi geri al</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} geri alındı, {1} olduğu gibi bırakıldı, çünkü sonradan bir şey değişti</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Yeniden adlandırılamadı - {0}</sys:String>
 
     <!-- Dosya islemleri baglam menusu -->

@@ -639,6 +639,12 @@
   <sys:String x:Key="Str_Status_OpCanceled">Đã hủy sau khi xử lý {0} mục</sys:String>
   <sys:String x:Key="Str_Status_OpPartial">Đã hoàn tất {0}, thất bại {1}</sys:String>
   <sys:String x:Key="Str_Status_OpFailed">Thao tác không thành công</sys:String>
+  <sys:String x:Key="Str_Undo_Copy">Hoàn tác sao chép</sys:String>
+  <sys:String x:Key="Str_Undo_Move">Hoàn tác di chuyển</sys:String>
+  <sys:String x:Key="Str_Undo_Rename">Hoàn tác đổi tên</sys:String>
+  <sys:String x:Key="Str_Undo_NewFolder">Hoàn tác thư mục mới</sys:String>
+  <sys:String x:Key="Str_Undo_Delete">Hoàn tác xóa</sys:String>
+  <sys:String x:Key="Str_Status_UndoPartly">Đã hoàn tác {0}, giữ nguyên {1} vì có thay đổi sau đó</sys:String>
   <sys:String x:Key="Str_Status_RenameFailed">Không thể đổi tên. {0}</sys:String>
   <!-- File-operation context menu -->
   <sys:String x:Key="Str_Menu_Cut">Cắt</sys:String>

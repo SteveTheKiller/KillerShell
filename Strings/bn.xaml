@@ -497,6 +497,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">{0} টি আইটেমের পর বাতিল</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">{0} টি সম্পন্ন, {1} টি ব্যর্থ</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">এটি কাজ করেনি</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">কপি ফেরান</sys:String>
+    <sys:String x:Key="Str_Undo_Move">সরানো ফেরান</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">নাম পরিবর্তন ফেরান</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">নতুন ফোল্ডার ফেরান</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">মোছা ফেরান</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">{0} টি ফেরানো হয়েছে, {1} টি যেমন ছিল তেমনই আছে, কারণ পরে কিছু বদলেছে</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">নাম পরিবর্তন করা যায়নি - {0}</sys:String>
 
     <!-- ফাইল অপারেশনের কনটেক্সট মেনু -->

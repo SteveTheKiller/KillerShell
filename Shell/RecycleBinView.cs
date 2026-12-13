@@ -107,7 +107,8 @@ namespace KillerShell.Shell
         private async Task ListAgain(IReadOnlyCollection<string> places)
         {
             foreach (var pane in LivePanes().ToList())
-                if (pane.Active is { IsBrowsing: true } tab && places.Contains(tab.CurrentFolder, StringComparer.OrdinalIgnoreCase))
+                if (pane.Active is { IsBrowsing: true } tab && places.Contains(tab.CurrentFolder, StringComparer.OrdinalIgnoreCase)
+                    && !(_watcher != null && ReferenceEquals(tab, _active)))   // that one is kept current row by row (BrowseWatcher.cs)
                     await ListInPane(pane, tab.CurrentFolder);   // Browse.cs
         }
     }

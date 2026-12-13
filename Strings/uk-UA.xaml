@@ -674,6 +674,12 @@
     <sys:String x:Key="Str_Status_OpCanceled">Скасовано після елементів: {0}</sys:String>
     <sys:String x:Key="Str_Status_OpPartial">Виконано: {0}, помилок: {1}</sys:String>
     <sys:String x:Key="Str_Status_OpFailed">Не вдалося</sys:String>
+    <sys:String x:Key="Str_Undo_Copy">Скасувати копіювання</sys:String>
+    <sys:String x:Key="Str_Undo_Move">Скасувати переміщення</sys:String>
+    <sys:String x:Key="Str_Undo_Rename">Скасувати перейменування</sys:String>
+    <sys:String x:Key="Str_Undo_NewFolder">Скасувати створення папки</sys:String>
+    <sys:String x:Key="Str_Undo_Delete">Скасувати видалення</sys:String>
+    <sys:String x:Key="Str_Status_UndoPartly">Скасовано: {0}, залишено як є: {1}, бо відтоді щось змінилося</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Не вдалося перейменувати - {0}</sys:String>
 
     <!-- File-operation context menu -->
