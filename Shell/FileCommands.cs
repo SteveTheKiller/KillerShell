@@ -57,6 +57,15 @@ namespace KillerShell.Shell
         private List<string> SelectedPaths()
             => [.. FilesForCommand(_menuSeed).Where(p => File.Exists(p) || Directory.Exists(p))];
 
+        /// <summary>The same, for a command that would take the item from where it is. A whole drive or share never goes.</summary>
+        private List<string> MovablePaths()
+        {
+            var paths = SelectedPaths();
+            if (!paths.Any(FileOps.IsWhole)) return paths;
+            SetTabStatusKey(_active, "Str_Status_OpFailed");
+            return [];
+        }
+
         // ── Context-menu entry points ────────────────────────────
         // Thin wrappers rather than wiring the menu straight at the commands: the menu passes
         // (sender, args) and the commands take none, and a wrapper each keeps the XAML readable.
@@ -85,7 +94,7 @@ namespace KillerShell.Shell
 
         private void PutFilesOnClipboard(DragDropEffects effect)
         {
-            var files = SelectedPaths();
+            var files = effect == DragDropEffects.Move ? MovablePaths() : SelectedPaths();
             if (files.Count == 0) return;
 
             try
@@ -229,9 +238,7 @@ namespace KillerShell.Shell
             // From the Recycle Bin there is only for good, so both routes ask (RecycleBinView.cs).
             if (InBin(Pane)) { _ = DeleteFromBin(); return; }
 
-            var paths = SelectedPaths();
-            if (paths.Count == 0) return;
-            DeletePaths(paths, permanent);
+            DeletePaths(MovablePaths(), permanent);
         }
 
         /// <summary>
@@ -242,6 +249,7 @@ namespace KillerShell.Shell
         internal void DeletePaths(List<string> paths, bool permanent)
         {
             if (paths.Count == 0) return;
+            if (paths.Any(FileOps.IsWhole)) { SetTabStatusKey(_active, "Str_Status_OpFailed"); return; }   // a drive dragged to the bin
 
             // A recycled FOLDER asks first, unless that has been turned off. Windows does not,
             // and for a single file that is right - it is one undo away in the bin. A folder is
@@ -342,7 +350,7 @@ namespace KillerShell.Shell
             // routed before SelectedPaths() filters it away (ArchiveEdit.cs).
             if (ArchiveSelection() is { Count: > 0 } inArchive) { _ = ArchiveRename(inArchive[0]); return; }
 
-            string? p = SelectedPaths().FirstOrDefault();
+            string? p = MovablePaths().FirstOrDefault();
             if (p == null) return;
             RenamePath(p);
         }

@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.0 turns the two fixed panes into a tiling layout you build by dragging tabs, adds a search for the app's tools to the title bar, and brings a KillerShell taskbar you can turn on.
 
 ### Fixed
+- A whole drive or network share can't be deleted, cut, moved or renamed from a file list. Deleting a mapped drive from This PC would have erased everything on it.
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 - A folder that is still loading finishes in its own pane when you move to another one.
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.

@@ -238,7 +238,7 @@ namespace KillerShell.Services
             // A folder into itself or its own child: copy would chase its own output and move
             // cannot be done at all. Refused before anything is planned or written, for paste,
             // drop and every other caller alike.
-            sources = new List<string>(sources);
+            sources = move ? WithoutWhole(sources, result) : new List<string>(sources);
             foreach (string s in sources)
                 if (Directory.Exists(s) && IsSameOrInside(targetDir, s))
                 {
@@ -631,8 +631,8 @@ namespace KillerShell.Services
         internal static FileOpResult Delete(IEnumerable<string> paths, Action<FileOpProgress> onProgress,
                                             CancellationToken ct, Action<string>? removed)
         {
-            var list = new List<string>(paths);
             var result = new FileOpResult();
+            var list = WithoutWhole(paths, result);
             var progress = new FileOpProgress { ItemsTotal = list.Count };
 
             foreach (string p in list)
@@ -715,8 +715,8 @@ namespace KillerShell.Services
         /// </param>
         public static FileOpResult Recycle(IEnumerable<string> paths, bool silent = false)
         {
-            var list = new List<string>(paths);
             var result = new FileOpResult();
+            var list = WithoutWhole(paths, result);
             if (list.Count == 0) return result;
 
             // Double-null terminated, and the whole block terminated again - the API reads until
@@ -750,6 +750,38 @@ namespace KillerShell.Services
             return result;
         }
 
+        // ── Whole drives ─────────────────────────────────────────
+
+        internal const string WholeReason = "a whole drive or share";
+
+        /// <summary>
+        /// A drive, a network computer or a share. They are listed like folders, but deleting one would take everything on it, and
+        /// for good, because the network has no Recycle Bin. A path Windows can't make sense of counts as one when it starts like a share.
+        /// </summary>
+        internal static bool IsWhole(string path)
+        {
+            if (string.IsNullOrWhiteSpace(path)) return false;
+            if (path.Length == 2 && path[1] == ':') return true;   // on its own this means the drive's current folder
+            try
+            {
+                string full = Path.GetFullPath(path);
+                return string.Equals(full.TrimEnd('\\'), Path.GetPathRoot(full)?.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception ex) when (ex is ArgumentException or NotSupportedException or IOException)
+            {
+                return path.StartsWith(@"\\", StringComparison.Ordinal);
+            }
+        }
+
+        private static List<string> WithoutWhole(IEnumerable<string> paths, FileOpResult result)
+        {
+            var list = new List<string>();
+            foreach (string path in paths)
+                if (IsWhole(path)) result.Failed.Add((path, WholeReason));
+                else list.Add(path);
+            return list;
+        }
+
         // ── Rename / new folder ──────────────────────────────────
 
         /// <summary>Renames in place. Returns null on success, or the error to show.</summary>
@@ -757,6 +789,7 @@ namespace KillerShell.Services
         {
             if (string.IsNullOrWhiteSpace(newName)) return "empty name";
             if (newName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0) return "invalid characters";
+            if (IsWhole(path)) return WholeReason;
 
             string dir = Path.GetDirectoryName(path) ?? string.Empty;
             string target = Path.Combine(dir, newName);

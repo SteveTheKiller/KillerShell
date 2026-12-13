@@ -102,6 +102,7 @@ namespace KillerShell.Shell
             Controls.CardMenus.Prepare(card);
             var rows = onItem ? MenuRows() : [];
             if (InBin(Pane)) { FillBinCard(card, rows); return; }   // RecycleBinView.cs
+            bool whole = rows.Any(row => Services.FileOps.IsWhole(row.FilePath));   // a drive or a share: never cut, renamed or deleted
             bool filesOnly = rows.Count > 0 && rows.All(row => !row.IsDirectory);
             bool lines = filesOnly && rows.Any(row => row.Matches.Any(match => match.Lines.Count > 0));
             bool browsing = _active.IsBrowsing;
@@ -115,7 +116,7 @@ namespace KillerShell.Shell
 
             var header = ResultCardHeader(rows);
             card.Items.Add(onItem
-                ? Controls.CardMenus.HeaderSlot(card, header, Loc("Str_Menu_Delete"), "Delete", () => MenuDelete_Click(this, new RoutedEventArgs()))
+                ? Controls.CardMenus.HeaderSlot(card, header, Loc("Str_Menu_Delete"), "Delete", () => MenuDelete_Click(this, new RoutedEventArgs()), deleteEnabled: !whole)
                 : Controls.CardMenus.HeaderSlot(card, header));
 
             var folderVerbs = new[]
@@ -188,7 +189,7 @@ namespace KillerShell.Shell
             // changes, so a grid built for the same answers is put back instead of built again. The
             // tiles' commands read the selection when they run, so a kept grid acts on the new one.
             string? drive = rows.Count == 1 ? EjectableDrive(rows[0].FilePath) : null;   // Drives.cs
-            string signature = string.Join("|", drive, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
+            string signature = string.Join("|", drive, whole, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
                 string.IsNullOrEmpty(seedPath), DemoMode, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Results.Hidden"),
                 string.Join(";", copyRows.OfType<MenuItem>().Select(row => row.Tag)),
@@ -214,10 +215,10 @@ namespace KillerShell.Shell
                     Tile("openadmin", "\uE7EF", "Str_Menu_OpenAdmin", null, "Ctrl+Shift+Enter", MenuOpenAdmin_Click, filesOnly),
                 ],
                 [
-                    Tile("cut", "\uE8C6", "Str_Menu_Cut", "Str_Card_Cut", "Ctrl+X", MenuCut_Click),
+                    Tile("cut", "\uE8C6", "Str_Menu_Cut", "Str_Card_Cut", "Ctrl+X", MenuCut_Click, !whole),
                     Tile("copy", "\uE8C8", "Str_Menu_Copy", "Str_Card_Copy", "Ctrl+C", MenuCopy_Click),
                     Controls.CardMenus.Flyout("copyas", "\uE8C8", Loc("Str_Card_CopyAs"), null, copyRows),
-                    Tile("rename", "\uE8AC", "Str_Menu_Rename", "Str_Card_Rename", "F2", MenuRename_Click),
+                    Tile("rename", "\uE8AC", "Str_Menu_Rename", "Str_Card_Rename", "F2", MenuRename_Click, !whole),
                 ],
                 create,
                 folderVerbs,

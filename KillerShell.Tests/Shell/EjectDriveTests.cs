@@ -65,6 +65,10 @@ public static class EjectDriveScenario
             // Refused by a program, tried again, and gone.
             OpenMenu(pane);
             Assert.Equal("eject", Commands(menu)[0]);
+            // A drive is never cut, renamed or deleted as if it were a folder.
+            Assert.False(Tile(menu, "cut").IsEnabled);
+            Assert.False(Tile(menu, "rename").IsEnabled);
+            Assert.True(Tile(menu, "copy").IsEnabled);
             Show(menu, window, "eject-card");
             ejector.Answers.Enqueue(new(false, ["Microsoft Word", "KillerNotes"]));
             ejector.Answers.Enqueue(new(true, []));
