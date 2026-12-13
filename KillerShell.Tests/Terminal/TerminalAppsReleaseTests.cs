@@ -106,22 +106,18 @@ public static class TerminalAppsReleaseScenario
     /// <summary>
     /// WPF's Activate can report the window active while Windows keeps another program in front
     /// (its foreground lock), and native keys then go to that program. Windows lets the process
-    /// that sent the last input take the foreground, so a zero-distance mouse move comes first.
+    /// that sent the last input take the foreground, so a mouse event that does nothing comes first.
     /// </summary>
     internal static void TakeForeground(Window window)
     {
         if (Owned(GetForegroundWindow())) return;
-        var handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
-        mouse_event(0x0001, 0, 0, 0, UIntPtr.Zero);
-        SetForegroundWindow(handle);
+        KillerShell.Desktop.DesktopNative.GiveKeyboardTo(new WindowInteropHelper(window).Handle);
         window.Activate();
         ShellWindowFixture.PumpUntil(() => Owned(GetForegroundWindow()),
             diagnostic: () => "The test window could not take the foreground.");
     }
 
     [DllImport("user32.dll")] private static extern IntPtr GetForegroundWindow();
-    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(IntPtr handle);
-    [DllImport("user32.dll")] private static extern void mouse_event(uint flags, int dx, int dy, uint data, UIntPtr extra);
     [DllImport("user32.dll")] private static extern uint GetWindowThreadProcessId(IntPtr handle, out uint pid);
     [DllImport("user32.dll")] private static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
 }

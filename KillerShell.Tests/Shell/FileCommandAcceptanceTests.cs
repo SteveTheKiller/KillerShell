@@ -59,10 +59,11 @@ public static class ArchiveCardAcceptanceScenario
         ShellWindowFixture.PumpUntil(() => pane.Active.Results.Any(row => row.FileName == "archive.rar"));
 
         Open(pane, new SearchResult { FilePath = zipPath, FileName = "archive.zip" });
-        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(zipPath, ""));
+        // The folder changes first and its rows arrive after it.
+        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(zipPath, "") && pane.Active.Results.Any(row => row.FileName == "nested"));
         Assert.Empty(opened);
         Open(pane, Assert.Single(pane.Active.Results, row => row.FileName == "nested"));
-        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(zipPath, "nested"));
+        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(zipPath, "nested") && pane.Active.Results.Any(row => row.FileName == "member.txt"));
         Open(pane, Assert.Single(pane.Active.Results, row => row.FileName == "member.txt"));
         ShellWindowFixture.PumpUntil(() => opened.Count == 1);
         string extracted = opened[0];
@@ -182,7 +183,8 @@ public static class ArchiveEnterScenario
         Keyboard.Focus(pane.ResultsList);
         ShellWindowFixture.PumpUntil(() => pane.ResultsList.IsKeyboardFocusWithin);
         TerminalAppsReleaseScenario.Stroke(fixture.Window, 0x0D, Key.Enter);
-        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(archive, ""));
+        ShellWindowFixture.PumpUntil(() => pane.Active.CurrentFolder == ArchiveProvider.Combine(archive, ""),
+            diagnostic: () => $"keyboard on {Keyboard.FocusedElement}, selected {(pane.ResultsList.SelectedItem as SearchResult)?.FileName}, folder {pane.Active.CurrentFolder == fixture.Root}");
         // The folder changes first and the archive's listing lands a moment later.
         ShellWindowFixture.PumpUntil(() => pane.Active.Results.Any(row => row.FileName == "entered.txt"),
             diagnostic: () => "rows=" + string.Join(",", pane.Active.Results.Select(row => row.FileName)));
