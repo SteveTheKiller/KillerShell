@@ -36,9 +36,8 @@ namespace KillerShell.Tests.Shell
         }
 
         // Laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the window's name in the title bar,
-        // and two columns 4px apart with the body 8px in from the sides. Behavior and File associations stack on the
-        // left, Startup and Taskbar on the right, and every option is a SettingsCheck row that lights up under the
-        // pointer. Clear all Data sits at the foot of the left column and Close at the foot of the right.
+        // with the body 8px in from the sides and columns 4px apart. Every option is a SettingsCheck row that lights
+        // up under the pointer. Clear all Data sits at the foot on the left and Close at the foot on the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
         {
@@ -54,9 +53,10 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
-            Assert.Same(Named(dialog, "SettingsRight"), Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" }).Parent);
-            Stack(dialog, new[] { "TaskbarScreens", "TaskbarAllWindows", "TaskbarSameEverywhere", "TaskbarWhich",
-                "TaskbarLook", "TaskbarAutoHide", "TaskbarSameAccent", "TaskbarAccents", "TaskbarGroup" });
+            Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
+            Stack(dialog, new[] { "TaskbarScreens", "TaskbarAllWindows", "TaskbarGroup", "TaskbarSameAccent", "TaskbarAccents" });
+            // What each monitor can have of its own sits together, under the monitor it is for.
+            Stack(dialog, new[] { "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
@@ -65,31 +65,45 @@ namespace KillerShell.Tests.Shell
 
             XElement body = Named(dialog, "SettingsBody");
             Assert.Equal("8,6,8,8", (string?)body.Attribute("Margin"));
-            var columns = body.Elements().Where(e => e.Name.LocalName == "Grid.ColumnDefinitions")
-                .Elements().Select(c => (string?)c.Attribute("Width"));
-            Assert.Equal(new[] { "*", "4", "*" }, columns);
+            foreach (string split in new[] { "GeneralPage", "TaskbarOptions" })
+                Assert.Equal(new[] { "*", "4", "*" }, Named(dialog, split).Elements().Where(e => e.Name.LocalName == "Grid.ColumnDefinitions")
+                    .Elements().Select(c => (string?)c.Attribute("Width")));
 
-            XElement left = Named(dialog, "SettingsLeft");
-            Assert.Same(body, left.Parent);
-            Assert.Same(left, Named(dialog, "BehaviorRows").Parent);
-            XElement right = Named(dialog, "SettingsRight");
-            Assert.Same(body, right.Parent);
-            Assert.Equal("2", (string?)right.Attribute("Grid.Column"));
-            Assert.Same(right, Named(dialog, "StartupRows").Parent);
-            XElement assoc = Named(dialog, "AssocRows");
-            Assert.Same(left, assoc.Parent);
-            Assert.Same(assoc, Named(dialog, "AssocStatus").Parent);
-
+            // Both buttons stay put under every tab.
             XElement clear = Named(dialog, "ClearDataButton");
             Assert.Same(body, clear.Parent);
-            Assert.Equal("1", (string?)clear.Attribute("Grid.Row"));
-            Assert.Equal("0", (string?)clear.Attribute("Grid.Column"));
+            Assert.Equal("2", (string?)clear.Attribute("Grid.Row"));
             Assert.Equal("Left", (string?)clear.Attribute("HorizontalAlignment"));
             Assert.Contains(body.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
-                && (string?)e.Attribute("Grid.Row") == "1" && (string?)e.Attribute("Grid.Column") == "2"
-                && (string?)e.Attribute("HorizontalAlignment") == "Right");
+                && (string?)e.Attribute("Grid.Row") == "2" && (string?)e.Attribute("HorizontalAlignment") == "Right");
             Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Style"
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
+        }
+
+        // Three tabs on the kit's segmented switch, one page each. A page that is not open is hidden rather than
+        // collapsed, so the window is as tall as its tallest page and never jumps when the tab changes.
+        [Theory]
+        [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
+        [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
+        [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
+        public void EachTabOpensItsOwnPage(string tabName, string pageName, string label, string holds)
+        {
+            XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
+            XElement tab = Named(dialog, tabName);
+            Assert.Equal("{StaticResource CardSegment}", (string?)tab.Attribute("Style"));
+            Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
+            Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
+            Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
+            Assert.Equal(3, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
+
+            XElement page = Named(dialog, pageName);
+            Assert.Same(Named(dialog, "SettingsBody"), page.Parent);
+            Assert.Equal("1", (string?)page.Attribute("Grid.Row"));
+            var setters = page.Descendants().Where(e => e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "Visibility");
+            Assert.Equal(new[] { "Hidden", "Visible" }, setters.Select(s => (string?)s.Attribute("Value")));
+            Assert.Equal("{Binding IsChecked, ElementName=" + tabName + "}",
+                (string?)page.Descendants().Single(e => e.Name.LocalName == "DataTrigger").Attribute("Binding"));
+            Assert.All(holds.Split(' '), name => Assert.Contains(page, Named(dialog, name).Ancestors()));
         }
 
         // Every name sits in the same StackPanel, in the order given, one per child.

@@ -336,6 +336,7 @@
     <sys:String x:Key="Str_Taskbar_Pin">Připnout na hlavní panel</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Odepnout z hlavního panelu</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Zavřít všechna okna</sys:String>
+    <sys:String x:Key="Str_Settings_General">Obecné</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Chování</sys:String>
     <sys:String x:Key="Str_Settings_Associations">Přiřazení souborů</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Přidá KillerShell do nabídky „Otevřít v aplikaci“, do výchozích aplikací a do nabídky složek po kliknutí pravým tlačítkem.</sys:String>

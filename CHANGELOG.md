@@ -11,10 +11,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 - A folder that is still loading finishes in its own pane when you move to another one.
-- In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, and the Left and Right keys in a details window press the button on that side.
+- In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.
 - A box ticked in App Settings through Narrator or another screen reader saves.
 
 ### Changed
+- App Settings is split into three tabs: General, Taskbar and File associations.
 - The three pane buttons in the footer are gone. F10 splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
 - With two or more panes, each one shows its tab strip, even for a single tab.
 - Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
@@ -27,7 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
 - Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
 - The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
-- Show the KillerShell taskbar, under Taskbar in App Settings, puts a bar on each monitor you choose. It's off until you turn it on, and the Windows taskbar stays where it is. The bar goes on any edge of the screen, upright on the left or right, from 32 to 72 pixels thick, and it can have its own accent color. It can slide away until the pointer reaches its edge. Every monitor's bar can share one size, edge and hiding, or each can have its own. Each bar has the date and time and a button for every window on its monitor, or for every window there is. When they get too narrow to read, the bar grows a second row, then a third. The KillerShell button opens a new window, a terminal, the process list, the settings or the Windows Start menu. Win+Alt+X moves the keyboard to the bar.
+- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose. It's off until you turn it on, and the Windows taskbar stays where it is. The bar goes on any edge of the screen, upright on the left or right, from 32 to 72 pixels thick, and it can have its own accent color. It can slide away until the pointer reaches its edge. Every monitor's bar can share one size, edge and hiding, or each can have its own. Each bar has the date and time and a button for every window on its monitor, or for every window there is. When they get too narrow to read, the bar grows a second row, then a third. The KillerShell button opens a new window, a terminal, the process list, the settings or the Windows Start menu. Win+Alt+X moves the keyboard to the bar.
 - On the KillerShell taskbar, click a button to switch or minimize, middle-click to close, or rest on it for a live preview. Drag buttons into any order, or hold a file over one to bring its window forward. Right-click pins the program to the bar, opens another window of it, or restores, minimizes, maximizes or closes the one it has. Each window has its own button, or each program has one for all its windows.
 
 ## [1.7.3] - 2026-12-10

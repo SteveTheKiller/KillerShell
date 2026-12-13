@@ -1,4 +1,6 @@
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using KillerShell.Services;
 using Xunit;
 
@@ -48,6 +50,21 @@ public sealed class BidiTextTests
         Assert.DoesNotContain("Text=\"{Binding NameLabel, Mode=OneWay}\"", tree);
         Assert.DoesNotContain("Text=\"{Binding NameLabel, Mode=OneWay}\"", pane);
         Assert.DoesNotContain("Text=\"{Binding Title}\"", pane);
+    }
+
+    // A dot takes its side from its neighbors, so ".bat" in an Arabic sentence drew as "bat." without a mark before it.
+    // Str_Fo_NewFileName is the name a new file really gets, so it carries no marks.
+    [Theory]
+    [InlineData("ar")]
+    [InlineData("he-IL")]
+    [InlineData("fa-IR")]
+    [InlineData("ur-PK")]
+    public void AFileTypeInsideARightToLeftSentenceKeepsItsDotInFront(string locale)
+    {
+        var strings = System.Xml.Linq.XDocument.Parse(Read("Strings", locale + ".xaml")).Root!.Elements()
+            .Where(e => (string)e.Attributes().First(a => a.Name.LocalName == "Key") != "Str_Fo_NewFileName");
+        Assert.DoesNotContain(strings.Select(e => e.Value), text => Regex.IsMatch(text, "(?<![A-Za-z0-9*;." + Lrm + @"])\.[A-Za-z][A-Za-z0-9]+"));
+        Assert.Contains("BidiText.Isolate(ext)", Read("Shell", "AssociationsCard.cs"));
     }
 
     private static string Read(params string[] parts)

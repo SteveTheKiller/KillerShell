@@ -62,7 +62,8 @@ public static class TaskbarSettingsScenario
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
-            foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.De, Theme.Light), (Locale.Ar, Theme.Dark), (Locale.RuRU, Theme.SE98) })
+            foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.De, Theme.Light), (Locale.Ar, Theme.Dark), (Locale.RuRU, Theme.SE98),
+                (Locale.HuHU, Theme.TrashPolka), (Locale.ItIT, Theme.Decay) })
             {
                 LocaleManager.Apply(locale);
                 ThemeManager.Apply(theme);
@@ -117,6 +118,7 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal((new BarShape(BarEdge.Right, 40), new BarShape(BarEdge.Top, 64, Hides: true)),
                     (BarShape.Read(App.GetSetting, "one"), BarShape.Read(App.GetSetting, "two")));
+                dialog.TaskbarTab.IsChecked = true;
                 dialog.UpdateLayout();
                 Save(dialog, "settings-each");
                 dialog.TaskbarWhich.SelectedIndex = 1;
@@ -157,6 +159,8 @@ public static class TaskbarSettingsScenario
             Assert.True(StartupRegistration.Set(DesktopSession.RunEntry, false, DesktopSession.KeeperArgument));
             Open(fixture.Window, dialog =>
             {
+                dialog.TaskbarTab.IsChecked = true;
+                dialog.UpdateLayout();
                 Save(dialog, "settings-off");
                 Assert.Equal((false, false, Visibility.Visible), (dialog.TaskbarBox.IsChecked, dialog.TaskbarEdge.IsEnabled, dialog.TaskbarLook.Visibility));
                 Assert.Equal(3, dialog.TaskbarScreens.Children.Count);
@@ -171,10 +175,25 @@ public static class TaskbarSettingsScenario
 
     private static void Check(AppSettingsDialog dialog, string name)
     {
-        Save(dialog, name);
+        // Every tab keeps the window's size, shows its own page alone and fits across the window.
+        var size = new Size(dialog.ActualWidth, dialog.ActualHeight);
         var body = dialog.SettingsBody;
-        Assert.Equal((name, 3, 8), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
-        Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");
+        var tabs = new (RadioButton Tab, FrameworkElement Page)[]
+            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage) };
+        Assert.True(dialog.GeneralPage.IsVisible, name + ": it opens on General.");
+        foreach (var (tab, page) in tabs)
+        {
+            tab.IsChecked = true;
+            dialog.UpdateLayout();
+            Save(dialog, name + "-" + tab.Name.ToLowerInvariant());
+            Assert.Equal((name, tab.Name, size), (name, tab.Name, new Size(dialog.ActualWidth, dialog.ActualHeight)));
+            Assert.Equal([page], tabs.Select(t => t.Page).Where(p => p.IsVisible));
+            Assert.True(tab.TransformToAncestor(body).TransformBounds(new Rect(tab.RenderSize)).Right <= body.ActualWidth, name + ": the tabs run off the window.");
+            Assert.True(Bottom(page, body) <= Top(dialog.ClearDataButton, body), name + ": " + page.Name + " reaches the buttons.");
+        }
+        bool accents = ThemeManager.SupportsAccents(ThemeManager.Current);
+        Assert.Equal((name, 3, accents ? 8 : 0), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
+        if (accents) Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");
         Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAutoHide, body), name + ": the buttons sit on the last box.");
         Assert.True(Bottom(dialog.ClearDataButton, body) <= body.ActualHeight + 0.5, name + ": the window cuts off its foot.");
         Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");

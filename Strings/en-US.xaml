@@ -423,6 +423,7 @@
     <sys:String x:Key="Str_Taskbar_Pin">Pin to taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Unpin from taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Close all windows</sys:String>
+    <sys:String x:Key="Str_Settings_General">General</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">Behavior</sys:String>
     <sys:String x:Key="Str_Settings_Associations">File associations</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">Adds KillerShell to Open with, Default apps and the folder right-click menu.</sys:String>

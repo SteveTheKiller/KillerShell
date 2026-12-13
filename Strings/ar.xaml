@@ -97,7 +97,7 @@
     <!-- Pattern help card -->
     <sys:String x:Key="Str_TT_PatternHelp">مساعدة الأنماط</sys:String>
     <sys:String x:Key="Str_Help_Title">الأنماط</sys:String>
-    <sys:String x:Key="Str_Help_Star">كل ما ينتهي بـ .log</sys:String>
+    <sys:String x:Key="Str_Help_Star">كل ما ينتهي بـ &#x200E;.log</sys:String>
     <sys:String x:Key="Str_Help_Prefix">الأسماء التي تبدأ بـ report</sys:String>
     <sys:String x:Key="Str_Help_Middle">الأسماء التي تحتوي على 2024</sys:String>
     <sys:String x:Key="Str_Help_Q">? تمثل حرفًا واحدًا بالضبط</sys:String>
@@ -423,11 +423,12 @@
     <sys:String x:Key="Str_Taskbar_Pin">تثبيت في شريط المهام</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">إزالة التثبيت من شريط المهام</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">إغلاق كل النوافذ</sys:String>
+    <sys:String x:Key="Str_Settings_General">عام</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">السلوك</sys:String>
     <sys:String x:Key="Str_Settings_Associations">ارتباطات الملفات</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">يضيف KillerShell إلى فتح باستخدام والتطبيقات الافتراضية وقائمة النقر بزر الماوس الأيمن للمجلد.</sys:String>
     <sys:String x:Key="Str_Assoc_What">أنواع النصوص</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">تحصل ملفات .bat و.cmd و.reg على خيار التحرير باستخدام KillerShell بدلًا من ذلك، لذا يظل النقر المزدوج يشغّلها.</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">تحصل ملفات &#x200E;.bat و&#x200E;.cmd و&#x200E;.reg على خيار التحرير باستخدام KillerShell بدلًا من ذلك، لذا يظل النقر المزدوج يشغّلها.</sys:String>
     <sys:String x:Key="Str_Assoc_AllUsers">التسجيل لجميع المستخدمين</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">شغّل KillerShell كمسؤول للتسجيل لجميع المستخدمين</sys:String>
     <sys:String x:Key="Str_Assoc_Register">تسجيل</sys:String>
@@ -436,7 +437,7 @@
     <sys:String x:Key="Str_Assoc_StateNone">غير مسجّل.</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">مسجّل لك. اختر التطبيقات الافتراضية في الإعدادات.</sys:String>
     <sys:String x:Key="Str_Assoc_StateMachine">مسجّل لجميع المستخدمين. اختر التطبيقات الافتراضية في الإعدادات.</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">نسخة محمولة، لذا فإن نقل ملف .exe هذا يعطّل هذه الارتباطات.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">نسخة محمولة، لذا فإن نقل ملف &#x200E;.exe هذا يعطّل هذه الارتباطات.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">تم التسجيل في Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">تمت إزالة التسجيل</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">رفض Windows قبول هذا التغيير</sys:String>
@@ -948,7 +949,7 @@
     <sys:String x:Key="Str_Status_Extracting">جارٍ استخراج {0}...</sys:String>
     <sys:String x:Key="Str_Status_ExtractFailed">تعذّر استخراج {0}</sys:String>
     <sys:String x:Key="Str_Status_ArchiveFailed">تعذّرت قراءة الأرشيف: {0}</sys:String>
-    <sys:String x:Key="Str_Status_ArchiveReadOnly">يمكن تعديل أرشيفات .zip فقط، وهذا الأرشيف يُفتح للقراءة فقط</sys:String>
+    <sys:String x:Key="Str_Status_ArchiveReadOnly">يمكن تعديل أرشيفات &#x200E;.zip فقط، وهذا الأرشيف يُفتح للقراءة فقط</sys:String>
     <sys:String x:Key="Str_Status_ArchiveNoDrag">يمكن سحب الملفات فقط خارج الأرشيف، افتح المجلد واسحب ما بداخله</sys:String>
 
     <!-- Writing inside an archive (Services/ArchiveWriter.cs, Shell/ArchiveEdit.cs) -->

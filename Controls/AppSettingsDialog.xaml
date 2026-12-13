@@ -11,10 +11,10 @@
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
     <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice in one
-         ordinary dialog, laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the
-         window's name in the title bar beside the wordmark, and two columns 4px apart with the body
-         8px in from the window's sides. Shell/AppSettings.cs fills it each time it opens and acts on
-         every click. Headings sit above their settings with no boxes. -->
+         ordinary dialog, laid out like KillerScan's App Settings: 520 wide, the window's name in the
+         title bar beside the wordmark, and the body 8px in from the window's sides. Shell/AppSettings.cs
+         fills every tab each time it opens and acts on every click. Headings sit above their settings
+         with no boxes. -->
     <Window.Resources>
         <Style x:Key="SettingsHeading" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -102,19 +102,42 @@
                     </Grid>
                 </Border>
 
-                <!-- Two columns 4px apart, as KillerScan's App Settings: Behavior and File associations on the
-                     left, Startup and Taskbar on the right, which keeps the two closest in height. Clear all
-                     Data sits at the foot of the left column and Close, the default button Enter and Esc
-                     press, at the foot of the right one. Tab runs down the left column, then the right. -->
+                <!-- Three tabs on the kit's segmented switch, one page each. The pages share a row and the closed
+                     ones are hidden, not collapsed, so the window is as tall as its tallest page and holds still
+                     when the tab changes. Columns are 4px apart, as KillerScan's App Settings. Clear all Data and
+                     Close, the default button Enter and Esc press, stay at the foot under every tab. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="4"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
 
-                    <StackPanel x:Name="SettingsLeft" Grid.Column="0">
+                    <Border Background="{DynamicResource MenuHoverBrush}" CornerRadius="{DynamicResource ControlCornerRadius}"
+                            Padding="2" Margin="0,0,0,8" HorizontalAlignment="Left">
+                        <StackPanel Orientation="Horizontal">
+                            <RadioButton x:Name="GeneralTab" GroupName="SettingsTabs" IsChecked="True" Style="{StaticResource CardSegment}"
+                                         Content="{DynamicResource Str_Settings_General}"/>
+                            <RadioButton x:Name="TaskbarTab" GroupName="SettingsTabs" Style="{StaticResource CardSegment}"
+                                         Content="{DynamicResource Str_Settings_Taskbar}"/>
+                            <RadioButton x:Name="AssociationsTab" GroupName="SettingsTabs" Style="{StaticResource CardSegment}"
+                                         Content="{DynamicResource Str_Settings_Associations}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Grid x:Name="GeneralPage" Grid.Row="1">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=GeneralTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="4"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
                         <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
                         <!-- Tooltip and enabled state come from AboutController: a disabled box still has to
                              say why. The note under each is the same text, shown when it says why the box is
@@ -136,14 +159,44 @@
                                 <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
+                        </StackPanel>
 
-                        <!-- File associations. Registering and DEFAULTING are two different things and this
-                             section keeps them apart: Register writes the ProgID, the Open With hints and the
-                             folder verbs; only Windows can promote KillerShell to the default, and only when the
-                             user says so in Settings. See Associations.cs for why forging UserChoice is not on
-                             the table. The buttons share the window's 12px button text. -->
-                        <TextBlock Text="{DynamicResource Str_Settings_Associations}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                        <StackPanel x:Name="AssocRows">
+                        <StackPanel Grid.Column="2">
+                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <StackPanel x:Name="StartupRows">
+                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                      ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
+                                <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- File associations. Registering and DEFAULTING are two different things and this
+                         page keeps them apart: Register writes the ProgID, the Open With hints and the
+                         folder verbs; only Windows can promote KillerShell to the default, and only when the
+                         user says so in Settings. See Associations.cs for why forging UserChoice is not on
+                         the table. The buttons share the window's 12px button text. -->
+                    <StackPanel x:Name="AssociationsPage" Grid.Row="1">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=AssociationsTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
                             <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
                             <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsText}" Margin="0,0,0,2"/>
                             <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
@@ -161,47 +214,54 @@
                                 <Button x:Name="AssocSettingsBtn" Style="{StaticResource SurfaceButton}" FontSize="12" MinWidth="80" Margin="0,0,4,4"
                                         Content="{DynamicResource Str_Assoc_OpenSettings}"/>
                             </WrapPanel>
-                        </StackPanel>
                     </StackPanel>
 
-                    <StackPanel x:Name="SettingsRight" Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
-                        <StackPanel x:Name="StartupRows">
-                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="CloseToTrayBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
-                                      ToolTip="{DynamicResource Str_About_CloseToTrayHint}">
-                                <TextBlock Text="{DynamicResource Str_About_CloseToTray}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                        </StackPanel>
-
-                        <!-- The KillerShell taskbar. Its options are gray while it is off instead of hidden, so
-                             the columns stay level (Shell/TaskbarSettings.cs). -->
-                        <TextBlock Text="{DynamicResource Str_Settings_Taskbar}" Style="{StaticResource SettingsHeading}" Margin="0,8,0,6"/>
-                        <StackPanel x:Name="TaskbarRows">
+                    <!-- The KillerShell taskbar. Its options are gray while it is off instead of hidden, so the
+                         page keeps its shape (Shell/TaskbarSettings.cs). On the left, what every bar shares. On
+                         the right, what each monitor's bar can have of its own. -->
+                    <Grid x:Name="TaskbarPage" Grid.Row="1">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=TaskbarTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <StackPanel>
                             <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
-                            <StackPanel x:Name="TaskbarOptions">
-                            <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
-                            <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                            <Grid x:Name="TaskbarOptions" Margin="20,0,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="4"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                            <StackPanel x:Name="TaskbarScreens"/>
+                            <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarSameEverywhere" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <WrapPanel x:Name="TaskbarAccents" Margin="24,0,0,0"/>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                            <CheckBox x:Name="TaskbarSameEverywhere" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameEverywhere}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <!-- The monitor whose size, edge and hiding the rows below it show. -->
-                            <ComboBox x:Name="TaskbarWhich" Margin="24,4,0,0" FontFamily="{DynamicResource UiFont}"
+                            <ComboBox x:Name="TaskbarWhich" Margin="4,4,0,0" FontFamily="{DynamicResource UiFont}"
                                       AutomationProperties.Name="{DynamicResource Str_Taskbar_WhichMonitor}"/>
-                            <Grid x:Name="TaskbarLook" Margin="24,4,0,4">
+                            <Grid x:Name="TaskbarLook" Margin="4,4,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
@@ -217,27 +277,21 @@
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
                             </Grid>
-                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <WrapPanel x:Name="TaskbarAccents" Margin="44,0,0,0"/>
-                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
-                            </CheckBox>
                             </StackPanel>
+                            </Grid>
                         </StackPanel>
-                    </StackPanel>
+                    </Grid>
 
                     <!-- Clear all Data, the window's one destructive action, is a button in the danger red
                          (AppSettingsDialog.xaml.cs paints it), away from Close. It still asks before it
                          deletes anything. -->
-                    <Button x:Name="ClearDataButton" Grid.Row="1" Grid.Column="0" Margin="0,8,0,0"
+                    <Button x:Name="ClearDataButton" Grid.Row="2" Margin="0,8,0,0"
                             Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
                             MinWidth="80" HorizontalAlignment="Left" IsDefault="False"/>
-                    <Button Grid.Row="1" Grid.Column="2" Margin="0,8,0,0"
+                    <Button Grid.Row="2" Margin="0,8,0,0"
                             Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
                             MinWidth="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
                 </Grid>

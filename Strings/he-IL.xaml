@@ -97,7 +97,7 @@
     <!-- Pattern help card -->
     <sys:String x:Key="Str_TT_PatternHelp">עזרה בנושא תבניות</sys:String>
     <sys:String x:Key="Str_Help_Title">תבניות</sys:String>
-    <sys:String x:Key="Str_Help_Star">כל מה שמסתיים ב-.log</sys:String>
+    <sys:String x:Key="Str_Help_Star">כל מה שמסתיים ב-&#x200E;.log</sys:String>
     <sys:String x:Key="Str_Help_Prefix">שמות שמתחילים ב-report</sys:String>
     <sys:String x:Key="Str_Help_Middle">שמות שמכילים 2024</sys:String>
     <sys:String x:Key="Str_Help_Q">? מייצג תו אחד בדיוק</sys:String>
@@ -423,11 +423,12 @@
     <sys:String x:Key="Str_Taskbar_Pin">הצמדה לשורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">ביטול ההצמדה לשורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">סגירת כל החלונות</sys:String>
+    <sys:String x:Key="Str_Settings_General">כללי</sys:String>
     <sys:String x:Key="Str_Settings_Behavior">התנהגות</sys:String>
     <sys:String x:Key="Str_Settings_Associations">שיוכי קבצים</sys:String>
     <sys:String x:Key="Str_Assoc_Intro">מוסיף את KillerShell אל 'פתיחה באמצעות', 'יישומי ברירת מחדל' ותפריט הלחיצה הימנית של תיקיות.</sys:String>
     <sys:String x:Key="Str_Assoc_What">סוגי טקסט</sys:String>
-    <sys:String x:Key="Str_Assoc_Safe">הסיומות .bat, .cmd ו-.reg מקבלות 'עריכה באמצעות KillerShell' במקום זאת, כך שלחיצה כפולה עדיין מריצה אותם.</sys:String>
+    <sys:String x:Key="Str_Assoc_Safe">הסיומות &#x200E;.bat, &#x200E;.cmd ו-&#x200E;.reg מקבלות 'עריכה באמצעות KillerShell' במקום זאת, כך שלחיצה כפולה עדיין מריצה אותם.</sys:String>
     <sys:String x:Key="Str_Assoc_AllUsers">רישום לכל המשתמשים</sys:String>
     <sys:String x:Key="Str_Assoc_NeedsAdmin">יש להפעיל את KillerShell כמנהל כדי לרשום לכל המשתמשים</sys:String>
     <sys:String x:Key="Str_Assoc_Register">רישום</sys:String>
@@ -436,7 +437,7 @@
     <sys:String x:Key="Str_Assoc_StateNone">לא רשום.</sys:String>
     <sys:String x:Key="Str_Assoc_StateUser">רשום עבורך. ברירות המחדל נבחרות בהגדרות.</sys:String>
     <sys:String x:Key="Str_Assoc_StateMachine">רשום לכל המשתמשים. ברירות המחדל נבחרות בהגדרות.</sys:String>
-    <sys:String x:Key="Str_Assoc_Portable">עותק נייד, ולכן העברת קובץ ה-.exe הזה תשבור אותם.</sys:String>
+    <sys:String x:Key="Str_Assoc_Portable">עותק נייד, ולכן העברת קובץ ה-&#x200E;.exe הזה תשבור אותם.</sys:String>
     <sys:String x:Key="Str_Assoc_Registered">נרשם ב-Windows</sys:String>
     <sys:String x:Key="Str_Assoc_Removed">הרישום הוסר</sys:String>
     <sys:String x:Key="Str_Assoc_Failed">Windows לא קיבלה את השינוי</sys:String>

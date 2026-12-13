@@ -23,7 +23,7 @@ namespace KillerShell.Shell
             dlg.AssocExtList.Children.Clear();
             foreach (string ext in App.TextExtensions)
             {
-                var item = new System.Windows.Controls.TextBlock { Text = ext, FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
+                var item = new System.Windows.Controls.TextBlock { Text = Services.BidiText.Isolate(ext), FontSize = 11, Margin = new Thickness(0, 0, 8, 0) };
                 item.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, "TextBrush");
                 dlg.AssocExtList.Children.Add(item);
             }
