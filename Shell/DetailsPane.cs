@@ -526,7 +526,7 @@ namespace KillerShell.Shell
             // just with a dash, so the field layout does not jump between a file and a folder.
             pane.DetailsSizeText.Text = r.IsDirectory ? "-" : (r.SizeLabel.Length > 0 ? r.SizeLabel : "0 B");
             pane.DetailsModifiedText.Text = r.ModifiedLabel.Length > 0 ? r.ModifiedLabel : "-";
-            pane.DetailsPathText.Text = r.FilePath;
+            pane.DetailsPathText.Text = r.ShownPath;
             pane.DetailsTypeText.Text = r.IsDirectory ? Loc("Str_Details_Folder") : DescribeExtension(r.FileName);
 
             // Created + attributes are not on SearchResult (it is shared with search hits, and
@@ -544,13 +544,14 @@ namespace KillerShell.Shell
             // swallowed by the catches below, which is exception-driven control flow for a
             // case that is known up front. Size and modified are already on the row, straight
             // out of the archive's own directory (Services/ArchiveProvider.cs).
-            bool archiveEntry = Services.ArchiveProvider.TrySplit(path, out _, out string arcEntry)
-                                && arcEntry.Length > 0;
+            // An item in the Recycle Bin is the same: its row carries everything there is to say.
+            bool archiveEntry = r.Binned != null
+                                || (Services.ArchiveProvider.TrySplit(path, out _, out string arcEntry) && arcEntry.Length > 0);
             if (archiveEntry)
             {
                 pane.DetailsCreatedText.Text = "-";
                 pane.DetailsAttrText.Text = "-";
-                pane.DetailsPreviewIcon.Source = Services.IconCache.For(path, 128, isDir);
+                pane.DetailsPreviewIcon.Source = Services.IconCache.For(r.ArtPath, 128, isDir);
                 pane.DetailsPreviewIcon.Visibility = Visibility.Visible;
                 pane.DetailsPreviewImage.Visibility = Visibility.Collapsed;
                 CorrectDetailsPaneHeight(pane);

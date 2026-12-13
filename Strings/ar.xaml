@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">هذا الكمبيوتر</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} خالية من {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">سلة المحذوفات</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">استعادة</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">إفراغ سلة المحذوفات</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">تاريخ الحذف</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">هل تريد حذف {0} عنصر من سلة المحذوفات نهائيًا؟ لا يمكن التراجع عن هذا.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">هل تريد إفراغ سلة المحذوفات؟ ستُحذف كل العناصر ({0}) نهائيًا، ولا يمكن التراجع عن هذا.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;يتعذّر الوصول إليه حاليًا. تأكد من اتصال محرك الأقراص أو من أن المشاركة متاحة.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">البحث ضمن هذه النتائج</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} نتيجة من {1}  |  {2}</sys:String>

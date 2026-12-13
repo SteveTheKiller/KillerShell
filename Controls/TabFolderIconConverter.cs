@@ -66,6 +66,7 @@ namespace KillerShell
             if (!t.IsBrowsing || string.IsNullOrEmpty(t.CurrentFolder)) return null;
             // This PC is a sentinel, not a directory, so the existence check below would drop it.
             if (Shell.MainWindow.IsThisPc(t.CurrentFolder)) return IconCache.Art("my_pc_icon");
+            if (Shell.MainWindow.IsRecycleBin(t.CurrentFolder)) return IconCache.ForRecycleBin(20);
             // A --demo folder is fabricated (DemoFileSystem.cs) and not on disk, so ask the demo
             // table too; IconCache answers demo paths from the same table the folder tree uses.
             if (!Directory.Exists(t.CurrentFolder)

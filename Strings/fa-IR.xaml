@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">این رایانه</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} آزاد از {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">سطل بازیافت</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">بازیابی</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">خالی کردن سطل بازیافت</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">تاریخ حذف</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">{0} مورد برای همیشه از سطل بازیافت حذف شود؟ این کار قابل واگرد نیست.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">سطل بازیافت خالی شود؟ همه موارد ({0}) برای همیشه حذف می‌شوند و این کار قابل واگرد نیست.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;فعلاً در دسترس نیست. بررسی کنید که درایو متصل یا اشتراک آنلاین باشد.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">جست‌وجو در این نتایج</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} نتیجه از {1}  |  {2}</sys:String>

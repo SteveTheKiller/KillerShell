@@ -105,6 +105,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">空き領域 {0}/{1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">ごみ箱</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">元に戻す</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">ごみ箱を空にする</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">削除日時</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">ごみ箱から {0} 件を完全に削除しますか? 元に戻せません。</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">ごみ箱を空にしますか? {0} 件すべてが完全に削除され、元に戻せません。</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;現在アクセスできません。ドライブが接続されているか、共有フォルダーがオンラインか確認してください。</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">この結果の中を検索</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} からの {0} 件  |  {2}</sys:String>

@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Dieser PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} frei von {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Papierkorb</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Wiederherstellen</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Papierkorb leeren</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">gelöscht</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">{0} Element(e) endgültig aus dem Papierkorb löschen? Das lässt sich nicht rückgängig machen.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Papierkorb leeren? Alle Elemente ({0}) werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Derzeit nicht erreichbar. Prüfen Sie, ob das Laufwerk verbunden oder die Netzwerkfreigabe online ist.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">In diesen Ergebnissen suchen</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} Ergebnisse aus {1}  |  {2}</sys:String>

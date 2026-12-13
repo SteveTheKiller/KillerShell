@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Den här datorn</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} ledigt av {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Papperskorgen</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Återställ</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Töm papperskorgen</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">borttagen</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Vill du ta bort {0} objekt från papperskorgen permanent? Det går inte att ångra.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Vill du tömma papperskorgen? Alla objekt ({0}) tas bort permanent och det går inte att ångra.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Går inte att nå just nu. Kontrollera att enheten är ansluten eller att resursen är online.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Sök bland de här resultaten</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} resultat från {1}  |  {2}</sys:String>

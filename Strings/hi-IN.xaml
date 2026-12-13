@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">यह PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} में से {0} खाली</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">रीसायकल बिन</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">पुनर्स्थापित करें</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">रीसायकल बिन खाली करें</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">हटाया गया</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">रीसायकल बिन से {0} आइटम स्थायी रूप से हटाएँ? इसे पूर्ववत नहीं किया जा सकता।</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">रीसायकल बिन खाली करें? सभी आइटम ({0}) स्थायी रूप से हट जाएँगे और इसे पूर्ववत नहीं किया जा सकता।</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;अभी पहुँच से बाहर है। जाँचें कि ड्राइव जुड़ी है या शेयर ऑनलाइन है।</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">इन परिणामों में खोजें</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} से {0} परिणाम  |  {2}</sys:String>

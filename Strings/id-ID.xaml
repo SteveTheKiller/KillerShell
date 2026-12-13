@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">PC ini</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} kosong dari {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Recycle Bin</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Pulihkan</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Kosongkan Recycle Bin</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">Dihapus</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Hapus {0} item dari Recycle Bin secara permanen? Ini tidak dapat dibatalkan.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Kosongkan Recycle Bin? Semua item ({0}) akan dihapus secara permanen dan ini tidak dapat dibatalkan.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Saat ini tidak dapat dijangkau. Periksa apakah drive tersambung atau folder bersama sedang online.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Cari dalam hasil ini</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} hasil dari {1}  |  {2}</sys:String>

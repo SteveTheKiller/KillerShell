@@ -90,7 +90,10 @@ namespace KillerShell.Shell
                 return;
             }
 
-            if (!thisPc && !archive)
+            // The Recycle Bin is another listing with no folder of its own (RecycleBinView.cs).
+            bool bin = IsRecycleBin(folder);
+
+            if (!thisPc && !archive && !bin)
             {
                 try { folder = Path.GetFullPath(folder); }
                 catch { SetTabStatusKey(_active, "Str_Status_BadPath", folder); return; }
@@ -148,6 +151,7 @@ namespace KillerShell.Shell
             // another one there (ResultsView.cs). ApplySort below puts it on the new rows.
             ApplyFolderSort(tab, folder);
             tab.Title         = thisPc  ? Loc("Str_Nav_ThisPc")
+                              : bin     ? Loc("Str_Nav_RecycleBin")
                               : archive ? ArchiveTitle(arcPath, arcEntry)
                               : FolderTitle(folder);
 
@@ -161,7 +165,7 @@ namespace KillerShell.Shell
             // The sentinel is never shown: the address row reads "This PC" the way Explorer's
             // does. It is what CaptureTab stores as the tab's search root too, which is not a
             // directory, so pressing Search here opens the folder picker instead of scanning.
-            string shown = thisPc ? Loc("Str_Nav_ThisPc") : folder;
+            string shown = thisPc || bin ? tab.Title : folder;
             Pane.RootPathBox.Text    = shown;
             Pane.ScopePathLabel.Text = shown;
             UpdateNavButtons();
@@ -176,6 +180,14 @@ namespace KillerShell.Shell
             {
                 try { entries = await Task.Run(ListDrives, ct); }
                 catch (OperationCanceledException) { return; }
+            }
+            else if (bin)
+            {
+                entries = [];
+                // A demo never shows what somebody really deleted.
+                try { if (!DemoMode) entries = await Task.Run(() => BinRows(Bin.List()), ct); }
+                catch (OperationCanceledException) { return; }
+                catch (IOException) { listingFailed = true; }
             }
             else if (archive && DemoMode)
                 entries = ArchiveRows(arcPath, Services.DemoArchives.List(arcPath, arcEntry));
@@ -231,7 +243,7 @@ namespace KillerShell.Shell
             // pointing the watcher at the archive's own folder would have a save two folders
             // away reconcile the listing against the disk and delete every row on screen.
             // The focused pane's folder is the watched one, whichever listing lands last.
-            if (front && (thisPc || archive || DemoMode)) StopWatching();
+            if (front && (thisPc || archive || bin || DemoMode)) StopWatching();
             else if (front) StartWatching(folder);
 
             if (archiveError != null) SetTabStatusKey(tab, "Str_Status_ArchiveFailed", archiveError);
@@ -241,7 +253,7 @@ namespace KillerShell.Shell
                 SetTabStatusKey(tab, "Str_Status_Listed", entries.Count.ToString("N0"));
                 if (front && quiet && pane.ResultsList.SelectedItems.Count == 1
                           && pane.ResultsList.SelectedItem is SearchResult selected)
-                    SetFooterStatus(selected.FilePath);
+                    SetFooterStatus(selected.ShownPath);
                 else if (front && quiet && pane.ResultsList.SelectedItems.Count > 1)
                     SetFooterStatus(string.Format(Loc("Str_Status_Selected"),
                         pane.ResultsList.SelectedItems.Count.ToString("N0")));
@@ -268,7 +280,7 @@ namespace KillerShell.Shell
             // The tree shows directories, and nothing inside an archive is one.
             // A re-list of the folder already on screen is not a move: the tree already shows it,
             // and revealing it again scrolled the tree back to it while you were scrolled away.
-            if (front && !thisPc && !archive && !relisting) _ = RevealInTree(folder);
+            if (front && !thisPc && !archive && !bin && !relisting) _ = RevealInTree(folder);
             return;
 
             void FillListing()
@@ -385,9 +397,8 @@ namespace KillerShell.Shell
 
         internal static bool IsThisPc(string? path) => string.Equals(path, ThisPc, StringComparison.Ordinal);
 
-        // The Recycle Bin as a saved place (Bookmarks.cs). A sentinel like This PC, but never
-        // navigated to: clicking it opens Explorer's Recycle Bin, and dropping files on it
-        // recycles them.
+        // The Recycle Bin: a sentinel like This PC, listed by RecycleBinView.cs. Dropping files on
+        // its saved place or its listing recycles them.
         internal const string RecycleBin = ":RecycleBin:";
 
         internal static bool IsRecycleBin(string? path) => string.Equals(path, RecycleBin, StringComparison.Ordinal);
@@ -605,7 +616,7 @@ namespace KillerShell.Shell
         private static string? ParentOf(string folder)
         {
             if (string.IsNullOrEmpty(folder)) return null;
-            if (IsThisPc(folder)) return null;
+            if (IsPlaceSentinel(folder)) return null;
 
             // Inside an archive, Up walks the entry path first and then steps OUT of the
             // archive into the folder holding it, so climbing never dead-ends at the archive
@@ -635,6 +646,7 @@ namespace KillerShell.Shell
         /// <summary>Enter a folder, or open a file. What a double-click means in browse mode.</summary>
         internal async void ActivateEntry(SearchResult r)
         {
+            if (r.Binned != null) return;   // nothing in the Recycle Bin opens before it is restored
             if (r.IsDirectory) { await NavigateTo(r.FilePath); return; }
 
             // A zip or a tarball is a place, not a document: entering it is what a file browser

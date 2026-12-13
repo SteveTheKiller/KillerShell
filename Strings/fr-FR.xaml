@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Ce PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} libres sur {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Corbeille</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Restaurer</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Vider la Corbeille</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">supprimé</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Supprimer définitivement {0} élément(s) de la Corbeille ? C'est irréversible.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Vider la Corbeille ? Tous les éléments ({0}) seront supprimés définitivement. C'est irréversible.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Inaccessible pour le moment. Vérifiez que le lecteur est connecté ou que le partage est en ligne.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Chercher dans ces résultats</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} résultats de {1}  |  {2}</sys:String>

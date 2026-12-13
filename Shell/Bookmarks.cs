@@ -716,18 +716,7 @@ namespace KillerShell.Shell
         /// the style of tab that was focused" instead of the file browser). So when the focused
         /// tab is either one, a bookmark opens a new browse tab instead of hijacking it.
         /// </remarks>
-        private void OpenBookmark(Bookmark b)
-        {
-            // The Recycle Bin is the shell's, not a folder this app can list, so it opens in
-            // Explorer the way Windows' own shortcut to it does.
-            if (IsRecycleBin(b.Path))
-            {
-                try { System.Diagnostics.Process.Start(KillerShell.Services.SystemTools.Explorer, "shell:RecycleBinFolder"); }
-                catch { /* explorer refusing to start is not this list's problem to explain */ }
-                return;
-            }
-            GoToFolder(b.Path);
-        }
+        private void OpenBookmark(Bookmark b) => GoToFolder(b.Path);
 
         /// <summary>
         /// Show a folder, making somewhere to show it if the current tab cannot. The one route

@@ -132,6 +132,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Цей ПК</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} вільно з {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Кошик</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Відновити</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Очистити кошик</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">видалено</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Видалити з кошика остаточно елементів: {0}? Цю дію не можна скасувати.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Очистити кошик? Усі елементи ({0}) буде видалено остаточно, і цю дію не можна скасувати.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Зараз недоступно. Перевірте, чи підключено диск і чи доступний спільний ресурс.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Шукати в цих результатах</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">Результатів: {0} з {1}  |  {2}</sys:String>

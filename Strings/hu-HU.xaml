@@ -132,6 +132,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Ez a PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} szabad, összesen {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Lomtár</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Visszaállítás</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Lomtár ürítése</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">törölve</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Véglegesen töröl {0} elemet a Lomtárból? Ezt nem lehet visszavonni.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Kiüríti a Lomtárat? Minden elem ({0}) véglegesen törlődik, és ezt nem lehet visszavonni.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Jelenleg nem érhető el. Ellenőrizze, hogy a meghajtó csatlakoztatva van-e, vagy a megosztás elérhető-e.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Keresés ezeken a találatokon belül</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} találat innen: {1} |  {2}</sys:String>

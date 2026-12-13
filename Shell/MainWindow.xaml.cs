@@ -220,7 +220,7 @@ namespace KillerShell.Shell
                     // RootPath used to be enough to skip this block entirely.
                     string back = _active.CurrentFolder;
                     bool resume = _active.IsBrowsing && back.Length > 0
-                                  && (IsThisPc(back) || Directory.Exists(back));
+                                  && (IsPlaceSentinel(back) || Directory.Exists(back));
 
                     // A session written before the browse fields existed has no CurrentFolder at
                     // all, only the RootPath that CaptureTab left behind - so the test for "is

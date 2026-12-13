@@ -1217,7 +1217,7 @@
                             <ComboBoxItem Content="{DynamicResource Str_Col_Name}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Folder}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Size}"/>
-                            <ComboBoxItem Content="{DynamicResource Str_Col_Modified}"/>
+                            <ComboBoxItem x:Name="SortModifiedChoice" Content="{DynamicResource Str_Col_Modified}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Type}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Created}"/>
                         </ComboBox>
@@ -1399,7 +1399,7 @@
                         </Button>
                         <Button Grid.Column="4" Style="{StaticResource ColHeaderBtn}" Click="ColModified_Click">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Modified}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColModifiedText" Text="{DynamicResource Str_Col_Modified}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
                                 <TextBlock x:Name="ColModArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
@@ -1576,7 +1576,7 @@
                             </Grid>
                             <Grid Margin="0,0,0,3">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-                                <TextBlock Grid.Column="0" Text="{DynamicResource Str_Col_Modified}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
+                                <TextBlock x:Name="DetailsModifiedLabel" Grid.Column="0" Text="{DynamicResource Str_Col_Modified}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
                                 <TextBlock x:Name="DetailsModifiedText" Grid.Column="1" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
                             </Grid>
                             <Grid Margin="0,0,0,3">
@@ -2271,7 +2271,7 @@
                                  hovered tile reads as an outlined card and not only a gray wash. -->
                             <Border x:Name="TileBd" CornerRadius="4" Cursor="Hand" BorderThickness="1"
                                     Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                    Tag="{Binding FilePath}" ToolTip="{Binding FilePath}"
+                                    Tag="{Binding FilePath}" ToolTip="{Binding ShownPath}"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
                                 <Border.Style>
                                     <Style TargetType="Border">
@@ -2296,7 +2296,7 @@
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                           shellns:TileArt.Path="{Binding FilePath}"
+                                           shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                            shellns:TileArt.Size="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                     <!-- TileResultText, not the shared ResultText: the filename here
@@ -2321,7 +2321,7 @@
                              not report its size. -->
                         <DataTemplate x:Key="DriveTileTemplate" DataType="{x:Type models:SearchResult}">
                             <Border x:Name="TileBd" CornerRadius="4" Cursor="Hand" BorderThickness="1" Margin="3"
-                                    Tag="{Binding FilePath}" ToolTip="{Binding FilePath}"
+                                    Tag="{Binding FilePath}" ToolTip="{Binding ShownPath}"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
                                 <Border.Style>
                                     <Style TargetType="Border">
@@ -2347,7 +2347,7 @@
                                     </Grid.ColumnDefinitions>
                                     <Image Width="36" Height="36" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
-                                           shellns:TileArt.Path="{Binding FilePath}"
+                                           shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="True"
                                            shellns:TileArt.Size="48"/>
                                     <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
@@ -2414,7 +2414,7 @@
 
                         <!-- Compact list geometry follows this pane's row-size ladder. -->
                         <DataTemplate x:Key="CompactListRowTemplate" DataType="{x:Type models:SearchResult}">
-                            <Border Cursor="Hand" Tag="{Binding FilePath}" ToolTip="{Binding FilePath}"
+                            <Border Cursor="Hand" Tag="{Binding FilePath}" ToolTip="{Binding ShownPath}"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
                                 <Border.Style>
                                     <Style TargetType="Border">
@@ -2435,7 +2435,7 @@
                                     <Image Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
-                                           shellns:TileArt.Path="{Binding FilePath}"
+                                           shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                     <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
@@ -2491,7 +2491,7 @@
                                     <Image Grid.Column="0"
                                            Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                           shellns:TileArt.Path="{Binding FilePath}"
+                                           shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            HorizontalAlignment="Left" VerticalAlignment="Center"
@@ -2636,7 +2636,7 @@
                                             <Image Grid.Column="0" VerticalAlignment="Center"
                                                    Width="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Height="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
-                                                   shellns:TileArt.Path="{Binding FilePath}"
+                                                   shellns:TileArt.Path="{Binding ArtPath}"
                                                    shellns:TileArt.IsDirectory="{Binding IsDirectory}"
                                                    shellns:TileArt.Size="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Margin="0,0,9,0" RenderOptions.BitmapScalingMode="HighQuality"/>

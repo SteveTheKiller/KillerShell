@@ -765,7 +765,7 @@ namespace KillerShell.Services
         // ── Helpers ──────────────────────────────────────────────
 
         /// <summary>"report.txt" -> "report (2).txt", skipping any number already taken.</summary>
-        private static string UniqueName(string path, IReadOnlyDictionary<string, string>? reserved = null)
+        internal static string UniqueName(string path,IReadOnlyDictionary<string, string>? reserved = null)
         {
             string dir  = Path.GetDirectoryName(path) ?? string.Empty;
             string stem = Path.GetFileNameWithoutExtension(path);

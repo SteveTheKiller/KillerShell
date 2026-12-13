@@ -16,6 +16,15 @@ namespace KillerShell.Models
         /// Copy name keep using FileName.</summary>
         public string NameLabel => Services.Nicknames.Label(FilePath, FileName);
 
+        /// <summary>What this row is in the Recycle Bin, or null everywhere else (Shell/RecycleBinView.cs).</summary>
+        internal Services.BinItem? Binned { get; set; }
+
+        /// <summary>The path to show for the row: its own, or where an item in the Recycle Bin came from.</summary>
+        public string ShownPath => Binned?.OriginalPath ?? FilePath;
+
+        /// <summary>The file the row's picture is read from.</summary>
+        public string ArtPath => Binned?.Id ?? FilePath;
+
         /// <summary>The list item's accessible name, which UI Automation takes from the item.</summary>
         public override string ToString() => NameLabel;
 
@@ -133,7 +142,7 @@ namespace KillerShell.Models
 
         /// <summary>Real shell icon for this file type (cached per extension; resolved lazily
         /// when the virtualized row is realized, so only visible rows pay for it).</summary>
-        public System.Windows.Media.ImageSource? Icon => Services.IconCache.For(FilePath, 32, IsDirectory);
+        public System.Windows.Media.ImageSource? Icon => Services.IconCache.For(ArtPath, 32, IsDirectory);
 
         /// <summary>
         /// Applied after an on-disk rename so the SAME object updates in place instead of being

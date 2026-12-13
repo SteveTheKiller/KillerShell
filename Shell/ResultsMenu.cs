@@ -101,6 +101,7 @@ namespace KillerShell.Shell
         {
             Controls.CardMenus.Prepare(card);
             var rows = onItem ? MenuRows() : [];
+            if (InBin(Pane)) { FillBinCard(card, rows); return; }   // RecycleBinView.cs
             bool filesOnly = rows.Count > 0 && rows.All(row => !row.IsDirectory);
             bool lines = filesOnly && rows.Any(row => row.Matches.Any(match => match.Lines.Count > 0));
             bool browsing = _active.IsBrowsing;
@@ -262,7 +263,7 @@ namespace KillerShell.Shell
             else
             {
                 // Empty space: the folder being browsed, with its full path under the name.
-                string folder = _active.IsBrowsing && !IsThisPc(_active.CurrentFolder) ? _active.CurrentFolder : string.Empty;
+                string folder = _active.IsBrowsing && !IsPlaceSentinel(_active.CurrentFolder) ? _active.CurrentFolder : string.Empty;
                 title = _active.Title;
                 meta = folder;
                 if (folder.Length > 0 && !DemoMode) icon = Services.IconCache.For(folder, 32, true);
@@ -287,8 +288,8 @@ namespace KillerShell.Shell
             System.Windows.Automation.AutomationProperties.SetName(header, title);
 
             // Folders only: one folder row, or empty space in a folder being browsed.
-            string? starFolder = rows.Count == 1 ? (rows[0].IsDirectory ? rows[0].FilePath : null)
-                               : rows.Count == 0 && _active.IsBrowsing && !IsThisPc(_active.CurrentFolder) ? _active.CurrentFolder
+            string? starFolder = rows.Count == 1 ? (rows[0].IsDirectory && rows[0].Binned == null ? rows[0].FilePath : null)
+                               : rows.Count == 0 && _active.IsBrowsing && !IsPlaceSentinel(_active.CurrentFolder) ? _active.CurrentFolder
                                : null;
             if (CardFavoriteStar(starFolder) is { } star) Controls.CardMenus.AddTrailing(header, star);
             return header;
@@ -495,7 +496,7 @@ namespace KillerShell.Shell
         // paths into a ticket is the actual use.
         internal void MenuCopyPath_Click(object sender, RoutedEventArgs e)
         {
-            var files = MenuFiles();
+            var files = MenuRows().Select(row => row.ShownPath).ToList();
             if (files.Count == 0) return;
             PutOnClipboard(string.Join(Environment.NewLine, files),
                            "Str_Status_Copied", files.Count.ToString("N0"));
@@ -505,7 +506,7 @@ namespace KillerShell.Shell
         {
             var names = MenuRows().Select(row =>
             {
-                string name = Path.GetFileName(row.FilePath);
+                string name = Path.GetFileName(row.ShownPath);
                 if (!string.IsNullOrEmpty(name)) return name;
                 return !string.IsNullOrWhiteSpace(row.FileName) ? row.FileName
                     : row.FilePath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
@@ -519,7 +520,7 @@ namespace KillerShell.Shell
         {
             // Distinct: several results from one folder should not paste that folder five times.
             var folders = MenuRows()
-                .Select(row => row.IsDirectory ? row.FilePath : Path.GetDirectoryName(row.FilePath) ?? string.Empty)
+                .Select(row => row.IsDirectory ? row.ShownPath : Path.GetDirectoryName(row.ShownPath) ?? string.Empty)
                 .Where(f => f.Length > 0)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
@@ -595,6 +596,7 @@ namespace KillerShell.Shell
         // a level, which is the opposite of what the command says.
         private string? MenuFolder()
         {
+            if (InBin(Pane)) return null;
             if (_menuBackground) return _active.IsBrowsing ? _active.CurrentFolder : null;
             string? p = MenuFile();
             if (p == null) return null;

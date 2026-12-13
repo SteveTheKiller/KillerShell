@@ -105,6 +105,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Tento počítač</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} volných z {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Koš</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Obnovit</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Vysypat koš</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">smazáno</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Trvale smazat z koše položky ({0})? Nelze vrátit zpět.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Vysypat koš? Všechny položky ({0}) budou trvale smazány a nelze to vrátit zpět.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Momentálně není dostupné. Zkontrolujte, zda je jednotka připojená nebo sdílená složka online.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Hledat uvnitř těchto výsledků</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} výsledků z {1}  |  {2}</sys:String>

@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">এই পিসি</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} এর মধ্যে {0} খালি</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">রিসাইকেল বিন</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">পুনরুদ্ধার</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">রিসাইকেল বিন খালি করুন</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">মুছে ফেলা</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">রিসাইকেল বিন থেকে {0} টি আইটেম স্থায়ীভাবে মুছবেন? এটি ফেরানো যাবে না।</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">রিসাইকেল বিন খালি করবেন? সব আইটেম ({0} টি) স্থায়ীভাবে মুছে যাবে, আর এটি ফেরানো যাবে না।</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;এই মুহূর্তে পৌঁছানো যাচ্ছে না। ড্রাইভ সংযুক্ত আছে কিনা বা শেয়ার অনলাইনে আছে কিনা দেখুন।</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">এই ফলাফলগুলির মধ্যে অনুসন্ধান করুন</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} থেকে {0}টি ফলাফল  |  {2}</sys:String>

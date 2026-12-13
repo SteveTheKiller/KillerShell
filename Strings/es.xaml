@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Este equipo</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} disponibles de {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Papelera de reciclaje</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Restaurar</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Vaciar la Papelera de reciclaje</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">eliminado</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">¿Eliminar {0} elemento(s) de la Papelera de reciclaje de forma permanente? No se puede deshacer.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">¿Vaciar la Papelera de reciclaje? Todos los elementos ({0}) se eliminarán de forma permanente y no se puede deshacer.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;No se puede acceder ahora mismo. Comprueba que la unidad esté conectada o que el recurso compartido esté en línea.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Buscar dentro de estos resultados</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} resultados de {1}  |  {2}</sys:String>

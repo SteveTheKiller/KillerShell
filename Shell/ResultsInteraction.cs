@@ -533,9 +533,10 @@ namespace KillerShell.Shell
             // A saved place always MOVES what is dropped on it, whatever drive it is on, and the
             // Recycle Bin place recycles it. A place that is not a folder (This PC) takes nothing.
             // A source that does not allow a move (another app offering only a copy) still copies.
-            if (overPlace != null)
+            bool overBin = OverBin(e.OriginalSource as DependencyObject);
+            if (overPlace != null || overBin)
                 e.Effects = (e.AllowedEffects & DragDropEffects.Move) != 0
-                              ? (IsRecycleBin(overPlace.Path) || overTarget != null ? DragDropEffects.Move : DragDropEffects.None)
+                              ? (overBin || overTarget != null ? DragDropEffects.Move : DragDropEffects.None)
                               : (overTarget != null ? DragDropEffects.Copy : DragDropEffects.None);
             else if (overTarget != null)
             {
@@ -675,8 +676,9 @@ namespace KillerShell.Shell
             // The Recycle Bin place recycles what lands on it, through the Delete key's own
             // path and prompts (FileCommands.cs DeletePaths). Shift deletes for good, as it does
             // on Explorer's Recycle Bin.
+            // The bin's own listing takes a drop the same way.
             var place = BookmarkUnder(e.OriginalSource as DependencyObject);
-            if (place != null && IsRecycleBin(place.Path))
+            if (OverBin(e.OriginalSource as DependencyObject))
             {
                 if ((e.AllowedEffects & DragDropEffects.Move) == 0) return;   // the source keeps its files
                 bool forever = (e.KeyStates & DragDropKeyStates.ShiftKey) != 0;

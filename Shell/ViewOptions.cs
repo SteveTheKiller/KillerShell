@@ -64,7 +64,13 @@ namespace KillerShell.Shell
             // A flag rather than writing a width: the column is draggable now, and assigning 0
             // over the top would throw away whatever the user had sized it to the moment they
             // opened a folder. Hidden and zero-wide look identical; only one of them remembers.
-            Pane.ViewState.LocationHidden = browsing;
+            // The Recycle Bin keeps the column: its items come from all over.
+            bool bin = InBin(Pane);
+            Pane.ViewState.LocationHidden = browsing && !bin;
+            string date = bin ? "Str_Col_Deleted" : "Str_Col_Modified";
+            Pane.ColModifiedText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, date);
+            Pane.DetailsModifiedLabel.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, date);
+            Pane.SortModifiedChoice.SetResourceReference(System.Windows.Controls.ContentControl.ContentProperty, date);
 
             UpdateBrowseChrome(browsing);
         }

@@ -215,6 +215,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Ten komputer</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} wolnego z {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Kosz</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Przywróć</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Opróżnij Kosz</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">usunięto</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Trwale usunąć elementy z Kosza ({0})? Nie można tego cofnąć.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Opróżnić Kosz? Wszystkie elementy ({0}) zostaną trwale usunięte i nie można tego cofnąć.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Obecnie niedostępne. Sprawdź, czy dysk jest podłączony, a udział sieciowy jest online.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Szukaj w tych wynikach</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} wyników z {1}  |  {2}</sys:String>

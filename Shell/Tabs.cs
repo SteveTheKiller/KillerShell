@@ -743,7 +743,7 @@ namespace KillerShell.Shell
             bool tool = tab.IsTerminal || tab.IsEditor || tab.IsProcessList || tab.IsEventViewer
                 || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer;
             folder = !tool && tab.IsBrowsing && !tab.IsSearching && !string.IsNullOrEmpty(tab.CurrentFolder)
-                && !IsThisPc(tab.CurrentFolder);
+                && !IsPlaceSentinel(tab.CurrentFolder);
             var source = folder
                 ? Services.IconCache.Art("folder_icon")
                 : StripIcon.Convert(tab, typeof(ImageSource), null!, System.Globalization.CultureInfo.InvariantCulture) as ImageSource;
@@ -1012,7 +1012,7 @@ namespace KillerShell.Shell
             // This PC has no directory behind it, so it is named here too: without it a This PC
             // tab restored from the session was never listed and sat empty.
             if (updateShared && t.IsBrowsing && (System.IO.Directory.Exists(t.CurrentFolder)
-                                || IsThisPc(t.CurrentFolder)
+                                || IsPlaceSentinel(t.CurrentFolder)
                                 || (DemoMode && Services.DemoFs.Has(t.CurrentFolder))))
                 _ = RefreshBrowsingTab(Pane, t, restoreSelection: rebound);
 

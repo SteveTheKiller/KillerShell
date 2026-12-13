@@ -51,7 +51,7 @@ namespace KillerShell.Shell
             // Empty on This PC rather than its sentinel: there is no path to edit there, and an
             // internal token in the address box would just be noise to type over.
             string here = string.IsNullOrEmpty(_active.CurrentFolder) ? _active.RootPath : _active.CurrentFolder;
-            Pane.AddressBox.Text = IsThisPc(here) ? string.Empty : here;   // Browse.cs
+            Pane.AddressBox.Text = IsPlaceSentinel(here) ? string.Empty : here;   // Browse.cs
             Pane.AddressBox.Visibility   = Visibility.Visible;
             Pane.ScopePathLabel.Visibility = Visibility.Collapsed;
 

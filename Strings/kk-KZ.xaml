@@ -126,6 +126,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Осы компьютер</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} ішінен {0} бос</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Себет</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Қалпына келтіру</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Себетті босату</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">жойылған</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Себеттен {0} элемент біржола жойылсын ба? Мұны кері қайтару мүмкін емес.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Себет босатылсын ба? Барлық элемент ({0}) біржола жойылады, мұны кері қайтару мүмкін емес.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Қазір қолжетімсіз. Дискінің қосылғанын немесе ортақ қалтаның желіде екенін тексеріңіз.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Осы нәтижелердің ішінен іздеу</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} ішінен {0} нәтиже  |  {2}</sys:String>

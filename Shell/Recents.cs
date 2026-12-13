@@ -41,7 +41,7 @@ namespace KillerShell.Shell
         /// </remarks>
         internal void RecordRecent(string? folder)
         {
-            if (string.IsNullOrWhiteSpace(folder) || IsThisPc(folder)) return;   // Browse.cs
+            if (string.IsNullOrWhiteSpace(folder) || IsPlaceSentinel(folder)) return;   // Browse.cs
 
             _recents.RemoveAll(p => string.Equals(p, folder, StringComparison.OrdinalIgnoreCase));
             _recents.Insert(0, folder!);

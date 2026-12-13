@@ -119,12 +119,13 @@ namespace KillerShell.Shell
                 Tile("nickdel", 0xE738, "Str_Menu_RemoveNickname", null, () => RemoveNickname(path), nicknamed),
                 Tile("properties", 0xE946, "Str_Menu_Properties", null, () => BookmarkProperties_Click(row, e), folder),
                 Tile("remove", 0xE74D, "Str_Menu_RemoveFavorite", null, () => RemoveBookmark(path), true),
-            ]));
+            ],
+            IsRecycleBin(path) ? [Tile("emptybin", 0xE74D, "Str_Menu_EmptyBin", null, () => _ = EmptyBin(), !DemoMode)] : []));   // RecycleBinView.cs
         }
 
         // The listing acts on the item the menu opened on (the seed), not the whole selection:
         // a nickname belongs to one item.
-        internal void MenuNickname_Click(object sender, RoutedEventArgs e)       => EditNickname(_menuSeed?.FilePath);
+        internal void MenuNickname_Click(object sender, RoutedEventArgs e)       => EditNickname(_menuSeed is { Binned: null } row ? row.FilePath : null);
         internal void MenuNicknameRemove_Click(object sender, RoutedEventArgs e) => RemoveNickname(_menuSeed?.FilePath);
     }
 }

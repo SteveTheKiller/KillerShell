@@ -604,7 +604,7 @@ namespace KillerShell.Shell
             if (count == 0) return;
 
             if (count == 1 && list.SelectedItem is Models.SearchResult one)
-                SetFooterStatus(one.FilePath);
+                SetFooterStatus(one.ShownPath);
             else
                 SetFooterStatus(string.Format(Loc("Str_Status_Selected"), count.ToString("N0")));
         }

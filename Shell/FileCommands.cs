@@ -226,6 +226,9 @@ namespace KillerShell.Shell
             // (ArchiveEdit.cs).
             if (ArchiveSelection() is { Count: > 0 } inArchive) { _ = ArchiveDelete(inArchive); return; }
 
+            // From the Recycle Bin there is only for good, so both routes ask (RecycleBinView.cs).
+            if (InBin(Pane)) { _ = DeleteFromBin(); return; }
+
             var paths = SelectedPaths();
             if (paths.Count == 0) return;
             DeletePaths(paths, permanent);
@@ -286,6 +289,7 @@ namespace KillerShell.Shell
                 if (r.AccessDenied && !IsElevated) { OfferElevatedRecycle(paths); return; }
 
                 ReportResult(r);
+                _ = ListAgain([RecycleBin]);   // RecycleBinView.cs
             }
 
             _ = RefreshAfterFileOp();

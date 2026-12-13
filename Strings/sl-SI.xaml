@@ -106,6 +106,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Ta računalnik</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} prostega od {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Koš</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Obnovi</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Izprazni koš</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">izbrisano</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">Trajno izbrišem elemente iz koša ({0})? Tega ni mogoče razveljaviti.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Izpraznim koš? Vsi elementi ({0}) bodo trajno izbrisani in tega ni mogoče razveljaviti.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Trenutno ni dosegljivo. Preverite, ali je pogon povezan ali je omrežna skupna raba na voljo.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Išči v teh rezultatih</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">Rezultatov: {0} iz {1}  |  {2}</sys:String>

@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">내 PC</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} 중 {0} 사용 가능</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">휴지통</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">복원</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">휴지통 비우기</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">삭제한 날짜</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">휴지통에서 항목 {0}개를 영구적으로 삭제하시겠습니까? 되돌릴 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">휴지통을 비우시겠습니까? 항목 {0}개가 모두 영구적으로 삭제되며 되돌릴 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;지금은 연결할 수 없습니다. 드라이브가 연결되어 있는지 또는 공유가 온라인 상태인지 확인하세요.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">이 결과 안에서 검색</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1}의 결과 {0}개  |  {2}</sys:String>

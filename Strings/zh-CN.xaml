@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">此电脑</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} 可用，共 {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">回收站</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">还原</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">清空回收站</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">删除时间</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">要从回收站永久删除 {0} 个项目吗？此操作无法撤销。</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">要清空回收站吗？全部 {0} 个项目都会被永久删除，此操作无法撤销。</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;当前无法访问。请检查驱动器是否已连接，或共享是否在线。</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">在这些结果中搜索</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">来自 {1} 的 {0} 个结果  |  {2}</sys:String>

@@ -79,6 +79,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">Bu bilgisayar</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} içinde {0} boş</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">Geri Dönüşüm Kutusu</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">Geri yükle</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">Geri Dönüşüm Kutusu'nu boşalt</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">silinme</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">{0} öğe Geri Dönüşüm Kutusu'ndan kalıcı olarak silinsin mi? Bu geri alınamaz.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">Geri Dönüşüm Kutusu boşaltılsın mı? Tüm öğeler ({0}) kalıcı olarak silinir ve bu geri alınamaz.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;Şu anda erişilemiyor. Sürücünün bağlı olduğunu veya paylaşımın çevrimiçi olduğunu kontrol edin.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">Bu sonuçların içinde ara</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} içinden {0} sonuç  |  {2}</sys:String>

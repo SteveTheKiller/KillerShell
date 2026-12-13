@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">یہ پی سی</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{1} میں سے {0} خالی</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">ریسائیکل بن</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">بحال کریں</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">ریسائیکل بن خالی کریں</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">حذف کی تاریخ</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">کیا ریسائیکل بن سے {0} آئٹم(ز) مستقل طور پر حذف کریں؟ اسے کالعدم نہیں کیا جا سکتا۔</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">کیا ریسائیکل بن خالی کریں؟ تمام آئٹمز ({0}) مستقل طور پر حذف ہو جائیں گے اور اسے کالعدم نہیں کیا جا سکتا۔</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;اس وقت رسائی ممکن نہیں۔ جانچیں کہ ڈرائیو جڑی ہوئی ہے یا شیئر آن لائن ہے۔</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">ان نتائج میں تلاش کریں</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{1} سے {0} نتائج  |  {2}</sys:String>

@@ -133,6 +133,11 @@
     <sys:String x:Key="Str_Nav_ThisPc">המחשב הזה</sys:String>
     <sys:String x:Key="Str_Drive_FreeOf">{0} פנויים מתוך {1}</sys:String>
     <sys:String x:Key="Str_Nav_RecycleBin">סל המחזור</sys:String>
+    <sys:String x:Key="Str_Bin_Restore">שחזור</sys:String>
+    <sys:String x:Key="Str_Menu_EmptyBin">ריקון סל המחזור</sys:String>
+    <sys:String x:Key="Str_Col_Deleted">תאריך מחיקה</sys:String>
+    <sys:String x:Key="Str_Dlg_BinDeleteMsg">למחוק {0} פריטים מסל המחזור לצמיתות? לא ניתן לבטל את הפעולה.</sys:String>
+    <sys:String x:Key="Str_Dlg_BinEmptyMsg">לרוקן את סל המחזור? כל הפריטים ({0}) יימחקו לצמיתות, ולא ניתן לבטל את הפעולה.</sys:String>
     <sys:String x:Key="Str_Bm_Unreachable" xml:space="preserve">{0}&#10;לא זמין כרגע. יש לוודא שהכונן מחובר או שהשיתוף מקוון.</sys:String>
     <sys:String x:Key="Str_Menu_PipeTab">חיפוש בתוך התוצאות האלה</sys:String>
     <sys:String x:Key="Str_Pipe_Scope">{0} תוצאות מתוך {1}  |  {2}</sys:String>
