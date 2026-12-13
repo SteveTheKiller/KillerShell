@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Controls;
 using System.Windows.Media;
 using KillerShell.Services;
 
@@ -34,9 +35,23 @@ namespace KillerShell.Shell
                 {
                     App.SetSetting(FolderColors.Setting, name);
                     FolderColorChanged();
+                    ShowFolderSamples(dlg);
                     foreach (AccentDot other in dlg.FolderColorDots.Children) other.Tag = other == dot ? "on" : null;
                 };
                 dlg.FolderColorDots.Children.Add(dot);
+            }
+            ShowFolderSamples(dlg);
+        }
+
+        /// <summary>A few folders in the color picked, so it can be judged without leaving the window.</summary>
+        private static void ShowFolderSamples(Controls.AppSettingsDialog dlg)
+        {
+            dlg.FolderColorSamples.Children.Clear();
+            foreach (string name in new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "music_folder_icon", "downloads_folder_icon" })
+            {
+                var sample = new Image { Source = IconCache.Art(name, 32), Width = 32, Height = 32, Margin = new Thickness(0, 0, 8, 0) };
+                RenderOptions.SetBitmapScalingMode(sample, BitmapScalingMode.HighQuality);
+                dlg.FolderColorSamples.Children.Add(sample);
             }
         }
 
@@ -50,7 +65,9 @@ namespace KillerShell.Shell
 
         private void FolderColorArrived()
         {
-            if (FolderColors.Refresh()) Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(RepaintIcons));
+            if (!FolderColors.Refresh()) return;
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(RepaintIcons));
+            if (_appSettings is { } dlg) ShowFolderColors(dlg);
         }
     }
 }

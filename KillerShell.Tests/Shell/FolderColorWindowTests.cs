@@ -70,10 +70,15 @@ public static class FolderColorScenario
                 var dots = dialog.FolderColorDots.Children.OfType<Button>().ToArray();
                 Assert.Equal((9, "Black"), (dots.Length, AutomationProperties.GetName(dots.Single(TaskbarSettingsScenario.IsOn))));
                 Assert.Null(App.GetSetting(FolderColors.Setting));   // opening it chooses nothing
+                void Samples(string color) => Assert.Equal(
+                    new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "music_folder_icon", "downloads_folder_icon" }.Select(icon => color == "Black" ? icon : color.ToLowerInvariant() + "_" + icon),
+                    dialog.FolderColorSamples.Children.OfType<Image>().Select(sample => Name(sample.Source)));
+                Samples("Black");
                 foreach (string color in new[] { "Blue", "Yellow", "Red" })
                 {
                     dots.Single(dot => AutomationProperties.GetName(dot) == color).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
                     Assert.Equal((color, color), (App.GetSetting(FolderColors.Setting), AutomationProperties.GetName(dots.Single(TaskbarSettingsScenario.IsOn))));
+                    Samples(color);
                     Shows(color);
                     Assert.Equal((color, at), (color, (scroller.HorizontalOffset, scroller.VerticalOffset)));   // the tree stays where it was
                 }
