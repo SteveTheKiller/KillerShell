@@ -1,0 +1,269 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Input;
+using KillerShell.Controls;
+using KillerShell.Services;
+using KillerShell.Shell;
+using KillerShell.Terminal;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>What can be done on the desktop, with the file list's keys and the file list's questions.</summary>
+    internal static class DeskCommands
+    {
+        private static int _asking;
+
+        /// <summary>True while a question from here waits for its answer.</summary>
+        internal static bool Asking => _asking > 0;
+
+        private static string Text(string key) => MainWindow.LocStatic(key);
+
+        /// <summary>The same keys as a file list. False for one that means nothing here.</summary>
+        internal static bool Run(DeskWindow desk, Key key, ModifierKeys keys)
+        {
+            const ModifierKeys Ctrl = ModifierKeys.Control, Shift = ModifierKeys.Shift, Alt = ModifierKeys.Alt;
+            var icons = Desks.Picked;
+            switch (key, keys)
+            {
+                case (Key.Enter, ModifierKeys.None): Open(desk, icons); break;
+                case (Key.Enter, Ctrl | Shift): OpenAsAdministrator(desk, icons); break;
+                case (Key.Enter, Alt): Properties(desk, icons); break;
+                case (Key.F2, ModifierKeys.None): Rename(desk, icons); break;
+                case (Key.F5, ModifierKeys.None): Desks.Ask(); break;
+                case (Key.F7, ModifierKeys.None): Edit(icons); break;
+                case (Key.F8, ModifierKeys.None): OpenTerminal(); break;
+                case (Key.F10, Shift): WindowsMenu(desk, icons); break;
+                case (Key.Delete, ModifierKeys.None): Delete(desk, Files(icons), forever: false); break;
+                case (Key.Delete, Shift): Delete(desk, Files(icons), forever: true); break;
+                case (Key.A, Ctrl): Desks.PickAll(); break;
+                case (Key.C, Ctrl): Copy(desk, icons, cut: false); break;
+                case (Key.X, Ctrl): Copy(desk, icons, cut: true); break;
+                case (Key.V, Ctrl): Paste(desk, null); break;
+                case (Key.C, Ctrl | Shift): CopyPath(desk, icons); break;
+                case (Key.N, Ctrl | Shift): NewFolder(desk, null); break;
+                case (Key.O, Ctrl | Shift): OpenWith(desk, icons); break;
+                case (Key.Escape, ModifierKeys.None): Desks.Unpick(); break;
+                default: return false;
+            }
+            return true;
+        }
+
+        internal static string[] Files(IEnumerable<DeskIcon> icons) => [.. icons.Where(icon => icon.IsFile).Select(icon => icon.Item.Path)];
+
+        /// <summary>The one file these commands work on, or null for a folder or a place.</summary>
+        internal static string? OneFile(IReadOnlyList<DeskIcon> icons) => icons.Count > 0 && icons[0] is { IsFile: true, IsDirectory: false } icon ? icon.Item.Path : null;
+
+        // Opening.
+
+        internal static void Open(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            foreach (var icon in icons)
+            {
+                if (icon.Item.Place == DeskPlace.ControlPanel) Start(desk, SystemTools.ControlPanel);
+                else if (icon.IsDirectory) OpenFolder(icon.Item.Path);
+                else Start(desk, icon.Item.Path);
+            }
+        }
+
+        internal static void OpenFolder(string path) => BarMenu.Start("--new-window --cwd " + Quoted(path));
+
+        internal static void OpenAsAdministrator(DeskWindow desk, IReadOnlyList<DeskIcon> icons) { if (OneFile(icons) is { } file) Start(desk, file, "runas"); }
+
+        internal static void Edit(IReadOnlyList<DeskIcon> icons) { if (OneFile(icons) is { } file) BarMenu.Start("--new-window --edit " + Quoted(file)); }
+
+        internal static void OpenWith(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            if (OneFile(icons) is not { } file) return;
+            try { using (Process.Start(SystemTools.Rundll32, "shell32.dll,OpenAs_RunDLL " + file)) { } }   // the rest of the line is the path, without quotes
+            catch (System.ComponentModel.Win32Exception) { Say(desk, "Str_Status_ShellFailed"); }
+        }
+
+        internal static void OpenTerminal()
+            => BarMenu.Start("--new-window --terminal-profile " + TerminalProfileStore.ForFolder(Desks.Folders().Mine).HandoffToken() + " --cwd " + Quoted(Desks.Folders().Mine));
+
+        /// <summary>A page of Windows Settings.</summary>
+        internal static void OpenSettings(DeskWindow desk, string page) => Start(desk, "ms-settings:" + page);
+
+        private static void Start(DeskWindow desk, string path, string? verb = null)
+        {
+            if (ShellOpen.Open(path, verb) == ShellOpenResult.Failed) Say(desk, "Str_Status_ShellFailed", path);
+        }
+
+        private static string Quoted(string path) => MainWindow.QuoteToken(MainWindow.TrimForArg(path));
+
+        internal static void Properties(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            if (icons.FirstOrDefault(icon => icon.IsFile) is { } icon && !ShellContextMenu.ShowProperties(icon.Item.Path)) Say(desk, "Str_Status_ShellFailed");
+        }
+
+        internal static void WindowsMenu(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            string[] files = Files(icons);
+            if (files.Length == 0) return;
+            // Windows has one menu for things in one folder, and the desktop is two.
+            if (!ShellContextMenu.SupportsSelection(files)) Say(desk, "Str_Status_ShellSelectionNeedsOneFolder");
+            else if (!ShellContextMenu.Show(desk, files)) Say(desk, "Str_Status_ShellFailed");
+            Desks.Ask();
+        }
+
+        // The clipboard.
+
+        internal static void Copy(DeskWindow desk, IReadOnlyList<DeskIcon> icons, bool cut)
+        {
+            string[] files = Files(icons);
+            if (files.Length > 0 && !FileClipboard.Put(files, cut)) Say(desk, "Str_Status_ClipboardBusy");
+        }
+
+        internal static void CopyPath(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            string[] files = Files(icons);
+            if (files.Length == 0) return;
+            try { Clipboard.SetDataObject(string.Join(Environment.NewLine, files), true); }
+            catch (System.Runtime.InteropServices.ExternalException) { Say(desk, "Str_Status_ClipboardBusy"); }
+        }
+
+        internal static void Paste(DeskWindow desk, DeskSpot? spot)
+        {
+            if (FileClipboard.Read(out bool cut) is not { } files) Say(desk, "Str_Status_ClipboardBusy");
+            else if (files.Length > 0) Copy(desk, files, Desks.Folders().Mine, cut, spot);
+        }
+
+        // Files.
+
+        /// <summary>Files dropped on the desktop or on one of its folders.</summary>
+        internal static void Bring(DeskWindow desk, string[] files, string target, bool move, DeskSpot? spot)
+        {
+            // What is here already only moves over.
+            var (here, coming) = (files.Where(IsHere).ToArray(), files.Where(file => !IsHere(file)).ToArray());
+            if (here.Length > 0 && spot != null) Desks.Land(here, spot, desk.Area(Desks.IconSize));
+            if (coming.Length > 0) Copy(desk, coming, target, move, spot);
+            bool IsHere(string file) => DeskFiles.SameFolder(Path.GetDirectoryName(file) ?? "", target);
+        }
+
+        private static void Copy(DeskWindow desk, string[] files, string target, bool move, DeskSpot? spot)
+        {
+            if (files.Any(file => Directory.Exists(file) && FileDrag.IsInside(target, file))) { Say(desk, "Str_Status_DropIntoSelf"); return; }
+            var result = FileOpDialog.CopyOrMove(desk, files, target, move);
+            MainWindow.Undoable.Push(move ? UndoKind.Move : UndoKind.Copy, result.Changes);
+            if (DeskFiles.SameFolder(target, Desks.Folders().Mine))
+            {
+                if (spot != null) Desks.Land(result.SucceededTargets, spot, desk.Area(Desks.IconSize));
+                Desks.Pick(result.SucceededTargets.FirstOrDefault());
+            }
+            Desks.Ask();
+            Report(desk, result);
+        }
+
+        internal static async void Delete(DeskWindow desk, string[] files, bool forever)
+        {
+            if (files.Length == 0) return;
+            if (files.Any(FileOps.IsWhole)) { Say(desk, "Str_Status_OpFailed"); return; }
+            if (forever)
+            {
+                if (!Agreed(desk, Text("Str_Dlg_DeleteMsg"), files, out _)) return;
+                Report(desk, FileOpDialog.Delete(desk, files));
+                Desks.Ask();
+                return;
+            }
+            if (MainWindow.ConfirmFolderDelete && files.Any(Directory.Exists))
+            {
+                if (!Agreed(desk, Text("Str_Dlg_RecycleFolderMsg"), files, out bool never, Text("Str_Chk_DontAskAgain"))) return;
+                if (never) App.SetSetting("ConfirmFolderDelete", "0");   // this process's own settings are read only (Bars.LoadLook)
+            }
+            var since = DateTime.UtcNow;
+            var result = await Task.Run(() => ShellOperation.OnShellThread(() => FileOps.Recycle(files)));
+            MainWindow.Undoable.Push(UndoKind.Delete, [.. files.Where(p => !File.Exists(p) && !Directory.Exists(p)).Select(p => FileChange.Recycled(p.TrimEnd('\\'), since))]);
+            Desks.Ask();
+            if (!result.AccessDenied) { Report(desk, result); return; }
+            if (Agreed(desk, Text("Str_Dlg_DeleteDeniedMsg"), files, out _, confirm: "Str_Btn_RetryAdmin"))
+                MainWindow.RecycleElevated(files, (key, args) => desk.Dispatcher.BeginInvoke(new Action(() => Say(desk, string.Format(Text(key), args), ""))));
+        }
+
+        internal static void Rename(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            if (icons.FirstOrDefault(icon => icon.IsFile)?.Item.Path is not { } path) return;
+            if (AskForName(desk, path) is { } renamed && !string.Equals(path, renamed, StringComparison.Ordinal))
+                MainWindow.Undoable.Push(UndoKind.Rename, [FileChange.Moved(path, renamed, Directory.Exists(renamed))]);
+        }
+
+        private static string? AskForName(DeskWindow desk, string path)
+        {
+            var dialog = new RenameDialog(Path.GetFileName(path)) { Owner = desk };
+            Ask(() => dialog.ShowDialog());
+            if (!dialog.Confirmed) return null;
+            if (FileOps.Rename(path, dialog.NewName) is { } reason) { Say(desk, string.Format(Text("Str_Status_RenameFailed"), MainWindow.LocReason(reason)), ""); return null; }
+            string renamed = Path.Combine(Path.GetDirectoryName(path)!, dialog.NewName);
+            Nicknames.Move(path, renamed);
+            Desks.Renamed(path, renamed);
+            Desks.Pick(renamed);
+            Desks.Ask();
+            return renamed;
+        }
+
+        internal static void NewFolder(DeskWindow desk, DeskSpot? spot)
+        {
+            if (FileOps.NewFolder(Desks.Folders().Mine, Text("Str_Fo_NewFolderName")) is not { } made) { Say(desk, "Str_Status_OpFailed"); return; }
+            if (spot != null) Desks.Land([made], spot, desk.Area(Desks.IconSize));
+            Desks.Pick(made);
+            Desks.Ask();
+            MainWindow.Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(desk, made) ?? made)]);   // making and naming it is one thing to undo
+        }
+
+        internal static void Undo(DeskWindow desk)
+        {
+            if (MainWindow.Undoable.Take() is not { } step) return;
+            var result = FileOpDialog.Undo(desk, step, MainWindow.Bin);
+            if (result.Canceled && result.Changes.Count > 0) MainWindow.Undoable.Push(step.Kind, result.Changes);
+            if (step.Kind == UndoKind.Rename && result.Succeeded > 0)
+                foreach (var change in step.Changes) { Nicknames.Move(change.To, change.From); Desks.Renamed(change.To, change.From); }
+            Desks.Ask();
+            if (result.Failed.Count > 0) Say(desk, string.Format(Text("Str_Status_UndoPartly"), result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0")), "");
+        }
+
+        internal static async void EmptyBin(DeskWindow desk)
+        {
+            try
+            {
+                var items = await Task.Run(MainWindow.Bin.List);
+                if (items.Count == 0 || !Agreed(desk, Text("Str_Dlg_BinEmptyMsg"), [.. items.Select(item => item.OriginalPath)], out _, careful: true)) return;
+                if (!await Task.Run(MainWindow.Bin.Empty)) Say(desk, "Str_Status_OpFailed");
+            }
+            catch (IOException) { Say(desk, "Str_Status_OpFailed"); }
+        }
+
+        // Asking and telling. There is no status line here, so only what went wrong is said.
+
+        private static void Report(DeskWindow desk, FileOpResult result)
+        {
+            if (result.IntoItself) Say(desk, "Str_Status_DropIntoSelf");
+            else if (result.Failed.Count > 0)
+                Say(desk, string.Format(Text("Str_Status_OpPartial"), result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0")), VisibleName.PathList(result.Failed.Select(failed => failed.Path), 8));
+        }
+
+        private static bool Agreed(DeskWindow desk, string question, string[] files, out bool box, string? boxText = null, string confirm = "Str_Btn_Delete", bool careful = false)
+        {
+            var dialog = new ConfirmDialog(string.Format(question, files.Length.ToString("N0")), VisibleName.PathList(files, 8), Text(confirm), check1Label: boxText) { Owner = desk };
+            if (careful) dialog.DefaultToCancel();   // there is no undo behind this one
+            Ask(() => dialog.ShowDialog());
+            box = dialog.Check1Checked;
+            return dialog.Confirmed;
+        }
+
+        private static void Say(DeskWindow desk, string key) => Say(desk, Text(key), "");
+
+        private static void Say(DeskWindow desk, string what, string about)
+            => Ask(() => new ConfirmDialog(Text(what), about, Text("Str_Btn_OK"), notice: true) { Owner = desk }.ShowDialog());
+
+        private static void Ask(Action show)
+        {
+            _asking++;
+            try { show(); }
+            finally { _asking--; }
+        }
+    }
+}

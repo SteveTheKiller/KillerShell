@@ -341,85 +341,18 @@ namespace KillerShell.Shell
             System.Diagnostics.Debug.WriteLine($"[DragDiag] StartFileDrag: seed={_dragSeed?.FilePath ?? "null"}, resolvedPaths={paths.Length}");
             if (paths.Length == 0) return;
 
-            // The shell's own data object, the one Explorer drags with (Services/ShellDataObject.cs).
-            // A hand-built object carrying only CF_HDROP and text satisfied Explorer and most apps
-            // but not Microsoft Teams, which refused every file it was given that way.
-            //
-            // Services.NativeDataObject stays as the fallback for a path the shell cannot parse.
-            // It is a real native-COM IDataObject rather than System.Windows.Forms.DataObject
-            // because the WinForms one's SetData throws NotImplementedException, so the shell's
-            // IDragSourceHelper could not write its drag-image formats onto it (hr=0x80004001).
-            System.Runtime.InteropServices.ComTypes.IDataObject? data = Services.ShellDataObject.Create(paths);
-            Services.NativeDataObject? native = null;
-            if (data == null)
-            {
-                native = new Services.NativeDataObject();
-                try
-                {
-                    native.SetHGlobal(Services.NativeDataObject.CF_HDROP, Services.NativeDataObject.BuildHDrop(paths));
-                    native.SetHGlobal(Services.NativeDataObject.CF_UNICODETEXT,
-                        Services.NativeDataObject.BuildUnicodeText(string.Join(Environment.NewLine, paths)));
-                }
-                catch (Exception ex)
-                {
-                    System.Diagnostics.Debug.WriteLine($"[DragDiag] StartFileDrag: BuildHDrop/BuildUnicodeText THREW: {ex}");
-                    native.ReleaseAll();   // the first SetHGlobal may already hold a global
-                    return;  // Bail BEFORE attaching drag-image so no orphaned shell window is left behind
-                }
-                data = native;
-            }
-
-            // The file's own icon at half opacity, following the cursor - the same thing Explorer
-            // shows, and the whole reason a plain DoDragDrop reads as just a text cursor.
-            // One icon even for a multi-file drag: which file's icon to show for a
-            // dozen mixed types is not worth guessing at, and Explorer itself falls back the same
-            // way for a mixed selection.
-            var dragIcon = Services.IconCache.For(paths[0], 48);
-            var dragHelper = Services.DragImage.Attach(data, dragIcon);
-
-            // Native ole32 DoDragDrop, not System.Windows.DragDrop.DoDragDrop: WPF re-wraps
-            // whatever it is handed in its own System.Windows.DataObject, which would throw away
-            // the shell's data object and its SetData behavior. Calling ole32 directly keeps the
-            // shell's drag-image writes and our own data on the exact same object the drag loop
-            // uses. Copy AND Move offered: the drop target decides, so holding Shift while
-            // dropping into Explorer moves the files instead of copying them. Offering Copy alone
-            // made KillerShell the one place a Shift-drag silently did the wrong thing.
-            //
             // OUT OF AN ARCHIVE IS THE ONE EXCEPTION: Copy only, never Move. What is being
             // dragged there is already a temp extract, so a target that took it as a move would
             // delete the temp copy and leave the archive untouched - the file would look moved
             // and not be. A real move out means extract plus delete-from-archive, two steps that
             // cannot be made one, and a failure between them either loses the file or silently
             // leaves it behind. Explorer treats zip drag-out as a copy for the same reason.
-            try
-            {
-                const int DROPEFFECT_COPY = 1, DROPEFFECT_MOVE = 2;
-                int allowed = fromArchive ? DROPEFFECT_COPY : DROPEFFECT_COPY | DROPEFFECT_MOVE;
-                int hr = Services.NativeDragDrop.DoDragDrop(data, new Services.SimpleDropSource(),
-                    allowed, out int finalEffect);
-                System.Diagnostics.Debug.WriteLine($"[DragDiag] DoDragDrop returned: hr=0x{hr:X8}, effect={finalEffect}");
+            int effect = Services.FileDrag.Start(paths, copyOnly: fromArchive);
 
-                // Said out loud rather than left to be inferred: what landed is a copy, and the
-                // archive still holds the entry.
-                if (fromArchive && finalEffect != 0)
-                    SetTabStatusKey(_active, "Str_Status_ArchiveDragCopy");
-            }
-            catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[DragDiag] DoDragDrop THREW: {ex}"); }
-            finally
-            {
-                // Only after DoDragDrop returns, and in this order. The helper wrapper goes first;
-                // then the data object lets go of every medium the shell stored on it during
-                // the drag, and THAT is what destroys the layered drag-image window - the shell
-                // object that owns the window is referenced through those media's pUnkForRelease,
-                // so until they are released its refcount never reaches zero and the drag icon
-                // sits on screen until the app exits. That was the ghost, on every external drop.
-                // For the shell's object, dropping our RCW is that release; a drop target that
-                // still holds its own reference keeps the data readable until it is done.
-                dragHelper?.Dispose();
-                if (native != null) native.ReleaseAll();
-                else System.Runtime.InteropServices.Marshal.FinalReleaseComObject(data);
-                System.Diagnostics.Debug.WriteLine($"[DragDiag] Disposed drag-image helper and released data object media");
-            }
+            // Said out loud rather than left to be inferred: what landed is a copy, and the
+            // archive still holds the entry.
+            if (fromArchive && effect != 0)
+                SetTabStatusKey(_active, "Str_Status_ArchiveDragCopy");
         }
 
         // ── Accepting a drop ─────────────────────────────────────

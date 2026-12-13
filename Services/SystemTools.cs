@@ -14,6 +14,9 @@ namespace KillerShell.Services
         internal static string Explorer { get; } =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
 
+        internal static string ControlPanel { get; } =
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "control.exe");
+
         internal static string Rundll32 { get; } =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "rundll32.exe");
     }

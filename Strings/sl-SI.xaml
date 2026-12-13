@@ -368,6 +368,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Zaslon {0} (glavni), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Začetni meni Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">En gumb za vsak program</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Pokaži namizje KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Velikost ikon</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Majhne</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Srednje</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Velike</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Spremeni ozadje</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Nastavitve zaslona</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Nadzorna plošča</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Samodejno skrij opravilno vrstico Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na istem robu opravilna vrstica KillerShell prekrije področje za obvestila in uro sistema Windows. Prikažete ju s tipkama Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Pokaži področje za obvestila</sys:String>

@@ -279,6 +279,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Écran {0} (principal), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Démarrer de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un bouton par programme</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Afficher le bureau KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Taille des icônes</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Petite</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Moyenne</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Grande</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Changer l'arrière-plan</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Paramètres d'affichage</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Panneau de configuration</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Masquer automatiquement la barre des tâches Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Sur le même bord, la barre des tâches KillerShell recouvre la zone de notification et l'horloge de Windows. Appuyez sur Win+B pour les afficher.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Afficher la zone de notification</sys:String>

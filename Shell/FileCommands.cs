@@ -98,22 +98,9 @@ namespace KillerShell.Shell
             var files = effect == DragDropEffects.Move ? MovablePaths() : SelectedPaths();
             if (files.Count == 0) return;
 
-            try
-            {
-                var list = new System.Collections.Specialized.StringCollection();
-                foreach (var f in files) list.Add(f);
-
-                var data = new DataObject();
-                data.SetFileDropList(list);
-
-                // Without this blob the receiving app picks its own idea of copy versus move.
-                var blob = new MemoryStream(BitConverter.GetBytes((int)effect));
-                data.SetData("Preferred DropEffect", blob);
-
-                Clipboard.SetDataObject(data, true);
+            if (FileClipboard.Put(files, cut: effect == DragDropEffects.Move))
                 SetTabStatusKey(_active, "Str_Status_CopiedFiles", files.Count.ToString("N0"));
-            }
-            catch { SetTabStatusKey(_active, "Str_Status_ClipboardBusy"); }
+            else SetTabStatusKey(_active, "Str_Status_ClipboardBusy");
         }
 
         /// <summary>
@@ -132,27 +119,8 @@ namespace KillerShell.Shell
 
             if (target == null && !intoArchive) { SetTabStatusKey(_active, "Str_Status_PasteNeedsFolder"); return; }
 
-            string[] files;
-            bool move = false;
-
-            try
-            {
-                if (!Clipboard.ContainsFileDropList()) return;
-
-                var list = Clipboard.GetFileDropList();
-                files = list.Cast<string>().Where(p => p != null).ToArray()!;
-                if (files.Length == 0) return;
-
-                // DROPEFFECT_MOVE is bit 1. Absent blob means copy, which is the safe reading.
-                if (Clipboard.GetDataObject()?.GetData("Preferred DropEffect") is MemoryStream ms)
-                {
-                    var b = new byte[4];
-                    ms.Position = 0;
-                    if (ms.Read(b, 0, 4) == 4)
-                        move = ((DragDropEffects)BitConverter.ToInt32(b, 0) & DragDropEffects.Move) != 0;
-                }
-            }
-            catch { SetTabStatusKey(_active, "Str_Status_ClipboardBusy"); return; }
+            if (FileClipboard.Read(out bool move) is not { } files) { SetTabStatusKey(_active, "Str_Status_ClipboardBusy"); return; }
+            if (files.Length == 0) return;
 
             // Adding to an archive is always a COPY, even from a Cut. The move half would be a
             // delete of the user's originals on the strength of a rewrite that has only just
@@ -177,14 +145,14 @@ namespace KillerShell.Shell
             // Refuse to drop a folder into itself or into its own child - the walk would never
             // terminate and the user would watch it fill the disk.
             foreach (string s in sources)
-                if (Directory.Exists(s) && IsInside(target, s))
+                if (Directory.Exists(s) && FileDrag.IsInside(target, s))
                 {
                     SetTabStatusKey(_active, "Str_Status_DropIntoSelf");
                     return;
                 }
 
-            bool move = shift || (!ctrl && (allowed & DragDropEffects.Move) != 0 && SameRoot(sources[0], target));
-            System.Diagnostics.Debug.WriteLine($"[DragDiag] DropOntoFolder: ctrl={ctrl}, shift={shift}, allowed={allowed}, sameRoot={SameRoot(sources[0], target)}, move={move}");
+            bool move = FileDrag.Moves(sources[0], target, allowed, ctrl, shift);
+            System.Diagnostics.Debug.WriteLine($"[DragDiag] DropOntoFolder: ctrl={ctrl}, shift={shift}, allowed={allowed}, move={move}");
 
             // A drop onto a folder row is "take me there", not just "file work somewhere else" -
             // Explorer does not do this, but a drop that leaves you staring at the folder you
@@ -197,29 +165,6 @@ namespace KillerShell.Shell
             // actually finished (see RefreshSourcePaneIfStale's comment for what breaks
             // otherwise: NavigateTo bails out if focus moved out from under it mid-listing).
             await RunCopyMove(sources, target, move, navigateAfterMove: move);
-        }
-
-        private static bool IsInside(string candidate, string ancestor)
-        {
-            try
-            {
-                string a = Path.GetFullPath(ancestor).TrimEnd(Path.DirectorySeparatorChar);
-                string c = Path.GetFullPath(candidate).TrimEnd(Path.DirectorySeparatorChar);
-                return c.Equals(a, StringComparison.OrdinalIgnoreCase)
-                    || c.StartsWith(a + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase);
-            }
-            catch { return false; }
-        }
-
-        private static bool SameRoot(string a, string b)
-        {
-            try
-            {
-                return string.Equals(Path.GetPathRoot(Path.GetFullPath(a)),
-                                     Path.GetPathRoot(Path.GetFullPath(b)),
-                                     StringComparison.OrdinalIgnoreCase);
-            }
-            catch { return false; }
         }
 
         // ── Delete ───────────────────────────────────────────────

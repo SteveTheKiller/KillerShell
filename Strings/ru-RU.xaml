@@ -409,6 +409,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монитор {0} (основной), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Одна кнопка для каждой программы</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Показывать рабочий стол KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Размер значков</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Мелкие</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Средние</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Крупные</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Изменить фон</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Параметры экрана</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Панель управления</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Автоматически скрывать панель задач Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">У того же края панель задач KillerShell закрывает область уведомлений и часы Windows. Чтобы увидеть их, нажмите Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Показывать область уведомлений</sys:String>

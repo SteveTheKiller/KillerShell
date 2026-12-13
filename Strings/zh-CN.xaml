@@ -279,6 +279,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">显示器 {0}（主），{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 开始菜单</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">每个程序合并为一个按钮</sys:String>
+    <sys:String x:Key="Str_Desk_Show">显示 KillerShell 桌面</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">图标大小</sys:String>
+    <sys:String x:Key="Str_Desk_Small">小</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">中</sys:String>
+    <sys:String x:Key="Str_Desk_Large">大</sys:String>
+    <sys:String x:Key="Str_Desk_Background">更改背景</sys:String>
+    <sys:String x:Key="Str_Desk_Display">显示设置</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">控制面板</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">自动隐藏 Windows 任务栏</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">位于同一边缘时，KillerShell 任务栏会遮住 Windows 的通知区域和时钟。按 Win+B 即可显示。</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">显示系统托盘</sys:String>

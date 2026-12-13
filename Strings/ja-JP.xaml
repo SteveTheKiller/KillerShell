@@ -334,6 +334,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">モニター {0} (メイン)、{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows スタート</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">プログラムごとに 1 つのボタンにまとめる</sys:String>
+    <sys:String x:Key="Str_Desk_Show">KillerShell のデスクトップを表示する</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">アイコンのサイズ</sys:String>
+    <sys:String x:Key="Str_Desk_Small">小</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">中</sys:String>
+    <sys:String x:Key="Str_Desk_Large">大</sys:String>
+    <sys:String x:Key="Str_Desk_Background">背景を変更</sys:String>
+    <sys:String x:Key="Str_Desk_Display">ディスプレイ設定</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">コントロール パネル</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows のタスク バーを自動的に隠す</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">同じ端にあると、KillerShell のタスク バーが Windows の通知領域と時計を覆います。Win+B を押すと表示されます。</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">システム トレイを表示する</sys:String>

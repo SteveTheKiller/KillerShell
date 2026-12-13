@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">الشاشة {0} (الرئيسية)، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">قائمة ابدأ في Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">زر واحد لكل برنامج</sys:String>
+    <sys:String x:Key="Str_Desk_Show">إظهار سطح مكتب KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">حجم الأيقونات</sys:String>
+    <sys:String x:Key="Str_Desk_Small">صغير</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Desk_Large">كبير</sys:String>
+    <sys:String x:Key="Str_Desk_Background">تغيير الخلفية</sys:String>
+    <sys:String x:Key="Str_Desk_Display">إعدادات العرض</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">لوحة التحكم</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">إخفاء شريط مهام Windows تلقائيًا</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">على الحافة نفسها، يغطي شريط مهام KillerShell علبة النظام والساعة في Windows. اضغط على Win+B لرؤيتهما.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">إظهار علبة النظام</sys:String>

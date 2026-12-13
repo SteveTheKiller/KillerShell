@@ -66,6 +66,7 @@ namespace KillerShell.Shell
                 App.SetSetting(WindowsTaskbar.Setting, on ? "1" : "0");
                 ShowWindowsTaskbarRow(dlg);
             });
+            Saves(dlg.DesktopBox, on => App.SetSetting(Desks.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
@@ -123,6 +124,7 @@ namespace KillerShell.Shell
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
 
             dlg.TaskbarAutoHide.IsChecked = shape.Hides;
+            dlg.DesktopBox.IsChecked = App.GetSetting(Desks.Setting) == "1";
             dlg.TaskbarTray.IsChecked = TrayLook.Shown(App.GetSetting(TrayLook.Setting));
             dlg.TaskbarGroup.IsChecked = App.GetSetting(TaskGroups.Setting) == "1";
             dlg.TaskbarWinKey.IsChecked = App.GetSetting(WinKeys.MenuSetting) == "1";

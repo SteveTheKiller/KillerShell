@@ -425,6 +425,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}. monitor (fő), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start menü</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Programonként egy gomb</sys:String>
+    <sys:String x:Key="Str_Desk_Show">A KillerShell asztalának megjelenítése</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Ikonméret</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Kicsi</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Közepes</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Nagy</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Háttér módosítása</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Megjelenítési beállítások</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Vezérlőpult</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">A Windows tálcájának automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Ugyanazon a szélen a KillerShell tálcája eltakarja a Windows értesítési területét és óráját. A Win+B billentyűkkel előhozhatók.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Értesítési terület megjelenítése</sys:String>

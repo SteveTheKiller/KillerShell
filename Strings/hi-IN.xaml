@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">मॉनिटर {0} (मुख्य), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows प्रारंभ</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">हर प्रोग्राम के लिए एक बटन</sys:String>
+    <sys:String x:Key="Str_Desk_Show">KillerShell डेस्कटॉप दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">आइकन का आकार</sys:String>
+    <sys:String x:Key="Str_Desk_Small">छोटा</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">मध्यम</sys:String>
+    <sys:String x:Key="Str_Desk_Large">बड़ा</sys:String>
+    <sys:String x:Key="Str_Desk_Background">पृष्ठभूमि बदलें</sys:String>
+    <sys:String x:Key="Str_Desk_Display">डिस्प्ले सेटिंग्स</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">कंट्रोल पैनल</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows टास्कबार अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">एक ही किनारे पर KillerShell टास्कबार Windows की ट्रे और घड़ी को ढक देता है। उन्हें देखने के लिए Win+B दबाएँ।</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">सिस्टम ट्रे दिखाएँ</sys:String>

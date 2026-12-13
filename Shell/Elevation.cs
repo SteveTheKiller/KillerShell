@@ -205,6 +205,10 @@ namespace KillerShell.Shell
         /// Nothing happens in THIS window - if the prompt is declined, nothing was deleted.
         /// </summary>
         internal void RecycleElevated(System.Collections.Generic.IReadOnlyList<string> paths)
+            => RecycleElevated(paths, (key, args) => Dispatcher.BeginInvoke((Action)(() => SetTabStatusKey(_active, key, args))));
+
+        /// <param name="failed">Told why it didn't work, as a string key and what goes in it, from any thread.</param>
+        internal static void RecycleElevated(System.Collections.Generic.IReadOnlyList<string> paths, Action<string, object[]> failed)
         {
             string exe = Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty;
             if (string.IsNullOrEmpty(exe) || paths.Count == 0) return;
@@ -227,9 +231,7 @@ namespace KillerShell.Shell
                 {
                     int code = proc.ExitCode;
                     proc.Dispose();
-                    if (code == 0) return;
-                    Dispatcher.BeginInvoke((Action)(() =>
-                        SetTabStatusKey(_active, "Str_Status_ElevatedDeleteFailed")));
+                    if (code != 0) failed("Str_Status_ElevatedDeleteFailed", []);
                 };
             }
             catch (Win32Exception ex) when (ex.NativeErrorCode == 1223)
@@ -238,7 +240,7 @@ namespace KillerShell.Shell
             }
             catch (Exception ex)
             {
-                SetTabStatusKey(_active, "Str_Status_ElevateFailed", ex.Message);
+                failed("Str_Status_ElevateFailed", [ex.Message]);
             }
         }
 
@@ -443,7 +445,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>A path safe to quote on a command line: no trailing slash unless it is a root.</summary>
-        private static string TrimForArg(string folder)
+        internal static string TrimForArg(string folder)
         {
             if (folder.Length <= 3) return folder;                  // "C:\" and shorter stay whole
             return folder.TrimEnd('\\');
@@ -475,7 +477,7 @@ namespace KillerShell.Shell
             }
             if (kind == null)
             {
-                if (!string.IsNullOrEmpty(cwd) && System.IO.Directory.Exists(cwd))
+                if (!string.IsNullOrEmpty(cwd) && (IsPlaceSentinel(cwd) || System.IO.Directory.Exists(cwd)))
                     _ = NavigateTo(cwd!);     // Browse.cs
                 return;
             }

@@ -49,7 +49,7 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        var before = new[] { TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
+        var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one") }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
@@ -60,6 +60,7 @@ public static class TaskbarSettingsScenario
                 Screen(1, 0, 3840, 2160, main: true), Screen(2, -2560, 2560, 1440), Screen(3, 3840, 2560, 1440),
             ];
             App.SetSetting(WindowsTaskbar.Setting, "0");
+            App.SetSetting(Desks.Setting, "0");
             App.SetSetting(TrayLook.Setting, "0");
             App.SetSetting(BarScreens.Setting, "two|three");
             App.SetSetting(BarShortcut.Setting, "1");
@@ -133,6 +134,7 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarGroup.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal(("0", "1"), (App.GetSetting(TaskGroups.Setting), App.GetSetting(BarShape.HidesSetting)));
+                Saves(dialog.DesktopBox, () => App.GetSetting(Desks.Setting) == "1");
                 Saves(dialog.TaskbarTray, () => App.GetSetting(TrayLook.Setting) == "1");
                 Assert.Equal((false, false), (dialog.TaskbarWinKey.IsChecked, dialog.TaskbarWinR.IsChecked));   // Windows keeps its keys until asked
                 Saves(dialog.TaskbarWinKey, () => App.GetSetting(WinKeys.MenuSetting) == "1");

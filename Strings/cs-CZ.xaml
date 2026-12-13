@@ -334,6 +334,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (hlavní), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start systému Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Jedno tlačítko pro každý program</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Zobrazit plochu KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Velikost ikon</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Malé</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Střední</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Velké</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Změnit pozadí</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Nastavení zobrazení</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Ovládací panely</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Automaticky skrývat hlavní panel Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na stejném okraji hlavní panel KillerShell zakryje oznamovací oblast a hodiny Windows. Zobrazíte je klávesami Win+B.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Zobrazit oznamovací oblast</sys:String>

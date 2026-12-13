@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skärm {0} (huvudskärm), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">En knapp för varje program</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Visa KillerShells skrivbord</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Ikonstorlek</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Små</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Medelstora</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Stora</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Ändra bakgrund</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Bildskärmsinställningar</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Kontrollpanelen</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Dölj Windows aktivitetsfält automatiskt</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">På samma kant täcker KillerShells aktivitetsfält systemfältet och klockan i Windows. Tryck på Win+B för att se dem.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Visa systemfältet</sys:String>

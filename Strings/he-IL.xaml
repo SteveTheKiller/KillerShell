@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">צג {0} (ראשי), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">תפריט התחל של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">לחצן אחד לכל תוכנית</sys:String>
+    <sys:String x:Key="Str_Desk_Show">הצגת שולחן העבודה של KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">גודל הסמלים</sys:String>
+    <sys:String x:Key="Str_Desk_Small">קטן</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">בינוני</sys:String>
+    <sys:String x:Key="Str_Desk_Large">גדול</sys:String>
+    <sys:String x:Key="Str_Desk_Background">שינוי הרקע</sys:String>
+    <sys:String x:Key="Str_Desk_Display">הגדרות תצוגה</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">לוח הבקרה</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">הסתרה אוטומטית של שורת המשימות של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">באותו קצה, שורת המשימות של KillerShell מכסה את מגש המערכת והשעון של Windows. הקשה על Win+B מציגה אותם.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">הצגת מגש המערכת</sys:String>

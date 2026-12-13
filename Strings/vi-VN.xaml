@@ -406,6 +406,14 @@
   <sys:String x:Key="Str_Taskbar_MainMonitor">Màn hình {0} (chính), {1}</sys:String>
   <sys:String x:Key="Str_Taskbar_WindowsStart">Bắt đầu của Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Group">Một nút cho mỗi chương trình</sys:String>
+  <sys:String x:Key="Str_Desk_Show">Hiện màn hình nền KillerShell</sys:String>
+  <sys:String x:Key="Str_Desk_IconSize">Kích thước biểu tượng</sys:String>
+  <sys:String x:Key="Str_Desk_Small">Nhỏ</sys:String>
+  <sys:String x:Key="Str_Desk_Medium">Vừa</sys:String>
+  <sys:String x:Key="Str_Desk_Large">Lớn</sys:String>
+  <sys:String x:Key="Str_Desk_Background">Đổi hình nền</sys:String>
+  <sys:String x:Key="Str_Desk_Display">Cài đặt hiển thị</sys:String>
+  <sys:String x:Key="Str_Desk_ControlPanel">Bảng điều khiển</sys:String>
   <sys:String x:Key="Str_Taskbar_HideWindows">Tự động ẩn thanh tác vụ Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Covers">Ở cùng một cạnh, thanh tác vụ KillerShell che khay hệ thống và đồng hồ của Windows. Nhấn Win+B để xem.</sys:String>
   <sys:String x:Key="Str_Taskbar_Tray">Hiện khay hệ thống</sys:String>

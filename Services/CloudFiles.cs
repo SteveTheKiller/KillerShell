@@ -28,6 +28,19 @@ namespace KillerShell.Services
             return directory || cloud == null ? CloudState.None : CloudState.OnThisPc;
         }
 
+        /// <summary>The mark an icon or a row carries.</summary>
+        internal static string GlyphOf(CloudState state) => state switch
+        {
+            CloudState.OnlineOnly => ((char)0xE753).ToString(),
+            CloudState.OnThisPc => ((char)0xE930).ToString(),
+            CloudState.AlwaysKept => ((char)0xEC61).ToString(),
+            CloudState.NotSynced => ((char)0xE895).ToString(),
+            _ => string.Empty,
+        };
+
+        /// <summary>The mark in words.</summary>
+        internal static string LabelOf(CloudState state) => state == CloudState.None ? string.Empty : Shell.MainWindow.LocStatic("Str_Cloud_" + state);
+
         /// <summary>True when reading this file would download it first.</summary>
         internal static bool IsOnlineOnly(string path)
         {

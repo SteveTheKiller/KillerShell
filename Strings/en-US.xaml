@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (main), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">One button for each program</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Show the KillerShell desktop</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Icon size</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Small</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Medium</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Large</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Change background</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Display settings</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Control Panel</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Auto-hide the Windows taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press Win+B to see them.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Show the system tray</sys:String>

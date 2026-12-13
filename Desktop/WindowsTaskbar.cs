@@ -118,6 +118,8 @@ namespace KillerShell.Desktop
             if (_leaving) return true;
             if (Wanted(App.GetSetting(Setting), DesktopNative.Screens(), App.GetSetting(BarScreens.Setting))) Real().Hide();
             else Real().Restore();
+            if (Desks.Cover) WindowsDesktop.Real.Hide();
+            else WindowsDesktop.Real.Restore();
             return true;
         });
 
@@ -127,19 +129,22 @@ namespace KillerShell.Desktop
         internal static bool PutBack() => Alone(() =>
         {
             _leaving = true;
-            return Real().Restore();
+            return RestoreBoth();
         });
+
+        private static bool RestoreBoth() => WindowsDesktop.Real.Restore() & Real().Restore();   // both, whatever the first one says
 
         /// <summary>From an ordinary start, or after everything was asked to stop: puts back what a crash left
         /// hidden, unless a keeper or bar is running and still wants it so.</summary>
         internal static bool PutBackIfNobodyElseWill()
-            => string.IsNullOrEmpty(App.GetSetting(Record)) || Alone(() => DesktopSession.IsRunning() || Real().Restore());
+            => (string.IsNullOrEmpty(App.GetSetting(Record)) && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
 
-        /// <summary>By hand. The setting goes off too, or a running bar would hide it again.</summary>
+        /// <summary>By hand. The settings go off too, or a running bar would hide them again.</summary>
         internal static bool PutBackByHand()
         {
             if (App.GetSetting(Setting) == "1") App.SetSetting(Setting, "0");
-            return Alone(Real().ShowAnyway);
+            if (App.GetSetting(Desks.Setting) == "1") App.SetSetting(Desks.Setting, "0");
+            return Alone(() => WindowsDesktop.Real.Restore() & Real().ShowAnyway());
         }
 
         /// <summary>The edge the Windows taskbar is on.</summary>

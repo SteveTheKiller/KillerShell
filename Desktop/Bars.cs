@@ -49,6 +49,7 @@ namespace KillerShell.Desktop
             void Ask() => app.Dispatcher.BeginInvoke(new Action(() => { _settle.Stop(); _settle.Start(); }));
             SystemEvents.DisplaySettingsChanged += (_, _) => Ask();
             SettingsWatch.Start(App.RegKey, Ask);
+            Desks.CoverChanged = FollowWindowsTaskbar;
             ShowBars();
 
             // Pressed again, the shortcut moves to the next bar.
@@ -95,6 +96,7 @@ namespace KillerShell.Desktop
                 ThemeManager.Initialize();
                 FilmGrain.Initialize();
                 ThemeManager.Apply(ThemeManager.Current);   // tells what draws itself that the theme changed
+                Desks.Redraw();
             }
             ShowBars();
         }
@@ -125,6 +127,7 @@ namespace KillerShell.Desktop
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
             ShowWindows();
+            Desks.Follow();
             FollowWindowsTaskbar();
         }
 

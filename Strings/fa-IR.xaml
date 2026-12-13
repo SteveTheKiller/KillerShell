@@ -426,6 +426,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">نمایشگر {0} (اصلی)، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">منوی شروع Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">یک دکمه برای هر برنامه</sys:String>
+    <sys:String x:Key="Str_Desk_Show">نمایش میز کار KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">اندازه نمادها</sys:String>
+    <sys:String x:Key="Str_Desk_Small">کوچک</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Desk_Large">بزرگ</sys:String>
+    <sys:String x:Key="Str_Desk_Background">تغییر پس‌زمینه</sys:String>
+    <sys:String x:Key="Str_Desk_Display">تنظیمات نمایشگر</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">کنترل پنل</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">پنهان کردن خودکار نوار وظیفه Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">در لبه یکسان، نوار وظیفه KillerShell سینی سیستم و ساعت Windows را می‌پوشاند. برای دیدن آن‌ها Win+B را فشار دهید.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">نمایش سینی سیستم</sys:String>

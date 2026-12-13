@@ -407,6 +407,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principale), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un pulsante per ogni programma</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Mostra il desktop di KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Dimensioni delle icone</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Piccole</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Medie</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Grandi</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Cambia lo sfondo</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Impostazioni dello schermo</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Pannello di controllo</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Nascondi automaticamente la barra delle applicazioni di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Sullo stesso bordo, la barra delle applicazioni di KillerShell copre l'area di notifica e l'orologio di Windows. Premi Win+B per vederli.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostra l'area di notifica</sys:String>

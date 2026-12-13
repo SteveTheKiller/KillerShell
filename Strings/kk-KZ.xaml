@@ -409,6 +409,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}-монитор (негізгі), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Бастау мәзірі</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Әр бағдарламаға бір түйме</sys:String>
+    <sys:String x:Key="Str_Desk_Show">KillerShell жұмыс үстелін көрсету</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Белгішелер өлшемі</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Кіші</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Орташа</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Үлкен</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Фонды өзгерту</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Экран параметрлері</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Басқару тақтасы</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows тапсырмалар тақтасын автоматты түрде жасыру</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Бір жиекте болса, KillerShell тапсырмалар тақтасы Windows хабарландыру аймағы мен сағатын жауып тұрады. Оларды көру үшін Win+B пернелерін басыңыз.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Жүйелік науаны көрсету</sys:String>

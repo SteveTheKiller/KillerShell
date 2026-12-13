@@ -425,6 +425,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skjerm {0} (hovedskjerm), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Én knapp for hvert program</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Vis skrivebordet i KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Ikonstørrelse</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Små</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Middels</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Store</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Endre bakgrunn</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Skjerminnstillinger</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Kontrollpanel</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Skjul oppgavelinjen i Windows automatisk</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">På samme kant dekker oppgavelinjen i KillerShell systemstatusfeltet og klokken i Windows. Trykk på Win+B for å se dem.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Vis systemstatusfeltet</sys:String>

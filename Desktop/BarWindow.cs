@@ -24,7 +24,7 @@ namespace KillerShell.Desktop
             DependencyProperty.Register("Upright", typeof(bool), typeof(BarWindow), new PropertyMetadata(false));
 
         private const int AppBarMessage = 0x8001;   // WM_APP + 1
-        private const int WmMouseActivate = 0x21, WmDpiChanged = 0x2E0, WmDisplayChange = 0x7E;
+        private const int WmEnable = 0x0A, WmMouseActivate = 0x21, WmDpiChanged = 0x2E0, WmDisplayChange = 0x7E;
         private const int ToolWindowStyle = 0x80, NoActivateStyle = 0x8000000;
         private static readonly IntPtr AlwaysOnTop = new(-1), AtTheBack = new(1);
         private static readonly int TaskbarCreated = DesktopNative.RegisterWindowMessage("TaskbarCreated");
@@ -279,6 +279,10 @@ namespace KillerShell.Desktop
                 case WmMouseActivate:
                     handled = true;
                     return new IntPtr(3);   // MA_NOACTIVATE: the click still arrives
+                case WmEnable when wParam == IntPtr.Zero:
+                    // A dialog of the desktop turns off every other window in this program, and the taskbar has to go on working.
+                    Dispatcher.BeginInvoke(new Action(() => DesktopNative.EnableWindow(_handle, true)));
+                    break;
                 case WmDpiChanged:
                 case WmDisplayChange:
                     Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => { Place(); _tasks.RefreshIcons(); }));

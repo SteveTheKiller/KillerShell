@@ -425,6 +425,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principal), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Iniciar do Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Um botão para cada programa</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Mostrar a área de trabalho do KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Tamanho dos ícones</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Pequeno</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Médio</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Grande</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Alterar plano de fundo</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Configurações de vídeo</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Painel de Controle</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar automaticamente a barra de tarefas do Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Na mesma borda, a barra de tarefas do KillerShell cobre a bandeja e o relógio do Windows. Pressione Win+B para vê-los.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Mostrar a bandeja do sistema</sys:String>

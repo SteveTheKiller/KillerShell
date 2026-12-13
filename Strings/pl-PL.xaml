@@ -432,6 +432,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (główny), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start systemu Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Jeden przycisk dla każdego programu</sys:String>
+    <sys:String x:Key="Str_Desk_Show">Pokaż pulpit KillerShell</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Rozmiar ikon</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Małe</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Średnie</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Duże</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Zmień tło</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Ustawienia ekranu</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Panel sterowania</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Automatycznie ukrywaj pasek zadań Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Przy tej samej krawędzi pasek zadań KillerShell zasłania zasobnik i zegar Windows. Naciśnij Win+B, aby je zobaczyć.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Pokaż zasobnik systemowy</sys:String>

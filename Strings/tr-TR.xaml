@@ -279,6 +279,14 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitör {0} (ana), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Başlat</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Her program için tek düğme</sys:String>
+    <sys:String x:Key="Str_Desk_Show">KillerShell masaüstünü göster</sys:String>
+    <sys:String x:Key="Str_Desk_IconSize">Simge boyutu</sys:String>
+    <sys:String x:Key="Str_Desk_Small">Küçük</sys:String>
+    <sys:String x:Key="Str_Desk_Medium">Orta</sys:String>
+    <sys:String x:Key="Str_Desk_Large">Büyük</sys:String>
+    <sys:String x:Key="Str_Desk_Background">Arka planı değiştir</sys:String>
+    <sys:String x:Key="Str_Desk_Display">Ekran ayarları</sys:String>
+    <sys:String x:Key="Str_Desk_ControlPanel">Denetim Masası</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Windows görev çubuğunu otomatik gizle</sys:String>
     <sys:String x:Key="Str_Taskbar_Covers">Aynı kenarda KillerShell görev çubuğu, Windows bildirim alanını ve saatini örter. Görmek için Win+B tuşlarına basın.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Sistem tepsisini göster</sys:String>

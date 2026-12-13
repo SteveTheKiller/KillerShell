@@ -1,0 +1,101 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
+                    xmlns:shell="clr-namespace:KillerShell.Shell"
+                    xmlns:svc="clr-namespace:KillerShell.Services">
+    <!-- An icon on the desktop. Its name is white on any wallpaper because of the dark shadow behind it. A selected one has the
+         theme's own colors under it, so its name takes the matching one and drops the shadow. -->
+    <DropShadowEffect x:Key="DeskNameShadow" Color="Black" ShadowDepth="1" BlurRadius="4" Opacity="0.9"/>
+
+    <Style x:Key="DeskIcon" TargetType="ListBoxItem">
+        <Setter Property="Canvas.Left" Value="{Binding Left}"/>
+        <Setter Property="Canvas.Top" Value="{Binding Top}"/>
+        <Setter Property="Width" Value="{Binding CellWidth, RelativeSource={RelativeSource AncestorType=Window}}"/>
+        <Setter Property="Height" Value="{Binding CellHeight, RelativeSource={RelativeSource AncestorType=Window}}"/>
+        <Setter Property="ToolTip" Value="{Binding Tip}"/>
+        <Setter Property="FocusVisualStyle">
+            <Setter.Value>
+                <Style TargetType="Control">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="Control">
+                                <a11y:FocusRing Margin="2"/>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Grid Background="Transparent">
+                        <Border x:Name="wash" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                                Background="{DynamicResource PrimaryBrush}" Opacity="0.22"/>
+                        <Border x:Name="edge" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                                BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"/>
+                        <Border x:Name="picked" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                                Background="{DynamicResource SelectionBg}"/>
+                        <StackPanel Margin="4,8,4,4">
+                            <Grid HorizontalAlignment="Center">
+                                <Image Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       MaxWidth="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                       RenderOptions.BitmapScalingMode="HighQuality"
+                                       shell:TileArt.Path="{Binding ArtPath}"
+                                       shell:TileArt.IsDirectory="{Binding IsDirectory}"
+                                       shell:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
+                                       shell:TileArt.Size="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                <Image Source="{Binding PlaceArt, Mode=OneWay}" RenderOptions.BitmapScalingMode="HighQuality"
+                                       Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                <Border x:Name="cloud" Width="18" Height="18" CornerRadius="9" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-4,0,0,-2"
+                                        Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                    <TextBlock Style="{DynamicResource CloudMark}" FontSize="10" HorizontalAlignment="Center"/>
+                                </Border>
+                            </Grid>
+                            <TextBlock x:Name="name" Margin="0,4,0,0" MaxHeight="32" LineHeight="16" LineStackingStrategy="BlockLineHeight"
+                                       Text="{Binding Name, Converter={x:Static svc:BidiText.Converter}, Mode=OneWay}"
+                                       TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
+                                       FontFamily="{DynamicResource UiFont}" FontSize="12" Foreground="White" Effect="{StaticResource DeskNameShadow}"/>
+                        </StackPanel>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <DataTrigger Binding="{Binding Cloud}" Value="None">
+                            <Setter TargetName="cloud" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="wash" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="edge" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <DataTrigger Binding="{Binding IsAimed}" Value="True">
+                            <Setter TargetName="wash" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="edge" Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="picked" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="name" Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="name" Property="Effect" Value="{x:Null}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- The icons stand where they were put, so nothing scrolls. -->
+    <Style x:Key="DeskIcons" TargetType="ListBox">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource DeskIcon}"/>
+        <Setter Property="SelectionMode" Value="Extended"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="KeyboardNavigation.TabNavigation" Value="Once"/>
+        <Setter Property="ItemsPanel">
+            <Setter.Value>
+                <ItemsPanelTemplate><Canvas/></ItemsPanelTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
