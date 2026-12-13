@@ -1,0 +1,120 @@
+using System;
+using System.Runtime.InteropServices;
+using System.Text;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>
+    /// What lies over a bar. Windows puts its own taskbar back on top when an app that filled the screen closes, after
+    /// ours, so on a shared edge its hidden one slides out over ours. It also doesn't always say that such an app is gone.
+    /// </summary>
+    internal static class BarOrder
+    {
+        private const int Foreground = 3, Reordered = 0x8004, Moved = 0x800B;
+
+        private delegate void WinEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time);
+
+        private static readonly WinEvent Seen = OnEvent;   // Windows keeps only the address
+        private static Action? _look;
+        private static IntPtr _front, _order, _move;
+        private static int _thread;
+
+        // The window that last came to the front, and whether the Windows taskbar was brought there on purpose.
+        private static IntPtr _last;
+        private static bool _askedFor;
+
+        /// <summary>Calls <paramref name="look"/> whenever the Windows taskbar moves or another window comes to the front.</summary>
+        internal static void Start(Action look)
+        {
+            _look = look;
+            _last = DesktopNative.GetForegroundWindow();
+            if (_front == IntPtr.Zero) _front = SetWinEventHook(Foreground, Foreground, IntPtr.Zero, Seen, 0, 0, 0);
+            FollowExplorer();
+        }
+
+        /// <summary>Again after Explorer restarts, because only its taskbar's thread is listened to. Everything on the
+        /// screen moves all the time.</summary>
+        internal static void FollowExplorer()
+        {
+            int thread = GetWindowThreadProcessId(WindowsTaskbar.Tray(), out int process);
+            if (_look == null || thread == 0 || thread == _thread) return;
+            if (_order != IntPtr.Zero) UnhookWinEvent(_order);
+            if (_move != IntPtr.Zero) UnhookWinEvent(_move);
+            _thread = thread;
+            _order = SetWinEventHook(Reordered, Reordered, IntPtr.Zero, Seen, process, thread, 0);
+            _move = SetWinEventHook(Moved, Moved, IntPtr.Zero, Seen, process, thread, 0);
+        }
+
+        private static void OnEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
+        {
+            // Win+B goes to a part of the Windows taskbar first, and then to the whole.
+            if (what == Foreground && (window = GetAncestor(window, 2)) != _last)   // GA_ROOT
+            {
+                _askedFor = IsWindowsTaskbar(window) && IsWindowVisible(_last) && !IsIconic(_last);
+                _last = window;
+            }
+            if (what == Foreground || (item == 0 && child == 0 && IsWindowsTaskbar(window))) _look?.Invoke();
+        }
+
+        /// <summary>True while the Windows taskbar is in front of this bar and wasn't asked for. Win+B asks for it, and
+        /// leaves the window that had the keyboard where it was. When that window closed or was minimized, Windows only
+        /// had nothing else to give the keyboard to.</summary>
+        internal static bool IsUnderWindowsTaskbar(IntPtr bar)
+        {
+            if (_askedFor && IsWindowsTaskbar(DesktopNative.GetForegroundWindow())) return false;
+            for (var above = GetWindow(bar, 3); above != IntPtr.Zero; above = GetWindow(above, 3))   // GW_HWNDPREV
+                if (IsWindowsTaskbar(above) && IsWindowVisible(above)) return true;
+            return false;
+        }
+
+        /// <summary>Whether an app fills this screen, as a game or a video does.</summary>
+        internal static bool IsFilled(DesktopNative.Rect screen)
+        {
+            bool filled = false;
+            EnumWindows((window, _) =>
+            {
+                filled = Fills(window, screen);
+                return !filled;
+            }, IntPtr.Zero);
+            return filled;
+        }
+
+        private static bool Fills(IntPtr window, DesktopNative.Rect screen)
+        {
+            if (!IsWindowVisible(window) || IsIconic(window)) return false;
+            var at = DesktopNative.BoundsOf(window);
+            if (at.Left > screen.Left || at.Top > screen.Top || at.Right < screen.Right || at.Bottom < screen.Bottom) return false;
+            const long clickedThrough = 0x20;   // WS_EX_TRANSPARENT: a layer some programs draw over everything
+            if ((DesktopNative.ExtendedStyle(window) & clickedThrough) != 0 || GetProp(window, "NonRudeHWND") != IntPtr.Zero) return false;
+            if (DwmGetWindowAttribute(window, 14, out int cloaked, sizeof(int)) == 0 && cloaked != 0) return false;   // on another virtual desktop, or asleep
+            if (ClassOf(window) is "Progman" or "WorkerW") return false;   // Windows' desktop
+            // A maximized window covers the screen too when no taskbar takes space. It still has its title bar.
+            const long titleBar = 0xC00000;   // WS_CAPTION
+            return !(IsZoomed(window) && (GetWindowLongPtr(window, -16).ToInt64() & titleBar) == titleBar);
+        }
+
+        private static bool IsWindowsTaskbar(IntPtr window) => ClassOf(window) is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd";
+
+        private static string ClassOf(IntPtr window)
+        {
+            var name = new StringBuilder(64);
+            return GetClassName(window, name, name.Capacity) > 0 ? name.ToString() : "";
+        }
+
+        private delegate bool WindowCallback(IntPtr window, IntPtr parameter);
+
+        [DllImport("user32.dll")] private static extern IntPtr SetWinEventHook(int first, int last, IntPtr module, WinEvent seen, int process, int thread, int flags);
+        [DllImport("user32.dll")] private static extern bool UnhookWinEvent(IntPtr hook);
+        [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);
+        [DllImport("user32.dll")] private static extern IntPtr GetWindow(IntPtr window, uint which);
+        [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr window, uint which);
+        [DllImport("user32.dll")] private static extern bool EnumWindows(WindowCallback callback, IntPtr parameter);
+        [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
+        [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr window);
+        [DllImport("user32.dll")] private static extern bool IsZoomed(IntPtr window);
+        [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr window, int index);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr window, StringBuilder name, int room);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr GetProp(IntPtr window, string name);
+        [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
+    }
+}

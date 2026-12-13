@@ -43,6 +43,10 @@ namespace KillerShell.Desktop
         private readonly Border _face = new();
         private readonly DispatcherTimer _watch = new() { Interval = TimeSpan.FromMilliseconds(200) };
         private readonly Stopwatch _glide = new();
+        private readonly Border _line = new() { IsHitTestVisible = false, FlowDirection = FlowDirection.LeftToRight };
+
+        // Running while the bar is behind an app that fills the screen.
+        private readonly DispatcherTimer _behind = new() { Interval = TimeSpan.FromMilliseconds(500) };
         private DesktopNative.Rect _place;
         private double _out = 1, _from;
         private bool _wantOut = true;
@@ -79,7 +83,7 @@ namespace KillerShell.Desktop
             _menu = new BarMenu(launcher);
             _clock = new BarClock();
             _tray = new BarTray(status);
-            _tray.Covered += () => DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+            _tray.Covered += Raise;
             _tasks = new TaskStrip(icons, move);
             _tasks.NeedsRows += rows =>
             {
@@ -96,6 +100,8 @@ namespace KillerShell.Desktop
             var layers = new Grid();
             layers.Children.Add(grain);
             layers.Children.Add(row);
+            _line.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            layers.Children.Add(_line);
             _face.Child = layers;
             Content = _face;
             MouseEnter += (_, _) => Reveal();
@@ -103,6 +109,7 @@ namespace KillerShell.Desktop
             Activated += (_, _) => Reveal();
             AllowDrop = true;
             _watch.Tick += (_, _) => Watch();
+            _behind.Tick += (_, _) => { if (!BarOrder.IsFilled(DesktopNative.ScreenOf(_place))) ComeBack(); };
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
@@ -122,7 +129,7 @@ namespace KillerShell.Desktop
             };
 
             SourceInitialized += (_, _) => Claim();
-            Closed += (_, _) => { _watch.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
+            Closed += (_, _) => { _watch.Stop(); _behind.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
         }
 
         internal string ScreenId { get; }
@@ -188,6 +195,13 @@ namespace KillerShell.Desktop
         {
             _shape = shape;
             SetValue(UprightProperty, shape.Upright);
+            _line.BorderThickness = shape.Edge switch   // on the side the windows are on
+            {
+                BarEdge.Left => new Thickness(0, 0, 1, 0),
+                BarEdge.Top => new Thickness(0, 0, 0, 1),
+                BarEdge.Right => new Thickness(1, 0, 0, 0),
+                _ => new Thickness(0, 1, 0, 0),
+            };
             DockPanel.SetDock(_menu, shape.Upright ? Dock.Top : Dock.Left);
             DockPanel.SetDock(_clock, shape.Upright ? Dock.Bottom : Dock.Right);
             DockPanel.SetDock(_tray, shape.Upright ? Dock.Bottom : Dock.Right);
@@ -197,6 +211,23 @@ namespace KillerShell.Desktop
             _idle = 0;
             CompositionTarget.Rendering -= Glide;
             _watch.IsEnabled = shape.Hides;
+        }
+
+        /// <summary>Puts the bar back over the Windows taskbar when that has come out on top of it.</summary>
+        internal void StayOnTop()
+        {
+            if (!_behind.IsEnabled && BarOrder.IsUnderWindowsTaskbar(_handle)) Raise();
+        }
+
+        private void Raise()
+        {
+            if (!_behind.IsEnabled) DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+        }
+
+        private void ComeBack()
+        {
+            _behind.Stop();
+            Raise();
         }
 
         private void Reveal()
@@ -268,7 +299,7 @@ namespace KillerShell.Desktop
             if (_shape.Hides) data.Bounds = _shape.Strip(data.Bounds, 0);   // claims nothing, but still hears about full screen
             DesktopNative.SHAppBarMessage(DesktopNative.AbmSetPos, ref data);
             if (!_shape.Hides) _place = data.Bounds;
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+            Raise();
             Fit();
         }
 
@@ -292,13 +323,16 @@ namespace KillerShell.Desktop
                     break;
                 case AppBarMessage when wParam.ToInt32() == DesktopNative.AbnFullScreenApp:
                     // Behind everything while an app fills the screen, back on top after.
-                    DesktopNative.SetWindowPos(_handle, lParam != IntPtr.Zero ? AtTheBack : AlwaysOnTop, 0, 0, 0, 0, 0x13);
+                    if (lParam == IntPtr.Zero) { ComeBack(); break; }
+                    _behind.Start();
+                    DesktopNative.SetWindowPos(_handle, AtTheBack, 0, 0, 0, 0, 0x13);
                     break;
             }
             if (message == TaskbarCreated)
             {
                 Register();   // Explorer restarted and forgot every claimed edge
                 Bars.FollowWindowsTaskbar();
+                BarOrder.FollowExplorer();
             }
             return IntPtr.Zero;
         }

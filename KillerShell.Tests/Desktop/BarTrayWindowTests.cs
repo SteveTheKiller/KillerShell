@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
@@ -43,6 +45,9 @@ public static class BarTrayScenario
         var network = new NetworkState(NetworkKind.Wireless, true, "Home network");
         var battery = new BatteryState(64, false, false, 8100);
 
+        ThemeManager.Apply(Theme.Dark);
+        Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound, network, battery), bar => StaysOnTop(bar, screen));
+
         foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
             foreach (var locale in new[] { Locale.EnUS, Locale.Ar })
             {
@@ -77,6 +82,33 @@ public static class BarTrayScenario
             Assert.DoesNotContain(Ids, id => Find(bar, id).IsVisible);
         });
     }
+
+    /// <summary>Windows says when an app fills the screen, and doesn't always say when it stops.</summary>
+    private static void StaysOnTop(BarWindow bar, DesktopNative.Screen screen)
+    {
+        var handle = new WindowInteropHelper(bar).Handle;
+        bool OnTop() => (DesktopNative.ExtendedStyle(handle) & 8) != 0;
+        void Say(bool full) => SendMessage(handle, 0x8001, new IntPtr(DesktopNative.AbnFullScreenApp), new IntPtr(full ? 1 : 0));
+
+        Say(full: true);
+        Pump(1500);
+        Assert.True(OnTop(), "Nothing fills the screen, and the bar stayed behind the windows.");
+
+        var at = screen.Bounds;
+        const int popup = unchecked((int)0x90000000);   // WS_POPUP, WS_VISIBLE
+        using (new HwndSource(new HwndSourceParameters("full screen") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+        {
+            Say(full: true);
+            Pump(1500);
+            Assert.False(OnTop(), "The bar came back over an app that fills the screen.");
+            bar.Place(new BarShape(BarEdge.Bottom, 40));
+            Assert.False(OnTop(), "Moving the bar put it over an app that fills the screen.");
+        }
+        Pump(1500);
+        Assert.True(OnTop(), "The app that filled the screen is gone, and the bar stayed behind the windows.");
+    }
+
+    [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 
     private static void Check(BarWindow bar, DesktopNative.Screen screen, string name)
     {
