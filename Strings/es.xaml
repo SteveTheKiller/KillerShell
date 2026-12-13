@@ -274,6 +274,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (principal), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Inicio de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un botón para cada programa</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Ocultar automáticamente la barra de tareas de Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">En el mismo borde, la barra de tareas de KillerShell tapa la bandeja y el reloj de Windows. Pulsa la tecla Windows para verlos.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ocultar la barra de tareas hasta que el puntero llegue a su borde</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Mostrar todas las ventanas en cada barra de tareas</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Mismo tamaño, borde y ocultación en todos los monitores</sys:String>

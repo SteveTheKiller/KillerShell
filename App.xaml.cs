@@ -381,6 +381,8 @@ namespace KillerShell
             MainWindow.Show();
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
+            // The Windows taskbar, when a crash left it hidden. Not at once: at sign-in the keeper starts beside this.
+            System.Threading.Tasks.Task.Delay(10000).ContinueWith(_ => Desktop.WindowsTaskbar.PutBackIfNobodyElseWill());
         }
 
         // ============================================================
@@ -415,11 +417,13 @@ namespace KillerShell
 
         /// <summary>
         /// What Clear all Data leaves, by value or subkey name: the install markers, and what the
-        /// About card's default terminal and folder settings replaced (DefaultTerminal.cs). Those
-        /// are not preferences but what turning the settings off, or uninstalling, puts back.
+        /// default terminal, folder and Windows taskbar settings replaced (DefaultTerminal.cs,
+        /// Desktop/WindowsTaskbar.cs). Those are not preferences but what turning the settings off,
+        /// or uninstalling, puts back.
         /// </summary>
         internal static bool SurvivesClearAllData(string valueName)
             => Array.IndexOf(InstallMarkers, valueName) >= 0 ||
+               string.Equals(valueName, Desktop.WindowsTaskbar.Record, StringComparison.OrdinalIgnoreCase) ||
                string.Equals(valueName, Services.DefaultTerminalSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase) ||
                valueName.StartsWith(Services.FolderOpenerSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase);
 
@@ -930,6 +934,7 @@ namespace KillerShell
                     // administrator's hive, and this user's still names the deleted exe.
                     try { KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false); } catch { }
                     KillerFamily.Deployment.StartupRegistration.Set(Desktop.DesktopSession.RunEntry, false);
+                    Desktop.WindowsTaskbar.PutBackIfNobodyElseWill();
                 }
                 return child.ExitCode;
             }
@@ -1007,6 +1012,7 @@ namespace KillerShell
                     // Before RegKey goes: it holds the default terminal pair to put back.
                     RemoveTerminalClass(machine, restoreDefault: true);    // DefaultTerminal.cs
                     if (machine) RemoveTerminalClass(machine: false, restoreDefault: false);
+                    Desktop.WindowsTaskbar.PutBackIfNobodyElseWill();      // so does how the Windows taskbar was
                     hive.DeleteSubKeyTree(RegKey, throwOnMissingSubKey: false);
                     hive.DeleteSubKeyTree(uninstallKey, throwOnMissingSubKey: false);
                     removal.Commit();

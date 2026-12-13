@@ -11,7 +11,8 @@ namespace KillerShell.Desktop
 {
     /// <summary>
     /// The ways KillerShell.exe starts without being a KillerShell window: the keeper (--desktop), the
-    /// taskbar (--taskbar, started only by the keeper) and the request to stop both (--desktop-exit).
+    /// taskbar (--taskbar, started only by the keeper), the request to stop both (--desktop-exit) and the
+    /// way to get the Windows taskbar back by hand (--restore-taskbar).
     /// </summary>
     internal static class DesktopStart
     {
@@ -24,6 +25,9 @@ namespace KillerShell.Desktop
             {
                 case DesktopSession.ExitArgument:
                     app.Shutdown(DesktopSession.Stop() ? 0 : 1);
+                    return true;
+                case DesktopSession.RestoreArgument:
+                    app.Shutdown(WindowsTaskbar.PutBackByHand() ? 0 : 1);
                     return true;
                 case DesktopSession.KeeperArgument:
                     app.ShutdownMode = ShutdownMode.OnExplicitShutdown;
@@ -76,8 +80,9 @@ namespace KillerShell.Desktop
                 result = new Keeper(() => new BarProcess(image), exit, beat, DesktopSession.Failures(),
                     new ImageWatch(image).Replaced).Run();
             }
-            if (result == KeeperResult.Replaced) DesktopSession.Start(image, takeOver: true);
+            // The bar is gone by now, so nothing hides the Windows taskbar again after this.
             if (result == KeeperResult.GaveUp) DesktopSession.GiveUp(image);
+            else if (result == KeeperResult.AskedToExit || !DesktopSession.Start(image, takeOver: true)) WindowsTaskbar.PutBack();
             only.ReleaseMutex();
         }
 

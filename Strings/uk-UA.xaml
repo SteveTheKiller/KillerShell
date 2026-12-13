@@ -415,6 +415,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монітор {0} (основний), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Одна кнопка для кожної програми</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Автоматично приховувати панель завдань Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">Біля того самого краю панель завдань KillerShell закриває область сповіщень і годинник Windows. Щоб побачити їх, натисніть клавішу Windows.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Приховувати панель завдань, доки вказівник не дійде до її краю</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Показувати всі вікна на кожній панелі завдань</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Однакові розмір, край і приховування на всіх моніторах</sys:String>

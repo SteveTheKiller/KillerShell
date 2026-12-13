@@ -23,6 +23,7 @@ namespace KillerShell.Desktop
         internal const string BarArgument = "--taskbar";
         internal const string ExitArgument = "--desktop-exit";
         internal const string StoppedArgument = "--taskbar-stopped";
+        internal const string RestoreArgument = "--restore-taskbar";
 
         /// <summary>Second argument of a keeper started by the one it replaces, or by a bar that lost
         /// its keeper: wait for the old one to be gone instead of exiting because there is one.</summary>
@@ -35,6 +36,7 @@ namespace KillerShell.Desktop
 
         internal static Mutex KeeperLock() => new(false, Prefix + "Keeper");
         internal static Mutex BarLock() => new(false, Prefix + "Bar");
+        internal static Mutex WindowsTaskbarLock() => new(false, Prefix + "WindowsTaskbar");
         internal static EventWaitHandle ExitSignal() => new(false, EventResetMode.ManualReset, Prefix + "Exit");
         internal static EventWaitHandle Beat() => new(false, EventResetMode.AutoReset, Prefix + "Beat");
 
@@ -53,7 +55,12 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>True when this user's keeper or bar runs from this exe.</summary>
-        internal static bool IsRunningFrom(string image)
+        internal static bool IsRunningFrom(string image) => Any(image);
+
+        /// <summary>True when this user's keeper or bar runs, whichever copy it is from.</summary>
+        internal static bool IsRunning() => Any(null);
+
+        private static bool Any(string? image)
         {
             var members = Members(image);
             foreach (var process in members) process.Dispose();
@@ -73,7 +80,11 @@ namespace KillerShell.Desktop
                 var members = Members(image);
                 try
                 {
-                    if (members.Count == 0) return true;
+                    if (members.Count == 0)
+                    {
+                        WindowsTaskbar.PutBackIfNobodyElseWill();   // they may have been gone already, without doing it
+                        return true;
+                    }
                     if (elapsed.ElapsedMilliseconds >= timeoutMilliseconds) return false;
                     exit.Set();
                     members[0].WaitForExit(250);
@@ -119,6 +130,7 @@ namespace KillerShell.Desktop
         internal static void GiveUp(string image)
         {
             StartupRegistration.Set(RunEntry, false);
+            WindowsTaskbar.PutBack();
             try { using var notice = Process.Start(new ProcessStartInfo(image, StoppedArgument) { UseShellExecute = false }); }
             catch (Exception error) when (error is Win32Exception or InvalidOperationException) { }
         }

@@ -416,6 +416,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (main), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">One button for each program</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Auto-hide the Windows taskbar</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press the Windows key to see them.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Hide the taskbar until the pointer reaches its edge</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Show every window on every taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Same size, edge and hiding on every monitor</sys:String>

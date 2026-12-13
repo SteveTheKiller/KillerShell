@@ -399,6 +399,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монитор {0} (основной), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Одна кнопка для каждой программы</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Автоматически скрывать панель задач Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">У того же края панель задач KillerShell закрывает область уведомлений и часы Windows. Чтобы увидеть их, нажмите клавишу Windows.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Скрывать панель задач, пока указатель не дойдёт до её края</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Показывать все окна на каждой панели задач</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Одинаковые размер, край и скрытие на всех мониторах</sys:String>

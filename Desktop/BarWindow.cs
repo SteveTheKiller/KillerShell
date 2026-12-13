@@ -259,7 +259,11 @@ namespace KillerShell.Desktop
                     DesktopNative.SetWindowPos(_handle, lParam != IntPtr.Zero ? AtTheBack : AlwaysOnTop, 0, 0, 0, 0, 0x13);
                     break;
             }
-            if (message == TaskbarCreated) Register();   // Explorer restarted and forgot every claimed edge
+            if (message == TaskbarCreated)
+            {
+                Register();   // Explorer restarted and forgot every claimed edge
+                Bars.FollowWindowsTaskbar();
+            }
             return IntPtr.Zero;
         }
 

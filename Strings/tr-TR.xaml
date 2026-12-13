@@ -274,6 +274,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitör {0} (ana), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Başlat</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Her program için tek düğme</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows görev çubuğunu otomatik gizle</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">Aynı kenarda KillerShell görev çubuğu, Windows bildirim alanını ve saatini örter. Görmek için Windows tuşuna basın.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">İşaretçi kenarına ulaşana kadar görev çubuğunu gizle</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Her görev çubuğunda tüm pencereleri göster</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Tüm monitörlerde aynı boyut, kenar ve gizleme</sys:String>

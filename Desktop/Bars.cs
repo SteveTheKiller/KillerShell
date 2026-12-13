@@ -105,7 +105,11 @@ namespace KillerShell.Desktop
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
             ShowWindows();
+            FollowWindowsTaskbar();
         }
+
+        /// <summary>Off this thread, because it waits for Explorer's answer.</summary>
+        internal static void FollowWindowsTaskbar() => System.Threading.Tasks.Task.Run(WindowsTaskbar.Follow);
 
         /// <summary>A button was dragged past another. The pinned ones stay together at the start of the bar.</summary>
         private static void Move(TaskGroup moved, TaskGroup beside, bool after)

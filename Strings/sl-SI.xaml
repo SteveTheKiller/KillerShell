@@ -358,6 +358,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Zaslon {0} (glavni), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Začetni meni Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">En gumb za vsak program</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Samodejno skrij opravilno vrstico Windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">Na istem robu opravilna vrstica KillerShell prekrije sistemsko vrstico in uro sistema Windows. Prikažete ju s tipko Windows.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrij opravilno vrstico, dokler kazalec ne doseže njenega roba</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Pokaži vsa okna v vsaki opravilni vrstici</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Enaka velikost, rob in skrivanje na vseh zaslonih</sys:String>

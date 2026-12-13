@@ -274,6 +274,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (Hauptmonitor), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows-Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Eine Schaltfläche pro Programm</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows-Taskleiste automatisch ausblenden</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">Am selben Rand verdeckt die KillerShell-Taskleiste den Infobereich und die Uhr von Windows. Mit der Windows-Taste erscheinen sie.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Taskleiste ausblenden, bis der Zeiger ihren Rand erreicht</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Alle Fenster auf jeder Taskleiste anzeigen</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Größe, Rand und Ausblenden auf allen Monitoren gleich</sys:String>

@@ -274,6 +274,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">মনিটর {0} (প্রধান), {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows স্টার্ট</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">প্রতিটি প্রোগ্রামের জন্য একটি বোতাম</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">Windows টাস্কবার স্বয়ংক্রিয়ভাবে লুকান</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">একই প্রান্তে থাকলে KillerShell টাস্কবার Windows-এর ট্রে ও ঘড়ি ঢেকে দেয়। সেগুলো দেখতে Windows কী চাপুন।</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">পয়েন্টার কিনারায় না পৌঁছানো পর্যন্ত টাস্কবার লুকিয়ে রাখুন</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">প্রতিটি টাস্কবারে সব উইন্ডো দেখান</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">সব মনিটরে একই আকার, প্রান্ত ও লুকানোর সেটিং</sys:String>

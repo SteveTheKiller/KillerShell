@@ -274,6 +274,8 @@
     <sys:String x:Key="Str_Taskbar_MainMonitor">顯示器 {0}（主要），{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 開始功能表</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">每個程式合併為一個按鈕</sys:String>
+    <sys:String x:Key="Str_Taskbar_HideWindows">自動隱藏 Windows 工作列</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">位於同一邊緣時，KillerShell 工作列會遮住 Windows 的通知區域和時鐘。按 Windows 鍵即可顯示。</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">隱藏工作列，直到指標移到其邊緣</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">在每個工作列上顯示所有視窗</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">所有顯示器使用相同的大小、邊緣和隱藏設定</sys:String>

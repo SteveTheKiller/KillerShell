@@ -49,7 +49,7 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
+        var before = new[] { WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one") }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
@@ -59,6 +59,7 @@ public static class TaskbarSettingsScenario
             [
                 Screen(1, 0, 3840, 2160, main: true), Screen(2, -2560, 2560, 1440), Screen(3, 3840, 2560, 1440),
             ];
+            App.SetSetting(WindowsTaskbar.Setting, "0");
             App.SetSetting(BarScreens.Setting, "two|three");
             App.SetSetting(BarShortcut.Setting, "1");
             App.SetSetting(BarShape.SizeSetting, "48");
@@ -105,8 +106,24 @@ public static class TaskbarSettingsScenario
                 // Ticked without a click, as Narrator does it.
                 var boxes = dialog.TaskbarScreens.Children.OfType<CheckBox>().ToArray();
                 Assert.Equal([false, true, true], boxes.Select(b => b.IsChecked));
+                Assert.False(dialog.TaskbarHideWindows.IsEnabled);   // no bar on the main monitor yet
                 boxes[0].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal("two|three|one", App.GetSetting(BarScreens.Setting));
+
+                // The note is there only while both bars are on one edge.
+                Assert.Equal((true, Visibility.Collapsed), (dialog.TaskbarHideWindows.IsEnabled, dialog.TaskbarCovers.Visibility));
+                Saves(dialog.TaskbarHideWindows, () => App.GetSetting(WindowsTaskbar.Setting) == "1");
+                dialog.TaskbarHideWindows.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
+                foreach (ComboBoxItem edge in dialog.TaskbarEdge.Items)
+                {
+                    dialog.TaskbarEdge.SelectedItem = edge;
+                    Assert.Equal((BarEdge)edge.Tag == WindowsTaskbar.Edge(), dialog.TaskbarCovers.Visibility == Visibility.Visible);
+                    if (dialog.TaskbarCovers.Visibility != Visibility.Visible) continue;
+                    dialog.TaskbarTab.IsChecked = true;
+                    dialog.UpdateLayout();
+                    Save(dialog, "settings-covered");
+                }
+                dialog.TaskbarEdge.SelectedIndex = 1;
                 boxes[1].SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal("three|one", App.GetSetting(BarScreens.Setting));
 

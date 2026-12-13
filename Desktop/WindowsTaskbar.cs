@@ -1,0 +1,184 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Threading;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>
+    /// Puts the Windows taskbar on auto-hide while the KillerShell one is in use, and puts it back.
+    /// What it was is saved before anything changes, so any KillerShell process can put it back after
+    /// the one that hid it has crashed.
+    /// </summary>
+    /// <remarks>
+    /// Windows writes this setting down only when Explorer closes cleanly. After a restore, an Explorer
+    /// that crashes can come back hidden, so the record stays until a later start has looked once more.
+    /// </remarks>
+    internal sealed class WindowsTaskbar
+    {
+        /// <summary>"1" when the user asked for the Windows taskbar to hide.</summary>
+        internal const string Setting = "TaskbarHidesWindows";
+
+        /// <summary>"hidden:state" while it is hidden, "restored:state:explorer" once it is back.</summary>
+        internal const string Record = "WindowsTaskbar";
+
+        private const int AutoHide = 1;
+
+        private readonly Func<int?> _state;       // null while Explorer isn't running
+        private readonly Action<int> _set;
+        private readonly Func<long> _explorer;    // a different number for every Explorer
+        private readonly Func<string, string?> _read;
+        private readonly Action<string, string> _write;
+        private readonly int _wait;
+
+        internal WindowsTaskbar(Func<int?> state, Action<int> set, Func<long> explorer,
+            Func<string, string?> read, Action<string, string> write, int waitMilliseconds = 2000)
+        {
+            _state = state; _set = set; _explorer = explorer; _read = read; _write = write; _wait = waitMilliseconds;
+        }
+
+        internal void Hide()
+        {
+            if (_state() is not int now) return;
+            var (kind, original, explorer) = Saved();
+            bool leftover = kind == "restored" && explorer != _explorer();   // hidden by us, brought back by a crash
+            if (kind != "hidden" && !leftover)
+            {
+                if ((now & AutoHide) != 0) { Forget(); return; }             // the user's own choice
+                original = now;
+            }
+            string record = "hidden:" + original.ToString(CultureInfo.InvariantCulture);
+            if (_read(Record) != record) _write(Record, record);   // a write wakes the bar, which calls this again
+            if (_read(Record) == record && (now & AutoHide) == 0) _set(now | AutoHide);
+        }
+
+        /// <summary>True when there is nothing left to put back.</summary>
+        internal bool Restore()
+        {
+            var (kind, original, explorer) = Saved();
+            if (kind == "") return true;
+            if (_state() is not int now) return false;
+            if (kind == "hidden")
+            {
+                if (!Put(original)) return false;
+                _write(Record, string.Format(CultureInfo.InvariantCulture, "restored:{0}:{1}", original, _explorer()));
+                return true;
+            }
+            if (explorer == _explorer()) return true;
+            if ((now & AutoHide) != 0 && !Put(original)) return false;
+            Forget();
+            return true;
+        }
+
+        /// <summary>For --restore-taskbar, which has to work even when the record is gone.</summary>
+        internal bool ShowAnyway()
+            => Restore() && (_state() is int now && ((now & AutoHide) == 0 || Put(now & ~AutoHide)));
+
+        private bool Put(int state)
+        {
+            _set(state);
+            var waited = Stopwatch.StartNew();
+            while (_state() is not int now || (now & AutoHide) != (state & AutoHide))
+            {
+                if (waited.ElapsedMilliseconds >= _wait) return false;
+                Thread.Sleep(20);
+            }
+            return true;
+        }
+
+        private void Forget() { if (!string.IsNullOrEmpty(_read(Record))) _write(Record, ""); }
+
+        private (string Kind, int State, long Explorer) Saved()
+        {
+            string[] parts = (_read(Record) ?? "").Split(':');
+            if (parts.Length >= 2 && int.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out int state))
+            {
+                if (parts[0] == "hidden" && parts.Length == 2) return ("hidden", state, 0);
+                if (parts[0] == "restored" && parts.Length == 3
+                    && long.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out long explorer)) return ("restored", state, explorer);
+            }
+            return ("", 0, 0);
+        }
+
+        /// <summary>Whether it should be hidden now: asked for, and a bar of ours is on the main monitor, where it
+        /// sits. Without one, hiding it would leave that monitor with no taskbar in view.</summary>
+        internal static bool Wanted(string? setting, IReadOnlyList<DesktopNative.Screen> connected, string? chosen)
+            => setting == "1" && BarScreens.Pick(connected, chosen).Any(screen => screen.IsMain);
+
+        // The real one.
+
+        private static WindowsTaskbar Real() => new(StateNow, state => Ask(10, state), ExplorerNow, App.GetSetting, App.SetSetting);
+
+        /// <summary>From the running bar: hides the Windows taskbar or puts it back, as the setting says.</summary>
+        internal static void Follow() => Alone(() =>
+        {
+            if (_leaving) return true;
+            if (Wanted(App.GetSetting(Setting), DesktopNative.Screens(), App.GetSetting(BarScreens.Setting))) Real().Hide();
+            else Real().Restore();
+            return true;
+        });
+
+        private static bool _leaving;   // read and set only while holding the lock
+
+        /// <summary>The last thing a keeper or bar does. This process won't hide it again.</summary>
+        internal static bool PutBack() => Alone(() =>
+        {
+            _leaving = true;
+            return Real().Restore();
+        });
+
+        /// <summary>From an ordinary start, or after everything was asked to stop: puts back what a crash left
+        /// hidden, unless a keeper or bar is running and still wants it so.</summary>
+        internal static bool PutBackIfNobodyElseWill()
+            => string.IsNullOrEmpty(App.GetSetting(Record)) || Alone(() => DesktopSession.IsRunning() || Real().Restore());
+
+        /// <summary>By hand. The setting goes off too, or a running bar would hide it again.</summary>
+        internal static bool PutBackByHand()
+        {
+            if (App.GetSetting(Setting) == "1") App.SetSetting(Setting, "0");
+            return Alone(Real().ShowAnyway);
+        }
+
+        /// <summary>The edge the Windows taskbar is on.</summary>
+        internal static BarEdge Edge()
+        {
+            var data = new DesktopNative.AppBarData { Size = Marshal.SizeOf(typeof(DesktopNative.AppBarData)) };
+            return DesktopNative.SHAppBarMessage(5, ref data) != IntPtr.Zero && Enum.IsDefined(typeof(BarEdge), data.Edge) ? (BarEdge)data.Edge : BarEdge.Bottom;
+        }
+
+        private static bool Alone(Func<bool> work)
+        {
+            using var turn = DesktopSession.WindowsTaskbarLock();
+            if (!DesktopStart.Acquire(turn, 10000)) return false;
+            try { return work(); }
+            finally { turn.ReleaseMutex(); }
+        }
+
+        private static int? StateNow() => Tray() == IntPtr.Zero ? null : Ask(4, 0);
+
+        private static long ExplorerNow()
+        {
+            GetWindowThreadProcessId(Tray(), out int id);
+            try
+            {
+                using var process = Process.GetProcessById(id);
+                return process.StartTime.ToUniversalTime().Ticks;
+            }
+            catch (Exception error) when (error is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception) { return id; }
+        }
+
+        private static int Ask(int message, int state)
+        {
+            var data = new DesktopNative.AppBarData { Size = Marshal.SizeOf(typeof(DesktopNative.AppBarData)), Window = Tray(), Parameter = new IntPtr(state) };
+            return DesktopNative.SHAppBarMessage(message, ref data).ToInt32();
+        }
+
+        private static IntPtr Tray() => FindWindow("Shell_TrayWnd", null);
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindow(string className, string? title);
+        [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);
+    }
+}

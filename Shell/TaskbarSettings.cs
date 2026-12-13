@@ -38,7 +38,10 @@ namespace KillerShell.Shell
             dlg.TaskbarEdge.SelectionChanged += (_, _) =>
             {
                 if (!_showingTaskbarRows && dlg.TaskbarEdge.SelectedItem is ComboBoxItem { Tag: BarEdge edge })
+                {
                     SaveShape(dlg, BarShape.EdgeSetting, edge.ToString());
+                    ShowWindowsTaskbarRow(dlg);
+                }
             };
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
@@ -58,6 +61,11 @@ namespace KillerShell.Shell
                 box.Checked += Save;
                 box.Unchecked += Save;
             }
+            Saves(dlg.TaskbarHideWindows, on =>
+            {
+                App.SetSetting(WindowsTaskbar.Setting, on ? "1" : "0");
+                ShowWindowsTaskbarRow(dlg);
+            });
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
@@ -103,6 +111,8 @@ namespace KillerShell.Shell
             dlg.TaskbarOptions.IsEnabled = on;
             dlg.TaskbarOptions.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
             ShowTaskbarScreens(dlg);
+            dlg.TaskbarHideWindows.IsChecked = App.GetSetting(WindowsTaskbar.Setting) == "1";
+            ShowWindowsTaskbarRow(dlg);
 
             var shape = TaskbarMonitor(dlg) is { } monitor ? BarShape.Read(App.GetSetting, monitor) : BarShape.Read(App.GetSetting);
             dlg.TaskbarSize.Value = shape.Size;
@@ -153,6 +163,19 @@ namespace KillerShell.Shell
             }
         }
 
+        /// <summary>Gray without a bar of ours on the main monitor, where it does nothing. The note is for a shared edge,
+        /// where pointing at the edge doesn't bring the Windows taskbar out from behind ours.</summary>
+        private static void ShowWindowsTaskbarRow(Controls.AppSettingsDialog dlg)
+        {
+            var main = BarScreens.Pick(BarScreens.Connected(), App.GetSetting(BarScreens.Setting)).FirstOrDefault(s => s.IsMain);
+            dlg.TaskbarHideWindows.IsEnabled = main != null;
+            dlg.TaskbarHideWindows.Opacity = main != null ? 1 : 0.4;
+            bool covered = main != null && dlg.TaskbarHideWindows.IsChecked == true
+                && BarShape.Read(App.GetSetting, main.Id).Edge == WindowsTaskbar.Edge();
+            dlg.TaskbarCovers.Visibility = Shown(covered);
+            AutomationProperties.SetHelpText(dlg.TaskbarHideWindows, covered ? Loc("Str_Taskbar_Covers") : "");
+        }
+
         private static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
         private static string NameOf(DesktopNative.Screen screen)
@@ -190,8 +213,12 @@ namespace KillerShell.Shell
                     Content = new TextBlock { Text = NameOf(screen), TextWrapping = TextWrapping.Wrap },
                 };
                 box.SetResourceReference(ForegroundProperty, "TextBrush");
-                void Choose(object? _, RoutedEventArgs __) => App.SetSetting(BarScreens.Setting, BarScreens.Choose(
-                    BarScreens.Connected(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
+                void Choose(object? _, RoutedEventArgs __)
+                {
+                    App.SetSetting(BarScreens.Setting, BarScreens.Choose(
+                        BarScreens.Connected(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
+                    ShowWindowsTaskbarRow(dlg);
+                }
                 box.Checked += Choose;
                 box.Unchecked += Choose;
                 dlg.TaskbarScreens.Children.Add(box);
