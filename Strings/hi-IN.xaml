@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">चार्ज हो रही है</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">प्लग इन है</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} शेष</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">आइकन चुनें</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">नेटवर्क एडाप्टर</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">डिवाइस जोड़ें</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">फ़ाइल भेजें</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">फ़ाइल प्राप्त करें</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">ब्लूटूथ सेटिंग्स</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">वॉल्यूम मिक्सर</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">ध्वनि डिवाइस</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">पावर विकल्प</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">सूचना सेटिंग्स</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">पावर सेटिंग्स</sys:String>
     <sys:String x:Key="Str_Launcher_Search">ऐप और टूल खोजें</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">हाल के</sys:String>

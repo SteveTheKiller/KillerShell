@@ -115,18 +115,11 @@ namespace KillerShell.Desktop
             };
             button.MouseUp += (_, e) =>
             {
-                if (e.ChangedButton == MouseButton.Right) OpenCard(button);
-                else if (e.ChangedButton == MouseButton.Middle && button.Group.Windows.Count == 1) WindowControl.Close(button.Group.Windows[0].Handle);
-                else return;
+                if (e.ChangedButton != MouseButton.Middle || button.Group.Windows.Count != 1) return;
+                WindowControl.Close(button.Group.Windows[0].Handle);
                 e.Handled = true;
             };
-            button.KeyDown += (_, e) =>
-            {
-                var key = e.Key == Key.System ? e.SystemKey : e.Key;
-                if (key != Key.Apps && (key != Key.F10 || Keyboard.Modifiers != ModifierKeys.Shift)) return;
-                OpenCard(button);
-                e.Handled = true;
-            };
+            BarCard.OnRightClick(button, () => OpenCard(button));
             button.MouseEnter += (_, _) => Previews().Rest(button, button.Group, _shape);
             button.MouseLeave += (_, _) => _previews?.Leave();
             button.PreviewMouseLeftButtonDown += (_, e) => { _pressed = button; _pressedAt = e.GetPosition(this); };

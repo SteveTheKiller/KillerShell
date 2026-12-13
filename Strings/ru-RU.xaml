@@ -496,6 +496,16 @@
     <sys:String x:Key="Str_Tray_Charging">Заряжается</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Питание от сети</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Осталось {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Выбрать значки</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Сетевые адаптеры</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Добавить устройство</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Отправить файл</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Принять файл</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Параметры Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Микшер громкости</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Звуковые устройства</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Электропитание</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Параметры уведомлений</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Параметры питания</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Поиск приложений и инструментов</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Недавние</sys:String>

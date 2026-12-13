@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">Charging</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Plugged in</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} left</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Choose icons</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Network adapters</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Add a device</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Send a file</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Receive a file</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth settings</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Volume mixer</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Sound devices</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Power options</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Notification settings</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Power settings</sys:String>
     <!-- The KillerShell menu on the taskbar (Desktop/Launcher.cs) -->
     <sys:String x:Key="Str_Launcher_Search">Search apps and tools</sys:String>

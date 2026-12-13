@@ -455,6 +455,16 @@
     <sys:String x:Key="Str_Tray_Charging">Polnjenje</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Priključeno na napajanje</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Preostali čas: {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Izberi ikone</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Omrežni vmesniki</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Dodaj napravo</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Pošlji datoteko</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Prejmi datoteko</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Nastavitve Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Mešalnik glasnosti</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Zvočne naprave</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Možnosti napajanja</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Nastavitve obvestil</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Nastavitve napajanja</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Poišči programe in orodja</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Nedavno</sys:String>

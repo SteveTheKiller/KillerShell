@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -24,7 +25,7 @@ public sealed class BarTrayWindowTests
 {
     [Fact]
     public Task TheTrayFitsTheBarAndItsCardsOpenBesideIt()
-        => RuntimeComponentProcess.Run(nameof(BarTrayScenario), 180000);
+        => RuntimeComponentProcess.Run(nameof(BarTrayScenario), 240000);
 }
 
 /// <summary>
@@ -33,7 +34,19 @@ public sealed class BarTrayWindowTests
 /// </summary>
 public static class BarTrayScenario
 {
-    private static readonly string[] Ids = ["BarHiddenIcons", "BarNetwork", "BarSound", "BarBattery", "BarNotifications"];
+    private static readonly string[] Ids = ["BarHiddenIcons", "BarNetwork", "BarBluetooth", "BarSound", "BarBattery", "BarNotifications"];
+
+    /// <summary>What a right-click offers on each, in order.</summary>
+    private static readonly (string Id, string[] Tiles)[] Menus =
+    [
+        ("BarHiddenIcons", ["Choose icons"]),
+        ("BarNetwork", ["Network settings", "Network adapters"]),
+        ("BarBluetooth", ["Add a device", "Send a file", "Receive a file", "Bluetooth settings"]),
+        ("BarSound", ["Mute", "Volume mixer", "Sound devices", "Sound settings"]),
+        ("BarBattery", ["Power settings", "Power options"]),
+        ("BarNotifications", ["Notification settings"]),
+        ("BarClock", ["Date and time", "Notification settings"]),
+    ];
 
     public static void Run()
     {
@@ -53,7 +66,7 @@ public static class BarTrayScenario
             {
                 LocaleManager.Apply(locale);
                 ThemeManager.Apply(Theme.Dark);
-                Open(screen, new BarShape(edge, 48), new TrayStatus(sound, network, battery),
+                Open(screen, new BarShape(edge, 48), new TrayStatus(sound, network, battery, bluetooth: true),
                     bar => Check(bar, screen, $"tray-{edge}-{locale}".ToLowerInvariant()));
             }
 
@@ -61,10 +74,11 @@ public static class BarTrayScenario
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
         {
             ThemeManager.Apply(theme);
-            Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound with { Muted = true }, network with { Internet = false }, battery with { Percent = 8 }), bar =>
+            Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound with { Muted = true }, network with { Internet = false }, battery with { Percent = 8 }, bluetooth: true), bar =>
             {
                 Save((FrameworkElement)bar.Content, $"tray-theme-{theme}-bar".ToLowerInvariant());
                 Assert.Equal("attention", Find(bar, "BarBattery").Tag);
+                WithCard(bar, "BarBluetooth", card => Save(Root(card), $"tray-theme-{theme}-right".ToLowerInvariant()), RightClick);
                 WithCard(bar, "BarSound", card => Save(Root(card), $"tray-theme-{theme}-card".ToLowerInvariant()));
             });
         }
@@ -73,7 +87,7 @@ public static class BarTrayScenario
         ThemeManager.Apply(Theme.Dark);
         Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(SoundState.None, new NetworkState(NetworkKind.None, false, ""), null), bar =>
         {
-            Assert.Equal(Ids.Where(id => id != "BarBattery"), Ids.Where(id => Find(bar, id).IsVisible));
+            Assert.Equal(Ids.Where(id => id is not ("BarBattery" or "BarBluetooth")), Ids.Where(id => Find(bar, id).IsVisible));
             Assert.Equal(("No sound device", "Not connected"), (AutomationProperties.GetName(Find(bar, "BarSound")), AutomationProperties.GetName(Find(bar, "BarNetwork"))));
             WithCard(bar, "BarSound", card => Assert.Empty(Inside<Slider>(card)));
             Save((FrameworkElement)bar.Content, "tray-nothing");
@@ -128,21 +142,44 @@ public static class BarTrayScenario
 
         var barPlace = OnScreen(content);
         double scale = PresentationSource.FromVisual(bar).CompositionTarget.TransformToDevice.M11;
-        foreach (string id in new[] { "BarNetwork", "BarSound", "BarBattery" })
+        void Fits(ContextMenu card, string id)
+        {
+            // The card's own edge. Its shadow may run under the bar or off the screen.
+            var place = OnScreen(Root(card));
+            var room = new Rect(screen.Bounds.Left, screen.Bounds.Top, screen.Bounds.Width, screen.Bounds.Height);
+            room.Inflate(-7 * scale, -7 * scale);
+            Assert.True(room.Contains(place), $"{name}: the {id} card is at {place}, with {room} to be in.");
+            var near = barPlace;
+            near.Inflate(7 * scale, 7 * scale);
+            Assert.False(near.IntersectsWith(place), $"{name}: the {id} card at {place} touches the bar at {barPlace}.");
+            // Only a name too long for a card of full width is cut off.
+            foreach (var clip in Inside<Border>(card).Where(part => part.ClipToBounds && part.Child is StackPanel { Orientation: Orientation.Horizontal }))
+                if (Inside<TextBlock>(clip).FirstOrDefault() is { } line && card.ActualWidth < 404)
+                    Assert.True(line.ActualWidth <= clip.ActualWidth + 0.5, $"{name}: the {id} card cuts off \"{line.Text}\", {line.ActualWidth} wide in {clip.ActualWidth}.");
+        }
+        foreach (string id in new[] { "BarNetwork", "BarBluetooth", "BarSound", "BarBattery", "BarClock" })
             WithCard(bar, id, card =>
             {
                 Save(Root(card), name + "-" + id.Substring(3).ToLowerInvariant());
-                // The card's own edge. Its shadow may run under the bar or off the screen.
-                var place = OnScreen(Root(card));
-                var room = new Rect(screen.Bounds.Left, screen.Bounds.Top, screen.Bounds.Width, screen.Bounds.Height);
-                room.Inflate(-7 * scale, -7 * scale);
-                Assert.True(room.Contains(place), $"{name}: the {id} card is at {place}, with {room} to be in.");
-                var near = barPlace;
-                near.Inflate(7 * scale, 7 * scale);
-                Assert.False(near.IntersectsWith(place), $"{name}: the {id} card at {place} touches the bar at {barPlace}.");
+                Fits(card, id);
                 if (id == "BarSound") Assert.Equal(40, Inside<Slider>(card).Single().Value);
             });
+        foreach (var (id, tiles) in Menus)
+            WithCard(bar, id, card =>
+            {
+                Save(Root(card), name + "-right-" + id.Substring(3).ToLowerInvariant());
+                Fits(card, id);
+                // Without a mark after it, the last bracket of an English name goes to the wrong end of an Arabic line.
+                if (id == "BarSound") Assert.Contains(Inside<TextBlock>(card), line => line.Text.EndsWith("Audio Device)‎", StringComparison.Ordinal));
+                if (name.EndsWith("enus")) Assert.Equal(tiles,Inside<Button>(card).Select(AutomationProperties.GetName));
+                Assert.Single(Inside<Button>(card).Select(tile => OnScreen(tile).Top).Distinct());
+            }, RightClick);
+        WithCard(bar, "BarNetwork", _ => { }, button => button.RaiseEvent(
+            new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button), 0, Key.Apps) { RoutedEvent = Keyboard.KeyDownEvent }));
     }
+
+    private static void RightClick(Button button)
+        => button.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = Mouse.MouseUpEvent });
 
     private static void Open(DesktopNative.Screen screen, BarShape shape, TrayStatus status, Action<BarWindow> check)
     {
@@ -161,9 +198,10 @@ public static class BarTrayScenario
         }
     }
 
-    private static void WithCard(BarWindow bar, string id, Action<ContextMenu> check)
+    private static void WithCard(BarWindow bar, string id, Action<ContextMenu> check, Action<Button>? press = null)
     {
-        Find(bar, id).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        if (press != null) press(Find(bar, id));
+        else Find(bar, id).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
         Pump(350);   // it fades in
         var card = PresentationSource.CurrentSources.OfType<PresentationSource>().Select(s => s.RootVisual).OfType<DependencyObject>()
             .SelectMany(Inside<ContextMenu>).Single(menu => menu.IsOpen);

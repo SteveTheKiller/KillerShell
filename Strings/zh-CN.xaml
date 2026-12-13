@@ -366,6 +366,16 @@
     <sys:String x:Key="Str_Tray_Charging">正在充电</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">已接通电源</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">剩余 {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">选择图标</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">网络适配器</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">添加设备</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">发送文件</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">接收文件</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">蓝牙设置</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">音量合成器</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">声音设备</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">电源选项</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">通知设置</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">电源设置</sys:String>
     <sys:String x:Key="Str_Launcher_Search">搜索应用和工具</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">最近使用</sys:String>

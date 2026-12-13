@@ -113,9 +113,9 @@ namespace KillerShell.Desktop
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
-            // The tray is docked before the windows' buttons and comes after them.
+            // The tray and the clock are docked before the windows' buttons and come after them.
             KeyboardNavigation.SetTabNavigation(row, KeyboardNavigationMode.Cycle);
-            FrameworkElement[] inOrder = [_menu, _tasks, _tray];
+            FrameworkElement[] inOrder = [_menu, _tasks, _tray, _clock];
             for (int i = 0; i < inOrder.Length; i++)
             {
                 KeyboardNavigation.SetTabIndex(inOrder[i], i);

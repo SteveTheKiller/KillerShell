@@ -512,6 +512,16 @@
     <sys:String x:Key="Str_Tray_Charging">Заряджається</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Живлення від мережі</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Залишилося {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Вибрати піктограми</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Мережеві адаптери</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Додати пристрій</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Надіслати файл</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Отримати файл</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Налаштування Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Мікшер гучності</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Звукові пристрої</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Параметри живлення</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Налаштування сповіщень</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Налаштування живлення</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Пошук програм та інструментів</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Нещодавні</sys:String>

@@ -496,6 +496,16 @@
     <sys:String x:Key="Str_Tray_Charging">Зарядталуда</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Қуат көзіне қосылған</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} қалды</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Белгішелерді таңдау</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Желі адаптерлері</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Құрылғы қосу</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Файл жіберу</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Файл қабылдау</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth параметрлері</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Дыбыс микшері</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Дыбыс құрылғылары</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Қуат опциялары</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Хабарландыру параметрлері</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Қуат параметрлері</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Қолданбалар мен құралдарды іздеу</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Соңғылары</sys:String>

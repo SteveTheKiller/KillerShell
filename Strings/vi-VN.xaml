@@ -493,6 +493,16 @@
   <sys:String x:Key="Str_Tray_Charging">Đang sạc</sys:String>
   <sys:String x:Key="Str_Tray_PluggedIn">Đã cắm nguồn</sys:String>
   <sys:String x:Key="Str_Tray_TimeLeft">Còn {0}</sys:String>
+  <sys:String x:Key="Str_Tray_ChooseIcons">Chọn biểu tượng</sys:String>
+  <sys:String x:Key="Str_Tray_Adapters">Bộ điều hợp mạng</sys:String>
+  <sys:String x:Key="Str_Tray_AddDevice">Thêm thiết bị</sys:String>
+  <sys:String x:Key="Str_Tray_SendFile">Gửi tệp</sys:String>
+  <sys:String x:Key="Str_Tray_ReceiveFile">Nhận tệp</sys:String>
+  <sys:String x:Key="Str_Tray_BluetoothSettings">Cài đặt Bluetooth</sys:String>
+  <sys:String x:Key="Str_Tray_Mixer">Bộ trộn âm lượng</sys:String>
+  <sys:String x:Key="Str_Tray_SoundDevices">Thiết bị âm thanh</sys:String>
+  <sys:String x:Key="Str_Tray_PowerOptions">Tùy chọn nguồn</sys:String>
+  <sys:String x:Key="Str_Tray_NotificationSettings">Cài đặt thông báo</sys:String>
   <sys:String x:Key="Str_Tray_PowerSettings">Cài đặt nguồn</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Tìm ứng dụng và công cụ</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Gần đây</sys:String>

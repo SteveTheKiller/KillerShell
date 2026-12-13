@@ -421,6 +421,16 @@
     <sys:String x:Key="Str_Tray_Charging">充電中</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">電源に接続</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">残り {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">アイコンを選択</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">ネットワーク アダプター</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">デバイスを追加</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">ファイルを送信</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">ファイルを受信</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth の設定</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">音量ミキサー</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">サウンド デバイス</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">電源オプション</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">通知の設定</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">電源の設定</sys:String>
     <sys:String x:Key="Str_Launcher_Search">アプリとツールを検索</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">最近使ったアプリ</sys:String>

@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">در حال شارژ</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">متصل به برق</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} باقی مانده</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">انتخاب نمادها</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">آداپتورهای شبکه</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">افزودن دستگاه</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">ارسال فایل</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">دریافت فایل</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">تنظیمات بلوتوث</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">میکسر صدا</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">دستگاه‌های صوتی</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">گزینه‌های برق</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">تنظیمات اعلان‌ها</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">تنظیمات برق</sys:String>
     <sys:String x:Key="Str_Launcher_Search">جستجوی برنامه‌ها و ابزارها</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">اخیر</sys:String>

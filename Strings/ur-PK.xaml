@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">چارج ہو رہی ہے</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">بجلی سے منسلک</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} باقی</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">آئیکن منتخب کریں</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">نیٹ ورک اڈاپٹر</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">آلہ شامل کریں</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">فائل بھیجیں</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">فائل وصول کریں</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">بلوٹوتھ کی ترتیبات</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">والیوم مکسر</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">آواز کے آلات</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">پاور کے اختیارات</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">اطلاعات کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">پاور کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Launcher_Search">ایپس اور ٹولز تلاش کریں</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">حالیہ</sys:String>

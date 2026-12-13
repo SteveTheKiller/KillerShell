@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">جارٍ الشحن</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">موصول بالكهرباء</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">متبقٍ {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">اختيار الأيقونات</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">محولات الشبكة</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">إضافة جهاز</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">إرسال ملف</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">استلام ملف</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">إعدادات Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">خالط الصوت</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">أجهزة الصوت</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">خيارات الطاقة</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">إعدادات الإشعارات</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">إعدادات الطاقة</sys:String>
     <sys:String x:Key="Str_Launcher_Search">بحث في التطبيقات والأدوات</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">الأخيرة</sys:String>

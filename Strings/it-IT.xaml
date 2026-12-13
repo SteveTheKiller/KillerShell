@@ -494,6 +494,16 @@
     <sys:String x:Key="Str_Tray_Charging">In carica</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Collegato alla corrente</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Tempo rimanente: {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Scegli icone</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Schede di rete</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Aggiungi un dispositivo</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Invia un file</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Ricevi un file</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Impostazioni Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Mixer volume</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Dispositivi audio</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Opzioni di alimentazione</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Impostazioni di notifica</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Impostazioni di alimentazione</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Cerca app e strumenti</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Recenti</sys:String>

@@ -11,7 +11,7 @@
 
     <!-- Title bar / flyout -->
     <sys:String x:Key="Str_TT_Language">Nyelv (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">téma (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Téma  (Alt+T)</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">Az alkalmazás átméretezéséhez görgessen a szójel fölé (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Alkalmazás mérete {0}%</sys:String>
@@ -512,6 +512,16 @@
     <sys:String x:Key="Str_Tray_Charging">Töltés</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Hálózati tápellátás</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Hátralévő idő: {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Ikonok kiválasztása</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Hálózati adapterek</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Eszköz hozzáadása</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Fájl küldése</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Fájl fogadása</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth-beállítások</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Hangerőkeverő</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Hangeszközök</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Energiagazdálkodási lehetőségek</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Értesítési beállítások</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Energiabeállítások</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Alkalmazások és eszközök keresése</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Legutóbbiak</sys:String>

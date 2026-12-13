@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">Mengisi daya</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Terhubung ke listrik</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Sisa {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Pilih ikon</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Adaptor jaringan</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Tambahkan perangkat</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Kirim file</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Terima file</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Pengaturan Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Mixer volume</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Perangkat suara</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Opsi daya</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Pengaturan notifikasi</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Pengaturan daya</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Cari aplikasi dan alat</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Terbaru</sys:String>

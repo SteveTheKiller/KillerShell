@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">בטעינה</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">מחובר לחשמל</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">זמן שנותר: {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">בחירת סמלים</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">מתאמי רשת</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">הוספת התקן</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">שליחת קובץ</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">קבלת קובץ</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">הגדרות Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">מערבל עוצמת קול</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">התקני שמע</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">אפשרויות צריכת חשמל</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">הגדרות התראות</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">הגדרות צריכת חשמל</sys:String>
     <sys:String x:Key="Str_Launcher_Search">חיפוש אפליקציות וכלים</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">אחרונות</sys:String>

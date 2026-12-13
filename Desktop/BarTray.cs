@@ -10,12 +10,12 @@ using KillerFamily.Controls;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>The bar's buttons beside the clock: Windows' hidden icons, the network, the sound, the battery when
-    /// there is one, and Windows' notifications.</summary>
+    /// <summary>The bar's buttons beside the clock: Windows' hidden icons, the network, the sound, Bluetooth and the
+    /// battery when there is one, and Windows' notifications. A right-click opens more (TrayMenus.cs).</summary>
     internal sealed class BarTray : StackPanel
     {
         private readonly TrayStatus _status;
-        private readonly Button _hidden, _network, _sound, _battery, _notifications;
+        private readonly Button _hidden, _network, _bluetooth, _sound, _battery, _notifications;
         private BarShape _shape = null!;
 
         /// <summary>The Windows taskbar was brought out, and on a shared edge it is over the bar.</summary>
@@ -26,13 +26,22 @@ namespace KillerShell.Desktop
             _status = status;
             _hidden = Add("BarHiddenIcons", 0xE70E);
             _network = Add("BarNetwork", 0);
+            _bluetooth = Add("BarBluetooth", 0xE702);
             _sound = Add("BarSound", 0);
             _battery = Add("BarBattery", 0);
             _notifications = Add("BarNotifications", 0xEA8F);
             _hidden.Click += (_, _) => HiddenIcons.Show(closed: () => Dispatcher.BeginInvoke(new Action(() => Covered?.Invoke())));
-            _network.Click += (_, _) => BarCard.Open(_network, _shape, NetworkCard, atEnd: true);
-            _sound.Click += (_, _) => BarCard.Open(_sound, _shape, SoundCard, atEnd: true);
-            _battery.Click += (_, _) => BarCard.Open(_battery, _shape, BatteryCard, atEnd: true);
+            void Open(Button button, Func<BarCard, ContextMenu> card) => BarCard.Open(button, _shape, card, atEnd: true);
+            _network.Click += (_, _) => Open(_network, NetworkCard);
+            _bluetooth.Click += (_, _) => Open(_bluetooth, opened => TrayMenus.Card("Bluetooth", null, QuickSettings(opened), TrayMenus.BluetoothSettings(opened)));
+            _sound.Click += (_, _) => Open(_sound, SoundCard);
+            _battery.Click += (_, _) => Open(_battery, BatteryCard);
+            BarCard.OnRightClick(_hidden, () => Open(_hidden, TrayMenus.HiddenIcons));
+            BarCard.OnRightClick(_network, () => Open(_network, opened => TrayMenus.Network(opened, _status)));
+            BarCard.OnRightClick(_bluetooth, () => Open(_bluetooth, TrayMenus.Bluetooth));
+            BarCard.OnRightClick(_sound, () => Open(_sound, opened => TrayMenus.Sound(opened, _status)));
+            BarCard.OnRightClick(_battery, () => Open(_battery, opened => TrayMenus.Battery(opened, _status)));
+            BarCard.OnRightClick(_notifications, () => Open(_notifications, TrayMenus.Notifications));
             // Windows 11 gave notifications a key of their own. Before it, they share a panel with the quick settings.
             _notifications.Click += (_, _) => DesktopNative.PressWindowsKey(DesktopNative.IsWindows11 ? (ushort)0x4E : (ushort)0x41);
             _sound.MouseWheel += (_, e) => Turn(e);
@@ -63,6 +72,8 @@ namespace KillerShell.Desktop
             Say(_notifications, Text("Str_Tray_Notifications"));
             Say(_network, Join(_status.Network.Name, TrayLook.Words(_status.Network, Text)), TrayLook.Glyph(_status.Network));
             Say(_sound, Join(_status.Sound.Device, TrayLook.Words(_status.Sound, Text)), TrayLook.Glyph(_status.Sound));
+            Say(_bluetooth, "Bluetooth");
+            _bluetooth.Visibility = _status.Bluetooth ? Visibility.Visible : Visibility.Collapsed;
             var battery = _status.Battery;
             _battery.Visibility = battery == null ? Visibility.Collapsed : Visibility.Visible;
             if (battery == null) return;
@@ -91,7 +102,7 @@ namespace KillerShell.Desktop
             if (glyph != 0) ((TextBlock)button.Content).Text = Symbol(glyph);
         }
 
-        private static string Symbol(int glyph) => glyph == 0 ? "" : char.ConvertFromUtf32(glyph);
+        private static string Symbol(int glyph) => TrayMenus.Symbol(glyph);
 
         private static string Join(params string[] lines) => string.Join("\n", lines.Where(line => line.Length > 0));
 
@@ -115,8 +126,7 @@ namespace KillerShell.Desktop
                 [QuickSettings(opened), OurSettings(opened, 0xE7E8, "Str_Tray_PowerSettings", "power")]);
         }
 
-        private static CardTile OurSettings(BarCard opened, int glyph, string caption, string page)
-            => new(Symbol(glyph), Text(caption), null, () => { opened.HandOn(); BarMenu.OpenPcSettings(page); });
+        private static CardTile OurSettings(BarCard opened, int glyph, string caption, string page) => TrayMenus.Ours(opened, glyph, caption, page);
 
         /// <summary>A slider that follows the volume while the card is open. Up, Down and the wheel move it too.</summary>
         private ContextMenu SoundCard(BarCard opened)
@@ -161,14 +171,7 @@ namespace KillerShell.Desktop
             return card;
         }
 
-        private static ContextMenu Card(string title, string? detail, CardTile[] tiles, UIElement? row = null)
-        {
-            var card = CardBuilder.Menu();
-            card.Items.Add(CardBuilder.Header(title, detail));
-            if (row != null) card.Items.Add(CardBuilder.Slot(row, new Thickness(0, 6, 0, 6)));
-            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Tray", [tiles]), new Thickness(0)));
-            return card;
-        }
+        private static ContextMenu Card(string title, string? detail, CardTile[] tiles, UIElement? row = null) => TrayMenus.Card(title, detail, row, tiles);
 
         private static CardTile QuickSettings(BarCard opened)
             => new(Symbol(0xE9E9), Text("Str_Tray_QuickSettings"), null, () => { opened.HandOn(); DesktopNative.PressWindowsKey(0x41); });   // Win+A

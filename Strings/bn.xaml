@@ -366,6 +366,16 @@
     <sys:String x:Key="Str_Tray_Charging">চার্জ হচ্ছে</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">প্লাগ ইন করা</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} বাকি</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">আইকন বেছে নিন</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">নেটওয়ার্ক অ্যাডাপ্টার</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">ডিভাইস যোগ করুন</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">ফাইল পাঠান</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">ফাইল গ্রহণ করুন</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">ব্লুটুথ সেটিংস</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">ভলিউম মিক্সার</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">সাউন্ড ডিভাইস</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">পাওয়ার অপশন</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">বিজ্ঞপ্তি সেটিংস</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">পাওয়ার সেটিংস</sys:String>
     <sys:String x:Key="Str_Launcher_Search">অ্যাপ ও টুল খুঁজুন</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">সাম্প্রতিক</sys:String>

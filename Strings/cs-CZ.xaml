@@ -421,6 +421,16 @@
     <sys:String x:Key="Str_Tray_Charging">Nabíjí se</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Zapojeno do sítě</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">Zbývá {0}</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Vybrat ikony</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Síťové adaptéry</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Přidat zařízení</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Odeslat soubor</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Přijmout soubor</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Nastavení Bluetooth</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Směšovač hlasitosti</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Zvuková zařízení</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Možnosti napájení</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Nastavení oznámení</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Nastavení napájení</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Hledat aplikace a nástroje</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Poslední</sys:String>

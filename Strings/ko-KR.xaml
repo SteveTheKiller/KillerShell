@@ -513,6 +513,16 @@
     <sys:String x:Key="Str_Tray_Charging">충전 중</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">전원 연결됨</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} 남음</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">아이콘 선택</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">네트워크 어댑터</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">장치 추가</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">파일 보내기</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">파일 받기</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth 설정</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">볼륨 믹서</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">소리 장치</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">전원 옵션</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">알림 설정</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">전원 설정</sys:String>
     <sys:String x:Key="Str_Launcher_Search">앱 및 도구 검색</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">최근 항목</sys:String>

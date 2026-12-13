@@ -512,6 +512,16 @@
     <sys:String x:Key="Str_Tray_Charging">Lader</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Koblet til strøm</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} igjen</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Velg ikoner</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Nettverkskort</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Legg til en enhet</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Send en fil</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Motta en fil</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth-innstillinger</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Volummikser</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Lydenheter</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Strømalternativer</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Varslingsinnstillinger</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Strøminnstillinger</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Søk i apper og verktøy</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Nylig brukt</sys:String>

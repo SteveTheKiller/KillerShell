@@ -8,7 +8,7 @@ using Microsoft.Win32;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>The sound, network and battery as they are now, read once for every bar.</summary>
+    /// <summary>The sound, network, Bluetooth and battery as they are now, read once for every bar.</summary>
     internal sealed class TrayStatus
     {
         private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
@@ -18,6 +18,9 @@ namespace KillerShell.Desktop
         internal SoundState Sound { get; private set; } = SoundState.None;
         internal NetworkState Network { get; private set; } = new(NetworkKind.None, false, "");
         internal BatteryState? Battery { get; private set; }
+
+        /// <summary>Whether this PC has Bluetooth and it is on.</summary>
+        internal bool Bluetooth { get; private set; }
 
         /// <summary>Raised on the bar's own thread.</summary>
         internal event Action? Changed;
@@ -34,8 +37,8 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>One that stays as it is given, for drawing a bar without the PC's own.</summary>
-        internal TrayStatus(SoundState sound, NetworkState network, BatteryState? battery)
-            => (Sound, Network, Battery) = (sound, network, battery);
+        internal TrayStatus(SoundState sound, NetworkState network, BatteryState? battery, bool bluetooth = false)
+            => (Sound, Network, Battery, Bluetooth) = (sound, network, battery, bluetooth);
 
         internal void SetVolume(int percent) => _sound?.Set(percent);
 
@@ -53,7 +56,8 @@ namespace KillerShell.Desktop
                 _sound?.Check();
                 var network = ReadNetwork();
                 var battery = GetSystemPowerStatus(out var power) ? BatteryState.From(power.Line, power.Flags, power.Percent, power.SecondsLeft) : null;
-                if (network != Network || battery != Battery) Take(() => (Network, Battery) = (network, battery));
+                bool bluetooth = ReadBluetooth();
+                if (network != Network || battery != Battery || bluetooth != Bluetooth) Take(() => (Network, Battery, Bluetooth) = (network, battery, bluetooth));
             }
             finally { Volatile.Write(ref _looking, 0); }
         }
@@ -85,6 +89,27 @@ namespace KillerShell.Desktop
                 or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
             { return new(NetworkKind.None, false, ""); }
         }
+
+        private static bool ReadBluetooth()
+        {
+            try
+            {
+                int size = sizeof(int);
+                IntPtr found = BluetoothFindFirstRadio(ref size, out IntPtr radio);
+                if (found == IntPtr.Zero) return false;
+                CloseHandle(radio);
+                BluetoothFindRadioClose(found);
+                return true;
+            }
+            catch (Exception error) when (error is DllNotFoundException or EntryPointNotFoundException) { return false; }   // Windows Server can be without it
+        }
+
+        // The structure it is given holds nothing but its own size.
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("bthprops.cpl")] private static extern IntPtr BluetoothFindFirstRadio(ref int parameters, out IntPtr radio);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("bthprops.cpl")] private static extern bool BluetoothFindRadioClose(IntPtr found);
+        [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
 
         [StructLayout(LayoutKind.Sequential)]
         private struct PowerStatus

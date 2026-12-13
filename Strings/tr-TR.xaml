@@ -366,6 +366,16 @@
     <sys:String x:Key="Str_Tray_Charging">Şarj oluyor</sys:String>
     <sys:String x:Key="Str_Tray_PluggedIn">Prize takılı</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} kaldı</sys:String>
+    <sys:String x:Key="Str_Tray_ChooseIcons">Simgeleri seç</sys:String>
+    <sys:String x:Key="Str_Tray_Adapters">Ağ bağdaştırıcıları</sys:String>
+    <sys:String x:Key="Str_Tray_AddDevice">Aygıt ekle</sys:String>
+    <sys:String x:Key="Str_Tray_SendFile">Dosya gönder</sys:String>
+    <sys:String x:Key="Str_Tray_ReceiveFile">Dosya al</sys:String>
+    <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth ayarları</sys:String>
+    <sys:String x:Key="Str_Tray_Mixer">Ses karıştırıcısı</sys:String>
+    <sys:String x:Key="Str_Tray_SoundDevices">Ses aygıtları</sys:String>
+    <sys:String x:Key="Str_Tray_PowerOptions">Güç seçenekleri</sys:String>
+    <sys:String x:Key="Str_Tray_NotificationSettings">Bildirim ayarları</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Güç ayarları</sys:String>
     <sys:String x:Key="Str_Launcher_Search">Uygulama ve araç ara</sys:String>
     <sys:String x:Key="Str_Launcher_Recent">Son kullanılanlar</sys:String>

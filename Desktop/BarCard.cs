@@ -2,6 +2,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Threading;
 
@@ -54,6 +55,24 @@ namespace KillerShell.Desktop
             };
             DesktopNative.SetForegroundWindow(bar);
             card.IsOpen = true;
+        }
+
+        /// <summary>Runs something when a button is right-clicked, or the menu key or Shift+F10 is pressed on it.</summary>
+        internal static void OnRightClick(Button button, Action open)
+        {
+            button.MouseUp += (_, e) =>
+            {
+                if (e.ChangedButton != MouseButton.Right) return;
+                open();
+                e.Handled = true;
+            };
+            button.KeyDown += (_, e) =>
+            {
+                var key = e.Key == Key.System ? e.SystemKey : e.Key;
+                if (key != Key.Apps && (key != Key.F10 || Keyboard.Modifiers != ModifierKeys.Shift)) return;
+                open();
+                e.Handled = true;
+            };
         }
 
         /// <summary>Eight pixels off the bar, starting where the button does. Windows keeps the whole popup on the
