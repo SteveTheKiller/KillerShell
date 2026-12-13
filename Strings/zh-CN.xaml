@@ -275,6 +275,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 开始菜单</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">每个程序合并为一个按钮</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">隐藏任务栏，直到指针移到其边缘</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">在每个任务栏上显示所有窗口</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">所有显示器使用相同的大小、边缘和隐藏设置</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">要更改的显示器</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">固定到任务栏</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">从任务栏取消固定</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">关闭所有窗口</sys:String>

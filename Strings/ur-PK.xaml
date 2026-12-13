@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows اسٹارٹ</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">ہر پروگرام کے لیے ایک بٹن</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">پوائنٹر کے کنارے تک پہنچنے تک ٹاسک بار چھپائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">ہر ٹاسک بار پر تمام ونڈوز دکھائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">تمام مانیٹرز پر ایک جیسا سائز، کنارہ اور چھپنا</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">تبدیل کرنے کے لیے مانیٹر</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">ٹاسک بار پر پن کریں</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">ٹاسک بار سے ان پن کریں</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">تمام ونڈوز بند کریں</sys:String>

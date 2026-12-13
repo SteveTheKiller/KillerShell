@@ -275,6 +275,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 開始功能表</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">每個程式合併為一個按鈕</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">隱藏工作列，直到指標移到其邊緣</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">在每個工作列上顯示所有視窗</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">所有顯示器使用相同的大小、邊緣和隱藏設定</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">要變更的顯示器</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">釘選到工作列</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">從工作列取消釘選</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">關閉所有視窗</sys:String>

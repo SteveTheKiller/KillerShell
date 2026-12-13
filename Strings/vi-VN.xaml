@@ -397,6 +397,9 @@
   <sys:String x:Key="Str_Taskbar_WindowsStart">Bắt đầu của Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_Group">Một nút cho mỗi chương trình</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHide">Ẩn thanh tác vụ cho đến khi con trỏ chạm cạnh của nó</sys:String>
+  <sys:String x:Key="Str_Taskbar_AllWindows">Hiện mọi cửa sổ trên từng thanh tác vụ</sys:String>
+  <sys:String x:Key="Str_Taskbar_SameEverywhere">Cùng kích thước, cạnh và cách ẩn trên mọi màn hình</sys:String>
+  <sys:String x:Key="Str_Taskbar_WhichMonitor">Màn hình cần thay đổi</sys:String>
   <sys:String x:Key="Str_Taskbar_Pin">Ghim vào thanh tác vụ</sys:String>
   <sys:String x:Key="Str_Taskbar_Unpin">Bỏ ghim khỏi thanh tác vụ</sys:String>
   <sys:String x:Key="Str_Taskbar_CloseAll">Đóng tất cả cửa sổ</sys:String>

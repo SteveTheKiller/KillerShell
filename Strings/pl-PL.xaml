@@ -423,6 +423,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start systemu Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Jeden przycisk dla każdego programu</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ukryj pasek zadań, dopóki wskaźnik nie dotrze do jego krawędzi</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Pokaż wszystkie okna na każdym pasku zadań</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Ten sam rozmiar, krawędź i ukrywanie na wszystkich monitorach</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Monitor do zmiany</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Przypnij do paska zadań</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Odepnij od paska zadań</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Zamknij wszystkie okna</sys:String>

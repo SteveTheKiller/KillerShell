@@ -40,7 +40,8 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting }
+        var before = new[] { BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
+                BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one") }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -56,6 +57,8 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarAccent.Setting, "Teal");
             App.SetSetting(TaskGroups.Setting, "1");
             App.SetSetting(BarShape.HidesSetting, "0");
+            App.SetSetting(BarShape.EachSetting, "0");
+            App.SetSetting(BarScreens.AllWindowsSetting, "0");
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
@@ -101,6 +104,25 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarGroup.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal(("0", "1"), (App.GetSetting(TaskGroups.Setting), App.GetSetting(BarShape.HidesSetting)));
+                Saves(dialog.TaskbarAllWindows, () => App.GetSetting(BarScreens.AllWindowsSetting) == "1");
+
+                // A shape for each monitor. The bars on "three" and "one" are ticked now, and the first of those is picked.
+                Assert.Equal((true, Visibility.Collapsed), (dialog.TaskbarSameEverywhere.IsChecked, dialog.TaskbarWhich.Visibility));
+                dialog.TaskbarSameEverywhere.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+                Assert.Equal((Visibility.Visible, 3), (dialog.TaskbarWhich.Visibility, dialog.TaskbarWhich.Items.Count));
+                dialog.TaskbarWhich.SelectedIndex = 0;
+                Assert.Equal((64d, 1), (dialog.TaskbarSize.Value, dialog.TaskbarEdge.SelectedIndex));   // still the shared ones
+                dialog.TaskbarEdge.SelectedIndex = 3;
+                dialog.TaskbarSize.Value = 40;
+                dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+                Assert.Equal((new BarShape(BarEdge.Right, 40), new BarShape(BarEdge.Top, 64, Hides: true)),
+                    (BarShape.Read(App.GetSetting, "one"), BarShape.Read(App.GetSetting, "two")));
+                dialog.UpdateLayout();
+                Save(dialog, "settings-each");
+                dialog.TaskbarWhich.SelectedIndex = 1;
+                Assert.Equal((64d, 1, true), (dialog.TaskbarSize.Value, dialog.TaskbarEdge.SelectedIndex, dialog.TaskbarAutoHide.IsChecked));
+                dialog.TaskbarSameEverywhere.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
+                Assert.Equal(("Top", Visibility.Collapsed), (App.GetSetting(BarShape.EdgeSetting), dialog.TaskbarWhich.Visibility));
             });
 
             // Every other box saves without a click too, both ways. App.OnStartup is what normally connects these two.

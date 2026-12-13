@@ -330,6 +330,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start systému Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Jedno tlačítko pro každý program</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrýt hlavní panel, dokud ukazatel nedosáhne jeho okraje</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Zobrazit všechna okna na každém hlavním panelu</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Stejná velikost, okraj a skrývání na všech monitorech</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Monitor, který chcete změnit</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Připnout na hlavní panel</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Odepnout z hlavního panelu</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Zavřít všechna okna</sys:String>

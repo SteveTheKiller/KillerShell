@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">منوی شروع Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">یک دکمه برای هر برنامه</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">پنهان کردن نوار وظیفه تا رسیدن اشاره‌گر به لبه آن</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">نمایش همه پنجره‌ها در همه نوارهای وظیفه</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">اندازه، لبه و پنهان شدن یکسان در همه نمایشگرها</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">نمایشگری که تغییر می‌کند</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">سنجاق کردن به نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">برداشتن سنجاق از نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">بستن همه پنجره‌ها</sys:String>

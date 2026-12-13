@@ -124,10 +124,10 @@ namespace KillerShell.Desktop
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
         }
 
-        /// <summary>The windows on this bar's screen, and the pinned programs.</summary>
-        internal void ShowWindows(IOpenWindows open, bool grouped, IReadOnlyList<TaskApp> pins)
+        /// <summary>The windows on this bar's screen, or on every one, and the pinned programs.</summary>
+        internal void ShowWindows(IOpenWindows open, bool everywhere, bool grouped, IReadOnlyList<TaskApp> pins)
         {
-            _tasks.Show(TaskGroups.Of([.. open.Windows.Where(w => w.Screen == _monitor)], grouped, pins), open.InFront);
+            _tasks.Show(TaskGroups.Of([.. open.Windows.Where(w => everywhere || w.Screen == _monitor)], grouped, pins), open.InFront);
             if (_shape.Hides && _tasks.Busy) Reveal();   // a window wants attention
         }
 
@@ -196,7 +196,7 @@ namespace KillerShell.Desktop
 
         private void Glide(object? sender, EventArgs e)
         {
-            double done = SystemParameters.ClientAreaAnimation ? Math.Min(1, _glide.Elapsed.TotalMilliseconds / GlideTime) : 1;
+            double done = Services.WindowsMotion.Allowed ? Math.Min(1, _glide.Elapsed.TotalMilliseconds / GlideTime) : 1;
             double target = _wantOut ? 1 : 0;
             _out = _from + (target - _from) * (1 - Math.Pow(1 - done, 3));
             if (done >= 1) { _out = target; CompositionTarget.Rendering -= Glide; }

@@ -13,6 +13,17 @@ namespace KillerShell.Desktop
         internal const string EdgeSetting = "TaskbarEdge", SizeSetting = "TaskbarSize", HidesSetting = "TaskbarAutoHide";
         internal const int Smallest = 32, Largest = 72, Step = 4, FirstSize = 40;
 
+        /// <summary>"1" while each monitor's bar has a shape of its own.</summary>
+        internal const string EachSetting = "TaskbarEachMonitor";
+
+        /// <summary>Where one monitor's own choice is saved.</summary>
+        internal static string NameOn(string setting, string screen) => setting + " " + screen;
+
+        /// <summary>The shape of the bar on one screen. While each has its own, what hasn't been chosen for this
+        /// screen is still the shared choice.</summary>
+        internal static BarShape Read(Func<string, string?> saved, string screen)
+            => Read(saved(EachSetting) == "1" ? name => saved(NameOn(name, screen)) ?? saved(name) : saved);
+
         internal static BarShape Read(Func<string, string?> saved) => new(
             Enum.TryParse<BarEdge>(saved(EdgeSetting), out var edge) && Enum.IsDefined(typeof(BarEdge), edge) ? edge : BarEdge.Bottom,
             int.TryParse(saved(SizeSetting), NumberStyles.None, CultureInfo.InvariantCulture, out int size)

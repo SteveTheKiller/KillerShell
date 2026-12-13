@@ -330,6 +330,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows スタート</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">プログラムごとに 1 つのボタンにまとめる</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">ポインターが端に届くまでタスク バーを隠す</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">すべてのタスク バーにすべてのウィンドウを表示する</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">サイズ、端、自動的に隠す設定を全モニターで同じにする</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">変更するモニター</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">タスク バーにピン留めする</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">タスク バーからピン留めを外す</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">すべてのウィンドウを閉じる</sys:String>

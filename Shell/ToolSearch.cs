@@ -131,7 +131,7 @@ namespace KillerShell.Shell
             ToolSearchScroll.MaxHeight = Math.Max(80, (ActualHeight - 80) / scale);
 
             // The box grows out of the button, then the list drops from it.
-            if (SystemParameters.ClientAreaAnimation)
+            if (Services.WindowsMotion.Allowed)
             {
                 var grow = new DoubleAnimation(buttonWidth, width, TimeSpan.FromMilliseconds(140))
                 {

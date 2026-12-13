@@ -275,6 +275,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Démarrer de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un bouton par programme</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Masquer la barre des tâches jusqu'à ce que le pointeur atteigne son bord</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Afficher toutes les fenêtres sur chaque barre des tâches</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Même taille, même bord et même masquage sur tous les écrans</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Écran à modifier</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Épingler à la barre des tâches</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Détacher de la barre des tâches</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Fermer toutes les fenêtres</sys:String>

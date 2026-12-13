@@ -46,7 +46,7 @@ namespace KillerShell.Shell
         {
             Compact = compact;
             UpdateTabBar();   // Tabs.cs: a single tab shows its strip
-            if (animate && SystemParameters.ClientAreaAnimation) HoldLoneStrips();
+            if (animate && Services.WindowsMotion.Allowed) HoldLoneStrips();
             SyncCompactBars(animate);
             ApplyCompactSlide();
         }
@@ -100,7 +100,7 @@ namespace KillerShell.Shell
         private void SlideAway(DependencyProperty bar, bool away, bool animate)
         {
             double from = (double)GetValue(bar), to = away ? 1 : 0;
-            bool slides = animate && from != to && SystemParameters.ClientAreaAnimation;
+            bool slides = animate && from != to && Services.WindowsMotion.Allowed;
             // Started before the value under it changes, so nothing sees the end before the slide.
             BeginAnimation(bar, !slides ? null : new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(MenuSlideMs))
             {

@@ -275,6 +275,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows-Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Eine Schaltfläche pro Programm</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Taskleiste ausblenden, bis der Zeiger ihren Rand erreicht</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Alle Fenster auf jeder Taskleiste anzeigen</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Größe, Rand und Ausblenden auf allen Monitoren gleich</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Zu ändernder Monitor</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">An Taskleiste anheften</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Von Taskleiste lösen</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Alle Fenster schließen</sys:String>

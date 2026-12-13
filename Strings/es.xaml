@@ -275,6 +275,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Inicio de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un botón para cada programa</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ocultar la barra de tareas hasta que el puntero llegue a su borde</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Mostrar todas las ventanas en cada barra de tareas</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Mismo tamaño, borde y ocultación en todos los monitores</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Monitor que se va a cambiar</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Anclar a la barra de tareas</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Desanclar de la barra de tareas</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Cerrar todas las ventanas</sys:String>

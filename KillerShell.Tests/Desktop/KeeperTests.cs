@@ -176,7 +176,8 @@ public sealed class KeeperTests
                 Exit, Beat, new FailureLog(() => _failures, v => _failures = v, () => Noon),
                 () => { var bar = Bars[Bars.Count - 1]; bar.Polls++; OnPoll(bar); return Replaced; },
                 pollMilliseconds: 1, exitMilliseconds: 20);
-            var run = Task.Run(keeper.Run);
+            // A thread of its own: the shared pool can be busy with other tests for longer than the wait.
+            var run = Task.Factory.StartNew(keeper.Run, System.Threading.CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             Assert.True(run.Wait(10000), "The keeper never finished.");
             return run.Result;
         }

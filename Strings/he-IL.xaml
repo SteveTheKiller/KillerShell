@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">תפריט התחל של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">לחצן אחד לכל תוכנית</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">הסתרת שורת המשימות עד שהמצביע מגיע לקצה שלה</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">הצגת כל החלונות בכל שורת משימות</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">אותם גודל, קצה והסתרה בכל הצגים</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">הצג לשינוי</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">הצמדה לשורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">ביטול ההצמדה לשורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">סגירת כל החלונות</sys:String>

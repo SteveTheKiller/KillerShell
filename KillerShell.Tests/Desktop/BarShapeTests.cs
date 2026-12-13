@@ -39,6 +39,29 @@ public sealed class BarShapeTests
     }
 
     [Fact]
+    public void EachMonitorCanHaveABarOfItsOwn()
+    {
+        const string one = @"\\?\DISPLAY#ONE", two = @"\\?\DISPLAY#TWO";
+        var saved = new Dictionary<string, string> { [BarShape.EdgeSetting] = "Left", [BarShape.SizeSetting] = "48" };
+        string? Saved(string name) => saved.TryGetValue(name, out var value) ? value : null;
+        BarShape On(string screen) => BarShape.Read(Saved, screen);
+
+        // Turning it on moves nothing: a monitor without choices of its own keeps the shared ones.
+        saved[BarShape.EachSetting] = "1";
+        Assert.Equal((new BarShape(BarEdge.Left, 48), new BarShape(BarEdge.Left, 48)), (On(one), On(two)));
+
+        saved[BarShape.NameOn(BarShape.EdgeSetting, one)] = "Top";
+        saved[BarShape.NameOn(BarShape.HidesSetting, one)] = "1";
+        Assert.Equal((new BarShape(BarEdge.Top, 48, Hides: true), new BarShape(BarEdge.Left, 48)), (On(one), On(two)));
+
+        // Back to one for all, and what the first monitor had is only set aside.
+        saved[BarShape.EachSetting] = "0";
+        Assert.Equal(new BarShape(BarEdge.Left, 48), On(one));
+        saved[BarShape.EachSetting] = "1";
+        Assert.Equal(new BarShape(BarEdge.Top, 48, Hides: true), On(one));
+    }
+
+    [Fact]
     public void TheBarsOwnAccentStandsInForEveryThemesAccent()
     {
         var saved = new Dictionary<string, string> { [BarAccent.Setting] = "Teal", ["DarkAccent"] = "Red", ["Theme"] = "Light" };

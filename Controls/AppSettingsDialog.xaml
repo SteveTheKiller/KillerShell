@@ -192,6 +192,15 @@
                             <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
                             <StackPanel x:Name="TaskbarOptions">
                             <StackPanel x:Name="TaskbarScreens" Margin="20,0,0,0"/>
+                            <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarSameEverywhere" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_SameEverywhere}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <!-- The monitor whose size, edge and hiding the rows below it show. -->
+                            <ComboBox x:Name="TaskbarWhich" Margin="24,4,0,0" FontFamily="{DynamicResource UiFont}"
+                                      AutomationProperties.Name="{DynamicResource Str_Taskbar_WhichMonitor}"/>
                             <Grid x:Name="TaskbarLook" Margin="24,4,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -208,15 +217,15 @@
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
                             </Grid>
+                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
+                            </CheckBox>
                             <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <WrapPanel x:Name="TaskbarAccents" Margin="44,0,0,0"/>
                             <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
-                            </CheckBox>
-                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Margin="24,0,0,0" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>
                         </StackPanel>

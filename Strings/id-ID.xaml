@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Menu Mulai Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Satu tombol untuk setiap program</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Sembunyikan bilah tugas sampai penunjuk mencapai tepinya</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Tampilkan semua jendela di setiap bilah tugas</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Ukuran, tepi, dan penyembunyian sama di semua monitor</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Monitor yang diubah</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Sematkan ke bilah tugas</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Lepas sematan dari bilah tugas</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Tutup semua jendela</sys:String>

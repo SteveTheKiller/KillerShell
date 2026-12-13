@@ -9,6 +9,9 @@ namespace KillerShell.Desktop
     {
         internal const string Setting = "TaskbarScreens";
 
+        /// <summary>"1" when every bar lists every window, not only the ones on its own screen.</summary>
+        internal const string AllWindowsSetting = "TaskbarAllWindows";
+
         /// <summary>The screens App Settings offers. The tests put their own here.</summary>
         internal static Func<IReadOnlyList<DesktopNative.Screen>> Connected = DesktopNative.Screens;
 

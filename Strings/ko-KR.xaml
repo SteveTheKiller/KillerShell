@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows 시작</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">프로그램마다 단추 하나로 묶기</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">포인터가 가장자리에 닿을 때까지 작업 표시줄 숨기기</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">모든 작업 표시줄에 모든 창 표시</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">모든 모니터에서 크기, 가장자리, 숨기기를 같게</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">변경할 모니터</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">작업 표시줄에 고정</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">작업 표시줄에서 제거</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">모든 창 닫기</sys:String>

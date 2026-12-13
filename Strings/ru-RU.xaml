@@ -400,6 +400,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Пуск Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Одна кнопка для каждой программы</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Скрывать панель задач, пока указатель не дойдёт до её края</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Показывать все окна на каждой панели задач</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Одинаковые размер, край и скрытие на всех мониторах</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Изменяемый монитор</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Закрепить на панели задач</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Открепить от панели задач</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Закрыть все окна</sys:String>

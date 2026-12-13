@@ -417,6 +417,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">En knapp för varje program</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Dölj aktivitetsfältet tills pekaren når kanten</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Visa alla fönster i varje aktivitetsfält</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Samma storlek, kant och döljning på alla skärmar</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Skärm att ändra</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Fäst i aktivitetsfältet</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Ta bort från aktivitetsfältet</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Stäng alla fönster</sys:String>

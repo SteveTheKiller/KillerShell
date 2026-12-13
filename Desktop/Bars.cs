@@ -20,7 +20,7 @@ namespace KillerShell.Desktop
         private static WindowIcons _icons = null!;
         private static DispatcherTimer _settle = null!;
         private static IReadOnlyList<TaskApp> _pins = [];
-        private static bool _grouped;
+        private static bool _grouped, _everywhere;
         private static string _look = "";
 
         internal static void Start(Application app)
@@ -94,14 +94,14 @@ namespace KillerShell.Desktop
                 Open.Remove(bar);
                 bar.Close();
             }
-            var shape = BarShape.Read(App.GetSetting);
-            foreach (var bar in Open) bar.Place(shape);
+            foreach (var bar in Open) bar.Place(BarShape.Read(App.GetSetting, bar.ScreenId));
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))
             {
-                var bar = new BarWindow(screen, shape, _icons, Move);
+                var bar = new BarWindow(screen, BarShape.Read(App.GetSetting, screen.Id), _icons, Move);
                 Open.Add(bar);
                 bar.Show();
             }
+            _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
             ShowWindows();
@@ -122,7 +122,7 @@ namespace KillerShell.Desktop
 
         private static void ShowWindows()
         {
-            foreach (var bar in Open) bar.ShowWindows(_windows, _grouped, _pins);
+            foreach (var bar in Open) bar.ShowWindows(_windows, _everywhere, _grouped, _pins);
         }
     }
 }

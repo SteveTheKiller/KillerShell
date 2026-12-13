@@ -416,6 +416,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Én knapp for hvert program</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skjul oppgavelinjen til pekeren når kanten</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Vis alle vinduer på hver oppgavelinje</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Samme størrelse, kant og skjuling på alle skjermer</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Skjerm som skal endres</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Fest til oppgavelinjen</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Løsne fra oppgavelinjen</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Lukk alle vinduer</sys:String>

@@ -359,6 +359,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Začetni meni Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">En gumb za vsak program</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrij opravilno vrstico, dokler kazalec ne doseže njenega roba</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Pokaži vsa okna v vsaki opravilni vrstici</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Enaka velikost, rob in skrivanje na vseh zaslonih</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Zaslon za spreminjanje</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Pripni v opravilno vrstico</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Odpni iz opravilne vrstice</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Zapri vsa okna</sys:String>

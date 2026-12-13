@@ -30,7 +30,7 @@ namespace KillerShell.Shell
             {
                 string size = ((int)dlg.TaskbarSize.Value).ToString(CultureInfo.InvariantCulture);
                 dlg.TaskbarSizeValue.Text = size;
-                if (!_showingTaskbarRows) App.SetSetting(BarShape.SizeSetting, size);
+                if (!_showingTaskbarRows) SaveShape(dlg, BarShape.SizeSetting, size);
             };
 
             foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right })
@@ -38,8 +38,9 @@ namespace KillerShell.Shell
             dlg.TaskbarEdge.SelectionChanged += (_, _) =>
             {
                 if (!_showingTaskbarRows && dlg.TaskbarEdge.SelectedItem is ComboBoxItem { Tag: BarEdge edge })
-                    App.SetSetting(BarShape.EdgeSetting, edge.ToString());
+                    SaveShape(dlg, BarShape.EdgeSetting, edge.ToString());
             };
+            dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
             // Unticked, the bar starts from the accent it already has.
             void SameAccent(object? _, RoutedEventArgs __)
@@ -51,15 +52,28 @@ namespace KillerShell.Shell
             dlg.TaskbarSameAccent.Checked += SameAccent;
             dlg.TaskbarSameAccent.Unchecked += SameAccent;
 
-            void Saves(CheckBox box, string setting)
+            void Saves(CheckBox box, Action<bool> save)
             {
-                void Save(object? _, RoutedEventArgs __) { if (!_showingTaskbarRows) App.SetSetting(setting, box.IsChecked == true ? "1" : "0"); }
+                void Save(object? _, RoutedEventArgs __) { if (!_showingTaskbarRows) save(box.IsChecked == true); }
                 box.Checked += Save;
                 box.Unchecked += Save;
             }
-            Saves(dlg.TaskbarGroup, TaskGroups.Setting);
-            Saves(dlg.TaskbarAutoHide, BarShape.HidesSetting);
+            Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
+            Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarSameEverywhere, on =>
+            {
+                App.SetSetting(BarShape.EachSetting, on ? "0" : "1");
+                SyncTaskbarRows();
+            });
         }
+
+        /// <summary>The monitor the size, edge and hiding rows are about, or null while they are about all of them.</summary>
+        private static string? TaskbarMonitor(Controls.AppSettingsDialog dlg)
+            => App.GetSetting(BarShape.EachSetting) == "1" ? (dlg.TaskbarWhich.SelectedItem as ComboBoxItem)?.Tag as string : null;
+
+        private static void SaveShape(Controls.AppSettingsDialog dlg, string setting, string value)
+            => App.SetSetting(TaskbarMonitor(dlg) is { } monitor ? BarShape.NameOn(setting, monitor) : setting, value);
 
         private async void TaskbarBox_Changed(object sender, RoutedEventArgs e)
         {
@@ -90,7 +104,7 @@ namespace KillerShell.Shell
             dlg.TaskbarOptions.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
             ShowTaskbarScreens(dlg);
 
-            var shape = BarShape.Read(App.GetSetting);
+            var shape = TaskbarMonitor(dlg) is { } monitor ? BarShape.Read(App.GetSetting, monitor) : BarShape.Read(App.GetSetting);
             dlg.TaskbarSize.Value = shape.Size;
             dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture);
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
@@ -141,26 +155,39 @@ namespace KillerShell.Shell
 
         private static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
-        /// <summary>One box per monitor, when there is more than one.</summary>
+        private static string NameOf(DesktopNative.Screen screen)
+        {
+            var (width, height) = DesktopNative.ResolutionOf(screen);
+            return string.Format(LocStatic(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),
+                screen.Device.TrimStart('\\', '.').Replace("DISPLAY", ""), BidiText.Isolate(width + " x " + height));
+        }
+
+        /// <summary>One box per monitor and what sets them apart, when there is more than one.</summary>
         private static void ShowTaskbarScreens(Controls.AppSettingsDialog dlg)
         {
-            dlg.TaskbarScreens.Children.Clear();
-            var screens = BarScreens.Connected();
-            if (screens.Count < 2) return;
+            var screens = BarScreens.Connected().OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase).ToList();
             var chosen = BarScreens.Pick(screens, App.GetSetting(BarScreens.Setting));
-            foreach (var screen in screens.OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase))
+            bool several = screens.Count > 1, each = App.GetSetting(BarShape.EachSetting) == "1";
+
+            // The monitor that was picked stays picked. The first time it is one that has a bar.
+            string? which = (dlg.TaskbarWhich.SelectedItem as ComboBoxItem)?.Tag as string ?? chosen.FirstOrDefault()?.Id;
+            dlg.TaskbarWhich.Items.Clear();
+            foreach (var screen in screens) dlg.TaskbarWhich.Items.Add(new ComboBoxItem { Content = NameOf(screen), Tag = screen.Id });
+            dlg.TaskbarWhich.SelectedIndex = Math.Max(0, screens.FindIndex(s => s.Id == which));
+            dlg.TaskbarWhich.Visibility = Shown(several && each);
+            dlg.TaskbarSameEverywhere.Visibility = dlg.TaskbarAllWindows.Visibility = Shown(several);
+            dlg.TaskbarSameEverywhere.IsChecked = !each;
+            dlg.TaskbarAllWindows.IsChecked = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
+
+            dlg.TaskbarScreens.Children.Clear();
+            if (!several) return;
+            foreach (var screen in screens)
             {
-                var (width, height) = DesktopNative.ResolutionOf(screen);
                 var box = new CheckBox
                 {
                     IsChecked = chosen.Contains(screen),
                     Style = (Style)dlg.FindResource("SettingsCheck"),
-                    Content = new TextBlock
-                    {
-                        Text = string.Format(LocStatic(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),
-                            screen.Device.TrimStart('\\', '.').Replace("DISPLAY", ""), BidiText.Isolate(width + " x " + height)),
-                        TextWrapping = TextWrapping.Wrap,
-                    },
+                    Content = new TextBlock { Text = NameOf(screen), TextWrapping = TextWrapping.Wrap },
                 };
                 box.SetResourceReference(ForegroundProperty, "TextBrush");
                 void Choose(object? _, RoutedEventArgs __) => App.SetSetting(BarScreens.Setting, BarScreens.Choose(

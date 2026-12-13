@@ -398,6 +398,9 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Start di Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">Un pulsante per ogni programma</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Nascondi la barra delle applicazioni finché il puntatore non raggiunge il bordo</sys:String>
+    <sys:String x:Key="Str_Taskbar_AllWindows">Mostra tutte le finestre su ogni barra delle applicazioni</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameEverywhere">Dimensioni, bordo e opzione Nascondi uguali su tutti i monitor</sys:String>
+    <sys:String x:Key="Str_Taskbar_WhichMonitor">Monitor da modificare</sys:String>
     <sys:String x:Key="Str_Taskbar_Pin">Aggiungi alla barra delle applicazioni</sys:String>
     <sys:String x:Key="Str_Taskbar_Unpin">Rimuovi dalla barra delle applicazioni</sys:String>
     <sys:String x:Key="Str_Taskbar_CloseAll">Chiudi tutte le finestre</sys:String>
