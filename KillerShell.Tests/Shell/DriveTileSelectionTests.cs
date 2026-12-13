@@ -81,7 +81,7 @@ public static class DriveTileSelectionScenario
             };
             Assert.True(fills.Length > 0, $"{theme}/{accent}: SelectionBg is {fillBrush?.GetType().Name ?? "missing"}");
             var texts = Descendants(item!).OfType<TextBlock>().Where(t => t.IsVisible && !string.IsNullOrEmpty(t.Text)).ToArray();
-            foreach (string wanted in new[] { drive!.NameLabel, drive.DriveFreeLabel })
+            foreach (string wanted in new[] { KillerShell.Services.BidiText.Isolate(drive!.NameLabel)!, drive.DriveFreeLabel })
             {
                 var text = texts.FirstOrDefault(t => t.Text == wanted);
                 if (text == null) { failures.Add($"{theme}/{accent}: no visible text \"{wanted}\" on the selected tile"); continue; }
