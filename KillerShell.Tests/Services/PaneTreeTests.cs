@@ -187,6 +187,30 @@ public sealed class PaneTreeTests
         Assert.Null(Drop(tree, "a", false, 300, 400));
     }
 
+    [Theory]
+    [InlineData(900, 60, "Right")]
+    [InlineData(900, 380, "Right")]
+    [InlineData(1180, 250, "Right")]
+    [InlineData(300, 60, "Left")]
+    [InlineData(600, 60, "Top")]
+    [InlineData(600, 380, "Bottom")]
+    public void AWidePaneSplitsSideBySideAlongTheWholeOfItsSides(double x, double y, string side)
+    {
+        // A wide pane over another. A tab pulled out of the strip and to one side gets that half of the pane.
+        var drop = Drop(Tree("r(1:0,1:1)"), "a", false, x, y)!;
+        Assert.Equal("a", drop.Pane);
+        Assert.Equal((PaneSide)Enum.Parse(typeof(PaneSide), side), drop.Side);
+        if (side == "Right") Assert.Equal(new Rect(606, 0, 602, 400), drop.Preview);
+    }
+
+    [Fact]
+    public void ATallPaneSplitsAcrossItsEnds()
+    {
+        var tree = Tree("c(1:0,1:1)");
+        Assert.Equal(PaneSide.Bottom, Drop(tree, "a", false, 30, 700)!.Side);
+        Assert.Equal(PaneSide.Top, Drop(tree, "a", false, 570, 100)!.Side);
+    }
+
     [Fact]
     public void TheWindowEdgeTakesTheWholeSideOnlyWithSeveralPanes()
     {

@@ -118,7 +118,7 @@ public static class PaneDropScenario
         PaneTiling.Drop(window, tabs[1], first, 0.5, 0.95, "drop-preview-bottom-half");
         var lower = window.Pane;
         Assert.NotSame(first, lower);
-        PaneTiling.Drop(window, tabs[2], lower, 0.9, 0.4, "drop-preview-quarter");
+        PaneTiling.Drop(window, tabs[2], lower, 0.75, 0.1, "drop-preview-quarter");   // just below its tabs, on the way to the side
         PaneTiling.Drop(window, tabs[3], first, 0.9, 0.5);
         RightToLeftWindowScenario.Capture(window, "tiles-quarters");
         Assert.Equal(4, tiles.Tree.Count);

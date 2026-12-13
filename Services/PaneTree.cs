@@ -409,10 +409,11 @@ namespace KillerShell.Services
         internal PaneSide? Side { get; private set; }
         internal Rect Preview { get; private set; }
 
-        /// <summary>How far into a pane its edges reach, as a share of its size.</summary>
-        private const double EdgeShare = 0.25;
-        /// <summary>How close to the window's edge takes the whole side.</summary>
-        internal const double WindowEdge = 24;
+        /// <summary>How far into a pane its edges reach, as a share of its size: along its longer way, and across it.</summary>
+        private const double LongShare = 1 / 3.0, EdgeShare = 0.25;
+        /// <summary>How close to the window's edge takes the whole side. Narrow, because a tab on its way to the side
+        /// of one pane easily ends up there.</summary>
+        internal const double WindowEdge = 12;
 
         private static readonly PaneSide[] Sides = [PaneSide.Left, PaneSide.Top, PaneSide.Right, PaneSide.Bottom];
 
@@ -436,9 +437,7 @@ namespace KillerShell.Services
                     if (Distance(inner, point, side) < WindowEdge && Touches(panes[over], area, side)
                         && Try(null, side) is { } edge) return edge;
 
-            var nearest = Sides.OrderBy(side => Share(inner, point, side)).First();
-            if (Share(inner, point, nearest) < EdgeShare && !(own && sourceEmpties)
-                && Try(over, nearest) is { } split) return split;
+            if (!(own && sourceEmpties) && SideAt(inner, point) is { } near && Try(over, near) is { } split) return split;
             return join;
 
             PaneDrop<T>? Try(T? at, PaneSide side)
@@ -453,6 +452,19 @@ namespace KillerShell.Services
                 if (needed.Width > area.Width + 0.5 || needed.Height > area.Height + 0.5) return null;
                 return new PaneDrop<T> { Pane = at, Side = side, Preview = copy.Arrange(area, Least, gap).Panes[fresh] };
             }
+        }
+
+        /// <summary>The side of a pane this point means, or null for its middle. The two sides that are farthest apart
+        /// go first, all the way along: a wide pane is mostly split side by side, and a tab on its way there starts out
+        /// along the top.</summary>
+        private static PaneSide? SideAt(Rect r, Point p)
+        {
+            (PaneSide, PaneSide) columns = (PaneSide.Left, PaneSide.Right), rows = (PaneSide.Top, PaneSide.Bottom);
+            bool wide = r.Width >= r.Height;
+            return Near(wide ? columns : rows, LongShare) ?? Near(wide ? rows : columns, EdgeShare);
+
+            PaneSide? Near((PaneSide First, PaneSide Last) ends, double share)
+                => Share(r, p, ends.First) < share ? ends.First : Share(r, p, ends.Last) < share ? ends.Last : null;
         }
 
         private static double Distance(Rect r, Point p, PaneSide side) => side switch
