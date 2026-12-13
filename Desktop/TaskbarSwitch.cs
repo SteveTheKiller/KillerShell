@@ -14,7 +14,8 @@ namespace KillerShell.Desktop
         internal static bool CanTurnOn => !DesktopSession.IsAdministratorHalf();
 
         /// <summary>From an ordinary start: the taskbar is on and nothing runs it, as after an install or when only the
-        /// programs were closed. A second keeper leaves by itself, so starting beside the one from sign-in is harmless.</summary>
+        /// programs were closed. A second keeper leaves by itself, so starting beside the one from sign-in is harmless.
+        /// The installed copy also takes over from a portable one, which is what runs it when it was just installed.</summary>
         internal static async Task StartIfMissing()
         {
             // Twice, because the one that was told to leave a moment ago, by an Exit, can still be on its way out.
@@ -22,9 +23,14 @@ namespace KillerShell.Desktop
             {
                 if (looks > 0) await Task.Delay(5000).ConfigureAwait(false);
                 if (!IsOn || !CanTurnOn) return;
-                if (DesktopSession.IsRunning()) continue;
                 using var current = Process.GetCurrentProcess();
-                DesktopSession.Start(current.MainModule!.FileName);
+                string image = current.MainModule!.FileName;
+                if (DesktopSession.IsRunning())
+                {
+                    if (App.IsPortable() || DesktopSession.IsRunningFrom(image)) continue;
+                    DesktopSession.Stop();
+                }
+                DesktopSession.Start(image);
             }
         }
 
