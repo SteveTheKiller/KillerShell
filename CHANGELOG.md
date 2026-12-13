@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Opening a OneDrive folder no longer downloads the online-only pictures in it to draw their thumbnails, and neither does selecting one. A search inside files skips online-only files and counts them with the ones it couldn't read.
 - A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
 - Uninstalling no longer fails when a KillerShell window closes just as the uninstaller checks for open ones.
+- KillerSearch closes when you open a menu from the keyboard, such as the window menu with Alt+Space, instead of covering it.
 - A folder that is still loading finishes in its own pane when you move to another one.
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, and a file type such as .txt keeps its dot in front.
 - A box ticked in App Settings through Narrator or another screen reader saves.

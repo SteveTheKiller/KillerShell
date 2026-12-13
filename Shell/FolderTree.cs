@@ -657,6 +657,7 @@ namespace KillerShell.Shell
             if (p == null || !Directory.Exists(p)) return;
             AfterMenuCloses(() =>
             {
+                PutSearchAway();   // SearchPanel.cs
                 if (!Services.ShellContextMenu.Show(this, [p]))
                     SetTabStatusKey(_active, "Str_Status_ShellFailed");
             });

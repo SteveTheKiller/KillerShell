@@ -139,6 +139,7 @@ namespace KillerShell.Shell
 
             var pane = LivePanes().FirstOrDefault(p => ReferenceEquals(p.EditorSlot.Content, ed));
             if (pane == null) return;
+            PutSearchAway();   // SearchPanel.cs
 
             // Seeded with the line the caret is already on and selected, so the common case is
             // type-a-number-and-Enter with nothing to clear first.

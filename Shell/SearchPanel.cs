@@ -3,6 +3,7 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace KillerShell.Shell
 {
@@ -38,6 +39,7 @@ namespace KillerShell.Shell
                 if (_searchOpen && !Application.Current.Windows.Cast<Window>().Any(w => w.IsActive))
                     TitleSearchPopup.IsOpen = false;
             }), System.Windows.Threading.DispatcherPriority.Input);
+            WatchMenus();
             // Resolving the roots checks every drive or tab folder, which can stall on a
             // disconnected drive, so it waits until someone actually hovers the scope.
             SearchScopeButton.ToolTipOpening += (_, _) =>
@@ -46,6 +48,49 @@ namespace KillerShell.Shell
             };
             _searchOpen = false;
             ApplySearchPanel(false);
+        }
+
+        private static bool _menusWatched;
+
+        // A menu opened by key has no press to close the flyout, which is topmost and would cover it.
+        private static void WatchMenus()
+        {
+            if (_menusWatched) return;
+            _menusWatched = true;
+            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent, new RoutedEventHandler((sender, _) =>
+            {
+                foreach (var window in Application.Current.Windows.OfType<MainWindow>())
+                    window.PutSearchAwayFor((ContextMenu)sender);
+            }));
+        }
+
+        private void PutSearchAwayFor(ContextMenu menu)
+        {
+            // The search's own menus stay with it: the scope card and the ones on its boxes.
+            if (!_searchOpen || ReferenceEquals(menu.PlacementTarget, SearchPanelBtn)
+                || IsPressInside(menu.PlacementTarget, TitleSearchSurface)) return;
+            TitleSearchPopup.IsOpen = false;
+
+            // A closing menu hands the keyboard back to the box it came from, which is gone by then.
+            menu.Closed += Closed;
+            void Closed(object sender, RoutedEventArgs e)
+            {
+                menu.Closed -= Closed;
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, new Action(() =>
+                {
+                    if (IsActive && (ReferenceEquals(Keyboard.FocusedElement, this) || Keyboard.FocusedElement is not UIElement { IsVisible: true }))
+                        FocusPaneContent();   // MenuBar.cs
+                }));
+            }
+        }
+
+        // For the menus that are not a ContextMenu: the sort list, go to line and Windows' own menu.
+        private void PutSearchAway()
+        {
+            if (!_searchOpen) return;
+            bool focused = TitleSearchSurface.IsKeyboardFocusWithin;
+            TitleSearchPopup.IsOpen = false;
+            if (focused) FocusPaneContent();
         }
 
         // Whether a press began in root's own visual or logical tree. The flyout's content lives

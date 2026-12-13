@@ -169,23 +169,26 @@ internal static class SearchTermInputScreen
         while (title is not Grid) title = (FrameworkElement)title.Parent;
         Rect popupBounds = SearchFooterScreen.Bounds(popup);
         IntPtr owner = new WindowInteropHelper(window).Handle;
+        var met = new System.Collections.Generic.List<string>();
         foreach (double y in new[] { title.ActualHeight / 4, title.ActualHeight / 2, title.ActualHeight * 3 / 4 })
         for (double x = 8; x < title.ActualWidth - 8; x += 8)
         {
             Point screen = title.PointToScreen(new Point(x, y));
             var point = new NativePoint { X = (int)Math.Round(screen.X), Y = (int)Math.Round(screen.Y) };
             var rounded = new Point(point.X, point.Y);
-            if (popupBounds.Contains(rounded) || WindowFromPoint(point) != owner) continue;
+            if (popupBounds.Contains(rounded)) { met.Add("the flyout"); continue; }
+            if (WindowFromPoint(point) != owner) { met.Add("another window"); continue; }
             var hit = window.InputHitTest(window.PointFromScreen(rounded)) as DependencyObject;
-            if (hit is not Grid && hit is not Border) continue;
+            if (hit is not Grid && hit is not Border) { met.Add(hit?.GetType().Name ?? "nothing"); continue; }
             bool interactive = false;
             for (var ancestor = hit; ancestor != null; ancestor = VisualTreeHelper.GetParent(ancestor))
                 if (ancestor is ButtonBase || ancestor is TextBoxBase || ancestor is ComboBox) { interactive = true; break; }
-            if (interactive) continue;
+            if (interactive) { met.Add("a control"); continue; }
             Assert.True(SetCursorPos(point.X, point.Y));
             Mouse.Synchronize();
             return;
         }
-        Assert.Fail("No verified noninteractive owned titlebar point was available for capture.");
+        Assert.Fail("No verified noninteractive owned titlebar point was available for capture. The bar is "
+            + title.ActualWidth + " wide and holds: " + string.Join(", ", met.GroupBy(name => name).Select(group => group.Count() + " " + group.Key)));
     }
 }

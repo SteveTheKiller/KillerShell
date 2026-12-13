@@ -689,6 +689,7 @@ namespace KillerShell.Shell
             // TrackPopupMenuEx needs the mouse, and the WPF menu still has it at Click time.
             AfterMenuCloses(() =>
             {
+                PutSearchAway();   // SearchPanel.cs
                 if (!ShowWindowsMenu(this, files))
                     SetTabStatusKey(_active, "Str_Status_ShellFailed");
             });

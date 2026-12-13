@@ -288,6 +288,7 @@ namespace KillerShell.Shell
         /// </summary>
         private void OpenSortMenuFromKeyboard()
         {
+            PutSearchAway();   // SearchPanel.cs
             SyncSortMenu();
             var pane = Pane;
             if (pane.OverflowPanel.Children.Contains(pane.SortControlsHost))
