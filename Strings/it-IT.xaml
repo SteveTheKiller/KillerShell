@@ -655,6 +655,13 @@
     <sys:String x:Key="Str_Undo_Rename">Annulla ridenominazione</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Annulla nuova cartella</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Annulla eliminazione</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Espelli</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Espulsione di {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Espulsione di {0} completata, ora si può rimuovere in sicurezza</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} è ancora in uso</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Non scollegare ancora l'unità. È ancora aperta in {0}. Chiudila lì, poi riprova.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Non scollegare ancora l'unità. Chiudi tutto ciò che vi tiene aperto un file o una cartella, poi riprova.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Riprova</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} annullati, {1} lasciati come sono perché nel frattempo qualcosa è cambiato</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Impossibile rinominare - {0}</sys:String>
 

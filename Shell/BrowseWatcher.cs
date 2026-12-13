@@ -60,6 +60,7 @@ namespace KillerShell.Shell
                 _watcher.Error   += OnFsError;
 
                 _watcher.EnableRaisingEvents = true;
+                HoldWatchedDrives();   // Drives.cs: so the watch never stops an eject
             }
             catch
             {

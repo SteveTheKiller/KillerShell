@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">ביטול שינוי השם</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">ביטול התיקייה החדשה</sys:String>
     <sys:String x:Key="Str_Undo_Delete">ביטול המחיקה</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">הוצאה</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">מוציא את {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} הוצא ואפשר לנתק אותו בבטחה</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} עדיין בשימוש</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">אין לנתק עדיין. הכונן עדיין פתוח ב: {0}. יש לסגור אותו שם ולנסות שוב.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">אין לנתק עדיין. יש לסגור כל מה שפתח בכונן קובץ או תיקייה ולנסות שוב.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">ניסיון חוזר</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} בוטלו, {1} נשארו כפי שהם כי משהו השתנה מאז</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">לא ניתן היה לשנות שם - {0}</sys:String>
 

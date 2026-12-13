@@ -644,6 +644,13 @@
   <sys:String x:Key="Str_Undo_Rename">Hoàn tác đổi tên</sys:String>
   <sys:String x:Key="Str_Undo_NewFolder">Hoàn tác thư mục mới</sys:String>
   <sys:String x:Key="Str_Undo_Delete">Hoàn tác xóa</sys:String>
+  <sys:String x:Key="Str_Menu_Eject">Tháo</sys:String>
+  <sys:String x:Key="Str_Status_Ejecting">Đang tháo {0}...</sys:String>
+  <sys:String x:Key="Str_Status_Ejected">Đã tháo {0}, có thể rút ra an toàn</sys:String>
+  <sys:String x:Key="Str_Status_EjectBusy">{0} vẫn đang được sử dụng</sys:String>
+  <sys:String x:Key="Str_Eject_HeldBy">Đừng rút ra vội. Ổ đĩa vẫn đang mở trong {0}. Hãy đóng ở đó rồi thử lại.</sys:String>
+  <sys:String x:Key="Str_Eject_HeldByUnknown">Đừng rút ra vội. Hãy đóng mọi thứ đang mở tệp hoặc thư mục trên ổ đĩa rồi thử lại.</sys:String>
+  <sys:String x:Key="Str_Btn_TryAgain">Thử lại</sys:String>
   <sys:String x:Key="Str_Status_UndoPartly">Đã hoàn tác {0}, giữ nguyên {1} vì có thay đổi sau đó</sys:String>
   <sys:String x:Key="Str_Status_RenameFailed">Không thể đổi tên. {0}</sys:String>
   <!-- File-operation context menu -->

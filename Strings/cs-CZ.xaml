@@ -500,6 +500,13 @@
     <sys:String x:Key="Str_Undo_Rename">Vrátit přejmenování</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Vrátit novou složku</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Vrátit smazání</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Vysunout</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Vysouvá se {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Vysunuto: {0}. Teď to můžete bezpečně odpojit</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} se stále používá</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Zatím neodpojujte. Stále je otevřeno v: {0}. Zavřete to tam a zkuste to znovu.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Zatím neodpojujte. Zavřete vše, co tam má otevřený soubor nebo složku, a zkuste to znovu.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Zkusit znovu</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Vráceno: {0}, ponecháno: {1}, protože se mezitím něco změnilo</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nelze přejmenovat - {0}</sys:String>
 

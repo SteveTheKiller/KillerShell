@@ -585,6 +585,13 @@
     <sys:String x:Key="Str_Undo_Rename">Razveljavi preimenovanje</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Razveljavi novo mapo</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Razveljavi brisanje</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Izvrzi</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Izmetavanje {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Izvrženo: {0}. Zdaj lahko varno odstranite</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} je še v uporabi</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Pogona še ne izklopite. Še vedno je odprt v: {0}. Tam ga zaprite in poskusite znova.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Pogona še ne izklopite. Zaprite vse, kar ima na njem odprto datoteko ali mapo, in poskusite znova.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Poskusi znova</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Razveljavljenih: {0}, nespremenjenih: {1}, ker se je od takrat nekaj spremenilo</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Preimenovanje ni uspelo: {0}</sys:String>
     <sys:String x:Key="Str_Menu_Cut">Izreži</sys:String>

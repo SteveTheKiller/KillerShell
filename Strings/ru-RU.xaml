@@ -657,6 +657,13 @@
     <sys:String x:Key="Str_Undo_Rename">Отменить переименование</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Отменить создание папки</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Отменить удаление</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Извлечь</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Извлечение {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Извлечено: {0}. Теперь можно безопасно отключить</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} ещё используется</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Пока не отключайте диск. Он ещё открыт в: {0}. Закройте его там и попробуйте снова.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Пока не отключайте диск. Закройте всё, где открыт файл или папка с него, и попробуйте снова.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Повторить</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Отменено: {0}, оставлено как есть: {1}, потому что с тех пор что-то изменилось</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Не удалось переименовать - {0}</sys:String>
 

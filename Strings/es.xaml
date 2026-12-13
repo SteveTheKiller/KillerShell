@@ -502,6 +502,13 @@
     <sys:String x:Key="Str_Undo_Rename">Deshacer cambio de nombre</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Deshacer nueva carpeta</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Deshacer eliminación</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Expulsar</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Expulsando {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Se expulsó {0} y ya se puede retirar con seguridad</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} todavía está en uso</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">No desconecte la unidad todavía. Sigue abierta en {0}. Ciérrela ahí y vuelva a intentarlo.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">No desconecte la unidad todavía. Cierre todo lo que tenga abierto un archivo o una carpeta en ella y vuelva a intentarlo.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Reintentar</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} deshechos, {1} sin tocar porque algo cambió después</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">No se pudo renombrar - {0}</sys:String>
 

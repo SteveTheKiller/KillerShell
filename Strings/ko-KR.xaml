@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">이름 바꾸기 실행 취소</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">새 폴더 실행 취소</sys:String>
     <sys:String x:Key="Str_Undo_Delete">삭제 실행 취소</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">꺼내기</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} 꺼내는 중...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} 꺼내기 완료, 이제 안전하게 제거할 수 있습니다</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} 아직 사용 중</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">아직 분리하지 마세요. 다음 프로그램에서 아직 열려 있습니다: {0}. 거기서 닫은 후 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">아직 분리하지 마세요. 이 드라이브의 파일이나 폴더를 열고 있는 프로그램을 모두 닫은 후 다시 시도하세요.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">다시 시도</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0}개 실행 취소됨, {1}개는 그 후 변경된 내용이 있어 그대로 두었습니다</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">이름을 바꿀 수 없습니다 - {0}</sys:String>
 

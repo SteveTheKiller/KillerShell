@@ -29,6 +29,7 @@ namespace KillerShell.Shell
                 ApplyThemeBorder(this);
                 // Added after the kit's WndProc, so it sees these messages first.
                 HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ExtrasWndProc);
+                HoldWatchedDrives();   // Drives.cs: anything watched before there was a window to tell
             };
         }
 
@@ -240,6 +241,8 @@ namespace KillerShell.Shell
             // window growing on its own, which share the new room between the panes instead.
             if (msg == 0x0214) PaneHost.SetEdgeDragging(true);          // PaneTiles.cs
             else if (msg == WM_EXITSIZEMOVE) PaneHost.SetEdgeDragging(false);
+
+            if (msg == 0x0219) OnDeviceChange(unchecked((int)wParam.ToInt64()), lParam);   // WM_DEVICECHANGE (Drives.cs)
 
             if (msg == WM_SETTINGCHANGE)
             {

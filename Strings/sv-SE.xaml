@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">Ångra namnbyte</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Ångra ny mapp</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Ångra borttagning</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Mata ut</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Matar ut {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} har matats ut och kan tas bort säkert</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} används fortfarande</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Koppla inte ur än. Enheten är fortfarande öppen i {0}. Stäng den där och försök igen.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Koppla inte ur än. Stäng allt som har en fil eller mapp öppen på enheten och försök igen.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Försök igen</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} ångrade, {1} lämnade som de är eftersom något har ändrats sedan dess</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Det gick inte att byta namn - {0}</sys:String>
 

@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">تراجع عن إعادة التسمية</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">تراجع عن المجلد الجديد</sys:String>
     <sys:String x:Key="Str_Undo_Delete">تراجع عن الحذف</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">إخراج</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">جارٍ إخراج {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">تم إخراج {0} ويمكن إزالته بأمان</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} لا يزال قيد الاستخدام</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">لا تفصله بعد. لا يزال مفتوحًا في {0}. أغلقه هناك ثم حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">لا تفصله بعد. أغلق كل ما يفتح ملفًا أو مجلدًا عليه ثم حاول مرة أخرى.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">حاول مرة أخرى</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">تم التراجع عن {0}، وتُرك {1} كما هو لأن شيئًا تغيّر بعد ذلك</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">تعذّرت إعادة التسمية - {0}</sys:String>
 

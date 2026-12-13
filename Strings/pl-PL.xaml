@@ -649,6 +649,13 @@
   <sys:String x:Key="Str_Undo_Rename">Cofnij zmianę nazwy</sys:String>
   <sys:String x:Key="Str_Undo_NewFolder">Cofnij nowy folder</sys:String>
   <sys:String x:Key="Str_Undo_Delete">Cofnij usunięcie</sys:String>
+  <sys:String x:Key="Str_Menu_Eject">Wysuń</sys:String>
+  <sys:String x:Key="Str_Status_Ejecting">Wysuwanie {0}...</sys:String>
+  <sys:String x:Key="Str_Status_Ejected">Wysunięto {0}, można bezpiecznie odłączyć</sys:String>
+  <sys:String x:Key="Str_Status_EjectBusy">{0} jest nadal w użyciu</sys:String>
+  <sys:String x:Key="Str_Eject_HeldBy">Jeszcze nie odłączaj. Dysk jest nadal otwarty w: {0}. Zamknij go tam i spróbuj ponownie.</sys:String>
+  <sys:String x:Key="Str_Eject_HeldByUnknown">Jeszcze nie odłączaj. Zamknij wszystko, co ma na tym dysku otwarty plik lub folder, i spróbuj ponownie.</sys:String>
+  <sys:String x:Key="Str_Btn_TryAgain">Spróbuj ponownie</sys:String>
   <sys:String x:Key="Str_Status_UndoPartly">Cofnięto: {0}, pozostawiono bez zmian: {1}, bo coś się od tego czasu zmieniło</sys:String>
   <sys:String x:Key="Str_Status_RenameFailed">Nie udało się zmienić nazwy - {0}</sys:String>
   <sys:String x:Key="Str_Menu_Cut">Wytnij</sys:String>

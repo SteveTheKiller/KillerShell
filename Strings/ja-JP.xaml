@@ -500,6 +500,13 @@
     <sys:String x:Key="Str_Undo_Rename">名前の変更を元に戻す</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">新しいフォルダーを元に戻す</sys:String>
     <sys:String x:Key="Str_Undo_Delete">削除を元に戻す</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">取り出す</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} を取り出しています...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} を安全に取り外せます</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} はまだ使用中です</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">まだ取り外さないでください。{0} で開かれています。そちらで閉じてから、もう一度お試しください。</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">まだ取り外さないでください。このドライブのファイルやフォルダーを開いているものをすべて閉じてから、もう一度お試しください。</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">再試行</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} 件を元に戻しました。{1} 件はその後に変更があったため、そのままです</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">名前を変更できません - {0}</sys:String>
 

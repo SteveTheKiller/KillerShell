@@ -679,6 +679,13 @@
     <sys:String x:Key="Str_Undo_Rename">Átnevezés visszavonása</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Új mappa visszavonása</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Törlés visszavonása</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Kiadás</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} kiadása...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} kiadva, biztonságosan eltávolítható</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} még használatban van</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Még ne húzza ki. Itt még meg van nyitva: {0}. Zárja be ott, majd próbálja újra.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Még ne húzza ki. Zárjon be mindent, ami fájlt vagy mappát nyitott meg rajta, majd próbálja újra.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Újra</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} visszavonva, {1} változatlanul maradt, mert azóta valami megváltozott</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Nem sikerült átnevezni - {0}</sys:String>
 

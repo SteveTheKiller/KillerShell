@@ -502,6 +502,13 @@
     <sys:String x:Key="Str_Undo_Rename">撤销重命名</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">撤销新建文件夹</sys:String>
     <sys:String x:Key="Str_Undo_Delete">撤销删除</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">弹出</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">正在弹出 {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} 已弹出，可以安全移除</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} 仍在使用中</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">请先不要拔出。它仍在以下程序中打开：{0}。请在那里关闭，然后重试。</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">请先不要拔出。关闭所有打开了其中文件或文件夹的程序，然后重试。</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">重试</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">已撤销 {0} 个，{1} 个保持原样，因为之后有改动</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">无法重命名 - {0}</sys:String>
 

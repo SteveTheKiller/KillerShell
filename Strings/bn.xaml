@@ -502,6 +502,13 @@
     <sys:String x:Key="Str_Undo_Rename">নাম পরিবর্তন ফেরান</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">নতুন ফোল্ডার ফেরান</sys:String>
     <sys:String x:Key="Str_Undo_Delete">মোছা ফেরান</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">বের করুন</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} বের করা হচ্ছে...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} বের করা হয়েছে, এখন নিরাপদে খুলে নিতে পারেন</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} এখনও ব্যবহার হচ্ছে</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">এখনই খুলবেন না। এটি এখনও {0}-এ খোলা আছে। সেখানে বন্ধ করে আবার চেষ্টা করুন।</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">এখনই খুলবেন না। এর কোনো ফাইল বা ফোল্ডার যেখানে খোলা আছে তা বন্ধ করে আবার চেষ্টা করুন।</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">আবার চেষ্টা করুন</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} টি ফেরানো হয়েছে, {1} টি যেমন ছিল তেমনই আছে, কারণ পরে কিছু বদলেছে</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">নাম পরিবর্তন করা যায়নি - {0}</sys:String>
 

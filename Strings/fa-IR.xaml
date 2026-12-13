@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">واگرد تغییر نام</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">واگرد پوشه جدید</sys:String>
     <sys:String x:Key="Str_Undo_Delete">واگرد حذف</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">خارج کردن</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">در حال خارج کردن {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} خارج شد و می‌توانید آن را با خیال راحت جدا کنید</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} هنوز در حال استفاده است</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">هنوز آن را جدا نکنید. هنوز در {0} باز است. آن را آنجا ببندید و دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">هنوز آن را جدا نکنید. هر برنامه‌ای را که فایل یا پوشه‌ای از آن باز کرده ببندید و دوباره تلاش کنید.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">تلاش دوباره</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} مورد واگرد شد، {1} مورد دست‌نخورده ماند چون پس از آن چیزی تغییر کرده است</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">تغییر نام ممکن نشد - {0}</sys:String>
 

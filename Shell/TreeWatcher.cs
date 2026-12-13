@@ -68,6 +68,7 @@ namespace KillerShell.Shell
                 if (watcher == null) _treeWatchFailed.Add(path);
                 else _treeWatchers[path] = watcher;
             }
+            HoldWatchedDrives();   // Drives.cs: so a watch never stops an eject
         }
 
         private FileSystemWatcher? CreateTreeWatcher(string folder)

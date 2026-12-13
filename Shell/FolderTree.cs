@@ -502,7 +502,8 @@ namespace KillerShell.Shell
         {
             bool favorite = IsBookmarked(path);
             bool nicknamed = Services.Nicknames.Get(path).Length > 0;
-            string signature = string.Join("|", favorite, nicknamed, TreeShowHidden, Loc("Str_Card_Actions"),
+            bool ejectable = EjectableDrive(path) != null;   // Drives.cs
+            string signature = string.Join("|", ejectable, favorite, nicknamed, TreeShowHidden, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Tree.Hidden"));
             if (_treeTiles is { } kept && kept.Signature == signature) return kept.Slot;
 
@@ -517,8 +518,9 @@ namespace KillerShell.Shell
             // two nickname tiles start in the Hidden drawer, as on the file card, so the default card is three
             // full rows.
             var slot = Controls.CardMenus.EditableTiles(card, "Tree",
-                locked: ["newtab", "explorer"],
+                locked: ["eject", "newtab", "explorer"],
                 spares: ["terminaladmin", "analyze", "nick", "nickdel"],
+            ejectable ? [Tile("eject", 0xF847, "Str_Menu_Eject", null, null, (_, _) => { if (EjectableDrive(TreeMenuPath()) is { } drive) _ = EjectDrive(drive); })] : [],
             [
                 // "Open in new tab", not Str_Tab_New ("new search"): this opens the node in a NEW TAB.
                 Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", "Ctrl+Enter", TreeOpenNewTab_Click),

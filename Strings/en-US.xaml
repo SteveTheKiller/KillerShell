@@ -681,6 +681,13 @@
     <sys:String x:Key="Str_Undo_Rename">Undo rename</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Undo new folder</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Undo delete</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Eject</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Ejecting {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} was ejected and is safe to remove</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} is still in use</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Don't unplug it yet. It's still open in {0}. Close it there, then try again.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Don't unplug it yet. Close anything that has a file or folder open on it, then try again.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Try again</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} undone, {1} left alone because something changed since</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Could not rename - {0}</sys:String>
 

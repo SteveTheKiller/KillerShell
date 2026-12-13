@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">Urungkan ganti nama</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Urungkan folder baru</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Urungkan hapus</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Keluarkan</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Mengeluarkan {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} sudah dikeluarkan dan aman untuk dilepas</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} masih digunakan</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Jangan cabut dulu. Drive ini masih terbuka di {0}. Tutup di sana, lalu coba lagi.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Jangan cabut dulu. Tutup semua yang masih membuka file atau folder di drive ini, lalu coba lagi.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Coba lagi</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} diurungkan, {1} dibiarkan karena ada yang berubah setelahnya</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Tidak dapat mengganti nama - {0}</sys:String>
 

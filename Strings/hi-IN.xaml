@@ -680,6 +680,13 @@
     <sys:String x:Key="Str_Undo_Rename">नाम बदलना पूर्ववत करें</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">नया फ़ोल्डर पूर्ववत करें</sys:String>
     <sys:String x:Key="Str_Undo_Delete">हटाना पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">बाहर निकालें</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} को बाहर निकाला जा रहा है...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} को बाहर निकाल दिया गया है, अब इसे सुरक्षित रूप से हटा सकते हैं</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} अभी भी उपयोग में है</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">इसे अभी न निकालें। यह अभी भी {0} में खुला है। इसे वहाँ बंद करें, फिर दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">इसे अभी न निकालें। जिस भी प्रोग्राम में इसकी कोई फ़ाइल या फ़ोल्डर खुला है, उसे बंद करें, फिर दोबारा कोशिश करें।</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">फिर कोशिश करें</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} पूर्ववत हुए, {1} वैसे ही छोड़े गए क्योंकि उसके बाद कुछ बदल गया</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">नाम नहीं बदला जा सका - {0}</sys:String>
 

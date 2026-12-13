@@ -187,8 +187,9 @@ namespace KillerShell.Shell
             // The tile grid is the costly part of an opening, and it only changes when what applies
             // changes, so a grid built for the same answers is put back instead of built again. The
             // tiles' commands read the selection when they run, so a kept grid acts on the new one.
-            string signature = string.Join("|", filesOnly, lines, browsing, folder != null, favorite, nicknamed,
-                string.IsNullOrEmpty(seedPath), DemoMode, System.Globalization.CultureInfo.CurrentUICulture.Name,
+            string? drive = rows.Count == 1 ? EjectableDrive(rows[0].FilePath) : null;   // Drives.cs
+            string signature = string.Join("|", drive, filesOnly, lines, browsing, folder != null, favorite, nicknamed,
+                string.IsNullOrEmpty(seedPath), DemoMode, Services.LocaleManager.Current,
                 Services.ThemeManager.GetSetting("Card.Results.Hidden"),
                 string.Join(";", copyRows.OfType<MenuItem>().Select(row => row.Tag)),
                 string.Join(";", archiveRows.OfType<MenuItem>().Select(row => row.Tag)));
@@ -201,8 +202,9 @@ namespace KillerShell.Shell
                 return;
             }
             var tiles = Controls.CardMenus.EditableTiles(card, "Results",
-                locked: ["open", "copy"],
+                locked: ["eject", "open", "copy"],
                 spares: ["openadmin", "paste", "newfolder", "terminaladmin", "analyze", "exclude", "fav", "nick", "nickdel", "archive"],
+                drive == null ? [] : [Tile("eject", ((char)0xF847).ToString(), "Str_Menu_Eject", null, null, (_, _) => AfterMenuCloses(() => _ = EjectDrive(drive)))],
                 [
                     Tile("open", "\uE8E5", "Str_Btn_Open", null, "Enter", MenuOpen_Click),
                     // Edit opens the file in a TAB rather than through its association, which is the

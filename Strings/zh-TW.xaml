@@ -502,6 +502,13 @@
     <sys:String x:Key="Str_Undo_Rename">復原重新命名</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">復原新資料夾</sys:String>
     <sys:String x:Key="Str_Undo_Delete">復原刪除</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">退出</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">正在退出 {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} 已退出，可以安全移除</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} 仍在使用中</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">請先不要拔除。它仍在下列程式中開啟：{0}。請在那裡關閉，然後再試一次。</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">請先不要拔除。關閉所有開啟了其中檔案或資料夾的程式，然後再試一次。</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">再試一次</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">已復原 {0} 個，{1} 個維持原樣，因為之後有變更</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">無法重新命名 - {0}</sys:String>
 

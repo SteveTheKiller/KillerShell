@@ -679,6 +679,13 @@
     <sys:String x:Key="Str_Undo_Rename">Скасувати перейменування</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Скасувати створення папки</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Скасувати видалення</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Вийняти</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">Виймання {0}...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">Вийнято: {0}. Тепер можна безпечно від'єднати</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} ще використовується</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Поки не від'єднуйте диск. Він ще відкритий у: {0}. Закрийте його там і спробуйте ще раз.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Поки не від'єднуйте диск. Закрийте все, де відкрито файл або папку з нього, і спробуйте ще раз.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Спробувати ще раз</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">Скасовано: {0}, залишено як є: {1}, бо відтоді щось змінилося</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Не вдалося перейменувати - {0}</sys:String>
 

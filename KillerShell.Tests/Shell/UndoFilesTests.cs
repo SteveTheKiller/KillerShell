@@ -77,7 +77,12 @@ public static class UndoFilesScenario
             Assert.False(File.Exists(renamed));
             var entry = Assert.Single(window.BuildToolSearchEntries(), each => each.Id == "undo");
             Assert.Equal("Undo delete", entry.Name);
-            entry.Run!();
+            ToolSearchBox.Open(window);
+            ToolSearchBox.Input(window).Text = "undo";
+            Pump(300);
+            Save((FrameworkElement)window.FindName("ToolSearchCard"), "undo-search");
+            Assert.Equal("undo", ToolSearchBox.Rows(window)[0].Tag);
+            Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), System.Windows.Input.Key.Enter, System.Windows.Input.ModifierKeys.None).Handled);
             ShellWindowFixture.PumpUntil(() => File.Exists(renamed) && pane.Active.Results.Any(row => row.FileName == "Summary.txt"));
             Assert.Equal("Undo rename", Offered(window, pane, menu, null));
             Click(Tile(menu, "undo"));

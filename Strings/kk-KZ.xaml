@@ -657,6 +657,13 @@
     <sys:String x:Key="Str_Undo_Rename">Атын өзгертуді болдырмау</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Жаңа қалтаны болдырмау</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Жоюды болдырмау</sys:String>
+    <sys:String x:Key="Str_Menu_Eject">Шығару</sys:String>
+    <sys:String x:Key="Str_Status_Ejecting">{0} шығарылуда...</sys:String>
+    <sys:String x:Key="Str_Status_Ejected">{0} шығарылды, енді қауіпсіз ажыратуға болады</sys:String>
+    <sys:String x:Key="Str_Status_EjectBusy">{0} әлі қолданыста</sys:String>
+    <sys:String x:Key="Str_Eject_HeldBy">Әзірге ажыратпаңыз. Ол мына жерде әлі ашық: {0}. Сол жерде жауып, қайталап көріңіз.</sys:String>
+    <sys:String x:Key="Str_Eject_HeldByUnknown">Әзірге ажыратпаңыз. Ондағы файлды немесе қалтаны ашып тұрғанның бәрін жауып, қайталап көріңіз.</sys:String>
+    <sys:String x:Key="Str_Btn_TryAgain">Қайталау</sys:String>
     <sys:String x:Key="Str_Status_UndoPartly">{0} қайтарылды, {1} сол күйінде қалды, себебі содан бері бірдеңе өзгерген</sys:String>
     <sys:String x:Key="Str_Status_RenameFailed">Атын өзгерту мүмкін болмады - {0}</sys:String>
 
