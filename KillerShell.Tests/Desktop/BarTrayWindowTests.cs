@@ -114,7 +114,7 @@ public static class BarTrayScenario
 
     private static void Open(DesktopNative.Screen screen, BarShape shape, TrayStatus status, Action<BarWindow> check)
     {
-        var bar = new BarWindow(screen, shape, new WindowIcons(), status, (_, _, _) => { });
+        var bar = new BarWindow(screen, shape, new WindowIcons(), status, new Launcher(new InstalledApps([]), _ => null, (_, _) => { }), (_, _, _) => { });
         bar.Show();
         try
         {

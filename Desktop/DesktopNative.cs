@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 
@@ -85,8 +86,23 @@ namespace KillerShell.Desktop
         /// opens Start and the panels beside the clock.</summary>
         internal static void PressWindowsKey(ushort with = 0)
         {
-            static Input Key(ushort key, int flags) => new() { Type = 1, Key = key, Flags = flags };
-            Input[] keys = with == 0 ? [Key(0x5B, 0), Key(0x5B, 2)] : [Key(0x5B, 0), Key(with, 0), Key(with, 2), Key(0x5B, 2)];
+            if (with == 0) Send((0x5B, true), (0x5B, false));
+            else Send((0x5B, true), (with, true), (with, false), (0x5B, false));
+        }
+
+        /// <summary>Lets go of a Windows key that is held, without Start opening for it.</summary>
+        internal static void ReleaseWindowsKeyQuietly(ushort key) => Send((NoKey, true), (NoKey, false), (key, false));
+
+        /// <summary>A key no program knows, so the Windows key held around it counts as part of a shortcut.</summary>
+        internal static void PressNothing() => Send((NoKey, true), (NoKey, false));
+
+        /// <summary>Marks the keys sent from here, which KeyHook.cs leaves alone.</summary>
+        internal static readonly IntPtr OwnKeys = new(0x4B53);
+        private const ushort NoKey = 0xE8;
+
+        private static void Send(params (ushort Key, bool Down)[] moves)
+        {
+            Input[] keys = [.. moves.Select(move => new Input { Type = 1, Key = move.Key, Flags = move.Down ? 0 : 2, Extra = OwnKeys })];
             SendInput(keys.Length, keys, Marshal.SizeOf(typeof(Input)));
         }
 
@@ -96,6 +112,14 @@ namespace KillerShell.Desktop
         {
             SendInput(1, [new Input()], Marshal.SizeOf(typeof(Input)));
             SetForegroundWindow(window);
+        }
+
+        /// <summary>Out of sight, and out of the pointer's way, without hiding it. WPF sometimes draws into a window
+        /// that Windows is still bringing back, and then it stays empty.</summary>
+        internal static void Cloak(IntPtr window, bool away)
+        {
+            int value = away ? 1 : 0;
+            DwmSetWindowAttribute(window, 13, ref value, sizeof(int));   // DWMWA_CLOAK
         }
 
         internal static long ExtendedStyle(IntPtr window) => GetWindowLongPtr(window, -20).ToInt64();
@@ -139,6 +163,7 @@ namespace KillerShell.Desktop
             [FieldOffset(0)] internal int Type;
             [FieldOffset(8)] internal ushort Key;
             [FieldOffset(12)] internal int Flags;
+            [FieldOffset(24)] internal IntPtr Extra;
         }
 
         private delegate bool MonitorCallback(IntPtr monitor, IntPtr dc, ref Rect bounds, IntPtr parameter);
@@ -160,6 +185,7 @@ namespace KillerShell.Desktop
         [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLongPtr(IntPtr window, int index, IntPtr value);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] internal static extern int RegisterWindowMessage(string name);
         [DllImport("user32.dll")] internal static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, int flags);
+        [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
         [DllImport("shell32.dll")] internal static extern IntPtr SHAppBarMessage(int message, ref AppBarData data);
     }
 }

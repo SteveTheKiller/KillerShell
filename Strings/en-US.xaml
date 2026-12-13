@@ -417,7 +417,7 @@
     <sys:String x:Key="Str_Taskbar_WindowsStart">Windows Start</sys:String>
     <sys:String x:Key="Str_Taskbar_Group">One button for each program</sys:String>
     <sys:String x:Key="Str_Taskbar_HideWindows">Auto-hide the Windows taskbar</sys:String>
-    <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press the Windows key to see them.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Covers">On the same edge, the KillerShell taskbar covers the Windows tray and clock. Press Win+B to see them.</sys:String>
     <sys:String x:Key="Str_Taskbar_Tray">Show the system tray</sys:String>
     <sys:String x:Key="Str_Tray_HiddenIcons">Hidden icons</sys:String>
     <sys:String x:Key="Str_Tray_Notifications">Notifications</sys:String>
@@ -436,6 +436,21 @@
     <sys:String x:Key="Str_Tray_PluggedIn">Plugged in</sys:String>
     <sys:String x:Key="Str_Tray_TimeLeft">{0} left</sys:String>
     <sys:String x:Key="Str_Tray_PowerSettings">Power settings</sys:String>
+    <!-- The KillerShell menu on the taskbar (Desktop/Launcher.cs) -->
+    <sys:String x:Key="Str_Launcher_Search">Search apps and tools</sys:String>
+    <sys:String x:Key="Str_Launcher_Recent">Recent</sys:String>
+    <sys:String x:Key="Str_Launcher_Pinned">Pinned</sys:String>
+    <sys:String x:Key="Str_Launcher_PinHint">Right-click an app to pin it here.</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Pin to this menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Unpin from this menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Power">Power</sys:String>
+    <sys:String x:Key="Str_Launcher_Lock">Lock</sys:String>
+    <sys:String x:Key="Str_Launcher_SignOut">Sign out</sys:String>
+    <sys:String x:Key="Str_Launcher_Sleep">Sleep</sys:String>
+    <sys:String x:Key="Str_Launcher_Restart">Restart</sys:String>
+    <sys:String x:Key="Str_Launcher_ShutDown">Shut down</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinKey">Open the KillerShell menu with the Windows key</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinR">Open KillerShell's Run box with Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Needs a KillerShell taskbar on the main monitor.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Hide the taskbar until the pointer reaches its edge</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Show every window on every taskbar</sys:String>

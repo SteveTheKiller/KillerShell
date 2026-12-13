@@ -308,7 +308,7 @@ namespace KillerShell.Shell
             => text.Length == 0 ? text : char.ToUpper(text[0], CultureInfo.CurrentUICulture) + text.Substring(1);
 
         // English names are searched in every language, so "event viewer" finds Ereignisanzeige.
-        private static string EnglishText(string labelKey)
+        internal static string EnglishText(string labelKey)
         {
             _englishStrings ??= new ResourceDictionary
                 { Source = new Uri("pack://application:,,,/KillerShell;component/Strings/en-US.xaml") };

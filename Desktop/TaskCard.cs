@@ -56,11 +56,14 @@ namespace KillerShell.Desktop
             if (!TryStart(@"shell:AppsFolder\" + app.Id) && app.Path.Length > 0) TryStart(app.Path);
         }
 
-        private static bool TryStart(string what)
+        /// <summary>Windows asks before it starts one, and no is an answer.</summary>
+        internal static void StartAsAdministrator(string file) => TryStart(file, "runas");
+
+        private static bool TryStart(string what, string verb = "")
         {
             try
             {
-                using var started = Process.Start(new ProcessStartInfo(what) { UseShellExecute = true, ErrorDialog = false,
+                using var started = Process.Start(new ProcessStartInfo(what) { UseShellExecute = true, ErrorDialog = false, Verb = verb,
                     WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) });
                 return true;
             }

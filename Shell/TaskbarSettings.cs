@@ -68,6 +68,8 @@ namespace KillerShell.Shell
             });
             Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
+            Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarSameEverywhere, on =>
@@ -123,6 +125,8 @@ namespace KillerShell.Shell
             dlg.TaskbarAutoHide.IsChecked = shape.Hides;
             dlg.TaskbarTray.IsChecked = TrayLook.Shown(App.GetSetting(TrayLook.Setting));
             dlg.TaskbarGroup.IsChecked = App.GetSetting(TaskGroups.Setting) == "1";
+            dlg.TaskbarWinKey.IsChecked = App.GetSetting(WinKeys.MenuSetting) == "1";
+            dlg.TaskbarWinR.IsChecked = App.GetSetting(WinKeys.RunSetting) == "1";
 
             // Five themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);

@@ -1,0 +1,300 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using KillerShell.Desktop;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+[Collection(NativeAccessibilityCollection.Name)]
+[Trait("Category", "Window")]
+public sealed class LauncherWindowTests
+{
+    [Fact]
+    public Task TheMenuOpensBesideTheBarAndRunsFromTheKeyboard()
+        => RuntimeComponentProcess.Run(nameof(LauncherScenario), 240000);
+}
+
+/// <summary>
+/// The real KillerShell menu opened from a real bar, over apps the test made up. Nothing it starts exists, so nothing
+/// opens. With KILLERSHELL_UI_EVIDENCE set, the menu is saved as pictures.
+/// </summary>
+public static class LauncherScenario
+{
+    private const string System32 = "{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}";
+    private static readonly InstalledApp Gone = new("KillerShell.Tests.NotThere", "Zebra Finder", "");
+    private static readonly InstalledApp[] Apps =
+    [
+        new(System32 + @"\notepad.exe", "Notepad", @"C:\Windows\System32\notepad.exe"),
+        new(System32 + @"\cmd.exe", "Command Prompt", @"C:\Windows\System32\cmd.exe"),
+        new(System32 + @"\mspaint.exe", "Paint", @"C:\Windows\System32\mspaint.exe"),
+        new(System32 + @"\charmap.exe", "Character Map", @"C:\Windows\System32\charmap.exe"),
+        new(System32 + @"\cleanmgr.exe", "Disk Cleanup", @"C:\Windows\System32\cleanmgr.exe"),
+        new(System32 + @"\msinfo32.exe", "System Information", @"C:\Windows\System32\msinfo32.exe"),
+        new(System32 + @"\taskmgr.exe", "Task Manager", @"C:\Windows\System32\taskmgr.exe"),
+        new("Microsoft.WindowsCalculator_8wekyb3d8bbwe!App", "Calculator", ""),
+        new("windows.immersivecontrolpanel_cw5n1h2txyewy!microsoft.windows.immersivecontrolpanel", "Settings", ""),
+        new(@"C:\Contoso\manual.html", "Contoso Ultimate Workstation Administration Console Reference Manual", @"C:\Contoso\manual.html"),
+        new(@"C:\7-Zip\7zFM.exe", "7-Zip File Manager", @"C:\7-Zip\7zFM.exe"),
+        Gone,
+    ];
+
+    private static readonly Dictionary<string, string?> Settings = [];
+
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        App.ScrollLongCardTitles();
+        var screen = DesktopNative.Screens().First(s => s.IsMain);
+        ThemeManager.Apply(Theme.Dark);
+
+        foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
+            foreach (var locale in new[] { Locale.EnUS, Locale.Ar })
+            {
+                LocaleManager.Apply(locale);
+                Open(screen, new BarShape(edge, 48), (bar, launcher) => CheckPlace(bar, launcher, screen, edge, locale));
+            }
+
+        LocaleManager.Apply(Locale.EnUS);
+        Open(screen, new BarShape(BarEdge.Bottom, 48), CheckKeys);
+        Open(screen, new BarShape(BarEdge.Bottom, 48), CheckCards);
+
+        Pin(Apps[0], Apps[7], Apps[2], Apps[9]);
+        Settings[LauncherList.RecentSetting] = LauncherList.Remember(LauncherList.Remember(null, Apps[1].Id), Apps[7].Id);
+        foreach (Theme theme in Enum.GetValues(typeof(Theme)))
+        {
+            ThemeManager.Apply(theme);
+            Open(screen, new BarShape(BarEdge.Bottom, 40), (_, launcher) =>
+            {
+                Select(launcher, 1);
+                Pump(700);   // the icons come in
+                Save(Root(launcher), $"launcher-theme-{theme}".ToLowerInvariant());
+            });
+        }
+
+        ThemeManager.Apply(Theme.Dark);
+        foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+        {
+            LocaleManager.Apply(locale);
+            Settings.Remove(LauncherList.PinsSetting);
+            Open(screen, new BarShape(BarEdge.Bottom, 40), (_, launcher) =>
+            {
+                Pump(200);
+                Save(Root(launcher), $"launcher-language-{locale}".ToLowerInvariant());
+            });
+        }
+    }
+
+    private static void CheckPlace(BarWindow bar, Launcher launcher, DesktopNative.Screen screen, BarEdge edge, Locale locale)
+    {
+        string name = $"launcher-{edge}-{locale}".ToLowerInvariant();
+        var place = DesktopNative.BoundsOf(new WindowInteropHelper(launcher).Handle);
+        var barPlace = DesktopNative.BoundsOf(new WindowInteropHelper(bar).Handle);
+        Save(Root(launcher), name);
+        Assert.True(launcher.IsUp, name);
+        Assert.True(place.Left >= screen.Bounds.Left && place.Top >= screen.Bounds.Top && place.Right <= screen.Bounds.Right && place.Bottom <= screen.Bounds.Bottom,
+            $"{name}: {place.Left},{place.Top},{place.Right},{place.Bottom} leaves the screen.");
+        Assert.True(place.Right <= barPlace.Left || place.Left >= barPlace.Right || place.Bottom <= barPlace.Top || place.Top >= barPlace.Bottom, name + " covers the bar.");
+        if (edge is BarEdge.Top or BarEdge.Bottom)
+        {
+            int middle = (place.Left + place.Right) / 2, screenMiddle = (screen.Bounds.Left + screen.Bounds.Right) / 2;
+            Assert.Equal(locale == Locale.Ar, middle > screenMiddle);
+        }
+        Assert.DoesNotContain(Inside<Button>(launcher), button => string.IsNullOrEmpty(AutomationProperties.GetName(button)));
+    }
+
+    private static void CheckKeys(BarWindow bar, Launcher launcher)
+    {
+        var box = Box(launcher);
+        var list = Inside<ListBox>(launcher).Single();
+        Assert.True(box.IsKeyboardFocused, "The search box doesn't have the keyboard.");
+        Assert.Null(list.SelectedItem);
+
+        // The first Down lands on an app, not on the heading above it.
+        Press(box, Key.Down);
+        Assert.Equal("7-Zip File Manager", Chosen(list));
+        Press(box, Key.Down);
+        Assert.Equal("Calculator", Chosen(list));
+        Press(box, Key.Up);
+        Press(box, Key.Up);
+        Assert.Equal("7-Zip File Manager", Chosen(list));
+
+        box.Text = "notep";
+        Assert.Equal("Notepad", Chosen(list));
+        Pump(300);
+        Save(Root(launcher), "launcher-found-app");
+        box.Text = "taskmgr";
+        Assert.Contains("Processes", Names(list));
+        Pump(300);
+        Save(Root(launcher), "launcher-found-tool");
+        box.Text = @"C:\Windows\nothing here";
+        Assert.Equal("Run...", Chosen(list));
+        Save(Root(launcher), "launcher-found-nothing");
+
+        // Esc empties the box first and closes the menu after.
+        Press(box, Key.Escape);
+        Assert.Equal(("", true), (box.Text, launcher.IsUp));
+        Press(box, Key.Escape);
+        Assert.False(launcher.IsUp);
+
+        // The bar's button opens it and puts it away.
+        Click(bar);
+        Assert.True(launcher.IsUp && Box(launcher).IsKeyboardFocused);
+        Click(bar);
+        Assert.False(launcher.IsUp);
+
+        // Tab leaves the box for the buttons beside it.
+        Click(bar);
+        box.MoveFocus(new TraversalRequest(FocusNavigationDirection.Next));
+        Assert.Equal("LauncherRun", AutomationProperties.GetAutomationId((DependencyObject)Keyboard.FocusedElement));
+
+        // Enter runs what is chosen, which closes the menu and puts the app among the recent ones.
+        box.Focus();
+        box.Text = "zebra";
+        Press(box, Key.Enter);
+        Assert.False(launcher.IsUp);
+        Assert.Equal([Gone.Id], LauncherList.Recent(Settings[LauncherList.RecentSetting]));
+        Click(bar);
+        Assert.Equal(["Recent", Gone.Name], Names(list).Take(2));
+    }
+
+    private static void CheckCards(BarWindow bar, Launcher launcher)
+    {
+        var box = Box(launcher);
+        Assert.Contains(Inside<TextBlock>(launcher), text => text.Text == "Right-click an app to pin it here.");
+        box.Text = "zebra";
+        Press(box, Key.Apps);
+        Pump(350);
+        var card = Card();
+        Save(CardRoot(card), "launcher-card-app");
+        // A made-up app with no program file can't run as administrator and has no folder to open.
+        var tiles = Inside<ButtonBase>(card).Where(tile => tile.IsVisible).ToList();
+        Assert.Equal(5, tiles.Count);
+        Assert.Equal(3, tiles.Count(tile => tile.IsEnabled));
+        Press(card, Key.Escape);
+        card.IsOpen = false;
+        Pump(250);
+        Assert.True(launcher.IsUp, "Closing the card closed the menu.");
+
+        Settings[LauncherList.PinsSetting] = TaskPins.Toggle(null, new TaskApp(Gone.Id, Gone.Name, Gone.Target));
+        Click(bar);
+        Click(bar);
+        Assert.Equal(Gone.Name, AutomationProperties.GetName(Find(launcher, "LauncherPin")));
+
+        Find(launcher, "LauncherPower").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Pump(350);
+        card = Card();
+        Save(CardRoot(card), "launcher-card-power");
+        Assert.Equal(5, Inside<ButtonBase>(card).Count(tile => tile.IsVisible && tile.IsEnabled));   // looked at, never pressed
+        card.IsOpen = false;
+        Pump(250);
+    }
+
+    private static void Open(DesktopNative.Screen screen, BarShape shape, Action<BarWindow, Launcher> check)
+    {
+        var launcher = new Launcher(new InstalledApps(Apps), key => Settings.TryGetValue(key, out var value) ? value : null, (key, value) => Settings[key] = value);
+        var bar = new BarWindow(screen, shape, new WindowIcons(), new TrayStatus(SoundState.None, new NetworkState(NetworkKind.None, false, ""), null), launcher, (_, _, _) => { });
+        bar.Show();
+        try
+        {
+            Pump(200);
+            Click(bar);
+            check(bar, launcher);
+        }
+        finally
+        {
+            launcher.Close();
+            bar.Close();
+            Pump(100);
+        }
+    }
+
+    private static void Click(BarWindow bar)
+    {
+        Inside<Button>(bar).Single(button => AutomationProperties.GetAutomationId(button) == "BarMenu").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Pump(250);
+    }
+
+    private static void Pin(params InstalledApp[] apps)
+    {
+        Settings.Remove(LauncherList.PinsSetting);
+        foreach (var app in apps)
+            Settings[LauncherList.PinsSetting] = TaskPins.Toggle(Settings.TryGetValue(LauncherList.PinsSetting, out var now) ? now : null, new TaskApp(app.Id, app.Name, app.Target));
+    }
+
+    private static void Select(Launcher launcher, int downs)
+    {
+        for (int i = 0; i < downs; i++) Press(Box(launcher), Key.Down);
+    }
+
+    private static void Press(UIElement on, Key key)
+        => on.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(on), 0, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+
+    private static string? Chosen(ListBox list) => (list.SelectedItem as Launcher.Line)?.Name;
+
+    private static IEnumerable<string> Names(ListBox list) => list.Items.Cast<Launcher.Line>().Select(line => line.Name);
+
+    private static TextBox Box(Launcher launcher) => Inside<TextBox>(launcher).Single(box => AutomationProperties.GetAutomationId(box) == "LauncherSearch");
+
+    private static Button Find(Launcher launcher, string id) => Inside<Button>(launcher).Single(button => AutomationProperties.GetAutomationId(button) == id);
+
+    private static FrameworkElement Root(Launcher launcher) => (FrameworkElement)launcher.Content;
+
+    private static FrameworkElement CardRoot(ContextMenu card) => (FrameworkElement)card.Template.FindName("MenuRoot", card);
+
+    private static ContextMenu Card() => PresentationSource.CurrentSources.OfType<PresentationSource>().Select(source => source.RootVisual).OfType<DependencyObject>()
+        .SelectMany(Inside<ContextMenu>).Single(menu => menu.IsOpen);
+
+    private static IEnumerable<T> Inside<T>(DependencyObject from) where T : DependencyObject
+    {
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(from); i++)
+        {
+            var child = VisualTreeHelper.GetChild(from, i);
+            if (child is T found) yield return found;
+            foreach (var deeper in Inside<T>(child)) yield return deeper;
+        }
+    }
+
+    private static void Pump(int milliseconds)
+    {
+        var frame = new DispatcherFrame();
+        var timer = new DispatcherTimer(TimeSpan.FromMilliseconds(milliseconds), DispatcherPriority.Background, (_, _) => frame.Continue = false, Dispatcher.CurrentDispatcher);
+        Dispatcher.PushFrame(frame);
+        timer.Stop();
+    }
+
+    private static void Save(FrameworkElement part, string name)
+    {
+        string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
+        if (string.IsNullOrEmpty(directory)) return;
+        part.UpdateLayout();
+        var size = part.RenderSize;
+        var drawing = new DrawingVisual();
+        using (var context = drawing.RenderOpen())
+        {
+            // A right-to-left part draws itself mirrored, which the window then turns back, so the picture does too.
+            if (part.FlowDirection == FlowDirection.RightToLeft) context.PushTransform(new ScaleTransform(-1, 1, size.Width / 2, 0));
+            context.DrawRectangle(new VisualBrush(part) { Stretch = Stretch.Fill, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect((Point)VisualTreeHelper.GetOffset(part), size) }, null, new Rect(size));
+        }
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(drawing);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        Directory.CreateDirectory(directory);
+        using var file = File.Create(Path.Combine(directory, name + ".png"));
+        encoder.Save(file);
+    }
+}

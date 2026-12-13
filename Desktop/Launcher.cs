@@ -1,0 +1,491 @@
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
+using System.Windows.Input;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using KillerFamily.Controls;
+using KillerShell.Controls;
+using KillerShell.Services;
+
+namespace KillerShell.Desktop
+{
+    /// <summary>
+    /// The KillerShell menu: every app on the computer, the pinned ones, KillerShell's own tools, and one box that
+    /// searches them. The keyboard stays in the box while the arrows move through the list. What is listed and how it
+    /// ranks is LauncherList.
+    /// </summary>
+    internal sealed class Launcher : Window
+    {
+        private const double Gap = 8, Wide = 640, High = 620, ListWidth = 290;
+        private const int RowIcon = 20, TileIcon = 32;
+        private static readonly IntPtr AlwaysOnTop = new(-1);
+
+        private readonly InstalledApps _apps;
+        private readonly Func<string, string?> _saved;
+        private readonly Action<string, string> _save;
+        private readonly WindowIcons _icons = new();   // its own, so a long scroll can't hold up the bar's
+        private readonly Dictionary<(string Id, int Pixels), ImageSource?> _found = [];
+        private readonly IntPtr _handle;
+
+        private readonly Border _root = new() { BorderThickness = new Thickness(1) };
+        private readonly TextBox _box = new();
+        private readonly TextBlock _announcer = new() { Width = 0, Height = 0, Opacity = 0, IsHitTestVisible = false };
+        private readonly ListBox _list = new();
+        private readonly StackPanel _right = new();
+        private readonly StackPanel _buttons = new() { Orientation = Orientation.Horizontal };
+        private IReadOnlyList<LauncherTool> _tools = [];
+        private IntPtr _before;
+        private double _scale = 1;
+
+        internal Launcher(InstalledApps apps, Func<string, string?> saved, Action<string, string> save)
+        {
+            _apps = apps;
+            _saved = saved;
+            _save = save;
+            Title = "KillerShell";
+            Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Desktop/LauncherStyles.xaml") });
+            WindowStyle = WindowStyle.None;
+            ResizeMode = ResizeMode.NoResize;
+            ShowInTaskbar = false;
+            ShowActivated = false;
+            UseLayoutRounding = true;
+            SnapsToDevicePixels = true;
+            AutomationProperties.SetAutomationId(this, "Launcher");
+
+            SetResourceReference(BackgroundProperty, "MenuBackgroundBrush");
+            _root.SetResourceReference(Border.BackgroundProperty, "MenuBackgroundBrush");
+            _root.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
+            ThemeMotif.SetBaseBrush(_root, "MenuBackgroundBrush");
+            ThemeMotif.SetPart(_root, MotifPart.Popup);
+            var grain = new Border { IsHitTestVisible = false };
+            grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
+            grain.SetResourceReference(OpacityProperty, "GrainOpacity");
+
+            _box.FontSize = 13;
+            _box.Height = 32;
+            _box.SetResourceReference(Control.FontFamilyProperty, "UiFont");
+            AutomationProperties.SetAutomationId(_box, "LauncherSearch");
+            AutomationProperties.SetLiveSetting(_announcer, AutomationLiveSetting.Polite);
+            _box.TextChanged += (_, _) => ShowRows();
+            _list.SetResourceReference(StyleProperty, "LauncherList");
+            AutomationProperties.SetAutomationId(_list, "LauncherList");
+            _list.PreviewMouseMove += (_, e) => { if (RowUnder(e.OriginalSource) is { } row) _list.SelectedItem = row; };
+            _list.PreviewMouseLeftButtonDown += (_, e) => e.Handled = RowUnder(e.OriginalSource) != null;   // the box keeps the keyboard
+            _list.PreviewMouseLeftButtonUp += (_, e) => { if (RowUnder(e.OriginalSource) is { } row) Open(row.Row); };
+            _list.PreviewMouseRightButtonUp += (_, e) =>
+            {
+                if (RowUnder(e.OriginalSource) is not { Row.App: { } app }) return;
+                OpenCard(app, _list, keyboard: false, default);
+                e.Handled = true;
+            };
+
+            var top = new DockPanel { Margin = new Thickness(Gap) };
+            DockPanel.SetDock(_buttons, Dock.Right);
+            top.Children.Add(_buttons);
+            top.Children.Add(_announcer);
+            top.Children.Add(_box);
+            var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(Gap, 0, Gap, Gap) };
+            KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
+            var left = new Grid { Width = ListWidth, Margin = new Thickness(Gap, 0, 0, Gap) };
+            left.Children.Add(_list);
+            var body = new DockPanel();
+            DockPanel.SetDock(top, Dock.Top);
+            DockPanel.SetDock(left, Dock.Left);
+            body.Children.Add(top);
+            body.Children.Add(left);
+            body.Children.Add(right);
+            KeyboardNavigation.SetTabNavigation(body, KeyboardNavigationMode.Cycle);
+            KeyboardNavigation.SetTabIndex(_box, 0);
+            KeyboardNavigation.SetTabIndex(_buttons, 1);
+            KeyboardNavigation.SetTabNavigation(_buttons, KeyboardNavigationMode.Local);
+            var layers = new Grid();
+            layers.Children.Add(grain);
+            layers.Children.Add(body);
+            _root.Child = layers;
+            Content = _root;
+
+            PreviewKeyDown += (_, e) => e.Handled = Press(e);
+            PreviewTextInput += (_, e) =>
+            {
+                // Typing on a tile searches, as it does everywhere else here.
+                if (_box.IsKeyboardFocused || string.IsNullOrWhiteSpace(e.Text) || char.IsControl(e.Text[0])) return;
+                _box.Focus();
+                _box.Text += e.Text;
+                _box.CaretIndex = _box.Text.Length;
+                e.Handled = true;
+            };
+            Deactivated += (_, _) => Dismiss(giveBack: false);
+            _apps.Changed += () => Dispatcher.BeginInvoke(new Action(() => { if (IsUp) { ShowRows(); ShowTiles(); } }));
+
+            _handle = new WindowInteropHelper(this).EnsureHandle();
+            DesktopNative.AddExtendedStyle(_handle, 0x80);   // no button of its own, and not in Alt+Tab
+            DesktopNative.Cloak(_handle, true);
+            Closed += (_, _) => _icons.Dispose();
+        }
+
+        internal bool IsUp { get; private set; }
+
+        internal void Toggle(Button button, BarShape shape)
+        {
+            if (IsUp) Dismiss(giveBack: true);
+            else Open(button, shape);
+        }
+
+        /// <summary>Opens beside the bar, starting where its KillerShell button does.</summary>
+        internal void Open(Button button, BarShape shape)
+        {
+            var bar = ((BarWindow)GetWindow(button)).FullPlace;
+            var screen = DesktopNative.ScreenOf(bar);
+            _before = DesktopNative.GetForegroundWindow();
+            _apps.Refresh();
+            _tools = Tools();
+            Fill();
+
+            // Onto the bar's screen first, so this window has that screen's scaling before it is measured.
+            if (!IsVisible) Show();
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
+            _scale = DesktopNative.ScaleOf(_handle);
+            DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
+            int gap = (int)Math.Round(Gap * _scale);
+            int wide = Math.Min((int)Math.Round(Wide * _scale), screen.Width - 2 * gap - (shape.Upright ? bar.Width : 0));
+            int high = Math.Min((int)Math.Round(High * _scale), screen.Height - 2 * gap - (shape.Upright ? 0 : bar.Height));
+            bool mirrored = button.FlowDirection == FlowDirection.RightToLeft;
+            int x = shape.Edge == BarEdge.Left ? bar.Right + gap : shape.Edge == BarEdge.Right ? bar.Left - gap - wide
+                : mirrored ? bar.Right - gap - wide : bar.Left + gap;
+            int y = shape.Edge == BarEdge.Top ? bar.Bottom + gap : shape.Edge == BarEdge.Bottom ? bar.Top - gap - high : bar.Top + gap;
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
+            UpdateLayout();
+            IsUp = true;
+            DesktopNative.GiveKeyboardTo(_handle);
+            _box.Focus();
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => { if (IsUp) DesktopNative.Cloak(_handle, false); }));   // once it is drawn
+        }
+
+        /// <summary>Out of sight. The window is kept, as the previews are (TaskPreviews.cs).</summary>
+        internal void Dismiss(bool giveBack)
+        {
+            if (!IsUp) return;
+            IsUp = false;
+            DesktopNative.Cloak(_handle, true);
+            _list.ItemsSource = null;
+            if (giveBack) DesktopNative.SetForegroundWindow(_before);
+        }
+
+        private void Fill()
+        {
+            InputContentHost.SetHint(_box, Text("Str_Launcher_Search"));
+            AutomationProperties.SetName(_box, Text("Str_Launcher_Search"));
+            _buttons.Children.Clear();
+            var run = TopButton("LauncherRun", 0xE7AC, "Str_Run_Tile", _ => ShowRun(""));
+            if (_saved(WinKeys.RunSetting) == "1") run.ToolTip += " (Win+R)";
+            _buttons.Children.Add(run);
+            _buttons.Children.Add(TopButton("LauncherPower", 0xE7E8, "Str_Launcher_Power", OpenPower));
+            ShowTiles();
+            if (_box.Text.Length == 0) ShowRows();
+            else _box.Text = "";   // which shows them
+        }
+
+        // ── The list ────────────────────────────────────────────────────────────────────────────
+
+        private void ShowRows()
+        {
+            string query = _box.Text;
+            var recent = LauncherList.Recent(_saved(LauncherList.RecentSetting));
+            bool searching = !string.IsNullOrWhiteSpace(query);
+            var rows = searching ? LauncherList.Find(query, _apps.Now, _tools, recent).ToList()
+                : LauncherList.All(_apps.Now, recent, Text("Str_Launcher_Recent")).ToList();
+            // Anything else may be a file, a folder or an address, which is what the Run box is for.
+            if (searching && rows.Count == 0) rows.Add(new LauncherRow(Text("Str_Run_Tile"), Tool: new LauncherTool("run", "", "", "", 0xE7AC, query)));
+            _list.ItemsSource = rows.Select(row => new Line(this, row)).ToList();
+            if (rows.Count > 0) _list.ScrollIntoView(_list.Items[0]);
+            if (searching) Select(0);
+        }
+
+        /// <summary>The next row that isn't a heading, counted from here in the way the step goes.</summary>
+        private void Select(int index, int step = 1)
+        {
+            int last = _list.Items.Count - 1;
+            if (last < 0) return;
+            index = Math.Max(0, Math.Min(last, index));
+            while (index >= 0 && index <= last && ((Line)_list.Items[index]).Heading) index += step;
+            if (index < 0 || index > last) return;
+            _list.SelectedIndex = index;
+            _list.ScrollIntoView(index == 1 && ((Line)_list.Items[0]).Heading ? _list.Items[0] : _list.SelectedItem);
+            AutomationProperties.SetName(_announcer, ((Line)_list.SelectedItem).Name);
+            (UIElementAutomationPeer.FromElement(_announcer) ?? UIElementAutomationPeer.CreatePeerForElement(_announcer))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+
+        private bool Press(KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape)
+            {
+                if (_box.Text.Length > 0) { _box.Text = ""; _box.Focus(); }
+                else Dismiss(giveBack: true);
+                return true;
+            }
+            if (!_box.IsKeyboardFocused) return false;
+            int page = Math.Max(1, (int)(_list.ActualHeight / 32) - 1);
+            switch (e.Key)
+            {
+                case Key.Down: Select(_list.SelectedIndex + 1); return true;
+                case Key.Up: Select(_list.SelectedIndex - 1, -1); return true;
+                case Key.PageDown: Select(_list.SelectedIndex + page); return true;
+                case Key.PageUp: Select(_list.SelectedIndex - page, -1); return true;
+                case Key.Enter:
+                    if (_list.SelectedItem is Line line) Open(line.Row, Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift));
+                    return true;
+                case Key.Apps when _list.SelectedItem is Line { Row.App: { } app }:
+                    var place = (_list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement)?.TranslatePoint(new Point(40, 24), _list) ?? new Point();
+                    OpenCard(app, _list, keyboard: true, new Rect(place, new Size(0, 0)));
+                    return true;
+            }
+            return false;
+        }
+
+        private static Line? RowUnder(object source)
+        {
+            for (var part = source as DependencyObject; part != null; part = part is Visual ? VisualTreeHelper.GetParent(part) : LogicalTreeHelper.GetParent(part))
+                if (part is ListBoxItem item) return item.DataContext is Line { Heading: false } line ? line : null;
+            return null;
+        }
+
+        /// <summary>One row as the list shows it. Its icon is only looked for once the row is on screen.</summary>
+        internal sealed class Line(Launcher owner, LauncherRow row) : INotifyPropertyChanged
+        {
+            private bool _asked;
+            private ImageSource? _icon;
+
+            public event PropertyChangedEventHandler? PropertyChanged;
+            public LauncherRow Row => row;
+            public string Name => row.Name;
+            public string? Label => BidiText.Isolate(row.Name);
+            public bool Heading => row.Heading;
+            public string Glyph => row.Tool == null ? "" : char.ConvertFromUtf32(row.Tool.Glyph);
+            public ImageSource? Icon
+            {
+                get
+                {
+                    if (_asked || row.App == null) return _icon;
+                    _asked = true;
+                    owner.FindIcon(row.App, RowIcon, found =>
+                    {
+                        _icon = found;
+                        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Icon)));
+                    });
+                    return _icon;
+                }
+            }
+        }
+
+        private void FindIcon(InstalledApp app, int size, Action<ImageSource?> show)
+        {
+            var key = (app.Id, (int)Math.Round(size * _scale));
+            if (_found.TryGetValue(key, out var known)) { show(known); return; }
+            _icons.Ask(IntPtr.Zero, new TaskApp(app.Id, app.Name, app.Target), key.Item2, icon => Dispatcher.BeginInvoke(new Action(() => show(_found[key] = icon))));
+        }
+
+        // ── The tiles ───────────────────────────────────────────────────────────────────────────
+
+        private void ShowTiles()
+        {
+            _right.Children.Clear();
+            var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
+                .Select(pin => _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
+            _right.Children.Add(Heading("Str_Launcher_Pinned"));
+            if (pins.Count == 0)
+            {
+                var hint = new TextBlock { Text = Text("Str_Launcher_PinHint"), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8, 4, 8, 8) };
+                hint.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
+                hint.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
+                _right.Children.Add(hint);
+            }
+            else
+                _right.Children.Add(Grid(pins.Select(app =>
+                {
+                    var picture = new Image { Width = TileIcon, Height = TileIcon };
+                    RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
+                    FindIcon(app, TileIcon, icon => picture.Source = icon);
+                    var tile = Tile("LauncherPin", picture, app.Name, () => Open(new LauncherRow(app.Name, app)));
+                    tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
+                    tile.KeyDown += (_, e) =>
+                    {
+                        if (e.Key != Key.Apps) return;
+                        OpenCard(app, tile, keyboard: true, new Rect(tile.ActualWidth / 2, tile.ActualHeight / 2, 0, 0));
+                        e.Handled = true;
+                    };
+                    return tile;
+                })));
+            _right.Children.Add(Heading("KillerShell"));
+            _right.Children.Add(Grid(_tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))
+                .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
+        }
+
+        private static UniformGrid Grid(IEnumerable<Button> tiles)
+        {
+            var grid = new UniformGrid { Columns = 3 };
+            foreach (var tile in tiles) grid.Children.Add(tile);
+            return grid;
+        }
+
+        private static TextBlock Heading(string key)
+        {
+            var heading = new TextBlock { Text = key.StartsWith("Str_", StringComparison.Ordinal) ? Text(key) : key, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 6, 8, 4) };
+            heading.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
+            heading.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+            return heading;
+        }
+
+        private static TextBlock Symbol(int glyph, double size)
+        {
+            var symbol = new TextBlock { Text = char.ConvertFromUtf32(glyph), FontSize = size };
+            symbol.SetResourceReference(StyleProperty, "LauncherGlyph");
+            return symbol;
+        }
+
+        private static Button Tile(string id, FrameworkElement picture, string name, Action run)
+        {
+            var words = new TextBlock { Text = BidiText.Isolate(name), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxHeight = 34, Margin = new Thickness(0, 6, 0, 0) };
+            var content = new StackPanel();
+            content.Children.Add(picture);
+            content.Children.Add(words);
+            var tile = new Button { Content = content, ToolTip = name, VerticalContentAlignment = VerticalAlignment.Top };
+            tile.SetResourceReference(StyleProperty, "LauncherTile");
+            AutomationProperties.SetName(tile, name);
+            AutomationProperties.SetAutomationId(tile, id);
+            tile.Click += (_, _) => run();
+            return tile;
+        }
+
+        private static Button TopButton(string id, int glyph, string key, Action<Button> run)
+        {
+            var button = new Button { Content = Symbol(glyph, 16), ToolTip = Text(key), Width = 36, Height = 32, Padding = new Thickness(0), Margin = new Thickness(Gap / 2, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center };
+            button.SetResourceReference(StyleProperty, "LauncherTile");
+            AutomationProperties.SetName(button, Text(key));
+            AutomationProperties.SetAutomationId(button, id);
+            button.Click += (_, _) => run(button);
+            return button;
+        }
+
+        // ── Cards ───────────────────────────────────────────────────────────────────────────────
+
+        private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place)
+        {
+            var card = CardBuilder.Menu();
+            var picture = new Image { Width = 24, Height = 24 };
+            FindIcon(app, TileIcon, icon => picture.Source = icon);
+            card.Items.Add(CardBuilder.Header(app.Name, null, picture));
+            CardTile Act(int glyph, string key, bool enabled, Action run) => new(char.ConvertFromUtf32(glyph), Text(key), null, run) { Enabled = enabled };
+            CardTile Pin(string setting, TaskApp pinned, string pin, string unpin)
+            {
+                bool on = TaskPins.Load(_saved(setting)).Any(other => other.Id == pinned.Id);
+                return Act(on ? 0xE77A : 0xE718, on ? unpin : pin, true, () =>
+                {
+                    _save(setting, TaskPins.Toggle(_saved(setting), pinned));
+                    ShowTiles();
+                });
+            }
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Launcher",
+            [
+                [
+                    Act(0xE8A7, "Str_Btn_Open", true, () => Open(new LauncherRow(app.Name, app))),
+                    Act(0xE7EF, "Str_Menu_OpenAdmin", app.IsProgramFile, () => Open(new LauncherRow(app.Name, app), asAdministrator: true)),
+                    Act(0xE838, "Str_Menu_ProcOpenLocation", File.Exists(app.Target), () =>
+                    {
+                        Dismiss(giveBack: false);
+                        string folder = Path.GetDirectoryName(app.Target)!;
+                        BarMenu.Start("--new-window --cwd \"" + folder + (folder.EndsWith("\\", StringComparison.Ordinal) ? "\\" : "") + "\"");   // C:\ needs its slash, and the quote needs it doubled
+                    }),
+                ],
+                [
+                    Pin(LauncherList.PinsSetting, new TaskApp(app.Id, app.Name, app.Target), "Str_Launcher_Pin", "Str_Launcher_Unpin"),
+                    Pin(TaskPins.Setting, app.OnBar, "Str_Taskbar_Pin", "Str_Taskbar_Unpin"),
+                ],
+            ]), new Thickness(0)));
+            CardBuilder.Open(card, over, keyboard, place);
+        }
+
+        private void OpenPower(Button button)
+        {
+            var card = CardBuilder.Menu();
+            card.Items.Add(CardBuilder.Header(Text("Str_Launcher_Power")));
+            CardTile Act(int glyph, PowerAction action) => new(char.ConvertFromUtf32(glyph), Text("Str_Launcher_" + action), null, () => { Dismiss(giveBack: false); Power.Do(action); });
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Power",
+            [
+                [Act(0xE72E, PowerAction.Lock), Act(0xF3B1, PowerAction.SignOut), Act(0xE708, PowerAction.Sleep)],
+                [Act(0xE777, PowerAction.Restart), Act(0xE7E8, PowerAction.ShutDown)],
+            ]), new Thickness(0)));
+            CardBuilder.Open(card, button, keyboard: true, new Rect(0, button.ActualHeight, 0, 0));
+        }
+
+        // ── Opening things ──────────────────────────────────────────────────────────────────────
+
+        private void Open(LauncherRow row, bool asAdministrator = false)
+        {
+            Dismiss(giveBack: false);
+            if (row.App is { } app)
+            {
+                _save(LauncherList.RecentSetting, LauncherList.Remember(_saved(LauncherList.RecentSetting), app.Id));
+                if (asAdministrator && app.IsProgramFile) TaskCard.StartAsAdministrator(app.Target);
+                else TaskCard.Start(new TaskApp(app.Id, app.Name, app.Target));
+            }
+            else if (row.Tool?.Id == "run") ShowRun(row.Tool.Arguments);
+            else if (row.Tool?.Id == "start") DesktopNative.PressWindowsKey();
+            else if (row.Tool is { } tool) BarMenu.Start("--new-window " + tool.Arguments);
+        }
+
+        private RunDialog? _run;
+
+        /// <summary>The Run box, or the one that is open already.</summary>
+        internal void ShowRun(string command)
+        {
+            Dismiss(giveBack: false);
+            if (_run == null)
+            {
+                _run = new RunDialog(null, command) { Save = _save, WindowStartupLocation = WindowStartupLocation.CenterScreen, Topmost = true };
+                _run.Closed += (_, _) => _run = null;
+                _run.Show();
+            }
+            DesktopNative.GiveKeyboardTo(new WindowInteropHelper(_run).Handle);
+        }
+
+        /// <summary>The tools that open in a window of their own, under the names and other names the title bar's
+        /// search has for them, and every terminal.</summary>
+        private static IReadOnlyList<LauncherTool> Tools()
+        {
+            static LauncherTool Tool(string id, int glyph, string arguments, string? key = null)
+            {
+                var item = ToolSearchCatalog.Items.FirstOrDefault(known => known.Id == id);
+                key ??= item!.LabelKey;
+                return new LauncherTool(id, Text(key), Shell.MainWindow.EnglishText(key), item?.Keywords ?? "", glyph, arguments);
+            }
+            var shells = global::KillerShell.Terminal.TerminalProfileStore.Load().Where(profile => !profile.Hidden && !profile.Elevated)
+                .Select(profile => new LauncherTool("shell:" + profile.Id, profile.Name, "Terminal " + profile.Name, "terminal console shell prompt", 0xE756,
+                    "--terminal-profile " + profile.Resolve().HandoffToken()));
+            return
+            [
+                Tool("newwindow", 0xE78B, "", "Str_Sys_NewWindow"),
+                Tool("terminal", 0xE756, "--terminal-profile " + global::KillerShell.Terminal.TerminalProfileStore.Default().HandoffToken(), "Str_Ks_ScopeTerminal"),
+                Tool("processes", 0xE8FD, "--processes", "Str_TabTitle_Processes"),
+                Tool("performance", 0xE9D9, "--performance"),
+                Tool("storage", 0xEDA2, "--storage"),
+                Tool("registry", 0xE74C, "--registry"),
+                Tool("eventviewer", 0xE81C, "--eventviewer"),
+                Tool("settings", 0xE713, "--settings", "Str_Sys_Settings"),
+                Tool("start", 0xE71D, "", "Str_Taskbar_WindowsStart"),
+                .. shells,
+            ];
+        }
+
+        private static string Text(string key) => Shell.MainWindow.LocStatic(key);
+    }
+}

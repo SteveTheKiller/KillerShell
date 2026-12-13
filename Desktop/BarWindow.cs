@@ -33,6 +33,7 @@ namespace KillerShell.Desktop
         private readonly BarMenu _menu;
         private readonly BarClock _clock;
         private readonly BarTray _tray;
+        private readonly Launcher _launcher;
         private BarShape _shape = null!;
         private IntPtr _handle, _monitor, _before;
         private int _rows = 1;
@@ -47,8 +48,9 @@ namespace KillerShell.Desktop
         private bool _wantOut = true;
         private int _idle;
 
-        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons, TrayStatus status, Action<TaskGroup, TaskGroup, bool> move)
+        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons, TrayStatus status, Launcher launcher, Action<TaskGroup, TaskGroup, bool> move)
         {
+            _launcher = launcher;
             ScreenId = screen.Id;
             _monitor = screen.Handle;
             Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Desktop/BarStyles.xaml") });
@@ -74,7 +76,7 @@ namespace KillerShell.Desktop
             var grain = new Border { IsHitTestVisible = false };
             grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
             grain.SetResourceReference(OpacityProperty, "GrainOpacity");
-            _menu = new BarMenu();
+            _menu = new BarMenu(launcher);
             _clock = new BarClock();
             _tray = new BarTray(status);
             _tray.Covered += () => DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
@@ -134,6 +136,18 @@ namespace KillerShell.Desktop
             DesktopNative.SetForegroundWindow(_handle);
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
         }
+
+        /// <summary>The whole bar, also while it is put away or on its way.</summary>
+        internal DesktopNative.Rect FullPlace => _place;
+
+        internal void ToggleMenu()
+        {
+            Reveal();
+            _menu.Toggle();
+        }
+
+        /// <param name="opensMenu">The Windows key opens the menu, which its button says.</param>
+        internal void ShowKeys(bool opensMenu) => _menu.ToolTip = opensMenu ? "KillerShell (Win)" : "KillerShell";
 
         internal void ShowTray(bool shown)
         {
@@ -196,7 +210,7 @@ namespace KillerShell.Desktop
         /// <summary>Puts the bar away once nothing has needed it for a moment.</summary>
         private void Watch()
         {
-            if (IsMouseOver || IsActive || _tasks.Busy) { _idle = 0; return; }
+            if (IsMouseOver || IsActive || _tasks.Busy || _launcher.IsUp) { _idle = 0; return; }
             if (++_idle < 3) return;
             _watch.Stop();
             Go(false);

@@ -134,6 +134,9 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, true);
                 Assert.Equal(("0", "1"), (App.GetSetting(TaskGroups.Setting), App.GetSetting(BarShape.HidesSetting)));
                 Saves(dialog.TaskbarTray, () => App.GetSetting(TrayLook.Setting) == "1");
+                Assert.Equal((false, false), (dialog.TaskbarWinKey.IsChecked, dialog.TaskbarWinR.IsChecked));   // Windows keeps its keys until asked
+                Saves(dialog.TaskbarWinKey, () => App.GetSetting(WinKeys.MenuSetting) == "1");
+                Saves(dialog.TaskbarWinR, () => App.GetSetting(WinKeys.RunSetting) == "1");
                 Saves(dialog.TaskbarAllWindows,() => App.GetSetting(BarScreens.AllWindowsSetting) == "1");
 
                 // A shape for each monitor. The bars on "three" and "one" are ticked now, and the first of those is picked.

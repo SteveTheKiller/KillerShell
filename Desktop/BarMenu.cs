@@ -5,21 +5,23 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using KillerFamily.Controls;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>The bar's KillerShell button and the card it opens. Everything on the card starts an
-    /// ordinary KillerShell window in a process of its own, so nothing it does can hold up the bar.</summary>
+    /// <summary>The bar's KillerShell button, which opens the KillerShell menu (Launcher.cs). A KillerShell window
+    /// opened from there is a process of its own, so nothing it does can hold up the bar.</summary>
     internal sealed class BarMenu : Button
     {
         private static readonly BitmapSource Art = Artwork();
 
         private readonly Controls.AppIcon _icon = new() { Source = Art };
+        private readonly Launcher _launcher;
         private BarShape _shape = null!;
 
-        internal BarMenu()
+        /// <param name="launcher">The menu. Every bar opens the same one.</param>
+        internal BarMenu(Launcher launcher)
         {
+            _launcher = launcher;
             Content = _icon;
             Padding = new Thickness(0);
             Margin = new Thickness(1);
@@ -28,7 +30,7 @@ namespace KillerShell.Desktop
             AutomationProperties.SetName(this, "KillerShell");
             AutomationProperties.SetAutomationId(this, "BarMenu");
             SetResourceReference(StyleProperty, "BarButton");
-            Click += (_, _) => BarCard.Open(this, _shape, Build);
+            Click += (_, _) => Toggle();
         }
 
         /// <summary>The shell fills the bar at every size, one pixel in from its edges.</summary>
@@ -65,26 +67,10 @@ namespace KillerShell.Desktop
             return shell;
         }
 
-        private static ContextMenu Build(BarCard opened)
-        {
-            var card = CardBuilder.Menu();
-            CardTile Window(int glyph, string key, string arguments)
-                => new(char.ConvertFromUtf32(glyph), Text(key), null, () => { opened.HandOn(); Start("--new-window " + arguments); });
-            card.Items.Add(CardBuilder.Header("KillerShell"));
-            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "KillerShell",
-            [[
-                Window(0xE78B, "Str_Sys_NewWindow", ""),
-                Window(0xE756, "Str_Ks_ScopeTerminal", "--shell powershell"),
-                Window(0xE9D9, "Str_TabTitle_Processes", "--processes"),
-                Window(0xE713, "Str_Sys_Settings", "--settings"),
-                new CardTile(char.ConvertFromUtf32(0xE71D), Text("Str_Taskbar_WindowsStart"), null, () => { opened.HandOn(); DesktopNative.PressWindowsKey(); }),
-            ]]), new Thickness(0)));
-            return card;
-        }
+        /// <summary>Opens the menu as a click does, or puts it away again.</summary>
+        internal void Toggle() => _launcher.Toggle(this, _shape);
 
-        private static string Text(string key) => Shell.MainWindow.LocStatic(key);
-
-        private static void Start(string arguments)
+        internal static void Start(string arguments)
         {
             try
             {

@@ -29,8 +29,12 @@ namespace KillerShell
         private int _historyAt = -1;
         private bool _stepping;
 
+        /// <summary>Saves the last commands. The taskbar's process has its own way to save (Desktop/Bars.cs).</summary>
+        internal Action<string, string> Save { get; set; } = (key, value) => Services.ThemeManager.SetSetting(key, value);
+
         /// <summary>The working folder a launched program starts in: the pane's folder, so "cmd" opens there.</summary>
-        public RunDialog(string? workingFolder)
+        /// <param name="command">What the box opens with, instead of the last command.</param>
+        public RunDialog(string? workingFolder, string command = "")
         {
             InitializeComponent();
             _workingFolder = workingFolder is { Length: > 0 } && Directory.Exists(workingFolder)
@@ -59,7 +63,8 @@ namespace KillerShell
             {
                 Anim.FadeIn(RootBorder);
                 // Windows opens Run on the last command, selected, so Enter repeats it and typing replaces it.
-                if (_history.Count > 0) { _stepping = true; CommandBox.Text = _history[0]; _stepping = false; _historyAt = 0; }
+                if (command.Length > 0) CommandBox.Text = command;
+                else if (_history.Count > 0) { _stepping = true; CommandBox.Text = _history[0]; _stepping = false; _historyAt = 0; }
                 CommandBox.Focus();
                 CommandBox.SelectAll();
             };
@@ -126,7 +131,7 @@ namespace KillerShell
                 CommandBox.SelectAll();
                 return;
             }
-            Services.ThemeManager.SetSetting(HistoryKey, string.Join("\n", Remember(_history, line)));
+            Save(HistoryKey, string.Join("\n", Remember(_history, line)));
             Close();
         }
 

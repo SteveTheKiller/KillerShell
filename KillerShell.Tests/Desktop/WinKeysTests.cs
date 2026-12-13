@@ -1,0 +1,77 @@
+using System.Collections.Generic;
+using System.Linq;
+using KillerShell.Desktop;
+using Xunit;
+
+namespace KillerShell.Tests.Desktop;
+
+/// <summary>What happens to the Windows key and to Win+R, told as the keys going down (+) and up (-).</summary>
+public sealed class WinKeysTests
+{
+    private static readonly Dictionary<string, int> Keys = new()
+    {
+        ["LWin"] = 0x5B, ["RWin"] = 0x5C, ["R"] = 0x52, ["L"] = 0x4C, ["Ctrl"] = 0xA2, ["Shift"] = 0xA0, ["Alt"] = 0xA4,
+    };
+
+    private readonly HashSet<int> _down = [];
+    private readonly WinKeys _keys;
+
+    public WinKeysTests() => _keys = new WinKeys(_down.Contains) { Menu = true, Run = true };
+
+    /// <summary>The answers to a string of key moves. A key's own move isn't in what Windows says is down until after.
+    /// A move in brackets is one that nothing here got to hear of.</summary>
+    private string Type(string moves) => string.Join(" ", moves.Split(' ').Select(move =>
+    {
+        bool missed = move[0] == '(';
+        move = move.Trim('(', ')');
+        int key = Keys[move.Substring(1)];
+        bool press = move[0] == '+';
+        string answer = missed ? "missed" : (press ? _keys.Press(key) : _keys.Release(key)).ToString();
+        if (!press) _down.Remove(key);
+        else if (answer == "Pass") _down.Add(key);   // Windows never hears of a key that was swallowed
+        return answer;
+    }));
+
+    [Theory]
+    [InlineData("+LWin -LWin", "Pass Menu")]
+    [InlineData("+RWin -RWin", "Pass Menu")]
+    [InlineData("+LWin +LWin +LWin -LWin", "Pass Pass Pass Menu")]   // held down, it repeats
+    [InlineData("+LWin +L -L -LWin", "Pass Pass Pass Pass")]
+    [InlineData("+Ctrl +LWin -LWin -Ctrl", "Pass Pass Pass Pass")]
+    [InlineData("+LWin +Shift -Shift -LWin", "Pass Pass Pass Pass")]
+    [InlineData("+LWin +RWin -RWin -LWin", "Pass Pass Pass Pass")]
+    [InlineData("+R -R", "Pass Pass")]
+    public void OnlyTheWindowsKeyByItselfOpensTheMenu(string moves, string answers) => Assert.Equal(answers, Type(moves));
+
+    [Theory]
+    [InlineData("+LWin +R -R -LWin", "Pass Run Swallow Pass")]
+    [InlineData("+LWin +R -LWin -R", "Pass Run Pass Swallow")]
+    [InlineData("+LWin +R +R +R -R -LWin", "Pass Run Swallow Swallow Swallow Pass")]   // held down, it opens one
+    [InlineData("+LWin +R -LWin +R +R -R +R -R", "Pass Run Pass Swallow Swallow Swallow Pass Pass")]   // R held longest types nothing
+    [InlineData("+LWin +R -R +R -R -LWin", "Pass Run Swallow Run Swallow Pass")]
+    [InlineData("+LWin +Shift +R -R -Shift -LWin", "Pass Pass Pass Pass Pass Pass")]   // another shortcut
+    [InlineData("+Ctrl +LWin +R -R -LWin -Ctrl", "Pass Pass Pass Pass Pass Pass")]
+    [InlineData("+Alt +LWin +R -R -LWin -Alt", "Pass Pass Pass Pass Pass Pass")]
+    public void OnlyWinAndROpenTheRunBox(string moves, string answers) => Assert.Equal(answers, Type(moves));
+
+    [Fact]
+    public void WhatHappenedOnTheLockScreenIsForgotten()
+    {
+        // Win+L, and both keys come up where no program can hear them.
+        Assert.Equal("Pass Pass missed missed", Type("+LWin +L (-L) (-LWin)"));
+        Assert.Equal("Pass Menu", Type("+LWin -LWin"));
+        Assert.Equal("Pass Run missed missed", Type("+LWin +R (-R) (-LWin)"));
+        Assert.Equal("Pass Run Swallow Pass", Type("+LWin +R -R -LWin"));
+    }
+
+    [Fact]
+    public void AKeyThatWasNotAskedForStaysWithWindows()
+    {
+        _keys.Menu = false;
+        Assert.Equal("Pass Pass", Type("+LWin -LWin"));
+        Assert.Equal("Pass Run Swallow Pass", Type("+LWin +R -R -LWin"));
+        (_keys.Menu, _keys.Run) = (true, false);
+        Assert.Equal("Pass Pass Pass Pass", Type("+LWin +R -R -LWin"));
+        Assert.Equal("Pass Menu", Type("+LWin -LWin"));
+    }
+}

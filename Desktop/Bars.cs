@@ -19,6 +19,8 @@ namespace KillerShell.Desktop
         private static IOpenWindows _windows = null!;
         private static WindowIcons _icons = null!;
         private static TrayStatus _status = null!;
+        private static Launcher _launcher = null!;
+        private static KeyHook _keys = null!;
         private static DispatcherTimer _settle = null!;
         private static IReadOnlyList<TaskApp> _pins = [];
         private static bool _grouped, _everywhere;
@@ -31,7 +33,15 @@ namespace KillerShell.Desktop
             _windows = new OpenWindows();
             _icons = new WindowIcons();
             _status = new TrayStatus();
+            var apps = new InstalledApps();
+            apps.Refresh();
+            _launcher = new Launcher(apps, App.GetSetting, App.SetSetting);
             _windows.Changed += ShowWindows;
+            _keys = new KeyHook(answer => app.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
+            {
+                if (answer == KeyAnswer.Run) _launcher.ShowRun("");
+                else if (answer == KeyAnswer.Menu) ToggleMenu();
+            })));
 
             // Screens and settings both change in bursts. The last of a burst is the one to act on.
             _settle = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
@@ -100,17 +110,33 @@ namespace KillerShell.Desktop
             foreach (var bar in Open) bar.Place(BarShape.Read(App.GetSetting, bar.ScreenId));
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))
             {
-                var bar = new BarWindow(screen, BarShape.Read(App.GetSetting, screen.Id), _icons, _status, Move);
+                var bar = new BarWindow(screen, BarShape.Read(App.GetSetting, screen.Id), _icons, _status, _launcher, Move);
                 Open.Add(bar);
                 bar.Show();
             }
             bool tray = TrayLook.Shown(App.GetSetting(TrayLook.Setting));
             foreach (var bar in Open) bar.ShowTray(tray);
+
+            // Without a bar there is nowhere to open the menu, and Windows' own has to work.
+            bool menuKey = App.GetSetting(WinKeys.MenuSetting) == "1";
+            foreach (var bar in Open) bar.ShowKeys(menuKey);
+            _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1");
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
             ShowWindows();
             FollowWindowsTaskbar();
+        }
+
+        /// <summary>On the screen being worked on when it has a bar, and the main one's otherwise.</summary>
+        private static void ToggleMenu()
+        {
+            if (Open.Count == 0) return;
+            var here = DesktopNative.ScreenOf(DesktopNative.BoundsOf(DesktopNative.GetForegroundWindow()));
+            string? main = DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id;
+            var bar = Open.FirstOrDefault(bar => DesktopNative.ScreenOf(bar.FullPlace).Equals(here))
+                ?? Open.FirstOrDefault(bar => bar.ScreenId == main) ?? Open[0];
+            bar.ToggleMenu();
         }
 
         /// <summary>Off this thread, because it waits for Explorer's answer.</summary>

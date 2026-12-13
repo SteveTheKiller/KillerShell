@@ -437,13 +437,19 @@
                             <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
+                            <CheckBox x:Name="TaskbarWinKey" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_WinKey}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarWinR" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_WinR}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
                             <CheckBox x:Name="TaskbarTray" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Tray}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>

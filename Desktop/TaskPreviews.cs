@@ -221,13 +221,7 @@ namespace KillerShell.Desktop
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => { if (IsUp) Cloak(false); }));   // once it is drawn
         }
 
-        /// <summary>Out of sight, and out of the pointer's way. The window is never hidden, because WPF sometimes
-        /// draws into one that Windows is still bringing back, and then it stays empty.</summary>
-        private void Cloak(bool away)
-        {
-            int value = away ? 1 : 0;
-            DwmSetWindowAttribute(_handle, 13, ref value, sizeof(int));   // DWMWA_CLOAK
-        }
+        private void Cloak(bool away) => DesktopNative.Cloak(_handle, away);
 
         private Button Cell(OpenWindow window, double width, double scale)
         {
@@ -310,7 +304,6 @@ namespace KillerShell.Desktop
             internal int Visible, ClientAreaOnly;
         }
 
-        [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
         [DllImport("dwmapi.dll")] private static extern int DwmRegisterThumbnail(IntPtr onto, IntPtr of, out IntPtr thumbnail);
         [DllImport("dwmapi.dll")] private static extern int DwmUnregisterThumbnail(IntPtr thumbnail);
         [DllImport("dwmapi.dll")] private static extern int DwmQueryThumbnailSourceSize(IntPtr thumbnail, out PictureSize size);
