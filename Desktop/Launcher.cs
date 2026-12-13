@@ -384,7 +384,7 @@ namespace KillerShell.Desktop
             var picture = new Image { Width = 24, Height = 24 };
             FindIcon(app, TileIcon, icon => picture.Source = icon);
             card.Items.Add(CardBuilder.Header(app.Name, null, picture));
-            CardTile Act(int glyph, string key, bool enabled, Action run) => new(char.ConvertFromUtf32(glyph), Text(key), null, run) { Enabled = enabled };
+            CardTile Act(int glyph, string key, bool enabled, Action run, string? keys = null) => new(char.ConvertFromUtf32(glyph), Text(key), keys, run) { Enabled = enabled };
             CardTile Pin(string setting, TaskApp pinned, string pin, string unpin)
             {
                 bool on = TaskPins.Load(_saved(setting)).Any(other => other.Id == pinned.Id);
@@ -397,8 +397,8 @@ namespace KillerShell.Desktop
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Launcher",
             [
                 [
-                    Act(0xE8A7, "Str_Btn_Open", true, () => Open(new LauncherRow(app.Name, app))),
-                    Act(0xE7EF, "Str_Menu_OpenAdmin", app.IsProgramFile, () => Open(new LauncherRow(app.Name, app), asAdministrator: true)),
+                    Act(0xE8A7, "Str_Btn_Open", true, () => Open(new LauncherRow(app.Name, app)), "Enter"),
+                    Act(0xE7EF, "Str_Menu_OpenAdmin", app.IsProgramFile, () => Open(new LauncherRow(app.Name, app), asAdministrator: true), "Ctrl+Shift+Enter"),
                     Act(0xE838, "Str_Menu_ProcOpenLocation", File.Exists(app.Target), () =>
                     {
                         Dismiss(giveBack: false);

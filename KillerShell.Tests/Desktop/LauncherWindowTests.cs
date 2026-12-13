@@ -184,6 +184,7 @@ public static class LauncherScenario
         var tiles = Inside<ButtonBase>(card).Where(tile => tile.IsVisible).ToList();
         Assert.Equal(5, tiles.Count);
         Assert.Equal(3, tiles.Count(tile => tile.IsEnabled));
+        Assert.Equal(["Enter", "Ctrl+Shift+Enter"], tiles.Select(AutomationProperties.GetAcceleratorKey).Where(keys => keys != ""));
         Press(card, Key.Escape);
         card.IsOpen = false;
         Pump(250);
