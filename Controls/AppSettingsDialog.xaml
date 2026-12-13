@@ -442,6 +442,9 @@
                             </CheckBox>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
+                            <CheckBox x:Name="TaskbarTray" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Tray}" TextWrapping="Wrap"/>
+                            </CheckBox>
                             <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
                             </CheckBox>

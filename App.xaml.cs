@@ -67,6 +67,16 @@ namespace KillerShell
             Controls.DialogChrome.AppName = Services.AppInfo.DisplayName;
             Controls.DialogChrome.WordmarkSplit = 6;
         }
+
+        /// <summary>Card header lines fade at the card's edge, scroll to their end once a second after the card opens,
+        /// and again under the pointer, like a tab title. The taskbar's cards do it too.</summary>
+        internal static void ScrollLongCardTitles()
+            => KillerFamily.Controls.CardBuilder.LineScroll = clip =>
+            {
+                Controls.TabTitleScroll.SetHoverSource(clip, clip);
+                Controls.TabTitleScroll.PlayWhenShown(clip);
+            };
+
         private static readonly string ExeName    = "KillerShell.exe";
         private static readonly string InstallDir = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
@@ -145,13 +155,7 @@ namespace KillerShell
                 return;
             }
 
-            // Card header lines fade at the card's edge, scroll to their end once a second after the card opens,
-            // and again under the pointer, like a tab title.
-            KillerFamily.Controls.CardBuilder.LineScroll = clip =>
-            {
-                Controls.TabTitleScroll.SetHoverSource(clip, clip);
-                Controls.TabTitleScroll.PlayWhenShown(clip);
-            };
+            ScrollLongCardTitles();
             // Every window (dialogs, pickers) takes the family UI face from the active theme unless it
             // sets its own, so no dialog falls back to the system Segoe UI.
             EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler((s, _) =>

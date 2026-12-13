@@ -32,6 +32,7 @@ namespace KillerShell.Desktop
         private readonly TaskStrip _tasks;
         private readonly BarMenu _menu;
         private readonly BarClock _clock;
+        private readonly BarTray _tray;
         private BarShape _shape = null!;
         private IntPtr _handle, _monitor, _before;
         private int _rows = 1;
@@ -46,7 +47,7 @@ namespace KillerShell.Desktop
         private bool _wantOut = true;
         private int _idle;
 
-        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons, Action<TaskGroup, TaskGroup, bool> move)
+        internal BarWindow(DesktopNative.Screen screen, BarShape shape, WindowIcons icons, TrayStatus status, Action<TaskGroup, TaskGroup, bool> move)
         {
             ScreenId = screen.Id;
             _monitor = screen.Handle;
@@ -75,6 +76,8 @@ namespace KillerShell.Desktop
             grain.SetResourceReference(OpacityProperty, "GrainOpacity");
             _menu = new BarMenu();
             _clock = new BarClock();
+            _tray = new BarTray(status);
+            _tray.Covered += () => DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
             _tasks = new TaskStrip(icons, move);
             _tasks.NeedsRows += rows =>
             {
@@ -86,6 +89,7 @@ namespace KillerShell.Desktop
             var row = new DockPanel();
             row.Children.Add(_menu);
             row.Children.Add(_clock);
+            row.Children.Add(_tray);
             row.Children.Add(_tasks);
             var layers = new Grid();
             layers.Children.Add(grain);
@@ -100,7 +104,14 @@ namespace KillerShell.Desktop
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
+            // The tray is docked before the windows' buttons and comes after them.
             KeyboardNavigation.SetTabNavigation(row, KeyboardNavigationMode.Cycle);
+            FrameworkElement[] inOrder = [_menu, _tasks, _tray];
+            for (int i = 0; i < inOrder.Length; i++)
+            {
+                KeyboardNavigation.SetTabIndex(inOrder[i], i);
+                if (i > 0) KeyboardNavigation.SetTabNavigation(inOrder[i], KeyboardNavigationMode.Local);
+            }
             PreviewKeyDown += (_, e) =>
             {
                 if (e.Key != Key.Escape) return;
@@ -122,6 +133,12 @@ namespace KillerShell.Desktop
             if (front != _handle) _before = front;
             DesktopNative.SetForegroundWindow(_handle);
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
+        }
+
+        internal void ShowTray(bool shown)
+        {
+            _tray.Visibility = shown ? Visibility.Visible : Visibility.Collapsed;
+            _tray.Refresh();
         }
 
         /// <summary>The windows on this bar's screen, or on every one, and the pinned programs.</summary>
@@ -159,7 +176,8 @@ namespace KillerShell.Desktop
             SetValue(UprightProperty, shape.Upright);
             DockPanel.SetDock(_menu, shape.Upright ? Dock.Top : Dock.Left);
             DockPanel.SetDock(_clock, shape.Upright ? Dock.Bottom : Dock.Right);
-            _menu.Shape = _tasks.Shape = _clock.Shape = shape;
+            DockPanel.SetDock(_tray, shape.Upright ? Dock.Bottom : Dock.Right);
+            _menu.Shape = _tasks.Shape = _tray.Shape = _clock.Shape = shape;
             _wantOut = true;
             _out = 1;
             _idle = 0;

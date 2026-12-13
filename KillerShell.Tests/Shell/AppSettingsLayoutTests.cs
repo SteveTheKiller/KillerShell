@@ -55,8 +55,8 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
             Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", "TaskbarAllWindows", "TaskbarGroup" });
-            // What each monitor can have of its own sits together, under the monitor it is for. The accent is every bar's.
-            Stack(dialog, new[] { "TaskbarSameAccent", "TaskbarAccents", "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
+            // What each monitor can have of its own sits together, under the monitor it is for. The tray and the accent are every bar's.
+            Stack(dialog, new[] { "TaskbarTray", "TaskbarSameAccent", "TaskbarAccents", "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");

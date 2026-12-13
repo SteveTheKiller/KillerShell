@@ -18,6 +18,7 @@ namespace KillerShell.Desktop
         private static readonly List<BarWindow> Open = [];
         private static IOpenWindows _windows = null!;
         private static WindowIcons _icons = null!;
+        private static TrayStatus _status = null!;
         private static DispatcherTimer _settle = null!;
         private static IReadOnlyList<TaskApp> _pins = [];
         private static bool _grouped, _everywhere;
@@ -26,8 +27,10 @@ namespace KillerShell.Desktop
         internal static void Start(Application app)
         {
             LoadLook();
+            App.ScrollLongCardTitles();
             _windows = new OpenWindows();
             _icons = new WindowIcons();
+            _status = new TrayStatus();
             _windows.Changed += ShowWindows;
 
             // Screens and settings both change in bursts. The last of a burst is the one to act on.
@@ -97,10 +100,12 @@ namespace KillerShell.Desktop
             foreach (var bar in Open) bar.Place(BarShape.Read(App.GetSetting, bar.ScreenId));
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))
             {
-                var bar = new BarWindow(screen, BarShape.Read(App.GetSetting, screen.Id), _icons, Move);
+                var bar = new BarWindow(screen, BarShape.Read(App.GetSetting, screen.Id), _icons, _status, Move);
                 Open.Add(bar);
                 bar.Show();
             }
+            bool tray = TrayLook.Shown(App.GetSetting(TrayLook.Setting));
+            foreach (var bar in Open) bar.ShowTray(tray);
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));

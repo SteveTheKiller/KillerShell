@@ -76,12 +76,26 @@ namespace KillerShell.Desktop
             return EnumDisplaySettings(screen.Device, -1, ref mode) ? (mode.Width, mode.Height) : (screen.Bounds.Width, screen.Bounds.Height);
         }
 
-        /// <summary>Presses and lets go of the Windows key, which is how anything but Explorer opens Start.</summary>
-        internal static void PressWindowsKey()
+        /// <summary>From the registry, because Windows gives an app without a version manifest the number of Windows 8.</summary>
+        internal static bool IsWindows11 { get; } =
+            int.TryParse(Microsoft.Win32.Registry.GetValue(@"HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion", "CurrentBuildNumber", null) as string,
+                out int build) && build >= 22000;
+
+        /// <summary>Presses and lets go of the Windows key, alone or with another, which is how anything but Explorer
+        /// opens Start and the panels beside the clock.</summary>
+        internal static void PressWindowsKey(ushort with = 0)
         {
-            var down = new Input { Type = 1, Key = 0x5B };
-            var up = new Input { Type = 1, Key = 0x5B, Flags = 2 };
-            SendInput(2, [down, up], Marshal.SizeOf(typeof(Input)));
+            static Input Key(ushort key, int flags) => new() { Type = 1, Key = key, Flags = flags };
+            Input[] keys = with == 0 ? [Key(0x5B, 0), Key(0x5B, 2)] : [Key(0x5B, 0), Key(with, 0), Key(with, 2), Key(0x5B, 2)];
+            SendInput(keys.Length, keys, Marshal.SizeOf(typeof(Input)));
+        }
+
+        /// <summary>Puts a window in front although the last click or key went to another program. Windows allows that
+        /// only to the one the last input came from, which a mouse event that does nothing makes this one.</summary>
+        internal static void GiveKeyboardTo(IntPtr window)
+        {
+            SendInput(1, [new Input()], Marshal.SizeOf(typeof(Input)));
+            SetForegroundWindow(window);
         }
 
         internal static long ExtendedStyle(IntPtr window) => GetWindowLongPtr(window, -20).ToInt64();

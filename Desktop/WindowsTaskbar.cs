@@ -176,7 +176,7 @@ namespace KillerShell.Desktop
             return DesktopNative.SHAppBarMessage(message, ref data).ToInt32();
         }
 
-        private static IntPtr Tray() => FindWindow("Shell_TrayWnd", null);
+        internal static IntPtr Tray() => FindWindow("Shell_TrayWnd", null);
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindow(string className, string? title);
         [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);

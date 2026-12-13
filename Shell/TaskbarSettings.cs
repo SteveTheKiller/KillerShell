@@ -66,6 +66,7 @@ namespace KillerShell.Shell
                 App.SetSetting(WindowsTaskbar.Setting, on ? "1" : "0");
                 ShowWindowsTaskbarRow(dlg);
             });
+            Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
@@ -120,6 +121,7 @@ namespace KillerShell.Shell
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
 
             dlg.TaskbarAutoHide.IsChecked = shape.Hides;
+            dlg.TaskbarTray.IsChecked = TrayLook.Shown(App.GetSetting(TrayLook.Setting));
             dlg.TaskbarGroup.IsChecked = App.GetSetting(TaskGroups.Setting) == "1";
 
             // Five themes take an accent. The others are one color already.
