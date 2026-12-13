@@ -114,8 +114,16 @@ namespace KillerShell.Desktop
         {
             if (_status.Battery is not { } battery) return Card(Text("Str_Tray_PowerSettings"), null, [QuickSettings(opened)]);
             return Card(TrayLook.Words(battery, Text), TrayLook.Detail(battery, Text),
-                [QuickSettings(opened), Settings(opened, 0xE7E8, "Str_Tray_PowerSettings", "powersleep")]);
+                [QuickSettings(opened), OurSettings(opened, 0xE7E8, "Str_Tray_PowerSettings", "power")]);
         }
+
+        /// <summary>Opens a page of KillerShell's own PC Settings tab.</summary>
+        private static CardTile OurSettings(BarCard opened, int glyph, string caption, string page)
+            => new(Symbol(glyph), Text(caption), null, () =>
+            {
+                opened.HandOn();
+                BarMenu.Start("--new-window " + Shell.MainWindow.PcSettingsFlag + ":" + page);
+            });
 
         /// <summary>A slider that follows the volume while the card is open. Up, Down and the wheel move it too.</summary>
         private ContextMenu SoundCard(BarCard opened)

@@ -90,9 +90,24 @@ public static class PowerPageScenario
             Views.Save((FrameworkElement)window.Content, $"pcsettings-{locale}-{theme}".ToLowerInvariant());
         }
 
+        // The open tab and the page's bar are one surface in every theme, with the tabs on either end.
         LocaleManager.Apply(Locale.EnUS);
-        ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
+        var seams = new List<string>();
+        foreach (bool bottom in new[] { false, true })
+        {
+            window.SetTabPlacement(bottom, persist: false);
+            foreach (Theme theme in Enum.GetValues(typeof(Theme)))
+            {
+                ThemeManager.Apply(theme);
+                Views.Pump(200);
+                if (TrashPolkaTabSeamScenario.Check(window, window.Pane, tab, bottom, $"pcsettings-join-{theme}-{(bottom ? "bottom" : "top")}") is { } seam) seams.Add(seam);
+            }
+        }
+        Assert.True(seams.Count == 0, string.Join(Environment.NewLine, seams));
+        window.SetTabPlacement(bottom: false, persist: false);
+
+        ThemeManager.Apply(Theme.Dark);
         var tools = (ContextMenu)window.SystemToolsRailBtn.Resources["SystemToolsMenu"];
         window.FillSystemToolsCard(tools, admin: false);
         Views.Show(tools, window, "pcsettings-tools-card");
