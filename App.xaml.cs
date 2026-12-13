@@ -391,6 +391,8 @@ namespace KillerShell
             MainWindow.Show();
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
+            // Only from the window someone lives in: a folder opened after an Exit doesn't bring all of KillerShell back.
+            if (!((AppMainWindow)MainWindow).KeepsNoSessionHere) System.Threading.Tasks.Task.Run(Desktop.TaskbarSwitch.StartIfMissing);
             // The Windows taskbar, when a crash left it hidden. Not at once: at sign-in the keeper starts beside this.
             System.Threading.Tasks.Task.Delay(10000).ContinueWith(_ => Desktop.WindowsTaskbar.PutBackIfNobodyElseWill());
         }

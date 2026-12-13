@@ -102,6 +102,24 @@ namespace KillerShell.Shell
         {
             _editorCloseConfirmed = false;
             _closeConfirmed = false;
+            _exitingFromIcon = false;
+        }
+
+        /// <summary>Closes the KillerShell taskbar. Replaced by tests.</summary>
+        internal static Action CloseTaskbar = Desktop.TaskbarSwitch.CloseUntilNextStart;
+
+        private bool _exitingFromIcon;
+
+        /// <summary>The tray icon asks this before it exits, and so does a Windows session that is ending.</summary>
+        private bool ConfirmTrayExit() => _exitingFromIcon = ConfirmShutdown();
+
+        /// <summary>Exit on the tray icon closes all of KillerShell, its taskbar too. Closing or quitting a window
+        /// doesn't, because the taskbar is what opens the next one.</summary>
+        private void TakeTaskbarAlongOnExit()
+        {
+            var app = Application.Current;
+            app.SessionEnding += (_, _) => _exitingFromIcon = false;   // the taskbar hears about that itself
+            app.Exit += (_, _) => { if (_exitingFromIcon) CloseTaskbar(); };
         }
 
         private bool ConfirmEditorClose()
@@ -135,6 +153,7 @@ namespace KillerShell.Shell
             if (!IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled)
             {
                 _tray.Exit();
+                _exitingFromIcon = false;
                 return;
             }
             _closeConfirmed = true;
@@ -187,7 +206,7 @@ namespace KillerShell.Shell
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
             // Close to system tray: hide before the quit prompt, the tab save or the fade.
-            if (_tray.HideInstead(e)) return;
+            if (_tray.HideInstead(e)) { _exitingFromIcon = false; return; }
 
             // Stage 1: the quit prompt (unless confirmed, remembered, demo, or ELEVATED).
             //

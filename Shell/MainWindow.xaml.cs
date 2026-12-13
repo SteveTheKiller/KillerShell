@@ -38,8 +38,9 @@ namespace KillerShell.Shell
         {
             InitializeComponent();
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc,
-                () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmShutdown,
+                () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmTrayExit,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Shell"));
+            TakeTaskbarAlongOnExit();                            // Session.cs
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, WhatsNewOverlay);
             _about = new Features.About.AboutController(this);   // Features/About

@@ -28,6 +28,7 @@ public sealed class WindowCloseTests
     [Theory]
     [InlineData("window")]
     [InlineData("tray")]
+    [InlineData("tray-exit")]
     [InlineData("two-panes")]
     [InlineData("discard")]
     [InlineData("clean")]
@@ -84,8 +85,10 @@ public static class WindowCloseScenario
             ["EscQuit"] = "quit",
             ["RememberTabs"] = "0",
             ["CheckForUpdatesOnStartup"] = "0",
-            ["CloseToTray"] = trayExit ? "1" : "0"
+            ["CloseToTray"] = scenario.StartsWith("tray", StringComparison.Ordinal) ? "1" : "0"
         };
+        int taskbarsClosed = 0;
+        MainWindow.CloseTaskbar = () => taskbarsClosed++;
         if (scenario.StartsWith("generic", StringComparison.Ordinal)) settings.Remove("EscQuit");
         ThemeManager.GetSetting = key => settings.TryGetValue(key, out string value) ? value : null;
         ThemeManager.SetSetting = (key, value) => settings[key] = value;
@@ -135,6 +138,15 @@ public static class WindowCloseScenario
                 timer.Start();
                 VerifyCanceledCloseKeepsLiveState(window);
                 Assert.False(closed);
+                return;
+            }
+            if (scenario == "tray-exit")
+            {
+                window.Close();
+                Assert.Equal((false, 0), (window.IsVisible, taskbarsClosed));
+                TrayAction("Str_Tray_Exit");
+                Pump(TimeSpan.FromMilliseconds(1000));
+                Assert.True(closed);
                 return;
             }
             editors.Add(NewDocument(window, "LeftPane"));
@@ -197,9 +209,11 @@ public static class WindowCloseScenario
             Pump(TimeSpan.FromMilliseconds(300));
             timer.Stop();
             app.Shutdown();
+            Pump(TimeSpan.FromMilliseconds(100));
             SynchronizationContext.SetSynchronizationContext(originalContext);
             if (dispatcherFailure != null) throw new InvalidOperationException("The window dispatcher failed.", dispatcherFailure);
         }
+        Assert.Equal(scenario == "tray-exit" ? 1 : 0, taskbarsClosed);   // only Exit on the icon closes the KillerShell taskbar too
     }
 
     private static void Click(FrameworkElement root, string name) =>
