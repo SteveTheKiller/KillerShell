@@ -14896,6 +14896,80 @@ Object.assign(window.I18N["ko"], {"f_lang_t": "28개 언어", "f_lang_d": "인�
   });
 })();
 
+/* Undo, redo and invert selection, pausing a copy, and reading a document in the details. Bold names are the app's own. */
+(function () {
+  var keys = ["hx_154", "hx_155", "hx_156"];
+  var t = {
+    "sl": ["Z desno tipko kliknite prazen del mape, da razveljavite zadnje kopiranje, premik, preimenovanje, novo mapo ali brisanje v koš, ali da ga uveljavite znova. Ko so datoteke izbrane, <b>Obrni izbor</b> v istem meniju namesto njih izbere vse druge.",
+      "<b>Začasno ustavi</b> za nekaj časa ustavi kopiranje, premik ali trajno brisanje, <b>Nadaljuj</b> pa nadaljuje z istega mesta.",
+      "Izberite datoteko PDF, .docx, .xlsx ali besedilno datoteko in jo preberite kar tam, ne da bi jo odprli. Pomikajte se po njej, v delovnem zvezku pa izberite list. Office ni treba imeti nameščenega. Pri zelo dolgi datoteki je prikazan samo začetek."],
+    "vi": ["Nhấp chuột phải vào phần trống của thư mục để hoàn tác lần sao chép, di chuyển, đổi tên, tạo thư mục hoặc xóa vào Thùng rác gần nhất, hoặc để làm lại. Khi có tệp đang được chọn, <b>Đảo ngược lựa chọn</b> trong cùng menu sẽ chọn tất cả các tệp còn lại thay cho chúng.",
+      "<b>Tạm dừng</b> giữ lại việc sao chép, di chuyển hoặc xóa vĩnh viễn trong một lúc, và <b>Tiếp tục</b> chạy tiếp từ đúng chỗ đó.",
+      "Chọn một tệp PDF, .docx, .xlsx hoặc tệp văn bản để đọc ngay tại đó mà không cần mở. Cuộn qua nội dung, và chọn trang tính trong sổ làm việc. Không cần cài Office. Tệp rất dài chỉ hiện phần đầu."],
+    "hu": ["Kattintson a jobb gombbal a mappa üres részére az utolsó másolás, áthelyezés, átnevezés, új mappa vagy Lomtárba törlés visszavonásához vagy újbóli végrehajtásához. Ha vannak kijelölt fájlok, ugyanebben a menüben a <b>Kijelölés megfordítása</b> helyettük az összes többit jelöli ki.",
+      "A <b>Szünet</b> egy időre megállítja a másolást, az áthelyezést vagy a végleges törlést, a <b>Folytatás</b> pedig ugyanonnan viszi tovább.",
+      "Jelöljön ki egy PDF-, .docx-, .xlsx- vagy szövegfájlt, és olvassa el ott helyben, megnyitás nélkül. Görgessen végig rajta, munkafüzetben pedig válasszon munkalapot. Az Office telepítése nem szükséges. A nagyon hosszú fájloknak csak az eleje látszik."],
+    "pl": ["Kliknij prawym przyciskiem pustą część folderu, aby cofnąć ostatnie kopiowanie, przeniesienie, zmianę nazwy, nowy folder lub usunięcie do Kosza albo je ponowić. Gdy pliki są zaznaczone, <b>Odwróć zaznaczenie</b> w tym samym menu zaznacza zamiast nich wszystkie pozostałe.",
+      "<b>Wstrzymaj</b> zatrzymuje na jakiś czas kopiowanie, przenoszenie lub trwałe usuwanie, a <b>Wznów</b> kontynuuje od tego samego miejsca.",
+      "Zaznacz plik PDF, .docx, .xlsx lub plik tekstowy, aby przeczytać go na miejscu bez otwierania. Przewijaj go, a w skoroszycie wybierz arkusz. Office nie musi być zainstalowany. Z bardzo długiego pliku widać tylko początek."],
+    "es": ["Haz clic derecho en la parte vacía de una carpeta para deshacer la última copia, movimiento, cambio de nombre, carpeta nueva o eliminación a la Papelera, o para rehacerlo. Con archivos seleccionados, <b>Invertir selección</b>, en el mismo menú, selecciona todos los demás en su lugar.",
+      "<b>Pausar</b> detiene un rato una copia, un movimiento o una eliminación permanente, y <b>Reanudar</b> sigue desde el mismo punto.",
+      "Selecciona un PDF, un archivo .docx o .xlsx o un archivo de texto para leerlo ahí mismo sin abrirlo. Desplázate por él y elige una hoja en un libro. No hace falta tener Office instalado. De un archivo muy largo solo se muestra el principio."],
+    "de": ["Klicken Sie mit der rechten Maustaste auf den leeren Teil eines Ordners, um das letzte Kopieren, Verschieben, Umbenennen, Anlegen eines Ordners oder Löschen in den Papierkorb rückgängig zu machen oder zu wiederholen. Sind Dateien ausgewählt, wählt <b>Auswahl umkehren</b> im selben Menü stattdessen alle anderen aus.",
+      "<b>Anhalten</b> unterbricht ein Kopieren, Verschieben oder endgültiges Löschen für eine Weile, und <b>Fortsetzen</b> macht an derselben Stelle weiter.",
+      "Wählen Sie eine PDF-, .docx-, .xlsx- oder Textdatei aus, um sie gleich dort zu lesen, ohne sie zu öffnen. Scrollen Sie durch den Inhalt, und wählen Sie in einer Arbeitsmappe ein Blatt. Office muss nicht installiert sein. Von einer sehr langen Datei ist nur der Anfang zu sehen."],
+    "fr": ["Faites un clic droit sur la partie vide d'un dossier pour annuler la dernière copie, le dernier déplacement, renommage, nouveau dossier ou envoi à la Corbeille, ou pour le rétablir. Quand des fichiers sont sélectionnés, <b>Inverser la sélection</b>, dans le même menu, sélectionne tous les autres à la place.",
+      "<b>Suspendre</b> arrête pour un moment une copie, un déplacement ou une suppression définitive, et <b>Reprendre</b> continue au même endroit.",
+      "Sélectionnez un fichier PDF, .docx, .xlsx ou texte pour le lire sur place sans l'ouvrir. Faites-le défiler et choisissez une feuille dans un classeur. Office n'a pas besoin d'être installé. Seul le début d'un fichier très long est affiché."],
+    "tr": ["Son kopyalama, taşıma, yeniden adlandırma, yeni klasör veya Geri Dönüşüm Kutusu'na silme işlemini geri almak ya da yinelemek için klasörün boş bir yerine sağ tıklayın. Dosyalar seçiliyken aynı menüdeki <b>Seçimi tersine çevir</b>, onların yerine diğer tüm dosyaları seçer.",
+      "<b>Duraklat</b> kopyalamayı, taşımayı veya kalıcı silmeyi bir süreliğine durdurur, <b>Sürdür</b> ise aynı noktadan devam ettirir.",
+      "Bir PDF, .docx, .xlsx veya metin dosyası seçin ve açmadan hemen orada okuyun. İçinde kaydırın, çalışma kitabında sayfa seçin. Office'in yüklü olması gerekmez. Çok uzun bir dosyanın yalnızca başı gösterilir."],
+    "zh-cn": ["右键单击文件夹的空白处，可以撤销或重做最近一次复制、移动、重命名、新建文件夹或删除到回收站的操作。选中文件时，同一菜单中的<b>反向选择</b>会改为选中其余所有文件。",
+      "<b>暂停</b>可以让复制、移动或永久删除先停一会儿，<b>继续</b>则从停下的地方接着进行。",
+      "选中 PDF、.docx、.xlsx 或文本文件，无需打开即可直接在那里阅读。可以滚动浏览，也可以在工作簿中选择工作表。不需要安装 Office。很长的文件只显示开头部分。"],
+    "zh": ["在資料夾的空白處按右鍵，可以復原或重做最近一次複製、移動、重新命名、新增資料夾或刪除到資源回收筒的動作。選取檔案時，同一個選單中的<b>反向選取</b>會改為選取其餘所有檔案。",
+      "<b>暫停</b>可以讓複製、移動或永久刪除先停一會兒，<b>繼續</b>則從停下的地方接著進行。",
+      "選取 PDF、.docx、.xlsx 或文字檔，不必開啟就能直接在那裡閱讀。可以捲動瀏覽，也可以在活頁簿中選擇工作表。不需要安裝 Office。很長的檔案只會顯示開頭部分。"],
+    "cs": ["Klikněte pravým tlačítkem na prázdnou část složky a vraťte poslední kopírování, přesun, přejmenování, novou složku nebo odstranění do koše, nebo je proveďte znovu. Když jsou vybrané soubory, <b>Obrátit výběr</b> ve stejné nabídce místo nich vybere všechny ostatní.",
+      "<b>Pozastavit</b> na chvíli zastaví kopírování, přesun nebo trvalé odstranění a <b>Pokračovat</b> naváže na stejném místě.",
+      "Vyberte soubor PDF, .docx, .xlsx nebo textový soubor a přečtěte si ho rovnou tam, aniž byste ho otevírali. Můžete jím posouvat a v sešitu vybrat list. Office nemusí být nainstalovaný. U velmi dlouhého souboru je vidět jen začátek."],
+    "ja": ["フォルダーの空いている部分を右クリックすると、直前のコピー、移動、名前の変更、新しいフォルダー、ごみ箱への削除を元に戻したり、やり直したりできます。ファイルを選択しているときは、同じメニューの<b>選択の切り替え</b>で、代わりに残りのファイルがすべて選択されます。",
+      "<b>一時停止</b>でコピー、移動、完全な削除をいったん止め、<b>再開</b>で同じところから続けます。",
+      "PDF、.docx、.xlsx、テキスト ファイルを選択すると、開かずにその場で読めます。スクロールして読み進め、ブックではシートを選べます。Office のインストールは不要です。とても長いファイルは先頭部分だけが表示されます。"],
+    "bn": ["শেষ কপি, সরানো, নাম বদল, নতুন ফোল্ডার বা রিসাইকেল বিনে মোছা ফেরাতে কিংবা আবার করতে ফোল্ডারের ফাঁকা অংশে ডান-ক্লিক করুন। ফাইল নির্বাচিত থাকলে একই মেনুর <b>নির্বাচন উল্টে দিন</b> সেগুলোর বদলে বাকি সব ফাইল নির্বাচন করে।",
+      "<b>বিরতি দিন</b> কপি, সরানো বা স্থায়ীভাবে মোছা কিছুক্ষণের জন্য থামায়, আর <b>আবার চালু করুন</b> একই জায়গা থেকে এগিয়ে নেয়।",
+      "একটি PDF, .docx, .xlsx বা টেক্সট ফাইল নির্বাচন করে না খুলেই সেখানেই পড়ুন। স্ক্রল করে দেখুন, আর ওয়ার্কবুকে শিট বেছে নিন। Office ইনস্টল থাকার দরকার নেই। খুব লম্বা ফাইলের শুধু শুরুর অংশ দেখায়।"],
+    "it": ["Fai clic con il tasto destro sulla parte vuota di una cartella per annullare l'ultima copia, l'ultimo spostamento, cambio di nome, nuova cartella o eliminazione nel Cestino, oppure per ripeterli. Con dei file selezionati, <b>Inverti selezione</b>, nello stesso menu, seleziona invece tutti gli altri.",
+      "<b>Sospendi</b> ferma per un po' una copia, uno spostamento o un'eliminazione definitiva, e <b>Riprendi</b> continua dallo stesso punto.",
+      "Seleziona un file PDF, .docx, .xlsx o di testo per leggerlo lì senza aprirlo. Scorri il contenuto e scegli un foglio in una cartella di lavoro. Non serve avere Office installato. Di un file molto lungo si vede solo l'inizio."],
+    "ru": ["Щёлкните правой кнопкой пустую часть папки, чтобы отменить последнее копирование, перемещение, переименование, создание папки или удаление в корзину либо повторить его. Когда файлы выделены, <b>Обратить выделение</b> в том же меню выделяет вместо них все остальные.",
+      "<b>Пауза</b> на время останавливает копирование, перемещение или безвозвратное удаление, а <b>Продолжить</b> возобновляет его с того же места.",
+      "Выделите файл PDF, .docx, .xlsx или текстовый файл, чтобы прочитать его на месте, не открывая. Прокручивайте его, а в книге выберите лист. Устанавливать Office не нужно. У очень длинного файла показывается только начало."],
+    "kk": ["Соңғы көшіруді, жылжытуды, атын өзгертуді, жаңа қалтаны немесе себетке жоюды болдырмау не қайталау үшін қалтаның бос жерін тінтуірдің оң жақ түймешігімен басыңыз. Файлдар таңдалған кезде сол мәзірдегі <b>Таңдауды керісінше ауыстыру</b> олардың орнына қалғандарының бәрін таңдайды.",
+      "<b>Кідірту</b> көшіруді, жылжытуды немесе біржола жоюды біраз уақытқа тоқтатады, ал <b>Жалғастыру</b> сол жерінен әрі қарай жүргізеді.",
+      "PDF, .docx, .xlsx немесе мәтін файлын таңдап, оны ашпай-ақ сол жерде оқыңыз. Айналдырып қарап шығыңыз, ал жұмыс кітабында парақты таңдаңыз. Office орнатылуы міндетті емес. Өте ұзын файлдың тек басы көрсетіледі."],
+    "uk": ["Клацніть правою кнопкою порожню частину папки, щоб скасувати останнє копіювання, переміщення, перейменування, створення папки чи видалення до кошика або повторити його. Коли файли вибрано, <b>Інвертувати вибір</b> у тому самому меню вибирає замість них усі інші.",
+      "<b>Призупинити</b> на певний час зупиняє копіювання, переміщення чи остаточне видалення, а <b>Продовжити</b> відновлює його з того самого місця.",
+      "Виберіть файл PDF, .docx, .xlsx або текстовий файл, щоб прочитати його на місці, не відкриваючи. Прокручуйте його, а в книзі виберіть аркуш. Встановлювати Office не потрібно. Дуже довгий файл показано лише з початку."],
+    "nb": ["Høyreklikk på den tomme delen av en mappe for å angre den siste kopieringen, flyttingen, navneendringen, nye mappen eller slettingen til papirkurven, eller for å gjøre den om igjen. Når filer er merket, merker <b>Inverter merking</b> på den samme menyen alle de andre i stedet.",
+      "<b>Pause</b> stopper en kopiering, flytting eller permanent sletting en stund, og <b>Fortsett</b> tar den opp igjen på samme sted.",
+      "Merk en PDF-, .docx-, .xlsx- eller tekstfil for å lese den der og da uten å åpne den. Rull gjennom den, og velg et ark i en arbeidsbok. Office trenger ikke å være installert. Av en veldig lang fil vises bare begynnelsen."],
+    "pt": ["Clique com o botão direito na parte vazia de uma pasta para desfazer a última cópia, movimentação, renomeação, nova pasta ou exclusão para a Lixeira, ou para refazê-la. Com arquivos selecionados, <b>Inverter seleção</b>, no mesmo menu, seleciona todos os outros no lugar deles.",
+      "<b>Pausar</b> interrompe por um tempo uma cópia, uma movimentação ou uma exclusão permanente, e <b>Continuar</b> segue do mesmo ponto.",
+      "Selecione um PDF, um arquivo .docx ou .xlsx ou um arquivo de texto para lê-lo ali mesmo, sem abrir. Role o conteúdo e escolha uma planilha na pasta de trabalho. Não é preciso ter o Office instalado. De um arquivo muito longo aparece só o começo."],
+    "sv": ["Högerklicka på den tomma delen av en mapp för att ångra den senaste kopieringen, flytten, namnändringen, nya mappen eller borttagningen till papperskorgen, eller för att göra om den. När filer är markerade markerar <b>Invertera markering</b> på samma meny alla de andra i stället.",
+      "<b>Pausa</b> stoppar en kopiering, flytt eller permanent borttagning en stund, och <b>Fortsätt</b> tar vid på samma ställe.",
+      "Markera en PDF-, .docx-, .xlsx- eller textfil för att läsa den på plats utan att öppna den. Rulla genom den och välj ett blad i en arbetsbok. Office behöver inte vara installerat. Av en mycket lång fil visas bara början."],
+    "ko": ["폴더의 빈 곳을 마우스 오른쪽 단추로 클릭하면 마지막 복사, 이동, 이름 바꾸기, 새 폴더, 휴지통으로 삭제를 실행 취소하거나 다시 실행할 수 있습니다. 파일을 선택한 상태에서는 같은 메뉴의 <b>선택 영역 반전</b>이 대신 나머지 파일을 모두 선택합니다.",
+      "<b>일시 중지</b>는 복사, 이동 또는 영구 삭제를 잠시 멈추고, <b>계속</b>은 멈춘 곳에서 이어 갑니다.",
+      "PDF, .docx, .xlsx 또는 텍스트 파일을 선택하면 열지 않고 그 자리에서 읽을 수 있습니다. 스크롤하며 읽고, 통합 문서에서는 시트를 고르세요. Office를 설치하지 않아도 됩니다. 아주 긴 파일은 앞부분만 표시됩니다."]
+  };
+  Object.keys(t).forEach(function (l) {
+    if (!I18N[l]) return;
+    keys.forEach(function (key, i) { I18N[l][key] = t[l][i]; });
+  });
+})();
+
 /* The taskbar and desktop topic, and PC Settings under the tool tabs. Bold names are the app's own. */
 (function () {
   var chev = "<span class=\"chev\">&#9656;</span>";
