@@ -15,6 +15,16 @@ namespace KillerShell.Controls
 
         public override string ToString() => Label;
 
+        /// <summary>A drive's name in the places list: "D:  Data", or "Local Disk (C:)" for a hard drive
+        /// nobody named. Any other drive without a name shows its letter.</summary>
+        internal static string DriveLabel(string drive, string? volume, System.IO.DriveType type, string localDisk)
+        {
+            string letter = drive.TrimEnd('\\');
+            if (!string.IsNullOrWhiteSpace(volume)) return letter + "  " + volume!.Trim();
+            // The marks keep the colon after the letter inside a right-to-left name.
+            return type == System.IO.DriveType.Fixed ? localDisk + " (" + Services.BidiText.LeftToRight(letter) + ")" : letter;
+        }
+
         /// <summary>True for a user-pinned (removable) entry; drives are dynamic and never pinned.</summary>
         public bool Pinned { get; } = pinned;
 

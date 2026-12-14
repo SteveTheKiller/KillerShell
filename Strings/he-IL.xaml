@@ -120,6 +120,10 @@
     <sys:String x:Key="Str_QA_Documents">מסמכים</sys:String>
     <sys:String x:Key="Str_QA_Downloads">הורדות</sys:String>
     <sys:String x:Key="Str_QA_Pictures">תמונות</sys:String>
+    <sys:String x:Key="Str_QA_Music">מוזיקה</sys:String>
+    <sys:String x:Key="Str_QA_Videos">סרטונים</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">דיסק מקומי</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">קובצי {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">תיקייה אחת למעלה</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(אין תיקיות משנה, לחיצה על בחירה תשתמש בתיקייה הזו)</sys:String>
     <sys:String x:Key="Str_Col_Name">שם</sys:String>

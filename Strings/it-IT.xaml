@@ -111,6 +111,10 @@
     <sys:String x:Key="Str_QA_Documents">Documenti</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Download</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Immagini</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musica</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Video</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Disco locale</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">File {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">Su di una cartella</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(nessuna sottocartella - clicca Seleziona per usare questa cartella)</sys:String>
     <sys:String x:Key="Str_Col_Name">nome</sys:String>

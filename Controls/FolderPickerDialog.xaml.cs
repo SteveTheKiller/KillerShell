@@ -21,7 +21,10 @@ namespace KillerShell
     {
         public string? SelectedPath { get; private set; }
         internal Func<string, CancellationToken, Services.PickerListing?> ReadDirectory { get; set; } = Services.PickerDirectoryReader.Read;
-        internal Func<CancellationToken, (string Label, string Path)[]> ReadDrives { get; set; } = Services.PickerDirectoryReader.ReadDrives;
+        internal Func<CancellationToken, (string Label, string Path)[]> ReadDrives { get; set; } = DrivesNamed(Loc("Str_QA_LocalDisk"));
+        // The name is looked up here, on the window's thread, because the drives are read on a worker.
+        private static Func<CancellationToken, (string Label, string Path)[]> DrivesNamed(string localDisk)
+            => token => Services.PickerDirectoryReader.ReadDrives(localDisk, token);
         internal Func<string, bool> FolderExists { get; set; } = Directory.Exists;
         private readonly Services.PickerWork _navigationWork;
         private readonly Services.PickerWork _sortWork;

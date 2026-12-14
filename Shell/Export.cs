@@ -45,7 +45,7 @@ namespace KillerShell.Shell
 
             var dlg = new FileDialog(FileDialogMode.Save)
             {
-                Filter   = "Text File|*.txt",
+                Filter   = Loc("Str_Pc_TextFiles") + "|*.txt",
                 FileName = $"KillerShell-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.txt",
                 Title    = Loc("Str_Export_TitleTxt")
             };
@@ -84,7 +84,7 @@ namespace KillerShell.Shell
 
             var dlg = new FileDialog(FileDialogMode.Save)
             {
-                Filter   = "CSV File|*.csv",
+                Filter   = string.Format(Loc("Str_FD_FilesOfType"), "CSV") + "|*.csv",
                 FileName = $"KillerShell-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.csv",
                 Title    = Loc("Str_Export_TitleCsv")
             };
@@ -112,7 +112,7 @@ namespace KillerShell.Shell
 
             var dlg = new FileDialog(FileDialogMode.Save)
             {
-                Filter   = "HTML Files|*.html",
+                Filter   = string.Format(Loc("Str_FD_FilesOfType"), "HTML") + "|*.html",
                 FileName = $"KillerShell-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.html",
                 Title    = Loc("Str_Export_TitleHtml")
             };
@@ -141,7 +141,7 @@ namespace KillerShell.Shell
 
             var dlg = new FileDialog(FileDialogMode.Save)
             {
-                Filter = "HTML Files|*.html",
+                Filter = string.Format(Loc("Str_FD_FilesOfType"), "HTML") + "|*.html",
                 FileName = $"KillerShell-Storage-{DateTime.Now.ToString("yyyyMMdd-HHmmss", System.Globalization.CultureInfo.InvariantCulture)}.html",
                 Title = Loc("Str_Export_TitleStorage")
             };

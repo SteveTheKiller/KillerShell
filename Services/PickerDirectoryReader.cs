@@ -19,7 +19,7 @@ namespace KillerShell.Services
     public static class PickerDirectoryReader
     {
         public const int MaximumEntries = 10000;
-        internal static (string Label, string Path)[] ReadDrives(CancellationToken cancellationToken)
+        internal static (string Label, string Path)[] ReadDrives(string localDisk, CancellationToken cancellationToken)
         {
             var places = new List<(string, string)>();
             foreach (var drive in DriveInfo.GetDrives())
@@ -28,8 +28,7 @@ namespace KillerShell.Services
                 try
                 {
                     if (!drive.IsReady) continue;
-                    string label = string.IsNullOrWhiteSpace(drive.VolumeLabel) ? drive.DriveType.ToString() : drive.VolumeLabel.Trim();
-                    places.Add(($"{drive.Name.TrimEnd('\\')}  {label}", drive.RootDirectory.FullName));
+                    places.Add((Controls.PickerPlace.DriveLabel(drive.Name, drive.VolumeLabel, drive.DriveType, localDisk), drive.RootDirectory.FullName));
                 }
                 catch { /* A disconnected drive does not hide the other places. */ }
             }

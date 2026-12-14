@@ -58,10 +58,10 @@ public static class FileDialogWindowScenario
     {
         var dialog = new FileDialog(FileDialogMode.Save)
         {
-            Title = "Save as",
+            Title = Text(owner, "Str_Ed_SaveAs"),
             InitialDirectory = folder,
             FileName = "export.txt",
-            Filter = "Text files|*.txt|All files|*.*",
+            Filter = Text(owner, "Str_Pc_TextFiles") + "|*.txt|" + Text(owner, "Str_Ed_AllFiles") + "|*.*",
             ShowInTaskbar = false,
         };
         Exception? failure = null;
@@ -97,6 +97,14 @@ public static class FileDialogWindowScenario
                 Assert.Contains("‎" + written + "‎", Texts(list));
                 Assert.Equal("‎1 B  |  " + written + "‎", ((TextBlock)dialog.FindName("SelMeta")).Text);
                 Assert.Equal("‎notes.txt‎", ((TextBlock)dialog.FindName("SelName")).Text);
+
+                // Quick Access gives Music and Videos their Windows names; the list shows them in the app's language.
+                var places = (ListBox)dialog.FindName("PlacesList");
+                ShellWindowFixture.PumpUntil(() => places.Items.Count > 0);
+                foreach (var (special, key) in new[] { (Environment.SpecialFolder.MyMusic, "Str_QA_Music"), (Environment.SpecialFolder.MyVideos, "Str_QA_Videos") })
+                    foreach (var place in places.Items.Cast<KillerShell.Controls.PickerPlace>().Where(p => p.Path == Environment.GetFolderPath(special)))
+                        Assert.Equal(Text(dialog, key), place.Label);
+                Assert.DoesNotContain(places.Items.Cast<KillerShell.Controls.PickerPlace>(), place => place.Label.EndsWith("Fixed"));
 
                 RightToLeftWindowScenario.AssertTheScreensLeftEdgeSizesLeft(dialog);
                 RightToLeftWindowScenario.Capture(dialog, name);

@@ -646,15 +646,17 @@ namespace KillerShell.Controls
             {
                 // Collecting the names touches no pinned folder. Each folder's existence is then
                 // checked on its own worker under its own timeout, so one dead share drops only itself.
-                var candidates = await OnStaWorker(() => CollectPlaces(pinnedPaths), ProbeTimeout, "places");
+                string localDisk = Loc("Str_QA_LocalDisk");
+                var candidates = await OnStaWorker(() => CollectPlaces(pinnedPaths, localDisk), ProbeTimeout, "places");
                 found = await KeepExistingPlacesAsync(candidates, PlaceExists, ProbeTimeout);
             }
             catch { found = pinnedPaths.Select(path => ((string?)null, path, true)).ToList(); }
             if (build != _placesBuild) return;
 
+            // Quick Access names its folders in the Windows language, so the standard ones are named here instead.
             Places.Clear();
             foreach (var place in found)
-                Places.Add(new PickerPlace(place.Label ?? LabelFor(place.Path), place.Path, place.Pinned));
+                Places.Add(new PickerPlace(StandardLabel(place.Path) ?? place.Label ?? LabelFor(place.Path), place.Path, place.Pinned));
             SyncPlacesSelection();
         }
 
@@ -671,7 +673,7 @@ namespace KillerShell.Controls
 
         /// <summary>Runs on a worker, so it touches no WPF state; a null label means "name it from the path".
         /// Pinned folders and drive roots come back marked for an existence check, which the caller does.</summary>
-        private static List<(string? Label, string Path, bool Pinned, bool Check)> CollectPlaces(List<string> pinnedPaths)
+        private static List<(string? Label, string Path, bool Pinned, bool Check)> CollectPlaces(List<string> pinnedPaths, string localDisk)
         {
             var found = new List<(string? Label, string Path, bool Pinned, bool Check)>();
             var added = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -686,11 +688,11 @@ namespace KillerShell.Controls
             {
                 foreach (var d in DriveInfo.GetDrives().Where(d => d.IsReady))
                 {
-                    string label;
-                    try { label = string.IsNullOrWhiteSpace(d.VolumeLabel) ? d.DriveType.ToString() : d.VolumeLabel.Trim(); }
-                    catch { label = d.DriveType.ToString(); }
+                    string? volume = null;
+                    try { volume = d.VolumeLabel; }
+                    catch { /* a drive that won't give its name is listed without one */ }
                     if (added.Add(d.RootDirectory.FullName.TrimEnd('\\')))
-                        found.Add(($"{d.Name.TrimEnd('\\')}  {label}", d.RootDirectory.FullName, false, true));
+                        found.Add((PickerPlace.DriveLabel(d.Name, volume, d.DriveType, localDisk), d.RootDirectory.FullName, false, true));
                 }
             }
             catch (IOException) { }
@@ -833,8 +835,16 @@ namespace KillerShell.Controls
             }.Where(p => !string.IsNullOrEmpty(p))];
         }
 
-        /// <summary>Localized label for the five standard folders, plain folder name otherwise.</summary>
+        /// <summary>Localized label for a standard folder, plain folder name otherwise.</summary>
         private static string LabelFor(string path)
+        {
+            string p = path.TrimEnd('\\');
+            var name = Path.GetFileName(p);
+            return StandardLabel(path) ?? (name.Length == 0 ? p : name);
+        }
+
+        /// <summary>The standard folders' names in the app's language, or null for any other folder.</summary>
+        private static string? StandardLabel(string path)
         {
             string p = path.TrimEnd('\\');
             bool Is(string other) => other.Length > 0 &&
@@ -846,9 +856,9 @@ namespace KillerShell.Controls
             if (Is(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads")))
                                                                                        return Loc("Str_QA_Downloads");
             if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyPictures)))   return Loc("Str_QA_Pictures");
-
-            var name = Path.GetFileName(p);
-            return name.Length == 0 ? p : name;
+            if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyMusic)))      return Loc("Str_QA_Music");
+            if (Is(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos)))     return Loc("Str_QA_Videos");
+            return null;
         }
 
         private void PinPlace(string path)

@@ -120,6 +120,10 @@
     <sys:String x:Key="Str_QA_Documents">اسناد</sys:String>
     <sys:String x:Key="Str_QA_Downloads">بارگیری‌ها</sys:String>
     <sys:String x:Key="Str_QA_Pictures">تصاویر</sys:String>
+    <sys:String x:Key="Str_QA_Music">موسیقی</sys:String>
+    <sys:String x:Key="Str_QA_Videos">ویدیوها</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">دیسک محلی</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">فایل‌های {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">یک پوشه بالاتر</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(زیرپوشه‌ای وجود ندارد، برای استفاده از این پوشه روی «انتخاب» کلیک کنید)</sys:String>
     <sys:String x:Key="Str_Col_Name">نام</sys:String>

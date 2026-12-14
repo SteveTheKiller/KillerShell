@@ -120,6 +120,10 @@
     <sys:String x:Key="Str_QA_Documents">المستندات</sys:String>
     <sys:String x:Key="Str_QA_Downloads">التنزيلات</sys:String>
     <sys:String x:Key="Str_QA_Pictures">الصور</sys:String>
+    <sys:String x:Key="Str_QA_Music">الموسيقى</sys:String>
+    <sys:String x:Key="Str_QA_Videos">مقاطع الفيديو</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">القرص المحلي</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">ملفات {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">مستوى أعلى</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(لا توجد مجلدات فرعية، انقر تحديد لاستخدام هذا المجلد)</sys:String>
     <sys:String x:Key="Str_Col_Name">الاسم</sys:String>

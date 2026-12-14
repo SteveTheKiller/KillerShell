@@ -66,6 +66,10 @@
     <sys:String x:Key="Str_QA_Documents">Belgeler</sys:String>
     <sys:String x:Key="Str_QA_Downloads">İndirilenler</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Resimler</sys:String>
+    <sys:String x:Key="Str_QA_Music">Müzik</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videolar</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Yerel Disk</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">{0} dosyaları</sys:String>
     <sys:String x:Key="Str_TT_Up">Bir klasör yukarı</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(alt klasör yok - bu klasörü kullanmak için Seç'e tıklayın)</sys:String>
     <sys:String x:Key="Str_Col_Name">ad</sys:String>

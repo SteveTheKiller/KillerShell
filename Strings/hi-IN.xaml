@@ -120,6 +120,10 @@
     <sys:String x:Key="Str_QA_Documents">दस्तावेज़</sys:String>
     <sys:String x:Key="Str_QA_Downloads">डाउनलोड</sys:String>
     <sys:String x:Key="Str_QA_Pictures">चित्र</sys:String>
+    <sys:String x:Key="Str_QA_Music">संगीत</sys:String>
+    <sys:String x:Key="Str_QA_Videos">वीडियो</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">स्थानीय डिस्क</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">{0} फ़ाइलें</sys:String>
     <sys:String x:Key="Str_TT_Up">एक फ़ोल्डर ऊपर</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(कोई उप-फ़ोल्डर नहीं, इस फ़ोल्डर का उपयोग करने के लिए चुनें पर क्लिक करें)</sys:String>
     <sys:String x:Key="Str_Col_Name">नाम</sys:String>

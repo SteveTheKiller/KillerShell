@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - KillerSearch closes when you open a menu from the keyboard, such as the window menu with Alt+Space, instead of covering it.
 - A folder that is still loading finishes in its own pane when you move to another one.
 - In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, names, sizes and dates read in the right order in the file list, the preview pane, the file picker, the event and process lists and the prompt for a file that already exists, and a file type such as .txt keeps its dot in front. Dragging the side of the file picker or an event's details window resizes that side, not the opposite one.
-- The places list in the file picker fills its pane, whatever size the window was the last time.
+- The places list in the file picker fills its pane, whatever size the window was the last time. Music, Videos and the file types in the export windows are in the app's language, and a hard drive with no name is listed as Local Disk instead of Fixed.
 - A box ticked in App Settings through Narrator or another screen reader saves.
 - Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
 - Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open. It no longer adds a match count under a folder.

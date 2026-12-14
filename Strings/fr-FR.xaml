@@ -66,6 +66,10 @@
     <sys:String x:Key="Str_QA_Documents">Documents</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Téléchargements</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Images</sys:String>
+    <sys:String x:Key="Str_QA_Music">Musique</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Vidéos</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Disque local</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">Fichiers {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">Dossier parent</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(aucun sous-dossier - cliquez sur Sélectionner pour utiliser ce dossier)</sys:String>
     <sys:String x:Key="Str_Col_Name">nom</sys:String>

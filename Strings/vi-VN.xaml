@@ -111,6 +111,10 @@
   <sys:String x:Key="Str_QA_Documents">Tài liệu</sys:String>
   <sys:String x:Key="Str_QA_Downloads">Tệp tải xuống</sys:String>
   <sys:String x:Key="Str_QA_Pictures">Ảnh</sys:String>
+  <sys:String x:Key="Str_QA_Music">Nhạc</sys:String>
+  <sys:String x:Key="Str_QA_Videos">Video</sys:String>
+  <sys:String x:Key="Str_QA_LocalDisk">Ổ đĩa cục bộ</sys:String>
+  <sys:String x:Key="Str_FD_FilesOfType">Tệp {0}</sys:String>
   <sys:String x:Key="Str_TT_Up">Lên một thư mục</sys:String>
   <sys:String x:Key="Str_Dlg_NoSubfolders">(không có thư mục con, bấm Chọn để dùng thư mục này)</sys:String>
   <sys:String x:Key="Str_Col_Name">tên</sys:String>

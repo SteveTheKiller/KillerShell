@@ -92,6 +92,10 @@
     <sys:String x:Key="Str_QA_Documents">Dokumenty</sys:String>
     <sys:String x:Key="Str_QA_Downloads">Stažené soubory</sys:String>
     <sys:String x:Key="Str_QA_Pictures">Obrázky</sys:String>
+    <sys:String x:Key="Str_QA_Music">Hudba</sys:String>
+    <sys:String x:Key="Str_QA_Videos">Videa</sys:String>
+    <sys:String x:Key="Str_QA_LocalDisk">Místní disk</sys:String>
+    <sys:String x:Key="Str_FD_FilesOfType">Soubory {0}</sys:String>
     <sys:String x:Key="Str_TT_Up">O složku výš</sys:String>
     <sys:String x:Key="Str_Dlg_NoSubfolders">(žádné podsložky - kliknutím na Vybrat použijete tuto složku)</sys:String>
     <sys:String x:Key="Str_Col_Name">název</sys:String>
