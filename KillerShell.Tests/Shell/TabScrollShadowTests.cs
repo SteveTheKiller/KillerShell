@@ -342,15 +342,16 @@ public static class PerformanceMinimumWidthScenario
         PaneRender.Pixels(window, "perf-mid-single", out _, out _, out _);
         AssertLabelsFit(window, perf);
 
-        // Single pane, squeezed by a wide folder tree and a narrow window: the page wraps to the
-        // room it gets instead of holding a minimum width (8699069), so it still fills exactly its
-        // slot, nothing scrolls sideways, and every label still fits.
+        // Single pane, squeezed by a wide folder tree and a narrow window: the window stops where the pane
+        // has its least width, and the page wraps to that room instead of holding a minimum of its own
+        // (8699069), so it still fills exactly its slot, nothing scrolls sideways, and every label still fits.
         var tree = (ColumnDefinition)window.FindName("TreeCol");
         tree.Width = new GridLength(420);
         window.UpdateLayout();
         window.Width = 400;
         window.UpdateLayout();
         Settle(window);
+        Assert.InRange(window.PaneHost.ActualWidth, KillerShell.Controls.PaneTiles.LeastPane.Width - 0.5, double.MaxValue);
         Assert.InRange(perf.ActualWidth, pane.PerformanceSlot.ActualWidth - 0.5, pane.PerformanceSlot.ActualWidth + 0.5);
         Assert.Null(FindAncestorScroller(perf, pane.PerformanceHost));
         PaneRender.Pixels(window, "perf-min-single", out _, out _, out _);

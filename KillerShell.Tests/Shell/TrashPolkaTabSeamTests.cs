@@ -43,6 +43,29 @@ public sealed class TabSeamReaderTests
         string? found = TrashPolkaTabSeamScenario.Join(frame, stride, height, join, 0, width, bottom: false);
         Assert.Equal(seam, found != null);
     }
+
+    /// <summary>Colored artwork whose top edge lies at the join, on a surface that is itself no darker than the gray
+    /// ink, as when the orange hexagons begin right under a tab.</summary>
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(8, true)]
+    [InlineData(-8, true)]
+    public void ColorThatBeginsAtTheJoinIsNotASeamAndHidesNone(int pageLevel, bool seam)
+    {
+        const int width = 160, height = 40, join = 20, stride = width * 4;
+        var grain = new Random(7);
+        var frame = new byte[stride * height];
+        for (int y = 0; y < height; y++)
+            for (int x = 0; x < width; x++)
+            {
+                bool color = x < width * 0.6 && y >= join;
+                int level = 54 + grain.Next(-8, 9) + (y >= join ? pageLevel : 0);
+                int[] add = color ? [0, 20, 60] : [0, 0, 0];   // blue, green, red
+                for (int c = 0; c < 3; c++) frame[y * stride + x * 4 + c] = (byte)(level + add[c]);
+            }
+        string? found = TrashPolkaTabSeamScenario.Join(frame, stride, height, join, 0, width, bottom: false);
+        Assert.Equal(seam, found != null);
+    }
 }
 
 /// <summary>
@@ -404,6 +427,7 @@ public static class TrashPolkaHiddenBarSeamScenario
         window.OpenForEditing(text);
         ShellWindowFixture.PumpUntil(() => pane.Active?.Editor != null);
         var editor = pane.Active!;
+        editor.Editor!.Options.HighlightCurrentLine = false;   // the first line lies right under the tab, and its wash is no part of the surface
 
         var switchTo = window.GetType().GetMethod("SwitchToTab", BindingFlags.NonPublic | BindingFlags.Instance)!;
         var failures = new List<string>();
@@ -757,13 +781,21 @@ public static class TrashPolkaTabSeamScenario
         bool Inked(int x, int offset)
         {
             int i = Math.Max(0, Math.Min(height - 1, seam + offset * into)) * stride + x * 4;
-            int high = Math.Max(frame[i], Math.Max(frame[i + 1], frame[i + 2]));
-            int low = Math.Min(frame[i], Math.Min(frame[i + 1], frame[i + 2]));
-            return high > 48 || high - low > 14;
+            return Math.Max(frame[i], Math.Max(frame[i + 1], frame[i + 2])) > 48 || Colored(x, offset);
+        }
+        bool Colored(int x, int offset)
+        {
+            int i = Math.Max(0, Math.Min(height - 1, seam + offset * into)) * stride + x * 4;
+            return Math.Max(frame[i], Math.Max(frame[i + 1], frame[i + 2]))
+                 - Math.Min(frame[i], Math.Min(frame[i + 1], frame[i + 2])) > 14;
         }
         int[] near = [.. tabRows.Concat(read).Concat(pageSide).Distinct()];
         var bare = columns.Where(x => !near.Any(o => Inked(x, o))).ToArray();
+        // A surface lighter than that has no bare columns, and there the ones without color stand in for them. Artwork
+        // in the accent color that begins at the join would otherwise read as a lighter page.
+        var plain = columns.Where(x => !near.Any(o => Colored(x, o))).ToArray();
         if (bare.Length >= (right - left) / 4) columns = bare;
+        else if (plain.Length >= (right - left) / 4) columns = plain;
         double step = Median(columns.Select(x => pageSide.Average(o => At(x, o)) - tabRows.Average(o => At(x, o))));
         // Ink that crosses most columns somewhere near the join leaves too few of them bare from end to end, and ink
         // that stops there then reads as a step. The bare pixels of each side say whether the surface itself changes.

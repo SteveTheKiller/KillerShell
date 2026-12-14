@@ -53,6 +53,7 @@ namespace KillerShell.Shell
             // The tab tuck follows the monitor's scaling, known once the window is on screen and again when it
             // moves to another monitor (Tiling.SetPaneMargin, KillerUI TabTuck).
             Loaded += (_, _) => ApplyPaneMargins();
+            Loaded += (_, _) => WatchTileRoom();                 // Tiling.cs
             DpiChanged += (_, _) => ApplyPaneMargins();
             UpdateThemeSwatchSelection();                        // ThemeFlyout.cs
             UpdateAccentStrip(animate: false);

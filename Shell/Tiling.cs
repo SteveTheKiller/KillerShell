@@ -266,19 +266,17 @@ namespace KillerShell.Shell
         {
             var own = _windowMinimum ??= new Size(MinWidth, MinHeight);
             double width = own.Width, height = own.Height;
-            if (Tiled)
-            {
-                var panes = PaneHost.Tree.Minimum(PaneTiles.Least, PaneTiles.Gap);
-                double frame = RootGrid.Margin.Left + RootGrid.Margin.Right
-                             + WindowFrame.BorderThickness.Left + WindowFrame.BorderThickness.Right;
-                width = Math.Max(width, (PaneChromeWidth() + panes.Width) * _appScale + frame);
-                if (PaneHost.ActualHeight > 0)
-                    height = Math.Max(height, ActualHeight - PaneHost.ActualHeight * _appScale + panes.Height * _appScale);
-                // Never past the screen. A layout that cannot fit, at a large text size say, shares what there is.
-                var work = MonitorWorkAreaDip();
-                width = Math.Max(own.Width, Math.Min(width, work.Width));
-                height = Math.Max(own.Height, Math.Min(height, work.Height));
-            }
+            // One pane as well: beside a wide sidebar the window's own minimum leaves it too little.
+            var panes = PaneHost.Tree.Minimum(PaneTiles.Least, PaneTiles.Gap);
+            double frame = RootGrid.Margin.Left + RootGrid.Margin.Right
+                         + WindowFrame.BorderThickness.Left + WindowFrame.BorderThickness.Right;
+            width = Math.Max(width, (PaneChromeWidth() + panes.Width) * _appScale + frame);
+            if (PaneHost.ActualHeight > 0)
+                height = Math.Max(height, ActualHeight - PaneHost.ActualHeight * _appScale + panes.Height * _appScale);
+            // Never past the screen. A layout that cannot fit, at a large text size say, shares what there is.
+            var work = MonitorWorkAreaDip();
+            width = Math.Max(own.Width, Math.Min(width, work.Width));
+            height = Math.Max(own.Height, Math.Min(height, work.Height));
             if (Math.Abs(MinWidth - width) > 0.5) MinWidth = width;
             if (Math.Abs(MinHeight - height) > 0.5) MinHeight = height;
         }
@@ -289,11 +287,10 @@ namespace KillerShell.Shell
         // The sidebar, the search panel and the text size all change what the window needs around the panes.
         private void WatchTileRoom()
         {
-            if (_watchingTileRoom || !Tiled) return;
+            if (_watchingTileRoom) return;
             _watchingTileRoom = true;
             ScaleHost.LayoutUpdated += (_, _) =>
             {
-                if (!Tiled) return;
                 double width = PaneChromeWidth() * _appScale, height = ActualHeight - PaneHost.ActualHeight * _appScale;
                 if (Math.Abs(width - _tileChromeWidth) <= 1 && Math.Abs(height - _tileChromeHeight) <= 1) return;
                 _tileChromeWidth = width;

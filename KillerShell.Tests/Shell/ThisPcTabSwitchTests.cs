@@ -27,6 +27,8 @@ public static class ThisPcTabSwitchScenario
 {
     public static void Run()
     {
+        // This PC lists phones and cameras too, so whatever is plugged into this computer stays out of the count.
+        MainWindow.Devices = new PretendDevices { Plugged = false };
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
         var left = (FilePane)window.FindName("LeftPane");
