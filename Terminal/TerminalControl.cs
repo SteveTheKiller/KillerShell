@@ -707,7 +707,9 @@ namespace KillerShell.Terminal
             if (fade != null) dc.Pop();
 
             if (_palette.Scanlines) DrawScanlines(dc);
-            DrawEdgeShadows(dc, rect, topCue, bottomCue);
+            // The text fades by the same amount on every theme; only the shadow is gentler on Light.
+            double shade = TryFindResource("EdgeShadowOpacity") is double s ? s : 1.0;
+            DrawEdgeShadows(dc, rect, topCue * shade, bottomCue * shade);
         }
 
         // The kit's ScrollTopCue gradient, which Controls.xaml writes inline rather than as a resource.

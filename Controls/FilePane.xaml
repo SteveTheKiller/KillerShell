@@ -110,7 +110,7 @@
                    top, where the list's own cue draws it. -->
               <Border x:Name="TabScrollShadow" Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="30"
                       IsHitTestVisible="False" VerticalAlignment="Top" Visibility="Collapsed"
-                      Opacity="{DynamicResource EdgeFadeOpacity}">
+                      Opacity="{DynamicResource EdgeShadowOpacity}">
                   <Border.Background>
                       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                           <GradientStop Color="#00000000" Offset="0"/>

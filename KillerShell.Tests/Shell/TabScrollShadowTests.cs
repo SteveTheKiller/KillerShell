@@ -151,6 +151,50 @@ internal static class PaneRender
     }
 }
 
+public sealed class ScrollShadowStrengthTests
+{
+    [Fact]
+    public Task TheScrollShadowIsGentleOnLightAndFullOnDark()
+        => RuntimeComponentProcess.Run(nameof(ScrollShadowStrengthScenario));
+}
+
+/// <summary>
+/// The shared scroll shadow drawn over white, without a window. Black at half strength suits a
+/// dark page but turned Light's pale one mid-gray.
+/// </summary>
+public static class ScrollShadowStrengthScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            foreach (string cue in new[] { "ScrollTopCue", "ScrollBottomCue", "ScrollLeftCue", "ScrollRightCue" })
+            {
+                Assert.InRange(Darkest(app, Theme.Light, cue), 195, 220);
+                Assert.InRange(Darkest(app, Theme.Dark, cue), 120, 140);
+                Assert.Equal(255, Darkest(app, Theme.SE98, cue));
+            }
+        }
+        finally { app.Shutdown(); }
+    }
+
+    private static int Darkest(Application app, Theme theme, string cue)
+    {
+        ThemeManager.Apply(theme);
+        var page = new Grid { Width = 80, Height = 80, Background = Brushes.White };
+        page.Children.Add(new Border { Style = (Style)app.FindResource(cue) });
+        page.Measure(new Size(80, 80));
+        page.Arrange(new Rect(0, 0, 80, 80));
+        page.UpdateLayout();
+        var shot = new RenderTargetBitmap(80, 80, 96, 96, PixelFormats.Pbgra32);
+        shot.Render(page);
+        var pixels = new byte[80 * 80 * 4];
+        shot.CopyPixels(pixels, 80 * 4, 0);
+        return Enumerable.Range(0, 80 * 80).Min(i => (int)pixels[i * 4]);
+    }
+}
+
 public static class TabScrollShadowScenario
 {
     public static void Run()

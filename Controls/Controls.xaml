@@ -2722,11 +2722,12 @@
          span the scrollbar column and row and the bars draw above them, so the shadow runs
          underneath the scrollbars out to the pane edges. List spacing belongs in the
          ScrollViewer's Padding, inside the scrolling content, so the shadow is not inset by it.
-         EdgeFadeOpacity is 0 on 98SE, which has no shadows. -->
+         EdgeShadowOpacity is the shadow's strength: full by default, less on Light, whose pale
+         page the same black turned mid-gray, and 0 on 98SE, which has no shadows. -->
     <kui:ScrollEdgeVisibilityConverter x:Key="ScrollEdgeVisibility"/>
     <Style x:Key="ScrollCueBase" TargetType="Border">
         <Setter Property="IsHitTestVisible" Value="False"/>
-        <Setter Property="Opacity" Value="{DynamicResource EdgeFadeOpacity}"/>
+        <Setter Property="Opacity" Value="{DynamicResource EdgeShadowOpacity}"/>
         <Setter Property="Panel.ZIndex" Value="99"/>
     </Style>
     <!-- The top cue draws no rule of its own: under a content border, a 1px rule along the
