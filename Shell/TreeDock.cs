@@ -86,12 +86,20 @@ namespace KillerShell.Shell
                 hint.HorizontalAlignment = side;
         }
 
-        // The rail's right-click card: which side the tree docks to. Its buttons keep their own.
+        // The rail's right-click card: which side the tree docks to, or the window's own menu in compact mode. Its
+        // buttons keep their own.
         private void Rail_MouseRightButtonUp(object sender, MouseButtonEventArgs e)
         {
             for (var node = e.OriginalSource as DependencyObject; node != null && !ReferenceEquals(node, sender);
                  node = node is Visual ? VisualTreeHelper.GetParent(node) : LogicalTreeHelper.GetParent(node))
                 if (node is ButtonBase) return;
+
+            if (Compact)   // CompactMode.cs: the rail stands in for the title bar
+            {
+                e.Handled = true;
+                ShowSystemMenu(PointToScreen(e.GetPosition(this)));   // SystemMenu.cs
+                return;
+            }
 
             // A small strip card: one checked tile per side, the one in use lit, with the kit's side glyphs
             // (SidebarSide.TileGlyph: MDL2 DockLeft and DockRight).

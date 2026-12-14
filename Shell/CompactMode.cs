@@ -8,9 +8,10 @@ using System.Windows.Media.Animation;
 // Compact mode: a window without its title bar and footer. Partial of MainWindow.
 //
 // Both slide shut and open like the menu bar does (MenuBar.cs). Each window has its own, remembered with its other
-// view settings. The tab strips stay, even for a single tab, and what they leave empty stands in for the title bar:
-// it drags the window, a double click maximizes it, and a right click opens the window's menu, where Compact mode is
-// switched off again. The title bar comes back for as long as a search box in it is open.
+// view settings. The empty parts of the tab strips and of the icon rail stand in for the title bar: they drag the
+// window, a double click maximizes it, and a right click opens the window's menu, where Compact mode is switched off
+// again. A pane with a single tab has no strip, and the rail is always there. The title bar comes back for as long as
+// a search box in it is open.
 namespace KillerShell.Shell
 {
     public partial class MainWindow
@@ -22,9 +23,6 @@ namespace KillerShell.Shell
             "TitleAway", typeof(double), typeof(MainWindow), new PropertyMetadata(0.0, (w, _) => ((MainWindow)w).ApplyCompactSlide()));
         private static readonly DependencyProperty FooterAwayProperty = DependencyProperty.Register(
             "FooterAway", typeof(double), typeof(MainWindow), new PropertyMetadata(0.0, (w, _) => ((MainWindow)w).ApplyCompactSlide()));
-
-        // The strips growing or shrinking right now, and how tall each one is when it is all there.
-        private readonly Dictionary<FilePane, double> _loneStrips = [];
 
         internal bool Compact { get; private set; }
 
@@ -45,41 +43,8 @@ namespace KillerShell.Shell
         private void SetCompactMode(bool compact, bool animate)
         {
             Compact = compact;
-            UpdateTabBar();   // Tabs.cs: a single tab shows its strip
-            if (animate && Services.WindowsMotion.Allowed) HoldLoneStrips();
             SyncCompactBars(animate);
             ApplyCompactSlide();
-        }
-
-        /// <summary>A strip that is only there for compact mode grows as the title bar leaves, so the page under it
-        /// glides from one to the other. Its content keeps its full height meanwhile.</summary>
-        private void HoldLoneStrips()
-        {
-            UpdateLayout();
-            foreach (var pane in AllPanes)
-            {
-                if (!pane.IsVisible || ShowsTabBar(pane.Tabs.Count) || _loneStrips.ContainsKey(pane)) continue;
-                _loneStrips[pane] = pane.TabBar.ActualHeight;
-                FreezeBarContent(pane.TabBar);   // MenuBar.cs
-                pane.TabBar.ClipToBounds = true;
-            }
-        }
-
-        private void SizeLoneStrips()
-        {
-            if (FooterAway != (Compact ? 1 : 0))
-            {
-                foreach (var strip in _loneStrips) strip.Key.TabBar.Height = strip.Value * FooterAway;
-                return;
-            }
-            foreach (var pane in _loneStrips.Keys)
-            {
-                ThawBarContent(pane.TabBar);
-                pane.TabBar.ClearValue(ClipToBoundsProperty);
-                pane.TabBar.SetResourceReference(HeightProperty, "TabBandHeight");
-            }
-            _loneStrips.Clear();
-            if (!Compact) UpdateTabBar();
         }
 
         /// <summary>Puts the bars where they belong now. The search boxes call it as they open and close.</summary>
@@ -112,7 +77,6 @@ namespace KillerShell.Shell
 
         private void ApplyCompactSlide()
         {
-            SizeLoneStrips();
             SyncTitleBarMetrics();   // Chrome.Extras.cs
             SyncTitleTabs();         // TitleTabs.cs
         }
@@ -136,7 +100,13 @@ namespace KillerShell.Shell
             }
         }
 
-        // ---- The empty part of a tab strip, in place of the title bar ----
+        // ---- The empty parts of the rail and of a tab strip, in place of the title bar ----
+
+        // The rail's buttons keep their own presses.
+        private void Rail_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (Compact) LogoBar_MouseLeftButtonDown(sender, e);   // AppScale.cs
+        }
 
         private void WireCompactStrip(FilePane pane)
         {

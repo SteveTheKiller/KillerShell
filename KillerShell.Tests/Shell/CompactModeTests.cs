@@ -49,7 +49,7 @@ public static class CompactModeScenario
         ((FrameworkElement)window.FindName("ElevatedTag")).Visibility = Visibility.Collapsed;
         PaneTiling.Settle(window);
 
-        // A lone tab has no strip until the window needs one to be moved by.
+        // A lone tab has no strip, in compact mode either.
         Assert.Equal(Visibility.Collapsed, window.Pane.TabBar.Visibility);
         RoundTrip(window);
         Assert.Equal(Visibility.Collapsed, window.Pane.TabBar.Visibility);
@@ -189,11 +189,18 @@ public static class CompactModeScenario
         Assert.Equal(0, WindowChrome.GetWindowChrome(window).CaptionHeight, 1);
         var content = (FrameworkElement)window.Content;
         Rect strip = Place(window, window.Pane.TabBar), tiles = Place(window, ShellWindowFixture.Tiles(window));
-        Assert.Equal(Visibility.Visible, window.Pane.TabBar.Visibility);
-        Assert.True(strip.Top is > -1 and < 12, "strip " + strip);
+        // Each pane shows its tabs only when it has more than one, and starts at the top of the window either way.
+        foreach (var pane in ShellWindowFixture.Tiles(window).Tree.Panes)
+            Assert.Equal(pane.Tabs.Count > 1, pane.TabBar.Visibility == Visibility.Visible);
+        bool strips = window.Pane.TabBar.Visibility == Visibility.Visible;
+        Rect top = strips ? strip : Place(window, window.Pane.ResultsPane);
+        Assert.True(top.Top is > -1 and < 12, "top " + top);
         Assert.True(content.ActualHeight - tiles.Bottom is > -1 and < 12, "panes " + tiles + " of " + content.ActualHeight);
 
-        // There is an empty part of the strip to take hold of, and it answers the mouse itself.
+        // The window is moved by the empty part of the icon rail, and of a strip where there is one.
+        Rect rail = Place(window, Part(window, "IconRail"));
+        Assert.Same(Part(window, "IconRail"), content.InputHitTest(new Point(rail.Left + rail.Width / 2, rail.Top + rail.Height * 0.3)));
+        if (!strips) return;
         Rect tabs = Place(window, window.Pane.TabStripHost), button = Place(window, window.Pane.NewTabBtn);
         double grip = window.Pane.TabOverflowBtn.IsVisible ? 0 : button.Left - tabs.Right;
         if (grip <= 4) return;

@@ -71,7 +71,7 @@ namespace KillerShell.Shell
 
         private void UpdateTabBarInPane()
         {
-            bool show = Compact || FooterAway > 0 || ShowsTabBar(Pane.Tabs.Count);   // CompactMode.cs: it stands in for the title bar
+            bool show = ShowsTabBar(Pane.Tabs.Count);
             Pane.TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
             if (!HasLoneTabGrip(Pane)) PutGripAway(Pane);
 

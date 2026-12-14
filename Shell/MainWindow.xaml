@@ -742,7 +742,8 @@
                  sidebars, and a bottom stack of feature toggles. Everything is centered with
                  no lean, so each glyph has the same space to the grab handle as to the pane. With the tree on the right the row mirrors and the rail
                  stays on the tree's lip (TreeDock.cs); right-click picks the side. -->
-            <Grid Grid.Column="1" Background="Transparent" MouseRightButtonUp="Rail_MouseRightButtonUp">
+            <Grid x:Name="IconRail" Grid.Column="1" Background="Transparent" MouseRightButtonUp="Rail_MouseRightButtonUp"
+                  MouseLeftButtonDown="Rail_MouseLeftButtonDown">
                 <!-- Collapses THIS sidebar - the tree - and nothing else, exactly like
                      KillerNotes. The tree is the sidebar's default content, so it needs no
                      separate rail icon; the search panel on the far right is not this
