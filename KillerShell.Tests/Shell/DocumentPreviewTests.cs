@@ -131,6 +131,25 @@ public static class DocumentPreviewScenario
         }
         ThemeManager.Apply(Theme.Dark);
 
+        // At a larger app size, a page is drawn again at that size instead of being stretched.
+        foreach (double scale in new[] { 1.1, 1.25 })
+        {
+            fixture.Window.ApplyAppScale(scale);
+            foreach (string name in new[] { "Paper.pdf", "Budget.xlsx", "Letter.docx" })
+            {
+                Select(name);
+                Until(() => name switch
+                {
+                    "Paper.pdf" => Pages().Count > 0 && Pages().All(page => page.Source is BitmapSource drawn && drawn.PixelWidth >= OnScreen(page) - 1),
+                    "Budget.xlsx" => Words().Contains("Rent"),
+                    _ => Words().Contains("First"),
+                });
+                Views.Pump(500);
+                Views.Save((FrameworkElement)fixture.Window.Content, $"preview-{Path.GetExtension(name).Substring(1)}-{scale * 100:0}");
+            }
+        }
+        fixture.Window.ApplyAppScale(1);
+
         // Nothing holds on to a file that has been read.
         foreach (string file in Directory.GetFiles(folder)) File.Delete(file);
 
@@ -142,6 +161,7 @@ public static class DocumentPreviewScenario
 
         void Until(Func<bool> met) => Thumbs.Until(() => pane.DetailsDocument.IsVisible && met(), 40);
         ScrollViewer Scroll() => Inside<ScrollViewer>(pane.DetailsDocument).First(each => each.TemplatedParent is ItemsControl and not ComboBox);
+        static double OnScreen(Image page) => Math.Abs(page.PointToScreen(new Point(page.ActualWidth, 0)).X - page.PointToScreen(new Point(0, 0)).X);
         // How far a piece of text starts from the left edge of the list on screen, whichever way the window reads.
         double Left(string words)
         {
