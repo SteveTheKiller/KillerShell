@@ -813,6 +813,9 @@ namespace KillerShell
         /// <summary>The picture of a video or document the details strip is waiting for (Shell/DetailsPane.cs).</summary>
         internal Services.HelperTicket<System.Windows.Media.Imaging.BitmapSource>? DetailsThumbnail;
 
+        /// <summary>The document it is waiting for, which takes the picture's place.</summary>
+        internal Services.HelperTicket<Services.PreviewDocument>? DetailsReading;
+
         /// <summary>Whether THIS pane's details strip is currently showing its thin collapsed
         /// line - per pane, not per window, since each pane tracks its own selection (Shell/
         /// DetailsPane.cs SyncDetailsPaneCollapse).</summary>

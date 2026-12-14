@@ -71,22 +71,24 @@ namespace KillerShell.Services
             return (attributes & (FileAttributes.Offline | RecallOnOpen | RecallOnDataAccess)) != 0;
         }
 
-        private protected override bool TryRead(BinaryReader from, out BitmapSource? answer)
+        private protected override bool TryRead(BinaryReader from, out BitmapSource? answer) => TryRead(from, LargestSide, out answer);
+
+        internal static bool TryRead(BinaryReader from, int largest, out BitmapSource? answer)
         {
             answer = null;
             int width = from.ReadInt32();
             if (width == 0) return true;
             int height = from.ReadInt32();
-            if (width is < 1 or > LargestSide || height is < 1 or > LargestSide) return false;
-            answer = Picture(width, height, from.ReadBytes(width * height * 4));
+            if (width < 1 || width > largest || height < 1 || height > largest) return false;
+            answer = Picture(width, height, from.ReadBytes(width * height * 4), largest);
             return answer != null;
         }
 
         /// <summary>Four bytes a pixel, blue first, top row first. Some handlers leave the transparency byte at zero
         /// all the way through, which means solid, not invisible.</summary>
-        internal static BitmapSource? Picture(int width, int height, byte[] pixels)
+        internal static BitmapSource? Picture(int width, int height, byte[] pixels, int largest = LargestSide)
         {
-            if (width is < 1 or > LargestSide || height is < 1 or > LargestSide || pixels.Length != width * height * 4) return null;
+            if (width < 1 || width > largest || height < 1 || height > largest || pixels.Length != width * height * 4) return null;
             bool anyAlpha = false, straight = false;
             for (int at = 0; at < pixels.Length; at += 4)
             {

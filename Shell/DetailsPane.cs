@@ -143,6 +143,7 @@ namespace KillerShell.Shell
             var content = pane.DetailsPaneContent;
             content.MinHeight = 0;
             pane.DetailsPreviewHost.MaxHeight = right ? 320 : double.PositiveInfinity;
+            pane.DetailsPreviewHost.Height = double.NaN;
             pane.DetailsPreviewHost.VerticalAlignment = right ? VerticalAlignment.Top : VerticalAlignment.Stretch;
             content.RowDefinitions[0].Height = right ? GridLength.Auto : new GridLength(1, GridUnitType.Star);
             content.RowDefinitions[1].Height = new GridLength(right ? 16 : 0);
@@ -286,6 +287,8 @@ namespace KillerShell.Shell
             double preferred = Math.Max(DetailsPreviewMinWidth, stripHeight * DetailsPreviewWidthRatio);
 
             double totalContentWidth = pane.DetailsPaneContent.ActualWidth;
+            // A document is there to be read, so it gets half of a wide strip however low that is.
+            if (pane.DetailsDocument.IsShowing) preferred = Math.Max(preferred, totalContentWidth / 2);
             double max = totalContentWidth > 0
                 ? Math.Max(DetailsPreviewMinWidth, totalContentWidth - DetailsFieldsMinWidth - DetailsPaneDividerWidth)
                 : preferred;   // before the first layout pass there is nothing real to measure against
@@ -411,9 +414,15 @@ namespace KillerShell.Shell
             {
                 double width = ClampDetailsPaneWidth(pane, pane.DetailsPaneWidth);
                 if (Math.Abs(pane.DetailsPane.Width - width) > 0.5) pane.DetailsPane.Width = width;
-                double previewHeight = Math.Max(120, Math.Min(320, width - 28));
+                // A picture keeps to a square, and a document takes whatever the fields leave.
+                bool document = pane.DetailsDocument.IsShowing;
+                double previewHeight = document
+                    ? Math.Max(240, Math.Floor(pane.DetailsScroll.ViewportHeight - pane.DetailsFieldsGrid.ActualHeight
+                        - pane.DetailsPaneContent.RowDefinitions[1].Height.Value - pane.DetailsPaneContent.Margin.Top - pane.DetailsPaneContent.Margin.Bottom))
+                    : Math.Max(120, Math.Min(320, width - 28));
                 if (Math.Abs(pane.DetailsPreviewHost.MaxHeight - previewHeight) > 0.5)
                     pane.DetailsPreviewHost.MaxHeight = previewHeight;
+                pane.DetailsPreviewHost.Height = document ? previewHeight : double.NaN;
                 return;
             }
             ApplyDetailsPreviewWidth(pane, pane.DetailsPane.ActualHeight);
@@ -479,6 +488,10 @@ namespace KillerShell.Shell
             int gen = ++pane.DetailsGen;   // invalidates any async stat/decode already in flight
             pane.DetailsThumbnail?.Cancel();
             pane.DetailsThumbnail = null;
+            pane.DetailsReading?.Cancel();
+            pane.DetailsReading = null;
+            pane.DetailsDocument.Clear();
+            pane.DetailsPreviewHost.Height = double.NaN;
 
             pane.DetailsMetadataRows.Children.Clear();
             pane.DetailsPreviewImage.Source = null;
@@ -634,9 +647,20 @@ namespace KillerShell.Shell
                 pane.DetailsThumbnail = Services.FileThumbnails.Shared.Load(path,
                     Services.FileThumbnails.Bucket(DetailsPreviewPx, VisualTreeHelper.GetDpi(pane).DpiScaleX), Show);
 
+            // A document can be read right here, and keeps its picture or icon until the reading is done.
+            if (!isDir && Services.PreviewDocument.Wanted(path))
+                pane.DetailsReading = Services.PreviewDocuments.Shared.Load(path, document => Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (gen != pane.DetailsGen || document == null) return;
+                    pane.DetailsDocument.Show(path, document);
+                    pane.DetailsPreviewImage.Visibility = Visibility.Collapsed;
+                    pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
+                    CorrectDetailsPaneHeight(pane);
+                })));
+
             void Show(BitmapSource? picture) => Dispatcher.BeginInvoke(new Action(() =>
             {
-                if (gen != pane.DetailsGen || picture == null) return;
+                if (gen != pane.DetailsGen || picture == null || pane.DetailsDocument.IsShowing) return;
                 pane.DetailsPreviewImage.Source = picture;
                 pane.DetailsPreviewImage.Visibility = Visibility.Visible;
                 pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;

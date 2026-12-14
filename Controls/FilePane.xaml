@@ -1639,12 +1639,12 @@
                             <Grid Margin="0,0,0,3">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                 <TextBlock x:Name="DetailsModifiedLabel" Grid.Column="0" Text="{DynamicResource Str_Col_Modified}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
-                                <TextBlock x:Name="DetailsModifiedText" Grid.Column="1" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
+                                <TextBlock x:Name="DetailsModifiedText" Grid.Column="1" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
                             </Grid>
                             <Grid Margin="0,0,0,3">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="{DynamicResource Str_Details_Created}" Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
-                                <TextBlock x:Name="DetailsCreatedText" Grid.Column="1" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
+                                <TextBlock x:Name="DetailsCreatedText" Grid.Column="1" TextWrapping="Wrap" Foreground="{DynamicResource TextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"/>
                             </Grid>
                             <Grid Margin="0,0,0,3">
                                 <Grid.ColumnDefinitions><ColumnDefinition Width="86"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -1688,6 +1688,8 @@
                             <Image x:Name="DetailsPreviewIcon" Stretch="Uniform"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Visibility="Collapsed" SnapsToDevicePixels="True"/>
+                            <!-- A PDF, Word, Excel or text file to scroll through, in place of either picture. -->
+                            <local:DocumentPreview x:Name="DetailsDocument"/>
                         </Grid>
                         </Grid>
                         </ScrollViewer>
