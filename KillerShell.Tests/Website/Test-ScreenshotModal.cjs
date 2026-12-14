@@ -39,7 +39,7 @@ const server = http.createServer((request, response) => {
     for (const language of languages) {
       await page.evaluate(language => localStorage.setItem('kshell-lang', language), language);
       await page.reload();
-      const trigger = page.locator('.sb-thumb').first();
+      const trigger = page.locator('.shotfade').first();
       await trigger.waitFor();
       await trigger.focus();
       await page.keyboard.press('Enter');
@@ -76,7 +76,7 @@ const server = http.createServer((request, response) => {
     }
     for (const width of [1280, 360]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.locator('.sb-thumb').first().click();
+      await page.locator('.shotfade').first().click();
       const close = page.locator('#lightbox button');
       const bounds = await close.boundingBox();
       assert(bounds && bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width
@@ -86,12 +86,12 @@ const server = http.createServer((request, response) => {
       await page.keyboard.press('Escape');
     }
     await page.setViewportSize({ width: 640, height: 450 });
-    await page.locator('.sb-thumb').first().click();
+    await page.locator('.shotfade').first().click();
     assert(await page.locator('#lightbox button').isVisible(), 'Close remains available at the effective viewport of 200% zoom.');
     await page.keyboard.press('Escape');
     // Existing inert state belongs to the page, and must survive a modal round trip.
     await page.locator('.egg-toast').evaluate(element => element.inert = true);
-    await page.locator('.sb-thumb').first().click();
+    await page.locator('.shotfade').first().click();
     await page.keyboard.press('Escape');
     assert(await page.locator('.egg-toast').evaluate(element => element.inert));
     const targets = await page.locator('a[href]').evaluateAll(links => [...new Set(links
