@@ -285,6 +285,9 @@ namespace KillerShell.Shell
             if (Undoable.Next is { } last)
                 entries.Add(new ToolSearchEntry("undo", "File", Loc(UndoLabelKey(last)), EnglishText(UndoLabelKey(last)),
                     "undo revert take back restore copy move rename new folder delete", run: () => _ = UndoFiles()));
+            if (Undoable.NextRedo is { } undone)
+                entries.Add(new ToolSearchEntry("redo", "File", Loc(UndoLabelKey(undone, redo: true)), EnglishText(UndoLabelKey(undone, redo: true)),
+                    "redo again repeat copy move rename new folder delete", run: () => _ = UndoFiles(redo: true)));
 
             // The shells this computer has, as the rail's terminal card lists them, ahead of the
             // fixed terminal rows. The default one answers to plain "terminal".

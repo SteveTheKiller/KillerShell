@@ -6,7 +6,7 @@ using System.Threading;
 
 namespace KillerShell.Services
 {
-    internal enum ChangeKind { Made, Copied, Moved, Recycled }
+    internal enum ChangeKind { Made, Copied, Moved, Recycled, Removed }
 
     /// <summary>One thing a file operation did to the disk, with what it takes to undo it safely.</summary>
     /// <param name="From">Where it came from. For a made folder that is the folder a move emptied, or nothing.</param>
@@ -16,6 +16,8 @@ namespace KillerShell.Services
         internal static FileChange Made(string from, string folder) => new(ChangeKind.Made, from, folder, true);
         internal static FileChange Moved(string from, string to, bool folder, bool replaced = false) => new(ChangeKind.Moved, from, to, folder, replaced);
         internal static FileChange Recycled(string path, DateTime sinceUtc) => new(ChangeKind.Recycled, path, "", false, TimeUtc: sinceUtc);
+        /// <summary>An empty folder that was taken away for good, since there is nothing in it to keep.</summary>
+        internal static FileChange Removed(string folder) => new(ChangeKind.Removed, folder, "", true);
 
         /// <summary>Remembers the copy's size and date, which is how undo tells whether it was touched afterwards.</summary>
         internal static FileChange Copied(string from, string to, bool replaced)
@@ -42,27 +44,49 @@ namespace KillerShell.Services
 
         private readonly List<UndoStep> _steps = [];
 
+        private readonly List<UndoStep> _undone = [];
+
         internal UndoKind? Next => _steps.Count == 0 ? null : _steps[^1].Kind;
+
+        /// <summary>The last thing undone, until something new is done.</summary>
+        internal UndoKind? NextRedo => _undone.Count == 0 ? null : _undone[^1].Kind;
 
         internal void Push(UndoKind kind, IReadOnlyList<FileChange> changes)
         {
-            if (changes.All(change => change.Replaced)) return;
-            _steps.Add(new UndoStep(kind, changes));
-            if (_steps.Count > Most) _steps.RemoveAt(0);
+            if (changes.Count > 0) _undone.Clear();
+            Add(_steps, kind, changes);
         }
 
-        internal UndoStep? Take()
+        internal UndoStep? Take(bool redo = false)
         {
-            if (_steps.Count == 0) return null;
-            var step = _steps[^1];
-            _steps.RemoveAt(_steps.Count - 1);
+            var steps = redo ? _undone : _steps;
+            if (steps.Count == 0) return null;
+            var step = steps[^1];
+            steps.RemoveAt(steps.Count - 1);
             return step;
+        }
+
+        /// <summary>Files away an undo or a redo that ran: what it did can be taken back the other way, and what it was stopped before can still be done.</summary>
+        internal void Settle(UndoStep step, FileOpResult result, bool redo)
+        {
+            if (result.Canceled) Add(redo ? _undone : _steps, step.Kind, result.Changes);
+            Add(redo ? _steps : _undone, step.Kind, result.Reverse);
+        }
+
+        private static void Add(List<UndoStep> steps, UndoKind kind, IReadOnlyList<FileChange> changes)
+        {
+            if (changes.All(change => change.Replaced)) return;
+            steps.Add(new UndoStep(kind, changes));
+            if (steps.Count > Most) steps.RemoveAt(0);
         }
     }
 
     /// <summary>
     /// Takes a file operation back. It never overwrites anything, and it never removes a file that changed since: those stay, and
     /// come back in <see cref="FileOpResult.Failed"/>. Copies go to the Recycle Bin, so even an undo can be taken back.
+    ///
+    /// Redo is the same thing once more: an undo writes down what it did as changes of its own in
+    /// <see cref="FileOpResult.Reverse"/>, and undoing those does the operation again under the same rules.
     /// </summary>
     internal static class FileUndo
     {
@@ -72,10 +96,12 @@ namespace KillerShell.Services
         {
             var result = new FileOpResult();
             var made = step.Changes.Where(change => change.Kind == ChangeKind.Made).ToList();
+            bool foldersOnly = step.Changes.All(change => change.Kind is ChangeKind.Made or ChangeKind.Removed);
+            PutBackRemoved([.. step.Changes.Where(change => change.Kind == ChangeKind.Removed)], countThem: foldersOnly, result);
             RecycleCopies([.. step.Changes.Where(change => change.Kind == ChangeKind.Copied)], made, recycle, result);
             MoveBack([.. step.Changes.Where(change => change.Kind == ChangeKind.Moved)], made, onProgress, result, ct);
             if (result.Canceled) return result;
-            RemoveEmptied(made, countThem: made.Count == step.Changes.Count, result);
+            RemoveEmptied(made, countThem: foldersOnly, result);
             Restore([.. step.Changes.Where(change => change.Kind == ChangeKind.Recycled)], bin, result);
             return result;
         }
@@ -99,7 +125,9 @@ namespace KillerShell.Services
                 if (!whole.Any(outer => IsInside(folder, outer)) && HoldsOnly(folder, ours, folders)) whole.Add(folder);
 
             var going = whole.Concat(ours.Where(file => !whole.Any(folder => IsInside(file, folder)))).ToList();
+            DateTime since = DateTime.UtcNow;
             string? error = going.Count > 0 ? recycle(going).Failed.Select(failure => failure.Error).FirstOrDefault() : null;
+            result.Reverse.AddRange(going.Where(path => !File.Exists(path) && !Directory.Exists(path)).Select(path => FileChange.Recycled(path, since)));
             foreach (var copy in copies)
                 if (ours.Contains(copy.To) && !File.Exists(copy.To)) result.Succeeded++;
                 else result.Failed.Add((copy.To, error ?? "changed since, or gone"));
@@ -119,7 +147,7 @@ namespace KillerShell.Services
         {
             // The folders a move emptied first, so the ones that had no files in them come back too.
             foreach (var folder in made)
-                if (folder.From.Length > 0 && Directory.Exists(folder.To)) Try(folder.From, () => Directory.CreateDirectory(folder.From), result);
+                if (folder.From.Length > 0 && Directory.Exists(folder.To)) Try(folder.From, () => MakeFolder(folder.From, result), result);
 
             var progress = new FileOpProgress { ItemsTotal = moves.Count };
             for (int i = moves.Count - 1; i >= 0; i--)
@@ -135,8 +163,9 @@ namespace KillerShell.Services
                         result.Failed.Add((move.To, "changed since, or its old place is taken"));
                     else
                     {
-                        Directory.CreateDirectory(Path.GetDirectoryName(move.From)!);
+                        MakeFolder(Path.GetDirectoryName(move.From)!, result);
                         FileOps.MoveBack(move.To, move.From, move.IsFolder, ref progress, onProgress, ct);
+                        result.Reverse.Add(FileChange.Moved(move.To, move.From, move.IsFolder));
                         result.Succeeded++;
                         result.SucceededTargets.Add(move.From);
                     }
@@ -167,6 +196,7 @@ namespace KillerShell.Services
                     {
                         Directory.Delete(folder.To);
                         gone = true;
+                        result.Reverse.Add(FileChange.Removed(folder.To));
                     }
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // it stays, and is reported below
@@ -189,6 +219,36 @@ namespace KillerShell.Services
             result.Succeeded += restored.Succeeded;
             result.Failed.AddRange(restored.Failed);
             result.SucceededTargets.AddRange(restored.SucceededTargets);
+            foreach (string path in restored.SucceededTargets) Try(path, () => NoteRestored(path, result), result);
+        }
+
+        /// <summary>Writes down everything a restored item holds, so a redo can tell whether any of it was touched before it deletes it again.</summary>
+        private static void NoteRestored(string path, FileOpResult result)
+        {
+            if (!Directory.Exists(path)) { result.Reverse.Add(FileChange.Copied("", path, false)); return; }
+            result.Reverse.Add(FileChange.Made("", path));
+            if (DirectoryLink.IsLink(path)) return;
+            foreach (string inner in Directory.EnumerateFileSystemEntries(path)) NoteRestored(inner, result);
+        }
+
+        private static void PutBackRemoved(List<FileChange> removed, bool countThem, FileOpResult result)
+        {
+            foreach (var folder in removed)
+            {
+                if (File.Exists(folder.From)) { result.Failed.Add((folder.From, "its old place is taken")); continue; }
+                int failed = result.Failed.Count;
+                Try(folder.From, () => MakeFolder(folder.From, result), result);
+                if (countThem && result.Failed.Count == failed) result.Succeeded++;
+            }
+        }
+
+        /// <summary>Makes a folder and whatever is missing above it, and writes each one down.</summary>
+        private static void MakeFolder(string path, FileOpResult result)
+        {
+            if (Directory.Exists(path)) return;
+            if (Path.GetDirectoryName(path) is { Length: > 0 } above) MakeFolder(above, result);
+            Directory.CreateDirectory(path);
+            result.Reverse.Add(FileChange.Made("", path));
         }
 
         private static void Try(string path, Action act, FileOpResult result)

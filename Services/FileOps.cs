@@ -78,6 +78,9 @@ namespace KillerShell.Services
 
         /// <summary>What a copy or move did, in order, for taking it back (FileUndo.cs). One that failed or was canceled partway lists what it got done.</summary>
         internal readonly List<FileChange> Changes = [];
+
+        /// <summary>What an undo did, in order, for doing the operation again. Empty for anything but an undo or a redo (FileUndo.cs).</summary>
+        internal readonly List<FileChange> Reverse = [];
     }
 
     public static class FileOps

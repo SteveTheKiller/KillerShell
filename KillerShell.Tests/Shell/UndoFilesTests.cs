@@ -61,6 +61,16 @@ public static class UndoFilesScenario
             Assert.True(File.Exists(report));
             Assert.Equal("Str_Status_OpDone", pane.Active.StatusKey);
 
+            // It can be done again, from the same card, and then undone again.
+            Assert.Equal("Redo copy", Offered(window, pane, menu, "redo-card", "redo"));
+            Click(Tile(menu, "redo"));
+            ShellWindowFixture.PumpUntil(() => File.Exists(copy) && pane.Active.Results.Any(row => row.FileName == "Report.txt"));
+            Assert.Equal("numbers", File.ReadAllText(copy));
+            Assert.Equal("Undo copy", Offered(window, pane, menu, null));
+            Assert.DoesNotContain("redo", Commands(menu));
+            Click(Tile(menu, "undo"));
+            ShellWindowFixture.PumpUntil(() => !File.Exists(copy) && pane.Active.Results.Count == 0);
+
             // Making a folder and naming it is one step.
             Name("Plans", window.NewFolderHere);
             Assert.True(Directory.Exists(Path.Combine(inside, "Plans")));
@@ -84,7 +94,15 @@ public static class UndoFilesScenario
             Assert.Equal("undo", ToolSearchBox.Rows(window)[0].Tag);
             Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), System.Windows.Input.Key.Enter, System.Windows.Input.ModifierKeys.None).Handled);
             ShellWindowFixture.PumpUntil(() => File.Exists(renamed) && pane.Active.Results.Any(row => row.FileName == "Summary.txt"));
-            Assert.Equal("Undo rename", Offered(window, pane, menu, null));
+
+            // The delete again, and back once more.
+            var again = Assert.Single(window.BuildToolSearchEntries(), each => each.Id == "redo");
+            Assert.Equal("Redo delete", again.Name);
+            again.Run!();
+            ShellWindowFixture.PumpUntil(() => !File.Exists(renamed) && pane.Active.Results.All(row => row.FileName != "Summary.txt"));
+            window.BuildToolSearchEntries().Single(each => each.Id == "undo").Run!();
+            ShellWindowFixture.PumpUntil(() => File.Exists(renamed) && pane.Active.Results.Any(row => row.FileName == "Summary.txt"));
+            Assert.Equal("Undo rename",Offered(window, pane, menu, null));
             Click(Tile(menu, "undo"));
             ShellWindowFixture.PumpUntil(() => File.Exists(report) && pane.Active.Results.Any(row => row.FileName == "Report.txt"));
             Assert.Equal("numbers", File.ReadAllText(report));
@@ -137,8 +155,8 @@ public static class UndoFilesScenario
         Pump(200);
     }
 
-    /// <summary>Opens the empty-space card and returns what its undo tile says.</summary>
-    private static string Offered(Window window, FilePane pane, ContextMenu menu, string? picture)
+    /// <summary>Opens the empty-space card and returns what its undo tile, or its redo tile, says.</summary>
+    private static string Offered(Window window, FilePane pane, ContextMenu menu, string? picture, string id = "undo")
     {
         pane.ResultsList.SelectedItems.Clear();
         OpenMenu(pane);
@@ -151,7 +169,7 @@ public static class UndoFilesScenario
             menu.IsOpen = false;
             Pump(200);
         }
-        return System.Windows.Automation.AutomationProperties.GetName(Tile(menu, "undo"));
+        return System.Windows.Automation.AutomationProperties.GetName(Tile(menu, id));
     }
 
     /// <summary>Runs something that asks for a name, and gives it one.</summary>

@@ -228,6 +228,118 @@ namespace KillerShell.Tests.Services
             Assert.Equal(UndoStack.Most - 1, left);
         }
 
+        [Theory]
+        [InlineData(nameof(UndoKind.Copy))]
+        [InlineData(nameof(UndoKind.Move))]
+        [InlineData(nameof(UndoKind.Rename))]
+        [InlineData(nameof(UndoKind.NewFolder))]
+        [InlineData(nameof(UndoKind.NewFile))]
+        [InlineData(nameof(UndoKind.Delete))]
+        public void RedoPutsBackWhatUndoTookBackAsOftenAsYouLike(string done)
+        {
+            var kind = (UndoKind)Enum.Parse(typeof(UndoKind), done);
+            string file = Write(_from, "a.txt", "a"), album = Folder(@"from\album");
+            Write(album, "b.txt", "b");
+            Folder(@"from\album\empty");
+            Write(Folder(@"to\album"), "already.txt", "here first");   // so the folder merges instead of going in one piece
+            string[] before = Tree();
+            DateTime since = DateTime.UtcNow;
+            string made = Path.Combine(_to, "made"), renamed = Path.Combine(_from, "renamed.txt");
+            IReadOnlyList<FileChange> changes;
+            switch (kind)
+            {
+                case UndoKind.Copy: changes = Copy(file, album); break;
+                case UndoKind.Move: changes = Move(file, album); break;
+                case UndoKind.Rename: File.Move(file, renamed); changes = [FileChange.Moved(file, renamed, false)]; break;
+                case UndoKind.NewFolder: Directory.CreateDirectory(made); changes = [FileChange.Made("", made)]; break;
+                case UndoKind.NewFile: Write(_to, "made", ""); changes = [FileChange.Copied("", made, false)]; break;
+                default: _bin.Recycle([file, album]); changes = [FileChange.Recycled(file, since), FileChange.Recycled(album, since)]; break;
+            }
+            string[] after = Tree();
+            Assert.NotEqual(before, after);
+
+            for (int round = 0; round < 2; round++)
+            {
+                var undone = Undo(kind, changes);
+                Assert.Empty(undone.Failed);
+                Assert.Equal(before, Tree());
+
+                var redone = Undo(kind, undone.Reverse);
+                Assert.Empty(redone.Failed);
+                Assert.True(redone.Succeeded > 0);
+                Assert.Equal(after, Tree());
+                changes = redone.Reverse;
+            }
+        }
+
+        [Fact]
+        public void RedoLeavesWhatChangedSinceTheUndoAlone()
+        {
+            string edited = Write(_from, "edited.txt", "e"), taken = Write(_from, "taken.txt", "t");
+            DateTime since = DateTime.UtcNow;
+            _bin.Recycle([edited]);
+            var deleted = Undo(UndoKind.Delete, [FileChange.Recycled(edited, since)]);
+            Write(_from, "edited.txt", "edited since");
+            var moved = Undo(UndoKind.Move, Move(taken));
+            Write(_to, "taken.txt", "in the way");
+
+            Assert.Equal(edited, Assert.Single(Undo(UndoKind.Delete, deleted.Reverse).Failed).Path);
+            Assert.Equal(taken, Assert.Single(Undo(UndoKind.Move, moved.Reverse).Failed).Path);
+            Assert.Equal(["edited since", "t"], AllText(_from));
+            Assert.Equal(["in the way"], AllText(_to));
+        }
+
+        [Fact]
+        public void AnythingNewEndsWhatCouldBeRedone()
+        {
+            var stack = new UndoStack();
+            IReadOnlyList<FileChange> folder = [FileChange.Made("", "folder")];
+            stack.Push(UndoKind.NewFolder, folder);
+            Assert.Null(stack.NextRedo);
+
+            Undone();
+            Assert.Null(stack.Next);
+            Assert.Equal(UndoKind.NewFolder, stack.NextRedo);
+
+            var back = stack.Take(redo: true)!;
+            stack.Settle(back, Result(folder, []), redo: true);
+            Assert.Equal(UndoKind.NewFolder, stack.Next);
+            Assert.Null(stack.NextRedo);
+
+            Undone();
+            stack.Push(UndoKind.Copy, []);   // canceled before anything happened, so nothing is new
+            Assert.Equal(UndoKind.NewFolder, stack.NextRedo);
+            stack.Push(UndoKind.NewFolder, folder);
+            Assert.Null(stack.NextRedo);
+
+            void Undone() => stack.Settle(stack.Take()!, Result(folder, []), redo: false);
+        }
+
+        [Fact]
+        public void AnUndoStoppedHalfwayCanGoEitherWay()
+        {
+            var stack = new UndoStack();
+            stack.Push(UndoKind.Move, [FileChange.Moved("a", "b", false), FileChange.Moved("c", "d", false)]);
+
+            stack.Settle(stack.Take()!, Result([FileChange.Moved("d", "c", false)], [FileChange.Moved("a", "b", false)]), redo: false);
+
+            Assert.Equal("b", Assert.Single(stack.Take()!.Changes).To);
+            Assert.Equal("c", Assert.Single(stack.Take(redo: true)!.Changes).To);
+        }
+
+        private static FileOpResult Result(IReadOnlyList<FileChange> reverse, IReadOnlyList<FileChange> left)
+        {
+            var result = new FileOpResult { Canceled = left.Count > 0 };
+            result.Reverse.AddRange(reverse);
+            result.Changes.AddRange(left);
+            return result;
+        }
+
+        /// <summary>Every folder and file on both sides, with what is in the files.</summary>
+        private string[] Tree()
+            => [.. new[] { _from, _to }.SelectMany(side => Directory.GetFileSystemEntries(side, "*", SearchOption.AllDirectories))
+                .Select(path => path.Substring(_root.Length) + (File.Exists(path) ? "=" + File.ReadAllText(path) : "\\")).OrderBy(line => line, StringComparer.Ordinal)];
+
         private FileOpResult Undo(UndoKind kind, IReadOnlyList<FileChange> changes)
             => FileUndo.Run(new UndoStep(kind, changes), _bin, _bin.Recycle, _ => { }, CancellationToken.None);
 
@@ -278,7 +390,7 @@ namespace KillerShell.Tests.Services
                 var result = new FileOpResult();
                 foreach (var item in items.ToList())
                 {
-                    File.Move(item.Id, item.OriginalPath);
+                    if (item.IsDirectory) Directory.Move(item.Id, item.OriginalPath); else File.Move(item.Id, item.OriginalPath);
                     Items.Remove(item);
                     result.Succeeded++;
                     result.SucceededTargets.Add(item.OriginalPath);

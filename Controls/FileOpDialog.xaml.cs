@@ -92,10 +92,10 @@ namespace KillerShell
             return dlg.Result;
         }
 
-        /// <summary>Takes the last file operation back (Services/FileUndo.cs).</summary>
-        internal static FileOpResult Undo(Window owner, UndoStep step, IRecycleBin bin)
+        /// <summary>Takes the last file operation back, or does it again (Services/FileUndo.cs).</summary>
+        internal static FileOpResult Undo(Window owner, UndoStep step, IRecycleBin bin, bool redo)
         {
-            var dlg = new FileOpDialog(Shell.MainWindow.UndoLabelKey(step.Kind)) { Owner = owner };
+            var dlg = new FileOpDialog(Shell.MainWindow.UndoLabelKey(step.Kind, redo)) { Owner = owner };
             dlg.Start(() => FileUndo.Run(step, bin, paths => ShellOperation.OnShellThread(() => FileOps.Recycle(paths)),
                                          dlg.ReportProgress, dlg._cts.Token));
             return dlg.Result;

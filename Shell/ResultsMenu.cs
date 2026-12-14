@@ -147,11 +147,14 @@ namespace KillerShell.Shell
                 // Empty space in a folder: the card names the folder, and its own verbs lead.
                 // Customizable: Paste and New folder always show, and the admin terminal and Analyze storage
                 // start in the Hidden drawer so the default card is two full rows. Undo comes after them, and only
-                // while there is something to undo. Inverting comes last, and only while something is picked to invert.
+                // while there is something to undo, and redo likewise. Inverting comes last, and only while something is picked to invert.
                 var undo = Undoable.Next is { } last
                     ? new[] { Tile("undo", "", UndoLabelKey(last), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles())) }
                     : [];
-                var invert = Pane.ResultsList.SelectedItems.Count > 0
+                var redo = Undoable.NextRedo is { } undone
+                    ? new[] { Tile("redo", ((char)0xE7A6).ToString(), UndoLabelKey(undone, redo: true), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles(redo: true))) }
+                    : [];
+                var invert =Pane.ResultsList.SelectedItems.Count > 0
                     ? new[] { Tile("invert", ((char)0xE762).ToString(), "Str_Menu_InvertSelection", null, null, (_, _) => InvertSelection()) }
                     : [];
                 // Where the drives and the shares are listed, one can become the other (NetworkView.cs).
@@ -164,7 +167,7 @@ namespace KillerShell.Shell
                 card.Items.Add(Controls.CardMenus.EditableTiles(card, "Folder",
                     locked: ["map", "paste", "newfolder"],
                     spares: ["terminaladmin", "analyze"],
-                    map, create, [make], folderVerbs.Skip(1), folderMore, undo, invert));
+                    map, create, [make], folderVerbs.Skip(1), folderMore, undo, redo, invert));
                 return;
             }
 

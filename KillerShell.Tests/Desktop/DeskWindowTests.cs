@@ -191,6 +191,11 @@ public static class DeskWindowScenario
         Assert.Equal(spot, Desks.Spots["Set (1).zip"]);
         DeskCommands.Undo(desk);
         Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back");
+        DeskCommands.Undo(desk, redo: true);
+        Until(() => Desks.Spots.ContainsKey("Set (1).zip") && Desks.Spots.ContainsKey("Set (2).txt"), "both renamed again");
+        Assert.Equal(spot, Desks.Spots["Set (1).zip"]);
+        DeskCommands.Undo(desk);
+        Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back again");
         DeskCommands.Undo(desk);
         Until(() => !Desks.Spots.ContainsKey("Blank.zip"), "the new zip gone");
     }
@@ -209,7 +214,7 @@ public static class DeskWindowScenario
         Views.Show(card, desk, "desk-card-bin");
         Desks.Unpick();
         card = DeskMenu.ForSpace(desk, null);
-        Assert.Equal(["sort", "iconsize", "paste", "newfolder", "new", "undo","terminal", "folder", "background", "display"], Views.Commands(card));
+        Assert.Equal(["sort", "iconsize", "paste", "newfolder", "new", "undo", "redo", "terminal", "folder", "background", "display"], Views.Commands(card));
         Views.Show(card, desk, "desk-card-space");
     }
 

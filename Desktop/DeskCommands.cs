@@ -267,15 +267,15 @@ namespace KillerShell.Desktop
             Desks.Ask();
         }
 
-        internal static void Undo(DeskWindow desk)
+        internal static void Undo(DeskWindow desk, bool redo = false)
         {
-            if (MainWindow.Undoable.Take() is not { } step) return;
-            var result = FileOpDialog.Undo(desk, step, MainWindow.Bin);
-            if (result.Canceled && result.Changes.Count > 0) MainWindow.Undoable.Push(step.Kind, result.Changes);
+            if (MainWindow.Undoable.Take(redo) is not { } step) return;
+            var result = FileOpDialog.Undo(desk, step, MainWindow.Bin, redo);
+            MainWindow.Undoable.Settle(step, result, redo);
             if (step.Kind == UndoKind.Rename)
                 foreach (var change in FileUndo.WentBack(step, result)) {Nicknames.Move(change.To, change.From); Desks.Renamed(change.To, change.From); }
             Desks.Ask();
-            if (result.Failed.Count > 0) Say(desk, string.Format(Text("Str_Status_UndoPartly"), result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0")), "");
+            if (result.Failed.Count > 0) Say(desk, string.Format(Text(redo ? "Str_Status_RedoPartly" : "Str_Status_UndoPartly"), result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0")), "");
         }
 
         internal static async void EmptyBin(DeskWindow desk)

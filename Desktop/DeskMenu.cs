@@ -76,6 +76,7 @@ namespace KillerShell.Desktop
                 MainWindow.NewTile(type => After(desk, () => DeskCommands.NewFile(desk, type, spot))(), After(desk, () => DeskCommands.NewShortcut(desk, spot))),   // NewMenu.cs
                 // The same arrow as the file list's.
                 Act("undo", 0xE7A7, last is { } kind ? MainWindow.UndoLabelKey(kind) : "Str_Card_Undo", null, null, () => DeskCommands.Undo(desk), last != null),
+                .. MainWindow.Undoable.NextRedo is { } again ? new[] { Act("redo", 0xE7A6, MainWindow.UndoLabelKey(again, redo: true), null, null, () => DeskCommands.Undo(desk, redo: true)) } : [],
                 Act("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", DeskCommands.OpenTerminal),
                 Act("folder", 0xE838, "Str_Card_OpenFolder", null, null, () => DeskCommands.OpenFolder(Desks.Folders().Mine)),
                 Act("background", 0xEB9F, "Str_Desk_Background", null, null, () => BarMenu.OpenPcSettings("background")),
