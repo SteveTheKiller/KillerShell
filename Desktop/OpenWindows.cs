@@ -141,6 +141,8 @@ namespace KillerShell.Desktop
             return IntPtr.Zero;
         }
 
+        internal static bool GetsButton(IntPtr window) => TaskWindows.GetsButton(Read(window));
+
         /// <summary>None of these wait for the window's program, so a frozen one can't freeze the bar.
         /// For another program's window, GetWindowText reads the title Windows keeps.</summary>
         private static WindowFacts Read(IntPtr window)

@@ -113,16 +113,37 @@ public static class BarTrayScenario
 
         var at = screen.Bounds;
         const int popup = unchecked((int)0x90000000);   // WS_POPUP, WS_VISIBLE
-        using (new HwndSource(new HwndSourceParameters("full screen") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+        using (var full = new HwndSource(new HwndSourceParameters("full screen") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
         {
+            ToFront(full);
             Say(full: true);
             Pump(1500);
             Assert.False(OnTop(), "The bar came back over an app that fills the screen.");
             bar.Place(new BarShape(BarEdge.Bottom, 40));
             Assert.False(OnTop(), "Moving the bar put it over an app that fills the screen.");
+
+            // A remote desktop that fills every screen stays open behind the window in use.
+            using (var inFront = new HwndSource(new HwndSourceParameters("in front") { WindowStyle = 0x10CF0000, PositionX = at.Left + 100, PositionY = at.Top + 100, Width = 600, Height = 400 }))
+            {
+                ToFront(inFront);
+                Pump(1500);
+                Assert.True(OnTop(), "The app that fills the screen is behind a window, and so is the bar.");
+                Say(full: true);
+                Pump(1500);
+                Assert.True(OnTop(), "The bar went behind a window that doesn't fill the screen.");
+            }
+            Say(full: true);
+            Pump(1500);
+            Assert.False(OnTop(), "The app that fills the screen is in front again, and the bar is over it.");
         }
         Pump(1500);
         Assert.True(OnTop(), "The app that filled the screen is gone, and the bar stayed behind the windows.");
+    }
+
+    // Windows opens a background program's window behind the one in use. Above all others and back again ends up in front.
+    private static void ToFront(HwndSource window)
+    {
+        foreach (int place in new[] { -1, -2 }) DesktopNative.SetWindowPos(window.Handle, new IntPtr(place), 0, 0, 0, 0, 0x13);
     }
 
     [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);

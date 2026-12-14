@@ -45,8 +45,9 @@ namespace KillerShell.Desktop
         private readonly Stopwatch _glide = new();
         private readonly Border _line = new() { IsHitTestVisible = false, FlowDirection = FlowDirection.LeftToRight };
 
-        // Running while the bar is behind an app that fills the screen.
+        // Windows said an app fills the screen, and the bar is behind one. The timer runs meanwhile.
         private readonly DispatcherTimer _behind = new() { Interval = TimeSpan.FromMilliseconds(500) };
+        private bool _told, _under;
         private DesktopNative.Rect _place;
         private double _out = 1, _from;
         private bool _wantOut = true;
@@ -111,7 +112,7 @@ namespace KillerShell.Desktop
             Activated += (_, _) => Reveal();
             AllowDrop = true;
             _watch.Tick += (_, _) => Watch();
-            _behind.Tick += (_, _) => { if (!BarOrder.IsFilled(DesktopNative.ScreenOf(_place))) ComeBack(); };
+            _behind.Tick += (_, _) => MakeWay();
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
@@ -220,21 +221,28 @@ namespace KillerShell.Desktop
             _watch.IsEnabled = shape.Hides;
         }
 
-        /// <summary>Puts the bar back over the Windows taskbar when that has come out on top of it.</summary>
+        /// <summary>Puts the bar where it belongs after another window came to the front: behind an app that fills the
+        /// screen, and over the Windows taskbar when that has come out on top of it.</summary>
         internal void StayOnTop()
         {
-            if (!_behind.IsEnabled && BarOrder.IsUnderWindowsTaskbar(_handle)) Raise();
+            MakeWay();
+            if (BarOrder.IsUnderWindowsTaskbar(_handle)) Raise();
         }
 
         private void Raise()
         {
-            if (!_behind.IsEnabled) DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+            if (!_under) DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
         }
 
-        private void ComeBack()
+        /// <summary>Goes behind everything while the app in front fills the screen, and comes back on top after.</summary>
+        private void MakeWay()
         {
-            _behind.Stop();
-            Raise();
+            bool under = _told && BarOrder.IsFilled(DesktopNative.ScreenOf(_place));
+            _behind.IsEnabled = under;
+            if (under == _under) return;
+            _under = under;
+            if (under) DesktopNative.SetWindowPos(_handle, AtTheBack, 0, 0, 0, 0, 0x13);
+            else Raise();
         }
 
         private void Reveal()
@@ -329,10 +337,10 @@ namespace KillerShell.Desktop
                     Place();
                     break;
                 case AppBarMessage when wParam.ToInt32() == DesktopNative.AbnFullScreenApp:
-                    // Behind everything while an app fills the screen, back on top after.
-                    if (lParam == IntPtr.Zero) { ComeBack(); break; }
-                    _behind.Start();
-                    DesktopNative.SetWindowPos(_handle, AtTheBack, 0, 0, 0, 0, 0x13);
+                    _told = lParam != IntPtr.Zero;
+                    MakeWay();
+                    if (_told) _behind.Start();   // the app may still be on its way to the front
+                    else Raise();
                     break;
             }
             if (message == TaskbarCreated)
