@@ -61,6 +61,14 @@ namespace KillerShell.Desktop
         /// <summary>True when this user's keeper or bar runs, whichever copy it is from.</summary>
         internal static bool IsRunning() => Any(null);
 
+        /// <summary>Waits until this user's keeper or bar ends, whichever is first. Returns at once when neither runs.</summary>
+        internal static void WaitForOneToEnd()
+        {
+            var members = Members(null);
+            try { if (members.Count > 0) members[0].WaitForExit(); }
+            finally { foreach (var process in members) process.Dispose(); }
+        }
+
         private static bool Any(string? image)
         {
             var members = Members(image);

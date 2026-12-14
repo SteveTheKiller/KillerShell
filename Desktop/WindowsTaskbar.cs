@@ -186,6 +186,19 @@ namespace KillerShell.Desktop
         internal static bool PutBackIfNobodyElseWill()
             => (string.IsNullOrEmpty(App.GetSetting(Record)) && App.GetSetting(Gone) != "1" && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
 
+        /// <summary>For as long as a KillerShell window is open: puts back what a keeper and bar that were ended left hidden.
+        /// The wait comes first each time, for one that is starting beside this or replacing another.</summary>
+        internal static void KeepPuttingBack()
+            => new Thread(() =>
+            {
+                while (true)
+                {
+                    Thread.Sleep(10000);
+                    PutBackIfNobodyElseWill();
+                    DesktopSession.WaitForOneToEnd();
+                }
+            }) { IsBackground = true, Name = "Windows taskbar watch" }.Start();
+
         /// <summary>By hand. The settings go off too, or a running bar would hide them again.</summary>
         internal static bool PutBackByHand()
         {

@@ -393,8 +393,8 @@ namespace KillerShell
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
             // Only from the window someone lives in: a folder opened after an Exit doesn't bring all of KillerShell back.
             if (!((AppMainWindow)MainWindow).KeepsNoSessionHere) System.Threading.Tasks.Task.Run(Desktop.TaskbarSwitch.StartIfMissing);
-            // The Windows taskbar, when a crash left it hidden. Not at once: at sign-in the keeper starts beside this.
-            System.Threading.Tasks.Task.Delay(10000).ContinueWith(_ => Desktop.WindowsTaskbar.PutBackIfNobodyElseWill());
+            // The Windows taskbar and desktop, when the programs that hid them were ended.
+            Desktop.WindowsTaskbar.KeepPuttingBack();
         }
 
         // ============================================================
