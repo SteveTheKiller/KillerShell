@@ -142,7 +142,19 @@ namespace KillerShell.Desktop
             bool IsHere(string file) => DeskFiles.SameFolder(Path.GetDirectoryName(file) ?? "", target);
         }
 
-        private static void Copy(DeskWindow desk, string[] files, string target, bool move, DeskSpot? spot)
+        /// <summary>Files another program dropped without a place on disk (Services/DroppedContents.cs).</summary>
+        internal static void BringContents(DeskWindow desk, DroppedContents.Saved? saved, string target, DeskSpot? spot)
+        {
+            if (saved == null) { Say(desk, "Str_Status_OpFailed"); return; }
+            try
+            {
+                if (saved.Top.Length == 0) Say(desk, "Str_Status_OpFailed", VisibleName.PathList(saved.Failed, 8));
+                else Copy(desk, saved.Top, target, move: false, spot, saved.Failed);
+            }
+            finally { saved.Discard(); }
+        }
+
+        private static void Copy(DeskWindow desk, string[] files, string target, bool move, DeskSpot? spot, string[]? missing = null)
         {
             if (files.Any(file => Directory.Exists(file) && FileDrag.IsInside(target, file))) { Say(desk, "Str_Status_DropIntoSelf"); return; }
             var result = FileOpDialog.CopyOrMove(desk, files, target, move);
@@ -153,6 +165,7 @@ namespace KillerShell.Desktop
                 Desks.Pick(result.SucceededTargets.FirstOrDefault());
             }
             Desks.Ask();
+            foreach (string name in missing ?? []) result.Failed.Add((name, ""));
             Report(desk, result);
         }
 

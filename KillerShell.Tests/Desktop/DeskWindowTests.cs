@@ -162,6 +162,16 @@ public static class DeskWindowScenario
         Until(() => !Desks.Spots.ContainsKey("outside.txt"), "the file gone into the folder");
         Assert.True(File.Exists(Path.Combine(mine, "Photos", "outside.txt")));
 
+        // A mail attachment, which is no file on disk yet.
+        var mail = ContentsDropScenario.Dragged(new DataObject(new Services.DroppedContentsTests.Sender(new Services.DroppedContentsTests.Item("attached.txt", System.Runtime.InteropServices.ComTypes.TYMED.TYMED_ISTREAM, "attached"))), (FrameworkElement)desk.Content);
+        foreach (var (method, arguments) in new (string, object[])[] { ("Aim", [mail]), ("Land", [desk, mail]) })
+            typeof(DeskWindow).GetMethod(method, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!.Invoke(desk, arguments);
+        Assert.Equal(DragDropEffects.Copy, mail.Effects);
+        Until(() => Desks.Spots.ContainsKey("attached.txt"), "the attachment");
+        Assert.Equal("attached", File.ReadAllText(Path.Combine(mine, "attached.txt")));
+        DeskCommands.Undo(desk);
+        Until(() => !Desks.Spots.ContainsKey("attached.txt"), "the attachment taken back");
+
         // Deleted, and taken back from the Recycle Bin.
         DeskCommands.Delete(desk, [Path.Combine(mine, "new.txt")], forever: false);
         Until(() => !Desks.Spots.ContainsKey("new.txt") && MainWindow.Undoable.Next == UndoKind.Delete, "the deleted file gone");

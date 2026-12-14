@@ -457,6 +457,14 @@ namespace KillerShell.Shell
                 return;
             }
 
+            if (Services.DroppedContents.In(e.Data))
+            {
+                e.Effects = TakesContents(e, out _, out _, out _) ? DragDropEffects.Copy : DragDropEffects.None;   // ContentsDrop.cs
+                e.Handled = true;
+                _dropImageHelper?.Over(PointToScreen(e.GetPosition(this)), EffectsToNative(e.Effects));
+                return;
+            }
+
             if (!e.Data.GetDataPresent(DataFormats.FileDrop))
             {
                 DragTrace("Window_DragOver: no FileDrop data present - Effects=None");
@@ -617,6 +625,7 @@ namespace KillerShell.Shell
                 await CopyWithDevice(carried, onDevice);
                 return;
             }
+            if (Services.DroppedContents.In(e.Data)) { await DropContents(e); return; }   // ContentsDrop.cs
             if (e.Data.GetData(DataFormats.FileDrop) is not string[] dropped || dropped.Length == 0)
             {
                 System.Diagnostics.Debug.WriteLine("[DragDiag] Window_Drop: no FileDrop data - bailing");

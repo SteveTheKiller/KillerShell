@@ -138,7 +138,7 @@ namespace KillerShell.Shell
         /// which is what makes dragging to another drive feel safe and dragging within one feel
         /// like rearranging.
         /// </summary>
-        internal async System.Threading.Tasks.Task DropOntoFolder(string[] sources, string target, DragDropEffects allowed, bool ctrl, bool shift)
+        internal async System.Threading.Tasks.Task DropOntoFolder(string[] sources, string target, DragDropEffects allowed, bool ctrl, bool shift, string[]? missing = null)
         {
             if (sources.Length == 0 || !Directory.Exists(target)) return;
 
@@ -164,7 +164,7 @@ namespace KillerShell.Shell
             // focus for the source-pane refresh once THIS pane's own post-move refresh has
             // actually finished (see RefreshSourcePaneIfStale's comment for what breaks
             // otherwise: NavigateTo bails out if focus moved out from under it mid-listing).
-            await RunCopyMove(sources, target, move, navigateAfterMove: move);
+            await RunCopyMove(sources, target, move, navigateAfterMove: move, missing);
         }
 
         // ── Delete ───────────────────────────────────────────────
@@ -360,7 +360,7 @@ namespace KillerShell.Shell
 
         // ── Shared plumbing ──────────────────────────────────────
 
-        private async System.Threading.Tasks.Task RunCopyMove(string[] sources, string target, bool move, bool navigateAfterMove = false)
+        private async System.Threading.Tasks.Task RunCopyMove(string[] sources, string target, bool move, bool navigateAfterMove = false, string[]? missing = null)
         {
             var tab = _active;
             var r = FileOpDialog.CopyOrMove(this, sources, target, move);
@@ -383,6 +383,7 @@ namespace KillerShell.Shell
             // for the source-pane refresh, or the two race (see RefreshSourcePaneIfStale).
             if (navigateAfterMove && !r.Canceled && r.SucceededTargets.Count > 0)
                 await NavigateToAndSelectAll(target, r.SucceededTargets);
+            foreach (string name in missing ?? []) r.Failed.Add((name, ""));   // lost before the copy began (ContentsDrop.cs)
             ReportResult(r, tab);
         }
 

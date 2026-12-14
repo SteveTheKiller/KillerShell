@@ -612,10 +612,20 @@ namespace KillerShell.Services
         /// </summary>
         private static void CopyDownloadMark(string archivePath, string dest)
         {
+            if (DownloadMark(archivePath) is { } mark) WriteDownloadMark(dest, mark);
+        }
+
+        /// <summary>A file's mark, or null when it has none or it can't be read.</summary>
+        internal static byte[]? DownloadMark(string path)
+        {
+            try { return ReadStream(path + ":Zone.Identifier") is { Length: > 0 } mark ? mark : null; }
+            catch { return null; }
+        }
+
+        internal static void WriteDownloadMark(string dest, byte[] mark)
+        {
             try
             {
-                byte[]? mark = ReadStream(archivePath + ":Zone.Identifier");
-                if (mark == null || mark.Length == 0) return;
                 using var handle = CreateFileW(dest + ":Zone.Identifier", GENERIC_WRITE, 0, IntPtr.Zero,
                                                CREATE_ALWAYS, 0, IntPtr.Zero);
                 if (handle.IsInvalid) return;

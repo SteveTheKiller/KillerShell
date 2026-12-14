@@ -15,6 +15,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using KillerShell.Services;
+using KillerShell.Shell;
 
 namespace KillerShell.Desktop
 {
@@ -424,6 +425,7 @@ namespace KillerShell.Desktop
         private DropTargetHelper? _picture;
         private bool _over;
         private string[]? _files;
+        private bool _contents;   // files that aren't on disk yet, such as a mail attachment
         private DeskIcon? _aimed;
 
         private void Aim(DragEventArgs e)
@@ -432,6 +434,7 @@ namespace KillerShell.Desktop
             _over = true;
             bool first = _picture == null;
             if (first) _files = e.Data.GetDataPresent(DataFormats.FileDrop) ? e.Data.GetData(DataFormats.FileDrop) as string[] : null;
+            if (first) _contents = DroppedContents.In(e.Data);
             e.Effects = Judge(e, out _, out var icon);
             Highlight(e.Effects == DragDropEffects.None ? null : icon);
             if (first)
@@ -469,6 +472,7 @@ namespace KillerShell.Desktop
             _picture?.Dispose();
             _picture = null;
             _files = null;
+            _contents = false;
             Highlight(null);
         }
 
@@ -476,10 +480,13 @@ namespace KillerShell.Desktop
         {
             e.Handled = true;
             e.Effects = Judge(e, out var act, out _);
+            bool contents = _contents;
             if (e.Data is System.Runtime.InteropServices.ComTypes.IDataObject data) _picture?.Drop(data, PointToScreen(e.GetPosition(this)), (int)e.Effects);
             EndDrag();
-            // After the program it came from has been answered, since this can ask questions and take its time.
-            if (act != null) Dispatcher.BeginInvoke(act);
+            // After the program it came from has been answered, since this can ask questions and take its time. Contents are
+            // saved before that, because the program takes them back.
+            if (contents) act?.Invoke();
+            else if (act != null) Dispatcher.BeginInvoke(act);
         }
 
         /// <summary>What letting go here would do.</summary>
@@ -509,9 +516,20 @@ namespace KillerShell.Desktop
                 act = () => Desks.Move(moving.Keys, moving.Held, spot, area);
                 return DragDropEffects.Move;
             }
-            if (files is not { Length: > 0 } || (over != null && folder == null && !over.IsFile)) return DragDropEffects.None;
+            if (over != null && folder == null && !over.IsFile) return DragDropEffects.None;
             into = folder == null ? null : over;
             string target = folder ?? Desks.Folders().Mine;
+            if (_contents)
+            {
+                if ((e.AllowedEffects & DragDropEffects.Copy) == 0) return DragDropEffects.None;
+                act = () =>
+                {
+                    var saved = MainWindow.SaveContents(e.Data);
+                    Dispatcher.BeginInvoke(new Action(() => DeskCommands.BringContents(this, saved, target, folder == null ? spot : null)));
+                };
+                return DragDropEffects.Copy;
+            }
+            if (files is not { Length: > 0 }) return DragDropEffects.None;
             bool move = FileDrag.Moves(files[0], target, e.AllowedEffects, ctrl, shift) && (e.AllowedEffects & DragDropEffects.Move) != 0;
             if (!move && (e.AllowedEffects & DragDropEffects.Copy) == 0) return DragDropEffects.None;
             act = () => DeskCommands.Bring(this, files, target, move, folder == null ? spot : null);

@@ -96,7 +96,7 @@ namespace KillerShell.Shell
         /// is to come back through here a second time with Replace, which only the answered
         /// dialog does.
         /// </remarks>
-        internal async Task ArchiveAdd(string[] sources, string archivePath, string entryFolder)
+        internal async Task ArchiveAdd(string[] sources, string archivePath, string entryFolder, string[]? missing = null)
         {
             if (RefuseDemoArchiveWrite()) return;
             if (sources.Length == 0) return;
@@ -142,6 +142,7 @@ namespace KillerShell.Shell
                 }
 
                 if (r.Ok) await RelistArchive(tab);
+                r.Rejected.AddRange(missing ?? []);   // lost before this began (ContentsDrop.cs)
                 ReportArchive(tab, r, "Str_Status_ArchiveAdded", r.Changed.ToString("N0"));
                 return;
             }
