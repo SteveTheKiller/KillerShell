@@ -191,9 +191,11 @@
 
                 <!-- ══════════ BUTTONS ══════════ -->
                 <Grid Grid.Row="2" Margin="8,0,8,8">
-                    <!-- Cancel alone while work runs; the four-way choice while a conflict is up.
+                    <!-- Pause and Cancel while work runs; the four-way choice while a conflict is up.
                          Same cell, swapped - the window must not resize between the two. -->
                     <StackPanel x:Name="ProgressButtons" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button x:Name="PauseButton" Content="{DynamicResource Str_Btn_Pause}" Click="Pause_Click"
+                                Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,4,0"/>
                         <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                                 Style="{StaticResource SurfaceButton}" MinWidth="86"/>
                     </StackPanel>

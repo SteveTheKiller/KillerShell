@@ -2,6 +2,7 @@ using KillerShell.Controls;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -25,6 +26,8 @@ namespace KillerShell
     public partial class FileOpDialog : Window
     {
         private readonly CancellationTokenSource _cts = new();
+        private readonly PauseGate _gate = new();
+        private readonly string _opLabelKey;
 
         // Set once "do this for the rest" is ticked; every later collision answers from here
         // without troubling the user again.
@@ -43,6 +46,7 @@ namespace KillerShell
         private FileOpDialog(string opLabelKey)
         {
             InitializeComponent();
+            _opLabelKey = opLabelKey;
             try
             {
                 var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(
@@ -88,7 +92,8 @@ namespace KillerShell
             var list = new List<string>(paths);
             var dlg = new FileOpDialog("Str_Fo_Deleting") { Owner = owner };
 
-            dlg.Start(() => FileOps.Delete(list, dlg.ReportProgress, dlg._cts.Token));
+            dlg.Start(() => FileOps.Delete(list, dlg.ReportProgress, dlg._cts.Token,
+                                           removed: _ => dlg._gate.WaitWhilePaused(dlg._cts.Token)));
             return dlg.Result;
         }
 
@@ -96,6 +101,8 @@ namespace KillerShell
         internal static FileOpResult Undo(Window owner, UndoStep step, IRecycleBin bin, bool redo)
         {
             var dlg = new FileOpDialog(Shell.MainWindow.UndoLabelKey(step.Kind, redo)) { Owner = owner };
+            // Only moving files back can wait partway. The rest is one request to the Recycle Bin.
+            if (step.Changes.All(change => change.Kind != ChangeKind.Moved)) dlg.PauseButton.Visibility = Visibility.Collapsed;
             dlg.Start(() => FileUndo.Run(step, bin, paths => ShellOperation.OnShellThread(() => FileOps.Recycle(paths)),
                                          dlg.ReportProgress, dlg._cts.Token));
             return dlg.Result;
@@ -113,6 +120,7 @@ namespace KillerShell
             // The status resource contains the live percentage. The progress bar carries that
             // value here, so use a neutral initial value instead of showing a raw {0} token.
             dlg.OpLabel.Text = string.Format(dlg.OpLabel.Text, "0");
+            dlg.PauseButton.Visibility = Visibility.Collapsed;   // a rewrite keeps the archive open throughout
             dlg.StartArchive(() => work(dlg.ReportArchiveProgress, dlg._cts.Token),
                 labelKey == "Str_Status_ArchiveExtracting");
             return dlg.ArchiveResult;
@@ -212,6 +220,14 @@ namespace KillerShell
                 CountLabel.Text = string.Format(fmt, done.ToString("N0"), total.ToString("N0"))
                                 + (bTotal > 0 ? "   " + Human(bDone) + " / " + Human(bTotal) : string.Empty);
             }));
+            _gate.WaitWhilePaused(_cts.Token);
+        }
+
+        private void Pause_Click(object sender, RoutedEventArgs e)
+        {
+            _gate.Toggle();
+            OpLabel.Text = TryFindResource(_gate.IsPaused ? "Str_Fo_Paused" : _opLabelKey) as string ?? string.Empty;
+            PauseButton.SetResourceReference(ContentProperty, _gate.IsPaused ? "Str_Btn_Resume" : "Str_Btn_Pause");
         }
 
         private void ReportArchiveProgress(int done, int total, string current)

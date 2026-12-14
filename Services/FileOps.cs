@@ -85,7 +85,10 @@ namespace KillerShell.Services
 
     public static class FileOps
     {
+        // A copy reports after this many bytes or this long, whichever comes first. Pausing waits inside a report, so a slow
+        // drive has to report by the clock or it would keep going long after Pause was pressed.
         private const int CopyProgressInterval = 4 << 20;
+        private const int CopyProgressMilliseconds = 250;
 
         /// <summary>
         /// One unit of work: a single FILE to copy or move. Directories are not units - they are
@@ -427,6 +430,7 @@ namespace KillerShell.Services
                 long size = SafeSize(src);
                 long initialBytes = progress.BytesDone;
                 long reportedBytes = 0;
+                var sinceReport = System.Diagnostics.Stopwatch.StartNew();
                 FileOpProgress current = progress;
                 Exception? callbackError = null;
                 CopyProgressRoutine callback = (total, transferred, streamSize, streamTransferred,
@@ -439,9 +443,11 @@ namespace KillerShell.Services
                         // streams, including Windows download provenance, without inflating it.
                         long copied = Math.Min(size, transferred);
                         current.BytesDone = initialBytes + copied;
-                        if (copied - reportedBytes >= CopyProgressInterval || transferred == total)
+                        if (copied - reportedBytes >= CopyProgressInterval || transferred == total
+                            || sinceReport.ElapsedMilliseconds >= CopyProgressMilliseconds)
                         {
                             reportedBytes = copied;
+                            sinceReport.Restart();
                             onProgress(current);
                         }
                     }
@@ -630,7 +636,7 @@ namespace KillerShell.Services
                                           CancellationToken ct)
             => Delete(paths, onProgress, ct, null);
 
-        /// <param name="removed">Test seam: called after each entry inside a folder is removed.</param>
+        /// <param name="removed">Called after each entry inside a folder is removed, so a big folder can be paused partway.</param>
         internal static FileOpResult Delete(IEnumerable<string> paths, Action<FileOpProgress> onProgress,
                                             CancellationToken ct, Action<string>? removed)
         {
