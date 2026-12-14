@@ -129,28 +129,41 @@
     }
     if (intro) document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (meta) { meta.content = intro.textContent.trim(); });
   }
+  // The app's own title for its App Settings window (Str_Settings_Title), for the screenshot caption.
+  var APP_SETTINGS = {
+    ar: 'إعدادات التطبيق', bn: 'অ্যাপ সেটিংস', cs: 'Nastavení aplikace', de: 'App-Einstellungen',
+    es: 'Configuración de la aplicación', fa: 'تنظیمات برنامه', fr: "Paramètres de l'application",
+    he: 'הגדרות היישום', hi: 'ऐप सेटिंग', hu: 'Alkalmazásbeállítások', id: 'Pengaturan Aplikasi',
+    it: 'Impostazioni app', ja: 'アプリの設定', kk: 'Қолданба параметрлері', ko: '앱 설정',
+    nb: 'Appinnstillinger', pl: 'Ustawienia aplikacji', pt: 'Configurações do aplicativo',
+    ru: 'Параметры приложения', sl: 'Nastavitve aplikacije', sv: 'Appinställningar',
+    tr: 'Uygulama Ayarları', uk: 'Параметри застосунку', ur: 'ایپ کی ترتیبات', vi: 'Cài đặt ứng dụng',
+    'zh-cn': '应用设置', zh: '應用程式設定'
+  };
   function screenshotDescription(index, english) {
     var lang = root.getAttribute('lang') || 'en';
     if (lang === 'zh-Hant') lang = 'zh';
     if (lang === 'zh-Hans') lang = 'zh-cn';
     var dict = window.I18N && window.I18N[lang];
     if (!dict) return english;
+    // The help page's compact mode heading carries its key and chevron after the name.
+    var compact = String(dict.hx_170 || '').split('<')[0];
     var captions = [
-      'Trash Polka: ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_cyanotic + ', ' + dict.ui_size + ' 110%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_light + ', ' + dict.site_ui_teal + ', ' + dict.ui_size + ' 125%: ' + dict.f_editor_t,
-      dict.theme_delirium + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_reg_t,
-      dict.theme_greed + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_procsvc_t,
-      dict.theme_hc + ', ' + dict.site_ui_blue + ', ' + dict.ui_size + ' 110%: ' + dict.f_perf_t + ' (Shift+F11)',
-      dict.theme_dark + ', ' + dict.site_ui_magenta + ': ' + dict.f_panes_t + ', ' + dict.f_editor_t + ', ' + dict.f_procsvc_t,
+      'Trash Polka, ' + dict.site_ui_yellow + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t,
+      dict.theme_cyanotic + ', ' + dict.ui_size + ' 110%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t,
+      dict.theme_light + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_editor_t + ', ' + dict.f_term_t,
+      dict.theme_delirium + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_term_t + ', ' + dict.f_reg_t,
+      dict.theme_greed + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
+      dict.theme_hc + ', ' + dict.site_ui_blue + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_perf_t + ' (Shift+F11)',
+      dict.theme_dark + ', ' + dict.site_ui_magenta + ', ' + compact + ' (F11): ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
       dict.theme_98se + ': ' + dict.f_fname_t + ', ' + dict.f_tabs_t,
       dict.theme_blood + ', ' + dict.ui_size + ' 125%: ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_editor_t,
-      dict.theme_sepulchre + ', ' + dict.ui_size + ' 150%: ' + dict.f_browse_t,
-      dict.theme_ectoplasm + ', ' + dict.ui_size + ' 110%: ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_mourning + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_malaise + ': ' + dict.f_panes_t + ', ' + dict.f_perf_t + ' (Shift+F11), ' + dict.f_browse_t,
-      dict.theme_decay + ', ' + dict.ui_size + ' 125%: ' + dict.f_evt_t + ' (Ctrl+F12)',
-      'Trash Polka, ' + dict.site_ui_purple + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_editor_t,
+      dict.theme_sepulchre + ', ' + dict.ui_size + ' 125%: ' + dict.f_browse_t,
+      dict.theme_ectoplasm + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,)',
+      dict.theme_mourning + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t + ', ' + dict.f_evt_t + ' (Ctrl+F12)',
+      dict.theme_malaise + ': ' + dict.f_panes_t + ', ' + dict.f_perf_t + ' (Shift+F11), ' + dict.f_browse_t + ', ' + dict.f_term_t,
+      dict.theme_decay + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_pcset_t + ', ' + dict.f_evt_t + ' (Ctrl+F12)',
+      'Trash Polka, ' + dict.site_ui_purple + ', ' + compact + ' (F11): ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t,
       'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t
     ];
     // Demo is a fixed command-line mode; feature and theme names use the site locale.

@@ -138,6 +138,8 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a52
 <a href="#streaming" data-i18n="t_nav_streaming">Streaming &amp; memory</a>
 <a href="#export" data-i18n="t_nav_export">Export</a>
 <a href="#fileops" data-i18n="t_nav_fileops">File operations</a>
+<a href="#previews" data-i18n="t_prev_h">Previews &amp; thumbnails</a>
+<a href="#panes" data-i18n="f_panes_t">Tiled panes</a>
 <a href="#archives" data-i18n="t_arch_h">Archives</a>
 <a href="#cli" data-i18n="t_cli_h">CLI</a>
 <a href="#terminal" data-i18n="t_nav_terminal">The terminal</a>
@@ -148,6 +150,8 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a52
 <a href="#admin-storage" class="sub" data-i18n="t_admin_storage_h">Storage analyzer</a>
 <a href="#admin-events" class="sub" data-i18n="t_admin_events_h">Event Viewer</a>
 <a href="#admin-registry" class="sub" data-i18n="t_admin_registry_h">Registry Editor</a>
+<a href="#admin-pcsettings" class="sub" data-i18n="f_pcset_t">PC Settings</a>
+<a href="#taskbar" data-i18n="f_desk_t">Taskbar &amp; desktop</a>
 <a href="#themes" data-i18n="t_nav_themes">Themes &amp; languages</a>
 <a href="#glossary" data-i18n="t_nav_glossary">Glossary</a>
 </nav>
@@ -161,7 +165,7 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a52
 <section class="page-hero">
 <span class="page-title" data-i18n="t_hero_kicker">The Tech of</span>
 <img class="wm-logo" src="brand/killershell-logo-dark-blue.svg" alt="KillerShell">
-<p data-i18n="t_hero_sub">A look under the hood at how KillerShell walks a folder tree, matches filenames, reads inside files and archives, moves them around, hosts a shell, edits text, maps a disk and manages processes, performance, events and the registry - all without ever building an index.</p>
+<p data-i18n="t_hero_sub">A look under the hood at how KillerShell walks a folder tree, matches filenames, reads inside files and archives, moves them around, hosts a shell, edits text, maps a disk, manages processes, performance, events and the registry, and runs a taskbar of its own. It does all of that without ever building an index.</p>
 </section>
 
 <div class="tech-grid">
@@ -283,8 +287,23 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a52
 <div class="tech-sec" id="fileops">
 <h2 data-i18n="t_fops_h">File operations</h2>
 <p data-i18n="t_fops_p1">Copy and move run on a background worker with a progress card showing the current file and a real byte count, so a large copy never freezes the window. A name collision at the destination stops the worker and asks, showing both files' size and date, with Replace, Skip or Keep both and a "do the same for the rest" checkbox. The worker genuinely waits on that answer rather than copying ahead of it, so nothing is overwritten while the question is still on screen.</p>
-<p data-i18n="t_fops_p2">A move within one volume is performed as a rename, which is a directory-entry change rather than a data copy, so it is instant whatever the size. Across volumes it copies first and deletes the source only once the copy has landed. Sending to the Recycle Bin is the one operation that goes through the Windows shell, because there is no other way in, and that is also what puts it on Explorer's undo stack, so <code>Ctrl+Z</code> in Explorer brings the files back.</p>
+<p data-i18n="t_fops_p2">A move within one volume is performed as a rename, which is a directory-entry change rather than a data copy, so it is instant whatever the size. Across volumes it copies first and deletes the source only once the copy has landed. Sending to the Recycle Bin goes through the Windows shell, because there is no other way in, and that is also what puts it on Explorer's undo stack, so <code>Ctrl+Z</code> in Explorer brings the files back.</p>
 <p data-i18n="t_fops_p3">Drops onto a browsed folder follow Explorer's modifier rules exactly: Shift moves, Ctrl copies, and neither means move within a drive and copy across drives. Files already sitting in the target folder are ignored rather than raising a collision with themselves, and a folder cannot be dropped into its own child.</p><p data-i18n="drop_place_p">Bookmarks are the exception: a drop onto one always moves, across drives too, because you drop something on a saved place to put it there. A drop onto the Recycle Bin bookmark recycles the files the way <b>Delete</b> does, and holding <b>Shift</b> deletes them permanently, as <b>Shift+Delete</b> does.</p>
+<p data-i18n="t_fops_p4">Each window keeps its own list of the last 20 changes it can undo. Undo never overwrites anything, and it never removes a file that changed since: a copy's size and date are remembered, and a file that no longer matches is left alone and reported. Copies that an undo takes away go to the Recycle Bin. Redo plays back the undo's own record under the same rules.</p>
+<p data-i18n="t_fops_p5">The Recycle Bin is listed and restored through the shell calls Windows documents, and the files it stores are never read or renamed directly. Phones and cameras have no drive letter, so Windows itself copies files to and from them. Ejecting a drive happens off the window's thread, because KillerShell is one of the programs Windows asks to let go. The system drive, and the one KillerShell runs from, are never offered.</p>
+<p data-i18n="t_fops_p6">Network lists each computer as it answers. A computer's shares come from <code>NetShareEnum</code>, without its printers and the hidden shares Windows keeps for administrators. When a computer wants an account, Windows asks for the password itself, and KillerShell never sees it.</p>
+</div>
+
+<div class="tech-sec" id="previews">
+<h2 data-i18n="t_prev_h">Previews &amp; thumbnails</h2>
+<p data-i18n="t_prev_p1">A thumbnail or a preview can run code that other programs installed, and that code can crash or hang. KillerShell runs it in a second copy of itself with no window, one file after another. If that process hangs or dies it is replaced, and the file keeps its ordinary icon.</p>
+<p data-i18n="t_prev_p2">Word and Excel files are read straight from the .docx or .xlsx package, which is a zip of XML, so Office isn't needed. PDF pages are drawn by the renderer that comes with Windows. Only plain text and small pictures come back to the window, and only the beginning of a long document.</p>
+<p data-i18n="t_prev_p3">A file that OneDrive or another sync program keeps online is never read for a thumbnail, a preview or a content search, because reading it would download it. Its state comes from the folder listing.</p>
+</div>
+
+<div class="tech-sec" id="panes">
+<h2 data-i18n="f_panes_t">Tiled panes</h2>
+<p data-i18n="t_panes_p1">The window is divided by a tree whose leaves are panes and whose branches are rows or columns. Dropping a tab on a pane's edge splits that pane, and a branch left with one child folds away. A branch never sits inside another that runs the same way, so three panes in a row can be even thirds rather than a half and two quarters. The tree is saved with your tabs.</p>
 </div>
 
 <div class="tech-sec" id="archives">
@@ -327,7 +346,7 @@ killershell --cli events System --level Error --filter disk
 killershell --cli search "C:\logs" --content "error" --csv "C:\temp\hits.csv"
 killershell -v</code></pre>
 <p data-i18n="t_cli_more">Besides the commands above, <code>storage</code> lists the largest folders and files under a folder and changes nothing. <code>--detail</code> adds paths, command lines and start modes to <code>processes</code> and <code>services</code>, <code>--filter</code> narrows <code>processes</code>, <code>services</code> and <code>events</code>, and <code>--level</code> picks an event severity. <code>--csv</code> and <code>--html</code> on <code>search</code>, and <code>--html</code> on <code>storage</code>, write a report to a file that must not exist yet; an existing file is refused. <code>--version</code>, <code>-v</code> and <code>/version</code> print the version. Exit codes: 0 succeeded, 1 the command failed, 2 bad or missing arguments.</p>
-<p data-i18n="t_cli_gui">KillerShell.exe also takes launch switches: <code>--new-window</code> opens a window of its own, <code>--cwd</code> starts it in a folder, <code>--shell</code> and <code>--terminal-profile</code> start a terminal, <code>--edit</code> opens a file in the editor, and <code>--processes</code>, <code>--eventviewer</code>, <code>--performance</code>, <code>--storage</code> and <code>--registry</code> open that tool in a tab.</p>
+<p data-i18n="t_cli_gui">KillerShell.exe also takes launch switches: <code>--new-window</code> opens a window of its own, <code>--cwd</code> starts it in a folder, <code>--shell</code> and <code>--terminal-profile</code> start a terminal, <code>--edit</code> opens a file in the editor, and <code>--processes</code>, <code>--eventviewer</code>, <code>--performance</code>, <code>--storage</code> and <code>--registry</code> open that tool in a tab. <code>--restore-taskbar</code> brings the Windows taskbar and desktop back.</p>
 </div>
 
 <div class="tech-sec" id="terminal">
@@ -369,7 +388,17 @@ killershell -v</code></pre>
 <h3 id="admin-events" data-i18n="t_admin_events_h">Event Viewer</h3>
 <p data-i18n="t_admin_p3">Event Viewer (Ctrl+F12, always elevated) reads Application, System and Security through System.Diagnostics.Eventing.Reader rather than the older EventLog API, because EventLogQuery can push level filtering into the query itself and read newest-first. Each log is capped at 2,000 records and loaded in batches of 50 on a dedicated long-running thread, since a pooled thread can be reused mid-COM-cleanup and crash. There is no unelevated route to this tab at all: the Security log throws an access-denied error for a standard token, so the tab only exists behind Ctrl+F12.</p>
 <h3 id="admin-registry" data-i18n="t_admin_registry_h">Registry Editor</h3>
-<p data-i18n="t_admin_p4">Registry Editor (Ctrl+F11, always elevated) is the only one of the five tool tabs with no background thread anywhere, because registry reads are fast enough not to need one. The tree lazy-loads one level at a time with a placeholder-node pattern across all five hives, and Ctrl+F searches key and value names within whatever is already loaded rather than walking the whole registry, which is what real regedit's search does and blocks on. Windows does have a key rename call, RegRenameKey, but on build 26100 it crashed the whole system while renaming a key with protected permissions, so KillerShell never calls it. A rename copies the key's tree under the new name, value types, permissions and child keys included, and deletes the original only once the copy is complete; link keys, and owners a copy cannot keep, are refused. Deleting a key warns, more seriously than the process-kill confirm, that the whole subtree goes with it.</p>
+<p data-i18n="t_admin_p4">Registry Editor (Ctrl+F11, always elevated) has no background thread anywhere, because registry reads are fast enough not to need one. The tree lazy-loads one level at a time with a placeholder-node pattern across all five hives, and Ctrl+F searches key and value names within whatever is already loaded rather than walking the whole registry, which is what real regedit's search does and blocks on. Windows does have a key rename call, RegRenameKey, but on build 26100 it crashed the whole system while renaming a key with protected permissions, so KillerShell never calls it. A rename copies the key's tree under the new name, value types, permissions and child keys included, and deletes the original only once the copy is complete; link keys, and owners a copy cannot keep, are refused. Deleting a key warns, more seriously than the process-kill confirm, that the whole subtree goes with it.</p>
+<h3 id="admin-pcsettings" data-i18n="f_pcset_t">PC Settings</h3>
+<p data-i18n="t_admin_p6">PC Settings uses only calls that Microsoft documents. Display changes go through <code>ChangeDisplaySettingsEx</code> and go back after 15 seconds unless you choose Keep. Volume uses the Core Audio interfaces, and power plans use powrprof, which a standard account may change. What has no documented call, such as choosing a default app, is only shown, and a button opens Windows' own page.</p>
+</div>
+
+<div class="tech-sec" id="taskbar">
+<h2 data-i18n="f_desk_t">Taskbar &amp; desktop</h2>
+<p data-i18n="t_desk_p1">The KillerShell taskbar, its menu and the desktop run in a process of their own, so a crash there doesn't take your files or terminals with it. A small keeper process starts the bar and starts it again if it crashes or its interface stops answering for 10 seconds. After three failures within five minutes it stops trying, and the Windows taskbar and desktop come back.</p>
+<p data-i18n="t_desk_p2">Each bar claims its screen edge through <code>SHAppBarMessage</code>, so maximized windows stop at it. The process chooses its scaling before WPF loads, because Windows lets a process choose only once, and that keeps the bar sharp on monitors with different scaling. Windows draws the live previews itself through <code>DwmRegisterThumbnail</code>.</p>
+<p data-i18n="t_desk_p3">Explorer stays your Windows shell, and nothing in the registry's shell or policy settings changes. Hiding the Windows taskbar puts it on auto-hide and takes it off the screen. Its earlier state is saved first, so any KillerShell process can put it back after a crash, and <code>KillerShell.exe --restore-taskbar</code> does it by hand.</p>
+<p data-i18n="t_desk_p4">The Windows key and Win+R are heard by a keyboard hook that exists only while one of those two options is on. It runs on a thread that does nothing else, because all typing waits for its answer, and Windows drops it when the process ends. Windows also keeps it from hearing keys typed into an administrator's window.</p>
 </div>
 
 <div class="tech-sec" id="themes">
@@ -422,13 +451,13 @@ killershell -v</code></pre>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=28"></script>
 <script>
-// COLLAPSIBLE OUTLINE. The page has fifteen sections and seven subsections, and listing
-// all twenty-two flat made the sidebar a wall you had to read to navigate.
+// COLLAPSIBLE OUTLINE. The page has eighteen sections and eight subsections, and listing
+// all twenty-six flat made the sidebar a wall you had to read to navigate.
 //
-// The grouping is built HERE, at runtime, rather than by nesting the markup: the twenty-two
-// links carry t_* keys that must stay byte-identical to the headings they name, so the safest
+// The grouping is built HERE, at runtime, rather than by nesting the markup: the twenty-six
+// links carry keys that must stay byte-identical to the headings they name, so the safest
 // structure is one that never edits them. Wrapping moves the existing nodes, so the scroll-spy
-// below still finds all twenty-two through .outline a, in document order.
+// below still finds all twenty-six through .outline a, in document order.
 (function(){
   var nav=document.querySelector('.outline');
   if(!nav) return;
