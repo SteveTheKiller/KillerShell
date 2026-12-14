@@ -80,6 +80,7 @@ namespace KillerShell.Services
             new("language", "View", "Str_Ks_Language", "Str_Ks_Language", "translation"),
             new("exporthtml", "File", "Str_Ks_ExportHtml", "Str_Ks_ExportHtml", "save report"),
             new("exportcsv", "File", "Str_Ks_ExportCsv", "Str_Ks_ExportCsv", "save spreadsheet excel"),
+            new("invert", "File", "Str_Menu_InvertSelection", "", "select the other files opposite reverse selection"),
             new("settings", "File", "Str_Settings_Title", "Str_Settings_Title", "options preferences config"),
             // After the app's own settings, so "settings" finds those first. An empty box still lists it with the tools.
             new("pcsettings", Tools, "Str_TabTitle_PcSettings", "", "windows settings control panel power plan sleep screen timeout powercfg"),

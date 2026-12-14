@@ -273,6 +273,7 @@ namespace KillerShell.Shell
                 run["hidden"] = () => ShowHidden_Click(this, none);
                 run["exporthtml"] = () => Export_Click(this, none);
                 run["exportcsv"] = () => ExportCsv_Click(this, none);
+                run["invert"] = InvertSelection;   // ResultsView.cs
             }
 
             var entries = ToolSearchCatalog.Items.Where(item => run.ContainsKey(item.Id))

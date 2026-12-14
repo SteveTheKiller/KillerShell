@@ -543,7 +543,22 @@ namespace KillerShell.Shell
             // leave a file path in the footer on top of the tab status line ActivateTab, or the
             // listing itself, has just restored.
             if (_restoringSelection) return;
+            ShowSelectionInFooter(list);
+        }
 
+        /// <summary>Picks what wasn't picked in this pane's list and drops what was. The footer and the strip hear of it once.</summary>
+        internal void InvertSelection()
+        {
+            var list = Pane.ResultsList;
+            _restoringSelection = true;
+            try { Services.ListSelection.Invert(list); }
+            finally { _restoringSelection = false; }
+            UpdateDetailsPaneForSelection(Pane);   // DetailsPane.cs
+            ShowSelectionInFooter(list);
+        }
+
+        private void ShowSelectionInFooter(ListBox list)
+        {
             int count = list.SelectedItems.Count;
             if (count == 0) return;
 
