@@ -23,13 +23,13 @@ Tiled panes
 Drag a tab to the edge of a pane to split it into halves, quarters, or three over one. Each pane has its own tabs, files drag from one to another, and the layout comes back next time.
 
 Storage analyzer
-F4 draws a treemap of any folder or drive: one rectangle per file, sized by how much space it takes. Zoom into a folder, filter by depth or minimum size, and send what you find to the Recycle Bin.
+Shift+F4 draws a treemap of any folder or drive: one rectangle per file, sized by how much space it takes. Zoom into a folder, filter by depth or minimum size, and send what you find to the Recycle Bin.
 
 Processes & services
 F9 opens a live CPU, memory and owner grid you can filter by name, path or user. End or restart a process, or start, stop and restart a service, each behind a confirm dialog.
 
 Performance monitor
-F11 opens a live hardware dashboard: a summary strip, large CPU and RAM panels, a row for every disk and network adapter, and a card per GPU. Every graph keeps a minute of history, and the CPU panel shows a load square for each logical processor.
+Shift+F11 opens a live hardware dashboard: a summary strip, large CPU and RAM panels, a row for every disk and network adapter, and a card per GPU. Every graph keeps a minute of history, and the CPU panel shows a load square for each logical processor.
 
 Registry Editor
 Ctrl+F11 opens a full tree over all five hives with type-aware value editing, create/rename/delete for keys and values, and Ctrl+F to search loaded names.
@@ -38,7 +38,19 @@ Event Viewer
 Ctrl+F12 opens the Application, System and Security logs with level and text filtering, full record detail with a raw XML view, and paging through the filtered results.
 
 Real file operations
-Copy, move, rename, new folder, and delete to the Recycle Bin or permanently. Copy and move show real progress and stop to ask on a collision, with both files' size and date in front of you.
+Copy, move, rename and delete, with real progress. Pause a long copy, undo any of the last 20 changes, and rename several files at once. KillerShell stops to ask before it replaces anything, with both files' size and date in front of you. The Recycle Bin opens in a tab, where you can restore what you deleted.
+
+Read without opening
+Select a PDF, Word, Excel or text file and read it in the details strip. Office doesn't need to be installed. Videos and PDFs show thumbnails too.
+
+Taskbar & desktop
+Turn on a KillerShell taskbar with live window previews, the system tray and a menu of every app on the PC, on each monitor you choose. A KillerShell desktop can take the place of the Windows one too. Both are off until you turn them on.
+
+PC Settings
+Change your monitors, sound, power, background and time zone in a tab. Your network connections, startup programs and default apps are listed there too.
+
+Find any tool
+Press Ctrl+K and type what you need. It finds the admin tools, terminals, text editor and window commands by name, including the names Windows uses.
 
 Multiple terms
 Run several filename and content searches in a single pass. Each term is tracked independently with its own match count, so you can see which patterns hit.
@@ -53,7 +65,7 @@ Tabs
 Each tab is its own search, folder, terminal or open file, with its own history and results. Drag tabs to reorder, and optionally restore your open tabs on the next launch.
 
 Live folder browsing
-List, icon and details views, with a folder tree, an address bar, and back / forward / up on Explorer's own keys. A browsed folder tracks the disk, so a file deleted in another window disappears here too. Give files or folders nicknames from their context menu without renaming them on disk.
+List, icon and details views, with a folder tree, an address bar, and back / forward / up on Explorer's own keys. A browsed folder tracks the disk, so a file deleted in another window disappears here too. Network computers, phones and cameras open in a tab like any other folder. Give files or folders nicknames from their context menu without renaming them on disk.
 
 HTML & CSV export
 Export results as a self-contained HTML report with matched lines and a built-in theme switcher, or as CSV for spreadsheets. Opens anywhere, no dependencies.
@@ -68,7 +80,7 @@ Themes & accents
 14 themes, 49 looks: Dark, Light, Black, 98SE and Trash Polka each have 8 accent colors. The other 9 have fixed palettes. Switch live without restarting. The theme menu can turn Film Grain on or off.
 
 Twenty-eight languages
-The interface is localized in twenty-eight languages (English, Slovenian, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian), switchable live from the toolbar. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.","একটি কম্পিউটার আর তার ভেতরের সবকিছু সামলানোর জন্য একটিমাত্র পোর্টেবল Windows exe। ফাইল, শেল, টেক্সট এডিটিং, স্টোরেজ আর সিস্টেম অ্যাডমিন - সবই এক উইন্ডোতে, এক সেট কি-তে।
+The interface is localized in twenty-eight languages (English, Slovenian, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Arabic, Hebrew, Persian, Urdu, Hindi and Indonesian), switchable live from the toolbar. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.","একটি কম্পিউটার আর তার ভেতরের সবকিছু সামলানোর জন্য একটিমাত্র পোর্টেবল Windows exe। ফাইল, শেল, টেক্সট এডিটিং, স্টোরেজ আর সিস্টেম অ্যাডমিন: সবই এক উইন্ডোতে, এক সেট কি-তে।
 
 ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। কোনো এজেন্ট নেই, অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই। কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনোই না।
 
@@ -91,22 +103,34 @@ F7 চেপে যেকোনো ফাইল খুলুন। সিনট�
 একটি ট্যাব প্যানের কিনারায় টেনে আনলে সেটি দুই ভাগ, চার ভাগ বা উপরে তিন নিচে এক হিসেবে ভাগ হয়। প্রতিটি প্যানের নিজস্ব ট্যাব আছে, এক প্যান থেকে অন্যটিতে ফাইল টেনে নেওয়া যায়, আর বিন্যাসটি পরের বার ফিরে আসে।
 
 স্টোরেজ অ্যানালাইজার
-F4 যেকোনো ফোল্ডার বা ড্রাইভের একটি ট্রিম্যাপ আঁকে: প্রতিটি ফাইল একটি আয়তক্ষেত্র, যতটা জায়গা নেয় সেই মাপে। ফোল্ডারে জুম করুন, গভীরতা বা ন্যূনতম আকারে ফিল্টার করুন, আর যা পাবেন তা রিসাইকেল বিনে পাঠান।
+Shift+F4 যেকোনো ফোল্ডার বা ড্রাইভের একটি ট্রিম্যাপ আঁকে: প্রতিটি ফাইল একটি আয়তক্ষেত্র, যতটা জায়গা নেয় সেই মাপে। ফোল্ডারে জুম করুন, গভীরতা বা ন্যূনতম আকারে ফিল্টার করুন, আর যা পাবেন তা রিসাইকেল বিনে পাঠান।
 
 প্রসেস ও সার্ভিস
-F9 একটি লাইভ CPU, মেমরি ও মালিক তালিকা খোলে, যা নাম, পাথ বা ব্যবহারকারী দিয়ে ফিল্টার করা যায়। প্রসেস শেষ বা পুনরায় চালু করুন, কিংবা সার্ভিস চালু, বন্ধ ও পুনরায় চালু করুন - প্রতিটি কাজের আগে একটি নিশ্চিতকরণ ডায়ালগ।
+F9 একটি লাইভ CPU, মেমরি ও মালিক তালিকা খোলে, যা নাম, পাথ বা ব্যবহারকারী দিয়ে ফিল্টার করা যায়। প্রসেস শেষ বা পুনরায় চালু করুন, কিংবা সার্ভিস চালু, বন্ধ ও পুনরায় চালু করুন, প্রতিটি কাজের আগে একটি নিশ্চিতকরণ ডায়ালগ।
 
 পারফরম্যান্স মনিটর
-F11 একটি লাইভ হার্ডওয়্যার ড্যাশবোর্ড খোলে: একটি সারাংশ স্ট্রিপ, বড় CPU ও RAM প্যানেল, প্রতিটি ডিস্ক ও নেটওয়ার্ক অ্যাডাপ্টারের জন্য একটি সারি, আর প্রতিটি GPU-র জন্য একটি কার্ড। প্রতিটি গ্রাফ এক মিনিটের ইতিহাস রাখে, আর CPU প্যানেল প্রতিটি লজিক্যাল প্রসেসরের জন্য একটি লোড-ঘর দেখায়।
+Shift+F11 একটি লাইভ হার্ডওয়্যার ড্যাশবোর্ড খোলে: একটি সারাংশ স্ট্রিপ, বড় CPU ও RAM প্যানেল, প্রতিটি ডিস্ক ও নেটওয়ার্ক অ্যাডাপ্টারের জন্য একটি সারি, আর প্রতিটি GPU-র জন্য একটি কার্ড। প্রতিটি গ্রাফ এক মিনিটের ইতিহাস রাখে, আর CPU প্যানেল প্রতিটি লজিক্যাল প্রসেসরের জন্য একটি লোড-ঘর দেখায়।
 
 রেজিস্ট্রি এডিটর
-Ctrl+F11 পাঁচটি হাইভের ওপর একটি পূর্ণ ট্রি খোলে - টাইপ-সচেতন মান সম্পাদনা, কী ও মানের তৈরি/নাম বদল/মুছে ফেলা, আর লোড হওয়া নামে খুঁজতে Ctrl+F।
+Ctrl+F11 পাঁচটি হাইভের ওপর একটি পূর্ণ ট্রি খোলে: টাইপ-সচেতন মান সম্পাদনা, কী ও মানের তৈরি/নাম বদল/মুছে ফেলা, আর লোড হওয়া নামে খুঁজতে Ctrl+F।
 
 ইভেন্ট ভিউয়ার
-Ctrl+F12 অ্যাপ্লিকেশন, সিস্টেম ও সিকিউরিটি লগ খোলে - স্তর ও লেখা দিয়ে ফিল্টার, কাঁচা XML ভিউসহ পূর্ণ রেকর্ড বিবরণ, আর ফিল্টার করা ফলাফলে পাতা ধরে চলাচল।
+Ctrl+F12 অ্যাপ্লিকেশন, সিস্টেম ও সিকিউরিটি লগ খোলে: স্তর ও লেখা দিয়ে ফিল্টার, কাঁচা XML ভিউসহ পূর্ণ রেকর্ড বিবরণ, আর ফিল্টার করা ফলাফলে পাতা ধরে চলাচল।
 
 সত্যিকারের ফাইল অপারেশন
-কপি, মুভ, রিনেম, নতুন ফোল্ডার, আর Recycle Bin-এ বা স্থায়ীভাবে ডিলিট। কপি ও মুভ সত্যিকারের প্রোগ্রেস দেখায় এবং নামের সংঘাত হলে থেমে জিজ্ঞেস করে, দুটি ফাইলেরই আকার ও তারিখ আপনার সামনে রেখে।
+কপি, মুভ, রিনেম ও ডিলিট, সত্যিকারের প্রোগ্রেসসহ। লম্বা কপি থামিয়ে রাখুন, শেষ 20টি পরিবর্তনের যেকোনোটি আনডু করুন, আর একসাথে অনেক ফাইলের নাম বদলান। KillerShell কিছু প্রতিস্থাপনের আগে থেমে জিজ্ঞেস করে, দুটি ফাইলেরই আকার ও তারিখ আপনার সামনে রেখে। রিসাইকেল বিন একটি ট্যাবে খোলে, যেখানে মুছে ফেলা জিনিস ফিরিয়ে আনতে পারেন।
+
+না খুলেই পড়ুন
+একটি PDF, Word, Excel বা টেক্সট ফাইল নির্বাচন করে বিস্তারিত ফিতায় পড়ুন। Office ইনস্টল থাকার দরকার নেই। ভিডিও ও PDF-এরও থাম্বনেইল দেখায়।
+
+টাস্কবার ও ডেস্কটপ
+আপনার বেছে নেওয়া প্রতিটি মনিটরে লাইভ উইন্ডো প্রিভিউ, সিস্টেম ট্রে আর পিসির সব অ্যাপের মেনুসহ একটি KillerShell টাস্কবার চালু করুন। একটি KillerShell ডেস্কটপও Windows-এর ডেস্কটপের জায়গা নিতে পারে। দুটোই আপনি চালু না করা পর্যন্ত বন্ধ থাকে।
+
+পিসি সেটিংস
+একটি ট্যাবেই মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল বদলান। আপনার নেটওয়ার্ক সংযোগ, স্টার্টআপ প্রোগ্রাম ও ডিফল্ট অ্যাপও সেখানে তালিকায় আছে।
+
+যেকোনো টুল খুঁজুন
+Ctrl+K চাপুন আর যা দরকার লিখুন। অ্যাডমিন টুল, টার্মিনাল, টেক্সট এডিটর ও উইন্ডো কমান্ড নাম ধরে খুঁজে দেয়, Windows যে নামগুলো ব্যবহার করে সেগুলোও।
 
 একাধিক টার্ম
 এক পাসেই একাধিক ফাইলনাম ও কনটেন্ট সার্চ চালান। প্রতিটি টার্মের নিজস্ব ম্যাচ কাউন্টার আছে, তাই কোন প্যাটার্ন লাগছে তা দেখা যায়।
@@ -118,10 +142,10 @@ Ctrl+F12 অ্যাপ্লিকেশন, সিস্টেম ও সি�
 নাম, অবস্থান, আকার, ধরন, অথবা পরিবর্তনের বা তৈরির তারিখ অনুযায়ী ফলাফল সাজান, আর Ctrl+F চেপে তালিকা লাইভ ফিল্টার করুন। ড্রপডাউন ফিল্টার এক্সটেনশন, তারিখ বা আকার দিয়ে সীমিত করে।
 
 ট্যাব
-প্রতিটি ট্যাব নিজেই একটি সার্চ, ফোল্ডার, টার্মিনাল বা খোলা ফাইল - নিজস্ব ইতিহাস ও ফলাফলসহ। টেনে এনে ট্যাব সাজান, চাইলে পরের বার চালু করলে খোলা ট্যাবগুলো ফিরে আসবে।
+প্রতিটি ট্যাব নিজেই একটি সার্চ, ফোল্ডার, টার্মিনাল বা খোলা ফাইল, নিজস্ব ইতিহাস ও ফলাফলসহ। টেনে এনে ট্যাব সাজান, চাইলে পরের বার চালু করলে খোলা ট্যাবগুলো ফিরে আসবে।
 
 লাইভ ফোল্ডার ব্রাউজিং
-লিস্ট, আইকন ও ডিটেইলস ভিউ, সাথে ফোল্ডার ট্রি, অ্যাড্রেস বার আর Explorer-এর নিজস্ব কি দিয়েই পেছনে / সামনে / উপরে। ব্রাউজ করা ফোল্ডার ডিস্ক অনুসরণ করে, তাই অন্য উইন্ডোতে মুছে ফেলা ফাইল এখান থেকেও মিলিয়ে যায়। ডিস্কে নাম না বদলে কনটেক্সট মেনু থেকে ফাইল বা ফোল্ডারের ডাকনাম দিন।
+লিস্ট, আইকন ও ডিটেইলস ভিউ, সাথে ফোল্ডার ট্রি, অ্যাড্রেস বার আর Explorer-এর নিজস্ব কি দিয়েই পেছনে / সামনে / উপরে। ব্রাউজ করা ফোল্ডার ডিস্ক অনুসরণ করে, তাই অন্য উইন্ডোতে মুছে ফেলা ফাইল এখান থেকেও মিলিয়ে যায়। নেটওয়ার্কের কম্পিউটার, ফোন ও ক্যামেরা অন্য যেকোনো ফোল্ডারের মতোই ট্যাবে খোলে। ডিস্কে নাম না বদলে কনটেক্সট মেনু থেকে ফাইল বা ফোল্ডারের ডাকনাম দিন।
 
 HTML ও CSV এক্সপোর্ট
 ফলাফল এক্সপোর্ট করুন মেলা লাইন ও বিল্ট-ইন থিম সুইচারসহ স্বয়ংসম্পূর্ণ HTML রিপোর্টে, বা স্প্রেডশিটের জন্য CSV-তে। যেকোনো জায়গায় খোলে, কোনো ডিপেন্ডেন্সি নেই।
@@ -159,13 +183,13 @@ Dlaždicové panely
 Přetáhněte kartu k okraji panelu a rozdělte ho na poloviny, čtvrtiny nebo tři nad jedním. Každý panel má vlastní karty, soubory lze mezi nimi přetahovat a rozložení se příště vrátí.
 
 Analyzátor úložiště
-F4 vykreslí treemapu libovolné složky nebo disku: jeden obdélník na soubor, velikostí podle zabraného místa. Přibližte si složku, filtrujte podle hloubky nebo minimální velikosti a pošlete nalezené do Koše.
+Shift+F4 vykreslí treemapu libovolné složky nebo disku: jeden obdélník na soubor, velikostí podle zabraného místa. Přibližte si složku, filtrujte podle hloubky nebo minimální velikosti a pošlete nalezené do Koše.
 
 Procesy a služby
-F9 otevře živou mřížku CPU, paměti a vlastníků, filtrovatelnou podle názvu, cesty nebo uživatele. Ukončete nebo restartujte proces, případně spusťte, zastavte a restartujte službu - každá akce za potvrzovacím dialogem.
+F9 otevře živou mřížku CPU, paměti a vlastníků, filtrovatelnou podle názvu, cesty nebo uživatele. Ukončete nebo restartujte proces, případně spusťte, zastavte a restartujte službu, každá akce za potvrzovacím dialogem.
 
 Sledování výkonu
-F11 otevře živý přehled hardwaru: souhrnný pruh, velké panely CPU a RAM, řádek pro každý disk a síťový adaptér a kartu pro každé GPU. Každý graf uchovává minutu historie a panel CPU ukazuje čtvereček zátěže pro každý logický procesor.
+Shift+F11 otevře živý přehled hardwaru: souhrnný pruh, velké panely CPU a RAM, řádek pro každý disk a síťový adaptér a kartu pro každé GPU. Každý graf uchovává minutu historie a panel CPU ukazuje čtvereček zátěže pro každý logický procesor.
 
 Editor registru
 Ctrl+F11 otevře úplný strom všech pěti podregistrů s úpravou hodnot podle typu, vytvářením/přejmenováním/mazáním klíčů a hodnot a Ctrl+F pro hledání v načtených názvech.
@@ -174,7 +198,19 @@ Prohlížeč událostí
 Ctrl+F12 otevře protokoly Aplikace, Systém a Zabezpečení s filtrováním podle úrovně a textu, plným detailem záznamu se surovým XML a stránkováním filtrovaných výsledků.
 
 Skutečné operace se soubory
-Kopírování, přesun, přejmenování, nová složka a mazání do koše nebo trvale. Kopírování a přesun ukazují skutečný průběh a při kolizi se zastaví a zeptají, s velikostí a datem obou souborů před očima.
+Kopírování, přesun, přejmenování a mazání se skutečným průběhem. Dlouhé kopírování můžete pozastavit, kteroukoli z posledních 20 změn vrátit zpět a přejmenovat několik souborů najednou. KillerShell se před nahrazením čehokoli zastaví a zeptá se, s velikostí a datem obou souborů před očima. Koš se otevře na kartě, kde můžete obnovit, co jste smazali.
+
+Čtěte bez otevírání
+Vyberte soubor PDF, Word, Excel nebo textový a přečtěte si ho v panelu podrobností. Office nemusí být nainstalovaný. Videa a soubory PDF mají také miniatury.
+
+Hlavní panel a plocha
+Zapněte hlavní panel KillerShell s živými náhledy oken, oznamovací oblastí a nabídkou všech aplikací v počítači, na každém monitoru, který zvolíte. Plocha KillerShell může také nahradit plochu Windows. Obojí je vypnuté, dokud to nezapnete.
+
+Nastavení počítače
+Změňte monitory, zvuk, napájení, pozadí a časové pásmo na jedné kartě. Najdete tam také síťová připojení, aplikace po spuštění a výchozí aplikace.
+
+Najděte jakýkoli nástroj
+Stiskněte Ctrl+K a napište, co potřebujete. Podle názvu najde nástroje pro správu, terminály, textový editor i příkazy okna, včetně názvů, které používá Windows.
 
 Více výrazů
 Několik hledání podle názvu i obsahu v jediném průchodu. Každý výraz se sleduje zvlášť s vlastním počtem shod, takže vidíte, které vzory se trefují.
@@ -189,7 +225,7 @@ Karty
 Každá karta je vlastní hledání, složka, terminál nebo otevřený soubor, s vlastní historií a výsledky. Karty přeuspořádáte tažením a otevřené karty lze při příštím spuštění volitelně obnovit.
 
 Živé procházení složek
-Zobrazení seznamu, ikon a podrobností, se stromem složek, adresním řádkem a zpět / vpřed / výš na klávesách Průzkumníka. Procházená složka sleduje disk, takže soubor smazaný v jiném okně zmizí i tady. Dejte souborům nebo složkám přezdívky v místní nabídce bez přejmenování na disku.
+Zobrazení seznamu, ikon a podrobností, se stromem složek, adresním řádkem a zpět / vpřed / výš na klávesách Průzkumníka. Procházená složka sleduje disk, takže soubor smazaný v jiném okně zmizí i tady. Počítače v síti, telefony a fotoaparáty se otevřou na kartě jako každá jiná složka. Dejte souborům nebo složkám přezdívky v místní nabídce bez přejmenování na disku.
 
 Export do HTML & CSV
 Exportujte výsledky jako samostatný HTML report s nalezenými řádky a vestavěným přepínačem motivů, nebo jako CSV pro tabulky. Otevře se kdekoli, bez závislostí.
@@ -227,13 +263,13 @@ Gekachelte Bereiche
 Ziehe einen Tab an den Rand eines Bereichs und teile ihn in Hälften, Viertel oder drei über einem. Jeder Bereich hat eigene Tabs, Dateien lassen sich dazwischen ziehen, und die Aufteilung ist beim nächsten Start wieder da.
 
 Speicher-Analysator
-F4 zeichnet eine Treemap eines beliebigen Ordners oder Laufwerks: ein Rechteck je Datei, dimensioniert nach ihrem Platzbedarf. In einen Ordner zoomen, nach Tiefe oder Mindestgröße filtern und Gefundenes in den Papierkorb schicken.
+Shift+F4 zeichnet eine Treemap eines beliebigen Ordners oder Laufwerks: ein Rechteck je Datei, dimensioniert nach ihrem Platzbedarf. In einen Ordner zoomen, nach Tiefe oder Mindestgröße filtern und Gefundenes in den Papierkorb schicken.
 
 Prozesse & Dienste
-F9 öffnet ein Live-Raster mit CPU, Speicher und Besitzer, filterbar nach Name, Pfad oder Benutzer. Prozess beenden oder neu starten, Dienst starten, stoppen und neu starten - jede Aktion hinter einem Bestätigungsdialog.
+F9 öffnet ein Live-Raster mit CPU, Speicher und Besitzer, filterbar nach Name, Pfad oder Benutzer. Prozess beenden oder neu starten, Dienst starten, stoppen und neu starten, jede Aktion hinter einem Bestätigungsdialog.
 
 Leistungsanzeige
-F11 öffnet ein Live-Dashboard der Hardware: eine Übersichtsleiste, große CPU- und RAM-Bereiche, eine Zeile je Datenträger und Netzwerkadapter und eine Karte je GPU. Jedes Diagramm hält eine Minute Verlauf, und der CPU-Bereich zeigt ein Lastquadrat je logischem Prozessor.
+Shift+F11 öffnet ein Live-Dashboard der Hardware: eine Übersichtsleiste, große CPU- und RAM-Bereiche, eine Zeile je Datenträger und Netzwerkadapter und eine Karte je GPU. Jedes Diagramm hält eine Minute Verlauf, und der CPU-Bereich zeigt ein Lastquadrat je logischem Prozessor.
 
 Registrierungs-Editor
 Strg+F11 öffnet einen vollständigen Baum über alle fünf Hives mit typbewusster Wertebearbeitung, Anlegen/Umbenennen/Löschen von Schlüsseln und Werten sowie Strg+F zur Suche in den geladenen Namen.
@@ -242,7 +278,19 @@ Ereignisanzeige
 Strg+F12 öffnet die Protokolle Anwendung, System und Sicherheit mit Filterung nach Stufe und Text, vollem Datensatzdetail mit Roh-XML-Ansicht und Blättern durch die gefilterten Ergebnisse.
 
 Echte Dateioperationen
-Kopieren, verschieben, umbenennen, neuer Ordner und Löschen in den Recycle Bin oder endgültig. Kopieren und Verschieben zeigen echten Fortschritt und halten bei einer Kollision an und fragen nach, mit Größe und Datum beider Dateien vor dir.
+Kopieren, Verschieben, Umbenennen und Löschen, mit echtem Fortschritt. Pausiere ein langes Kopieren, mach eine der letzten 20 Änderungen rückgängig und benenne mehrere Dateien auf einmal um. KillerShell hält an und fragt nach, bevor etwas ersetzt wird, mit Größe und Datum beider Dateien vor dir. Der Papierkorb öffnet sich in einem Tab, in dem du wiederherstellen kannst, was du gelöscht hast.
+
+Lesen, ohne zu öffnen
+Wähle eine PDF-, Word-, Excel- oder Textdatei aus und lies sie im Detailbereich. Office muss nicht installiert sein. Auch Videos und PDFs zeigen Miniaturen.
+
+Taskleiste und Desktop
+Schalte auf jedem Monitor, den du wählst, eine KillerShell-Taskleiste mit Live-Fenstervorschau, Infobereich und einem Menü aller Apps auf dem PC ein. Ein KillerShell-Desktop kann auch den von Windows ersetzen. Beides ist aus, bis du es einschaltest.
+
+PC-Einstellungen
+Ändere Monitore, Ton, Energie, Hintergrund und Zeitzone in einem Tab. Deine Netzwerkverbindungen, Autostart-Programme und Standard-Apps sind dort ebenfalls aufgelistet.
+
+Jedes Werkzeug finden
+Drücke Ctrl+K und tippe, was du brauchst. Es findet die Verwaltungswerkzeuge, Terminals, den Texteditor und Fensterbefehle nach Namen, auch unter den Namen, die Windows verwendet.
 
 Mehrere Begriffe
 Mehrere Namens- und Inhaltssuchen in einem einzigen Durchlauf. Jeder Begriff wird separat mit eigenem Trefferzähler geführt, sodass man sieht, welche Muster treffen.
@@ -257,7 +305,7 @@ Tabs
 Jeder Tab ist eine eigene Suche, ein eigener Ordner, ein eigenes Terminal oder eine eigene geöffnete Datei, mit eigenem Verlauf und eigenen Ergebnissen. Tabs lassen sich per Drag umsortieren und beim nächsten Start optional wiederherstellen.
 
 Live-Ordneransicht
-Listen-, Symbol- und Detailansicht, mit Ordnerbaum, Adressleiste und zurück / vorwärts / aufwärts auf den Tasten des Explorers. Ein durchstöberter Ordner folgt der Platte, eine in einem anderen Fenster gelöschte Datei verschwindet also auch hier. Geben Sie Dateien oder Ordnern im Kontextmenü Spitznamen, ohne sie auf dem Datenträger umzubenennen.
+Listen-, Symbol- und Detailansicht, mit Ordnerbaum, Adressleiste und zurück / vorwärts / aufwärts auf den eigenen Tasten des Explorers. Ein durchstöberter Ordner folgt dem Datenträger, eine in einem anderen Fenster gelöschte Datei verschwindet also auch hier. Netzwerkcomputer, Smartphones und Kameras öffnen sich in einem Tab wie jeder andere Ordner. Gib Dateien oder Ordnern im Kontextmenü Spitznamen, ohne sie auf dem Datenträger umzubenennen.
 
 HTML- & CSV-Export
 Ergebnisse als eigenständigen HTML-Bericht mit Trefferzeilen und eingebautem Theme-Umschalter exportieren, oder als CSV für Tabellenkalkulationen. Öffnet überall, ohne Abhängigkeiten.
@@ -295,13 +343,13 @@ Paneles en mosaico
 Arrastra una pestaña al borde de un panel para dividirlo en mitades, cuartos o tres sobre uno. Cada panel tiene sus propias pestañas, los archivos se arrastran de uno a otro y la distribución vuelve la próxima vez.
 
 Analizador de almacenamiento
-F4 dibuja un treemap de cualquier carpeta o unidad: un rectángulo por archivo, dimensionado por el espacio que ocupa. Entra en una carpeta, filtra por profundidad o tamaño mínimo y manda lo que encuentres a la Papelera de reciclaje.
+Shift+F4 dibuja un treemap de cualquier carpeta o unidad: un rectángulo por archivo, dimensionado por el espacio que ocupa. Entra en una carpeta, filtra por profundidad o tamaño mínimo y manda lo que encuentres a la Papelera de reciclaje.
 
 Procesos y servicios
 F9 abre una cuadrícula en vivo de CPU, memoria y propietario, filtrable por nombre, ruta o usuario. Termina o reinicia un proceso, o inicia, detén y reinicia un servicio, cada acción tras un diálogo de confirmación.
 
 Monitor de rendimiento
-F11 abre un panel de hardware en vivo: una franja de resumen, paneles grandes de CPU y RAM, una fila por cada disco y adaptador de red, y una tarjeta por GPU. Cada gráfico conserva un minuto de historial, y el panel de CPU muestra un cuadro de carga por cada procesador lógico.
+Shift+F11 abre un panel de hardware en vivo: una franja de resumen, paneles grandes de CPU y RAM, una fila por cada disco y adaptador de red, y una tarjeta por GPU. Cada gráfico conserva un minuto de historial, y el panel de CPU muestra un cuadro de carga por cada procesador lógico.
 
 Editor del Registro
 Ctrl+F11 abre un árbol completo de las cinco ramas con edición de valores según su tipo, crear/renombrar/eliminar claves y valores, y Ctrl+F para buscar en los nombres cargados.
@@ -310,7 +358,19 @@ Visor de eventos
 Ctrl+F12 abre los registros de Aplicación, Sistema y Seguridad con filtrado por nivel y texto, detalle completo de cada registro con vista XML en bruto y paginación de los resultados filtrados.
 
 Operaciones de archivo de verdad
-Copiar, mover, renombrar, crear carpeta y eliminar a la Recycle Bin o de forma permanente. Copiar y mover muestran progreso real y se detienen a preguntar ante un conflicto, con el tamaño y la fecha de ambos archivos delante de ti.
+Copiar, mover, renombrar y eliminar, con progreso real. Pausa una copia larga, deshaz cualquiera de los últimos 20 cambios y renombra varios archivos a la vez. KillerShell se detiene a preguntar antes de reemplazar nada, con el tamaño y la fecha de ambos archivos delante de ti. La Papelera de reciclaje se abre en una pestaña, donde puedes restaurar lo que eliminaste.
+
+Lee sin abrir
+Selecciona un archivo PDF, Word, Excel o de texto y léelo en el panel de detalles. No hace falta tener Office instalado. Los videos y los PDF también muestran miniaturas.
+
+Barra de tareas y escritorio
+Activa una barra de tareas de KillerShell con vistas previas de ventanas en vivo, la bandeja del sistema y un menú con todas las aplicaciones del PC, en cada monitor que elijas. Un escritorio de KillerShell también puede ocupar el lugar del de Windows. Ambos están desactivados hasta que los actives.
+
+Configuración del PC
+Cambia tus monitores, el sonido, la energía, el fondo y la zona horaria en una pestaña. Tus conexiones de red, los programas de inicio y las aplicaciones predeterminadas también aparecen ahí.
+
+Encuentra cualquier herramienta
+Pulsa Ctrl+K y escribe lo que necesitas. Encuentra por su nombre las herramientas de administración, los terminales, el editor de texto y los comandos de la ventana, incluidos los nombres que usa Windows.
 
 Varios terminos
 Ejecuta varias busquedas de nombre y contenido en una sola pasada. Cada término se sigue por separado con su propio contador, asi ves que patrones aciertan.
@@ -325,7 +385,7 @@ Pestañas
 Cada pestaña es su propia búsqueda, carpeta, terminal o archivo abierto, con su propio historial y sus propios resultados. Arrastra las pestañas para reordenarlas y, si quieres, restaura las abiertas en el próximo arranque.
 
 Exploración de carpetas en vivo
-Vistas de lista, iconos y detalles, con árbol de carpetas, barra de direcciones y atrás / adelante / arriba con las mismas teclas de Explorer. Una carpeta explorada sigue al disco, asi que un archivo borrado en otra ventana también desaparece aquí. Asigna apodos a archivos o carpetas desde su menú contextual sin cambiar sus nombres en el disco.
+Vistas de lista, iconos y detalles, con árbol de carpetas, barra de direcciones y atrás / adelante / arriba con las mismas teclas de Explorer. Una carpeta abierta sigue al disco, así que un archivo eliminado en otra ventana también desaparece aquí. Los equipos de la red, los teléfonos y las cámaras se abren en una pestaña como cualquier otra carpeta. Pon apodos a archivos o carpetas desde su menú contextual sin cambiarles el nombre en el disco.
 
 Exportar HTML y CSV
 Exporta los resultados cómo un informe HTML autónomo con las líneas coincidentes y un selector de temas integrado, o cómo CSV para hojas de cálculo. Se abre en cualquier parte, sin dependencias.
@@ -363,13 +423,13 @@ Volets en mosaïque
 Faites glisser un onglet vers le bord d'un volet pour le diviser en moitiés, en quarts ou en trois sur un. Chaque volet a ses propres onglets, les fichiers se glissent de l'un à l'autre et la disposition revient la fois suivante.
 
 Analyseur de stockage
-F4 dessine un treemap de n'importe quel dossier ou lecteur : un rectangle par fichier, dimensionné selon la place qu'il occupe. Zoomez dans un dossier, filtrez par profondeur ou taille minimale, et envoyez ce que vous trouvez à la Corbeille.
+Shift+F4 dessine un treemap de n'importe quel dossier ou lecteur : un rectangle par fichier, dimensionné selon la place qu'il occupe. Zoomez dans un dossier, filtrez par profondeur ou taille minimale, et envoyez ce que vous trouvez à la Corbeille.
 
 Processus & services
 F9 ouvre une grille en direct de CPU, mémoire et propriétaire, filtrable par nom, chemin ou utilisateur. Terminez ou redémarrez un processus, ou démarrez, arrêtez et redémarrez un service, chaque action derrière un dialogue de confirmation.
 
 Moniteur de performances
-F11 ouvre un tableau de bord matériel en direct : une bande de synthèse, de grands panneaux CPU et RAM, une ligne par disque et par carte réseau, et une carte par GPU. Chaque graphique garde une minute d'historique, et le panneau CPU affiche un carré de charge par processeur logique.
+Shift+F11 ouvre un tableau de bord matériel en direct : une bande de synthèse, de grands panneaux CPU et RAM, une ligne par disque et par carte réseau, et une carte par GPU. Chaque graphique garde une minute d'historique, et le panneau CPU affiche un carré de charge par processeur logique.
 
 Éditeur du Registre
 Ctrl+F11 ouvre un arbre complet sur les cinq ruches avec édition des valeurs selon leur type, création/renommage/suppression des clés et des valeurs, et Ctrl+F pour chercher dans les noms chargés.
@@ -378,7 +438,19 @@ Observateur d'événements
 Ctrl+F12 ouvre les journaux Application, Système et Sécurité avec filtrage par niveau et par texte, le détail complet de chaque enregistrement avec une vue XML brute, et la pagination des résultats filtrés.
 
 De vraies opérations sur les fichiers
-Copier, déplacer, renommer, créer un dossier, et supprimer vers la Recycle Bin ou définitivement. La copie et le déplacement affichent une vraie progression et s'arretent pour vous demander en cas de conflit, avec la taille et la date des deux fichiers sous les yeux.
+Copier, déplacer, renommer et supprimer, avec une vraie progression. Mettez une longue copie en pause, annulez n'importe lequel des 20 derniers changements et renommez plusieurs fichiers à la fois. KillerShell s'arrête pour demander avant de remplacer quoi que ce soit, avec la taille et la date des deux fichiers sous les yeux. La Corbeille s'ouvre dans un onglet, où vous pouvez restaurer ce que vous avez supprimé.
+
+Lire sans ouvrir
+Sélectionnez un fichier PDF, Word, Excel ou texte et lisez-le dans le bandeau de détails. Office n'a pas besoin d'être installé. Les vidéos et les PDF affichent aussi des miniatures.
+
+Barre des tâches et bureau
+Activez une barre des tâches KillerShell avec des aperçus de fenêtres en direct, la zone de notification et un menu de toutes les applications du PC, sur chaque écran de votre choix. Un bureau KillerShell peut aussi remplacer celui de Windows. Les deux sont désactivés tant que vous ne les activez pas.
+
+Paramètres du PC
+Changez vos écrans, le son, l'alimentation, le fond d'écran et le fuseau horaire dans un onglet. Vos connexions réseau, les programmes de démarrage et les applications par défaut y sont aussi listés.
+
+Trouver n'importe quel outil
+Appuyez sur Ctrl+K et tapez ce dont vous avez besoin. Il trouve par leur nom les outils d'administration, les terminaux, l'éditeur de texte et les commandes de la fenêtre, y compris les noms que Windows utilise.
 
 Plusieurs termes
 Lancez plusieurs recherches de nom et de contenu en une seule passé. Chaque terme est suivi séparément avec son propre compteur, pour voir quels motifs touchent.
@@ -393,7 +465,7 @@ Onglets
 Chaque onglet est sa propre recherché, son dossier, son terminal ou son fichier ouvert, avec son historique et ses résultats. Reorganisez les onglets par glisser, et restaurez si vous voulez les onglets ouverts au prochain lancement.
 
 Navigation dans les dossiers en direct
-Vues liste, icônes et détails, avec un arbre de dossiers, une barré d'adresse, et précédent / suivant / dossier parent sur les memes touches qu'Explorer. Un dossier explore suit le disque : un fichier supprime dans une autre fenêtre disparait aussi ici. Donnez des surnoms aux fichiers ou dossiers depuis leur menu contextuel sans les renommer sur le disque.
+Vues liste, icônes et détails, avec une arborescence de dossiers, une barre d'adresse et précédent / suivant / dossier parent sur les touches de l'Explorateur. Un dossier parcouru suit le disque : un fichier supprimé dans une autre fenêtre disparaît aussi ici. Les ordinateurs du réseau, les téléphones et les appareils photo s'ouvrent dans un onglet comme n'importe quel autre dossier. Donnez des surnoms aux fichiers ou dossiers depuis leur menu contextuel sans les renommer sur le disque.
 
 Export HTML & CSV
 Exportez les résultats en rapport HTML autonome avec les lignes trouvees et un sélecteur de thèmes integre, ou en CSV pour les tableurs. S'ouvre partout, sans dependances.
@@ -431,13 +503,13 @@ Csempézett panelek
 Húzzon egy lapot a panel széléhez, és ossza fel felekre, negyedekre vagy három az egy felett elrendezésre. Minden panelnek saját lapjai vannak, a fájlok áthúzhatók közöttük, és az elrendezés legközelebb visszatér.
 
 Tároló elemző
-Az F4 bármely mappáról vagy meghajtóról fatérképet rajzol: fájlonként egy téglalapot, aszerint méretezve, hogy mennyi helyet foglal. Nagyítson rá egy mappára, szűrjön mélység vagy minimális méret szerint, és küldje el a talált tartalmat a Lomtárba.
+A Shift+F4 bármely mappáról vagy meghajtóról fatérképet rajzol: fájlonként egy téglalapot, aszerint méretezve, hogy mennyi helyet foglal. Nagyítson rá egy mappára, szűrjön mélység vagy minimális méret szerint, és küldje el a talált tartalmat a Lomtárba.
 
 Folyamatok és szolgáltatások
 Az F9 megnyit egy élő CPU-t, memóriát és tulajdonosi rácsot, amelyet név, elérési út vagy felhasználó szerint szűrhet. Folyamat befejezése vagy újraindítása, vagy szolgáltatás elindítása, leállítása és újraindítása, mindegyik egy megerősítési párbeszédpanel mögött.
 
 Teljesítmény monitor
-Az F11 élő hardver-irányítópultot nyit meg: összesítő sáv, nagy CPU- és RAM-panel, egy sor minden lemezhez és hálózati adapterhez, valamint egy kártya GPU-nként. Minden grafikon egy percnyi előzményt őriz, a CPU-panel pedig minden logikai processzorhoz mutat egy terhelési négyzetet.
+A Shift+F11 élő hardver-irányítópultot nyit meg: összesítő sáv, nagy CPU- és RAM-panel, egy sor minden lemezhez és hálózati adapterhez, valamint egy kártya GPU-nként. Minden grafikon egy percnyi előzményt őriz, a CPU-panel pedig minden logikai processzorhoz mutat egy terhelési négyzetet.
 
 Rendszerleíróadatbázis-szerkesztő
 A Ctrl+F11 billentyűkombinációval megnyit egy teljes fát mind az öt kaptáron típus-tudatos értékszerkesztéssel, a kulcsok és értékek létrehozásával/átnevezésével/törlésével, a Ctrl+F pedig a betöltött nevek kereséséhez.
@@ -446,7 +518,19 @@ Eseménynéző
 A Ctrl+F12 billentyűkombináció megnyitja az alkalmazás-, rendszer- és biztonsági naplókat szint- és szövegszűréssel, teljes rekordrészletet nyers XML-nézettel, és lapozgat a szűrt eredmények között.
 
 Valódi fájlműveletek
-Másolás, áthelyezés, átnevezés, új mappa és törlés a Lomtárba vagy véglegesen. A másolás és az áthelyezés megmutatja a valódi előrehaladást, és álljon meg, hogy kérdezzen ütközés esetén, mindkét fájl mérete és dátuma előtt.
+Másolás, áthelyezés, átnevezés és törlés valódi előrehaladás-jelzéssel. Szüneteltessen egy hosszú másolást, vonja vissza a legutóbbi 20 módosítás bármelyikét, és nevezzen át egyszerre több fájlt. A KillerShell megáll és rákérdez, mielőtt bármit felülírna, mindkét fájl méretét és dátumát megjelenítve. A Lomtár egy lapon nyílik meg, ahol visszaállíthatja, amit törölt.
+
+Olvasás megnyitás nélkül
+Jelöljön ki egy PDF-, Word-, Excel- vagy szövegfájlt, és olvassa el a részletek sávjában. Az Office telepítése nem szükséges. A videók és a PDF-ek miniatűrt is mutatnak.
+
+Tálca és asztal
+Kapcsoljon be egy KillerShell-tálcát élő ablakelőnézettel, értesítési területtel és a számítógép összes alkalmazását tartalmazó menüvel minden Ön által választott monitoron. A KillerShell asztala a Windowsét is helyettesítheti. Mindkettő ki van kapcsolva, amíg be nem kapcsolja.
+
+Számítógép beállításai
+Módosítsa a monitorokat, a hangot, az energiaellátást, a hátteret és az időzónát egy lapon. A hálózati kapcsolatok, az indítási programok és az alapértelmezett alkalmazások is fel vannak sorolva ott.
+
+Bármely eszköz megtalálása
+Nyomja meg a Ctrl+K billentyűt, és írja be, amire szüksége van. Név alapján megtalálja a rendszergazdai eszközöket, a terminálokat, a szövegszerkesztőt és az ablakparancsokat, a Windows által használt nevekkel együtt.
 
 Több kifejezés
 Futtasson több fájlnév- és tartalomkeresést egyetlen lépésben. Minden kifejezést külön-külön követnek nyomon, saját egyezések számával, így láthatja, hogy mely minták találtak be.
@@ -457,11 +541,11 @@ A pontosvesszővel elválasztott minták kiterjesztéssel vagy könyvtárszegmen
 Rendezés és finomítás
 Rendezze az eredményeket név, hely, méret, típus, illetve a módosítás vagy a létrehozás dátuma szerint, majd nyomja meg a Ctrl+F billentyűkombinációt a lista élőben történő szűréséhez. A legördülő szűrők kiterjesztés, dátum vagy méret szerint szűkítik.
 
-Tabs
+Lapok
 Minden lap saját keresés, mappa, terminál vagy megnyitott fájl, saját előzményekkel és eredményekkel. Húzza át a lapokat az átrendezéshez, és opcionálisan állítsa vissza a megnyitott lapokat a következő indításkor.
 
 Élő mappaböngészés
-Lista-, ikon- és részletnézetek, mappafával, címsorral és vissza/előre/fel az Explorer saját billentyűivel. A tallózott mappa követi a lemezt, így egy másik ablakban törölt fájl itt is eltűnik. Adjon becenevet fájloknak vagy mappáknak a helyi menüben anélkül, hogy a lemezen átnevezné őket.
+Lista-, ikon- és részletnézetek, mappafával, címsorral és vissza/előre/fel az Explorer saját billentyűivel. A tallózott mappa követi a lemezt, így egy másik ablakban törölt fájl itt is eltűnik. A hálózati számítógépek, telefonok és kamerák is lapon nyílnak meg, mint bármely más mappa. Adjon becenevet fájloknak vagy mappáknak a helyi menüben anélkül, hogy a lemezen átnevezné őket.
 
 HTML és CSV exportálás
 Exportálhatja az eredményeket önálló HTML-jelentésként egyező sorokkal és beépített témaváltóval, vagy CSV-fájlként táblázatokhoz. Bárhol nyitható, nincs függőség.
@@ -499,13 +583,13 @@ Riquadri affiancabili
 Trascina una scheda sul bordo di un riquadro per dividerlo a metà, in quarti o in tre sopra uno. Ogni riquadro ha le proprie schede, i file si trascinano dall'uno all'altro e la disposizione torna la volta dopo.
 
 Analizzatore di spazio
-F4 disegna una treemap di qualsiasi cartella o unità: un rettangolo per file, dimensionato in base allo spazio che occupa. Entra in una cartella, filtra per profondità o dimensione minima, e manda quello che trovi al Cestino.
+Shift+F4 disegna una treemap di qualsiasi cartella o unità: un rettangolo per file, dimensionato in base allo spazio che occupa. Entra in una cartella, filtra per profondità o dimensione minima, e manda quello che trovi al Cestino.
 
 Processi e servizi
 F9 apre una griglia dal vivo di CPU, memoria e proprietario filtrabile per nome, percorso o utente. Termina o riavvia un processo, o avvia, arresta e riavvia un servizio, ognuno dietro una finestra di conferma.
 
 Monitor delle prestazioni
-F11 apre una dashboard hardware dal vivo: una striscia di riepilogo, grandi pannelli CPU e RAM, una riga per ogni disco e scheda di rete, e una scheda per GPU. Ogni grafico conserva un minuto di storia, e il pannello CPU mostra un quadrato di carico per ogni processore logico.
+Shift+F11 apre una dashboard hardware dal vivo: una striscia di riepilogo, grandi pannelli CPU e RAM, una riga per ogni disco e scheda di rete, e una scheda per GPU. Ogni grafico conserva un minuto di storia, e il pannello CPU mostra un quadrato di carico per ogni processore logico.
 
 Editor del Registro
 Ctrl+F11 apre un albero completo su tutti e cinque gli hive con modifica dei valori consapevole del tipo, crea/rinomina/elimina per chiavi e valori, e Ctrl+F per cercare tra i nomi caricati.
@@ -514,7 +598,19 @@ Visualizzatore eventi
 Ctrl+F12 apre i registri Applicazione, Sistema e Sicurezza con filtri per livello e testo, il dettaglio completo dei record con vista XML grezzo, e la paginazione dei risultati filtrati.
 
 Vere operazioni sui file
-Copia, sposta, rinomina, nuova cartella, ed elimina nel Cestino o definitivamente. Copia e spostamento mostrano un progresso reale e si fermano a chiedere in caso di conflitto, con dimensione e data di entrambi i file davanti a te.
+Copia, sposta, rinomina ed elimina, con un progresso reale. Metti in pausa una copia lunga, annulla uno qualsiasi degli ultimi 20 cambiamenti e rinomina più file in una volta. KillerShell si ferma a chiedere prima di sostituire qualsiasi cosa, con dimensione e data di entrambi i file davanti a te. Il Cestino si apre in una scheda, dove puoi ripristinare ciò che hai eliminato.
+
+Leggi senza aprire
+Seleziona un file PDF, Word, Excel o di testo e leggilo nel riquadro dei dettagli. Non serve avere Office installato. Anche video e PDF mostrano le miniature.
+
+Barra delle applicazioni e desktop
+Attiva una barra delle applicazioni di KillerShell con anteprime delle finestre dal vivo, l'area di notifica e un menu con tutte le app del PC, su ogni monitor che scegli. Un desktop di KillerShell può anche prendere il posto di quello di Windows. Entrambi restano disattivati finché non li attivi.
+
+Impostazioni PC
+Cambia monitor, audio, alimentazione, sfondo e fuso orario in una scheda. Lì trovi anche l'elenco di connessioni di rete, programmi di avvio e app predefinite.
+
+Trova qualsiasi strumento
+Premi Ctrl+K e scrivi ciò che ti serve. Trova per nome gli strumenti di amministrazione, i terminali, l'editor di testo e i comandi della finestra, compresi i nomi che usa Windows.
 
 Più termini
 Esegui più ricerche su nomi e contenuti in un solo passaggio. Ogni termine è tracciato in modo indipendente con il proprio conteggio, così vedi quali pattern trovano riscontro.
@@ -529,7 +625,7 @@ Schede
 Ogni scheda è la propria ricerca, cartella, terminale o file aperto, con la propria cronologia e i propri risultati. Trascina le schede per riordinarle, e facoltativamente ripristina le schede aperte al prossimo avvio.
 
 Esplorazione cartelle in tempo reale
-Viste elenco, icone e dettagli, con un albero delle cartelle, una barra degli indirizzi e indietro / avanti / su con gli stessi tasti di Explorer. Una cartella esplorata segue il disco, quindi un file eliminato in un'altra finestra sparisce anche qui. Assegna soprannomi a file o cartelle dal menu contestuale senza rinominarli sul disco.
+Viste elenco, icone e dettagli, con un albero delle cartelle, una barra degli indirizzi e indietro / avanti / su con gli stessi tasti di Explorer. Una cartella esplorata segue il disco, quindi un file eliminato in un'altra finestra sparisce anche qui. I computer di rete, i telefoni e le fotocamere si aprono in una scheda come qualsiasi altra cartella. Assegna soprannomi a file o cartelle dal menu contestuale senza rinominarli sul disco.
 
 Esportazione HTML e CSV
 Esporta i risultati come report HTML autonomo con le righe corrispondenti e un selettore di tema integrato, o come CSV per i fogli di calcolo. Si apre ovunque, senza dipendenze.
@@ -567,13 +663,13 @@ F7 でどんなファイルでも開けます。構文ハイライト、行番�
 タブをペインの端へドラッグすると、2 分割、4 分割、上に 3 つ下に 1 つなどに分けられます。各ペインは自分のタブを持ち、ファイルはペイン間でドラッグでき、レイアウトは次回も元どおりです。
 
 ストレージ アナライザー
-F4 で任意のフォルダーやドライブのツリーマップを描きます。ファイルごとに占有量に応じた大きさの長方形が並び、フォルダーへのズーム、深さや最小サイズでのフィルター、見つけたもののごみ箱送りができます。
+Shift+F4 で任意のフォルダーやドライブのツリーマップを描きます。ファイルごとに占有量に応じた大きさの長方形が並び、フォルダーへのズーム、深さや最小サイズでのフィルター、見つけたもののごみ箱送りができます。
 
 プロセスとサービス
 F9 で、名前・パス・ユーザーで絞り込めるライブの CPU・メモリ・所有者一覧が開きます。プロセスの終了や再起動、サービスの開始・停止・再起動ができ、どの操作にも確認ダイアログが挟まります。
 
 パフォーマンス モニター
-F11 でハードウェアのライブ ダッシュボードが開きます。概要ストリップ、大きな CPU と RAM のパネル、ディスクとネットワーク アダプターごとの行、GPU ごとのカードで構成されます。各グラフは 1 分間の履歴を保持し、CPU パネルには論理プロセッサごとの負荷マスが表示されます。
+Shift+F11 でハードウェアのライブ ダッシュボードが開きます。概要ストリップ、大きな CPU と RAM のパネル、ディスクとネットワーク アダプターごとの行、GPU ごとのカードで構成されます。各グラフは 1 分間の履歴を保持し、CPU パネルには論理プロセッサごとの負荷マスが表示されます。
 
 レジストリ エディター
 Ctrl+F11 で全 5 ハイブにわたる完全なツリーが開きます。型を認識した値の編集、キーと値の作成・名前変更・削除、読み込み済みの名前を検索する Ctrl+F を備えます。
@@ -582,7 +678,19 @@ Ctrl+F11 で全 5 ハイブにわたる完全なツリーが開きます。型�
 Ctrl+F12 で Application、System、Security の各ログが開きます。レベルとテキストでの絞り込み、生 XML 表示付きの完全なレコード詳細、絞り込み結果のページ送りに対応します。
 
 本物のファイル操作
-コピー、移動、名前の変更、新しいフォルダー、そしてごみ箱への削除も完全な削除も。コピーと移動は実際の進行状況を表示し、衝突があれば両方のファイルのサイズと日付を目の前に見せて、止まって確認します。
+コピー、移動、名前の変更、削除を、実際の進行状況つきで行えます。長いコピーは一時停止でき、直近 20 件までの変更は元に戻せ、複数のファイルの名前をまとめて変更することもできます。KillerShell は何かを置き換える前に必ず止まって確認し、両方のファイルのサイズと日付を目の前に見せます。ごみ箱はタブで開き、削除したものをそこから復元できます。
+
+開かずに読む
+PDF、Word、Excel、テキスト ファイルを選択すると、詳細の帯で読めます。Office のインストールは不要です。動画と PDF もサムネイルを表示します。
+
+タスク バーとデスクトップ
+選んだモニターごとに、ライブのウィンドウ プレビュー、システム トレイ、PC のすべてのアプリのメニューを備えた KillerShell のタスク バーを表示できます。KillerShell のデスクトップで Windows のデスクトップを置き換えることもできます。どちらも、オンにするまでオフです。
+
+PC の設定
+モニター、サウンド、電源、背景、タイム ゾーンをタブの中で変更できます。ネットワーク接続、スタートアップ プログラム、既定のアプリも一覧で確認できます。
+
+どんなツールもすぐ見つかる
+Ctrl+K を押して、必要なものを入力します。管理ツール、ターミナル、テキスト エディター、ウィンドウのコマンドを、Windows が使う名前も含めて名前で見つけます。
 
 複数の検索語
 複数のファイル名検索と内容検索を一回の走査で実行します。各検索語は独自の一致数で個別に追跡されるので、どのパターンが当たっているかが分かります。
@@ -597,7 +705,7 @@ Ctrl+F12 で Application、System、Security の各ログが開きます。レ�
 各タブはそれぞれ独立した検索、フォルダー、ターミナル、または開いたファイルで、履歴も結果も個別に持ちます。ドラッグで並べ替えられ、次回起動時に開いていたタブを復元することもできます。
 
 フォルダーをリアルタイム表示
-リスト、アイコン、詳細の各表示に、フォルダー ツリー、アドレスバー、そして Explorer と同じキーでの戻る / 進む / 上へ。表示中のフォルダーはディスクを追従するので、別のウィンドウで削除されたファイルはここからも消えます。 コンテキストメニューからファイルやフォルダーに別名を付けられます。ディスク上の名前は変わりません。
+リスト、アイコン、詳細の各表示に、フォルダー ツリー、アドレスバー、そして Explorer と同じキーでの戻る / 進む / 上へ。表示中のフォルダーはディスクを追従するので、別のウィンドウで削除されたファイルはここからも消えます。ネットワーク上のコンピューター、スマートフォン、カメラも、ほかのフォルダーと同じようにタブで開きます。コンテキストメニューからファイルやフォルダーに別名を付けられます。ディスク上の名前は変わりません。
 
 HTML と CSV のエクスポート
 結果を、一致した行とテーマ切り替えを内蔵した自己完結の HTML レポートとして、または表計算向けの CSV としてエクスポートできます。依存なしでどこでも開けます。
@@ -635,13 +743,13 @@ PowerShell, CMD, WSL және жеке пәрмендер ортақ қойын�
 Қойындыны тақтаның шетіне сүйреп, оны жартыға, төртке немесе бірінің үстінде үшеу етіп бөліңіз. Әр тақтаның өз қойындылары бар, файлдар олардың арасында сүйреледі, ал орналасу келесі жолы қайтып келеді.
 
 Жинақтауыш талдағышы
-F4 кез келген қалтаның немесе дискінің картасын салады: әр файлға бір тіктөртбұрыш, өлшемі алатын орнына сай. Қалтаға тереңдеп кіріңіз, тереңдігі немесе ең аз өлшемі бойынша сүзіңіз және тапқаныңызды себетке жіберіңіз.
+Shift+F4 кез келген қалтаның немесе дискінің картасын салады: әр файлға бір тіктөртбұрыш, өлшемі алатын орнына сай. Қалтаға тереңдеп кіріңіз, тереңдігі немесе ең аз өлшемі бойынша сүзіңіз және тапқаныңызды себетке жіберіңіз.
 
 Процестер және қызметтер
 F9 атауы, жолы немесе пайдаланушысы бойынша сүзуге болатын тірі CPU, жады және иесі кестесін ашады. Процесті аяқтаңыз немесе қайта іске қосыңыз, не қызметті іске қосыңыз, тоқтатыңыз және қайта іске қосыңыз, әрқайсысы растау терезесі арқылы.
 
 Өнімділік мониторы
-F11 жабдықтың тірі бақылау тақтасын ашады: жиынтық жолағы, үлкен CPU және RAM панельдері, әр диск пен желі адаптеріне бір жол және әр GPU-ға бір карта. Әр график бір минуттық тарихты сақтайды, ал CPU панелі әр логикалық процессор үшін жүктеме шаршысын көрсетеді.
+Shift+F11 жабдықтың тірі бақылау тақтасын ашады: жиынтық жолағы, үлкен CPU және RAM панельдері, әр диск пен желі адаптеріне бір жол және әр GPU-ға бір карта. Әр график бір минуттық тарихты сақтайды, ал CPU панелі әр логикалық процессор үшін жүктеме шаршысын көрсетеді.
 
 Тізілім өңдегіші
 Ctrl+F11 бес ұяның бәрін қамтитын толық ағашты ашады, түрін ескеретін мән өңдеуімен, бөлімдер мен параметрлерді жасау, атын өзгерту және жоюмен, сондай-ақ жүктелген атаулардан іздеуге арналған Ctrl+F пернесімен.
@@ -650,7 +758,19 @@ Ctrl+F11 бес ұяның бәрін қамтитын толық ағашты �
 Ctrl+F12 Қолданба, Жүйе және Қауіпсіздік журналдарын деңгей мен мәтін бойынша сүзумен, бастапқы XML көрінісі бар толық жазба мәліметтерімен және сүзілген нәтижелерді беттеп қараумен ашады.
 
 Нағыз файл операциялары
-Көшіру, жылжыту, атын өзгерту, жаңа қалта және себетке немесе біржола жою. Көшіру мен жылжыту нақты барысты көрсетеді және атаулар қақтығысқанда екі файлдың да өлшемі мен күнін көрсете отырып сұрақ қояды.
+Нақты барыспен көшіру, жылжыту, атын өзгерту және жою. Ұзақ көшіруді кідіртуге, соңғы 20 өзгерістің кез келгенін болдырмауға және бірнеше файлдың атын бірден өзгертуге болады. KillerShell бірдеңені ауыстырар алдында тоқтап, екі файлдың да өлшемі мен күнін көрсетіп сұрайды. Себет қойындыда ашылады, онда жойғаныңызды қалпына келтіруге болады.
+
+Ашпай оқыңыз
+PDF, Word, Excel немесе мәтін файлын таңдап, оны мәліметтер панелінде оқыңыз. Office орнатылуы міндетті емес. Бейнелер мен PDF файлдарының да нобайлары көрсетіледі.
+
+Тапсырмалар тақтасы және жұмыс үстелі
+Таңдаған әр мониторда терезелердің тірі алдын ала көрінісі, жүйелік трей және компьютердегі барлық қолданбаның мәзірі бар KillerShell тапсырмалар тақтасын қосыңыз. KillerShell жұмыс үстелі де Windows жұмыс үстелінің орнын баса алады. Екеуі де өзіңіз қоспайынша өшірулі тұрады.
+
+Компьютер параметрлері
+Мониторларды, дыбысты, қуатты, фонды және уақыт белдеуін бір қойындыда өзгертіңіз. Желі қосылымдары, іске қосылатын қолданбалар және әдепкі қолданбалар да сонда тізілген.
+
+Кез келген құралды табыңыз
+Ctrl+K басып, қажетіңізді теріңіз. Ол әкімшілік құралдарын, терминалдарды, мәтін редакторын және терезе пәрмендерін атауы бойынша, соның ішінде Windows қолданатын атаулар бойынша да табады.
 
 Бірнеше сөз
 Атаулар мен мазмұн бойынша бірнеше іздеуді бір өтуде орындаңыз. Әрбір сөз өз сәйкестік санауышымен бөлек бақыланады, сондықтан қай үлгі сәйкес келгені көрінеді.
@@ -662,10 +782,10 @@ Ctrl+F12 Қолданба, Жүйе және Қауіпсіздік журнал
 Нәтижелерді атауы, орналасуы, өлшемі, түрі, өзгертілген немесе жасалған күні бойынша сұрыптаңыз және тізімді бірден сүзу үшін Ctrl+F басыңыз. Ашылмалы сүзгілер кеңейтім, күн немесе өлшем бойынша тарылтады.
 
 Қойындылар
-Әрбір қойынды - өз тарихы мен нәтижелері бар жеке іздеу, қалта, терминал немесе ашық файл. Қойындыларды сүйреп ретін өзгертуге болады, ал ашық қойындыларды келесі іске қосуда қалауыңызша қалпына келтіруге болады.
+Әрбір қойынды өз тарихы мен нәтижелері бар жеке іздеу, қалта, терминал немесе ашық файл. Қойындыларды сүйреп ретін өзгертуге болады, ал ашық қойындыларды келесі іске қосуда қалауыңызша қалпына келтіруге болады.
 
 Қалталарды нақты уақытта шолу
-Тізім, таңбаша және кесте көріністері, қалталар ағашы, мекенжай жолағы және Explorer-дің өз пернелеріндегі артқа / алға / жоғары батырмалары. Ашылған қалта дискіні бақылайды, сондықтан басқа терезеде жойылған файл мұнда да жоғалады. Файлдар мен қалталарға контекстік мәзірден лақап ат беріңіз; дискідегі атаулары өзгермейді.
+Тізім, таңбаша және кесте көріністері, қалталар ағашы, мекенжай жолағы және Explorer-дің өз пернелеріндегі артқа / алға / жоғары батырмалары. Ашылған қалта дискіні бақылайды, сондықтан басқа терезеде жойылған файл мұнда да жоғалады. Желідегі компьютерлер, телефондар мен камералар кез келген басқа қалта сияқты қойындыда ашылады. Файлдар мен қалталарға контекстік мәзірден лақап ат беріңіз; дискідегі атаулары өзгермейді.
 
 HTML және CSV экспорты
 Нәтижелерді табылған жолдары және кірістірілген тақырып ауыстырғышы бар дербес HTML есебі ретінде немесе кестелерге арналған CSV ретінде экспорттаңыз. Кез келген жерде ашылады, тәуелділіктерсіз.
@@ -703,13 +823,13 @@ Flislagte ruter
 Dra en fane til kanten av en rute for å dele den i halvdeler, kvarte eller tre over én. Hver rute har egne faner, filer kan dras mellom dem, og oppsettet kommer tilbake neste gang.
 
 Lagringsanalyse
-F4 tegner et trekart over en hvilken som helst mappe eller stasjon: ett rektangel per fil, dimensjonert etter hvor mye plass den tar. Zoom inn i en mappe, filtrer etter dybde eller minstestørrelse, og send det du finner til Papirkurven.
+Shift+F4 tegner et trekart over en hvilken som helst mappe eller stasjon: ett rektangel per fil, dimensjonert etter hvor mye plass den tar. Zoom inn i en mappe, filtrer etter dybde eller minstestørrelse, og send det du finner til Papirkurven.
 
 Prosesser & tjenester
 F9 åpner et levende rutenett med CPU, minne og eier som du kan filtrere etter navn, sti eller bruker. Avslutt eller start en prosess på nytt, eller start, stopp og start en tjeneste på nytt, hver bak en bekreftelsesdialog.
 
 Ytelsesovervåker
-F11 åpner et levende maskinvaredashbord: en oppsummeringsstripe, store CPU- og RAM-paneler, en rad for hver disk og nettverksadapter, og et kort per GPU. Hver graf beholder ett minutts historikk, og CPU-panelet viser et belastningsfirkant for hver logiske prosessor.
+Shift+F11 åpner et levende maskinvaredashbord: en oppsummeringsstripe, store CPU- og RAM-paneler, en rad for hver disk og nettverksadapter, og et kort per GPU. Hver graf beholder ett minutts historikk, og CPU-panelet viser et belastningsfirkant for hver logiske prosessor.
 
 Registerredigering
 Ctrl+F11 åpner et fullt tre over alle fem hivene med typebevisst verdiredigering, opprett/gi nytt navn/slett for nøkler og verdier, og Ctrl+F for å søke i innlastede navn.
@@ -718,7 +838,19 @@ Hendelsesliste
 Ctrl+F12 åpner loggene Application, System og Security med filtrering på nivå og tekst, full postdetalj med en rå XML-visning, og blaing gjennom de filtrerte resultatene.
 
 Ekte filoperasjoner
-Kopier, flytt, gi nytt navn, ny mappe, og slett til Papirkurven eller permanent. Kopiering og flytting viser ekte fremdrift og stopper for å spørre ved en kollisjon, med begge filenes størrelse og dato foran deg.
+Kopier, flytt, gi nytt navn og slett, med ekte fremdrift. Sett en lang kopiering på pause, angre en av de 20 siste endringene og gi nytt navn til flere filer samtidig. KillerShell stopper og spør før noe erstattes, med begge filenes størrelse og dato foran deg. Papirkurven åpnes i en fane, der du kan gjenopprette det du slettet.
+
+Les uten å åpne
+Merk en PDF-, Word-, Excel- eller tekstfil og les den i detaljfeltet. Office trenger ikke å være installert. Videoer og PDF-er viser også miniatyrer.
+
+Oppgavelinje og skrivebord
+Slå på en oppgavelinje i KillerShell med direkte vindusforhåndsvisning, varslingsområdet og en meny med alle appene på PC-en, på hver skjerm du velger. Et skrivebord i KillerShell kan også ta over etter det i Windows. Begge er av til du slår dem på.
+
+PC-innstillinger
+Endre skjermer, lyd, strøm, bakgrunn og tidssone i en fane. Nettverkstilkoblingene, oppstartsprogrammene og standardappene dine er også listet der.
+
+Finn alle verktøy
+Trykk Ctrl+K og skriv det du trenger. Den finner administrasjonsverktøy, terminaler, tekstredigereren og vindukommandoer etter navn, også navnene Windows bruker.
 
 Flere søkeord
 Kjør flere filnavn- og innholdssøk i ett enkelt gjennomløp. Hvert søkeord telles uavhengig med sitt eget antall treff, så du ser hvilke mønstre som treffer.
@@ -733,7 +865,7 @@ Faner
 Hver fane er sitt eget søk, sin egen mappe, terminal eller åpne fil, med egen historikk og egne resultater. Dra faner for å endre rekkefølgen, og gjenopprett eventuelt de åpne fanene ved neste oppstart.
 
 Levende mappeutforsking
-Liste-, ikon- og detaljvisning, med mappetre, adressefelt og tilbake / fremover / opp på Filutforskerens egne taster. En mappe du blar i følger disken, så en fil som slettes i et annet vindu forsvinner her også. Gi filer eller mapper kallenavn fra hurtigmenyen uten å endre navnene på disken.
+Liste-, ikon- og detaljvisning, med mappetre, adressefelt og tilbake / fremover / opp på Filutforskerens egne taster. En mappe du blar i følger disken, så en fil som slettes i et annet vindu forsvinner her også. Nettverksdatamaskiner, telefoner og kameraer åpnes i en fane som alle andre mapper. Gi filer eller mapper kallenavn fra hurtigmenyen uten å endre navnene på disken.
 
 HTML- & CSV-eksport
 Eksporter resultatene som en selvstendig HTML-rapport med samsvarende linjer og en innebygd temavelger, eller som CSV for regneark. Åpnes overalt, uten avhengigheter.
@@ -771,13 +903,13 @@ Panele w kafelkach
 Przeciągnij kartę na krawędź panelu, aby podzielić go na połowy, ćwiartki albo trzy nad jednym. Każdy panel ma własne karty, pliki można przeciągać między nimi, a układ wraca przy następnym uruchomieniu.
 
 Analizator pamięci masowej
-F4 rysuje mapę drzewa dowolnego folderu lub dysku: jeden prostokąt na plik, wielkości zajmowanego miejsca. Wejdź w folder, filtruj po głębokości lub minimalnym rozmiarze i wyślij znalezione do Kosza.
+Shift+F4 rysuje mapę drzewa dowolnego folderu lub dysku: jeden prostokąt na plik, wielkości zajmowanego miejsca. Wejdź w folder, filtruj po głębokości lub minimalnym rozmiarze i wyślij znalezione do Kosza.
 
 Procesy i usługi
-F9 otwiera żywą siatkę CPU, pamięci i właścicieli, filtrowaną po nazwie, ścieżce lub użytkowniku. Zakończ lub uruchom ponownie proces, albo uruchom, zatrzymaj i zrestartuj usługę - każde za dialogiem potwierdzenia.
+F9 otwiera żywą siatkę CPU, pamięci i właścicieli, filtrowaną po nazwie, ścieżce lub użytkowniku. Zakończ lub uruchom ponownie proces, albo uruchom, zatrzymaj i zrestartuj usługę, każde za dialogiem potwierdzenia.
 
 Monitor wydajności
-F11 otwiera żywy pulpit sprzętu: pasek podsumowania, duże panele CPU i RAM, wiersz dla każdego dysku i karty sieciowej oraz kartę dla każdego GPU. Każdy wykres przechowuje minutę historii, a panel CPU pokazuje kwadrat obciążenia dla każdego procesora logicznego.
+Shift+F11 otwiera żywy pulpit sprzętu: pasek podsumowania, duże panele CPU i RAM, wiersz dla każdego dysku i karty sieciowej oraz kartę dla każdego GPU. Każdy wykres przechowuje minutę historii, a panel CPU pokazuje kwadrat obciążenia dla każdego procesora logicznego.
 
 Edytor rejestru
 Ctrl+F11 otwiera pełne drzewo pięciu gałęzi z edycją wartości świadomą typów, tworzeniem, zmianą nazwy i usuwaniem kluczy i wartości oraz Ctrl+F do przeszukiwania załadowanych nazw.
@@ -786,7 +918,19 @@ Podgląd zdarzeń
 Ctrl+F12 otwiera dzienniki Aplikacja, System i Zabezpieczenia z filtrowaniem po poziomie i tekście, pełnymi szczegółami rekordu z surowym widokiem XML oraz stronicowaniem przefiltrowanych wyników.
 
 Prawdziwe operacje na plikach
-Kopiowanie, przenoszenie, zmiana nazwy, nowy folder oraz usuwanie do Kosza lub trwałe. Kopiowanie i przenoszenie pokazują prawdziwy postęp i zatrzymują się z pytaniem przy konflikcie, z rozmiarem i datą obu plików przed oczami.
+Kopiowanie, przenoszenie, zmiana nazwy i usuwanie, z prawdziwym postępem. Wstrzymaj długie kopiowanie, cofnij dowolną z ostatnich 20 zmian i zmień nazwy wielu plików naraz. KillerShell zatrzymuje się i pyta, zanim cokolwiek zastąpi, pokazując rozmiar i datę obu plików. Kosz otwiera się w karcie, w której możesz przywrócić usunięte pliki.
+
+Czytaj bez otwierania
+Zaznacz plik PDF, Word, Excel lub tekstowy i przeczytaj go w panelu szczegółów. Office nie musi być zainstalowany. Filmy i pliki PDF mają też miniatury.
+
+Pasek zadań i pulpit
+Włącz pasek zadań KillerShell z podglądem okien na żywo, zasobnikiem systemowym i menu wszystkich aplikacji na komputerze, na każdym wybranym monitorze. Pulpit KillerShell może też zastąpić pulpit Windows. Oba są wyłączone, dopóki ich nie włączysz.
+
+Ustawienia komputera
+Zmieniaj monitory, dźwięk, zasilanie, tło i strefę czasową na jednej karcie. Są tam też połączenia sieciowe, programy startowe i aplikacje domyślne.
+
+Znajdź każde narzędzie
+Naciśnij Ctrl+K i wpisz, czego potrzebujesz. Wyszukuje narzędzia administracyjne, terminale, edytor tekstu i polecenia okna po nazwie, także po nazwach używanych w Windows.
 
 Wiele haseł
 Uruchamiaj kilka wyszukiwań po nazwie i zawartości w jednym przebiegu. Każde hasło jest śledzone osobno z własnym licznikiem trafień, więc widać, które wzorce trafiają.
@@ -801,7 +945,7 @@ Karty
 Każda karta to osobne wyszukiwanie, folder, terminal lub otwarty plik, z własną historią i własnymi wynikami. Przeciągaj karty, aby zmienić ich kolejność, i opcjonalnie przywracaj otwarte karty przy następnym uruchomieniu.
 
 Przeglądanie folderów na żywo
-Widok listy, ikon i szczegółów, z drzewem folderów, paskiem adresu oraz wstecz / dalej / w górę na klawiszach znanych z Eksploratora. Przeglądany folder śledzi dysk, więc plik usunięty w innym oknie znika także tutaj. Nadaj plikom lub folderom pseudonimy w menu kontekstowym bez zmiany ich nazw na dysku.
+Widok listy, ikon i szczegółów, z drzewem folderów, paskiem adresu oraz przyciskami wstecz / dalej / w górę na klawiszach znanych z Eksploratora. Przeglądany folder śledzi dysk, więc plik usunięty w innym oknie znika także tutaj. Komputery w sieci, telefony i aparaty otwierają się w karcie jak każdy inny folder. Nadaj plikom lub folderom pseudonimy w menu kontekstowym bez zmiany ich nazw na dysku.
 
 Eksport HTML i CSV
 Eksportuj wyniki jako samodzielny raport HTML z pasującymi wierszami i wbudowanym przełącznikiem motywów albo jako CSV do arkuszy kalkulacyjnych. Otwiera się wszędzie, bez zależności.
@@ -839,13 +983,13 @@ Painéis em mosaico
 Arraste uma aba até a borda de um painel para dividi-lo em metades, quartos ou três sobre um. Cada painel tem suas próprias abas, os arquivos são arrastados de um para o outro e o layout volta na próxima vez.
 
 Analisador de armazenamento
-F4 desenha um treemap de qualquer pasta ou unidade: um retângulo por arquivo, dimensionado pelo espaço que ocupa. Aproxime uma pasta, filtre por profundidade ou tamanho mínimo e envie o que encontrar para a Lixeira.
+Shift+F4 desenha um treemap de qualquer pasta ou unidade: um retângulo por arquivo, dimensionado pelo espaço que ocupa. Aproxime uma pasta, filtre por profundidade ou tamanho mínimo e envie o que encontrar para a Lixeira.
 
 Processos & serviços
 F9 abre uma grade ao vivo de CPU, memória e proprietário que você pode filtrar por nome, caminho ou usuário. Encerre ou reinicie um processo, ou inicie, pare e reinicie um serviço, cada um atrás de uma caixa de confirmação.
 
 Monitor de desempenho
-F11 abre um painel de hardware ao vivo: uma faixa de resumo, grandes painéis de CPU e RAM, uma linha para cada disco e adaptador de rede e um cartão por GPU. Cada gráfico guarda um minuto de histórico, e o painel de CPU mostra um quadrado de carga para cada processador lógico.
+Shift+F11 abre um painel de hardware ao vivo: uma faixa de resumo, grandes painéis de CPU e RAM, uma linha para cada disco e adaptador de rede e um cartão por GPU. Cada gráfico guarda um minuto de histórico, e o painel de CPU mostra um quadrado de carga para cada processador lógico.
 
 Editor do Registro
 Ctrl+F11 abre uma árvore completa sobre as cinco chaves raiz, com edição de valores sensível ao tipo, criar/renomear/excluir para chaves e valores e Ctrl+F para pesquisar nomes carregados.
@@ -854,7 +998,19 @@ Visualizador de Eventos
 Ctrl+F12 abre os logs de Aplicativo, Sistema e Segurança com filtragem por nível e texto, detalhes completos do registro com uma visão em XML bruto e paginação dos resultados filtrados.
 
 Operações reais com arquivos
-Copiar, mover, renomear, nova pasta e excluir para a Lixeira ou em definitivo. Copiar e mover mostram o progresso real e param para perguntar em caso de conflito, com o tamanho e a data dos dois arquivos à sua frente.
+Copiar, mover, renomear e excluir, com progresso real. Pause uma cópia longa, desfaça qualquer uma das últimas 20 alterações e renomeie vários arquivos de uma vez. O KillerShell para para perguntar antes de substituir qualquer coisa, com o tamanho e a data dos dois arquivos à sua frente. A Lixeira abre em uma aba, onde você pode restaurar o que excluiu.
+
+Leia sem abrir
+Selecione um arquivo PDF, Word, Excel ou de texto e leia no painel de detalhes. Não é preciso ter o Office instalado. Vídeos e PDFs também mostram miniaturas.
+
+Barra de tarefas e área de trabalho
+Ative uma barra de tarefas do KillerShell com visualizações de janelas ao vivo, a bandeja do sistema e um menu com todos os aplicativos do PC, em cada monitor que você escolher. Uma área de trabalho do KillerShell também pode ocupar o lugar da do Windows. As duas ficam desativadas até você ativá-las.
+
+Configurações do PC
+Altere monitores, som, energia, plano de fundo e fuso horário em uma aba. As conexões de rede, os programas de inicialização e os aplicativos padrão também aparecem listados ali.
+
+Encontre qualquer ferramenta
+Pressione Ctrl+K e digite o que você precisa. Ele encontra pelo nome as ferramentas de administração, os terminais, o editor de texto e os comandos da janela, inclusive os nomes que o Windows usa.
 
 Vários termos
 Execute várias pesquisas por nome e por conteúdo em uma única passagem. Cada termo é acompanhado de forma independente, com sua própria contagem de ocorrências, para você ver quais padrões acertaram.
@@ -869,7 +1025,7 @@ Abas
 Cada aba é sua própria pesquisa, pasta, terminal ou arquivo aberto, com histórico e resultados próprios. Arraste as abas para reordená-las e, se quiser, restaure as abas abertas na próxima inicialização.
 
 Navegação de pastas ao vivo
-Visualizações em lista, ícones e detalhes, com árvore de pastas, barra de endereço e voltar / avançar / subir nas teclas do próprio Explorador de Arquivos. Uma pasta aberta acompanha o disco, então um arquivo excluído em outra janela some aqui também. Dê apelidos a arquivos ou pastas pelo menu de contexto sem renomeá-los no disco.
+Visualizações em lista, ícones e detalhes, com árvore de pastas, barra de endereço e voltar / avançar / subir nas teclas do próprio Explorador de Arquivos. Uma pasta aberta acompanha o disco, então um arquivo excluído em outra janela some aqui também. Computadores da rede, telefones e câmeras abrem em uma aba como qualquer outra pasta. Dê apelidos a arquivos ou pastas pelo menu de contexto sem renomeá-los no disco.
 
 Exportação HTML & CSV
 Exporte os resultados como um relatório HTML autônomo com as linhas encontradas e um seletor de temas embutido, ou como CSV para planilhas. Abre em qualquer lugar, sem dependências.
@@ -907,13 +1063,13 @@ PowerShell, CMD, WSL и пользовательские команды рабо
 Перетащите вкладку к краю панели, чтобы разделить её пополам, на четверти или на три над одной. У каждой панели свои вкладки, файлы перетаскиваются между ними, а раскладка вернётся при следующем запуске.
 
 Анализатор хранилища
-F4 рисует карту любой папки или диска: по прямоугольнику на файл, размером в занятое место. Углубляйтесь в папку, фильтруйте по глубине или минимальному размеру и отправляйте найденное в корзину.
+Shift+F4 рисует карту любой папки или диска: по прямоугольнику на файл, размером в занятое место. Углубляйтесь в папку, фильтруйте по глубине или минимальному размеру и отправляйте найденное в корзину.
 
 Процессы и службы
 F9 открывает живую таблицу CPU, памяти и владельца, которую можно фильтровать по имени, пути или пользователю. Завершите или перезапустите процесс либо запустите, остановите и перезапустите службу, каждое действие через диалог подтверждения.
 
 Монитор быстродействия
-F11 открывает живую панель оборудования: полоса сводки, большие панели CPU и RAM, строка на каждый диск и сетевой адаптер и карточка на каждый GPU. Каждый график хранит минуту истории, а панель CPU показывает квадрат нагрузки для каждого логического процессора.
+Shift+F11 открывает живую панель оборудования: полоса сводки, большие панели CPU и RAM, строка на каждый диск и сетевой адаптер и карточка на каждый GPU. Каждый график хранит минуту истории, а панель CPU показывает квадрат нагрузки для каждого логического процессора.
 
 Редактор реестра
 Ctrl+F11 открывает полное дерево по всем пяти кустам с редактированием значений с учётом типа, созданием, переименованием и удалением разделов и параметров, а также Ctrl+F для поиска по загруженным именам.
@@ -922,7 +1078,19 @@ Ctrl+F11 открывает полное дерево по всем пяти к�
 Ctrl+F12 открывает журналы Приложение, Система и Безопасность с фильтрацией по уровню и тексту, полными сведениями о записи и просмотром исходного XML, а также постраничным пролистыванием отфильтрованных результатов.
 
 Настоящие файловые операции
-Копирование, перемещение, переименование, новая папка и удаление в корзину или безвозвратно. Копирование и перемещение показывают реальный прогресс и останавливаются с вопросом при совпадении имён, показывая размер и дату обоих файлов.
+Копирование, перемещение, переименование и удаление с реальным прогрессом. Долгое копирование можно приостановить, любое из последних 20 изменений отменить, а несколько файлов переименовать сразу. KillerShell останавливается и спрашивает, прежде чем что-либо заменить, и показывает размер и дату обоих файлов. Корзина открывается во вкладке, где можно восстановить удалённое.
+
+Читайте, не открывая
+Выберите файл PDF, Word, Excel или текстовый и прочитайте его в панели сведений. Устанавливать Office не нужно. У видео и файлов PDF тоже есть эскизы.
+
+Панель задач и рабочий стол
+Включите панель задач KillerShell с живым просмотром окон, областью уведомлений и меню всех приложений компьютера на каждом выбранном мониторе. Рабочий стол KillerShell тоже может заменить рабочий стол Windows. Оба выключены, пока вы их не включите.
+
+Параметры компьютера
+Меняйте мониторы, звук, питание, фон и часовой пояс на одной вкладке. Там же перечислены сетевые подключения, автозагрузка и приложения по умолчанию.
+
+Найдите любой инструмент
+Нажмите Ctrl+K и введите, что нужно. Он находит инструменты администрирования, терминалы, текстовый редактор и команды окна по названию, в том числе по названиям, которые использует Windows.
 
 Несколько запросов
 Выполняйте несколько поисков по именам и содержимому за один проход. Каждый запрос отслеживается отдельно, со своим счётчиком совпадений, поэтому видно, какие шаблоны сработали.
@@ -934,10 +1102,10 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Сортируйте результаты по имени, расположению, размеру, типу, дате изменения или создания и нажмите Ctrl+F, чтобы фильтровать список на лету. Выпадающие фильтры сужают выборку по расширению, дате или размеру.
 
 Вкладки
-Каждая вкладка - это свой поиск, папка, терминал или открытый файл, со своей историей и результатами. Вкладки можно перетаскивать, а открытые вкладки при желании восстанавливаются при следующем запуске.
+Каждая вкладка является отдельным поиском, папкой, терминалом или открытым файлом, со своей историей и результатами. Вкладки можно перетаскивать, а открытые вкладки при желании восстанавливаются при следующем запуске.
 
 Просмотр папок в реальном времени
-Список, значки и таблица, с деревом папок, адресной строкой и кнопками назад / вперёд / вверх на тех же клавишах, что и в Проводнике. Открытая папка следит за диском, поэтому файл, удалённый в другом окне, исчезает и здесь. Задавайте файлам или папкам псевдонимы через контекстное меню без переименования на диске.
+Список, значки и таблица, с деревом папок, адресной строкой и кнопками назад / вперёд / вверх на тех же клавишах, что и в Проводнике. Открытая папка следит за диском, поэтому файл, удалённый в другом окне, исчезает и здесь. Компьютеры в сети, телефоны и камеры открываются во вкладке, как любая другая папка. Задавайте файлам или папкам псевдонимы через контекстное меню без переименования на диске.
 
 Экспорт в HTML и CSV
 Экспортируйте результаты как самодостаточный HTML-отчёт с найденными строками и встроенным переключателем тем или как CSV для таблиц. Открывается где угодно, без зависимостей.
@@ -952,36 +1120,36 @@ Ctrl+F12 открывает журналы Приложение, Система 
 14 тем, 49 вариантов: Dark, Light, Black, 98SE и Trash Polka имеют по 8 акцентных цветов. Остальные 9 используют фиксированные палитры. Переключение без перезапуска. В меню тем можно включить или выключить зернистость плёнки.
 
 Двадцать восемь языков
-Интерфейс переведён на двадцать восемь языков (английский, словенский, испанский, немецкий, французский, венгерский, итальянский, турецкий, вьетнамский, польский, чешский, японский, китайский традиционный и упрощённый, бенгальский, русский, казахский, корейский, украинский, норвежский (букмол), шведский, португальский (Бразилия), арабский, иврит, персидский, урду, хинди и индонезийский) и переключается на лету с панели инструментов. Арабский, иврит, персидский и урду разворачивают весь интерфейс справа налево.","Bir bilgisayari ve icindeki her şeyi yönetmek için tek bir taşinabİlİr Windows exe. Dosyalar, kabuklar, metin düzenleme, depolama ve sistem yonetimi tek bir pencereyi ve tek bir tus takimini paylasir.
+Интерфейс переведён на двадцать восемь языков (английский, словенский, испанский, немецкий, французский, венгерский, итальянский, турецкий, вьетнамский, польский, чешский, японский, китайский традиционный и упрощённый, бенгальский, русский, казахский, корейский, украинский, норвежский (букмол), шведский, португальский (Бразилия), арабский, иврит, персидский, урду, хинди и индонезийский) и переключается на лету с панели инструментов. Арабский, иврит, персидский и урду разворачивают весь интерфейс справа налево.","Bir bilgisayarı ve içindeki her şeyi yönetmek için tek bir taşınabilir Windows exe. Dosyalar, kabuklar, metin düzenleme, depolama ve sistem yönetimi tek bir pencereyi ve tek bir tuş takımını paylaşır.
 
-Kurun ya da taşinabİlİr calistirin. Ücretsiz, acik kaynak, GPLv3. Ajan yok, hesap yok, abonelik yok. Telemetri gönderilmez, reklam da yok... asla.
+Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Ajan yok, hesap yok, abonelik yok. Telemetri gönderilmez, reklam da yok... asla.
 
-Ad aramasi
-*.log veya report_*.xlsx gibi joker desenler agactaki her dosya adiyla karsilastirilir. Sonuçlar on dizinleme olmadan gerçek zamanli akar.
+Ad araması
+*.log veya report_*.xlsx gibi joker desenler ağaçtaki her dosya adıyla karşılaştırılır. Sonuçlar ön dizinleme olmadan gerçek zamanlı akar.
 
-Icerik aramasi
-Dosyalari RAM'e yuklemeden satir satir okur. Eşleşen satirlari numaralariyla gösterir ve ikili dosyalari otomatik atlar.
+İçerik araması
+Dosyaları RAM'e yüklemeden satır satır okur. Eşleşen satırları numaralarıyla gösterir ve ikili dosyaları otomatik atlar.
 
 Sekmede terminal
 PowerShell, CMD, WSL ve özel komutlar aynı sekmeleri kullanır. Terminal profillerini kaydedin, varsayılan kabuğu seçin ve geçerli klasörünü açın.
 
-Sekmede duzenleyici
-F7 ile herhangi bir dosyayi acin. Sözdizimi vurgulama, satir numaralari, bulma ve satira gitme; sözcük kaydirma varsayilan olarak acik. Kodlamaniz ve satir sonlariniz aynen korunur, asla uydurulmaz.
+Sekmede düzenleyici
+F7 ile herhangi bir dosyayı açın. Sözdizimi vurgulama, satır numaraları, bulma ve satıra gitme; sözcük kaydırma varsayılan olarak açık. Kodlamanız ve satır sonlarınız aynen korunur, asla uydurulmaz.
 
-Sonuclarin icinde arama
-Bir aramanin sonuclarini yeni bir sekmeye aktarin ve yalnizca o dosyalarin icinde arayin. Istediğiniz kadar zincirleyin; her geçiş yalnizca oncekinden sag kalanlara dokunur.
+Sonuçların içinde arama
+Bir aramanın sonuçlarını yeni bir sekmeye aktarın ve yalnızca o dosyaların içinde arayın. İstediğiniz kadar zincirleyin; her geçiş yalnızca öncekinden sağ kalanlara dokunur.
 
 Döşenmiş bölmeler
 Bir sekmeyi bölmenin kenarına sürükleyerek yarıya, dörde veya bir üstünde üç olacak şekilde bölün. Her bölmenin kendi sekmeleri vardır, dosyalar aralarında sürüklenir ve düzen bir sonraki açılışta geri gelir.
 
 Depolama Çözümleyici
-F4, herhangi bir klasörün veya sürücünün ağaç haritasını çizer: dosya başına, kapladığı yere göre boyutlanan bir dikdörtgen. Bir klasöre yakınlaşın, derinliğe veya en küçük boyuta göre filtreleyin ve bulduklarınızı Geri Dönüşüm Kutusuna gönderin.
+Shift+F4, herhangi bir klasörün veya sürücünün ağaç haritasını çizer: dosya başına, kapladığı yere göre boyutlanan bir dikdörtgen. Bir klasöre yakınlaşın, derinliğe veya en küçük boyuta göre filtreleyin ve bulduklarınızı Geri Dönüşüm Kutusuna gönderin.
 
 İşlemler ve hizmetler
-F9, ada, yola veya kullanıcıya göre filtrelenebilen canlı bir CPU, bellek ve sahip tablosu açar. Bir işlemi sonlandırın veya yeniden başlatın; bir hizmeti başlatın, durdurun ve yeniden başlatın - her biri bir onay penceresinin arkasında.
+F9, ada, yola veya kullanıcıya göre filtrelenebilen canlı bir CPU, bellek ve sahip tablosu açar. Bir işlemi sonlandırın veya yeniden başlatın; bir hizmeti başlatın, durdurun ve yeniden başlatın; her biri bir onay penceresinin arkasında.
 
 Performans İzleyicisi
-F11 canlı bir donanım panosu açar: bir özet şeridi, büyük CPU ve RAM panelleri, her disk ve ağ bağdaştırıcısı için bir satır ve her GPU için bir kart. Her grafik bir dakikalık geçmiş tutar; CPU paneli her mantıksal işlemci için bir yük karesi gösterir.
+Shift+F11 canlı bir donanım panosu açar: bir özet şeridi, büyük CPU ve RAM panelleri, her disk ve ağ bağdaştırıcısı için bir satır ve her GPU için bir kart. Her grafik bir dakikalık geçmiş tutar; CPU paneli her mantıksal işlemci için bir yük karesi gösterir.
 
 Kayıt Defteri Düzenleyicisi
 Ctrl+F11, beş kovanın tamamı üzerinde tür bilinçli değer düzenleme, anahtar ve değerler için oluşturma/yeniden adlandırma/silme ve yüklü adlarda arama için Ctrl+F ile tam bir ağaç açar.
@@ -989,38 +1157,50 @@ Ctrl+F11, beş kovanın tamamı üzerinde tür bilinçli değer düzenleme, anah
 Olay Görüntüleyicisi
 Ctrl+F12; Uygulama, Sistem ve Güvenlik günlüklerini düzey ve metin filtreleme, ham XML görünümlü tam kayıt ayrıntısı ve filtrelenmiş sonuçlar arasında sayfalama ile açar.
 
-Gerçek dosya İşlemleri
-Kopyalama, tasima, yeniden adlandirma, yeni klasör ve Recycle Bin'e ya da kalici olarak silme. Kopyalama ve tasima gerçek ilerleme gösterir; bir cakismada durup sorar ve iki dosyanin da boyutunu ve tarihini onunuze koyar.
+Gerçek dosya işlemleri
+Kopyalama, taşıma, yeniden adlandırma ve silme, gerçek ilerleme göstergesiyle. Uzun bir kopyalamayı duraklatın, son 20 değişikliğin herhangi birini geri alın ve birkaç dosyayı aynı anda yeniden adlandırın. KillerShell bir şeyin üzerine yazmadan önce durup sorar ve iki dosyanın da boyutunu ve tarihini önünüze koyar. Geri Dönüşüm Kutusu bir sekmede açılır; sildiklerinizi oradan geri yükleyebilirsiniz.
+
+Açmadan okuyun
+Bir PDF, Word, Excel veya metin dosyası seçin ve ayrıntı şeridinde okuyun. Office'in yüklü olması gerekmez. Videolar ve PDF'ler de küçük resim gösterir.
+
+Görev çubuğu ve masaüstü
+Seçtiğiniz her monitörde canlı pencere önizlemeleri, sistem tepsisi ve bilgisayardaki tüm uygulamaların menüsüyle bir KillerShell görev çubuğu açın. Bir KillerShell masaüstü de Windows masaüstünün yerini alabilir. İkisi de siz açana kadar kapalıdır.
+
+Bilgisayar Ayarları
+Monitörlerinizi, sesi, gücü, arka planı ve saat dilimini bir sekmeden değiştirin. Ağ bağlantılarınız, başlangıç programlarınız ve varsayılan uygulamalarınız da orada listelenir.
+
+Her aracı bulun
+Ctrl+K tuşlarına basın ve ihtiyacınız olanı yazın. Yönetim araçlarını, terminalleri, metin düzenleyiciyi ve pencere komutlarını, Windows'un kullandığı adlar da dahil, adlarıyla bulur.
 
 Birden fazla terim
-Tek geciste birden fazla ad ve icerik aramasi calistirin. Her terim kendi eşleşme sayaciyla ayri izlenir; hangi desenlerin tuttugunu görürsünüz.
+Tek geçişte birden fazla ad ve içerik araması çalıştırın. Her terim kendi eşleşme sayacıyla ayrı izlenir; hangi desenlerin tuttuğunu görürsünüz.
 
 Dahil et / hariç tut filtreleri
-Noktali virgülle ayrilan desenler kapsami uzantiya veya dizin parcasina göre daraltir; ornegin *.txt;*.log ya da node_modules.
+Noktalı virgülle ayrılan desenler kapsamı uzantıya veya dizin parçasına göre daraltır; örneğin *.txt;*.log ya da node_modules.
 
-Sirala ve incelt
-Sonuclari ada, konuma, boyuta, türe, değiştirilme veya oluşturulma tarihine göre siralayin; Ctrl+F ile listeyi canli filtreleyin. Acilir filtreler uzanti, tarih veya boyuta göre daraltir.
+Sırala ve incelt
+Sonuçları ada, konuma, boyuta, türe, değiştirilme veya oluşturulma tarihine göre sıralayın; Ctrl+F ile listeyi canlı filtreleyin. Açılır filtreler uzantı, tarih veya boyuta göre daraltır.
 
 Sekmeler
-Her sekme kendi geçmişi ve sonuclariyla ayri bir arama, klasör, terminal ya da acik dosyadir. Sekmeleri sürükleyerek siralayin; isterseniz acik sekmeler sonraki başlatmada geri gelsin.
+Her sekme kendi geçmişi ve sonuçlarıyla ayrı bir arama, klasör, terminal ya da açık dosyadır. Sekmeleri sürükleyerek sıralayın; isterseniz açık sekmeler sonraki başlatmada geri gelsin.
 
 Canlı klasör gezintisi
-Klasör agaci, adres çubuğu ve Explorer'in kendi tuslariyla geri / ileri / yukari islevleri esliginde liste, simge ve ayrinti görünümleri. Gezilen bir klasör diski izler; başka bir pencerede silinen bir dosya burada da kaybolur. Dosya veya klasörlere bağlam menüsünden takma ad verin; diskteki adları değişmez.
+Liste, simge ve ayrıntılar görünümleri; klasör ağacı, adres çubuğu ve Dosya Gezgini'nin kendi tuşlarıyla geri / ileri / yukarı. Göz atılan bir klasör diski izler, bu yüzden başka bir pencerede silinen dosya burada da kaybolur. Ağdaki bilgisayarlar, telefonlar ve kameralar da diğer klasörler gibi bir sekmede açılır. Dosyalara veya klasörlere diskte adlarını değiştirmeden bağlam menüsünden takma ad verin.
 
-HTML ve CSV disa aktarma
-Sonuclari eşleşen satirlar ve yerleşik tema secicisiyle bagimsiz bir HTML rapor olarak, ya da tablolar için CSV olarak disa aktarin. Her yerde acilir, bagimlilik yok.
+HTML ve CSV dışa aktarma
+Sonuçları eşleşen satırlar ve yerleşik tema seçicisiyle bağımsız bir HTML rapor olarak, ya da tablolar için CSV olarak dışa aktarın. Her yerde açılır, bağımlılık yok.
 
-Klavyeyle surulur
-Var olduğu yerde Explorer'in alisilmis tuslari, olmadigi yerde tus bilesimi yerine tek tuşlar. F1, her hareketi bir liste halinde ya da Ctrl'yi basili tutabileceginiz görsel bir klavye üzerinde gösterir.
+Klavyeyle sürülür
+Var olduğu yerde Explorer'ın alışılmış tuşları, olmadığı yerde tuş bileşimi yerine tek tuşlar. F1, her hareketi bir liste halinde ya da Ctrl'yi basılı tutabileceğiniz görsel bir klavye üzerinde gösterir.
 
-Tasarim geregi özel
+Tasarım gereği özel
 Uygulama verileri telemetri ve otomatik yükleme olmadan yerel olarak işlenir. Güncelleme kontrolleri, indirmeler ve seçtiğiniz ağ özellikleri dış bağlantılar kurar.
 
 Temalar ve vurgular
 14 tema, 49 görünüm: Dark, Light, Black, 98SE ve Trash Polka için 8'er vurgu rengi vardır. Diğer 9 tema sabit palet kullanır. Yeniden başlatmadan değiştirin. Tema menüsünden Film Tanesi açılıp kapatılabilir.
 
 Yirmi sekiz dil
-Arayuz yirmi sekiz dilde yerellestirildi (Ingilizce, Ispanyolca, Almanca, Fransizca, Macarca, İtalyanca, Türkçe, Vietnamca, Lehçe, Cekce, Japonca, Geleneksel ve Basitlestirilmis Çince, Bengalce, Rusça, Kazakça, Korece, Ukraynaca, Norveççe (Bokmål), İsveççe, Brezilya Portekizcesi, Arapça, İbranice, Farsça, Urduca, Hintçe ve Endonezce) ve araç çubuğundan canli değiştirilebilir. Arapça, İbranice, Farsça ve Urduca tüm arayüzü sağdan sola çevirir.","Один портативний exe для Windows, щоб керувати комп'ютером і всім, що на ньому є. Файли, оболонки, редагування тексту, сховище та системне адміністрування в одному вікні з єдиним набором клавіш.
+Arayüz yirmi sekiz dilde yerelleştirildi (İngilizce, İspanyolca, Almanca, Fransızca, Macarca, İtalyanca, Türkçe, Vietnamca, Lehçe, Çekçe, Japonca, Geleneksel ve Basitleştirilmiş Çince, Bengalce, Rusça, Kazakça, Korece, Ukraynaca, Norveççe (Bokmål), İsveççe, Brezilya Portekizcesi, Arapça, İbranice, Farsça, Urduca, Hintçe ve Endonezce) ve araç çubuğundan canlı değiştirilebilir. Arapça, İbranice, Farsça ve Urduca tüm arayüzü sağdan sola çevirir.","Один портативний exe для Windows, щоб керувати комп'ютером і всім, що на ньому є. Файли, оболонки, редагування тексту, сховище та системне адміністрування в одному вікні з єдиним набором клавіш.
 
 Установіть або запускайте портативно. Безкоштовно, з відкритим кодом, GPLv3. Без агента, без облікового запису, без підписки. Жодної телеметрії та жодної реклами... ніколи.
 
@@ -1043,13 +1223,13 @@ PowerShell, CMD, WSL і власні команди працюють у спіл
 Перетягніть вкладку до краю панелі, щоб поділити її навпіл, на чверті або на три над однією. Кожна панель має власні вкладки, файли перетягуються між ними, а розкладка повернеться наступного разу.
 
 Аналізатор сховища
-F4 малює карту будь-якої папки чи диска: один прямокутник на файл, розміром відповідно до зайнятого місця. Наближайте папку, фільтруйте за глибиною або мінімальним розміром і надсилайте знайдене до Кошика.
+Shift+F4 малює карту будь-якої папки чи диска: один прямокутник на файл, розміром відповідно до зайнятого місця. Наближайте папку, фільтруйте за глибиною або мінімальним розміром і надсилайте знайдене до Кошика.
 
 Процеси & служби
 F9 відкриває живу таблицю CPU, пам'яті та власників, яку можна фільтрувати за назвою, шляхом або користувачем. Завершуйте чи перезапускайте процес, або запускайте, зупиняйте й перезапускайте службу, кожну дію після діалогу підтвердження.
 
 Монітор продуктивності
-F11 відкриває живу панель апаратного забезпечення: зведену смугу, великі панелі CPU та RAM, рядок для кожного диска й мережевого адаптера та картку на кожен GPU. Кожен графік зберігає хвилину історії, а панель CPU показує квадрат навантаження для кожного логічного процесора.
+Shift+F11 відкриває живу панель апаратного забезпечення: зведену смугу, великі панелі CPU та RAM, рядок для кожного диска й мережевого адаптера та картку на кожен GPU. Кожен графік зберігає хвилину історії, а панель CPU показує квадрат навантаження для кожного логічного процесора.
 
 Редактор реєстру
 Ctrl+F11 відкриває повне дерево по всіх п'яти кущах з редагуванням значень з урахуванням типу, створенням, перейменуванням і видаленням розділів і значень та Ctrl+F для пошуку по завантажених назвах.
@@ -1058,7 +1238,19 @@ Ctrl+F11 відкриває повне дерево по всіх п'яти ку
 Ctrl+F12 відкриває журнали «Програма», «Система» та «Безпека» з фільтрацією за рівнем і текстом, повними відомостями про запис із поданням необробленого XML і розбиттям відфільтрованих результатів на сторінки.
 
 Справжні файлові операції
-Копіювання, переміщення, перейменування, нова папка та видалення до Кошика або остаточно. Копіювання й переміщення показують реальний перебіг і зупиняються із запитанням при конфлікті, показуючи розмір і дату обох файлів.
+Копіювання, переміщення, перейменування та видалення з реальним прогресом. Довге копіювання можна призупинити, будь-яку з останніх 20 змін скасувати, а кілька файлів перейменувати одразу. KillerShell зупиняється й питає, перш ніж щось замінити, і показує розмір та дату обох файлів. Кошик відкривається у вкладці, де можна відновити видалене.
+
+Читайте, не відкриваючи
+Виберіть файл PDF, Word, Excel або текстовий і прочитайте його в панелі відомостей. Встановлювати Office не потрібно. Відео та файли PDF теж мають мініатюри.
+
+Панель завдань і робочий стіл
+Увімкніть панель завдань KillerShell із живим переглядом вікон, областю сповіщень і меню всіх програм комп'ютера на кожному вибраному моніторі. Робочий стіл KillerShell також може замінити робочий стіл Windows. Обидва вимкнені, доки ви їх не ввімкнете.
+
+Налаштування комп'ютера
+Змінюйте монітори, звук, живлення, тло та часовий пояс в одній вкладці. Там же перелічено мережеві підключення, програми автозапуску та стандартні програми.
+
+Знайдіть будь-який інструмент
+Натисніть Ctrl+K і введіть, що потрібно. Він знаходить інструменти адміністрування, термінали, текстовий редактор і команди вікна за назвою, зокрема за назвами, які використовує Windows.
 
 Кілька умов
 Запускайте кілька пошуків за назвою та вмістом за один прохід. Кожна умова відстежується окремо з власним лічильником збігів, тож видно, які шаблони спрацювали.
@@ -1070,10 +1262,10 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Сортуйте результати за назвою, розташуванням, розміром, типом, датою зміни або створення, а Ctrl+F фільтрує список наживо. Випадні фільтри звужують за розширенням, датою чи розміром.
 
 Вкладки
-Кожна вкладка - це окремий пошук, папка, термінал або відкритий файл зі своєю історією та результатами. Перетягуйте вкладки, щоб змінити порядок, і за бажання відновлюйте відкриті вкладки під час наступного запуску.
+Кожна вкладка є окремим пошуком, папкою, терміналом або відкритим файлом зі своєю історією та результатами. Перетягуйте вкладки, щоб змінити порядок, і за бажання відновлюйте відкриті вкладки під час наступного запуску.
 
 Перегляд папок наживо
-Режими списку, значків і таблиці, дерево папок, адресний рядок і кнопки назад / вперед / вгору на звичних клавішах Провідника. Переглянута папка стежить за диском, тому файл, видалений в іншому вікні, зникає й тут. Надавайте файлам або папкам псевдоніми через контекстне меню без перейменування на диску.
+Список, значки й таблиця, з деревом папок, адресним рядком і кнопками назад / вперед / угору на тих самих клавішах, що й у Провіднику. Відкрита папка стежить за диском, тож файл, видалений в іншому вікні, зникає й тут. Комп'ютери в мережі, телефони та камери відкриваються у вкладці, як будь-яка інша папка. Задавайте файлам чи папкам псевдоніми через контекстне меню без перейменування на диску.
 
 Експорт у HTML & CSV
 Експортуйте результати як самодостатній звіт HTML зі знайденими рядками та вбудованим перемикачем тем або як CSV для таблиць. Відкривається будь-де, без залежностей.
@@ -1111,13 +1303,13 @@ Xếp ngăn
 Kéo một tab tới cạnh của ngăn để chia thành hai nửa, bốn phần hoặc ba trên một. Mỗi ngăn có các tab riêng, kéo được tệp giữa các ngăn, và bố cục sẽ trở lại ở lần mở sau.
 
 Trình phân tích lưu trữ
-F4 vẽ sơ đồ cây của bất kỳ thư mục hoặc ổ đĩa nào: mỗi tệp là một hình chữ nhật có kích thước tương ứng với dung lượng tệp chiếm dụng. Phóng to một thư mục, lọc theo độ sâu hoặc kích thước tối thiểu rồi chuyển nội dung tìm được vào Recycle Bin.
+Shift+F4 vẽ sơ đồ cây của bất kỳ thư mục hoặc ổ đĩa nào: mỗi tệp là một hình chữ nhật có kích thước tương ứng với dung lượng tệp chiếm dụng. Phóng to một thư mục, lọc theo độ sâu hoặc kích thước tối thiểu rồi chuyển nội dung tìm được vào Recycle Bin.
 
 Tiến trình & dịch vụ
 F9 mở một bảng trực tiếp về CPU, bộ nhớ và chủ sở hữu mà bạn có thể lọc theo tên, đường dẫn hoặc người dùng. Kết thúc hoặc khởi động lại tiến trình, hay khởi động, dừng và khởi động lại dịch vụ; mỗi thao tác đều có hộp thoại xác nhận.
 
 Trình giám sát hiệu suất
-F11 mở bảng điều khiển phần cứng trực tiếp: một dải thông tin tổng quan, các bảng CPU và RAM lớn, một hàng cho mỗi ổ đĩa và bộ điều hợp mạng, cùng một thẻ cho mỗi GPU. Mỗi biểu đồ lưu lại một phút lịch sử và bảng CPU hiển thị một ô tải cho từng bộ xử lý logic.
+Shift+F11 mở bảng điều khiển phần cứng trực tiếp: một dải thông tin tổng quan, các bảng CPU và RAM lớn, một hàng cho mỗi ổ đĩa và bộ điều hợp mạng, cùng một thẻ cho mỗi GPU. Mỗi biểu đồ lưu lại một phút lịch sử và bảng CPU hiển thị một ô tải cho từng bộ xử lý logic.
 
 Trình chỉnh sửa Registry
 Ctrl+F11 mở cây đầy đủ của cả năm hive, hỗ trợ chỉnh sửa giá trị theo từng kiểu, tạo, đổi tên hoặc xóa khóa và giá trị, cùng Ctrl+F để tìm kiếm các tên đã tải.
@@ -1126,7 +1318,19 @@ Trình xem sự kiện
 Ctrl+F12 mở nhật ký Application, System và Security với chức năng lọc theo cấp độ và văn bản, hiển thị đầy đủ chi tiết bản ghi kèm chế độ xem XML thô, đồng thời hỗ trợ phân trang trong các kết quả đã lọc.
 
 Thao tác tệp thực tế
-Sao chép, di chuyển, đổi tên, tạo thư mục mới và xóa vào Recycle Bin hoặc xóa vĩnh viễn. Các thao tác sao chép và di chuyển hiển thị tiến độ thực tế và dừng lại để hỏi khi xảy ra xung đột, với kích thước và ngày của cả hai tệp được trình bày ngay trước mắt.
+Sao chép, di chuyển, đổi tên và xóa, với tiến độ thực tế. Bạn có thể tạm dừng một lần sao chép dài, hoàn tác bất kỳ thay đổi nào trong 20 thay đổi gần nhất và đổi tên nhiều tệp cùng lúc. KillerShell dừng lại để hỏi trước khi thay thế bất cứ thứ gì, với kích thước và ngày của cả hai tệp hiển thị ngay trước mắt bạn. Thùng rác mở trong một tab, nơi bạn có thể khôi phục những gì đã xóa.
+
+Đọc mà không cần mở
+Chọn một tệp PDF, Word, Excel hoặc văn bản rồi đọc ngay trong dải chi tiết. Không cần cài Office. Video và PDF cũng hiển thị hình thu nhỏ.
+
+Thanh tác vụ và màn hình nền
+Bật thanh tác vụ KillerShell với bản xem trước cửa sổ trực tiếp, khay hệ thống và menu gồm mọi ứng dụng trên PC, trên từng màn hình bạn chọn. Màn hình nền KillerShell cũng có thể thay thế màn hình nền Windows. Cả hai đều tắt cho đến khi bạn bật.
+
+Cài đặt PC
+Thay đổi màn hình, âm thanh, nguồn, hình nền và múi giờ ngay trong một tab. Các kết nối mạng, ứng dụng khởi động và ứng dụng mặc định cũng được liệt kê tại đó.
+
+Tìm mọi công cụ
+Nhấn Ctrl+K rồi gõ thứ bạn cần. Nó tìm theo tên các công cụ quản trị, terminal, trình soạn thảo văn bản và lệnh cửa sổ, kể cả những tên mà Windows dùng.
 
 Nhiều từ khóa
 Chạy nhiều lượt tìm kiếm theo tên tệp và nội dung cùng lúc. Mỗi cụm từ được theo dõi độc lập với số kết quả khớp riêng, giúp bạn biết mẫu nào có kết quả.
@@ -1141,7 +1345,7 @@ Thẻ
 Mỗi thẻ là một lượt tìm kiếm, thư mục, cửa sổ dòng lệnh hoặc tệp đang mở riêng, với lịch sử và kết quả riêng. Kéo các thẻ để sắp xếp lại và tùy chọn khôi phục những thẻ đang mở trong lần khởi chạy tiếp theo.
 
 Duyệt thư mục theo thời gian thực
-Các chế độ xem danh sách, biểu tượng và chi tiết, kèm cây thư mục, thanh địa chỉ cùng chức năng quay lại / tiến tới / lên trên bằng chính các phím của Explorer. Thư mục đang duyệt luôn đồng bộ với ổ đĩa, vì vậy tệp bị xóa trong cửa sổ khác cũng biến mất tại đây. Đặt biệt danh cho tệp hoặc thư mục từ menu ngữ cảnh mà không đổi tên trên đĩa.
+Các chế độ xem danh sách, biểu tượng và chi tiết, kèm cây thư mục, thanh địa chỉ cùng chức năng quay lại / tiến tới / lên trên bằng chính các phím của Explorer. Thư mục đang duyệt luôn đồng bộ với ổ đĩa, vì vậy tệp bị xóa trong cửa sổ khác cũng biến mất tại đây. Máy tính trong mạng, điện thoại và máy ảnh mở trong một tab như mọi thư mục khác. Đặt biệt danh cho tệp hoặc thư mục từ menu ngữ cảnh mà không đổi tên trên đĩa.
 
 Xuất HTML & CSV
 Xuất kết quả thành báo cáo HTML độc lập, có các dòng khớp và trình chuyển đổi giao diện tích hợp, hoặc thành CSV để dùng với bảng tính. Có thể mở ở bất cứ đâu mà không cần phần phụ thuộc.
@@ -1179,13 +1383,13 @@ PowerShell、CMD、WSL 和自定义命令共用标签栏。保存终端配置，
 把标签页拖到窗格边缘即可拆分：两半、四分之一，或上三下一。每个窗格有自己的标签页，文件可以在窗格之间拖动，布局下次会原样恢复。
 
 存储分析器
-F4 为任意文件夹或驱动器绘制矩形树图：每个文件一个矩形，按占用空间定大小。可缩放进文件夹，按深度或最小尺寸筛选，并把找到的东西送进回收站。
+Shift+F4 为任意文件夹或驱动器绘制矩形树图：每个文件一个矩形，按占用空间定大小。可缩放进文件夹，按深度或最小尺寸筛选，并把找到的东西送进回收站。
 
 进程与服务
 F9 打开一张实时的 CPU、内存和所有者表格，可按名称、路径或用户筛选。结束或重启进程，启动、停止和重启服务，每个操作都有确认对话框把关。
 
 性能监视器
-F11 打开实时硬件仪表板：顶部一条摘要栏，大幅的 CPU 和内存面板，每个磁盘和网络适配器各占一行，每个 GPU 一张卡片。每张图保留一分钟历史，CPU 面板为每个逻辑处理器显示一个负载方块。
+Shift+F11 打开实时硬件仪表板：顶部一条摘要栏，大幅的 CPU 和内存面板，每个磁盘和网络适配器各占一行，每个 GPU 一张卡片。每张图保留一分钟历史，CPU 面板为每个逻辑处理器显示一个负载方块。
 
 注册表编辑器
 Ctrl+F11 打开覆盖全部五个配置单元的完整树，支持按类型编辑值、创建/重命名/删除键和值，以及用 Ctrl+F 在已加载的名称中搜索。
@@ -1194,7 +1398,19 @@ Ctrl+F11 打开覆盖全部五个配置单元的完整树，支持按类型编�
 Ctrl+F12 打开“应用程序”“系统”和“安全”日志，支持按级别和文本筛选、带原始 XML 视图的完整记录详情，以及对筛选结果分页浏览。
 
 真正的文件操作
-复制、移动、重命名、新建文件夹，以及删除到回收站或彻底删除。复制和移动会显示真实进度，遇到重名会停下来询问，两个文件的大小和日期都摆在你面前。
+复制、移动、重命名和删除，带真实进度。长时间的复制可以暂停，最近 20 项更改中的任何一项都可以撤销，还能一次重命名多个文件。KillerShell 在替换任何内容之前会先停下来询问，并把两个文件的大小和日期摆在你面前。回收站会在标签页中打开，你可以在那里还原删除的文件。
+
+不打开也能读
+选中 PDF、Word、Excel 或文本文件，就能在详细信息栏中阅读。不需要安装 Office。视频和 PDF 也会显示缩略图。
+
+任务栏与桌面
+在你选择的每台显示器上开启 KillerShell 任务栏，带有实时窗口预览、系统托盘和列出电脑上所有应用的菜单。KillerShell 桌面也可以取代 Windows 桌面。两者在你开启之前都是关闭的。
+
+电脑设置
+在一个标签页中更改显示器、声音、电源、背景和时区。网络连接、启动程序和默认应用也列在那里。
+
+找到任何工具
+按 Ctrl+K 并输入你需要的内容。它按名称查找管理工具、终端、文本编辑器和窗口命令，包括 Windows 使用的名称。
 
 多个搜索词
 一次遍历同时运行多个文件名和内容搜索。每个词独立计数，一眼看出哪些模式命中了。
@@ -1209,7 +1425,7 @@ Ctrl+F12 打开“应用程序”“系统”和“安全”日志，支持按�
 每个标签页都是自己的搜索、文件夹、终端或打开的文件，各有各的历史和结果。拖动标签页可重新排序，还可选择在下次启动时恢复。
 
 实时文件夹浏览
-列表、图标和详细信息三种视图，配上文件夹树、地址栏，以及和资源管理器同样的后退 / 前进 / 向上按键。浏览中的文件夹会跟踪磁盘，在别的窗口里删掉的文件，这边也会消失。 从右键菜单为文件或文件夹设置昵称，不会更改磁盘上的名称。
+列表、图标和详细信息三种视图，配上文件夹树、地址栏，以及和资源管理器同样的后退 / 前进 / 向上按键。浏览中的文件夹会跟踪磁盘，在别的窗口里删掉的文件，这边也会消失。网络计算机、手机和相机也和其他文件夹一样在标签页中打开。从右键菜单为文件或文件夹设置昵称，不会更改磁盘上的名称。
 
 HTML 与 CSV 导出
 把结果导出为带匹配行和内置主题切换器的独立 HTML 报告，或导出 CSV 用于表格软件。随处可打开，零依赖。
@@ -1247,13 +1463,13 @@ PowerShell、CMD、WSL 與自訂命令共用分頁列。儲存終端設定檔，
 把分頁拖到窗格邊緣即可分割：兩半、四分之一，或上三下一。每個窗格有自己的分頁，檔案可以在窗格之間拖曳，版面下次會原樣恢復。
 
 儲存分析器
-F4 為任何資料夾或磁碟機繪製矩形樹狀圖：每個檔案一個矩形，依佔用空間定大小。可縮放進資料夾，依深度或最小尺寸篩選，並把找到的東西送進資源回收筒。
+Shift+F4 為任何資料夾或磁碟機繪製矩形樹狀圖：每個檔案一個矩形，依佔用空間定大小。可縮放進資料夾，依深度或最小尺寸篩選，並把找到的東西送進資源回收筒。
 
 處理程序與服務
 F9 開啟一張即時的 CPU、記憶體和擁有者表格，可依名稱、路徑或使用者篩選。結束或重新啟動處理程序，啟動、停止和重新啟動服務，每個動作都有確認對話方塊把關。
 
 效能監視器
-F11 開啟即時硬體儀表板：頂端一條摘要列，大幅的 CPU 和 RAM 面板，每個磁碟和網路介面卡各佔一列，每個 GPU 一張卡片。每張圖保留一分鐘歷史，CPU 面板為每個邏輯處理器顯示一個負載方塊。
+Shift+F11 開啟即時硬體儀表板：頂端一條摘要列，大幅的 CPU 和 RAM 面板，每個磁碟和網路介面卡各佔一列，每個 GPU 一張卡片。每張圖保留一分鐘歷史，CPU 面板為每個邏輯處理器顯示一個負載方塊。
 
 登錄編輯程式
 Ctrl+F11 開啟涵蓋全部五個登錄區的完整樹狀結構，支援依類型編輯值、建立/重新命名/刪除機碼和值，以及用 Ctrl+F 在已載入的名稱中搜尋。
@@ -1262,7 +1478,19 @@ Ctrl+F11 開啟涵蓋全部五個登錄區的完整樹狀結構，支援依類�
 Ctrl+F12 開啟「應用程式」「系統」和「安全性」記錄檔，支援依層級和文字篩選、帶原始 XML 檢視的完整記錄詳情，以及對篩選結果分頁瀏覽。
 
 真正的檔案操作
-複製、移動、重新命名、新增資料夾，以及刪除到資源回收筒或永久刪除。複製和移動會顯示真實進度，遇到同名檔案會停下來詢問，兩個檔案的大小和日期都擺在你面前。
+複製、移動、重新命名和刪除，附有真實進度。長時間的複製可以暫停，最近 20 項變更中的任何一項都可以復原，還能一次重新命名多個檔案。KillerShell 在取代任何內容之前會先停下來詢問，並把兩個檔案的大小和日期擺在你面前。資源回收筒會在分頁中開啟，你可以在那裡還原刪除的檔案。
+
+不開啟也能讀
+選取 PDF、Word、Excel 或文字檔，就能在詳細資訊列中閱讀。不需要安裝 Office。影片和 PDF 也會顯示縮圖。
+
+工作列與桌面
+在你選擇的每台顯示器上開啟 KillerShell 工作列，附有即時視窗預覽、系統匣和列出電腦上所有應用程式的選單。KillerShell 桌面也可以取代 Windows 桌面。兩者在你開啟之前都是關閉的。
+
+電腦設定
+在一個分頁中變更顯示器、音效、電源、背景和時區。網路連線、啟動程式和預設應用程式也列在那裡。
+
+找到任何工具
+按 Ctrl+K 並輸入你需要的內容。它依名稱尋找系統管理工具、終端機、文字編輯器和視窗命令，包括 Windows 使用的名稱。
 
 多個搜尋詞
 一次走訪同時執行多個檔名與內容搜尋。每個詞獨立計數，一眼看出哪些樣式命中。
@@ -1277,7 +1505,7 @@ Ctrl+F12 開啟「應用程式」「系統」和「安全性」記錄檔，支�
 每個分頁都是自己的搜尋、資料夾、終端機或開啟的檔案，各有各的歷史與結果。拖曳分頁可重新排列，還可選擇在下次啟動時還原。
 
 即時資料夾瀏覽
-清單、圖示和詳細資料三種檢視，配上資料夾樹、位址列，以及和檔案總管相同的上一頁 / 下一頁 / 上一層按鍵。瀏覽中的資料夾會追蹤磁碟，在別的視窗裡刪掉的檔案，這邊也會跟著消失。 從快顯選單替檔案或資料夾設定暱稱，不會變更磁碟上的名稱。
+清單、圖示和詳細資料三種檢視，配上資料夾樹、位址列，以及和檔案總管相同的上一頁 / 下一頁 / 上一層按鍵。瀏覽中的資料夾會追蹤磁碟，在別的視窗裡刪掉的檔案，這邊也會跟著消失。網路電腦、手機和相機也和其他資料夾一樣在分頁中開啟。從快顯選單替檔案或資料夾設定暱稱，不會變更磁碟上的名稱。
 
 HTML 與 CSV 匯出
 把結果匯出為帶符合行與內建主題切換器的獨立 HTML 報告，或匯出 CSV 供試算表使用。到處都能開，零相依。
@@ -1315,13 +1543,13 @@ Razporejena podokna
 Povlecite zavihek na rob podokna in ga razdelite na polovici, četrtine ali tri nad enim. Vsako podokno ima svoje zavihke, datoteke lahko vlečete med njimi, razporeditev pa se naslednjič vrne.
 
 Analiza shrambe
-F4 izriše drevesni zemljevid mape ali pogona: vsak pravokotnik predstavlja datoteko z velikostjo glede na porabo prostora. Povečajte mapo, filtrirajte po globini ali najmanjši velikosti in najdene elemente pošljite v koš.
+Shift+F4 izriše drevesni zemljevid mape ali pogona: vsak pravokotnik predstavlja datoteko z velikostjo glede na porabo prostora. Povečajte mapo, filtrirajte po globini ali najmanjši velikosti in najdene elemente pošljite v koš.
 
 Procesi in storitve
 F9 odpre sprotno tabelo CPU, pomnilnika in lastnikov, ki jo filtrirate po imenu, poti ali uporabniku. Po potrditvi končajte ali znova zaženite proces oziroma zaženite, ustavite ali znova zaženite storitev.
 
 Spremljanje zmogljivosti
-F11 odpre sprotni pregled strojne opreme: povzetek, veliki podokni CPU in RAM, vrstico za vsak disk in omrežni vmesnik ter kartico za vsak GPU. Grafi hranijo minuto zgodovine, podokno CPU pa prikazuje kvadratek obremenitve za vsak logični procesor.
+Shift+F11 odpre sprotni pregled strojne opreme: povzetek, veliki podokni CPU in RAM, vrstico za vsak disk in omrežni vmesnik ter kartico za vsak GPU. Grafi hranijo minuto zgodovine, podokno CPU pa prikazuje kvadratek obremenitve za vsak logični procesor.
 
 Urejevalnik registra
 Ctrl+F11 odpre celotno drevo vseh petih panjev z urejanjem vrednosti glede na vrsto, ustvarjanjem, preimenovanjem in brisanjem ključev ter vrednosti. Ctrl+F išče po naloženih imenih.
@@ -1330,7 +1558,19 @@ Pregledovalnik dogodkov
 Ctrl+F12 odpre dnevnike Aplikacija, Sistem in Varnost s filtriranjem po ravni in besedilu, podrobnostmi zapisov z neobdelanim XML ter listanjem po filtriranih rezultatih.
 
 Prava dejanja z datotekami
-Kopirajte, premikajte, preimenujte, ustvarjajte mape ter brišite v koš ali trajno. Kopiranje in premikanje kažeta dejanski napredek in ob enakih imenih vprašata, katero datoteko ohraniti, ob prikazu velikosti in datumov obeh.
+Kopirajte, premikajte, preimenujte in brišite, z dejanskim napredkom. Dolgo kopiranje lahko začasno ustavite, katero koli od zadnjih 20 sprememb razveljavite in preimenujete več datotek naenkrat. KillerShell se ustavi in vpraša, preden karkoli zamenja, pri čemer vidite velikost in datum obeh datotek. Koš se odpre v zavihku, kjer lahko obnovite izbrisano.
+
+Berite brez odpiranja
+Izberite datoteko PDF, Word, Excel ali besedilno datoteko in jo preberite v podoknu s podrobnostmi. Office ni treba imeti nameščenega. Videi in datoteke PDF imajo tudi sličice.
+
+Opravilna vrstica in namizje
+Vklopite opravilno vrstico KillerShell z živimi predogledi oken, sistemsko vrstico in menijem vseh programov v računalniku, na vsakem zaslonu, ki ga izberete. Namizje KillerShell lahko tudi nadomesti namizje Windows. Oboje je izklopljeno, dokler ga ne vklopite.
+
+Nastavitve računalnika
+V zavihku spremenite zaslone, zvok, napajanje, ozadje in časovni pas. Tam so navedene tudi omrežne povezave, zagonski programi in privzeti programi.
+
+Poiščite katero koli orodje
+Pritisnite Ctrl+K in vnesite, kar potrebujete. Po imenu najde skrbniška orodja, terminale, urejevalnik besedila in ukaze oken, tudi z imeni, ki jih uporablja Windows.
 
 Več izrazov
 V enem prehodu izvedite več iskanj po imenih in vsebini. Vsak izraz ima lasten števec ujemanj, zato vidite, kateri vzorci najdejo rezultate.
@@ -1345,7 +1585,7 @@ Zavihki
 Vsak zavihek je samostojno iskanje, mapa, terminal ali odprta datoteka z lastno zgodovino in rezultati. Prerazporedite jih z vlečenjem in po želji obnovite ob naslednjem zagonu.
 
 Sprotno brskanje po mapah
-Seznam, ikone in podrobnosti z drevesom map, naslovno vrstico ter premiki nazaj, naprej in gor po bližnjicah Raziskovalca. Mapa sledi disku, zato datoteka, izbrisana v drugem oknu, izgine tudi tukaj. Datotekam in mapam v priročnem meniju določite vzdevke brez preimenovanja na disku.
+Seznam, ikone in podrobnosti z drevesom map, naslovno vrstico ter premiki nazaj, naprej in gor po bližnjicah Raziskovalca. Mapa sledi disku, zato datoteka, izbrisana v drugem oknu, izgine tudi tukaj. Računalniki v omrežju, telefoni in fotoaparati se odprejo v zavihku kot vsaka druga mapa. Datotekam in mapam v priročnem meniju določite vzdevke brez preimenovanja na disku.
 
 Izvoz HTML in CSV
 Izvozite rezultate kot samostojno poročilo HTML z ujemajočimi se vrsticami in vgrajenim preklopom teme ali kot CSV za preglednice. Odpre se povsod brez odvisnosti.
@@ -1377,19 +1617,19 @@ Redigerare i en flik
 Öppna valfri fil med F7. Syntaxfärgning, radnummer, sök och gå till rad, med radbrytning på som standard. Din teckenkodning och dina radslut bevaras exakt och hittas aldrig på.
 
 Sök i resultaten
-Skicka en söknings resultat till en ny flik och sök bara i de filerna. Kedja så djupt du vill - varje omgång rör bara de som överlevde den förra.
+Skicka en söknings resultat till en ny flik och sök bara i de filerna. Kedja så djupt du vill. Varje omgång rör bara de som överlevde den förra.
 
 Paneler i rutnät
 Dra en flik till kanten av en panel för att dela den i halvor, fjärdedelar eller tre över en. Varje panel har egna flikar, filer kan dras mellan dem och layouten kommer tillbaka nästa gång.
 
 Lagringsanalys
-F4 ritar en trädkarta över valfri mapp eller enhet: en rektangel per fil, dimensionerad efter hur mycket utrymme den tar. Zooma in i en mapp, filtrera efter djup eller minsta storlek och skicka det du hittar till Papperskorgen.
+Shift+F4 ritar en trädkarta över valfri mapp eller enhet: en rektangel per fil, dimensionerad efter hur mycket utrymme den tar. Zooma in i en mapp, filtrera efter djup eller minsta storlek och skicka det du hittar till Papperskorgen.
 
 Processer och tjänster
 F9 öppnar ett levande rutnät med processor, minne och ägare som du kan filtrera efter namn, sökväg eller användare. Avsluta eller starta om en process, eller starta, stoppa och starta om en tjänst, var och en bakom en bekräftelsedialog.
 
 Prestandaövervakning
-F11 öppnar en levande maskinvarupanel: ett sammanfattningsfält, stora paneler för processor och RAM, en rad för varje disk och nätverkskort och ett kort per GPU. Varje graf sparar en minuts historik, och processorpanelen visar en belastningsruta för varje logisk processor.
+Shift+F11 öppnar en levande maskinvarupanel: ett sammanfattningsfält, stora paneler för processor och RAM, en rad för varje disk och nätverkskort och ett kort per GPU. Varje graf sparar en minuts historik, och processorpanelen visar en belastningsruta för varje logisk processor.
 
 Registereditor
 Ctrl+F11 öppnar ett fullständigt träd över alla fem hivar med typmedveten värderedigering, skapa/byt namn på/ta bort för nycklar och värden, och Ctrl+F för att söka i inlästa namn.
@@ -1398,7 +1638,19 @@ Händelsevisare
 Ctrl+F12 öppnar loggarna Program, System och Säkerhet med filtrering på nivå och text, fullständiga postdetaljer med rå XML-vy och bläddring i de filtrerade resultaten.
 
 Riktiga filåtgärder
-Kopiera, flytta, byt namn, ny mapp och ta bort till Papperskorgen eller permanent. Kopiering och flytt visar verkligt förlopp och stannar för att fråga vid en kollision, med båda filernas storlek och datum framför dig.
+Kopiera, flytta, byt namn och ta bort, med verklig förloppsindikering. Pausa en lång kopiering, ångra någon av de 20 senaste ändringarna och byt namn på flera filer på en gång. KillerShell stannar och frågar innan något ersätts, med båda filernas storlek och datum framför dig. Papperskorgen öppnas i en flik, där du kan återställa det du tog bort.
+
+Läs utan att öppna
+Markera en PDF-, Word-, Excel- eller textfil och läs den i detaljfältet. Office behöver inte vara installerat. Videor och PDF-filer visar också miniatyrer.
+
+Aktivitetsfält och skrivbord
+Slå på ett aktivitetsfält från KillerShell med levande fönsterförhandsvisningar, systemfältet och en meny med alla appar på datorn, på varje skärm du väljer. Ett skrivbord från KillerShell kan också ersätta det i Windows. Båda är avstängda tills du slår på dem.
+
+Datorinställningar
+Ändra dina skärmar, ljud, ström, bakgrund och tidszon i en flik. Dina nätverksanslutningar, startprogram och standardappar finns också listade där.
+
+Hitta alla verktyg
+Tryck på Ctrl+K och skriv vad du behöver. Den hittar administrationsverktygen, terminalerna, textredigeraren och fönsterkommandona på namn, även de namn som Windows använder.
 
 Flera söktermer
 Kör flera filnamns- och innehållssökningar i ett enda svep. Varje term spåras oberoende med eget antal träffar, så att du ser vilka mönster som ger träff.
@@ -1413,7 +1665,7 @@ Flikar
 Varje flik är en egen sökning, mapp, terminal eller öppen fil, med egen historik och egna resultat. Dra flikar för att ordna om dem och låt vid behov dina öppna flikar återställas vid nästa start.
 
 Bläddra i mappar live
-Lista-, ikon- och detaljvyer, med ett mappträd, ett adressfält och bakåt/framåt/upp på Utforskarens egna tangenter. En mapp du bläddrar i följer disken, så en fil som tas bort i ett annat fönster försvinner även här. Ge filer eller mappar smeknamn från snabbmenyn utan att byta namn på dem på disken.
+Lista-, ikon- och detaljvyer, med ett mappträd, ett adressfält och bakåt/framåt/upp på Utforskarens egna tangenter. En mapp du bläddrar i följer disken, så en fil som tas bort i ett annat fönster försvinner även här. Nätverksdatorer, telefoner och kameror öppnas i en flik som vilken mapp som helst. Ge filer eller mappar smeknamn från snabbmenyn utan att byta namn på dem på disken.
 
 HTML- och CSV-export
 Exportera resultat som en fristående HTML-rapport med matchande rader och en inbyggd temaväxlare, eller som CSV för kalkylblad. Öppnas överallt, utan beroenden.
@@ -1451,13 +1703,13 @@ F7로 아무 파일이나 엽니다. 구문 강조, 줄 번호, 찾기와 줄 �
 탭을 창 가장자리로 끌면 반으로, 네 칸으로, 또는 위에 셋 아래에 하나로 나뉩니다. 각 창에는 자체 탭이 있고 창 사이에서 파일을 끌 수 있으며, 배치는 다음에 그대로 돌아옵니다.
 
 저장 공간 분석기
-F4는 폴더나 드라이브의 트리맵을 그립니다. 파일마다 사각형 하나이며, 차지하는 공간만큼 크기가 정해집니다. 폴더를 확대하고, 깊이나 최소 크기로 필터링하고, 찾은 항목을 휴지통으로 보낼 수 있습니다.
+Shift+F4는 폴더나 드라이브의 트리맵을 그립니다. 파일마다 사각형 하나이며, 차지하는 공간만큼 크기가 정해집니다. 폴더를 확대하고, 깊이나 최소 크기로 필터링하고, 찾은 항목을 휴지통으로 보낼 수 있습니다.
 
 프로세스와 서비스
 F9는 이름, 경로, 사용자로 필터링할 수 있는 실시간 CPU, 메모리, 소유자 표를 엽니다. 프로세스를 종료하거나 다시 시작하고, 서비스를 시작, 중지, 다시 시작할 수 있으며, 모두 확인 대화 상자를 거칩니다.
 
 성능 모니터
-F11은 실시간 하드웨어 대시보드를 엽니다. 요약 줄, 큰 CPU와 RAM 패널, 디스크와 네트워크 어댑터마다 한 행, GPU마다 카드 하나가 있습니다. 모든 그래프에 1분 분량의 기록이 남으며, CPU 패널에는 논리 프로세서마다 부하 사각형이 표시됩니다.
+Shift+F11은 실시간 하드웨어 대시보드를 엽니다. 요약 줄, 큰 CPU와 RAM 패널, 디스크와 네트워크 어댑터마다 한 행, GPU마다 카드 하나가 있습니다. 모든 그래프에 1분 분량의 기록이 남으며, CPU 패널에는 논리 프로세서마다 부하 사각형이 표시됩니다.
 
 레지스트리 편집기
 Ctrl+F11은 다섯 개의 하이브 전체에 대한 전체 트리를 엽니다. 형식에 맞는 값 편집, 키와 값의 만들기, 이름 바꾸기, 삭제, 로드된 이름을 검색하는 Ctrl+F를 지원합니다.
@@ -1466,7 +1718,19 @@ Ctrl+F11은 다섯 개의 하이브 전체에 대한 전체 트리를 엽니다.
 Ctrl+F12는 응용 프로그램, 시스템, 보안 로그를 수준 및 텍스트 필터링과 함께 열어 줍니다. 원시 XML 보기가 있는 전체 레코드 상세 정보와 필터링된 결과의 페이지 이동도 제공합니다.
 
 실제 파일 작업
-복사, 이동, 이름 바꾸기, 새 폴더, 휴지통으로 삭제 또는 영구 삭제를 지원합니다. 복사와 이동은 실제 진행률을 표시하고, 충돌이 생기면 멈춰서 두 파일의 크기와 날짜를 보여 주며 어떻게 할지 묻습니다.
+복사, 이동, 이름 바꾸기, 삭제를 실제 진행률과 함께 지원합니다. 긴 복사는 일시 중지할 수 있고, 최근 변경 20개까지는 실행 취소할 수 있으며, 여러 파일의 이름을 한 번에 바꿀 수도 있습니다. KillerShell은 무언가를 바꾸기 전에 멈춰서 두 파일의 크기와 날짜를 보여 주며 물어봅니다. 휴지통은 탭에서 열리며, 삭제한 항목을 거기서 복원할 수 있습니다.
+
+열지 않고 읽기
+PDF, Word, Excel 또는 텍스트 파일을 선택하면 세부 정보 띠에서 바로 읽을 수 있습니다. Office가 설치되어 있지 않아도 됩니다. 동영상과 PDF도 썸네일을 보여 줍니다.
+
+작업 표시줄과 바탕 화면
+선택한 모니터마다 실시간 창 미리 보기, 시스템 트레이, PC의 모든 앱이 있는 메뉴를 갖춘 KillerShell 작업 표시줄을 켤 수 있습니다. KillerShell 바탕 화면이 Windows 바탕 화면을 대신할 수도 있습니다. 둘 다 켜기 전까지는 꺼져 있습니다.
+
+PC 설정
+모니터, 소리, 전원, 배경, 표준 시간대를 탭 하나에서 바꿉니다. 네트워크 연결, 시작 프로그램, 기본 앱도 거기에 나열됩니다.
+
+어떤 도구든 찾기
+Ctrl+K를 누르고 필요한 것을 입력하세요. 관리 도구, 터미널, 텍스트 편집기, 창 명령을 Windows가 쓰는 이름까지 포함해 이름으로 찾아 줍니다.
 
 여러 검색어
 파일 이름과 내용 검색 여러 개를 한 번에 실행합니다. 검색어마다 일치 횟수가 따로 집계되므로 어떤 패턴이 일치했는지 알 수 있습니다.
@@ -1481,7 +1745,7 @@ Ctrl+F12는 응용 프로그램, 시스템, 보안 로그를 수준 및 텍스�
 각 탭은 자체 기록과 결과를 가진 하나의 검색, 폴더, 터미널 또는 열린 파일입니다. 탭을 끌어서 순서를 바꾸고, 원하면 다음 실행 때 열려 있던 탭을 복원합니다.
 
 실시간 폴더 탐색
-목록, 아이콘, 자세히 보기와 폴더 트리, 주소 표시줄, 탐색기와 같은 키를 쓰는 뒤로, 앞으로, 위로 이동을 지원합니다. 탐색 중인 폴더는 디스크 상태를 따라가므로 다른 창에서 삭제한 파일은 여기서도 사라집니다. 디스크의 이름은 바꾸지 않고 상황에 맞는 메뉴에서 파일이나 폴더에 별명을 붙일 수 있습니다.
+목록, 아이콘, 자세히 보기를 지원하며 폴더 트리, 주소 표시줄, 파일 탐색기와 같은 키로 뒤로 / 앞으로 / 위로 이동합니다. 탐색 중인 폴더는 디스크를 따라가므로 다른 창에서 삭제한 파일은 여기서도 사라집니다. 네트워크 컴퓨터, 휴대폰, 카메라도 다른 폴더처럼 탭에서 열립니다. 바로 가기 메뉴에서 디스크의 이름을 바꾸지 않고 파일이나 폴더에 별칭을 붙일 수 있습니다.
 
 HTML 및 CSV 내보내기
 결과를 일치한 줄과 내장 테마 전환기가 있는 독립형 HTML 보고서로, 또는 스프레드시트용 CSV로 내보냅니다. 어디서나 열리며 종속성이 없습니다.
@@ -1519,13 +1783,13 @@ HTML 및 CSV 내보내기
 اسحب علامة تبويب إلى حافة لوحة لتقسيمها إلى نصفين أو أرباع أو ثلاث فوق واحدة. لكل لوحة علامات تبويبها، وتُسحب الملفات بينها، ويعود التخطيط في المرة التالية.
 
 محلل التخزين
-يرسم F4 خريطة شجرية لأي مجلد أو قرص: مستطيل لكل ملف بحجم يتناسب مع المساحة التي يشغلها. قرّب على مجلد، وصفِّ حسب العمق أو الحد الأدنى للحجم، وأرسل ما تجده إلى سلة المحذوفات.
+يرسم Shift+F4 خريطة شجرية لأي مجلد أو قرص: مستطيل لكل ملف بحجم يتناسب مع المساحة التي يشغلها. قرّب على مجلد، وصفِّ حسب العمق أو الحد الأدنى للحجم، وأرسل ما تجده إلى سلة المحذوفات.
 
 العمليات والخدمات
 يفتح F9 جدولًا مباشرًا للمعالج والذاكرة والمالك، يمكنك تصفيته بالاسم أو المسار أو المستخدم. أنهِ عملية أو أعد تشغيلها، أو شغّل خدمة أو أوقفها أو أعد تشغيلها، وكل ذلك بعد مربع حوار تأكيد.
 
 مراقب الأداء
-يفتح F11 لوحة مباشرة للأجهزة: شريط ملخص، ولوحتان كبيرتان للمعالج والذاكرة، وصف لكل قرص ومحوّل شبكة، وبطاقة لكل وحدة معالجة رسومية. يحتفظ كل رسم بياني بدقيقة من السجل، وتعرض لوحة المعالج مربعًا للحمل لكل معالج منطقي.
+يفتح Shift+F11 لوحة مباشرة للأجهزة: شريط ملخص، ولوحتان كبيرتان للمعالج والذاكرة، وصف لكل قرص ومحوّل شبكة، وبطاقة لكل وحدة معالجة رسومية. يحتفظ كل رسم بياني بدقيقة من السجل، وتعرض لوحة المعالج مربعًا للحمل لكل معالج منطقي.
 
 محرر السجل
 يفتح Ctrl+F11 شجرة كاملة لجميع الخلايا الخمس مع تحرير للقيم يراعي نوعها، وإنشاء وإعادة تسمية وحذف للمفاتيح والقيم، وبحث بـ Ctrl+F في الأسماء المحمّلة.
@@ -1534,7 +1798,19 @@ HTML 및 CSV 내보내기
 يفتح Ctrl+F12 سجلات التطبيقات والنظام والأمان مع تصفية حسب المستوى والنص، وتفاصيل كاملة للسجل مع عرض XML الخام، وتنقل بين صفحات النتائج المصفّاة.
 
 عمليات ملفات حقيقية
-نسخ ونقل وإعادة تسمية ومجلد جديد وحذف إلى سلة المحذوفات أو نهائيًا. يعرض النسخ والنقل تقدمًا حقيقيًا ويتوقفان للسؤال عند وجود تعارض، مع عرض حجم الملفين وتاريخهما أمامك.
+نسخ ونقل وإعادة تسمية وحذف، مع تقدم حقيقي. أوقف نسخًا طويلًا مؤقتًا، وتراجع عن أي من آخر 20 تغييرًا، وأعد تسمية عدة ملفات دفعة واحدة. ويتوقف KillerShell ليسأل قبل أن يستبدل أي شيء، مع حجم الملفين وتاريخهما أمامك. وتُفتح سلة المحذوفات في علامة تبويب، حيث يمكنك استعادة ما حذفته.
+
+اقرأ دون أن تفتح
+حدد ملف PDF أو Word أو Excel أو ملفًا نصيًا واقرأه في جزء التفاصيل. لا يلزم تثبيت Office. وتظهر الصور المصغّرة لمقاطع الفيديو وملفات PDF أيضًا.
+
+شريط المهام وسطح المكتب
+شغّل شريط مهام KillerShell بمعاينات حية للنوافذ ومنطقة الإشعارات وقائمة بكل التطبيقات على الكمبيوتر، على كل شاشة تختارها. ويمكن لسطح مكتب KillerShell أن يحل محل سطح مكتب Windows أيضًا. كلاهما متوقف حتى تشغّله.
+
+إعدادات الكمبيوتر
+غيّر الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية في علامة تبويب. وتُعرض هناك أيضًا اتصالات الشبكة وتطبيقات بدء التشغيل والتطبيقات الافتراضية.
+
+اعثر على أي أداة
+اضغط Ctrl+K واكتب ما تحتاج إليه. يعثر بالاسم على أدوات الإدارة والطرفيات ومحرر النصوص وأوامر النوافذ، بما في ذلك الأسماء التي يستخدمها Windows.
 
 عدة عبارات بحث
 نفّذ عدة عمليات بحث بأسماء الملفات وبالمحتوى في مرور واحد. تُتتبَّع كل عبارة على حدة بعدد مطابقاتها، فترى أي الأنماط أصابت.
@@ -1549,7 +1825,7 @@ HTML 및 CSV 내보내기
 كل علامة تبويب هي بحث أو مجلد أو طرفية أو ملف مفتوح بحد ذاتها، بسجلها ونتائجها. اسحب العلامات لإعادة ترتيبها، واستعد علامات التبويب المفتوحة عند التشغيل التالي إن شئت.
 
 تصفح المجلدات المباشر
-عروض القائمة والأيقونات والتفاصيل، مع شجرة مجلدات وشريط عنوان وأزرار رجوع وتقدم ومستوى أعلى بمفاتيح مستكشف الملفات نفسها. المجلد المعروض يتابع القرص، فالملف المحذوف في نافذة أخرى يختفي هنا أيضًا. امنح الملفات أو المجلدات أسماء مستعارة من قائمة السياق دون إعادة تسميتها على القرص.
+عرض القائمة والأيقونات والتفاصيل، مع شجرة مجلدات وشريط عنوان وأزرار رجوع / تقدم / مستوى أعلى على اختصارات المستكشف نفسها. المجلد الذي تتصفحه يتابع القرص، فالملف المحذوف في نافذة أخرى يختفي من هنا أيضًا. وتُفتح أجهزة كمبيوتر الشبكة والهواتف والكاميرات في علامة تبويب مثل أي مجلد آخر. امنح الملفات أو المجلدات أسماء مستعارة من قائمة السياق من دون تغيير أسمائها على القرص.
 
 تصدير HTML وCSV
 صدّر النتائج كتقرير HTML مستقل بالأسطر المطابقة ومبدّل سمات مدمج، أو كملف CSV لجداول البيانات. يُفتح في أي مكان دون أي اعتمادات خارجية.
@@ -1587,13 +1863,13 @@ PowerShell, CMD, WSL ופקודות מותאמות אישית חולקים רצ�
 גוררים כרטיסייה לקצה של חלונית כדי לפצל אותה לחצאים, לרבעים או לשלוש מעל אחת. לכל חלונית כרטיסיות משלה, אפשר לגרור קבצים ביניהן, והפריסה חוזרת בפעם הבאה.
 
 מנתח אחסון
-F4 מצייר מפת עץ של כל תיקייה או כונן: מלבן אחד לכל קובץ, בגודל לפי המקום שהוא תופס. אפשר להתקרב לתיקייה, לסנן לפי עומק או גודל מינימלי, ולשלוח את מה שמצאתם לסל המחזור.
+Shift+F4 מצייר מפת עץ של כל תיקייה או כונן: מלבן אחד לכל קובץ, בגודל לפי המקום שהוא תופס. אפשר להתקרב לתיקייה, לסנן לפי עומק או גודל מינימלי, ולשלוח את מה שמצאתם לסל המחזור.
 
 תהליכים ושירותים
 F9 פותח טבלה חיה של מעבד, זיכרון ובעלים שאפשר לסנן לפי שם, נתיב או משתמש. אפשר לסיים או להפעיל מחדש תהליך, או להפעיל, לעצור ולהפעיל מחדש שירות, וכל פעולה מוגנת בחלון אישור.
 
 מוניטור ביצועים
-F11 פותח לוח חומרה חי: רצועת סיכום, לוחות גדולים למעבד ולזיכרון, שורה לכל דיסק ולכל מתאם רשת, וכרטיס לכל GPU. כל גרף שומר דקה של היסטוריה, ולוח המעבד מציג ריבוע עומס לכל מעבד לוגי.
+Shift+F11 פותח לוח חומרה חי: רצועת סיכום, לוחות גדולים למעבד ולזיכרון, שורה לכל דיסק ולכל מתאם רשת, וכרטיס לכל GPU. כל גרף שומר דקה של היסטוריה, ולוח המעבד מציג ריבוע עומס לכל מעבד לוגי.
 
 עורך הרישום
 Ctrl+F11 פותח עץ מלא של חמש הכוורות עם עריכת ערכים לפי סוג, יצירה, שינוי שם ומחיקה של מפתחות וערכים, ו-Ctrl+F לחיפוש בשמות שנטענו.
@@ -1602,7 +1878,19 @@ Ctrl+F11 פותח עץ מלא של חמש הכוורות עם עריכת ערכ�
 Ctrl+F12 פותח את יומני Application, System ו-Security עם סינון לפי רמה וטקסט, פרטי רשומה מלאים עם תצוגת XML גולמית, ודפדוף בתוצאות המסוננות.
 
 פעולות קבצים אמיתיות
-העתקה, העברה, שינוי שם, תיקייה חדשה ומחיקה לסל המחזור או לצמיתות. בהעתקה ובהעברה מוצגת התקדמות אמיתית, ובהתנגשות הפעולה עוצרת ושואלת, כשהגודל והתאריך של שני הקבצים מונחים לפניכם.
+העתקה, העברה, שינוי שם ומחיקה, עם התקדמות אמיתית. אפשר להשהות העתקה ארוכה, לבטל כל אחד מ-20 השינויים האחרונים ולשנות שם של כמה קבצים בבת אחת. KillerShell עוצרת ושואלת לפני שהיא מחליפה משהו, כשהגודל והתאריך של שני הקבצים מונחים לפניכם. סל המחזור נפתח בלשונית, ושם אפשר לשחזר את מה שמחקתם.
+
+לקרוא בלי לפתוח
+בוחרים קובץ PDF, Word, Excel או טקסט וקוראים אותו בחלונית הפרטים. אין צורך ש-Office יהיה מותקן. גם לסרטונים ולקובצי PDF יש תמונות ממוזערות.
+
+שורת המשימות ושולחן העבודה
+אפשר להפעיל שורת משימות של KillerShell עם תצוגות מקדימות חיות של חלונות, אזור ההודעות ותפריט של כל היישומים במחשב, בכל צג שתבחרו. שולחן עבודה של KillerShell יכול גם לתפוס את מקומו של שולחן העבודה של Windows. שניהם כבויים עד שמפעילים אותם.
+
+הגדרות המחשב
+משנים בלשונית את הצגים, הקול, החשמל, הרקע ואזור הזמן. חיבורי הרשת, יישומי ההפעלה ויישומי ברירת המחדל מופיעים שם גם הם.
+
+למצוא כל כלי
+לוחצים Ctrl+K ומקלידים מה שצריך. הוא מוצא לפי שם את כלי הניהול, המסופים, עורך הטקסט ופקודות החלון, כולל השמות שבהם Windows משתמשת.
 
 מספר ביטויי חיפוש
 מריצים כמה חיפושי שם קובץ ותוכן במעבר אחד. כל ביטוי נספר בנפרד עם מספר התאמות משלו, כך שרואים אילו תבניות פגעו.
@@ -1617,7 +1905,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 כל כרטיסייה היא חיפוש, תיקייה, מסוף או קובץ פתוח בפני עצמם, עם היסטוריה ותוצאות משלהם. גוררים כרטיסיות כדי לסדר מחדש, ואפשר גם לשחזר את הכרטיסיות הפתוחות בהפעלה הבאה.
 
 עיון חי בתיקיות
-תצוגות רשימה, סמלים ופרטים, עם עץ תיקיות, שורת כתובת, ואחורה, קדימה ולמעלה במקשים של סייר הקבצים. תיקייה שמעיינים בה עוקבת אחרי הדיסק, כך שקובץ שנמחק בחלון אחר נעלם גם כאן. אפשר לתת לקבצים ולתיקיות כינויים מתפריט ההקשר בלי לשנות את שמם בדיסק.
+תצוגת רשימה, סמלים ופרטים, עם עץ תיקיות, שורת כתובת, וחזרה / קדימה / למעלה במקשים של סייר הקבצים עצמו. תיקייה שגולשים בה עוקבת אחרי הדיסק, ולכן קובץ שנמחק בחלון אחר נעלם גם כאן. מחשבי רשת, טלפונים ומצלמות נפתחים בלשונית כמו כל תיקייה אחרת. אפשר לתת לקבצים או לתיקיות כינויים מתפריט ההקשר, בלי לשנות את שמם בדיסק.
 
 ייצוא HTML ו-CSV
 מייצאים תוצאות כדוח HTML עצמאי עם השורות שנמצאו ומחליף ערכות נושא מובנה, או כ-CSV לגיליונות אלקטרוניים. נפתח בכל מקום, בלי תלויות.
@@ -1655,13 +1943,13 @@ PowerShell، CMD، WSL و دستورهای سفارشی در یک نوار زب�
 زبانه‌ای را به لبه پنل بکشید تا آن را به دو نیمه، چهار قسمت یا سه تا بالای یکی تقسیم کنید. هر پنل زبانه‌های خودش را دارد، فایل‌ها میان آن‌ها کشیده می‌شوند و چیدمان دفعه بعد برمی‌گردد.
 
 تحلیلگر فضای ذخیره‌سازی
-F4 برای هر پوشه یا درایو یک نقشه درختی (treemap) می‌کشد: برای هر فایل یک مستطیل، به اندازه فضایی که اشغال می‌کند. روی یک پوشه زوم کنید، بر اساس عمق یا حداقل اندازه فیلتر کنید و آنچه پیدا کردید را به سطل بازیافت بفرستید.
+Shift+F4 برای هر پوشه یا درایو یک نقشه درختی (treemap) می‌کشد: برای هر فایل یک مستطیل، به اندازه فضایی که اشغال می‌کند. روی یک پوشه زوم کنید، بر اساس عمق یا حداقل اندازه فیلتر کنید و آنچه پیدا کردید را به سطل بازیافت بفرستید.
 
 فرایندها و سرویس‌ها
 F9 جدولی زنده از CPU، حافظه و مالک هر فرایند باز می‌کند که می‌توانید بر اساس نام، مسیر یا کاربر فیلترش کنید. فرایندها را پایان دهید یا راه‌اندازی مجدد کنید، و سرویس‌ها را شروع، متوقف یا راه‌اندازی مجدد کنید؛ همه با پنجره تأیید.
 
 پایشگر کارایی
-F11 داشبوردی زنده از سخت‌افزار باز می‌کند: نوار خلاصه، پنل‌های بزرگ CPU و RAM، یک ردیف برای هر دیسک و کارت شبکه و یک کارت برای هر GPU. هر نمودار یک دقیقه تاریخچه نگه می‌دارد و پنل CPU برای هر پردازنده منطقی یک مربع بار نشان می‌دهد.
+Shift+F11 داشبوردی زنده از سخت‌افزار باز می‌کند: نوار خلاصه، پنل‌های بزرگ CPU و RAM، یک ردیف برای هر دیسک و کارت شبکه و یک کارت برای هر GPU. هر نمودار یک دقیقه تاریخچه نگه می‌دارد و پنل CPU برای هر پردازنده منطقی یک مربع بار نشان می‌دهد.
 
 ویرایشگر رجیستری
 Ctrl+F11 درختی کامل از هر پنج شاخه (hive) را با ویرایش مقدار مبتنی بر نوع باز می‌کند، همراه با ایجاد، تغییر نام و حذف کلیدها و مقادیر، و Ctrl+F برای جست‌وجو میان نام‌های بارگذاری‌شده.
@@ -1670,7 +1958,19 @@ Ctrl+F11 درختی کامل از هر پنج شاخه (hive) را با ویرا
 Ctrl+F12 گزارش‌های Application، System و Security را با فیلتر سطح و متن باز می‌کند، با جزئیات کامل هر رکورد و نمای XML خام، و صفحه‌بندی نتایج فیلترشده.
 
 عملیات واقعی فایل
-کپی، انتقال، تغییر نام، پوشه جدید و حذف به سطل بازیافت یا برای همیشه. کپی و انتقال پیشرفت واقعی را نشان می‌دهند و در صورت تداخل می‌ایستند و می‌پرسند، با اندازه و تاریخ هر دو فایل جلوی چشم شما.
+کپی، انتقال، تغییر نام و حذف، با پیشرفت واقعی. یک کپی طولانی را مکث دهید، هر یک از 20 تغییر آخر را واگرد کنید و نام چند فایل را یک‌جا عوض کنید. KillerShell پیش از جایگزین کردن هر چیزی می‌ایستد و می‌پرسد، با اندازه و تاریخ هر دو فایل جلوی چشم شما. سطل بازیافت در یک زبانه باز می‌شود و می‌توانید آنچه را حذف کرده‌اید بازیابی کنید.
+
+بدون باز کردن بخوانید
+یک فایل PDF، Word، Excel یا متنی را انتخاب کنید و در نوار جزئیات بخوانید. لازم نیست Office نصب باشد. ویدیوها و PDFها تصویر بندانگشتی هم دارند.
+
+نوار وظیفه و میز کار
+یک نوار وظیفه KillerShell را با پیش‌نمایش زنده پنجره‌ها، سینی سیستم و منویی از همه برنامه‌های رایانه روی هر نمایشگری که انتخاب می‌کنید روشن کنید. یک میز کار KillerShell هم می‌تواند جای میز کار Windows را بگیرد. هر دو تا وقتی روشنشان نکنید خاموش‌اند.
+
+تنظیمات رایانه
+نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی را در یک زبانه تغییر دهید. اتصال‌های شبکه، برنامه‌های راه‌اندازی و برنامه‌های پیش‌فرض هم همان‌جا فهرست شده‌اند.
+
+هر ابزاری را پیدا کنید
+Ctrl+K را بزنید و آنچه لازم دارید را تایپ کنید. ابزارهای مدیریتی، ترمینال‌ها، ویرایشگر متن و فرمان‌های پنجره را با نام پیدا می‌کند، از جمله نام‌هایی که Windows به کار می‌برد.
 
 چند عبارت همزمان
 چند جست‌وجوی نام فایل و محتوا را در یک گذر اجرا کنید. هر عبارت جداگانه و با شمارنده تطبیق خودش دنبال می‌شود، پس می‌بینید کدام الگو نتیجه داده است.
@@ -1685,7 +1985,7 @@ Ctrl+F12 گزارش‌های Application، System و Security را با فیلت
 هر زبانه جست‌وجو، پوشه، ترمینال یا فایل بازِ خودش را با تاریخچه و نتایج جداگانه دارد. زبانه‌ها را برای جابه‌جایی بکشید و اگر خواستید، در اجرای بعدی زبانه‌های بازتان را بازیابی کنید.
 
 مرور زنده پوشه‌ها
-نمای فهرست، نمادها و جزئیات، با درخت پوشه‌ها، نوار نشانی و عقب، جلو و بالا با همان کلیدهای Explorer. پوشه‌ای که مرور می‌کنید با دیسک هماهنگ می‌ماند، پس فایلی که در پنجره دیگر حذف شود اینجا هم ناپدید می‌شود. از منوی راست‌کلیک به فایل‌ها یا پوشه‌ها نام مستعار بدهید، بدون اینکه روی دیسک تغییر نام دهند.
+نمای فهرست، نمادها و جزئیات، همراه با درخت پوشه‌ها، نوار نشانی و عقب / جلو / بالا با همان کلیدهای خود Explorer. پوشه‌ای که باز است دیسک را دنبال می‌کند، پس فایلی که در پنجره دیگر حذف شود اینجا هم ناپدید می‌شود. رایانه‌های شبکه، تلفن‌ها و دوربین‌ها مثل هر پوشه دیگری در یک زبانه باز می‌شوند. از منوی راست‌کلیک می‌توانید برای فایل‌ها یا پوشه‌ها نام مستعار بگذارید، بدون اینکه روی دیسک تغییر نام بدهند.
 
 برون‌بری HTML و CSV
 نتایج را به صورت گزارش HTML مستقل با خطوط منطبق و تغییردهنده زمینه داخلی، یا CSV برای صفحه‌گسترده برون‌بری کنید. همه‌جا باز می‌شود و به هیچ وابستگی نیاز ندارد.
@@ -1723,13 +2023,13 @@ F7 سے کوئی بھی فائل کھولیں۔ سنٹیکس ہائی لائٹن
 کسی ٹیب کو پین کے کنارے تک گھسیٹ کر اسے آدھے حصوں، چوتھائیوں یا ایک کے اوپر تین میں تقسیم کریں۔ ہر پین کے اپنے ٹیبز ہیں، فائلیں ایک سے دوسرے میں گھسیٹی جا سکتی ہیں، اور ترتیب اگلی بار واپس آ جاتی ہے۔
 
 اسٹوریج اینالائزر
-F4 کسی بھی فولڈر یا ڈرائیو کا ٹری میپ بناتا ہے: ہر فائل کے لیے ایک مستطیل، جس کا سائز اس کی گھیری ہوئی جگہ کے مطابق ہوتا ہے۔ فولڈر میں زوم کریں، گہرائی یا کم از کم سائز سے فلٹر کریں، اور جو ملے اسے ری سائیکل بن میں بھیجیں۔
+Shift+F4 کسی بھی فولڈر یا ڈرائیو کا ٹری میپ بناتا ہے: ہر فائل کے لیے ایک مستطیل، جس کا سائز اس کی گھیری ہوئی جگہ کے مطابق ہوتا ہے۔ فولڈر میں زوم کریں، گہرائی یا کم از کم سائز سے فلٹر کریں، اور جو ملے اسے ری سائیکل بن میں بھیجیں۔
 
 پروسیسز اور سروسز
 F9 CPU، میموری اور مالک کا لائیو گرڈ کھولتا ہے جسے آپ نام، راستے یا صارف سے فلٹر کر سکتے ہیں۔ پروسیس ختم یا ری اسٹارٹ کریں، یا سروس شروع، بند اور ری اسٹارٹ کریں، ہر بار تصدیقی ڈائیلاگ کے ساتھ۔
 
 پرفارمنس مانیٹر
-F11 لائیو ہارڈ ویئر ڈیش بورڈ کھولتا ہے: ایک خلاصہ پٹی، بڑے CPU اور RAM پینل، ہر ڈسک اور نیٹ ورک اڈاپٹر کی ایک قطار، اور ہر GPU کا ایک کارڈ۔ ہر گراف ایک منٹ کی ہسٹری رکھتا ہے اور CPU پینل ہر لاجیکل پروسیسر کے لیے ایک لوڈ چوکور دکھاتا ہے۔
+Shift+F11 لائیو ہارڈ ویئر ڈیش بورڈ کھولتا ہے: ایک خلاصہ پٹی، بڑے CPU اور RAM پینل، ہر ڈسک اور نیٹ ورک اڈاپٹر کی ایک قطار، اور ہر GPU کا ایک کارڈ۔ ہر گراف ایک منٹ کی ہسٹری رکھتا ہے اور CPU پینل ہر لاجیکل پروسیسر کے لیے ایک لوڈ چوکور دکھاتا ہے۔
 
 رجسٹری ایڈیٹر
 Ctrl+F11 پانچوں ہائیوز کا مکمل ٹری کھولتا ہے، جس میں قسم کے مطابق ویلیو ایڈیٹنگ، کیز اور ویلیوز بنانے، نام بدلنے اور حذف کرنے کی سہولت ہے، اور Ctrl+F سے لوڈ شدہ ناموں میں تلاش۔
@@ -1738,7 +2038,19 @@ Ctrl+F11 پانچوں ہائیوز کا مکمل ٹری کھولتا ہے، جس
 Ctrl+F12 ایپلیکیشن، سسٹم اور سیکیورٹی لاگز کھولتا ہے، لیول اور متن سے فلٹرنگ کے ساتھ، خام XML منظر سمیت مکمل ریکارڈ کی تفصیل، اور فلٹر شدہ نتائج میں صفحہ بہ صفحہ جانے کی سہولت۔
 
 حقیقی فائل آپریشنز
-کاپی، منتقل، نام بدلیں، نیا فولڈر، اور ری سائیکل بن میں یا مستقل طور پر حذف کریں۔ کاپی اور منتقلی میں اصل پیش رفت دکھائی جاتی ہے اور ٹکراؤ پر رک کر پوچھا جاتا ہے، دونوں فائلوں کا سائز اور تاریخ آپ کے سامنے رکھ کر۔
+کاپی، منتقلی، نام بدلنا اور حذف کرنا، حقیقی پیش رفت کے ساتھ۔ لمبی کاپی کو روکیں، آخری 20 تبدیلیوں میں سے کسی کو بھی کالعدم کریں، اور کئی فائلوں کے نام ایک ساتھ بدلیں۔ کچھ بھی بدلنے سے پہلے KillerShell رک کر پوچھتا ہے، دونوں فائلوں کا سائز اور تاریخ آپ کے سامنے رکھ کر۔ ریسائیکل بن ٹیب میں کھلتا ہے، جہاں آپ حذف کی ہوئی چیزیں بحال کر سکتے ہیں۔
+
+کھولے بغیر پڑھیں
+کوئی PDF، Word، Excel یا ٹیکسٹ فائل منتخب کریں اور اسے تفصیلات کی پٹی میں پڑھیں۔ Office کا انسٹال ہونا ضروری نہیں۔ ویڈیوز اور PDF کے تھمب نیل بھی دکھائی دیتے ہیں۔
+
+ٹاسک بار اور ڈیسک ٹاپ
+اپنے چنے ہوئے ہر مانیٹر پر لائیو ونڈو پیش منظر، سسٹم ٹرے اور کمپیوٹر کی ہر ایپ کے مینو والا KillerShell ٹاسک بار آن کریں۔ KillerShell ڈیسک ٹاپ بھی Windows کے ڈیسک ٹاپ کی جگہ لے سکتا ہے۔ دونوں اس وقت تک بند رہتے ہیں جب تک آپ انہیں آن نہ کریں۔
+
+کمپیوٹر کی ترتیبات
+ایک ٹیب میں اپنے مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون بدلیں۔ آپ کے نیٹ ورک کنکشنز، اسٹارٹ اپ پروگرام اور ڈیفالٹ ایپس بھی وہیں درج ہیں۔
+
+کوئی بھی ٹول ڈھونڈیں
+Ctrl+K دبائیں اور جو چاہیے وہ ٹائپ کریں۔ یہ ایڈمن ٹولز، ٹرمینلز، ٹیکسٹ ایڈیٹر اور ونڈو کمانڈز کو نام سے ڈھونڈ دیتا ہے، ان ناموں سمیت جو Windows استعمال کرتا ہے۔
 
 ایک سے زیادہ اصطلاحات
 ایک ہی پاس میں کئی فائل نام اور مواد کی تلاشیں چلائیں۔ ہر اصطلاح کو اپنی ملاپ کی گنتی کے ساتھ الگ سے ٹریک کیا جاتا ہے، تاکہ آپ دیکھ سکیں کون سے پیٹرن ملے۔
@@ -1753,7 +2065,7 @@ Ctrl+F12 ایپلیکیشن، سسٹم اور سیکیورٹی لاگز کھول
 ہر ٹیب اپنی تلاش، فولڈر، ٹرمینل یا کھلی فائل ہے، اپنی ہسٹری اور نتائج کے ساتھ۔ ٹیبز کو گھسیٹ کر ترتیب بدلیں، اور چاہیں تو اگلی بار کھولنے پر اپنے کھلے ٹیبز بحال کروائیں۔
 
 لائیو فولڈر براؤزنگ
-فہرست، آئیکن اور تفصیلی منظر، فولڈر ٹری، ایڈریس بار، اور Explorer کی اپنی کیز پر پیچھے / آگے / اوپر۔ براؤز کیا گیا فولڈر ڈسک کے ساتھ ساتھ اپ ڈیٹ ہوتا رہتا ہے، اس لیے کسی دوسری ونڈو میں حذف کی گئی فائل یہاں سے بھی غائب ہو جاتی ہے۔ ڈسک پر نام بدلے بغیر، سیاق و سباق مینو سے فائلوں یا فولڈرز کو عرفی نام دیں۔
+فہرست، آئیکن اور تفصیلی منظر، فولڈر ٹری، ایڈریس بار، اور Explorer کی اپنی کیز پر پیچھے / آگے / اوپر۔ براؤز کیا گیا فولڈر ڈسک کے ساتھ ساتھ اپ ڈیٹ ہوتا رہتا ہے، اس لیے کسی دوسری ونڈو میں حذف کی گئی فائل یہاں سے بھی غائب ہو جاتی ہے۔ نیٹ ورک کمپیوٹرز، فون اور کیمرے کسی بھی دوسرے فولڈر کی طرح ٹیب میں کھلتے ہیں۔ فائلوں یا فولڈرز کو ان کے کانٹیکسٹ مینو سے عرفیت دیں، ڈسک پر ان کا نام بدلے بغیر۔
 
 HTML اور CSV برآمد
 نتائج کو ملنے والی سطروں اور بلٹ اِن تھیم سوئچر کے ساتھ خود مکتفی HTML رپورٹ کے طور پر، یا اسپریڈ شیٹس کے لیے CSV کے طور پر برآمد کریں۔ ہر جگہ کھلتی ہے، کسی انحصار کے بغیر۔
@@ -1791,13 +2103,13 @@ F7 से कोई भी फ़ाइल खोलें। सिंटैक
 किसी टैब को पैन के किनारे तक खींचकर उसे आधे, चौथाई या एक के ऊपर तीन हिस्सों में बाँटें। हर पैन के अपने टैब हैं, फ़ाइलें एक से दूसरे में खींची जा सकती हैं, और लेआउट अगली बार लौट आता है।
 
 स्टोरेज विश्लेषक
-F4 किसी भी फ़ोल्डर या ड्राइव का ट्रीमैप बनाता है: हर फ़ाइल के लिए एक आयत, जिसका आकार उसके घेरे गए स्थान के अनुसार होता है। किसी फ़ोल्डर में ज़ूम करें, गहराई या न्यूनतम आकार से फ़िल्टर करें, और जो मिले उसे रीसायकल बिन में भेजें।
+Shift+F4 किसी भी फ़ोल्डर या ड्राइव का ट्रीमैप बनाता है: हर फ़ाइल के लिए एक आयत, जिसका आकार उसके घेरे गए स्थान के अनुसार होता है। किसी फ़ोल्डर में ज़ूम करें, गहराई या न्यूनतम आकार से फ़िल्टर करें, और जो मिले उसे रीसायकल बिन में भेजें।
 
 प्रोसेस और सेवाएँ
 F9 लाइव CPU, मेमोरी और स्वामी वाला ग्रिड खोलता है, जिसे आप नाम, पाथ या उपयोगकर्ता से फ़िल्टर कर सकते हैं। प्रोसेस समाप्त या रीस्टार्ट करें, या सेवा शुरू, बंद और रीस्टार्ट करें, हर बार पुष्टि संवाद के साथ।
 
 परफ़ॉर्मेंस मॉनिटर
-F11 लाइव हार्डवेयर डैशबोर्ड खोलता है: एक सारांश पट्टी, बड़े CPU और RAM पैनल, हर डिस्क और नेटवर्क एडाप्टर के लिए एक पंक्ति, और हर GPU के लिए एक कार्ड। हर ग्राफ़ एक मिनट का इतिहास रखता है, और CPU पैनल हर लॉजिकल प्रोसेसर के लिए एक लोड वर्ग दिखाता है।
+Shift+F11 लाइव हार्डवेयर डैशबोर्ड खोलता है: एक सारांश पट्टी, बड़े CPU और RAM पैनल, हर डिस्क और नेटवर्क एडाप्टर के लिए एक पंक्ति, और हर GPU के लिए एक कार्ड। हर ग्राफ़ एक मिनट का इतिहास रखता है, और CPU पैनल हर लॉजिकल प्रोसेसर के लिए एक लोड वर्ग दिखाता है।
 
 रजिस्ट्री संपादक
 Ctrl+F11 पाँचों हाइव का पूरा ट्री खोलता है, जिसमें प्रकार के अनुसार मान संपादन, कुंजियों और मानों को बनाना, नाम बदलना और हटाना, और लोड किए गए नामों में खोजने के लिए Ctrl+F मिलता है।
@@ -1806,7 +2118,19 @@ Ctrl+F11 पाँचों हाइव का पूरा ट्री खो
 Ctrl+F12 Application, System और Security लॉग खोलता है, जिनमें स्तर और टेक्स्ट से फ़िल्टर, कच्चे XML दृश्य के साथ पूरा रिकॉर्ड विवरण, और फ़िल्टर किए नतीजों में पेज दर पेज जाने की सुविधा है।
 
 वास्तविक फ़ाइल संचालन
-कॉपी, मूव, नाम बदलना, नया फ़ोल्डर, और रीसायकल बिन में या हमेशा के लिए हटाना। कॉपी और मूव वास्तविक प्रगति दिखाते हैं और टकराव होने पर रुककर पूछते हैं, दोनों फ़ाइलों का आकार और तारीख़ आपके सामने रखकर।
+कॉपी, मूव, नाम बदलना और हटाना, असली प्रगति के साथ। लंबी कॉपी को रोकें, पिछले 20 बदलावों में से किसी को भी पूर्ववत करें, और कई फ़ाइलों के नाम एक साथ बदलें। कुछ भी बदलने से पहले KillerShell रुककर पूछता है, दोनों फ़ाइलों का आकार और तारीख़ आपके सामने रखकर। रीसायकल बिन टैब में खुलता है, जहाँ आप हटाई हुई चीज़ें वापस ला सकते हैं।
+
+बिना खोले पढ़ें
+कोई PDF, Word, Excel या टेक्स्ट फ़ाइल चुनें और उसे विवरण पट्टी में पढ़ें। Office का इंस्टॉल होना ज़रूरी नहीं है। वीडियो और PDF के थंबनेल भी दिखते हैं।
+
+टास्कबार और डेस्कटॉप
+अपने चुने हुए हर मॉनिटर पर लाइव विंडो पूर्वावलोकन, सिस्टम ट्रे और पीसी के हर ऐप के मेनू वाला KillerShell टास्कबार चालू करें। KillerShell डेस्कटॉप भी Windows के डेस्कटॉप की जगह ले सकता है। दोनों तब तक बंद रहते हैं जब तक आप उन्हें चालू न करें।
+
+पीसी सेटिंग्स
+एक टैब में अपने मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र बदलें। आपके नेटवर्क कनेक्शन, स्टार्टअप ऐप और डिफ़ॉल्ट ऐप भी वहीं सूचीबद्ध हैं।
+
+कोई भी टूल ढूँढें
+Ctrl+K दबाएँ और जो चाहिए वह टाइप करें। यह एडमिन टूल, टर्मिनल, टेक्स्ट एडिटर और विंडो कमांड नाम से ढूँढ देता है, उन नामों से भी जो Windows इस्तेमाल करता है।
 
 एकाधिक शब्द
 कई फ़ाइल नाम और सामग्री खोजें एक ही बार में चलाएँ। हर शब्द अपनी अलग मैच संख्या के साथ स्वतंत्र रूप से ट्रैक होता है, ताकि आप देख सकें कि कौन-से पैटर्न मिले।
@@ -1821,7 +2145,7 @@ Ctrl+F12 Application, System और Security लॉग खोलता है, �
 हर टैब अपनी खोज, फ़ोल्डर, टर्मिनल या खुली फ़ाइल है, जिसका अपना इतिहास और नतीजे होते हैं। टैब खींचकर क्रम बदलें, और चाहें तो अगली बार खोलने पर अपने खुले टैब वापस पाएँ।
 
 लाइव फ़ोल्डर ब्राउज़िंग
-सूची, आइकन और विवरण दृश्य, साथ में फ़ोल्डर ट्री, पता पट्टी, और Explorer की अपनी कुंजियों पर पीछे / आगे / ऊपर। ब्राउज़ किया गया फ़ोल्डर डिस्क के साथ अपडेट होता रहता है, इसलिए किसी दूसरी विंडो में हटाई गई फ़ाइल यहाँ भी गायब हो जाती है। संदर्भ मेनू से फ़ाइलों या फ़ोल्डरों को डिस्क पर नाम बदले बिना उपनाम दें।
+सूची, आइकन और विवरण व्यू, साथ में फ़ोल्डर ट्री, एड्रेस बार, और Explorer की अपनी कुंजियों पर पीछे / आगे / ऊपर। ब्राउज़ किया जा रहा फ़ोल्डर डिस्क के साथ अपडेट होता रहता है, इसलिए किसी दूसरी विंडो में हटाई गई फ़ाइल यहाँ से भी गायब हो जाती है। नेटवर्क कंप्यूटर, फ़ोन और कैमरे किसी भी दूसरे फ़ोल्डर की तरह टैब में खुलते हैं। डिस्क पर नाम बदले बिना, संदर्भ मेनू से फ़ाइलों या फ़ोल्डरों को उपनाम दें।
 
 HTML और CSV निर्यात
 नतीजों को मेल खाती पंक्तियों और अंतर्निर्मित थीम स्विचर वाली स्वतंत्र HTML रिपोर्ट के रूप में, या स्प्रेडशीट के लिए CSV के रूप में निर्यात करें। कहीं भी खुलती है, किसी निर्भरता की ज़रूरत नहीं।
@@ -1859,13 +2183,13 @@ Panel berpetak
 Seret tab ke tepi panel untuk membaginya menjadi dua, empat, atau tiga di atas satu. Setiap panel punya tab sendiri, file bisa diseret antarpanel, dan tata letaknya kembali di lain waktu.
 
 Penganalisis penyimpanan
-F4 menggambar treemap dari folder atau drive mana pun: satu persegi panjang per file, ukurannya sesuai ruang yang dipakai. Zoom ke dalam folder, saring menurut kedalaman atau ukuran minimum, lalu kirim temuan Anda ke Recycle Bin.
+Shift+F4 menggambar treemap dari folder atau drive mana pun: satu persegi panjang per file, ukurannya sesuai ruang yang dipakai. Zoom ke dalam folder, saring menurut kedalaman atau ukuran minimum, lalu kirim temuan Anda ke Recycle Bin.
 
 Proses & layanan
 F9 membuka kisi langsung berisi CPU, memori, dan pemilik yang dapat disaring menurut nama, jalur, atau pengguna. Akhiri atau mulai ulang proses, atau mulai, hentikan, dan mulai ulang layanan, masing-masing dengan dialog konfirmasi.
 
 Monitor kinerja
-F11 membuka dasbor perangkat keras langsung: strip ringkasan, panel CPU dan RAM berukuran besar, satu baris untuk setiap disk dan adaptor jaringan, serta satu kartu untuk setiap GPU. Setiap grafik menyimpan riwayat satu menit, dan panel CPU menampilkan kotak beban untuk setiap prosesor logis.
+Shift+F11 membuka dasbor perangkat keras langsung: strip ringkasan, panel CPU dan RAM berukuran besar, satu baris untuk setiap disk dan adaptor jaringan, serta satu kartu untuk setiap GPU. Setiap grafik menyimpan riwayat satu menit, dan panel CPU menampilkan kotak beban untuk setiap prosesor logis.
 
 Registry Editor
 Ctrl+F11 membuka pohon lengkap di kelima hive dengan penyuntingan nilai sesuai tipe, buat/ganti nama/hapus untuk kunci dan nilai, serta Ctrl+F untuk mencari nama yang sudah dimuat.
@@ -1874,7 +2198,19 @@ Event Viewer
 Ctrl+F12 membuka log Application, System, dan Security dengan penyaringan tingkat dan teks, detail rekaman lengkap dengan tampilan XML mentah, dan penomoran halaman untuk hasil yang tersaring.
 
 Operasi file sungguhan
-Salin, pindah, ganti nama, folder baru, dan hapus ke Recycle Bin atau secara permanen. Salin dan pindah menampilkan kemajuan nyata dan berhenti untuk bertanya saat terjadi bentrok, dengan ukuran dan tanggal kedua file di depan Anda.
+Salin, pindahkan, ganti nama, dan hapus, dengan progres yang sebenarnya. Jeda salinan yang panjang, urungkan salah satu dari 20 perubahan terakhir, dan ganti nama beberapa file sekaligus. KillerShell berhenti untuk bertanya sebelum menimpa apa pun, dengan ukuran dan tanggal kedua file di depan Anda. Recycle Bin terbuka di tab, tempat Anda dapat memulihkan apa yang sudah dihapus.
+
+Baca tanpa membuka
+Pilih file PDF, Word, Excel, atau teks lalu bacalah di panel detail. Office tidak perlu terpasang. Video dan PDF juga menampilkan gambar mini.
+
+Bilah tugas & desktop
+Aktifkan bilah tugas KillerShell dengan pratinjau jendela langsung, baki sistem, dan menu semua aplikasi di PC, di setiap monitor yang Anda pilih. Desktop KillerShell juga bisa menggantikan desktop Windows. Keduanya mati sampai Anda menyalakannya.
+
+Pengaturan PC
+Ubah monitor, suara, daya, latar belakang, dan zona waktu di sebuah tab. Koneksi jaringan, program startup, dan aplikasi default Anda juga tercantum di sana.
+
+Temukan alat apa pun
+Tekan Ctrl+K dan ketik yang Anda butuhkan. Ia menemukan alat admin, terminal, editor teks, dan perintah jendela berdasarkan nama, termasuk nama yang dipakai Windows.
 
 Beberapa istilah
 Jalankan beberapa pencarian nama file dan isi file sekaligus dalam satu putaran. Setiap istilah dilacak sendiri dengan jumlah kecocokannya masing-masing, sehingga Anda tahu pola mana yang berhasil.
@@ -1889,7 +2225,7 @@ Tab
 Setiap tab adalah pencarian, folder, terminal, atau file terbuka tersendiri, dengan riwayat dan hasilnya sendiri. Seret tab untuk mengubah urutan, dan pulihkan tab yang terbuka pada peluncuran berikutnya jika Anda mau.
 
 Jelajah folder langsung
-Tampilan daftar, ikon, dan detail, dengan pohon folder, bilah alamat, serta mundur / maju / naik menggunakan tombol bawaan Explorer. Folder yang dijelajahi mengikuti disk, jadi file yang dihapus di jendela lain juga hilang di sini. Beri nama panggilan pada file atau folder dari menu konteksnya tanpa mengganti namanya di disk.
+Tampilan daftar, ikon, dan detail, lengkap dengan pohon folder, bilah alamat, serta kembali / maju / naik dengan tombol bawaan Explorer. Folder yang ditelusuri mengikuti isi disk, jadi file yang dihapus di jendela lain ikut hilang di sini. Komputer jaringan, ponsel, dan kamera terbuka di tab seperti folder lainnya. Beri nama panggilan pada file atau folder dari menu konteksnya tanpa mengganti nama di disk.
 
 Ekspor HTML & CSV
 Ekspor hasil sebagai laporan HTML mandiri dengan baris yang cocok dan pengganti tema bawaan, atau sebagai CSV untuk spreadsheet. Terbuka di mana saja, tanpa dependensi.
@@ -1906,27 +2242,27 @@ Tema & aksen
 Dua puluh delapan bahasa
 Antarmuka dilokalkan dalam dua puluh delapan bahasa (Inggris, Slovenia, Spanyol, Jerman, Prancis, Hungaria, Italia, Turki, Vietnam, Polandia, Ceko, Jepang, Tionghoa Tradisional dan Sederhana, Bengali, Rusia, Kazakh, Korea, Ukraina, Norwegia (Bokmål), Swedia, Portugis Brasil, Arab, Ibrani, Persia, Urdu, Hindi, dan Indonesia), dapat diganti langsung dari toolbar. Bahasa Arab, Ibrani, Persia, dan Urdu membalik seluruh antarmuka menjadi kanan ke kiri."
 WhatsNew,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
-ProductFeatures1,Text,"Browse - list, icon and details views","ব্রাউজ - লিস্ট, আইকন ও ডিটেইলস ভিউ","Procházení - zobrazení seznamu, ikon a podrobností","Blättern - Listen-, Symbol- und Detailansicht","Explorar - vistas de lista, iconos y detalles","Parcourir - vues liste, icônes et détails","Tallózás - lista-, ikon- és részletek nézetek","Esplora - viste elenco, icone e dettagli",ブラウズ：リスト、アイコン、詳細の各表示,"Шолу - тізім, таңбаша және кесте көріністері","Bla gjennom - liste-, ikon- og detaljvisning","Przeglądanie - widok listy, ikon i szczegółów","Navegar - visualizações em lista, ícones e detalhes","Обзор - список, значки и таблица","Gezin - liste, simge ve ayrinti görünümü","Перегляд - режими списку, значків і таблиці","Duyệt - chế độ xem danh sách, biểu tượng và chi tiết",浏览：列表、图标和详细信息视图,瀏覽：清單、圖示和詳細資料檢視,"Brskanje: seznam, ikone in podrobnosti","Bläddra - lista-, ikon- och detaljvyer ","탐색 - 목록, 아이콘, 자세히 보기",تصفح: عروض القائمة والأيقونات والتفاصيل,"עיון: תצוגות רשימה, סמלים ופרטים",مرور: نمای فهرست، نمادها و جزئیات,براؤز: فہرست، آئیکن اور تفصیلی منظر,"ब्राउज़ करें: सूची, आइकन और विवरण दृश्य","Jelajah: tampilan daftar, ikon, dan detail"
-ProductFeatures2,Text,"Search - names or contents, with no index","সার্চ - নাম বা লেখা, ইনডেক্স ছাড়াই","Hledání - názvy nebo obsah, bez indexu","Suchen - Namen oder Inhalt, ohne Index","Buscar - nombres o contenido, sin índice","Chercher - noms ou contenu, sans index",Keresés - nevek vagy tartalom index nélkül,"Cerca - nomi o contenuti, senza indice",検索：名前でも内容でも、インデックス不要,"Іздеу - атаулар немесе мазмұн бойынша, индекссіз","Søk - navn eller innhold, uten indeks","Wyszukiwanie - nazwy lub zawartość, bez indeksu","Pesquisar - por nomes ou conteúdo, sem índice","Поиск - по именам или содержимому, без индекса","Arayin - ad ya da icerik, dizin yok","Пошук - за назвами або вмістом, без індексу","Tìm kiếm - theo tên hoặc nội dung, không cần chỉ mục",搜索：按文件名或内容，无需索引,搜尋：依檔名或內容，不必建索引,Iskanje po imenih ali vsebini brez indeksa,"Sök - namn eller innehåll, utan index ","검색 - 이름 또는 내용, 인덱스 불필요",بحث: بالأسماء أو المحتوى، دون فهرسة,"חיפוש: לפי שם או תוכן, בלי אינדקס",جست‌وجو: بر اساس نام یا محتوا، بدون ایندکس,تلاش: نام یا مواد، بغیر کسی انڈیکس کے,"खोज: नाम या सामग्री, बिना इंडेक्स के","Cari: nama atau isi file, tanpa indeks"
-ProductFeatures3,Text,"Terminal: PowerShell, CMD, WSL and custom profiles","টার্মিনাল - ট্যাবে PowerShell, CMD, WSL","Terminál - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Terminál - PowerShell, CMD, WSL","Terminale - PowerShell, CMD, WSL","ターミナル：タブの中の PowerShell, CMD, WSL","Терминал - қойындыдағы PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","Терминал - PowerShell, CMD, WSL","Terminal - sekmede PowerShell, CMD, WSL","Термінал - PowerShell, CMD, WSL","Terminal - PowerShell, CMD, WSL","终端：标签页里的 PowerShell, CMD, WSL","終端機：分頁裡的 PowerShell, CMD, WSL","Terminal: PowerShell, CMD, WSL in lastni profili","Terminal: PowerShell, CMD, WSL och egna profiler ","터미널: PowerShell, CMD, WSL, 사용자 지정 프로필",طرفية: PowerShell وCMD وWSL وملفات تعريف مخصصة,"מסוף: PowerShell, CMD, WSL ופרופילים מותאמים",ترمینال: PowerShell، CMD، WSL و نمایه‌های سفارشی,ٹرمینل: PowerShell، CMD، WSL اور حسب ضرورت پروفائلز,"टर्मिनल: PowerShell, CMD, WSL और कस्टम प्रोफ़ाइल","Terminal: PowerShell, CMD, WSL, dan profil kustom"
-ProductFeatures4,Text,"Editor - F7, with syntax highlighting","এডিটর - F7, সিনট্যাক্স হাইলাইটিংসহ","Editor - F7, se zvýrazněním syntaxe","Editor - F7, mit Syntaxhervorhebung","Editor - F7, con resaltado de sintaxis","Éditeur - F7, avec coloration syntaxique","Szerkesztő - F7, szintaktikai kiemeléssel","Editor - F7, con evidenziazione della sintassi",エディター：F7 で開く、構文ハイライト付き,"Өңдегіш - F7, синтаксисті бөлектеумен","Redigering - F7, med syntaksutheving","Edytor - F7, z podświetlaniem składni","Editor - F7, com realce de sintaxe","Редактор - F7, с подсветкой синтаксиса","Duzenleyici - F7, sözdizimi vurgulu","Редактор - F7, з підсвічуванням синтаксису","Trình soạn thảo - F7, có tô sáng cú pháp",编辑器：按 F7，带语法高亮,編輯器：按 F7，附語法標示,Urejevalnik: F7 in označevanje skladnje,"Redigerare - F7, med syntaxfärgning ","편집기 - F7, 구문 강조",محرر: F7، مع تلوين الصياغة,"עורך: F7, עם הדגשת תחביר",ویرایشگر: F7، با رنگ‌بندی نحو,ایڈیٹر: F7، سنٹیکس ہائی لائٹنگ کے ساتھ,"संपादक: F7, सिंटैक्स हाइलाइटिंग के साथ","Editor: F7, dengan penyorotan sintaks"
-ProductFeatures5,Text,"Files - copy, move, rename, delete","ফাইল - কপি, সরানো, রিনেম, ডিলিট","Soubory - kopírování, přesun, přejmenování, mazání","Dateien - kopieren, verschieben, umbenennen, löschen","Archivos - copiar, mover, renombrar, borrar","Fichiers - copier, déplacer, renommer, supprimer","Fájlok - másolás, áthelyezés, átnevezés, törlés","File - copia, sposta, rinomina, elimina",ファイル：コピー、移動、名前の変更、削除,"Файлдар - көшіру, жылжыту, атын өзгерту, жою","Filer - kopier, flytt, gi nytt navn, slett","Pliki - kopiuj, przenoś, zmieniaj nazwy, usuwaj","Arquivos - copiar, mover, renomear, excluir","Файлы - копирование, перемещение, переименование, удаление","Dosyalar - kopyala, tasi, adlandir, sil","Файли - копіювання, переміщення, перейменування, видалення","Tệp - sao chép, di chuyển, đổi tên, xóa",文件：复制、移动、重命名、删除,檔案：複製、搬移、重新命名、刪除,"Datoteke: kopiranje, premikanje, preimenovanje in brisanje","Filer - kopiera, flytta, byt namn, ta bort ","파일 - 복사, 이동, 이름 바꾸기, 삭제",ملفات: نسخ ونقل وإعادة تسمية وحذف,"קבצים: העתקה, העברה, שינוי שם, מחיקה",فایل‌ها: کپی، انتقال، تغییر نام، حذف,فائلیں: کاپی، منتقل، نام بدلیں، حذف کریں,"फ़ाइलें: कॉपी, मूव, नाम बदलें, हटाएँ","File: salin, pindah, ganti nama, hapus"
-ProductFeatures6,Text,"Tabs - folders, searches, shells, files","ট্যাব - ফোল্ডার, সার্চ, শেল, ফাইল","Karty - složky, hledání, shelly, soubory","Tabs - Ordner, Suchen, Shells, Dateien","Pestañas - carpetas, busquedas, shells, archivos","Onglets - dossiers, recherches, shells, fichiers","Lapok - mappák, keresések, parancsértelmezők, fájlok","Schede - cartelle, ricerche, shell, file",タブ：フォルダー、検索、シェル、ファイル,"Қойындылар - қалталар, іздеулер, қабықшалар, файлдар","Faner - mapper, søk, skall, filer","Karty - foldery, wyszukiwania, powłoki, pliki","Abas - pastas, pesquisas, shells, arquivos","Вкладки - папки, поиски, оболочки, файлы","Sekmeler - klasörler, aramalar, kabuklar, dosyalar","Вкладки - папки, пошуки, оболонки, файли","Tab - thư mục, tìm kiếm, shell, tệp",标签页：文件夹、搜索、shell、文件,分頁：資料夾、搜尋、shell、檔案,"Zavihki za mape, iskanja, lupine in datoteke","Flikar - mappar, sökningar, skal, filer ","탭 - 폴더, 검색, 셸, 파일",علامات تبويب: مجلدات وعمليات بحث وطرفيات وملفات,"כרטיסיות: תיקיות, חיפושים, מעטפות, קבצים",زبانه‌ها: پوشه‌ها، جست‌وجوها، شل‌ها، فایل‌ها,ٹیبز: فولڈرز، تلاشیں، شیلز، فائلیں,"टैब: फ़ोल्डर, खोजें, शेल, फ़ाइलें","Tab: folder, pencarian, shell, file"
-ProductFeatures7,Text,Export - HTML report or CSV,এক্সপোর্ট - HTML রিপোর্ট বা CSV,Export - HTML report nebo CSV,Export - HTML-Bericht oder CSV,Exportar - informe HTML o CSV,Export - rapport HTML ou CSV,Exportálás - HTML-jelentés vagy CSV,Esporta - report HTML o CSV,エクスポート：HTML レポートまたは CSV,Экспорт - HTML есебі немесе CSV,Eksport - HTML-rapport eller CSV,Eksport - raport HTML lub CSV,Exportar - relatório HTML ou CSV,Экспорт - HTML-отчёт или CSV,Disa aktarin - HTML rapor ya da CSV,Експорт - звіт HTML або CSV,Xuất - báo cáo HTML hoặc CSV,导出：HTML 报告或 CSV,匯出：HTML 報告或 CSV,Izvoz poročila HTML ali CSV,Export - HTML-rapport eller CSV ,내보내기 - HTML 보고서 또는 CSV,تصدير: تقرير HTML أو CSV,ייצוא: דוח HTML או CSV,برون‌بری: گزارش HTML یا CSV,برآمد: HTML رپورٹ یا CSV,निर्यात: HTML रिपोर्ट या CSV,Ekspor: laporan HTML atau CSV
-ProductFeatures8,Text,"Processes - F9, with services and live CPU/RAM","প্রসেস - F9, সার্ভিস ও লাইভ CPU/RAM সহ","Procesy - F9, se službami a živým CPU/RAM","Prozesse - F9, mit Diensten und Live-CPU/RAM","Procesos - F9, con servicios y CPU/RAM en vivo","Processus - F9, avec services et CPU/RAM en direct","Folyamatok - F9, szolgáltatásokkal és élő CPU/RAM-mal","Processi - F9, con servizi e CPU/RAM in tempo reale",プロセス：F9 で、サービスとライブな CPU/RAM 付き,"Процестер - F9, қызметтермен және тірі CPU/RAM көрсеткішімен","Prosesser - F9, med tjenester og levende CPU/RAM","Procesy - F9, z usługami i CPU/RAM na żywo","Processos - F9, com serviços e CPU/RAM ao vivo","Процессы - F9, со службами и живыми CPU/RAM","Surecler - F9, hizmetler ve canli CPU/RAM ile","Процеси - F9, зі службами та живим CPU/RAM","Tiến trình - F9, kèm dịch vụ và CPU/RAM trực tiếp",进程：按 F9，含服务和实时 CPU/RAM,處理程序：按 F9，含服務和即時 CPU/RAM,"Procesi: F9, storitve in sprotni podatki CPU/RAM","Processer - F9, med tjänster och live-CPU/RAM ","프로세스 - F9, 서비스와 실시간 CPU/RAM",العمليات: F9، مع الخدمات واستخدام المعالج والذاكرة مباشرة,"תהליכים: F9, עם שירותים ומעבד וזיכרון בזמן אמת",فرایندها: F9، همراه با سرویس‌ها و CPU/RAM زنده,پروسیسز: F9، سروسز اور لائیو CPU/RAM کے ساتھ,"प्रोसेस: F9, सेवाओं और लाइव CPU/RAM के साथ","Proses: F9, dengan layanan dan CPU/RAM langsung"
-ProductFeatures9,Text,"Registry - Ctrl+F11, lazy-loaded tree with search","রেজিস্ট্রি - Ctrl+F11, সার্চসহ প্রয়োজনমতো লোড হওয়া ট্রি","Registr - Ctrl+F11, líně načítaný strom s hledáním","Registry - Ctrl+F11, verzögert geladener Baum mit Suche","Registro - Ctrl+F11, árbol de carga diferida con búsqueda","Registre - Ctrl+F11, arbre chargé a la demande avec recherché","Regisztráció - Ctrl+F11, lustán betöltött fa kereséssel","Registro - Ctrl+F11, albero a caricamento pigro con ricerca",レジストリ：Ctrl+F11 で、検索付きの遅延読み込みツリー,"Тізілім - Ctrl+F11, іздеуі бар кешіктіріп жүктелетін ағаш","Register - Ctrl+F11, tre med lat innlasting og søk","Rejestr - Ctrl+F11, leniwie ładowane drzewo z wyszukiwaniem","Registro - Ctrl+F11, árvore com carregamento sob demanda e pesquisa","Реестр - Ctrl+F11, лениво загружаемое дерево с поиском","Kayit defteri - Ctrl+F11, aramali tembel yuklenen ağaç","Реєстр - Ctrl+F11, дерево з поступовим завантаженням і пошуком","Registry - Ctrl+F11, cây tải theo nhu cầu có chức năng tìm kiếm",注册表：按 Ctrl+F11，按需加载的树，带搜索,登錄檔：按 Ctrl+F11，依需載入的樹，附搜尋,"Register: Ctrl+F11, sproti naloženo drevo z iskanjem","Register - Ctrl+F11, trädvy som läses in vid behov, med sökning ","레지스트리 - Ctrl+F11, 지연 로드 트리와 검색",السجل: Ctrl+F11، شجرة تُحمَّل عند الطلب مع بحث,"רישום: Ctrl+F11, עץ נטען לפי דרישה עם חיפוש",رجیستری: Ctrl+F11، درخت بارگذاری تنبل با جست‌وجو,رجسٹری: Ctrl+F11، تلاش کے ساتھ ضرورت پر لوڈ ہونے والا ٹری,"रजिस्ट्री: Ctrl+F11, खोज वाला लेज़ी-लोडेड ट्री","Registry: Ctrl+F11, pohon dimuat bertahap dengan pencarian"
-ProductFeatures10,Text,"Storage - F4, a treemap of where the space went","স্টোরেজ - F4, জায়গা কোথায় গেল তার ট্রিম্যাপ","Úložiště - F4, stromová mapa toho, kam zmizelo místo","Speicher - F4, eine Treemap, die zeigt, wo der Platz geblieben ist","Almacenamiento - F4, un mapą de árbol de dónde se fue el espacio","Stockage - F4, un treemap qui montre ou est passé l'espace","Tárhely - F4, fatérkép arról, hová került a hely","Spazio - F4, una treemap di dove è finito lo spazio",ストレージ：F4 で、容量の行き先をツリーマップ表示,"Жинақтауыш - F4, орынның қайда кеткенін көрсететін карта","Lagring - F4, et trekart over hvor plassen gikk","Pamięć masowa - F4, mapa drzewa pokazująca, gdzie zniknęło miejsce","Armazenamento - F4, um treemap de onde o espaço foi parar","Хранилище - F4, карта того, куда ушло место","Depolama - F4, alanin nereye gittigini gosteren ağaç haritasi","Сховище - F4, карта того, куди поділося місце","Lưu trữ - F4, sơ đồ cây thể hiện dung lượng đã được dùng ở đâu",存储：按 F4，用树状图看空间去哪了,儲存空間：按 F4，用樹狀圖看空間去哪了,"Shramba: F4, drevesni zemljevid porabe prostora","Lagring - F4, en trädkarta över vart utrymmet tog vägen ","저장 공간 - F4, 공간이 어디로 갔는지 보여 주는 트리맵",التخزين: F4، خريطة شجرية لأين ذهبت المساحة,"אחסון: F4, מפת עץ של לאן נעלם המקום",ذخیره‌سازی: F4، نقشه درختی از جایی که فضا رفته است,اسٹوریج: F4، جگہ کہاں گئی اس کا ٹری میپ,"स्टोरेज: F4, ट्रीमैप में देखें जगह कहाँ गई","Penyimpanan: F4, treemap ke mana ruang terpakai"
-ProductFeatures11,Text,"Themes: 14 themes, 8 accents on five themes (49 looks)","থিম - চোদ্দটি, লাইভ অ্যাকসেন্ট রংসহ","Motivy - čtrnáct, s živými akcentovými barvami","Themes - vierzehn, mit Live-Akzentfarben","Temas - catorce, con acentos en vivo","Thèmes - quatorze, avec accents en direct","14 téma, 49 megjelenés: a Dark, Light, Black, 98SE és Trash Polka egyenként 8 kiemelőszínt kínál. A többi 9 rögzített palettát használ. Váltás újraindítás nélkül.","14 temi, 49 aspetti: Dark, Light, Black, 98SE e Trash Polka hanno 8 colori di accento ciascuno. Gli altri 9 hanno tavolozze fisse. Cambia senza riavviare.",テーマ：14 種、ライブなアクセントカラー付き,"14 тақырып, 49 көрініс: Dark, Light, Black, 98SE және Trash Polka әрқайсысында 8 екпін түсі бар. Қалған 9 тақырыптың палитрасы тұрақты. Қайта іске қоспай ауыстырыңыз.","14 temaer, 49 uttrykk: Dark, Light, Black, 98SE og Trash Polka har 8 aksentfarger hver. De andre 9 har faste paletter. Bytt uten omstart.","Motywy - czternaście, z kolorami akcentu na żywo","14 temas, 49 visuais: Dark, Light, Black, 98SE e Trash Polka têm 8 cores de destaque cada. Os outros 9 têm paletas fixas. Troque sem reiniciar.","14 тем, 49 вариантов: Dark, Light, Black, 98SE и Trash Polka имеют по 8 акцентных цветов. Остальные 9 используют фиксированные палитры. Переключение без перезапуска.","Temalar - on dort tane, canli vurgu rengi","14 тем, 49 виглядів: Dark, Light, Black, 98SE і Trash Polka мають по 8 кольорів акценту. Інші 9 мають фіксовані палітри. Перемикайте без перезапуску.","14 giao diện, 49 kiểu: Dark, Light, Black, 98SE và Trash Polka có 8 màu nhấn mỗi giao diện. 9 giao diện còn lại có bảng màu cố định. Chuyển ngay không cần khởi động lại.",主题：十四套，带实时强调色,主題：十四套，附即時強調色,"Teme: 14 tem, 8 poudarkov pri petih temah (49 videzov)","Teman: 14 teman, 8 accenter på fem teman (49 utseenden) ","테마: 14가지 테마, 다섯 가지 테마에 강조 색 8가지 (49가지 모습)",السمات: 14 سمة، و8 ألوان تمييز لخمس سمات (49 مظهرًا),"ערכות נושא: 14 ערכות, 8 צבעי הדגשה בחמש מהן (49 מראות)",زمینه‌ها: 14 زمینه، 8 رنگ تأکید روی پنج زمینه (49 ظاهر),تھیمز: 14 تھیمز، پانچ تھیمز پر 8 نمایاں رنگ (49 انداز),"थीम: 14 थीम, पाँच पर 8 एक्सेंट (49 रूप)","Tema: 14 tema, 8 aksen pada lima tema (49 tampilan)"
-ProductFeatures12,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
-ProductFeatures13,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
-ProductFeatures14,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
+ProductFeatures1,Text,"Browse: list, icon and details views, with a folder tree","ব্রাউজ: লিস্ট, আইকন ও ডিটেইলস ভিউ, সাথে ফোল্ডার ট্রি","Procházení: zobrazení seznamu, ikon a podrobností, se stromem složek","Blättern: Listen-, Symbol- und Detailansicht, mit Ordnerbaum","Explorar: vistas de lista, iconos y detalles, con árbol de carpetas","Parcourir : vues liste, icônes et détails, avec une arborescence de dossiers","Tallózás: lista-, ikon- és részletnézetek, mappafával","Esplora: viste elenco, icone e dettagli, con albero delle cartelle",ブラウズ：リスト、アイコン、詳細の各表示に、フォルダー ツリー付き,"Шолу: тізім, таңбаша және кесте көріністері, қалталар ағашымен","Bla gjennom: liste-, ikon- og detaljvisning, med mappetre","Przeglądanie: widok listy, ikon i szczegółów, z drzewem folderów","Navegar: visualizações em lista, ícones e detalhes, com árvore de pastas","Обзор: список, значки и таблица, с деревом папок","Gezinme: liste, simge ve ayrıntılar görünümleri, klasör ağacıyla","Перегляд: режими списку, значків і таблиці, з деревом папок","Duyệt: chế độ xem danh sách, biểu tượng và chi tiết, kèm cây thư mục",浏览：列表、图标和详细信息视图，配有文件夹树,瀏覽：清單、圖示和詳細資料檢視，配有資料夾樹,"Brskanje: seznam, ikone in podrobnosti z drevesom map","Bläddra: lista, ikoner och detaljvyer, med mappträd","탐색: 목록, 아이콘, 자세히 보기와 폴더 트리",تصفح: عروض القائمة والأيقونات والتفاصيل، مع شجرة مجلدات,"עיון: תצוגות רשימה, סמלים ופרטים, עם עץ תיקיות",مرور: نمای فهرست، نمادها و جزئیات، همراه با درخت پوشه‌ها,براؤز: فہرست، آئیکن اور تفصیلی منظر، فولڈر ٹری کے ساتھ,"ब्राउज़ करें: सूची, आइकन और विवरण दृश्य, फ़ोल्डर ट्री के साथ","Jelajah: tampilan daftar, ikon, dan detail, dengan pohon folder"
+ProductFeatures2,Text,"Search: names or contents, with no index","সার্চ: নাম বা লেখা, ইনডেক্স ছাড়াই","Hledání: názvy nebo obsah, bez indexu","Suchen: Namen oder Inhalt, ohne Index","Buscar: nombres o contenido, sin índice","Chercher : noms ou contenu, sans index","Keresés: nevek vagy tartalom, index nélkül","Cerca: nomi o contenuti, senza indice",検索：名前でも内容でも、インデックス不要,"Іздеу: атаулар немесе мазмұн бойынша, индекссіз","Søk: navn eller innhold, uten indeks","Wyszukiwanie: nazwy lub zawartość, bez indeksu","Pesquisar: por nomes ou conteúdo, sem índice","Поиск: по именам или содержимому, без индекса","Arama: adlara veya içeriğe göre, dizin olmadan","Пошук: за назвами або вмістом, без індексу","Tìm kiếm: theo tên hoặc nội dung, không cần chỉ mục",搜索：按文件名或内容，无需索引,搜尋：依檔名或內容，不必建索引,"Iskanje: imena ali vsebina, brez indeksa","Sök: namn eller innehåll, utan index","검색: 이름 또는 내용, 인덱스 불필요",بحث: بالأسماء أو المحتوى، دون فهرسة,"חיפוש: לפי שם או תוכן, בלי אינדקס",جست‌وجو: بر اساس نام یا محتوا، بدون ایندکس,تلاش: نام یا مواد، بغیر کسی انڈیکس کے,"खोज: नाम या सामग्री, बिना इंडेक्स के","Cari: nama atau isi file, tanpa indeks"
+ProductFeatures3,Text,"Terminal: PowerShell, CMD, WSL and custom profiles","টার্মিনাল: PowerShell, CMD, WSL ও নিজস্ব প্রোফাইল","Terminál: PowerShell, CMD, WSL a vlastní profily","Terminal: PowerShell, CMD, WSL und eigene Profile","Terminal: PowerShell, CMD, WSL y perfiles personalizados","Terminal : PowerShell, CMD, WSL et profils personnalisés","Terminál: PowerShell, CMD, WSL és egyéni profilok","Terminale: PowerShell, CMD, WSL e profili personalizzati","ターミナル：PowerShell, CMD, WSL とカスタム プロファイル","Терминал: PowerShell, CMD, WSL және жеке профильдер","Terminal: PowerShell, CMD, WSL og egne profiler","Terminal: PowerShell, CMD, WSL i własne profile","Terminal: PowerShell, CMD, WSL e perfis personalizados","Терминал: PowerShell, CMD, WSL и свои профили","Terminal: PowerShell, CMD, WSL ve özel profiller","Термінал: PowerShell, CMD, WSL і власні профілі","Terminal: PowerShell, CMD, WSL và hồ sơ tùy chỉnh","终端：PowerShell, CMD, WSL 和自定义配置文件","終端機：PowerShell, CMD, WSL 和自訂設定檔","Terminal: PowerShell, CMD, WSL in lastni profili","Terminal: PowerShell, CMD, WSL och egna profiler","터미널: PowerShell, CMD, WSL, 사용자 지정 프로필",طرفية: PowerShell وCMD وWSL وملفات تعريف مخصصة,"מסוף: PowerShell, CMD, WSL ופרופילים מותאמים",ترمینال: PowerShell، CMD، WSL و نمایه‌های سفارشی,ٹرمینل: PowerShell، CMD، WSL اور حسب ضرورت پروفائلز,"टर्मिनल: PowerShell, CMD, WSL और कस्टम प्रोफ़ाइल","Terminal: PowerShell, CMD, WSL, dan profil kustom"
+ProductFeatures4,Text,"Editor: F7, with syntax highlighting","এডিটর: F7, সিনট্যাক্স হাইলাইটিংসহ","Editor: F7, se zvýrazněním syntaxe","Editor: F7, mit Syntaxhervorhebung","Editor: F7, con resaltado de sintaxis","Éditeur : F7, avec coloration syntaxique","Szerkesztő: F7, szintaxiskiemeléssel","Editor: F7, con evidenziazione della sintassi",エディター：F7 で開く、構文ハイライト付き,"Өңдегіш: F7, синтаксисті бөлектеумен","Redigering: F7, med syntaksutheving","Edytor: F7, z podświetlaniem składni","Editor: F7, com realce de sintaxe","Редактор: F7, с подсветкой синтаксиса","Düzenleyici: F7, sözdizimi vurgulamayla","Редактор: F7, з підсвічуванням синтаксису","Trình soạn thảo: F7, có tô sáng cú pháp",编辑器：按 F7，带语法高亮,編輯器：按 F7，附語法標示,"Urejevalnik: F7, z označevanjem skladnje","Redigerare: F7, med syntaxfärgning","편집기: F7, 구문 강조",محرر: F7، مع تلوين الصياغة,"עורך: F7, עם הדגשת תחביר",ویرایشگر: F7، با رنگ‌بندی نحو,ایڈیٹر: F7، سنٹیکس ہائی لائٹنگ کے ساتھ,"संपादक: F7, सिंटैक्स हाइलाइटिंग के साथ","Editor: F7, dengan penyorotan sintaks"
+ProductFeatures5,Text,"Files: copy, move, rename and delete, with pause and undo","ফাইল: কপি, সরানো, রিনেম ও ডিলিট, বিরতি ও আনডুসহ","Soubory: kopírování, přesun, přejmenování a mazání, s pozastavením a vrácením zpět","Dateien: kopieren, verschieben, umbenennen und löschen, mit Pause und Rückgängig","Archivos: copiar, mover, renombrar y eliminar, con pausa y deshacer","Fichiers : copier, déplacer, renommer et supprimer, avec pause et annulation","Fájlok: másolás, áthelyezés, átnevezés és törlés, szüneteltetéssel és visszavonással","File: copia, sposta, rinomina ed elimina, con pausa e annulla",ファイル：コピー、移動、名前の変更、削除。一時停止と元に戻すにも対応,"Файлдар: көшіру, жылжыту, атын өзгерту және жою, кідірту мен болдырмаумен","Filer: kopier, flytt, gi nytt navn og slett, med pause og angre","Pliki: kopiowanie, przenoszenie, zmiana nazwy i usuwanie, z pauzą i cofaniem","Arquivos: copiar, mover, renomear e excluir, com pausa e desfazer","Файлы: копирование, перемещение, переименование и удаление, с паузой и отменой","Dosyalar: kopyalama, taşıma, yeniden adlandırma ve silme, duraklatma ve geri almayla","Файли: копіювання, переміщення, перейменування та видалення, з паузою і скасуванням","Tệp: sao chép, di chuyển, đổi tên và xóa, có tạm dừng và hoàn tác",文件：复制、移动、重命名和删除，支持暂停和撤销,檔案：複製、搬移、重新命名和刪除，支援暫停和復原,"Datoteke: kopiranje, premikanje, preimenovanje in brisanje, s premorom in razveljavitvijo","Filer: kopiera, flytta, byt namn och ta bort, med paus och ångra","파일: 복사, 이동, 이름 바꾸기, 삭제, 일시 중지와 실행 취소",ملفات: نسخ ونقل وإعادة تسمية وحذف، مع إيقاف مؤقت وتراجع,"קבצים: העתקה, העברה, שינוי שם ומחיקה, עם השהיה וביטול",فایل‌ها: کپی، انتقال، تغییر نام و حذف، با مکث و واگرد,فائلیں: کاپی، منتقل، نام بدلیں اور حذف کریں، روکنے اور کالعدم کرنے کے ساتھ,"फ़ाइलें: कॉपी, मूव, नाम बदलें और हटाएँ, रोकने और पूर्ववत करने के साथ","File: salin, pindah, ganti nama, dan hapus, dengan jeda dan urungkan"
+ProductFeatures6,Text,"Tabs and tiled panes: folders, searches, shells and files","ট্যাব ও টাইল করা প্যান: ফোল্ডার, সার্চ, শেল ও ফাইল","Karty a dlaždicové panely: složky, hledání, shelly, soubory","Tabs und gekachelte Bereiche: Ordner, Suchen, Shells und Dateien","Pestañas y paneles en mosaico: carpetas, búsquedas, shells y archivos","Onglets et volets en mosaïque : dossiers, recherches, shells et fichiers","Lapok és csempézett panelek: mappák, keresések, parancsértelmezők és fájlok","Schede e riquadri affiancabili: cartelle, ricerche, shell e file",タブとタイル表示のペイン：フォルダー、検索、シェル、ファイル,"Қойындылар мен плиткалы тақталар: қалталар, іздеулер, қабықшалар, файлдар","Faner og flislagte ruter: mapper, søk, skall og filer","Karty i panele w kafelkach: foldery, wyszukiwania, powłoki, pliki","Abas e painéis em mosaico: pastas, pesquisas, shells e arquivos","Вкладки и панели плиткой: папки, поиски, оболочки, файлы","Sekmeler ve döşenmiş bölmeler: klasörler, aramalar, kabuklar ve dosyalar","Вкладки та панелі плиткою: папки, пошуки, оболонки, файли","Tab và ngăn xếp cạnh nhau: thư mục, tìm kiếm, shell và tệp",标签页和平铺窗格：文件夹、搜索、shell、文件,分頁和並排窗格：資料夾、搜尋、shell、檔案,"Zavihki in razporejena podokna: mape, iskanja, lupine in datoteke","Flikar och paneler i rutnät: mappar, sökningar, skal och filer","탭과 타일식 창: 폴더, 검색, 셸, 파일",علامات التبويب واللوحات المتجانبة: مجلدات وعمليات بحث وطرفيات وملفات,"כרטיסיות וחלוניות באריחים: תיקיות, חיפושים, מעטפות וקבצים",زبانه‌ها و پنل‌های کاشی‌شده: پوشه‌ها، جست‌وجوها، شل‌ها و فایل‌ها,ٹیبز اور ٹائل شدہ پین: فولڈرز، تلاشیں، شیلز اور فائلیں,"टैब और टाइल किए गए पैन: फ़ोल्डर, खोजें, शेल और फ़ाइलें","Tab dan panel berpetak: folder, pencarian, shell, dan file"
+ProductFeatures7,Text,Export: HTML report or CSV,এক্সপোর্ট: HTML রিপোর্ট বা CSV,Export: HTML report nebo CSV,Export: HTML-Bericht oder CSV,Exportar: informe HTML o CSV,Export : rapport HTML ou CSV,Exportálás: HTML-jelentés vagy CSV,Esporta: report HTML o CSV,エクスポート：HTML レポートまたは CSV,Экспорт: HTML есебі немесе CSV,Eksport: HTML-rapport eller CSV,Eksport: raport HTML lub CSV,Exportar: relatório HTML ou CSV,Экспорт: HTML-отчёт или CSV,Dışa aktarma: HTML raporu veya CSV,Експорт: звіт HTML або CSV,Xuất: báo cáo HTML hoặc CSV,导出：HTML 报告或 CSV,匯出：HTML 報告或 CSV,Izvoz: poročilo HTML ali CSV,Export: HTML-rapport eller CSV,내보내기: HTML 보고서 또는 CSV,تصدير: تقرير HTML أو CSV,ייצוא: דוח HTML או CSV,برون‌بری: گزارش HTML یا CSV,برآمد: HTML رپورٹ یا CSV,निर्यात: HTML रिपोर्ट या CSV,Ekspor: laporan HTML atau CSV
+ProductFeatures8,Text,"Processes: F9, with services and live CPU/RAM","প্রসেস: F9, সার্ভিস ও লাইভ CPU/RAM সহ","Procesy: F9, se službami a živým CPU/RAM","Prozesse: F9, mit Diensten und Live-CPU/RAM","Procesos: F9, con servicios y CPU/RAM en vivo","Processus : F9, avec services et CPU/RAM en direct","Folyamatok: F9, szolgáltatásokkal és élő CPU/RAM-mal","Processi: F9, con servizi e CPU/RAM in tempo reale",プロセス：F9 で、サービスとライブな CPU/RAM 付き,"Процестер: F9, қызметтермен және тірі CPU/RAM көрсеткішімен","Prosesser: F9, med tjenester og levende CPU/RAM","Procesy: F9, z usługami i CPU/RAM na żywo","Processos: F9, com serviços e CPU/RAM ao vivo","Процессы: F9, со службами и живыми CPU/RAM","İşlemler: F9, hizmetler ve canlı CPU/RAM ile","Процеси: F9, зі службами та живим CPU/RAM","Tiến trình: F9, kèm dịch vụ và CPU/RAM trực tiếp",进程：按 F9，含服务和实时 CPU/RAM,處理程序：按 F9，含服務和即時 CPU/RAM,"Procesi: F9, s storitvami in sprotnimi podatki CPU/RAM","Processer: F9, med tjänster och live-CPU/RAM","프로세스: F9, 서비스와 실시간 CPU/RAM",العمليات: F9، مع الخدمات واستخدام المعالج والذاكرة مباشرة,"תהליכים: F9, עם שירותים ומעבד וזיכרון בזמן אמת",فرایندها: F9، همراه با سرویس‌ها و CPU/RAM زنده,پروسیسز: F9، سروسز اور لائیو CPU/RAM کے ساتھ,"प्रोसेस: F9, सेवाओं और लाइव CPU/RAM के साथ","Proses: F9, dengan layanan dan CPU/RAM langsung"
+ProductFeatures9,Text,"Registry: Ctrl+F11, lazy-loaded tree with search","রেজিস্ট্রি: Ctrl+F11, সার্চসহ প্রয়োজনমতো লোড হওয়া ট্রি","Registr: Ctrl+F11, líně načítaný strom s hledáním","Registry: Ctrl+F11, verzögert geladener Baum mit Suche","Registro: Ctrl+F11, árbol de carga diferida con búsqueda","Registre : Ctrl+F11, arborescence chargée à la demande avec recherche","Rendszerleíró adatbázis: Ctrl+F11, lustán betöltött fa kereséssel","Registro: Ctrl+F11, albero a caricamento pigro con ricerca",レジストリ：Ctrl+F11 で、検索付きの遅延読み込みツリー,"Тізілім: Ctrl+F11, іздеуі бар кешіктіріп жүктелетін ағаш","Register: Ctrl+F11, tre med lat innlasting og søk","Rejestr: Ctrl+F11, leniwie ładowane drzewo z wyszukiwaniem","Registro: Ctrl+F11, árvore com carregamento sob demanda e pesquisa","Реестр: Ctrl+F11, лениво загружаемое дерево с поиском","Kayıt defteri: Ctrl+F11, aramalı ve gerektikçe yüklenen ağaç","Реєстр: Ctrl+F11, дерево з поступовим завантаженням і пошуком","Registry: Ctrl+F11, cây tải theo nhu cầu có chức năng tìm kiếm",注册表：按 Ctrl+F11，按需加载的树，带搜索,登錄檔：按 Ctrl+F11，依需載入的樹，附搜尋,"Register: Ctrl+F11, sproti naloženo drevo z iskanjem","Register: Ctrl+F11, trädvy som läses in vid behov, med sökning","레지스트리: Ctrl+F11, 검색이 있는 지연 로드 트리",السجل: Ctrl+F11، شجرة تُحمَّل عند الطلب مع بحث,"רישום: Ctrl+F11, עץ נטען לפי דרישה עם חיפוש",رجیستری: Ctrl+F11، درخت بارگذاری تنبل با جست‌وجو,رجسٹری: Ctrl+F11، تلاش کے ساتھ ضرورت پر لوڈ ہونے والا ٹری,"रजिस्ट्री: Ctrl+F11, खोज वाला लेज़ी-लोडेड ट्री","Registry: Ctrl+F11, pohon dimuat bertahap dengan pencarian"
+ProductFeatures10,Text,"Storage: Shift+F4, a treemap of where the space went","স্টোরেজ: Shift+F4, জায়গা কোথায় গেল তার ট্রিম্যাপ","Úložiště: Shift+F4, stromová mapa toho, kam zmizelo místo","Speicher: Shift+F4, eine Treemap, die zeigt, wo der Platz geblieben ist","Almacenamiento: Shift+F4, un treemap de dónde se fue el espacio","Stockage : Shift+F4, un treemap de l'endroit où est passé l'espace","Tárhely: Shift+F4, fatérkép arról, hová került a hely","Spazio: Shift+F4, una treemap di dove è finito lo spazio",ストレージ：Shift+F4 で、容量の行き先をツリーマップ表示,"Жинақтауыш: Shift+F4, орынның қайда кеткенін көрсететін карта","Lagring: Shift+F4, et trekart over hvor plassen gikk","Pamięć masowa: Shift+F4, mapa drzewa pokazująca, gdzie zniknęło miejsce","Armazenamento: Shift+F4, um treemap de onde o espaço foi parar","Хранилище: Shift+F4, карта того, куда ушло место","Depolama: Shift+F4, alanın nereye gittiğini gösteren ağaç haritası","Сховище: Shift+F4, карта того, куди поділося місце","Lưu trữ: Shift+F4, sơ đồ cây thể hiện dung lượng đã được dùng ở đâu",存储：按 Shift+F4，用树状图看空间去哪了,儲存空間：按 Shift+F4，用樹狀圖看空間去哪了,"Shramba: Shift+F4, drevesni zemljevid porabe prostora","Lagring: Shift+F4, en trädkarta över vart utrymmet tog vägen","저장 공간: Shift+F4, 공간이 어디로 갔는지 보여 주는 트리맵",التخزين: Shift+F4، خريطة شجرية لأين ذهبت المساحة,"אחסון: Shift+F4, מפת עץ של לאן נעלם המקום",ذخیره‌سازی: Shift+F4، نقشه درختی از جایی که فضا رفته است,اسٹوریج: Shift+F4، جگہ کہاں گئی اس کا ٹری میپ,"स्टोरेज: Shift+F4, ट्रीमैप में देखें जगह कहाँ गई","Penyimpanan: Shift+F4, treemap ke mana ruang terpakai"
+ProductFeatures11,Text,"Themes: 14 themes, 8 accents on five themes (49 looks)","থিম: 14টি থিম, পাঁচটি থিমে 8টি অ্যাকসেন্ট (49টি রূপ)","Motivy: 14 motivů, 8 akcentů u pěti motivů (49 vzhledů)","Themes: 14 Themes, 8 Akzente bei fünf Themes (49 Varianten)","Temas: 14 temas, 8 acentos en cinco temas (49 apariencias)","Thèmes : 14 thèmes, 8 accents sur cinq thèmes (49 apparences)","Témák: 14 téma, 8 kiemelőszín öt témán (49 megjelenés)","Temi: 14 temi, 8 accenti su cinque temi (49 aspetti)",テーマ：14 種、5 つのテーマに 8 色のアクセント (49 通りの外観),"Тақырыптар: 14 тақырып, бес тақырыпта 8 екпін (49 көрініс)","Temaer: 14 temaer, 8 aksenter på fem temaer (49 uttrykk)","Motywy: 14 motywów, 8 akcentów w pięciu motywach (49 wyglądów)","Temas: 14 temas, 8 destaques em cinco temas (49 visuais)","Темы: 14 тем, 8 акцентов у пяти тем (49 вариантов)","Temalar: 14 tema, beş temada 8 vurgu rengi (49 görünüm)","Теми: 14 тем, 8 акцентів у п'яти тем (49 виглядів)","Giao diện: 14 giao diện, 8 màu nhấn trên năm giao diện (49 kiểu)",主题：14 套主题，其中五套有 8 种强调色（49 种外观）,主題：14 套主題，其中五套有 8 種強調色（49 種外觀）,"Teme: 14 tem, 8 poudarkov pri petih temah (49 videzov)","Teman: 14 teman, 8 accenter på fem teman (49 utseenden)","테마: 14가지 테마, 다섯 가지 테마에 강조 색 8가지 (49가지 모습)",السمات: 14 سمة، و8 ألوان تمييز لخمس سمات (49 مظهرًا),"ערכות נושא: 14 ערכות, 8 צבעי הדגשה בחמש מהן (49 מראות)",زمینه‌ها: 14 زمینه، 8 رنگ تأکید روی پنج زمینه (49 ظاهر),تھیمز: 14 تھیمز، پانچ تھیمز پر 8 نمایاں رنگ (49 انداز),"थीम: 14 थीम, पाँच पर 8 एक्सेंट (49 रूप)","Tema: 14 tema, 8 aksen pada lima tema (49 tampilan)"
+ProductFeatures12,Text,"Taskbar and desktop: optional, with a menu of every app on the PC","টাস্কবার ও ডেস্কটপ: ঐচ্ছিক, পিসির সব অ্যাপের মেনুসহ","Hlavní panel a plocha: volitelné, s nabídkou všech aplikací v počítači","Taskleiste und Desktop: optional, mit einem Menü aller Apps auf dem PC","Barra de tareas y escritorio: opcionales, con un menú de todas las aplicaciones del PC","Barre des tâches et bureau : facultatifs, avec un menu de toutes les applications du PC","Tálca és asztal: opcionális, a számítógép összes alkalmazását tartalmazó menüvel","Barra delle applicazioni e desktop: facoltativi, con un menu di tutte le app del PC","タスク バーとデスクトップ：オプションで、PC のすべてのアプリのメニュー付き","Тапсырмалар тақтасы және жұмыс үстелі: қосымша, компьютердегі барлық қолданбаның мәзірімен","Oppgavelinje og skrivebord: valgfritt, med en meny med alle appene på PC-en","Pasek zadań i pulpit: opcjonalne, z menu wszystkich aplikacji na komputerze","Barra de tarefas e área de trabalho: opcionais, com um menu de todos os aplicativos do PC","Панель задач и рабочий стол: по желанию, с меню всех приложений компьютера","Görev çubuğu ve masaüstü: isteğe bağlı, bilgisayardaki tüm uygulamaların menüsüyle","Панель завдань і робочий стіл: за бажанням, з меню всіх програм комп'ютера","Thanh tác vụ và màn hình nền: tùy chọn, kèm menu gồm mọi ứng dụng trên PC","任务栏与桌面：可选，带有列出电脑上所有应用的菜单","工作列與桌面：選用，附有列出電腦上所有應用程式的選單","Opravilna vrstica in namizje: izbirno, z menijem vseh programov v računalniku","Aktivitetsfält och skrivbord: valfritt, med en meny med alla appar på datorn","작업 표시줄과 바탕 화면: 선택 사항, PC의 모든 앱이 있는 메뉴 포함","شريط المهام وسطح المكتب: اختياريان، مع قائمة بكل التطبيقات على الكمبيوتر","שורת המשימות ושולחן העבודה: אופציונליים, עם תפריט של כל היישומים במחשב","نوار وظیفه و میز کار: اختیاری، همراه با منویی از همه برنامه‌های رایانه","ٹاسک بار اور ڈیسک ٹاپ: اختیاری، کمپیوٹر کی ہر ایپ کے مینو کے ساتھ","टास्कबार और डेस्कटॉप: वैकल्पिक, पीसी के हर ऐप के मेनू के साथ","Bilah tugas dan desktop: opsional, dengan menu semua aplikasi di PC"
+ProductFeatures13,Text,"Previews: read PDF, Word, Excel and text files without opening them","প্রিভিউ: PDF, Word, Excel ও টেক্সট ফাইল না খুলেই পড়ুন","Náhledy: čtení souborů PDF, Word, Excel a textových bez otevření","Vorschau: PDF-, Word-, Excel- und Textdateien lesen, ohne sie zu öffnen","Vistas previas: lee archivos PDF, Word, Excel y de texto sin abrirlos","Aperçus : lisez les fichiers PDF, Word, Excel et texte sans les ouvrir","Előnézetek: PDF-, Word-, Excel- és szövegfájlok olvasása megnyitás nélkül","Anteprime: leggi file PDF, Word, Excel e di testo senza aprirli","プレビュー：PDF、Word、Excel、テキスト ファイルを開かずに読める","Алдын ала қарау: PDF, Word, Excel және мәтін файлдарын ашпай оқу","Forhåndsvisning: les PDF-, Word-, Excel- og tekstfiler uten å åpne dem","Podglądy: czytaj pliki PDF, Word, Excel i tekstowe bez otwierania","Visualizações: leia arquivos PDF, Word, Excel e de texto sem abri-los","Просмотр: чтение файлов PDF, Word, Excel и текстовых без открытия","Önizlemeler: PDF, Word, Excel ve metin dosyalarını açmadan okuyun","Перегляд: читання файлів PDF, Word, Excel і текстових без відкриття","Xem trước: đọc tệp PDF, Word, Excel và văn bản mà không cần mở","预览：无需打开即可阅读 PDF、Word、Excel 和文本文件","預覽：不必開啟即可閱讀 PDF、Word、Excel 和文字檔","Predogledi: branje datotek PDF, Word, Excel in besedilnih datotek brez odpiranja","Förhandsvisningar: läs PDF-, Word-, Excel- och textfiler utan att öppna dem","미리 보기: PDF, Word, Excel, 텍스트 파일을 열지 않고 읽기","المعاينات: اقرأ ملفات PDF وWord وExcel والملفات النصية دون فتحها","תצוגות מקדימות: קריאת קובצי PDF, Word, Excel וטקסט בלי לפתוח אותם","پیش‌نمایش‌ها: خواندن فایل‌های PDF، Word، Excel و متنی بدون باز کردن آن‌ها","پیش منظر: PDF، Word، Excel اور ٹیکسٹ فائلیں کھولے بغیر پڑھیں","पूर्वावलोकन: PDF, Word, Excel और टेक्स्ट फ़ाइलें बिना खोले पढ़ें","Pratinjau: baca file PDF, Word, Excel, dan teks tanpa membukanya"
+ProductFeatures14,Text,"PC Settings: monitors, sound, power, background and time zone","পিসি সেটিংস: মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল","Nastavení počítače: monitory, zvuk, napájení, pozadí a časové pásmo","PC-Einstellungen: Monitore, Ton, Energie, Hintergrund und Zeitzone","Configuración del PC: monitores, sonido, energía, fondo y zona horaria","Paramètres du PC : écrans, son, alimentation, fond d'écran et fuseau horaire","Számítógép beállításai: monitorok, hang, energiaellátás, háttér és időzóna","Impostazioni PC: monitor, audio, alimentazione, sfondo e fuso orario","PC の設定：モニター、サウンド、電源、背景、タイム ゾーン","Компьютер параметрлері: мониторлар, дыбыс, қуат, фон және уақыт белдеуі","PC-innstillinger: skjermer, lyd, strøm, bakgrunn og tidssone","Ustawienia komputera: monitory, dźwięk, zasilanie, tło i strefa czasowa","Configurações do PC: monitores, som, energia, plano de fundo e fuso horário","Параметры компьютера: мониторы, звук, питание, фон и часовой пояс","Bilgisayar Ayarları: monitörler, ses, güç, arka plan ve saat dilimi","Налаштування комп'ютера: монітори, звук, живлення, тло та часовий пояс","Cài đặt PC: màn hình, âm thanh, nguồn, hình nền và múi giờ","电脑设置：显示器、声音、电源、背景和时区","電腦設定：顯示器、音效、電源、背景和時區","Nastavitve računalnika: zasloni, zvok, napajanje, ozadje in časovni pas","Datorinställningar: skärmar, ljud, ström, bakgrund och tidszon","PC 설정: 모니터, 소리, 전원, 배경, 표준 시간대","إعدادات الكمبيوتر: الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية","הגדרות המחשב: צגים, קול, חשמל, רקע ואזור זמן","تنظیمات رایانه: نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی","کمپیوٹر کی ترتیبات: مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون","पीसी सेटिंग्स: मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र","Pengaturan PC: monitor, suara, daya, latar belakang, dan zona waktu"
 ProductFeatures15,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
 ProductFeatures16,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
 ProductFeatures17,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
 ProductFeatures18,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
 ProductFeatures19,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
 ProductFeatures20,Text,,,,,,,,,,,,,,,,,,,,"","","",,,,,,
-ShortDescription,Text,"One portable Windows exe for managing a computer and everything on it. Files, shells, text editing, storage and system admin share one window and one set of keys.","একটি কম্পিউটার আর তার ভেতরের সবকিছু সামলানোর জন্য একটিমাত্র পোর্টেবল Windows exe। ফাইল, শেল, টেক্সট এডিটিং, স্টোরেজ আর সিস্টেম অ্যাডমিন - সবই এক উইন্ডোতে, এক সেট কি-তে।","Jedno přenosné exe pro Windows, kterým spravujete počítač a všechno, co je na něm. Soubory, shelly, úpravy textu, úložiště a správa systému sdílejí jedno okno a jednu sadu kláves.","Eine portable Windows-exe, um einen Rechner und alles darauf zu verwalten. Dateien, Shells, Textbearbeitung, Speicher und Systemadministration teilen sich ein Fenster und einen Satz Tasten.","Un único .exe portátil de Windows para gestionar un equipo y todo lo que hay en el. Archivos, shells, edición de texto, almacenamiento y administracion del sistema comparten una ventana y un mismo juego de teclas.","Un seul exe portable Windows pour gérer un ordinateur et tout ce qu'il contient. Fichiers, shells, édition de texte, stockage et administration système partagent une fenêtre et un meme jeu de touches.","Egy hordozható Windows exe a számítógép és minden rajta lévő összes kezeléséhez. A fájlok, a parancsértelmezők, a szövegszerkesztés, a tárolás és a rendszergazda egy ablakon és egy kulcskészleten osztozik.","Un solo exe portatile per Windows per gestire un computer e tutto ciò che contiene. File, shell, editor di testo, spazio su disco e amministrazione di sistema condividono una finestra e un solo set di tasti.",コンピューターとその中のすべてを管理するための、一つのポータブルな Windows exe。ファイル、シェル、テキスト編集、ストレージ、システム管理が、一つのウィンドウと一つのキー体系を共有します。,"Компьютерді және ондағы барлық нәрсені басқаруға арналған бір тасымалды Windows exe файлы. Файлдар, қабықшалар, мәтін өңдеу, жинақтауыш және жүйелік әкімшілік бір терезе мен бір пернелер жинағын бөліседі.","Én portabel Windows-exe for å administrere en datamaskin og alt på den. Filer, skall, tekstredigering, lagring og systemadministrasjon deler ett vindu og ett sett med taster.","Jeden przenośny plik .exe dla Windows do zarządzania komputerem i wszystkim, co się na nim znajduje. Pliki, powłoki, edycja tekstu, pamięć masowa i administracja systemem dzielą jedno okno i jeden zestaw klawiszy.","Um único executável portátil do Windows para gerenciar um computador e tudo o que há nele. Arquivos, shells, edição de texto, armazenamento e administração do sistema compartilham uma só janela e um só conjunto de teclas.","Одна портативная Windows-программа в виде exe для управления компьютером и всем, что на нём есть. Файлы, оболочки, редактирование текста, хранилище и системное администрирование делят одно окно и один набор клавиш.","Bir bilgisayari ve icindeki her şeyi yönetmek için tek bir taşinabİlİr Windows exe. Dosyalar, kabuklar, metin düzenleme, depolama ve sistem yonetimi tek bir pencereyi ve tek bir tus takimini paylasir.","Один портативний exe для Windows, щоб керувати комп'ютером і всім, що на ньому є. Файли, оболонки, редагування тексту, сховище та системне адміністрування в одному вікні з єдиним набором клавіш.","Một tệp exe Windows di động để quản lý máy tính và mọi thứ trên đó. Tệp, shell, chỉnh sửa văn bản, lưu trữ và quản trị hệ thống cùng nằm trong một cửa sổ và dùng chung một bộ phím.",一个便携的 Windows exe，用来管理一台电脑和它上面的一切。文件、shell、文本编辑、存储和系统管理共用一个窗口、一套按键。,一個可攜的 Windows exe，用來管理一台電腦和它上面的一切。檔案、shell、文字編輯、儲存空間和系統管理共用一個視窗、一套按鍵。,"Ena prenosna datoteka exe za Windows za upravljanje računalnika in vsega v njem. Datoteke, lupine, urejanje besedila, shramba in sistemsko upravljanje v enem oknu z enotnimi tipkami.","En portabel Windows-exe för att hantera en dator och allt på den. Filer, skal, textredigering, lagring och systemadministration delar ett fönster och en uppsättning tangenter. ","컴퓨터와 그 안의 모든 것을 관리하는 포터블 Windows exe 하나입니다. 파일, 셸, 텍스트 편집, 저장 공간, 시스템 관리가 하나의 창과 하나의 키 체계를 공유합니다.",ملف تنفيذي واحد محمول لنظام Windows لإدارة الكمبيوتر وكل ما عليه. الملفات والطرفيات وتحرير النصوص والتخزين وإدارة النظام كلها في نافذة واحدة ومجموعة اختصارات واحدة.,"קובץ exe נייד אחד של Windows לניהול המחשב ולכל מה שיש בו. קבצים, מעטפות פקודה, עריכת טקסט, אחסון וניהול מערכת חיים יחד בחלון אחד ועם סט קיצורי מקשים אחד.",یک فایل اجرایی قابل حمل Windows برای مدیریت رایانه و هر آنچه روی آن است. فایل‌ها، شل‌ها، ویرایش متن، فضای ذخیره‌سازی و مدیریت سیستم در یک پنجره و با یک مجموعه کلید کنار هم هستند.,ایک پورٹیبل Windows exe، کمپیوٹر اور اس میں موجود ہر چیز کو سنبھالنے کے لیے۔ فائلیں، شیلز، ٹیکسٹ ایڈیٹنگ، اسٹوریج اور سسٹم ایڈمن ایک ہی ونڈو اور ایک ہی کیز کے سیٹ میں۔,"एक पोर्टेबल Windows exe, जिससे कंप्यूटर और उस पर मौजूद हर चीज़ का प्रबंधन हो जाता है। फ़ाइलें, शेल, टेक्स्ट संपादन, स्टोरेज और सिस्टम एडमिन, सब एक ही विंडो और एक ही कुंजी-सेट में।","Satu exe Windows portabel untuk mengelola komputer dan semua yang ada di dalamnya. File, shell, penyuntingan teks, penyimpanan, dan administrasi sistem berbagi satu jendela dan satu set tombol."
+ShortDescription,Text,"One portable Windows exe for managing a computer and everything on it. Files, shells, text editing, storage and system admin share one window and one set of keys.","একটি কম্পিউটার আর তার ভেতরের সবকিছু সামলানোর জন্য একটিমাত্র পোর্টেবল Windows exe। ফাইল, শেল, টেক্সট এডিটিং, স্টোরেজ আর সিস্টেম অ্যাডমিন, সবই এক উইন্ডোতে, এক সেট কি-তে।","Jedno přenosné exe pro Windows, kterým spravujete počítač a všechno, co je na něm. Soubory, shelly, úpravy textu, úložiště a správa systému sdílejí jedno okno a jednu sadu kláves.","Eine portable Windows-exe, um einen Rechner und alles darauf zu verwalten. Dateien, Shells, Textbearbeitung, Speicher und Systemadministration teilen sich ein Fenster und einen Satz Tasten.","Un único .exe portátil de Windows para gestionar un equipo y todo lo que hay en el. Archivos, shells, edición de texto, almacenamiento y administracion del sistema comparten una ventana y un mismo juego de teclas.","Un seul exe portable Windows pour gérer un ordinateur et tout ce qu'il contient. Fichiers, shells, édition de texte, stockage et administration système partagent une fenêtre et un meme jeu de touches.","Egy hordozható Windows exe a számítógép és minden rajta lévő összes kezeléséhez. A fájlok, a parancsértelmezők, a szövegszerkesztés, a tárolás és a rendszergazda egy ablakon és egy kulcskészleten osztozik.","Un solo exe portatile per Windows per gestire un computer e tutto ciò che contiene. File, shell, editor di testo, spazio su disco e amministrazione di sistema condividono una finestra e un solo set di tasti.",コンピューターとその中のすべてを管理するための、一つのポータブルな Windows exe。ファイル、シェル、テキスト編集、ストレージ、システム管理が、一つのウィンドウと一つのキー体系を共有します。,"Компьютерді және ондағы барлық нәрсені басқаруға арналған бір тасымалды Windows exe файлы. Файлдар, қабықшалар, мәтін өңдеу, жинақтауыш және жүйелік әкімшілік бір терезе мен бір пернелер жинағын бөліседі.","Én portabel Windows-exe for å administrere en datamaskin og alt på den. Filer, skall, tekstredigering, lagring og systemadministrasjon deler ett vindu og ett sett med taster.","Jeden przenośny plik .exe dla Windows do zarządzania komputerem i wszystkim, co się na nim znajduje. Pliki, powłoki, edycja tekstu, pamięć masowa i administracja systemem dzielą jedno okno i jeden zestaw klawiszy.","Um único executável portátil do Windows para gerenciar um computador e tudo o que há nele. Arquivos, shells, edição de texto, armazenamento e administração do sistema compartilham uma só janela e um só conjunto de teclas.","Одна портативная Windows-программа в виде exe для управления компьютером и всем, что на нём есть. Файлы, оболочки, редактирование текста, хранилище и системное администрирование делят одно окно и один набор клавиш.","Bir bilgisayari ve icindeki her şeyi yönetmek için tek bir taşinabİlİr Windows exe. Dosyalar, kabuklar, metin düzenleme, depolama ve sistem yonetimi tek bir pencereyi ve tek bir tus takimini paylasir.","Один портативний exe для Windows, щоб керувати комп'ютером і всім, що на ньому є. Файли, оболонки, редагування тексту, сховище та системне адміністрування в одному вікні з єдиним набором клавіш.","Một tệp exe Windows di động để quản lý máy tính và mọi thứ trên đó. Tệp, shell, chỉnh sửa văn bản, lưu trữ và quản trị hệ thống cùng nằm trong một cửa sổ và dùng chung một bộ phím.",一个便携的 Windows exe，用来管理一台电脑和它上面的一切。文件、shell、文本编辑、存储和系统管理共用一个窗口、一套按键。,一個可攜的 Windows exe，用來管理一台電腦和它上面的一切。檔案、shell、文字編輯、儲存空間和系統管理共用一個視窗、一套按鍵。,"Ena prenosna datoteka exe za Windows za upravljanje računalnika in vsega v njem. Datoteke, lupine, urejanje besedila, shramba in sistemsko upravljanje v enem oknu z enotnimi tipkami.","En portabel Windows-exe för att hantera en dator och allt på den. Filer, skal, textredigering, lagring och systemadministration delar ett fönster och en uppsättning tangenter. ","컴퓨터와 그 안의 모든 것을 관리하는 포터블 Windows exe 하나입니다. 파일, 셸, 텍스트 편집, 저장 공간, 시스템 관리가 하나의 창과 하나의 키 체계를 공유합니다.",ملف تنفيذي واحد محمول لنظام Windows لإدارة الكمبيوتر وكل ما عليه. الملفات والطرفيات وتحرير النصوص والتخزين وإدارة النظام كلها في نافذة واحدة ومجموعة اختصارات واحدة.,"קובץ exe נייד אחד של Windows לניהול המחשב ולכל מה שיש בו. קבצים, מעטפות פקודה, עריכת טקסט, אחסון וניהול מערכת חיים יחד בחלון אחד ועם סט קיצורי מקשים אחד.",یک فایل اجرایی قابل حمل Windows برای مدیریت رایانه و هر آنچه روی آن است. فایل‌ها، شل‌ها، ویرایش متن، فضای ذخیره‌سازی و مدیریت سیستم در یک پنجره و با یک مجموعه کلید کنار هم هستند.,ایک پورٹیبل Windows exe، کمپیوٹر اور اس میں موجود ہر چیز کو سنبھالنے کے لیے۔ فائلیں، شیلز، ٹیکسٹ ایڈیٹنگ، اسٹوریج اور سسٹم ایڈمن ایک ہی ونڈو اور ایک ہی کیز کے سیٹ میں۔,"एक पोर्टेबल Windows exe, जिससे कंप्यूटर और उस पर मौजूद हर चीज़ का प्रबंधन हो जाता है। फ़ाइलें, शेल, टेक्स्ट संपादन, स्टोरेज और सिस्टम एडमिन, सब एक ही विंडो और एक ही कुंजी-सेट में।","Satu exe Windows portabel untuk mengelola komputer dan semua yang ada di dalamnya. File, shell, penyuntingan teks, penyimpanan, dan administrasi sistem berbagi satu jendela dan satu set tombol."
 SearchTerms1,Text,file manager,ফাইল ব্যবস্থাপক,správce souborů,Dateimanager,gestor de archivos,gestionnaire de fichiers,fájlkezelő,gestore di file,ファイル管理,файл менеджері,filbehandler,menedżer plików,gerenciador de arquivos,файловый менеджер,dosya yöneticisi,файловий менеджер,quản lý tệp,文件管理器,檔案管理員,upravitelj datotek,filhanterare ,파일 관리자,مدير الملفات,מנהל קבצים,مدیریت فایل,فائل مینیجر,फ़ाइल मैनेजर,pengelola file
 SearchTerms2,Text,file search,ফাইল অনুসন্ধান,hledání souborů,Dateisuche,búsqueda de archivos,recherche de fichiers,fájlkeresés,ricerca di file,ファイル検索,файл іздеу,filsøk,wyszukiwanie plików,busca de arquivos,поиск файлов,dosya arama,пошук файлів,tìm kiếm tệp,文件搜索,檔案搜尋,iskanje datotek,filsökning ,파일 검색,البحث عن الملفات,חיפוש קבצים,جست‌وجوی فایل,فائل تلاش,फ़ाइल खोज,pencarian file
 SearchTerms3,Text,terminal,টার্মিনাল,terminál,Terminal,terminal,terminal,terminál,terminale,ターミナル,терминал,terminal,terminal,terminal,терминал,terminal,термінал,thiết bị đầu cuối,终端,終端機,terminal,terminal ,터미널,طرفية,מסוף,ترمینال,ٹرمینل,टर्मिनल,terminal

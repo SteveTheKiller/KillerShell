@@ -58,8 +58,8 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 
 <table>
 <tr>
-<td width="50%"><img src="shell-landing/screenshots/12.png" alt="Stacked panes with invoice search results in the details view above the Documents folder"><br><sub>Stack panes, each with its own tabs and view.</sub></td>
-<td width="50%"><img src="shell-landing/screenshots/05.png" alt="Registry Editor beside Processes in side-by-side panes"><br><sub>Open Processes, Services and Registry Editor as tabs, side by side with anything else.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/12.png" alt="Three panes: invoice search results beside a PowerShell terminal, with Event Viewer below"><br><sub>Tile panes any way you like, each with its own tabs and view.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/05.png" alt="Three panes: Registry Editor above a PowerShell terminal, beside Processes"><br><sub>Open Processes, Services and Registry Editor as tabs, side by side with anything else.</sub></td>
 </tr>
 </table>
 
