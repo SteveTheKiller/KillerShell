@@ -433,7 +433,7 @@ window.I18N["id"] = {
  "cl_v_hash": "Cetak hash SHA-256 sebuah file.",
  "cl_v_storage": "Laporkan folder dan file terbesar di bawah sebuah folder, tanpa mengubah apa pun. Tambahkan --max-seconds untuk menghentikan pemindaian yang lama; laporan kemudian menyatakan bahwa ia terpotong.",
  "cl_v_version": "Cetak nomor versi.",
- "site_kb_base": "BASE",
+ "site_kb_base": "DASAR",
  "site_kb_scope_hint": "Papan menampilkan satu tab sekaligus.",
  "site_kb_layer_hint": "Tahan Ctrl, Shift, atau Alt untuk melihat pratinjau lapisan itu.",
  "site_kb_detail_hint": "Arahkan penunjuk ke tombol yang disorot untuk melihat tindakannya.",

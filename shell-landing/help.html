@@ -65,15 +65,14 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 .kb-layers button.on { color: var(--accent); border-color: var(--accent); }
 .kb-layers button:hover { color: var(--text); }
 .kb-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-.kb-scroll { overflow: hidden; padding-top: 6px; margin: 0 2px; }
-.kb-board { user-select: none; width: max-content; }
+.kb-scroll { overflow: hidden; padding-top: 6px; margin: 0 2px; direction: ltr; }
+.kb-board { user-select: none; width: max-content; transform-origin: 0 0; }
 .kb-row { display: flex; margin-bottom: 4px; }
 .kb-key { position: relative; height: 44px; margin-right: 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: flex-start; justify-content: center; padding-top: 5px; font-family: Consolas, monospace; font-size: 11px; color: var(--text); box-sizing: border-box; transition: transform .09s ease, border-color .15s ease; }
 .kb-key:last-child { margin-right: 0; }
 .kb-key.spacer { border: none; background: none; }
 .kb-key.bound:hover { transform: translateY(-3px); }
-.kb-key .act { position: absolute; left: 2px; right: 2px; bottom: 5px; font-size: 8.5px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; }
-.kb-key .bar { position: absolute; left: 3px; right: 3px; bottom: 0; height: 3px; border-radius: 1.5px; opacity: 0; }
+.kb-key .act { position: absolute; left: 2px; right: 2px; bottom: 5px; font-size: 8.5px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; }.kb-key .bar { position: absolute; left: 3px; right: 3px; bottom: 0; height: 3px; border-radius: 1.5px; opacity: 0; }
 .kb-key.bound .act, .kb-key.bound .bar { opacity: 1; }
 .kb-key.mod-on { border-color: var(--accent); }
 .kb-detail { font-family: Consolas, monospace; font-size: 12.5px; color: var(--accent); margin: 12px 2px 0; min-height: 18px; }
@@ -686,7 +685,7 @@ killershell /version</code></pre>
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-tabs.js?v=6"></script>
 <script src="ks-i18n.js?v=28"></script>
-<script src="ks-i18n-ar.js?v=5"></script><script src="ks-i18n-he.js?v=5"></script><script src="ks-i18n-fa.js?v=5"></script><script src="ks-i18n-ur.js?v=5"></script><script src="ks-i18n-hi.js?v=5"></script><script src="ks-i18n-id.js?v=5"></script>
+<script src="ks-i18n-ar.js?v=5"></script><script src="ks-i18n-he.js?v=6"></script><script src="ks-i18n-fa.js?v=5"></script><script src="ks-i18n-ur.js?v=5"></script><script src="ks-i18n-hi.js?v=6"></script><script src="ks-i18n-id.js?v=6"></script>
 <script src="shortcuts.generated.js?v=12"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=26"></script>
@@ -828,6 +827,14 @@ killershell /version</code></pre>
     Object.keys(window.KS_SHORTCUT_META.categories).forEach(function (category) {
       CAT_LABEL[category.toLowerCase()] = guideText(window.KS_SHORTCUT_META.categories[category]);
     });
+    // The color legend uses the same category names, in sentence case. English is already in the page.
+    var language = guideLanguage();
+    document.querySelectorAll('.kb-legend span').forEach(function (entry) {
+      var swatch = entry.querySelector('i'), category = swatch.getAttribute('style').match(/--kc-(\w+)/)[1];
+      if (!entry.dataset.en) entry.dataset.en = entry.textContent;
+      var name = language === 'en' ? entry.dataset.en : CAT_LABEL[category];
+      swatch.nextSibling.data = name.charAt(0) + (language === 'en' ? name.slice(1) : name.slice(1).toLocaleLowerCase(language));
+    });
     if (!kbBuilt) return;
     Object.keys(scopeBtns).forEach(function (scope) { scopeBtns[scope].textContent = SCOPE_LABEL[scope]; });
     layerBtns.base.textContent = uiText('site_kb_base', 'BASE');
@@ -894,6 +901,7 @@ killershell /version</code></pre>
           el.appendChild(capEl);
           var actEl = document.createElement('div');
           actEl.className = 'act';
+          actEl.dir = 'auto';   // a shortened caption keeps its beginning in Arabic and in English alike
           var barEl = document.createElement('div');
           barEl.className = 'bar';
           el.appendChild(actEl);
@@ -955,6 +963,15 @@ killershell /version</code></pre>
     buildLayerButtons();
     buildBoard();
     localizeKeyboard();
+    new ResizeObserver(fitBoard).observe(document.getElementById('kbBoard').parentNode);
+  }
+
+  // Scale the board down to the column width, so a phone shows the whole keyboard.
+  function fitBoard(){
+    var board = document.getElementById('kbBoard'), wrap = board.parentNode;
+    board.style.transform = ''; wrap.style.height = '';
+    var s = wrap.clientWidth / board.offsetWidth;
+    if (s < 1) { board.style.transform = 'scale(' + s + ')'; wrap.style.height = (board.offsetHeight * s + 6) + 'px'; }
   }
 
   var listBtn = document.getElementById('ksListBtn'), kbBtn = document.getElementById('ksKbBtn');
