@@ -183,9 +183,24 @@ namespace KillerShell.Desktop
 
         internal static void Rename(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
         {
+            if (icons.Count(icon => icon.IsFile) > 1) { RenameSeveral(desk, icons); return; }
             if (icons.FirstOrDefault(icon => icon.IsFile)?.Item.Path is not { } path) return;
             if (AskForName(desk, path) is { } renamed && !string.Equals(path, renamed, StringComparison.Ordinal))
                 MainWindow.Undoable.Push(UndoKind.Rename, [FileChange.Moved(path, renamed, Directory.Exists(renamed))]);
+        }
+
+        private static void RenameSeveral(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
+        {
+            List<BatchItem> items = [.. icons.Where(icon => icon.IsFile).Select(icon => new BatchItem(icon.Item.Path, icon.IsDirectory))];
+            IReadOnlyList<string>? names = null;
+            Ask(() => names = RenameDialog.ForSeveral(desk, items, path => File.Exists(path) || Directory.Exists(path)));
+            if (names == null) return;
+            var result = BatchRename.Run(items, names, FileOps.Rename);
+            foreach (var change in result.Changes) { Nicknames.Move(change.From, change.To); Desks.Renamed(change.From, change.To); }
+            MainWindow.Undoable.Push(UndoKind.Rename, result.Changes);
+            Desks.Ask();
+            if (result.Succeeded == 0 && result.Failed.Count > 0) Say(desk, string.Format(Text("Str_Status_RenameFailed"), MainWindow.LocReason(result.Failed[0].Error)), "");
+            else Report(desk, result);
         }
 
         private static string? AskForName(DeskWindow desk, string path)
@@ -216,8 +231,8 @@ namespace KillerShell.Desktop
             if (MainWindow.Undoable.Take() is not { } step) return;
             var result = FileOpDialog.Undo(desk, step, MainWindow.Bin);
             if (result.Canceled && result.Changes.Count > 0) MainWindow.Undoable.Push(step.Kind, result.Changes);
-            if (step.Kind == UndoKind.Rename && result.Succeeded > 0)
-                foreach (var change in step.Changes) { Nicknames.Move(change.To, change.From); Desks.Renamed(change.To, change.From); }
+            if (step.Kind == UndoKind.Rename)
+                foreach (var change in FileUndo.WentBack(step, result)) {Nicknames.Move(change.To, change.From); Desks.Renamed(change.To, change.From); }
             Desks.Ask();
             if (result.Failed.Count > 0) Say(desk, string.Format(Text("Str_Status_UndoPartly"), result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0")), "");
         }

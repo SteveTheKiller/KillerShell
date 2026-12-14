@@ -185,16 +185,29 @@ namespace KillerShell.Shell
         }
 
         // ── Rename ───────────────────────────────────────────────
-        /// <summary>Renames one entry. A folder takes everything under it with it.</summary>
-        internal async Task ArchiveRename(string virtualPath)
+        /// <summary>Renames entries. A folder takes everything under it with it. Several get one name and a number each.</summary>
+        internal async Task ArchiveRename(List<string> virtualPaths)
         {
             if (RefuseDemoArchiveWrite()) return;
-            if (!ArchiveProvider.TrySplit(virtualPath, out string archivePath, out string entry)
+            if (!ArchiveProvider.TrySplit(virtualPaths[0], out string archivePath, out string entry)
                 || entry.Length == 0) return;
 
             if (!ArchiveWriter.CanWrite(archivePath))
             {
                 SetTabStatusKey(_active, "Str_Status_ArchiveReadOnly");
+                return;
+            }
+
+            var tab = _active;
+            if (virtualPaths.Count > 1)
+            {
+                var items = Listed(virtualPaths);   // FileCommands.cs
+                var there = new HashSet<string>(tab.Results.Select(row => row.FilePath), StringComparer.OrdinalIgnoreCase);
+                if (RenameDialog.ForSeveral(this, items, there.Contains) is not { } names) return;
+                var renames = items.Select((item, i) => (ArchiveProvider.TrySplit(item.Path, out _, out string from) ? from : string.Empty, names[i])).ToList();
+                var all = FileOpDialog.RewriteArchive(this, (progress, ct) => ArchiveWriter.Rename(archivePath, renames, progress, ct));
+                ReportArchive(tab, all, "Str_Status_OpDone", items.Count.ToString("N0"));
+                if (all.Ok) await RelistArchive(tab);
                 return;
             }
 
@@ -205,7 +218,6 @@ namespace KillerShell.Shell
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 
-            var tab = _active;
             string newName = dlg.NewName;
             var r = FileOpDialog.RewriteArchive(this,
                 (progress, ct) => ArchiveWriter.Rename(archivePath, entry, newName, progress, ct));

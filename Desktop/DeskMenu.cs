@@ -50,7 +50,7 @@ namespace KillerShell.Desktop
                 Act("cut", 0xE8C6, "Str_Menu_Cut", "Str_Card_Cut", "Ctrl+X", () => DeskCommands.Copy(desk, icons, cut: true)),
                 Act("copy", 0xE8C8, "Str_Menu_Copy", "Str_Card_Copy", "Ctrl+C", () => DeskCommands.Copy(desk, icons, cut: false)),
                 Act("copypath", 0xE8C8, "Str_Menu_CopyPath", null, "Ctrl+Shift+C", () => DeskCommands.CopyPath(desk, icons)),
-                Act("rename", 0xE8AC, "Str_Menu_Rename", "Str_Card_Rename", "F2", () => DeskCommands.Rename(desk, icons), one),
+                Act("rename", 0xE8AC, "Str_Menu_Rename", "Str_Card_Rename", "F2", () => DeskCommands.Rename(desk, icons)),
                 Act("properties", 0xE946, "Str_Menu_Properties", null, "Alt+Enter", () => DeskCommands.Properties(desk, icons), one),
                 Act("shellmenu", 0xE712, "Str_Menu_ShellMenu", null, "Shift+F10", () => DeskCommands.WindowsMenu(desk, icons)),
             ]));

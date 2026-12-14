@@ -80,6 +80,13 @@ namespace KillerShell.Services
             return result;
         }
 
+        /// <summary>The moves an undo took back, in the order it did, for what has to follow a name back.</summary>
+        internal static IEnumerable<FileChange> WentBack(UndoStep step, FileOpResult undone)
+        {
+            var back = new HashSet<string>(undone.SucceededTargets, StringComparer.OrdinalIgnoreCase);
+            return step.Changes.Where(change => change.Kind == ChangeKind.Moved && back.Contains(change.From)).Reverse();
+        }
+
         private static void RecycleCopies(List<FileChange> copies, List<FileChange> made, Func<IReadOnlyList<string>, FileOpResult> recycle, FileOpResult result)
         {
             if (copies.Count == 0) return;

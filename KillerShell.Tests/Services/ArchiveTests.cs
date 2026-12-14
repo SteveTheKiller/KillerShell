@@ -280,6 +280,27 @@ namespace KillerShell.Tests.Services
         }
 
         [Fact]
+        public void ZipRename_SeveralAtOnceCanTradeNames()
+        {
+            string path = CreateCaseArchive(".zip", "Trip (1).jpg", "Trip (2).jpg", "album/a.jpg", "other.txt");
+            try
+            {
+                var result = ArchiveWriter.Rename(path, [("Trip (2).jpg", "Trip (1).jpg"), ("Trip (1).jpg", "Trip (2).jpg"), ("album", "Trip (3)")], null, CancellationToken.None);
+
+                Assert.True(result.Ok, result.ErrorDetail ?? result.ErrorKey);
+                using (var zip = ZipFile.OpenRead(path))
+                    Assert.Equal(["Trip (2).jpg", "Trip (1).jpg", "Trip (3)/a.jpg", "other.txt"], zip.Entries.Select(entry => entry.FullName));
+
+                var taken = ArchiveWriter.Rename(path, [("Trip (1).jpg", "x.jpg"), ("Trip (2).jpg", "other.txt")], null, CancellationToken.None);
+                Assert.Equal("Str_Status_ArchiveNameTaken", taken.ErrorKey);
+            }
+            finally
+            {
+                Directory.Delete(Path.GetDirectoryName(path)!, true);
+            }
+        }
+
+        [Fact]
         public void ZipRename_LoneCaseOnlyRenameStaysExtractable()
         {
             string path = CreateCaseArchive(".zip", "b.txt", "c.txt");

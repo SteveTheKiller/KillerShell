@@ -35,8 +35,8 @@ namespace KillerShell.Shell
             if (result.Canceled && result.Changes.Count > 0) Undoable.Push(step.Kind, result.Changes);
 
             // A nickname followed its item to the new name, and follows it back.
-            if (step.Kind == UndoKind.Rename && result.Succeeded > 0)
-                foreach (var change in step.Changes) Nicknames.Move(change.To, change.From);
+            if (step.Kind == UndoKind.Rename)
+                foreach (var change in FileUndo.WentBack(step, result)) Nicknames.Move(change.To, change.From);
 
             _ = RefreshTreeAsync();       // FolderTree.cs
             var places = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { RecycleBin };

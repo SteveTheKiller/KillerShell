@@ -1,8 +1,12 @@
 using KillerShell.Controls;
+using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Input;
 
+using KillerShell.Services;
 using KillerShell.Shell;
 
 namespace KillerShell
@@ -37,6 +41,21 @@ namespace KillerShell
             dlg.PromptText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, "Str_Fo_NewFileTitle");
             dlg.OkButton.SetResourceReference(ContentProperty, "Str_Btn_Create");
             return dlg;
+        }
+
+        /// <summary>
+        /// Asks for one name for several items, showing the first of the numbered names it makes. Returns all of them, or null when
+        /// it was canceled.
+        /// </summary>
+        internal static IReadOnlyList<string>? ForSeveral(Window owner, IReadOnlyList<BatchItem> items, Func<string, bool> exists)
+        {
+            const int shown = 3;
+            var dlg = new RenameDialog(BatchRename.StemOf(items[0])) { Owner = owner, _selectAll = true };
+            dlg.PreviewText.Visibility = Visibility.Visible;
+            dlg.NameBox.TextChanged += (_, _) => dlg.PreviewText.Text = dlg.NewName.Length == 0 ? string.Empty
+                : string.Join(", ", BatchRename.Names(items, dlg.NewName, exists).Take(shown).Select(BidiText.Isolate)) + (items.Count > shown ? ", ..." : string.Empty);
+            dlg.ShowDialog();
+            return dlg.Confirmed ? [.. BatchRename.Names(items, dlg.NewName, exists)] : null;
         }
 
         public RenameDialog(string currentName)

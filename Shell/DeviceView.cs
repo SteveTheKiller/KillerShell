@@ -330,6 +330,18 @@ namespace KillerShell.Shell
             await ListAgain([DevicePath.ParentOf(path)!]);
         }
 
+        private async Task RenameSeveralOnDevice(List<string> paths)
+        {
+            var tab = _active;
+            if (!paths.All(DevicePath.IsItem)) { SetTabStatusKey(tab, "Str_Status_OpFailed"); return; }
+            var items = Listed(paths);   // FileCommands.cs
+            var there = new HashSet<string>(tab.Results.Select(row => row.FilePath), StringComparer.OrdinalIgnoreCase);
+            if (RenameDialog.ForSeveral(this, items, there.Contains) is not { } names) return;
+            var result = await Task.Run(() => BatchRename.Run(items, names, Devices.Rename));
+            await ListAgain([DevicePath.ParentOf(paths[0])!]);
+            ReportRenamed(result, tab);
+        }
+
         private async Task NewFolderOnDevice()
         {
             var tab = _active;

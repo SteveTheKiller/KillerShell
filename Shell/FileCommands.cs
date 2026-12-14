@@ -297,12 +297,42 @@ namespace KillerShell.Shell
         {
             // Same reason as DeleteSelection: an archive entry is not on disk, so it has to be
             // routed before SelectedPaths() filters it away (ArchiveEdit.cs).
-            if (ArchiveSelection() is { Count: > 0 } inArchive) { _ = ArchiveRename(inArchive[0]); return; }
-            if (DeviceSelection() is { Count: > 0 } onDevice) { _ = RenameOnDevice(onDevice[0]); return; }   // DeviceView.cs
+            if (ArchiveSelection() is { Count: > 0 } inArchive) { _ = ArchiveRename(inArchive); return; }
+            if (DeviceSelection() is { Count: > 0 } onDevice)   // DeviceView.cs
+            {
+                _ = onDevice.Count == 1 ? RenameOnDevice(onDevice[0]) : RenameSeveralOnDevice(onDevice);
+                return;
+            }
 
-            string? p = MovablePaths().FirstOrDefault();
-            if (p == null) return;
-            RenamePath(p);
+            var paths = MovablePaths();
+            if (paths.Count == 1) RenamePath(paths[0]);
+            else if (paths.Count > 1) RenameSeveral(paths);
+        }
+
+        /// <summary>One name for all of them, numbered in the order they are listed (Services/BatchRename.cs), and one thing to undo.</summary>
+        private void RenameSeveral(List<string> paths)
+        {
+            var items = Listed(paths);
+            if (RenameDialog.ForSeveral(this, items, path => File.Exists(path) || Directory.Exists(path)) is not { } names) return;
+
+            var result = BatchRename.Run(items, names, FileOps.Rename);
+            foreach (var change in result.Changes) Nicknames.Move(change.From, change.To);
+            Undoable.Push(UndoKind.Rename, result.Changes);
+            ReportRenamed(result, _active);
+            _ = RefreshAfterFileOp();
+        }
+
+        private void ReportRenamed(FileOpResult result, SearchTab tab)
+        {
+            if (result.Succeeded == 0 && result.Failed.Count > 0) SetTabStatusKey(tab, "Str_Status_RenameFailed", LocReason(result.Failed[0].Error));
+            else ReportResult(result, tab);
+        }
+
+        /// <summary>The same items from top to bottom as the list shows them. A selection is in the order it was clicked.</summary>
+        private List<BatchItem> Listed(List<string> paths)
+        {
+            var picked = new HashSet<string>(paths, StringComparer.OrdinalIgnoreCase);
+            return [.. Pane.ResultsList.Items.OfType<SearchResult>().Where(row => picked.Contains(row.FilePath)).Select(row => new BatchItem(row.FilePath, row.IsDirectory))];
         }
 
         private void RenamePath(string path)

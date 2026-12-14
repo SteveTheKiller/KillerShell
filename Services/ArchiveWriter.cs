@@ -545,21 +545,32 @@ namespace KillerShell.Services
         internal static ArchiveWriteResult Rename(string archivePath, string entryPath, string newName,
                                                   Action<int, int, string>? progress,
                                                   CancellationToken ct)
+            => Rename(archivePath, [(entryPath, newName)], progress, ct);
+
+        /// <summary>
+        /// Renames several entries in one rewrite. They are all in one folder, and they can trade names with each other, because
+        /// every new name is given at once.
+        /// </summary>
+        internal static ArchiveWriteResult Rename(string archivePath, IReadOnlyList<(string Entry, string NewName)> renames,
+                                                  Action<int, int, string>? progress,
+                                                  CancellationToken ct)
         {
             var result = new ArchiveWriteResult();
             if (!Precheck(archivePath, result)) return result;
 
-            if (!IsLegalLeafName(newName)) { result.ErrorKey = "Str_Status_ArchiveBadName"; return result; }
+            var paths = new List<(string Old, string New)>();
+            foreach (var (entryPath, newName) in renames)
+            {
+                if (!IsLegalLeafName(newName)) { result.ErrorKey = "Str_Status_ArchiveBadName"; return result; }
 
-            string oldPath = NormalizeExisting(entryPath);
-            if (oldPath.Length == 0) { result.ErrorKey = "Str_Status_ArchiveEntryGone"; return result; }
+                string oldPath = NormalizeExisting(entryPath);
+                if (oldPath.Length == 0) { result.ErrorKey = "Str_Status_ArchiveEntryGone"; return result; }
 
-            int slash = oldPath.LastIndexOf('/');
-            string parent  = slash < 0 ? "" : oldPath[..(slash + 1)];
-            string newPath = parent + newName.Trim();
-
-            // A genuine no-op, not a case-only rename: those are real and have to go through.
-            if (string.Equals(newPath, oldPath, StringComparison.Ordinal))
+                // A genuine no-op, not a case-only rename: those are real and have to go through.
+                string newPath = oldPath[..(oldPath.LastIndexOf('/') + 1)] + newName.Trim();
+                if (!string.Equals(newPath, oldPath, StringComparison.Ordinal)) paths.Add((oldPath, newPath));
+            }
+            if (paths.Count == 0)
             {
                 result.Ok = true;
                 return result;
@@ -580,10 +591,10 @@ namespace KillerShell.Services
             // renamed are left out, so a lone case-only rename still goes through.
             foreach (string n in existing)
             {
-                if (n.Equals(oldPath, StringComparison.Ordinal)
-                    || n.StartsWith(oldPath + "/", StringComparison.Ordinal)) continue;
-                if (n.Equals(newPath, StringComparison.OrdinalIgnoreCase)
-                    || n.StartsWith(newPath + "/", StringComparison.OrdinalIgnoreCase))
+                if (paths.Any(p => n.Equals(p.Old, StringComparison.Ordinal)
+                                   || n.StartsWith(p.Old + "/", StringComparison.Ordinal))) continue;
+                if (paths.Any(p => n.Equals(p.New, StringComparison.OrdinalIgnoreCase)
+                                   || n.StartsWith(p.New + "/", StringComparison.OrdinalIgnoreCase)))
                 {
                     result.ErrorKey = "Str_Status_ArchiveNameTaken";
                     return result;
@@ -596,16 +607,19 @@ namespace KillerShell.Services
                 string norm = NormalizeExisting(raw);
                 bool trailing = raw.EndsWith("/", StringComparison.Ordinal);
 
-                if (norm.Equals(oldPath, StringComparison.Ordinal))
+                foreach (var (oldPath, newPath) in paths)
                 {
-                    moved++;
-                    return trailing ? newPath + "/" : newPath;
-                }
-                if (norm.StartsWith(oldPath + "/", StringComparison.Ordinal))
-                {
-                    moved++;
-                    string tail = norm[oldPath.Length..];   // keeps its leading '/'
-                    return trailing ? newPath + tail + "/" : newPath + tail;
+                    if (norm.Equals(oldPath, StringComparison.Ordinal))
+                    {
+                        moved++;
+                        return trailing ? newPath + "/" : newPath;
+                    }
+                    if (norm.StartsWith(oldPath + "/", StringComparison.Ordinal))
+                    {
+                        moved++;
+                        string tail = norm[oldPath.Length..];   // keeps its leading '/'
+                        return trailing ? newPath + tail + "/" : newPath + tail;
+                    }
                 }
                 return raw;
             }, null, progress, result, ct);
