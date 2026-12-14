@@ -16,20 +16,22 @@
     <docsUrl>https://github.com/SteveTheKiller/KillerShell/blob/main/README.md</docsUrl>
     <bugTrackerUrl>https://github.com/SteveTheKiller/KillerShell/issues</bugTrackerUrl>
     <tags>file-manager explorer powershell terminal editor sysadmin portable</tags>
-    <summary>Open-source Windows toolkit with a dual-pane file manager, terminal, text editor, powerful search and system administration tools.</summary>
+    <summary>Open-source file manager for Windows with tiled panes, a terminal, a text editor, file search, system administration tools and an optional taskbar and desktop.</summary>
     <description>Free and open-source Windows shell for power users. A file browser, terminal, text editor, search engine and administration toolkit share one window, one tab strip and one set of keys. No agent, no account, no separate runtime installer.
 
-- Browse folders in list, icon or details view with tabs, favorites, a folder tree, live filesystem updates and two panes arranged side by side or stacked
+- Browse folders in list, icon or details view with tabs, bookmarks, a folder tree, live filesystem updates and panes you tile by dragging tabs
+- Turn on a KillerShell taskbar and desktop, with a menu of every app on the PC, live window previews and the system tray
+- Open the Recycle Bin, network computers, phones and cameras in a tab, and read PDF, Word, Excel and text files without opening them
 - Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches and HTML or CSV export
 - Open PowerShell, Windows PowerShell, CMD, WSL or a custom terminal profile in the current folder, track its working directory live, and edit the themed PowerShell or Bash prompt, or your real PowerShell profile
 - Edit text with syntax highlighting, find, go to line, undo/redo, encoding and line-ending preservation, indentation controls and a dedicated font setting
-- Copy, move, rename, recycle, permanently delete and drag files to or from Explorer, with asynchronous progress and Replace, Skip or Keep both collision handling
+- Copy, move, recycle, permanently delete and drag files to or from Explorer, with pause, undo and redo, renaming of several files at once, and Replace, Skip or Keep both when a name is taken
 - Browse and extract ZIP, TAR, TAR.GZ, TGZ and GZ archives; edit ZIP contents without changing the original when a rewrite is canceled
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart and elevation where needed
 - Monitor CPU, RAM, disks, networks and GPUs with live graphs and per-core CPU history
-- Use the built-in Event Viewer, Registry Editor and Storage Analyzer without leaving the tab strip
+- Use the built-in Event Viewer, Registry Editor, Storage Analyzer and PC Settings without leaving the tab strip
 - A read-only command-line mode returns JSON for files, search, processes, services, events, registry, drives and SHA-256 hashes, and KillerMCP uses the installed app to inspect a machine without changing it
-- Keyboard-first operation using familiar Explorer keys plus F7 edit, F8 shell, F9 processes, Shift+F4 storage, Shift+F11 performance, Ctrl+Shift+P split and F1 for the complete shortcut overlay
+- Keyboard-first operation using familiar Explorer keys plus Ctrl+K tool search, F7 edit, F8 shell, F9 processes, F11 compact mode, Shift+F4 storage, Shift+F11 performance and F1 for the complete shortcut overlay
 - Fourteen themes including a full 98SE recreation; Dark, Light, Black, 98SE and Trash Polka each carry eight accent colors for 49 looks in all
 - Localized in twenty-eight languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, switchable live, with English fallback for incomplete translations
 - One self-contained Windows EXE, no runtime install; runs portable, self-installs per-user without UAC, or machine-wide with UAC, and /silent supports scripted deployment

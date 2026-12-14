@@ -10,18 +10,20 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 
 ## Features
 
-- Browse folders in list, icon, or details view with tabs, favorites, a folder tree, and live filesystem updates
+- Browse folders in list, icon, or details view with tabs, bookmarks, a folder tree, and live filesystem updates
 - Drag a tab to a pane's edge to tile the window into halves, quarters, or three over one, with the layout restored at the next start
+- Turn on a KillerShell taskbar and desktop, with a menu of every app on the PC, live window previews, and the system tray
+- Open the Recycle Bin, network computers, phones, and cameras in a tab, and read PDF, Word, Excel, and text files without opening them
 - Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches, and HTML, CSV, or plain-text export
 - Use saved terminal profiles for PowerShell, CMD, WSL, or custom commands, choose a default shell, and track its working folder live; edit the themed PowerShell or Bash prompt, or your PowerShell profile
 - Browse installed WSL distributions, pin Linux folders, and open a terminal in the selected Linux directory
 - Edit text with syntax highlighting, find, go to line, undo/redo, encoding and line-ending preservation, indentation controls, and a dedicated font setting
-- Copy, move, rename, recycle, permanently delete, and drag files to or from Explorer, with asynchronous progress and Replace, Skip, or Keep both collision handling
+- Copy, move, recycle, permanently delete, and drag files to or from Explorer, with pause, undo and redo, renaming of several files at once, and Replace, Skip, or Keep both when a name is taken
 - Browse and extract ZIP, TAR, TAR.GZ, TGZ, and GZ archives; edit ZIP contents without changing the original when a rewrite is canceled
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart, and elevation where needed
 - Monitor CPU, RAM, disks, networks, and GPUs with live graphs and per-core CPU history
-- Use the built-in Event Viewer, Registry Editor, and Storage Analyzer without leaving the tab strip
-- Keyboard-first operation using familiar Explorer keys plus F7 edit, F8 shell, F9 processes, Shift+F4 storage, Shift+F11 performance, Ctrl+Shift+P split, and F1 for the complete shortcut overlay
+- Use the built-in Event Viewer, Registry Editor, Storage Analyzer, and PC Settings without leaving the tab strip
+- Keyboard-first operation using familiar Explorer keys plus Ctrl+K tool search, F7 edit, F8 shell, F9 processes, F11 compact mode, Shift+F4 storage, Shift+F11 performance, and F1 for the complete shortcut overlay
 - Read-only JSON CLI queries for files, processes, services, event logs, registry keys, drives, and folder sizes; run `KillerShell --cli --help` for commands
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
 - Localized in 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, with live switching and English fallback for incomplete translations
