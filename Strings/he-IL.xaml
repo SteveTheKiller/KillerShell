@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">הפעולה מחליפה את העותק ב-Program Files. כל עותק פרטי של החשבון הזה יוסר כדי ש-KillerShell יופיע פעם אחת בלבד. ההגדרות וההפעלה השמורה נשמרות.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">קיצור דרך בשולחן העבודה</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">התקנה לכל המשתמשים (נדרשת הרשאת מנהל)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">העותק הזה של KillerShell אינו חתום, ולכן אי אפשר להתקין אותו לכל המשתמשים. יש להשתמש בגרסה חתומה, או להתקין אותו רק עבורך.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell כבר מותקן לכל המשתמשים במחשב הזה, ולכן הפעולה תעדכן את אותו עותק. Windows תבקש אישור.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">ההתקנה בוטלה</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">להוריד ולהתקין את {0} {1}?</sys:String>

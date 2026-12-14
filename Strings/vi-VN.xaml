@@ -155,6 +155,7 @@
   <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Thao tác này sẽ thay thế bản sao trong Program Files. Mọi bản sao riêng cho người dùng của tài khoản này sẽ bị xóa để KillerShell chỉ xuất hiện một lần. Các cài đặt và phiên đã lưu của bạn sẽ được giữ nguyên.</sys:String>
   <sys:String x:Key="Str_Chk_Desktop">Lối tắt trên màn hình nền</sys:String>
   <sys:String x:Key="Str_Chk_AllUsers">Cài đặt cho tất cả người dùng (cần quyền quản trị)</sys:String>
+  <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Bản KillerShell này chưa được ký, nên không thể cài đặt cho tất cả người dùng. Hãy dùng bản phát hành đã ký, hoặc chỉ cài đặt cho riêng bạn.</sys:String>
   <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell đã được cài đặt cho tất cả người dùng trên PC này, vì vậy thao tác này sẽ cập nhật bản đó. Windows sẽ yêu cầu cấp quyền.</sys:String>
   <sys:String x:Key="Str_St_InstallCanceled">Đã hủy cài đặt</sys:String>
   <sys:String x:Key="Str_About_UpdateHeading">Tải xuống và cài đặt {0} {1}?</sys:String>

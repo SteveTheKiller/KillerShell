@@ -242,6 +242,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Kopia w Program Files zostanie zastąpiona. Oddzielna kopia użytkownika dla tego konta zostanie usunięta, aby KillerShell pojawiał się tylko raz. Ustawienia i zapisana sesja zostaną zachowane.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Skrót na pulpicie</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Zainstaluj dla wszystkich użytkowników (wymaga administratora)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Ta kopia programu KillerShell nie jest podpisana, więc nie można jej zainstalować dla wszystkich użytkowników. Użyj podpisanego wydania lub zainstaluj ją tylko dla siebie.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell jest już zainstalowany dla wszystkich użytkowników tego komputera, więc ta kopia zostanie zaktualizowana. System Windows poprosi o pozwolenie.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Instalacja anulowana</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Pobrać i zainstalować {0} {1}?</sys:String>

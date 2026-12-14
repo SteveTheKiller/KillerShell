@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">این کار نسخه موجود در Program Files را جایگزین می‌کند. هر نسخه مخصوص این حساب حذف می‌شود تا KillerShell فقط یک بار نمایش داده شود. تنظیمات و نشست ذخیره‌شده شما حفظ می‌شود.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">میان‌بر روی میز کار</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">نصب برای همه کاربران (نیازمند مدیر)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">این نسخه از KillerShell امضا نشده است، بنابراین نمی‌توان آن را برای همه کاربران نصب کرد. از یک نسخه امضاشده استفاده کنید یا آن را فقط برای خودتان نصب کنید.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell از قبل برای همه کاربران این رایانه نصب شده است، بنابراین همان نسخه به‌روزرسانی می‌شود. Windows اجازه خواهد خواست.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">نصب لغو شد</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} دانلود و نصب شود؟</sys:String>

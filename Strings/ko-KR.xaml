@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Program Files에 있는 사본을 교체합니다. KillerShell이 한 번만 표시되도록 이 계정의 사용자별 사본은 제거됩니다. 설정과 저장된 세션은 유지됩니다.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">바탕 화면 바로 가기</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">모든 사용자용으로 설치(관리자 권한 필요)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">이 KillerShell 사본은 서명되지 않아 모든 사용자용으로 설치할 수 없습니다. 서명된 릴리스를 사용하거나 현재 사용자용으로만 설치하세요.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell이 이미 이 PC의 모든 사용자용으로 설치되어 있으므로 해당 사본을 업데이트합니다. Windows에서 권한을 요청합니다.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">설치가 취소되었습니다</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1}을(를) 다운로드하여 설치하시겠습니까?</sys:String>

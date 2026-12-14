@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Ini menggantikan salinan di Program Files. Salinan per pengguna untuk akun ini dihapus agar KillerShell hanya muncul sekali. Pengaturan dan sesi tersimpan Anda tetap dipertahankan.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Pintasan desktop</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Instal untuk semua pengguna (perlu Admin)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Salinan KillerShell ini tidak ditandatangani, jadi tidak bisa diinstal untuk semua pengguna. Gunakan rilis yang ditandatangani, atau instal hanya untuk Anda sendiri.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell sudah terinstal untuk semua pengguna di PC ini, jadi salinan itu yang akan diperbarui. Windows akan meminta izin.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Instalasi dibatalkan</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Unduh dan instal {0} {1}?</sys:String>

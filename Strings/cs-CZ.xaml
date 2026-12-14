@@ -134,6 +134,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Tím se nahradí kopie v Program Files. Samostatná uživatelská kopie pro tento účet bude odebrána, aby se KillerShell zobrazoval pouze jednou. Nastavení a uložená relace zůstanou zachovány.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Zástupce na ploše</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Nainstalovat pro všechny uživatele (vyžaduje správce)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Tato kopie KillerShellu není podepsaná, takže ji nelze nainstalovat pro všechny uživatele. Použijte podepsané vydání, nebo ji nainstalujte jen pro sebe.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell je na tomto PC už nainstalovaný pro všechny uživatele, takže se aktualizuje tato kopie. Windows si vyžádají oprávnění.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Instalace zrušena</sys:String>
     <sys:String x:Key="Str_Dlg_QuitMsg">Ukončit KillerShell?</sys:String>

@@ -134,6 +134,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Program Files 内のコピーを置き換えます。KillerShell が重複表示されないよう、このアカウントの個別ユーザーコピーは削除されます。設定と保存済みセッションは維持されます。</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">デスクトップにショートカット</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">すべてのユーザーにインストール (管理者権限が必要)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">この KillerShell のコピーは署名されていないため、すべてのユーザー向けにはインストールできません。署名済みのリリースを使うか、自分専用にインストールしてください。</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell はこの PC にすべてのユーザー向けでインストール済みのため、そのコピーが更新されます。Windows が許可を求めます。</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">インストールを中止しました</sys:String>
     <sys:String x:Key="Str_Dlg_QuitMsg">KillerShell を終了しますか?</sys:String>

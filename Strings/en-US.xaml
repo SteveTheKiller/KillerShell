@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">This replaces the copy in Program Files. Any per-user copy for this account is removed so KillerShell appears only once. Your settings and saved session are kept.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Desktop shortcut</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Install for all users (Admin required)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">This copy of KillerShell isn't signed, so it can't be installed for all users. Use a signed release, or install it just for yourself.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell is already installed for all users on this PC, so this will update that copy. Windows will ask for permission.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Install canceled</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Download and install {0} {1}?</sys:String>

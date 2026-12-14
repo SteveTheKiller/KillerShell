@@ -108,6 +108,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Program Files içindeki kopya değiştirilir. KillerShell’in yalnızca bir kez görünmesi için bu hesaba ait ayrı kullanıcı kopyası kaldırılır. Ayarlarınız ve kaydedilmiş oturumunuz korunur.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Masaüstü kısayolu</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Tüm kullanıcılar için kur (Yönetici gerekir)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">KillerShell'in bu kopyası imzalı değil, bu nedenle tüm kullanıcılar için kurulamaz. İmzalı bir sürüm kullanın veya yalnızca kendiniz için kurun.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell bu bilgisayarda zaten tüm kullanıcılar için kurulu, bu nedenle o kopya güncellenecek. Windows izin isteyecek.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Kurulum iptal edildi</sys:String>
     <sys:String x:Key="Str_Dlg_QuitMsg">KillerShell kapatılsın mı?</sys:String>

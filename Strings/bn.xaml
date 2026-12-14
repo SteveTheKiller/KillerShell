@@ -108,6 +108,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">এটি Program Files-এর কপিটি প্রতিস্থাপন করবে। KillerShell যেন একবারই দেখা যায়, তাই এই অ্যাকাউন্টের আলাদা ব্যবহারকারী কপি সরানো হবে। আপনার সেটিংস ও সংরক্ষিত সেশন রাখা হবে।</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">ডেস্কটপ শর্টকাট</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">সব ব্যবহারকারীর জন্য ইনস্টল করুন (অ্যাডমিন প্রয়োজন)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">KillerShell-এর এই কপিটি স্বাক্ষরিত নয়, তাই এটি সব ব্যবহারকারীর জন্য ইনস্টল করা যাবে না। একটি স্বাক্ষরিত রিলিজ ব্যবহার করুন, অথবা শুধু নিজের জন্য ইনস্টল করুন।</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell ইতিমধ্যেই এই পিসির সব ব্যবহারকারীর জন্য ইনস্টল করা আছে, তাই সেই কপিটিই হালনাগাদ হবে। Windows অনুমতি চাইবে।</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">ইনস্টল বাতিল হয়েছে</sys:String>
     <sys:String x:Key="Str_Dlg_QuitMsg">KillerShell বন্ধ করবেন?</sys:String>

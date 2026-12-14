@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">یہ Program Files میں موجود کاپی کو بدل دیتا ہے۔ اس اکاؤنٹ کی فی صارف کوئی بھی کاپی ہٹا دی جاتی ہے تاکہ KillerShell صرف ایک بار نظر آئے۔ آپ کی ترتیبات اور محفوظ کردہ سیشن برقرار رہتے ہیں۔</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">ڈیسک ٹاپ شارٹ کٹ</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">تمام صارفین کے لیے انسٹال کریں (ایڈمن درکار)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">KillerShell کی یہ کاپی دستخط شدہ نہیں ہے، اس لیے اسے تمام صارفین کے لیے انسٹال نہیں کیا جا سکتا۔ دستخط شدہ ریلیز استعمال کریں، یا اسے صرف اپنے لیے انسٹال کریں۔</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell اس پی سی پر تمام صارفین کے لیے پہلے سے انسٹال ہے، اس لیے یہ اسی کاپی کو اپ ڈیٹ کرے گا۔ Windows اجازت مانگے گا۔</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">تنصیب منسوخ کر دی گئی</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} ڈاؤن لوڈ اور انسٹال کریں؟</sys:String>

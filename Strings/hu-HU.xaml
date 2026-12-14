@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Ez lecseréli a Program Files-ban található másolatot. A fiók minden felhasználónkénti másolata eltávolítva, így a KillerShell csak egyszer jelenik meg. A beállítások és a mentett munkamenet megmarad.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Asztali parancsikon</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Telepítés minden felhasználó számára (rendszergazda szükséges)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">A KillerShell ezen példánya nincs aláírva, ezért nem telepíthető minden felhasználó számára. Használjon aláírt kiadást, vagy telepítse csak saját magának.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">A KillerShell már telepítve van ezen a számítógépen minden felhasználó számára, így ez frissíti a másolatot. A Windows engedélyt fog kérni.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Telepítés megszakítva</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Letölti és telepíti a következőt: {0} {1}?</sys:String>

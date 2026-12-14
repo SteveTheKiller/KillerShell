@@ -136,6 +136,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">To zamenja kopijo v Program Files. Kopija za trenutni uporabniški račun se odstrani, da je KillerShell prikazan samo enkrat. Nastavitve in shranjena seja se ohranijo.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Bližnjica na namizju</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Namesti za vse uporabnike (potrebne so skrbniške pravice)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Ta kopija programa KillerShell ni podpisana, zato je ni mogoče namestiti za vse uporabnike. Uporabite podpisano izdajo ali pa jo namestite samo zase.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell je v tem računalniku že nameščen za vse uporabnike, zato se bo posodobila ta kopija. Windows bo zahteval dovoljenje.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Namestitev je preklicana</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Prenesem in namestim {0} {1}?</sys:String>

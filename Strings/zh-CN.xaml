@@ -108,6 +108,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">这会替换 Program Files 中的副本。为确保 KillerShell 只显示一次，此帐户单独安装的用户副本将被删除。设置和已保存的会话会保留。</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">桌面快捷方式</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">为所有用户安装（需要管理员权限）</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">此 KillerShell 副本未签名，因此无法为所有用户安装。请使用已签名的发行版，或仅为自己安装。</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell 已为本电脑上的所有用户安装，因此将更新该副本。Windows 将请求授权。</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">安装已取消</sys:String>
     <sys:String x:Key="Str_Dlg_QuitMsg">退出 KillerShell？</sys:String>

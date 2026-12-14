@@ -629,15 +629,28 @@ namespace KillerShell
             return true;
         }
 
+        /// <summary>Why an all-users install was turned down, or null when it wasn't. The elevated copy can only
+        /// answer with an exit code, and Windows' own text for that number blames a system policy.</summary>
+        internal static string? AllUsersInstallRefusal(bool signed, int exitCode, Func<string, string> words)
+            => !signed ? words("Str_Dlg_UnsignedAllUsers")
+                : exitCode == KillerFamily.Deployment.InstallerExitCodes.SecurityRejected ? words("Str_About_UpdateHelperRefused")
+                : null;
+
         /// <summary>Re-run this exe elevated with /silent and wait for it to finish.</summary>
         private static bool RunElevatedSilentInstall()
         {
             try
             {
+                // Looked at here too, so nobody approves the UAC prompt only to be refused after it.
+                bool signed = Services.CodeSignature.GetSignerInfo().valid;
+                if (AllUsersInstallRefusal(signed, 0, AppMainWindow.LocStatic) is { } unsigned)
+                    throw new System.Security.SecurityException(unsigned);
                 var psi = Services.ElevatedRelaunch.Info(Process.GetCurrentProcess().MainModule!.FileName, "/silent");   // UAC prompt
                 using var p = Process.Start(psi);
                 if (p == null) throw new IOException("The installation helper could not start.");
                 p.WaitForExit();
+                if (AllUsersInstallRefusal(signed, p.ExitCode, AppMainWindow.LocStatic) is { } refused)
+                    throw new System.Security.SecurityException(refused);
                 if (p.ExitCode != 0) throw new System.ComponentModel.Win32Exception(p.ExitCode);
                 return File.Exists(MachineInstallExe);
             }

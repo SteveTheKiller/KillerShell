@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Копію в Program Files буде замінено. Будь-яку копію для цього облікового запису буде видалено, щоб KillerShell відображався лише один раз. Ваші налаштування та збережений сеанс буде збережено.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Ярлик на робочому столі</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Установити для всіх користувачів (потрібні права адміністратора)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Цю копію KillerShell не підписано, тому її не можна встановити для всіх користувачів. Скористайтеся підписаним випуском або встановіть її лише для себе.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell уже встановлено для всіх користувачів на цьому ПК, тому буде оновлено цю копію. Windows запитає дозвіл.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Установлення скасовано</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Завантажити й установити {0} {1}?</sys:String>

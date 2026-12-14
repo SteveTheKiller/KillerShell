@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">يستبدل هذا النسخة الموجودة في Program Files. تتم إزالة أي نسخة خاصة بالمستخدم لهذا الحساب حتى يظهر KillerShell مرة واحدة فقط. يتم الاحتفاظ بإعداداتك وجلستك المحفوظة.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">اختصار على سطح المكتب</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">التثبيت لجميع المستخدمين (يتطلب صلاحيات المسؤول)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">هذه النسخة من KillerShell غير موقعة، لذا لا يمكن تثبيتها لجميع المستخدمين. استخدم إصدارًا موقعًا، أو ثبتها لنفسك فقط.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell مثبت بالفعل لجميع المستخدمين على هذا الكمبيوتر، لذا سيتم تحديث تلك النسخة. سيطلب Windows الإذن.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">تم إلغاء التثبيت</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">هل تريد تنزيل {0} {1} وتثبيته؟</sys:String>

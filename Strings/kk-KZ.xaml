@@ -159,6 +159,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Бұл Program Files ішіндегі көшірмені ауыстырады. KillerShell бір рет қана көрінуі үшін осы тіркелгіге арналған көшірме жойылады. Параметрлеріңіз бен сақталған сеансыңыз сақталады.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Жұмыс үстеліндегі таңбаша</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Барлық пайдаланушыға орнату (әкімші құқығы қажет)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">KillerShell бағдарламасының бұл көшірмесіне қол қойылмаған, сондықтан оны барлық пайдаланушыға орнату мүмкін емес. Қол қойылған шығарылымды пайдаланыңыз немесе тек өзіңізге орнатыңыз.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell бұл компьютерде барлық пайдаланушыға әлдеқашан орнатылған, сондықтан дәл сол көшірме жаңартылады. Windows рұқсат сұрайды.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Орнату болдырылмады</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} жүктеп орнату керек пе?</sys:String>

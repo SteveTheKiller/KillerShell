@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Det här ersätter kopian i Program Files. En eventuell kopia för det här kontot tas bort så att KillerShell bara visas en gång. Dina inställningar och din sparade session behålls.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Genväg på skrivbordet</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Installera för alla användare (kräver administratör)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Den här kopian av KillerShell är inte signerad, så den kan inte installeras för alla användare. Använd en signerad utgåva eller installera den bara för dig själv.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell är redan installerat för alla användare på den här datorn, så den kopian uppdateras. Windows ber om behörighet.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Installationen avbröts</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Ladda ned och installera {0} {1}?</sys:String>

@@ -165,6 +165,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">Dette erstatter kopien i Program Files. Eventuelle kopier per bruker for denne kontoen fjernes, slik at KillerShell bare vises én gang. Innstillingene og den lagrede økten beholdes.</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">Snarvei på skrivebordet</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">Installer for alle brukere (krever administrator)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">Denne kopien av KillerShell er ikke signert, så den kan ikke installeres for alle brukere. Bruk en signert utgave, eller installer den bare for deg selv.</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell er allerede installert for alle brukere på denne PC-en, så dette oppdaterer den kopien. Windows ber om tillatelse.</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">Installasjonen ble avbrutt</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">Laste ned og installere {0} {1}?</sys:String>

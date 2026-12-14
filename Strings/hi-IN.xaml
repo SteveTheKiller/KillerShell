@@ -166,6 +166,7 @@
     <sys:String x:Key="Str_Dlg_UpdateMachineBullets">इससे Program Files की कॉपी बदल जाती है। इस खाते की प्रति-उपयोगकर्ता कॉपी हटा दी जाती है ताकि KillerShell केवल एक बार दिखे। आपकी सेटिंग और सहेजा गया सत्र बने रहते हैं।</sys:String>
     <sys:String x:Key="Str_Chk_Desktop">डेस्कटॉप शॉर्टकट</sys:String>
     <sys:String x:Key="Str_Chk_AllUsers">सभी उपयोगकर्ताओं के लिए इंस्टॉल करें (व्यवस्थापक आवश्यक)</sys:String>
+    <sys:String x:Key="Str_Dlg_UnsignedAllUsers">KillerShell की यह कॉपी हस्ताक्षरित नहीं है, इसलिए इसे सभी उपयोगकर्ताओं के लिए इंस्टॉल नहीं किया जा सकता। हस्ताक्षरित रिलीज़ का उपयोग करें, या इसे केवल अपने लिए इंस्टॉल करें।</sys:String>
     <sys:String x:Key="Str_Dlg_AlreadyAllUsers">KillerShell इस PC पर सभी उपयोगकर्ताओं के लिए पहले से इंस्टॉल है, इसलिए यह उसी कॉपी को अपडेट करेगा। Windows अनुमति माँगेगा।</sys:String>
     <sys:String x:Key="Str_St_InstallCanceled">इंस्टॉलेशन रद्द किया गया</sys:String>
     <sys:String x:Key="Str_About_UpdateHeading">{0} {1} डाउनलोड और इंस्टॉल करें?</sys:String>
