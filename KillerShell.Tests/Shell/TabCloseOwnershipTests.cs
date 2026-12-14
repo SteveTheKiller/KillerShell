@@ -130,7 +130,12 @@ internal sealed class ShellWindowFixture : IDisposable
             ["ShowWhatsNew"] = "0"
         };
         if (extraSettings != null)
-            foreach (var pair in extraSettings) settings[pair.Key] = pair.Value;
+            foreach (var pair in extraSettings)
+            {
+                settings[pair.Key] = pair.Value;
+                // An administrator window reads only its own view settings (WindowViewSettings.cs), and over SSH the tests run in one.
+                settings["WindowView.admin.0." + pair.Key] = pair.Value;
+            }
         ThemeManager.GetSetting = key => settings.TryGetValue(key, out var value) ? value : null;
         ThemeManager.SetSetting = (key, value) => settings[key] = value;
         ThemeManager.Initialize();

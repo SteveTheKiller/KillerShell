@@ -50,6 +50,9 @@ public sealed class BidiTextTests
         Assert.DoesNotContain("Text=\"{Binding NameLabel, Mode=OneWay}\"", tree);
         Assert.DoesNotContain("Text=\"{Binding NameLabel, Mode=OneWay}\"", pane);
         Assert.DoesNotContain("Text=\"{Binding Title}\"", pane);
+        // "78 KB" drew as "KB 78", and a date and its time changed places.
+        foreach (string cell in new[] { "SizeLabel", "ModifiedLabel", "CreatedLabel", "DateTakenLabel" })
+            Assert.DoesNotMatch("Text=\"\\{Binding " + cell + "(, Mode=OneWay)?\\}\"", pane);
     }
 
     // A dot takes its side from its neighbors, so ".bat" in an Arabic sentence drew as "bat." without a mark before it.

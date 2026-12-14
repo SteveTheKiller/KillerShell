@@ -140,27 +140,33 @@ public sealed class FileFactsTests : IDisposable
         Assert.False(row.FactsUnread);
     }
 
-    private string Photo(string name, ushort orientation)
+    private string Photo(string name, ushort orientation) => Media.Photo(Path.Combine(_folder, name), orientation);
+
+    private string Song(string name, string artist) => Media.Song(Path.Combine(_folder, name), artist);
+}
+
+/// <summary>Small files a real reader accepts.</summary>
+internal static class Media
+{
+    internal static string Photo(string path, ushort orientation = 1, int width = 64, int height = 48)
     {
-        string path = Path.Combine(_folder, name);
         var metadata = new BitmapMetadata("jpg");
         metadata.SetQuery("/app1/ifd/{ushort=274}", orientation);
         metadata.SetQuery("/app1/ifd/exif/{ushort=36867}", "2024:05:06 07:08:09");
         var encoder = new JpegBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(64, 48, 96, 96, PixelFormats.Bgr24, null, new byte[64 * 48 * 3], 64 * 3), null, metadata, null));
+        encoder.Frames.Add(BitmapFrame.Create(BitmapSource.Create(width, height, 96, 96, PixelFormats.Bgr24, null, new byte[width * height * 3], width * 3), null, metadata, null));
         using var output = File.Create(path);
         encoder.Save(output);
         return path;
     }
 
     /// <summary>An ID3 tag with an artist and five seconds of silent MPEG frames.</summary>
-    private string Song(string name, string artist)
+    internal static string Song(string path, string artist)
     {
         byte[] text = [0, .. Encoding.ASCII.GetBytes(artist)];
         byte[] frame = [.. Encoding.ASCII.GetBytes("TPE1"), 0, 0, 0, (byte)text.Length, 0, 0, .. text];
         byte[] tag = [.. Encoding.ASCII.GetBytes("ID3"), 3, 0, 0, 0, 0, 0, (byte)frame.Length, .. frame];
         byte[] silent = [0xFF, 0xFB, 0x90, 0x00, .. new byte[413]];   // 128 kbps at 44.1 kHz, 26 ms each
-        string path = Path.Combine(_folder, name);
         File.WriteAllBytes(path, [.. tag, .. Enumerable.Repeat(silent, 192).SelectMany(one => one)]);
         return path;
     }

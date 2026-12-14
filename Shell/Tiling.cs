@@ -97,7 +97,7 @@ namespace KillerShell.Shell
             to.ViewState.TileSize = from.ViewState.TileSize;
             to.ViewState.RowIconSize = from.ViewState.RowIconSize;
             to.ViewState.Density = from.ViewState.Density;
-            foreach (int column in new[] { 1, 2, 3, 4, 5, 6 })
+            for (int column = 1; column <= ResultsViewState.LastColumn; column++)
                 to.ViewState.SetColumnWidth(column, from.ViewState.GetColumnWidth(column));
             foreach (var pair in DetailsColumnEntries(from).Zip(DetailsColumnEntries(to), (a, b) => (a, b)))
                 pair.b.SetVisible(pair.a.GetVisible());
@@ -121,7 +121,7 @@ namespace KillerShell.Shell
             SetWindowViewSetting("ResultsRowIconSize" + key, Number(pane.ViewState.RowIconSize));
             SetWindowViewSetting(SetDensity + key, Number(pane.ViewState.Density));
             if (GetWindowViewSetting("ResultsSort" + from) is { } sort) SetWindowViewSetting("ResultsSort" + key, sort);
-            foreach (int column in new[] { 1, 2, 3, 4, 5, 6 }) SaveColumn(pane, column);   // ResultsView.cs
+            for (int column = 1; column <= ResultsViewState.LastColumn; column++) SaveColumn(pane, column);   // ResultsView.cs
             foreach (var entry in DetailsColumnEntries(pane))
                 ThemeManager.SetSetting("ColVis_" + WindowViewSettingKey("ResultsDetails" + key) + "_" + entry.Key, entry.GetVisible() ? "1" : "0");
             ThemeManager.SetSetting("DetailsPaneOpen" + key, pane.DetailsPaneOpen ? "1" : "0");

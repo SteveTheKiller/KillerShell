@@ -694,18 +694,17 @@ namespace KillerShell.Shell
             // tab's collection view, so the tabs have to be re-sorted for it to show.
             p.ViewState.PropertyChanged += (_, e) =>
             {
-                if (e.PropertyName == nameof(ResultsViewState.DateGroups)) ReapplyGroups(p);
-                else if (e.PropertyName == nameof(ResultsViewState.TypeGroups)) GroupsChanged(p, p.ViewState.TypeGroups, 5);
-                else if (e.PropertyName == nameof(ResultsViewState.SizeGroups)) GroupsChanged(p, p.ViewState.SizeGroups, 3);
+                if (e.PropertyName is nameof(ResultsViewState.DateGroups) or nameof(ResultsViewState.TypeGroups)
+                    or nameof(ResultsViewState.SizeGroups)) ReapplyGroups(p);
             };
         }
 
-        /// <summary>The headings follow the sort, so turning on the ones for a type or a size sorts by it too.
-        /// Otherwise the choice would be ticked with nothing on screen to show for it.</summary>
-        private void GroupsChanged(FilePane pane, bool on, int sort)
+        /// <summary>The headings follow the sort, so picking the ones for a type or a size from the menu sorts by it
+        /// too. Otherwise the choice would be ticked with nothing on screen to show for it. Only from the menu: a pane
+        /// that gets the choice at startup or from the pane it was split from keeps its own sort.</summary>
+        private void SortForGroups(FilePane pane, int sort)
         {
-            ReapplyGroups(pane);
-            if (!on || pane.Active == null || pane.Active.SortIndex == sort) return;
+            if (pane.Active == null || pane.Active.SortIndex == sort) return;
             FocusPane(pane);
             SetColumnSort(sort);
         }
@@ -721,8 +720,9 @@ namespace KillerShell.Shell
 
         /// <summary>The Size/Modified toggle entries for ONE pane, rebuilt on demand rather than
         /// cached: the getter/setter closures capture <paramref name="pane"/>.ViewState directly,
-        /// so rebuilding costs nothing and there is no stale closure to worry about.</summary>
-        private static Services.ColumnVisibilityMenu.Entry[] DetailsColumnEntries(FilePane pane) =>
+        /// so rebuilding costs nothing and there is no stale closure to worry about. The menu passes
+        /// <paramref name="sortBy"/>, which gets the sort index when a type or size grouping is turned on.</summary>
+        private static Services.ColumnVisibilityMenu.Entry[] DetailsColumnEntries(FilePane pane, Action<int>? sortBy = null) =>
         [
             new Services.ColumnVisibilityMenu.Entry("Size", "Str_Col_Size", true,
                 () => pane.ViewState.SizeVisible,     v => pane.ViewState.SizeVisible = v),
@@ -746,9 +746,9 @@ namespace KillerShell.Shell
             new Services.ColumnVisibilityMenu.Entry("DateGroups", "Str_GroupByDate", true,
                 () => pane.ViewState.DateGroups,      v => pane.ViewState.DateGroups = v),
             new Services.ColumnVisibilityMenu.Entry("TypeGroups", "Str_GroupByType", false,
-                () => pane.ViewState.TypeGroups,      v => pane.ViewState.TypeGroups = v),
+                () => pane.ViewState.TypeGroups,      v => { pane.ViewState.TypeGroups = v; if (v) sortBy?.Invoke(5); }),
             new Services.ColumnVisibilityMenu.Entry("SizeGroups", "Str_GroupBySize", false,
-                () => pane.ViewState.SizeGroups,      v => pane.ViewState.SizeGroups = v),
+                () => pane.ViewState.SizeGroups,      v => { pane.ViewState.SizeGroups = v; if (v) sortBy?.Invoke(3); }),
         ];
 
         /// <summary>Right-click the details column-header band: the same shared toggle menu the
@@ -765,7 +765,8 @@ namespace KillerShell.Shell
 
         internal void ShowDetailsColumns(FilePane pane, FrameworkElement target, bool keyboard = false)
             => Services.ColumnVisibilityMenu.ShowFor(target,
-                WindowViewSettingKey("ResultsDetails" + PaneKey(pane)), keyboard, DetailsColumnEntries(pane));
+                WindowViewSettingKey("ResultsDetails" + PaneKey(pane)), keyboard,
+                DetailsColumnEntries(pane, sort => SortForGroups(pane, sort)));
 
         internal void ViewList_Click(object sender, RoutedEventArgs e)    => SetResultsView(0);
         internal void ViewIcons_Click(object sender, RoutedEventArgs e)   => SetResultsView(1);

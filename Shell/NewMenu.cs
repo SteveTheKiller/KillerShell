@@ -28,7 +28,8 @@ namespace KillerShell.Shell
             {
                 // The header is escaped because a type's name can hold an underscore, which a menu takes for its access key.
                 var row = CardMenus.FlyoutRow(type.Name.Replace("_", "__"), null, null, (_, _) => run(), type.Extension);
-                row.Icon = new Image { Width = 16, Height = 16, Source = IconCache.For("file" + type.Extension, 16) };
+                // The icon fills the menu's whole icon column, so it moves into the row's left padding to stay off the name.
+                row.Icon = new Image { Width = 16, Height = 16, Margin = new Thickness(-5, 0, 5, 0), Source = IconCache.For("file" + type.Extension, 16) };
                 return row;
             }
         }
