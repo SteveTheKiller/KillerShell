@@ -16,6 +16,7 @@ using KillerShell.Controls;
 using System.Threading.Tasks;
 
 using KillerShell.Models;
+using KillerShell.Services;
 using KillerShell.Shell;
 using KillerFamily.Accessibility;
 
@@ -334,7 +335,7 @@ namespace KillerShell.Tools
             var name   = NameWithIconCol();
             var pid    = Col("Str_Col_ProcPid", "Pid", min: 60);
             var user   = Col("Str_Col_ProcUser", "User", min: 90, max: 200);
-            var cpu    = Col("Str_Col_ProcCpu", "CpuLabel", min: 60, sortMember: "CpuPercent");
+            var cpu    = Col("Str_Col_ProcCpu", "CpuLabel", min: 60, sortMember: "CpuPercent", marks: BidiText.NumberConverter);
             var memory = Col("Str_Col_ProcMemory", "MemoryLabel", min: 80, sortMember: "MemoryBytes");
             // Command line's own Visibility starts Collapsed here for the SAME reason the old
             // hardcoded default was: Name/Pid/User/Cpu/Memory/Path already fit one normal window
@@ -412,14 +413,16 @@ namespace KillerShell.Tools
         /// or with <paramref name="fill"/> one that takes whatever width is left.</summary>
         private static DataGridTextColumn Col(string headerKey, string bindingPath, double min,
                                               double max = double.PositiveInfinity, bool fill = false,
-                                              string? sortMember = null, bool visible = true)
+                                              string? sortMember = null, bool visible = true, IValueConverter? marks = null)
         {
             var header = new TextBlock();
             header.SetResourceReference(TextBlock.TextProperty, headerKey);
             return new DataGridTextColumn
             {
                 Header         = header,
-                Binding        = new Binding(bindingPath),
+                // Marked for a right-to-left window, and copied without the marks.
+                Binding        = new Binding(bindingPath) { Converter = marks ?? BidiText.Converter },
+                ClipboardContentBinding = new Binding(bindingPath),
                 Width          = fill ? new DataGridLength(1, DataGridLengthUnitType.Star) : DataGridLength.Auto,
                 MinWidth       = min,
                 MaxWidth       = max,
@@ -1236,7 +1239,7 @@ namespace KillerShell.Tools
             var menu = KillerShell.Controls.CardMenus.TileCard();
             menu.PlacementTarget = _grid;
             CardHeader(menu, p.HasPath ? p.Path : string.Empty, p.Name,
-                string.Join(" · ", new[] { KillerShell.Shell.MainWindow.LocStatic("Str_Col_ProcPid") + " " + p.Pid, p.User, p.MemoryLabel }
+                string.Join(" · ", new[] { KillerShell.Shell.MainWindow.LocStatic("Str_Col_ProcPid") + " " + p.Pid, BidiText.Isolate(p.User), BidiText.Isolate(p.MemoryLabel) }
                     .Where(part => !string.IsNullOrWhiteSpace(part))));
             KillerShell.Controls.CardMenus.WatchKeyboardStart(menu);
 

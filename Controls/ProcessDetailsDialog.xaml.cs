@@ -71,12 +71,12 @@ namespace KillerShell
             AddField(left,  "Str_Col_ProcName",   Current.Name);
             AddField(left,  "Str_Col_ProcPid",    Current.Pid.ToString());
             AddField(left,  "Str_Col_ProcUser",   Current.User);
-            AddField(left,  "Str_Col_ProcCpu",    Current.CpuLabel);
+            AddField(left,  "Str_Col_ProcCpu",    Services.BidiText.LeftToRight(Current.CpuLabel)!);
             AddField(left,  "Str_Col_ProcMemory", Current.MemoryLabel, last: true);
 
             AddField(right, "Str_Col_ProcPath",         Current.Path);
             AddField(right, "Str_Proc_DetailsParentPid", Current.ParentPid);
-            AddField(right, "Str_Proc_DetailsStartTime", Current.StartTimeLabel, last: true);
+            AddField(right, "Str_Proc_DetailsStartTime", Services.BidiText.LeftToRight(Current.StartTimeLabel)!, last: true);
 
             var columns = new Grid();
             columns.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -102,7 +102,7 @@ namespace KillerShell
 
             var val = new TextBlock
             {
-                Text = string.IsNullOrEmpty(value) ? "-" : value,
+                Text = string.IsNullOrEmpty(value) ? "-" : Services.BidiText.Isolate(value),
                 FontSize = 12,
                 Margin = new Thickness(0, 1, 0, 0),
                 TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,

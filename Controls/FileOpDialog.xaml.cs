@@ -310,13 +310,14 @@ namespace KillerShell
 
         // ── Formatting ───────────────────────────────────────────
 
-        private static string Describe(string path, long size, DateTime modified, bool isDirectory)
+        // Each line is marked on its own, so its parts stay in order in a right-to-left window.
+        internal static string Describe(string path, long size, DateTime modified, bool isDirectory)
         {
-            string line = path;
-            if (!isDirectory) line += Environment.NewLine + Human(size);
+            string details = isDirectory ? "" : Human(size);
             if (modified != default)
-                line += (isDirectory ? Environment.NewLine : "   ") + Services.DisplayTime.Minutes(modified);
-            return line;
+                details += (isDirectory ? "" : "   ") + Services.DisplayTime.Minutes(modified);
+            string line = Services.BidiText.Isolate(path)!;
+            return details.Length == 0 ? line : line + Environment.NewLine + Services.BidiText.LeftToRight(details);
         }
 
         private static string Human(long bytes)

@@ -174,7 +174,7 @@ namespace KillerShell
 
             AddField(left,  "Str_Evt_DetailsLevel",    Current.Level);
             AddField(left,  "Str_Col_EvtLog",          Current.LogName);
-            AddField(left,  "Str_Evt_DetailsTime",     Current.TimeLabel);
+            AddField(left,  "Str_Evt_DetailsTime",     Services.BidiText.LeftToRight(Current.TimeLabel)!);
             AddField(left,  "Str_Evt_DetailsSource",   Current.Source);
             AddField(left,  "Str_Evt_DetailsId",       Current.EventId.ToString(CultureInfo.InvariantCulture));
             AddField(left,  "Str_Evt_DetailsCategory", Current.TaskCategory);
@@ -216,7 +216,7 @@ namespace KillerShell
 
             var val = new TextBlock
             {
-                Text = string.IsNullOrEmpty(value) ? "-" : value,
+                Text = string.IsNullOrEmpty(value) ? "-" : Services.BidiText.Isolate(value),
                 FontSize = 12,
                 Margin = new Thickness(0, 1, 0, 0),
                 TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
@@ -242,11 +242,10 @@ namespace KillerShell
                           HTTOPRIGHT = 14, HTBOTTOM = 15, HTBOTTOMLEFT = 16, HTBOTTOMRIGHT = 17;
         private const double ResizeEdge = 8;
 
-        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes: the
-        /// position is measured in this window's layout, which a right-to-left language mirrors.</summary>
-        private int HitTestEdge(Point p) => Services.LayoutDirection.MirrorHit(LayoutEdge(p), FlowDirection);
-
-        private int LayoutEdge(Point p)
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes. A
+        /// position measured on the window itself runs left to right on screen in every language (only
+        /// the content inside is mirrored), so left here is already the screen's left.</summary>
+        private int HitTestEdge(Point p)
         {
             bool left   = p.X <= ResizeEdge;
             bool right  = p.X >= ActualWidth - ResizeEdge;

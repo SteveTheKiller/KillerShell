@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
@@ -34,7 +35,7 @@ public static class FileDialogWindowScenario
         LayoutDirection.Install();
         foreach (string file in new[] { "notes.txt", "report.pdf", "photo.png" })
             File.WriteAllText(Path.Combine(fixture.Root, file), "x");
-        Directory.CreateDirectory(Path.Combine(fixture.Root, "Projects"));
+        Directory.CreateDirectory(Path.Combine(fixture.Root, "Projects (old)"));
 
         foreach (var (locale, direction) in new[] { (Locale.EnUS, FlowDirection.LeftToRight), (Locale.Ar, FlowDirection.RightToLeft) })
         {
@@ -45,6 +46,8 @@ public static class FileDialogWindowScenario
                 ThemeManager.Apply(theme);
                 Open(window, fixture.Root, direction, LocaleManager.LanguageTag + "-filedialog-" + theme);
             }
+            ThemeManager.Apply(Theme.Dark);
+            OpenFolderPicker(window, fixture.Root, LocaleManager.LanguageTag + "-folderpicker");
         }
         ThemeManager.Apply(Theme.Dark);
         LocaleManager.Apply(Locale.EnUS);
@@ -84,6 +87,18 @@ public static class FileDialogWindowScenario
                 Assert.Equal(Text(dialog, "Str_FD_Files"), AutomationProperties.GetName(list));
                 Assert.Equal(Text(dialog, "Str_TT_RecentLocations"), AutomationProperties.GetName(chevron));
 
+                // Names, sizes and dates carry the invisible marks that keep them in order in a right-to-left window:
+                // "Projects (old)" drew as "(Projects (old", "1 B" as "B 1", and the date and time changed places.
+                ((Button)dialog.FindName("ViewDetailsBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                list.SelectedIndex = 1;
+                ShellWindowFixture.PumpUntil(() => Texts(list).Contains("‎1 B‎"), diagnostic: () => string.Join(", ", Texts(list)));
+                string written = File.GetLastWriteTime(Path.Combine(folder, "notes.txt")).ToString("yyyy-MM-dd HH:mm", System.Globalization.CultureInfo.InvariantCulture);
+                Assert.Contains("‎Projects (old)‎", Texts(list));
+                Assert.Contains("‎" + written + "‎", Texts(list));
+                Assert.Equal("‎1 B  |  " + written + "‎", ((TextBlock)dialog.FindName("SelMeta")).Text);
+                Assert.Equal("‎notes.txt‎", ((TextBlock)dialog.FindName("SelName")).Text);
+
+                RightToLeftWindowScenario.AssertTheScreensLeftEdgeSizesLeft(dialog);
                 RightToLeftWindowScenario.Capture(dialog, name);
             }
             catch (Exception error) { failure = error; }
@@ -92,6 +107,34 @@ public static class FileDialogWindowScenario
         dialog.ShowDialog(owner);
         if (failure != null) throw failure;
     }
+
+    private static void OpenFolderPicker(Window owner, string folder, string name)
+    {
+        var dialog = new FolderPickerDialog(folder) { Owner = owner, ShowInTaskbar = false };
+        Exception? failure = null;
+        owner.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+        {
+            try
+            {
+                var list = (ListBox)dialog.FindName("FolderList");
+                ShellWindowFixture.PumpUntil(() => dialog.IsLoaded && list.Items.Count == 4, diagnostic: () => $"rows {list.Items.Count}");
+                ((Button)dialog.FindName("ViewDetailsBtn")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                list.SelectedIndex = 1;
+                ShellWindowFixture.PumpUntil(() => Texts(list).Contains("‎1 B‎"), diagnostic: () => string.Join(", ", Texts(list)));
+                Assert.Contains("‎Projects (old)‎", Texts(list));
+                Assert.StartsWith("‎1 B  |  2", ((TextBlock)dialog.FindName("SelMeta")).Text);
+                Views.Pump(400);
+                RightToLeftWindowScenario.Capture(dialog, name);
+            }
+            catch (Exception error) { failure = error; }
+            finally { dialog.Close(); }
+        }));
+        dialog.ShowDialog();
+        if (failure != null) throw failure;
+    }
+
+    private static string[] Texts(DependencyObject parent)
+        => RightToLeftWindowScenario.Descendants<TextBlock>(parent).Select(text => text.Text).ToArray();
 
     private static string Text(FrameworkElement scope, string key)
     {

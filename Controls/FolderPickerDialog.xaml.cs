@@ -237,10 +237,10 @@ namespace KillerShell
             {
                 // Only folders are pickable; a file click just shows its details below.
                 if (en.IsFolder) PathBox.Text = en.FullPath;
-                SelName.Text = en.Name;
-                SelMeta.Text = en.IsFolder
+                SelName.Text = Services.BidiText.Isolate(en.Name);
+                SelMeta.Text = Services.BidiText.LeftToRight(en.IsFolder
                     ? en.ModifiedLabel
-                    : $"{en.SizeLabel}  |  {en.ModifiedLabel}";
+                    : $"{en.SizeLabel}  |  {en.ModifiedLabel}");
             }
             else UpdateInfoSummary();
         }
@@ -264,7 +264,7 @@ namespace KillerShell
             int folders = _raw.Count(x => x.IsFolder);
             int files   = _raw.Count - folders;
             var leaf    = Path.GetFileName(_currentDir.TrimEnd('\\'));
-            SelName.Text = leaf.Length == 0 ? _currentDir : leaf;
+            SelName.Text = Services.BidiText.Isolate(leaf.Length == 0 ? _currentDir : leaf);
             SelMeta.Text = string.Format(Loc("Str_Sum_Counts"), folders, files);
         }
 

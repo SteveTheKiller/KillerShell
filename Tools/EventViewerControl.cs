@@ -16,6 +16,7 @@ using System.Windows.Shapes;
 using System.Windows.Threading;
 
 using KillerShell.Models;
+using KillerShell.Services;
 using KillerShell.Shell;
 using KillerFamily.Accessibility;
 
@@ -264,7 +265,7 @@ namespace KillerShell.Tools
             var level    = LevelColumn();
             var log      = Col("Str_Col_EvtLog",      nameof(EventLogEntryInfo.LogName), min: 70);
             var time     = Col("Str_Col_EvtTime",     nameof(EventLogEntryInfo.TimeLabel), min: 140,
-                                sortMember: nameof(EventLogEntryInfo.Time));
+                                sortMember: nameof(EventLogEntryInfo.Time), marks: BidiText.NumberConverter);
             var source   = Col("Str_Col_EvtSource",   nameof(EventLogEntryInfo.Source), min: 110, max: 260);
             var id       = Col("Str_Col_EvtId",       nameof(EventLogEntryInfo.EventId), min: 60);
             var category = Col("Str_Col_EvtCategory", nameof(EventLogEntryInfo.TaskCategory), min: 100, max: 200);
@@ -369,14 +370,16 @@ namespace KillerShell.Tools
         /// or with <paramref name="fill"/> the one that takes whatever width is left.</summary>
         private static DataGridTextColumn Col(string headerKey, string bindingPath, double min,
                                               double max = double.PositiveInfinity, bool fill = false,
-                                              string? sortMember = null)
+                                              string? sortMember = null, IValueConverter? marks = null)
         {
             var header = new TextBlock();
             header.SetResourceReference(TextBlock.TextProperty, headerKey);
             return new DataGridTextColumn
             {
                 Header         = header,
-                Binding        = new Binding(bindingPath),
+                // Marked for a right-to-left window, and copied without the marks.
+                Binding        = new Binding(bindingPath) { Converter = marks ?? BidiText.Converter },
+                ClipboardContentBinding = new Binding(bindingPath),
                 Width          = fill ? new DataGridLength(1, DataGridLengthUnitType.Star) : DataGridLength.Auto,
                 MinWidth       = min,
                 MaxWidth       = max,
@@ -953,7 +956,7 @@ namespace KillerShell.Tools
             var head = KillerShell.Controls.CardMenus.Slot();
             head.Tag = "cardhead";
             KillerShell.Controls.CardMenus.SetHeader(head, null, entry.Source,
-                string.Join(" · ", new[] { entry.Level, KillerShell.Shell.MainWindow.LocStatic("Str_Evt_DetailsId") + " " + entry.EventId, entry.TimeLabel }
+                string.Join(" · ", new[] { entry.Level, KillerShell.Shell.MainWindow.LocStatic("Str_Evt_DetailsId") + " " + entry.EventId, BidiText.LeftToRight(entry.TimeLabel) }
                     .Where(part => !string.IsNullOrWhiteSpace(part))));
             menu.Items.Add(head);
 

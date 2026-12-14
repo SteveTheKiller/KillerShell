@@ -285,7 +285,6 @@ namespace KillerShell.Controls
         private const string ShowHiddenKey = "FileDlgShowHidden";
         private const string RecentsKey    = "FileDlgRecents";
         private const string PinnedKey     = "FileDlgPinned";
-        private const string PlacesHKey    = "FileDlgPlacesH";
         private const string LastOpenKey   = "FileDlgLastOpenDir";
         private const string LastSaveKey   = "FileDlgLastSaveDir";
         private const string SortKeyKey    = "FileDlgSortKey";
@@ -392,9 +391,6 @@ namespace KillerShell.Controls
                         Top  = y;
                     }
                 }
-                if (double.TryParse(Services.ThemeManager.GetSetting(PlacesHKey),
-                        System.Globalization.NumberStyles.Float, ci, out double ph) && ph >= 56)
-                    PlacesRow.Height = new GridLength(Math.Min(ph, 600));
             }
             catch { /* registry unavailable - defaults are fine */ }
 
@@ -416,7 +412,6 @@ namespace KillerShell.Controls
                     Services.ThemeManager.SetSetting("FileDlgH", ActualHeight.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgX", Left.ToString(ci));
                     Services.ThemeManager.SetSetting("FileDlgY", Top.ToString(ci));
-                    Services.ThemeManager.SetSetting(PlacesHKey, PlacesRow.ActualHeight.ToString(ci));
                 }
                 catch { /* not worth failing the close */ }
             };
@@ -1403,8 +1398,8 @@ namespace KillerShell.Controls
                     _selectionText = en.Name;
                     FileNameBox.Text = en.Name;
                 }
-                SelName.Text = en.Name;
-                SelMeta.Text = en.IsFolder ? en.ModifiedLabel : $"{en.SizeLabel}  |  {en.ModifiedLabel}";
+                SelName.Text = BidiText.Isolate(en.Name);
+                SelMeta.Text = BidiText.LeftToRight(en.IsFolder ? en.ModifiedLabel : $"{en.SizeLabel}  |  {en.ModifiedLabel}");
                 UpdateImagePreview(en);
             }
             else
@@ -1572,7 +1567,7 @@ namespace KillerShell.Controls
             int folders = _raw.Count(x => x.IsFolder);
             int shown   = Entries.Count(x => !x.IsFolder);
             var leaf    = Path.GetFileName(_currentDir.TrimEnd('\\'));
-            SelName.Text = leaf.Length == 0 ? _currentDir : leaf;
+            SelName.Text = BidiText.Isolate(leaf.Length == 0 ? _currentDir : leaf);
             SelMeta.Text = string.Format(Loc("Str_Sum_Counts"), folders, shown);
             if (!IsDirectoryListingComplete && !string.IsNullOrWhiteSpace(_listingError)) SelMeta.Text += " | " + _listingError;
         }
@@ -2005,11 +2000,10 @@ namespace KillerShell.Controls
         /// whole shadow halo outside the card.</summary>
         private const double ResizeGrabInside = 4;
 
-        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes: the
-        /// position is measured in this window's layout, which a right-to-left language mirrors.</summary>
-        private int HitTestEdge(Point p) => Services.LayoutDirection.MirrorHit(LayoutEdge(p), FlowDirection);
-
-        private int LayoutEdge(Point p)
+        /// <summary>Which edge the pointer is in, or 0 for none, as the screen side Windows sizes. A
+        /// position measured on the window itself runs left to right on screen in every language (only
+        /// the content inside is mirrored), so left here is already the screen's left.</summary>
+        private int HitTestEdge(Point p)
         {
             // An 8 band from the window's edge sat wholly in the 10 halo, so a drag had to start
             // out in the shadow, past the card's visible edge.

@@ -1,3 +1,4 @@
+using System;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -73,6 +74,42 @@ public sealed class BidiTextTests
         // "78 KB" drew as "KB 78", and a date and its time changed places.
         Assert.DoesNotMatch("\\{Binding SizeLabel(?!, Mode=OneWay, Converter=\\{x:Static svc:BidiText\\.Converter\\})", pane);
         Assert.DoesNotMatch("\\{Binding (Modified|Created|DateTaken)Label(?!, Mode=OneWay, Converter=\\{x:Static svc:BidiText\\.DateConverter\\})", pane);
+    }
+
+    [Fact]
+    public void ThePromptForAFileThatExistsMarksItsPathSizeAndDate()
+    {
+        var modified = new DateTime(2026, 12, 13, 18, 45, 0);
+        string nl = Environment.NewLine;
+        Assert.Equal(Lrm + @"D:\Old (1)\a.txt" + Lrm + nl + Lrm + "12 B   2026-12-13 18:45" + Lrm,
+            FileOpDialog.Describe(@"D:\Old (1)\a.txt", 12, modified, isDirectory: false));
+        Assert.Equal(Lrm + @"D:\Old (1)" + Lrm + nl + Lrm + "2026-12-13 18:45" + Lrm,
+            FileOpDialog.Describe(@"D:\Old (1)", 0, modified, isDirectory: true));
+    }
+
+    // Copying rows has to give the plain text, so a marked column names an unmarked one for the clipboard.
+    [Theory]
+    [InlineData("EventViewerControl.cs", "Str_Col_EvtTime")]
+    [InlineData("ProcessListControl.cs", "Str_Col_ProcCpu")]
+    public void TheToolListsMarkTheirColumnsAndCopyThemPlain(string file, string numbers)
+    {
+        string source = Read("Tools", file);
+        Assert.Contains("Converter = marks ?? BidiText.Converter", source);
+        Assert.Contains("ClipboardContentBinding = new Binding(bindingPath)", source);
+        Assert.Matches("Col\\(\"" + numbers + "\"[^;]*BidiText\\.NumberConverter\\)", source);
+        Assert.Contains("ClipboardContentBinding = new Binding(bindingPath)", Read("Tools", "RegistryEditorControl.cs"));
+    }
+
+    // The pickers write every date the same way, 2026-12-13 18:45, whatever Windows is set to.
+    [Fact]
+    public void ThePickersMarkTheirNamesSizesAndDates()
+    {
+        string rows = Read("Controls", "Controls.xaml"), dialog = Read("Controls", "FileDialog.xaml"), folders = Read("Controls", "FolderPickerDialog.xaml");
+        Assert.DoesNotMatch("\\{Binding (Size|Modified)Label\\}", rows);
+        Assert.DoesNotMatch("Text=\"\\{Binding Name\\}\" Style=\"\\{StaticResource (Picker|Tree)Name\\}\"", rows + dialog);
+        Assert.DoesNotContain("Text=\"{Binding Label}\"", dialog + folders);
+        Assert.Equal(Lrm + "2026-12-13 18:45" + Lrm, BidiText.NumberConverter.Convert("2026-12-13 18:45", typeof(string), null, null));
+        Assert.Equal("", BidiText.NumberConverter.Convert("", typeof(string), null, null));
     }
 
     // A dot takes its side from its neighbors, so ".bat" in an Arabic sentence drew as "bat." without a mark before it.

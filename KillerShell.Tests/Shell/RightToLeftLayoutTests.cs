@@ -128,8 +128,10 @@ public sealed class RightToLeftLayoutTests
     [Fact]
     public void EveryHandMadeResizeDragsTheSideUnderThePointer()
     {
+        // A position on the window itself isn't mirrored, so turning the edge around sized the far side
+        // (RightToLeftWindowTests.cs and FileDialogWindowTests.cs measure it in a real window).
         foreach (string dialog in new[] { "FileDialog.xaml.cs", "EventDetailsDialog.xaml.cs" })
-            Assert.Contains("LayoutDirection.MirrorHit(", Read("Controls", dialog));
+            Assert.DoesNotContain("MirrorHit(", Read("Controls", dialog));
         string picker = Read("Controls", "FolderPickerDialog.xaml.cs");
         Assert.Contains("LayoutDirection.GripHitTest(", picker);
         Assert.Contains("LayoutDirection.GripCursor(", picker);

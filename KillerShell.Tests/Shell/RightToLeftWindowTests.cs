@@ -186,6 +186,13 @@ public static class RightToLeftWindowScenario
                 var on = (System.Windows.Controls.Button)dialog.FindName("NextBtn");
                 bool onIsRight = on.PointToScreen(new Point(on.ActualWidth / 2, 0)).X > back.PointToScreen(new Point(back.ActualWidth / 2, 0)).X;
                 Assert.Equal(expected == FlowDirection.LeftToRight, onIsRight);
+                if (dialog is EventDetailsDialog) AssertTheScreensLeftEdgeSizesLeft(dialog);
+                // "0.0 %" drew as "% 0.0" and the event's date and time changed places.
+                var values = Descendants<System.Windows.Controls.TextBlock>(dialog).Select(text => text.Text).ToArray();
+                if (dialog is EventDetailsDialog)
+                    Assert.Contains("‎" + Event("Two").TimeLabel + "‎", values);
+                if (dialog is ProcessDetailsDialog)
+                    Assert.Contains("‎" + new ProcessInfo(42).CpuLabel + "‎", values);
                 Capture(dialog, name + (onIsRight ? "-en" : "-ar"));
                 Assert.Equal((name, onIsRight ? "" : ""), (name, (string)back.Content));
                 Assert.Equal((name, onIsRight ? "" : ""), (name, (string)on.Content));
@@ -281,7 +288,7 @@ public static class RightToLeftWindowScenario
         overlay.Visibility = Visibility.Collapsed;
     }
 
-    private static System.Collections.Generic.IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
+    internal static System.Collections.Generic.IEnumerable<T> Descendants<T>(DependencyObject parent) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
         {
@@ -290,6 +297,21 @@ public static class RightToLeftWindowScenario
             foreach (var deeper in Descendants<T>(child)) yield return deeper;
         }
     }
+
+    /// <summary>A drag that starts on the window's left side on screen has to size its left side, in every language.</summary>
+    internal static void AssertTheScreensLeftEdgeSizesLeft(Window dialog)
+    {
+        Assert.True(GetWindowRect(new System.Windows.Interop.WindowInteropHelper(dialog).Handle, out var bounds));
+        var pointer = dialog.PointFromScreen(new Point(bounds.Left + 3, (bounds.Top + bounds.Bottom) / 2));
+        var hit = dialog.GetType().GetMethod("HitTestEdge", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
+        Assert.Equal((dialog.GetType().Name, 10), (dialog.GetType().Name, (int)hit.Invoke(dialog, [pointer])));   // HTLEFT
+    }
+
+    [System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential)]
+    private struct Bounds { public int Left, Top, Right, Bottom; }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool GetWindowRect(IntPtr window, out Bounds bounds);
 
     // The window itself sits at opacity 0 in tests, so draw its content, which is fully opaque.
     internal static void Capture(Window window, string name)

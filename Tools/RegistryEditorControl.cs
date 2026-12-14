@@ -702,7 +702,9 @@ namespace KillerShell.Tools
             return new DataGridTextColumn
             {
                 Header  = header,
-                Binding = new Binding(bindingPath),
+                // Marked for a right-to-left window, and copied without the marks.
+                Binding = new Binding(bindingPath) { Converter = Services.BidiText.Converter },
+                ClipboardContentBinding = new Binding(bindingPath),
                 Width   = width,
             };
         }

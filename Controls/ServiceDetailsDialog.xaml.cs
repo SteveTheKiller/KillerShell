@@ -96,7 +96,7 @@ namespace KillerShell
 
             var val = new TextBlock
             {
-                Text = string.IsNullOrEmpty(value) ? "-" : value,
+                Text = string.IsNullOrEmpty(value) ? "-" : Services.BidiText.Isolate(value),
                 FontSize = 12,
                 Margin = new Thickness(0, 1, 0, 0),
                 TextWrapping = wrap ? TextWrapping.Wrap : TextWrapping.NoWrap,
