@@ -38,6 +38,8 @@ public static class TimePageScenario
         TimePage.Zones = () => zones;
         var formats = new FormatsStandIn();
         TimePage.Formats = () => formats;
+        var sync = new SyncStandIn();
+        TimePage.Sync = () => sync;
         using var fixture = new ShellWindowFixture();
         LayoutDirection.Install();
         var window = fixture.Window;
@@ -84,6 +86,25 @@ public static class TimePageScenario
         ShellWindowFixture.PumpUntil(() => formats.Changes.Count == 3 && Format("DateFormat") == "yyyy-MM-dd");
         formats.Refuses = false;
 
+        // Windows keeps the time, or it is typed in as the PC writes it.
+        var automatic = MenuBarTabBlendScenario.Descendants<CheckBox>(page).Single();
+        Assert.Equal((true, true, false), (automatic.IsChecked, Button("TimeSyncNow").IsVisible, Button("ClockSet").IsVisible));
+        Views.Click(Button("TimeSyncNow"));
+        ShellWindowFixture.PumpUntil(() => sync.Changes.Count == 1);
+        ((System.Windows.Automation.Provider.IToggleProvider)UIElementAutomationPeer.CreatePeerForElement(automatic).GetPattern(PatternInterface.Toggle)).Toggle();
+        ShellWindowFixture.PumpUntil(() => Button("ClockSet").IsVisible);
+        Assert.Equal(DateTime.Now.ToString("yyyy-MM-dd"), Typed("ClockDate").Text);
+        Views.Save((FrameworkElement)window.Content, "time-manual");
+        Typed("ClockDate").Focus();
+        Typed("ClockDate").Text = "2026-13-40";
+        Assert.False(Button("ClockSet").IsEnabled);
+        Typed("ClockDate").Text = "2027-02-03";
+        Typed("ClockTime").Text = "16:05";
+        Views.Pump(1500);   // the clock goes on without taking over the boxes
+        Views.Click(Button("ClockSet"));
+        ShellWindowFixture.PumpUntil(() => sync.Changes.Count == 3);
+        Assert.Equal(["now", "False", "2027-02-03 16:05"], sync.Changes);
+
         foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.EnUS, Theme.Light), (Locale.EnUS, Theme.SE98), (Locale.EnUS, Theme.TrashPolka),
             (Locale.Ar, Theme.Dark), (Locale.ItIT, Theme.Decay), (Locale.HuHU, Theme.Black) })
         {
@@ -100,6 +121,8 @@ public static class TimePageScenario
         Views.Pump(400);
         Views.Save((FrameworkElement)window.Content, "time-narrow");
 
+        Button Button(string id) => MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => System.Windows.Automation.AutomationProperties.GetAutomationId(button) == id);
+        TextBox Typed(string id) => MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => System.Windows.Automation.AutomationProperties.GetAutomationId(box) == id);
         string Name(string id) => UIElementAutomationPeer.CreatePeerForElement(PowerPageScenario.Box(page, id)!).GetName();
         string? Format(string id) => (PowerPageScenario.Box(page, id)?.SelectedItem as ComboBoxItem)?.Tag as string;
         void Pick(string id, string pattern)
@@ -111,6 +134,28 @@ public static class TimePageScenario
         string? Chosen() => (Box()?.SelectedItem as ComboBoxItem)?.Tag as string;
         void Choose(string id) => Box()!.SelectedItem = Box()!.Items.Cast<ComboBoxItem>().Single(item => id.Equals(item.Tag));
         string Clock() => string.Join("|", MenuBarTabBlendScenario.Descendants<TextBlock>(page).Where(text => text.IsVisible).Select(text => text.Text));
+    }
+
+    private sealed class SyncStandIn : ITimeSync
+    {
+        internal readonly List<string> Changes = [];
+        private TimeSyncState _state = TimeSyncState.On;
+
+        public TimeSyncState Read() => _state;
+        public bool SyncNow() => Say("now");
+        public bool SetClock(DateTime time) => Say(time.ToString("yyyy-MM-dd HH:mm"));
+
+        public bool SetAutomatic(bool on)
+        {
+            _state = on ? TimeSyncState.On : TimeSyncState.Off;
+            return Say(on.ToString());
+        }
+
+        private bool Say(string change)
+        {
+            Changes.Add(change);
+            return true;
+        }
     }
 
     private sealed class FormatsStandIn : IClockFormats

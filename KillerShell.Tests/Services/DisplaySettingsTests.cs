@@ -122,8 +122,70 @@ public sealed class DisplaySettingsTests
         Assert.Equal([("one", -1920, -200), ("two", 0, 0)], windows.Places);
     }
 
+    [Theory]
+    [InlineData(true, DisplayLayout.Duplicate)]
+    [InlineData(false, DisplayLayout.Extend)]
+    public void ALayoutGoesBackUnlessItIsKept(bool keep, object expected)
+    {
+        var windows = new FakeDisplays();
+        var display = new DisplaySettings(windows);
+
+        Assert.True(display.Try(DisplayLayout.Duplicate));
+        Assert.True(display.Waiting);
+        if (keep) display.Keep(); else display.GoBack();
+
+        Assert.Equal(expected, windows.Together);
+        Assert.False(display.Waiting);
+    }
+
+    // One is 1920 x 1080 at 0, 0 and two is the same size to its right, 200 down.
+    [Theory]
+    [InlineData(1900, 20, 1920, 0)]          // let go nearly level, so it is put level
+    [InlineData(1900, 500, 1920, 500)]
+    [InlineData(-1800, 30, -1920, 0)]        // to the other side
+    [InlineData(60, -900, 0, -1080)]         // on top
+    [InlineData(300, 1200, 300, 1080)]
+    [InlineData(5000, 5000, 1920, 972)]      // too far off, so it touches by a tenth
+    public void AMonitorIsPutBesideTheOther(int x, int y, int toX, int toY)
+    {
+        var windows = new FakeDisplays();
+
+        Assert.True(new DisplaySettings(windows).Move("two", x, y));
+
+        Assert.Equal([("one", 0, 0), ("two", toX, toY)], windows.Places);
+    }
+
+    [Fact]
+    public void MovingTheMainMonitorMovesTheRestAroundIt()
+    {
+        var windows = new FakeDisplays();
+
+        Assert.True(new DisplaySettings(windows).Move("one", 3800, 200));
+
+        Assert.Equal([("one", 0, 0), ("two", -1920, 0)], windows.Places);
+    }
+
+    [Fact]
+    public void AMonitorLetGoWhereItWasStaysThere()
+    {
+        var windows = new FakeDisplays();
+
+        Assert.True(new DisplaySettings(windows).Move("two", 1940, 200));
+
+        Assert.Empty(windows.Places);   // so Windows isn't asked for anything
+    }
+
     private sealed class FakeDisplays : IDisplayStore
     {
+        internal DisplayLayout Together = DisplayLayout.Extend;
+        public DisplayLayout? Layout() => Together;
+
+        public bool SetLayout(DisplayLayout layout)
+        {
+            Together = layout;
+            return true;
+        }
+
         internal readonly Dictionary<string, DisplayMode> Shown = new() { ["one"] = Now, ["two"] = Now };
         internal readonly Dictionary<string, DisplayMode> Saved = new() { ["one"] = Now, ["two"] = Now };
         internal (string, int, int)[] Places = [];

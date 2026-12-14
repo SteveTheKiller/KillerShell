@@ -38,11 +38,11 @@ public static class SoundPageScenario
         window.OpenPcSettings("sound");
         var tab = window.Pane.Active!;
         var page = tab.PcSettings!.Page;
-        ShellWindowFixture.PumpUntil(() => Sliders().Count() == 4);
-        Assert.Equal([40, 100, 80, 25], Sliders().Select(slider => (int)slider.Value));
-        Assert.Equal(["Volume:Volume", "Volume:system", "Volume:browser", "Volume:player"], Sliders().Select(AutomationProperties.GetAutomationId));
+        ShellWindowFixture.PumpUntil(() => Sliders().Count() == 5);
+        Assert.Equal([40, 90, 100, 80, 25], Sliders().Select(slider => (int)slider.Value));
+        Assert.Equal(["Volume:Volume", "Volume:InputVolume", "Volume:system", "Volume:browser", "Volume:player"], Sliders().Select(AutomationProperties.GetAutomationId));
         Assert.Empty(sound!.Changes);   // showing a volume doesn't set it
-        Assert.Equal(["Volume", "System sounds", "Browser", "Music player"], Sliders().Select(slider => UIElementAutomationPeer.CreatePeerForElement(slider).GetName()));
+        Assert.Equal(["Volume", "Volume", "System sounds", "Browser", "Music player"], Sliders().Select(slider => UIElementAutomationPeer.CreatePeerForElement(slider).GetName()));
 
         // Names that aren't KillerShell's own keep their reading order in a window that reads the other way.
         foreach (string name in new[] { "Speakers (High Definition Audio Device)", "Browser" })
@@ -58,12 +58,27 @@ public static class SoundPageScenario
         Click("browser");
         ShellWindowFixture.PumpUntil(() => Mute("browser").Tag == null);
 
+        // Another device can be chosen. One Windows refuses goes back to the one in use and says so.
+        sound.Changes.Clear();
+        Slider("InputVolume").Value = 70;
+        Device("OutputDevice").SelectedIndex = 1;
+        ShellWindowFixture.PumpUntil(() => sound.Output == "headset");
+        Views.Pump(1500);
+        Assert.Equal("headset", ((ComboBoxItem)Device("OutputDevice").SelectedItem).Tag);
+        sound.Refuses = true;
+        Device("OutputDevice").SelectedIndex = 0;
+        ShellWindowFixture.PumpUntil(() => tab.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed") && "headset".Equals((Device("OutputDevice").SelectedItem as ComboBoxItem)?.Tag));
+        sound.Refuses = false;
+        Assert.Equal(["input 70", "use headset", "use speakers"], sound.Changes);
+        sound.Output = "speakers";
+        ShellWindowFixture.PumpUntil(() => "speakers".Equals((Device("OutputDevice").SelectedItem as ComboBoxItem)?.Tag));
+
         // A program that starts or quits changes the list, and the others keep their rows.
         var kept = Slider("player");
         kept.Focus();
         sound.Programs.RemoveAll(program => program.Id == "browser");
         sound.Programs.Add(new ProgramSound("video", "A video player with quite a long name of its own", 70, false));
-        ShellWindowFixture.PumpUntil(() => Sliders().Any(slider => AutomationProperties.GetAutomationId(slider) == "Volume:video") && Sliders().Count() == 4);
+        ShellWindowFixture.PumpUntil(() => Sliders().Any(slider => AutomationProperties.GetAutomationId(slider) == "Volume:video") && Sliders().Count() == 5);
         Assert.Same(kept, Slider("player"));
         Assert.True(kept.IsKeyboardFocused);
 
@@ -85,6 +100,8 @@ public static class SoundPageScenario
         Views.Save((FrameworkElement)window.Content, "sound-narrow");
 
         // With no device there is nothing to set.
+        sound.Unplugged = true;
+        sound.Programs.Clear();
         sound.Say(SoundState.None);
         ShellWindowFixture.PumpUntil(() => !Sliders().Any());
         Assert.Contains(MenuBarTabBlendScenario.Descendants<TextBlock>(page), text => text.IsVisible && text.Text == MainWindow.LocStatic("Str_Tray_NoDevice"));
@@ -102,6 +119,7 @@ public static class SoundPageScenario
 
         IEnumerable<Slider> Sliders() => MenuBarTabBlendScenario.Descendants<Slider>(page).Where(slider => slider.IsVisible);
         Slider Slider(string id) => Sliders().Single(slider => AutomationProperties.GetAutomationId(slider) == "Volume:" + id);
+        ComboBox Device(string id) => PowerPageScenario.Box(page, id)!;
         Button Mute(string id) => MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => AutomationProperties.GetAutomationId(button) == "Mute:" + id);
         void Click(string id) => Mute(id).RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
     }
@@ -112,8 +130,27 @@ public static class SoundPageScenario
         private SoundState _state = new("Speakers (High Definition Audio Device)", 40, false);
         internal readonly List<string> Changes = [];
         internal readonly List<ProgramSound> Programs = [new("system", "", 100, false), new("browser", "Browser", 80, false), new("player", "Music player", 25, false)];
-        internal int Looks;
-        internal bool Stopped;
+        internal int Looks, Input = 90;
+        internal bool Stopped, Refuses, Unplugged, InputMuted;
+        internal string Output = "speakers";
+
+        public void LookAtDevices(Action<SoundDevices> found) => found(Unplugged ? new([], "", [], "", 0, false)
+            : new([new("speakers", "Speakers (High Definition Audio Device)"), new("headset", "Headset")], Output, [new("mic", "Microphone (USB)")], "mic", Input, InputMuted));
+
+        public void Use(string device, Action<bool> done)
+        {
+            Changes.Add("use " + device);
+            if (!Refuses) Output = device;
+            done(!Refuses);
+        }
+
+        public void SetInput(int percent)
+        {
+            Changes.Add("input " + percent);
+            Input = percent;
+        }
+
+        public void MuteInput(bool muted) => InputMuted = muted;
 
         internal SoundStandIn(Action<SoundState> changed)
         {

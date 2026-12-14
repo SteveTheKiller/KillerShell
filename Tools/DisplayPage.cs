@@ -10,8 +10,8 @@ using KillerShell.Services;
 namespace KillerShell.Tools
 {
     /// <summary>
-    /// Each screen's size, refresh rate and orientation, and which screen is the main one. A change is shown for fifteen
-    /// seconds and goes back unless it is kept.
+    /// Where the screens are and how they are used together, each one's size, refresh rate and orientation, and which is the
+    /// main one. A change that could leave nothing to see is shown for fifteen seconds and goes back unless it is kept.
     /// </summary>
     internal sealed class DisplayPage : PcPage
     {
@@ -21,13 +21,20 @@ namespace KillerShell.Tools
         /// <summary>How long a change is shown before it goes back.</summary>
         internal static int Seconds { get; set; } = 15;
 
-        private sealed record State(IReadOnlyList<DisplayScreen> Screens, DisplayScreen? Screen, IReadOnlyList<DisplayMode> Modes, bool Waiting);
+        private sealed record State(IReadOnlyList<DisplayScreen> Screens, DisplayScreen? Screen, IReadOnlyList<DisplayMode> Modes, DisplayLayout? Layout, bool Waiting);
 
-        private readonly ComboBox _screens, _sizes, _rates, _turns;
-        private readonly Grid _screenRow, _rateRow;
-        private readonly Button _makeMain;
-        private readonly StackPanel _settingRows = new(), _keep = new() { Margin = new Thickness(0, 16, 0, 0) };
-        private readonly TextBlock _question = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap };
+        private static readonly (DisplayLayout Layout, string Key)[] Layouts =
+        [
+            (DisplayLayout.Extend, "Str_Pc_LayoutExtend"), (DisplayLayout.Duplicate, "Str_Pc_LayoutDuplicate"),
+            (DisplayLayout.FirstOnly, "Str_Pc_LayoutFirst"), (DisplayLayout.SecondOnly, "Str_Pc_LayoutSecond"),
+        ];
+
+        private readonly ComboBox _layouts, _screens, _sizes, _rates, _turns;
+        private readonly Grid _layoutRow, _screenRow, _rateRow;
+        private readonly DisplayMap _map;
+        private readonly TextBlock _mapHint = Note("Str_Pc_ArrangeHint");
+        private readonly StackPanel _mainRow, _together, _one, _keep, _settingRows = new();
+        private readonly TextBlock _question = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap };
         private readonly Button _goBack;
         private readonly DispatcherTimer _countdown = new() { Interval = TimeSpan.FromSeconds(1) };
         private readonly object _gate = new();
@@ -39,38 +46,45 @@ namespace KillerShell.Tools
 
         internal DisplayPage()
         {
-            _screens = Box<string>("Screen", screen => { _chosen = screen; Refresh(); });
+            _layouts = Box<DisplayLayout>("DisplayLayout", layout =>
+            {
+                _changed = _layouts;
+                Change(settings => settings.Try(layout));
+            });
+            _screens = Box<string>("Screen", Choose);
             _sizes = Box<(int, int)>("Resolution", size => Try(_sizes!, now => DisplaySettings.Resized(_state!.Modes, now, size)));
             _rates = Box<int>("RefreshRate", hertz => Try(_rates!, now => now with { Hertz = hertz }));
             _turns = Box<int>("Orientation", turn => Try(_turns!, now => DisplaySettings.Turned(now, turn)));
+            _map = new DisplayMap(Choose, (screen, x, y) =>
+            {
+                _chosen = screen;
+                Change(settings => settings.Move(screen, x, y));
+            });
+            _layoutRow = Row("Str_Pc_Layout", _layouts);
             _screenRow = Row("Str_Taskbar_WhichMonitor", _screens);
             _rateRow = Row("Str_Pc_RefreshRate", _rates);
-            _makeMain = Action("MakeMain", "Str_Pc_MakeMain", () =>
+            _mainRow = Buttons(Action("MakeMain", "Str_Pc_MakeMain", () =>
             {
                 if (_state?.Screen is not { } screen) return;
                 _chosen = screen.Id;
                 Change(settings => settings.MakeMain(screen.Id));
-            });
-            _makeMain.Margin = new Thickness(0, 12, 0, 0);
+            }));
 
-            _settingRows.Children.Add(_screenRow);
-            _settingRows.Children.Add(Row("Str_Pc_Resolution", _sizes));
-            _settingRows.Children.Add(_rateRow);
-            _settingRows.Children.Add(Row("Str_Pc_Orientation", _turns));
-            _settingRows.Children.Add(_makeMain);
-            Children.Add(_settingRows);
+            _mapHint.Margin = new Thickness(1, 0, 0, 6);
+            _together = Section(null, _map, _mapHint, _layoutRow);
+            _one = Section(null, _screenRow, Row("Str_Pc_Resolution", _sizes), _rateRow, Row("Str_Pc_Orientation", _turns), _mainRow);
+            _settingRows.Children.Add(_together);
+            _settingRows.Children.Add(_one);
 
             _question.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             AutomationProperties.SetLiveSetting(_question, AutomationLiveSetting.Polite);
-            var answers = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 8, 0, 0) };
-            answers.Children.Add(Action("KeepDisplay", "Str_Pc_Keep", () => Finish(keep: true)));
             _goBack = Action("UndoDisplay", "Str_Pc_GoBack", () => Finish(keep: false));
-            _goBack.Margin = new Thickness(8, 0, 0, 0);
-            answers.Children.Add(_goBack);
-            _keep.Children.Add(_question);
-            _keep.Children.Add(answers);
+            _keep = Section(null, _question, Buttons(Action("KeepDisplay", "Str_Pc_Keep", () => Finish(keep: true)), _goBack));
             _keep.Visibility = Visibility.Collapsed;
-            Children.Add(_keep);
+            var all = new StackPanel();
+            all.Children.Add(_keep);   // on top, where the question is in view however short the window is
+            all.Children.Add(_settingRows);
+            Children.Add(all);
 
             _countdown.Tick += (_, _) => { if (--_left > 0) Ask(); else Finish(keep: false); };
         }
@@ -88,6 +102,12 @@ namespace KillerShell.Tools
             base.Shutdown();
             _countdown.Stop();
             lock (_gate) _settings?.GoBack();
+        }
+
+        private void Choose(string screen)
+        {
+            _chosen = screen;
+            Refresh();
         }
 
         private void Try(ComboBox box, Func<DisplayMode, DisplayMode> change)
@@ -124,7 +144,7 @@ namespace KillerShell.Tools
                 {
                     var screens = _settings?.Screens() ?? [];
                     var screen = screens.FirstOrDefault(found => found.Id == chosen) ?? screens.FirstOrDefault(found => found.IsMain) ?? screens.FirstOrDefault();
-                    return new State(screens, screen, screen == null ? [] : _settings!.Modes(screen.Id), _settings?.Waiting == true);
+                    return new State(screens, screen, screen == null ? [] : _settings!.Modes(screen.Id), _settings?.Layout(), _settings?.Waiting == true);
                 }
             }, Show);
         }
@@ -136,13 +156,19 @@ namespace KillerShell.Tools
             if (state.Screen is not { } screen) return;
 
             var now = screen.Mode;
+            bool several = state.Screens.Count > 1;
+            _together.Visibility = Shown(several || state.Layout != null);
+            _map.Visibility = _mapHint.Visibility = Shown(several);
+            _map.Show(state.Screens, screen.Id, NameOf);
+            _layoutRow.Visibility = Shown(state.Layout != null);
+            Fill(_layouts, Layouts.Select(one => (Loc(one.Key), (object)one.Layout)), state.Layout);
             Fill(_screens, state.Screens.Select(found => (NameOf(found), (object)found.Id)), screen.Id);
             Fill(_sizes, DisplaySettings.Sizes(state.Modes, now).Select(size => (SizeText(size.Width, size.Height), (object)size)), (now.Width, now.Height));
             Fill(_rates, DisplaySettings.Rates(state.Modes, now).Select(hertz => (BidiText.Isolate(hertz + " Hz")!, (object)hertz)), now.Hertz);
             Fill(_turns, Enumerable.Range(0, 4).Select(turn => (Loc(DisplaySettings.TurnName(now, turn)), (object)turn)), now.Turn);
-            _screenRow.Visibility = Shown(state.Screens.Count > 1);
+            _screenRow.Visibility = Shown(several);
             _rateRow.Visibility = Shown(now.Hertz > 1);   // 0 and 1 stand for whatever the hardware does
-            _makeMain.Visibility = Shown(state.Screens.Count > 1 && !screen.IsMain);
+            _mainRow.Visibility = Shown(several && !screen.IsMain);
 
             bool answered = _keep.IsKeyboardFocusWithin && !state.Waiting;
             _settingRows.IsEnabled = !state.Waiting;

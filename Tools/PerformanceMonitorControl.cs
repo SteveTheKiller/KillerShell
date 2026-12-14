@@ -719,52 +719,9 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         private static Border BuildCard(FrameworkElement body)
         {
-            var cellRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("ChartCornerRadius", 4));
-
-            // The cell's own grain layer, under its content and over its own opaque face.
-            // The control's ROOT paints grain across all three rows (see the ctor), but an
-            // opaque MonitorCellBrush card sits ON TOP of that and covers it, so without this
-            // the cards were the flat, textureless surfaces on an otherwise textured tab.
-            // Every opaque face in this app repaints grain over itself for the same reason -
-            // the folder LocationRow (Controls/FilePane.xaml) over its own PaneBrush, and
-            // ToolTabChrome.WrapBar over its bar face. GrainOpacity is 0 on 98SE, so this
-            // paints nothing there and that theme is unaffected.
-            var cellGrain = ToolTabChrome.Grain();
-            // Match the card's rounding: a Border does not clip its child, so a square grain
-            // rectangle would paint noise into the four rounded corners the face leaves empty.
-            cellGrain.CornerRadius = cellRadius;
-
-            // The padding moves off the Border and onto the body, because a Border's Padding
-            // insets its WHOLE child - grain included - which would leave an untextured ring
-            // inside the card's edge. Same on-screen inset either way.
-            body.Margin = new Thickness(14, 10, 14, 8);   // bottom rides on the fields' own 6px
-            var cellHost = new Grid();
-            cellHost.Children.Add(cellGrain);
-            cellHost.Children.Add(body);
-            // A summary box's trace runs to the card's edges, so the content is clipped to the card's inner
-            // rounding; a Border never clips its child, and the trace's fill would square off the bottom corners.
-            cellHost.SizeChanged += (_, e) =>
-            {
-                double r = Math.Max(0, cellRadius.BottomLeft - 1);
-                cellHost.Clip = new RectangleGeometry(new Rect(e.NewSize), r, r);
-            };
-
-            var cell = new Border
-            {
-                CornerRadius = cellRadius,
-                BorderThickness = new Thickness(1),
-                // Its height is set where it is placed (PerformanceMonitorCards.cs ApplyFold): a
-                // panel keeps its own, and the top strip's open boxes stretch to share one. The
-                // body inside stays top-aligned either way.
-                Child = cellHost,
-            };
-            cell.SetResourceReference(Border.BackgroundProperty, "MonitorCellBrush");
-            // Trash Polka: each tile shows its window-pinned stretch of the ink on the darker face, at the faint tile
-            // strength so the readouts sit clear of it; other themes keep the plain cell.
-            Controls.ThemeMotif.SetBaseBrush(cell, "MonitorCellBrush");
-            Controls.ThemeMotif.SetCell(cell, true);
-            Controls.ThemeMotif.SetPart(cell, Controls.MotifPart.Window);
-            cell.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            // Its height is set where it is placed (PerformanceMonitorCards.cs ApplyFold): a panel keeps its own, and
+            // the top strip's open boxes stretch to share one. The body inside stays top-aligned either way.
+            var cell = ToolTabChrome.Card(body, new Thickness(14, 10, 14, 8));   // bottom rides on the fields' own 6px
             cell.Margin = CardMargin;
             return cell;
         }

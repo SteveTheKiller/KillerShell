@@ -9,35 +9,39 @@ using System.Windows.Data;
 using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShell.Desktop;
+using KillerShell.Services;
 using KillerShell.Shell;
 
 namespace KillerShell.Tools
 {
-    /// <summary>The volume of the device sound comes out of, and of each program that has sound.</summary>
+    /// <summary>The devices sound goes out of and comes in from, their volume, and the volume of each program that has sound.</summary>
     internal sealed class SoundPage : PcPage
     {
         /// <summary>Where the sound comes from. Tests put their own here.</summary>
         internal static Func<Action<SoundState>, ISound> Source { get; set; } = changed => new Sound(changed);
 
-        private readonly TextBlock _device = new() { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, TextTrimming = TextTrimming.CharacterEllipsis };
-        private readonly VolumeRow _volume;
-        private readonly TextBlock _noDevice = Note("Str_Tray_NoDevice"), _heading = Heading("Str_Pc_Programs");
-        private readonly StackPanel _settings = new(), _programs = new();
+        private readonly ComboBox _outputs, _inputs;
+        private readonly VolumeRow _volume, _inputVolume;
+        private readonly TextBlock _noDevice = Note("Str_Tray_NoDevice");
+        private readonly StackPanel _output, _input, _programCard, _programs = new();
         // Windows tells of a change to the device's volume. A program that starts, stops or changes its own is seen by looking.
         private readonly DispatcherTimer _look = new() { Interval = TimeSpan.FromSeconds(1) };
         private ISound? _sound;
+        private SoundDevices? _devices;
 
         internal SoundPage()
         {
-            _device.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            _outputs = Box<string>("OutputDevice", Use);
+            _inputs = Box<string>("InputDevice", Use);
             _volume = new VolumeRow("Volume", percent => _sound?.Set(percent), muted => _sound?.Mute(muted));
-            _settings.Children.Add(Row("Str_Pc_Output", _device));
-            _settings.Children.Add(Row("Str_Pc_Volume", _volume));
-            _settings.Children.Add(_heading);
-            _settings.Children.Add(_programs);
-            _settings.Visibility = _noDevice.Visibility = Visibility.Collapsed;
-            Children.Add(_settings);
-            Children.Add(_noDevice);
+            _inputVolume = new VolumeRow("InputVolume", percent => _sound?.SetInput(percent), muted => _sound?.MuteInput(muted));
+            _output = Section("Str_Pc_Output", Row("Str_Pc_Device", _outputs), Row("Str_Pc_Volume", _volume));
+            _programCard = Section("Str_Pc_Programs", _programs);
+            _input = Section("Str_Pc_Input", Row("Str_Pc_Device", _inputs), Row("Str_Pc_Volume", _inputVolume));
+            _output.Visibility = _programCard.Visibility = _input.Visibility = _noDevice.Visibility = Visibility.Collapsed;
+            var all = new StackPanel();
+            foreach (var part in new UIElement[] { _noDevice, _output, _input, _programCard }) all.Children.Add(part);
+            Children.Add(all);
 
             _look.Tick += (_, _) => Look();
             IsVisibleChanged += (_, _) => _look.IsEnabled = IsVisible && !Closed;
@@ -66,22 +70,43 @@ namespace KillerShell.Tools
         private void Look()
         {
             _sound?.Check();
+            _sound?.LookAtDevices(devices => Later(() => Show(devices)));
             _sound?.Look(programs => Later(() => Show(programs)));
         }
+
+        private void Use(string device) => _sound?.Use(device, done => Later(() =>
+        {
+            Told(done);
+            _devices = null;   // a refusal puts the box back on the device in use
+            Look();
+        }));
 
         private void Show(SoundState sound)
         {
             bool any = sound.Device.Length > 0;
-            _settings.Visibility = Shown(any);
+            _output.Visibility = Shown(any);
             _noDevice.Visibility = Shown(!any);
-            _device.Text = Services.BidiText.Isolate(sound.Device);
-            _device.ToolTip = any ? sound.Device : null;
             _volume.Show(sound.Percent, sound.Muted);
         }
 
+        private void Show(SoundDevices devices)
+        {
+            _input.Visibility = Shown(devices.Inputs.Count > 0);
+            _inputVolume.Show(devices.InputPercent, devices.InputMuted);
+            if (devices.SameAs(_devices) || _outputs.IsDropDownOpen || _inputs.IsDropDownOpen) return;
+            _devices = devices;
+            Quietly(() =>
+            {
+                Fill(_outputs, Choices(devices.Outputs), devices.Output);
+                Fill(_inputs, Choices(devices.Inputs), devices.Input);
+            });
+        }
+
+        private static IEnumerable<(string, object)> Choices(IEnumerable<SoundDevice> devices) => devices.Select(device => (BidiText.Isolate(device.Name)!, (object)device.Id));
+
         private void Show(IReadOnlyList<ProgramSound> programs)
         {
-            _heading.Visibility = Shown(programs.Count > 0);
+            _programCard.Visibility = Shown(programs.Count > 0);
             var rows = _programs.Children.OfType<Grid>().ToDictionary(row => (string)row.Tag);
             foreach (var gone in rows.Where(row => programs.All(program => program.Id != row.Key)).ToList())
             {

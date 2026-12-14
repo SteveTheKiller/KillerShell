@@ -23,7 +23,13 @@ namespace KillerShell.Services
         bool Save(string screen, DisplayMode mode);
         /// <summary>Places every screen at once. The one at 0, 0 is the main one.</summary>
         bool Arrange(IReadOnlyList<(string Screen, int X, int Y)> places);
+        /// <summary>How the monitors are used together, or nothing when only one is connected.</summary>
+        DisplayLayout? Layout();
+        bool SetLayout(DisplayLayout layout);
     }
+
+    /// <summary>The choices Win+P gives, with the numbers SetDisplayConfig has for them.</summary>
+    internal enum DisplayLayout { FirstOnly = 1, Duplicate = 2, Extend = 4, SecondOnly = 8 }
 
     /// <summary>
     /// A change is only shown at first. It is saved when the user keeps it and goes back when they don't, because a
@@ -33,8 +39,21 @@ namespace KillerShell.Services
     {
         private (string Screen, DisplayMode Before, DisplayMode Now, IReadOnlyList<(string Screen, int X, int Y)> Places)? _waiting;
 
+        private DisplayLayout? _layoutBefore;
+
         /// <summary>True from a change until it is kept or undone.</summary>
-        internal bool Waiting => _waiting != null;
+        internal bool Waiting => _waiting != null || _layoutBefore != null;
+
+        internal DisplayLayout? Layout() => windows.Layout();
+
+        /// <summary>Windows saves this one at once, so going back is another change.</summary>
+        internal bool Try(DisplayLayout layout)
+        {
+            GoBack();
+            if (windows.Layout() is not { } before || !windows.SetLayout(layout)) return false;
+            _layoutBefore = before;
+            return true;
+        }
 
         internal IReadOnlyList<DisplayScreen> Screens() => windows.Screens();
         internal IReadOnlyList<DisplayMode> Modes(string screen) => windows.Modes(screen);
@@ -50,6 +69,7 @@ namespace KillerShell.Services
 
         internal bool Keep()
         {
+            _layoutBefore = null;
             if (_waiting is not { } change) return true;
             if (!windows.Save(change.Screen, change.Now))
             {
@@ -64,6 +84,11 @@ namespace KillerShell.Services
 
         internal void GoBack()
         {
+            if (_layoutBefore is { } layout)
+            {
+                _layoutBefore = null;
+                windows.SetLayout(layout);
+            }
             if (_waiting is not { } change) return;
             _waiting = null;
             windows.Show(change.Screen, change.Before);
@@ -80,6 +105,46 @@ namespace KillerShell.Services
             return screens.FirstOrDefault(found => found.Id == screen) is { } main
                 && windows.Arrange([.. screens.Select(found => (found.Id, found.X - main.X, found.Y - main.Y))]);
         }
+
+        /// <summary>Moves a screen to the free place beside another that is nearest to where it was let go.</summary>
+        internal bool Move(string screen, int x, int y)
+            => Moved(windows.Screens(), screen, x, y) is not { } places || windows.Arrange(places);
+
+        /// <summary>Where the screens end up, or nothing when the one moved has no other place. Screens may touch and not
+        /// overlap, and one put nearly level with its neighbor is put level.</summary>
+        internal static IReadOnlyList<(string Screen, int X, int Y)>? Moved(IReadOnlyList<DisplayScreen> screens, string screen, int x, int y)
+        {
+            if (screens.FirstOrDefault(found => found.Id == screen) is not { } moved) return null;
+            var others = screens.Where(found => found.Id != screen).ToList();
+            int width = moved.Mode.Width, height = moved.Mode.Height;
+            var spots = new List<(int X, int Y)>();
+            foreach (var other in others)
+            {
+                int right = other.X + other.Mode.Width, bottom = other.Y + other.Mode.Height;
+                int alongY = Level(y, height, other.Y, other.Mode.Height), alongX = Level(x, width, other.X, other.Mode.Width);
+                spots.AddRange([(other.X - width, alongY), (right, alongY), (alongX, other.Y - height), (alongX, bottom)]);
+            }
+            var free = spots.Where(spot => others.All(other => spot.X + width <= other.X || spot.X >= other.X + other.Mode.Width
+                || spot.Y + height <= other.Y || spot.Y >= other.Y + other.Mode.Height)).ToList();
+            if (free.Count == 0) return null;
+            var place = free.OrderBy(spot => Square(spot.X - x) + Square(spot.Y - y)).First();
+            if (place == (moved.X, moved.Y)) return null;
+
+            // The main screen's corner is 0, 0 wherever it is, so the rest are placed from there.
+            var (mainX, mainY) = moved.IsMain ? place : (0, 0);
+            return [.. screens.Select(found => found.Id == screen ? (found.Id, place.X - mainX, place.Y - mainY) : (found.Id, found.X - mainX, found.Y - mainY))];
+        }
+
+        // Level with either edge or the middle when it is close to that, and otherwise touching along a tenth at least.
+        private static int Level(int at, int length, int other, int otherLength)
+        {
+            foreach (int level in new[] { other, other + otherLength - length, other + (otherLength - length) / 2 })
+                if (System.Math.Abs(level - at) <= System.Math.Min(length, otherLength) / 10) return level;
+            int touch = System.Math.Min(length, otherLength) / 10;
+            return System.Math.Max(other - length + touch, System.Math.Min(at, other + otherLength - touch));
+        }
+
+        private static long Square(int distance) => (long)distance * distance;
 
         /// <summary>The sizes to offer, largest first. Windows itself doesn't offer less than 800 x 600.</summary>
         internal static IReadOnlyList<(int Width, int Height)> Sizes(IEnumerable<DisplayMode> modes, DisplayMode now)

@@ -78,6 +78,12 @@ public static class PowerPageScenario
         box.SelectedItem = box.Items.Cast<ComboBoxItem>().Single(item => (string)item.Content == "30 min");
         ShellWindowFixture.PumpUntil(() => windows.Times[(PowerTime.Sleep, false)] == 1800);
 
+        // A button's choices are the ones this computer has.
+        Assert.Equal(("Shut down", "Do nothing"), (Chosen(Box(page, "PowerButtonPluggedIn")!), Chosen(Box(page, "LidPluggedIn")!)));
+        Assert.Equal(["Do nothing", "Sleep", "Shut down"], Box(page, "LidPluggedIn")!.Items.Cast<ComboBoxItem>().Select(item => (string)item.Content));
+        Box(page, "LidPluggedIn")!.SelectedIndex = 1;
+        ShellWindowFixture.PumpUntil(() => windows.Times[(PowerTime.Lid, false)] == 1);
+
         // Asking for it again goes back to the same tab, and a torn-out tab comes back on its page.
         window.OpenPcSettings("power");
         Assert.Same(tab, window.Pane.Active);
@@ -125,7 +131,7 @@ public static class PowerPageScenario
         windows.HasBattery = false;
         windows.Locked = PowerTime.Screen;
         page.Refresh();
-        ShellWindowFixture.PumpUntil(() => Boxes(page).Count() == 3);
+        ShellWindowFixture.PumpUntil(() => Boxes(page).Count() == 4);
         Assert.Equal((false, true), (Box(page, "ScreenPluggedIn")!.IsEnabled, Box(page, "SleepPluggedIn")!.IsEnabled));
         Assert.Contains(MenuBarTabBlendScenario.Descendants<TextBlock>(page), text => text.IsVisible && text.Text == MainWindow.LocStatic("Str_Pc_Policy"));
         Views.Save((FrameworkElement)window.Content, "pcsettings-desktop-policy");
@@ -149,7 +155,10 @@ public static class PowerPageScenario
         internal readonly Dictionary<(PowerTime, bool), uint> Times = new()
         {
             [(PowerTime.Screen, false)] = 600, [(PowerTime.Screen, true)] = 300, [(PowerTime.Sleep, false)] = 0, [(PowerTime.Sleep, true)] = 5400,
+            [(PowerTime.PowerButton, false)] = 3, [(PowerTime.PowerButton, true)] = 1, [(PowerTime.Lid, false)] = 0, [(PowerTime.Lid, true)] = 1,
         };
+        public bool CanHibernate => false;
+        public bool Has(PowerTime button) => button == PowerTime.PowerButton || (button == PowerTime.Lid && HasBattery);
         internal int Writes;
         internal volatile bool Refuses;
         internal PowerTime? Locked;
@@ -204,6 +213,26 @@ public static class DisplayPageScenario
         Assert.Equal((2560, 0), (windows.Shown["\\\\.\\DISPLAY1"].Width, windows.Saves));
         Assert.Equal("2560 x 1440", Plain(PowerPageScenario.Chosen(Box("Resolution"))));
         Assert.True(Box("Resolution").IsKeyboardFocusWithin);
+
+        // How the monitors are used together is asked about in the same way.
+        Pick("DisplayLayout", "Duplicate");
+        ShellWindowFixture.PumpUntil(() => Button("UndoDisplay").IsVisible);
+        Assert.Equal(DisplayLayout.Duplicate, windows.Layout());
+        Click("UndoDisplay");
+        ShellWindowFixture.PumpUntil(() => windows.Layout() == DisplayLayout.Extend && !Button("UndoDisplay").IsVisible);
+
+        // The map draws each monitor in its place. An arrow key sends one to that side of the rest.
+        var boxes = MenuBarTabBlendScenario.Descendants<DisplayMap.Box>(page).OrderBy(box => box.Id).ToArray();
+        Assert.Equal(2, boxes.Length);
+        Assert.True(Canvas.GetLeft(boxes[0]) + boxes[0].Width <= Canvas.GetLeft(boxes[1]) + 1);
+        Assert.True(boxes[1].Height > boxes[1].Width);
+        boxes[1].RaiseEvent(new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, PresentationSource.FromVisual(page), 0, System.Windows.Input.Key.Left)
+            { RoutedEvent = System.Windows.Input.Keyboard.KeyDownEvent });
+        ShellWindowFixture.PumpUntil(() => windows.Places.Count == 2);
+        Assert.Equal(("\\\\.\\DISPLAY2", -1080, 0), windows.Places[1]);
+        ShellWindowFixture.PumpUntil(() => PowerPageScenario.Chosen(Box("Screen")).Contains("2"));
+        Pick("Screen", "Monitor 1 (main), 2560 x 1440");
+        ShellWindowFixture.PumpUntil(() => Plain(PowerPageScenario.Chosen(Box("Resolution"))) == "2560 x 1440");
 
         // Going to another tab and back doesn't start the count again.
         DisplayPage.Seconds = 60;
@@ -277,6 +306,16 @@ public static class DisplayPageScenario
         };
         internal volatile string Main = "\\\\.\\DISPLAY1";
         internal volatile int Changes, Saves;
+        internal volatile int Together = (int)DisplayLayout.Extend;
+        internal IReadOnlyList<(string Screen, int X, int Y)> Places = [];
+
+        public DisplayLayout? Layout() => (DisplayLayout)Together;
+
+        public bool SetLayout(DisplayLayout layout)
+        {
+            Together = (int)layout;
+            return true;
+        }
 
         public IReadOnlyList<DisplayScreen> Screens()
             => [.. Shown.OrderBy(screen => screen.Key).Select(screen => new DisplayScreen(screen.Key, screen.Key == Main ? 0 : screen.Key == "\\\\.\\DISPLAY1" ? -2560 : 2560, 0, screen.Value))];
@@ -302,6 +341,7 @@ public static class DisplayPageScenario
 
         public bool Arrange(IReadOnlyList<(string Screen, int X, int Y)> places)
         {
+            Places = places;
             Main = places.Single(place => (place.X, place.Y) == (0, 0)).Screen;
             return true;
         }

@@ -45,10 +45,13 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The icon the Start menu has for the program, or the one in its file.</summary>
-        private static ImageSource? OfApp(TaskApp app, int pixels)
+        private static ImageSource? OfApp(TaskApp app, int pixels) => OfId(app.Id, pixels) ?? IconCache.ForProgram(app.Path, Math.Max(pixels, 32));
+
+        /// <summary>The icon the Start menu has for an app ID, which is the only one a Store app may have.</summary>
+        internal static ImageSource? OfId(string id, int pixels)
         {
             Guid iid = typeof(IShellItemImageFactory).GUID;
-            if (SHCreateItemFromParsingName(@"shell:AppsFolder\" + app.Id, IntPtr.Zero, ref iid, out var item) == 0)
+            if (SHCreateItemFromParsingName(@"shell:AppsFolder\" + id,IntPtr.Zero, ref iid, out var item) == 0)
                 try
                 {
                     if (item.GetImage(new ImageSize { Width = pixels, Height = pixels }, 4, out IntPtr bitmap) == 0)   // an icon, never a thumbnail
@@ -61,7 +64,7 @@ namespace KillerShell.Desktop
                         finally { DeleteObject(bitmap); }
                 }
                 finally { Marshal.ReleaseComObject(item); }
-            return IconCache.ForProgram(app.Path, Math.Max(pixels, 32));
+            return null;
         }
 
         private static ImageSource? Find(IntPtr window, int pixels)

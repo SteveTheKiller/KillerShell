@@ -34,7 +34,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The KillerShell button on the taskbar opens a menu of every app on the PC, with search, pins, the Run box and the power buttons. The Windows key and Win+R can open KillerShell's own.
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. A pane with one tab hides its tab row, and resting the pointer on that edge brings out a grip that works like the tab. The layout comes back at the next start when KillerShell remembers your tabs.
 - Undo takes back a copy, move, rename, new folder or delete, up to the last 20, and redo does it again. Right-click the empty part of a folder for both. A permanent delete can't be undone.
-- PC Settings, with the other system tools, changes your monitors, sound, power, background, time zone, and date and time formats in a tab. It also lists your network connections, startup programs and default apps.
+- PC Settings, with the other system tools, changes your monitors, sound devices and volume, power, network addresses, background, clock, startup programs and default apps in a tab. Windows asks you to confirm a new default app in its own settings.
 - Read a PDF, Word, Excel or text file in the details strip without opening it. Videos, PDFs and Office files show thumbnails too.
 - The Recycle Bin opens in a tab, where you can restore items or empty it.
 - The magnifier in the title bar, or Ctrl+K, finds the admin tools, terminals, text editor and window commands by name, including the names Windows uses. In a terminal it's Alt+K.

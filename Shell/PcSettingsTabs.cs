@@ -36,7 +36,7 @@ namespace KillerShell.Shell
 
             CaptureTab(_active);
             var tab = CreateTab();
-            tab.PcSettings = new PcSettingsControl { ReportStatus = key => SetTabStatusKey(tab, key) };
+            tab.PcSettings = new PcSettingsControl { ReportStatus = key => SetTabStatusKey(tab, key), OpenFolder = ProcessOpenFileLocation };
             tab.PcSettings.Open(page);
             tab.TabGlyph = PcSettingsGlyph;
             tab.Title = Loc("Str_TabTitle_PcSettings");

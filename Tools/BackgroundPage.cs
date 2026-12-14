@@ -74,8 +74,10 @@ namespace KillerShell.Tools
         private readonly Border _frame = new() { HorizontalAlignment = HorizontalAlignment.Left, BorderThickness = new Thickness(1), Margin = new Thickness(0, 4, 0, 8) };
         private readonly WallpaperView _preview = new();
         private readonly TextBlock _name = new() { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
-        private readonly Button _clear;
+        private readonly Button _clear, _use;
         private readonly WrapPanel _colors = new();
+        private readonly TextBox _code = Field("BackgroundCode");
+        private Color? _color;
         private string _chosen = Every;
 
         internal BackgroundPage()
@@ -87,19 +89,47 @@ namespace KillerShell.Tools
             _frame.SetResourceReference(Border.BorderBrushProperty, "ChipEdgeBrush");
             _frame.Child = _preview;
             _name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            var buttons = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 4, 0, 8) };
-            buttons.Children.Add(Action("BackgroundBrowse", "Str_Run_Browse", Browse));
             _clear = Action("BackgroundClear", "Str_Pc_NoPicture", () => Change(Store.ClearPicture));
-            _clear.Margin = new Thickness(8, 0, 0, 0);
-            buttons.Children.Add(_clear);
 
-            Children.Add(_screenRow);
-            Children.Add(_frame);
-            Children.Add(Row("Str_Pc_Picture", _name));
-            Children.Add(buttons);
-            Children.Add(Row("Str_Pc_Fit", _fits));
-            Children.Add(Row("Str_Pc_BackColor", _colors));
+            // Any color can be typed in as a web page writes it.
+            _code.FlowDirection = FlowDirection.LeftToRight;
+            _code.MaxLength = 7;
+            _code.Width = 90;
+            _use = Action("BackgroundUseColor", "Str_Card_Save", UseCode);
+            _use.Margin = new Thickness(8, 0, 0, 0);
+            _code.TextChanged += (_, _) => _use.IsEnabled = ColorOf(_code.Text) is { } typed && typed != _color;
+            _code.KeyDown += (_, e) =>
+            {
+                if (e.Key != System.Windows.Input.Key.Enter) return;
+                e.Handled = true;
+                UseCode();
+            };
+            var code = new StackPanel { Orientation = Orientation.Horizontal };
+            code.Children.Add(_code);
+            code.Children.Add(_use);
+            var codeRow = Row("Str_Pc_ColorCode", code);
+            _code.SetBinding(AutomationProperties.NameProperty, new System.Windows.Data.Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = code });
+
+            var all = new StackPanel();
+            all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
+            all.Children.Add(Section(null, Row("Str_Pc_BackColor", _colors), codeRow));
+            Children.Add(all);
         }
+
+        private void UseCode()
+        {
+            if (ColorOf(_code.Text) is { } color && color != _color) Change(() => Store.SetBackground(color));
+        }
+
+        /// <summary>The color a six digit code stands for, with or without its number sign.</summary>
+        internal static Color? ColorOf(string code)
+        {
+            code = code.Trim().TrimStart('#');
+            return code.Length == 6 && uint.TryParse(code, System.Globalization.NumberStyles.AllowHexSpecifier, System.Globalization.CultureInfo.InvariantCulture, out uint rgb)
+                ? Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb) : null;
+        }
+
+        private static string CodeOf(Color color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";
 
         internal override string Id => "background";
         internal override string NameKey => "Str_Pc_Background";
@@ -143,6 +173,10 @@ namespace KillerShell.Tools
             _clear.IsEnabled = state.Differ || picture.Length > 0;
             Fill(_fits, Fits.Select(fit => (Loc(fit.Key), (object)fit.Fit)), state.Paper.Fit);
             ShowColors(state.Paper.Background);
+            if (_color == state.Paper.Background) return;   // so a code being typed stays
+            _color = state.Paper.Background;
+            _code.Text = CodeOf(state.Paper.Background);
+            _use.IsEnabled = false;
         }
 
         private static Rect Pixels(DesktopNative.Screen screen) => new(screen.Bounds.Left, screen.Bounds.Top, screen.Bounds.Width, screen.Bounds.Height);
@@ -150,8 +184,8 @@ namespace KillerShell.Tools
         private void ShowColors(Color current)
         {
             var colors = Swatches.Select(swatch => (Name: Loc(swatch.Key), Color: Color.FromRgb((byte)(swatch.Rgb >> 16), (byte)(swatch.Rgb >> 8), (byte)swatch.Rgb))).ToList();
-            // A color picked in Windows' own settings is listed too, by its number.
-            if (colors.All(swatch => swatch.Color != current)) colors.Add(($"#{current.R:X2}{current.G:X2}{current.B:X2}", current));
+            // Any other color in use is listed too, by its code.
+            if (colors.All(swatch => swatch.Color != current)) colors.Add((CodeOf(current), current));
             while (_colors.Children.Count > colors.Count) _colors.Children.RemoveAt(_colors.Children.Count - 1);
             for (int i = 0; i < colors.Count; i++)
             {

@@ -148,7 +148,7 @@ namespace KillerShell.Desktop
         [ComImport, Guid("A95664D2-9614-4F35-A746-DE8DB63617E6"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         private interface IMMDeviceEnumerator
         {
-            [PreserveSig] int EnumAudioEndpoints(int flow, int states, out IntPtr devices);
+            [PreserveSig] int EnumAudioEndpoints(int flow, int states, out IMMDeviceCollection devices);
             [PreserveSig] int GetDefaultAudioEndpoint(int flow, int role, out IMMDevice device);
             [PreserveSig] int GetDevice([MarshalAs(UnmanagedType.LPWStr)] string id, out IMMDevice device);
             [PreserveSig] int RegisterEndpointNotificationCallback(IMMNotificationClient client);
@@ -160,6 +160,7 @@ namespace KillerShell.Desktop
         {
             [PreserveSig] int Activate(ref Guid wanted, int context, IntPtr parameters, [MarshalAs(UnmanagedType.IUnknown)] out object made);
             [PreserveSig] int OpenPropertyStore(int access, out IPropertyStore properties);
+            [PreserveSig] int GetId([MarshalAs(UnmanagedType.LPWStr)] out string id);
         }
 
         [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

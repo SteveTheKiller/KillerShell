@@ -138,6 +138,15 @@ namespace KillerShell.Tools
 
         internal static void SetBarRows(Grid root, int rows) => root.SetValue(BarRowsProperty, rows);
 
+        /// <summary>True when the tool's bar shows between this part of its page and the tabs at the bottom.</summary>
+        internal static bool HasBarBelow(DependencyObject? part)
+        {
+            for (; part != null; part = System.Windows.Media.VisualTreeHelper.GetParent(part))
+                if (part is Grid root && (bool)root.GetValue(BarsAtBottomProperty))
+                    return root.RowDefinitions[root.RowDefinitions.Count - 1].ActualHeight > 0.5;
+            return false;
+        }
+
         /// <summary>
         /// Tabs along the bottom take the tool's bars down with them, so the active tab still joins its bar (Steve,
         /// 2026-11-27). The bar rows go last in reverse order, the main bar against the tabs and the find bar above it,
@@ -186,6 +195,44 @@ namespace KillerShell.Tools
             g.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
             g.SetResourceReference(UIElement.OpacityProperty, "GrainOpacity");
             return g;
+        }
+
+        /// <summary>The card the Performance panels and the settings groups sit on.</summary>
+        internal static Border Card(FrameworkElement body, Thickness inset)
+        {
+            var radius = new CornerRadius(Services.ThemeManager.Radius("ChartCornerRadius", 4));
+
+            // The card's own grain layer, under its content and over its own opaque face. The tab's root paints grain,
+            // but an opaque card sits on top of that and covers it, so without this the cards were the flat, textureless
+            // surfaces on an otherwise textured tab. GrainOpacity is 0 on 98SE, so this paints nothing there.
+            var grain = Grain();
+            // Match the card's rounding: a Border does not clip its child, so a square grain rectangle would paint
+            // noise into the four rounded corners the face leaves empty.
+            grain.CornerRadius = radius;
+
+            // The inset is on the body and not the Border's padding, which would inset the grain too and leave an
+            // untextured ring inside the card's edge.
+            body.Margin = inset;
+            var host = new Grid();
+            host.Children.Add(grain);
+            host.Children.Add(body);
+            // A Performance box's trace runs to the card's edges, so the content is clipped to the card's inner
+            // rounding; a Border never clips its child, and the trace's fill would square off the bottom corners.
+            host.SizeChanged += (_, e) =>
+            {
+                double r = System.Math.Max(0, radius.BottomLeft - 1);
+                host.Clip = new System.Windows.Media.RectangleGeometry(new Rect(e.NewSize), r, r);
+            };
+
+            var card = new Border { CornerRadius = radius, BorderThickness = new Thickness(1), Child = host };
+            card.SetResourceReference(Border.BackgroundProperty, "MonitorCellBrush");
+            // Trash Polka: each card shows its window-pinned stretch of the ink on the darker face, at the faint tile
+            // strength so what it says sits clear of it; other themes keep the plain card.
+            Controls.ThemeMotif.SetBaseBrush(card, "MonitorCellBrush");
+            Controls.ThemeMotif.SetCell(card, true);
+            Controls.ThemeMotif.SetPart(card, Controls.MotifPart.Window);
+            card.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            return card;
         }
 
         /// <summary>Sunken well host: an optional face (Transparent off 98SE) under the content,

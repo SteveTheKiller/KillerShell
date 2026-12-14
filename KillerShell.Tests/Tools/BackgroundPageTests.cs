@@ -93,6 +93,15 @@ public static class BackgroundPageScenario
             page.Refresh();
             ShellWindowFixture.PumpUntil(() => Swatches().Count() == 12 && Swatch("#123456").Tag as string == "on");
 
+            // Any color can be typed in by its code.
+            var code = MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => AutomationProperties.GetAutomationId(box) == "BackgroundCode");
+            Assert.Equal(("#123456", false), (code.Text, Button("BackgroundUseColor").IsEnabled));
+            code.Text = "#65432";
+            Assert.False(Button("BackgroundUseColor").IsEnabled);
+            code.Text = "654321";
+            Click("BackgroundUseColor");
+            ShellWindowFixture.PumpUntil(() => Swatches().Count() == 12 && Swatch("#654321").Tag as string == "on" && code.Text == "#654321");
+
             // Without a picture there is the color alone. A refusal says so.
             Click("BackgroundClear");
             ShellWindowFixture.PumpUntil(() => Says("No picture"));

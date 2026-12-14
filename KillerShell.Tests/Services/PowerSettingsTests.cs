@@ -74,8 +74,25 @@ public sealed class PowerSettingsTests
         ], new PowerSettings(laptop).Read().Rows);
     }
 
+    [Fact]
+    public void OnlyTheButtonsAndActionsThisComputerHasAreOffered()
+    {
+        var windows = new FakePower { Current = Balanced, CanHibernate = false, Buttons = [PowerTime.PowerButton, PowerTime.Lid] };
+        foreach (var time in new[] { PowerTime.Screen, PowerTime.Hibernate, PowerTime.PowerButton, PowerTime.SleepButton, PowerTime.Lid }) windows.Times[(Balanced, time, false)] = 1;
+
+        var state = new PowerSettings(windows).Read();
+
+        Assert.Equal([PowerTime.Screen, PowerTime.PowerButton, PowerTime.Lid], state.Rows.Select(row => row.Time));
+        Assert.Equal([0u, 1, 3, 4], state.Actions);
+        // Windows doesn't offer the screen for the lid. Hibernate stays listed while it is what is set.
+        Assert.Equal([0u, 1, 2, 3], PowerSettings.ActionsFor(PowerTime.Lid, state.Actions, 2));
+    }
+
     private sealed class FakePower : IPowerStore
     {
+        internal PowerTime[] Buttons = [];
+        public bool CanHibernate { get; set; }
+        public bool Has(PowerTime button) => Buttons.Contains(button);
         internal (PowerTime, bool)? Locked;
         public bool HasBattery { get; set; }
         public bool CanSleep { get; set; } = true;

@@ -31,6 +31,37 @@ public sealed class ConnectionsTests
         Assert.Equal(["Home", "Between PCs"], Connections.Sorted([inside, home]).Select(one => one.Name));
     }
 
+    private static readonly Ipv4Setup Automatic = new(7, true, "192.168.1.20", "255.255.255.0", "192.168.1.1", true, "192.168.1.1", "");
+
+    [Theory]
+    [InlineData("10.0.0.5", "255.255.255.0", "10.0.0.1", true)]
+    [InlineData("10.0.0.5", "255.255.252.0", "", true)]          // no way out of the network
+    [InlineData("10.0.5", "255.255.255.0", "", false)]           // .NET would read this as 10.0.0.5
+    [InlineData("10.0.0.256", "255.255.255.0", "", false)]
+    [InlineData("224.0.0.1", "255.255.255.0", "", false)]
+    [InlineData("10.0.0.5", "255.0.255.0", "", false)]
+    [InlineData("10.0.0.5", "0.0.0.0", "", false)]
+    [InlineData("10.0.0.5; shutdown", "255.255.255.0", "", false)]
+    [InlineData("10.0.0.5", "255.255.255.0", "fe80::1", false)]
+    [InlineData("", "", "", false)]
+    public void OnlyAWholeAddressCanBeSaved(string address, string mask, string gateway, bool valid)
+        => Assert.Equal(valid, (Automatic with { Automatic = false, Address = address, Mask = mask, Gateway = gateway }).IsValid);
+
+    [Fact]
+    public void OnlyWhatChangedIsAskedOfWindows()
+    {
+        Assert.Equal([], Steps(Automatic, Automatic));
+        var manual = Automatic with { Automatic = false, Address = "10.0.0.5", Gateway = "" };
+        Assert.Equal(["set address 7 static 10.0.0.5 255.255.255.0 none"], Steps(manual, Automatic));
+        Assert.Equal(["set address 7 dhcp"], Steps(Automatic, manual));
+        var servers = Automatic with { AutomaticDns = false, Dns1 = "9.9.9.9", Dns2 = "1.1.1.1" };
+        Assert.Equal(["set dnsservers 7 static 9.9.9.9 primary no", "add dnsservers 7 1.1.1.1 2 no"], Steps(servers, Automatic));
+        Assert.Equal(["set dnsservers 7 dhcp"], Steps(Automatic, servers));
+
+        static string[] Steps(Ipv4Setup setup, Ipv4Setup now)
+            => [.. System.Text.RegularExpressions.Regex.Matches(setup.Script(now), @"interface ipv4 ([^;]*);if\(\$LASTEXITCODE\)\{exit 1\}").Cast<System.Text.RegularExpressions.Match>().Select(step => step.Groups[1].Value)];
+    }
+
     /// <summary>Reads this PC and changes nothing.</summary>
     [Fact]
     public void ThisPcsConnectionsAreRead()

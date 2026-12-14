@@ -18,6 +18,12 @@ namespace KillerShell.Desktop
         void Look(Action<IReadOnlyList<ProgramSound>> found);
         void Set(string program, int percent);
         void Mute(string program, bool muted);
+        /// <summary>Asks for the devices. <paramref name="found"/> is called on the sound thread.</summary>
+        void LookAtDevices(Action<SoundDevices> found);
+        /// <summary>Makes a device the one for sound in or out. <paramref name="done"/> is told whether Windows took it, on the sound thread.</summary>
+        void Use(string device, Action<bool> done);
+        void SetInput(int percent);
+        void MuteInput(bool muted);
         void Stop();
     }
 

@@ -45,6 +45,36 @@ namespace KillerShell.Services
             return done;
         }
 
+        private const int PathSize = 72, ModeSize = 64;   // DISPLAYCONFIG_PATH_INFO, DISPLAYCONFIG_MODE_INFO
+        private const int AllPaths = 1, SavedPaths = 4;   // QDC_ALL_PATHS, QDC_DATABASE_CURRENT
+
+        public DisplayLayout? Layout()
+        {
+            // Each path is a way from a graphics card to a monitor. Its monitor is the twelve bytes at 20, and whether that
+            // one is connected is at 60.
+            if (Paths(AllPaths, out _) is not { } all) return null;
+            int connected = Enumerable.Range(0, all.Length / PathSize).Where(path => BitConverter.ToInt32(all, path * PathSize + 60) != 0)
+                .Select(path => BitConverter.ToString(all, path * PathSize + 20, 12)).Distinct().Count();
+            if (connected < 2 || Paths(SavedPaths, out int layout) == null) return null;
+            return Enum.IsDefined(typeof(DisplayLayout), layout) ? (DisplayLayout)layout : null;
+        }
+
+        public bool SetLayout(DisplayLayout layout) => SetDisplayConfig(0, IntPtr.Zero, 0, IntPtr.Zero, 0x80 | (int)layout) == 0;   // SDC_APPLY
+
+        private static byte[]? Paths(int which, out int layout)
+        {
+            layout = 0;
+            for (int i = 0; i < 3; i++)
+            {
+                if (GetDisplayConfigBufferSizes(which, out int paths, out int modes) != 0) return null;
+                byte[] found = new byte[paths * PathSize], about = new byte[modes * ModeSize];
+                int error = which == SavedPaths ? QueryDisplayConfig(which, ref paths, found, ref modes, about, out layout) : QueryDisplayConfig(which, ref paths, found, ref modes, about, IntPtr.Zero);
+                if (error == 0) return [.. found.Take(paths * PathSize)];
+                if (error != 122) return null;   // a monitor was plugged in between the two calls, so there is more to read
+            }
+            return null;
+        }
+
         private static bool Place(string screen, int x, int y)
         {
             if (Read(screen, CurrentSettings) is not { } settings) return false;
@@ -91,6 +121,10 @@ namespace KillerShell.Services
             [FieldOffset(184)] internal int Hertz;
         }
 
+        [DllImport("user32.dll")] private static extern int GetDisplayConfigBufferSizes(int which, out int paths, out int modes);
+        [DllImport("user32.dll")] private static extern int QueryDisplayConfig(int which, ref int paths, [Out] byte[] found, ref int modes, [Out] byte[] about, out int layout);
+        [DllImport("user32.dll")] private static extern int QueryDisplayConfig(int which, ref int paths, [Out] byte[] found, ref int modes, [Out] byte[] about, IntPtr none);
+        [DllImport("user32.dll")] private static extern int SetDisplayConfig(int paths, IntPtr path, int modes, IntPtr mode, int flags);
         [DllImport("user32.dll", EntryPoint = "EnumDisplaySettingsExW", CharSet = CharSet.Unicode)]
         private static extern bool EnumDisplaySettingsEx(string screen, int which, ref DeviceMode mode, int flags);
         [DllImport("user32.dll", EntryPoint = "ChangeDisplaySettingsExW", CharSet = CharSet.Unicode)]

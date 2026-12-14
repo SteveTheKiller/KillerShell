@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -25,7 +26,8 @@ public static class AppListPagesScenario
     {
         IReadOnlyList<StartupApp> startup = [];
         StartupPage.Source = () => startup;
-        DefaultAppsPage.Source = () => [new("http", "Browser (Beta)"), new("mailto", ""), new(".pdf", "KillerPDF"), new(".jpg", "Photos"), new(".mp3", "Media Player"), new(".mp4", "Media Player"), new(".txt", "Notepad")];
+        DefaultAppsPage.Source = () => [new("http", "Browser (Beta)"), new("mailto", ""), new(".pdf", "KillerPDF", "", [new("Other reader", "Other.pdf", "ms-settings:defaultapps?registeredAppMachine=Other")]),
+            new(".jpg", "Photos"), new(".mp3", "Media Player", AppId: "Microsoft.Windows.Explorer"), new(".mp4", "Media Player"), new(".txt", "Notepad", System.Environment.SystemDirectory + "\\notepad.exe"), new(".zip", "Explorer")];
         using var fixture = new ShellWindowFixture();
         LayoutDirection.Install();
         var window = fixture.Window;
@@ -35,27 +37,71 @@ public static class AppListPagesScenario
         window.OpenPcSettings("startup");
         var settings = window.Pane.Active!.PcSettings!;
         ShellWindowFixture.PumpUntil(() => Says("Str_About_None"));
-        Assert.Empty(Values());
-        Assert.False(Says("Str_Pc_ThisAccount"));
+        string system = Environment.SystemDirectory;
         startup =
         [
-            new("Chat (Beta)", "\"C:\\Users\\me\\AppData\\Local\\Chat\\chat.exe\" --background --a-long-switch-that-goes-on --and-on --until-it-wraps", false),
-            new("Notes", "C:\\Program Files\\Notes\\notes.exe", false),
-            new("Windows Security notification icon", "%windir%\\system32\\SecurityHealthSystray.exe", true),
+            new("Chat (Beta)", "\"C:\\Users\\me\\AppData\\Local\\Chat\\chat.exe\" --background --a-long-switch-that-goes-on", StartupPlace.UserRun, "Chat"),
+            new("Notes", system + "\\notepad.exe", StartupPlace.UserFolder, "Notes.lnk", true, system + "\\notepad.exe"),
+            new("Windows Security notification icon", "%windir%\\system32\\SecurityHealthSystray.exe", StartupPlace.MachineRun, "SecurityHealth", false, system + "\\charmap.exe"),
         ];
+        var switched = new System.Collections.Concurrent.ConcurrentQueue<(string, bool)>();
+        bool accepts = true;
+        StartupPage.Switch = (app, on) =>
+        {
+            switched.Enqueue((app.Entry, on));
+            if (accepts) startup = [.. startup.Select(one => one.Entry == app.Entry ? one with { On = on } : one)];
+            return accepts;
+        };
         settings.Page.Refresh();
-        ShellWindowFixture.PumpUntil(() => Values().Count() == 3);
-        Assert.True(Says("Str_Pc_ThisAccount"));
-        Assert.True(Says("Str_Pc_AllUsers"));
-        Assert.True(Says("Str_Pc_StartupNote"));
-        Assert.Equal(startup.Select(app => (app.Name, app.Command)), Values().Select(NameAndText));
+        var table = MenuBarTabBlendScenario.Descendants<DataGrid>(settings.Page).Single();
+        ShellWindowFixture.PumpUntil(() => Checks().Length == 3);
+        Assert.Equal([("Chat (Beta)", true), ("Notes", true), ("Windows Security notification icon", false)],
+            Checks().Select(check => (UIElementAutomationPeer.CreatePeerForElement(check).GetName(), check.IsChecked == true)));
+        Assert.True(Says("Str_Pc_ThisAccount") && Says("Str_Pc_AllUsers") && Says("Str_Pc_StartupNote") && !Says("Str_About_None"));
+
+        // A program is turned off in place. One Windows refuses stays as it was and says so.
+        Views.Pump(200);
+        Press(Checks()[1]);
+        ShellWindowFixture.PumpUntil(() => Checks()[1].IsChecked == false);
+        accepts = false;
+        Press(Checks()[2]);
+        ShellWindowFixture.PumpUntil(() => window.Pane.Active!.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed"));
+        Assert.Equal([("Notes.lnk", false), ("SecurityHealth", true)], switched);
+        Assert.False(Checks()[2].IsChecked);
+        accepts = true;
+
+        // The card has the same actions, and no folder to open for a program that isn't there.
+        var page = (StartupPage)settings.Page;
+        var card = page.CardFor((StartupPage.Row)table.Items[1]);
+        Assert.Equal(["on", "location", "copy"], Views.Commands(card));
+        Views.Show(card, window, "startup-card");
+        var gone = page.CardFor((StartupPage.Row)table.Items[0]);
+        Assert.Equal((true, false, false), (Views.Tile(gone, "on").IsEnabled, Views.Tile(gone, "location").IsEnabled, Views.Tile(gone, "copy").IsEnabled));
         Look("startup");
 
+        // The folder opens beside the settings, which stay open.
+        var settingsTab = window.Pane.Active;
+        var link = MenuBarTabBlendScenario.Descendants<TextBlock>(table).SelectMany(text => text.Inlines.OfType<System.Windows.Documents.Hyperlink>()).ElementAt(1);
+        link.DoClick();
+        ShellWindowFixture.PumpUntil(() => window.Pane.Active != settingsTab && string.Equals(window.Pane.Active!.CurrentFolder, system, StringComparison.OrdinalIgnoreCase));
+        Assert.Contains(settingsTab, window.Pane.Tabs);
+
+        var opened = new List<string>();
+        DefaultAppsPage.OpenPage = opened.Add;
         window.OpenPcSettings("apps");
-        ShellWindowFixture.PumpUntil(() => Values().Count() == 7);
-        Assert.Equal([("Web links", "Browser (Beta)"), ("Email links", "No app chosen"), ("PDF", "KillerPDF"), ("Pictures", "Photos"), ("Music", "Media Player"), ("Videos", "Media Player"), ("Text files", "Notepad")],
-            Values().Select(NameAndText));
-        Assert.All(Values(), value => Assert.True(value.IsReadOnly));
+        ShellWindowFixture.PumpUntil(() => PowerPageScenario.Boxes(settings.Page).Count() == 8);
+        Assert.Equal([("Web links", "Browser (Beta)"), ("Email links", "No app chosen"), ("PDF", "KillerPDF"), ("Pictures", "Photos"), ("Music", "Media Player"), ("Videos", "Media Player"), ("Text files", "Notepad"), ("ZIP", "Explorer")],
+            PowerPageScenario.Boxes(settings.Page).Select(box => (UIElementAutomationPeer.CreatePeerForElement(box).GetName(), Plain(PowerPageScenario.Chosen(box)))));
+
+        // An app with only an ID, as a Store app has, shows the icon the Start menu has for it.
+        Assert.Equal(["Music", "Text files"], PowerPageScenario.Boxes(settings.Page).Where(box => ((Grid)box.Parent).Children.OfType<Image>().Single().Source != null)
+            .Select(box => UIElementAutomationPeer.CreatePeerForElement(box).GetName()));
+
+        // A choice opens that app's page in Windows Settings, and the box keeps showing what Windows uses.
+        var pdf = PowerPageScenario.Box(settings.Page, "Default.pdf")!;
+        pdf.SelectedIndex = 1;
+        Assert.Equal(["ms-settings:defaultapps?registeredAppMachine=Other"], opened);
+        Assert.Equal(0, pdf.SelectedIndex);
         Look("apps");
 
         void Look(string name)
@@ -75,12 +121,16 @@ public static class AppListPagesScenario
             window.Width = window.MinWidth;
             Views.Pump(400);
             Views.Save((FrameworkElement)window.Content, name + "-narrow");
+            // Every column fits the narrowest window, the boxes in the first one whole.
+            if (name == "startup")
+                Assert.True(table.Columns.Sum(column => column.ActualWidth) <= table.ActualWidth && table.Columns[0].ActualWidth >= 64,
+                    $"{string.Join(", ", table.Columns.Select(column => column.ActualWidth))} in {table.ActualWidth}");
             window.Width = 1000;
             Views.Pump(200);
         }
 
-        IEnumerable<TextBox> Values() => MenuBarTabBlendScenario.Descendants<TextBox>(settings.Page).Where(value => value.IsVisible);
-        bool Says(string key) => MenuBarTabBlendScenario.Descendants<TextBlock>(settings.Page).Any(text => text.IsVisible && text.Text == MainWindow.LocStatic(key));
-        (string, string) NameAndText(TextBox value) => (UIElementAutomationPeer.CreatePeerForElement(value).GetName(), value.Text);
-    }
+        CheckBox[] Checks() => [.. MenuBarTabBlendScenario.Descendants<CheckBox>(settings.Page).OrderBy(check => check.TranslatePoint(new Point(), settings.Page).Y)];
+        void Press(CheckBox check) => ((System.Windows.Automation.Provider.IToggleProvider)UIElementAutomationPeer.CreatePeerForElement(check).GetPattern(PatternInterface.Toggle)).Toggle();
+        string Plain(string text) => new([.. text.Where(c => c < 0x2000 || c > 0x206F)]);
+        bool Says(string key) => MenuBarTabBlendScenario.Descendants<TextBlock>(settings.Page).Any(text => text.IsVisible && text.Text == MainWindow.LocStatic(key));    }
 }

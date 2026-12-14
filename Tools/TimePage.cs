@@ -3,13 +3,15 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Threading;
 using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
-    /// <summary>The PC's date and time, and the time zone and formats they are shown in.</summary>
+    /// <summary>The PC's date and time, whether Windows keeps it right, and the time zone and formats it is shown in.</summary>
     internal sealed class TimePage : PcPage
     {
         /// <summary>Where the time zones come from. Tests put their own here.</summary>
@@ -18,24 +20,59 @@ namespace KillerShell.Tools
         /// <summary>Where the date and time formats come from. Tests put their own here.</summary>
         internal static Func<IClockFormats> Formats { get; set; } = () => new WindowsClockFormats();
 
-        private sealed record State(IReadOnlyList<TimeZoneChoice> All, string Current, string Date, string Time);
+        /// <summary>What sets the clock. Tests put their own here.</summary>
+        internal static Func<ITimeSync> Sync { get; set; } = () => new WindowsTimeSync();
 
-        private readonly TextBlock _clock = new() { FontSize = 20, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 8) };
+        private sealed record State(IReadOnlyList<TimeZoneChoice> All, string Current, string Date, string Time, TimeSyncState Sync);
+
+        private readonly TextBlock _clock = new() { FontSize = 20, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 4) };
+        private readonly TextBlock _policy = Note("Str_Pc_Policy");
+        private readonly CheckBox _automatic;
+        private readonly Button _set;
+        private readonly StackPanel _syncRow;
+        private readonly TextBox _date = Field("ClockDate"), _time = Field("ClockTime");
+        private readonly Grid _setRow;
         private readonly ComboBox _zones, _dates, _times;
         private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromSeconds(1) };
         private ITimeZones? _windows;
         private IClockFormats? _formats;
+        private ITimeSync? _sync;
+        private State? _state;
 
         internal TimePage()
         {
             _clock.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _zones = Box<string>("TimeZone", id => Change((zones, _) => zones.Set(id)));
-            _dates = Box<string>("DateFormat", pattern => Change((_, formats) => formats.SetDate(pattern)));
-            _times = Box<string>("TimeFormat", pattern => Change((_, formats) => formats.SetTime(pattern)));
-            Children.Add(_clock);
-            Children.Add(Stacked("Str_Pc_TimeZone", _zones));
-            Children.Add(Stacked("Str_Pc_DateFormat", _dates));
-            Children.Add(Stacked("Str_Pc_TimeFormat", _times));
+            _automatic = Check("TimeAutomatic", "Str_Pc_TimeAuto", on => Change((_, _, sync) => sync.SetAutomatic(on)));
+            _syncRow = Buttons(Action("TimeSyncNow", "Str_Pc_SyncNow", () => Change((_, _, sync) => sync.SyncNow())));
+            _set = Action("ClockSet", "Str_Card_Save", () =>
+            {
+                if (Typed() is not { } time) return;
+                Change((_, _, sync) => sync.SetClock(time));
+            });
+
+            var typed = new Grid();
+            foreach (var (part, width) in new (FrameworkElement, GridLength)[] { (_date, new GridLength(1.2, GridUnitType.Star)), (_time, new GridLength(1, GridUnitType.Star)), (_set, GridLength.Auto) })
+            {
+                if (part != _date) part.Margin = new Thickness(8, 0, 0, 0);
+                SetColumn(part, typed.ColumnDefinitions.Count);
+                typed.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
+                typed.Children.Add(part);
+            }
+            _setRow = Row("Str_Pc_SetClock", typed);
+            foreach (var field in new[] { _date, _time })
+            {
+                field.FlowDirection = FlowDirection.LeftToRight;
+                field.TextChanged += (_, _) => _set.IsEnabled = Typed() != null;
+                field.SetBinding(AutomationProperties.NameProperty, new Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = typed });
+            }
+
+            _zones = Box<string>("TimeZone", id => Change((zones, _, _) => zones.Set(id)));
+            _dates = Box<string>("DateFormat", pattern => Change((_, formats, _) => formats.SetDate(pattern)));
+            _times = Box<string>("TimeFormat", pattern => Change((_, formats, _) => formats.SetTime(pattern)));
+            var all = new StackPanel();
+            all.Children.Add(Section(null, _clock, _automatic, _syncRow, _setRow, _policy));
+            all.Children.Add(Section(null, Stacked("Str_Pc_TimeZone", _zones), Row("Str_Pc_DateFormat", _dates), Row("Str_Pc_TimeFormat", _times)));
+            Children.Add(all);
 
             _tick.Tick += (_, _) => Tick();
             IsVisibleChanged += (_, _) => Watch(IsVisible && !Closed);
@@ -49,7 +86,7 @@ namespace KillerShell.Tools
         internal override void Refresh()
         {
             Tick();
-            Change((_, _) => true);
+            Change((_, _, _) => true);
         }
 
         internal override void Shutdown()
@@ -68,14 +105,43 @@ namespace KillerShell.Tools
 
         private void Changed() => Dispatcher.BeginInvoke(new Action(() => { if (!Closed) Refresh(); }));
 
-        private void Tick() => _clock.Text = BidiText.Date(ClockFormats.Seconds(DateTime.Now));
+        private void Tick()
+        {
+            var now = DateTime.Now;
+            _clock.Text = BidiText.Date(ClockFormats.Seconds(now));
+            // The boxes follow the clock until someone types in them.
+            if (_state == null || _setRow.IsKeyboardFocusWithin || !_untouched) return;
+            (_date.Text, _time.Text) = (now.ToString(_state.Date, CultureInfo.CurrentCulture), now.ToString(_state.Time, CultureInfo.CurrentCulture));
+            _untouched = true;
+        }
 
-        private void Change(Func<ITimeZones, IClockFormats, bool> change)
-            => Run(() => change(_windows ??= Zones(), _formats ??= Formats()),
-                () => new State(_windows!.All(), _windows.Current(), _formats!.Date(), _formats.Time()), Show);
+        private bool _untouched = true;
+
+        /// <summary>The date and time in the boxes, written the way the PC shows them, or nothing when they aren't one.</summary>
+        private DateTime? Typed()
+        {
+            if (_setRow.IsKeyboardFocusWithin) _untouched = false;
+            return _state != null && Parse(_date.Text, _state.Date) is { } date && Parse(_time.Text, _state.Time) is { } time ? date.Date + time.TimeOfDay : null;
+
+            static DateTime? Parse(string text, string pattern)
+                => DateTime.TryParseExact(text.Trim(), pattern, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out var exact) ? exact
+                    : DateTime.TryParse(text, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out var close) ? close : null;
+        }
+
+        private void Change(Func<ITimeZones, IClockFormats, ITimeSync, bool> change)
+            => Run(() => change(_windows ??= Zones(), _formats ??= Formats(), _sync ??= Sync()),
+                () => new State(_windows!.All(), _windows.Current(), _formats!.Date(), _formats.Time(), _sync!.Read()), Show);
 
         private void Show(State state)
         {
+            _state = state;
+            _automatic.IsChecked = state.Sync != TimeSyncState.Off;
+            _automatic.IsEnabled = state.Sync != TimeSyncState.Managed;
+            _policy.Visibility = Shown(state.Sync == TimeSyncState.Managed);
+            _syncRow.Visibility = Shown(state.Sync == TimeSyncState.On);
+            _setRow.Visibility = Shown(state.Sync == TimeSyncState.Off);
+            if (!_setRow.IsKeyboardFocusWithin) _untouched = true;
+
             Fill(_zones, state.All.Select(zone => (BidiText.Isolate(zone.Name)!, (object)zone.Id)), state.Current);
             for (int i = 0; i < state.All.Count; i++) TextSearch.SetText((ComboBoxItem)_zones.Items[i], state.All[i].Place);
             ClockFormats.LookAgain();

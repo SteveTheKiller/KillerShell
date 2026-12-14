@@ -9,8 +9,8 @@ using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
-    /// <summary>One page of the PC Settings tab: labeled settings down a single column.</summary>
-    internal abstract class PcPage : StackPanel
+    /// <summary>One page of the PC Settings tab: cards of labeled settings down a single column, or one table.</summary>
+    internal abstract class PcPage : Grid
     {
         /// <summary>Names the page on the command line, as in --pcsettings:power.</summary>
         internal abstract string Id { get; }
@@ -19,8 +19,14 @@ namespace KillerShell.Tools
         /// <summary>The ms-settings: page that has what this one leaves to Windows.</summary>
         internal abstract string WindowsPage { get; }
 
+        /// <summary>True for a page that takes the whole room and scrolls by itself, as a table does.</summary>
+        internal virtual bool Fills => false;
+
         /// <summary>Puts a message on the status line, by its resource key.</summary>
         internal Action<string> Report { get; set; } = _ => { };
+
+        /// <summary>Opens a folder in a tab of its own.</summary>
+        internal Action<string> OpenFolder { get; set; } = _ => { };
 
         /// <summary>Reads Windows again. The page is asked each time it comes into view, since Windows' own settings
         /// and other programs change the same things.</summary>
@@ -46,14 +52,29 @@ namespace KillerShell.Tools
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
                     if (Closed) return;
-                    if (!done || _refused) Report(done ? "Str_Status_Ready" : "Str_Assoc_Failed");
-                    _refused = !done;
+                    Told(done);
                     if (turn != _latest) return;   // a later change is still on its way
                     _filling = true;
                     try { show(state); }
                     finally { _filling = false; }
                 }));
             }, TaskScheduler.Default);
+        }
+
+        /// <summary>Says on the status line that Windows refused, and takes it back once something works.</summary>
+        protected void Told(bool done)
+        {
+            if (!done || _refused) Report(done ? "Str_Status_Ready" : "Str_Assoc_Failed");
+            _refused = !done;
+        }
+
+        /// <summary>Fills boxes outside of <see cref="Run"/> without it counting as the user's choice.</summary>
+        protected void Quietly(Action fill)
+        {
+            bool before = _filling;
+            _filling = true;
+            try { fill(); }
+            finally { _filling = before; }
         }
 
         /// <summary>A box whose choices carry a value. <paramref name="chosen"/> hears of the user's choices only.</summary>
@@ -80,6 +101,22 @@ namespace KillerShell.Tools
 
         protected static string Loc(string key) => Shell.MainWindow.LocStatic(key);
 
+        /// <summary>Related settings on one card, under a heading when they need one.</summary>
+        protected static StackPanel Section(string? key, params UIElement[] rows) => Section(key == null ? null : Heading(key), rows);
+
+        /// <summary>The same, for something that has a name of its own, such as a connection.</summary>
+        protected static StackPanel NamedSection(string name, params UIElement[] rows) => Section(NamedHeading(name), rows);
+
+        private static StackPanel Section(TextBlock? heading, UIElement[] rows)
+        {
+            var body = new StackPanel();
+            foreach (var row in rows) body.Children.Add(row);
+            var section = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
+            if (heading != null) section.Children.Add(heading);
+            section.Children.Add(ToolTabChrome.Card(body, new Thickness(14, 8, 14, 8)));
+            return section;
+        }
+
         protected static TextBlock Heading(string key)
         {
             var heading = NamedHeading("");
@@ -87,10 +124,9 @@ namespace KillerShell.Tools
             return heading;
         }
 
-        /// <summary>A heading for something that has a name of its own, such as a connection.</summary>
-        protected static TextBlock NamedHeading(string name)
+        private static TextBlock NamedHeading(string name)
         {
-            var heading = new TextBlock { Text = BidiText.Isolate(name), FontSize = 14, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 16, 0, 4) };
+            var heading = new TextBlock { Text = BidiText.Isolate(name), FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 4, 0, 6) };
             heading.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             return heading;
         }
@@ -103,7 +139,7 @@ namespace KillerShell.Tools
             var value = new TextBox
             {
                 Style = new Style(typeof(TextBox)), Template = new ControlTemplate(typeof(TextBox)) { VisualTree = host },
-                Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(-2, 0, 0, 0),
+                Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(-2, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
                 FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
                 ContextMenu = (ContextMenu)Application.Current.FindResource("TextInputContextMenu"),
@@ -113,9 +149,27 @@ namespace KillerShell.Tools
             return value;
         }
 
+        /// <summary>Something to type in, such as an address.</summary>
+        protected static TextBox Field(string id)
+        {
+            var field = new TextBox { Height = 26, FontSize = 13, Padding = new Thickness(2, 0, 2, 0), VerticalContentAlignment = VerticalAlignment.Center };
+            AutomationProperties.SetAutomationId(field, id);
+            return field;
+        }
+
+        /// <param name="chosen">Hears which way the user wants it. The page checks the box once Windows agrees.</param>
+        protected static CheckBox Check(string id, string key, Action<bool> chosen)
+        {
+            var check = new Controls.SwitchBox { Style = (Style)Application.Current.FindResource("ThemeCheck"), FontSize = 13, Margin = new Thickness(4, 4, 0, 4), HorizontalAlignment = HorizontalAlignment.Left };
+            check.SetResourceReference(ContentControl.ContentProperty, key);
+            AutomationProperties.SetAutomationId(check, id);
+            check.AddHandler(Controls.SwitchBox.AskedEvent, new RoutedEventHandler((_, _) => chosen(check.IsChecked != true)));
+            return check;
+        }
+
         protected static TextBlock Note(string key)
         {
-            var note = new TextBlock { FontSize = 11, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 4, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+            var note = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
             note.SetResourceReference(TextBlock.TextProperty, key);
             note.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             return note;
@@ -130,6 +184,17 @@ namespace KillerShell.Tools
             return button;
         }
 
+        protected static StackPanel Buttons(params Button[] buttons)
+        {
+            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 4) };
+            foreach (var button in buttons)
+            {
+                if (row.Children.Count > 0) button.Margin = new Thickness(8, 0, 0, 0);
+                row.Children.Add(button);
+            }
+            return row;
+        }
+
         /// <summary>A setting's name with its control beside it, the controls lined up down the page.</summary>
         protected static Grid Row(string key, FrameworkElement control)
         {
@@ -142,31 +207,28 @@ namespace KillerShell.Tools
         }
 
         /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
-        protected static Grid Stacked(string key, FrameworkElement control) => Stack(Row(key, control), control);
-
-        protected static Grid NamedStacked(string name, FrameworkElement control) => Stack(NamedRow(name, control), control);
-
-        private static Grid Stack(Grid row, FrameworkElement control)
+        protected static Grid Stacked(string key, FrameworkElement control)
         {
+            var row = Row(key, control);
             row.ColumnDefinitions.Clear();
             row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
             ((TextBlock)row.Children[0]).Margin = new Thickness(0, 0, 0, 4);
-            Grid.SetColumn(control, 0);
-            Grid.SetRow(control, 1);
+            SetColumn(control, 0);
+            SetRow(control, 1);
             return row;
         }
 
         /// <summary>A row for something that has a name of its own, such as a program.</summary>
         protected static Grid NamedRow(string name, FrameworkElement control)
         {
-            var row = new Grid { Margin = new Thickness(0, 4, 0, 4) };
+            var row = new Grid { Margin = new Thickness(0, 4, 0, 4), MinHeight = 26 };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
-            var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 12, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = 200 });
+            var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             AutomationProperties.SetName(control, name);
-            Grid.SetColumn(control, 1);
+            SetColumn(control, 1);
             row.Children.Add(label);
             row.Children.Add(control);
             return row;

@@ -13,8 +13,14 @@ namespace KillerShell.Services
         private static readonly Guid SleepGroup = new("238c9fa8-0aad-41ed-83f4-97be242c8f20");
         private static readonly Guid SleepIdle = new("29f6c1db-86da-48c5-9fdb-f2b67b1f44da");
 
+        private static readonly Guid HibernateIdle = new("9d7815a6-7ee4-497e-8888-515a05f02364");
+        private static readonly Guid ButtonGroup = new("4f971e89-eebd-4455-a8de-9e59040e7347");
+        private static readonly Guid PowerButtonAction = new("7648efa3-dd9c-4e3e-b566-50f929386280");
+        private static readonly Guid SleepButtonAction = new("96996bc0-ad50-47ec-923b-6f41874dd9eb");
+        private static readonly Guid LidAction = new("5ca83367-6e45-459f-a27b-476b1d01c936");
+
         // SYSTEM_POWER_CAPABILITIES is 76 bytes, and the ones read here are all single bytes.
-        private const int S1 = 3, S2 = 4, S3 = 5, ModernStandby = 20, Batteries = 30;
+        private const int PowerButton = 0, SleepButton = 1, Lid = 2, S1 = 3, S2 = 4, S3 = 5, S4 = 6, HibernateFile = 8, ModernStandby = 20, Batteries = 30;
         private readonly byte[] _capabilities = new byte[76];
 
         internal WindowsPower()
@@ -24,6 +30,9 @@ namespace KillerShell.Services
 
         public bool HasBattery => _capabilities[Batteries] != 0;
         public bool CanSleep => (_capabilities[S1] | _capabilities[S2] | _capabilities[S3] | _capabilities[ModernStandby]) != 0;
+
+        public bool CanHibernate => _capabilities[S4] != 0 && _capabilities[HibernateFile] != 0;
+        public bool Has(PowerTime button) => _capabilities[button switch { PowerTime.PowerButton => PowerButton, PowerTime.SleepButton => SleepButton, _ => Lid }] != 0;
 
         public IReadOnlyList<PowerPlan> Plans()
         {
@@ -69,7 +78,15 @@ namespace KillerShell.Services
                 : PowerWriteACValueIndex(IntPtr.Zero, ref plan, ref group, ref setting, seconds)) == 0;
         }
 
-        private static (Guid Group, Guid Setting) Ids(PowerTime time) => time == PowerTime.Screen ? (VideoGroup, VideoIdle) : (SleepGroup, SleepIdle);
+        private static (Guid Group, Guid Setting) Ids(PowerTime time) => time switch
+        {
+            PowerTime.Screen => (VideoGroup, VideoIdle),
+            PowerTime.Sleep => (SleepGroup, SleepIdle),
+            PowerTime.Hibernate => (SleepGroup, HibernateIdle),
+            PowerTime.PowerButton => (ButtonGroup, PowerButtonAction),
+            PowerTime.SleepButton => (ButtonGroup, SleepButtonAction),
+            _ => (ButtonGroup, LidAction),
+        };
 
         private static string Name(Guid plan)
         {

@@ -359,6 +359,8 @@ namespace KillerShell
             bool listing = _paneScroller != null && IsVisualDescendantOf(_paneScroller, ResultsList);
             bool covered = listing && (PaneStatusBar.Visibility == Visibility.Visible ||
                 (DetailsPane.Visibility == Visibility.Visible && !DetailsPaneOnRight));
+            // A tool's bar between its page and the tabs ends the page there, so the page keeps its own shadow.
+            covered |= Tools.ToolTabChrome.HasBarBelow(_paneScroller);
             SetValue(HasBottomTabPeekProperty, Grid.GetRow(TabBar) == 2 && !covered &&
                 _paneUsesShadow && _paneScroller?.IsVisible == true &&
                 _paneScroller.ScrollableHeight - _paneScroller.VerticalOffset > 0.5);
