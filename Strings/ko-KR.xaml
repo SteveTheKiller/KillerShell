@@ -195,7 +195,19 @@
     <sys:String x:Key="Str_Col_Modified">수정한 날짜</sys:String>
     <sys:String x:Key="Str_Col_Type">유형</sys:String>
     <sys:String x:Key="Str_Col_Created">만든 날짜</sys:String>
+    <sys:String x:Key="Str_Col_Artist">아티스트</sys:String>
+    <sys:String x:Key="Str_Col_DateTaken">찍은 날짜</sys:String>
     <sys:String x:Key="Str_GroupByDate">날짜별로 그룹화</sys:String>
+    <sys:String x:Key="Str_GroupByType">유형별로 그룹화</sys:String>
+    <sys:String x:Key="Str_GroupBySize">크기별로 그룹화</sys:String>
+    <sys:String x:Key="Str_Group_Unspecified">지정되지 않음</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Empty">비어 있음</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Tiny">매우 작음</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Small">작음</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Medium">중간</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Large">큼</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Huge">매우 큼</sys:String>
+    <sys:String x:Key="Str_SizeGroup_Gigantic">초대형</sys:String>
     <sys:String x:Key="Str_DateGroup_Today">오늘</sys:String>
     <sys:String x:Key="Str_DateGroup_Yesterday">어제</sys:String>
     <sys:String x:Key="Str_DateGroup_ThisWeek">이번 주 초</sys:String>
@@ -1281,7 +1293,7 @@
     <sys:String x:Key="Str_TT_DetailsRight">오른쪽에 세부 정보 (Ctrl+Alt+오른쪽 화살표; Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_DetailsOff">세부 정보 끄기 (Ctrl+Alt+0; Alt+P)</sys:String>
     <!-- File-specific details -->
-    <sys:String x:Key="Str_Details_Dimensions">크기</sys:String>
+    <sys:String x:Key="Str_Details_Dimensions">해상도</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">가로세로 비율</sys:String>
     <sys:String x:Key="Str_Details_ColorDepth">색 농도</sys:String>
     <sys:String x:Key="Str_Details_Transparency">투명도</sys:String>

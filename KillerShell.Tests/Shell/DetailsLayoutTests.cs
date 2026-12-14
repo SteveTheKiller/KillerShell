@@ -42,9 +42,13 @@ public static class DetailsLayoutScenario
         var preview = pane.DetailsPane.TransformToAncestor(pane).TransformBounds(new Rect(pane.DetailsPane.RenderSize));
         Assert.True(header.Right <= preview.Left + 1, "The table header must end before the right preview.");
 
-        double columns = pane.ViewState.RowIconColumn.Value + pane.ViewState.NameWidth.Value
-            + pane.ViewState.LocationWidth.Value + pane.ViewState.SizeWidth.Value
-            + pane.ViewState.ModifiedWidth.Value + pane.ViewState.TypeWidth.Value + pane.ViewState.CreatedWidth.Value;
+        var view = pane.ViewState;
+        view.CreatedVisible = view.DimensionsVisible = view.DurationVisible = view.ArtistVisible = view.DateTakenVisible = true;
+        window.UpdateLayout();
+        Assert.True(view.DateTakenWidth.Value > 0);
+        double columns = view.RowIconColumn.Value + view.NameWidth.Value + view.LocationWidth.Value + view.SizeWidth.Value
+            + view.ModifiedWidth.Value + view.TypeWidth.Value + view.CreatedWidth.Value + view.DimensionsWidth.Value
+            + view.DurationWidth.Value + view.ArtistWidth.Value + view.DateTakenWidth.Value;
         Assert.True(columns + pane.ViewState.RowPad.Left + pane.ViewState.RowPad.Right <= pane.ResultsList.ActualWidth + 1,
             "Details columns must fit the remaining listing width.");
         var scroll = FindScroll(pane.ResultsList)!;

@@ -225,7 +225,7 @@ namespace KillerShell.Shell
             {
                 UpdateDetailsPaneButton(pane);
                 ApplyContentDensity(pane);
-                ReapplyDateSorts(pane);   // ResultsView.cs: its date headings are drawn once
+                ReapplyGroups(pane);   // ResultsView.cs: its group headings are drawn once
             }
             foreach (var root in _treeRoots)
                 root.RefreshGroupName(Loc(root.Path == Services.NetworkPlaces.GroupPath ? "Str_Perf_Network" : "Str_Term_Linux"));

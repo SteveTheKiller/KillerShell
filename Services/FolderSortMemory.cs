@@ -20,6 +20,7 @@ namespace KillerShell.Services
     internal sealed class FolderSortMemory
     {
         internal const int Capacity = 500;
+        internal const int LastIndex = 10;        // Date taken, the last there is (SearchTab.SortIndex)
         internal const int DefaultIndex = 4;      // Modified
         internal const bool DefaultAsc = false;   // newest first
 
@@ -47,7 +48,7 @@ namespace KillerShell.Services
         internal void Remember(string folder, int index, bool asc)
         {
             // "As found" is a search order with nothing behind it in a folder listing.
-            if (index < 1 || index > 6 || string.IsNullOrWhiteSpace(folder)) return;
+            if (index < 1 || index > LastIndex || string.IsNullOrWhiteSpace(folder)) return;
             string key = Normalize(folder);
 
             var entries = Load().Where(e => !string.Equals(e.Folder, key, StringComparison.OrdinalIgnoreCase)).ToList();
@@ -70,7 +71,7 @@ namespace KillerShell.Services
                 var parts = line.Split(new[] { '|' }, 3);
                 if (parts.Length != 3 || parts[2].Length == 0) continue;
                 if (!int.TryParse(parts[0], NumberStyles.Integer, CultureInfo.InvariantCulture, out int index)
-                    || index < 1 || index > 6) continue;
+                    || index < 1 || index > LastIndex) continue;
                 entries.Add((parts[2], index, parts[1] == "1"));
             }
             return entries;

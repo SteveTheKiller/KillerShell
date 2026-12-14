@@ -811,7 +811,7 @@ namespace KillerShell
         internal int DetailsGen;
 
         /// <summary>The picture of a video or document the details strip is waiting for (Shell/DetailsPane.cs).</summary>
-        internal Services.ThumbnailTicket? DetailsThumbnail;
+        internal Services.HelperTicket<System.Windows.Media.Imaging.BitmapSource>? DetailsThumbnail;
 
         /// <summary>Whether THIS pane's details strip is currently showing its thin collapsed
         /// line - per pane, not per window, since each pane tracks its own selection (Shell/
@@ -894,6 +894,10 @@ namespace KillerShell
         private void ColModified_Click(object s, RoutedEventArgs e)        => Owner.ColModified_Click(s, e);
         private void ColType_Click(object s, RoutedEventArgs e)            => Owner.ColType_Click(s, e);
         private void ColCreated_Click(object s, RoutedEventArgs e)         => Owner.ColCreated_Click(s, e);
+        private void ColDimensions_Click(object s, RoutedEventArgs e)      => Owner.ColDimensions_Click(s, e);
+        private void ColDuration_Click(object s, RoutedEventArgs e)        => Owner.ColDuration_Click(s, e);
+        private void ColArtist_Click(object s, RoutedEventArgs e)          => Owner.ColArtist_Click(s, e);
+        private void ColDateTaken_Click(object s, RoutedEventArgs e)       => Owner.ColDateTaken_Click(s, e);
         private void ColGrip_MouseDown(object s, MouseButtonEventArgs e)   => Owner.ColGrip_MouseDown(s, e);
         private void ColGrip_MouseMove(object s, MouseEventArgs e)         => Owner.ColGrip_MouseMove(s, e);
         private void ColGrip_MouseUp(object s, MouseButtonEventArgs e)     => Owner.ColGrip_MouseUp(s, e);

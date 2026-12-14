@@ -184,7 +184,19 @@
   <sys:String x:Key="Str_Col_Modified">ngày sửa đổi</sys:String>
   <sys:String x:Key="Str_Col_Type">Loại</sys:String>
   <sys:String x:Key="Str_Col_Created">Ngày tạo</sys:String>
+  <sys:String x:Key="Str_Col_Artist">nghệ sĩ</sys:String>
+  <sys:String x:Key="Str_Col_DateTaken">ngày chụp</sys:String>
   <sys:String x:Key="Str_GroupByDate">Nhóm theo ngày</sys:String>
+  <sys:String x:Key="Str_GroupByType">Nhóm theo loại</sys:String>
+  <sys:String x:Key="Str_GroupBySize">Nhóm theo kích thước</sys:String>
+  <sys:String x:Key="Str_Group_Unspecified">Không xác định</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Empty">Trống</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Tiny">Rất nhỏ</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Small">Nhỏ</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Medium">Trung bình</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Large">Lớn</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Huge">Rất lớn</sys:String>
+  <sys:String x:Key="Str_SizeGroup_Gigantic">Khổng lồ</sys:String>
   <sys:String x:Key="Str_DateGroup_Today">Hôm nay</sys:String>
   <sys:String x:Key="Str_DateGroup_Yesterday">Hôm qua</sys:String>
   <sys:String x:Key="Str_DateGroup_ThisWeek">Đầu tuần này</sys:String>
@@ -1236,7 +1248,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_TT_DetailsRight">Chi tiết bên phải (Ctrl+Alt+Right; Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_DetailsOff">Ẩn chi tiết (Ctrl+Alt+0; Alt+P)</sys:String>
     <!-- File-specific details -->
-    <sys:String x:Key="Str_Details_Dimensions">kích thước</sys:String>
+    <sys:String x:Key="Str_Details_Dimensions">độ phân giải</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">tỷ lệ khung hình</sys:String>
     <sys:String x:Key="Str_Details_ColorDepth">độ sâu màu</sys:String>
     <sys:String x:Key="Str_Details_Transparency">độ trong suốt</sys:String>

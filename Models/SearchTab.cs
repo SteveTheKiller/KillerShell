@@ -217,9 +217,13 @@ namespace KillerShell.Models
         public string QueryLabel    = string.Empty;
 
         // Results sort (mirrors the HTML report): 0 = as found, 1 = name,
-        // 2 = location, 3 = size, 4 = modified, 5 = type, 6 = created.
+        // 2 = location, 3 = size, 4 = modified, 5 = type, 6 = created,
+        // 7 = dimensions, 8 = duration, 9 = artist, 10 = date taken.
         public int  SortIndex = 4;
         public bool SortAsc;
+
+        // Counts the sorts, so a read that a newer one replaced stops (Results.cs ReadForSort).
+        internal int SortRun;
 
         // Quick filter (Ctrl+F) narrowing the visible results by name/path.
         public string FilterText = string.Empty;

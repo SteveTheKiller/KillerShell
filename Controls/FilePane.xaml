@@ -1220,6 +1220,10 @@
                             <ComboBoxItem x:Name="SortModifiedChoice" Content="{DynamicResource Str_Col_Modified}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Type}"/>
                             <ComboBoxItem Content="{DynamicResource Str_Col_Created}"/>
+                            <ComboBoxItem Content="{DynamicResource Str_Details_Dimensions}"/>
+                            <ComboBoxItem Content="{DynamicResource Str_Details_Duration}"/>
+                            <ComboBoxItem Content="{DynamicResource Str_Col_Artist}"/>
+                            <ComboBoxItem Content="{DynamicResource Str_Col_DateTaken}"/>
                         </ComboBox>
                         <Button x:Name="SortDirButton" Content="&#xE70E;" Width="24" Height="24" Padding="0" Margin="0,0,2,0"
                                 FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
@@ -1377,6 +1381,10 @@
                             <ColumnDefinition Width="{Binding ViewState.ModifiedWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                             <ColumnDefinition Width="{Binding ViewState.TypeWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                             <ColumnDefinition Width="{Binding ViewState.CreatedWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
+                            <ColumnDefinition Width="{Binding ViewState.DimensionsWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
+                            <ColumnDefinition Width="{Binding ViewState.DurationWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
+                            <ColumnDefinition Width="{Binding ViewState.ArtistWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
+                            <ColumnDefinition Width="{Binding ViewState.DateTakenWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Button Grid.Column="1" Style="{StaticResource ColHeaderBtn}" Click="ColName_Click">
@@ -1415,6 +1423,30 @@
                                 <TextBlock x:Name="ColCreatedArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
+                        <Button Grid.Column="7" Style="{StaticResource ColHeaderBtn}" Click="ColDimensions_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Str_Details_Dimensions}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColDimensionsArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="8" Style="{StaticResource ColHeaderBtn}" Click="ColDuration_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Str_Details_Duration}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColDurationArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="9" Style="{StaticResource ColHeaderBtn}" Click="ColArtist_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Str_Col_Artist}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColArtistArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Grid.Column="10" Style="{StaticResource ColHeaderBtn}" Click="ColDateTaken_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{DynamicResource Str_Col_DateTaken}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="ColDateTakenArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
 
                         <!-- Column resize grips (ResultsView.cs). One on EVERY boundary between
                              two headings, plus the outer edge of the last one - a gap with no
@@ -1448,20 +1480,22 @@
                                 PreviewMouseMove="ColGrip_MouseMove"
                                 PreviewMouseLeftButtonUp="ColGrip_MouseUp"
                                 ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                        <!-- Every column from Size on can be switched off from the header menu, and
+                             its grip goes with it the way Location's does. -->
                         <Border Grid.Column="3" Tag="3" Width="6" Margin="0,0,-3,0"
                                 HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.SizeGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                 PreviewMouseLeftButtonDown="ColGrip_MouseDown"
                                 PreviewMouseMove="ColGrip_MouseMove"
                                 PreviewMouseLeftButtonUp="ColGrip_MouseUp"
                                 ToolTip="{DynamicResource Str_TT_ColResize}"/>
                         <Border Grid.Column="4" Tag="4" Width="6" Margin="0,0,-3,0"
                                 HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.ModifiedGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                 PreviewMouseLeftButtonDown="ColGrip_MouseDown"
                                 PreviewMouseMove="ColGrip_MouseMove"
                                 PreviewMouseLeftButtonUp="ColGrip_MouseUp"
                                 ToolTip="{DynamicResource Str_TT_ColResize}"/>
-                        <!-- Type and Created can both be switched off from the header menu, and
-                             their grips go with them the way Location's does. -->
                         <Border Grid.Column="5" Tag="5" Width="6" Margin="0,0,-3,0"
                                 HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
                                 Visibility="{Binding ViewState.TypeGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
@@ -1472,6 +1506,34 @@
                         <Border Grid.Column="6" Tag="6" Width="6" Margin="0,0,-3,0"
                                 HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
                                 Visibility="{Binding ViewState.CreatedGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                PreviewMouseLeftButtonDown="ColGrip_MouseDown"
+                                PreviewMouseMove="ColGrip_MouseMove"
+                                PreviewMouseLeftButtonUp="ColGrip_MouseUp"
+                                ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                        <Border Grid.Column="7" Tag="7" Width="6" Margin="0,0,-3,0"
+                                HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.DimensionsGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                PreviewMouseLeftButtonDown="ColGrip_MouseDown"
+                                PreviewMouseMove="ColGrip_MouseMove"
+                                PreviewMouseLeftButtonUp="ColGrip_MouseUp"
+                                ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                        <Border Grid.Column="8" Tag="8" Width="6" Margin="0,0,-3,0"
+                                HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.DurationGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                PreviewMouseLeftButtonDown="ColGrip_MouseDown"
+                                PreviewMouseMove="ColGrip_MouseMove"
+                                PreviewMouseLeftButtonUp="ColGrip_MouseUp"
+                                ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                        <Border Grid.Column="9" Tag="9" Width="6" Margin="0,0,-3,0"
+                                HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.ArtistGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
+                                PreviewMouseLeftButtonDown="ColGrip_MouseDown"
+                                PreviewMouseMove="ColGrip_MouseMove"
+                                PreviewMouseLeftButtonUp="ColGrip_MouseUp"
+                                ToolTip="{DynamicResource Str_TT_ColResize}"/>
+                        <Border Grid.Column="10" Tag="10" Width="6" Margin="0,0,-3,0"
+                                HorizontalAlignment="Right" Background="Transparent" Cursor="SizeWE"
+                                Visibility="{Binding ViewState.DateTakenGripVisibility, RelativeSource={RelativeSource AncestorType=local:FilePane}}"
                                 PreviewMouseLeftButtonDown="ColGrip_MouseDown"
                                 PreviewMouseMove="ColGrip_MouseMove"
                                 PreviewMouseLeftButtonUp="ColGrip_MouseUp"
@@ -2487,11 +2549,13 @@
                                 <!-- RowPad sits on the columns, so the hover grain fills the whole row. -->
                                 <Grid>
                                 <Border Style="{StaticResource RowHoverGrain}"/>
-                                <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}">
+                                <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                      kc:RowFacts.Row="{Binding}" kc:RowFacts.Unread="{Binding FactsUnread, Mode=OneWay}"
+                                      kc:RowFacts.Shown="{Binding Tag.ShowsFacts, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                     <Grid.ColumnDefinitions>
                                         <!-- Grows with the icon (RowIconColumn) - keep DetailsHeader in step. -->
                                         <ColumnDefinition Width="{Binding Tag.RowIconColumn, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
-                                        <!-- Same five plus a trailing star filler as DetailsHeader,
+                                        <!-- Same ten plus a trailing star filler as DetailsHeader,
                                              in the same order. Change one, change both. -->
                                         <ColumnDefinition Width="{Binding Tag.NameWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                         <!-- Collapses to 0 while browsing - see LocationWidth. -->
@@ -2500,6 +2564,10 @@
                                         <ColumnDefinition Width="{Binding Tag.ModifiedWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                         <ColumnDefinition Width="{Binding Tag.TypeWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                         <ColumnDefinition Width="{Binding Tag.CreatedWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+                                        <ColumnDefinition Width="{Binding Tag.DimensionsWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+                                        <ColumnDefinition Width="{Binding Tag.DurationWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+                                        <ColumnDefinition Width="{Binding Tag.ArtistWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
+                                        <ColumnDefinition Width="{Binding Tag.DateTakenWidth, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
                                     <!-- TileArt rather than {Binding Icon}, which is a fixed 32px
@@ -2535,13 +2603,26 @@
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                     <TextBlock Grid.Column="6" Text="{Binding CreatedLabel}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis"/>
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                    <!-- The invisible left-to-right marks keep the width first in Arabic and Hebrew. -->
+                                    <TextBlock Grid.Column="7" Text="{Binding DimensionsLabel, Mode=OneWay, StringFormat='&#x200E;{0}&#x200E;'}" Style="{StaticResource ResultMuted}"
+                                               FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="8" Text="{Binding DurationLabel, Mode=OneWay}" Style="{StaticResource ResultMuted}"
+                                               FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="9" Text="{Binding Artist, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
+                                               FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                    <TextBlock Grid.Column="10" Text="{Binding DateTakenLabel, Mode=OneWay}" Style="{StaticResource ResultMuted}"
+                                               FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                 </Grid>
                                 </Grid>
                             </Border>
                         </DataTemplate>
 
-                        <svc:DateGroupNameConverter x:Key="DateGroupName"/>
+                        <svc:GroupNameConverter x:Key="GroupName"/>
                     </ListBox.Resources>
 
                     <!-- The stock ListBox template on ShadowScrollViewer, without its 1px inner
@@ -2560,7 +2641,7 @@
                         </ControlTemplate>
                     </ListBox.Template>
 
-                    <!-- DATE GROUPS. Details view, sorted by Modified or Created (Results.cs
+                    <!-- GROUPS. Details view, sorted by a date, a type or a size (Results.cs
                          ApplySort puts the group description on and takes it off; with none on
                          the view this style is inert). The heading is a label and a rule.
                          The left inset is the row's own, so the label starts where the icons do.
@@ -2590,7 +2671,7 @@
                                             <ColumnDefinition Width="Auto"/>
                                             <ColumnDefinition Width="*"/>
                                         </Grid.ColumnDefinitions>
-                                        <TextBlock Text="{Binding Name, Converter={StaticResource DateGroupName}}"
+                                        <TextBlock Text="{Binding Name, Converter={StaticResource GroupName}}"
                                                    Foreground="{DynamicResource PrimaryPressedBrush}"
                                                    FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                                    Margin="0,8,0,3" VerticalAlignment="Center"/>

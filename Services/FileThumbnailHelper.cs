@@ -11,8 +11,8 @@ using System.Windows.Media.Imaging;
 
 namespace KillerShell.Services
 {
-    /// <summary>The other end of <see cref="FileThumbnails"/>: this exe with no window, drawing one file after another
-    /// until the window that started it closes the pipe.</summary>
+    /// <summary>The other end of <see cref="FileThumbnails"/> and <see cref="FileFacts"/>: this exe with no window, drawing
+    /// or reading one file after another until the window that started it closes the pipe.</summary>
     internal static class FileThumbnailHelper
     {
         internal const string Argument = "--thumbnails";
@@ -34,7 +34,8 @@ namespace KillerShell.Services
                 {
                     int px = from.ReadInt32();
                     string path = from.ReadString();
-                    if (Draw(path, px) is { } picture)
+                    if (px == 0) FileFacts.Read(path).Write(to);   // not a picture: what its columns show
+                    else if (Draw(path, px) is { } picture)
                     {
                         to.Write(picture.Width);
                         to.Write(picture.Height);

@@ -24,6 +24,13 @@ public sealed class FolderSortMemoryTests
     }
 
     [Fact]
+    public void AFolderOfPhotosCanStaySortedByDateTaken()
+    {
+        Memory().Remember(@"C:\Photos", 10, false);
+        Assert.Equal((10, false), Memory().For(@"C:\Photos"));
+    }
+
+    [Fact]
     public void CaseAndATrailingSeparatorNameTheSameFolder()
     {
         Memory().Remember(@"C:\Work\", 3, false);
@@ -72,7 +79,7 @@ public sealed class FolderSortMemoryTests
     [Fact]
     public void ABrokenLineIsSkippedWithoutLosingTheRest()
     {
-        _settings["FolderSorts"] = "junk\n9|1|C:\\Bad\n2|1|C:\\Good";
+        _settings["FolderSorts"] = "junk\n11|1|C:\\Bad\n2|1|C:\\Good";
         Assert.Equal((2, true), Memory().For(@"C:\Good"));
         Assert.Equal((4, false), Memory().For(@"C:\Bad"));
     }

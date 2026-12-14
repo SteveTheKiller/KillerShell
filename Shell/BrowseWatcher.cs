@@ -372,7 +372,11 @@ namespace KillerShell.Shell
             // rebuilds the view's SortDescriptions, which refreshes the whole view, and doing that
             // on every watcher tick would move the scroll position out from under anyone watching
             // a folder that is being written to.
+            //
+            // Sorted by something only the file itself can say, a new row lands without it. That
+            // sorts once more when the file has been read, and not at all when nothing was.
             if (renamedInPlace) ApplySort(tab);   // Results.cs
+            else if (changed && tab.SortIndex > 6) ReadForSort(tab);
 
             // The renamed row's own object survived, so the name/path fields shown in the
             // details strip still read the OLD name until this refreshes them - the file's bytes

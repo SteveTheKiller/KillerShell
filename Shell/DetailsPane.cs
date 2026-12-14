@@ -675,7 +675,7 @@ namespace KillerShell.Shell
             Row("Str_Details_Cloud", cloud);
             if (details.PixelWidth > 0 && details.PixelHeight > 0)
             {
-                Row("Str_Details_Dimensions", details.PixelWidth + " × " + details.PixelHeight + " px");
+                Row("Str_Details_Dimensions", Services.BidiText.Isolate(details.PixelWidth + " × " + details.PixelHeight + " px")!);
                 Row("Str_Details_AspectRatio", details.AspectRatio);
                 if (details.BitsPerPixel > 0) Row("Str_Details_ColorDepth", details.BitsPerPixel + " bpp");
                 if (details.HasAlpha.HasValue)

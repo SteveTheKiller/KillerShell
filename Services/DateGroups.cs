@@ -1,7 +1,5 @@
 using System;
 using System.Globalization;
-using System.Windows;
-using System.Windows.Data;
 
 namespace KillerShell.Services
 {
@@ -9,7 +7,7 @@ namespace KillerShell.Services
     // this week, Last week, Earlier this month, Last month, Earlier this year, A long time ago.
     //
     // The key is an int rather than the heading text so the grouping itself never depends on
-    // the interface language; the heading is looked up when it is drawn (DateGroupNameConverter).
+    // the interface language; the heading is looked up when it is drawn (GroupNameConverter).
     // Keys ascend with age, so a newest-first sort lays the groups out in reading order.
     public static class DateGroups
     {
@@ -53,17 +51,5 @@ namespace KillerShell.Services
             ThisYear  => "Str_DateGroup_ThisYear",
             _         => "Str_DateGroup_LongAgo",
         };
-    }
-
-    /// <summary>A group's int key to its heading in the current interface language.</summary>
-    public sealed class DateGroupNameConverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-            => value is int key
-                ? Application.Current?.TryFindResource(DateGroups.ResourceKey(key)) as string ?? string.Empty
-                : string.Empty;
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-            => Binding.DoNothing;
     }
 }

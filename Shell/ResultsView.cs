@@ -5,6 +5,7 @@ using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace KillerShell.Shell
 {
@@ -127,164 +128,100 @@ namespace KillerShell.Shell
         internal const double ColMinWidth = 44;
         internal const double ColMaxWidth = 900;
 
-        internal const double DefaultNameWidth     = 260;
-        internal const double DefaultLocationWidth = 240;
-        internal const double DefaultSizeWidth     = 86;
-        internal const double DefaultModifiedWidth = 128;
-        internal const double DefaultTypeWidth     = 150;
-        internal const double DefaultCreatedWidth  = 128;
+        /// <summary>The columns by their Grid.Column, which is also their sort index (SearchTab.SortIndex):
+        /// name, location, size, modified, type, created, dimensions, duration, artist, date taken.
+        /// Zero is the icon's own column, which nothing here touches.</summary>
+        internal const int LastColumn = 10;
+        private static readonly double[] DefaultPx = [0, 260, 240, 86, 128, 150, 128, 110, 80, 140, 128];
 
-        private double _namePx     = DefaultNameWidth;
-        private double _locationPx = DefaultLocationWidth;
-        private double _sizePx     = DefaultSizeWidth;
-        private double _modifiedPx = DefaultModifiedWidth;
-        private double _typePx     = DefaultTypeWidth;
-        private double _createdPx  = DefaultCreatedWidth;
+        private readonly double[] _px = (double[])DefaultPx.Clone();
+
+        // Created is off until asked for, the way Explorer ships it: most listings are read by when
+        // a file last changed, and a second date column costs the name its width. The ones read out
+        // of the file itself are off because only folders of photos, music or videos fill them.
+        private readonly bool[] _shown = [false, true, true, true, true, true, false, false, false, false, false];
 
         // Every width the header and the rows bind to. A change to any one column's width or
         // visibility moves the fit factor, and the fit factor is in all of them.
         private void NotifyColumnWidths()
         {
-            Notify(nameof(NameWidth));
-            Notify(nameof(LocationWidth));
-            Notify(nameof(SizeWidth));
-            Notify(nameof(ModifiedWidth));
-            Notify(nameof(TypeWidth));
-            Notify(nameof(CreatedWidth));
+            for (int i = 1; i <= LastColumn; i++) Notify(WidthNames[i]);
         }
+
+        private static readonly string[] WidthNames =
+        [
+            string.Empty, nameof(NameWidth), nameof(LocationWidth), nameof(SizeWidth), nameof(ModifiedWidth), nameof(TypeWidth),
+            nameof(CreatedWidth), nameof(DimensionsWidth), nameof(DurationWidth), nameof(ArtistWidth), nameof(DateTakenWidth),
+        ];
+
+        // A hidden column is zero wide but its grip is not, and a grip left behind would sit on top
+        // of its neighbor's and resize a column nobody can see. So the grip goes with the column.
+        private void Show(int column, bool value, string grip, [CallerMemberName] string? name = null)
+        {
+            if (_shown[column] == value) return;
+            _shown[column] = value;
+            Notify(name);
+            Notify(grip);
+            Notify(nameof(ShowsFacts));
+            NotifyColumnWidths();
+        }
+
+        private Visibility Grip(int column) => _shown[column] ? Visibility.Visible : Visibility.Collapsed;
 
         // Zero while browsing, where the location repeats the folder you are already standing in
         // on every single row; restored for search results, which is the one case where rows come
         // from different places and the column earns its width. The dragged width is remembered
         // across that, so coming back from a folder listing does not reset it.
-        private bool _locationHidden;
-
         public bool LocationHidden
         {
-            get => _locationHidden;
-            set
-            {
-                if (_locationHidden == value) return;
-                _locationHidden = value;
-                Notify();
-                Notify(nameof(LocationWidth));
-                Notify(nameof(LocationGripVisibility));
-
-                // The other three share out the width the location column just gave up or took
-                // back, so the fit factor changes for all of them.
-                Notify(nameof(NameWidth));
-                Notify(nameof(SizeWidth));
-                Notify(nameof(ModifiedWidth));
-                Notify(nameof(TypeWidth));
-                Notify(nameof(CreatedWidth));
-            }
+            get => !_shown[2];
+            set => Show(2, !value, nameof(LocationGripVisibility));
         }
 
         /// <summary>The location column's resize grip, which follows the column out of sight.</summary>
-        /// <remarks>
-        /// A Visibility rather than a bool plus a converter: it is the only place in this file
-        /// that would need one, and a converter resource exists to be reused.
-        /// </remarks>
-        public Visibility LocationGripVisibility =>
-            _locationHidden ? Visibility.Collapsed : Visibility.Visible;
+        public Visibility LocationGripVisibility => Grip(2);
 
         // User-toggleable via the details header's right-click menu (ResultsView.cs
         // DetailsHeader_MouseRightButtonUp, Services/ColumnVisibilityMenu.cs) - unlike
         // LocationHidden above, which the app itself drives by context (browsing vs. search).
         // Name is deliberately NOT toggleable here, the same way Explorer's own column chooser
         // never lets you hide Name: it is the row's identity, not a fact about it.
-        private bool _sizeVisible = true;
+        public bool SizeVisible       { get => _shown[3];  set => Show(3, value, nameof(SizeGripVisibility)); }
+        public bool ModifiedVisible   { get => _shown[4];  set => Show(4, value, nameof(ModifiedGripVisibility)); }
+        public bool TypeVisible       { get => _shown[5];  set => Show(5, value, nameof(TypeGripVisibility)); }
+        public bool CreatedVisible    { get => _shown[6];  set => Show(6, value, nameof(CreatedGripVisibility)); }
+        public bool DimensionsVisible { get => _shown[7];  set => Show(7, value, nameof(DimensionsGripVisibility)); }
+        public bool DurationVisible   { get => _shown[8];  set => Show(8, value, nameof(DurationGripVisibility)); }
+        public bool ArtistVisible     { get => _shown[9];  set => Show(9, value, nameof(ArtistGripVisibility)); }
+        public bool DateTakenVisible  { get => _shown[10]; set => Show(10, value, nameof(DateTakenGripVisibility)); }
 
-        public bool SizeVisible
+        public Visibility SizeGripVisibility       => Grip(3);
+        public Visibility ModifiedGripVisibility   => Grip(4);
+        public Visibility TypeGripVisibility       => Grip(5);
+        public Visibility CreatedGripVisibility    => Grip(6);
+        public Visibility DimensionsGripVisibility => Grip(7);
+        public Visibility DurationGripVisibility   => Grip(8);
+        public Visibility ArtistGripVisibility     => Grip(9);
+        public Visibility DateTakenGripVisibility  => Grip(10);
+
+        /// <summary>True while a column is showing that has to be read out of the files (Controls/RowFacts.cs).</summary>
+        public bool ShowsFacts => _shown[7] || _shown[8] || _shown[9] || _shown[10];
+
+        // Headings over a details listing: Today, Yesterday, Last week, ... when it is sorted by a
+        // date, each type's name when by type, and Small, Medium, Large, ... when by size. Read by
+        // ApplySort (Results.cs), which is where a change takes effect - the window listens for
+        // these properties and re-sorts the pane's tabs (InitPaneResultsView).
+        private bool _dateGroups = true, _typeGroups, _sizeGroups;
+
+        public bool DateGroups { get => _dateGroups; set => SetGroups(ref _dateGroups, value); }
+        public bool TypeGroups { get => _typeGroups; set => SetGroups(ref _typeGroups, value); }
+        public bool SizeGroups { get => _sizeGroups; set => SetGroups(ref _sizeGroups, value); }
+
+        private void SetGroups(ref bool field, bool value, [CallerMemberName] string? name = null)
         {
-            get => _sizeVisible;
-            set
-            {
-                if (_sizeVisible == value) return;
-                _sizeVisible = value;
-                Notify();
-                Notify(nameof(SizeWidth));
-                Notify(nameof(NameWidth));
-                Notify(nameof(LocationWidth));
-                Notify(nameof(ModifiedWidth));
-                Notify(nameof(TypeWidth));
-                Notify(nameof(CreatedWidth));
-            }
-        }
-
-        private bool _modifiedVisible = true;
-
-        public bool ModifiedVisible
-        {
-            get => _modifiedVisible;
-            set
-            {
-                if (_modifiedVisible == value) return;
-                _modifiedVisible = value;
-                Notify();
-                Notify(nameof(ModifiedWidth));
-                Notify(nameof(NameWidth));
-                Notify(nameof(LocationWidth));
-                Notify(nameof(SizeWidth));
-                Notify(nameof(TypeWidth));
-                Notify(nameof(CreatedWidth));
-            }
-        }
-
-        private bool _typeVisible = true;
-
-        public bool TypeVisible
-        {
-            get => _typeVisible;
-            set
-            {
-                if (_typeVisible == value) return;
-                _typeVisible = value;
-                Notify();
-                Notify(nameof(TypeGripVisibility));
-                NotifyColumnWidths();
-            }
-        }
-
-        // A hidden column is zero wide but its grip is not, and a grip left behind would sit on
-        // top of its neighbor's and resize a column nobody can see.
-        public Visibility TypeGripVisibility =>
-            _typeVisible ? Visibility.Visible : Visibility.Collapsed;
-
-        public Visibility CreatedGripVisibility =>
-            _createdVisible ? Visibility.Visible : Visibility.Collapsed;
-
-        // Off until asked for, the way Explorer ships it: most listings are read by when a file
-        // last changed, and a second date column costs the name its width.
-        private bool _createdVisible;
-
-        public bool CreatedVisible
-        {
-            get => _createdVisible;
-            set
-            {
-                if (_createdVisible == value) return;
-                _createdVisible = value;
-                Notify();
-                Notify(nameof(CreatedGripVisibility));
-                NotifyColumnWidths();
-            }
-        }
-
-        // Date groups (Today, Yesterday, Last week, ...) over a details listing sorted by a date
-        // column. Read by ApplySort (Results.cs), which is where a change takes effect - the
-        // window listens for this property and re-sorts the pane's tabs (InitResultsView).
-        private bool _dateGroups = true;
-
-        public bool DateGroups
-        {
-            get => _dateGroups;
-            set
-            {
-                if (_dateGroups == value) return;
-                _dateGroups = value;
-                Notify();
-            }
+            if (field == value) return;
+            field = value;
+            Notify(name);
         }
 
         // ── Fitting the columns to the pane ──────────────────────
@@ -305,12 +242,7 @@ namespace KillerShell.Shell
             {
                 if (Math.Abs(_availableWidth - value) < 0.5) return;
                 _availableWidth = value;
-                Notify(nameof(NameWidth));
-                Notify(nameof(LocationWidth));
-                Notify(nameof(SizeWidth));
-                Notify(nameof(ModifiedWidth));
-                Notify(nameof(TypeWidth));
-                Notify(nameof(CreatedWidth));
+                NotifyColumnWidths();
             }
         }
 
@@ -320,12 +252,7 @@ namespace KillerShell.Shell
             get
             {
                 if (_availableWidth <= 0) return 1;              // not measured yet
-                double want = _namePx
-                            + (_sizeVisible ? _sizePx : 0)
-                            + (_modifiedVisible ? _modifiedPx : 0)
-                            + (_typeVisible ? _typePx : 0)
-                            + (_createdVisible ? _createdPx : 0)
-                            + (_locationHidden ? 0 : _locationPx);
+                double want = TotalWidthExcept(0);
                 if (want <= _availableWidth || want <= 0) return 1;
                 return _availableWidth / want;
             }
@@ -334,14 +261,18 @@ namespace KillerShell.Shell
         // A floor per column even after scaling, so a very narrow pane leaves something to read
         // rather than four slivers. Below this the last column does get clipped, which at that
         // width is unavoidable and is what Explorer does too.
-        private double Fit(double px) => Math.Max(24, px * FitFactor);
+        private GridLength Fit(int column) => new(_shown[column] ? Math.Max(24, _px[column] * FitFactor) : 0);
 
-        public GridLength NameWidth     => new(Fit(_namePx));
-        public GridLength LocationWidth => _locationHidden ? new GridLength(0) : new GridLength(Fit(_locationPx));
-        public GridLength SizeWidth     => _sizeVisible ? new GridLength(Fit(_sizePx)) : new GridLength(0);
-        public GridLength ModifiedWidth => _modifiedVisible ? new GridLength(Fit(_modifiedPx)) : new GridLength(0);
-        public GridLength TypeWidth     => _typeVisible ? new GridLength(Fit(_typePx)) : new GridLength(0);
-        public GridLength CreatedWidth  => _createdVisible ? new GridLength(Fit(_createdPx)) : new GridLength(0);
+        public GridLength NameWidth       => Fit(1);
+        public GridLength LocationWidth   => Fit(2);
+        public GridLength SizeWidth       => Fit(3);
+        public GridLength ModifiedWidth   => Fit(4);
+        public GridLength TypeWidth       => Fit(5);
+        public GridLength CreatedWidth    => Fit(6);
+        public GridLength DimensionsWidth => Fit(7);
+        public GridLength DurationWidth   => Fit(8);
+        public GridLength ArtistWidth     => Fit(9);
+        public GridLength DateTakenWidth  => Fit(10);
 
         /// <summary>Set one column's width, clamped. Returns what it actually became.</summary>
         /// <remarks>
@@ -351,39 +282,16 @@ namespace KillerShell.Shell
         public double SetColumnWidth(int column, double px)
         {
             px = Math.Max(ColMinWidth, Math.Min(ColMaxWidth, px));
-            switch (column)
-            {
-                case 1: _namePx     = px; Notify(nameof(NameWidth));     break;
-                case 2: _locationPx = px; Notify(nameof(LocationWidth)); break;
-                case 3: _sizePx     = px; Notify(nameof(SizeWidth));     break;
-                case 4: _modifiedPx = px; Notify(nameof(ModifiedWidth)); break;
-                case 5: _typePx     = px; Notify(nameof(TypeWidth));     break;
-                case 6: _createdPx  = px; Notify(nameof(CreatedWidth));  break;
-            }
+            _px[column] = px;
+            Notify(WidthNames[column]);   // the dragged column and nothing else
             return px;
         }
 
         /// <summary>The current width of one column, for seeding a drag.</summary>
-        public double GetColumnWidth(int column) => column switch
-        {
-            1 => _namePx,
-            2 => _locationPx,
-            3 => _sizePx,
-            5 => _typePx,
-            6 => _createdPx,
-            _ => _modifiedPx,
-        };
+        public double GetColumnWidth(int column) => _px[column];
 
         /// <summary>Back to the shipped width. Double-clicking a divider does this.</summary>
-        public static double DefaultColumnWidth(int column) => column switch
-        {
-            1 => DefaultNameWidth,
-            2 => DefaultLocationWidth,
-            3 => DefaultSizeWidth,
-            5 => DefaultTypeWidth,
-            6 => DefaultCreatedWidth,
-            _ => DefaultModifiedWidth,
-        };
+        public static double DefaultColumnWidth(int column) => DefaultPx[column];
 
         /// <summary>
         /// What every column EXCEPT <paramref name="column"/> is taking up right now.
@@ -397,12 +305,8 @@ namespace KillerShell.Shell
         public double TotalWidthExcept(int column)
         {
             double t = 0;
-            if (column != 1) t += _namePx;
-            if (column != 2 && !_locationHidden) t += _locationPx;
-            if (column != 3 && _sizeVisible) t += _sizePx;
-            if (column != 4 && _modifiedVisible) t += _modifiedPx;
-            if (column != 5 && _typeVisible) t += _typePx;
-            if (column != 6 && _createdVisible) t += _createdPx;
+            for (int i = 1; i <= LastColumn; i++)
+                if (i != column && _shown[i]) t += _px[i];
             return t;
         }
 
@@ -561,7 +465,7 @@ namespace KillerShell.Shell
 
         /// <summary>The picture this Image is waiting for (Services/FileThumbnails.cs).</summary>
         private static readonly DependencyProperty WaitingProperty =
-            DependencyProperty.RegisterAttached("Waiting", typeof(Services.ThumbnailTicket), typeof(TileArt));
+            DependencyProperty.RegisterAttached("Waiting", typeof(Services.HelperTicket<BitmapSource>), typeof(TileArt));
 
         /// <summary>A video or a document keeps its ordinary icon until its picture is ready, and for good when
         /// it has none. A tile that has been handed another file by then drops the answer.</summary>
@@ -569,7 +473,7 @@ namespace KillerShell.Shell
         {
             int px = Services.FileThumbnails.Bucket(size, VisualTreeHelper.GetDpi(img).DpiScaleX);
             if (Services.FileThumbnails.Shared.Cached(path, px) is { } known) Show(known);
-            Services.ThumbnailTicket? ticket = null;
+            Services.HelperTicket<BitmapSource>? ticket = null;
             ticket = Services.FileThumbnails.Shared.Load(path, px, picture => img.Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (img.GetValue(WaitingProperty) != ticket) return;
@@ -589,7 +493,7 @@ namespace KillerShell.Shell
         {
             if (d is not Image img) return;
 
-            (img.GetValue(WaitingProperty) as Services.ThumbnailTicket)?.Cancel();
+            (img.GetValue(WaitingProperty) as Services.HelperTicket<BitmapSource>)?.Cancel();
             img.ClearValue(WaitingProperty);
 
             string? path = GetPath(img);
@@ -683,7 +587,8 @@ namespace KillerShell.Shell
         {
             string? saved = GetWindowViewSetting("ResultsSort" + PaneKey(pane));
             var parts = saved?.Split('|');
-            if (parts?.Length != 2 || !int.TryParse(parts[0], out int index) || index < 0 || index > 6) return;
+            if (parts?.Length != 2 || !int.TryParse(parts[0], out int index)
+                || index < 0 || index > Services.FolderSortMemory.LastIndex) return;
             tab.SortIndex = index;
             tab.SortAsc = parts[1] == "1";
         }
@@ -741,8 +646,8 @@ namespace KillerShell.Shell
             ApplyResultsView();
 
             // Tab restore sorted its tabs before the view mode and the group setting above were
-            // known, and date groups depend on both.
-            AllPanes.ForEach(ReapplyDateSorts);
+            // known, and the headings depend on both.
+            AllPanes.ForEach(ReapplyGroups);
         }
 
         // Tile/row zoom, density and the dragged column widths are per-PANE (see the remark on
@@ -768,7 +673,7 @@ namespace KillerShell.Shell
 
             // Dragged details-column widths. Each restored independently, so one bad or
             // missing value leaves the others alone rather than resetting the whole row.
-            foreach (int col in new[] { 1, 2, 3, 4, 5, 6 })
+            for (int col = 1; col <= ResultsViewState.LastColumn; col++)
                 if (double.TryParse(GetWindowViewSetting(ColSettingKey(col) + key), NumberStyles.Float,
                                     CultureInfo.InvariantCulture, out double w))
                     p.ViewState.SetColumnWidth(col, w);
@@ -785,20 +690,33 @@ namespace KillerShell.Shell
             Services.ColumnVisibilityMenu.RestoreVisibility(columnsKey, DetailsColumnEntries(p));
             p.OverflowPopup.Closed += (_, _) => ReflowToolStrip(p);
 
-            // The header menu flips DateGroups on the pane's state; grouping lives on each
+            // The header menu flips the group settings on the pane's state; grouping lives on each
             // tab's collection view, so the tabs have to be re-sorted for it to show.
             p.ViewState.PropertyChanged += (_, e) =>
             {
-                if (e.PropertyName == nameof(ResultsViewState.DateGroups)) ReapplyDateSorts(p);
+                if (e.PropertyName == nameof(ResultsViewState.DateGroups)) ReapplyGroups(p);
+                else if (e.PropertyName == nameof(ResultsViewState.TypeGroups)) GroupsChanged(p, p.ViewState.TypeGroups, 5);
+                else if (e.PropertyName == nameof(ResultsViewState.SizeGroups)) GroupsChanged(p, p.ViewState.SizeGroups, 3);
             };
         }
 
-        /// <summary>Re-sort the tabs whose date groups a view or setting change can add or remove.
-        /// Only the date-sorted ones: nothing else about a listing depends on the view mode.</summary>
-        private void ReapplyDateSorts(FilePane pane)
+        /// <summary>The headings follow the sort, so turning on the ones for a type or a size sorts by it too.
+        /// Otherwise the choice would be ticked with nothing on screen to show for it.</summary>
+        private void GroupsChanged(FilePane pane, bool on, int sort)
+        {
+            ReapplyGroups(pane);
+            if (!on || pane.Active == null || pane.Active.SortIndex == sort) return;
+            FocusPane(pane);
+            SetColumnSort(sort);
+        }
+
+        /// <summary>Re-sort the tabs whose headings a view or setting change can add or remove.
+        /// Only the ones sorted by something that has them: nothing else about a listing depends
+        /// on the view mode.</summary>
+        private void ReapplyGroups(FilePane pane)
         {
             foreach (var t in pane.Tabs)
-                if (t.SortIndex == 4 || t.SortIndex == 6) ApplySort(t);   // Results.cs
+                if (t.SortIndex is 3 or 4 or 5 or 6 or 10) ApplySort(t);   // Results.cs
         }
 
         /// <summary>The Size/Modified toggle entries for ONE pane, rebuilt on demand rather than
@@ -814,10 +732,23 @@ namespace KillerShell.Shell
                 () => pane.ViewState.TypeVisible,     v => pane.ViewState.TypeVisible = v),
             new Services.ColumnVisibilityMenu.Entry("Created", "Str_Col_Created", false,
                 () => pane.ViewState.CreatedVisible,  v => pane.ViewState.CreatedVisible = v),
-            // Not a column, but it is a checkable fact about this header's listing and it
-            // persists the same way, so it rides the same menu.
+            // Read out of each file as its row comes into view (Services/FileFacts.cs).
+            new Services.ColumnVisibilityMenu.Entry("Dimensions", "Str_Details_Dimensions", false,
+                () => pane.ViewState.DimensionsVisible, v => pane.ViewState.DimensionsVisible = v),
+            new Services.ColumnVisibilityMenu.Entry("Duration", "Str_Details_Duration", false,
+                () => pane.ViewState.DurationVisible, v => pane.ViewState.DurationVisible = v),
+            new Services.ColumnVisibilityMenu.Entry("Artist", "Str_Col_Artist", false,
+                () => pane.ViewState.ArtistVisible,   v => pane.ViewState.ArtistVisible = v),
+            new Services.ColumnVisibilityMenu.Entry("DateTaken", "Str_Col_DateTaken", false,
+                () => pane.ViewState.DateTakenVisible, v => pane.ViewState.DateTakenVisible = v),
+            // Not columns, but they are checkable facts about this header's listing and they
+            // persist the same way, so they ride the same menu.
             new Services.ColumnVisibilityMenu.Entry("DateGroups", "Str_GroupByDate", true,
                 () => pane.ViewState.DateGroups,      v => pane.ViewState.DateGroups = v),
+            new Services.ColumnVisibilityMenu.Entry("TypeGroups", "Str_GroupByType", false,
+                () => pane.ViewState.TypeGroups,      v => pane.ViewState.TypeGroups = v),
+            new Services.ColumnVisibilityMenu.Entry("SizeGroups", "Str_GroupBySize", false,
+                () => pane.ViewState.SizeGroups,      v => pane.ViewState.SizeGroups = v),
         ];
 
         /// <summary>Right-click the details column-header band: the same shared toggle menu the
@@ -845,12 +776,12 @@ namespace KillerShell.Shell
             if (Pane.ViewMode == mode) return;
             Pane.ViewMode = mode;
 
-            // Date groups exist in details view only, and the wrap panels must never lay out a
+            // Groups exist in details view only, and the wrap panels must never lay out a
             // grouped view (they cannot virtualize inside groups): the groups come off BEFORE the
             // panel changes on the way out of details, and go on AFTER it on the way in.
-            if (mode != 2) ReapplyDateSorts(Pane);
+            if (mode != 2) ReapplyGroups(Pane);
             ApplyResultsViewToPane();
-            if (mode == 2) ReapplyDateSorts(Pane);
+            if (mode == 2) ReapplyGroups(Pane);
             SetWindowViewSetting("ResultsView" + PaneKey(Pane), mode.ToString(CultureInfo.InvariantCulture));
         }
 
@@ -959,6 +890,10 @@ namespace KillerShell.Shell
         internal void ColModified_Click(object sender, RoutedEventArgs e) => SetColumnSort(4);
         internal void ColType_Click(object sender, RoutedEventArgs e)     => SetColumnSort(5);
         internal void ColCreated_Click(object sender, RoutedEventArgs e)  => SetColumnSort(6);
+        internal void ColDimensions_Click(object sender, RoutedEventArgs e) => SetColumnSort(7);
+        internal void ColDuration_Click(object sender, RoutedEventArgs e)   => SetColumnSort(8);
+        internal void ColArtist_Click(object sender, RoutedEventArgs e)     => SetColumnSort(9);
+        internal void ColDateTaken_Click(object sender, RoutedEventArgs e)  => SetColumnSort(10);
 
         private void SetColumnSort(int index)
         {
@@ -973,7 +908,7 @@ namespace KillerShell.Shell
                 _active.SortIndex = index;
                 // Text sorts want A first; size and date want the biggest and newest first, which
                 // is what you are looking for when you click those.
-                _active.SortAsc = index == 1 || index == 2 || index == 5;
+                _active.SortAsc = index is 1 or 2 or 5 or 9;
             }
 
             SaveWindowSort(_active);
@@ -989,12 +924,12 @@ namespace KillerShell.Shell
         {
             if (_active == null) return;
             string a = _active.SortAsc ? ArrowUp : ArrowDown;
-            Pane.ColNameArrow.Text   = _active.SortIndex == 1 ? a : string.Empty;
-            Pane.ColFolderArrow.Text = _active.SortIndex == 2 ? a : string.Empty;
-            Pane.ColSizeArrow.Text   = _active.SortIndex == 3 ? a : string.Empty;
-            Pane.ColModArrow.Text    = _active.SortIndex == 4 ? a : string.Empty;
-            Pane.ColTypeArrow.Text   = _active.SortIndex == 5 ? a : string.Empty;
-            Pane.ColCreatedArrow.Text = _active.SortIndex == 6 ? a : string.Empty;
+            TextBlock[] arrows =
+            [
+                Pane.ColNameArrow, Pane.ColFolderArrow, Pane.ColSizeArrow, Pane.ColModArrow, Pane.ColTypeArrow, Pane.ColCreatedArrow,
+                Pane.ColDimensionsArrow, Pane.ColDurationArrow, Pane.ColArtistArrow, Pane.ColDateTakenArrow,
+            ];
+            for (int i = 0; i < arrows.Length; i++) arrows[i].Text = _active.SortIndex == i + 1 ? a : string.Empty;
         }
 
         // ── Icon sizing + view cycling (Ctrl+wheel over the results pane) ───────
@@ -1097,6 +1032,10 @@ namespace KillerShell.Shell
             3 => "ResultsColSize",
             5 => "ResultsColType",
             6 => "ResultsColCreated",
+            7 => "ResultsColDimensions",
+            8 => "ResultsColDuration",
+            9 => "ResultsColArtist",
+            10 => "ResultsColDateTaken",
             _ => "ResultsColModified",
         };
 

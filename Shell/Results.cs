@@ -78,7 +78,7 @@ namespace KillerShell.Shell
         {
             if (_syncSortSelection || pane.Active == null || sender is not ComboBox choice) return;
             int index = choice.SelectedIndex;
-            if (index < 0 || index > 6 || pane.Active.SortIndex == index) return;
+            if (index < 0 || index > Services.FolderSortMemory.LastIndex || pane.Active.SortIndex == index) return;
             FocusPane(pane);
             SetColumnSort(index);
         }
@@ -117,6 +117,7 @@ namespace KillerShell.Shell
         {
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(t.Results);
             view.SortDescriptions.Clear();
+            t.SortRun++;
 
             // MDL2 chevron up / down, built from codepoints so the source stays pure ASCII.
             // The details-view column arrows show the same state, so they follow along.
@@ -145,17 +146,22 @@ namespace KillerShell.Shell
                 return;
             }
 
-            // Date groups (Today, Last week, ...) when the details view is sorted by a date
-            // column. Null for every other sort, view and pane setting.
-            string? groupBy = DateGroupProperty(t);
+            // Sorts by what is known now, and again once the rest of the files have been read.
+            if (t.SortIndex > 6) ReadForSort(t);
+
+            // Headings when the details view is sorted by a date, a type or a size. Null for
+            // every other sort, view and pane setting.
+            string? groupBy = GroupProperty(t);
 
             // Folders first while browsing, whatever the chosen key is, the way every file
             // manager does it. IsDirectory descending puts true before false. Search results are
             // all files, so this is skipped there rather than being a no-op sort on every add.
             //
             // Not under date groups. A group sits where its first row lands, so folders sorted
-            // ahead of the files would drag their groups to the top out of date order.
-            if (groupBy == null && t.IsBrowsing && FoldersOnTop)   // ViewOptions.cs
+            // ahead of the files would drag their groups to the top out of date order. Under type
+            // and size groups the folders are a group of their own, and it goes first.
+            bool dated = groupBy != null && t.SortIndex is 4 or 6 or 10;
+            if (!dated && t.IsBrowsing && FoldersOnTop)   // ViewOptions.cs
                 view.SortDescriptions.Add(new System.ComponentModel.SortDescription(
                     nameof(SearchResult.IsDirectory), System.ComponentModel.ListSortDirection.Descending));
 
@@ -167,6 +173,10 @@ namespace KillerShell.Shell
                 4 => nameof(SearchResult.Modified),
                 5 => nameof(SearchResult.TypeName),
                 6 => nameof(SearchResult.Created),
+                7 => nameof(SearchResult.PixelCount),
+                8 => nameof(SearchResult.Duration),
+                9 => nameof(SearchResult.Artist),
+                10 => nameof(SearchResult.DateTaken),
                 _ => null,   // 0 = as found (Seq = discovery order)
             };
             // "as found" reverses too: descending on the discovery sequence.
@@ -177,12 +187,13 @@ namespace KillerShell.Shell
                               : System.ComponentModel.ListSortDirection.Descending));
 
             // Same type, then by name, the way a type sort reads in Explorer; without it rows of
-            // one type keep whatever order the last sort left them in.
-            if (t.SortIndex == 5)
+            // one type keep whatever order the last sort left them in. The same goes for an
+            // artist's songs, and for the files that have no dimensions, duration or date at all.
+            if (t.SortIndex == 5 || t.SortIndex > 6)
                 view.SortDescriptions.Add(new System.ComponentModel.SortDescription(
                     nameof(SearchResult.FileName), System.ComponentModel.ListSortDirection.Ascending));
 
-            // After the sort, so the groups form over rows that are already in date order.
+            // After the sort, so the groups form over rows that are already in order.
             if (groupBy != null)
                 view.GroupDescriptions.Add(new System.Windows.Data.PropertyGroupDescription(groupBy));
         }
@@ -195,17 +206,43 @@ namespace KillerShell.Shell
         /// which does not virtualize inside groups, and a grouped folder of six figures there
         /// would realize every row.
         /// </remarks>
-        private string? DateGroupProperty(SearchTab t)
+        private string? GroupProperty(SearchTab t)
         {
-            if (t.SortIndex != 4 && t.SortIndex != 6) return null;
-
             // A tab still being built is not in any strip yet; it is headed for the focused
             // pane, so that pane's settings are the ones that will apply to it.
             FilePane pane = PaneOf(t) ?? Pane;
-            if (pane.ViewMode != 2 || !pane.ViewState.DateGroups) return null;
+            if (pane.ViewMode != 2) return null;
 
-            return t.SortIndex == 4 ? nameof(SearchResult.ModifiedGroup)
-                                    : nameof(SearchResult.CreatedGroup);
+            return t.SortIndex switch
+            {
+                3 when pane.ViewState.SizeGroups  => nameof(SearchResult.SizeGroup),
+                4 when pane.ViewState.DateGroups  => nameof(SearchResult.ModifiedGroup),
+                5 when pane.ViewState.TypeGroups  => nameof(SearchResult.TypeName),
+                6 when pane.ViewState.DateGroups  => nameof(SearchResult.CreatedGroup),
+                10 when pane.ViewState.DateGroups => nameof(SearchResult.DateTakenGroup),
+                _ => null,
+            };
+        }
+
+        /// <summary>
+        /// Reads what a sort by dimensions, duration, artist or date taken needs, and sorts again when the
+        /// last file has answered. One file at a time, so the rows on screen are never stuck behind the rest
+        /// of the folder. The next sort of the tab, its folder changing or its closing ends it.
+        /// </summary>
+        private async void ReadForSort(SearchTab t)
+        {
+            int run = t.SortRun;
+            bool read = false;
+            foreach (var row in t.Results.Where(r => r.Facts == null).ToList())
+            {
+                if (row.Facts != null) { read = true; continue; }   // its own row asked first
+                var answered = new System.Threading.Tasks.TaskCompletionSource<bool>();
+                if (Services.FileFacts.Fill(row, Dispatcher, () => answered.SetResult(true)) == null) continue;
+                read = true;
+                await answered.Task;
+                if (t.SortRun != run || PaneOf(t) == null) return;
+            }
+            if (read) ApplySort(t);
         }
 
         // ═══════════════════════════════════════════════════════════

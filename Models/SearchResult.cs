@@ -38,6 +38,7 @@ namespace KillerShell.Models
                 _cloud = value;
                 foreach (string name in new[] { nameof(Cloud), nameof(CloudGlyph), nameof(CloudLabel), nameof(IsOnlineOnly) })
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+                Facts = null;   // an online-only file has nothing to read until it is downloaded
             }
         }
 
@@ -144,6 +145,36 @@ namespace KillerShell.Models
         // Explorer's date buckets, as the key the details view groups on (DateGroups.cs).
         public int ModifiedGroup => Services.DateGroups.KeyFor(Modified);
         public int CreatedGroup  => Services.DateGroups.KeyFor(Created);
+        public int SizeGroup     => IsDirectory ? Services.GroupKeys.Unspecified : Services.SizeGroups.KeyFor(SizeBytes);
+
+        // ── What the file says about itself (Services/FileFacts.cs) ─
+        private Services.FileFacts? _facts;
+
+        /// <summary>Null until the file has been read, which happens only when a column or a sort needs it.</summary>
+        internal Services.FileFacts? Facts
+        {
+            get => _facts;
+            set
+            {
+                if (_facts == value) return;
+                _facts = value;
+                foreach (string name in new[] { nameof(DimensionsLabel), nameof(DurationLabel), nameof(Artist), nameof(DateTakenLabel), nameof(FactsUnread) })
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
+            }
+        }
+
+        /// <summary>What a row on screen watches to know it should ask (Controls/RowFacts.cs).</summary>
+        public bool FactsUnread => _facts == null;
+
+        public string DimensionsLabel => _facts is { Width: > 0 } f ? f.Width + " × " + f.Height : string.Empty;
+        public long   PixelCount      => _facts is { } f ? (long)f.Width * f.Height : 0;
+        public System.TimeSpan Duration => _facts?.Duration ?? System.TimeSpan.Zero;
+        public string DurationLabel   => Duration <= System.TimeSpan.Zero ? string.Empty
+            : ((long)Duration.TotalHours).ToString("00") + Duration.ToString(@"\:mm\:ss");
+        public string Artist          => _facts?.Artist ?? string.Empty;
+        public System.DateTime DateTaken => _facts?.Taken ?? default;
+        public string DateTakenLabel  => DateLabel(DateTaken);
+        public int    DateTakenGroup  => DateTaken == default ? Services.GroupKeys.Unspecified : Services.DateGroups.KeyFor(DateTaken);
 
         /// <summary>Directory with zero-width break opportunities after each backslash,
         /// so wrapped paths break cleanly at separators instead of mid-name.</summary>
@@ -177,8 +208,11 @@ namespace KillerShell.Models
         /// </summary>
         public void ApplyRename(string newPath, string newName)
         {
+            // A download is called .part or .crdownload until it is complete, so it has only now become a picture or a song.
+            bool sameKind = string.Equals(System.IO.Path.GetExtension(FileName), System.IO.Path.GetExtension(newName), System.StringComparison.OrdinalIgnoreCase);
             FilePath = newPath;
             FileName = newName;
+            if (!sameKind) Facts = null;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FileName)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(NameLabel)));
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(FilePath)));
