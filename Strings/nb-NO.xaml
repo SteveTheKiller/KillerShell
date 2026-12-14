@@ -495,6 +495,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Over alle skjermer</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrunnsfarge</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dato og klokkeslett</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Skjul automatisk</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Innstillinger for oppgavelinjen</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Datoformat</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Tidsformat</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Tidssone</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Gateway</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Oppstartsapper</sys:String>

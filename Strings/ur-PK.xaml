@@ -496,6 +496,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">تمام مانیٹروں پر پھیلائیں</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">پس منظر کا رنگ</sys:String>
     <sys:String x:Key="Str_Pc_Time">تاریخ اور وقت</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">خود بخود چھپائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">ٹاسک بار کی ترتیبات</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">تاریخ کی شکل</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">وقت کی شکل</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">ٹائم زون</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">گیٹ وے</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">آغاز کی ایپس</sys:String>

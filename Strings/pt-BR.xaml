@@ -495,6 +495,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Estender por todos os monitores</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Cor da tela de fundo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e hora</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Ocultar automaticamente</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Configurações da barra de tarefas</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Formato de data</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Formato de hora</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Fuso horário</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Gateway</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Aplicativos de inicialização</sys:String>

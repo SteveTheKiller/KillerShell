@@ -1,11 +1,9 @@
 using System;
-using System.Globalization;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using KillerShell.Services;
-using Microsoft.Win32;
 
 namespace KillerShell.Desktop
 {
@@ -14,11 +12,7 @@ namespace KillerShell.Desktop
     internal sealed class BarClock : Button
     {
         private readonly DispatcherTimer _timer = new();
-        private readonly TextBlock _text = new()
-        {
-            TextAlignment = TextAlignment.Center,
-            FlowDirection = FlowDirection.LeftToRight,   // ISO reads left to right in every language
-        };
+        private readonly TextBlock _text = new() { TextAlignment = TextAlignment.Center };
         private BarShape _shape = null!;
 
         internal string Text => _text.Text;
@@ -29,29 +23,29 @@ namespace KillerShell.Desktop
             HorizontalContentAlignment = HorizontalAlignment.Center;
             SetResourceReference(StyleProperty, "BarButton");
             AutomationProperties.SetAutomationId(this, "BarClock");
-            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, DisplayTime.Minutes(DateTime.Now)), atEnd: true);
+            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, BidiText.Date(ClockFormats.Minutes(DateTime.Now))!), atEnd: true);
             Click += (_, _) => Open();
             BarCard.OnRightClick(this, Open);
             _timer.Tick += (_, _) => Tick();
             Loaded += (_, _) =>
             {
-                SystemEvents.TimeChanged -= Changed;   // a bar can be loaded twice without being unloaded
-                SystemEvents.TimeChanged += Changed;
+                ClockFormats.Changed -= Changed;   // a bar can be loaded twice without being unloaded
+                ClockFormats.Changed += Changed;
                 Tick();
             };
             Unloaded += (_, _) =>
             {
-                SystemEvents.TimeChanged -= Changed;
+                ClockFormats.Changed -= Changed;
                 _timer.Stop();
             };
         }
 
-        /// <summary>The clock was set or the time zone changed. .NET keeps the zone it started with until it is told to look again.</summary>
-        private void Changed(object? sender, EventArgs e)
+        private void Changed() => Dispatcher.BeginInvoke(new Action(() =>
         {
-            TimeZoneInfo.ClearCachedData();
-            Dispatcher.BeginInvoke(new Action(() => { if (IsLoaded) Tick(); }));
-        }
+            if (!IsLoaded) return;
+            ClockFormats.LookAgain();
+            Tick();
+        }));
 
         internal BarShape Shape
         {
@@ -68,9 +62,9 @@ namespace KillerShell.Desktop
 
         private void Show(DateTime now)
         {
-            string whole = DisplayTime.Minutes(now);
-            _text.Text = _shape.Upright ? now.ToString("HH:mm\nMM-dd", CultureInfo.InvariantCulture) : whole;
-            ToolTip = _shape.Upright ? whole : null;
+            string whole = ClockFormats.Minutes(now), marked = BidiText.Date(whole)!;
+            _text.Text = _shape.Upright ? ClockFormats.Narrow(now) : marked;
+            ToolTip = _shape.Upright ? marked : null;
             AutomationProperties.SetName(this, whole);
         }
 

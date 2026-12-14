@@ -479,6 +479,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">На все мониторы</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Цвет фона</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата и время</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Скрывать автоматически</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Параметры панели задач</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Формат даты</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Формат времени</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Часовой пояс</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Шлюз</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Автозагрузка</sys:String>

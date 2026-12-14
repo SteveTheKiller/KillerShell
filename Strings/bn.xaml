@@ -349,6 +349,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">সব মনিটর জুড়ে</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">টাস্কবার সেটিংস</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">তারিখের বিন্যাস</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">সময়ের বিন্যাস</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">সময় অঞ্চল</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">গেটওয়ে</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">স্টার্টআপ অ্যাপ</sys:String>

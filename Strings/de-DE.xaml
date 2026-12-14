@@ -349,6 +349,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Über alle Monitore</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Hintergrundfarbe</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum und Uhrzeit</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatisch ausblenden</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Taskleisteneinstellungen</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Datumsformat</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Zeitformat</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Zeitzone</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Gateway</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Autostart-Apps</sys:String>

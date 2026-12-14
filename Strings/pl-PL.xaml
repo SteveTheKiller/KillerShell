@@ -502,6 +502,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Na wszystkich monitorach</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Kolor tła</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data i godzina</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Ukrywaj automatycznie</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Ustawienia paska zadań</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Format daty</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Format godziny</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Strefa czasowa</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Brama</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Aplikacje startowe</sys:String>

@@ -496,6 +496,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">امتداد عبر الشاشات</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">لون الخلفية</sys:String>
     <sys:String x:Key="Str_Pc_Time">التاريخ والوقت</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">إخفاء تلقائي</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">إعدادات شريط المهام</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">تنسيق التاريخ</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">تنسيق الوقت</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">المنطقة الزمنية</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">البوابة</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">تطبيقات بدء التشغيل</sys:String>

@@ -479,6 +479,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Барлық мониторға жаю</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Фон түсі</sys:String>
     <sys:String x:Key="Str_Pc_Time">Күні мен уақыты</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Автоматты жасыру</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Тапсырмалар тақтасының параметрлері</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Күн пішімі</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Уақыт пішімі</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Уақыт белдеуі</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Шлюз</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Іске қосылатын қолданбалар</sys:String>

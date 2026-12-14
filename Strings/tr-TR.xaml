@@ -349,6 +349,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Tüm monitörlere yay</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Arka plan rengi</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tarih ve saat</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Otomatik gizle</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Görev çubuğu ayarları</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Tarih biçimi</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Saat biçimi</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Saat dilimi</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Ağ geçidi</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Başlangıç uygulamaları</sys:String>

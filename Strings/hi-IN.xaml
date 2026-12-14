@@ -496,6 +496,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">सभी मॉनिटर पर फैलाएँ</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">पृष्ठभूमि का रंग</sys:String>
     <sys:String x:Key="Str_Pc_Time">तारीख़ और समय</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">अपने आप छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">टास्कबार सेटिंग्स</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">तारीख प्रारूप</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">समय प्रारूप</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">समय क्षेत्र</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">गेटवे</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">स्टार्टअप ऐप</sys:String>

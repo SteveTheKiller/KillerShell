@@ -404,6 +404,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Přes všechny monitory</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva pozadí</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum a čas</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Automaticky skrývat</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Nastavení hlavního panelu</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Formát data</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Formát času</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Časové pásmo</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Brána</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Aplikace po spuštění</sys:String>

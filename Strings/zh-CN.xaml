@@ -349,6 +349,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">跨所有显示器</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景颜色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日期和时间</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">自动隐藏</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">任务栏设置</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">日期格式</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">时间格式</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">时区</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">网关</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">启动应用</sys:String>

@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Čez vse zaslone</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva ozadja</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum in čas</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Samodejno skrivanje</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Nastavitve opravilne vrstice</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Oblika datuma</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Oblika časa</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Časovni pas</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Prehod</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Zagonske aplikacije</sys:String>

@@ -496,6 +496,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">Rentangkan ke semua monitor</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Warna latar belakang</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tanggal dan waktu</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">Sembunyikan otomatis</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">Pengaturan bilah tugas</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">Format tanggal</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">Format waktu</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Zona waktu</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">Gateway</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">Aplikasi startup</sys:String>

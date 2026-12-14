@@ -496,6 +496,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">모든 모니터에 걸치기</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">배경색</sys:String>
     <sys:String x:Key="Str_Pc_Time">날짜 및 시간</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">자동 숨기기</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">작업 표시줄 설정</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">날짜 형식</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">시간 형식</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">표준 시간대</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">게이트웨이</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">시작 앱</sys:String>

@@ -404,6 +404,10 @@
     <sys:String x:Key="Str_Pc_FitSpan">全モニターに広げる</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日付と時刻</sys:String>
+    <sys:String x:Key="Str_Taskbar_AutoHideShort">自動的に隠す</sys:String>
+    <sys:String x:Key="Str_Taskbar_Settings">タスク バーの設定</sys:String>
+    <sys:String x:Key="Str_Pc_DateFormat">日付形式</sys:String>
+    <sys:String x:Key="Str_Pc_TimeFormat">時刻形式</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">タイム ゾーン</sys:String>
     <sys:String x:Key="Str_Pc_Gateway">ゲートウェイ</sys:String>
     <sys:String x:Key="Str_Pc_StartupApps">スタートアップ アプリ</sys:String>

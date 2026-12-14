@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -23,6 +24,9 @@ public sealed class TimePageTests
     public Task TheTimePageShowsTheClockAndSetsTheZone() => RuntimeComponentProcess.Run(nameof(TimePageScenario), 120000);
 
     [ChangesWindowsFact]
+    public Task AFormatChosenOnThePageReachesWindowsAndTheClocks() => RuntimeComponentProcess.Run(nameof(RealClockFormatScenario), 60000);
+
+    [ChangesWindowsFact]
     public Task AZoneChosenOnThePageReachesWindowsAndTheClocks() => RuntimeComponentProcess.Run(nameof(RealTimeZoneScenario), 60000);
 }
 
@@ -32,6 +36,8 @@ public static class TimePageScenario
     {
         var zones = new ZonesStandIn();
         TimePage.Zones = () => zones;
+        var formats = new FormatsStandIn();
+        TimePage.Formats = () => formats;
         using var fixture = new ShellWindowFixture();
         LayoutDirection.Install();
         var window = fixture.Window;
@@ -47,7 +53,7 @@ public static class TimePageScenario
         // The name's first bracket jumped to its other end in a window that reads right to left.
         Assert.Equal(BidiText.Isolate("(UTC-10:00) Hawaii"), (string)Box()!.Items.Cast<ComboBoxItem>().First().Content);
         Assert.Equal("Time zone", UIElementAutomationPeer.CreatePeerForElement(Box()!).GetName());
-        Assert.Contains(DisplayTime.Minutes(DateTime.Now).Substring(0, 13), Clock());
+        Assert.Contains(DateTime.Now.ToString("d", CultureInfo.CurrentCulture), Clock());
 
         // Typing a place finds it, though every name starts with its offset.
         Assert.Equal("Hawaii", TextSearch.GetText(Box()!.Items.Cast<ComboBoxItem>().First()));
@@ -60,6 +66,23 @@ public static class TimePageScenario
         Choose("Pacific Standard Time");
         ShellWindowFixture.PumpUntil(() => zones.Changes.Count == 2 && Chosen() == "Hawaiian Standard Time");
         zones.Refuses = false;
+
+        // The formats are shown as a date and a time written in them, with the ones in use chosen.
+        Assert.Equal(("Date format", "Time format"), (Name("DateFormat"), Name("TimeFormat")));
+        Assert.Equal(("M/d/yyyy", "h:mm tt"), (Format("DateFormat"), Format("TimeFormat")));
+        Assert.Contains(BidiText.Date(DateTime.Today.Year + "-12-31"), PowerPageScenario.Box(page, "DateFormat")!.Items.Cast<ComboBoxItem>().Select(item => item.Content));
+        Assert.Empty(formats.Changes);
+        Pick("DateFormat", "yyyy-MM-dd");
+        ShellWindowFixture.PumpUntil(() => formats.Changes.Count == 1);
+        Pick("TimeFormat", "HH:mm");
+        ShellWindowFixture.PumpUntil(() => formats.Changes.Count == 2);
+        Views.Pump(200);
+        Assert.Equal(["yyyy-MM-dd", "HH:mm"], formats.Changes);
+        Assert.Equal(("yyyy-MM-dd", "HH:mm"), (Format("DateFormat"), Format("TimeFormat")));
+        formats.Refuses = true;
+        Pick("DateFormat", "dd/MM/yyyy");
+        ShellWindowFixture.PumpUntil(() => formats.Changes.Count == 3 && Format("DateFormat") == "yyyy-MM-dd");
+        formats.Refuses = false;
 
         foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.EnUS, Theme.Light), (Locale.EnUS, Theme.SE98), (Locale.EnUS, Theme.TrashPolka),
             (Locale.Ar, Theme.Dark), (Locale.ItIT, Theme.Decay), (Locale.HuHU, Theme.Black) })
@@ -77,10 +100,36 @@ public static class TimePageScenario
         Views.Pump(400);
         Views.Save((FrameworkElement)window.Content, "time-narrow");
 
+        string Name(string id) => UIElementAutomationPeer.CreatePeerForElement(PowerPageScenario.Box(page, id)!).GetName();
+        string? Format(string id) => (PowerPageScenario.Box(page, id)?.SelectedItem as ComboBoxItem)?.Tag as string;
+        void Pick(string id, string pattern)
+        {
+            var box = PowerPageScenario.Box(page, id)!;
+            box.SelectedItem = box.Items.Cast<ComboBoxItem>().Single(item => pattern.Equals(item.Tag));
+        }
         ComboBox? Box() => PowerPageScenario.Box(page, "TimeZone");
         string? Chosen() => (Box()?.SelectedItem as ComboBoxItem)?.Tag as string;
         void Choose(string id) => Box()!.SelectedItem = Box()!.Items.Cast<ComboBoxItem>().Single(item => id.Equals(item.Tag));
         string Clock() => string.Join("|", MenuBarTabBlendScenario.Descendants<TextBlock>(page).Where(text => text.IsVisible).Select(text => text.Text));
+    }
+
+    private sealed class FormatsStandIn : IClockFormats
+    {
+        private string _date = "M/d/yyyy", _time = "h:mm tt";
+        internal readonly List<string> Changes = [];
+        internal bool Refuses;
+
+        public string Date() => _date;
+        public string Time() => _time;
+        public bool SetDate(string pattern) => Set(ref _date, pattern);
+        public bool SetTime(string pattern) => Set(ref _time, pattern);
+
+        private bool Set(ref string kept, string pattern)
+        {
+            Changes.Add(pattern);
+            if (!Refuses) kept = pattern;
+            return !Refuses;
+        }
     }
 
     private sealed class ZonesStandIn : ITimeZones
@@ -100,6 +149,65 @@ public static class TimePageScenario
             if (!Refuses) _current = id;
             return !Refuses;
         }
+    }
+}
+
+/// <summary>Changes the date and time formats for real, on a test VM, and puts them back.</summary>
+public static class RealClockFormatScenario
+{
+    private const string AnotherProgram =
+        "$w = Add-Type -PassThru -Namespace K -Name W -MemberDefinition '[DllImport(\"kernel32.dll\", CharSet = CharSet.Unicode)] public static extern bool SetLocaleInfoW(int l, int t, string s);"
+        + "[DllImport(\"user32.dll\", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageTimeoutW(IntPtr h, int m, IntPtr w, string l, int f, int t, out IntPtr r);';"
+        + "[void]$w::SetLocaleInfoW(0x400, 0x1F, 'yyyy/MM/dd'); $r = [IntPtr]::Zero; [void]$w::SendMessageTimeoutW([IntPtr]0xFFFF, 0x1A, [IntPtr]::Zero, 'intl', 2, 2000, [ref]$r)";
+
+    public static void Run()
+    {
+        Assert.True(ChangesWindows.Allowed);
+        var windows = new WindowsClockFormats();
+        string date = windows.Date(), time = windows.Time();
+        Assert.True(date.Length > 0 && time.Length > 0);
+        try
+        {
+            using var fixture = new ShellWindowFixture();
+            fixture.Window.OpenPcSettings("time");
+            var page = fixture.Window.Pane.Active!.PcSettings!.Page;
+            ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "DateFormat")?.SelectedItem != null);
+            var clock = new BarClock { Shape = new BarShape(BarEdge.Bottom, 48) };
+            ((Panel)page).Children.Add(clock);   // the taskbar's clock, which turns once a minute
+
+            foreach (var (newDate, newTime) in new[] { ("yyyy-MM-dd", "HH:mm"), ("dd.MM.yyyy", "h:mm tt") })
+            {
+                Pick("DateFormat", newDate);
+                ShellWindowFixture.PumpUntil(() => windows.Date() == newDate);
+                Pick("TimeFormat", newTime);
+                ShellWindowFixture.PumpUntil(() => windows.Time() == newTime);
+                Follows(newDate + " " + newTime);
+            }
+
+            // Another program changes it, and neither the clock nor the page was told by this one.
+            string script = Convert.ToBase64String(System.Text.Encoding.Unicode.GetBytes(AnotherProgram));
+            using (var other = Process.Start(new ProcessStartInfo("powershell.exe", "-NoProfile -EncodedCommand " + script) { UseShellExecute = false, CreateNoWindow = true })!)
+                ShellWindowFixture.PumpUntil(() => other.HasExited);
+            Assert.Equal("yyyy/MM/dd", windows.Date());
+            Follows("yyyy'/'MM'/'dd h:mm tt");
+            ShellWindowFixture.PumpUntil(() => "yyyy/MM/dd".Equals((PowerPageScenario.Box(page, "DateFormat")!.SelectedItem as ComboBoxItem)?.Tag));
+
+            void Pick(string id, string pattern)
+            {
+                var box = PowerPageScenario.Box(page, id)!;
+                box.SelectedItem = box.Items.Cast<ComboBoxItem>().Single(item => pattern.Equals(item.Tag));
+            }
+            void Follows(string pattern)
+            {
+                string Now() => BidiText.Date(DateTime.Now.ToString(pattern, CultureInfo.GetCultureInfo("en-US")))!;
+                ShellWindowFixture.PumpUntil(() => clock.Text == Now(), diagnostic: () => $"{clock.Text} and not {Now()}");
+            }
+        }
+        finally
+        {
+            Assert.True(windows.SetDate(date) & windows.SetTime(time));
+        }
+        Assert.Equal((date, time), (windows.Date(), windows.Time()));
     }
 }
 
@@ -133,8 +241,8 @@ public static class RealTimeZoneScenario
             ShellWindowFixture.PumpUntil(() => Hour() == In(before), diagnostic: () => $"{clock.Text} and not {In(before)}");
             ShellWindowFixture.PumpUntil(() => before.Equals((box.SelectedItem as ComboBoxItem)?.Tag));
 
-            string Hour() => clock.Text.Substring(0, 13);
-            static string In(string zone) => DisplayTime.Minutes(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById(zone))).Substring(0, 13);
+            string Hour() => clock.Text;
+            static string In(string zone) => BidiText.Date(ClockFormats.Minutes(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById(zone))))!;
         }
         finally
         {
