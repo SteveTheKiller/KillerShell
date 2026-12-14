@@ -6,62 +6,50 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.0] - Unreleased
 
-1.8.0 turns the two fixed panes into a tiling layout you build by dragging tabs, adds a search for the app's tools to the title bar, and brings a KillerShell taskbar and desktop you can turn on.
+1.8.0 adds a KillerShell taskbar and desktop you can turn on, panes you tile by dragging tabs, undo for file operations, document previews, and a PC Settings tab.
 
 ### Fixed
 - A whole drive or network share can't be deleted, cut, moved or renamed from a file list. Deleting a mapped drive from This PC would have erased everything on it.
-- Opening a OneDrive folder no longer downloads the online-only pictures in it to draw their thumbnails, and neither does selecting one. A search inside files skips online-only files and counts them with the ones it couldn't read.
-- A window snapped to fill the whole screen drops its 1px edge like a maximized one, and a quarter snap squares its corners like a half snap.
+- Opening a OneDrive folder or searching inside its files no longer downloads the online-only ones.
 - Uninstalling no longer fails when a KillerShell window closes just as the uninstaller checks for open ones.
-- KillerSearch closes when you open a menu from the keyboard, such as the window menu with Alt+Space, instead of covering it.
+- Windows can eject a drive while KillerShell has it open, and This PC and the sidebar keep up as drives come and go.
+- In Arabic, Hebrew, Persian and Urdu, names, sizes and dates read in the right order throughout, and arrows, the Left and Right keys and window edges work on the side you expect.
 - A folder that is still loading finishes in its own pane when you move to another one.
-- In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, names, sizes and dates read in the right order in the file list, the preview pane, the copy window, the file picker, the event and process lists and the prompt for a file that already exists, and a file type such as .txt keeps its dot in front. Dragging the side of the file picker or an event's details window resizes that side, not the opposite one.
-- The places list in the file picker fills its pane, whatever size the window was the last time. Music, Videos and the file types in the export windows are in the app's language, and a hard drive with no name is listed as Local Disk instead of Fixed.
-- A box ticked in App Settings through Narrator or another screen reader saves.
-- Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
-- Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open. It no longer adds a match count under a folder.
-- Files that arrive in a folder that was empty when you opened it fill the row in icons view and the column in list view, instead of stacking up in the middle.
-- Open with and Give access to are filled in on Windows' own right-click menu, instead of opening with one blank entry.
+- Open with and Give access to are filled in on Windows' own right-click menu, instead of showing one blank entry.
 - A folder can be renamed to change only its capital letters.
+- A box ticked in App Settings through Narrator or another screen reader saves.
+- Changing the language also changes the right-click menu on files, the date headings in an open list, and the file picker's places and file types.
+- KillerSearch closes when you open a menu from the keyboard, instead of covering it.
+- Files that arrive in an empty folder fill the row or column instead of stacking up in the middle.
 
 ### Changed
-- The function keys do what they do in the rest of Windows. F4 opens the address bar with its recent folders, Ctrl+F4 closes the tab, F6 and Shift+F6 move between panes, F10 is the menu bar and F11 is compact mode. Storage moved to Shift+F4, or Ctrl+Shift+F4 as administrator, the performance monitor to Shift+F11, and Show in Explorer to Ctrl+F6.
+- The function keys do what they do in the rest of Windows: F4 opens the address bar, Ctrl+F4 closes the tab, F6 moves between panes, F10 is the menu bar and F11 is compact mode. Storage moved to Shift+F4, the performance monitor to Shift+F11, and Show in Explorer to Ctrl+F6.
+- The pane buttons in the footer are gone. Ctrl+Shift+P splits the current pane, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
 - App Settings is split into three tabs: General, Taskbar and File associations.
-- The three pane buttons in the footer are gone. Ctrl+Shift+P splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
-- With two or more panes, each one shows its tab strip, even for a single tab.
-- Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
-- In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
-- On a right-click menu with five tiles, the last two spread across the card instead of leaving a blank spot, and a menu of one or two tiles is only as wide as they are.
+- In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes.
 
 ### Added
-- Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
-- In a maximized window the tabs move up into the title bar. With panes side by side along the top, each one's tabs sit above it. Tabs set to the bottom stay there, and so do all of them when the window is too narrow.
-- Compact mode slides a window's title bar and footer away and leaves the tabs along the top. F11 switches it, as does the menu you get by right-clicking the empty part of the tab strip, and that part moves and maximizes the window like a title bar. The title bar comes back while a search in it is open. Each window remembers its own.
-- The Recycle Bin opens in a tab instead of an Explorer window, with each item's old folder and the date it was deleted. Right-click to restore an item, or to empty the bin. If a restored file's old name is taken, it comes back under a numbered name and the newer file stays as it is.
-- Undo takes back a copy, move, rename, new folder or delete, up to the last 20, and redo does it again. Right-click the empty part of a folder, or type undo or redo in the title bar search. Neither one overwrites a file or removes one that changed since, and a permanent delete can't be undone.
-- Rename several files at once. Select them, press F2 and type one name, and they become Trip (1).jpg, Trip (2).jpg and so on, in the order they're listed. Each one keeps its extension, and one undo puts all the old names back. It works in a zip, on a phone and on the KillerShell desktop too.
-- New, on the right-click menu of a folder and the KillerShell desktop, makes a text document, a shortcut, a zip, or any file type your other apps add, such as a Word document. Undo takes a new file back until you write something in it.
-- Drag an email attachment, or a file inside a zip that's open in Explorer, into a folder, a zip or the KillerShell desktop. It's always a copy, so the original stays where it was, and a file from a downloaded zip keeps its download warning.
-- Invert selection picks every file you hadn't selected. With files selected, right-click the empty part of the folder, or type invert in the title bar search.
-- Pause a copy, a move or a permanent delete, and resume it where it stopped. The button is beside Cancel in the progress window.
-- Four more columns for the details view: dimensions, duration, artist and date taken. They're off until you right-click the column headings and tick them, and you can sort by each one. The same menu groups files by type or by size, as well as by date.
-- Eject, on the right-click menu of a USB drive, memory card, disc or mounted disc image, in This PC and in the sidebar. When a drive is still in use, KillerShell names the program that has it open, if Windows says, and lets you try again.
-- Network, in the sidebar, lists the computers on your network as they answer, and a computer lists its shared folders. Right-click a shared folder to give it a drive letter, or a network drive to disconnect it. When a share wants an account, Windows asks for it.
-- Read a PDF, Word, Excel or text file in the details strip without opening it: scroll through the pages, and pick a sheet in a workbook. Office doesn't have to be installed.
-- Videos, PDFs, Office files and anything else Explorer has a thumbnail for show one in the icons view and the details strip. They are drawn outside the window, so a bad file can't freeze or crash it.
-- Phones and cameras show up in This PC and the sidebar while they're plugged in. Open, copy either way, rename, delete, and make folders on them. Nothing on the device is ever replaced, and other commands ask you to copy the file to the PC first.
-- Files in OneDrive, and in other folders that sync through Windows, are marked as online only, on this PC, always kept on this PC, or not synced yet. The mark follows along while the folder is open, and the details strip says it in words.
-- The pane layout and its sizes come back at the next start when KillerShell remembers your tabs.
-- Theme all windows, below Film Grain in the theme menu, makes a theme, accent or Film Grain change reach every open window. Off, as it starts, each window keeps its own. Administrator windows always do.
-- Folder color, on the General tab in App Settings, turns every folder icon red, orange, yellow, green, teal, blue, purple or magenta. Black is the default, and the color stays the same in every theme except 98SE, which keeps its own folders. A few sample folders under the colors show each one as you pick it.
-- The magnifier in the title bar opens a search for the admin tools, terminals, text editor and window commands. Searching for files is one of the tools it lists, and Ctrl+Shift+S still opens that directly. The names Windows uses work too, such as task manager, regedit or notepad. Ctrl+K opens it as well, or Alt+K in a terminal, where the shell keeps Ctrl+K.
-- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose. It's off until you turn it on, and the Windows taskbar stays where it is unless you tick the box that hides it, which takes it off every monitor that has a KillerShell bar for as long as the main one does. `KillerShell.exe --restore-taskbar` also brings it back. Exit on KillerShell's icon by the clock closes the KillerShell taskbar too, until KillerShell starts again. The bar goes on any edge of the screen, upright on the left or right, from 32 to 72 pixels thick, and it can have its own accent color. It can slide away until the pointer reaches its edge. Every monitor's bar can share one size, edge and hiding, or each can have its own. Each bar has the date and time and a button for every window on its monitor, or for every window there is. When they get too narrow to read, the bar grows a second row, then a third. Win+Alt+X moves the keyboard to the bar.
-- The KillerShell button on the taskbar opens a menu of every app on the PC, Store apps included, with the ones you opened last and the ones you pin at hand. Type to find an app or a KillerShell tool and press Enter, or Ctrl+Shift+Enter to run it as administrator. The menu also has the Run box and the buttons to lock, sign out, sleep, restart or shut down, and it still opens the Windows Start menu. The sidebar's icons run down its side: bookmarks, a new document, a terminal, the system tools, shortcuts, language, theme and App Settings.
-- Show the KillerShell desktop, on the Taskbar tab, puts your wallpaper and desktop icons in KillerShell's own desktop, with its theme and right-click menu, on every monitor. Drag icons anywhere and they stay there, drop files on them, sort them, or pick one of three sizes. It's off until you tick it and needs the KillerShell taskbar. The Windows desktop comes back when you untick it, or with `KillerShell.exe --restore-taskbar`.
-- PC Settings, with the other system tools, changes Windows settings in a tab: each monitor's resolution, refresh rate and orientation, which monitor is the main one, the volume of the PC and of each program, the power plan, when the screen turns off and the PC sleeps, the desktop picture and color, and the time zone. A change to a monitor goes back after 15 seconds unless you keep it. It also lists each network connection's speed and addresses, the programs that start with Windows, and the default apps. A button on it opens Windows' own page for the rest.
-- Two boxes on the Taskbar tab, both off until you tick them, let the Windows key open the KillerShell menu and Win+R open KillerShell's Run box. Every other Windows key shortcut stays as it is. While an administrator window is in front, both keys open the Windows ones.
-- Beside its clock, the KillerShell taskbar shows the network, Bluetooth and the battery when the PC has them, the volume, and buttons for Windows' hidden icons and notifications. Click the volume for a slider and mute, or turn the mouse wheel over it. Right-click any of them, or the clock, for its settings. Show the system tray, on the Taskbar tab, turns them off.
-- On the KillerShell taskbar, click a button to switch or minimize, middle-click to close, or rest on it for a live preview. Drag buttons into any order, or hold a file over one to bring its window forward. Right-click pins the program to the bar, opens another window of it, or restores, minimizes, maximizes or closes the one it has. Each window has its own button, or each program has one for all its windows.
+- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose, with live previews, pinned programs, the clock and the system tray. Pick its edge, size and color, and hide the Windows taskbar if you like. `KillerShell.exe --restore-taskbar` brings the Windows one back.
+- Show the KillerShell desktop, on the same tab, puts your wallpaper and desktop icons on every monitor with KillerShell's theme and right-click menu. Icons stay where you drag them.
+- The KillerShell button on the taskbar opens a menu of every app on the PC, with search, pins, the Run box and the power buttons. The Windows key and Win+R can open KillerShell's own.
+- Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. The layout comes back at the next start when KillerShell remembers your tabs.
+- Undo takes back a copy, move, rename, new folder or delete, up to the last 20, and redo does it again. Right-click the empty part of a folder for both. A permanent delete can't be undone.
+- PC Settings, with the other system tools, changes your monitors, sound, power, background and time zone in a tab. It also lists your network connections, startup programs and default apps.
+- Read a PDF, Word, Excel or text file in the details strip without opening it. Videos, PDFs and Office files show thumbnails too.
+- The Recycle Bin opens in a tab, where you can restore items or empty it.
+- The magnifier in the title bar, or Ctrl+K, finds the admin tools, terminals, text editor and window commands by name, including the names Windows uses. In a terminal it's Alt+K.
+- Phones and cameras show up in This PC while they're plugged in. Copy files either way, and rename, delete or make folders on them.
+- Network, in the sidebar, lists the computers on your network and their shared folders. Right-click a shared folder to give it a drive letter.
+- Rename several files at once with F2, and they become Trip (1).jpg, Trip (2).jpg and so on.
+- Pause a copy, a move or a permanent delete, and resume it where it stopped.
+- New, on a folder's right-click menu, makes a text document, a shortcut, a zip, or any file type your other apps add.
+- Eject, on the right-click menu of a USB drive, memory card, disc or disc image. If the drive is in use, KillerShell names the program that has it open when Windows says.
+- Drag email attachments, or files from a zip that's open in Explorer, into a folder. They are always copied.
+- Files in OneDrive and other synced folders are marked as online only, on this PC, always kept on this PC, or not synced yet.
+- Maximized windows carry the tabs in the title bar. Compact mode, on F11, slides the title bar and footer away and leaves the tabs.
+- The details view can show dimensions, duration, artist and date taken, and can group files by type or size.
+- Invert selection, on a folder's right-click menu, picks every file you hadn't selected.
+- Folder color, in App Settings, gives folder icons one of eight colors besides black, and Theme all windows, in the theme menu, sends a theme change to every open window.
 
 ## [1.7.3] - 2026-12-10
 
