@@ -23,6 +23,11 @@ namespace KillerShell.Desktop
             return connected.Count > 1 ? [.. connected.Where(s => !s.IsMain)] : connected;
         }
 
+        /// <summary>The bar the Windows key opens the menu on: the main screen's, as Windows does, and without one there the
+        /// one on the screen being worked on.</summary>
+        internal static string ForMenu(IReadOnlyList<string> bars, string? main, string? here)
+            => bars.FirstOrDefault(id => id == main) ?? bars.FirstOrDefault(id => id == here) ?? bars[0];
+
         /// <summary>What to save after one screen is ticked or cleared. Screens that aren't connected
         /// right now keep their place.</summary>
         internal static string Choose(IReadOnlyList<DesktopNative.Screen> connected, string? saved, string id, bool on)

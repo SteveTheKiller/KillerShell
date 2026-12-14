@@ -138,15 +138,14 @@ namespace KillerShell.Desktop
             FollowWindowsTaskbar();
         }
 
-        /// <summary>On the screen being worked on when it has a bar, and the main one's otherwise.</summary>
         private static void ToggleMenu()
         {
             if (Open.Count == 0) return;
             var here = DesktopNative.ScreenOf(DesktopNative.BoundsOf(DesktopNative.GetForegroundWindow()));
-            string? main = DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id;
-            var bar = Open.FirstOrDefault(bar => DesktopNative.ScreenOf(bar.FullPlace).Equals(here))
-                ?? Open.FirstOrDefault(bar => bar.ScreenId == main) ?? Open[0];
-            bar.ToggleMenu();
+            string chosen = BarScreens.ForMenu([.. Open.Select(bar => bar.ScreenId)],
+                main: DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id,
+                here: Open.FirstOrDefault(bar => DesktopNative.ScreenOf(bar.FullPlace).Equals(here))?.ScreenId);
+            Open.First(bar => bar.ScreenId == chosen).ToggleMenu();
         }
 
         /// <summary>Off this thread, because it waits for Explorer's answer.</summary>

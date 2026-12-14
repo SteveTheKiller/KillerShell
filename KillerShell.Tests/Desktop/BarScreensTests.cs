@@ -42,6 +42,18 @@ public sealed class BarScreensTests
         Assert.Equal(["projector"], BarScreens.Load(BarScreens.Choose([Left, Main], saved, "left", false))!);
     }
 
+    /// <summary>As with Windows' own key, whichever screen the window being worked in is on.</summary>
+    [Fact]
+    public void TheWindowsKeyOpensTheMenuOnTheMainScreen()
+        => Assert.Equal("main", BarScreens.ForMenu(["left", "main", "right"], main: "main", here: "left"));
+
+    [Fact]
+    public void WithoutABarOnTheMainScreenTheMenuOpensOnTheOneBeingWorkedOn()
+    {
+        Assert.Equal("right", BarScreens.ForMenu(["left", "right"], main: "main", here: "right"));
+        Assert.Equal("left", BarScreens.ForMenu(["left", "right"], main: "main", here: "main"));
+    }
+
     [Theory]
     [InlineData(10, 30, 0, 30.02)]
     [InlineData(10, 59, 999, 0.021)]
