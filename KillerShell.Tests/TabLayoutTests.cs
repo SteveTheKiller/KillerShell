@@ -195,7 +195,8 @@ public sealed class TabLayoutTests
         Assert.Contains("MinimumHorizontalDragDistance", source, StringComparison.Ordinal);
         Assert.Contains("MinimumVerticalDragDistance", source, StringComparison.Ordinal);
         Assert.Contains("OutsideWindow(e)", source, StringComparison.Ordinal);
-        Assert.Contains("TearOutTab(t)", source, StringComparison.Ordinal);
+        Assert.Contains("DropOutsideWindow(t, e)", source, StringComparison.Ordinal);
+        Assert.Contains("TearOutTab(t)", File.ReadAllText(Path.Combine(root, "Shell", "TabTearOut.cs")), StringComparison.Ordinal);
     }
 
     [Theory]

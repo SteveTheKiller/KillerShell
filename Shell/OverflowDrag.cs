@@ -61,11 +61,7 @@ namespace KillerShell.Shell
             _tabGrabDX = grab.X;
             menu.IsOpen = false;
 
-            _ghostShown = true;
-            TabDragGhost.Visibility = Visibility.Visible;
-            TabDragGhost.Source = ghost;
-            DragLayer.Visibility = Visibility.Visible;
-            Anim.FadeIn(DragLayer);   // Anim.cs
+            LiftGhost(ghost);   // PaneDrag.cs
 
             // The capture is taken once the menu has let go of its own, a dispatcher turn later.
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Input, new Action(() =>

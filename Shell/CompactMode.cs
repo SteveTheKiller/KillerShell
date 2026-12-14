@@ -58,7 +58,7 @@ namespace KillerShell.Shell
             UpdateLayout();
             foreach (var pane in AllPanes)
             {
-                if (!pane.IsVisible || ShowsTabBar(pane.Tabs.Count, Tiled) || _loneStrips.ContainsKey(pane)) continue;
+                if (!pane.IsVisible || ShowsTabBar(pane.Tabs.Count) || _loneStrips.ContainsKey(pane)) continue;
                 _loneStrips[pane] = pane.TabBar.ActualHeight;
                 FreezeBarContent(pane.TabBar);   // MenuBar.cs
                 pane.TabBar.ClipToBounds = true;

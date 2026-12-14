@@ -129,10 +129,11 @@ public static class PaneDropScenario
             Assert.InRange(place.Width, half - 1.5, half + 1.5);
             Assert.InRange(place.Height, tall - 1.5, tall + 1.5);
         }
-        // Each is a working pane with its own rows, and every one of them shows its strip.
+        // Each is a working pane with its own rows. A single tab has a grip instead of a strip.
         foreach (var pane in tiles.Tree.Panes)
         {
-            Assert.Equal(Visibility.Visible, pane.TabBar.Visibility);
+            Assert.Equal(ReferenceEquals(pane, first), pane.TabBar.Visibility == Visibility.Visible);
+            Assert.Equal(!ReferenceEquals(pane, first), window.HasLoneTabGrip(pane));
             Assert.Same(pane.Active!.Results, pane.ResultsList.ItemsSource);
         }
         Assert.Equal(3, tiles.Dividers.Count);

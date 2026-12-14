@@ -65,14 +65,15 @@ namespace KillerShell.Shell
             UpdatePaneFocusRing();
         }
 
-        /// <summary>With one pane, a lone tab needs no strip. With more, every pane shows one: its tab is the handle that
-        /// moves the pane, and the pane tops line up.</summary>
-        internal static bool ShowsTabBar(int tabsInPane, bool tiled) => tiled || tabsInPane > 1;
+        /// <summary>A lone tab has no strip, tiled or not. Among tiled panes the lip on its edge is what it is held by
+        /// (LoneTabGrip.cs).</summary>
+        internal static bool ShowsTabBar(int tabsInPane) => tabsInPane > 1;
 
         private void UpdateTabBarInPane()
         {
-            bool show = Compact || FooterAway > 0 || ShowsTabBar(Pane.Tabs.Count, Tiled);   // CompactMode.cs: it stands in for the title bar
+            bool show = Compact || FooterAway > 0 || ShowsTabBar(Pane.Tabs.Count);   // CompactMode.cs: it stands in for the title bar
             Pane.TabBar.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+            if (!HasLoneTabGrip(Pane)) PutGripAway(Pane);
 
             bool retroTheme = Services.ThemeManager.Current == Services.Theme.SE98;
             bool retroTabs = show && retroTheme;
@@ -1586,10 +1587,7 @@ namespace KillerShell.Shell
             // outside the window can never also land on a pane.
             if (t != null && OutsideWindow(e))
             {
-                var screenPt = PointToScreen(e.GetPosition(this));
-                var otherHwnd = FindOtherKillerShellWindowAt(screenPt);   // TabHandoff.cs
-                if (otherHwnd != IntPtr.Zero) MergeTabIntoWindow(t, otherHwnd);   // TabHandoff.cs
-                else TearOutTab(t);                                              // TabTearOut.cs
+                DropOutsideWindow(t, e);   // TabTearOut.cs
                 return;
             }
 

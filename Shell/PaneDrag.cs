@@ -82,6 +82,17 @@ namespace KillerShell.Shell
             ShowDrop(drop, e);
         }
 
+        /// <summary>Puts a picture under the pointer for a tab that is not in a strip: an overflow row (OverflowDrag.cs)
+        /// or a lone tab (LoneTabGrip.cs).</summary>
+        private void LiftGhost(FrameworkElement picture)
+        {
+            _ghostShown = true;
+            TabDragGhost.Visibility = Visibility.Visible;
+            TabDragGhost.Source = picture;
+            DragLayer.Visibility = Visibility.Visible;
+            Anim.FadeIn(DragLayer);   // Anim.cs
+        }
+
         /// <summary>Shades where the tab would go, with the caret as well when that is a slot in a strip.</summary>
         private void ShowDrop(PaneDrop<FilePane> drop, MouseEventArgs e)
         {

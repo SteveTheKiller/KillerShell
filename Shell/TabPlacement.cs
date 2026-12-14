@@ -38,6 +38,7 @@ namespace KillerShell.Shell
             p.TabBar.IsVisibleChanged += (_, _) => UpdateDetailsTabJoin(p);
             Grid.SetRow(p.TabBar, TabsAtBottom ? 2 : 0);
             WireCompactStrip(p);   // CompactMode.cs
+            WireLoneTabGrip(p);    // LoneTabGrip.cs
         }
 
         /// <summary>

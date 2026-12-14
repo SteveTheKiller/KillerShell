@@ -2,6 +2,8 @@ using System.IO;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using KillerShell.Controls;
+using KillerShell.Services;
 using KillerShell.Shell;
 using Xunit;
 
@@ -10,14 +12,12 @@ namespace KillerShell.Tests.Terminal;
 public sealed class PaneTabBarRuleTests
 {
     [Theory]
-    [InlineData(0, false, false)]
-    [InlineData(1, false, false)]
-    [InlineData(2, false, true)]
-    [InlineData(7, false, true)]
-    [InlineData(1, true, true)]
-    [InlineData(2, true, true)]
-    public void ALoneTabShowsItsStripOnlyBesideAnotherPane(int tabs, bool tiled, bool shown)
-        => Assert.Equal(shown, MainWindow.ShowsTabBar(tabs, tiled));
+    [InlineData(0, false)]
+    [InlineData(1, false)]
+    [InlineData(2, true)]
+    [InlineData(7, true)]
+    public void OnlyTwoTabsOrMoreShowAStrip(int tabs, bool shown)
+        => Assert.Equal(shown, MainWindow.ShowsTabBar(tabs));
 }
 
 [Collection(NativeAccessibilityCollection.Name)]
@@ -25,7 +25,7 @@ public sealed class PaneTabBarRuleTests
 public sealed class PaneTabBarTests
 {
     [Fact]
-    public Task EveryPaneShowsItsStripWhileTheWindowIsSplit()
+    public Task ALoneTabHasAGripInsteadOfAStripWhileTheWindowIsSplit()
         => RuntimeComponentProcess.Run(nameof(PaneTabBarScenario));
 
     [Fact]
@@ -142,19 +142,100 @@ public static class PaneTabBarScenario
         // Alone, one tab needs no strip.
         Assert.Equal(Visibility.Collapsed, left.TabBar.Visibility);
 
-        // Beside another pane it does: the strip is what the tab is picked up by.
+        // Nor a grip, with nowhere to go.
+        Rest(window, left, new Point(left.ResultsPane.ActualWidth / 2, 4));
+        Assert.Equal(Visibility.Collapsed, left.LoneTabGrip.Visibility);
+
+        // Beside another pane it still has no strip, and the pointer resting on its edge brings the grip out.
         window.SplitPane();
         ShellWindowFixture.PumpUntil(() => right.Active.IsBrowsing);
+        PaneTiling.Settle(window);
         Assert.Single(left.Tabs);
         Assert.Single(right.Tabs);
-        Assert.Equal(Visibility.Visible, left.TabBar.Visibility);
-        Assert.Equal(Visibility.Visible, right.TabBar.Visibility);
+        Assert.Equal(Visibility.Collapsed, left.TabBar.Visibility);
+        Assert.Equal(Visibility.Collapsed, right.TabBar.Visibility);
+        // The pointer up there is the pane's, not the window caption's, which ends where the title bar does.
+        foreach (var theme in new[] { Theme.SE98, Theme.Dark })
+        {
+            ThemeManager.Apply(theme);
+            PaneTiling.Settle(window);
+            Assert.Equal(HitClient, HitTest(window, left.ResultsPane, 1));
+            Assert.Equal(HitCaption, HitTest(window, (FrameworkElement)window.FindName("TitleContextHost"), 10));
+        }
+        double wide = left.ResultsPane.ActualWidth;
+        Rect page = Place(window, left.ResultsPane);
+        foreach (bool bottom in new[] { false, true })
+        {
+            window.SetTabPlacement(bottom, persist: false);
+            PaneTiling.Settle(window);
+            double Down(double fromEdge) => bottom ? left.ResultsPane.ActualHeight - fromEdge : fromEdge;
+            Rest(window, left, new Point(wide / 2, Down(100)));
+            Assert.Equal(Visibility.Collapsed, left.LoneTabGrip.Visibility);
+            Rest(window, left, new Point(20, Down(4)));
+            Assert.Equal(Visibility.Visible, left.LoneTabGrip.Visibility);
+            Assert.Equal(Visibility.Collapsed, right.LoneTabGrip.Visibility);
+            window.UpdateLayout();
+            Rect lip = Place(window, left.LoneTabGrip);
+            Assert.Equal(page, Place(window, left.ResultsPane));   // it lies over the pane and moves nothing
+            Assert.InRange(lip.Left + lip.Width / 2 - page.Left - page.Width / 2, -1, 1);
+            Assert.InRange(bottom ? lip.Bottom - page.Bottom : lip.Top - page.Top, -1, 1);
 
-        // One pane again, and its strip goes.
-        ShellWindowFixture.ClosePane(window, right);
-        ShellWindowFixture.PumpUntil(() => left.TabBar.Visibility == Visibility.Collapsed,
+            // Its right click opens the card of the pane's tab.
+            var card = left.LoneTabGrip.ContextMenu;
+            card.PlacementTarget = left.LoneTabGrip;
+            window.TabPlacementMenu_Opened(card, new RoutedEventArgs());
+            Assert.NotNull(CardMenus.TileButton(card, "otherpane"));
+
+            window.FollowGripPointer(left, new Point(wide / 2, Down(60)));
+            Assert.Equal(Visibility.Collapsed, left.LoneTabGrip.Visibility);
+        }
+        window.SetTabPlacement(false, persist: false);
+
+        // A second tab brings the strip, which takes the grip's place.
+        window.FocusPane(left);
+        Rest(window, left, new Point(wide / 2, 4));
+        Assert.Equal(Visibility.Visible, left.LoneTabGrip.Visibility);
+        left.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ShellWindowFixture.PumpUntil(() => left.Tabs.Count == 2);
+        Assert.Equal(Visibility.Visible, left.TabBar.Visibility);
+        Assert.Equal(Visibility.Collapsed, left.LoneTabGrip.Visibility);
+        Assert.False(window.HasLoneTabGrip(left));
+
+        // A middle click on the other pane's grip closes its tab, and the pane with it.
+        Rest(window, right, new Point(right.ResultsPane.ActualWidth / 2, 4));
+        Assert.Equal(Visibility.Visible, right.LoneTabGrip.Visibility);
+        right.LoneTabGrip.RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice,
+            System.Environment.TickCount, System.Windows.Input.MouseButton.Middle) { RoutedEvent = UIElement.MouseDownEvent });
+        ShellWindowFixture.PumpUntil(() => !window.Tiled);
+
+        // One tab and one pane again: neither.
+        window.CloseTab_Click(new Button { Tag = left.Active }, new RoutedEventArgs(Button.ClickEvent));
+        ShellWindowFixture.PumpUntil(() => left.TabBar.Visibility == Visibility.Collapsed && !window.HasLoneTabGrip(left),
             diagnostic: () => "left tabs=" + left.Tabs.Count + "; bar=" + left.TabBar.Visibility);
     }
+
+    private const int HitClient = 1, HitCaption = 2;
+
+    /// <summary>What Windows is told is under a point this far down a part of the window.</summary>
+    private static int HitTest(MainWindow window, FrameworkElement part, double down)
+    {
+        Point at = part.PointToScreen(new Point(part.ActualWidth / 2, down));
+        return SendMessage(new System.Windows.Interop.WindowInteropHelper(window).Handle, 0x0084, System.IntPtr.Zero,
+            new System.IntPtr(((int)at.Y << 16) | ((int)at.X & 0xFFFF))).ToInt32();
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern System.IntPtr SendMessage(System.IntPtr window, int message, System.IntPtr w, System.IntPtr l);
+
+    /// <summary>The pointer at a place on the pane's page, for long enough to be resting there.</summary>
+    internal static void Rest(MainWindow window, FilePane pane, Point at)
+    {
+        window.FollowGripPointer(pane, at);
+        TrashPolkaTabSeamScenario.Settle(window, 300);
+    }
+
+    private static Rect Place(MainWindow window, FrameworkElement part)
+        => part.TransformToAncestor((System.Windows.Media.Visual)window.Content).TransformBounds(new Rect(part.RenderSize));
 }
 
 public static class CloseDocumentScenario

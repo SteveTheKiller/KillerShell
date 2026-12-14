@@ -97,8 +97,8 @@ public static class TabCloseOwnershipScenario
 
         // A pane closes with its last tab, however many of them are still fading at once.
         window.FocusPane(right);
-        var last = new SearchTab("last close");
-        right.Tabs.Add(last);
+        right.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        var last = right.Active;
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => right.TabStrip.ItemContainerGenerator.ContainerFromItem(last) is FrameworkElement);
         ShellWindowFixture.ClosePane(window, right);

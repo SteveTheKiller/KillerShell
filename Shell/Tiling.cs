@@ -218,7 +218,7 @@ namespace KillerShell.Shell
             TilesChanged();
         }
 
-        // Whether a lone tab shows its strip, which side of a pane meets the window's edge and which pane is marked all
+        // Whether a lone tab has its grip, which side of a pane meets the window's edge and which pane is marked all
         // turn on the layout.
         private void TilesChanged()
         {
@@ -348,9 +348,12 @@ namespace KillerShell.Shell
                      ?? new Thickness(0, 0, 4, 0);
 
             bool bottom = Grid.GetRow(p.TabBar) == 2;
-            double overlap = p.TabBar.Visibility == Visibility.Visible ? om.Top : 0;
+            bool strip = p.TabBar.Visibility == Visibility.Visible;
+            double overlap = strip ? om.Top : 0;
             if (overlap != 0) overlap -= KillerFamily.Windowing.TabTuck.Extra(KillerFamily.Windowing.TabTuck.OffWholeRows(p.TabBar),
                 bottom ? p.ResultsPane.BorderThickness.Bottom : p.ResultsPane.BorderThickness.Top);
+            // Beside panes whose tabs are in the title bar, one without a strip stays below it (TitleTabs.cs).
+            if (!strip && _titleTabs.ContainsKey(p)) overlap = _titleTabsRise * (1 - TitleAway) + om.Top;
             p.ResultsPane.Margin  = new Thickness(left, bottom ? 0 : overlap, right,
                 om.Bottom + (bottom ? overlap : 0));
             p.TabFadeGhost.Margin = p.ResultsPane.Margin;

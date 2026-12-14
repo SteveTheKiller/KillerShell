@@ -39,12 +39,21 @@ namespace KillerShell.Shell
                 || p.Y < -slack || p.Y > ActualHeight + slack;
         }
 
+        /// <summary>A tab let go outside the window, from its strip (Tabs.cs) or its grip (LoneTabGrip.cs): another
+        /// KillerShell window there takes it, and otherwise it gets a window of its own.</summary>
+        private void DropOutsideWindow(SearchTab t, System.Windows.Input.MouseEventArgs e)
+        {
+            var other = FindOtherKillerShellWindowAt(PointToScreen(e.GetPosition(this)));   // TabHandoff.cs
+            if (other != IntPtr.Zero) MergeTabIntoWindow(t, other);   // TabHandoff.cs
+            else TearOutTab(t);
+        }
+
         // ═══════════════════════════════════════════════════════════
         //  TEAR OUT
         // ═══════════════════════════════════════════════════════════
         /// <summary>
         /// Close <paramref name="t"/> here and reopen its content in a brand new window. Called
-        /// from Tab_DragUp (Tabs.cs) once OutsideWindow says the drop let go outside the frame.
+        /// from DropOutsideWindow once OutsideWindow says the drop let go outside the frame.
         /// </summary>
         private void TearOutTab(SearchTab t)
         {

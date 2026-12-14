@@ -83,8 +83,8 @@ namespace KillerShell.Shell
         /// <summary>
         /// The panes along the top and how far each one's strip is held in from its pane's sides, in the pane's own
         /// units. Empty when the tabs stay with their panes: the window is not maximized, the title bar is put away,
-        /// the tabs are along the bottom, a strip is not shown, or one of them would be left too little of the title
-        /// bar to be read.
+        /// the tabs are along the bottom, no strip is shown, or one of them would be left too little of the title
+        /// bar to be read. A pane with a single tab has no strip, and takes part only by staying below the title bar.
         /// </summary>
         private Dictionary<FilePane, (double Left, double Right)> TitleTabStrips()
         {
@@ -101,7 +101,8 @@ namespace KillerShell.Shell
             {
                 if (pair.Value.Top > 0.5) continue;
                 var pane = pair.Key;
-                if (pane.TabBar.Visibility != Visibility.Visible || pane.ActualWidth <= 0) return [];
+                if (pane.ActualWidth <= 0) return [];
+                if (pane.TabBar.Visibility != Visibility.Visible) { strips[pane] = default; continue; }
                 double left = pane.TranslatePoint(new Point(), RootGrid).X;
                 double right = pane.TranslatePoint(new Point(pane.ActualWidth, 0), RootGrid).X;
                 double insetLeft = Math.Max(0, free - left) / _appScale, insetRight = Math.Max(0, right - end) / _appScale;
@@ -109,7 +110,7 @@ namespace KillerShell.Shell
                 if (!_toolSearchOpen && pane.ActualWidth - insetLeft - insetRight < least) return [];
                 strips[pane] = (insetLeft * shown, Math.Min(insetRight, Math.Max(0, pane.ActualWidth - insetLeft)) * shown);
             }
-            return strips;
+            return strips.Keys.Any(pane => pane.TabBar.Visibility == Visibility.Visible) ? strips : [];
         }
 
         // Only the tabs and their buttons answer the mouse up there. The rest of the strip stays the window's caption.

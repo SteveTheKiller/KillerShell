@@ -2853,5 +2853,22 @@
               </Border>
               </Grid>
               </kc:PickerBorder>
+
+              <!-- A pane with a single tab shows no strip, so among tiled panes this lip stands in for the tab:
+                   it comes out of the edge the strip would be on while the pointer rests there, and is dragged,
+                   right-clicked and middle-clicked like the tab (Shell/LoneTabGrip.cs). It is the bar's own
+                   surface with an outline on its three free sides, and it lies over the pane so nothing moves. -->
+              <Border x:Name="LoneTabGrip" Grid.Row="1" Panel.ZIndex="40" Visibility="Collapsed"
+                      HorizontalAlignment="Center" VerticalAlignment="Top" Width="64" Height="11"
+                      Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource PrimaryBrush}"
+                      Cursor="Hand" SnapsToDevicePixels="True" UseLayoutRounding="True"
+                      ToolTip="{Binding Title}" AutomationProperties.Name="{Binding Title}">
+                  <Border.ContextMenu>
+                      <ContextMenu Style="{StaticResource CardMenu}" Tag="tabcard" Opened="TabPlacementMenu_Opened"/>
+                  </Border.ContextMenu>
+                  <Path Width="27" Height="5" Stretch="None" HorizontalAlignment="Center" VerticalAlignment="Center"
+                        IsHitTestVisible="False" RenderOptions.EdgeMode="Aliased" Fill="{DynamicResource MutedTextBrush}"
+                        Data="M0,0 H2 V2 H0 Z M5,0 H7 V2 H5 Z M10,0 H12 V2 H10 Z M15,0 H17 V2 H15 Z M20,0 H22 V2 H20 Z M25,0 H27 V2 H25 Z M0,3 H2 V5 H0 Z M5,3 H7 V5 H5 Z M10,3 H12 V5 H10 Z M15,3 H17 V5 H15 Z M20,3 H22 V5 H20 Z M25,3 H27 V5 H25 Z"/>
+              </Border>
             </Grid>
 </UserControl>

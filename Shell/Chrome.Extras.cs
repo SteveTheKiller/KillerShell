@@ -80,10 +80,8 @@ namespace KillerShell.Shell
         ///   - The ROW: a hardcoded 36 with a 22px caption Grid inside it centers the caption and
         ///     leaves 7px of frame gray above and below it. That gap is INSIDE the row, so no
         ///     amount of trimming the window's padding could reach it.
-        ///   - CaptionHeight: WindowChrome's drag band is measured from the top of the WINDOW and
-        ///     is a plain constant. Left at 36 over a 22px caption it would keep claiming 14px of
-        ///     the tab strip below, so the top of every tab would drag the window instead of
-        ///     selecting the tab.
+        ///   - CaptionHeight: WindowChrome's drag band is a plain constant. Past the title bar's foot it
+        ///     claims what is below, so the top of every tab drags the window instead of the tab.
         ///
         /// Code rather than markup: a RowDefinition takes a GridLength, not a Double, and
         /// WindowChrome is not in the visual tree so a DynamicResource on it never resolves.
@@ -103,7 +101,11 @@ namespace KillerShell.Shell
             if (FooterRow != null) SizeCompactRow(FooterRow, FooterBar, fh, FooterAway);
 
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
-            chrome?.CaptionHeight = h * (1 - TitleAway);
+            // WindowChrome measures the band from the foot of its resize border, not from the window's edge, so what that
+            // border covers comes off, and the frame the title bar sits inside goes on.
+            if (chrome != null)
+                chrome.CaptionHeight = Math.Max(0, RootGrid.Margin.Top + WindowFrame.BorderThickness.Top
+                    + h * (1 - TitleAway) - chrome.ResizeBorderThickness.Top);
         }
 
         [DllImport("dwmapi.dll")]

@@ -83,6 +83,13 @@ public static class TitleTabsScenario
         var lower = window.Pane;
         PaneTiling.Drop(window, tabs[2], first, 0.95, 0.5);
         var second = window.Pane;
+        // One with a single tab has no strip up there either, and its page still starts beside the others.
+        Check(window, first);
+        Assert.Equal(Visibility.Collapsed, second.TabBar.Visibility);
+        Assert.Equal(Place(window, first.ResultsPane).Top, Place(window, second.ResultsPane).Top, 1);
+        RightToLeftWindowScenario.Capture(window, "title-tabs-lone-tab-beside");
+        AddTab(window, second);
+        AddTab(window, lower);
         Check(window, first, second);
         Assert.True(Place(window, lower.TabBar).Top > Place(window, first).Bottom);
 
@@ -97,6 +104,7 @@ public static class TitleTabsScenario
         // Three on top, where the screen has room for them.
         PaneTiling.Drop(window, tabs[3], second, 0.95, 0.5);
         var third = window.Pane;
+        AddTab(window, third);
         if (window.ActualWidth < 1400)
         {
             Assert.False(window.TabsInTitleBar);
@@ -163,6 +171,14 @@ public static class TitleTabsScenario
         Check(window, first, second, third);
         RightToLeftWindowScenario.Capture(window, "title-tabs-arabic");
         LocaleManager.Apply(Locale.EnUS);
+    }
+
+    private static void AddTab(MainWindow window, FilePane pane)
+    {
+        int expected = pane.Tabs.Count + 1;
+        pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        ShellWindowFixture.PumpUntil(() => pane.Tabs.Count == expected && pane.Active.IsBrowsing);
+        PaneTiling.Settle(window);
     }
 
     private static Rect Place(MainWindow window, FrameworkElement part)
