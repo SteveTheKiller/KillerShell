@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -41,9 +40,6 @@ public static class PauseCopyScenario
                 var pause = (Button)dialog.FindName("PauseButton");
                 var label = (TextBlock)dialog.FindName("OpLabel");
                 var count = (TextBlock)dialog.FindName("CountLabel");
-                string running = label.Text;
-                Views.Click(pause);
-                Views.Pump(600);
                 string before = count.Text;
                 Assert.Equal(dialog.FindResource("Str_Fo_Paused"), label.Text);
                 Assert.Equal(dialog.FindResource("Str_Btn_Resume"), pause.Content);
@@ -52,7 +48,7 @@ public static class PauseCopyScenario
                 Assert.Equal(before, count.Text);
                 Assert.True(dialog.IsVisible, "the copy ended while it was paused");
                 Views.Click(pause);
-                Assert.Equal(running, label.Text);
+                Assert.Equal(dialog.FindResource("Str_Fo_Copying"), label.Text);
                 Assert.Equal(dialog.FindResource("Str_Btn_Pause"), pause.Content);
             });
             Assert.Equal(1, result.Succeeded);
@@ -63,34 +59,35 @@ public static class PauseCopyScenario
         // Closing a paused copy cancels it, and nothing half copied stays behind.
         LocaleManager.Apply(Locale.EnUS);
         string canceled = Directory.CreateDirectory(Path.Combine(fixture.Root, "canceled")).FullName;
-        Assert.True(Copy(fixture.Window, file, canceled, dialog =>
-        {
-            Views.Click((Button)dialog.FindName("PauseButton"));
-            Views.Pump(400);
-            dialog.Close();
-        }).Canceled);
+        Assert.True(Copy(fixture.Window, file, canceled, dialog => dialog.Close()).Canceled);
         Assert.Empty(Directory.GetFileSystemEntries(canceled));
     }
 
-    private static FileOpResult Copy(Window owner, string file, string target, Action<FileOpDialog> during)
+    private static Action<FileOpDialog>? _loaded;
+
+    static PauseCopyScenario() => EventManager.RegisterClassHandler(typeof(FileOpDialog), FrameworkElement.LoadedEvent,
+        new RoutedEventHandler((sender, _) => _loaded?.Invoke((FileOpDialog)sender)));
+
+    /// <summary>Presses Pause as the window appears, which is just before the copying starts, so that a fast disk can't finish first.</summary>
+    private static FileOpResult Copy(Window owner, string file, string target, Action<FileOpDialog> paused)
     {
         Exception? failure = null;
         bool ran = false;
-        var timer = new DispatcherTimer(DispatcherPriority.Send) { Interval = TimeSpan.FromMilliseconds(1) };
-        timer.Tick += (_, _) =>
+        _loaded = dialog =>
         {
-            var dialog = Application.Current.Windows.OfType<FileOpDialog>().FirstOrDefault(each => each.IsLoaded);
-            if (dialog == null || ran) return;
-            ran = true;
-            timer.Stop();
-            try { during(dialog); }
-            catch (Exception ex) { failure = ex; dialog.Close(); }
+            Views.Click((Button)dialog.FindName("PauseButton"));
+            dialog.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+            {
+                ran = true;
+                Views.Pump(600);
+                try { paused(dialog); }
+                catch (Exception ex) { failure = ex; dialog.Close(); }
+            }));
         };
-        timer.Start();
         var result = FileOpDialog.CopyOrMove(owner, [file], target, move: false);
-        timer.Stop();
-        if (failure != null) throw new InvalidOperationException("while the copy ran", failure);
-        Assert.True(ran, "the copy ended before it could be paused");
+        _loaded = null;
+        if (failure != null) throw new InvalidOperationException("while the copy was paused", failure);
+        Assert.True(ran, "the copy ended while it was paused");
         return result;
     }
 }

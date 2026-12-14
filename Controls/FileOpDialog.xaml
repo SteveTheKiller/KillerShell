@@ -126,7 +126,7 @@
                         <!-- Path first, because "which file is it stuck on" is the question this
                              dialog exists to answer. Head-trimmed: the tail of a path identifies
                              the file, the head is the folder you already know you are in. -->
-                        <TextBlock x:Name="CurrentFile" Foreground="{DynamicResource MutedTextBrush}"
+                        <TextBlock x:Name="CurrentFile" FlowDirection="LeftToRight" Foreground="{DynamicResource MutedTextBrush}"
                                    FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                    TextTrimming="WordEllipsis" Margin="0,0,0,10"/>
 

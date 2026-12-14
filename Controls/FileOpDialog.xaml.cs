@@ -218,7 +218,7 @@ namespace KillerShell
 
                 string fmt = TryFindResource("Str_Fo_OfCount") as string ?? "{0} of {1}";
                 CountLabel.Text = string.Format(fmt, done.ToString("N0"), total.ToString("N0"))
-                                + (bTotal > 0 ? "   " + Human(bDone) + " / " + Human(bTotal) : string.Empty);
+                                + (bTotal > 0 ? "   " + Services.BidiText.LeftToRight(Human(bDone) + " / " + Human(bTotal)) : string.Empty);
             }));
             _gate.WaitWhilePaused(_cts.Token);
         }
