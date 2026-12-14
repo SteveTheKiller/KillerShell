@@ -58,6 +58,38 @@ namespace KillerShell
             return dlg.Confirmed ? [.. BatchRename.Names(items, dlg.NewName, exists)] : null;
         }
 
+        // Whether the answer will do. One that won't leaves the box open with the reason under it.
+        private Func<string, bool>? _accepts;
+
+        /// <summary>Asks what a new shortcut opens: a file, a folder, a program or a web address. Null when it was canceled.</summary>
+        internal static ShortcutAim? ForShortcut(Window owner, string folder)
+        {
+            ShortcutAim? aim = null;
+            var dlg = new RenameDialog(string.Empty) { Owner = owner, _selectAll = true };
+            dlg._accepts = typed => (aim = NewFiles.Aim(typed)) != null;
+            dlg.PromptText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, "Str_New_ShortcutTitle");
+            dlg.PreviewText.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, "Str_New_ShortcutNone");
+            dlg.PreviewText.SetResourceReference(System.Windows.Controls.TextBlock.FontFamilyProperty, "UiFont");
+            dlg.OkButton.SetResourceReference(ContentProperty, "Str_Btn_Create");
+            dlg.NameBox.TextChanged += (_, _) => dlg.PreviewText.Visibility = Visibility.Collapsed;
+            dlg.BrowseButton.Visibility = Visibility.Visible;
+            dlg.BrowseButton.Click += (_, _) =>
+            {
+                var picker = new FileDialog(FileDialogMode.Open)
+                {
+                    Title = MainWindow.LocStatic("Str_New_ShortcutTitle"),
+                    Filter = string.Join("|", MainWindow.LocStatic("Str_Run_BrowseFilter").Split('|').Skip(2)),   // all files
+                    InitialDirectory = folder,
+                };
+                if (picker.ShowDialog(dlg) != true) return;
+                dlg.NameBox.Text = picker.FileName;
+                dlg.NameBox.Focus();
+                dlg.NameBox.CaretIndex = dlg.NameBox.Text.Length;
+            };
+            dlg.ShowDialog();
+            return dlg.Confirmed ? aim : null;
+        }
+
         public RenameDialog(string currentName)
         {
             InitializeComponent();
@@ -95,6 +127,7 @@ namespace KillerShell
         private void OK_Click(object sender, RoutedEventArgs e)
         {
             if (NewName.Length == 0 && !_allowEmpty) return;   // nothing to rename to; leave the box open
+            if (_accepts?.Invoke(NewName) == false) { PreviewText.Visibility = Visibility.Visible; NameBox.Focus(); NameBox.SelectAll(); return; }
             Confirmed = true;
             Close();
         }

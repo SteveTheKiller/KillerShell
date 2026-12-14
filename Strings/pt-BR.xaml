@@ -762,6 +762,13 @@
     <sys:String x:Key="Str_Undo_Move">Desfazer movimentação</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Desfazer renomeação</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Desfazer nova pasta</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Desfazer novo arquivo</sys:String>
+    <sys:String x:Key="Str_Menu_New">Novo</sys:String>
+    <sys:String x:Key="Str_New_Text">Documento de texto</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Atalho</sys:String>
+    <sys:String x:Key="Str_New_Zip">Arquivo ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">O que o atalho deve abrir?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Não há nada nesse local.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Desfazer exclusão</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Ejetar</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Ejetando {0}...</sys:String>

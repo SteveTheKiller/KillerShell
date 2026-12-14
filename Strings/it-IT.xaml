@@ -738,6 +738,13 @@
     <sys:String x:Key="Str_Undo_Move">Annulla spostamento</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Annulla ridenominazione</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Annulla nuova cartella</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Annulla nuovo file</sys:String>
+    <sys:String x:Key="Str_Menu_New">Nuovo</sys:String>
+    <sys:String x:Key="Str_New_Text">Documento di testo</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Collegamento</sys:String>
+    <sys:String x:Key="Str_New_Zip">Archivio ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Cosa deve aprire il collegamento?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Non c'è nulla in quella posizione.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Annulla eliminazione</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Espelli</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Espulsione di {0}...</sys:String>

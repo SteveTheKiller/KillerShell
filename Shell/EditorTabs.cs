@@ -241,6 +241,7 @@ namespace KillerShell.Shell
             // Never opened over a file that is already there: this card makes new files, it does not open old ones.
             if (File.Exists(path) || Directory.Exists(path)) { SetTabStatusKey(_active, "Str_Status_NewFileExists", dlg.NewName); return; }
             OpenForEditing(path);
+            PushNewFile(path);   // NewMenu.cs
             _ = RefreshAfterFileOp();
         }
 

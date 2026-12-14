@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">Taşımayı geri al</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Adlandırmayı geri al</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Yeni klasörü geri al</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Yeni dosyayı geri al</sys:String>
+    <sys:String x:Key="Str_Menu_New">Yeni</sys:String>
+    <sys:String x:Key="Str_New_Text">Metin belgesi</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Kısayol</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP arşivi</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Kısayol neyi açsın?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Bu konumda hiçbir şey yok.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Silmeyi geri al</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Çıkar</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} çıkarılıyor...</sys:String>

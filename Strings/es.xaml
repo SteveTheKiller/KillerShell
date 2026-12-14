@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">Deshacer movimiento</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Deshacer cambio de nombre</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Deshacer nueva carpeta</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Deshacer nuevo archivo</sys:String>
+    <sys:String x:Key="Str_Menu_New">Nuevo</sys:String>
+    <sys:String x:Key="Str_New_Text">Documento de texto</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Acceso directo</sys:String>
+    <sys:String x:Key="Str_New_Zip">Archivo ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">¿Qué debe abrir el acceso directo?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">No hay nada en esa ubicación.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Deshacer eliminación</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Expulsar</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Expulsando {0}...</sys:String>

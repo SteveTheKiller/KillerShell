@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">Ångra flytt</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Ångra namnbyte</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Ångra ny mapp</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Ångra ny fil</sys:String>
+    <sys:String x:Key="Str_Menu_New">Nytt</sys:String>
+    <sys:String x:Key="Str_New_Text">Textdokument</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Genväg</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP-arkiv</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Vad ska genvägen öppna?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Det finns ingenting på den platsen.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Ångra borttagning</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Mata ut</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Matar ut {0}...</sys:String>

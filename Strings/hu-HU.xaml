@@ -762,6 +762,13 @@
     <sys:String x:Key="Str_Undo_Move">Áthelyezés visszavonása</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Átnevezés visszavonása</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Új mappa visszavonása</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Új fájl visszavonása</sys:String>
+    <sys:String x:Key="Str_Menu_New">Új</sys:String>
+    <sys:String x:Key="Str_New_Text">Szöveges dokumentum</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Parancsikon</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP archívum</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Mit nyisson meg a parancsikon?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Azon a helyen nincs semmi.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Törlés visszavonása</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Kiadás</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} kiadása...</sys:String>

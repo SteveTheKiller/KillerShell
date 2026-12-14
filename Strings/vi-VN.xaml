@@ -727,6 +727,13 @@
   <sys:String x:Key="Str_Undo_Move">Hoàn tác di chuyển</sys:String>
   <sys:String x:Key="Str_Undo_Rename">Hoàn tác đổi tên</sys:String>
   <sys:String x:Key="Str_Undo_NewFolder">Hoàn tác thư mục mới</sys:String>
+  <sys:String x:Key="Str_Undo_NewFile">Hoàn tác tệp mới</sys:String>
+  <sys:String x:Key="Str_Menu_New">Mới</sys:String>
+  <sys:String x:Key="Str_New_Text">Tài liệu văn bản</sys:String>
+  <sys:String x:Key="Str_New_Shortcut">Lối tắt</sys:String>
+  <sys:String x:Key="Str_New_Zip">Tệp nén ZIP</sys:String>
+  <sys:String x:Key="Str_New_ShortcutTitle">Lối tắt sẽ mở gì?</sys:String>
+  <sys:String x:Key="Str_New_ShortcutNone">Không có gì ở vị trí đó.</sys:String>
   <sys:String x:Key="Str_Undo_Delete">Hoàn tác xóa</sys:String>
   <sys:String x:Key="Str_Menu_Eject">Tháo</sys:String>
   <sys:String x:Key="Str_Status_Ejecting">Đang tháo {0}...</sys:String>

@@ -96,13 +96,16 @@
                              BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"
                              FontFamily="{DynamicResource MonoFont}" FontSize="12.5"
                              Padding="6,0" KeyDown="NameBox_KeyDown"/>
-                    <!-- Several items at once: the first names this will make. -->
+                    <!-- Several items at once: the first names this will make. A shortcut: that its location isn't there. -->
                     <TextBlock x:Name="PreviewText" Visibility="Collapsed" Margin="0,8,0,0"
                                Foreground="{DynamicResource MutedTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                TextTrimming="CharacterEllipsis"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
+                    <!-- Only for a shortcut's location. -->
+                    <Button x:Name="BrowseButton" Content="{DynamicResource Str_Run_Browse}" Visibility="Collapsed"
+                            Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click"
                             Style="{StaticResource SurfaceButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="OkButton" Content="{DynamicResource Str_Btn_Rename}" Click="OK_Click"

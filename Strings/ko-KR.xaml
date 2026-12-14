@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">이동 실행 취소</sys:String>
     <sys:String x:Key="Str_Undo_Rename">이름 바꾸기 실행 취소</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">새 폴더 실행 취소</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">새 파일 실행 취소</sys:String>
+    <sys:String x:Key="Str_Menu_New">새로 만들기</sys:String>
+    <sys:String x:Key="Str_New_Text">텍스트 문서</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">바로 가기</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP 압축 파일</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">바로 가기로 무엇을 열까요?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">해당 위치에 아무것도 없습니다.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">삭제 실행 취소</sys:String>
     <sys:String x:Key="Str_Menu_Eject">꺼내기</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} 꺼내는 중...</sys:String>

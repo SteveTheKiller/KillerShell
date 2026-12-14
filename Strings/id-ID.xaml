@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">Urungkan pindah</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Urungkan ganti nama</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Urungkan folder baru</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Urungkan file baru</sys:String>
+    <sys:String x:Key="Str_Menu_New">Baru</sys:String>
+    <sys:String x:Key="Str_New_Text">Dokumen teks</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Pintasan</sys:String>
+    <sys:String x:Key="Str_New_Zip">Arsip ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Apa yang harus dibuka pintasan ini?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Tidak ada apa pun di lokasi itu.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Urungkan hapus</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Keluarkan</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Mengeluarkan {0}...</sys:String>

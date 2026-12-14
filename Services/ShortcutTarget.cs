@@ -65,6 +65,21 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>Saves a new shortcut. A program starts in its own folder.</summary>
+        internal static void Create(string lnkPath, string target, string arguments)
+        {
+            var link = new CShellLink();
+            try
+            {
+                var shell = (IShellLinkW)link;
+                shell.SetPath(target);
+                if (arguments.Length > 0) shell.SetArguments(arguments);
+                if (System.IO.File.Exists(target)) shell.SetWorkingDirectory(System.IO.Path.GetDirectoryName(target) ?? "");
+                ((IPersistFile)link).Save(lnkPath, true);
+            }
+            finally { Marshal.ReleaseComObject(link); }
+        }
+
         internal static bool IsRemote(string? location)
         {
             if (string.IsNullOrWhiteSpace(location)) return false;

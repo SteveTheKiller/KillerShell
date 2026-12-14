@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">撤销移动</sys:String>
     <sys:String x:Key="Str_Undo_Rename">撤销重命名</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">撤销新建文件夹</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">撤销新建文件</sys:String>
+    <sys:String x:Key="Str_Menu_New">新建</sys:String>
+    <sys:String x:Key="Str_New_Text">文本文档</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">快捷方式</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP 压缩包</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">快捷方式要打开什么?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">该位置没有任何内容。</sys:String>
     <sys:String x:Key="Str_Undo_Delete">撤销删除</sys:String>
     <sys:String x:Key="Str_Menu_Eject">弹出</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">正在弹出 {0}...</sys:String>

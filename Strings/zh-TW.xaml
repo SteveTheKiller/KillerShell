@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">復原移動</sys:String>
     <sys:String x:Key="Str_Undo_Rename">復原重新命名</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">復原新資料夾</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">復原新檔案</sys:String>
+    <sys:String x:Key="Str_Menu_New">新增</sys:String>
+    <sys:String x:Key="Str_New_Text">文字文件</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">捷徑</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP 壓縮檔</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">捷徑要開啟什麼?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">該位置沒有任何項目。</sys:String>
     <sys:String x:Key="Str_Undo_Delete">復原刪除</sys:String>
     <sys:String x:Key="Str_Menu_Eject">退出</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">正在退出 {0}...</sys:String>

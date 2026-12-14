@@ -31,7 +31,7 @@ namespace KillerShell.Services
         }
     }
 
-    internal enum UndoKind { Copy, Move, Rename, NewFolder, Delete }
+    internal enum UndoKind { Copy, Move, Rename, NewFolder, NewFile, Delete }
 
     internal sealed record UndoStep(UndoKind Kind, IReadOnlyList<FileChange> Changes);
 

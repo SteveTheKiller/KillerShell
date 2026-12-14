@@ -578,6 +578,13 @@
     <sys:String x:Key="Str_Undo_Move">移動を元に戻す</sys:String>
     <sys:String x:Key="Str_Undo_Rename">名前の変更を元に戻す</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">新しいフォルダーを元に戻す</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">新しいファイルを元に戻す</sys:String>
+    <sys:String x:Key="Str_Menu_New">新規作成</sys:String>
+    <sys:String x:Key="Str_New_Text">テキスト ドキュメント</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">ショートカット</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP アーカイブ</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">ショートカットで何を開きますか?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">その場所には何もありません。</sys:String>
     <sys:String x:Key="Str_Undo_Delete">削除を元に戻す</sys:String>
     <sys:String x:Key="Str_Menu_Eject">取り出す</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} を取り出しています...</sys:String>

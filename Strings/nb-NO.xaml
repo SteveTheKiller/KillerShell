@@ -762,6 +762,13 @@
     <sys:String x:Key="Str_Undo_Move">Angre flytting</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Angre navneendring</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Angre ny mappe</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Angre ny fil</sys:String>
+    <sys:String x:Key="Str_Menu_New">Ny</sys:String>
+    <sys:String x:Key="Str_New_Text">Tekstdokument</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Snarvei</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP-arkiv</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Hva skal snarveien åpne?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Det er ingenting på den plasseringen.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Angre sletting</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Løs ut</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Løser ut {0}...</sys:String>

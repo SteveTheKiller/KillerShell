@@ -154,10 +154,13 @@ namespace KillerShell.Shell
                 var map = browsing && CanMapDrives && IsListingOnly(_active.CurrentFolder)
                     ? new[] { Tile("map", ((char)0xE8CE).ToString(), "Str_Menu_MapDrive", null, null, (_, _) => AfterMenuCloses(() => MapDrive())) }
                     : [];
+                // Files and shortcuts to make here (NewMenu.cs). Only where there is a real folder to put them in.
+                var make = NewTile(type => AfterMenuCloses(() => NewFileOfType(type)), () => AfterMenuCloses(NewShortcutHere),
+                    () => AfterMenuCloses(NewFileHere), enabled: TargetFolder() != null);
                 card.Items.Add(Controls.CardMenus.EditableTiles(card, "Folder",
                     locked: ["map", "paste", "newfolder"],
                     spares: ["terminaladmin", "analyze"],
-                    map, create, folderVerbs.Skip(1), folderMore, undo));
+                    map, create, [make], folderVerbs.Skip(1), folderMore, undo));
                 return;
             }
 

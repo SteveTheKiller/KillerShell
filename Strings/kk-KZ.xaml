@@ -740,6 +740,13 @@
     <sys:String x:Key="Str_Undo_Move">Жылжытуды болдырмау</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Атын өзгертуді болдырмау</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Жаңа қалтаны болдырмау</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Жаңа файлды болдырмау</sys:String>
+    <sys:String x:Key="Str_Menu_New">Жаңа</sys:String>
+    <sys:String x:Key="Str_New_Text">Мәтіндік құжат</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Таңбаша</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP мұрағаты</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Таңбаша нені ашуы керек?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Ол жерде ештеңе жоқ.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Жоюды болдырмау</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Шығару</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} шығарылуда...</sys:String>

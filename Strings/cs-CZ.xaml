@@ -578,6 +578,13 @@
     <sys:String x:Key="Str_Undo_Move">Vrátit přesun</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Vrátit přejmenování</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Vrátit novou složku</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Vrátit nový soubor</sys:String>
+    <sys:String x:Key="Str_Menu_New">Nový</sys:String>
+    <sys:String x:Key="Str_New_Text">Textový dokument</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Zástupce</sys:String>
+    <sys:String x:Key="Str_New_Zip">Archiv ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Co má zástupce otevírat?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">V tomto umístění nic není.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Vrátit smazání</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Vysunout</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Vysouvá se {0}...</sys:String>

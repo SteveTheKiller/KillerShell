@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">ביטול ההעברה</sys:String>
     <sys:String x:Key="Str_Undo_Rename">ביטול שינוי השם</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">ביטול התיקייה החדשה</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">ביטול הקובץ החדש</sys:String>
+    <sys:String x:Key="Str_Menu_New">חדש</sys:String>
+    <sys:String x:Key="Str_New_Text">מסמך טקסט</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">קיצור דרך</sys:String>
+    <sys:String x:Key="Str_New_Zip">ארכיון ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">מה קיצור הדרך צריך לפתוח?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">אין שום דבר במיקום הזה.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">ביטול המחיקה</sys:String>
     <sys:String x:Key="Str_Menu_Eject">הוצאה</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">מוציא את {0}...</sys:String>

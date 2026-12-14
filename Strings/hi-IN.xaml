@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">ले जाना पूर्ववत करें</sys:String>
     <sys:String x:Key="Str_Undo_Rename">नाम बदलना पूर्ववत करें</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">नया फ़ोल्डर पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">नई फ़ाइल पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Menu_New">नया</sys:String>
+    <sys:String x:Key="Str_New_Text">टेक्स्ट दस्तावेज़</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">शॉर्टकट</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP संग्रह</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">शॉर्टकट क्या खोले?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">उस स्थान पर कुछ नहीं है।</sys:String>
     <sys:String x:Key="Str_Undo_Delete">हटाना पूर्ववत करें</sys:String>
     <sys:String x:Key="Str_Menu_Eject">बाहर निकालें</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} को बाहर निकाला जा रहा है...</sys:String>

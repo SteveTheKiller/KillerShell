@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">Verschieben rückgängig</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Umbenennen rückgängig</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Neuen Ordner rückgängig</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Neue Datei rückgängig</sys:String>
+    <sys:String x:Key="Str_Menu_New">Neu</sys:String>
+    <sys:String x:Key="Str_New_Text">Textdokument</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Verknüpfung</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP-Archiv</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Was soll die Verknüpfung öffnen?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">An diesem Ort gibt es nichts.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Löschen rückgängig</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Auswerfen</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} wird ausgeworfen...</sys:String>

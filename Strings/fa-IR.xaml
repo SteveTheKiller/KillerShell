@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">واگرد انتقال</sys:String>
     <sys:String x:Key="Str_Undo_Rename">واگرد تغییر نام</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">واگرد پوشه جدید</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">واگرد فایل جدید</sys:String>
+    <sys:String x:Key="Str_Menu_New">جدید</sys:String>
+    <sys:String x:Key="Str_New_Text">سند متنی</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">میان‌بر</sys:String>
+    <sys:String x:Key="Str_New_Zip">بایگانی ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">میان‌بر چه چیزی را باز کند؟</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">چیزی در آن مکان نیست.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">واگرد حذف</sys:String>
     <sys:String x:Key="Str_Menu_Eject">خارج کردن</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">در حال خارج کردن {0}...</sys:String>

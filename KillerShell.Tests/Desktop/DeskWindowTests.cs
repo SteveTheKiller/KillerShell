@@ -168,6 +168,21 @@ public static class DeskWindowScenario
         DeskCommands.Undo(desk);
         Until(() => Desks.Spots.ContainsKey("new.txt"), "the deleted file back");
         Assert.True(File.Exists(Path.Combine(mine, "new.txt")));
+
+        // A new zip where the card was opened, then one name for it and another file, and all of it taken back.
+        spot = new DeskSpot(desk.ScreenId, 6, 2);
+        Name("Blank.zip", "desk-new");
+        DeskCommands.NewFile(desk, NewFiles.Zip("ZIP archive"), spot);
+        Until(() => Desks.Spots.ContainsKey("Blank.zip"), "the new zip");
+        Assert.Equal(spot, Desks.Spots["Blank.zip"]);
+        Name("Set", "desk-rename-several");
+        DeskCommands.Rename(desk, [Pick("Blank.zip"), Pick("new.txt")]);
+        Until(() => Desks.Spots.ContainsKey("Set (1).zip") && Desks.Spots.ContainsKey("Set (2).txt"), "both renamed");
+        Assert.Equal(spot, Desks.Spots["Set (1).zip"]);
+        DeskCommands.Undo(desk);
+        Until(() => Desks.Spots.ContainsKey("Blank.zip") && Desks.Spots.ContainsKey("new.txt"), "both old names back");
+        DeskCommands.Undo(desk);
+        Until(() => !Desks.Spots.ContainsKey("Blank.zip"), "the new zip gone");
     }
 
     private static void Cards(DeskWindow desk)
@@ -184,7 +199,7 @@ public static class DeskWindowScenario
         Views.Show(card, desk, "desk-card-bin");
         Desks.Unpick();
         card = DeskMenu.ForSpace(desk, null);
-        Assert.Equal(["sort", "iconsize", "paste", "newfolder", "undo", "terminal", "folder", "background", "display"], Views.Commands(card));
+        Assert.Equal(["sort", "iconsize", "paste", "newfolder", "new", "undo","terminal", "folder", "background", "display"], Views.Commands(card));
         Views.Show(card, desk, "desk-card-space");
     }
 

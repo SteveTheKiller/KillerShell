@@ -226,6 +226,34 @@ namespace KillerShell.Desktop
             MainWindow.Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(desk, made) ?? made)]);   // making and naming it is one thing to undo
         }
 
+        internal static void NewFile(DeskWindow desk, NewFileType type, DeskSpot? spot)
+        {
+            (string? Path, string? Problem, string About) made = default;
+            Ask(() => made = MainWindow.AskForNewFile(desk, Desks.Folders().Mine, type));
+            if (made.Problem != null) Say(desk, string.Format(Text(made.Problem), made.About), "");
+            else if (made.Path != null) Show(desk, made.Path, spot);
+        }
+
+        internal static void NewShortcut(DeskWindow desk, DeskSpot? spot)
+        {
+            string folder = Desks.Folders().Mine;
+            ShortcutAim? aim = null;
+            Ask(() => aim = RenameDialog.ForShortcut(desk, folder));
+            if (aim == null) return;
+            string path = Path.Combine(folder, NewFiles.FreeName(folder, aim.Name));
+            if (NewFiles.MakeShortcut(aim, path) != null) Say(desk, "Str_Status_OpFailed");
+            else Show(desk, path, spot);
+        }
+
+        /// <summary>Puts a new file's icon where the menu was opened, and makes it the one thing to undo.</summary>
+        private static void Show(DeskWindow desk, string path, DeskSpot? spot)
+        {
+            MainWindow.PushNewFile(path);
+            if (spot != null) Desks.Land([path], spot, desk.Area(Desks.IconSize));
+            Desks.Pick(path);
+            Desks.Ask();
+        }
+
         internal static void Undo(DeskWindow desk)
         {
             if (MainWindow.Undoable.Take() is not { } step) return;

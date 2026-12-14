@@ -732,6 +732,13 @@
   <sys:String x:Key="Str_Undo_Move">Cofnij przeniesienie</sys:String>
   <sys:String x:Key="Str_Undo_Rename">Cofnij zmianę nazwy</sys:String>
   <sys:String x:Key="Str_Undo_NewFolder">Cofnij nowy folder</sys:String>
+  <sys:String x:Key="Str_Undo_NewFile">Cofnij nowy plik</sys:String>
+  <sys:String x:Key="Str_Menu_New">Nowy</sys:String>
+  <sys:String x:Key="Str_New_Text">Dokument tekstowy</sys:String>
+  <sys:String x:Key="Str_New_Shortcut">Skrót</sys:String>
+  <sys:String x:Key="Str_New_Zip">Archiwum ZIP</sys:String>
+  <sys:String x:Key="Str_New_ShortcutTitle">Co ma otwierać skrót?</sys:String>
+  <sys:String x:Key="Str_New_ShortcutNone">W tej lokalizacji nic nie ma.</sys:String>
   <sys:String x:Key="Str_Undo_Delete">Cofnij usunięcie</sys:String>
   <sys:String x:Key="Str_Menu_Eject">Wysuń</sys:String>
   <sys:String x:Key="Str_Status_Ejecting">Wysuwanie {0}...</sys:String>

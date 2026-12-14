@@ -740,6 +740,13 @@
     <sys:String x:Key="Str_Undo_Move">Отменить перемещение</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Отменить переименование</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Отменить создание папки</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Отменить создание файла</sys:String>
+    <sys:String x:Key="Str_Menu_New">Создать</sys:String>
+    <sys:String x:Key="Str_New_Text">Текстовый документ</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Ярлык</sys:String>
+    <sys:String x:Key="Str_New_Zip">Архив ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Что должен открывать ярлык?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">В этом расположении ничего нет.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Отменить удаление</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Извлечь</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Извлечение {0}...</sys:String>

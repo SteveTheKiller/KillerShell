@@ -73,6 +73,7 @@ namespace KillerShell.Desktop
                 CardMenus.Flyout("iconsize", ((char)0xE799).ToString(), Text("Str_Desk_IconSize"), null, sizes),
                 Act("paste", 0xE77F, "Str_Menu_Paste", "Str_Card_Paste", "Ctrl+V", () => DeskCommands.Paste(desk, spot), FileClipboard.HasFiles()),
                 Act("newfolder", 0xE8F4, "Str_Menu_NewFolder", null, "Ctrl+Shift+N", () => DeskCommands.NewFolder(desk, spot)),
+                MainWindow.NewTile(type => After(desk, () => DeskCommands.NewFile(desk, type, spot))(), After(desk, () => DeskCommands.NewShortcut(desk, spot))),   // NewMenu.cs
                 // The same arrow as the file list's.
                 Act("undo", 0xE7A7, last is { } kind ? MainWindow.UndoLabelKey(kind) : "Str_Card_Undo", null, null, () => DeskCommands.Undo(desk), last != null),
                 Act("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", DeskCommands.OpenTerminal),

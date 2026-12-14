@@ -762,6 +762,13 @@
     <sys:String x:Key="Str_Undo_Move">Скасувати переміщення</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Скасувати перейменування</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Скасувати створення папки</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Скасувати створення файлу</sys:String>
+    <sys:String x:Key="Str_Menu_New">Створити</sys:String>
+    <sys:String x:Key="Str_New_Text">Текстовий документ</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Ярлик</sys:String>
+    <sys:String x:Key="Str_New_Zip">Архів ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Що має відкривати ярлик?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">У цьому розташуванні нічого немає.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Скасувати видалення</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Вийняти</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Виймання {0}...</sys:String>

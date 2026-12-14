@@ -22,6 +22,7 @@ namespace KillerShell.Shell
             UndoKind.Move => "Str_Undo_Move",
             UndoKind.Rename => "Str_Undo_Rename",
             UndoKind.NewFolder => "Str_Undo_NewFolder",
+            UndoKind.NewFile => "Str_Undo_NewFile",
             _ => "Str_Undo_Delete",
         };
 

@@ -84,7 +84,12 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>A screen has its picture and its icons. Once they all do, Windows' own desktop can go.</summary>
-        internal static void Ready() { if (Open.Count > 0 && Open.All(desk => desk.IsReady)) SetCover(true); }
+        internal static void Ready()
+        {
+            if (Open.Count == 0 || !Open.All(desk => desk.IsReady)) return;
+            SetCover(true);
+            NewFiles.Refresh();   // the New menu's file types, ready for its first opening
+        }
 
         private static void Leave()
         {

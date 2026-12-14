@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">منتقلی کالعدم کریں</sys:String>
     <sys:String x:Key="Str_Undo_Rename">نام کی تبدیلی کالعدم کریں</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">نیا فولڈر کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">نئی فائل کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Menu_New">نیا</sys:String>
+    <sys:String x:Key="Str_New_Text">ٹیکسٹ دستاویز</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">شارٹ کٹ</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP آرکائیو</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">شارٹ کٹ کیا کھولے؟</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">اس مقام پر کچھ نہیں ہے۔</sys:String>
     <sys:String x:Key="Str_Undo_Delete">حذف کالعدم کریں</sys:String>
     <sys:String x:Key="Str_Menu_Eject">باہر نکالیں</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} کو نکالا جا رہا ہے...</sys:String>

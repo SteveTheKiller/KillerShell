@@ -154,6 +154,7 @@ namespace KillerShell.Shell
             // Search is an optional panel now, closed unless it was left open (SearchPanel.cs).
             InitSearchPanel();
             InitToolSearch();   // ToolSearch.cs
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(Services.NewFiles.Refresh));   // the New menu's file types, ready for its first opening
 
             // Folder tree on the left, open unless it was closed (TreePanel.cs). Roots are the
             // ready drives; everything below loads on expand (FolderTree.cs).

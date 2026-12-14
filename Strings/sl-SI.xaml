@@ -668,6 +668,13 @@
     <sys:String x:Key="Str_Undo_Move">Razveljavi premik</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Razveljavi preimenovanje</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Razveljavi novo mapo</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Razveljavi novo datoteko</sys:String>
+    <sys:String x:Key="Str_Menu_New">Novo</sys:String>
+    <sys:String x:Key="Str_New_Text">Besedilni dokument</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Bližnjica</sys:String>
+    <sys:String x:Key="Str_New_Zip">Arhiv ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">Kaj naj odpre bližnjica?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">Na tem mestu ni ničesar.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Razveljavi brisanje</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Izvrzi</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Izmetavanje {0}...</sys:String>

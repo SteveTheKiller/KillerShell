@@ -580,6 +580,13 @@
     <sys:String x:Key="Str_Undo_Move">সরানো ফেরান</sys:String>
     <sys:String x:Key="Str_Undo_Rename">নাম পরিবর্তন ফেরান</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">নতুন ফোল্ডার ফেরান</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">নতুন ফাইল ফেরান</sys:String>
+    <sys:String x:Key="Str_Menu_New">নতুন</sys:String>
+    <sys:String x:Key="Str_New_Text">টেক্সট নথি</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">শর্টকাট</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP আর্কাইভ</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">শর্টকাটটি কী খুলবে?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">ওই অবস্থানে কিছু নেই।</sys:String>
     <sys:String x:Key="Str_Undo_Delete">মোছা ফেরান</sys:String>
     <sys:String x:Key="Str_Menu_Eject">বের করুন</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">{0} বের করা হচ্ছে...</sys:String>

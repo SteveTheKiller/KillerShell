@@ -763,6 +763,13 @@
     <sys:String x:Key="Str_Undo_Move">تراجع عن النقل</sys:String>
     <sys:String x:Key="Str_Undo_Rename">تراجع عن إعادة التسمية</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">تراجع عن المجلد الجديد</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">تراجع عن الملف الجديد</sys:String>
+    <sys:String x:Key="Str_Menu_New">جديد</sys:String>
+    <sys:String x:Key="Str_New_Text">مستند نصي</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">اختصار</sys:String>
+    <sys:String x:Key="Str_New_Zip">أرشيف ZIP</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">ما الذي يفتحه الاختصار؟</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">لا يوجد شيء في هذا الموقع.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">تراجع عن الحذف</sys:String>
     <sys:String x:Key="Str_Menu_Eject">إخراج</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">جارٍ إخراج {0}...</sys:String>

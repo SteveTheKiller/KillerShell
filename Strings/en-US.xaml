@@ -764,6 +764,13 @@
     <sys:String x:Key="Str_Undo_Move">Undo move</sys:String>
     <sys:String x:Key="Str_Undo_Rename">Undo rename</sys:String>
     <sys:String x:Key="Str_Undo_NewFolder">Undo new folder</sys:String>
+    <sys:String x:Key="Str_Undo_NewFile">Undo new file</sys:String>
+    <sys:String x:Key="Str_Menu_New">New</sys:String>
+    <sys:String x:Key="Str_New_Text">Text document</sys:String>
+    <sys:String x:Key="Str_New_Shortcut">Shortcut</sys:String>
+    <sys:String x:Key="Str_New_Zip">ZIP archive</sys:String>
+    <sys:String x:Key="Str_New_ShortcutTitle">What should the shortcut open?</sys:String>
+    <sys:String x:Key="Str_New_ShortcutNone">There's nothing at that location.</sys:String>
     <sys:String x:Key="Str_Undo_Delete">Undo delete</sys:String>
     <sys:String x:Key="Str_Menu_Eject">Eject</sys:String>
     <sys:String x:Key="Str_Status_Ejecting">Ejecting {0}...</sys:String>
