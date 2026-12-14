@@ -28,7 +28,18 @@ namespace KillerShell.Shell
 
         private void SettingsButton_Click(object sender, RoutedEventArgs e) => ShowAppSettings();
 
-        internal void ShowAppSettings()
+        /// <summary>Opens App Settings in a new window. With ":taskbar" after it, on that tab.</summary>
+        internal const string AppSettingsFlag = "--settings", TaskbarSettingsTab = "taskbar";
+
+        /// <summary>The tab a command line asks for, "" for the first one, or null when it doesn't ask for App Settings.</summary>
+        internal static string? AppSettingsTab(string[] args)
+            => args.Where(arg => string.Equals(arg, AppSettingsFlag, StringComparison.OrdinalIgnoreCase)
+                    || arg.StartsWith(AppSettingsFlag + ":", StringComparison.OrdinalIgnoreCase))
+                .Select(arg => arg.Substring(Math.Min(arg.Length, AppSettingsFlag.Length + 1))).FirstOrDefault();
+
+        internal void ShowAppSettings() => ShowAppSettings("");
+
+        private void ShowAppSettings(string tab)
         {
             if (_appSettings != null) { _appSettings.Activate(); return; }
             ThemeFlyout.IsOpen = false;
@@ -54,6 +65,7 @@ namespace KillerShell.Shell
             try
             {
                 FillAppSettings();
+                if (string.Equals(tab, TaskbarSettingsTab, StringComparison.OrdinalIgnoreCase)) dlg.TaskbarTab.IsChecked = true;
                 dlg.ShowDialog();
             }
             finally { _appSettings = null; }
@@ -102,8 +114,8 @@ namespace KillerShell.Shell
         /// taskbar's menu does, or the shortcuts card for --shortcuts.</summary>
         private void ApplyStartupSettings()
         {
-            if (Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--settings", StringComparison.OrdinalIgnoreCase)))
-                Dispatcher.BeginInvoke(new Action(ShowAppSettings), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            if (AppSettingsTab(Environment.GetCommandLineArgs()) is { } tab)
+                Dispatcher.BeginInvoke(new Action(() => ShowAppSettings(tab)),System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             else if (Array.Exists(Environment.GetCommandLineArgs(), a => string.Equals(a, "--shortcuts", StringComparison.OrdinalIgnoreCase)))
                 Dispatcher.BeginInvoke(new Action(() => Shortcuts_Click(this, new RoutedEventArgs())), System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         }

@@ -13,4 +13,12 @@ public sealed class PcSettingsFlagTests
     [InlineData("KillerShell.exe --settings", null)]
     public void TheFlagNamesThePageToOpen(string line, string? page)
         => Assert.Equal(page, MainWindow.PcSettingsPage(line.Split(' ')));
+
+    [Theory]
+    [InlineData("KillerShell.exe --settings", "")]
+    [InlineData("KillerShell.exe --new-window --settings:taskbar", "taskbar")]
+    [InlineData("KillerShell.exe --settingsx", null)]
+    [InlineData("KillerShell.exe --pcsettings:power", null)]
+    public void TheFlagNamesTheAppSettingsTabToOpen(string line, string? tab)
+        => Assert.Equal(tab, MainWindow.AppSettingsTab(line.Split(' ')));
 }

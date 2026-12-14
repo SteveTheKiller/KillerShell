@@ -29,7 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes. In the Light theme, the shadow where a pane has more to scroll is softer.
 
 ### Added
-- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose, with live previews, pinned programs, the clock and the system tray. Pick its edge, size and color, and hide the Windows taskbar if you like. `KillerShell.exe --restore-taskbar` brings the Windows one back.
+- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose, with live previews, pinned programs, the clock and the system tray. Pick its edge, size and color, and hide the Windows taskbar if you like. Right-click the bar to auto-hide it, move it to another edge, or open Processes or its settings. `KillerShell.exe --restore-taskbar` brings the Windows one back.
 - Show the KillerShell desktop, on the same tab, puts your wallpaper and desktop icons on every monitor with KillerShell's theme and right-click menu. Icons stay where you drag them.
 - The KillerShell button on the taskbar opens a menu of every app on the PC, with search, pins, the Run box and the power buttons. The Windows key and Win+R can open KillerShell's own.
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. A pane with one tab hides its tab row, and resting the pointer on that edge brings out a grip that works like the tab. The layout comes back at the next start when KillerShell remembers your tabs.

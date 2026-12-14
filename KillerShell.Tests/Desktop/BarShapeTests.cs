@@ -54,6 +54,12 @@ public sealed class BarShapeTests
         saved[BarShape.NameOn(BarShape.HidesSetting, one)] = "1";
         Assert.Equal((new BarShape(BarEdge.Top, 48, Hides: true), new BarShape(BarEdge.Left, 48)), (On(one), On(two)));
 
+        // A choice made on a bar changes that one, and every one while they share.
+        saved[BarShape.SavedAs(Saved, BarShape.EdgeSetting, two)] = "Right";
+        Assert.Equal((BarEdge.Top, BarEdge.Right), (On(one).Edge, On(two).Edge));
+        saved.Remove(BarShape.NameOn(BarShape.EdgeSetting, two));
+        Assert.Equal(BarShape.EdgeSetting, BarShape.SavedAs(_ => null, BarShape.EdgeSetting, two));
+
         // Back to one for all, and what the first monitor had is only set aside.
         saved[BarShape.EachSetting] = "0";
         Assert.Equal(new BarShape(BarEdge.Left, 48), On(one));

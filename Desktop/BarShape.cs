@@ -19,6 +19,10 @@ namespace KillerShell.Desktop
         /// <summary>Where one monitor's own choice is saved.</summary>
         internal static string NameOn(string setting, string screen) => setting + " " + screen;
 
+        /// <summary>Where a choice made on one screen's bar is saved: for that bar alone while each has its own.</summary>
+        internal static string SavedAs(Func<string, string?> saved, string setting, string screen)
+            => saved(EachSetting) == "1" ? NameOn(setting, screen) : setting;
+
         /// <summary>The shape of the bar on one screen. While each has its own, what hasn't been chosen for this
         /// screen is still the shared choice.</summary>
         internal static BarShape Read(Func<string, string?> saved, string screen)

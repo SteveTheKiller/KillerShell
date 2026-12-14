@@ -104,6 +104,8 @@ namespace KillerShell.Desktop
             layers.Children.Add(_line);
             _face.Child = layers;
             Content = _face;
+            // The buttons that have a card of their own answer first.
+            BarCard.OnRightClick(_face, at => OpenOptions(at is { } point ? (_shape.Upright ? point.Y : point.X) : 0));
             MouseEnter += (_, _) => Reveal();
             DragEnter += (_, _) => Reveal();
             Activated += (_, _) => Reveal();
@@ -152,6 +154,11 @@ namespace KillerShell.Desktop
             Reveal();
             _menu.Toggle();
         }
+
+        /// <summary>The bar's own card, starting this far along it.</summary>
+        internal void OpenOptions(double along)
+            => BarCard.Open(_face, _shape, opened => TrayMenus.Taskbar(opened, _shape, (setting, value) => App.SetSetting(BarShape.SavedAs(App.GetSetting, setting, ScreenId), value)),
+                along: Math.Max(0, Math.Min(_shape.Upright ? _face.ActualHeight : _face.ActualWidth, along)));
 
         /// <param name="opensMenu">The Windows key opens the menu, which its button says.</param>
         internal void ShowKeys(bool opensMenu) => _menu.ToolTip = opensMenu ? "KillerShell (Win)" : "KillerShell";

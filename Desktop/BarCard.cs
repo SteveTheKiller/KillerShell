@@ -37,14 +37,15 @@ namespace KillerShell.Desktop
 
         /// <param name="build">Makes the card. It is given this, for its tiles.</param>
         /// <param name="atEnd">For a button at the far end of the bar: the card ends where the button does.</param>
-        internal static void Open(Button button, BarShape shape, Func<BarCard, ContextMenu> build, bool atEnd = false)
+        /// <param name="along">For a card about the whole bar: how far along it the card starts.</param>
+        internal static void Open(FrameworkElement button, BarShape shape, Func<BarCard, ContextMenu> build, bool atEnd = false, double along = 0)
         {
             if (_open != null) return;
             IntPtr bar = ((HwndSource)PresentationSource.FromVisual(button)).Handle;
             var opened = _open = new BarCard(DesktopNative.GetForegroundWindow());
             var card = build(opened);
             card.PlacementTarget = button;
-            Place(card, button, shape, atEnd);
+            Place(card, button, shape, atEnd, along);
             card.Closed += (_, _) =>
             {
                 _open = null;
@@ -58,19 +59,22 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>Runs something when a button is right-clicked, or the menu key or Shift+F10 is pressed on it.</summary>
-        internal static void OnRightClick(Button button, Action open)
+        internal static void OnRightClick(Button button, Action open) => OnRightClick(button, _ => open());
+
+        /// <param name="open">Is told where on <paramref name="button"/> the pointer was, or null for a key.</param>
+        internal static void OnRightClick(FrameworkElement button, Action<Point?> open)
         {
             button.MouseUp += (_, e) =>
             {
                 if (e.ChangedButton != MouseButton.Right) return;
-                open();
+                open(e.GetPosition(button));
                 e.Handled = true;
             };
             button.KeyDown += (_, e) =>
             {
                 var key = e.Key == Key.System ? e.SystemKey : e.Key;
                 if (key != Key.Apps && (key != Key.F10 || Keyboard.Modifiers != ModifierKeys.Shift)) return;
-                open();
+                open(null);
                 e.Handled = true;
             };
         }
@@ -78,7 +82,7 @@ namespace KillerShell.Desktop
         /// <summary>Eight pixels off the bar, starting where the button does. Windows keeps the whole popup on the
         /// screen, its empty shadow margin included, so beside the bar's first button that margin shrinks to the
         /// same eight pixels.</summary>
-        private static void Place(ContextMenu card, Button button, BarShape shape, bool atEnd)
+        private static void Place(ContextMenu card, FrameworkElement button, BarShape shape, bool atEnd, double along)
         {
             // From the bar's own start, whichever way it reads. A window mirrors what is in it and not itself.
             var bar = (FrameworkElement)Window.GetWindow(button)!.Content;
@@ -90,8 +94,8 @@ namespace KillerShell.Desktop
                 halo = root.Margin;
                 if (atEnd && shape.Upright) halo.Bottom = Math.Min(halo.Bottom, Math.Max(Inset, bar.ActualHeight - start.Y - button.ActualHeight));
                 else if (atEnd) halo.Right = Math.Min(halo.Right, Math.Max(Inset, bar.ActualWidth - start.X - button.ActualWidth));
-                else if (shape.Upright) halo.Top = Math.Min(halo.Top, Math.Max(Inset, start.Y));
-                else halo.Left = Math.Min(halo.Left, Math.Max(Inset, start.X));
+                else if (shape.Upright) halo.Top = Math.Min(halo.Top, Math.Max(Inset, start.Y + along));
+                else halo.Left = Math.Min(halo.Left, Math.Max(Inset, start.X + along));
                 root.Margin = halo;
             }
             card.HorizontalOffset = card.VerticalOffset = 0;   // the style's own are for a menu at the mouse
@@ -110,6 +114,8 @@ namespace KillerShell.Desktop
                 double y = shape.Edge == BarEdge.Top ? target.Height + (below + Inset - halo.Top) * scale
                          : shape.Edge == BarEdge.Bottom ? (halo.Bottom - start.Y - Inset) * scale - popup.Height
                          : atEnd ? target.Height + halo.Bottom * scale - popup.Height : -halo.Top * scale;
+                if (shape.Upright) y += along * scale;
+                else x += (mirrored ? -along : along) * scale;
                 // WPF measures a mirrored button's offset from its top right corner (FlyoutPlacement.ScreenX).
                 return [new CustomPopupPlacement(new Point(mirrored ? x - target.Width : x, y), PopupPrimaryAxis.None)];
             };

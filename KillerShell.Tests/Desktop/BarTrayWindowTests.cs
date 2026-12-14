@@ -46,6 +46,7 @@ public static class BarTrayScenario
         ("BarBattery", ["Power settings", "Power options"]),
         ("BarNotifications", ["Notification settings"]),
         ("BarClock", ["Date and time", "Notification settings"]),
+        ("BarMenu", ["Auto-hide", "Screen edge", "Processes", "Taskbar settings"]),   // the bar's own card
     ];
 
     public static void Run()
@@ -60,6 +61,7 @@ public static class BarTrayScenario
 
         ThemeManager.Apply(Theme.Dark);
         Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound, network, battery), bar => StaysOnTop(bar, screen));
+        Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound, network, battery), SavesWhatIsChosen);
 
         foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
             foreach (var locale in new[] { Locale.EnUS, Locale.Ar })
@@ -79,6 +81,7 @@ public static class BarTrayScenario
                 Save((FrameworkElement)bar.Content, $"tray-theme-{theme}-bar".ToLowerInvariant());
                 Assert.Equal("attention", Find(bar, "BarBattery").Tag);
                 WithCard(bar, "BarBluetooth", card => Save(Root(card), $"tray-theme-{theme}-right".ToLowerInvariant()), RightClick);
+                WithCard(bar, "BarMenu", card => Save(Root(card), $"tray-theme-{theme}-taskbar".ToLowerInvariant()), RightClick);
                 WithCard(bar, "BarSound", card => Save(Root(card), $"tray-theme-{theme}-card".ToLowerInvariant()));
             });
         }
@@ -174,8 +177,45 @@ public static class BarTrayScenario
                 if (name.EndsWith("enus")) Assert.Equal(tiles,Inside<Button>(card).Select(AutomationProperties.GetName));
                 Assert.Single(Inside<Button>(card).Select(tile => OnScreen(tile).Top).Distinct());
             }, RightClick);
-        WithCard(bar, "BarNetwork", _ => { }, button => button.RaiseEvent(
-            new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button), 0, Key.Apps) { RoutedEvent = Keyboard.KeyDownEvent }));
+        static void MenuKey(Button button) => button.RaiseEvent(
+            new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button), 0, Key.Apps) { RoutedEvent = Keyboard.KeyDownEvent });
+        WithCard(bar, "BarNetwork", _ => { }, MenuKey);
+        WithCard(bar, "BarMenu", card => Fits(card, "BarMenu key"), MenuKey);
+
+        // Anywhere along the bar, the card starts where the pointer is, as far as there is room.
+        bool upright = content.ActualHeight > content.ActualWidth, mirrored = content.FlowDirection == FlowDirection.RightToLeft;
+        double length = upright ? content.ActualHeight : content.ActualWidth;
+        WithCard(bar, "BarMenu", card => Fits(card, "far end"), _ => bar.OpenOptions(length));
+        WithCard(bar, "BarMenu", card =>
+        {
+            Fits(card, "middle");
+            var place = OnScreen(Root(card));
+            double at = upright ? place.Top - barPlace.Top : mirrored ? barPlace.Right - place.Right : place.Left - barPlace.Left;
+            Assert.True(Math.Abs(at / scale - length / 3) < 2, $"{name}: the bar's card starts {at / scale} along it, and the pointer is at {length / 3}.");
+        }, _ => bar.OpenOptions(length / 3));
+    }
+
+    /// <summary>The bar's own card saves what is chosen, and the taskbar changes by itself when a setting does.</summary>
+    private static void SavesWhatIsChosen(BarWindow bar)
+    {
+        string[] names = [BarShape.EachSetting, BarShape.HidesSetting, BarShape.EdgeSetting];
+        var before = names.Select(App.GetSetting).ToArray();
+        try
+        {
+            App.SetSetting(BarShape.EachSetting, "0");
+            WithCard(bar, "BarMenu", card => Press(card, "Auto-hide"), RightClick);
+            Assert.Equal("1", App.GetSetting(BarShape.HidesSetting));
+        }
+        finally
+        {
+            for (int i = 0; i < names.Length; i++) App.SetSetting(names[i], before[i] ?? "");
+        }
+
+        static void Press(ContextMenu card, string name)
+        {
+            Inside<Button>(card).Single(tile => AutomationProperties.GetName(tile) == name).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+            Pump(250);
+        }
     }
 
     private static void RightClick(Button button)

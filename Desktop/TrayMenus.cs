@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using KillerFamily.Controls;
@@ -51,6 +52,26 @@ namespace KillerShell.Desktop
 
         internal static ContextMenu Clock(BarCard opened, string now)
             => Card(now, null, Ours(opened, 0xE823, "Str_Pc_Time", "time"), NotificationSettings(opened));
+
+        /// <summary>The bar's own card, for a right-click beside its buttons.</summary>
+        /// <param name="save">Takes the name of a setting of the bar's shape, and its value.</param>
+        internal static ContextMenu Taskbar(BarCard opened, BarShape shape, Action<string, string> save)
+        {
+            var edges = new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }.Select(edge =>
+            {
+                var row = Controls.CardMenus.FlyoutRow(Text("Str_Taskbar_" + edge), null, null, (_, _) => save(BarShape.EdgeSetting, edge.ToString()), edge.ToString());
+                row.IsChecked = shape.Edge == edge;
+                return (object)row;
+            }).ToList();
+            return Card(Text("Str_Settings_Taskbar"), null,
+                new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides },
+                new CardTile(Symbol(0xE90E), Text("Str_Taskbar_Edge"), null, null) { Flyout = edges },
+                Program(opened, 0xE8FD, "Str_TabTitle_Processes", "--processes"),
+                Program(opened, 0xE713, "Str_Taskbar_Settings", Shell.MainWindow.AppSettingsFlag + ":" + Shell.MainWindow.TaskbarSettingsTab));
+        }
+
+        private static CardTile Program(BarCard opened, int glyph, string caption, string arguments)
+            => new(Symbol(glyph), Text(caption), null, () => { opened.HandOn(); BarMenu.Start("--new-window " + arguments); });
 
         private static CardTile NotificationSettings(BarCard opened) => Windows(opened, 0xEA8F, "Str_Tray_NotificationSettings", "ms-settings:notifications");
 
