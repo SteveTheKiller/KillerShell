@@ -409,7 +409,8 @@ namespace KillerShell.Services
         internal PaneSide? Side { get; private set; }
         internal Rect Preview { get; private set; }
 
-        /// <summary>How far into a pane its edges reach, as a share of its size: along its longer way, and across it.</summary>
+        /// <summary>How far into a pane its edges reach, as a share of its size. The sides always take the long one, and
+        /// the top and bottom only in a pane taller than it is wide.</summary>
         private const double LongShare = 1 / 3.0, EdgeShare = 0.25;
         /// <summary>How close to the window's edge takes the whole side. Narrow, because a tab on its way to the side
         /// of one pane easily ends up there.</summary>
@@ -437,7 +438,9 @@ namespace KillerShell.Services
                     if (Distance(inner, point, side) < WindowEdge && Touches(panes[over], area, side)
                         && Try(null, side) is { } edge) return edge;
 
-            if (!(own && sourceEmpties) && SideAt(inner, point) is { } near && Try(over, near) is { } split) return split;
+            if (!(own && sourceEmpties))
+                foreach (var side in SidesAt(inner, point))
+                    if (Try(over, side) is { } split) return split;
             return join;
 
             PaneDrop<T>? Try(T? at, PaneSide side)
@@ -454,17 +457,14 @@ namespace KillerShell.Services
             }
         }
 
-        /// <summary>The side of a pane this point means, or null for its middle. The two sides that are farthest apart
-        /// go first, all the way along: a wide pane is mostly split side by side, and a tab on its way there starts out
-        /// along the top.</summary>
-        private static PaneSide? SideAt(Rect r, Point p)
+        /// <summary>The sides of a pane this point means, the likelier one first, and none for its middle. Left and right
+        /// go first all the way along, whatever the pane's shape, because a tab on its way there starts out along the
+        /// top. In a pane too narrow for two side by side, the top and bottom are left with their whole width.</summary>
+        private static IEnumerable<PaneSide> SidesAt(Rect r, Point p)
         {
-            (PaneSide, PaneSide) columns = (PaneSide.Left, PaneSide.Right), rows = (PaneSide.Top, PaneSide.Bottom);
-            bool wide = r.Width >= r.Height;
-            return Near(wide ? columns : rows, LongShare) ?? Near(wide ? rows : columns, EdgeShare);
-
-            PaneSide? Near((PaneSide First, PaneSide Last) ends, double share)
-                => Share(r, p, ends.First) < share ? ends.First : Share(r, p, ends.Last) < share ? ends.Last : null;
+            double rows = r.Width >= r.Height ? EdgeShare : LongShare;
+            return Sides.OrderBy(side => PaneTree<T>.IsColumns(side) ? 0 : 1)
+                .Where(side => Share(r, p, side) < (PaneTree<T>.IsColumns(side) ? LongShare : rows));
         }
 
         private static double Distance(Rect r, Point p, PaneSide side) => side switch

@@ -203,12 +203,26 @@ public sealed class PaneTreeTests
         if (side == "Right") Assert.Equal(new Rect(606, 0, 602, 400), drop.Preview);
     }
 
-    [Fact]
-    public void ATallPaneSplitsAcrossItsEnds()
+    [Theory]
+    [InlineData(800, 100, "Right")]
+    [InlineData(800, 900, "Right")]
+    [InlineData(130, 100, "Left")]
+    [InlineData(465, 300, "Top")]
+    [InlineData(465, 700, "Bottom")]
+    public void APaneTallerThanWideStillSplitsSideBySide(double x, double y, string side)
     {
-        var tree = Tree("c(1:0,1:1)");
-        Assert.Equal(PaneSide.Bottom, Drop(tree, "a", false, 30, 700)!.Side);
-        Assert.Equal(PaneSide.Top, Drop(tree, "a", false, 570, 100)!.Side);
+        // One pane in a window snapped to half the screen. A tab pulled out of the strip and to the right is still near the top.
+        var drop = Drop(new PaneTree<string>("a"), "a", false, x, y, new Rect(0, 0, 930, 985))!;
+        Assert.Equal((PaneSide)Enum.Parse(typeof(PaneSide), side), drop.Side);
+    }
+
+    [Fact]
+    public void APaneTooNarrowForTwoSplitsAcrossItsEndsCornersToo()
+    {
+        var narrow = new Rect(0, 0, 500, 960);
+        Assert.Equal(PaneSide.Top, Drop(new PaneTree<string>("a"), "a", false, 480, 100, narrow)!.Side);
+        Assert.Equal(PaneSide.Bottom, Drop(new PaneTree<string>("a"), "a", false, 20, 900, narrow)!.Side);
+        Assert.Null(Drop(new PaneTree<string>("a"), "a", false, 480, 480, narrow));
     }
 
     [Fact]
