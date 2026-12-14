@@ -917,7 +917,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Messaggio</sys:String>
 
     <!-- Performance Monitor tab -->
-    <sys:String x:Key="Str_TT_Performance">Prestazioni  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Prestazioni  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Prestazioni</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Lettura delle informazioni hardware...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Impossibile leggere le informazioni hardware - {0}</sys:String>
@@ -1013,7 +1013,7 @@
     <sys:String x:Key="Str_Perf_Idle">inattivo</sys:String>
 
     <!-- Storage Analyzer tab -->
-    <sys:String x:Key="Str_TT_Storage">Analizzatore di spazio  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analizzatore di spazio  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analizzatore di spazio</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analizzatore di spazio</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analizzatore di spazio (scansione elevata)</sys:String>

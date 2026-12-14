@@ -21,7 +21,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart, and elevation where needed
 - Monitor CPU, RAM, disks, networks, and GPUs with live graphs and per-core CPU history
 - Use the built-in Event Viewer, Registry Editor, and Storage Analyzer without leaving the tab strip
-- Keyboard-first operation using familiar Explorer keys plus F4 storage, F7 edit, F8 shell, F9 processes, F10 split, F11 performance, and F1 for the complete shortcut overlay
+- Keyboard-first operation using familiar Explorer keys plus F7 edit, F8 shell, F9 processes, Shift+F4 storage, Shift+F11 performance, Ctrl+Shift+P split, and F1 for the complete shortcut overlay
 - Read-only JSON CLI queries for files, processes, services, event logs, registry keys, drives, and folder sizes; run `KillerShell --cli --help` for commands
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
 - Localized in 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, with live switching and English fallback for incomplete translations

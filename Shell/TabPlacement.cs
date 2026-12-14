@@ -125,7 +125,7 @@ namespace KillerShell.Shell
                     NewTab_Click(this, new RoutedEventArgs());   // Tabs.cs
                 }),
                 // The same move a drag across makes (PaneDrag.cs), appended to the next pane's strip, in the
-                // order Ctrl+F6 goes round them.
+                // order F6 goes round them.
                 Controls.CardMenus.Tile("otherpane", 0xE8AB, "Str_Card_MoveNextPane", "Str_Card_NextPane", null, () =>
                 {
                     if (!Tiled || !pane.Tabs.Contains(tab)) return;

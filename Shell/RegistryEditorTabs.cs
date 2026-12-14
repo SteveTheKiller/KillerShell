@@ -10,7 +10,7 @@ using KillerShell.Tools;
 // machine-wide registry a heartbeat apart, which is not a distinction worth two tabs.
 //
 // Reached only through Ctrl+F11 (Elevation.cs RelaunchElevatedRegistryEditor), never a bare key -
-// bare F11 is locked to the Performance tab (PerformanceTabs.cs), and most of the registry that
+// bare F11 is compact mode (CompactMode.cs), and most of the registry that
 // matters refuses writes - and a lot of it refuses reads - to a process that is not elevated, so
 // there is no honest, useful unelevated entry point to give this tab either.
 namespace KillerShell.Shell

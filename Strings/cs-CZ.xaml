@@ -1009,7 +1009,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Zobrazit formátovaně  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Zobrazit nezpracované XML  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nový dokument, opakovat uložení jako správce  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Výkon  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Výkon  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Zavřít  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Kopírovat podrobnosti  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Filtrovat podle názvu, cesty nebo uživatele</sys:String>
@@ -1120,7 +1120,7 @@
     <sys:String x:Key="Str_Perf_Idle">nečinný</sys:String>
     <!-- Analýza úložiště -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Analyzovat úložiště</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Analýza úložiště  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analýza úložiště  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analýza úložiště</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analýza úložiště</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analýza úložiště (zvýšené oprávnění)</sys:String>

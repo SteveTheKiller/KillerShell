@@ -25,7 +25,7 @@
             <UserControl.Resources>
                 <!-- Right-click on any of the pane's menu bars - the folder location row, the
                      shell bar, the editor bar. One shared instance; PlacementTarget follows
-                     whichever bar opened it. This is how the hide is DISCOVERED: Alt+M is the
+                     whichever bar opened it. This is how the hide is DISCOVERED: F10 (or Alt+M) is the
                      only way back once the bar is gone, so the shortcut on this card's tile is
                      its real payload. -->
                 <ContextMenu x:Key="BarMenu" Opened="BarMenu_Opened"/>
@@ -915,7 +915,7 @@
               <kc:PickerBorder x:Name="ResultsPane" Grid.Row="1" Margin="{DynamicResource PaneOuterMargin}" Background="{DynamicResource MenuBackgroundBrush}"
                     BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}"
                     Effect="{DynamicResource PaneShadowEffect}">
-              <!-- The frame clips content to its inner stroke edge, including headers exposed by F10. -->
+              <!-- The frame clips content to its inner stroke edge, including headers exposed by a split. -->
               <Grid x:Name="PaneContent" SizeChanged="PaneContent_SizeChanged">
                 <!-- Same treatment as KillerPDF's document pane: the whole content pane is grain-wrapped. -->
                 <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>

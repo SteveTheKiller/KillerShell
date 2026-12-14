@@ -17,9 +17,9 @@ using System.Windows.Media.Animation;
 // bar and KillerPDF uses it for reading view. The chord was Ctrl+F10 until 2026-09-15; it moved
 // to consolidate the concept across the family and to work uniformly whether the current tab is
 // a listing, a shell, or an editor. Alt-chords are forwarded to the window from inside a shell
-// by IsWindowChord (TerminalTabs.cs), so Alt+M still works while a shell has focus. Bare F10
-// splits the pane (MainWindow.xaml.cs) and Shift+F10 keeps its own meaning as
-// Windows' context-menu key.
+// by IsWindowChord (TerminalTabs.cs), so Alt+M still works while a shell has focus. Bare F10,
+// Windows' own menu bar key, does the same (MainWindow.xaml.cs), and Shift+F10 keeps its own
+// meaning as Windows' context-menu key.
 namespace KillerShell.Shell
 {
     public partial class MainWindow

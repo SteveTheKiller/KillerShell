@@ -1011,7 +1011,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Affichage mis en forme  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Afficher le XML brut  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nouveau document, réessai d'enregistrement en administrateur  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Performances  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Performances  (Maj+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Fermer  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Copier les détails  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Filtrer par nom, chemin ou utilisateur</sys:String>
@@ -1122,7 +1122,7 @@
     <sys:String x:Key="Str_Perf_Idle">inactif</sys:String>
     <!-- Analyseur de stockage -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Analyser le stockage</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Analyseur de stockage  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analyseur de stockage  (Maj+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analyseur de stockage</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analyseur de stockage</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analyseur de stockage (analyse élevée)</sys:String>

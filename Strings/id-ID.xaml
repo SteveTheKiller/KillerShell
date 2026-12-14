@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Pesan</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Performa  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Performa  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Performa</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Membaca info perangkat keras...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Tidak dapat membaca info perangkat keras: {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">menganggur</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Penganalisis Penyimpanan  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Penganalisis Penyimpanan  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Penganalisis Penyimpanan</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Penganalisis Penyimpanan</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Penganalisis Penyimpanan (pemindaian dengan hak admin)</sys:String>

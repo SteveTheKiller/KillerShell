@@ -136,7 +136,7 @@ namespace KillerShell.Shell
         //  SPLIT, TURN, CLOSE
         // ═══════════════════════════════════════════════════════════
         /// <summary>
-        /// F10: the focused pane shares its place with a new one on the same folder. Beside it where there is room,
+        /// Ctrl+Shift+P: the focused pane shares its place with a new one on the same folder. Beside it where there is room,
         /// widening a floating window if that is what it takes, and under it otherwise.
         /// </summary>
         internal void SplitPane()

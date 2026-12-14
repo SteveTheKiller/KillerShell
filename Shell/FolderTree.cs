@@ -529,7 +529,7 @@ namespace KillerShell.Shell
             [
                 // "Open in new tab", not Str_Tab_New ("new search"): this opens the node in a NEW TAB.
                 Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", "Ctrl+Enter", TreeOpenNewTab_Click),
-                Tile("explorer", 0xE838, "Str_Menu_ShowExplorer", "Str_Storage_RevealExplorer", "F6", TreeShowInExplorer_Click),
+                Tile("explorer", 0xE838, "Str_Menu_ShowExplorer", "Str_Storage_RevealExplorer", "Ctrl+F6", TreeShowInExplorer_Click),
                 Tile("search", 0xE721, "Str_Menu_SearchHere", "Str_Card_Search", "F3", TreeSearchHere_Click),
                 Tile("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", TreeTerminal_Click),
                 Tile("terminaladmin", 0xE7EF, "Str_Menu_OpenTerminalAdmin", null, "Ctrl+F8", TreeTerminalAdmin_Click),

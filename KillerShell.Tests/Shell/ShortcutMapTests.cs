@@ -27,7 +27,16 @@ public static class ShortcutMapScenario
         PaneKeyboardScenario.Raise(window, Key.F1, ModifierKeys.None);
         ShellWindowFixture.Click(window, "KsViewKeyboardBtn");
         var host = (StackPanel)window.FindName("ShortcutKeyboardHost");
+        // The function row reads the way Windows uses it, with the tools one modifier away.
+        VerifyLabels(host, "Str_Ks_Address", "Str_Ks_SwitchPane", "Str_Ks_MenuBar", "Str_Ks_Compact");
+        RightToLeftWindowScenario.Capture(window, "shortcut-map");
         var buttons = Descendants(host).OfType<Button>().ToArray();
+        buttons.Single(button => Equals(button.Content, "SHIFT")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        // In a folder tab Shift+F4 works on the chosen folder, so the key says that instead of naming the tool.
+        VerifyLabels(host, "Str_Menu_AnalyzeStorage", "Str_Ks_SwitchPane", "Str_Ks_Performance");
+        RightToLeftWindowScenario.Capture(window, "shortcut-map-shift");
+        buttons.Single(button => Equals(button.Content, "CTRL+SHIFT")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        VerifyLabels(host, "Str_Ks_StorageAdmin", "Str_Ks_SplitPane");
         var ctrlAlt = buttons.SingleOrDefault(button => Equals(button.Content, "CTRL+ALT"));
         Assert.NotNull(ctrlAlt);
         ctrlAlt!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -35,7 +44,7 @@ public static class ShortcutMapScenario
             "Str_Layout_DetailsRight", "Str_Layout_DetailsOff");
 
         buttons.Single(button => Equals(button.Content, "CTRL")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        VerifyLabels(host, "Str_Ks_SwitchPane");
+        VerifyLabels(host, "Str_Ks_CloseTab");
         PaneKeyboardScenario.Raise(window, Key.LeftAlt, ModifierKeys.Control | ModifierKeys.Alt);
         VerifyLabels(host, "Str_Layout_LeftRight", "Str_Layout_DetailsRight");
         PaneKeyboardScenario.Raise(window, Key.LeftShift, ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift);

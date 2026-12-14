@@ -17,7 +17,7 @@ namespace KillerShell.Shell
             [
                 new CardTile(char.ConvertFromUtf32(0xE78B), Loc("Str_Sys_NewWindow"), "Ctrl+N", OpenNewWindow) { Id = "newwindow" },
                 new CardTile(char.ConvertFromUtf32(0xE713), Loc("Str_Sys_Settings"), "Ctrl+,", ShowAppSettings) { Id = "settings" },
-                new CardTile(char.ConvertFromUtf32(0xE740), Sentence(Loc("Str_Ks_Compact")), "Shift+F11", ToggleCompactMode) { Id = "compact", Checked = Compact },
+                new CardTile(char.ConvertFromUtf32(0xE740), Sentence(Loc("Str_Ks_Compact")), "F11", ToggleCompactMode) { Id = "compact", Checked = Compact },
             ]);
         }
 

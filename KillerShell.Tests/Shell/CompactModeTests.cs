@@ -165,7 +165,7 @@ public static class CompactModeScenario
     private static void Switch(MainWindow window, bool on)
     {
         Assert.Equal(!on, window.Compact);
-        Assert.True(PaneKeyboardScenario.Raise(window, Key.F11, ModifierKeys.Shift).Handled);
+        Assert.True(PaneKeyboardScenario.Raise(window, Key.F11, ModifierKeys.None).Handled);
         Assert.Equal(on, window.Compact);
         // The page glides from one place to the other and never past either.
         double from = Place(window, window.Pane.ResultsPane).Top;

@@ -25,8 +25,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A folder can be renamed to change only its capital letters.
 
 ### Changed
+- The function keys do what they do in the rest of Windows. F4 opens the address bar with its recent folders, Ctrl+F4 closes the tab, F6 and Shift+F6 move between panes, F10 is the menu bar and F11 is compact mode. Storage moved to Shift+F4, or Ctrl+Shift+F4 as administrator, the performance monitor to Shift+F11, and Show in Explorer to Ctrl+F6.
 - App Settings is split into three tabs: General, Taskbar and File associations.
-- The three pane buttons in the footer are gone. F10 splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
+- The three pane buttons in the footer are gone. Ctrl+Shift+P splits the current pane on the same folder, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
 - With two or more panes, each one shows its tab strip, even for a single tab.
 - Pointing at a tab that isn't open draws a faded gray line where the open tab's accent line goes.
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes, so each one stands out.
@@ -35,7 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one. Drop it in the middle to join that pane, or at the window's edge to take the whole side. A shaded area shows where it will land.
 - In a maximized window the tabs move up into the title bar. With panes side by side along the top, each one's tabs sit above it. Tabs set to the bottom stay there, and so do all of them when the window is too narrow.
-- Compact mode slides a window's title bar and footer away and leaves the tabs along the top. Shift+F11 switches it, as does the menu you get by right-clicking the empty part of the tab strip, and that part moves and maximizes the window like a title bar. The title bar comes back while a search in it is open. Each window remembers its own.
+- Compact mode slides a window's title bar and footer away and leaves the tabs along the top. F11 switches it, as does the menu you get by right-clicking the empty part of the tab strip, and that part moves and maximizes the window like a title bar. The title bar comes back while a search in it is open. Each window remembers its own.
 - The Recycle Bin opens in a tab instead of an Explorer window, with each item's old folder and the date it was deleted. Right-click to restore an item, or to empty the bin. If a restored file's old name is taken, it comes back under a numbered name and the newer file stays as it is.
 - Undo takes back a copy, move, rename, new folder or delete, up to the last 20. Right-click the empty part of a folder, or type undo in the title bar search. It never overwrites a file or removes one that changed since, and a permanent delete can't be undone.
 - Rename several files at once. Select them, press F2 and type one name, and they become Trip (1).jpg, Trip (2).jpg and so on, in the order they're listed. Each one keeps its extension, and one undo puts all the old names back. It works in a zip, on a phone and on the KillerShell desktop too.

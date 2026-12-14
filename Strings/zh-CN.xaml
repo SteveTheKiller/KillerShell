@@ -1008,7 +1008,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">查看格式化视图  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">查看原始 XML  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">新建文档，以管理员身份重试保存  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">性能  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">性能  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">关闭  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">复制详细信息  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">按名称、路径或用户筛选</sys:String>
@@ -1119,7 +1119,7 @@
     <sys:String x:Key="Str_Perf_Idle">闲置</sys:String>
     <!-- 存储分析器 -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">分析存储空间</sys:String>
-    <sys:String x:Key="Str_TT_Storage">存储分析器  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">存储分析器  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">存储分析器</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">存储分析器</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">存储分析器（管理员扫描）</sys:String>

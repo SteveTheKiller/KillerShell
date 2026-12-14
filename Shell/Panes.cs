@@ -39,13 +39,13 @@ namespace KillerShell.Shell
             UpdatePaneFocusRing();   // Tiling.cs - the accent ring follows focus
         }
 
-        /// <summary>Ctrl+F6: on to the next pane in reading order, and round to the first again.</summary>
-        private void SwitchFocusedPane()
+        /// <summary>F6 goes on to the next pane in reading order and round to the first again, Shift+F6 the other way.</summary>
+        private void SwitchFocusedPane(int step)
         {
             if (!Tiled || ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
                 || PatternHelpOverlay.IsVisible) return;
 
-            var target = NextPane(Pane);
+            var target = NextPane(Pane, step);
             if (!target.IsVisible || target.Active == null) return;
             if (Pane.AddressBox.IsVisible) EndEditAddress();
             FocusPane(target);
@@ -64,10 +64,10 @@ namespace KillerShell.Shell
             });
         }
 
-        private FilePane NextPane(FilePane pane)
+        private FilePane NextPane(FilePane pane, int step = 1)
         {
             var panes = PaneHost.Tree.Panes.ToList();
-            return panes[(panes.IndexOf(pane) + 1) % panes.Count];
+            return panes[(panes.IndexOf(pane) + step + panes.Count) % panes.Count];
         }
 
         /// <summary>

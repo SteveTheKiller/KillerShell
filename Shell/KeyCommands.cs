@@ -29,9 +29,9 @@ namespace KillerShell.Shell
             // Alt chords and F10 arrive as Key.System with the real key in SystemKey.
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
 
-            if (ctrl && !alt && !shift && key == Key.F6)
+            if (!ctrl && !alt && key == Key.F6)
             {
-                SwitchFocusedPane();
+                SwitchFocusedPane(shift ? -1 : 1);   // Panes.cs
                 e.Handled = true;
                 return true;
             }
@@ -201,8 +201,13 @@ namespace KillerShell.Shell
             // The rest act on the selected rows, so they need the list to hold the keyboard.
             if (!ResultsListHasFocus()) return false;   // ResultsMenu.cs
 
+            // Shift+F4 is Storage everywhere else, and Storage on the chosen folder here. With nothing to work on
+            // it falls through to the window's own Shift+F4.
             if (shift && !ctrl && !alt && key == Key.F4)
             {
+                _menuSeed = null;
+                _menuBackground = false;
+                if (MenuFolder() == null) return false;
                 FromKeyboard(MenuAnalyze_Click);   // ResultsMenu.cs
                 e.Handled = true;
                 return true;
@@ -247,13 +252,13 @@ namespace KillerShell.Shell
             Action<object, RoutedEventArgs>? cmd = null;
             if (!ctrl && !shift && !alt)
             {
-                if (key == Key.F6) cmd = TreeShowInExplorer_Click;
-                else if (key == Key.F3) cmd = TreeSearchHere_Click;
+                if (key == Key.F3) cmd = TreeSearchHere_Click;
                 else if (key == Key.F8) cmd = TreeTerminal_Click;
             }
             else if (ctrl && !shift && !alt)
             {
-                if (key == Key.F8) cmd = TreeTerminalAdmin_Click;
+                if (key == Key.F6) cmd = TreeShowInExplorer_Click;
+                else if (key == Key.F8) cmd = TreeTerminalAdmin_Click;
                 else if (key == Key.D) cmd = TreeFavorite_Click;
                 else if (key == Key.Enter) cmd = TreeOpenNewTab_Click;
             }

@@ -1008,7 +1008,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">檢視格式化內容  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">檢視原始 XML  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">新增文件，以系統管理員身分重試儲存  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">效能  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">效能  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">關閉  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">複製詳細資料  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">依名稱、路徑或使用者篩選</sys:String>
@@ -1119,7 +1119,7 @@
     <sys:String x:Key="Str_Perf_Idle">閒置</sys:String>
     <!-- 儲存空間分析器 -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">分析儲存空間</sys:String>
-    <sys:String x:Key="Str_TT_Storage">儲存空間分析器  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">儲存空間分析器  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">儲存空間分析器</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">儲存空間分析器</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">儲存空間分析器（系統管理員掃描）</sys:String>

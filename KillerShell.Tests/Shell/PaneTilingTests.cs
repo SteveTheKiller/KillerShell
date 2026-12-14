@@ -203,8 +203,8 @@ public static class PaneSplitKeysScenario
         foreach (string gone in new[] { "PaneOneBtn", "PaneLeftRightBtn", "PaneTopBottomBtn", "PaneLayoutSwitch" })
             Assert.Null(window.FindName(gone));
 
-        // F10 puts a second pane beside this one, on the same folder, and goes to it.
-        Assert.True(PaneKeyboardScenario.Raise(window, Key.F10, ModifierKeys.None).Handled);
+        // Ctrl+Shift+P puts a second pane beside this one, on the same folder, and goes to it.
+        Assert.True(PaneKeyboardScenario.Raise(window, Key.P, ModifierKeys.Control | ModifierKeys.Shift).Handled);
         ShellWindowFixture.PumpUntil(() => right.Active?.IsBrowsing == true);
         Assert.Same(right, window.Pane);
         Assert.Equal(left.Active!.CurrentFolder, right.Active!.CurrentFolder);
@@ -222,7 +222,7 @@ public static class PaneSplitKeysScenario
         SideBySide();
         Assert.Same(kept, right.Active);
 
-        // F10 again splits the focused pane and closes nothing, even on top of an unfinished slide.
+        // Another split takes the focused pane and closes nothing, even on top of an unfinished slide.
         window.SetPaneOrientation(sideBySide: false);
         window.SplitPane();
         Assert.Equal(3, tiles.Tree.Count);
@@ -230,15 +230,22 @@ public static class PaneSplitKeysScenario
         Assert.All(tiles.Tree.Panes, pane => Assert.True(pane.IsVisible && pane.ActualWidth >= PaneTiles.LeastPane.Width - 1));
         Assert.Same(kept, right.Active);
 
-        // Ctrl+F6 walks every pane in reading order and comes back round.
+        // F6 walks every pane in reading order and comes back round.
         var order = new List<FilePane>();
         for (int i = 0; i < 3; i++)
         {
             order.Add(window.Pane);
-            PaneKeyboardScenario.Raise(window, Key.F6, ModifierKeys.Control);
+            PaneKeyboardScenario.Raise(window, Key.F6, ModifierKeys.None);
         }
         Assert.Equal(3, order.Distinct().Count());
         Assert.Same(order[0], window.Pane);
+
+        // Shift+F6 takes the same walk backwards.
+        foreach (int i in new[] { 2, 1, 0 })
+        {
+            PaneKeyboardScenario.Raise(window, Key.F6, ModifierKeys.Shift);
+            Assert.Same(order[i], window.Pane);
+        }
 
         void SideBySide()
         {

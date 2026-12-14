@@ -951,7 +951,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Üzenet</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Teljesítmény (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Teljesítmény (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Teljesítmény</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Hardverinformáció olvasása...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Nem sikerült beolvasni a hardverinformációkat - {0}</sys:String>
@@ -1047,7 +1047,7 @@
     <sys:String x:Key="Str_Perf_Idle">tétlen</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Tároláselemző (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Tároláselemző (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Tároláselemző</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Tároláselemző</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Tároláselemző (emelt szkennelés)</sys:String>

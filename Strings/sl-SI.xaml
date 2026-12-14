@@ -834,7 +834,7 @@
     <sys:String x:Key="Str_Evt_DetailsId">ID dogodka</sys:String>
     <sys:String x:Key="Str_Evt_DetailsCategory">Kategorija opravila</sys:String>
     <sys:String x:Key="Str_Evt_DetailsMessage">Sporočilo</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Učinkovitost delovanja  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Učinkovitost delovanja  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Učinkovitost delovanja</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Branje podatkov o strojni opremi...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Podatkov o strojni opremi ni bilo mogoče prebrati: {0}</sys:String>
@@ -934,7 +934,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Odstrani</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">Prosto: {0} MB</sys:String>
     <sys:String x:Key="Str_Perf_Idle">mirovanje</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Analizator shrambe  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analizator shrambe  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analizator shrambe</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analizator shrambe</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analizator shrambe (pregled s skrbniškimi pravicami)</sys:String>

@@ -320,7 +320,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>How far this window's LEFT edge could move left before leaving its monitor's
-        /// work area, in DIP. F10 slides the window left by up to this much when there is not
+        /// work area, in DIP. A split slides the window left by up to this much when there is not
         /// enough room to the right for the second pane. Returns 0 on failure so a lookup miss
         /// never moves the window.</summary>
         internal double MonitorRoomToGrowLeftDip()
@@ -358,7 +358,7 @@ namespace KillerShell.Shell
 
         /// <summary>True when the window sits flush against a side of its monitor's work area and
         /// against its top or bottom, which is where every half and quarter snap puts it. Snapped
-        /// windows are not slid by F10. Judged by position because IsWindowArranged stays true
+        /// windows are not slid by a split. Judged by position because IsWindowArranged stays true
         /// after Win+Shift+Arrow moves a floating window to another monitor.</summary>
         internal bool IsWindowSnapped()
         {

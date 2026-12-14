@@ -127,7 +127,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// Ctrl+F4: relaunch elevated with the Storage Analyzer tab already open, so a scan
+        /// Ctrl+Shift+F4: relaunch elevated with the Storage Analyzer tab already open, so a scan
         /// can read the folders an ordinary token gets Access Denied on. Same shape as
         /// RelaunchElevatedProcesses above - nothing to carry across but the "--storage" flag,
         /// the same one an unelevated tear-out hands a fresh window (TabTearOut.cs
@@ -409,8 +409,8 @@ namespace KillerShell.Shell
         /// across but the flag itself - reuses "--registry" the same way ApplyStartupTearOut
         /// (TabTearOut.cs) already reopens a torn-out Registry tab in a fresh window, just started
         /// with the runas verb instead of plainly. There is no unelevated variant of this call at
-        /// all: unlike Processes/Performance there is no bare F11 row for this (bare F11 stays the
-        /// Performance tab, untouched), and unlike Event Viewer's Application/System logs there is
+        /// all: unlike Processes/Performance there is no unelevated key for this (bare F11 is
+        /// compact mode), and unlike Event Viewer's Application/System logs there is
         /// no partial unelevated experience worth offering either - editing the registry as a
         /// standard user is refused by Windows for most of the tree that matters, so a "working"
         /// unelevated tab would just be a worse, half-broken version of this one. Nothing happens

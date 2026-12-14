@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Meddelande</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Prestanda  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Prestanda  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Prestanda</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Läser maskinvaruinformation...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Det gick inte att läsa maskinvaruinformation - {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">inaktiv</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Lagringsanalys  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Lagringsanalys  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Lagringsanalys</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Lagringsanalys</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Lagringsanalys (upphöjd genomsökning)</sys:String>

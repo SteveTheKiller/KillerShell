@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">메시지</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">성능  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">성능  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">성능</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">하드웨어 정보 읽는 중...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">하드웨어 정보를 읽을 수 없습니다 - {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">유휴</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">저장 공간 분석기  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">저장 공간 분석기  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">저장 공간 분석기</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">저장 공간 분석기</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">저장 공간 분석기 (관리자 권한 검사)</sys:String>

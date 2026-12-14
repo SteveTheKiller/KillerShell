@@ -1011,7 +1011,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Formatiert anzeigen  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Rohes XML anzeigen  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Neues Dokument, erhöhter Speicherversuch  (Strg+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Leistung  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Leistung  (Umschalt+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Schließen  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Details kopieren  (Strg+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Nach Name, Pfad oder Benutzer filtern</sys:String>
@@ -1122,7 +1122,7 @@
     <sys:String x:Key="Str_Perf_Idle">Leerlauf</sys:String>
     <!-- Speicheranalyse -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Speicher analysieren</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Speicheranalyse  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Speicheranalyse  (Umschalt+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Speicheranalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Speicheranalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Speicheranalyse (erhöhter Scan)</sys:String>

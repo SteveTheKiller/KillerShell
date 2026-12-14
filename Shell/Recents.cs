@@ -161,12 +161,31 @@ namespace KillerShell.Shell
             menu.IsOpen = true;
         }
 
+        /// <summary>
+        /// F4, as in Explorer: the address box opens for typing with the recent folders dropped under it. The menu
+        /// hands the keyboard back to the box when it closes. A path already being typed is left alone.
+        /// </summary>
+        private void DropAddressRecents()
+        {
+            if (!Pane.AddressBox.IsVisible)
+            {
+                if (!Pane.ScopePathLabel.IsVisible) return;   // a tool's tab, or the menu bar is hidden
+                BeginEditAddress();   // AddressBar.cs
+            }
+            if (_active.IsBrowsing) Recents_Click(Pane);
+        }
+
         // Navigates the pane the chevron belongs to, which is not necessarily the focused one -
         // clicking a control inside a pane focuses it first (FilePane's ctor), so by the time
         // this runs `Pane` is already the right one.
         private void GoRecent(string path)
         {
             if (!Directory.Exists(path)) return;
+            if (Pane.AddressBox.IsVisible)
+            {
+                EndEditAddress();   // AddressBar.cs
+                Pane.ResultsList.Focus();
+            }
             _ = NavigateTo(path);   // Browse.cs
         }
 

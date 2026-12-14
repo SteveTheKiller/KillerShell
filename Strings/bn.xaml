@@ -1008,7 +1008,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">ফরম্যাট করা দেখুন  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">কাঁচা XML দেখুন  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">নতুন নথি, অ্যাডমিন-সংরক্ষণ পুনঃচেষ্টা  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">পারফরম্যান্স  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">পারফরম্যান্স  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">বন্ধ করুন  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">বিবরণ কপি করুন  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">নাম, পাথ বা ব্যবহারকারী অনুযায়ী ফিল্টার করুন</sys:String>
@@ -1119,7 +1119,7 @@
     <sys:String x:Key="Str_Perf_Idle">নিষ্ক্রিয়</sys:String>
     <!-- স্টোরেজ বিশ্লেষক -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">স্টোরেজ বিশ্লেষণ করুন</sys:String>
-    <sys:String x:Key="Str_TT_Storage">স্টোরেজ বিশ্লেষক  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">স্টোরেজ বিশ্লেষক  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">স্টোরেজ বিশ্লেষক</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">স্টোরেজ বিশ্লেষক</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">স্টোরেজ বিশ্লেষক (উন্নীত স্ক্যান)</sys:String>

@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">الرسالة</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">الأداء  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">الأداء  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">الأداء</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">جارٍ قراءة معلومات الأجهزة...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">تعذّرت قراءة معلومات الأجهزة: {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">خامل</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">محلل التخزين  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">محلل التخزين  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">محلل التخزين</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">محلل التخزين</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">محلل التخزين (فحص بصلاحيات مرتفعة)</sys:String>

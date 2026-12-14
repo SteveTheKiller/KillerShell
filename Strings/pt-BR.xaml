@@ -951,7 +951,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Mensagem</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Desempenho  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Desempenho  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Desempenho</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Lendo informações de hardware...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Não foi possível ler as informações de hardware - {0}</sys:String>
@@ -1047,7 +1047,7 @@
     <sys:String x:Key="Str_Perf_Idle">ocioso</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Analisador de Armazenamento  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analisador de Armazenamento  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analisador de Armazenamento</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analisador de Armazenamento</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analisador de Armazenamento (verificação elevada)</sys:String>

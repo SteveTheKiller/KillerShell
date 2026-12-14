@@ -34,13 +34,13 @@ namespace KillerShell.Shell
                     // The shield already says elevated, so the tile shows the tool's short name; the full
                     // caption stays in the tooltip and the accessible name.
                     CardMenus.Tile("processesadmin", 0xE7EF, "Str_Rail_ProcessesAdmin", "Str_Rail_ProcessesOpen", "Ctrl+F9", () => RailProcessesAdmin_Click(this, new RoutedEventArgs())),
-                    CardMenus.Tile("storageadmin", 0xE7EF, "Str_Rail_StorageAdmin", "Str_Rail_StorageOpen", "Ctrl+F4", () => RailStorageAdmin_Click(this, new RoutedEventArgs())),
+                    CardMenus.Tile("storageadmin", 0xE7EF, "Str_Rail_StorageAdmin", "Str_Rail_StorageOpen", "Ctrl+Shift+F4", () => RailStorageAdmin_Click(this, new RoutedEventArgs())),
                 }
                 : new[]
                 {
                     CardMenus.Tile("processes", 0xE8FD, "Str_Rail_ProcessesOpen", null, "F9", () => RailProcessesOpen_Click(this, new RoutedEventArgs())),
-                    CardMenus.Tile("performance", 0xE9D9, "Str_TabTitle_Performance", null, "F11", () => PerformanceRail_Click(this, new RoutedEventArgs())),
-                    CardMenus.Tile("storage", 0xEDA2, "Str_Rail_StorageOpen", null, "F4", () => RailStorageOpen_Click(this, new RoutedEventArgs())),
+                    CardMenus.Tile("performance", 0xE9D9, "Str_TabTitle_Performance", null, "Shift+F11", () => PerformanceRail_Click(this, new RoutedEventArgs())),
+                    CardMenus.Tile("storage", 0xEDA2, "Str_Rail_StorageOpen", null, "Shift+F4", () => RailStorageOpen_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("pcsettings", 0xE7F4, "Str_TabTitle_PcSettings", null, null, () => OpenPcSettings()),
                 };
             card.Items.Add(CardMenus.Tiles(card, tools, elevated));

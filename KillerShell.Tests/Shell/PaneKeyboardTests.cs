@@ -16,7 +16,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class PaneKeyboardTests
 {
     [Fact]
-    public Task ControlF6SwitchesVisiblePanesAndPreservesSelections()
+    public Task F6SwitchesVisiblePanesAndPreservesSelections()
         => RuntimeComponentProcess.Run(nameof(PaneKeyboardScenario));
 }
 
@@ -43,9 +43,9 @@ public static class PaneKeyboardScenario
         var rightSelection = right.ResultsList.SelectedItem;
         right.ResultsList.Focus();
         Assert.Same(right, window.Pane);
-        Assert.True(Raise(right.ResultsList, Key.F6, ModifierKeys.Control).Handled);
+        Assert.True(Raise(right.ResultsList, Key.F6, ModifierKeys.None).Handled);
         ShellWindowFixture.PumpUntil(() => ReferenceEquals(left, window.Pane) && left.ResultsList.IsKeyboardFocusWithin);
-        Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.Control).Handled);
+        Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.Shift).Handled);
         ShellWindowFixture.PumpUntil(() => ReferenceEquals(right, window.Pane) && right.ResultsList.IsKeyboardFocusWithin);
         Assert.Same(leftSelection, left.ResultsList.SelectedItem);
         Assert.Same(rightSelection, right.ResultsList.SelectedItem);
@@ -54,7 +54,7 @@ public static class PaneKeyboardScenario
         Raise(right.ResultsList, Key.L, ModifierKeys.Control);
         ShellWindowFixture.PumpUntil(() => right.AddressBox.IsKeyboardFocusWithin);
         right.AddressBox.Text = @"C:\unfinished-address";
-        Assert.True(Raise(right.AddressBox, Key.F6, ModifierKeys.Control).Handled);
+        Assert.True(Raise(right.AddressBox, Key.F6, ModifierKeys.None).Handled);
         ShellWindowFixture.PumpUntil(() => ReferenceEquals(left, window.Pane) && left.ResultsList.IsKeyboardFocusWithin);
         Assert.Equal(Visibility.Collapsed, right.AddressBox.Visibility);
         Assert.Equal(Visibility.Visible, right.ScopePathLabel.Visibility);
@@ -73,22 +73,22 @@ public static class PaneKeyboardScenario
                 diagnostic: () => "Pane keyboard setup: tab=" + tab.Title + "; focus=" + Keyboard.FocusedElement
                     + "; visible=" + content.IsVisible + "; enabled=" + content.IsEnabled
                     + "; pane=" + window.Pane.Name + "; active=" + window.IsActive);
-            Assert.True(Raise(content, Key.F6, ModifierKeys.Control).Handled);
+            Assert.True(Raise(content, Key.F6, ModifierKeys.None).Handled);
             ShellWindowFixture.PumpUntil(() => ReferenceEquals(left, window.Pane) && left.ResultsList.IsKeyboardFocusWithin);
-            Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.Control).Handled);
+            Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.None).Handled);
             ShellWindowFixture.PumpUntil(() => ReferenceEquals(right, window.Pane) && content.IsKeyboardFocusWithin);
         }
 
         Raise(window, Key.F1, ModifierKeys.None);
         ShellWindowFixture.PumpUntil(() => ((UIElement)window.FindName("ShortcutsOverlay")).IsKeyboardFocusWithin);
-        Assert.True(Raise(window, Key.F6, ModifierKeys.Control).Handled);
+        Assert.True(Raise(window, Key.F6, ModifierKeys.None).Handled);
         Assert.Same(right, window.Pane);
         Raise(window, Key.Escape, ModifierKeys.None);
         ShellWindowFixture.PumpUntil(() => !((UIElement)window.FindName("ShortcutsOverlay")).IsVisible);
 
         ShellWindowFixture.ClosePane(window, right);
         left.ResultsList.Focus();
-        Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.Control).Handled);
+        Assert.True(Raise(left.ResultsList, Key.F6, ModifierKeys.None).Handled);
         Assert.Same(left, window.Pane);
         Assert.False(right.IsVisible);
     }

@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">संदेश</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">परफ़ॉर्मेंस  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">परफ़ॉर्मेंस  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">परफ़ॉर्मेंस</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">हार्डवेयर जानकारी पढ़ी जा रही है...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">हार्डवेयर जानकारी पढ़ी नहीं जा सकी: {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">निष्क्रिय</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">संग्रहण विश्लेषक  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">संग्रहण विश्लेषक  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">संग्रहण विश्लेषक</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">संग्रहण विश्लेषक</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">संग्रहण विश्लेषक (उन्नत स्कैन)</sys:String>

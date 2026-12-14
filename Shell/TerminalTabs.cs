@@ -425,9 +425,12 @@ namespace KillerShell.Shell
 
             // Window and overlay level, no modifier needed.
             if (key == System.Windows.Input.Key.F1) return true;    // shortcuts card
-            if (key == System.Windows.Input.Key.F6 && ctrl && !shift && !alt) return true;
+            if (key == System.Windows.Input.Key.F6 && !ctrl && !alt) return true;   // next pane, or Shift for the previous one
+            // Ctrl+F4 closes the tab as Ctrl+W does, and Shift+F4 and Ctrl+Shift+F4 open Storage.
+            // Bare F4 is left to the program in the tab, which has no address box to drop.
+            if (key == System.Windows.Input.Key.F4 && (ctrl || shift)) return true;
             // F10 arrives as Key.System with the real key in SystemKey (see IsF10 in MenuBar.cs),
-            // which the unwrap above has already resolved. Both bare F10 (hide the menubar) and
+            // which the unwrap above has already resolved. Both bare F10 (the menu bar) and
             // Shift+F10 (the shell context menu) are the window's.
             if (key == System.Windows.Input.Key.F10) return true;
 
@@ -439,7 +442,7 @@ namespace KillerShell.Shell
             // plus Up still search history; nothing else opens a shell.
             if (key == System.Windows.Input.Key.F8) return true;
             if (key == System.Windows.Input.Key.F9) return true;    // Processes tab, plain or Ctrl for elevated
-            if (key == System.Windows.Input.Key.F11) return true;   // Performance tab
+            if (key == System.Windows.Input.Key.F11) return true;   // compact mode, Shift for Performance, or Ctrl for the registry
             if (key == System.Windows.Input.Key.F12) return true;   // about card, or Ctrl for Event Viewer
 
             if (alt) return true;      // Alt chords are the app's: bookmarks, menus, Alt+F4

@@ -929,7 +929,7 @@ namespace KillerShell.Shell
             if (PcSettingsHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;   // PcSettingsTabs.cs
 
             // Commands that had no key before 1.5.0, and the folder tree's own menu keys
-            // (KeyCommands.cs). Ahead of the chain below so a focused tree can claim F3, F6,
+            // (KeyCommands.cs). Ahead of the chain below so a focused tree can claim F3, Ctrl+F6,
             // Ctrl+D and the rest for its selected node rather than for the listing's selection.
             if (HandleCommandKey(e, ctrl, shift, alt)) return;
 
@@ -1093,16 +1093,27 @@ namespace KillerShell.Shell
             }
             else if (e.Key == System.Windows.Input.Key.F4 && !ctrl && !shift && !alt)
             {
-                // Plain F4: the Storage Analyzer tab, singleton same as the rail icon
-                // (OpenStorageAnalyzer, StorageTabs.cs). F4 took over from address-bar edit,
-                // exactly the handover BACKLOG.md reserved: that action keeps its two working
-                // aliases, Ctrl+L and Alt+D, so nothing was lost.
-                OpenStorageAnalyzer();   // StorageTabs.cs
+                // Plain F4 is Explorer's: the address box, with the recent folders dropped under it.
+                DropAddressRecents();   // Recents.cs
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F4 && ctrl && !shift && !alt)
             {
-                // Ctrl+F4: the same Storage Analyzer, elevated - an elevated scan sees the
+                // Ctrl+F4 closes a tab in every app that has tabs, the same as Ctrl+W below.
+                CloseActiveTab_Click(this, new RoutedEventArgs());
+                e.Handled = true;
+            }
+            else if (e.Key == System.Windows.Input.Key.F4 && shift && !ctrl && !alt)
+            {
+                // Shift+F4: the Storage Analyzer tab, singleton same as the rail icon. With a
+                // folder chosen in the list or the tree it has already been analyzed and this is
+                // not reached (KeyCommands.cs).
+                OpenStorageAnalyzer();   // StorageTabs.cs
+                e.Handled = true;
+            }
+            else if (e.Key == System.Windows.Input.Key.F4 && ctrl && shift && !alt)
+            {
+                // Ctrl+Shift+F4: the same Storage Analyzer, elevated - an elevated scan sees the
                 // folders an ordinary token gets Access Denied on. Same relaunch shape as
                 // Ctrl+F9 for Processes ("--storage" flag, runas verb, reuse of an existing
                 // elevated window - Elevation.cs RelaunchElevatedStorage).
@@ -1128,21 +1139,21 @@ namespace KillerShell.Shell
                 RelaunchElevatedProcesses();   // Elevation.cs
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F11 && shift && !ctrl && !alt)
+            else if (e.Key == System.Windows.Input.Key.F11 && !ctrl && !shift && !alt)
             {
+                // Plain F11 is full screen in Explorer and every browser. Compact mode is the
+                // nearest thing here: the title bar and the footer go and the page gets their room.
                 ToggleCompactMode();   // CompactMode.cs
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F11 && !ctrl && !shift && !alt)
+            else if (e.Key == System.Windows.Input.Key.F11 && shift && !ctrl && !alt)
             {
-                // Plain F11: the Performance Monitor tab, singleton same as the rail icon
-                // (OpenPerformanceMonitor, PerformanceTabs.cs). No Ctrl+F11 - unlike Processes and
+                // Shift+F11: the Performance Monitor tab, singleton same as the rail icon
+                // (OpenPerformanceMonitor, PerformanceTabs.cs). No elevated key - unlike Processes and
                 // Event Viewer, Performance needs no elevated variant: every counter it reads
                 // (CPU/RAM/network/disk via PerformanceCounter, the one-time hardware inventory
                 // via WMI) is available to an ordinary user account, so there is nothing an
-                // elevated relaunch would unlock. BACKLOG.md's reservation note assumed elevation
-                // might be needed before this tab existed; it is not, and F11 is the only entry
-                // point.
+                // elevated relaunch would unlock.
                 OpenPerformanceMonitor();   // PerformanceTabs.cs
                 e.Handled = true;
             }
@@ -1224,16 +1235,15 @@ namespace KillerShell.Shell
             }
             else if (IsF10(e) && !ctrl && !shift && !alt)
             {
-                // Plain F10: split the focused pane. Handling the bare key also stops WPF
-                // entering its native menu-activation mode, which is what F10 otherwise means to
-                // a window. Ctrl+Shift+P stays as a legacy alias for anyone who learned it.
-                SplitPane();   // Tiling.cs
+                // Plain F10 is the menu bar in every app that has one, so it does what Alt+M does.
+                // Handling it also stops WPF entering its native menu-activation mode.
+                ToggleMenuBar();   // MenuBar.cs
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F11 && ctrl && !shift && !alt)
             {
-                // Ctrl+F11: the Registry Editor tab, elevated - there is no bare-F11 variant for
-                // this one; bare F11 stays the Performance tab (above) and is not repurposed.
+                // Ctrl+F11: the Registry Editor tab, elevated - there is no unelevated variant for
+                // this one; bare F11 is compact mode and Shift+F11 the Performance tab (above).
                 // Relaunches KillerShell through UAC and lands directly on a fresh Registry
                 // Editor tab, the same "--registry" flag an unelevated tear-out already uses to
                 // reopen the tab in a new window (TabTearOut.cs ApplyStartupTearOut), just
@@ -1426,11 +1436,7 @@ namespace KillerShell.Shell
             // on that method about the stale right-click seed.
             else if (ctrl && shift && e.Key == System.Windows.Input.Key.P)
             {
-                // Split the focused pane. This was the PROVISIONAL chord before bare F10; kept as
-                // a legacy alias for anyone whose hand already learned it, and listed on the F10
-                // row in KsAll (ShortcutsOverlay.cs) rather than as a row of its own - it does
-                // light its own keycap on the Ctrl+Shift layer, through that row's empty-Keys
-                // alias entry.
+                // Split the focused pane. F10 did this too until it went back to the menu bar.
                 SplitPane();   // Tiling.cs
                 e.Handled = true;
             }
@@ -1444,9 +1450,9 @@ namespace KillerShell.Shell
                 FromKeyboard(MenuSearchHere_Click);    // Explorer's search key
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F6 && !ctrl && !shift && !alt)
+            else if (e.Key == System.Windows.Input.Key.F6 && ctrl && !shift && !alt)
             {
-                FromKeyboard(MenuShowInExplorer_Click);
+                FromKeyboard(MenuShowInExplorer_Click);   // bare F6 walks the panes (KeyCommands.cs)
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F7 && !ctrl && !shift && !alt)

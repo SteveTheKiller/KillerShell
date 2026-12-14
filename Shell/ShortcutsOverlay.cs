@@ -112,9 +112,9 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Nav",    "Alt+Left / Right", "Str_Ks_BackForward", KbLayer.Alt, "Left", "Right"),
             new(KsScope.Global, "Nav",    "Backspace",      "Str_Ks_Back",         KbLayer.Base, "Back"),
             new(KsScope.Global, "Nav",    "Alt+Up",         "Str_Ks_Up",           KbLayer.Alt, "Up"),
-            // Bare F4 moved to the Storage Analyzer (BACKLOG.md reserved exactly this handover);
-            // the address edit keeps its two other aliases, so nothing was lost.
-            new(KsScope.Global, "Nav",    "Ctrl+L / Alt+D", "Str_Ks_Address",      KbLayer.Ctrl, "L"),
+            // F4 is Explorer's key for this and also drops the recent folders (Recents.cs).
+            new(KsScope.Global, "Nav",    "F4 / Ctrl+L / Alt+D", "Str_Ks_Address", KbLayer.Base, "F4"),
+            new(KsScope.Global, "Nav",    "",               "Str_Ks_Address",      KbLayer.Ctrl, "L"),
             new(KsScope.Global, "Nav",    "",               "Str_Ks_Address",      KbLayer.Alt, "D"),
             new(KsScope.Global, "Nav",    "Ctrl+O",         "Str_Ks_Folder",       KbLayer.Ctrl, "O"),
             new(KsScope.Global, "Nav",    "Ctrl+B",         "Str_Ks_Bookmarks",    KbLayer.Ctrl, "B"),
@@ -125,7 +125,7 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Tabs",   "Ctrl+N",         "Str_Ks_NewWindow",    KbLayer.Ctrl, "N"),
             new(KsScope.Global, "Tabs",   "Ctrl+T",         "Str_Ks_NewTab",       KbLayer.Ctrl, "T"),
             new(KsScope.Global, "Tabs",   "Ctrl+Shift+T",   "Str_Term_OpenFolder", KbLayer.CtrlShift, "T"),
-            new(KsScope.Global, "Tabs",   "Ctrl+W",         "Str_Ks_CloseTab",     KbLayer.Ctrl, "W"),
+            new(KsScope.Global, "Tabs",   "Ctrl+W / Ctrl+F4", "Str_Ks_CloseTab",   KbLayer.Ctrl, "W", "F4"),
             new(KsScope.Global, "Tabs",   "Ctrl+Tab",       "Str_Ks_NextTab",      KbLayer.Ctrl, "Tab"),
             // Ctrl+Shift+Tab is the same action backwards, so it lights the same cap on the
             // Ctrl+Shift layer and prints no row of its own.
@@ -152,31 +152,28 @@ namespace KillerShell.Shell
             // it, which is exactly the drift one table removes.
             new(KsScope.Global, "Tabs",   "Ctrl+Shift+F8",  "Str_Ks_ShellCmdAdmin", KbLayer.CtrlShift, "F8"),
 
-            // F9: moved off F11 - F11 briefly held the Processes tab after Dual Pane moved to
-            // plain F10, then F11 was dropped entirely, so it ended up here instead, freeing F9
-            // in turn by pushing export onto Ctrl+Alt+E below. Singleton same as the rail icon
-            // (TaskManagerRailBtn in MainWindow.xaml, OpenTaskManager in ProcessTabs.cs). Two
-            // rows, same shape as F8 / Ctrl+F8 for the shell: Ctrl+F9 relaunches elevated and
-            // lands on the same tab (Elevation.cs RelaunchElevatedProcesses). F11, freed up by
-            // this move, went to the Performance tab below rather than staying unbound.
+            // F9: the Processes tab, singleton same as the rail icon (TaskManagerRailBtn in
+            // MainWindow.xaml, OpenTaskManager in ProcessTabs.cs). Two rows, same shape as
+            // F8 / Ctrl+F8 for the shell: Ctrl+F9 relaunches elevated and lands on the same tab
+            // (Elevation.cs RelaunchElevatedProcesses).
             new(KsScope.Global, "Tabs",   "F9",             "Str_Ks_TaskManager",      KbLayer.Base, "F9"),
             new(KsScope.Global, "Tabs",   "Ctrl+F9",        "Str_Ks_TaskManagerAdmin", KbLayer.Ctrl, "F9"),
 
-            // F11: the Performance Monitor tab, singleton same as the rail icon
+            // A key Windows uses everywhere means the same thing here. The tool that would have had
+            // it takes it with Shift, and with Ctrl+Shift as administrator.
+            //
+            // Shift+F11: the Performance Monitor tab, singleton same as the rail icon
             // (PerformanceRailBtn in MainWindow.xaml, OpenPerformanceMonitor in
-            // PerformanceTabs.cs). No Ctrl+F11 row - unlike Processes/Event Viewer, Performance
-            // needs no elevated variant, since every counter it reads is available to an ordinary
-            // user account (PerformanceTabs.cs has the full reasoning). BACKLOG.md's reservation
-            // note originally described Ctrl+F11 as the elevated variant, written before this tab
-            // existed and before that turned out not to be true.
-            new(KsScope.Global, "Tabs",   "F11",            "Str_Ks_Performance",  KbLayer.Base, "F11"),
+            // PerformanceTabs.cs). No elevated row - unlike Processes/Event Viewer, every counter
+            // it reads is available to an ordinary user account (PerformanceTabs.cs has the full
+            // reasoning).
+            new(KsScope.Global, "Tabs",   "Shift+F11",      "Str_Ks_Performance",  KbLayer.Shift, "F11"),
 
-            // F4: the Storage Analyzer tab, singleton same as the rail icon (StorageRailBtn in
-            // MainWindow.xaml, OpenStorageAnalyzer in StorageTabs.cs). Same open/admin pair as
-            // F9 / Ctrl+F9 - the elevated scan sees folders an ordinary token cannot open
-            // (Elevation.cs RelaunchElevatedStorage).
-            new(KsScope.Global, "Tabs",   "F4",             "Str_Ks_Storage",      KbLayer.Base, "F4"),
-            new(KsScope.Global, "Tabs",   "Ctrl+F4",        "Str_Ks_StorageAdmin", KbLayer.Ctrl, "F4"),
+            // Shift+F4: the Storage Analyzer tab, singleton same as the rail icon (StorageRailBtn
+            // in MainWindow.xaml, OpenStorageAnalyzer in StorageTabs.cs). The elevated scan sees
+            // folders an ordinary token cannot open (Elevation.cs RelaunchElevatedStorage).
+            new(KsScope.Global, "Tabs",   "Shift+F4",       "Str_Ks_Storage",      KbLayer.Shift, "F4"),
+            new(KsScope.Global, "Tabs",   "Ctrl+Shift+F4",  "Str_Ks_StorageAdmin", KbLayer.CtrlShift, "F4"),
 
             // Ctrl+F12 ONLY - no bare-F-key row, unlike F9/Ctrl+F9 above, because there is no
             // unelevated way in: bare F12 is locked family-wide to the About card, and the
@@ -186,17 +183,18 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Tabs",   "Ctrl+F12",       "Str_Ks_EventViewer",  KbLayer.Ctrl, "F12"),
 
             // Ctrl+F11 ONLY - same shape as Ctrl+F12 above and for the same reason: there is no
-            // unelevated way in, and bare F11 stays the Performance tab (Elevation.cs
-            // RelaunchElevatedRegistryEditor).
+            // unelevated way in (Elevation.cs RelaunchElevatedRegistryEditor).
             new(KsScope.Global, "Tabs",   "Ctrl+F11",       "Str_Ks_RegistryEditor", KbLayer.Ctrl, "F11"),
 
             new(KsScope.Global, "View",   "F5",             "Str_Ks_Refresh",      KbLayer.Base, "F5"),
             new(KsScope.Global, "View",   "Menu (Apps)",   "Str_Ks_ContextMenu",  KbLayer.Base, "Menu"),
-            new(KsScope.Global, "View",   "Alt+M",          "Str_Ks_MenuBar",      KbLayer.Alt, "M"),
-            new(KsScope.Global, "View",   "Shift+F11",      "Str_Ks_Compact",      KbLayer.Shift, "F11"),
-            new(KsScope.Global, "View",   "F10 / Ctrl+Shift+P","Str_Ks_SplitPane", KbLayer.Base, "F10"),
-            new(KsScope.Global, "View",   "",               "Str_Ks_SplitPane",    KbLayer.CtrlShift, "P"),
-            new(KsScope.Global, "View",   "Ctrl+F6",        "Str_Ks_SwitchPane",   KbLayer.Ctrl, "F6"),
+            new(KsScope.Global, "View",   "F10 / Alt+M",    "Str_Ks_MenuBar",      KbLayer.Base, "F10"),
+            new(KsScope.Global, "View",   "",               "Str_Ks_MenuBar",      KbLayer.Alt, "M"),
+            new(KsScope.Global, "View",   "F11",            "Str_Ks_Compact",      KbLayer.Base, "F11"),
+            new(KsScope.Global, "View",   "Ctrl+Shift+P",   "Str_Ks_SplitPane",    KbLayer.CtrlShift, "P"),
+            // Shift+F6 is the same walk backwards, shown the way Ctrl+Shift+Tab is.
+            new(KsScope.Global, "View",   "F6",             "Str_Ks_SwitchPane",   KbLayer.Base, "F6"),
+            new(KsScope.Global, "View",   "",               "Str_Ks_SwitchPane",   KbLayer.Shift, "F6"),
             new(KsScope.Global, "View",   "Ctrl+H",         "Str_Ks_ShowHidden",   KbLayer.Ctrl, "H"),
             new(KsScope.Global, "View",   "Alt+P",          "Str_Ks_DetailsPane",  KbLayer.Alt, "P"),
             new(KsScope.Files, "View", "Ctrl+Alt+Down", "Str_Layout_DetailsBottom", KbLayer.CtrlAlt, "Down"),
@@ -254,7 +252,7 @@ namespace KillerShell.Shell
             new(KsScope.Files, "File",   "Ctrl+F7",         "Str_Ks_NewDocAdmin",  KbLayer.Ctrl, "F7"),
             new(KsScope.Files, "File",   "Ctrl+Shift+O",    "Str_Menu_OpenWith",   KbLayer.CtrlShift, "O"),
             new(KsScope.Files, "File",   "Ctrl+Shift+Enter","Str_Menu_OpenAdmin",  KbLayer.CtrlShift, "Enter"),
-            new(KsScope.Files, "File",   "F6",              "Str_Menu_ShowExplorer", KbLayer.Base, "F6"),
+            new(KsScope.Files, "File",   "Ctrl+F6",         "Str_Menu_ShowExplorer", KbLayer.Ctrl, "F6"),
             new(KsScope.Files, "File",   "F3",              "Str_Menu_SearchHere", KbLayer.Base, "F3"),
             new(KsScope.Files, "File",   "Ctrl+Shift+E",    "Str_Menu_ExcludeFolder", KbLayer.CtrlShift, "E"),
             new(KsScope.Files, "File",   "Ctrl+D",          "Str_Menu_AddFavorite", KbLayer.Ctrl, "D"),
@@ -391,7 +389,7 @@ namespace KillerShell.Shell
             new(KsScope.Storage, "Search", "F5",            "Str_Storage_Rescan",  KbLayer.Base, "F5"),
             new(KsScope.Storage, "Search", "Esc",           "Str_Ks_StorageCancel", KbLayer.Base, "Esc"),
             new(KsScope.Storage, "Nav",    "Shift+Enter",   "Str_Storage_OpenInTab", KbLayer.Shift, "Enter"),
-            new(KsScope.Storage, "File",   "F6",            "Str_Storage_RevealExplorer", KbLayer.Base, "F6"),
+            new(KsScope.Storage, "File",   "Ctrl+F6",       "Str_Storage_RevealExplorer", KbLayer.Ctrl, "F6"),
             new(KsScope.Storage, "Edit",   "Ctrl+Shift+C",  "Str_Storage_CopyPath", KbLayer.CtrlShift, "C"),
         ];
 
@@ -546,7 +544,7 @@ namespace KillerShell.Shell
             // whole (a group is never split across the fold), but by rendered WEIGHT rather than
             // raw row count - a plain count split looked balanced on paper and then rendered
             // lopsided, because several rows wrap their description to two lines (long ones like
-            // "Second pane (F10) | right-click to flip side-by-side / stacked") while most don't,
+            // "Second pane | right-click to flip side-by-side / stacked") while most don't,
             // so whichever column happened to collect more of the long rows ran tall while the
             // other sat half-empty. Each category goes to whichever column is currently lighter,
             // which keeps the two columns close in actual height instead of item count.

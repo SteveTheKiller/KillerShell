@@ -920,7 +920,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Хабар</sys:String>
 
     <!-- Performance Monitor tab -->
-    <sys:String x:Key="Str_TT_Performance">Өнімділік  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Өнімділік  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Өнімділік</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Жабдық туралы мәлімет оқылуда...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Жабдық туралы мәлімет оқылмады - {0}</sys:String>
@@ -1016,7 +1016,7 @@
     <sys:String x:Key="Str_Perf_Idle">бос тұр</sys:String>
 
     <!-- Storage Analyzer tab -->
-    <sys:String x:Key="Str_TT_Storage">Жинақтауыш талдағышы  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Жинақтауыш талдағышы  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Жинақтауыш талдағышы</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Жинақтауыш талдағышы</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Жинақтауыш талдағышы (жоғары құқықпен қарау)</sys:String>

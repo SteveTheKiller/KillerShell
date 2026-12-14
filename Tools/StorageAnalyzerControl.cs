@@ -443,7 +443,7 @@ namespace KillerShell.Tools
             }
 
             // The menu's other verbs on the selected rectangle: Shift+Enter opens it in a new tab,
-            // F6 shows it in Explorer (the results list's key for that), Ctrl+Shift+C copies its
+            // Ctrl+F6 shows it in Explorer (the results list's key for that), Ctrl+Shift+C copies its
             // path (Windows' Copy as path).
             if (_selected != null && e.Key == Key.Return && mods == ModifierKeys.Shift)
             {
@@ -454,6 +454,13 @@ namespace KillerShell.Tools
             if (_selected != null && e.Key == Key.C && mods == (ModifierKeys.Control | ModifierKeys.Shift))
             {
                 CopyNodePath(_selected);
+                e.Handled = true;
+                return;
+            }
+
+            if (_selected != null && e.Key == Key.F6 && mods == ModifierKeys.Control)
+            {
+                RevealNode(_selected);
                 e.Handled = true;
                 return;
             }
@@ -475,7 +482,6 @@ namespace KillerShell.Tools
                         SelectNode(selectedParent);
                     }
                     break;
-                case Key.F6:     if (_selected != null) RevealNode(_selected); else return; break;
                 case Key.D:      SetDepth(NextChoice(DepthChoices, _depthLimit)); break;
                 case Key.M:      SetMinSize(NextChoice(MinSizeChoices, _minSize)); break;
                 case Key.C:      SetColorMode(!_colorByFolder); break;
@@ -1473,7 +1479,7 @@ namespace KillerShell.Tools
             [
                 KillerShell.Controls.CardMenus.Tile("opentab", 0xE8DA, "Str_Storage_OpenInTab", "Str_Card_OpenFolder", "Shift+Enter",
                     () => { if (n != null) OpenNodeInTab(n); }, n != null),
-                KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", null, "F6",
+                KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", null, "Ctrl+F6",
                     () => { if (n != null) RevealNode(n); }, n != null),
                 KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Storage_CopyPath", null, "Ctrl+Shift+C",
                     () => { if (n != null) CopyNodePath(n); }, n != null),

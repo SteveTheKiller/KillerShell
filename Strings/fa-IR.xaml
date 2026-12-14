@@ -952,7 +952,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">پیام</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">کارایی  (F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">کارایی  (Shift+F11)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">کارایی</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">در حال خواندن اطلاعات سخت‌افزار...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">خواندن اطلاعات سخت‌افزار ممکن نشد: {0}</sys:String>
@@ -1048,7 +1048,7 @@
     <sys:String x:Key="Str_Perf_Idle">بیکار</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">تحلیلگر فضای ذخیره‌سازی  (F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">تحلیلگر فضای ذخیره‌سازی  (Shift+F4)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">تحلیلگر فضای ذخیره‌سازی</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">تحلیلگر فضای ذخیره‌سازی</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">تحلیلگر فضای ذخیره‌سازی (اسکن با دسترسی مدیر)</sys:String>
