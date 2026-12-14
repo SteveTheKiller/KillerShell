@@ -39,6 +39,7 @@ public static class PerformanceStripCarryScenario
         var perf = pane.Active!.Perf!;
         ShellWindowFixture.PumpUntil(() => perf.TestStripBounds("cpu") != null && perf.TestStripBounds("ram") != null);
         Settle(window, 1500);
+        perf.IsHitTestVisible = false;   // the real pointer, if it rests here, has no button down and would call the carry off
 
         string start = perf.TestStripPicture();
         var ids = start.Split('|');

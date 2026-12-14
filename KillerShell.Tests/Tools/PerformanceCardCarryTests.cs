@@ -43,6 +43,7 @@ public static class PerformanceCardCarryScenario
         // changing, so the scan finishing cannot rebuild it under the carry.
         ShellWindowFixture.PumpUntil(() => perf.TestCardBounds("cpu") != null && perf.TestCardBounds("ram") != null);
         Settle(window, 1500);
+        perf.IsHitTestVisible = false;   // the real pointer, if it rests here, has no button down and would call the carry off
 
         string start = perf.TestPanelPicture();
         var ram = perf.TestCardBounds("ram")!.Value;
