@@ -216,6 +216,13 @@ public sealed class PaneTreeTests
         Assert.Equal((PaneSide)Enum.Parse(typeof(PaneSide), side), drop.Side);
     }
 
+    [Theory]
+    [InlineData(300, 100, "Top")]
+    [InlineData(300, 700, "Bottom")]
+    [InlineData(30, 700, "Left")]
+    public void ATallPaneBesideAnotherSplitsAcrossItsEndsAndBesideItsCorners(double x, double y, string side)
+        => Assert.Equal((PaneSide)Enum.Parse(typeof(PaneSide), side), Drop(Tree("c(1:0,1:1)"), "a", false, x, y)!.Side);
+
     [Fact]
     public void APaneTooNarrowForTwoSplitsAcrossItsEndsCornersToo()
     {
