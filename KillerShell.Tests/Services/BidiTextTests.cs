@@ -21,6 +21,26 @@ public sealed class BidiTextTests
     public void ALeftToRightNameIsWrappedInLeftToRightMarks(string name)
         => Assert.Equal(Lrm + name + Lrm, BidiText.Isolate(name));
 
+    // A 24-hour date has no letter to go by, so its order comes from the Windows format that wrote it.
+    [Theory]
+    [InlineData("de-DE", false)]
+    [InlineData("en-US", false)]
+    [InlineData("he-IL", true)]
+    [InlineData("ar-EG", true)]
+    public void ADateReadsTheWayItsFormatDoes(string culture, bool rightToLeft)
+    {
+        var before = System.Globalization.CultureInfo.CurrentCulture;
+        try
+        {
+            System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo(culture);
+            string date = KillerShell.Models.SearchResult.DateLabel(new System.DateTime(2026, 12, 13, 18, 45, 0));
+            string mark = rightToLeft ? "" : Lrm.ToString();
+            Assert.Equal(mark + date + mark, BidiText.DateConverter.Convert(date, typeof(string), null, null));
+            Assert.Equal("", BidiText.DateConverter.Convert("", typeof(string), null, null));
+        }
+        finally { System.Globalization.CultureInfo.CurrentCulture = before; }
+    }
+
     [Theory]
     [InlineData("مستندات (1)")]   // Arabic
     [InlineData("מסמכים (1)")]         // Hebrew
@@ -51,8 +71,8 @@ public sealed class BidiTextTests
         Assert.DoesNotContain("Text=\"{Binding NameLabel, Mode=OneWay}\"", pane);
         Assert.DoesNotContain("Text=\"{Binding Title}\"", pane);
         // "78 KB" drew as "KB 78", and a date and its time changed places.
-        foreach (string cell in new[] { "SizeLabel", "ModifiedLabel", "CreatedLabel", "DateTakenLabel" })
-            Assert.DoesNotMatch("Text=\"\\{Binding " + cell + "(, Mode=OneWay)?\\}\"", pane);
+        Assert.DoesNotMatch("\\{Binding SizeLabel(?!, Mode=OneWay, Converter=\\{x:Static svc:BidiText\\.Converter\\})", pane);
+        Assert.DoesNotMatch("\\{Binding (Modified|Created|DateTaken)Label(?!, Mode=OneWay, Converter=\\{x:Static svc:BidiText\\.DateConverter\\})", pane);
     }
 
     // A dot takes its side from its neighbors, so ".bat" in an Arabic sentence drew as "bat." without a mark before it.

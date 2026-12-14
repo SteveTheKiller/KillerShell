@@ -9,6 +9,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using KillerShell.Models;
+using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
@@ -270,7 +271,7 @@ namespace KillerShell.Shell
             {
                 var row = rows[0];
                 title = string.IsNullOrEmpty(row.FileName) ? Path.GetFileName(row.FilePath) : row.FileName;
-                meta = string.Join(" · ", new[] { row.TypeName, row.IsDirectory ? string.Empty : row.SizeLabel, row.ModifiedLabel }
+                meta = string.Join(" · ", new[] { BidiText.Isolate(row.TypeName), row.IsDirectory ? string.Empty : BidiText.Isolate(row.SizeLabel), BidiText.Date(row.ModifiedLabel) }
                     .Where(part => !string.IsNullOrWhiteSpace(part)));
                 icon = row.Icon;
             }

@@ -2595,13 +2595,13 @@
                                     <TextBlock Grid.Column="3" Text="{Binding SizeLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextAlignment="Right" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="4" Text="{Binding ModifiedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
+                                    <TextBlock Grid.Column="4" Text="{Binding ModifiedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                     <TextBlock Grid.Column="5" Text="{Binding TypeName}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="6" Text="{Binding CreatedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
+                                    <TextBlock Grid.Column="6" Text="{Binding CreatedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                     <!-- The invisible left-to-right marks keep the width first in Arabic and Hebrew. -->
@@ -2614,7 +2614,7 @@
                                     <TextBlock Grid.Column="9" Text="{Binding Artist, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="10" Text="{Binding DateTakenLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
+                                    <TextBlock Grid.Column="10" Text="{Binding DateTakenLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
                                 </Grid>
@@ -2753,7 +2753,7 @@
                                             <TextBlock Grid.Column="2" Text="{Binding SizeLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Foreground="{DynamicResource MutedTextBrush}"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"
                                                        TextAlignment="Right" MinWidth="62" Margin="10,0,0,0"/>
-                                            <TextBlock Grid.Column="3" Text="{Binding ModifiedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Foreground="{DynamicResource MutedTextBrush}"
+                                            <TextBlock Grid.Column="3" Text="{Binding ModifiedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Foreground="{DynamicResource MutedTextBrush}"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center" Margin="10,0,0,0"/>
                                             <TextBlock Grid.Column="4" Text="{Binding CountBadge}" Foreground="{DynamicResource MutedTextBrush}"
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="10" VerticalAlignment="Center" Margin="8,0,0,0"/>

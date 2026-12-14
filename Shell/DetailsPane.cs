@@ -527,8 +527,8 @@ namespace KillerShell.Shell
             // A folder's own size is not shown without a recursive walk we are not doing here
             // (Explorer either omits it too or computes it lazily) - the size ROW still shows,
             // just with a dash, so the field layout does not jump between a file and a folder.
-            pane.DetailsSizeText.Text = r.IsDirectory ? "-" : (r.SizeLabel.Length > 0 ? r.SizeLabel : "0 B");
-            pane.DetailsModifiedText.Text = r.ModifiedLabel.Length > 0 ? r.ModifiedLabel : "-";
+            pane.DetailsSizeText.Text = r.IsDirectory ? "-" : Services.BidiText.Isolate(r.SizeLabel.Length > 0 ? r.SizeLabel : "0 B");
+            pane.DetailsModifiedText.Text = r.ModifiedLabel.Length > 0 ? Services.BidiText.Date(r.ModifiedLabel) : "-";
             pane.DetailsPathText.Text = r.ShownPath;
             pane.DetailsTypeText.Text = r.IsDirectory ? Loc("Str_Details_Folder") : DescribeExtension(r.FileName);
 
@@ -570,7 +570,7 @@ namespace KillerShell.Shell
             // file opened through a dialog while --demo is up.
             if (DemoMode && Services.DemoFs.Find(path) is { } demoEntry)
             {
-                pane.DetailsCreatedText.Text = Models.SearchResult.DateLabel(demoEntry.Created);
+                pane.DetailsCreatedText.Text = Services.BidiText.Date(Models.SearchResult.DateLabel(demoEntry.Created));
                 pane.DetailsAttrText.Text = "-";
                 ApplyDetailsMetadata(pane, Services.FileDetailsMetadata.ForDemo(path));
             }
@@ -602,7 +602,7 @@ namespace KillerShell.Shell
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
                     if (gen != pane.DetailsGen) return;   // a newer selection already landed
-                    pane.DetailsCreatedText.Text = created == default ? "-" : Models.SearchResult.DateLabel(created);
+                    pane.DetailsCreatedText.Text = created == default ? "-" : Services.BidiText.Date(Models.SearchResult.DateLabel(created));
                     pane.DetailsAttrText.Text = attrs.Length > 0 ? attrs : "-";
                     ApplyDetailsMetadata(pane, metadata, r.CloudLabel);
                     CorrectDetailsPaneHeight(pane);
@@ -650,6 +650,7 @@ namespace KillerShell.Shell
             void Row(string key, string value)
             {
                 if (string.IsNullOrEmpty(value)) return;
+                value = Services.BidiText.Isolate(value)!;   // "24 bpp" drew as "bpp 24" in a right-to-left window
                 var row = new System.Windows.Controls.Grid { Margin = new Thickness(0, 0, 0, 3) };
                 row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(86) });
                 row.ColumnDefinitions.Add(new System.Windows.Controls.ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -675,7 +676,7 @@ namespace KillerShell.Shell
             Row("Str_Details_Cloud", cloud);
             if (details.PixelWidth > 0 && details.PixelHeight > 0)
             {
-                Row("Str_Details_Dimensions", Services.BidiText.Isolate(details.PixelWidth + " × " + details.PixelHeight + " px")!);
+                Row("Str_Details_Dimensions", details.PixelWidth + " × " + details.PixelHeight + " px");
                 Row("Str_Details_AspectRatio", details.AspectRatio);
                 if (details.BitsPerPixel > 0) Row("Str_Details_ColorDepth", details.BitsPerPixel + " bpp");
                 if (details.HasAlpha.HasValue)
@@ -711,7 +712,7 @@ namespace KillerShell.Shell
             }
             // A trailing "+" when folders are part of the selection: their own contents are not
             // walked, so the true combined total is at least this much, not exactly this much.
-            pane.DetailsSizeText.Text = anyFolder ? DetailsFormatBytes(total) + " +" : DetailsFormatBytes(total);
+            pane.DetailsSizeText.Text = Services.BidiText.Isolate(anyFolder ? DetailsFormatBytes(total) + " +" : DetailsFormatBytes(total));
 
             pane.DetailsModifiedText.Text = "-";
             pane.DetailsCreatedText.Text = "-";

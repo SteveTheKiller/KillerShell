@@ -125,6 +125,20 @@ public static class ColumnsAndGroupsScenario
         window.RelocalizeDynamicUi();
         ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.RightToLeft);
         Views.Save((FrameworkElement)window.Content, "groups-size-arabic");
+
+        // A 24-hour date with nothing but digits in it, in the list and in the preview pane.
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
+        System.Globalization.CultureInfo.CurrentCulture = new System.Globalization.CultureInfo("de-DE");
+        window.RelocalizeDynamicUi();
+        if (!pane.DetailsPaneOpen) window.DetailsPaneToggle_Click(pane);
+        pane.ResultsList.SelectedItem = Row(pane, "Beach.jpg");
+        window.UpdateDetailsPaneForSelection(pane);
+        Views.Pump(800);
+        Assert.Equal('‎' + Row(pane, "Beach.jpg").ModifiedLabel + '‎', pane.DetailsModifiedText.Text);
+        Assert.Contains("‎24 bpp‎", pane.DetailsMetadataRows.Children.OfType<Grid>().Select(row => ((TextBlock)row.Children[1]).Text));
+        Views.Save((FrameworkElement)window.Content, "arabic-24-hour");
+        System.Globalization.CultureInfo.CurrentCulture = culture;
+
         LocaleManager.Apply(Locale.EnUS);
         window.RelocalizeDynamicUi();
         ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.LeftToRight);

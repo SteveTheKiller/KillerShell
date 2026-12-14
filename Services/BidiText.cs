@@ -17,7 +17,17 @@ namespace KillerShell.Services
     {
         private const char LeftToRightMark = '‎', RightToLeftMark = '‏';
 
-        public static readonly IValueConverter Converter = new IsolateConverter();
+        public static readonly IValueConverter Converter = new IsolateConverter(Isolate);
+        public static readonly IValueConverter DateConverter = new IsolateConverter(Date);
+
+        /// <summary>
+        /// A date and time written in the Windows format. A 24-hour one has no letter to go by, so a format that
+        /// reads left to right is always marked. One that reads right to left already sits right in such a window,
+        /// and in any other window it keeps the window's order.
+        /// </summary>
+        internal static string? Date(string? text)
+            => string.IsNullOrEmpty(text) || CultureInfo.CurrentCulture.TextInfo.IsRightToLeft ? text
+                : LeftToRightMark + text + LeftToRightMark;
 
         internal static string? Isolate(string? text)
         {
@@ -35,10 +45,10 @@ namespace KillerShell.Services
         private static bool InRightToLeftBlock(char c) =>
             (c >= '֐' && c <= 'ࣿ') || (c >= 'יִ' && c <= '﷿') || (c >= 'ﹰ' && c <= '﻿');
 
-        private sealed class IsolateConverter : IValueConverter
+        private sealed class IsolateConverter(Func<string?, string?> mark) : IValueConverter
         {
             public object? Convert(object? value, Type targetType, object? parameter, CultureInfo? culture)
-                => value is string text ? Isolate(text) : value;
+                => value is string text ? mark(text) : value;
 
             public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
                 => throw new NotSupportedException();

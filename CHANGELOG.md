@@ -15,7 +15,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Uninstalling no longer fails when a KillerShell window closes just as the uninstaller checks for open ones.
 - KillerSearch closes when you open a menu from the keyboard, such as the window menu with Alt+Space, instead of covering it.
 - A folder that is still loading finishes in its own pane when you move to another one.
-- In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, sizes and dates in the file list read in the right order, and a file type such as .txt keeps its dot in front.
+- In Arabic, Hebrew, Persian and Urdu, the arrows on the sidebar, menus, Advanced search and the details windows point the way they go, the Left and Right keys in a details window press the button on that side, sizes and dates in the file list and preview pane read in the right order, and a file type such as .txt keeps its dot in front.
 - A box ticked in App Settings through Narrator or another screen reader saves.
 - Windows can eject a drive while KillerShell has it open. The tab moves to This PC, and drives appear there and in the sidebar, or leave, as you plug them in and take them out.
 - Changing the language also changes the right-click menu on files, and the date headings in a file list that's already open. It no longer adds a match count under a folder.
