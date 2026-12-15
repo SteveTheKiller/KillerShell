@@ -48,7 +48,8 @@ public static class ToolbarInsetScenario
         foreach (var theme in new[] { Theme.TrashPolka, Theme.Dark })
         {
             ThemeManager.Apply(theme);
-            void Check(string name, SearchTab tab, Func<FrameworkElement> bar, Func<FrameworkElement>? row = null)
+            void Check(string name, SearchTab tab, Func<FrameworkElement> bar, Func<FrameworkElement>? row = null,
+                bool headingFirst = false)
             {
                 if (!pane.Tabs.Contains(tab)) pane.Tabs.Add(tab);
                 MenuBarTabBlendScenario.SelectTab(pane, tab);
@@ -69,7 +70,8 @@ public static class ToolbarInsetScenario
                     .ToList();
                 if (boxes.Count == 0) { report.Add(theme + " " + name + ": no controls"); failed = true; return; }
                 double left = boxes.Min(r => r.Left), top = boxes.Min(r => r.Top), right = host.ActualWidth - boxes.Max(r => r.Right);
-                bool ok = Math.Abs(left - Inset) < 0.6 && Math.Abs(top - Inset) < 0.6 && Math.Abs(right - Inset) < 0.6;
+                // A bar that opens with the page's heading lines it up with the page, so its left is not an inset.
+                bool ok = (headingFirst || Math.Abs(left - Inset) < 0.6) &&Math.Abs(top - Inset) < 0.6 && Math.Abs(right - Inset) < 0.6;
                 failed |= !ok;
                 report.Add($"{theme} {name}: left {left:0.#} top {top:0.#} right {right:0.#}{(ok ? "" : "  <-- not 4")}");
             }
@@ -86,7 +88,7 @@ public static class ToolbarInsetScenario
             var registry = new RegistryEditorControl();
             Check("Registry", new SearchTab("Registry") { Registry = registry }, () => BarOf(registry));
             var settings = new PcSettingsControl();
-            Check("PC Settings", new SearchTab("PC Settings") { PcSettings = settings }, () => BarOf(settings));
+            Check("PC Settings", new SearchTab("PC Settings") { PcSettings = settings }, () => BarOf(settings), headingFirst: true);
             var storage = new StorageAnalyzerControl(System.IO.Path.GetTempPath());
             // Storage's bar is its first row, laid straight on the page: measured from the page's edges.
             Check("Storage", new SearchTab("Storage") { Storage = storage }, () => storage, () => BarOf(storage));

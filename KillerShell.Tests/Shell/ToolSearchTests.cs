@@ -61,6 +61,9 @@ internal static class ToolSearchBox
     /// <summary>The file search the way a person opens it: the title bar's button, then the first tool listed.</summary>
     internal static void OpenFileSearch(MainWindow window)
     {
+        // A new width or app size queues a new window minimum, and the resize that follows closes the
+        // box. Let it land before the click, as it has by the time a person reaches the button.
+        window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         ShellWindowFixture.Click(window, "SearchPanelBtn");
         ShellWindowFixture.PumpUntil(() => Popup(window).IsOpen);
         Assert.Equal(ToolSearchCatalog.FileSearch, Rows(window)[0].Tag);
