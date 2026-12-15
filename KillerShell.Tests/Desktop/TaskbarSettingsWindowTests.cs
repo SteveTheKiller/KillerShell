@@ -165,7 +165,6 @@ public static class TaskbarSettingsScenario
                     Saves(dialog.ConfirmFolderDeleteBox, () => Saved("ConfirmFolderDelete") != "0");
                     Saves(dialog.StartupUpdateCheckBox, () => Saved("CheckForUpdatesOnStartup") != "0");
                     Saves(dialog.WhatsNewBox, () => Saved("ShowWhatsNew") != "0");
-                    Saves(dialog.CloseToTrayBox, () => Saved(KillerFamily.Shell.CloseToTray.SettingName) == "1");
                     Saves(dialog.StartWithWindowsBox, () => StartupRegistration.IsEnabled("KillerShell"));
                 });
             }

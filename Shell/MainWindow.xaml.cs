@@ -27,9 +27,15 @@ namespace KillerShell.Shell
         // FilePane.Active), reached through the same-named shims in Panes.cs so every call site
         // reads unchanged. Two panes each own their own strip and their own active search.
 
-        /// <summary>Close to system tray (Shell/CloseToTray.cs): hides the window to the notification
-        /// area from the first line of OnClosing when the About option is on.</summary>
+        /// <summary>The notification area icon (Shell/CloseToTray.cs), there for as long as KillerShell runs. Closing a
+        /// window never hides it there: it closes, as always. The icon's Exit closes every window and the taskbar.</summary>
         private readonly KillerFamily.Shell.CloseToTray _tray;
+
+        // One icon for the whole program: the first main window still open shows it, and the next takes over when it closes.
+        private bool _trayGone;
+
+        private bool ShowsTrayIcon()
+            => !_trayGone && Application.Current?.Windows.OfType<MainWindow>().FirstOrDefault(window => !window._trayGone) == this;
 
         /// <summary>A second launch brings the window back, from the notification area too.</summary>
         internal void ShowFromTray() => _tray.ShowWindow();
@@ -38,8 +44,14 @@ namespace KillerShell.Shell
         {
             InitializeComponent();
             _tray = KillerFamily.Shell.CloseToTray.Attach(this, Services.AppInfo.DisplayName, Loc,
-                () => !IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled, ConfirmTrayExit,
+                () => false, ConfirmTrayExit, keepIcon: ShowsTrayIcon,
                 brand: () => KillerFamily.Shell.CloseToTray.Brand(new AppIcon { Source = TitleIcon.Source }, "Killer", "Shell"));
+            Loaded += (_, _) => _tray.RefreshIcon();
+            Closed += (_, _) =>
+            {
+                _trayGone = true;
+                foreach (var other in Application.Current.Windows.OfType<MainWindow>().Where(window => window != this)) other._tray.RefreshIcon();
+            };
             TakeTaskbarAlongOnExit();                            // Session.cs
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, WhatsNewOverlay);

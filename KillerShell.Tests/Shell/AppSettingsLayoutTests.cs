@@ -53,7 +53,7 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
                 "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
             Assert.Same(Named(dialog, "BehaviorRows").ElementsAfterSelf().First(), Named(dialog, "FolderColorRows"));
-            Stack(dialog, new[] { "StartWithWindowsBox", "CloseToTrayBox", "StartupUpdateCheckBox", "WhatsNewBox" });
+            Stack(dialog, new[] { "StartWithWindowsBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
             Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", "DesktopBox", "TaskbarAllWindows", "TaskbarWinKey", "TaskbarWinR" });
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.

@@ -14,7 +14,7 @@ using KillerShell.Features.About;
 // associations card that used to hang off the theme menu.
 namespace KillerShell.Shell
 {
-    public partial class MainWindow : IAboutStartup, IAboutTray, IAboutShell
+    public partial class MainWindow : IAboutStartup, IAboutShell
     {
         /// <summary>The open window, null while it is closed. One at a time.</summary>
         private AppSettingsDialog? _appSettings;
@@ -50,7 +50,6 @@ namespace KillerShell.Shell
             OnChoice(dlg.StartupUpdateCheckBox, _about.SetStartupCheck);
             OnChoice(dlg.WhatsNewBox, SetWhatsNewEnabled);                  // Shell/WhatsNew.cs
             OnChoice(dlg.StartWithWindowsBox, _about.SetStartWithWindows);
-            OnChoice(dlg.CloseToTrayBox, _about.SetCloseToTray);
             OnChoice(dlg.DefaultTerminalBox, _about.SetDefaultTerminal);    // DefaultTerminal.cs
             OnChoice(dlg.OpenFoldersBox, _about.SetOpenFolders);            // Services/FolderOpenerSetting.cs
             // Ask before recycling a folder. This is the only way back after the delete prompt's
@@ -136,12 +135,11 @@ namespace KillerShell.Shell
             SetTabStatusKey(_active, "Str_Status_DataCleared");
         }
 
-        // ---- IAboutStartup, IAboutTray, IAboutShell ----
+        // ---- IAboutStartup, IAboutShell ----
         // AboutController reports what the registry and the settings actually hold through these, so
         // a refused write unchecks the box again. With the window shut there is nothing to show.
 
         bool IAboutStartup.StartWithWindows { set { if (_appSettings is { } s) s.StartWithWindowsBox.IsChecked = value; } }
-        bool IAboutTray.CloseToTray         { set { if (_appSettings is { } s) s.CloseToTrayBox.IsChecked = value; } }
 
         bool IAboutShell.DefaultTerminal        { set { if (_appSettings is { } s) s.DefaultTerminalBox.IsChecked = value; } }
         bool IAboutShell.DefaultTerminalEnabled { set { if (_appSettings is { } s) s.DefaultTerminalBox.IsEnabled = value; } }

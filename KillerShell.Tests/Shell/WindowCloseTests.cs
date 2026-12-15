@@ -140,10 +140,11 @@ public static class WindowCloseScenario
                 Assert.False(closed);
                 return;
             }
+            // The icon is there for as long as KillerShell runs, not only while a window is hidden.
+            Assert.True(IconShown(), "KillerShell is running and has no notification area icon.");
             if (scenario == "tray-exit")
             {
-                window.Close();
-                Assert.Equal((false, 0), (window.IsVisible, taskbarsClosed));
+                Assert.Equal((true, 0), (window.IsVisible, taskbarsClosed));
                 TrayAction("Str_Tray_Exit");
                 Pump(TimeSpan.FromMilliseconds(1000));
                 Assert.True(closed);
@@ -165,12 +166,13 @@ public static class WindowCloseScenario
             Pump(TimeSpan.FromMilliseconds(500));
             if (trayExit)
             {
-                Assert.Equal(0, discardPrompts);
-                Assert.False(window.IsVisible);
+                // A close-to-tray choice saved by an earlier version no longer hides the window: closing asks.
+                Assert.Equal(1, discardPrompts);
+                Assert.True(window.IsVisible);
                 TrayAction("Str_Tray_Exit");
                 Pump(TimeSpan.FromMilliseconds(500));
             }
-            Assert.Equal(scenario == "clean" || scenario == "generic-cancel" ? 0 : twoPanes ? 2 : 1, discardPrompts);
+            Assert.Equal(scenario == "clean" || scenario == "generic-cancel" ? 0 : twoPanes || trayExit ? 2 : 1, discardPrompts);
             if (acceptClose)
             {
                 Assert.True(blockedEditsDuringFade, "Approved close must block typing during the fade.");
@@ -188,9 +190,7 @@ public static class WindowCloseScenario
             if (trayExit)
             {
                 TrayAction("Str_Tray_Open");
-                Assert.True(window.IsVisible);
-                window.Close();
-                Assert.False(window.IsVisible, "A canceled tray exit must still allow hiding.");
+                Assert.True(window.IsVisible && IconShown(), "A canceled tray exit took the window or the icon away.");
             }
             if (twoPanes)
             {
@@ -291,14 +291,32 @@ public static class WindowCloseScenario
         Dispatcher.PushFrame(frame);
     }
 
+    private static HwndSource TrayWindow() => PresentationSource.CurrentSources.OfType<HwndSource>().Single(source =>
+    {
+        var title = new StringBuilder(256);
+        GetWindowText(source.Handle, title, title.Capacity);
+        return title.ToString() == AppInfo.DisplayName + "TrayIcon";
+    });
+
+    /// <summary>Asks the notification area itself whether it holds the icon.</summary>
+    private static bool IconShown()
+    {
+        var icon = new NotifyIconId { Size = (uint)Marshal.SizeOf<NotifyIconId>(), Window = TrayWindow().Handle, Id = 1 };
+        return Shell_NotifyIconGetRect(ref icon, out _) == 0;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NotifyIconId { public uint Size; public IntPtr Window; public uint Id; public Guid Item; }
+
+    [DllImport("shell32.dll")]
+    private static extern int Shell_NotifyIconGetRect(ref NotifyIconId icon, out IconPlace place);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct IconPlace { public int Left, Top, Right, Bottom; }
+
     private static void TrayAction(string resource)
     {
-        var tray = PresentationSource.CurrentSources.OfType<HwndSource>().Single(source =>
-        {
-            var title = new StringBuilder(256);
-            GetWindowText(source.Handle, title, title.Capacity);
-            return title.ToString() == AppInfo.DisplayName + "TrayIcon";
-        });
+        var tray = TrayWindow();
         // Deliver the notification area's right-click callback to this process's own tray window.
         SendMessage(tray.Handle, 0x8051, IntPtr.Zero, new IntPtr(0x0205));
         // The tray card's tiles carry their full caption ("Open KillerShell", "Exit") as the accessible name.

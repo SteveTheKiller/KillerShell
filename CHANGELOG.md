@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The function keys do what they do in the rest of Windows: F4 opens the address bar, Ctrl+F4 closes the tab, F6 moves between panes, F10 is the menu bar and F11 is compact mode. Storage moved to Shift+F4, the performance monitor to Shift+F11, and Show in Explorer to Ctrl+F6.
 - The pane buttons in the footer are gone. Ctrl+Shift+P splits the current pane, Ctrl+Alt+Left puts panes side by side, Ctrl+Alt+Up stacks them, and a pane closes with its last tab.
 - App Settings is split into three tabs: General, Taskbar and File associations.
+- The tray icon is there whenever KillerShell runs, and its Exit closes every window and the taskbar. Close to system tray is gone, so closing a window closes it.
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes. In the Light theme, the shadow where a pane has more to scroll is softer.
 
 ### Added

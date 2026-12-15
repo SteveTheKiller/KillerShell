@@ -142,20 +142,9 @@ namespace KillerShell.Shell
             finally { _confirmingEditorClose = false; }
         }
 
-        /// <summary>
-        /// The user has answered Quit. With "Close to system tray" on, a plain Close() is turned
-        /// into a hide by OnClosing's first line, which ignored that answer and left
-        /// _closeConfirmed latched, so a later close with the option off skipped the prompt.
-        /// The tray's Exit is the real quit: it checks unsaved documents and shuts down.
-        /// </summary>
+        /// <summary>The user has answered Quit.</summary>
         private void ConfirmedClose()
         {
-            if (!IsTaskWindow && Features.About.AboutController.CloseToTrayEnabled)
-            {
-                _tray.Exit();
-                _exitingFromIcon = false;
-                return;
-            }
             _closeConfirmed = true;
             Close();
         }
