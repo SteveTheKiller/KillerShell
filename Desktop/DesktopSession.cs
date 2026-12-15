@@ -39,6 +39,8 @@ namespace KillerShell.Desktop
         internal static Mutex WindowsTaskbarLock() => new(false, Prefix + "WindowsTaskbar");
         internal static Mutex WindowsDesktopLock() => new(false, Prefix + "WindowsDesktop");
         internal static EventWaitHandle ExitSignal() => new(false, EventResetMode.ManualReset, Prefix + "Exit");
+        /// <summary>Set while the desktop is copying, moving or deleting, which quitting would cut off.</summary>
+        internal static EventWaitHandle Busy() => new(false, EventResetMode.ManualReset, Prefix + "Busy");
         internal static EventWaitHandle Beat() => new(false, EventResetMode.AutoReset, Prefix + "Beat");
 
         /// <summary>Marks this process as a keeper or bar for as long as the handle is open.</summary>

@@ -130,6 +130,16 @@ public sealed class KeeperTests
     }
 
     [Fact]
+    public void ABusyBarIsNotEndedUntilItsWorkIsDone()
+    {
+        using var rig = new Rig { BusyFor = 3 };
+        rig.OnStart = bar => { bar.ExitsOnRequest = false; rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.True(rig.Bars[0].Killed);
+        Assert.Equal(-1, rig.BusyFor);   // asked again after each wait
+    }
+
+    [Fact]
     public void ANewExeEndsTheBarToo()
     {
         using var rig = new Rig { Replaced = true };
@@ -167,6 +177,7 @@ public sealed class KeeperTests
         internal Action<FakeBar> OnStart = _ => { };
         internal Action<FakeBar> OnPoll = _ => { };
         internal bool Replaced;
+        internal int BusyFor;
         private string? _failures;
 
         internal KeeperResult Run()
@@ -175,7 +186,7 @@ public sealed class KeeperTests
                 () => { var bar = new FakeBar(); Bars.Add(bar); OnStart(bar); return bar; },
                 Exit, Beat, new FailureLog(() => _failures, v => _failures = v, () => Noon),
                 () => { var bar = Bars[Bars.Count - 1]; bar.Polls++; OnPoll(bar); return Replaced; },
-                pollMilliseconds: 1, exitMilliseconds: 20);
+                pollMilliseconds: 1, exitMilliseconds: 20, busy: () => BusyFor-- > 0);
             // A thread of its own: the shared pool can be busy with other tests for longer than the wait.
             var run = Task.Factory.StartNew(keeper.Run, System.Threading.CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             Assert.True(run.Wait(10000), "The keeper never finished.");

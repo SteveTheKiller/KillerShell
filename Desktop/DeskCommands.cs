@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
@@ -79,8 +80,39 @@ namespace KillerShell.Desktop
         internal static void OpenWith(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
         {
             if (OneFile(icons) is not { } file) return;
-            try { using (Process.Start(SystemTools.Rundll32, "shell32.dll,OpenAs_RunDLL " + file)) { } }   // the rest of the line is the path, without quotes
-            catch (System.ComponentModel.Win32Exception) { Say(desk, "Str_Status_ShellFailed"); }
+            OffTheBeat(() =>
+            {
+                try { using (Process.Start(SystemTools.Rundll32, "shell32.dll,OpenAs_RunDLL " + file)) { } }   // the rest of the line is the path, without quotes
+                catch (System.ComponentModel.Win32Exception) { desk.Dispatcher.BeginInvoke(new Action(() => Say(desk, "Str_Status_ShellFailed"))); }
+            });
+        }
+
+        /// <summary>A launch can sit for a long time on Windows' permission prompt or a share that is away. The keeper
+        /// ends a bar whose own thread goes quiet, so launches happen on another.</summary>
+        internal static void OffTheBeat(Action launch)
+        {
+            var thread = new Thread(() => launch()) { IsBackground = true };
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+        }
+
+        private static int _working;
+
+        private static IDisposable Working()
+        {
+            var busy = DesktopSession.Busy();
+            _working++;
+            busy.Set();
+            return new Done(() =>
+            {
+                if (--_working == 0) busy.Reset();
+                busy.Dispose();
+            });
+        }
+
+        private sealed class Done(Action done) : IDisposable
+        {
+            public void Dispose() => done();
         }
 
         internal static void OpenTerminal()
@@ -88,7 +120,10 @@ namespace KillerShell.Desktop
 
         private static void Start(DeskWindow desk, string path, string? verb = null)
         {
-            if (ShellOpen.Open(path, verb) == ShellOpenResult.Failed) Say(desk, "Str_Status_ShellFailed", path);
+            OffTheBeat(() =>
+            {
+                if (ShellOpen.Open(path, verb) == ShellOpenResult.Failed) desk.Dispatcher.BeginInvoke(new Action(() => Say(desk, "Str_Status_ShellFailed", path)));
+            });
         }
 
         private static string Quoted(string path) => MainWindow.QuoteToken(MainWindow.TrimForArg(path));
@@ -157,7 +192,8 @@ namespace KillerShell.Desktop
         private static void Copy(DeskWindow desk, string[] files, string target, bool move, DeskSpot? spot, string[]? missing = null)
         {
             if (files.Any(file => Directory.Exists(file) && FileDrag.IsInside(target, file))) { Say(desk, "Str_Status_DropIntoSelf"); return; }
-            var result = FileOpDialog.CopyOrMove(desk, files, target, move);
+            FileOpResult result;
+            using (Working()) result = FileOpDialog.CopyOrMove(desk, files, target, move);
             MainWindow.Undoable.Push(move ? UndoKind.Move : UndoKind.Copy, result.Changes);
             if (DeskFiles.SameFolder(target, Desks.Folders().Mine))
             {
@@ -176,7 +212,9 @@ namespace KillerShell.Desktop
             if (forever)
             {
                 if (!Agreed(desk, Text("Str_Dlg_DeleteMsg"), files, out _)) return;
-                Report(desk, FileOpDialog.Delete(desk, files));
+                FileOpResult deleted;
+                using (Working()) deleted = FileOpDialog.Delete(desk, files);
+                Report(desk, deleted);
                 Desks.Ask();
                 return;
             }
@@ -186,7 +224,9 @@ namespace KillerShell.Desktop
                 if (never) App.SetSetting("ConfirmFolderDelete", "0");   // this process's own settings are read only (Bars.LoadLook)
             }
             var since = DateTime.UtcNow;
+            var working = Working();
             var result = await Task.Run(() => ShellOperation.OnShellThread(() => FileOps.Recycle(files)));
+            working.Dispose();
             MainWindow.Undoable.Push(UndoKind.Delete, [.. files.Where(p => !File.Exists(p) && !Directory.Exists(p)).Select(p => FileChange.Recycled(p.TrimEnd('\\'), since))]);
             Desks.Ask();
             if (!result.AccessDenied) { Report(desk, result); return; }

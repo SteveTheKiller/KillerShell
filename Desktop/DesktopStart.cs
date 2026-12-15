@@ -77,8 +77,9 @@ namespace KillerShell.Desktop
                 // Still set when the bar that asked for this keeper, or the one before it, has not
                 // quite gone. Starting the keeper is what says the bar is wanted.
                 exit.Reset();
+                using var busy = DesktopSession.Busy();
                 result = new Keeper(() => new BarProcess(image), exit, beat, DesktopSession.Failures(),
-                    new ImageWatch(image).Replaced).Run();
+                    new ImageWatch(image).Replaced, busy: () => busy.WaitOne(0)).Run();
             }
             // The bar is gone by now, so nothing hides the Windows taskbar again after this.
             if (result == KeeperResult.GaveUp) DesktopSession.GiveUp(image);
@@ -167,6 +168,8 @@ namespace KillerShell.Desktop
                     }
                     else DesktopSession.GiveUp(image);
                 }
+                using (var busy = DesktopSession.Busy())
+                    while (busy.WaitOne(0)) Thread.Sleep(200);
                 app.Dispatcher.BeginInvoke(new Action(() => app.Shutdown(0)));
                 Thread.Sleep(5000);
                 using var self = Process.GetCurrentProcess();   // frozen, and nobody is left to end it

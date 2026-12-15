@@ -53,11 +53,14 @@ namespace KillerShell.Desktop
         /// <summary>Starts a program the way the Start menu does, or from its file when it isn't there.</summary>
         internal static void Start(TaskApp app)
         {
-            if (!TryStart(@"shell:AppsFolder\" + app.Id) && app.Path.Length > 0) TryStart(app.Path);
+            DeskCommands.OffTheBeat(() =>
+            {
+                if (!TryStart(@"shell:AppsFolder\" + app.Id) && app.Path.Length > 0) TryStart(app.Path);
+            });
         }
 
         /// <summary>Windows asks before it starts one, and no is an answer.</summary>
-        internal static void StartAsAdministrator(string file) => TryStart(file, "runas");
+        internal static void StartAsAdministrator(string file) => DeskCommands.OffTheBeat(() => TryStart(file, "runas"));
 
         private static bool TryStart(string what, string verb = "")
         {

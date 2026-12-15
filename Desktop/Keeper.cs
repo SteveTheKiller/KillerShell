@@ -39,9 +39,12 @@ namespace KillerShell.Desktop
         private readonly Func<bool> _imageReplaced;
         private readonly int _poll, _exitWait;
 
+        private readonly Func<bool> _busy;
+
         internal Keeper(Func<IBar> start, EventWaitHandle exit, WaitHandle beat, FailureLog failures,
-            Func<bool> imageReplaced, int pollMilliseconds = PollMilliseconds, int exitMilliseconds = 5000)
+            Func<bool> imageReplaced, int pollMilliseconds = PollMilliseconds, int exitMilliseconds = 5000, Func<bool>? busy = null)
         {
+            _busy = busy ?? (() => false);
             _start = start; _exit = exit; _beat = beat; _failures = failures; _imageReplaced = imageReplaced;
             _poll = pollMilliseconds; _exitWait = exitMilliseconds;
         }
@@ -59,7 +62,12 @@ namespace KillerShell.Desktop
                     if (bar != null && Watch(bar) is KeeperResult done)
                     {
                         _exit.Set();   // already set when someone else asked
-                        if (!bar.WaitForExit(_exitWait)) bar.Kill();
+                        while (!bar.WaitForExit(_exitWait))
+                        {
+                            if (_busy()) continue;   // a copy or move gets to finish
+                            bar.Kill();
+                            break;
+                        }
                         return done;
                     }
                     bar?.Kill();
