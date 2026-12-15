@@ -68,7 +68,8 @@ public static class NetworkPageScenario
         PowerPageScenario.Box(page, "IpAssignment:7")!.SelectedIndex = 1;
         Views.Pump(200);
         Assert.Equal(("192.168.1.20", "255.255.255.0", "192.168.1.1"), (Typed("Address").Text, Typed("Mask").Text, Typed("Gateway").Text));
-        Assert.False(MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => AutomationProperties.GetAutomationId(box) == "Dns1:7").IsVisible);
+        // A typed address brings no DNS servers with it, so those turn manual too.
+        Assert.True(MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => AutomationProperties.GetAutomationId(box) == "Dns1:7").IsVisible);
         Typed("Address").Text = "192.168.1";
         Assert.False(Saver().IsEnabled);
         Typed("Address").Text = "192.168.1.50";
@@ -91,7 +92,7 @@ public static class NetworkPageScenario
         Views.Click(Saver());
         ShellWindowFixture.PumpUntil(() => Values().Any(value => value.Text == "192.168.1.50" && value.IsReadOnly));
         Assert.Equal(2, saved.Count);
-        Assert.All(saved, setup => Assert.Equal((false, "192.168.1.50", true), (setup.Automatic, setup.Address, setup.AutomaticDns)));
+        Assert.All(saved, setup => Assert.Equal((false, "192.168.1.50", false), (setup.Automatic, setup.Address, setup.AutomaticDns)));
         Assert.False(Saver().IsEnabled);
 
         foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.EnUS, Theme.Light), (Locale.EnUS, Theme.SE98), (Locale.EnUS, Theme.TrashPolka),

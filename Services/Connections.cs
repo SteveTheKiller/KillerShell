@@ -14,9 +14,15 @@ namespace KillerShell.Services
     /// <summary>How a connection gets its IPv4 addresses. Index is the number Windows knows the connection by.</summary>
     internal sealed record Ipv4Setup(int Index, bool Automatic, string Address, string Mask, string Gateway, bool AutomaticDns, string Dns1, string Dns2)
     {
+        /// <summary>Further addresses ("address mask") and DNS servers, one to a line. The page shows no boxes for
+        /// them, and they are put back when it rewrites the first ones.</summary>
+        internal string MoreAddresses { get; init; } = "";
+        internal string MoreDns { get; init; } = "";
+
         /// <summary>Whether Windows could use this. An address has four parts here, though .NET takes fewer.</summary>
         internal bool IsValid => (Automatic || (IsAddress(Address) && IsMask(Mask) && (Gateway.Length == 0 || IsAddress(Gateway))))
-            && (AutomaticDns || (IsAddress(Dns1) && (Dns2.Length == 0 || IsAddress(Dns2))));
+            // The network hands out DNS servers with its address, so a typed address needs typed servers.
+            && (AutomaticDns ? Automatic : IsAddress(Dns1) && (Dns2.Length == 0 || IsAddress(Dns2)));
 
         private static bool IsAddress(string text) => text.Split('.').Length == 4 && IPAddress.TryParse(text, out var address)
             && address.GetAddressBytes() is { Length: 4 } parts && parts[0] is > 0 and < 224 && address.ToString() == text;
@@ -34,15 +40,22 @@ namespace KillerShell.Services
             var steps = new List<string>();
             if (Automatic) { if (!now.Automatic) steps.Add($"set address {Index} dhcp"); }   // netsh refuses what is so already
             else if ((now.Automatic, now.Address, now.Mask, now.Gateway) != (false, Address, Mask, Gateway))
+            {
                 steps.Add($"set address {Index} static {Address} {Mask} {(Gateway.Length == 0 ? "none" : Gateway)}");
+                foreach (var more in Each(MoreAddresses)) steps.Add($"add address {Index} {more}");
+            }
             if (AutomaticDns) { if (!now.AutomaticDns) steps.Add($"set dnsservers {Index} dhcp"); }
             else if ((now.AutomaticDns, now.Dns1, now.Dns2) != (false, Dns1, Dns2))
             {
                 steps.Add($"set dnsservers {Index} static {Dns1} primary no");
                 if (Dns2.Length > 0) steps.Add($"add dnsservers {Index} {Dns2} 2 no");
+                int place = Dns2.Length > 0 ? 3 : 2;
+                foreach (var more in Each(MoreDns)) steps.Add($"add dnsservers {Index} {more} {place++} no");
             }
             return string.Join(";", steps.Select(step => $"&([Environment]::SystemDirectory+'\\netsh.exe') interface ipv4 {step};if($LASTEXITCODE){{exit 1}}"));
         }
+
+        private static string[] Each(string lines) => lines.Split(['\n'], StringSplitOptions.RemoveEmptyEntries);
 
         internal static bool Save(Ipv4Setup setup, Ipv4Setup now) => setup.IsValid && (setup.Script(now) is not { Length: > 0 } script || AdminTask.Run(script));
     }
@@ -86,7 +99,12 @@ namespace KillerShell.Services
                 string gateway = Of(about.GatewayAddresses.Select(one => one.Address), six: false).Split('\n')[0];
                 string[] dns = Of(about.DnsAddresses, six: false).Split('\n');
                 return new Ipv4Setup(ip.Index, ip.IsDhcpEnabled, address?.Address.ToString() ?? "", address?.IPv4Mask?.ToString() ?? "", gateway == "0.0.0.0" ? "" : gateway,
-                    HasOwnDns(id) == false, dns[0], dns.Length > 1 ? dns[1] : "");
+                    HasOwnDns(id) == false, dns[0], dns.Length > 1 ? dns[1] : "")
+                {
+                    MoreAddresses = string.Join("\n", about.UnicastAddresses.Where(one => one.Address.AddressFamily == AddressFamily.InterNetwork)
+                        .Skip(1).Select(one => one.Address + " " + one.IPv4Mask)),
+                    MoreDns = string.Join("\n", dns.Skip(2)),
+                };
             }
             catch (NetworkInformationException) { return null; }   // IPv4 is off for this one
         }

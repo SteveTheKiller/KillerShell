@@ -93,7 +93,11 @@ namespace KillerShell.Tools
             UIElement[] own = [Row("Str_Pc_IpAddress", address), Row("Str_Pc_SubnetMask", mask), Row("Str_Pc_Gateway", gateway)], ownDns = [NamedRow("DNS 1", first), NamedRow("DNS 2", second)];
             ComboBox ip = null!, dns = null!;
             Button save = null!;
-            ip = Box<bool>("IpAssignment:" + now.Index, _ => Edited());
+            ip = Box<bool>("IpAssignment:" + now.Index, _ =>
+            {
+                if (!Chosen(ip) && Chosen(dns)) dns.SelectedIndex = 1;   // a typed address brings no DNS servers with it
+                Edited();
+            });
             dns = Box<bool>("DnsAssignment:" + now.Index, _ => Edited());
             foreach (var (box, automatic) in new[] { (ip, now.Automatic), (dns, now.AutomaticDns) })
                 Quietly(() => Fill(box, [(Loc("Str_Pc_Automatic"), true), (Loc("Str_Pc_Manual"), false)], automatic));
@@ -102,7 +106,8 @@ namespace KillerShell.Tools
             {
                 var setup = Typed();
                 bool done = false;
-                Run(() => done = Save(setup, now), () => Source(), connections =>
+                // Compared with the connection as it is now: a save that only half worked has already changed it.
+                Run(() => done = Save(setup, Source().Select(c => c.Setup).FirstOrDefault(c => c?.Index == now.Index) ?? now), () => Source(), connections =>
                 {
                     if (!done) return;   // what was typed stays, to be put right or tried again
                     _editing = false;

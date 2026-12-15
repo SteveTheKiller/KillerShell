@@ -45,7 +45,20 @@ public sealed class ConnectionsTests
     [InlineData("10.0.0.5", "255.255.255.0", "fe80::1", false)]
     [InlineData("", "", "", false)]
     public void OnlyAWholeAddressCanBeSaved(string address, string mask, string gateway, bool valid)
-        => Assert.Equal(valid, (Automatic with { Automatic = false, Address = address, Mask = mask, Gateway = gateway }).IsValid);
+        => Assert.Equal(valid, (Automatic with { Automatic = false, Address = address, Mask = mask, Gateway = gateway, AutomaticDns = false }).IsValid);
+
+    [Fact]
+    public void ATypedAddressNeedsTypedDnsServers()
+        => Assert.False((Automatic with { Automatic = false, Address = "10.0.0.5" }).IsValid);
+
+    [Fact]
+    public void FurtherAddressesAndServersSurviveASave()
+    {
+        var now = Automatic with { Automatic = false, AutomaticDns = false, Dns1 = "9.9.9.9", MoreAddresses = "10.0.0.9 255.255.255.0", MoreDns = "8.8.8.8" };
+        string script = (now with { Address = "10.0.0.5", Dns1 = "1.1.1.1" }).Script(now);
+        Assert.Contains("add address 7 10.0.0.9 255.255.255.0;", script);
+        Assert.Contains("add dnsservers 7 8.8.8.8 2 no;", script);
+    }
 
     [Fact]
     public void OnlyWhatChangedIsAskedOfWindows()
