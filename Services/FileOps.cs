@@ -901,11 +901,28 @@ namespace KillerShell.Services
             try
             {
                 if (!Directory.Exists(path)) File.Move(path, target);
-                else if (caseOnly) RenameFile(path, target, 0);   // Directory.Move refuses a change of capitals
+                else if (caseOnly) RecaseFolder(path, target);
                 else Directory.Move(path, target);
                 return null;
             }
             catch (Exception ex) { return ex.Message; }
+        }
+
+        private static void RecaseFolder(string path, string target)
+        {
+            RenameFile(path, target, 0);   // Directory.Move refuses a change of capitals
+            string dir = Path.GetDirectoryName(target)!, name = Path.GetFileName(target);
+            if (Array.Exists(Directory.GetDirectories(dir, name), found => string.Equals(Path.GetFileName(found), name, StringComparison.Ordinal))) return;
+
+            // FAT32 and exFAT call that done and keep the old capitals, so it goes by way of another name.
+            string aside = target + "." + Guid.NewGuid().ToString("N").Substring(0, 8);
+            RenameFile(target, aside, 0);
+            try { RenameFile(aside, target, 0); }
+            catch
+            {
+                RenameFile(aside, path, 0);
+                throw;
+            }
         }
 
         /// <summary>
