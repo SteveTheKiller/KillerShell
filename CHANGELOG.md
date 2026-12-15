@@ -30,10 +30,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In the Black theme, panes are lighter than the window behind them and menus are lighter than the panes. In the Light theme, the shadow where a pane has more to scroll is softer.
 
 ### Added
-- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose, with live previews, pinned programs, the clock and the system tray. Pick its edge, size and color, and hide the Windows taskbar if you like. Right-click the bar to auto-hide it, move it to another edge, or open Processes or its settings. `KillerShell.exe --restore-taskbar` brings the Windows one back.
+- Show the KillerShell taskbar, on the Taskbar tab in App Settings, puts a bar on each monitor you choose, with live previews, pinned programs, the clock and the system tray. Buttons group by program and drag into any order, and a full bar grows a second and third row. Pick its edge, size and color, for every monitor at once or each on its own, and hide the Windows taskbar if you like. Right-click the bar to auto-hide it, move it to another edge, or open Processes or its settings, and right-click a tray icon or the clock for its menu. The bar makes way for a full-screen app in front on its monitor. If the KillerShell taskbar is ended, an open KillerShell window brings the Windows taskbar and wallpaper back, and `KillerShell.exe --restore-taskbar` does it by hand.
 - Show the KillerShell desktop, on the same tab, puts your wallpaper and desktop icons on every monitor with KillerShell's theme and right-click menu. Icons stay where you drag them.
 - The KillerShell button on the taskbar opens a menu of every app on the PC, with search, pins, the Run box and the power buttons. The Windows key and Win+R can open KillerShell's own.
-- Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. A pane with one tab hides its tab row, and resting the pointer on that edge brings out a grip that works like the tab. The layout comes back at the next start when KillerShell remembers your tabs.
+- Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. Drag the gap between panes to size them. A pane with one tab hides its tab row, and resting the pointer on that edge brings out a grip that works like the tab. The layout comes back at the next start when KillerShell remembers your tabs.
 - Undo takes back a copy, move, rename, new folder or delete, up to the last 20, and redo does it again. Right-click the empty part of a folder for both. A permanent delete can't be undone.
 - PC Settings, with the other system tools, changes your monitors, sound devices and volume, power, network addresses, background, clock, time zone, date and time formats, startup programs and default apps in a tab. Windows asks you to confirm a new default app in its own settings.
 - Read a PDF, Word, Excel or text file in the details strip without opening it. Videos, PDFs and Office files show thumbnails too.
@@ -47,7 +47,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Eject, on the right-click menu of a USB drive, memory card, disc or disc image. If the drive is in use, KillerShell names the program that has it open when Windows says.
 - Drag email attachments, or files from a zip that's open in Explorer, into a folder. They are always copied.
 - Files in OneDrive and other synced folders are marked as online only, on this PC, always kept on this PC, or not synced yet.
-- Maximized windows carry the tabs in the title bar. Compact mode, on F11, slides the title bar and footer away and leaves the tabs.
+- Maximized windows carry the tabs in the title bar. Compact mode, on F11, slides the title bar and footer away and leaves the tabs, and the empty part of the tab row or icon rail moves the window.
 - The details view can show dimensions, duration, artist and date taken, and can group files by type or size.
 - Invert selection, on a folder's right-click menu, picks every file you hadn't selected.
 - Folder color, in App Settings, gives folder icons one of eight colors besides black, and Theme all windows, in the theme menu, sends a theme change to every open window.
