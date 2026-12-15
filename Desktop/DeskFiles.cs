@@ -30,7 +30,8 @@ namespace KillerShell.Desktop
             var items = new List<DeskItem>(places.Select(place => new DeskItem(PlaceMark + place, PathOf(place), "", true, place)));
             Add(mine, "", items);
             if (!SameFolder(mine, shared)) Add(shared, SharedMark, items);
-            return items;
+            // Icons are kept by name whatever its capitals, and a folder can be set to hold two that differ only by those.
+            return items.GroupBy(item => item.Key, StringComparer.OrdinalIgnoreCase).Select(same => same.First()).ToList();
         }
 
         private static void Add(string folder, string mark, List<DeskItem> items)

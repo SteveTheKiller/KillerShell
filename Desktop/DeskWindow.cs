@@ -198,6 +198,14 @@ namespace KillerShell.Desktop
         private int _painting;
 
         /// <summary>Asks Windows for this screen's wallpaper, and reads the picture only when it is another one.</summary>
+        // A picture on a share that is away, or one this account can't read, has no date to give.
+        internal static DateTime Stamp(string picture)
+        {
+            if (picture.Length == 0) return default;
+            try { return File.GetLastWriteTimeUtc(picture); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return default; }
+        }
+
         internal async void ShowWallpaper()
         {
             int turn = ++_painting;
@@ -205,7 +213,7 @@ namespace KillerShell.Desktop
             var (paper, stamp) = await Task.Run(() =>
             {
                 var paper = Wallpaper.Of(screen.Id);
-                return (paper, paper.Picture.Length == 0 ? default : File.GetLastWriteTimeUtc(paper.Picture));
+                return (paper, Stamp(paper.Picture));
             });
             var bounds = DesktopNative.Screens().Select(s => Pixels(s.Bounds)).ToList();
             var (here, all) = (Pixels(screen.Bounds), bounds.Aggregate(Pixels(screen.Bounds), Rect.Union));
