@@ -161,7 +161,10 @@ namespace KillerShell.Desktop
                 if (WaitHandle.WaitAny(new WaitHandle[] { exit, gone }) == 1 && !exit.WaitOne(0))
                 {
                     // The keeper crashed. Its replacement starts a bar of its own, so this one leaves.
-                    if (DesktopSession.Failures().Record()) DesktopSession.Start(image, takeOver: true);
+                    if (DesktopSession.Failures().Record())
+                    {
+                        if (!DesktopSession.Start(image, takeOver: true)) WindowsTaskbar.PutBack();
+                    }
                     else DesktopSession.GiveUp(image);
                 }
                 app.Dispatcher.BeginInvoke(new Action(() => app.Shutdown(0)));

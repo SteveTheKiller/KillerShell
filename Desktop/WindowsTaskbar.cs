@@ -74,13 +74,14 @@ namespace KillerShell.Desktop
         /// <summary>True when there is nothing left to put back.</summary>
         internal bool Restore()
         {
-            bool gone = _read(Gone) == "1";
+            bool gone = !string.IsNullOrEmpty(_read(Gone));
             if (gone) _look(TaskbarView.Clear);
             bool restored = Untuck();   // while there is nothing to see, so it comes back already in its place
             if (gone)
             {
-                _write(Gone, "");   // first, or a bar that is still running takes it away again
+                _write(Gone, "restoring");   // not "1", or a bar that is still running takes it away again
                 _look(TaskbarView.Back);
+                _write(Gone, "");            // only once it is solid, so a kill in between is finished later
             }
             return restored;
         }
@@ -184,7 +185,7 @@ namespace KillerShell.Desktop
         /// <summary>From an ordinary start, or after everything was asked to stop: puts back what a crash left
         /// hidden, unless a keeper or bar is running and still wants it so.</summary>
         internal static bool PutBackIfNobodyElseWill()
-            => (string.IsNullOrEmpty(App.GetSetting(Record)) && App.GetSetting(Gone) != "1" && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
+            => (string.IsNullOrEmpty(App.GetSetting(Record)) && string.IsNullOrEmpty(App.GetSetting(Gone)) && !WindowsDesktop.Real.IsHidden) || Alone(() => DesktopSession.IsRunning() || RestoreBoth());
 
         /// <summary>For as long as a KillerShell window is open: puts back what a keeper and bar that were ended left hidden.
         /// The wait comes first each time, for one that is starting beside this or replacing another.</summary>

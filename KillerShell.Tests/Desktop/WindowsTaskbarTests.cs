@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using KillerShell.Desktop;
 using Xunit;
@@ -57,6 +58,27 @@ public sealed class WindowsTaskbarTests
         // Another process, after a crash.
         Assert.True(explorer.Taskbar().Restore());
         Assert.Equal((false, original), (explorer.Away, explorer.State));
+    }
+
+    [Fact]
+    public void AKillBeforeItIsSolidAgainIsFinishedByTheNextRestore()
+    {
+        var settings = new Dictionary<string, string> { [WindowsTaskbar.Gone] = "1" };
+        int solid = 0;
+        bool killed = true;
+        WindowsTaskbar Taskbar() => new(() => Plain, _ => { }, () => 1,
+            name => settings.TryGetValue(name, out string value) ? value : null, (name, value) => settings[name] = value,
+            view =>
+            {
+                if (view != TaskbarView.Back) return;
+                if (killed) throw new InvalidOperationException("killed");
+                solid++;
+            });
+
+        Assert.Throws<InvalidOperationException>(() => Taskbar().Restore());
+        killed = false;
+        Assert.True(Taskbar().Restore());
+        Assert.Equal(1, solid);
     }
 
     [Fact]
