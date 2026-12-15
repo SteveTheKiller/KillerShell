@@ -608,6 +608,10 @@ namespace KillerShell.Services
                 }
             }
 
+            // Copying follows a link to its file, so the copy would not be what was asked to move.
+            if (DirectoryLink.IsLink(src))
+                throw new IOException("'" + src + "' is a link to another file and was not moved to a different drive.");
+
             // Keep the original identity alive and deny writes while the native copy opens it by name.
             using var source = OpenMoveSource(src, forDeletion: false);
             var identity = ReadMoveSourceIdentity(source, src);

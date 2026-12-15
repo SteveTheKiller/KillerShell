@@ -205,6 +205,20 @@ public sealed class FileMoveVolumeTests : IDisposable
         Assert.Equal("previous destination", File.ReadAllText(Destination));
     }
 
+    [Fact]
+    public void AFileLinkIsNotCarriedToAnotherDriveAndSaysWhy()
+    {
+        string link = Path.Combine(Path.GetDirectoryName(Source)!, "file-link.txt");
+        Assert.True(CreateSymbolicLink(link, Source, 0x2), "The fixture requires unprivileged symbolic links.");
+
+        var result = FileOps.CopyOrMove(new[] { link }, Target, true, _ => ConflictChoice.Replace,
+            _ => { }, CancellationToken.None, File.Replace, renameFile: (_, _, _) => throw CrossDevice());
+
+        Assert.Contains("is a link", Assert.Single(result.Failed).Error);
+        Assert.True(File.Exists(link));
+        Assert.False(File.Exists(Path.Combine(Target, "file-link.txt")));
+    }
+
     [Theory]
     [InlineData(5)]
     [InlineData(32)]
