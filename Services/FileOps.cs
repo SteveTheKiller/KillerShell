@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
 
 namespace KillerShell.Services
 {
@@ -75,6 +76,9 @@ namespace KillerShell.Services
         /// wants to select/scroll to what actually landed needs the real name, not a guess.
         /// </summary>
         public readonly List<string> SucceededTargets = [];
+
+        /// <summary>Published copies whose sources could not be removed, with any preserved prior destination.</summary>
+        public readonly List<(string Source, string Destination, string? Backup)> PartialMoves = [];
 
         /// <summary>What a copy or move did, in order, for taking it back (FileUndo.cs). One that failed or was canceled partway lists what it got done.</summary>
         internal readonly List<FileChange> Changes = [];
@@ -262,13 +266,17 @@ namespace KillerShell.Services
             try { work = Plan(sources, targetDir, move, dirsToCreate, result, ct, directoryTarget); }
             catch (OperationCanceledException) { result.Canceled = true; return result; }
 
+            var confirmedDirectories = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             foreach (var (from, to) in dirsToCreate)
             {
                 try
                 {
-                    if (Directory.Exists(to)) continue;   // merged into, and not ours to take away again
-                    Directory.CreateDirectory(to);
-                    result.Changes.Add(FileChange.Made(move ? from : "", to));
+                    if (!Directory.Exists(to))
+                    {
+                        Directory.CreateDirectory(to);
+                        result.Changes.Add(FileChange.Made(move ? from : "", to));
+                    }
+                    if (move) confirmedDirectories[from] = to;
                 }
                 catch (Exception ex) { result.Failed.Add((to, ex.Message)); }
             }
@@ -301,8 +309,8 @@ namespace KillerShell.Services
                     ct.ThrowIfCancellationRequested();
                     bool replaces = File.Exists(target);
                     if (item.IsLink) MoveLink(item.Source, target);
-                    else if (move) MoveFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
-                    else      CopyFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile);
+                    else if (move) MoveFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile, result);
+                    else DeleteBackup(CopyFile(item.Source, target, ref progress, onProgress, ct, replace, renameFile));
                     result.Succeeded++;
                     result.SucceededTargets.Add(target);
                     result.Changes.Add(move ? FileChange.Moved(item.Source, target, item.IsLink, replaces) : FileChange.Copied(item.Source, target, replaces));
@@ -314,8 +322,8 @@ namespace KillerShell.Services
                 onProgress(progress);
             }
 
-            // A move leaves the source directory tree standing once its files are gone.
-            if (move) RemoveEmptySourceDirs(sources);
+            if (move)
+                foreach (string source in sources) PruneEmpty(source, confirmedDirectories);
 
             return result;
         }
@@ -375,6 +383,7 @@ namespace KillerShell.Services
                     result.Skipped += merged.Skipped;
                     result.Failed.AddRange(merged.Failed);
                     result.SucceededTargets.AddRange(merged.SucceededTargets);
+                    result.PartialMoves.AddRange(merged.PartialMoves);
                     result.Changes.AddRange(merged.Changes);
                     if (merged.Canceled) { result.Canceled = true; return true; }
                     continue;
@@ -394,6 +403,7 @@ namespace KillerShell.Services
                     result.Skipped += copied.Skipped;
                     result.Failed.AddRange(copied.Failed);
                     result.SucceededTargets.AddRange(copied.SucceededTargets);
+                    result.PartialMoves.AddRange(copied.PartialMoves);
                     result.Changes.AddRange(copied.Changes);
                     if (copied.Canceled) { result.Canceled = true; return true; }
                 }
@@ -404,22 +414,24 @@ namespace KillerShell.Services
         }
 
         /// <summary>
-        /// Puts something that was moved or renamed back under its old name, which the caller has checked is free. A folder only
-        /// ever moved by a rename, so it goes back by one.
+        /// Puts something that was moved or renamed back under its old name without replacing an occupant.
+        /// A folder only ever moved by a rename, so it goes back by one.
         /// </summary>
         internal static void MoveBack(string path, string oldPath, bool folder, ref FileOpProgress progress,
-                                      Action<FileOpProgress> onProgress, CancellationToken ct)
+                                      Action<FileOpProgress> onProgress, CancellationToken ct, FileOpResult? result = null,
+                                      Action<string, string, uint>? renameFile = null)
         {
             if (folder && string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) RenameFile(path, oldPath, 0);   // Directory.Move refuses a change of capitals
             else if (folder) Directory.Move(path, oldPath);
             else if (string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) File.Move(path, oldPath);
-            else MoveFile(path, oldPath, ref progress, onProgress, ct);
+            else MoveFile(path, oldPath, ref progress, onProgress, ct, renameFile: renameFile, result: result, undoing: true);
         }
 
-        private static void CopyFile(string src, string dst, ref FileOpProgress progress,
+        private static string? CopyFile(string src, string dst, ref FileOpProgress progress,
                                      Action<FileOpProgress> onProgress, CancellationToken ct,
                                      Action<string, string, string?>? replace = null,
-                                     Action<string, string, uint>? renameFile = null)
+                                     Action<string, string, uint>? renameFile = null,
+                                     bool replaceExisting = true, MoveSourceIdentity? expectedSource = null)
         {
             string temp = Path.Combine(Path.GetDirectoryName(dst) ?? string.Empty,
                                        ".KillerShell-copy-" + Guid.NewGuid().ToString("N") + ".tmp");
@@ -433,12 +445,21 @@ namespace KillerShell.Services
                 var sinceReport = System.Diagnostics.Stopwatch.StartNew();
                 FileOpProgress current = progress;
                 Exception? callbackError = null;
+                IntPtr verifiedHandle = IntPtr.Zero;
+                uint verifiedStream = 0;
                 CopyProgressRoutine callback = (total, transferred, streamSize, streamTransferred,
                     streamNumber, reason, sourceHandle, targetHandle, data) =>
                 {
                     if (ct.IsCancellationRequested) return 1;
                     try
                     {
+                        if (expectedSource is { } identity && (sourceHandle != verifiedHandle || streamNumber != verifiedStream))
+                        {
+                            using var actualSource = new SafeFileHandle(sourceHandle, ownsHandle: false);
+                            VerifyMoveSource(actualSource, identity, src);
+                            verifiedHandle = sourceHandle;
+                            verifiedStream = streamNumber;
+                        }
                         // The manifest counts the main stream. CopyFileEx also copies named
                         // streams, including Windows download provenance, without inflating it.
                         long copied = Math.Min(size, transferred);
@@ -464,19 +485,23 @@ namespace KillerShell.Services
                 if (callbackError != null) throw callbackError;
                 ct.ThrowIfCancellationRequested();
                 if (!copiedFile) throw new IOException(new Win32Exception(error).Message);
+                if (expectedSource.HasValue && verifiedHandle == IntPtr.Zero)
+                    throw new IOException($"Could not verify the file copied from '{src}'.");
                 progress.BytesDone = initialBytes + size;
 
                 ct.ThrowIfCancellationRequested();
                 // Copies were writable before native stream preservation. Keep that behavior:
                 // File.Replace needs write access to staging even when the source is read-only.
                 File.SetAttributes(temp, File.GetAttributes(temp) & ~FileAttributes.ReadOnly);
-                if (File.Exists(dst))
+                if (replaceExisting && File.Exists(dst))
                 {
                     keepRecovery = true;
-                    ReplaceFileWithRecovery(temp, dst, replace);
+                    string backup = ReplaceFileWithRecovery(temp, dst, replace);
                     keepRecovery = false;
+                    return backup;
                 }
-                else (renameFile ?? RenameFile)(temp, dst, 0);
+                (renameFile ?? RenameFile)(temp, dst, 0);
+                return null;
             }
             finally
             {
@@ -488,7 +513,7 @@ namespace KillerShell.Services
             }
         }
 
-        private static void ReplaceFileWithRecovery(string incoming, string destination,
+        private static string ReplaceFileWithRecovery(string incoming, string destination,
                                                       Action<string, string, string?>? replace)
         {
             string backup = destination + ".KillerShell-backup-" + Guid.NewGuid().ToString("N");
@@ -501,8 +526,14 @@ namespace KillerShell.Services
                 throw new IOException($"Replacement failed. Destination: {destination}. Incoming: {incoming}. Backup: {backup}. "
                     + ex.Message + (restoration == null ? "" : " Recovery failed: " + restoration.Message), ex);
             }
-            // Publication succeeded. Backup cleanup must not turn a completed move into failure.
-            try { File.Delete(backup); } catch { }
+            return backup;
+        }
+
+        private static void DeleteBackup(string? backup)
+        {
+            // Backup cleanup must not turn a completed operation into failure.
+            if (backup != null)
+                try { File.Delete(backup); } catch { }
         }
 
         private delegate uint CopyProgressRoutine(long total, long transferred, long streamSize,
@@ -532,7 +563,9 @@ namespace KillerShell.Services
         private static void MoveFile(string src, string dst, ref FileOpProgress progress,
                                      Action<FileOpProgress> onProgress, CancellationToken ct,
                                      Action<string, string, string?>? replace = null,
-                                     Action<string, string, uint>? renameFile = null)
+                                     Action<string, string, uint>? renameFile = null,
+                                     FileOpResult? result = null,
+                                     bool undoing = false)
         {
             // Same volume: a rename, instantaneous whatever the size. Different volume: there is
             // no such thing as a cross-volume move, so it is a copy followed by a delete, and the
@@ -543,7 +576,7 @@ namespace KillerShell.Services
                 ct.ThrowIfCancellationRequested();
                 try
                 {
-                    if (File.Exists(dst))
+                    if (!undoing && File.Exists(dst))
                     {
                         FileAttributes incomingAttributes = File.GetAttributes(src);
                         bool readOnly = (incomingAttributes & FileAttributes.ReadOnly) != 0;
@@ -551,7 +584,7 @@ namespace KillerShell.Services
                         try
                         {
                             if (readOnly) File.SetAttributes(src, incomingAttributes & ~FileAttributes.ReadOnly);
-                            ReplaceFileWithRecovery(src, dst, replace);
+                            DeleteBackup(ReplaceFileWithRecovery(src, dst, replace));
                             published = true;
                         }
                         finally
@@ -575,14 +608,98 @@ namespace KillerShell.Services
                 }
             }
 
-            CopyFile(src, dst, ref progress, onProgress, ct, replace, renameFile);
-            ct.ThrowIfCancellationRequested();
-            try { File.Delete(src); }
+            // Keep the original identity alive and deny writes while the native copy opens it by name.
+            using var source = OpenMoveSource(src, forDeletion: false);
+            var identity = ReadMoveSourceIdentity(source, src);
+            string? backup = CopyFile(src, dst, ref progress, onProgress, ct, replace, renameFile,
+                replaceExisting: !undoing, expectedSource: identity);
+            if (ct.IsCancellationRequested)
+            {
+                NotePartialMove(result, src, dst, backup, undoing);
+                ct.ThrowIfCancellationRequested();
+            }
+            try { DeleteVerifiedMoveSource(src, identity); }
             catch (Exception ex)
             {
-                throw new IOException("Copied to '" + dst + "' but could not remove source '" + src + "': " + ex.Message, ex);
+                NotePartialMove(result, src, dst, backup, undoing);
+                string recovery = backup == null ? "" : $" Previous destination preserved at '{backup}'.";
+                throw new IOException($"Copied to '{dst}' but could not remove source '{src}': {ex.Message}{recovery}", ex);
+            }
+            DeleteBackup(backup);
+        }
+
+        private static void NotePartialMove(FileOpResult? result, string source, string destination, string? backup, bool undoing)
+        {
+            if (result == null) return;
+            result.PartialMoves.Add((source, destination, backup));
+            if (!undoing) result.Changes.Add(FileChange.Copied(source, destination, replaced: backup != null));
+        }
+
+        private static SafeFileHandle OpenMoveSource(string path, bool forDeletion)
+        {
+            const uint readData = 0x0001, readAttributes = 0x0080, deleteAccess = 0x00010000;
+            const uint openExisting = 3, openReparsePoint = 0x00200000;
+            uint access = readAttributes | (forDeletion ? deleteAccess : readData);
+            FileShare share = forDeletion ? FileShare.Read : FileShare.Read | FileShare.Delete;
+            var handle = CreateFile(path, access, share, IntPtr.Zero, openExisting, openReparsePoint, IntPtr.Zero);
+            if (!handle.IsInvalid) return handle;
+
+            var error = new Win32Exception(Marshal.GetLastWin32Error());
+            handle.Dispose();
+            throw new IOException($"Cannot open source '{path}': {error.Message}", error);
+        }
+
+        private static void DeleteVerifiedMoveSource(string path, MoveSourceIdentity expected)
+        {
+            using var source = OpenMoveSource(path, forDeletion: true);
+            VerifyMoveSource(source, expected, path);
+            const int fileDispositionInfo = 4;
+            byte deleteFile = 1;
+            if (!SetFileInformationByHandle(source, fileDispositionInfo, ref deleteFile, sizeof(byte)))
+            {
+                var error = new Win32Exception(Marshal.GetLastWin32Error());
+                throw new IOException($"Cannot delete source '{path}': {error.Message}", error);
             }
         }
+
+        private static void VerifyMoveSource(SafeFileHandle handle, MoveSourceIdentity expected, string path)
+        {
+            if (ReadMoveSourceIdentity(handle, path) != expected)
+                throw new IOException($"Source '{path}' changed during the move.");
+        }
+
+        private static MoveSourceIdentity ReadMoveSourceIdentity(SafeFileHandle handle, string path)
+        {
+            const int fileIdInfo = 18;
+            if (!handle.IsInvalid && GetFileInformationByHandleEx(handle, fileIdInfo, out var identity,
+                (uint)Marshal.SizeOf<MoveSourceIdentity>()) && (identity.Low != 0 || identity.High != 0))
+                return identity;
+
+            throw new IOException($"Cannot verify the identity of source '{path}'.");
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private record struct MoveSourceIdentity
+        {
+            internal ulong Volume, Low, High;
+        }
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern SafeFileHandle CreateFile(string path, uint access, FileShare share, IntPtr security,
+            uint disposition, uint flags, IntPtr template);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass,
+            out MoveSourceIdentity information, uint size);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool SetFileInformationByHandle(SafeFileHandle handle, int infoClass,
+            ref byte information, uint size);
 
         /// <summary>
         /// Moves a junction or directory symlink as the link. Same volume is a rename of the link
@@ -600,30 +717,15 @@ namespace KillerShell.Services
         // ProjFS, container layers) is copied and moved like any other (DirectoryLink.cs).
         private static bool IsLink(string dir) => DirectoryLink.IsLink(dir);
 
-        private static void RemoveEmptySourceDirs(IEnumerable<string> sources)
-        {
-            foreach (string s in sources)
-            {
-                if (!Directory.Exists(s) || IsLink(s)) continue;
-                try
-                {
-                    // Only if genuinely empty. A directory still holding a file that failed to
-                    // move must survive, or the failure becomes data loss.
-                    if (Directory.GetFileSystemEntries(s).Length == 0) Directory.Delete(s);
-                    else PruneEmpty(s);
-                }
-                catch { }
-            }
-        }
-
-        private static void PruneEmpty(string dir)
+        private static void PruneEmpty(string dir, Dictionary<string, string> confirmedDirectories)
         {
             try
             {
-                // Never through a link: an empty folder on the far side of a junction is not ours.
-                if (IsLink(dir)) return;
+                // A failed destination and everything still below it must stay at the source.
+                if (!confirmedDirectories.TryGetValue(dir, out string target) || !Directory.Exists(target)
+                    || IsLink(dir)) return;
                 foreach (var d in Directory.EnumerateDirectories(dir))
-                    if (!IsLink(d)) PruneEmpty(d);
+                    PruneEmpty(d, confirmedDirectories);
                 if (Directory.GetFileSystemEntries(dir).Length == 0) Directory.Delete(dir);
             }
             catch { }

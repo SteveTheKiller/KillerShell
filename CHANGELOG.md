@@ -8,7 +8,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 1.8.0 adds a KillerShell taskbar and desktop you can turn on, panes you tile by dragging tabs, undo for file operations, document previews, and a PC Settings tab.
 
+### Security
+
+- Administrator saves require a fresh confirmation of the destination and verified content. The save helper refuses legacy silent requests and only writes existing local files it can safely identify.
+
 ### Fixed
+- Moving folders no longer removes empty source folders when their destinations could not be created. Interrupted cross-volume moves retain recovery copies and report where they are.
+- Extracting an archive preserves folders created by another program while extraction is running. Folders named with an archive extension open normally.
+- Undo checks that a moved item is still the same file or folder, keeps failed items available for retry, and avoids overwriting an occupied original path.
+- A slow network sign-in no longer overrides a later navigation. Leaving an archive stops its background listing.
 - A whole drive or network share can't be deleted, cut, moved or renamed from a file list. Deleting a mapped drive from This PC would have erased everything on it.
 - Opening a OneDrive folder or searching inside its files no longer downloads the online-only ones.
 - Uninstalling no longer fails when a KillerShell window closes just as the uninstaller checks for open ones.

@@ -24,8 +24,7 @@ namespace KillerShell.Tests.Services
             {
                 File.WriteAllText(target, "original");
                 File.SetAttributes(target, FileAttributes.ReadOnly);
-                string staged = Path.Combine(root, "staged.bin");
-                File.WriteAllText(staged, "replacement");
+                string payload = ElevatedSave.PayloadPrefix + Guid.NewGuid().ToString("N");
                 string pipeName = "KillerShell-save-" + Guid.NewGuid().ToString("N");
                 using var server = new NamedPipeServerStream(pipeName, PipeDirection.InOut, 1,
                     PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
@@ -75,8 +74,7 @@ namespace KillerShell.Tests.Services
                 {
                     UseShellExecute = false,
                     CreateNoWindow = true,
-                    Arguments = "--elevated-save \"" + staged + "\" \"" + target + "\" "
-                        + VerifiedFile.Sha256(File.ReadAllBytes(staged)) + " " + pipeName
+                    Arguments = "--elevated-save " + payload + " \"" + target + "\" invalid " + pipeName + " -"
                 })!;
                 Assert.True(helper.WaitForExit(15000), "The windowless helper did not exit.");
                 Assert.Equal(1, helper.ExitCode);
@@ -84,7 +82,7 @@ namespace KillerShell.Tests.Services
                 await connected;
                 Assert.Same(response, await Task.WhenAny(response, Task.Delay(3000)));
                 string diagnostic = await response;
-                Assert.Contains(target, diagnostic);
+                Assert.NotEmpty(diagnostic);
                 Assert.Equal("original", File.ReadAllText(target));
             }
             finally
@@ -95,10 +93,9 @@ namespace KillerShell.Tests.Services
         }
 
         [Theory]
-        [InlineData(false, false)]
-        [InlineData(true, false)]
-        [InlineData(false, true)]
-        public async Task ProductionReceiverHandlesActualHelperSuccessFailureAndHashRefusal(bool readOnly, bool swapped)
+        [InlineData(false)]
+        [InlineData(true)]
+        public void LegacySaveRefusesCallerChosenSourceEvenWithMatchingHash(bool includeResponseAndBaseline)
         {
             string root = Path.Combine(Path.GetTempPath(), "KillerShell.Tests", Guid.NewGuid().ToString("N"));
             Directory.CreateDirectory(root);
@@ -106,24 +103,19 @@ namespace KillerShell.Tests.Services
             try
             {
                 File.WriteAllText(target, "original");
-                if (readOnly) File.SetAttributes(target, FileAttributes.ReadOnly);
                 string staged = Path.Combine(root, "staged.bin");
                 File.WriteAllText(staged, "replacement");
                 string hash = VerifiedFile.Sha256(File.ReadAllBytes(staged));
-                if (swapped) File.WriteAllText(staged, "changed payload");
                 using var reply = new ElevatedSaveResponse();
                 using var helper = Process.Start(new ProcessStartInfo(typeof(VerifiedFile).Assembly.Location)
                 {
                     UseShellExecute = false, CreateNoWindow = true,
-                    Arguments = "--elevated-save \"" + staged + "\" \"" + target + "\" " + hash + " " + reply.Name
+                    Arguments = "--elevated-save \"" + staged + "\" \"" + target + "\" " + hash
+                        + (includeResponseAndBaseline ? " " + reply.Name + " " + VerifiedFile.Sha256(File.ReadAllBytes(target)) : "")
                 })!;
                 Assert.True(helper.WaitForExit(15000), "The windowless helper did not exit.");
-                Assert.Equal(readOnly || swapped ? 1 : 0, helper.ExitCode);
-                string? diagnostic = await reply.ReadAfterExitAsync();
-                Assert.NotNull(diagnostic);
-                if (readOnly) Assert.Contains(target, diagnostic!);
-                else Assert.Empty(diagnostic!);
-                Assert.Equal(readOnly || swapped ? "original" : "replacement", File.ReadAllText(target));
+                Assert.Equal("original", File.ReadAllText(target));
+                Assert.Equal(1, helper.ExitCode);
             }
             finally
             {

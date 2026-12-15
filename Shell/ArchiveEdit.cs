@@ -343,7 +343,7 @@ namespace KillerShell.Shell
                 RefreshDemoArchiveListing(tab);
                 return;
             }
-            string zipPath = FreeName(proposed);
+            string zipPath = ArchiveProvider.FreeName(proposed);
             if (extension != ".zip")
             {
                 var created = FileOpDialog.RewriteArchive(this,
@@ -382,9 +382,8 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// Extracts each selected archive beside itself. "To folder" makes a new folder named
-        /// after the archive. "Here" extracts into a hidden staging folder first and then moves
-        /// each top-level item out, so a failure partway never leaves half an archive mixed in
-        /// with the files already there, and an existing name is never overwritten.
+        /// after the archive. "Here" moves each top-level item beside the archive. Both extract
+        /// into a private staging folder and preserve any existing names when publishing.
         /// </summary>
         private void ExtractArchives(bool intoOwnFolder)
         {
@@ -411,50 +410,37 @@ namespace KillerShell.Shell
                 string? parent = System.IO.Path.GetDirectoryName(archive);
                 if (string.IsNullOrEmpty(parent)) continue;
 
-                string dest = intoOwnFolder
-                    ? FreeName(System.IO.Path.Combine(parent, ArchiveStem(archive)), folder: true)
-                    : System.IO.Path.Combine(parent, ".ksextract-" + Guid.NewGuid().ToString("N")[..8]);
-
-                if (!intoOwnFolder)
+                string? folderName = intoOwnFolder ? ArchiveStem(archive) : null;
+                ArchiveProvider.PendingExtraction? pending = null;
+                try
                 {
-                    // Hidden so the listing does not flash a staging folder while it fills.
-                    try
+                    var r = FileOpDialog.RewriteArchive(this, (_, ct) =>
                     {
-                        var stage = System.IO.Directory.CreateDirectory(dest);
-                        stage.Attributes |= System.IO.FileAttributes.Hidden;
-                    }
-                    catch (Exception ex)
+                        pending = ArchiveProvider.StageExtraction(archive, parent!, folderName, ct, out string? error);
+                        return pending != null
+                            ? new ArchiveWriteResult { Ok = true }
+                            : new ArchiveWriteResult
+                            {
+                                ErrorKey = "Str_Status_ArchiveExtractFailed",
+                                ErrorDetail = error == null ? null : LocReason(error),
+                            };
+                    }, "Str_Status_ArchiveExtracting");
+
+                    if (!r.Ok)
                     {
-                        SetTabStatusKey(tab, "Str_Status_ArchiveExtractFailed", System.IO.Path.GetFileName(archive), ex.Message);
+                        SetTabStatusKey(tab, r.ErrorKey ?? "Str_Status_ArchiveExtractFailed",
+                                        System.IO.Path.GetFileName(archive), r.ErrorDetail ?? string.Empty);
                         return;
                     }
+
+                    landed = pending!.Publish();
                 }
-
-                var r = FileOpDialog.RewriteArchive(this, (_, ct) =>
+                catch (Exception ex)
                 {
-                    var res = new ArchiveWriteResult();
-                    if (ArchiveProvider.ExtractAll(archive, dest, ct, out string? error))
-                    {
-                        ct.ThrowIfCancellationRequested();
-                        res.Ok = true;
-                    }
-                    else { res.ErrorKey = "Str_Status_ArchiveExtractFailed"; res.ErrorDetail = error == null ? null : LocReason(error); }
-                    return res;
-                }, "Str_Status_ArchiveExtracting");
-
-                if (r.Ok && !intoOwnFolder) r = MoveOutOfStage(dest, parent!);
-
-                if (!r.Ok)
-                {
-                    // Whatever was half-written is removed: a partial extraction is worse than
-                    // none, because it looks finished.
-                    try { if (System.IO.Directory.Exists(dest)) System.IO.Directory.Delete(dest, recursive: true); } catch { }
-                    SetTabStatusKey(tab, r.ErrorKey ?? "Str_Status_ArchiveExtractFailed",
-                                    System.IO.Path.GetFileName(archive), r.ErrorDetail ?? string.Empty);
+                    SetTabStatusKey(tab, "Str_Status_ArchiveExtractFailed", System.IO.Path.GetFileName(archive), ex.Message);
                     return;
                 }
-
-                landed = intoOwnFolder ? System.IO.Path.GetFileName(dest) : parent;
+                finally { pending?.Dispose(); }
             }
 
             if (landed != null) SetTabStatusKey(tab, "Str_Status_ArchiveExtracted", landed);
@@ -466,31 +452,6 @@ namespace KillerShell.Shell
                 _ = NavigateTo(tab.CurrentFolder!, record: false);
         }
 
-        /// <summary>Moves every top-level item out of a staging folder into
-        /// <paramref name="parent"/>, renaming any that would collide, then removes the stage.</summary>
-        private static ArchiveWriteResult MoveOutOfStage(string stage, string parent)
-        {
-            var res = new ArchiveWriteResult();
-            try
-            {
-                foreach (string item in System.IO.Directory.GetFileSystemEntries(stage))
-                {
-                    bool isFolder = System.IO.Directory.Exists(item);
-                    string target = FreeName(System.IO.Path.Combine(parent, System.IO.Path.GetFileName(item)), isFolder);
-                    if (isFolder) System.IO.Directory.Move(item, target);
-                    else System.IO.File.Move(item, target);
-                }
-                System.IO.Directory.Delete(stage, recursive: true);
-                res.Ok = true;
-            }
-            catch (Exception ex)
-            {
-                res.ErrorKey = "Str_Status_ArchiveExtractFailed";
-                res.ErrorDetail = ex.Message;
-            }
-            return res;
-        }
-
         /// <summary>The archive's name without its archive extension, so "logs.tar.gz" extracts
         /// to "logs" rather than "logs.tar".</summary>
         private static string ArchiveStem(string archive)
@@ -499,23 +460,6 @@ namespace KillerShell.Shell
             if (name.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase)) return name[..^7];
             string stem = System.IO.Path.GetFileNameWithoutExtension(name);
             return stem.Length == 0 ? name : stem;
-        }
-
-        /// <summary>"report.zip" -> "report (2).zip" when the name is taken, numbering the way
-        /// Explorer and FileOps do. A folder keeps its whole name, dots included.</summary>
-        private static string FreeName(string path, bool folder = false)
-        {
-            if (!System.IO.File.Exists(path) && !System.IO.Directory.Exists(path)) return path;
-            string dir  = System.IO.Path.GetDirectoryName(path) ?? string.Empty;
-            string stem = folder ? System.IO.Path.GetFileName(path) : System.IO.Path.GetFileNameWithoutExtension(path);
-            string ext  = folder ? string.Empty : path.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase)
-                ? ".tar.gz" : System.IO.Path.GetExtension(path);
-            if (!folder && ext == ".tar.gz") stem = System.IO.Path.GetFileName(path)[..^7];
-            int n = 2;
-            string candidate;
-            do { candidate = System.IO.Path.Combine(dir, stem + " (" + n++ + ")" + ext); }
-            while (System.IO.File.Exists(candidate) || System.IO.Directory.Exists(candidate));
-            return candidate;
         }
 
         // ── Shared plumbing ──────────────────────────────────────

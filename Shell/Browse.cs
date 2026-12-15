@@ -76,6 +76,12 @@ namespace KillerShell.Shell
         {
             if (string.IsNullOrWhiteSpace(folder)) return;
 
+            // A sign-in can wait while another request navigates this same pane.
+            var pane = Pane;
+            var tab = _active;
+            var current = pane.NavigationRequests.Begin(() => ReferenceEquals(tab, pane.Active)
+                && (behind || ReferenceEquals(Pane, pane)), backgroundRefresh);
+
             // This PC is a listing, not a directory, so it skips the path checks entirely.
             bool thisPc = IsThisPc(folder);
 
@@ -113,15 +119,13 @@ namespace KillerShell.Shell
                 if (!DemoMode && !Directory.Exists(folder))
                 {
                     // A share may only want an account. Asked when you go there, never for a refresh or a restored tab.
-                    var asking = _active;
                     bool opens = record && await SignedInFor(folder);   // NetworkView.cs
-                    if (!opens) SetTabStatusKey(asking, "Str_Status_BadPath", folder);
-                    if (!opens || !ReferenceEquals(asking, _active)) return;
+                    if (!current()) return;
+                    if (!opens) SetTabStatusKey(tab, "Str_Status_BadPath", folder);
+                    if (!opens) return;
                 }
             }
 
-            var pane = Pane;
-            var tab = _active;
             bool quiet =backgroundRefresh && tab.IsBrowsing
                          && string.Equals(tab.CurrentFolder, folder, StringComparison.Ordinal)
                          && tab.StatusKey != "Str_Status_Listing";
@@ -241,7 +245,7 @@ namespace KillerShell.Shell
                 {
                     var listed = await Task.Run(() =>
                     {
-                        var rows = Services.ArchiveProvider.List(capturedArc, capturedEntry, out string? err);
+                        var rows = Services.ArchiveProvider.List(capturedArc, capturedEntry, out string? err, ct);
                         return (rows, err);
                     }, ct);
                     archiveError = listed.err;

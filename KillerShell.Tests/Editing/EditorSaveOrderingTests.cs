@@ -87,13 +87,14 @@ public static class EditorSaveOrderingScenario
                     Assert.Equal("Str_Ed_SaveFailed", owner.StatusKey);
                     Assert.True(editor.Dirty);
                     Directory.Delete(path);
+                    File.WriteAllText(path, "original");
                 }
                 string Q(string value) => "'" + value.Replace("'", "''") + "'";
                 string script = "$ErrorActionPreference='Stop'; try { " +
                     "[Reflection.Assembly]::LoadFrom(" + Q(typeof(MainWindow).Assembly.Location) + ") | Out-Null; " +
                     "[Reflection.Assembly]::LoadFrom(" + Q(typeof(EditorSaveOrderingScenario).Assembly.Location) + ") | Out-Null; " +
                     "[KillerShell.Tests.Editing.EditorSaveOrderingScenario]::Publish(" +
-                    string.Join(",", arguments.Skip(command + 1).Take(4)
+                    string.Join(",", arguments.Skip(command + 1).Take(5)
                         .Concat(new[] { gate, Path.Combine(root, "done-" + launches) }).Select(Q)) + "); exit 0 " +
                     "} catch { [Console]::Error.WriteLine($_); exit 1 }";
                 var child = Process.Start(new ProcessStartInfo
@@ -129,6 +130,7 @@ public static class EditorSaveOrderingScenario
             if (scenario == "path-changed")
             {
                 finalPath = Path.Combine(root, "save-as.txt");
+                File.WriteAllText(finalPath, "original");
                 editor.AdoptPath(finalPath, editor.CurrentEncoding);
             }
             KillerShell.Editing.EditorControl? otherEditor = null;
@@ -204,7 +206,8 @@ public static class EditorSaveOrderingScenario
         }
     }
 
-    public static void Publish(string staged, string target, string hash, string response, string gate, string completed)
+    public static void Publish(string pipe, string target, string hash, string response, string baseline,
+        string gate, string completed)
     {
         var watch = Stopwatch.StartNew();
         while (gate.Length > 0 && !File.Exists(gate))
@@ -212,10 +215,14 @@ public static class EditorSaveOrderingScenario
             if (watch.Elapsed > TimeSpan.FromSeconds(15)) throw new TimeoutException("The first helper was not released.");
             System.Threading.Thread.Sleep(20);
         }
-        bool copied = VerifiedFile.TryCopy(staged, hash, target, out string error);
-        File.WriteAllText(completed, "done");
-        ElevatedSaveResponse.Send(response, error);
-        if (!copied) throw new IOException(error);
+        string error = string.Empty;
+        try { ElevatedSave.ReviewAndSave(pipe, target, hash, baseline, _ => true); }
+        catch (Exception ex) { error = ex.Message; throw; }
+        finally
+        {
+            File.WriteAllText(completed, "done");
+            ElevatedSaveResponse.Send(response, error);
+        }
     }
 
     private static void PumpUntil(Func<bool> done)

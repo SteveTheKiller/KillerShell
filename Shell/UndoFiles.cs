@@ -45,7 +45,10 @@ namespace KillerShell.Shell
             await ListAgain(places);      // RecycleBinView.cs
 
             if (result.Failed.Count > 0)
+            {
                 SetTabStatusKey(tab, redo ? "Str_Status_RedoPartly" : "Str_Status_UndoPartly", result.Succeeded.ToString("N0"), result.Failed.Count.ToString("N0"));
+                ShowPartialMoves(result);
+            }
             else ReportResult(result, tab);
         }
     }

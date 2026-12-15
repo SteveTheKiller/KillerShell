@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading;
+using Microsoft.Win32.SafeHandles;
 
 namespace KillerShell.Services
 {
@@ -13,8 +15,15 @@ namespace KillerShell.Services
     /// <param name="Replaced">Something else was there and is gone, so this can't be undone.</param>
     internal sealed record FileChange(ChangeKind Kind, string From, string To, bool IsFolder, bool Replaced = false, long Size = 0, DateTime TimeUtc = default)
     {
-        internal static FileChange Made(string from, string folder) => new(ChangeKind.Made, from, folder, true);
-        internal static FileChange Moved(string from, string to, bool folder, bool replaced = false) => new(ChangeKind.Moved, from, to, folder, replaced);
+        private MovedIdentity? DestinationIdentity { get; init; }
+
+        internal static FileChange Made(string from, string folder) =>
+            new(ChangeKind.Made, from, folder, true) { DestinationIdentity = Identify(folder) };
+
+        internal static FileChange Moved(string from, string to, bool folder, bool replaced = false) =>
+            new(ChangeKind.Moved, from, to, folder, replaced) { DestinationIdentity = replaced ? null : Identify(to) };
+
+        internal bool HasSameDestinationIdentity() => DestinationIdentity is { } identity && Identify(To) == identity;
         internal static FileChange Recycled(string path, DateTime sinceUtc) => new(ChangeKind.Recycled, path, "", false, TimeUtc: sinceUtc);
         /// <summary>An empty folder that was taken away for good, since there is nothing in it to keep.</summary>
         internal static FileChange Removed(string folder) => new(ChangeKind.Removed, folder, "", true);
@@ -31,6 +40,42 @@ namespace KillerShell.Services
             var now = new FileInfo(To);
             return now.Exists && now.Length == Size && now.LastWriteTimeUtc == TimeUtc;
         }
+
+        private readonly record struct MovedIdentity(ulong Volume, ulong IdLow, ulong IdHigh);
+
+        private static MovedIdentity? Identify(string path)
+        {
+            const uint readAttributes = 0x80;
+            const uint openExisting = 3;
+            const uint backupSemantics = 0x02000000;
+            const uint openReparsePoint = 0x00200000;
+            const int fileIdInfo = 18;
+            // Query metadata on files and directories, including a link itself when the move carried one.
+            using var handle = CreateFile(path, readAttributes, FileShare.ReadWrite | FileShare.Delete, IntPtr.Zero,
+                openExisting, backupSemantics | openReparsePoint, IntPtr.Zero);
+            if (handle.IsInvalid || !GetFileInformationByHandleEx(handle, fileIdInfo, out var info,
+                (uint)Marshal.SizeOf<FileIdentityInformation>()) || (info.IdLow == 0 && info.IdHigh == 0))
+                return null;
+
+            return new MovedIdentity(info.Volume, info.IdLow, info.IdHigh);
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct FileIdentityInformation
+        {
+            // FILE_ID_INFO carries the full 128-bit identifier used by ReFS.
+            internal ulong Volume, IdLow, IdHigh;
+        }
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern SafeFileHandle CreateFile(string path, uint access, FileShare share, IntPtr security,
+            uint disposition, uint flags, IntPtr template);
+
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass, out FileIdentityInformation info, uint size);
     }
 
     internal enum UndoKind { Copy, Move, Rename, NewFolder, NewFile, Delete }
@@ -66,10 +111,10 @@ namespace KillerShell.Services
             return step;
         }
 
-        /// <summary>Files away an undo or a redo that ran: what it did can be taken back the other way, and what it was stopped before can still be done.</summary>
+        /// <summary>Keep unfinished changes on the same stack and put completed changes on the opposite stack.</summary>
         internal void Settle(UndoStep step, FileOpResult result, bool redo)
         {
-            if (result.Canceled) Add(redo ? _undone : _steps, step.Kind, result.Changes);
+            Add(redo ? _undone : _steps, step.Kind, result.Changes);
             Add(redo ? _steps : _undone, step.Kind, result.Reverse);
         }
 
@@ -90,19 +135,30 @@ namespace KillerShell.Services
     /// </summary>
     internal static class FileUndo
     {
-        /// <returns>When it was stopped, <see cref="FileOpResult.Changes"/> holds what is still left to undo.</returns>
+        /// <returns><see cref="FileOpResult.Changes"/> holds changes that can still be retried.</returns>
         internal static FileOpResult Run(UndoStep step, IRecycleBin bin, Func<IReadOnlyList<string>, FileOpResult> recycle,
             Action<FileOpProgress> onProgress, CancellationToken ct)
         {
             var result = new FileOpResult();
             var made = step.Changes.Where(change => change.Kind == ChangeKind.Made).ToList();
             bool foldersOnly = step.Changes.All(change => change.Kind is ChangeKind.Made or ChangeKind.Removed);
-            PutBackRemoved([.. step.Changes.Where(change => change.Kind == ChangeKind.Removed)], countThem: foldersOnly, result);
-            RecycleCopies([.. step.Changes.Where(change => change.Kind == ChangeKind.Copied)], made, recycle, result);
-            MoveBack([.. step.Changes.Where(change => change.Kind == ChangeKind.Moved)], made, onProgress, result, ct);
-            if (result.Canceled) return result;
-            RemoveEmptied(made, countThem: foldersOnly, result);
-            Restore([.. step.Changes.Where(change => change.Kind == ChangeKind.Recycled)], bin, result);
+            var pending = new HashSet<FileChange>(step.Changes.Where(change => !change.Replaced));
+            try
+            {
+                ct.ThrowIfCancellationRequested();
+                PutBackRemoved([.. step.Changes.Where(change => change.Kind == ChangeKind.Removed)], foldersOnly, result, pending);
+                RecycleCopies([.. step.Changes.Where(change => change.Kind == ChangeKind.Copied)], made, recycle, result, pending);
+                if (!result.Canceled)
+                {
+                    MoveBack([.. step.Changes.Where(change => change.Kind == ChangeKind.Moved)], made, onProgress, result, pending, ct);
+                    RemoveEmptied(made, foldersOnly, result, pending);
+                    Restore([.. step.Changes.Where(change => change.Kind == ChangeKind.Recycled)], bin, result, pending);
+                }
+            }
+            catch (OperationCanceledException) { result.Canceled = true; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or COMException) { result.Failed.Add(("", ex.Message)); }
+
+            result.Changes.AddRange(step.Changes.Where(pending.Contains));
             return result;
         }
 
@@ -113,11 +169,12 @@ namespace KillerShell.Services
             return step.Changes.Where(change => change.Kind == ChangeKind.Moved && back.Contains(change.From)).Reverse();
         }
 
-        private static void RecycleCopies(List<FileChange> copies, List<FileChange> made, Func<IReadOnlyList<string>, FileOpResult> recycle, FileOpResult result)
+        private static void RecycleCopies(List<FileChange> copies, List<FileChange> made, Func<IReadOnlyList<string>, FileOpResult> recycle,
+            FileOpResult result, HashSet<FileChange> pending)
         {
             if (copies.Count == 0) return;
             var ours = new HashSet<string>(copies.Where(copy => !copy.Replaced && copy.IsUntouched()).Select(copy => copy.To), StringComparer.OrdinalIgnoreCase);
-            var folders = new HashSet<string>(made.Select(folder => folder.To), StringComparer.OrdinalIgnoreCase);
+            var folders = new HashSet<string>(made.Where(folder => folder.HasSameDestinationIdentity()).Select(folder => folder.To), StringComparer.OrdinalIgnoreCase);
 
             // A copied folder goes in one piece when there is nothing in it but what the copy put there.
             var whole = new List<string>();
@@ -126,11 +183,27 @@ namespace KillerShell.Services
 
             var going = whole.Concat(ours.Where(file => !whole.Any(folder => IsInside(file, folder)))).ToList();
             DateTime since = DateTime.UtcNow;
-            string? error = going.Count > 0 ? recycle(going).Failed.Select(failure => failure.Error).FirstOrDefault() : null;
+            var recycled = going.Count > 0 ? recycle(going) : null;
+            string? error = recycled?.Failed.Select(failure => failure.Error).FirstOrDefault();
             result.Reverse.AddRange(going.Where(path => !File.Exists(path) && !Directory.Exists(path)).Select(path => FileChange.Recycled(path, since)));
             foreach (var copy in copies)
-                if (ours.Contains(copy.To) && !File.Exists(copy.To)) result.Succeeded++;
-                else result.Failed.Add((copy.To, error ?? "changed since, or gone"));
+            {
+                if (!ours.Contains(copy.To))
+                {
+                    pending.Remove(copy);
+                    result.Failed.Add((copy.To, "changed since, or gone"));
+                }
+                else if (!File.Exists(copy.To))
+                {
+                    pending.Remove(copy);
+                    result.Succeeded++;
+                }
+                else if (recycled?.Canceled != true || error != null)
+                {
+                    result.Failed.Add((copy.To, error ?? "could not recycle"));
+                }
+            }
+            result.Canceled = recycled?.Canceled == true;
         }
 
         private static bool HoldsOnly(string folder, HashSet<string> files, HashSet<string> folders)
@@ -143,7 +216,8 @@ namespace KillerShell.Services
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
         }
 
-        private static void MoveBack(List<FileChange> moves, List<FileChange> made, Action<FileOpProgress> onProgress, FileOpResult result, CancellationToken ct)
+        private static void MoveBack(List<FileChange> moves, List<FileChange> made, Action<FileOpProgress> onProgress,
+            FileOpResult result, HashSet<FileChange> pending, CancellationToken ct)
         {
             // The folders a move emptied first, so the ones that had no files in them come back too.
             foreach (var folder in made)
@@ -159,23 +233,17 @@ namespace KillerShell.Services
                     ct.ThrowIfCancellationRequested();
                     bool there = move.IsFolder ? Directory.Exists(move.To) : File.Exists(move.To);
                     bool sameName = string.Equals(move.From, move.To, StringComparison.OrdinalIgnoreCase);   // only its capitals changed
-                    if (move.Replaced || !there || (!sameName && (File.Exists(move.From) || Directory.Exists(move.From))))
+                    if (!there || !move.HasSameDestinationIdentity() || (!sameName && (File.Exists(move.From) || Directory.Exists(move.From))))
                         result.Failed.Add((move.To, "changed since, or its old place is taken"));
                     else
                     {
                         MakeFolder(Path.GetDirectoryName(move.From)!, result);
-                        FileOps.MoveBack(move.To, move.From, move.IsFolder, ref progress, onProgress, ct);
+                        FileOps.MoveBack(move.To, move.From, move.IsFolder, ref progress, onProgress, ct, result);
+                        pending.Remove(move);
                         result.Reverse.Add(FileChange.Moved(move.To, move.From, move.IsFolder));
                         result.Succeeded++;
                         result.SucceededTargets.Add(move.From);
                     }
-                }
-                catch (OperationCanceledException)
-                {
-                    result.Canceled = true;
-                    result.Changes.AddRange(made);
-                    result.Changes.AddRange(moves.Take(i + 1));
-                    return;
                 }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { result.Failed.Add((move.To, ex.Message)); }
                 progress.ItemsDone++;
@@ -184,38 +252,46 @@ namespace KillerShell.Services
         }
 
         /// <summary>Takes away the folders the operation made, innermost first. One with anything in it stays.</summary>
-        private static void RemoveEmptied(List<FileChange> made, bool countThem, FileOpResult result)
+        private static void RemoveEmptied(List<FileChange> made, bool countThem, FileOpResult result, HashSet<FileChange> pending)
         {
             foreach (var folder in made.OrderByDescending(change => change.To.Length))
             {
-                if (!Directory.Exists(folder.To)) continue;
-                bool gone = false;
+                if (!Directory.Exists(folder.To)) { pending.Remove(folder); continue; }
+                if (!folder.HasSameDestinationIdentity())
+                {
+                    pending.Remove(folder);
+                    result.Failed.Add((folder.To, "changed since"));
+                    continue;
+                }
+                if (folder.From.Length > 0 && !Directory.Exists(folder.From)) continue;
                 try
                 {
                     if (!DirectoryLink.IsLink(folder.To) && !Directory.EnumerateFileSystemEntries(folder.To).Any())
                     {
                         Directory.Delete(folder.To);
-                        gone = true;
+                        pending.Remove(folder);
                         result.Reverse.Add(FileChange.Removed(folder.To));
+                        if (countThem) result.Succeeded++;
                     }
+                    else if (countThem) result.Failed.Add((folder.To, "not empty"));
+                    else if (!pending.Any(change => IsInside(change.To, folder.To))) pending.Remove(folder);
                 }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }   // it stays, and is reported below
-                if (!countThem) continue;
-                if (gone) result.Succeeded++;
-                else result.Failed.Add((folder.To, "not empty"));
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { result.Failed.Add((folder.To, ex.Message)); }
             }
         }
 
-        private static void Restore(List<FileChange> recycled, IRecycleBin bin, FileOpResult result)
+        private static void Restore(List<FileChange> recycled, IRecycleBin bin, FileOpResult result, HashSet<FileChange> pending)
         {
             if (recycled.Count == 0) return;
             var items = bin.List();
-            var found = new List<BinItem>();
+            var found = new Dictionary<FileChange, BinItem>();
             foreach (var change in recycled)
-                if (RecycleBin.Find(items, change.From, change.TimeUtc) is { } item) found.Add(item);
+                if (RecycleBin.Find(items, change.From, change.TimeUtc) is { } item) found[change] = item;
                 else result.Failed.Add((change.From, "not in the Recycle Bin"));
             if (found.Count == 0) return;
-            var restored = bin.Restore(found);
+            var restored = bin.Restore([.. found.Values]);
+            var failedPaths = new HashSet<string>(restored.Failed.Select(failure => failure.Path), StringComparer.OrdinalIgnoreCase);
+            pending.ExceptWith(found.Keys.Where(change => !failedPaths.Contains(change.From)));
             result.Succeeded += restored.Succeeded;
             result.Failed.AddRange(restored.Failed);
             result.SucceededTargets.AddRange(restored.SucceededTargets);
@@ -231,14 +307,14 @@ namespace KillerShell.Services
             foreach (string inner in Directory.EnumerateFileSystemEntries(path)) NoteRestored(inner, result);
         }
 
-        private static void PutBackRemoved(List<FileChange> removed, bool countThem, FileOpResult result)
+        private static void PutBackRemoved(List<FileChange> removed, bool countThem, FileOpResult result, HashSet<FileChange> pending)
         {
             foreach (var folder in removed)
             {
                 if (File.Exists(folder.From)) { result.Failed.Add((folder.From, "its old place is taken")); continue; }
-                int failed = result.Failed.Count;
-                Try(folder.From, () => MakeFolder(folder.From, result), result);
-                if (countThem && result.Failed.Count == failed) result.Succeeded++;
+                if (!Try(folder.From, () => MakeFolder(folder.From, result), result)) continue;
+                pending.Remove(folder);
+                if (countThem) result.Succeeded++;
             }
         }
 
@@ -251,10 +327,11 @@ namespace KillerShell.Services
             result.Reverse.Add(FileChange.Made("", path));
         }
 
-        private static void Try(string path, Action act, FileOpResult result)
+        private static bool Try(string path, Action act, FileOpResult result)
         {
-            try { act(); }
+            try { act(); return true; }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { result.Failed.Add((path, ex.Message)); }
+            return false;
         }
 
         private static bool IsInside(string path, string folder) => path.StartsWith(folder + "\\", StringComparison.OrdinalIgnoreCase);

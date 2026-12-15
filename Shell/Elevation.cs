@@ -280,7 +280,7 @@ namespace KillerShell.Shell
                     && PaneOf(t) != null) queued?.Invoke();
             }
 
-            string tempFile = string.Empty;
+            Services.ElevatedSavePayload? request = null;
             Services.ElevatedSaveResponse? response = null;
 
             // What was staged, so a success only clears the edits it actually wrote. The UAC
@@ -291,16 +291,20 @@ namespace KillerShell.Shell
             string stagedPath = t.Editor.FilePath;
             string diskBaseline = (overwrite ? null : t.Editor.DiskHash) ?? "-";
             string stagedHash;
+            byte[] payload;
             try
             {
-                byte[] payload = t.Editor.EncodedBytes();
+                payload = t.Editor.EncodedBytes();
+                if (payload.Length > Services.ElevatedSave.MaximumBytes)
+                {
+                    SetTabStatusKey(t, "Str_Ed_TooBig", name, payload.Length / (1024.0 * 1024));
+                    ReleaseSave();
+                    return;
+                }
                 stagedHash = Services.VerifiedFile.Sha256(payload);
-                tempFile = Path.GetTempFileName();
-                File.WriteAllBytes(tempFile, payload);
             }
             catch (Exception ex)
             {
-                try { File.Delete(tempFile); } catch { }
                 SetTabStatusKey(t, "Str_Ed_SaveFailed", name, ex.Message);
                 ReleaseSave();
                 return;
@@ -310,12 +314,14 @@ namespace KillerShell.Shell
             try
             {
                 response = new Services.ElevatedSaveResponse();
-                var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs("--elevated-save " + QuoteToken(TrimForArg(tempFile)) + " "
-                              + QuoteToken(TrimForArg(t.Editor.FilePath)) + " " + stagedHash + " " + response.Name
+                request = new Services.ElevatedSavePayload();
+                var psi = ElevatedRelaunch.Info(exe, ProcessRelaunchArgs("--elevated-save " + request.Name + " "
+                              + QuoteToken(stagedPath) + " " + stagedHash + " " + response.Name
                               + " " + diskBaseline));
                 var proc = (start ?? Process.Start)(psi);
                 if (proc == null) return;
-                _ = CompleteSaveAsync(proc, response);
+                _ = CompleteSaveAsync(proc, request, response);
+                request = null;
                 response = null;
                 handedOff = true;
             }
@@ -330,22 +336,20 @@ namespace KillerShell.Shell
             finally
             {
                 response?.Dispose();
-                if (!handedOff)
-                {
-                    try { File.Delete(tempFile); } catch { }
-                    ReleaseSave();
-                }
+                request?.Dispose();
+                if (!handedOff) ReleaseSave();
             }
 
-            async System.Threading.Tasks.Task CompleteSaveAsync(Process proc, Services.ElevatedSaveResponse reply)
+            async System.Threading.Tasks.Task CompleteSaveAsync(Process proc, Services.ElevatedSavePayload sender,
+                Services.ElevatedSaveResponse reply)
             {
                 int code = 1;
                 string? diagnostic = null;
                 try
                 {
-                    // Waiting also handles a helper that exited before event registration.
+                    var transfer = sender.SendAsync(proc, payload);
                     await System.Threading.Tasks.Task.Run(() => proc.WaitForExit()).ConfigureAwait(false);
-                    code = proc.ExitCode;
+                    if (proc.ExitCode != 0 || await transfer.ConfigureAwait(false)) code = proc.ExitCode;
                     diagnostic = await reply.ReadAfterExitAsync().ConfigureAwait(false);
                 }
                 catch (Exception ex) { diagnostic = ex.Message; }
@@ -353,7 +357,7 @@ namespace KillerShell.Shell
                 {
                     proc.Dispose();
                     reply.Dispose();
-                    try { File.Delete(tempFile); } catch { }
+                    sender.Dispose();
                 }
 
                 if (Dispatcher.HasShutdownStarted || Dispatcher.HasShutdownFinished) return;

@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Globalization;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 
@@ -136,8 +138,8 @@ namespace KillerShell.Services
             int i = virtualPath!.IndexOf(ArchiveSep);
             if (i < 0)
             {
-                // No separator: the path may still BE an archive file, browsed at its root.
-                if (!IsReadable(virtualPath)) return false;
+                // An archive extension can also occur on a real folder name.
+                if (!IsReadable(virtualPath) || Directory.Exists(virtualPath)) return false;
                 archivePath = virtualPath;
                 return true;
             }
@@ -798,6 +800,130 @@ namespace KillerShell.Services
                 try { if (Directory.Exists(stage)) Directory.Delete(stage, recursive: true); } catch { }
                 return null;
             }
+        }
+
+        /// <summary>Extracts to a private sibling directory and gives the caller ownership until
+        /// it publishes the completed extraction or disposes of it.</summary>
+        internal static PendingExtraction? StageExtraction(string archivePath, string parent, string? folderName,
+                                                           CancellationToken ct, out string? error,
+                                                           Func<string, Stream>? outputFactory = null)
+        {
+            error = null;
+            string? stage = null;
+            try
+            {
+                stage = CreateExtractionStage(parent, ct);
+                File.SetAttributes(stage, File.GetAttributes(stage) | FileAttributes.Hidden);
+                // The contents keep their ordinary attributes when moved out of the hidden stage.
+                string contents = Path.Combine(stage, "contents");
+                if (!ExtractAll(archivePath, contents, ct, out error, outputFactory)) return null;
+                ct.ThrowIfCancellationRequested();
+                var pending = new PendingExtraction(stage, contents, parent, folderName);
+                stage = null;
+                return pending;
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) { error ??= ex.Message; return null; }
+            finally
+            {
+                if (stage != null) DeleteExtractionStage(stage);
+            }
+        }
+
+        private static string CreateExtractionStage(string parent, CancellationToken ct)
+        {
+            const int ErrorFileExists = 80;
+            const int ErrorAlreadyExists = 183;
+            while (true)
+            {
+                ct.ThrowIfCancellationRequested();
+                string stage = Path.GetFullPath(Path.Combine(parent, ".ksextract-" + Guid.NewGuid().ToString("N")[..8]));
+                string nativePath = stage;
+                if (stage.Length >= 248 && !stage.StartsWith(@"\\?\", StringComparison.Ordinal))
+                    nativePath = stage.StartsWith(@"\\", StringComparison.Ordinal) ? @"\\?\UNC\" + stage[2..] : @"\\?\" + stage;
+
+                // Unlike Directory.CreateDirectory, CreateDirectoryW fails if the name is taken.
+                if (CreateDirectoryW(nativePath, IntPtr.Zero)) return stage;
+                int error = Marshal.GetLastWin32Error();
+                if (error != ErrorFileExists && error != ErrorAlreadyExists) throw new Win32Exception(error);
+            }
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, ExactSpelling = true, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool CreateDirectoryW(string path, IntPtr securityAttributes);
+
+        private static void DeleteExtractionStage(string stage)
+        {
+            try { Directory.Delete(stage, recursive: true); } catch { }
+        }
+
+        internal sealed class PendingExtraction : IDisposable
+        {
+            private string? _stage;
+            private readonly string _contents;
+            private readonly string _parent;
+            private readonly string? _folderName;
+
+            internal PendingExtraction(string stage, string contents, string parent, string? folderName)
+            {
+                _stage = stage;
+                _contents = contents;
+                _parent = parent;
+                _folderName = folderName;
+            }
+
+            internal string Publish()
+            {
+                if (_stage == null) throw new ObjectDisposedException(nameof(PendingExtraction));
+                if (_folderName != null)
+                    return Path.GetFileName(MoveToFreeName(_contents, Path.Combine(_parent, _folderName), folder: true));
+
+                foreach (string item in Directory.GetFileSystemEntries(_contents))
+                    MoveToFreeName(item, Path.Combine(_parent, Path.GetFileName(item)), Directory.Exists(item));
+                return _parent;
+            }
+
+            public void Dispose()
+            {
+                string? stage = _stage;
+                _stage = null;
+                if (stage != null) DeleteExtractionStage(stage);
+            }
+        }
+
+        private static string MoveToFreeName(string source, string proposed, bool folder)
+        {
+            while (true)
+            {
+                string target = FreeName(proposed, folder);
+                try
+                {
+                    if (folder) Directory.Move(source, target);
+                    else File.Move(source, target);
+                    return target;
+                }
+                catch (IOException) when (File.Exists(target) || Directory.Exists(target))
+                {
+                    // A concurrent creator won this name. Pick another without touching it.
+                }
+            }
+        }
+
+        /// <summary>Chooses an unused numbered name. A folder keeps its whole name, dots included.</summary>
+        internal static string FreeName(string path, bool folder = false)
+        {
+            if (!File.Exists(path) && !Directory.Exists(path)) return path;
+            string dir = Path.GetDirectoryName(path) ?? string.Empty;
+            string stem = folder ? Path.GetFileName(path) : Path.GetFileNameWithoutExtension(path);
+            string ext = folder ? string.Empty : path.EndsWith(".tar.gz", StringComparison.OrdinalIgnoreCase)
+                ? ".tar.gz" : Path.GetExtension(path);
+            if (!folder && ext == ".tar.gz") stem = Path.GetFileName(path)[..^7];
+            int n = 2;
+            string candidate;
+            do { candidate = Path.Combine(dir, stem + " (" + n++ + ")" + ext); }
+            while (File.Exists(candidate) || Directory.Exists(candidate));
+            return candidate;
         }
 
         /// <summary>Extracts the whole archive into <paramref name="destination"/>, which is

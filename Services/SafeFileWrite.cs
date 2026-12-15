@@ -203,7 +203,8 @@ namespace KillerShell.Services
             fs.Dispose();
         }
 
-        private static void WriteInPlaceCore(string path, byte[] data, FileStream fs, string? expectedSha256)
+        // The elevated editor already owns the reviewed handle. Never reopen its path.
+        internal static void WriteInPlaceCore(string path, byte[] data, FileStream fs, string? expectedSha256)
         {
             long oldLength = fs.Length;
             long span = Math.Max(Math.Max(oldLength, data.Length), 1);
@@ -293,7 +294,7 @@ namespace KillerShell.Services
         }
 
         [StructLayout(LayoutKind.Sequential)]
-        private struct ByHandleFileInformation
+        internal struct ByHandleFileInformation
         {
             public uint FileAttributes;
             public System.Runtime.InteropServices.ComTypes.FILETIME CreationTime;
@@ -308,6 +309,6 @@ namespace KillerShell.Services
         }
 
         [DllImport("kernel32.dll", SetLastError = true)]
-        private static extern bool GetFileInformationByHandle(SafeFileHandle handle, out ByHandleFileInformation info);
+        internal static extern bool GetFileInformationByHandle(SafeFileHandle handle, out ByHandleFileInformation info);
     }
 }

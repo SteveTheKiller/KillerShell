@@ -703,6 +703,8 @@ namespace KillerShell
         /// <summary>The folder listing this pane is waiting for (Shell/Browse.cs).</summary>
         internal System.Threading.CancellationTokenSource? ListCts { get; set; }
 
+        internal Services.NavigationRequests NavigationRequests { get; } = new();
+
         // ── Per-pane results view state ──────────────────────────
         // Tile/row icon size, density, and the details-view column widths used to be ONE
         // instance shared by both panes (ResultsViewState.Current) - zooming one pane zoomed

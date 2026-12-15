@@ -423,6 +423,22 @@ namespace KillerShell.Shell
             else
                 SetTabStatusKey(tab, "Str_Status_OpDone", r.Succeeded.ToString("N0"));
             AppendDirectoryLinkStatus(tab, r.SkippedDirectoryLinks);
+
+            ShowPartialMoves(r);
+        }
+
+        private void ShowPartialMoves(FileOpResult r)
+        {
+            if (r.PartialMoves.Count > 0)
+            {
+                // A published copy and any previous destination remain on disk. Show their
+                // paths even when cancellation was the reason the move stopped.
+                string details = string.Join("\n\n", r.PartialMoves.Select(move =>
+                    move.Source + "\n→ " + move.Destination + (move.Backup == null ? "" : "\n" + move.Backup)));
+                new ConfirmDialog(string.Format(Loc("Str_Status_OpPartial"), r.Succeeded.ToString("N0"),
+                                      r.PartialMoves.Count.ToString("N0")), details, Loc("Str_Btn_OK"), notice: true)
+                    { Owner = this }.ShowDialog();
+            }
         }
 
         private void AppendDirectoryLinkStatus(SearchTab tab, int skipped)

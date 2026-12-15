@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace KillerShell.Services
 {
-    /// <summary>A private, bounded diagnostic channel back from the windowless save helper.</summary>
+    /// <summary>A private, bounded diagnostic channel back from the save helper.</summary>
     internal sealed class ElevatedSaveResponse : IDisposable
     {
         private const string Prefix = "KillerShell-save-";
@@ -17,16 +17,29 @@ namespace KillerShell.Services
         private readonly Task<string?> _response;
         internal string Name { get; } = Prefix + Guid.NewGuid().ToString("N");
 
-        internal ElevatedSaveResponse()
+        internal static bool ValidName(string name) => name.Length == Prefix.Length + 32
+            && name.StartsWith(Prefix, StringComparison.Ordinal)
+            && Guid.TryParseExact(name.Substring(Prefix.Length), "N", out _);
+
+        internal static PipeSecurity LocalSecurity()
         {
             var security = new PipeSecurity();
-            security.AddAccessRule(new PipeAccessRule(WindowsIdentity.GetCurrent().User!,
+            using var identity = WindowsIdentity.GetCurrent();
+            security.AddAccessRule(new PipeAccessRule(
+                new SecurityIdentifier(WellKnownSidType.NetworkSid, null),
+                PipeAccessRights.FullControl, AccessControlType.Deny));
+            security.AddAccessRule(new PipeAccessRule(identity.User!,
                 PipeAccessRights.FullControl, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(
                 new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null),
                 PipeAccessRights.ReadWrite, AccessControlType.Allow));
+            return security;
+        }
+
+        internal ElevatedSaveResponse()
+        {
             _server = new NamedPipeServerStream(Name, PipeDirection.InOut, 1,
-                PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 4096, 4096, security);
+                PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 4096, 4096, LocalSecurity());
             _response = ReadAsync();
         }
 
@@ -72,8 +85,7 @@ namespace KillerShell.Services
 
         private static void SendCore(string name, string diagnostic)
         {
-            if (!name.StartsWith(Prefix, StringComparison.Ordinal)
-                || !Guid.TryParseExact(name.Substring(Prefix.Length), "N", out _)) return;
+            if (!ValidName(name)) return;
             try
             {
                 // A replacement server must never be able to impersonate the elevated helper.
