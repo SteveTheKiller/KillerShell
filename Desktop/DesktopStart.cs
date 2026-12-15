@@ -55,7 +55,7 @@ namespace KillerShell.Desktop
         private static void RunKeeper(Application app, bool takeOver)
         {
             if (DesktopSession.IsAdministratorHalf()) { app.Shutdown(1); return; }
-            LeaveAtSignOut(app);
+            LeaveAtSignOut(app, Leave);
             new Thread(() =>
             {
                 Keep(takeOver);
@@ -89,12 +89,15 @@ namespace KillerShell.Desktop
 
         /// <summary>Windows closes the two in any order at sign-out. Whichever hears first tells the
         /// other, so neither starts the other again while Windows is shutting down.</summary>
-        internal static void LeaveAtSignOut(Application app)
-            => app.SessionEnding += (_, _) =>
-            {
-                using var exit = DesktopSession.ExitSignal();
-                exit.Set();
-            };
+        internal static void LeaveAtSignOut(Application app, Action leave)
+            => SignOut.Watch(app, leave);
+
+        internal static void Leave()
+        {
+            using var exit = DesktopSession.ExitSignal();
+            exit.Set();
+            WindowsTaskbar.PutBack();   // now, because Windows may end this process as soon as it has been told
+        }
 
         internal static bool Acquire(Mutex mutex, int milliseconds)
         {
@@ -148,7 +151,7 @@ namespace KillerShell.Desktop
             var beat = DesktopSession.Beat();
             Held.Add(beat);
 
-            DesktopStart.LeaveAtSignOut(app);
+            DesktopStart.LeaveAtSignOut(app, DesktopStart.Leave);
             var pulse = new DispatcherTimer(TimeSpan.FromMilliseconds(Keeper.PollMilliseconds / 2), DispatcherPriority.Normal,
                 (_, _) => beat.Set(), app.Dispatcher);
             pulse.Start();
