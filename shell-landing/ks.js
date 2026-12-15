@@ -5,7 +5,7 @@
   var chromeEnglish = {"site_ui_theme":"Theme","site_ui_choose_theme":"Choose theme","site_ui_accent":"Accent color","site_ui_close":"Close","site_ui_language":"Language","site_ui_copy":"Copy to clipboard","site_ui_copied":"Copied","site_ui_click":"Click me","site_ui_home":"Home","site_ui_shortcuts":"Shortcut view","site_ui_screenshot":"Screenshot","site_ui_red":"Red","site_ui_orange":"Orange","site_ui_yellow":"Yellow","site_ui_green":"Green","site_ui_teal":"Teal","site_ui_blue":"Blue","site_ui_purple":"Purple","site_ui_magenta":"Magenta","site_ui_expand":"Expand section","site_ui_collapse":"Collapse section","site_ui_family":"Part of","footer_src":"Source on GitHub"};
   chromeEnglish.site_ui_more = 'More';
   chromeEnglish.site_ui_store = 'Get KillerShell from the Microsoft Store';
-  chromeEnglish.index_title = 'File browser, terminal, text editor and admin toolkit';
+  chromeEnglish.index_title = 'A desktop environment for Windows';
   function chromeText(key) {
     var lang = root.getAttribute('lang') || 'en';
     if (lang === 'zh-Hant') lang = 'zh';
@@ -149,22 +149,22 @@
     // The help page's compact mode heading carries its key and chevron after the name.
     var compact = String(dict.hx_170 || '').split('<')[0];
     var captions = [
-      'Trash Polka, ' + dict.site_ui_yellow + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t,
-      dict.theme_cyanotic + ', ' + dict.ui_size + ' 110%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t,
-      dict.theme_light + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_editor_t + ', ' + dict.f_term_t,
-      dict.theme_delirium + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_term_t + ', ' + dict.f_reg_t,
-      dict.theme_greed + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_hc + ', ' + dict.site_ui_blue + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_perf_t + ' (Shift+F11)',
-      dict.theme_dark + ', ' + dict.site_ui_magenta + ', ' + compact + ' (F11): ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_98se + ': ' + dict.f_fname_t + ', ' + dict.f_tabs_t,
-      dict.theme_blood + ', ' + dict.ui_size + ' 125%: ' + dict.f_tabs_t + ', ' + dict.f_term_t + ', ' + dict.f_editor_t,
-      dict.theme_sepulchre + ', ' + dict.ui_size + ' 125%: ' + dict.f_browse_t,
-      dict.theme_ectoplasm + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,)',
-      dict.theme_mourning + ', ' + dict.ui_size + ' 90%: ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t + ', ' + dict.f_evt_t + ' (Ctrl+F12)',
-      dict.theme_malaise + ': ' + dict.f_panes_t + ', ' + dict.f_perf_t + ' (Shift+F11), ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_decay + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_pcset_t + ', ' + dict.f_evt_t + ' (Ctrl+F12)',
-      'Trash Polka, ' + dict.site_ui_purple + ', ' + compact + ' (F11): ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t,
-      'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_procsvc_t
+      dict.theme_cyanotic + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_preview_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
+      dict.theme_light + ', ' + dict.site_ui_blue + ': ' + dict.f_browse_t + ', ' + dict.f_preview_t,
+      dict.theme_greed + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_editor_t + ', ' + dict.f_term_t + ', ' + dict.f_perf_t + ' (Shift+F11)',
+      dict.theme_sepulchre + ': ' + dict.f_browse_t + ', ' + dict.f_preview_t,
+      dict.theme_blood + ', ' + compact + ' (F11): ' + dict.f_term_t,
+      dict.theme_ectoplasm + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_term_t + ', ' + dict.f_browse_t + ', ' + dict.f_evt_t + ', ' + dict.f_procsvc_t,
+      dict.theme_hc + ', ' + dict.site_ui_blue + ', ' + compact + ' (F11): ' + dict.f_perf_t + ' (Shift+F11)',
+      dict.theme_98se + ': ' + dict.f_fname_t + ', ' + dict.f_preview_t,
+      dict.theme_delirium + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_editor_t,
+      dict.theme_hc + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_preview_t + ', ' + dict.f_term_t,
+      dict.theme_dark + ', ' + dict.site_ui_magenta + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,), ' + dict.f_browse_t,
+      dict.theme_decay + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_procsvc_t + ', ' + dict.f_term_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_preview_t + ', ' + dict.f_reg_t,
+      dict.theme_malaise + ', ' + dict.ui_size + ' 110%: ' + dict.f_editor_t,
+      dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_pcset_t,
+      'Trash Polka, ' + dict.site_ui_yellow + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_preview_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
+      'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_preview_t + ', ' + dict.f_procsvc_t
     ];
     // Demo is a fixed command-line mode; feature and theme names use the site locale.
     var caption = captions[index - 1];
