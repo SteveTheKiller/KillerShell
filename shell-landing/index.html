@@ -107,6 +107,7 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 .shotfade { --shot-ratio: 1600 / 900; }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=9">
+<link rel="stylesheet" href="sums.css?v=1">
 </head>
 <body class="kp-tabbed" data-tabs="home">
 
@@ -201,10 +202,9 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <div class="b-facts">
 <div class="row"><span class="k" data-i18n="release_version">version</span>&nbsp;<span class="v">KillerShell v1.7.3</span></div>
 <div class="row"><span class="k" data-i18n="release_date">released</span>&nbsp;<span class="v">2026-12-10</span></div>
-<div class="row"><span class="k" data-i18n="release_size">size</span>&nbsp;<span class="v">7.80 MB exe</span></div>
 <div class="row"><span class="k" data-i18n="release_platform">platform</span>&nbsp;<span class="v">Windows 10/11 x64</span></div>
 <div class="row"><span class="k" data-i18n="release_runtime">runtime</span>&nbsp;<span class="v">.NET Framework 4.8</span></div>
-<div class="row"><span class="k">sha256</span>&nbsp;<span class="v hash">FC48ACF749BB000BBFC129A118BEE4C9<br>93E88C7F9462F9C3B11862E0156215B4</span></div>
+<div class="row"><span class="k" data-i18n="ui_checksums">checksums</span>&nbsp;<span class="v"><button class="sums-open" type="button" aria-haspopup="dialog" aria-controls="sums" data-i18n="sums_open">SHA-256 of every file</button></span></div>
 </div>
 </div>
 <div class="hero2-shots">
@@ -309,6 +309,25 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <a class="reddit-community" href="https://www.reddit.com/r/KillerTools/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 8c2.648 0 5.028 .826 6.675 2.14a2.5 2.5 0 0 1 2.326 4.36c0 3.59 -4.03 6.5 -9 6.5c-4.875 0 -8.845 -2.8 -9 -6.294l-1 -.206a2.5 2.5 0 0 1 2.326 -4.36c1.646 -1.313 4.026 -2.14 6.674 -2.14l.999 0"/><path d="M12 8l1 -5l6 1"/><path d="M18 4a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M8.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M14.5 13a.5 .5 0 1 0 1 0a.5 .5 0 1 0 -1 0"/><path d="M10 17c.667 .333 1.333 .5 2 .5s1.333 -.167 2 -.5"/></svg><span>r/KillerTools</span></a>
 </footer>
 
+<dialog class="sums" id="sums" aria-labelledby="sumsTitle">
+<div class="sums-bar">
+<img class="sums-icon" src="brand/ksh-icon.png" alt="" width="22" height="22">
+<img class="wm-logo sums-wm" src="brand/killershell-logo-dark-blue.svg" alt="KillerShell">
+<h2 id="sumsTitle" data-i18n="sums_h">SHA-256 checksums</h2>
+<form method="dialog"><button class="sums-x" type="submit"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.3" fill="none"/></svg></button></form>
+</div>
+<div class="sums-body">
+<p class="sums-ver">KillerShell v1.7.3</p>
+<div class="sums-well">
+<!-- sums: release.ps1 writes this list -->
+<div class="sum"><span class="sum-file">KillerShell.exe</span><span class="sum-meta">Windows 10/11 x64, 7.80 MB</span><span class="v hash">FC48ACF749BB000BBFC129A118BEE4C9<br>93E88C7F9462F9C3B11862E0156215B4</span></div>
+<!-- /sums -->
+</div>
+<p class="sums-note" data-i18n="sums_note">The release on GitHub lists the same numbers in SHA256SUMS.txt.</p>
+<form method="dialog" class="sums-foot"><button class="sums-close" type="submit" autofocus data-i18n="sums_close">Close</button></form>
+</div>
+</dialog>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded KillerShell screenshot" aria-hidden="true" tabindex="-1" inert>
   <button class="help-link lightbox-close" id="lightboxClose" type="button" aria-label="Close" title="Close">&times;</button>
   <figure class="lightbox-figure">
@@ -321,8 +340,10 @@ html[data-theme="light"] .blurb h3, html[data-theme="light"] .feature-card h3 { 
 <script src="landing-tabs.js?v=6"></script>
 <script src="ks-i18n.js?v=30"></script>
 <script src="ks-i18n-ar.js?v=8"></script><script src="ks-i18n-he.js?v=8"></script><script src="ks-i18n-fa.js?v=8"></script><script src="ks-i18n-ur.js?v=8"></script><script src="ks-i18n-hi.js?v=8"></script><script src="ks-i18n-id.js?v=8"></script>
+<script src="ks-i18n-downloads.js?v=1"></script>
 <script src="trash-polka.js?v=1"></script>
 <script src="ks.js?v=28"></script>
+<script src="sums.js?v=1"></script>
 <script>
 (function () {
   // English screenshot descriptions, by screenshots/NN.png number. ks.js swaps them for the
