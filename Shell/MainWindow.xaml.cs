@@ -906,7 +906,8 @@ namespace KillerShell.Shell
                 e.Handled = true;
                 return;
             }
-            if (TerminalHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            // With one pane F6 has nowhere to move, so it is the program's (htop, nano).
+            if (TerminalHasFocus && (!IsWindowChord(e, ctrl, shift, alt) || (e.Key == System.Windows.Input.Key.F6 && !Tiled))) return;
 
             // A FOCUSED DOCUMENT OWNS THE KEYBOARD too, for exactly the same reasons and with
             // exactly the same list - plus Ctrl+S, which the shell cannot be given because over
