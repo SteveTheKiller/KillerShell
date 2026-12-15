@@ -131,7 +131,7 @@ namespace KillerShell.Desktop
             };
             Deactivated += (_, _) => Dismiss(giveBack: false);
             // Alt+F4 puts it away. It is made once and opened again and again.
-            Closing += (_, e) => { e.Cancel = true; Dismiss(giveBack: true); };
+            Closing += (_, e) => { if (!_leaving) { e.Cancel = true; Dismiss(giveBack: true); } };
             _apps.Changed += () => Dispatcher.BeginInvoke(new Action(() => { if (IsUp) { ShowRows(); ShowTiles(); } }));
 
             _handle = new WindowInteropHelper(this).EnsureHandle();
@@ -141,6 +141,15 @@ namespace KillerShell.Desktop
         }
 
         internal bool IsUp { get; private set; }
+
+        private bool _leaving;
+
+        /// <summary>Closes it for good.</summary>
+        internal void Leave()
+        {
+            _leaving = true;
+            Close();
+        }
 
         internal void Toggle(Button button, BarShape shape)
         {

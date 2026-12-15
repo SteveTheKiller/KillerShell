@@ -314,11 +314,20 @@ public static class LauncherScenario
             Pump(200);
             Click(bar);
             check(bar, launcher);
+
+            // What Alt+F4 asks for: neither goes, and the menu is only put away.
+            bar.Close();
+            launcher.Close();
+            Pump(100);
+            Assert.True(bar.IsVisible, "the bar closed");
+            Assert.False(launcher.IsUp);
+            Click(bar);
+            Assert.True(launcher.IsUp, "the menu did not open again");
         }
         finally
         {
-            launcher.Close();
-            bar.Close();
+            launcher.Leave();
+            bar.Leave();
             Pump(100);
         }
     }
