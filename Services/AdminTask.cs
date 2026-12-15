@@ -25,7 +25,7 @@ namespace KillerShell.Services
                     start.WindowStyle = ProcessWindowStyle.Hidden;
                 }
                 using var process = Process.Start(start);
-                return process != null && process.WaitForExit(60000) && process.ExitCode == 0;
+                return process != null && process.WaitForExit(600000) && process.ExitCode == 0;
             }
             catch (Exception error) when (error is Win32Exception or SecurityException or InvalidOperationException or IOException) { return false; }
         }

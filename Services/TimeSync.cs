@@ -43,12 +43,17 @@ namespace KillerShell.Services
 
         public bool SetAutomatic(bool on) => AdminTask.Run(AutomaticScript(on));
         public bool SyncNow() => AdminTask.Run("Start-Service w32time;" + Tool + "/resync /force;if($LASTEXITCODE){exit 1}");
-        public bool SetClock(DateTime time) => AdminTask.Run(ClockScript(time));
+        public bool SetClock(DateTime time) => AdminTask.Run(ClockScript(time, DateTime.UtcNow));
 
         // The service may be stopped, and reads the setting when it starts.
         internal static string AutomaticScript(bool on)
             => $"Set-ItemProperty 'HKLM:\\{Settings}' Type {(on ? "NTP" : "NoSync")};" + (on ? "Start-Service w32time;" : "") + Tool + "/config /update|Out-Null";
 
-        internal static string ClockScript(DateTime time) => $"Set-Date ([datetime]::new({time.Ticks.ToString(CultureInfo.InvariantCulture)}))|Out-Null";
+        /// <param name="asked">When the time was chosen. The wait at Windows' permission prompt is added on.</param>
+        internal static string ClockScript(DateTime time, DateTime? asked = null)
+        {
+            string waited = asked is { } then ? $"+([datetime]::UtcNow.Ticks-{then.Ticks.ToString(CultureInfo.InvariantCulture)})" : "";
+            return $"Set-Date ([datetime]::new({time.Ticks.ToString(CultureInfo.InvariantCulture)}{waited}))|Out-Null";
+        }
     }
 }

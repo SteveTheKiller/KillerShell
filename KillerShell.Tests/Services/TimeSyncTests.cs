@@ -17,7 +17,8 @@ public sealed class TimeSyncTests
 
     [Fact]
     public void AClockIsSetToTheTimeAsItWasTyped()
-        => Assert.Equal("Set-Date ([datetime]::new(631139040000000000))|Out-Null", WindowsTimeSync.ClockScript(new DateTime(2001, 1, 1)));
+        => Assert.Equal("Set-Date ([datetime]::new(631139040000000000+([datetime]::UtcNow.Ticks-5)))|Out-Null",
+            WindowsTimeSync.ClockScript(new DateTime(2001, 1, 1), new DateTime(5)));
 
     [Fact]
     public void TurningItOffDoesNotStartTheService()

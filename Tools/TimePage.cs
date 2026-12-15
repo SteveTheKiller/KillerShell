@@ -47,6 +47,7 @@ namespace KillerShell.Tools
             _set = Action("ClockSet", "Str_Card_Save", () =>
             {
                 if (Typed() is not { } time) return;
+                if (_time.Text == _followed) time = time.Date + DateTime.Now.TimeOfDay;   // only the date was changed
                 Change((_, _, sync) => sync.SetClock(time));
             });
 
@@ -111,11 +112,13 @@ namespace KillerShell.Tools
             _clock.Text = BidiText.Date(ClockFormats.Seconds(now));
             // The boxes follow the clock until someone types in them.
             if (_state == null || _setRow.IsKeyboardFocusWithin || !_untouched) return;
-            (_date.Text, _time.Text) = (now.ToString(_state.Date, CultureInfo.CurrentCulture), now.ToString(_state.Time, CultureInfo.CurrentCulture));
+            _followed = now.ToString(_state.Time, CultureInfo.CurrentCulture);
+            (_date.Text, _time.Text) = (now.ToString(_state.Date, CultureInfo.CurrentCulture), _followed);
             _untouched = true;
         }
 
         private bool _untouched = true;
+        private string _followed = "";   // the time last copied into its box from the clock
 
         /// <summary>The date and time in the boxes, written the way the PC shows them, or nothing when they aren't one.</summary>
         private DateTime? Typed()
