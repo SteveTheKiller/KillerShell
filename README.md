@@ -58,8 +58,8 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 
 <table>
 <tr>
-<td width="50%"><img src="shell-landing/screenshots/12.png" alt="Three panes: invoice search results beside a PowerShell terminal, with Event Viewer below"><br><sub>Tile panes any way you like, each with its own tabs and view.</sub></td>
-<td width="50%"><img src="shell-landing/screenshots/05.png" alt="Three panes: Registry Editor above a PowerShell terminal, beside Processes"><br><sub>Open Processes, Services and Registry Editor as tabs, side by side with anything else.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/12.png" alt="KillerShell as a desktop with its own taskbar: five panes holding Processes, a PowerShell terminal, Event Viewer, a markdown checklist and Registry Editor"><br><sub>Run it as your desktop, with its own taskbar, and tile panes any way you like.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/14.png" alt="The Documents folder beside PC Settings, with the folder tree on the right"><br><sub>Open PC Settings, Processes, Registry Editor and the other admin tools as tabs, side by side with anything else.</sub></td>
 </tr>
 </table>
 
