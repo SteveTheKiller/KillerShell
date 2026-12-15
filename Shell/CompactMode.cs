@@ -40,7 +40,7 @@ namespace KillerShell.Shell
             SetWindowViewSetting(CompactSetting, Compact ? "1" : "0");
         }
 
-        private void SetCompactMode(bool compact, bool animate)
+        internal void SetCompactMode(bool compact, bool animate)
         {
             Compact = compact;
             SyncCompactBars(animate);

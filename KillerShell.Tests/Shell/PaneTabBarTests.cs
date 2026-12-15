@@ -191,6 +191,19 @@ public static class PaneTabBarScenario
         }
         window.SetTabPlacement(false, persist: false);
 
+        // Compact, the pane's top is the window's, and the window's resize border takes the first few pixels. The pointer
+        // just below that border still brings the lip out.
+        window.SetCompactMode(true, false);
+        PaneTiling.Settle(window);
+        double border = System.Windows.Shell.WindowChrome.GetWindowChrome(window).ResizeBorderThickness.Top;
+        double paneTop = left.ResultsPane.TranslatePoint(new Point(0, 0), window).Y;
+        Assert.True(paneTop < border - 4, $"The pane starts {paneTop} down, clear of the {border} resize border.");
+        Rest(window, left, new Point(wide / 2, border - paneTop + 6));
+        Assert.Equal(Visibility.Visible, left.LoneTabGrip.Visibility);
+        window.FollowGripPointer(left, new Point(wide / 2, 100));
+        window.SetCompactMode(false, false);
+        PaneTiling.Settle(window);
+
         // A second tab brings the strip, which takes the grip's place.
         window.FocusPane(left);
         Rest(window, left, new Point(wide / 2, 4));

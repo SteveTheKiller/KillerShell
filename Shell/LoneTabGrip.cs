@@ -67,8 +67,14 @@ namespace KillerShell.Shell
             if (_gripPane != null || p.LoneTabGrip.ContextMenu.IsOpen) return;
             bool shown = p.LoneTabGrip.Visibility == Visibility.Visible;
             double fromEdge = TabsAtBottom ? p.ResultsPane.ActualHeight - at.Y : at.Y;
+            // A pane along the window's top edge in compact mode shares it with the window's resize border, where the
+            // pointer belongs to Windows and the pane hears nothing. The lip's reach starts below that border.
+            double lost = 0;
+            if (!TabsAtBottom && WindowState != WindowState.Maximized
+                && System.Windows.Shell.WindowChrome.GetWindowChrome(this) is { } chrome)
+                lost = Math.Max(0, chrome.ResizeBorderThickness.Top - p.ResultsPane.TranslatePoint(new Point(0, 0), this).Y);
             bool near = at.X >= 0 && at.X <= p.ResultsPane.ActualWidth
-                && fromEdge >= -1 && fromEdge <= (shown ? GripLeash : GripReach);
+                && fromEdge >= -1 && fromEdge <= lost + (shown ? GripLeash : GripReach);
             // A drag that began somewhere else has the mouse, and is not looking for a tab.
             if (!near || !HasLoneTabGrip(p) || Mouse.Captured != null) { PutGripAway(p); return; }
             if (shown || ReferenceEquals(_gripWaiting, p)) return;
