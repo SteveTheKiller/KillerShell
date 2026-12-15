@@ -15,7 +15,7 @@ namespace KillerShell.Services
     /// <param name="Replaced">Something else was there and is gone, so this can't be undone.</param>
     internal sealed record FileChange(ChangeKind Kind, string From, string To, bool IsFolder, bool Replaced = false, long Size = 0, DateTime TimeUtc = default)
     {
-        private MovedIdentity? DestinationIdentity { get; init; }
+        private FileIdentity? DestinationIdentity { get; init; }
 
         internal static FileChange Made(string from, string folder) =>
             new(ChangeKind.Made, from, folder, true) { DestinationIdentity = Identify(folder) };
@@ -41,41 +41,22 @@ namespace KillerShell.Services
             return now.Exists && now.Length == Size && now.LastWriteTimeUtc == TimeUtc;
         }
 
-        private readonly record struct MovedIdentity(ulong Volume, ulong IdLow, ulong IdHigh);
-
-        private static MovedIdentity? Identify(string path)
+        private static FileIdentity? Identify(string path)
         {
             const uint readAttributes = 0x80;
             const uint openExisting = 3;
             const uint backupSemantics = 0x02000000;
             const uint openReparsePoint = 0x00200000;
-            const int fileIdInfo = 18;
             // Query metadata on files and directories, including a link itself when the move carried one.
             using var handle = CreateFile(path, readAttributes, FileShare.ReadWrite | FileShare.Delete, IntPtr.Zero,
                 openExisting, backupSemantics | openReparsePoint, IntPtr.Zero);
-            if (handle.IsInvalid || !GetFileInformationByHandleEx(handle, fileIdInfo, out var info,
-                (uint)Marshal.SizeOf<FileIdentityInformation>()) || (info.IdLow == 0 && info.IdHigh == 0))
-                return null;
-
-            return new MovedIdentity(info.Volume, info.IdLow, info.IdHigh);
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct FileIdentityInformation
-        {
-            // FILE_ID_INFO carries the full 128-bit identifier used by ReFS.
-            internal ulong Volume, IdLow, IdHigh;
+            return FileIdentity.Read(handle);
         }
 
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern SafeFileHandle CreateFile(string path, uint access, FileShare share, IntPtr security,
             uint disposition, uint flags, IntPtr template);
-
-        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass, out FileIdentityInformation info, uint size);
     }
 
     internal enum UndoKind { Copy, Move, Rename, NewFolder, NewFile, Delete }
@@ -147,10 +128,10 @@ namespace KillerShell.Services
             {
                 ct.ThrowIfCancellationRequested();
                 PutBackRemoved([.. step.Changes.Where(change => change.Kind == ChangeKind.Removed)], foldersOnly, result, pending);
-                RecycleCopies([.. step.Changes.Where(change => change.Kind == ChangeKind.Copied)], made, recycle, result, pending);
+                RecycleCopies([.. step.Changes.Where(change => change.Kind == ChangeKind.Copied && !change.Replaced)], made, recycle, result, pending);
                 if (!result.Canceled)
                 {
-                    MoveBack([.. step.Changes.Where(change => change.Kind == ChangeKind.Moved)], made, onProgress, result, pending, ct);
+                    MoveBack([.. step.Changes.Where(change => change.Kind == ChangeKind.Moved && !change.Replaced)], made,onProgress, result, pending, ct);
                     RemoveEmptied(made, foldersOnly, result, pending);
                     Restore([.. step.Changes.Where(change => change.Kind == ChangeKind.Recycled)], bin, result, pending);
                 }

@@ -431,7 +431,7 @@ namespace KillerShell.Services
                                      Action<FileOpProgress> onProgress, CancellationToken ct,
                                      Action<string, string, string?>? replace = null,
                                      Action<string, string, uint>? renameFile = null,
-                                     bool replaceExisting = true, MoveSourceIdentity? expectedSource = null)
+                                     bool replaceExisting = true, FileIdentity? expectedSource = null)
         {
             string temp = Path.Combine(Path.GetDirectoryName(dst) ?? string.Empty,
                                        ".KillerShell-copy-" + Guid.NewGuid().ToString("N") + ".tmp");
@@ -649,7 +649,7 @@ namespace KillerShell.Services
             throw new IOException($"Cannot open source '{path}': {error.Message}", error);
         }
 
-        private static void DeleteVerifiedMoveSource(string path, MoveSourceIdentity expected)
+        private static void DeleteVerifiedMoveSource(string path, FileIdentity expected)
         {
             using var source = OpenMoveSource(path, forDeletion: true);
             VerifyMoveSource(source, expected, path);
@@ -662,38 +662,19 @@ namespace KillerShell.Services
             }
         }
 
-        private static void VerifyMoveSource(SafeFileHandle handle, MoveSourceIdentity expected, string path)
+        private static void VerifyMoveSource(SafeFileHandle handle, FileIdentity expected, string path)
         {
             if (ReadMoveSourceIdentity(handle, path) != expected)
                 throw new IOException($"Source '{path}' changed during the move.");
         }
 
-        private static MoveSourceIdentity ReadMoveSourceIdentity(SafeFileHandle handle, string path)
-        {
-            const int fileIdInfo = 18;
-            if (!handle.IsInvalid && GetFileInformationByHandleEx(handle, fileIdInfo, out var identity,
-                (uint)Marshal.SizeOf<MoveSourceIdentity>()) && (identity.Low != 0 || identity.High != 0))
-                return identity;
-
-            throw new IOException($"Cannot verify the identity of source '{path}'.");
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private record struct MoveSourceIdentity
-        {
-            internal ulong Volume, Low, High;
-        }
+        private static FileIdentity ReadMoveSourceIdentity(SafeFileHandle handle, string path)
+            => FileIdentity.Read(handle) ?? throw new IOException($"Cannot verify the identity of source '{path}'.");
 
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         private static extern SafeFileHandle CreateFile(string path, uint access, FileShare share, IntPtr security,
             uint disposition, uint flags, IntPtr template);
-
-        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
-        [DllImport("kernel32.dll", SetLastError = true)]
-        [return: MarshalAs(UnmanagedType.Bool)]
-        private static extern bool GetFileInformationByHandleEx(SafeFileHandle handle, int infoClass,
-            out MoveSourceIdentity information, uint size);
 
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("kernel32.dll", SetLastError = true)]
