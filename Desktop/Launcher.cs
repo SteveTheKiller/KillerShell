@@ -130,6 +130,8 @@ namespace KillerShell.Desktop
                 e.Handled = true;
             };
             Deactivated += (_, _) => Dismiss(giveBack: false);
+            // Alt+F4 puts it away. It is made once and opened again and again.
+            Closing += (_, e) => { e.Cancel = true; Dismiss(giveBack: true); };
             _apps.Changed += () => Dispatcher.BeginInvoke(new Action(() => { if (IsUp) { ShowRows(); ShowTiles(); } }));
 
             _handle = new WindowInteropHelper(this).EnsureHandle();

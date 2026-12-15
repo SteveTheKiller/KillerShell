@@ -114,7 +114,7 @@ namespace KillerShell.Desktop
             foreach (var bar in Open.Where(bar => wanted.All(s => s.Id != bar.ScreenId)).ToList())
             {
                 Open.Remove(bar);
-                bar.Close();
+                bar.Leave();
             }
             foreach (var bar in Open) bar.Place(BarShape.Read(App.GetSetting, bar.ScreenId));
             foreach (var screen in wanted.Where(s => Open.All(bar => bar.ScreenId != s.Id)))

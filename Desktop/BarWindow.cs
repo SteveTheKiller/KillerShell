@@ -132,10 +132,20 @@ namespace KillerShell.Desktop
             };
 
             SourceInitialized += (_, _) => Claim();
+            Closing += (_, e) => e.Cancel = !_leaving;   // Alt+F4 would leave the screen without its taskbar
             Closed += (_, _) => { _watch.Stop(); _behind.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
         }
 
         internal string ScreenId { get; }
+
+        private bool _leaving;
+
+        /// <summary>Closes the bar for good, as when its screen is gone.</summary>
+        internal void Leave()
+        {
+            _leaving = true;
+            Close();
+        }
 
         /// <summary>Puts the keyboard on the bar. Its buttons only take it while the bar has it
         /// (BarStyles.xaml), so a click never pulls it out of the window being typed in.</summary>

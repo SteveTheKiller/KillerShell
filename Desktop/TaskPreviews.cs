@@ -81,6 +81,7 @@ namespace KillerShell.Desktop
                 handled = true;
                 return new IntPtr(3);   // MA_NOACTIVATE
             });
+            Closing += (_, e) => { e.Cancel = true; Close(giveBack: true); };   // Alt+F4 puts it away, to be shown again
             Closed += (_, _) => Clear();
             Cloak(true);
         }
