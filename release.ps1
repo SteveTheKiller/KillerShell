@@ -369,8 +369,21 @@ $indexRaw  = [System.IO.File]::ReadAllText($indexPath)
 $indexNew  = $indexRaw
 $indexNew  = $indexNew -replace '(<span class="k"(?: data-i18n="release_version")?>version</span>&nbsp;<span class="v">)KillerShell v[0-9]+\.[0-9]+\.[0-9]+', ('${1}' + "KillerShell v$Version")
 $indexNew  = $indexNew -replace '(<span class="k"(?: data-i18n="release_date")?>released</span>&nbsp;<span class="v">)[0-9]{4}-[0-9]{2}-[0-9]{2}', ('${1}' + $releaseDate)
-$indexNew  = $indexNew -replace '(<span class="k"(?: data-i18n="release_size")?>size</span>&nbsp;)<span class="v"(?: data-i18n="release_size_pending")?>[^<]*', ('${1}<span class="v">' + $exeMB + ' exe')
-$indexNew  = $indexNew -replace '<span class="v hash"(?: data-i18n="release_hash_pending")?>(?:[0-9A-Fa-f]{32}<br>[0-9A-Fa-f]{32}|Available with the signed release)', ('<span class="v hash">' + $hashUpper.Substring(0, 32) + '<br>' + $hashUpper.Substring(32, 32))
+# The checksums dialog lists every download. The block between its two markers is rewritten whole,
+# so a file added or dropped here never leaves a stale row behind.
+function Format-SumRow([string]$File, [string]$Meta, [string]$Hash) {
+    $h = $Hash.ToUpper()
+    return '<div class="sum"><span class="sum-file">' + $File + '</span><span class="sum-meta">' + $Meta +
+        '</span><span class="v hash">' + $h.Substring(0, 32) + '<br>' + $h.Substring(32, 32) + '</span></div>'
+}
+$sumRows = @(
+    (Format-SumRow 'KillerShell.exe' "Windows 10/11 x64, $exeMB" $exeHash),
+    (Format-SumRow (Split-Path $srcZip -Leaf) "Source code, $srcZipMB" $srcHash)
+) -join "`n"
+$sumsPattern = '(?s)(<!-- sums: release\.ps1 writes this list -->\r?\n).*?(\r?\n<!-- /sums -->)'
+if ($indexRaw -notmatch $sumsPattern) { Fail 'index.html has no checksums list markers.' }
+$indexNew  = $indexNew -replace $sumsPattern, ('${1}' + $sumRows.Replace('$', '$$') + '${2}')
+$indexNew  = $indexNew -replace '(<p class="sums-ver">)KillerShell v[0-9]+\.[0-9]+\.[0-9]+', ('${1}' + "KillerShell v$Version")
 if ($indexNew -eq $indexRaw) {
     Write-Warning 'index.html hero block did not change - check the release-info markup still matches the patterns in this script.'
 }
@@ -386,8 +399,7 @@ if ($DryRun) {
     Write-Host "DryRun: would write these release facts and commit them:" -ForegroundColor Yellow
     Write-Host "  version  : KillerShell v$Version"
     Write-Host "  released : $releaseDate"
-    Write-Host "  size     : $exeMB exe"
-    Write-Host "  sha256   : $hashUpper"
+    Write-Host "  checksums: KillerShell.exe $exeMB, $(Split-Path $srcZip -Leaf) $srcZipMB"
     Write-Host "  verEgg   : v$Version on index, about, technical, help"
     Write-Host "  README   : source zip link -> $Tag$(if ($readmeNew -eq $readmeRaw) { ' (already current)' })"
     Write-Host "DryRun: working tree left untouched." -ForegroundColor Yellow
