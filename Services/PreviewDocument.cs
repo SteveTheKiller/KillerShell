@@ -91,6 +91,21 @@ namespace KillerShell.Services
             }
 
             using var reader = new StreamReader(new MemoryStream(bytes), Guess(bytes), detectEncodingFromByteOrderMarks: true);
+            return Lines(reader, partial);
+        }
+
+        /// <summary>Whether the file reads as plain lines of text.</summary>
+        internal static bool IsPlainText(string path) => Reader(path) == PlainText;
+
+        /// <summary>A text the program already holds, shown as a text file would be: --demo's invented files.</summary>
+        internal static PreviewDocument? FromText(string text)
+        {
+            using var reader = new StringReader(text);
+            return Lines(reader, false);
+        }
+
+        private static PreviewDocument? Lines(TextReader reader, bool partial)
+        {
             var blocks = new List<PreviewBlock>();
             while (reader.ReadLine() is { } line)
             {

@@ -657,6 +657,14 @@ namespace KillerShell.Shell
                     pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
                     CorrectDetailsPaneHeight(pane);
                 })));
+            // --demo has no files on disk, but it invents a body for each text file, as the editor shows it.
+            else if (!isDir && DemoMode && Services.PreviewDocument.IsPlainText(path) && Services.PreviewDocument.FromText(DemoTextFor(path)) is { } invented)
+            {
+                pane.DetailsDocument.Show(path, invented);
+                pane.DetailsPreviewImage.Visibility = Visibility.Collapsed;
+                pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
+                CorrectDetailsPaneHeight(pane);
+            }
 
             void Show(BitmapSource? picture) => Dispatcher.BeginInvoke(new Action(() =>
             {
