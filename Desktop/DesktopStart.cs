@@ -170,6 +170,7 @@ namespace KillerShell.Desktop
                 self.Kill();
             }) { IsBackground = true, Name = "Desktop bar watch" }.Start();
             Bars.Start(app);
+            BarIcon.Start(image);
             return true;
         }
 
