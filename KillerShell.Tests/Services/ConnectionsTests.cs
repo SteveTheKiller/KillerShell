@@ -52,6 +52,15 @@ public sealed class ConnectionsTests
         => Assert.False((Automatic with { Automatic = false, Address = "10.0.0.5" }).IsValid);
 
     [Fact]
+    public void WhatTheNetworkHandedOutIsNotMadePermanent()
+    {
+        var now = Automatic with { MoreAddresses = "10.0.0.9 255.255.255.0", MoreDns = "8.8.8.8" };
+        string script = (now with { Automatic = false, Address = "10.0.0.5", AutomaticDns = false, Dns1 = "1.1.1.1" }).Script(now);
+        Assert.DoesNotContain("10.0.0.9", script);
+        Assert.DoesNotContain("8.8.8.8", script);
+    }
+
+    [Fact]
     public void FurtherAddressesAndServersSurviveASave()
     {
         var now = Automatic with { Automatic = false, AutomaticDns = false, Dns1 = "9.9.9.9", MoreAddresses = "10.0.0.9 255.255.255.0", MoreDns = "8.8.8.8" };

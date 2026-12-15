@@ -42,7 +42,8 @@ namespace KillerShell.Services
             else if ((now.Automatic, now.Address, now.Mask, now.Gateway) != (false, Address, Mask, Gateway))
             {
                 steps.Add($"set address {Index} static {Address} {Mask} {(Gateway.Length == 0 ? "none" : Gateway)}");
-                foreach (var more in Each(MoreAddresses)) steps.Add($"add address {Index} {more}");
+                if (!now.Automatic)   // the network's own extras are not the user's to keep
+                    foreach (var more in Each(now.MoreAddresses)) steps.Add($"add address {Index} {more}");
             }
             if (AutomaticDns) { if (!now.AutomaticDns) steps.Add($"set dnsservers {Index} dhcp"); }
             else if ((now.AutomaticDns, now.Dns1, now.Dns2) != (false, Dns1, Dns2))
@@ -50,7 +51,8 @@ namespace KillerShell.Services
                 steps.Add($"set dnsservers {Index} static {Dns1} primary no");
                 if (Dns2.Length > 0) steps.Add($"add dnsservers {Index} {Dns2} 2 no");
                 int place = Dns2.Length > 0 ? 3 : 2;
-                foreach (var more in Each(MoreDns)) steps.Add($"add dnsservers {Index} {more} {place++} no");
+                if (!now.AutomaticDns)
+                    foreach (var more in Each(now.MoreDns)) steps.Add($"add dnsservers {Index} {more} {place++} no");
             }
             return string.Join(";", steps.Select(step => $"&([Environment]::SystemDirectory+'\\netsh.exe') interface ipv4 {step};if($LASTEXITCODE){{exit 1}}"));
         }
