@@ -159,6 +159,7 @@ namespace KillerShell.Tools
                 };
                 _mute.Click += (_, _) => mute(!_muted);
                 _mute.SetResourceReference(ToolTipProperty, "Str_Tray_Mute");
+                _mute.SetResourceReference(AutomationProperties.NameProperty, "Str_Tray_Mute");   // its face is a glyph
                 // The slider takes the name of its row.
                 _slider.SetBinding(AutomationProperties.NameProperty, new Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = this });
             }

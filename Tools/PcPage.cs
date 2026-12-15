@@ -47,8 +47,16 @@ namespace KillerShell.Tools
             int turn = ++_latest;
             _work = _work.ContinueWith(_ =>
             {
-                bool done = change();
-                var state = read();
+                bool done; T state;
+                try { done = change(); state = read(); }
+                catch (Exception ex)
+                {
+                    // A task swallows what it throws. Hand it to the window so the crash log has it,
+                    // rather than leaving the page showing what was there before.
+                    var failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(ex);
+                    Dispatcher.BeginInvoke(new Action(failure.Throw));
+                    return;
+                }
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
                     if (Closed) return;
