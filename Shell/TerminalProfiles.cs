@@ -41,15 +41,19 @@ namespace KillerShell.Shell
                 new KillerFamily.Controls.CardTile("", entry.Name,
                     entry.Id == defaultId ? "F8" : entry.Id == "cmd" ? "Shift+F8" : null,
                     () => OpenShell(entry.Resolve(), entry.StartFolder.Length > 0 ? null : folder)) { Id = entry.Id }).ToList();
-            var more = new[]
+            var admin = new[]
             {
                 Controls.CardMenus.Tile("psadmin", 0xE7EF, "Str_Term_PowerShellAdmin", null, "Ctrl+F8", () => RailShellPsAdmin_Click(this, new RoutedEventArgs())),
                 Controls.CardMenus.Tile("cmdadmin", 0xE7EF, "Str_Term_CmdAdmin", null, "Ctrl+Shift+F8", () => RailShellCmdAdmin_Click(this, new RoutedEventArgs())),
+            };
+            // The two profile tiles share a row of their own.
+            var profiles = new[]
+            {
                 Controls.CardMenus.LiveFlyout(card, "profile", "", Loc("Str_Prof_Edit"), "Ctrl+Alt+,", BuildProfileMenu),
                 Controls.CardMenus.Tile("manage", 0xE713, "Str_Term_ManageProfiles", "Str_Term_Profiles", null,
                     () => Dispatcher.BeginInvoke(new System.Action(() => ManageTerminalProfiles_Click(this, new RoutedEventArgs())))),
             };
-            card.Items.Add(Controls.CardMenus.Tiles(card, shells, more));
+            card.Items.Add(Controls.CardMenus.TileRows(card, shells, admin, profiles));
         }
 
         private void TerminalRail_Opening(object sender, System.Windows.Controls.ContextMenuEventArgs e)

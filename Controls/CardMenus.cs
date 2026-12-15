@@ -188,6 +188,9 @@ namespace KillerShell.Controls
         /// <summary>A fixed tile grid for a small card. Empty groups are skipped.</summary>
         internal static MenuItem Tiles(ContextMenu card, params IEnumerable<CardTile>[] groups) => Build(card, null, groups);
 
+        /// <summary>Tiles where each group starts its own row, so tiles that belong together sit together.</summary>
+        internal static MenuItem TileRows(ContextMenu card, params IEnumerable<CardTile>[] groups) => Build(card, null, groups, rowPerGroup: true);
+
         /// <summary>
         /// A customizable tile grid for a big card (the kit's CardEdit): a pencil in the corner opens edit mode, and
         /// tiles move between the card and its Hidden drawer. Locked tiles always show; spares start in the drawer
@@ -209,11 +212,13 @@ namespace KillerShell.Controls
             return Build(card, edit, groups);
         }
 
-        private static MenuItem Build(ContextMenu card, CardEdit? edit, IEnumerable<CardTile>[] groups)
+        private static MenuItem Build(ContextMenu card, CardEdit? edit, IEnumerable<CardTile>[] groups, bool rowPerGroup = false)
         {
-            // The tiles run on as one list, so every row is full but the last.
+            // The tiles run on as one list, so every row is full but the last, unless each group asked for its own rows.
             var tiles = groups.SelectMany(g => g).ToList();
-            var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Actions"), tiles.Count > 0 ? new[] { tiles } : Array.Empty<List<CardTile>>(), edit, TileColumns);
+            var lists = rowPerGroup ? groups.Select(g => g.ToList()).Where(g => g.Count > 0).ToList()
+                : tiles.Count > 0 ? [tiles] : new List<List<CardTile>>();
+            var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Actions"), lists, edit, TileColumns);
             // A rule between the card's title and its tiles (Steve, 2026-11-28), drawn only when something sits above
             // the tiles: a card that is all tiles gets no line along its top edge, and a separator already is one.
             var ruled = new RuledStrip { Child = strip };
