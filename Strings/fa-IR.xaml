@@ -1120,7 +1120,7 @@
     <sys:String x:Key="Str_Ks_Language">باز کردن انتخابگر زبان</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">روشن یا خاموش کردن دانه فیلم</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">تقسیم قاب</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">پوسته در قاب جدید</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">ترمینال در قاب جدید</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">فایل‌ها در قاب جدید</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">انتقال زبانه به قابِ آن سمت</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">رفتن به قاب بعدی</sys:String>

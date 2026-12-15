@@ -1119,7 +1119,7 @@
     <sys:String x:Key="Str_Ks_Language">åpne språkvalget</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">slå filmkorn på eller av</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">del ruten</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">skall i en ny rute</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">terminal i en ny rute</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">filer i en ny rute</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">flytt fanen til ruten på den siden</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">bytt til neste rute</sys:String>

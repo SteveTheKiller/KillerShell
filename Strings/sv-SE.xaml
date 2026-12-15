@@ -1120,7 +1120,7 @@
     <sys:String x:Key="Str_Ks_Language">öppna språkväljaren</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">slå på eller av filmkorn</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">dela panelen</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">skal i en ny panel</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">terminal i en ny panel</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">filer i en ny panel</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">flytta fliken till panelen åt det hållet</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">växla till nästa panel</sys:String>

@@ -1121,7 +1121,7 @@
     <sys:String x:Key="Str_Ks_Language">open the language picker</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">turn film grain on or off</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">split the pane</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">shell in a new pane</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">terminal in a new pane</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">files in a new pane</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">move the tab to the pane that way</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">switch to the next pane</sys:String>

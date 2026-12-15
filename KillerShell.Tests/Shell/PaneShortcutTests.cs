@@ -3,6 +3,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using KillerShell.Controls;
+using KillerShell.Services;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
@@ -82,5 +83,32 @@ public static class PaneShortcutScenario
         Assert.Equal(3, tiles.Tree.Count);
         Assert.Same(below, window.Pane);
         Assert.Equal(new[] { tab }, below.Tabs.ToArray());
+
+        // Both splits from inside a shell, on the folder the shell is in.
+        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.F, CtrlAlt).Handled);
+        ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 4 && window.Pane.Active?.IsBrowsing == true);
+        Assert.Equal(tab.CurrentFolder, window.Pane.Active!.CurrentFolder);
+        window.FocusPane(below);
+        ShellWindowFixture.PumpUntil(() => ReferenceEquals(window.Pane, below));
+        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.T, CtrlAlt).Handled);
+        ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 5 && window.Pane.Active?.Term != null);
+        Assert.NotSame(tab, window.Pane.Active);
+
+        // In a mirrored window the arrows still mean what is on screen.
+        LayoutDirection.Install();
+        LocaleManager.Apply(Locale.Ar);
+        ShellWindowFixture.PumpUntil(() => window.FlowDirection == FlowDirection.RightToLeft);
+        window.FocusPane(whole);
+        window.UpdateLayout();
+        whole.ResultsList.Focus();
+        PaneKeyboardScenario.Raise(whole.ResultsList, Key.T, ModifierKeys.Control);
+        ShellWindowFixture.PumpUntil(() => whole.Tabs.Count == 2);
+        var mirrored = whole.Active!;
+        double from = whole.PointToScreen(new Point()).X;
+        Assert.True(PaneKeyboardScenario.Raise(whole.ResultsList, Key.Left, CtrlAltShift).Handled);
+        ShellWindowFixture.PumpUntil(() => ReferenceEquals(window.Pane.Active, mirrored) && !ReferenceEquals(window.Pane, whole));
+        window.UpdateLayout();
+        Assert.True(window.Pane.PointToScreen(new Point()).X < from);
+        LocaleManager.Apply(Locale.EnUS);
     }
 }

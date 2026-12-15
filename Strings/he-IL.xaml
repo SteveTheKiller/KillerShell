@@ -1120,7 +1120,7 @@
     <sys:String x:Key="Str_Ks_Language">פתיחת בורר השפה</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">הפעלה או כיבוי של גרגר הפילם</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">פיצול החלונית</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">מעטפת בחלונית חדשה</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">מסוף בחלונית חדשה</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">קבצים בחלונית חדשה</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">העברת הכרטיסייה לחלונית שבצד הזה</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">מעבר לחלונית הבאה</sys:String>

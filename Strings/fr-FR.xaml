@@ -1193,7 +1193,7 @@
     <sys:String x:Key="Str_Ks_Language">ouvrir le choix de la langue</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">activer ou désactiver le grain de film</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">diviser le volet</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">shell dans un nouveau volet</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">terminal dans un nouveau volet</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">fichiers dans un nouveau volet</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">déplacer l’onglet vers le volet de ce côté</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">passer au volet suivant</sys:String>

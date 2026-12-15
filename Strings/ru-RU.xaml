@@ -1087,7 +1087,7 @@
     <sys:String x:Key="Str_Ks_Language">открыть выбор языка</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">включить или выключить зернистость плёнки</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">разделить панель</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">оболочка в новой панели</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">терминал в новой панели</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">файлы в новой панели</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">переместить вкладку в панель с той стороны</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">переключиться на следующую панель</sys:String>

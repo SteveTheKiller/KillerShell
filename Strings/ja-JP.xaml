@@ -1189,7 +1189,7 @@
     <sys:String x:Key="Str_Ks_Language">言語の選択を開く</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">フィルムグレインのオン/オフ</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">ペインを分割する</sys:String>
-    <sys:String x:Key="Str_Ks_SplitShell">新しいペインでシェルを開く</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">新しいペインでターミナルを開く</sys:String>
     <sys:String x:Key="Str_Ks_SplitFiles">新しいペインでファイルを開く</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">タブをその方向のペインに移動する</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">次のペインに切り替える</sys:String>
