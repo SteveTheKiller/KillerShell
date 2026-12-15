@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_Ks_Language">언어 선택기 열기</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">필름 그레인 켜기 또는 끄기</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">창 분할</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">새 창에 셸 열기</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">새 창에 파일 열기</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">탭을 그 방향의 창으로 이동</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">다음 창으로 전환</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">숨겨진 항목 및 시스템 항목 표시 또는 숨기기</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">아래쪽에 세부 정보 / 오른쪽에 세부 정보 / 세부 정보 끄기</sys:String>

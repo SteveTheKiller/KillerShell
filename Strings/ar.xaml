@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_Ks_Language">فتح منتقي اللغة</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">تشغيل حبيبات الفيلم أو إيقافها</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">تقسيم اللوحة</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">سطر أوامر في لوحة جديدة</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">الملفات في لوحة جديدة</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">نقل علامة التبويب إلى اللوحة في ذلك الاتجاه</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">التبديل إلى اللوحة التالية</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">إظهار العناصر المخفية وعناصر النظام أو إخفاؤها</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">التفاصيل في الأسفل / التفاصيل على اليسار / إيقاف التفاصيل</sys:String>

@@ -1005,6 +1005,9 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ks_Language">odpri izbirnik jezika</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">vklopi ali izklopi filmsko zrnatost</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">razdeli podokno</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">lupina v novem podoknu</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">datoteke v novem podoknu</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">premakni zavihek v podokno na tisti strani</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">preklopi na naslednje podokno</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">prikaži ali skrij skrite in sistemske elemente</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Podrobnosti spodaj / Podrobnosti desno / Izklopi podrobnosti</sys:String>

@@ -1193,6 +1193,9 @@
     <sys:String x:Key="Str_Ks_Language">abrir el selector de idioma</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">activar o desactivar el grano de película</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">dividir el panel</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">shell en un panel nuevo</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">archivos en un panel nuevo</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">mover la pestaña al panel de ese lado</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">cambiar al panel siguiente</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrar u ocultar elementos ocultos y del sistema</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Detalles abajo / Detalles a la derecha / Ocultar detalles</sys:String>

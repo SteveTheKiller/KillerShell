@@ -1193,6 +1193,9 @@
     <sys:String x:Key="Str_Ks_Language">dil seçicisini aç</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">film grenini aç veya kapat</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">bölmeyi böl</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">yeni bölmede kabuk</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">yeni bölmede dosyalar</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">sekmeyi o yöndeki bölmeye taşı</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">sonraki bölmeye geç</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">gizli ve sistem öğelerini göster veya gizle</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Ayrıntılar altta / Ayrıntılar sağda / Ayrıntıları gizle</sys:String>

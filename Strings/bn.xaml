@@ -1190,6 +1190,9 @@
     <sys:String x:Key="Str_Ks_Language">ভাষা বেছে নেওয়ার তালিকা খুলুন</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">ফিল্ম গ্রেইন চালু বা বন্ধ করুন</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">প্যান ভাগ করুন</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">নতুন প্যানে শেল</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">নতুন প্যানে ফাইল</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">ট্যাবটি ওই দিকের প্যানে সরান</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">পরের প্যানে যান</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">লুকানো ও সিস্টেম আইটেম দেখান বা লুকান</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">নিচে বিবরণ / ডান দিকে বিবরণ / বিবরণ বন্ধ</sys:String>

@@ -1191,6 +1191,9 @@
     <sys:String x:Key="Str_Ks_Language">otevřít výběr jazyka</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">zapnout nebo vypnout filmové zrno</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">rozdělit panel</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">shell v novém panelu</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">soubory v novém panelu</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">přesunout kartu do panelu v tom směru</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">přepnout na další panel</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">zobrazit nebo skrýt skryté a systémové položky</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Podrobnosti dole / Podrobnosti vpravo / Vypnout podrobnosti</sys:String>

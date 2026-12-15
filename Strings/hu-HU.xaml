@@ -1119,6 +1119,9 @@
     <sys:String x:Key="Str_Ks_Language">a nyelvválasztó megnyitása</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">a filmszemcse be- vagy kikapcsolása</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">a panel felosztása</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">parancssor új panelen</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">fájlok új panelen</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">a lap áthelyezése az arra lévő panelre</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">váltás a következő panelre</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">rejtett és rendszerelemek megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Részletek alul / Részletek jobb oldalon / Részletek kikapcsolása</sys:String>

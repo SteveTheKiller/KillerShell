@@ -1193,6 +1193,9 @@
     <sys:String x:Key="Str_Ks_Language">Sprachauswahl öffnen</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">Filmkorn ein- oder ausschalten</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">Bereich teilen</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">Shell in neuem Bereich</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">Dateien in neuem Bereich</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">Tab in den Bereich in dieser Richtung verschieben</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">zum nächsten Bereich wechseln</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">versteckte und Systemelemente ein- oder ausblenden</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Details unten / Details rechts / Details aus</sys:String>

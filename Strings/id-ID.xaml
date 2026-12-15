@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_Ks_Language">buka pemilih bahasa</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">aktifkan atau nonaktifkan butiran film</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">bagi panel</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">shell di panel baru</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">berkas di panel baru</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">pindahkan tab ke panel di arah itu</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">beralih ke panel berikutnya</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">tampilkan atau sembunyikan item tersembunyi dan sistem</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Detail di bawah / Detail di kanan / Detail mati</sys:String>

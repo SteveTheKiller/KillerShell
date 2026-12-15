@@ -1084,6 +1084,9 @@
     <sys:String x:Key="Str_Ks_Language">aprire la scelta della lingua</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">attivare o disattivare la grana pellicola</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">dividere il riquadro</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">shell in un nuovo riquadro</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">file in un nuovo riquadro</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">spostare la scheda nel riquadro su quel lato</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">passare al riquadro successivo</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrare o nascondere gli elementi nascosti e di sistema</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Dettagli in basso / Dettagli a destra / Nascondi dettagli</sys:String>

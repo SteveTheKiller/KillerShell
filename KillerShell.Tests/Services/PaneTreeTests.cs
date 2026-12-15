@@ -62,6 +62,22 @@ public sealed class PaneTreeTests
         Assert.All(tree.Panes, pane => Assert.Equal(400, At(tree, pane).Width));
     }
 
+    [Theory]
+    [InlineData("a", "Right", "c")]
+    [InlineData("a", "Bottom", "b")]
+    [InlineData("c", "Left", "a")]
+    [InlineData("b", "Top", "a")]
+    [InlineData("a", "Left", null)]
+    [InlineData("a", "Top", null)]
+    public void ANeighborIsThePaneOnThatSide(string from, string side, string? expected)
+    {
+        // Two on top, a and c, over one wide pane, b.
+        var tree = new PaneTree<string>("a");
+        tree.Split("a", PaneSide.Bottom, "b");
+        tree.Split("a", PaneSide.Right, "c");
+        Assert.Equal(expected, tree.Neighbor(from, (PaneSide)Enum.Parse(typeof(PaneSide), side), Host, Min, Gap));
+    }
+
     [Fact]
     public void RemovingAPaneFoldsItsSplitAway()
     {

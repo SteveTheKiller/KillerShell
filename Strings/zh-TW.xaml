@@ -1190,6 +1190,9 @@
     <sys:String x:Key="Str_Ks_Language">開啟語言選擇器</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">開啟或關閉底片顆粒</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">分割窗格</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">在新窗格中開啟 Shell</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">在新窗格中開啟檔案</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">將分頁移到該方向的窗格</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">切換到下一個窗格</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">顯示或隱藏隱藏和系統項目</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">在底部顯示詳細資料 / 在右側顯示詳細資料 / 隱藏詳細資料</sys:String>

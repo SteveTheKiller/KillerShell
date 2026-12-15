@@ -41,6 +41,19 @@ namespace KillerShell.Shell
             // key the layer fills (AltGrKey.cs), and the arrow keys and 0 are often empty. So the
             // pane chords refuse the right Alt key on a layout that has an AltGr layer; a layout
             // with none, US included, keeps its right Ctrl+Alt chords.
+            if (ctrl && alt && shift && key is Key.Left or Key.Right or Key.Up or Key.Down)
+            {
+                bool rightAltDown = Keyboard.IsKeyDown(Key.RightAlt);
+                if (!CtrlAltChord.AllowsPaneChord(ctrl, alt, rightAltDown,
+                        rightAltDown && LayoutKeyTextProbe.ForCurrentLayout().HasAltGr()))
+                    return false;
+                if (!e.IsRepeat && !OverlayUp)
+                    MoveTabToward(key == Key.Left ? Services.PaneSide.Left : key == Key.Right ? Services.PaneSide.Right
+                        : key == Key.Up ? Services.PaneSide.Top : Services.PaneSide.Bottom);   // Tiling.cs
+                e.Handled = true;
+                return true;
+            }
+
             if (ctrl && alt && !shift)
             {
                 bool rightAltDown = Keyboard.IsKeyDown(Key.RightAlt);
@@ -51,6 +64,12 @@ namespace KillerShell.Shell
                 {
                     case Key.Left: SetPaneOrientation(true); e.Handled = true; return true;
                     case Key.Up: SetPaneOrientation(false); e.Handled = true; return true;
+                    case Key.T:
+                        if (!e.IsRepeat && !OverlayUp) SplitForShell();   // Tiling.cs
+                        e.Handled = true; return true;
+                    case Key.F:
+                        if (!e.IsRepeat && !OverlayUp) SplitForFiles();
+                        e.Handled = true; return true;
                     case Key.Down when _active != null && CanShowListing(_active):
                         SetDetailsPanePosition(Pane, 1); e.Handled = true; return true;
                     case Key.Right when _active != null && CanShowListing(_active):

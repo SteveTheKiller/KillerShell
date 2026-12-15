@@ -39,17 +39,25 @@ namespace KillerShell.Shell
             UpdatePaneFocusRing();   // Tiling.cs - the accent ring follows focus
         }
 
+        /// <summary>A card over the window that the pane keys wait behind.</summary>
+        private bool OverlayUp => ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
+            || PatternHelpOverlay.IsVisible;
+
         /// <summary>F6 goes on to the next pane in reading order and round to the first again, Shift+F6 the other way.</summary>
         private void SwitchFocusedPane(int step)
         {
-            if (!Tiled || ShortcutsOverlay.IsVisible || AboutOverlay.IsVisible || FontsOverlay.IsVisible
-                || PatternHelpOverlay.IsVisible) return;
+            if (!Tiled || OverlayUp) return;
 
             var target = NextPane(Pane, step);
             if (!target.IsVisible || target.Active == null) return;
             if (Pane.AddressBox.IsVisible) EndEditAddress();
             FocusPane(target);
-            var tab = target.Active;
+            FocusTabContent(target, target.Active);
+        }
+
+        /// <summary>Puts the keyboard in what the pane's tab shows, once it is on screen.</summary>
+        private void FocusTabContent(FilePane target, Models.SearchTab tab)
+        {
             QueueTabFocus(tab, () =>
             {
                 if (tab.Term != null) tab.Term.Focus();

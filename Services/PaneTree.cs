@@ -219,6 +219,28 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>The nearest pane on that side of <paramref name="pane"/>, the one it shares the most edge with
+        /// when two are as near. Null when the pane already meets that side of the area.</summary>
+        internal T? Neighbor(T pane, PaneSide side, Rect area, Func<T, Size> minimum, double gap)
+        {
+            var panes = Arrange(area, minimum, gap).Panes;
+            var from = panes[pane];
+            bool across = side is PaneSide.Left or PaneSide.Right;
+            double Distance(Rect to) => side switch
+            {
+                PaneSide.Left => from.Left - to.Right,
+                PaneSide.Right => to.Left - from.Right,
+                PaneSide.Top => from.Top - to.Bottom,
+                _ => to.Top - from.Bottom,
+            };
+            double Shared(Rect to) => across
+                ? Math.Min(from.Bottom, to.Bottom) - Math.Max(from.Top, to.Top)
+                : Math.Min(from.Right, to.Right) - Math.Max(from.Left, to.Left);
+            return panes.Where(entry => !ReferenceEquals(entry.Key, pane) && Distance(entry.Value) >= 0 && Shared(entry.Value) > 0)
+                .OrderBy(entry => Distance(entry.Value)).ThenByDescending(entry => Shared(entry.Value))
+                .Select(entry => entry.Key).FirstOrDefault();
+        }
+
         private static double Along(Node node, Rect bounds) => node.Columns ? bounds.Width : bounds.Height;
 
         private static Rect Slice(Node node, Rect bounds, double at, double length) => node.Columns

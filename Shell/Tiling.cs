@@ -144,22 +144,82 @@ namespace KillerShell.Shell
             if (!TrySplitPane(PaneSide.Right) && !TrySplitPane(PaneSide.Bottom)) System.Media.SystemSounds.Beep.Play();
         }
 
-        private bool TrySplitPane(PaneSide side)
+        private bool TrySplitPane(PaneSide side, string? folder = null)
         {
-            var source = Pane;
-            if (!MakeRoom(tree => tree.Split(source, side, new object()))) return false;
-
             // It opens on the same folder: the point of a second pane is usually to work between two places, and the
             // first of them is where you already are.
-            var from = source.Active;
-            string? folder = from != null && from.IsBrowsing ? from.CurrentFolder : null;
+            var from = Pane.Active;
+            folder ??= from != null && from.IsBrowsing ? from.CurrentFolder : null;
+            if (AddPane(side) is not { } pane) return false;
+            SeedPane(pane, folder);
+            return true;
+        }
+
+        /// <summary>An empty pane on that side of the focused one, which keeps focus. Null when there is no room.
+        /// The caller gives it its first tab.</summary>
+        private FilePane? AddPane(PaneSide side)
+        {
+            var source = Pane;
+            if (!MakeRoom(tree => tree.Split(source, side, new object()))) return null;
+
             var pane = SparePane();
             CopyPaneSettings(source, pane);
             ChangeTiles(tree => tree.Split(source, side, pane));
-
             CaptureTab(_active);
-            SeedPane(pane, folder);
-            return true;
+            return pane;
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        //  FROM THE KEYBOARD
+        // ═══════════════════════════════════════════════════════════
+        /// <summary>Ctrl+Alt+F: a second file list on the folder this tab is in, whatever kind of tab it is.</summary>
+        private void SplitForFiles()
+        {
+            string? folder = Pane.Active?.CurrentFolder;
+            if (!TrySplitPane(PaneSide.Right, folder) && !TrySplitPane(PaneSide.Bottom, folder))
+                System.Media.SystemSounds.Beep.Play();
+        }
+
+        /// <summary>Ctrl+Alt+T: a new pane holding nothing but a shell on the folder this tab is in.</summary>
+        private void SplitForShell()
+        {
+            var profile = Terminal.TerminalProfileStore.Default();
+            string? folder = profile.StartFolder.Length > 0 ? profile.StartFolder : Pane.Active?.CurrentFolder;
+            // An elevated shell opens in a window of its own, so there is no pane to make for it.
+            if (NeedsElevatedRelaunch(profile.Elevated, IsElevated)) { OpenShell(profile, folder); return; }
+
+            var pane = AddPane(PaneSide.Right) ?? AddPane(PaneSide.Bottom);
+            if (pane == null) { System.Media.SystemSounds.Beep.Play(); return; }
+            FocusPaneQuiet(pane);        // Panes.cs
+            OpenShell(profile, folder);  // TerminalTabs.cs
+            if (pane.Tabs.Count == 0) { ClosePane(pane); return; }
+            PaintNewPane();
+            FocusTabContent(pane, pane.Active);   // Panes.cs
+        }
+
+        /// <summary>
+        /// Ctrl+Alt+Shift+arrows: the tab goes to the pane on that side, and where there is none it gets a new one
+        /// there. A pane's only tab with no pane that way stays put.
+        /// </summary>
+        private void MoveTabToward(PaneSide side)
+        {
+            var source = Pane;
+            if (source.Active is not { } tab) return;
+            // The layout is kept in reading order, so a mirrored window has its left and right the other way round.
+            if (PaneHost.FlowDirection == FlowDirection.RightToLeft)
+                side = side == PaneSide.Left ? PaneSide.Right : side == PaneSide.Right ? PaneSide.Left : side;
+
+            var target = PaneHost.Tree.Neighbor(source, side, new Rect(0, 0, PaneHost.ActualWidth, PaneHost.ActualHeight),
+                _ => PaneTiles.LeastPane, PaneTiles.Gap);
+            if (target != null) MoveTabToPaneAt(tab, target, target.Tabs.Count);   // PaneDrag.cs
+            else if (source.Tabs.Count > 1 && AddPane(side) is { } added)
+            {
+                target = added;
+                MoveTabToPaneAt(tab, target, 0);
+                PaintNewPane();
+            }
+            else { System.Media.SystemSounds.Beep.Play(); return; }
+            FocusTabContent(target, tab);
         }
 
         /// <summary>

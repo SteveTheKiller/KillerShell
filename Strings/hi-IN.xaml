@@ -1120,6 +1120,9 @@
     <sys:String x:Key="Str_Ks_Language">भाषा चुनने वाला खोलें</sys:String>
     <sys:String x:Key="Str_Ks_FilmGrain">फ़िल्म ग्रेन चालू या बंद करें</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">पैन विभाजित करें</sys:String>
+    <sys:String x:Key="Str_Ks_SplitShell">नए पैन में शेल</sys:String>
+    <sys:String x:Key="Str_Ks_SplitFiles">नए पैन में फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">टैब को उस ओर के पैन में ले जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">अगले पैन पर जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ या छिपाएँ</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">नीचे विवरण / दाईं ओर विवरण / विवरण बंद</sys:String>
