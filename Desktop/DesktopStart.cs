@@ -175,6 +175,7 @@ namespace KillerShell.Desktop
                 using var self = Process.GetCurrentProcess();   // frozen, and nobody is left to end it
                 self.Kill();
             }) { IsBackground = true, Name = "Desktop bar watch" }.Start();
+            using (var busy = DesktopSession.Busy()) busy.Reset();   // left set by a bar that crashed mid-copy
             Bars.Start(app);
             BarIcon.Start(image);
             return true;

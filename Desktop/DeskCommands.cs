@@ -224,9 +224,8 @@ namespace KillerShell.Desktop
                 if (never) App.SetSetting("ConfirmFolderDelete", "0");   // this process's own settings are read only (Bars.LoadLook)
             }
             var since = DateTime.UtcNow;
-            var working = Working();
-            var result = await Task.Run(() => ShellOperation.OnShellThread(() => FileOps.Recycle(files)));
-            working.Dispose();
+            FileOpResult result;
+            using (Working()) result = await Task.Run(() => ShellOperation.OnShellThread(() => FileOps.Recycle(files)));
             MainWindow.Undoable.Push(UndoKind.Delete, [.. files.Where(p => !File.Exists(p) && !Directory.Exists(p)).Select(p => FileChange.Recycled(p.TrimEnd('\\'), since))]);
             Desks.Ask();
             if (!result.AccessDenied) { Report(desk, result); return; }
