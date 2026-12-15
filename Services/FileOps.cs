@@ -421,7 +421,7 @@ namespace KillerShell.Services
                                       Action<FileOpProgress> onProgress, CancellationToken ct, FileOpResult? result = null,
                                       Action<string, string, uint>? renameFile = null)
         {
-            if (folder && string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) RenameFile(path, oldPath, 0);   // Directory.Move refuses a change of capitals
+            if (folder && string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) RecaseFolder(path, oldPath);
             else if (folder) Directory.Move(path, oldPath);
             else if (string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) File.Move(path, oldPath);
             else MoveFile(path, oldPath, ref progress, onProgress, ct, renameFile: renameFile, result: result, undoing: true);
