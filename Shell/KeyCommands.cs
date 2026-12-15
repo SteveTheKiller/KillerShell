@@ -29,7 +29,7 @@ namespace KillerShell.Shell
             // Alt chords and F10 arrive as Key.System with the real key in SystemKey.
             var key = e.Key == Key.System ? e.SystemKey : e.Key;
 
-            if (!ctrl && !alt && key == Key.F6 && Tiled)   // alone, the key stays with a program in a terminal
+            if (!ctrl && !alt && key == Key.F6)
             {
                 SwitchFocusedPane(shift ? -1 : 1);   // Panes.cs
                 e.Handled = true;
