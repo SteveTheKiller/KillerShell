@@ -585,8 +585,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Nylig brukt</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Festet</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Høyreklikk på en app for å feste den her.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Fest til denne menyen</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Løsne fra denne menyen</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Fest til appstarteren</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Løsne fra appstarteren</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Av/på</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Lås</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Logg av</sys:String>

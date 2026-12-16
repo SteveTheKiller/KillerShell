@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">최근 항목</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">고정됨</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">앱을 마우스 오른쪽 단추로 클릭하면 여기에 고정할 수 있습니다.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">이 메뉴에 고정</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">이 메뉴에서 제거</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">런처에 고정</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">런처에서 제거</sys:String>
     <sys:String x:Key="Str_Launcher_Power">전원</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">잠금</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">로그아웃</sys:String>

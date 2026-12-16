@@ -569,8 +569,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Соңғылары</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Бекітілгендер</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Қолданбаны осында бекіту үшін оны тінтуірдің оң жақ түймесімен басыңыз.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Осы мәзірге бекіту</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Осы мәзірден босату</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Іске қосқышқа бекіту</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Іске қосқыштан босату</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Қуат</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Құлыптау</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Шығу</sys:String>

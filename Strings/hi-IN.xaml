@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">हाल के</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">पिन किए गए</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">किसी ऐप को यहाँ पिन करने के लिए उस पर राइट-क्लिक करें।</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">इस मेनू में पिन करें</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">इस मेनू से अनपिन करें</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">लॉन्चर में पिन करें</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">लॉन्चर से अनपिन करें</sys:String>
     <sys:String x:Key="Str_Launcher_Power">पावर</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">लॉक करें</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">साइन आउट करें</sys:String>

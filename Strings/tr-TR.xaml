@@ -439,8 +439,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Son kullanılanlar</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Sabitlenenler</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Bir uygulamayı buraya sabitlemek için sağ tıklayın.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Bu menüye sabitle</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Bu menüden kaldır</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Başlatıcıya sabitle</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Başlatıcıdan kaldır</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Güç</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Kilitle</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Oturumu kapat</sys:String>

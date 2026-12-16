@@ -26,7 +26,7 @@ namespace KillerShell.Desktop
     /// </summary>
     internal sealed partial class Launcher : Window
     {
-        private const double Gap = 8, Wide = 640 + Gap + RailWidth, High = 660, ListWidth = 290;
+        private const double Gap = 8, Wide = 640, High = 660, ListWidth = 290;
         private const int RowIcon = 20, TileIcon = 32;
         private static readonly IntPtr AlwaysOnTop = new(-1);
 
@@ -93,6 +93,9 @@ namespace KillerShell.Desktop
             var title = new DockPanel { Margin = new Thickness(Gap, Gap, Gap, 0) };
             DockPanel.SetDock(_buttons, Dock.Right);
             title.Children.Add(_buttons);
+            BuildRail();
+            DockPanel.SetDock(_rail, Dock.Right);
+            title.Children.Add(_rail);
             title.Children.Add(new ContentControl { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ContentTemplate = (DataTemplate)Resources["LauncherTitle"], Content = BarMenu.Artwork() });
             var top = new Grid { Margin = new Thickness(Gap, Gap, Gap, 0) };
             top.Children.Add(_announcer);
@@ -101,10 +104,8 @@ namespace KillerShell.Desktop
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
             var left = new Grid { Width = ListWidth, Margin = new Thickness(4) };
             left.Children.Add(_list);
-            BuildRail();
             var body = new DockPanel();
             DockPanel.SetDock(title, Dock.Top);
-            DockPanel.SetDock(_rail, Dock.Left);
             DockPanel.SetDock(top, Dock.Top);
             var list = Pane(left);
             list.Margin = new Thickness(Gap, Gap, 0, Gap);
@@ -112,7 +113,6 @@ namespace KillerShell.Desktop
             tiles.Margin = new Thickness(Gap);
             DockPanel.SetDock(list, Dock.Left);
             body.Children.Add(title);
-            body.Children.Add(_rail);
             body.Children.Add(top);
             body.Children.Add(list);
             body.Children.Add(tiles);

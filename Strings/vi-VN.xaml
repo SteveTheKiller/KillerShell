@@ -566,8 +566,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Gần đây</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Đã ghim</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Nhấp chuột phải vào một ứng dụng để ghim vào đây.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Ghim vào menu này</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi menu này</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Ghim vào trình khởi chạy</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Nguồn</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Khóa</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Đăng xuất</sys:String>

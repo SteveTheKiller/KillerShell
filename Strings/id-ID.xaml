@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Terbaru</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Disematkan</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Klik kanan aplikasi untuk menyematkannya di sini.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Sematkan ke menu ini</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Lepas sematan dari menu ini</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Sematkan ke peluncur</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Lepas sematan dari peluncur</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Daya</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Kunci</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Keluar</sys:String>

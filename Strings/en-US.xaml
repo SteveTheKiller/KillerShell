@@ -585,8 +585,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Recent</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Pinned</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Right-click an app to pin it here.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Pin to this menu</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Unpin from this menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Pin to launcher</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Unpin from launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Power</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Lock</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Sign out</sys:String>

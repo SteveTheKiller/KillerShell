@@ -439,8 +439,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Zuletzt verwendet</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Angeheftet</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Klicken Sie mit der rechten Maustaste auf eine App, um sie hier anzuheften.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">An dieses Menü anheften</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Von diesem Menü lösen</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">An den Launcher anheften</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Vom Launcher lösen</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Ein/Aus</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Sperren</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Abmelden</sys:String>

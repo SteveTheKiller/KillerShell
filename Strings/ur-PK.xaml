@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">حالیہ</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">پن کردہ</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">کسی ایپ کو یہاں پن کرنے کے لیے اس پر دائیں کلک کریں۔</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">اس مینو پر پن کریں</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">اس مینو سے ان پن کریں</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">لانچر پر پن کریں</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">لانچر سے ان پن کریں</sys:String>
     <sys:String x:Key="Str_Launcher_Power">پاور</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">لاک کریں</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">سائن آؤٹ کریں</sys:String>

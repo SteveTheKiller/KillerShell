@@ -592,8 +592,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Ostatnie</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Przypięte</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Kliknij aplikację prawym przyciskiem myszy, aby ją tu przypiąć.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Przypnij do tego menu</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Odepnij od tego menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Przypnij do launchera</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Odepnij od launchera</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Zasilanie</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zablokuj</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Wyloguj się</sys:String>

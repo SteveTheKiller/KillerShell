@@ -569,8 +569,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Недавние</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Закрепленные</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Чтобы закрепить приложение здесь, щелкните его правой кнопкой мыши.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Закрепить в этом меню</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Открепить от этого меню</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Закрепить в лаунчере</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Открепить от лаунчера</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Выключение</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Заблокировать</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Выйти</sys:String>

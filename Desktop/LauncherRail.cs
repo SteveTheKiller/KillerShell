@@ -13,12 +13,10 @@ using KillerShell.Shell;
 
 namespace KillerShell.Desktop
 {
-    /// <summary>The sidebar rail's buttons, down the side of the KillerShell menu in the order the windows have them.
+    /// <summary>The sidebar rail's buttons, along the launcher's top in the order the windows have them.
     /// What a window would show in itself opens in a new one, and the rest are cards here.</summary>
     internal sealed partial class Launcher
     {
-        private const double RailWidth = 36;
-
         // As the windows' theme menu lists them, which isn't the order they are numbered in.
         private static readonly Theme[] Themes =
         [
@@ -26,7 +24,7 @@ namespace KillerShell.Desktop
             Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
         ];
 
-        private readonly StackPanel _rail = new() { Width = RailWidth, VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(Gap, 0, 0, Gap - 4) };
+        private readonly StackPanel _rail = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         private readonly List<(Button Button, string Key)> _railNames = [];
         private ContextMenu? _railCard;
         private Locale _locale = LocaleManager.Current;
@@ -51,7 +49,7 @@ namespace KillerShell.Desktop
         private Button Rail(string id, int glyph, string key, Action<Button> run)
         {
             var button = TopButton("LauncherRail" + id, glyph, key, run);
-            button.Margin = new Thickness(0, 0, 0, 4);
+            button.Margin = new Thickness(0, 0, 4, 0);
             _railNames.Add((button, key));
             _rail.Children.Add(button);
             return button;

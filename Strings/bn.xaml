@@ -439,8 +439,8 @@
     <sys:String x:Key="Str_Launcher_Recent">সাম্প্রতিক</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">পিন করা</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">কোনো অ্যাপ এখানে পিন করতে সেটিতে ডান-ক্লিক করুন।</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">এই মেনুতে পিন করুন</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">এই মেনু থেকে আনপিন করুন</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">লঞ্চারে পিন করুন</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">লঞ্চার থেকে আনপিন করুন</sys:String>
     <sys:String x:Key="Str_Launcher_Power">পাওয়ার</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">লক করুন</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">সাইন আউট করুন</sys:String>

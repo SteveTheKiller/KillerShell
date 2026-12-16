@@ -528,8 +528,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Nedavno</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Pripeto</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Program pripnete sem tako, da ga kliknete z desno tipko miške.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Pripni v ta meni</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Odpni iz tega menija</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Pripni v zaganjalnik</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Odpni iz zaganjalnika</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Napajanje</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zakleni</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Odjava</sys:String>

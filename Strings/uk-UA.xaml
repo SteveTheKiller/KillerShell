@@ -585,8 +585,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Нещодавні</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Закріплені</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Щоб закріпити програму тут, клацніть її правою кнопкою миші.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Закріпити в цьому меню</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від цього меню</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Закріпити в лаунчері</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від лаунчера</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Живлення</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Заблокувати</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Вийти</sys:String>

@@ -439,8 +439,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Recientes</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Ancladas</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Haz clic con el botón derecho en una aplicación para anclarla aquí.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Anclar a este menú</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Desanclar de este menú</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Anclar al lanzador</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Desanclar del lanzador</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Inicio/Apagado</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Bloquear</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Cerrar sesión</sys:String>

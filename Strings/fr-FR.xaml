@@ -439,8 +439,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Récentes</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Épinglées</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Cliquez avec le bouton droit sur une application pour l'épingler ici.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Épingler à ce menu</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Détacher de ce menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Épingler au lanceur</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Détacher du lanceur</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Marche/Arrêt</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Verrouiller</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Se déconnecter</sys:String>

@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">اخیر</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">سنجاق‌شده</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">برای سنجاق کردن یک برنامه در اینجا، روی آن راست‌کلیک کنید.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">سنجاق کردن به این منو</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">برداشتن سنجاق از این منو</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">سنجاق کردن به لانچر</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">برداشتن سنجاق از لانچر</sys:String>
     <sys:String x:Key="Str_Launcher_Power">خاموش/روشن</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">قفل کردن</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">خروج از حساب</sys:String>

@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">الأخيرة</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">المثبتة</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">انقر بزر الماوس الأيمن فوق تطبيق لتثبيته هنا.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">تثبيت في هذه القائمة</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">إزالة التثبيت من هذه القائمة</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">تثبيت في المشغّل</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">إزالة التثبيت من المشغّل</sys:String>
     <sys:String x:Key="Str_Launcher_Power">الطاقة</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">قفل</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">تسجيل الخروج</sys:String>

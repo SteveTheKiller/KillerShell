@@ -567,8 +567,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Recenti</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Aggiunte</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Fai clic con il pulsante destro del mouse su un'app per aggiungerla qui.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Aggiungi a questo menu</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Rimuovi da questo menu</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Aggiungi al launcher</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Rimuovi dal launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Arresta</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Blocca</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Disconnetti</sys:String>

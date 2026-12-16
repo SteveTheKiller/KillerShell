@@ -494,8 +494,8 @@
     <sys:String x:Key="Str_Launcher_Recent">最近使ったアプリ</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">ピン留め済み</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">アプリを右クリックすると、ここにピン留めできます。</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">このメニューにピン留めする</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">このメニューからピン留めを外す</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">ランチャーにピン留めする</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">ランチャーからピン留めを外す</sys:String>
     <sys:String x:Key="Str_Launcher_Power">電源</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">ロック</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">サインアウト</sys:String>

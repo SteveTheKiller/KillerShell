@@ -586,8 +586,8 @@
     <sys:String x:Key="Str_Launcher_Recent">אחרונות</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">מוצמדות</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">לחיצה ימנית על אפליקציה מאפשרת להצמיד אותה לכאן.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">הצמדה לתפריט הזה</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה לתפריט הזה</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">הצמדה למשגר</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Launcher_Power">הפעלה/כיבוי</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">נעילה</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">יציאה מהחשבון</sys:String>

@@ -585,8 +585,8 @@
     <sys:String x:Key="Str_Launcher_Recent">Legutóbbiak</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Rögzítettek</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Ide rögzítéshez kattintson a jobb gombbal egy alkalmazásra.</sys:String>
-    <sys:String x:Key="Str_Launcher_Pin">Rögzítés ebbe a menübe</sys:String>
-    <sys:String x:Key="Str_Launcher_Unpin">Rögzítés feloldása ebből a menüből</sys:String>
+    <sys:String x:Key="Str_Launcher_Pin">Rögzítés az indítóba</sys:String>
+    <sys:String x:Key="Str_Launcher_Unpin">Rögzítés feloldása az indítóból</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Főkapcsoló</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zárolás</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Kijelentkezés</sys:String>
