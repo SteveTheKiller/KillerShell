@@ -213,8 +213,9 @@ public static class StorageMenuLifetimeScenario
 
     private static void Focus(FrameworkElement map)
     {
-        Assert.True(map.Focus());
-        ShellWindowFixture.PumpUntil(() => map.IsKeyboardFocusWithin);
+        // Another program's window can take the foreground between rounds, so win it back before asking for focus.
+        OwnForeground();
+        ShellWindowFixture.PumpUntil(() => map.IsKeyboardFocusWithin || map.Focus() && map.IsKeyboardFocusWithin);
         Assert.Equal(ModifierKeys.None, Keyboard.Modifiers);
         OwnForeground();
     }
