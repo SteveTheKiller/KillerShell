@@ -60,7 +60,7 @@ namespace KillerShell.Desktop
             var edges = new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }.Select(edge =>
                 new CardTile(Symbol(EdgeArrow(edge)), Text("Str_Taskbar_" + edge), null, () => save(BarShape.EdgeSetting, edge.ToString()))
                     { Checked = shape.Edge == edge }).ToList();
-            // Two groups of two, so the card is as wide as every other one and not a row of four.
+            // Two groups of two: a card two tiles wide, not a row of four.
             return Card(Text("Str_Settings_Taskbar"), null, null,
             [
                 [

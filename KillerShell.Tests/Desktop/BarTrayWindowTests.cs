@@ -198,6 +198,8 @@ public static class BarTrayScenario
                 if (name.EndsWith("enus")) Assert.Equal(tiles,Inside<Button>(card).Select(AutomationProperties.GetName));
                 // The bar's own four tiles are two by two, and every other card is one row.
                 Assert.Equal(id == "BarMenu" ? 2 : 1, Inside<Button>(card).Select(tile => OnScreen(tile).Top).Distinct().Count());
+                // Two tiles wide, not two tiles stretched over three.
+                if (id == "BarMenu") Assert.True(card.ActualWidth < 300, $"{name}: the bar's card is {card.ActualWidth} wide.");
             }, RightClick);
         static void MenuKey(Button button) => button.RaiseEvent(
             new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button), 0, Key.Apps) { RoutedEvent = Keyboard.KeyDownEvent });
