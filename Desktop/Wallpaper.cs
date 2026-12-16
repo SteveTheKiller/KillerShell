@@ -50,7 +50,7 @@ namespace KillerShell.Desktop
                 try
                 {
                     if (first.GetDisplayName(unchecked((int)0x80058000), out string path) != 0) return null;
-                    return new Slideshow(path, (int)(tick / 60000), (options & 1) != 0);
+                    return new Slideshow(path, (int)Math.Max(1, tick / 60000),(options & 1) != 0);
                 }
                 finally { Marshal.ReleaseComObject(first); }
             }

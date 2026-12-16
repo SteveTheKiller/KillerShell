@@ -244,7 +244,8 @@ namespace KillerShell.Tools
             if (picker.ShowDialog(Window.GetWindow(this)) == true) Use(picker.FileName);
         }
 
-        private static string Span(int minutes) => minutes % 60 == 0 ? minutes / 60 + " h" : minutes + " min";
+        private static string Span(int minutes) => minutes >= 60 && minutes % 60 == 0
+            ? string.Format(Loc("Str_Pc_Hours"), minutes / 60) : string.Format(Loc("Str_Pc_Minutes"), minutes);
 
         private void BrowseFolder()
         {
