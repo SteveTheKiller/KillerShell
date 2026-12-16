@@ -38,6 +38,10 @@ public static class FolderColorScenario
             using var fixture = new ShellWindowFixture(new Dictionary<string, string>
                 { ["TreePanelOpen"] = "1", ["TreePanelWidth"] = "260", ["BookmarksOpen"] = "1" });
             var window = fixture.Window;
+            // A short window, so the tree has something to scroll on any screen.
+            window.WindowState = WindowState.Normal;
+            window.Width = 1000;
+            window.Height = 420;
             foreach (string name in new[] { "Invoices", "Photos", "Work" }) Directory.CreateDirectory(Path.Combine(fixture.Root, name));
             var pane = (FilePane)window.FindName("LeftPane");
             var tree = (ItemsControl)window.FindName("FolderTree");
