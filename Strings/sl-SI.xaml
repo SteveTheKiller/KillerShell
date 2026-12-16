@@ -380,6 +380,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Desni</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Spodnji</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Enaka barva poudarka kot v oknih</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Prikaži imena na gumbih</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Enaka kot pri oknih</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Privzeto v sistemu Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">To vklopite v oknu KillerShell, ki se ne izvaja kot skrbnik.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Zaslon {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Zaslon {0} (glavni), {1}</sys:String>
@@ -436,6 +440,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Razporedi</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Na sredino</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Čez vse zaslone</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Diaprojekcija</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Mapa</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Ni diaprojekcije</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Zamenjaj sliko vsakih</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Naključno</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Ustavi diaprojekcijo</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva ozadja</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum in čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Samodejno skrivanje</sys:String>

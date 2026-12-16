@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">راست</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">پایین</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">هماهنگ با رنگ تأکید پنجره‌ها</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">نمایش نام روی دکمه‌ها</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">زمینه</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">مانند پنجره‌ها</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">پیش‌فرض Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">این گزینه را از پنجره‌ای از KillerShell روشن کنید که به‌عنوان مدیر اجرا نشده باشد.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">نمایشگر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">نمایشگر {0} (اصلی)، {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">کاشی</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">وسط</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">گسترش در همه نمایشگرها</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">نمایش اسلاید</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">پوشه</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">بدون نمایش اسلاید</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">تغییر تصویر هر</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">ترتیب تصادفی</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">توقف نمایش اسلاید</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">رنگ پس‌زمینه</sys:String>
     <sys:String x:Key="Str_Pc_Time">تاریخ و زمان</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">پنهان شدن خودکار</sys:String>

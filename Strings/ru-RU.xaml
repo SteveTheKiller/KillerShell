@@ -421,6 +421,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Правый</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Нижний</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Цвет акцента как у окон</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Показывать названия на кнопках</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Тема</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Как у окон</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Как в Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Включите это в окне KillerShell, запущенном без прав администратора.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Монитор {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монитор {0} (основной), {1}</sys:String>
@@ -477,6 +481,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Замостить</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">По центру</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">На все мониторы</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Слайд-шоу</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Папка</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Слайд-шоу выключено</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Менять картинку каждые</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Вперемешку</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Остановить слайд-шоу</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Цвет фона</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата и время</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Скрывать автоматически</sys:String>

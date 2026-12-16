@@ -291,6 +291,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Droite</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Bas</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Reprendre la couleur d'accent des fenêtres</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Afficher les noms sur les boutons</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Thème</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Comme les fenêtres</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Format de Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Activez cette option depuis une fenêtre KillerShell qui n'est pas exécutée en tant qu'administrateur.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Écran {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Écran {0} (principal), {1}</sys:String>
@@ -347,6 +351,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Mosaïque</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Centrer</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Étendre sur tous les écrans</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Diaporama</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Dossier</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Aucun diaporama</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Changer d&apos;image toutes les</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Aléatoire</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Arrêter le diaporama</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Couleur d’arrière-plan</sys:String>
     <sys:String x:Key="Str_Pc_Time">Date et heure</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Masquer automatiquement</sys:String>

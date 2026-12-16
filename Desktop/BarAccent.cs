@@ -9,7 +9,7 @@ namespace KillerShell.Desktop
     /// its settings through here, so only its own ThemeManager ever sees the answer.</summary>
     internal static class BarAccent
     {
-        internal const string Setting = "TaskbarAccent";
+        internal const string Setting = "TaskbarAccent", ThemeSetting = "TaskbarTheme";
 
         // ThemeManager keeps the accent it already has when a theme has none saved. That would leave the bar's
         // own accent on after it is cleared, so a theme with none saved answers with its first one.
@@ -28,6 +28,7 @@ namespace KillerShell.Desktop
         /// <summary>A saved setting as the taskbar should see it.</summary>
         internal static string? Read(string name, Func<string, string?> saved)
         {
+            if (name == "Theme" && saved(ThemeSetting) is { Length: > 0 } theme) return theme;
             if (!First.TryGetValue(name, out string? first)) return saved(name);
             if (Own(saved) is { } own) return own.ToString();
             return saved(name) ?? (name == KeyOf(Theme.SE98) ? saved("SE98Accent") : null) ?? first;   // the older spelling ThemeManager also reads

@@ -444,6 +444,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Prawa</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Dolna</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Taki sam kolor akcentu jak w oknach</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Pokazuj nazwy na przyciskach</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Motyw</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Taki jak w oknach</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Domyślny w Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Włącz tę opcję w oknie KillerShell, które nie działa jako administrator.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (główny), {1}</sys:String>
@@ -500,6 +504,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Sąsiadująco</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Wyśrodkuj</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Na wszystkich monitorach</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Pokaz slajdów</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Folder</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Brak pokazu slajdów</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Zmieniaj obraz co</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Losowo</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Zatrzymaj pokaz</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Kolor tła</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data i godzina</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ukrywaj automatycznie</sys:String>

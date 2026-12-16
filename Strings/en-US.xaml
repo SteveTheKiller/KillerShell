@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Right</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Bottom</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Match the accent color of the windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Show names on the buttons</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Theme</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Same as the windows</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows default</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Turn this on from a KillerShell window that isn't running as administrator.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (main), {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Tile</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Center</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Span</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Slideshow</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Folder</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">No slideshow</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Change picture every</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Shuffle</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Stop slideshow</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Background color</sys:String>
     <sys:String x:Key="Str_Pc_Time">Date and time</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Time zone</sys:String>

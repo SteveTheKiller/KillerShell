@@ -45,11 +45,35 @@ namespace KillerShell.Shell
             };
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
+            dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_SameAsWindows"), Tag = "" });
+            foreach (var theme in BarThemes)
+                dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Theme_" + theme), Tag = theme == Theme.SE98 ? "98SE" : theme.ToString() });
+            Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
+
+            var region = System.Globalization.CultureInfo.CurrentCulture;
+            foreach (var (box, choices, setting) in new[]
+            {
+                (dlg.TaskbarDate, ClockFormats.DateChoices(region.DateTimeFormat.ShortDatePattern, region), BarShape.DateSetting),
+                (dlg.TaskbarTime, ClockFormats.TimeChoices(region.DateTimeFormat.ShortTimePattern, region), BarShape.TimeSetting),
+            })
+            {
+                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_WindowsFormat"), Tag = "" });
+                foreach (var (name, pattern) in choices) box.Items.Add(new ComboBoxItem { Content = BidiText.Isolate(name), Tag = pattern });
+                Picks(box, setting, () => { });
+            }
+
+            void Picks(ComboBox box, string setting, Action then) => box.SelectionChanged += (_, _) =>
+            {
+                if (_showingTaskbarRows || box.SelectedItem is not ComboBoxItem { Tag: string value }) return;
+                App.SetSetting(setting, value);
+                then();
+            };
+
             // Unticked, the bar starts from the accent it already has.
             void SameAccent(object? _, RoutedEventArgs __)
             {
                 if (_showingTaskbarRows) return;
-                App.SetSetting(BarAccent.Setting, dlg.TaskbarSameAccent.IsChecked == true ? "" : ThemeManager.AccentChoiceFor(ThemeManager.Current).ToString());
+                App.SetSetting(BarAccent.Setting, dlg.TaskbarSameAccent.IsChecked == true ? "" : ThemeManager.AccentChoiceFor(BarTheme()).ToString());
                 SyncTaskbarRows();
             }
             dlg.TaskbarSameAccent.Checked += SameAccent;
@@ -68,6 +92,7 @@ namespace KillerShell.Shell
             });
             Saves(dlg.DesktopBox, on => App.SetSetting(Desks.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
+            Saves(dlg.TaskbarNames, on => App.SetSetting(BarShape.NamesSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));
@@ -78,6 +103,19 @@ namespace KillerShell.Shell
                 App.SetSetting(BarShape.EachSetting, on ? "0" : "1");
                 SyncTaskbarRows();
             });
+        }
+
+        private static readonly Theme[] BarThemes =
+        [
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Blood, Theme.Greed, Theme.Cyanotic,
+            Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
+        ];
+
+        /// <summary>The theme the taskbar is in: its own, or the windows'.</summary>
+        private static Theme BarTheme()
+        {
+            string? own = App.GetSetting(BarAccent.ThemeSetting);
+            return own == "98SE" ? Theme.SE98 : Enum.TryParse<Theme>(own, out var theme) && Enum.IsDefined(typeof(Theme), theme) ? theme : ThemeManager.Current;
         }
 
         /// <summary>The monitor the size, edge and hiding rows are about, or null while they are about all of them.</summary>
@@ -130,20 +168,28 @@ namespace KillerShell.Shell
             dlg.TaskbarWinKey.IsChecked = App.GetSetting(WinKeys.MenuSetting) == "1";
             dlg.TaskbarWinR.IsChecked = App.GetSetting(WinKeys.RunSetting) == "1";
 
+            dlg.TaskbarNames.IsChecked = shape.Names;
+            Choose(dlg.TaskbarTheme, App.GetSetting(BarAccent.ThemeSetting));
+            Choose(dlg.TaskbarDate, shape.ClockDate);
+            Choose(dlg.TaskbarTime, shape.ClockTime);
+            static void Choose(ComboBox box, string? saved) => box.SelectedItem =
+                box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items[0];
+
             // Five themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);
-            bool takesAccents = ThemeManager.SupportsAccents(ThemeManager.Current);
+            var look = BarTheme();
+            bool takesAccents = ThemeManager.SupportsAccents(look);
             dlg.TaskbarSameAccent.Visibility = Shown(takesAccents);
             dlg.TaskbarSameAccent.IsChecked = own == null;
             dlg.TaskbarAccents.Visibility = Shown(takesAccents && own != null);
             dlg.TaskbarAccents.Children.Clear();
             if (!takesAccents || own == null) return;
-            foreach (var (accent, hex) in StripColorsFor(ThemeManager.Current))
+            foreach (var (accent, hex) in StripColorsFor(look))
             {
                 var dot = new AccentDot
                 {
                     Style = (Style)dlg.FindResource("CardSwatch"),
-                    Background = AccentStripBrush(ThemeManager.Current, accent, hex),
+                    Background = AccentStripBrush(look, accent, hex),
                     Tag = accent == own ? "on" : null,
                     ToolTip = Loc("Str_Color_" + accent),
                 };
@@ -219,6 +265,7 @@ namespace KillerShell.Shell
                     Content = new TextBlock { Text = NameOf(screen), TextWrapping = TextWrapping.Wrap },
                 };
                 box.SetResourceReference(ForegroundProperty, "TextBrush");
+                Controls.AppSettingsDialog.SetTabGlyph(box, "\uE7F4");
                 void Choose(object? _, RoutedEventArgs __)
                 {
                     App.SetSetting(BarScreens.Setting, BarScreens.Choose(

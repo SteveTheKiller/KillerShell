@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">اليمنى</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">السفلية</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">مطابقة لون التمييز في النوافذ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">إظهار الأسماء على الأزرار</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">السمة</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">مثل النوافذ</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">إعداد Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">شغّل هذا الخيار من نافذة KillerShell لا تعمل كمسؤول.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">الشاشة {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">الشاشة {0} (الرئيسية)، {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">تجانب</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">توسيط</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">امتداد عبر الشاشات</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">عرض الشرائح</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">المجلد</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">بدون عرض شرائح</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">تغيير الصورة كل</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">ترتيب عشوائي</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">إيقاف عرض الشرائح</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">لون الخلفية</sys:String>
     <sys:String x:Key="Str_Pc_Time">التاريخ والوقت</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">إخفاء تلقائي</sys:String>

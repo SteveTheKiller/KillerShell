@@ -437,6 +437,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Jobb</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Alsó</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Egyezzen az ablakok kiemelőszínével</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Nevek megjelenítése a gombokon</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Téma</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Ugyanaz, mint az ablakoké</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows alapértelmezés</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Olyan KillerShell-ablakból kapcsolja be, amely nem rendszergazdaként fut.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">{0}. monitor, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}. monitor (fő), {1}</sys:String>
@@ -493,6 +497,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Mozaik</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Középre</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Minden monitoron átívelő</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Diavetítés</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Mappa</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Nincs diavetítés</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Képváltás időköze</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Véletlen sorrend</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Diavetítés leállítása</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Háttérszín</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dátum és idő</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatikus elrejtés</sys:String>

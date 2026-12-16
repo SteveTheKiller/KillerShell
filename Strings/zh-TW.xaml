@@ -291,6 +291,10 @@
     <sys:String x:Key="Str_Taskbar_Right">右側</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">底部</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">與視窗的強調色一致</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">在按鈕上顯示名稱</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">佈景主題</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">與視窗相同</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows 預設值</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">請在未以系統管理員身分執行的 KillerShell 視窗中開啟此選項。</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">顯示器 {0}，{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">顯示器 {0}（主要），{1}</sys:String>
@@ -347,6 +351,12 @@
     <sys:String x:Key="Str_Pc_FitTile">並排</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">置中</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">跨所有顯示器</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">投影片放映</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">資料夾</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">未放映投影片</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">圖片更換間隔</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">隨機播放</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">停止投影片放映</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色彩</sys:String>
     <sys:String x:Key="Str_Pc_Time">日期和時間</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動隱藏</sys:String>

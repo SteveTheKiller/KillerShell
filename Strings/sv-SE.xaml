@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Höger</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Nederkant</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Samma accentfärg som fönstren</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Visa namn på knapparna</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Samma som fönstren</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows standard</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Slå på detta från ett KillerShell-fönster som inte körs som administratör.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Skärm {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skärm {0} (huvudskärm), {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Sida vid sida</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Centrera</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Över alla skärmar</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Bildspel</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Mapp</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Inget bildspel</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Byt bild var</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Blanda</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Stoppa bildspelet</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrundsfärg</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum och tid</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Dölj automatiskt</sys:String>

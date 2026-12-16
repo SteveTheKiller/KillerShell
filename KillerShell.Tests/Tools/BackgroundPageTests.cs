@@ -111,6 +111,18 @@ public static class BackgroundPageScenario
             ShellWindowFixture.PumpUntil(() => tab.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed"));
             Assert.True(Says("No picture"));
 
+            // A folder's pictures take turns until one picture is put back.
+            windows.Refuses = false;
+            Assert.False(Box("BackgroundTurns").IsEnabled);
+            page.Slide(folder);
+            ShellWindowFixture.PumpUntil(() => Box("BackgroundTurns").IsEnabled);
+            Assert.Equal(new Slideshow(folder, 30, false), windows.Running);
+            Pick("BackgroundTurns", 1);
+            ShellWindowFixture.PumpUntil(() => windows.Running?.Minutes == 10);
+            page.Use(square);
+            ShellWindowFixture.PumpUntil(() => !Box("BackgroundTurns").IsEnabled);
+            Assert.Null(windows.Running);
+
             // One monitor has nothing to choose between.
             windows.Refuses = false;
             windows.One = true;
@@ -175,8 +187,14 @@ public static class BackgroundPageScenario
 
         public Wallpaper Of(string? screen) => new(Pictures[screen ?? "one"], Fit, Color);
 
+        internal Slideshow? Running;
+
+        public Slideshow? Slides() => Running;
+        public bool SetSlides(Slideshow slides) => Change(() => Running = slides);
+
         public bool SetPicture(string? screen, string picture) => Change(() =>
         {
+            Running = null;
             foreach (string id in screen == null ? Pictures.Keys.ToArray() : [screen]) Pictures[id] = picture;
         });
 

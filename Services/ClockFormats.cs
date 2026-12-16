@@ -33,6 +33,23 @@ namespace KillerShell.Services
             return now.ToString("t", culture).Replace(' ', '\n').Replace(' ', '\n') + "\n" + Show(now, WithoutYear(culture.DateTimeFormat.ShortDatePattern), culture);
         }
 
+        /// <summary>With formats of the caller's own. An empty one is Windows'.</summary>
+        internal static string Minutes(DateTime now, string date, string time)
+        {
+            var culture = CultureInfo.CurrentCulture;
+            return date.Length == 0 && time.Length == 0 ? Minutes(now)
+                : Show(now, date.Length > 0 ? date : culture.DateTimeFormat.ShortDatePattern, culture) + " "
+                    + Show(now, time.Length > 0 ? time : culture.DateTimeFormat.ShortTimePattern, culture);
+        }
+
+        internal static string Narrow(DateTime now, string date, string time)
+        {
+            var culture = CultureInfo.CurrentCulture;
+            string clock = Show(now, time.Length > 0 ? time : culture.DateTimeFormat.ShortTimePattern, culture);
+            return clock.Replace(' ', '\n').Replace('\u00A0', '\n').Replace('\u202F', '\n') + "\n"
+                + Show(now, WithoutYear(date.Length > 0 ? date : culture.DateTimeFormat.ShortDatePattern), culture);
+        }
+
         /// <summary>A short time pattern with the seconds after its minutes.</summary>
         internal static string WithSeconds(string time)
         {

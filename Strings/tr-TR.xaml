@@ -291,6 +291,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Sağ</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Alt</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Pencerelerin vurgu rengini kullan</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Düğmelerde adları göster</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Pencerelerle aynı</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows varsayılanı</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Bunu yönetici olarak çalışmayan bir KillerShell penceresinden açın.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Monitör {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitör {0} (ana), {1}</sys:String>
@@ -347,6 +351,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Döşe</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Ortala</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Tüm monitörlere yay</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Slayt gösterisi</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Klasör</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Slayt gösterisi yok</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Resmi değiştirme sıklığı</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Karışık</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Slayt gösterisini durdur</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Arka plan rengi</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tarih ve saat</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Otomatik gizle</sys:String>

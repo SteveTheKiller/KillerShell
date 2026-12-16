@@ -437,6 +437,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Правий</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Нижній</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Колір акценту як у вікон</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Показувати назви на кнопках</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Тема</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Як у вікон</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Як у Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Увімкніть це у вікні KillerShell, запущеному без прав адміністратора.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Монітор {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Монітор {0} (основний), {1}</sys:String>
@@ -493,6 +497,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Замостити</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">По центру</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">На всі монітори</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Слайд-шоу</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Папка</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Слайд-шоу вимкнено</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Змінювати зображення кожні</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Упереміш</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Зупинити слайд-шоу</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Колір фону</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата й час</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Приховувати автоматично</sys:String>

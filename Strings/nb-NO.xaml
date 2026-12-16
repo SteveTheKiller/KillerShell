@@ -437,6 +437,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Høyre</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Nederst</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Samme aksentfarge som vinduene</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Vis navn på knappene</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Samme som vinduene</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows-standard</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Slå på dette fra et KillerShell-vindu som ikke kjører som administrator.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Skjerm {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Skjerm {0} (hovedskjerm), {1}</sys:String>
@@ -493,6 +497,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Side ved side</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Midtstill</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Over alle skjermer</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Lysbildefremvisning</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Mappe</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Ingen lysbildefremvisning</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Bytt bilde hver</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Tilfeldig rekkefølge</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Stopp fremvisningen</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrunnsfarge</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dato og klokkeslett</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Skjul automatisk</sys:String>

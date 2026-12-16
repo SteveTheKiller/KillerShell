@@ -23,6 +23,8 @@ namespace KillerShell.Tools
         bool ClearPicture();
         bool SetFit(WallpaperFit fit);
         bool SetBackground(Color color);
+        Slideshow? Slides();
+        bool SetSlides(Slideshow slides);
     }
 
     internal sealed class WindowsWallpaper : IWallpaperStore
@@ -45,6 +47,8 @@ namespace KillerShell.Tools
         public bool ClearPicture() => Wallpaper.ClearPicture();
         public bool SetFit(WallpaperFit fit) => Wallpaper.SetFit(fit);
         public bool SetBackground(Color color) => Wallpaper.SetBackground(color);
+        public Slideshow? Slides() => Wallpaper.Slides();
+        public bool SetSlides(Slideshow slides) => Wallpaper.SetSlides(slides);
     }
 
     /// <summary>The picture behind the desktop's icons, on every screen or one of them, how it fits, and the color around it.</summary>
@@ -65,9 +69,11 @@ namespace KillerShell.Tools
             ("Str_Color_Blue", 0x004E8C), ("Str_Color_Purple", 0x5C2E91), ("Str_Color_Magenta", 0x9A0089),
         ];
 
-        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture);
+        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture, Slideshow? Slides);
 
         private const string Every = "";
+        private const int FirstMinutes = 30;
+        private static readonly int[] Turns = [1, 10, 30, 60, 360, 1440];
 
         private readonly ComboBox _screens, _fits;
         private readonly Grid _screenRow;
@@ -79,6 +85,11 @@ namespace KillerShell.Tools
         private readonly TextBox _code = Field("BackgroundCode");
         private Color? _color;
         private string _chosen = Every;
+        private readonly TextBlock _folder = new() { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
+        private readonly ComboBox _turns;
+        private readonly CheckBox _shuffle;
+        private readonly Button _stop;
+        private Slideshow? _slides;
 
         internal BackgroundPage()
         {
@@ -110,8 +121,16 @@ namespace KillerShell.Tools
             var codeRow = Row("Str_Pc_ColorCode", code);
             _code.SetBinding(AutomationProperties.NameProperty, new System.Windows.Data.Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = code });
 
+            _folder.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            _turns = Box<int>("BackgroundTurns", minutes => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Minutes = minutes })); });
+            _shuffle = Check("BackgroundShuffle", "Str_Pc_SlideShuffle", on => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Shuffle = on })); });
+            // A picture of its own is what ends a slideshow in Windows.
+            _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _name.ToolTip as string ?? ""; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
+
             var all = new StackPanel();
             all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
+            all.Children.Add(Section("Str_Pc_Slideshow", Row("Str_Pc_SlideFolder", _folder), Buttons(Action("BackgroundSlidesBrowse", "Str_Run_Browse", BrowseFolder), _stop),
+                Row("Str_Pc_SlideEvery", _turns), _shuffle));
             all.Children.Add(Section(null, Row("Str_Pc_BackColor", _colors), codeRow));
             Children.Add(all);
         }
@@ -152,7 +171,7 @@ namespace KillerShell.Tools
             var screen = one ?? screens.FirstOrDefault(found => found.IsMain) ?? screens[0];
             var paper = Store.Of(screen.Id);
             bool differ = one == null && screens.Any(other => Store.Of(other.Id).Picture != paper.Picture);
-            return new State(screens, screen, paper, differ, paper.Load(640));
+            return new State(screens, screen, paper, differ, paper.Load(640), Store.Slides());
         }
 
         private void Show(State? state)
@@ -172,6 +191,14 @@ namespace KillerShell.Tools
             _name.ToolTip = state.Differ || picture.Length == 0 ? null : picture;
             _clear.IsEnabled = state.Differ || picture.Length > 0;
             Fill(_fits, Fits.Select(fit => (Loc(fit.Key), (object)fit.Fit)), state.Paper.Fit);
+            _slides = state.Slides;
+            _folder.Text = _slides == null ? Loc("Str_Pc_SlideNone") : Services.BidiText.Isolate(_slides.Folder);
+            _folder.ToolTip = _slides?.Folder;
+            int minutes = _slides?.Minutes ?? FirstMinutes;
+            // Windows' own settings can leave a time that isn't one of these, which is then listed too.
+            Fill(_turns, Turns.Append(minutes).Distinct().OrderBy(turn => turn).Select(turn => (Span(turn), (object)turn)), minutes);
+            Quietly(() => _shuffle.IsChecked = _slides?.Shuffle == true);
+            _turns.IsEnabled = _shuffle.IsEnabled = _stop.IsEnabled = _slides != null;
             ShowColors(state.Paper.Background);
             if (_color == state.Paper.Background) return;   // so a code being typed stays
             _color = state.Paper.Background;
@@ -215,6 +242,25 @@ namespace KillerShell.Tools
                 InitialDirectory = current.Length > 0 && File.Exists(current) ? Path.GetDirectoryName(current) : Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
             };
             if (picker.ShowDialog(Window.GetWindow(this)) == true) Use(picker.FileName);
+        }
+
+        private static string Span(int minutes) => minutes % 60 == 0 ? minutes / 60 + " h" : minutes + " min";
+
+        private void BrowseFolder()
+        {
+            var picker = new FileDialog(FileDialogMode.Folder)
+            {
+                Title = Loc("Str_Pc_SlideFolder"),
+                InitialDirectory = _slides?.Folder ?? Environment.GetFolderPath(Environment.SpecialFolder.MyPictures),
+            };
+            if (picker.ShowDialog(Window.GetWindow(this)) == true) Slide(picker.FileName);
+        }
+
+        /// <summary>Lets a folder's pictures take turns, on every screen.</summary>
+        internal void Slide(string folder)
+        {
+            var slides = new Slideshow(folder, _slides?.Minutes ?? FirstMinutes, _slides?.Shuffle == true);
+            Change(() => Store.SetSlides(slides));
         }
 
         /// <summary>Puts a picture on the chosen screen, or on all of them.</summary>

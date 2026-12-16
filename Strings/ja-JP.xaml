@@ -346,6 +346,10 @@
     <sys:String x:Key="Str_Taskbar_Right">右</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">下</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">ウィンドウのアクセント カラーに合わせる</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">ボタンに名前を表示する</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">テーマ</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">ウィンドウと同じ</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows の既定</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">管理者として実行していない KillerShell ウィンドウからオンにしてください。</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">モニター {0}、{1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">モニター {0} (メイン)、{1}</sys:String>
@@ -402,6 +406,12 @@
     <sys:String x:Key="Str_Pc_FitTile">並べて表示</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">中央に表示</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">全モニターに広げる</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">スライドショー</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">フォルダー</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">スライドショーなし</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">画像を切り替える間隔</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">シャッフル</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">スライドショーを停止</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日付と時刻</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動的に隠す</sys:String>

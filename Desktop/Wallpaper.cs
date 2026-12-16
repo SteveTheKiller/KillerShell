@@ -10,6 +10,9 @@ namespace KillerShell.Desktop
     /// <summary>Windows' ways to fit a picture to a screen, with its own numbers.</summary>
     internal enum WallpaperFit { Center, Tile, Stretch, Fit, Fill, Span }
 
+    /// <summary>A folder whose pictures take turns as the wallpaper.</summary>
+    internal sealed record Slideshow(string Folder, int Minutes, bool Shuffle);
+
     /// <summary>What is behind the icons on one screen. Windows keeps it, and the Background page in PC Settings changes it there.</summary>
     internal sealed record Wallpaper(string Picture, WallpaperFit Fit, Color Background)
     {
@@ -35,6 +38,67 @@ namespace KillerShell.Desktop
 
         internal static bool SetBackground(Color color)
             => Ask(desktop => desktop.SetBackgroundColor((uint)(color.R | color.G << 8 | color.B << 16)) == 0, false);
+
+        /// <summary>The slideshow that is running, or null while there is none.</summary>
+        internal static Slideshow? Slides() => Ask<Slideshow?>(desktop =>
+        {
+            if (desktop.GetStatus(out int status) != 0 || (status & 2) == 0) return null;
+            if (desktop.GetSlideshow(out var items) != 0 || desktop.GetSlideshowOptions(out int options, out uint tick) != 0) return null;
+            try
+            {
+                if (items.GetItemAt(0, out var first) != 0) return null;
+                try
+                {
+                    if (first.GetDisplayName(unchecked((int)0x80058000), out string path) != 0) return null;
+                    return new Slideshow(path, (int)(tick / 60000), (options & 1) != 0);
+                }
+                finally { Marshal.ReleaseComObject(first); }
+            }
+            finally { Marshal.ReleaseComObject(items); }
+        }, null);
+
+        internal static bool SetSlides(Slideshow slides) => Ask(desktop =>
+        {
+            var itemId = typeof(IShellItem).GUID;
+            var arrayId = typeof(IShellItemArray).GUID;
+            if (SHCreateItemFromParsingName(slides.Folder, IntPtr.Zero, ref itemId, out var folder) != 0) return false;
+            try
+            {
+                if (SHCreateShellItemArrayFromShellItem(folder, ref arrayId, out var items) != 0) return false;
+                try
+                {
+                    return desktop.SetSlideshow(items) == 0
+                        && desktop.SetSlideshowOptions(slides.Shuffle ? 1 : 0, (uint)slides.Minutes * 60000) == 0;
+                }
+                finally { Marshal.ReleaseComObject(items); }
+            }
+            finally { Marshal.ReleaseComObject(folder); }
+        }, false);
+
+        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
+        private static extern int SHCreateItemFromParsingName(string path, IntPtr context, ref Guid id, out IShellItem item);
+
+        [DllImport("shell32.dll")]
+        private static extern int SHCreateShellItemArrayFromShellItem(IShellItem item, ref Guid id, out IShellItemArray items);
+
+        [ComImport, Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IShellItem
+        {
+            [PreserveSig] int BindToHandler();
+            [PreserveSig] int GetParent();
+            [PreserveSig] int GetDisplayName(int kind, [MarshalAs(UnmanagedType.LPWStr)] out string name);
+        }
+
+        [ComImport, Guid("B63EA76D-1F85-456F-A19C-48159EFA858B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IShellItemArray
+        {
+            [PreserveSig] int BindToHandler();
+            [PreserveSig] int GetPropertyStore();
+            [PreserveSig] int GetPropertyDescriptionList();
+            [PreserveSig] int GetAttributes();
+            [PreserveSig] int GetCount(out uint count);
+            [PreserveSig] int GetItemAt(uint index, out IShellItem item);
+        }
 
         private static T Ask<T>(Func<IDesktopWallpaper, T> question, T otherwise)
         {
@@ -108,12 +172,12 @@ namespace KillerShell.Desktop
             [PreserveSig] int GetBackgroundColor(out uint color);
             [PreserveSig] int SetPosition(int position);
             [PreserveSig] int GetPosition(out int position);
-            [PreserveSig] int SetSlideshow();
-            [PreserveSig] int GetSlideshow();
-            [PreserveSig] int SetSlideshowOptions();
-            [PreserveSig] int GetSlideshowOptions();
+            [PreserveSig] int SetSlideshow(IShellItemArray items);
+            [PreserveSig] int GetSlideshow(out IShellItemArray items);
+            [PreserveSig] int SetSlideshowOptions(int options, uint tick);
+            [PreserveSig] int GetSlideshowOptions(out int options, out uint tick);
             [PreserveSig] int AdvanceSlideshow();
-            [PreserveSig] int GetStatus();
+            [PreserveSig] int GetStatus(out int state);
             [PreserveSig] int Enable([MarshalAs(UnmanagedType.Bool)] bool on);
         }
     }

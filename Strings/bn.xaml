@@ -291,6 +291,10 @@
     <sys:String x:Key="Str_Taskbar_Right">ডান দিক</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">নিচ</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">উইন্ডোগুলোর অ্যাকসেন্ট রঙের সঙ্গে মেলান</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">বোতামে নাম দেখান</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">থিম</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">উইন্ডোগুলোর মতো</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows-এর ডিফল্ট</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">প্রশাসক হিসেবে চলছে না এমন একটি KillerShell উইন্ডো থেকে এটি চালু করুন।</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">মনিটর {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">মনিটর {0} (প্রধান), {1}</sys:String>
@@ -347,6 +351,12 @@
     <sys:String x:Key="Str_Pc_FitTile">টাইল</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">মাঝখানে</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">সব মনিটর জুড়ে</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">স্লাইডশো</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">ফোল্ডার</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">কোনো স্লাইডশো নেই</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">ছবি বদলাবে প্রতি</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">এলোমেলো</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">স্লাইডশো বন্ধ করুন</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>

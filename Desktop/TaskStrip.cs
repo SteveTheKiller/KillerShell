@@ -199,7 +199,7 @@ namespace KillerShell.Desktop
                 found => Dispatcher.BeginInvoke(new Action(() => button.Icon = found)));
         }
 
-        private bool[] IconsAlone() => [.. InternalChildren.Cast<TaskButton>().Select(button => button.Group.Windows.Count == 0)];
+        private bool[] IconsAlone() => [.. InternalChildren.Cast<TaskButton>().Select(button => !_shape.Names || button.Group.Windows.Count == 0)];
 
         private double Along(Size room) => _shape.Upright ? room.Height : room.Width;
 
@@ -240,6 +240,13 @@ namespace KillerShell.Desktop
         };
         private BarShape _shape = null!;
 
+        // What tells an open program from a pinned one when neither has a name.
+        private readonly Border _open = new()
+        {
+            Height = 3, Width = 12, CornerRadius = new CornerRadius(1.5), HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, -2), Visibility = Visibility.Collapsed,
+        };
+
         internal TaskButton()
         {
             RenderOptions.SetBitmapScalingMode(_icon, BitmapScalingMode.HighQuality);
@@ -255,6 +262,8 @@ namespace KillerShell.Desktop
             var layers = new Grid();
             layers.Children.Add(row);
             layers.Children.Add(_badge);
+            _open.SetResourceReference(Border.BackgroundProperty, "PrimaryBrush");
+            layers.Children.Add(_open);
             Content = layers;
             SetResourceReference(StyleProperty, "BarButton");
         }
@@ -294,14 +303,15 @@ namespace KillerShell.Desktop
 
         private void Arrange()
         {
-            bool iconAlone = _shape.Upright || Group.Windows.Count == 0;
+            bool iconAlone = _shape.Upright || !_shape.Names || Group.Windows.Count == 0;
+            _open.Visibility = !_shape.Names && Group.Windows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             _icon.Width = _icon.Height = _shape.IconSize;
             _title.Visibility = iconAlone ? Visibility.Collapsed : Visibility.Visible;
             bool counted = _count.Text.Length > 0;
             _count.Visibility = counted && !iconAlone ? Visibility.Visible : Visibility.Collapsed;
             _badge.Visibility = counted && iconAlone ? Visibility.Visible : Visibility.Collapsed;
             ((TextBlock)_badge.Child).Text = _count.Text;
-            if (!_shape.Upright && Group.Windows.Count == 0)
+            if (!_shape.Upright && iconAlone)
             {
                 Padding = new Thickness(0);
                 HorizontalContentAlignment = HorizontalAlignment.Center;

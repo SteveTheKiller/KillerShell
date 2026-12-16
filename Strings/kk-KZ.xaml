@@ -421,6 +421,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Оң жақ</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Төменгі</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Терезелердің екпін түсімен бірдей</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Түймелерде атауларды көрсету</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Тақырып</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Терезелердегідей</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows әдепкісі</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Мұны әкімші ретінде іске қосылмаған KillerShell терезесінен қосыңыз.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">{0}-монитор, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">{0}-монитор (негізгі), {1}</sys:String>
@@ -477,6 +481,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Қатарлап қою</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Ортасына қою</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Барлық мониторға жаю</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Слайдшоу</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Қалта</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Слайдшоу жоқ</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Суретті ауыстыру аралығы</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Кездейсоқ ретпен</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Слайдшоуды тоқтату</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Фон түсі</sys:String>
     <sys:String x:Key="Str_Pc_Time">Күні мен уақыты</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Автоматты жасыру</sys:String>

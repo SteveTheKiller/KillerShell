@@ -291,6 +291,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Rechts</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Unten</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Akzentfarbe der Fenster übernehmen</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Namen auf den Schaltflächen anzeigen</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Design</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Wie die Fenster</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows-Standard</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Schalten Sie dies in einem KillerShell-Fenster ein, das nicht als Administrator läuft.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (Hauptmonitor), {1}</sys:String>
@@ -347,6 +351,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Kacheln</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Zentrieren</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Über alle Monitore</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Diashow</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Ordner</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Keine Diashow</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Bild wechseln alle</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Zufällig</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Diashow beenden</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Hintergrundfarbe</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum und Uhrzeit</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatisch ausblenden</sys:String>

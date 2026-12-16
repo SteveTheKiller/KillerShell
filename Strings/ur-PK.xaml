@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">دایاں</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">نچلا</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">ونڈوز کے نمایاں رنگ جیسا رکھیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">بٹنوں پر نام دکھائیں</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">تھیم</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">ونڈوز کے مطابق</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Windows کا ڈیفالٹ</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">اسے KillerShell کی ایسی ونڈو سے آن کریں جو ایڈمنسٹریٹر کے طور پر نہ چل رہی ہو۔</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">مانیٹر {0}، {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">مانیٹر {0} (مرکزی)، {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">ٹائل</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">درمیان میں</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">تمام مانیٹروں پر پھیلائیں</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">سلائیڈ شو</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">فولڈر</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">کوئی سلائیڈ شو نہیں</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">تصویر بدلیں ہر</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">بے ترتیب</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">سلائیڈ شو روکیں</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">پس منظر کا رنگ</sys:String>
     <sys:String x:Key="Str_Pc_Time">تاریخ اور وقت</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">خود بخود چھپائیں</sys:String>

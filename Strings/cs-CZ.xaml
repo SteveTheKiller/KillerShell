@@ -346,6 +346,10 @@
     <sys:String x:Key="Str_Taskbar_Right">Pravý</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">Dolní</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">Stejná barva zvýraznění jako u oken</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">Zobrazovat na tlačítkách názvy</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">Motiv</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">Stejný jako okna</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">Podle Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">Zapněte to z okna KillerShell, které není spuštěné jako správce.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">Monitor {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">Monitor {0} (hlavní), {1}</sys:String>
@@ -402,6 +406,12 @@
     <sys:String x:Key="Str_Pc_FitTile">Vedle sebe</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">Na střed</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">Přes všechny monitory</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">Prezentace</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">Složka</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">Žádná prezentace</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">Měnit obrázek po</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">Náhodně</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">Zastavit prezentaci</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva pozadí</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum a čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automaticky skrývat</sys:String>

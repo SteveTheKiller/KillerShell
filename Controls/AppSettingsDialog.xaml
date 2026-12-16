@@ -5,13 +5,13 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - App Settings" Width="520" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        Title="KillerShell - App Settings" Width="640" SizeToContent="Height" WindowStartupLocation="CenterOwner"
         WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent" ShowInTaskbar="False"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
     <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice in one
-         ordinary dialog, laid out like KillerScan's App Settings: 520 wide, the window's name in the
+         ordinary dialog, laid out like KillerScan's App Settings but 640 wide for its row icons, the window's name in the
          title bar beside the wordmark, and the body 8px in from the window's sides. Shell/AppSettings.cs
          fills every tab each time it opens and acts on every click. Headings sit above their settings
          with no boxes. -->
@@ -22,12 +22,21 @@
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="0,0,0,6"/>
         </Style>
+        <Style x:Key="SettingsIcon" TargetType="TextBlock">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Width" Value="18"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="FlowDirection" Value="LeftToRight"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+        </Style>
         <!-- A note under a box starts where the box's label starts. -->
         <Style x:Key="SettingsNote" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
             <Setter Property="FontSize" Value="11"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="24,0,0,4"/>
+            <Setter Property="Margin" Value="50,0,0,4"/>
         </Style>
         <!-- Plain text in the File associations column: the window's own size and colors, so it reads
              over the grain like the boxes beside it. -->
@@ -42,6 +51,22 @@
              sets Foreground itself so the label keeps the text color when ticked. -->
         <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
             <Setter Property="Margin" Value="4,0,0,0"/>
+            <Setter Property="ContentTemplate">
+                <Setter.Value>
+                    <DataTemplate>
+                        <DockPanel>
+                            <TextBlock Style="{StaticResource SettingsIcon}" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                            <ContentPresenter Content="{Binding}" VerticalAlignment="Center"/>
+                        </DockPanel>
+                    </DataTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <!-- A line between one group of settings and the next. -->
+        <Style x:Key="SettingsRule" TargetType="Border">
+            <Setter Property="Height" Value="1"/>
+            <Setter Property="Margin" Value="4,8,4,8"/>
+            <Setter Property="Background" Value="{DynamicResource PaneBorderBrush}"/>
         </Style>
         <!-- The main window's tab (FilePane.xaml TabStrip), drawn from the same parts and theme values:
              an open tab is the pane's own face with its border, grain and ink running up into it, and a
@@ -324,30 +349,36 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <StackPanel>
-                        <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
+                        <StackPanel Orientation="Horizontal" Margin="4,0,0,6">
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE9E9;"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}" Margin="0" VerticalAlignment="Center"/>
+                            </StackPanel>
                         <!-- Tooltip and enabled state come from AboutController: a disabled box still has to
                              say why. The note under each is the same text, shown when it says why the box is
                              off or cannot be ticked, because keyboard focus never reaches a disabled box. -->
                         <StackPanel x:Name="BehaviorRows">
-                            <CheckBox x:Name="DefaultTerminalBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                            <CheckBox x:Name="DefaultTerminalBox" icons:AppSettingsDialog.TabGlyph="&#xE756;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                 <TextBlock Text="{DynamicResource Str_About_DefaultTerminal}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="DefaultTerminalNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                            <CheckBox x:Name="OpenFoldersBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                            <CheckBox x:Name="OpenFoldersBox" icons:AppSettingsDialog.TabGlyph="&#xE838;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                 <TextBlock Text="{DynamicResource Str_About_OpenFolders}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="OpenFoldersNote" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
-                            <CheckBox x:Name="ConfirmFolderDeleteBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="ConfirmFolderDeleteBox" icons:AppSettingsDialog.TabGlyph="&#xE74D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_About_ConfirmFolderDelete}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="ShowShortcutsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                            <CheckBox x:Name="ShowShortcutsBox" icons:AppSettingsDialog.TabGlyph="&#xE765;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
                                       IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                                 <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
                         <!-- Filled by Shell/FolderColorPicker.cs. -->
                         <StackPanel x:Name="FolderColorRows" Margin="0,10,0,0">
-                            <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsHeading}"/>
+                            <StackPanel Orientation="Horizontal" Margin="4,0,0,6">
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsHeading}" Margin="0" VerticalAlignment="Center"/>
+                            </StackPanel>
                             <WrapPanel x:Name="FolderColorDots"/>
                             <!-- The folders in the color picked above. -->
                             <StackPanel x:Name="FolderColorSamples" Orientation="Horizontal" Margin="0,8,0,0"/>
@@ -355,15 +386,18 @@
                         </StackPanel>
 
                         <StackPanel Grid.Column="2">
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <StackPanel Orientation="Horizontal" Margin="4,0,0,6">
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE7E8;"/>
+                                <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0" VerticalAlignment="Center"/>
+                            </StackPanel>
                         <StackPanel x:Name="StartupRows">
-                            <CheckBox x:Name="StartWithWindowsBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="StartWithWindowsBox" icons:AppSettingsDialog.TabGlyph="&#xE7E8;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_About_StartWithWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="StartupUpdateCheckBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="StartupUpdateCheckBox" icons:AppSettingsDialog.TabGlyph="&#xE895;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_About_StartupUpdateCheck}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="WhatsNewBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="WhatsNewBox" icons:AppSettingsDialog.TabGlyph="&#xE789;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_WhatsNew_ShowAfterUpdates}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
@@ -391,7 +425,7 @@
                             <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
                             <WrapPanel x:Name="AssocExtList" Margin="0,0,0,6"/>
                             <TextBlock Text="{DynamicResource Str_Assoc_Safe}" Style="{StaticResource SettingsText}"/>
-                            <CheckBox x:Name="AssocAllUsers" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                            <CheckBox x:Name="AssocAllUsers" icons:AppSettingsDialog.TabGlyph="&#xE716;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                 <TextBlock Text="{DynamicResource Str_Assoc_AllUsers}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsText}" Margin="0,4,0,6"/>
@@ -420,7 +454,7 @@
                             </Style>
                         </Grid.Style>
                         <StackPanel>
-                            <CheckBox x:Name="TaskbarBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
+                            <CheckBox x:Name="TaskbarBox" icons:AppSettingsDialog.TabGlyph="&#xE90E;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}" ToolTipService.ShowOnDisabled="True">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
@@ -433,35 +467,63 @@
                             <StackPanel>
                             <StackPanel x:Name="TaskbarScreens"/>
                             <!-- Works only with a KillerShell taskbar on the main monitor (Desktop/WindowsTaskbar.cs). -->
-                            <CheckBox x:Name="TaskbarHideWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarHideWindows" icons:AppSettingsDialog.TabGlyph="&#xED1A;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_HideWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="TaskbarHideNote" Style="{StaticResource SettingsNote}"/>
-                            <CheckBox x:Name="DesktopBox" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <Border Style="{StaticResource SettingsRule}"/>
+                            <CheckBox x:Name="DesktopBox" icons:AppSettingsDialog.TabGlyph="&#xE7F4;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Desk_Show}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarAllWindows" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarAllWindows" icons:AppSettingsDialog.TabGlyph="&#xE7C4;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarWinKey" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <Border Style="{StaticResource SettingsRule}"/>
+                            <CheckBox x:Name="TaskbarWinKey" icons:AppSettingsDialog.TabGlyph="&#xE71D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinKey}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarWinR" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarWinR" icons:AppSettingsDialog.TabGlyph="&#xE7AC;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinR}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                            <CheckBox x:Name="TaskbarTray" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarTray" icons:AppSettingsDialog.TabGlyph="&#xE70E;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Tray}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarGroup" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarGroup" icons:AppSettingsDialog.TabGlyph="&#xE8FD;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Group}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarSameAccent" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarNames" icons:AppSettingsDialog.TabGlyph="&#xE8D2;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_Names}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <Grid x:Name="TaskbarStyle" Margin="4,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Style="{StaticResource SettingsIcon}" Text="&#xE771;"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Str_Settings_Theme}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarTheme" Grid.Row="0" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Settings_Theme}"/>
+                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE787;"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Pc_DateFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarDate" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Pc_DateFormat}"/>
+                                <TextBlock Grid.Row="4" Style="{StaticResource SettingsIcon}" Text="&#xE823;"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Pc_TimeFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarTime" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Pc_TimeFormat}"/>
+                            </Grid>
+                            <CheckBox x:Name="TaskbarSameAccent" icons:AppSettingsDialog.TabGlyph="&#xE790;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <WrapPanel x:Name="TaskbarAccents" Margin="24,0,0,0"/>
-                            <CheckBox x:Name="TaskbarSameEverywhere" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <WrapPanel x:Name="TaskbarAccents" Margin="50,0,0,0"/>
+                            <Border Style="{StaticResource SettingsRule}"/>
+                            <CheckBox x:Name="TaskbarSameEverywhere" icons:AppSettingsDialog.TabGlyph="&#xE8C8;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameEverywhere}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <!-- The monitor whose size, edge and hiding the rows below it show. -->
@@ -483,7 +545,7 @@
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
                             </Grid>
-                            <CheckBox x:Name="TaskbarAutoHide" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarAutoHide" icons:AppSettingsDialog.TabGlyph="&#xE70D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>

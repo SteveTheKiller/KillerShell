@@ -418,6 +418,10 @@
   <sys:String x:Key="Str_Taskbar_Right">Phải</sys:String>
   <sys:String x:Key="Str_Taskbar_Bottom">Dưới</sys:String>
   <sys:String x:Key="Str_Taskbar_SameAccent">Dùng màu nhấn của cửa sổ</sys:String>
+  <sys:String x:Key="Str_Taskbar_Names">Hiện tên trên các nút</sys:String>
+  <sys:String x:Key="Str_Settings_Theme">Giao diện</sys:String>
+  <sys:String x:Key="Str_Taskbar_SameAsWindows">Giống các cửa sổ</sys:String>
+  <sys:String x:Key="Str_Taskbar_WindowsFormat">Mặc định của Windows</sys:String>
   <sys:String x:Key="Str_Taskbar_NotAdmin">Hãy bật mục này từ một cửa sổ KillerShell không chạy với quyền quản trị viên.</sys:String>
   <sys:String x:Key="Str_Taskbar_Monitor">Màn hình {0}, {1}</sys:String>
   <sys:String x:Key="Str_Taskbar_MainMonitor">Màn hình {0} (chính), {1}</sys:String>
@@ -474,6 +478,12 @@
   <sys:String x:Key="Str_Pc_FitTile">Xếp lát</sys:String>
   <sys:String x:Key="Str_Pc_FitCenter">Giữa</sys:String>
   <sys:String x:Key="Str_Pc_FitSpan">Trải trên tất cả màn hình</sys:String>
+  <sys:String x:Key="Str_Pc_Slideshow">Trình chiếu</sys:String>
+  <sys:String x:Key="Str_Pc_SlideFolder">Thư mục</sys:String>
+  <sys:String x:Key="Str_Pc_SlideNone">Không trình chiếu</sys:String>
+  <sys:String x:Key="Str_Pc_SlideEvery">Đổi ảnh mỗi</sys:String>
+  <sys:String x:Key="Str_Pc_SlideShuffle">Xáo trộn</sys:String>
+  <sys:String x:Key="Str_Pc_SlideOff">Dừng trình chiếu</sys:String>
   <sys:String x:Key="Str_Pc_BackColor">Màu nền</sys:String>
   <sys:String x:Key="Str_Pc_Time">Ngày và giờ</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHideShort">Tự động ẩn</sys:String>

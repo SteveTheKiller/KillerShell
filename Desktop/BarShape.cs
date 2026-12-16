@@ -10,6 +10,14 @@ namespace KillerShell.Desktop
     /// until the pointer gets there.</summary>
     internal sealed record BarShape(BarEdge Edge, int Size, bool Hides = false)
     {
+        /// <summary>A button says what it opens, or is its icon alone.</summary>
+        internal bool Names { get; init; } = true;
+
+        /// <summary>The clock's own formats, empty for the ones Windows has.</summary>
+        internal string ClockDate { get; init; } = "";
+        internal string ClockTime { get; init; } = "";
+
+        internal const string NamesSetting = "TaskbarNames", DateSetting = "TaskbarClockDate", TimeSetting = "TaskbarClockTime";
         internal const string EdgeSetting = "TaskbarEdge", SizeSetting = "TaskbarSize", HidesSetting = "TaskbarAutoHide";
         internal const int Smallest = 32, Largest = 72, Step = 4, FirstSize = 40;
 
@@ -32,7 +40,12 @@ namespace KillerShell.Desktop
             Enum.TryParse<BarEdge>(saved(EdgeSetting), out var edge) && Enum.IsDefined(typeof(BarEdge), edge) ? edge : BarEdge.Bottom,
             int.TryParse(saved(SizeSetting), NumberStyles.None, CultureInfo.InvariantCulture, out int size)
                 ? Math.Max(Smallest, Math.Min(Largest, size)) : FirstSize,
-            saved(HidesSetting) == "1");
+            saved(HidesSetting) == "1")
+        {
+            Names = saved(NamesSetting) != "0",
+            ClockDate = saved(DateSetting) ?? "",
+            ClockTime = saved(TimeSetting) ?? "",
+        };
 
         /// <summary>On the left or right edge, where there is only room for the windows' icons.</summary>
         internal bool Upright => Edge is BarEdge.Left or BarEdge.Right;

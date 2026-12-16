@@ -23,7 +23,7 @@ namespace KillerShell.Desktop
             HorizontalContentAlignment = HorizontalAlignment.Center;
             SetResourceReference(StyleProperty, "BarButton");
             AutomationProperties.SetAutomationId(this, "BarClock");
-            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, BidiText.Date(ClockFormats.Minutes(DateTime.Now))!), atEnd: true);
+            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, BidiText.Date(ClockFormats.Minutes(DateTime.Now, _shape.ClockDate, _shape.ClockTime))!), atEnd: true);
             Click += (_, _) => Open();
             BarCard.OnRightClick(this, Open);
             _timer.Tick += (_, _) => Tick();
@@ -62,8 +62,8 @@ namespace KillerShell.Desktop
 
         private void Show(DateTime now)
         {
-            string whole = ClockFormats.Minutes(now), marked = BidiText.Date(whole)!;
-            _text.Text = _shape.Upright ? ClockFormats.Narrow(now) : marked;
+            string whole = ClockFormats.Minutes(now, _shape.ClockDate, _shape.ClockTime), marked = BidiText.Date(whole)!;
+            _text.Text = _shape.Upright ? ClockFormats.Narrow(now, _shape.ClockDate, _shape.ClockTime) : marked;
             ToolTip = _shape.Upright ? marked : null;
             AutomationProperties.SetName(this, whole);
         }

@@ -199,7 +199,7 @@ namespace KillerShell.Desktop
                 radio.Checked += (_, _) =>
                 {
                     chosen = theme;
-                    _save("Theme", theme == Theme.SE98 ? "98SE" : theme.ToString());   // as ThemeManager saves it
+                    _save(_saved(BarAccent.ThemeSetting) is { Length: > 0 } ? BarAccent.ThemeSetting : "Theme", theme == Theme.SE98 ? "98SE" : theme.ToString());   // as ThemeManager saves it
                     Shell.MainWindow.AnnounceTheme();
                     ShowAccents();
                 };

@@ -438,6 +438,10 @@
     <sys:String x:Key="Str_Taskbar_Right">ימין</sys:String>
     <sys:String x:Key="Str_Taskbar_Bottom">למטה</sys:String>
     <sys:String x:Key="Str_Taskbar_SameAccent">התאמה לצבע ההדגשה של החלונות</sys:String>
+    <sys:String x:Key="Str_Taskbar_Names">הצגת שמות על הלחצנים</sys:String>
+    <sys:String x:Key="Str_Settings_Theme">ערכת נושא</sys:String>
+    <sys:String x:Key="Str_Taskbar_SameAsWindows">כמו החלונות</sys:String>
+    <sys:String x:Key="Str_Taskbar_WindowsFormat">ברירת המחדל של Windows</sys:String>
     <sys:String x:Key="Str_Taskbar_NotAdmin">יש להפעיל זאת מחלון KillerShell שאינו פועל כמנהל מערכת.</sys:String>
     <sys:String x:Key="Str_Taskbar_Monitor">צג {0}, {1}</sys:String>
     <sys:String x:Key="Str_Taskbar_MainMonitor">צג {0} (ראשי), {1}</sys:String>
@@ -494,6 +498,12 @@
     <sys:String x:Key="Str_Pc_FitTile">פריסה כאריחים</sys:String>
     <sys:String x:Key="Str_Pc_FitCenter">מרכוז</sys:String>
     <sys:String x:Key="Str_Pc_FitSpan">פריסה על כל הצגים</sys:String>
+    <sys:String x:Key="Str_Pc_Slideshow">מצגת שקופיות</sys:String>
+    <sys:String x:Key="Str_Pc_SlideFolder">תיקייה</sys:String>
+    <sys:String x:Key="Str_Pc_SlideNone">אין מצגת</sys:String>
+    <sys:String x:Key="Str_Pc_SlideEvery">החלפת תמונה כל</sys:String>
+    <sys:String x:Key="Str_Pc_SlideShuffle">סדר אקראי</sys:String>
+    <sys:String x:Key="Str_Pc_SlideOff">עצירת המצגת</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">צבע רקע</sys:String>
     <sys:String x:Key="Str_Pc_Time">תאריך ושעה</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">הסתרה אוטומטית</sys:String>
