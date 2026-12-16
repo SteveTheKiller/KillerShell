@@ -191,6 +191,30 @@ namespace KillerShell.Tools
             return check;
         }
 
+        /// <summary>A slider of whole steps. <paramref name="chosen"/> hears the user's choice once, when a drag ends,
+        /// since each change Windows hears about is announced to every window.</summary>
+        protected Slider Scale(string id, int min, int max, Action<int> chosen)
+        {
+            var scale = new Slider { Minimum = min, Maximum = max, SmallChange = 1, LargeChange = Math.Max(1, (max - min) / 5), IsSnapToTickEnabled = true, TickFrequency = 1, VerticalAlignment = VerticalAlignment.Center };
+            scale.SetResourceReference(StyleProperty, "ThinSlider");
+            AutomationProperties.SetAutomationId(scale, id);
+            bool dragging = false;
+            scale.AddHandler(System.Windows.Controls.Primitives.Thumb.DragStartedEvent, new RoutedEventHandler((_, _) => dragging = true));
+            scale.AddHandler(System.Windows.Controls.Primitives.Thumb.DragCompletedEvent, new RoutedEventHandler((_, _) => { dragging = false; chosen((int)scale.Value); }));
+            scale.ValueChanged += (_, _) => { if (!_filling && !dragging) chosen((int)scale.Value); };
+            return scale;
+        }
+
+        /// <summary>Shows a value on a slider without it counting as a choice, and leaves one being dragged alone.</summary>
+        protected void Put(Slider scale, int value)
+        {
+            if (scale.IsMouseCaptureWithin) return;
+            Quietly(() => scale.Value = value);
+        }
+
+        /// <summary>Shows a switch's state without it counting as a choice.</summary>
+        protected void Put(CheckBox check, bool on) => Quietly(() => check.IsChecked = on);
+
         protected static TextBlock Note(string key)
         {
             var note = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };

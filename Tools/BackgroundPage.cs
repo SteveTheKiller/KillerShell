@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerShell.Controls;
 using KillerShell.Desktop;
+using KillerShell.Services;
 using KillerShell.Shell;
 
 namespace KillerShell.Tools
@@ -55,6 +56,10 @@ namespace KillerShell.Tools
     internal sealed class BackgroundPage : PcPage
     {
         internal static IWallpaperStore Store { get; set; } = new WindowsWallpaper();
+        internal static IColorModeStore Modes { get; set; } = new WindowsColorMode();
+
+        // Light, dark, and the mix Windows ships with: dark Windows around light apps. The mix is offered only while it is in use.
+        private const int Light = 0, Dark = 1, Mixed = 2;
 
         private static readonly (WallpaperFit Fit, string Key)[] Fits =
         [
@@ -69,13 +74,13 @@ namespace KillerShell.Tools
             ("Str_Color_Blue", 0x004E8C), ("Str_Color_Purple", 0x5C2E91), ("Str_Color_Magenta", 0x9A0089),
         ];
 
-        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture, Slideshow? Slides);
+        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture, Slideshow? Slides, ColorModes Modes);
 
         private const string Every = "";
         private const int FirstMinutes = 30;
         private static readonly int[] Turns = [1, 10, 30, 60, 360, 1440];
 
-        private readonly ComboBox _screens, _fits;
+        private readonly ComboBox _screens, _fits, _mode;
         private readonly Grid _screenRow;
         private readonly Border _frame = new() { HorizontalAlignment = HorizontalAlignment.Left, BorderThickness = new Thickness(1), Margin = new Thickness(0, 4, 0, 8) };
         private readonly WallpaperView _preview = new();
@@ -129,7 +134,9 @@ namespace KillerShell.Tools
             // The picture on the chosen monitor stays, even when the monitors show different ones.
             _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _picture; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
 
+            _mode = Box<int>("ColorMode", mode => { if (mode != Mixed) Change(() => Modes.Set(new ColorModes(mode == Dark, mode == Dark))); });
             var all = new StackPanel();
+            all.Children.Add(Section(null, Row("Str_Pc_ColorMode", _mode)));
             all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
             all.Children.Add(Section("Str_Pc_Slideshow", Row("Str_Pc_SlideFolder", _folder), Buttons(Action("BackgroundSlidesBrowse", "Str_Run_Browse", BrowseFolder), _stop),
                 Row("Str_Pc_SlideEvery", _turns), _shuffle));
@@ -173,12 +180,16 @@ namespace KillerShell.Tools
             var screen = one ?? screens.FirstOrDefault(found => found.IsMain) ?? screens[0];
             var paper = Store.Of(screen.Id);
             bool differ = one == null && screens.Any(other => Store.Of(other.Id).Picture != paper.Picture);
-            return new State(screens, screen, paper, differ, paper.Load(640), Store.Slides());
+            return new State(screens, screen, paper, differ, paper.Load(640), Store.Slides(), Modes.Read());
         }
 
         private void Show(State? state)
         {
             if (state == null) return;
+            int mode = state.Modes.AppsDark == state.Modes.WindowsDark ? (state.Modes.AppsDark ? Dark : Light) : Mixed;
+            var modes = new List<(string, object)> { (Loc("Str_Pc_Light"), Light), (Loc("Str_Pc_Dark"), Dark) };
+            if (mode == Mixed) modes.Add((Loc("Str_Pc_Mixed"), Mixed));
+            Fill(_mode, modes, mode);
             Fill(_screens, state.Screens.Select(screen => (MainWindow.NameOf(screen), (object)screen.Id)).Prepend((Loc("Str_Pc_EveryMonitor"), Every)),
                 state.Screens.Any(screen => screen.Id == _chosen) ? _chosen : Every);
             _screenRow.Visibility = Shown(state.Screens.Count > 1);

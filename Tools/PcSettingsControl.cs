@@ -13,7 +13,8 @@ namespace KillerShell.Tools
     {
         private const double PageInset = 16;
 
-        private readonly PcPage[] _pages = [new DisplayPage(), new SoundPage(), new PowerPage(), new NetworkPage(), new BackgroundPage(), new TimePage(), new StartupPage(), new DefaultAppsPage()];
+        private readonly PcPage[] _pages = [new DisplayPage(), new SoundPage(), new WifiPage(), new BluetoothPage(), new NetworkPage(), new PowerPage(), new BackgroundPage(),
+            new InputPage(), new AccessPage(), new TimePage(), new StartupPage(), new DefaultAppsPage()];
         private readonly ScrollViewer _view;
         private readonly Grid _room = new(), _whole = new();
         private Window? _window;
