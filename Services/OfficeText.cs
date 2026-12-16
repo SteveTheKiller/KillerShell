@@ -190,11 +190,15 @@ namespace KillerShell.Services
                 _characters += runs.Sum(run => run.Text.Length);
                 _blocks.Add(new PreviewBlock
                 {
-                    Runs = runs, Heading = heading is >= 1 and <= 6 ? heading : 0, Marker = marker, Indent = marker.Length > 0 ? Math.Min(level, 8) : 0,
+                    Runs = runs, Heading = heading is >= 1 and <= 6 ? heading : 0, Marker = marker, Indent = marker.Length > 0 ? Math.Max(0, Math.Min(level, 8)) : 0,
                     RightToLeft = properties.IsOn("bidi"),
                 });
             }
-            foreach (string picture in pictures) AddPicture(picture);
+            foreach (string picture in pictures)
+            {
+                if (Full) break;   // the pipe refuses a document over the block limit
+                AddPicture(picture);
+            }
             foreach (var box in boxes) Add(box);
         }
 
@@ -400,7 +404,7 @@ namespace KillerShell.Services
 
                     var row = (XElement)XNode.ReadFrom(reader);
                     int at = row.Number("r", rows.Count + 1) - 1;
-                    if (!row.Elements().Any(cell => cell.HasElements)) continue;   // only formatting
+                    if (at < 0 || !row.Elements().Any(cell => cell.HasElements)) continue;   // no such row, or only formatting
                     if (at >= PreviewDocument.MostRows || cells >= PreviewDocument.MostCells) { partial = true; return; }
                     while (rows.Count <= at) rows.Add([]);
                     var line = rows[at];
@@ -473,8 +477,9 @@ namespace KillerShell.Services
             bool day = format.IndexOfAny(['d', 'y', 'D', 'Y']) >= 0, time = format.IndexOfAny(['h', 's', 'H', 'S']) >= 0;
             if (format.IndexOf("General", StringComparison.OrdinalIgnoreCase) < 0 && (day || time || format.IndexOfAny(['m', 'M']) >= 0))
             {
-                if (number is < 0 or > 2958465) return value;
-                var date = DateTime.FromOADate(number + (since1904 ? 1462 : 0));
+                double days = number + (since1904 ? 1462 : 0);
+                if (number < 0 || days > 2958465) return value;
+                var date = DateTime.FromOADate(days);
                 return date.ToString(!time ? "d" : day ? "g" : "t", CultureInfo.CurrentCulture);
             }
             int point = format.IndexOf('.');

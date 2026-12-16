@@ -166,6 +166,35 @@ namespace KillerShell.Tests.Services
 
         private string At(string name) => Path.Combine(_root, name);
 
+        [Fact]
+        public void AParagraphWithAPictureAtTheBlockLimitStillMakesItThroughThePipe()
+        {
+            string body = string.Concat(Enumerable.Range(1, PreviewDocument.MostBlocks - 1).Select(i => $"<w:p><w:r><w:t>Line {i}</w:t></w:r></w:p>"))
+                + "<w:p><w:r><w:t>Last words</w:t></w:r><w:r><w:drawing><a:blip r:embed=\"r3\"/></w:drawing></w:r></w:p>";
+            var document = Read(Samples.BareWord(At("Long.docx"), body))!;
+            Assert.True(document.Blocks.Count <= PreviewDocument.MostBlocks);
+            Assert.True(PreviewDocument.TryRead(new BinaryReader(new MemoryStream(Sent(document))), out var back));
+            Assert.NotNull(back);
+        }
+
+        [Fact]
+        public void AListItemWithANegativeLevelStaysAtTheMargin()
+        {
+            var document = Read(Samples.BareWord(At("Odd.docx"), "<w:p><w:pPr><w:numPr><w:ilvl w:val=\"-1\"/><w:numId w:val=\"2\"/></w:numPr></w:pPr><w:r><w:t>Odd</w:t></w:r></w:p>"))!;
+            Assert.InRange(Find(document, "Odd").Indent, 0, 8);
+        }
+
+        [Fact]
+        public void ARowNumberedZeroDoesNotCostTheWholeWorkbook()
+        {
+            var document = Read(Samples.BareExcel(At("Odd.xlsx"), "<row r=\"0\"><c t=\"inlineStr\"><is><t>zero</t></is></c></row><row r=\"1\"><c t=\"inlineStr\"><is><t>one</t></is></c></row>"));
+            Assert.NotNull(document);
+        }
+
+        [Fact]
+        public void ADateNearTheEndOfThe1904CalendarIsShownAsANumber()
+            => Assert.Equal("2958000", ExcelText.Number("2958000", "yyyy-mm-dd", since1904: true));
+
         private static PreviewDocument? Read(string path) => PreviewDocument.Read(path);
 
         private static string Text(PreviewBlock block) => string.Concat(block.Runs.Select(run => run.Text));
@@ -236,6 +265,37 @@ namespace KillerShell.Tests.Services
                 + "</sheetData></worksheet>");
             Put(zip, "xl/worksheets/sheet2.xml", "<worksheet xmlns=\"x\"><sheetData/></worksheet>");
             Put(zip, "xl/worksheets/sheet3.xml", "<worksheet xmlns=\"x\"><sheetData><row><c t=\"inlineStr\"><is><t>typed in place</t></is></c></row></sheetData></worksheet>");
+            return path;
+        }
+
+        /// <summary>A Word document with just this body, the bullet list (numId 2) and the photo (r3).</summary>
+        internal static string BareWord(string path, string body)
+        {
+            using (var zip = ZipFile.Open(path, ZipArchiveMode.Create))
+            {
+                Related(zip, "_rels/.rels", ("r1", "officeDocument", "word/document.xml"));
+                Related(zip, "word/_rels/document.xml.rels", ("r2", "numbering", "numbering.xml"), ("r3", "image", "media/photo.png"));
+                Put(zip, "word/numbering.xml", "<w:numbering xmlns:w=\"w\"><w:abstractNum w:abstractNumId=\"8\"><w:lvl w:ilvl=\"0\"><w:numFmt w:val=\"bullet\"/></w:lvl></w:abstractNum>"
+                    + "<w:num w:numId=\"2\"><w:abstractNumId w:val=\"8\"/></w:num></w:numbering>");
+                Put(zip, "word/document.xml", "<w:document xmlns:w=\"w\" xmlns:r=\"r\" xmlns:a=\"a\"><w:body>" + body + "</w:body></w:document>");
+                var photo = new PngBitmapEncoder();
+                photo.Frames.Add(BitmapFrame.Create(BitmapSource.Create(4, 4, 96, 96, PixelFormats.Bgr32, null, new byte[64], 16)));
+                using var held = new MemoryStream();
+                photo.Save(held);
+                using var entry = zip.CreateEntry("word/media/photo.png").Open();
+                held.WriteTo(entry);
+            }
+            return path;
+        }
+
+        /// <summary>A workbook with one sheet holding just these rows.</summary>
+        internal static string BareExcel(string path, string rows)
+        {
+            using var zip = ZipFile.Open(path, ZipArchiveMode.Create);
+            Related(zip, "_rels/.rels", ("r1", "officeDocument", "xl/workbook.xml"));
+            Related(zip, "xl/_rels/workbook.xml.rels", ("r1", "worksheet", "worksheets/sheet1.xml"));
+            Put(zip, "xl/workbook.xml", "<workbook xmlns=\"x\" xmlns:r=\"r\"><sheets><sheet name=\"One\" r:id=\"r1\"/></sheets></workbook>");
+            Put(zip, "xl/worksheets/sheet1.xml", "<worksheet xmlns=\"x\"><sheetData>" + rows + "</sheetData></worksheet>");
             return path;
         }
 
