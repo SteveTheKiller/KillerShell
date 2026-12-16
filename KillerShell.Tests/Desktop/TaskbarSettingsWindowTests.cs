@@ -50,7 +50,8 @@ public static class TaskbarSettingsScenario
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
         var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
-                BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one") }
+                BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
+                BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -71,6 +72,8 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarShape.HidesSetting, "0");
             App.SetSetting(BarShape.EachSetting, "0");
             App.SetSetting(BarScreens.AllWindowsSetting, "0");
+            foreach (string clock in new[] { BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting })
+                App.SetSetting(clock, "");
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
@@ -92,6 +95,17 @@ public static class TaskbarSettingsScenario
             {
                 // Opening it chooses nothing.
                 Assert.Equal(("48", "Left", "Teal"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting), App.GetSetting(BarAccent.Setting)));
+                Assert.Equal(("", "", "", ""), (App.GetSetting(BarShape.ClockStyleSetting) ?? "", App.GetSetting(BarShape.ClockFontSetting) ?? "",
+                    App.GetSetting(BarShape.ClockColorSetting) ?? "", App.GetSetting(BarShape.ClockSecondsSetting) ?? ""));
+
+                // A clock face is saved as it is picked, and the preview shows it.
+                dialog.TaskbarClockStyle.SelectedIndex = 2;
+                dialog.TaskbarClockColor.SelectedIndex = 4;
+                Assert.Equal((ClockFace.Led, "Yellow"), (App.GetSetting(BarShape.ClockStyleSetting), App.GetSetting(BarShape.ClockColorSetting)));
+                Assert.IsType<LedDigits>(dialog.TaskbarClockPreview.Child);
+                Assert.False(dialog.TaskbarClockFont.IsEnabled);   // LED draws its own digits
+                dialog.TaskbarClockStyle.SelectedIndex = 0;
+                dialog.TaskbarClockColor.SelectedIndex = 0;
                 dialog.TaskbarSize.Value = 64;
                 dialog.TaskbarEdge.SelectedIndex = 1;
                 Assert.Equal(("64", "Top"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting)));

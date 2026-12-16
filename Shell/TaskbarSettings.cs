@@ -71,15 +71,31 @@ namespace KillerShell.Shell
                 if (ClockFace.FamilyOf(value) is { } family) item.FontFamily = family;
                 dlg.TaskbarClockFont.Items.Add(item);
             }
+            // A dot of each color before its name. A template, not a panel, so the closed box draws its own copy in
+            // its own text color instead of borrowing the list's highlighted one.
+            var dotted = new DataTemplate();
+            var line = new FrameworkElementFactory(typeof(StackPanel));
+            line.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
+            var dot = new FrameworkElementFactory(typeof(Border));
+            dot.SetValue(WidthProperty, 12d);
+            dot.SetValue(HeightProperty, 12d);
+            dot.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+            dot.SetValue(MarginProperty, new Thickness(0, 0, 8, 0));
+            dot.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
+            dot.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Item2"));
+            var words = new FrameworkElementFactory(typeof(TextBlock));
+            words.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Item1"));
+            line.AppendChild(dot);
+            line.AppendChild(words);
+            dotted.VisualTree = line;
             foreach (var (value, hex) in ClockFace.Colors)
             {
-                var swatch = new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(6), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+                string name = value switch { "" => Loc("Str_Taskbar_ClockTheme"), "Accent" => Loc("Str_Taskbar_ClockAccent"), _ => Loc("Str_Color_" + value) };
+                var swatch = new Border();
                 ClockFace.Paint(swatch, Border.BackgroundProperty, value);
-                var row = new StackPanel { Orientation = Orientation.Horizontal };
-                row.Children.Add(swatch);
-                row.Children.Add(new TextBlock { Text = value switch { "" => Loc("Str_Taskbar_ClockTheme"), "Accent" => Loc("Str_Taskbar_ClockAccent"), _ => Loc("Str_Color_" + value) } });
-                var item = new ComboBoxItem { Content = row, Tag = value };
-                AutomationProperties.SetName(item, ((TextBlock)row.Children[1]).Text);
+                var brush = hex.Length > 0 ? swatch.Background : dlg.TryFindResource(value == "Accent" ? "PrimaryBrush" : "TextBrush") as System.Windows.Media.Brush;
+                var item = new ComboBoxItem { Content = Tuple.Create(name, brush), ContentTemplate = dotted, Tag = value };
+                AutomationProperties.SetName(item, name);
                 dlg.TaskbarClockColor.Items.Add(item);
             }
             Picks(dlg.TaskbarClockStyle, BarShape.ClockStyleSetting, () => ShowClockPreview(dlg));

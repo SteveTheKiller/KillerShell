@@ -26,6 +26,37 @@ public sealed class BarTrayWindowTests
     [Fact]
     public Task TheTrayFitsTheBarAndItsCardsOpenBesideIt()
         => RuntimeComponentProcess.Run(nameof(BarTrayScenario), 240000);
+
+    [Fact]
+    public Task EveryClockFaceFitsTheBar()
+        => RuntimeComponentProcess.Run(nameof(BarClockScenario), 120000);
+}
+
+/// <summary>Every clock face (Desktop/ClockFace.cs), level and upright, in the real bar. With KILLERSHELL_UI_EVIDENCE
+/// set, each is saved as a picture.</summary>
+public static class BarClockScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        var screen = DesktopNative.Screens().First(s => s.IsMain);
+        var status = new TrayStatus(new SoundState("Speakers", 40, false), new NetworkState(NetworkKind.Wireless, true, "Home network"), null);
+        ThemeManager.Apply(Theme.TrashPolka);
+        foreach (string style in ClockFace.Styles)
+            foreach (var (edge, color, seconds) in new[] { (BarEdge.Bottom, "", true), (BarEdge.Left, "Yellow", false), (BarEdge.Bottom, "Accent", false) })
+                BarTrayScenario.Open(screen, new BarShape(edge, 48) { ClockStyle = style, ClockColor = color, ClockSeconds = seconds, ClockFont = style == ClockFace.Text ? "Lacquer" : "" },
+                    status, bar =>
+                {
+                    var clock = BarTrayScenario.Find(bar, "BarClock");
+                    var content = (FrameworkElement)bar.Content;
+                    var place = clock.TransformToAncestor(content).TransformBounds(new Rect(clock.RenderSize));
+                    string name = $"clock-{(style.Length == 0 ? "text" : style)}-{edge}-{(color.Length == 0 ? "theme" : color)}".ToLowerInvariant();
+                    Assert.True(new Rect(content.RenderSize).Contains(place), $"{name}: the clock is at {place} in {content.RenderSize}.");
+                    Assert.False(string.IsNullOrEmpty(AutomationProperties.GetName(clock)), name);
+                    BarTrayScenario.Save(clock, name);
+                });
+    }
 }
 
 /// <summary>
@@ -85,22 +116,6 @@ public static class BarTrayScenario
                 WithCard(bar, "BarSound", card => Save(Root(card), $"tray-theme-{theme}-card".ToLowerInvariant()));
             });
         }
-
-        // Every clock face, level and upright, fits the bar and still names the time for a screen reader.
-        ThemeManager.Apply(Theme.TrashPolka);
-        foreach (string style in ClockFace.Styles)
-            foreach (var (edge, color, seconds) in new[] { (BarEdge.Bottom, "", true), (BarEdge.Left, "Yellow", false), (BarEdge.Bottom, "Accent", false) })
-                Open(screen, new BarShape(edge, 48) { ClockStyle = style, ClockColor = color, ClockSeconds = seconds, ClockFont = style == ClockFace.Text ? "Lacquer" : "" },
-                    new TrayStatus(sound, network, battery), bar =>
-                {
-                    var clock = Find(bar, "BarClock");
-                    var content = (FrameworkElement)bar.Content;
-                    var place = clock.TransformToAncestor(content).TransformBounds(new Rect(clock.RenderSize));
-                    string name = $"clock-{(style.Length == 0 ? "text" : style)}-{edge}-{(color.Length == 0 ? "theme" : color)}".ToLowerInvariant();
-                    Assert.True(new Rect(content.RenderSize).Contains(place), $"{name}: the clock is at {place} in {content.RenderSize}.");
-                    Assert.False(string.IsNullOrEmpty(AutomationProperties.GetName(clock)), name);
-                    Save(clock, name);
-                });
 
         // Nothing to show for a battery the PC doesn't have, and no slider for sound it can't make.
         ThemeManager.Apply(Theme.Dark);
@@ -261,7 +276,7 @@ public static class BarTrayScenario
     private static void RightClick(Button button)
         => button.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Right) { RoutedEvent = Mouse.MouseUpEvent });
 
-    private static void Open(DesktopNative.Screen screen, BarShape shape, TrayStatus status, Action<BarWindow> check)
+    internal static void Open(DesktopNative.Screen screen, BarShape shape, TrayStatus status, Action<BarWindow> check)
     {
         var bar = new BarWindow(screen, shape, new WindowIcons(), status, new Launcher(new InstalledApps([]), _ => null, (_, _) => { }), (_, _, _) => { });
         bar.Show();
@@ -295,7 +310,7 @@ public static class BarTrayScenario
 
     private static FrameworkElement Root(ContextMenu card) => (FrameworkElement)card.Template.FindName("MenuRoot", card);
 
-    private static Button Find(BarWindow bar, string id) => Inside<Button>(bar).Single(button => AutomationProperties.GetAutomationId(button) == id);
+    internal static Button Find(BarWindow bar, string id) => Inside<Button>(bar).Single(button => AutomationProperties.GetAutomationId(button) == id);
 
     private static Rect OnScreen(FrameworkElement part) => new(part.PointToScreen(new Point()), part.PointToScreen(new Point(part.ActualWidth, part.ActualHeight)));
 
@@ -317,7 +332,7 @@ public static class BarTrayScenario
         timer.Stop();
     }
 
-    private static void Save(FrameworkElement part, string name)
+    internal static void Save(FrameworkElement part, string name)
     {
         string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (string.IsNullOrEmpty(directory)) return;

@@ -84,7 +84,7 @@ namespace KillerShell.Desktop
                     both.Children.Add(date);
                     return both;
                 case Led:
-                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = Math.Max(10, height * (shape.Upright ? 0.34 : 0.5)) };
+                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = Math.Max(10, height * (shape.Upright ? 0.3 : 0.6)) };
                     Paint(led, LedDigits.InkProperty, shape.ClockColor);
                     return led;
                 case Flip:
@@ -212,7 +212,7 @@ namespace KillerShell.Desktop
         }
 
         private double WidthOf(string line)
-            => line.Sum(c => char.IsDigit(c) ? DigitWidth + Gap : c == ':' ? DigitHeight * 0.28 : c == ' ' || c == ' ' || c == ' ' ? Gap * 2 : DigitHeight * 0.42);
+            => line.Sum(c => char.IsDigit(c) ? DigitWidth + Gap : c == ':' ? DigitHeight * 0.4 : c == ' ' || c == ' ' || c == ' ' ? Gap * 2 : DigitHeight * 0.42);
 
         protected override Size MeasureOverride(Size available)
         {
@@ -226,7 +226,7 @@ namespace KillerShell.Desktop
             var lines = Text.Split('\n');
             double y = (ActualHeight - (lines.Length * (DigitHeight + Gap) - Gap)) / 2;
             var faint = Ink.Clone();
-            faint.Opacity = 0.1;
+            faint.Opacity = 0.06;
             foreach (string line in lines)
             {
                 double x = (ActualWidth - WidthOf(line)) / 2;
@@ -239,10 +239,10 @@ namespace KillerShell.Desktop
                     }
                     else if (c == ':')
                     {
-                        double dot = DigitHeight * 0.11, mid = x + DigitHeight * 0.14;
+                        double dot = DigitHeight * 0.08, mid = x + DigitHeight * 0.2;
                         dc.DrawEllipse(Ink, null, new Point(mid, y + DigitHeight * 0.3), dot, dot);
                         dc.DrawEllipse(Ink, null, new Point(mid, y + DigitHeight * 0.7), dot, dot);
-                        x += DigitHeight * 0.28;
+                        x += DigitHeight * 0.4;
                     }
                     else if (c == ' ' || c == ' ' || c == ' ') x += Gap * 2;
                     else
