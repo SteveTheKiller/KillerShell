@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:icons="clr-namespace:KillerShell.Controls">
+        <!-- The main window's tab (FilePane.xaml TabStrip), drawn from the same parts and theme values:
+             an open tab is the pane's own face with its border, grain and ink running up into it, and a
+             closed one lets the window's background through. The dialog's code tells each tab
+             where the pane's edge and the strip's shadow are. -->
+        <Style x:Key="SettingsTab" TargetType="RadioButton">
+            <Setter Property="MinWidth" Value="140"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <!-- Shown on 98SE alone, for the triggers below. -->
+                            <Border x:Name="Retro" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
+                            <icons:TabSurfaceBorder x:Name="Face" Margin="{DynamicResource TabMargin}" Padding="2,3,8,3"
+                                    MenuBackground="Transparent" InkBrushKey="ContentPaneBrush"
+                                    BorderThickness="0,0,1,0" DividerBrush="{DynamicResource PaneBorderBrush}"
+                                    BorderBrush="{DynamicResource TabDividerFadeBrush}">
+                                <Grid>
+                                    <Grid IsHitTestVisible="False" Margin="{Binding FaceBleed, ElementName=Face}">
+                                        <Border x:Name="Ink" Margin="-12,-4,-12,-5" Visibility="Collapsed"
+                                                icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                                        <Border x:Name="Grain" Margin="-12,-4,-12,-5" Background="{DynamicResource GrainTileBrush}" Opacity="0"/>
+                                    </Grid>
+                                    <StackPanel Orientation="Horizontal" Height="20" VerticalAlignment="Top">
+                                        <TextBlock Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"
+                                                   FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="6,0,6,0" VerticalAlignment="Center"/>
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                    <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="8,0,2,-2"
+                                            Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
+                                        <Border.OpacityMask>
+                                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                <GradientStop Color="#00000000" Offset="0"/>
+                                                <GradientStop Color="#FF000000" Offset="0.3"/>
+                                                <GradientStop Color="#FF000000" Offset="0.7"/>
+                                                <GradientStop Color="#00000000" Offset="1"/>
+                                            </LinearGradientBrush>
+                                        </Border.OpacityMask>
+                                    </Border>
+                                </Grid>
+                            </icons:TabSurfaceBorder>
+                            <!-- The Windows 98 edge, line by line, as on the main window's tabs. The open tab covers
+                                 the page's two top rows, so its own two feet put back what belongs on its right. -->
+                            <Grid x:Name="Win98Edge" IsHitTestVisible="False" Visibility="{DynamicResource RetroTabJoinVisibility}" Margin="0,5,0,2">
+                                <Rectangle Height="1" VerticalAlignment="Top" Margin="2,0,2,0" Fill="{DynamicResource BevelLightBrush}"/>
+                                <Rectangle Height="1" VerticalAlignment="Top" Margin="2,1,2,0" Fill="{DynamicResource BevelInnerLightBrush}"/>
+                                <Rectangle Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,1,0,0" Fill="{DynamicResource BevelLightBrush}"/>
+                                <Rectangle Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,1,1,0" Fill="{DynamicResource BevelOuterDarkBrush}"/>
+                                <Rectangle Width="1" HorizontalAlignment="Left" Margin="0,2,0,0" Fill="{DynamicResource BevelLightBrush}"/>
+                                <Rectangle Width="1" HorizontalAlignment="Left" Margin="1,2,0,0" Fill="{DynamicResource BevelInnerLightBrush}"/>
+                                <Rectangle x:Name="Win98Inner" Width="1" HorizontalAlignment="Right" Margin="0,2,1,0" Fill="{DynamicResource BevelDarkBrush}"/>
+                                <Rectangle x:Name="Win98Outer" Width="1" HorizontalAlignment="Right" Margin="0,2,0,0" Fill="{DynamicResource BevelOuterDarkBrush}"/>
+                                <Grid x:Name="Win98Foot" Visibility="Collapsed" Width="2" Height="2" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+                                    <Rectangle Width="1" Height="1" HorizontalAlignment="Right" VerticalAlignment="Top" Fill="{DynamicResource BevelLightBrush}"/>
+                                    <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{DynamicResource BevelInnerLightBrush}"/>
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <!-- The open tab is the divider on its own sides. -->
+                            <DataTrigger Binding="{Binding Path=Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
+                                <Setter TargetName="Face" Property="BorderBrush" Value="Transparent"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Panel.ZIndex" Value="1"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                <Setter TargetName="Face" Property="MenuBackground" Value="{DynamicResource ContentPaneBrush}"/>
+                                <Setter TargetName="Face" Property="CornerRadius" Value="{DynamicResource TabActiveCornerRadius}"/>
+                                <Setter TargetName="Face" Property="Margin" Value="{DynamicResource TabActiveMargin}"/>
+                                <Setter TargetName="Face" Property="BorderThickness" Value="{DynamicResource TabFocusThickness}"/>
+                                <Setter TargetName="Face" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
+                                <Setter TargetName="Face" Property="Padding" Value="1,2,8,3"/>
+                                <Setter TargetName="Ink" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Grain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource TabActiveRingBrush}"/>
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            </MultiTrigger>
+                            <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
+                                <Setter TargetName="Line" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="Face" Property="BorderThickness" Value="0"/>
+                                <Setter TargetName="Face" Property="Margin" Value="0,5,0,2"/>
+                                <Setter TargetName="Face" Property="Padding" Value="4,2,9,1"/>
+                                <Setter TargetName="Face" Property="MenuBackground" Value="{DynamicResource TabInactiveBrush}"/>
+                            </Trigger>
+                            <!-- Open, it stands 2px taller and spreads over its neighbors, with its title held in place. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition SourceName="Retro" Property="Visibility" Value="Visible"/>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Face" Property="MenuBackground" Value="{DynamicResource ContentPaneBrush}"/>
+                                <Setter TargetName="Face" Property="Margin" Value="-2,3,-1,0"/>
+                                <Setter TargetName="Face" Property="Padding" Value="6,3,10,1"/>
+                                <Setter TargetName="Win98Edge" Property="Margin" Value="-2,3,-1,0"/>
+                                <Setter TargetName="Win98Inner" Property="Margin" Value="0,2,1,1"/>
+                                <Setter TargetName="Win98Outer" Property="Margin" Value="0,2,0,2"/>
+                                <Setter TargetName="Win98Foot" Property="Visibility" Value="Visible"/>
+                            </MultiTrigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition SourceName="Retro" Property="Visibility" Value="Visible"/>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition SourceName="Face" Property="FlareLeft" Value="False"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Face" Property="Margin" Value="0,3,-1,0"/>
+                                <Setter TargetName="Face" Property="Padding" Value="4,3,10,1"/>
+                                <Setter TargetName="Win98Edge" Property="Margin" Value="0,3,-1,0"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+</ResourceDictionary>

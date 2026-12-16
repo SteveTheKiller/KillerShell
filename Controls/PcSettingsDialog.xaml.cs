@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using KillerShell.Services;
@@ -16,11 +17,68 @@ namespace KillerShell.Controls
         /// <summary>What the status line says.</summary>
         internal string Message => Status.Text;
 
+        public static readonly DependencyProperty FirstTabOpenProperty = DependencyProperty.Register(
+            nameof(FirstTabOpen), typeof(bool), typeof(PcSettingsDialog), new PropertyMetadata(true));
+        /// <summary>The pane's corner is square under the first tab, which runs down into its side.</summary>
+        public bool FirstTabOpen => (bool)GetValue(FirstTabOpenProperty);
+
+        private void BuildTabs()
+        {
+            RadioButton? before = null;
+            foreach (var page in Settings.Pages)
+            {
+                var tab = new RadioButton { GroupName = "PcSettingsTabs", Style = (Style)FindResource("SettingsTab"), MinWidth = 0 };
+                tab.SetResourceReference(ContentControl.ContentProperty, page.NameKey);
+                tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, page.NameKey);
+                AppSettingsDialog.SetTabGlyph(tab, ((char)page.Glyph).ToString());
+                string id = page.Id;
+                tab.Checked += (_, _) =>
+                {
+                    SetValue(FirstTabOpenProperty, Settings.Pages[0].Id == id);
+                    Settings.Open(id);
+                };
+                SettingsTabs.Children.Add(tab);
+                // Each tab's Tag is the tab after it, which drops this one's divider while it is open.
+                if (before != null) before.Tag = tab;
+                before = tab;
+            }
+            // Where each tab's foot curves into the pane. The first stands on the pane's side and has no curve there.
+            foreach (RadioButton tab in SettingsTabs.Children)
+            {
+                tab.ApplyTemplate();
+                var face = (TabSurfaceBorder)tab.Template.FindName("Face", tab);
+                face.FootEdge = SettingsPane;
+                face.FootShade = TabsShadow;
+                face.FlareLeft = tab != SettingsTabs.Children[0];
+            }
+            Settings.PageChanged += ShowTab;
+            ShowTab();
+        }
+
+        private void ShowTab()
+        {
+            for (int i = 0; i < Settings.Pages.Count; i++)
+                if (Settings.Pages[i] == Settings.Page) ((RadioButton)SettingsTabs.Children[i]).IsChecked = true;
+        }
+
+        // The window is never narrower than its row of tabs, whose names are longer in some languages.
+        private void FitTabs()
+        {
+            SettingsTabs.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            double edges = ActualWidth > 0 ? ActualWidth - SettingsPane.ActualWidth : 48;
+            MinWidth = Math.Max(640, Math.Ceiling(SettingsTabs.DesiredSize.Width + edges));
+            if (Width < MinWidth) Width = MinWidth;
+        }
+
+        private void Windows_Click(object sender, RoutedEventArgs e) => ShellOpen.Open("ms-settings:" + Settings.Page.WindowsPage);
+
         internal PcSettingsDialog()
         {
             InitializeComponent();
-            Relocalize();
+            if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
+            BuildTabs();
             Body.Child = Settings;
+            ContentRendered += (_, _) => FitTabs();
             Settings.ReportStatus = key => Status.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, key);
             SourceInitialized += (_, _) =>
             {
@@ -32,8 +90,8 @@ namespace KillerShell.Controls
 
         internal void Relocalize()
         {
-            Caption.Content = DialogChrome.Wordmark(Shell.MainWindow.LocStatic("Str_TabTitle_PcSettings"));
             Settings.Relocalize();
+            Dispatcher.BeginInvoke(new Action(FitTabs), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();

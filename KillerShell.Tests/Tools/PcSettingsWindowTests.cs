@@ -97,8 +97,8 @@ public static class PowerPageScenario
             window.RelocalizeDynamicUi();
             Views.Pump(400);
             Assert.Equal(PowerSettings.Words(1800, MainWindow.LocStatic), Chosen(box));
-            // The settings start beside the list of pages, not adrift in the middle of a wide window.
-            Assert.Equal(190, page.TranslatePoint(new Point(), dialog.Settings).X, 0);
+            // The page fills the window under the tabs, with no dead strip beside it.
+            Assert.True(page.ActualWidth >= dialog.Settings.ActualWidth - 60, $"{page.ActualWidth} in {dialog.Settings.ActualWidth}");
             foreach (var combo in Boxes(page)) Assert.True(combo.ActualWidth >= 199, combo.ActualWidth.ToString());
             Views.Save((FrameworkElement)dialog.Content, $"pcsettings-{locale}-{theme}".ToLowerInvariant());
         }
