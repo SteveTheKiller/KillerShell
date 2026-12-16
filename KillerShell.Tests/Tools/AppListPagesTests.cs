@@ -35,7 +35,8 @@ public static class AppListPagesScenario
         window.Height = 620;
 
         window.OpenPcSettings("startup");
-        var settings = window.Pane.Active!.PcSettings!;
+        var dialog = MainWindow.PcSettingsWindow!;
+        var settings = dialog.Settings;
         ShellWindowFixture.PumpUntil(() => Says("Str_About_None"));
         string system = Environment.SystemDirectory;
         startup =
@@ -65,7 +66,7 @@ public static class AppListPagesScenario
         ShellWindowFixture.PumpUntil(() => Checks()[1].IsChecked == false);
         accepts = false;
         Press(Checks()[2]);
-        ShellWindowFixture.PumpUntil(() => window.Pane.Active!.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed"));
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed"));
         Assert.Equal([("Notes.lnk", false), ("SecurityHealth", true)], switched);
         Assert.False(Checks()[2].IsChecked);
         accepts = true;
@@ -80,11 +81,11 @@ public static class AppListPagesScenario
         Look("startup");
 
         // The folder opens beside the settings, which stay open.
-        var settingsTab = window.Pane.Active;
+        var before = window.Pane.Active;
         var link = MenuBarTabBlendScenario.Descendants<TextBlock>(table).SelectMany(text => text.Inlines.OfType<System.Windows.Documents.Hyperlink>()).ElementAt(1);
         link.DoClick();
-        ShellWindowFixture.PumpUntil(() => window.Pane.Active != settingsTab && string.Equals(window.Pane.Active!.CurrentFolder, system, StringComparison.OrdinalIgnoreCase));
-        Assert.Contains(settingsTab, window.Pane.Tabs);
+        ShellWindowFixture.PumpUntil(() => window.Pane.Active != before && string.Equals(window.Pane.Active!.CurrentFolder, system, StringComparison.OrdinalIgnoreCase));
+        Assert.NotNull(MainWindow.PcSettingsWindow);
 
         var opened = new List<string>();
         DefaultAppsPage.OpenPage = opened.Add;
@@ -113,19 +114,19 @@ public static class AppListPagesScenario
                 ThemeManager.Apply(theme);
                 window.RelocalizeDynamicUi();
                 Views.Pump(400);
-                Views.Save((FrameworkElement)window.Content, $"{name}-{locale}-{theme}".ToLowerInvariant());
+                Views.Save((FrameworkElement)dialog.Content, $"{name}-{locale}-{theme}".ToLowerInvariant());
             }
             LocaleManager.Apply(Locale.EnUS);
             ThemeManager.Apply(Theme.Dark);
             window.RelocalizeDynamicUi();
-            window.Width = window.MinWidth;
+            dialog.Width = dialog.MinWidth;
             Views.Pump(400);
-            Views.Save((FrameworkElement)window.Content, name + "-narrow");
+            Views.Save((FrameworkElement)dialog.Content, name + "-narrow");
             // Every column fits the narrowest window, the boxes in the first one whole.
             if (name == "startup")
                 Assert.True(table.Columns.Sum(column => column.ActualWidth) <= table.ActualWidth && table.Columns[0].ActualWidth >= 64,
                     $"{string.Join(", ", table.Columns.Select(column => column.ActualWidth))} in {table.ActualWidth}");
-            window.Width = 1000;
+            dialog.Width = 1000;
             Views.Pump(200);
         }
 

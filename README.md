@@ -22,7 +22,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Browse and extract ZIP, TAR, TAR.GZ, TGZ, and GZ archives; edit ZIP contents without changing the original when a rewrite is canceled
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart, and elevation where needed
 - Monitor CPU, RAM, disks, networks, and GPUs with live graphs and per-core CPU history
-- Use the built-in Event Viewer, Registry Editor, Storage Analyzer, and PC Settings without leaving the tab strip
+- Use the built-in Event Viewer, Registry Editor, and Storage Analyzer without leaving the tab strip, and change Windows settings in PC Settings
 - Keyboard-first operation using familiar Explorer keys plus Ctrl+K tool search, F7 edit, F8 shell, F9 processes, F11 compact mode, Shift+F4 storage, Shift+F11 performance, and F1 for the complete shortcut overlay
 - Read-only JSON CLI queries for files, processes, services, event logs, registry keys, drives, and folder sizes; run `KillerShell --cli --help` for commands
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
@@ -59,7 +59,7 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 <table>
 <tr>
 <td width="50%"><img src="shell-landing/screenshots/12.png" alt="KillerShell as a desktop with its own taskbar: five panes holding Processes, a PowerShell terminal, Event Viewer, a markdown checklist and Registry Editor"><br><sub>Run it as your desktop, with its own taskbar, and tile panes any way you like.</sub></td>
-<td width="50%"><img src="shell-landing/screenshots/14.png" alt="The Documents folder beside PC Settings, with the folder tree on the right"><br><sub>Open PC Settings, Processes, Registry Editor and the other admin tools as tabs, side by side with anything else.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/14.png" alt="The Documents folder beside PC Settings, with the folder tree on the right"><br><sub>Open Processes, Registry Editor and the other admin tools as tabs, side by side with anything else.</sub></td>
 </tr>
 </table>
 

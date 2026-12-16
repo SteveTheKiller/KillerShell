@@ -2156,10 +2156,6 @@
                          which never had the extra layer (2026-08-09). Same mistake the bookmarks
                          drawer had against the sidebar's continuous grain. -->
                 </Grid>
-                <!-- A PC Settings tab (Tools/PcSettingsControl.cs), on the same terms. -->
-                <Grid x:Name="PcSettingsHost" Visibility="Collapsed">
-                    <ContentControl x:Name="PcSettingsSlot" Focusable="False"/>
-                </Grid>
                 <!-- A Storage Analyzer tab draws here, on the same terms as the other tool
                      hosts above: declared before the list, only ever one visible, grain-wrapped.
                      StorageAnalyzerControl carries its own target bar, treemap and storage-info

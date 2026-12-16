@@ -141,7 +141,7 @@ namespace KillerShell.Shell
         private static bool IsBlankTab(SearchTab t) =>
             !t.IsBrowsing && string.IsNullOrEmpty(t.CurrentFolder) && t.PipeFiles == null
             && !t.IsTerminal && !t.IsEditor && !t.IsProcessList && !t.IsEventViewer
-            && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer && !t.IsPcSettings
+            && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer
             && !t.Groups.Any(g => g.Terms.Any(x => !string.IsNullOrWhiteSpace(x.Pattern)));
     }
 }

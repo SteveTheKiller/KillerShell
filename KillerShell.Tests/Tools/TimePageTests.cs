@@ -47,8 +47,8 @@ public static class TimePageScenario
         window.Height = 620;
 
         window.OpenPcSettings("time");
-        var tab = window.Pane.Active!;
-        var page = tab.PcSettings!.Page;
+        var dialog = MainWindow.PcSettingsWindow!;
+        var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Box()?.SelectedItem != null);
         Assert.Equal("Pacific Standard Time", Chosen());
         Assert.Empty(zones.Changes);
@@ -94,7 +94,7 @@ public static class TimePageScenario
         ((System.Windows.Automation.Provider.IToggleProvider)UIElementAutomationPeer.CreatePeerForElement(automatic).GetPattern(PatternInterface.Toggle)).Toggle();
         ShellWindowFixture.PumpUntil(() => Button("ClockSet").IsVisible);
         Assert.Equal(DateTime.Now.ToString("yyyy-MM-dd"), Typed("ClockDate").Text);
-        Views.Save((FrameworkElement)window.Content, "time-manual");
+        Views.Save((FrameworkElement)dialog.Content, "time-manual");
         Typed("ClockDate").Focus();
         Typed("ClockDate").Text = "2026-13-40";
         Assert.False(Button("ClockSet").IsEnabled);
@@ -112,14 +112,14 @@ public static class TimePageScenario
             ThemeManager.Apply(theme);
             window.RelocalizeDynamicUi();
             Views.Pump(400);
-            Views.Save((FrameworkElement)window.Content, $"time-{locale}-{theme}".ToLowerInvariant());
+            Views.Save((FrameworkElement)dialog.Content, $"time-{locale}-{theme}".ToLowerInvariant());
         }
         LocaleManager.Apply(Locale.EnUS);
         ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
-        window.Width = window.MinWidth;
+        dialog.Width = dialog.MinWidth;
         Views.Pump(400);
-        Views.Save((FrameworkElement)window.Content, "time-narrow");
+        Views.Save((FrameworkElement)dialog.Content, "time-narrow");
 
         Button Button(string id) => MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => System.Windows.Automation.AutomationProperties.GetAutomationId(button) == id);
         TextBox Typed(string id) => MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => System.Windows.Automation.AutomationProperties.GetAutomationId(box) == id);
@@ -215,7 +215,7 @@ public static class RealClockFormatScenario
         {
             using var fixture = new ShellWindowFixture();
             fixture.Window.OpenPcSettings("time");
-            var page = fixture.Window.Pane.Active!.PcSettings!.Page;
+            var page = MainWindow.PcSettingsWindow!.Settings.Page;
             ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "DateFormat")?.SelectedItem != null);
             var clock = new BarClock { Shape = new BarShape(BarEdge.Bottom, 48) };
             ((Panel)page).Children.Add(clock);   // the taskbar's clock, which turns once a minute
@@ -270,7 +270,7 @@ public static class RealTimeZoneScenario
         {
             using var fixture = new ShellWindowFixture();
             fixture.Window.OpenPcSettings("time");
-            var page = fixture.Window.Pane.Active!.PcSettings!.Page;
+            var page = MainWindow.PcSettingsWindow!.Settings.Page;
             ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "TimeZone")?.SelectedItem != null);
             var clock = new BarClock { Shape = new BarShape(BarEdge.Bottom, 48) };
             ((Panel)page).Children.Add(clock);   // the taskbar's clock, which turns once a minute

@@ -92,11 +92,11 @@ namespace KillerShell.Shell
             else
             {
                 FrameworkElement? tool = (FrameworkElement?)t.Procs ?? (FrameworkElement?)t.Events
-                    ?? (FrameworkElement?)t.Perf ?? (FrameworkElement?)t.Registry ?? (FrameworkElement?)t.Storage ?? t.PcSettings;
+                    ?? (FrameworkElement?)t.Perf ?? (FrameworkElement?)t.Registry ?? (FrameworkElement?)t.Storage;
                 if (tool != null)
                 {
                     // The admin tools' active tab joins their bar (ToolTabChrome.WrapBar), not the page under the rows.
-                    if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor || t.IsPcSettings)
+                    if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor)
                         pane.SetResourceReference(FilePane.MenuBarShownBrushProperty, "ToolBarBrush");
                     else
                         Bind(FilePane.MenuBarShownBrushProperty, tool, "Background");
@@ -135,7 +135,7 @@ namespace KillerShell.Shell
             // Storage's frame is the menu surface on Trash Polka (StorageAnalyzerControl.ApplySurfaces).
             if (t.IsStorageAnalyzer) return ("MenuBackgroundBrush", true);
             // The admin tools' bars travel with the tabs (ToolTabChrome.PlaceBars), so their tab always meets the bar.
-            if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor || t.IsPcSettings) return ("MenuBackgroundBrush", false);
+            if (t.IsProcessList || t.IsEventViewer || t.IsRegistryEditor) return ("MenuBackgroundBrush", false);
             if (!meetsPage) return ("MenuBackgroundBrush", false);
             // A screen that keeps its own fill (the LCD skin) shows no ink, so neither does its tab: an unknown key
             // leaves tabInk unpainted and the face shows the screen's own color (MenuBarShownBrush).
@@ -165,6 +165,6 @@ namespace KillerShell.Shell
         private static bool WearsLocationRow(SearchTab? t)
             => t != null
                && !t.IsTerminal && !t.IsEditor && !t.IsProcessList && !t.IsEventViewer
-               && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer && !t.IsPcSettings;
+               && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer;
     }
 }

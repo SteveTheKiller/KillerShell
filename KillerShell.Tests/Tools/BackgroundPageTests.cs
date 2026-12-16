@@ -47,8 +47,8 @@ public static class BackgroundPageScenario
             window.Height = 620;
 
             window.OpenPcSettings("background");
-            var tab = window.Pane.Active!;
-            var page = (BackgroundPage)tab.PcSettings!.Page;
+            var dialog = MainWindow.PcSettingsWindow!;
+            var page = (BackgroundPage)dialog.Settings.Page;
             ShellWindowFixture.PumpUntil(() => Box("BackgroundFit").SelectedItem != null);
             Assert.Equal(("All monitors", "Fill"), (PowerPageScenario.Chosen(Box("BackgroundScreen")), PowerPageScenario.Chosen(Box("BackgroundFit"))));
             Assert.True(Says("wide picture.png"));
@@ -81,7 +81,7 @@ public static class BackgroundPageScenario
                 window.RelocalizeDynamicUi();
                 ShellWindowFixture.PumpUntil(() => PowerPageScenario.Chosen(Box("BackgroundFit")) == MainWindow.LocStatic("Str_Pc_FitWhole"));
                 Views.Pump(400);
-                Views.Save((FrameworkElement)window.Content, $"background-{locale}-{theme}".ToLowerInvariant());
+                Views.Save((FrameworkElement)dialog.Content, $"background-{locale}-{theme}".ToLowerInvariant());
             }
             LocaleManager.Apply(Locale.EnUS);
             ThemeManager.Apply(Theme.Dark);
@@ -108,7 +108,7 @@ public static class BackgroundPageScenario
             Assert.False(Button("BackgroundClear").IsEnabled);
             windows.Refuses = true;
             page.Use(square);
-            ShellWindowFixture.PumpUntil(() => tab.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed"));
+            ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed"));
             Assert.True(Says("No picture"));
 
             // A folder's pictures take turns until one picture is put back.
@@ -128,9 +128,9 @@ public static class BackgroundPageScenario
             windows.One = true;
             page.Refresh();
             ShellWindowFixture.PumpUntil(() => !Box("BackgroundScreen").IsVisible);
-            window.Width = window.MinWidth;
+            dialog.Width = dialog.MinWidth;
             Views.Pump(400);
-            Views.Save((FrameworkElement)window.Content, "background-narrow");
+            Views.Save((FrameworkElement)dialog.Content, "background-narrow");
 
             ComboBox Box(string id) => PowerPageScenario.Box(page, id)!;
             void Pick(string id, int index) => Box(id).SelectedIndex = index;
@@ -227,7 +227,7 @@ public static class RealBackgroundScenario
             string picture = BackgroundPageScenario.Picture(folder, "real.png", 800, 600, Colors.SteelBlue);
             using var fixture = new ShellWindowFixture();
             fixture.Window.OpenPcSettings("background");
-            var page = (BackgroundPage)fixture.Window.Pane.Active!.PcSettings!.Page;
+            var page = (BackgroundPage)MainWindow.PcSettingsWindow!.Settings.Page;
             ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "BackgroundFit")?.SelectedItem != null);
 
             page.Use(picture);

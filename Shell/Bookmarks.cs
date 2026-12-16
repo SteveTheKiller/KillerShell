@@ -753,7 +753,7 @@ namespace KillerShell.Shell
         /// IN it rather than needing a new one.</summary>
         private static bool CanShowListing(SearchTab t)
             => !t.IsTerminal && !t.IsEditor && !t.IsProcessList && !t.IsEventViewer
-            && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer && !t.IsPcSettings;
+            && !t.IsPerformanceMonitor && !t.IsRegistryEditor && !t.IsStorageAnalyzer;
 
         private void BookmarkTerminalAdmin_Click(object sender, RoutedEventArgs e)
         {

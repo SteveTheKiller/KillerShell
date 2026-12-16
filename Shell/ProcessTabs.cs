@@ -105,7 +105,7 @@ namespace KillerShell.Shell
         {
             if (string.IsNullOrEmpty(folder) || !System.IO.Directory.Exists(folder)) return;
 
-            if (_active != null && (_active.IsTerminal || _active.IsEditor || _active.IsProcessList || _active.IsPcSettings))
+            if (_active != null && (_active.IsTerminal || _active.IsEditor || _active.IsProcessList))
                 ActivateTab(CreateTab());                      // Tabs.cs
 
             _ = NavigateTo(folder);                             // Browse.cs

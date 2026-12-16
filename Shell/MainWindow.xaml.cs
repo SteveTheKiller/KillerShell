@@ -612,7 +612,7 @@ namespace KillerShell.Shell
             }
 
             if (tab.Term != null || tab.Editor != null || tab.Procs != null || tab.Events != null
-                || tab.Registry != null || tab.Perf != null || tab.Storage != null || tab.PcSettings != null)
+                || tab.Registry != null || tab.Perf != null || tab.Storage != null)
             {
                 tab = CreateSearchFromTab(tab, searchRoots.Count == 1 ? searchRoots[0] : SearchFolderFor(tab));
                 activeGroups = tab.Groups.Where(g => g.Terms.Any(t => !string.IsNullOrWhiteSpace(t.Pattern))).ToList();
@@ -940,7 +940,6 @@ namespace KillerShell.Shell
             // (StorageAnalyzerControl.OnPreviewKeyDown). Same handover the three tool tabs
             // above already use (StorageTabs.cs).
             if (StorageAnalyzerHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
-            if (PcSettingsHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;   // PcSettingsTabs.cs
 
             // Commands that had no key before 1.5.0, and the folder tree's own menu keys
             // (KeyCommands.cs). Ahead of the chain below so a focused tree can claim F3, Ctrl+F6,

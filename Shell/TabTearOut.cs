@@ -109,7 +109,6 @@ namespace KillerShell.Shell
             if (t.IsEventViewer) return "--eventviewer";
             if (t.IsPerformanceMonitor) return "--performance";
             if (t.IsStorageAnalyzer) return "--storage";
-            if (t.PcSettings is { } settings) return PcSettingsFlag + ":" + settings.Page.Id;   // PcSettingsTabs.cs
             // Only ever arrives here from an already-elevated window - RegistryEditorTabs.cs has
             // no unelevated entry point at all, so a torn-out or restored Registry tab can only
             // ever have existed inside a process that was already admin, the same reasoning

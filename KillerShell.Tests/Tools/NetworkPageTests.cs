@@ -34,10 +34,11 @@ public static class NetworkPageScenario
         window.Height = 620;
 
         window.OpenPcSettings("network");
-        var page = window.Pane.Active!.PcSettings!.Page;
+        var dialog = MainWindow.PcSettingsWindow!;
+        var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Says("Str_Tray_Offline"));
         Assert.Empty(Values());
-        Views.Save((FrameworkElement)window.Content, "network-none");
+        Views.Save((FrameworkElement)dialog.Content, "network-none");
 
         connections =
         [
@@ -84,9 +85,9 @@ public static class NetworkPageScenario
         bool accepts = false;
         NetworkPage.Save = (setup, _) => { saved.Enqueue(setup); return accepts; };
         Views.Click(Saver());
-        ShellWindowFixture.PumpUntil(() => window.Pane.Active!.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed"));
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed"));
         Assert.Equal("192.168.1.50", Typed("Address").Text);
-        Views.Save((FrameworkElement)window.Content, "network-manual");
+        Views.Save((FrameworkElement)dialog.Content, "network-manual");
         accepts = true;
         connections = [connections[0] with { V4 = "192.168.1.50", Setup = connections[0].Setup! with { Automatic = false, Address = "192.168.1.50" } }, connections[1]];
         Views.Click(Saver());
@@ -102,14 +103,14 @@ public static class NetworkPageScenario
             ThemeManager.Apply(theme);
             window.RelocalizeDynamicUi();
             Views.Pump(400);
-            Views.Save((FrameworkElement)window.Content, $"network-{locale}-{theme}".ToLowerInvariant());
+            Views.Save((FrameworkElement)dialog.Content, $"network-{locale}-{theme}".ToLowerInvariant());
         }
         LocaleManager.Apply(Locale.EnUS);
         ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
-        window.Width = window.MinWidth;
+        dialog.Width = dialog.MinWidth;
         Views.Pump(400);
-        Views.Save((FrameworkElement)window.Content, "network-narrow");
+        Views.Save((FrameworkElement)dialog.Content, "network-narrow");
 
         Button Saver() => MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => AutomationProperties.GetAutomationId(button) == "SaveNetwork:7");
         TextBox Typed(string id) => Values().Single(box => AutomationProperties.GetAutomationId(box) == id + ":7");

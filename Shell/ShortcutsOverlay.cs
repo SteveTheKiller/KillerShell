@@ -464,7 +464,7 @@ namespace KillerShell.Shell
                 if (t.IsStorageAnalyzer) return KsScope.Storage;
                 // The Performance Monitor and PC Settings have no bindings of their own, so they read
                 // as Global rather than as a scope with nothing in it.
-                if (t.IsPerformanceMonitor || t.IsPcSettings) return KsScope.Global;
+                if (t.IsPerformanceMonitor) return KsScope.Global;
                 return KsScope.Files;
             }
         }

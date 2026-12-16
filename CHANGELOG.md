@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.0] - Unreleased
 
-1.8.0 adds a KillerShell taskbar and desktop you can turn on, panes you tile by dragging tabs, undo for file operations, document previews, and a PC Settings tab.
+1.8.0 adds a KillerShell taskbar and desktop you can turn on, panes you tile by dragging tabs, undo for file operations, document previews, and PC Settings.
 
 ### Security
 
@@ -44,7 +44,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Drag a tab to a pane's edge to split it into halves, quarters, or three over one, or to the window's edge to take the whole side. Drag the gap between panes to size them. A pane with one tab hides its tab row, and resting the pointer on that edge brings out a grip that works like the tab. The layout comes back at the next start when KillerShell remembers your tabs.
 - Ctrl+Alt+T splits the pane and opens a terminal in the new one, and Ctrl+Alt+F does the same with a file list, both on the current folder. Ctrl+Alt+Shift and an arrow moves the tab to the pane on that side, making one if there isn't one.
 - Undo takes back a copy, move, rename, new folder or delete, up to the last 20, and redo does it again. Right-click the empty part of a folder for both. A permanent delete can't be undone.
-- PC Settings, with the other system tools, changes your monitors, sound devices and volume, power, network addresses, background and wallpaper slideshow, clock, time zone, date and time formats, startup programs and default apps in a tab. Windows asks you to confirm a new default app in its own settings.
+- PC Settings, with the other system tools, changes your monitors, sound devices and volume, power, network addresses, background and wallpaper slideshow, clock, time zone, date and time formats, startup programs and default apps in a window of its own. Windows asks you to confirm a new default app in its own settings.
 - Read a PDF, Word, Excel or text file in the details strip without opening it. Videos, PDFs and Office files show thumbnails too.
 - The Recycle Bin opens in a tab, where you can restore items or empty it.
 - The magnifier in the title bar, or Ctrl+K, finds the admin tools, terminals, text editor and window commands by name, including the names Windows uses. In a terminal it's Alt+K.

@@ -527,7 +527,6 @@ public static class TrashPolkaTabSeamScenario
         pages.Add(("events", Open(window.OpenEventViewer, t => t.Events != null)));
         pages.Add(("registry", Open(window.OpenRegistryEditor, t => t.Registry != null)));
         pages.Add(("storage", Open(window.OpenStorageAnalyzer, t => t.Storage != null)));
-        pages.Add(("pcsettings", Open(() => window.OpenPcSettings(), t => t.PcSettings != null)));
 
         var switchTo = window.GetType().GetMethod("SwitchToTab", BindingFlags.NonPublic | BindingFlags.Instance)!;
         var failures = new List<string>();
@@ -711,7 +710,7 @@ public static class TrashPolkaTabSeamScenario
         }
         // A tool page's toolbar controls are not the page surface. From a control's edge on, the rows are the
         // control's. Nothing may start in the first two rows, where a line at the join would be.
-        if ((tab.Procs ?? tab.Events ?? tab.Registry ?? tab.Storage ?? (DependencyObject?)tab.PcSettings) is { } tool)
+        if ((tab.Procs ?? tab.Events ?? tab.Registry ?? (DependencyObject?)tab.Storage) is { } tool)
             foreach (var control in Visuals(tool).OfType<FrameworkElement>().Where(e => e.IsVisible && e.ActualWidth > 0
                 && e is TextBox or System.Windows.Controls.Primitives.ButtonBase or Border { BorderThickness.Top: > 0, Background: not null }))
             {

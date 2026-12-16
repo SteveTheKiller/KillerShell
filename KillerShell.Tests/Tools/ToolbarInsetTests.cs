@@ -87,8 +87,6 @@ public static class ToolbarInsetScenario
             Check("Events", new SearchTab("Events") { Events = events }, () => BarOf(events));
             var registry = new RegistryEditorControl();
             Check("Registry", new SearchTab("Registry") { Registry = registry }, () => BarOf(registry));
-            var settings = new PcSettingsControl();
-            Check("PC Settings", new SearchTab("PC Settings") { PcSettings = settings }, () => BarOf(settings), headingFirst: true);
             var storage = new StorageAnalyzerControl(System.IO.Path.GetTempPath());
             // Storage's bar is its first row, laid straight on the page: measured from the page's edges.
             Check("Storage", new SearchTab("Storage") { Storage = storage }, () => storage, () => BarOf(storage));

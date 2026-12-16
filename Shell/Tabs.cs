@@ -742,7 +742,7 @@ namespace KillerShell.Shell
         private FrameworkElement OverflowArt(SearchTab tab, out bool folder)
         {
             bool tool = tab.IsTerminal || tab.IsEditor || tab.IsProcessList || tab.IsEventViewer
-                || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer || tab.IsPcSettings;
+                || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer;
             folder = !tool && tab.IsBrowsing && !tab.IsSearching && !string.IsNullOrEmpty(tab.CurrentFolder)
                 && !IsPlaceSentinel(tab.CurrentFolder);
             var source = folder
@@ -838,7 +838,6 @@ namespace KillerShell.Shell
                 };
             }
 
-            if (tab.IsPcSettings) return new Image { Width = size, Height = size, Source = Services.IconCache.Art("my_pc_icon", size) };
 
             // A document with no file to ask the shell about (untitled, or one that went away)
             // wears the bundled text document art, not a dot: it is still a document, and the dot's
@@ -968,7 +967,6 @@ namespace KillerShell.Shell
             ApplyPerformanceMonitorView(t);// PerformanceTabs.cs  - and a Performance tab shows the gauges
             ApplyRegistryEditorView(t);    // RegistryEditorTabs.cs - and a Registry Editor tab shows the tree
             ApplyStorageAnalyzerView(t);   // StorageTabs.cs      - and a Storage tab shows the treemap
-            ApplyPcSettingsView(t);        // PcSettingsTabs.cs   - and a PC Settings tab shows its page
             ApplyPaneBars(t);              // PaneBars.cs         - each kind wears its own bar
 
             // The shared pane border/fades follow the incoming tab's real large ScrollViewer.
@@ -1203,7 +1201,6 @@ namespace KillerShell.Shell
                     perf     |= t.IsPerformanceMonitor;
                     registry |= t.IsRegistryEditor;
                     storage  |= t.IsStorageAnalyzer;
-                    settings |= t.IsPcSettings;
                 }
 
             // null, not "off": the trigger fires on the literal string "on" and treats everything
@@ -1361,7 +1358,6 @@ namespace KillerShell.Shell
             ClosePerformanceMonitor(t);// PerformanceTabs.cs - a Performance tab has a refresh timer and counters to stop
             CloseRegistryEditor(t);    // RegistryEditorTabs.cs - a Registry Editor tab has a status-clear timer to stop
             CloseStorageAnalyzer(t);   // StorageTabs.cs     - a Storage tab may have a scan mid-walk to cancel
-            ClosePcSettings(t);        // PcSettingsTabs.cs  - a PC Settings tab may have a change on its way to Windows
 
             // Only closing the ACTIVE tab changes what the pane shows - fade that.
             var snap = t == _active ? SnapshotPane() : null;

@@ -36,8 +36,8 @@ public static class SoundPageScenario
         window.Height = 620;
 
         window.OpenPcSettings("sound");
-        var tab = window.Pane.Active!;
-        var page = tab.PcSettings!.Page;
+        var dialog = MainWindow.PcSettingsWindow!;
+        var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Sliders().Count() == 5);
         Assert.Equal([40, 90, 100, 80, 25], Sliders().Select(slider => (int)slider.Value));
         Assert.Equal(["Volume:Volume", "Volume:InputVolume", "Volume:system", "Volume:browser", "Volume:player"], Sliders().Select(AutomationProperties.GetAutomationId));
@@ -67,7 +67,7 @@ public static class SoundPageScenario
         Assert.Equal("headset", ((ComboBoxItem)Device("OutputDevice").SelectedItem).Tag);
         sound.Refuses = true;
         Device("OutputDevice").SelectedIndex = 0;
-        ShellWindowFixture.PumpUntil(() => tab.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed") && "headset".Equals((Device("OutputDevice").SelectedItem as ComboBoxItem)?.Tag));
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed") && "headset".Equals((Device("OutputDevice").SelectedItem as ComboBoxItem)?.Tag));
         sound.Refuses = false;
         Assert.Equal(["input 70", "use headset", "use speakers"], sound.Changes);
         sound.Output = "speakers";
@@ -90,14 +90,14 @@ public static class SoundPageScenario
             window.RelocalizeDynamicUi();
             Views.Pump(400);
             Assert.Equal(MainWindow.LocStatic("Str_Tray_Mute"), Mute("player").ToolTip);
-            Views.Save((FrameworkElement)window.Content, $"sound-{locale}-{theme}".ToLowerInvariant());
+            Views.Save((FrameworkElement)dialog.Content, $"sound-{locale}-{theme}".ToLowerInvariant());
         }
         LocaleManager.Apply(Locale.EnUS);
         ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
-        window.Width = window.MinWidth;
+        dialog.Width = dialog.MinWidth;
         Views.Pump(400);
-        Views.Save((FrameworkElement)window.Content, "sound-narrow");
+        Views.Save((FrameworkElement)dialog.Content, "sound-narrow");
 
         // With no device there is nothing to set.
         sound.Unplugged = true;
@@ -105,16 +105,16 @@ public static class SoundPageScenario
         sound.Say(SoundState.None);
         ShellWindowFixture.PumpUntil(() => !Sliders().Any());
         Assert.Contains(MenuBarTabBlendScenario.Descendants<TextBlock>(page), text => text.IsVisible && text.Text == MainWindow.LocStatic("Str_Tray_NoDevice"));
-        Views.Save((FrameworkElement)window.Content, "sound-none");
+        Views.Save((FrameworkElement)dialog.Content, "sound-none");
 
         // Looking stops with the page out of view, and for good with the tab.
-        tab.PcSettings.Open("power");
+        dialog.Settings.Open("power");
         Views.Pump(300);
         int looks = sound.Looks;
         Views.Pump(2500);
         Assert.Equal((looks, false), (sound.Looks, sound.Stopped));
-        window.CloseTab_Click(new Button { Tag = tab }, new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => tab.PcSettings == null);
+        dialog.Close();
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow == null);
         Assert.True(sound.Stopped);
 
         IEnumerable<Slider> Sliders() => MenuBarTabBlendScenario.Descendants<Slider>(page).Where(slider => slider.IsVisible);

@@ -367,6 +367,16 @@ namespace KillerShell
                 return;
             }
 
+            // PC Settings asked for the same way, from the taskbar, the desktop or the menu.
+            if (AppMainWindow.PcSettingsPage(e.Args) is { } page)
+            {
+                // The window that opens it is never shown, so closing the settings has to end the program itself.
+                ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                new AppMainWindow().OpenPcSettings(page);
+                AppMainWindow.PcSettingsWindow!.Closed += (_, _) => Shutdown();
+                return;
+            }
+
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new MainWindow();
             // Started from the Run value: open minimized on the taskbar. After SourceInitialized,

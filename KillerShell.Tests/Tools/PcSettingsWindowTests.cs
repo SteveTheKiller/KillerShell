@@ -46,14 +46,13 @@ public static class PowerPageScenario
         window.Height = 620;
 
         ToolSearchBox.Run(window, "pc settings");
-        ShellWindowFixture.PumpUntil(() => window.Pane.Active?.PcSettings != null);
-        var tab = window.Pane.Active!;
-        tab.PcSettings!.Open("power");
-        var page = tab.PcSettings.Page;
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow != null);
+        var dialog = MainWindow.PcSettingsWindow!;
+        dialog.Settings.Open("power");
+        var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Box(page, "ScreenPluggedIn")?.SelectedItem != null);
         Assert.Equal(["10 min", "5 min", "Never", "1 hr 30 min"],
             new[] { "ScreenPluggedIn", "ScreenOnBattery", "SleepPluggedIn", "SleepOnBattery" }.Select(id => Chosen(Box(page, id)!)));
-        Assert.Equal(MainWindow.LocStatic("Str_Status_Ready"), window.StatusText.Text);   // not the last tab's line
         Assert.Equal(0, windows.Writes);   // filling the boxes chooses nothing
         Assert.DoesNotContain(Boxes(page), unnamed => UIElementAutomationPeer.CreatePeerForElement(unnamed).GetName().Length == 0);
 
@@ -70,11 +69,11 @@ public static class PowerPageScenario
         // A refusal says so, and the box goes back to what Windows has.
         windows.Refuses = true;
         box.SelectedIndex = 0;
-        ShellWindowFixture.PumpUntil(() => tab.StatusMessage == MainWindow.LocStatic("Str_Assoc_Failed") && Chosen(box) == "30 min");
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed") && Chosen(box) == "30 min");
         // The message goes once a change is accepted.
         windows.Refuses = false;
         box.SelectedIndex = 0;
-        ShellWindowFixture.PumpUntil(() => window.StatusText.Text == MainWindow.LocStatic("Str_Status_Ready"));
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Status_Ready"));
         box.SelectedItem = box.Items.Cast<ComboBoxItem>().Single(item => (string)item.Content == "30 min");
         ShellWindowFixture.PumpUntil(() => windows.Times[(PowerTime.Sleep, false)] == 1800);
 
@@ -84,10 +83,10 @@ public static class PowerPageScenario
         Box(page, "LidPluggedIn")!.SelectedIndex = 1;
         ShellWindowFixture.PumpUntil(() => windows.Times[(PowerTime.Lid, false)] == 1);
 
-        // Asking for it again goes back to the same tab, and a torn-out tab comes back on its page.
+        // Asking for it again goes back to the same window.
+        var first = MainWindow.PcSettingsWindow;
         window.OpenPcSettings("power");
-        Assert.Same(tab, window.Pane.Active);
-        Assert.Single(window.Pane.Tabs, open => open.PcSettings != null);
+        Assert.Same(first, MainWindow.PcSettingsWindow);
         Assert.Equal("power", MainWindow.PcSettingsPage(["KillerShell.exe", MainWindow.PcSettingsFlag + ":" + page.Id]));
 
         foreach (var (locale, theme) in new[] { (Locale.EnUS, Theme.Dark), (Locale.EnUS, Theme.Light), (Locale.EnUS, Theme.SE98), (Locale.EnUS, Theme.TrashPolka),
@@ -97,30 +96,15 @@ public static class PowerPageScenario
             ThemeManager.Apply(theme);
             window.RelocalizeDynamicUi();
             Views.Pump(400);
-            Assert.Equal(MainWindow.LocStatic("Str_TabTitle_PcSettings"), tab.Title);
             Assert.Equal(PowerSettings.Words(1800, MainWindow.LocStatic), Chosen(box));
             // The settings start beside the list of pages, not adrift in the middle of a wide window.
-            Assert.Equal(190, page.TranslatePoint(new Point(), tab.PcSettings).X, 0);
+            Assert.Equal(190, page.TranslatePoint(new Point(), dialog.Settings).X, 0);
             foreach (var combo in Boxes(page)) Assert.True(combo.ActualWidth >= 199, combo.ActualWidth.ToString());
-            Views.Save((FrameworkElement)window.Content, $"pcsettings-{locale}-{theme}".ToLowerInvariant());
+            Views.Save((FrameworkElement)dialog.Content, $"pcsettings-{locale}-{theme}".ToLowerInvariant());
         }
 
-        // The open tab and the page's bar are one surface in every theme, with the tabs on either end.
         LocaleManager.Apply(Locale.EnUS);
         window.RelocalizeDynamicUi();
-        var seams = new List<string>();
-        foreach (bool bottom in new[] { false, true })
-        {
-            window.SetTabPlacement(bottom, persist: false);
-            foreach (Theme theme in Enum.GetValues(typeof(Theme)))
-            {
-                ThemeManager.Apply(theme);
-                Views.Pump(200);
-                if (TrashPolkaTabSeamScenario.Check(window, window.Pane, tab, bottom, $"pcsettings-join-{theme}-{(bottom ? "bottom" : "top")}") is { } seam) seams.Add(seam);
-            }
-        }
-        Assert.True(seams.Count == 0, string.Join(Environment.NewLine, seams));
-        window.SetTabPlacement(bottom: false, persist: false);
 
         ThemeManager.Apply(Theme.Dark);
         var tools = (ContextMenu)window.SystemToolsRailBtn.Resources["SystemToolsMenu"];
@@ -134,13 +118,13 @@ public static class PowerPageScenario
         ShellWindowFixture.PumpUntil(() => Boxes(page).Count() == 4);
         Assert.Equal((false, true), (Box(page, "ScreenPluggedIn")!.IsEnabled, Box(page, "SleepPluggedIn")!.IsEnabled));
         Assert.Contains(MenuBarTabBlendScenario.Descendants<TextBlock>(page), text => text.IsVisible && text.Text == MainWindow.LocStatic("Str_Pc_Policy"));
-        Views.Save((FrameworkElement)window.Content, "pcsettings-desktop-policy");
-        window.Width = window.MinWidth;
+        Views.Save((FrameworkElement)dialog.Content, "pcsettings-desktop-policy");
+        dialog.Width = dialog.MinWidth;
         Views.Pump(300);
-        Views.Save((FrameworkElement)window.Content, "pcsettings-narrow");
+        Views.Save((FrameworkElement)dialog.Content, "pcsettings-narrow");
 
-        window.CloseTab_Click(new Button { Tag = tab }, new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => tab.PcSettings == null);
+        dialog.Close();
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow == null);
     }
 
     internal static IEnumerable<ComboBox> Boxes(PcPage page) => MenuBarTabBlendScenario.Descendants<ComboBox>(page);
@@ -195,8 +179,8 @@ public static class DisplayPageScenario
         window.Height = 620;
 
         window.OpenPcSettings("display");
-        var tab = window.Pane.Active!;
-        var page = tab.PcSettings!.Page;
+        var dialog = MainWindow.PcSettingsWindow!;
+        var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Box("Resolution").SelectedItem != null);
         Assert.Equal(["Monitor 1 (main), 2560 x 1440", "2560 x 1440", "120 Hz", "Landscape"],
             new[] { "Screen", "Resolution", "RefreshRate", "Orientation" }.Select(id => Plain(PowerPageScenario.Chosen(Box(id)))));
@@ -239,9 +223,9 @@ public static class DisplayPageScenario
         Pick("RefreshRate", "60 Hz");
         ShellWindowFixture.PumpUntil(() => Button("KeepDisplay").IsVisible);
         Views.Pump(2500);
-        tab.PcSettings.Visibility = Visibility.Collapsed;
+        dialog.Settings.Visibility = Visibility.Collapsed;
         Views.Pump(200);
-        tab.PcSettings.Visibility = Visibility.Visible;
+        dialog.Settings.Visibility = Visibility.Visible;
         Views.Pump(500);
         Assert.DoesNotContain("60", Question());
         Click("KeepDisplay");
@@ -261,16 +245,16 @@ public static class DisplayPageScenario
             Pick("Orientation", MainWindow.LocStatic("Str_Pc_LandscapeFlipped"));
             ShellWindowFixture.PumpUntil(() => Button("KeepDisplay").IsVisible);
             Views.Pump(400);
-            Views.Save((FrameworkElement)window.Content, $"display-{locale}-{theme}".ToLowerInvariant());
+            Views.Save((FrameworkElement)dialog.Content, $"display-{locale}-{theme}".ToLowerInvariant());
             Click("UndoDisplay");
             ShellWindowFixture.PumpUntil(() => !Button("KeepDisplay").IsVisible && PowerPageScenario.Chosen(Box("Orientation")) == MainWindow.LocStatic("Str_Pc_Portrait"));
         }
         LocaleManager.Apply(Locale.EnUS);
         ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
-        window.Width = window.MinWidth;
+        dialog.Width = dialog.MinWidth;
         Views.Pump(400);
-        Views.Save((FrameworkElement)window.Content, "display-narrow");
+        Views.Save((FrameworkElement)dialog.Content, "display-narrow");
         Click("MakeMain");
         ShellWindowFixture.PumpUntil(() => windows.Main == "\\\\.\\DISPLAY2" && !Button("MakeMain").IsVisible);
 
@@ -278,8 +262,8 @@ public static class DisplayPageScenario
         var before = windows.Shown["\\\\.\\DISPLAY2"];
         Pick("Orientation", "Landscape");
         ShellWindowFixture.PumpUntil(() => Button("KeepDisplay").IsVisible);
-        window.CloseTab_Click(new Button { Tag = tab }, new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
-        ShellWindowFixture.PumpUntil(() => tab.PcSettings == null);
+        dialog.Close();
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow == null);
         Assert.Equal((before, 1), (windows.Shown["\\\\.\\DISPLAY2"], windows.Saves));
 
         ComboBox Box(string id) => PowerPageScenario.Box(page, id)!;
@@ -363,7 +347,7 @@ public static class RealDisplayScenario
         {
             using var fixture = new ShellWindowFixture();
             fixture.Window.OpenPcSettings("display");
-            var page = fixture.Window.Pane.Active!.PcSettings!.Page;
+            var page = MainWindow.PcSettingsWindow!.Settings.Page;
             ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "Resolution")?.SelectedItem != null);
             var box = PowerPageScenario.Box(page, "Resolution")!;
 
@@ -418,7 +402,7 @@ public static class RealPowerScenario
         {
             using var fixture = new ShellWindowFixture();
             fixture.Window.OpenPcSettings("power");
-            var page = fixture.Window.Pane.Active!.PcSettings!.Page;
+            var page = MainWindow.PcSettingsWindow!.Settings.Page;
             ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "ScreenPluggedIn")?.SelectedItem != null);
             var box = PowerPageScenario.Box(page, "ScreenPluggedIn")!;
             Assert.Equal(before, ((ComboBoxItem)box.SelectedItem).Tag);

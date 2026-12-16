@@ -10,7 +10,7 @@ using KillerShell.Services;
 namespace KillerShell.Tools
 {
     /// <summary>
-    /// The PC Settings tab: the Windows settings people change most, one page each, listed down the side. The button on
+    /// PC Settings: the Windows settings people change most, one page each, listed down the side. The button on
     /// the bar opens Windows' own page for what isn't here.
     /// </summary>
     internal sealed class PcSettingsControl : Grid
