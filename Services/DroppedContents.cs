@@ -231,7 +231,7 @@ namespace KillerShell.Services
         {
             if (items == null || items.Length < 8) return null;
             uint at = BitConverter.ToUInt32(items, 4);   // the first place listed is the folder
-            if (at >= items.Length - 2) return null;
+            if (at >= items.Length - 2 || !IdListFits(items, (int)at)) return null;
             var held = GCHandle.Alloc(items, GCHandleType.Pinned);
             try
             {
@@ -239,6 +239,20 @@ namespace KillerShell.Services
                 return SHGetPathFromIDListW(held.AddrOfPinnedObject() + (int)at, path) ? path.ToString() : null;
             }
             finally { held.Free(); }
+        }
+
+        /// <summary>Whether the ID list at <paramref name="at"/> ends inside the bytes, as Windows walks it to its empty last item
+        /// without knowing where the bytes stop. The program dragging from can send anything.</summary>
+        internal static bool IdListFits(byte[] items, int at)
+        {
+            for (int place = at; place >= 0 && place <= items.Length - 2;)
+            {
+                int size = BitConverter.ToUInt16(items, place);
+                if (size == 0) return true;
+                if (size < 2) return false;
+                place += size;
+            }
+            return false;
         }
 
         // The members called here, with the ones between them standing in for their places.

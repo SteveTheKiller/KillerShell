@@ -40,9 +40,11 @@ namespace KillerShell.Services
             return File.Exists(place) || Directory.Exists(place) ? FileOps.UniqueName(place) : place;
         }
 
-        /// <summary>The item a delete of <paramref name="path"/> put in the bin, when that delete began at <paramref name="sinceUtc"/>.</summary>
-        internal static BinItem? Find(IEnumerable<BinItem> bin, string path, DateTime sinceUtc)
-            => bin.Where(item => string.Equals(item.OriginalPath, path, StringComparison.OrdinalIgnoreCase) && item.DeletedUtc >= sinceUtc.AddSeconds(-1))
+        /// <summary>The item a delete of <paramref name="path"/> put in the bin, when that delete began at <paramref name="sinceUtc"/>
+        /// and ended at <paramref name="untilUtc"/>. The same path deleted again later, in Explorer say, is left where it is.</summary>
+        internal static BinItem? Find(IEnumerable<BinItem> bin, string path, DateTime sinceUtc, DateTime? untilUtc = null)
+            => bin.Where(item => string.Equals(item.OriginalPath, path, StringComparison.OrdinalIgnoreCase) && item.DeletedUtc >= sinceUtc.AddSeconds(-1)
+                    && (untilUtc is not { } until || until == DateTime.MaxValue || item.DeletedUtc <= until.AddSeconds(1)))
                   .OrderByDescending(item => item.DeletedUtc).FirstOrDefault();
 
         public IReadOnlyList<BinItem> List() => ShellOperation.OnShellThread(() =>

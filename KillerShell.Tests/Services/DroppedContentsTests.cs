@@ -24,6 +24,17 @@ public sealed class DroppedContentsTests : IDisposable
 
     public void Dispose() => Directory.Delete(_root, true);
 
+    [Fact]
+    public void AnIdListIsReadOnlyWhenItEndsInsideWhatWasSent()
+    {
+        // One item of four bytes, then the empty one that ends the list.
+        Assert.True(DroppedContents.IdListFits([4, 0, 9, 9, 0, 0], 0));
+        Assert.False(DroppedContents.IdListFits([4, 0, 9, 9], 0));            // no end
+        Assert.False(DroppedContents.IdListFits([40, 0, 9, 9, 0, 0], 0));     // an item longer than what is left
+        Assert.False(DroppedContents.IdListFits([1, 0, 0, 0], 0));            // a size that can't move on
+        Assert.False(DroppedContents.IdListFits([0, 0], 5));
+    }
+
     private string[] Files() => [.. Directory.GetFiles(Into, "*", SearchOption.AllDirectories).Select(path => path.Substring(Into.Length + 1)).OrderBy(name => name, StringComparer.Ordinal)];
 
     [Theory]

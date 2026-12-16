@@ -79,15 +79,39 @@ namespace KillerShell.Desktop
                     .Select(one => one.NetworkInterfaceType == NetworkInterfaceType.Wireless80211 ? NetworkKind.Wireless : NetworkKind.Wired)
                     .DefaultIfEmpty(NetworkKind.None).Min();   // a cable before Wi-Fi, as Windows does
                 if (kind == NetworkKind.None) return new(kind, false, "");
+                // This runs every 15 seconds and on every change, so each COM object goes back as soon as it is read
+                // rather than piling up until the collector gets to it.
                 dynamic networks = Activator.CreateInstance(Type.GetTypeFromCLSID(new Guid("DCB00C01-570F-4A9B-8D69-199FDBA5723B")))!;
-                string name = "";
-                foreach (dynamic network in networks.GetNetworks(1))   // the connected ones
-                    if (name.Length == 0 || (bool)network.IsConnectedToInternet) name = network.GetName();
-                return new(kind, (bool)networks.IsConnectedToInternet, name);
+                object? list = null;
+                try
+                {
+                    string name = "";
+                    list = networks.GetNetworks(1);   // the connected ones
+                    foreach (object one in (System.Collections.IEnumerable)list!)
+                    {
+                        try
+                        {
+                            dynamic network = one;
+                            if (name.Length == 0 || (bool)network.IsConnectedToInternet) name = network.GetName();
+                        }
+                        finally { Release(one); }
+                    }
+                    return new(kind, (bool)networks.IsConnectedToInternet, name);
+                }
+                finally
+                {
+                    Release(list);
+                    Release((object)networks);
+                }
             }
             catch (Exception error) when (error is NetworkInformationException or COMException or InvalidCastException
                 or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException)
             { return new(NetworkKind.None, false, ""); }
+        }
+
+        private static void Release(object? com)
+        {
+            if (com != null && Marshal.IsComObject(com)) Marshal.ReleaseComObject(com);
         }
 
         private static bool ReadBluetooth()
@@ -97,9 +121,11 @@ namespace KillerShell.Desktop
                 int size = sizeof(int);
                 IntPtr found = BluetoothFindFirstRadio(ref size, out IntPtr radio);
                 if (found == IntPtr.Zero) return false;
+                // Some drivers still list a radio that is switched off in Settings. One that is off takes no connections.
+                bool on = BluetoothIsConnectable(radio);
                 CloseHandle(radio);
                 BluetoothFindRadioClose(found);
-                return true;
+                return on;
             }
             catch (Exception error) when (error is DllNotFoundException or EntryPointNotFoundException) { return false; }   // Windows Server can be without it
         }
@@ -109,6 +135,8 @@ namespace KillerShell.Desktop
         [DllImport("bthprops.cpl")] private static extern IntPtr BluetoothFindFirstRadio(ref int parameters, out IntPtr radio);
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("bthprops.cpl")] private static extern bool BluetoothFindRadioClose(IntPtr found);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("bthprops.cpl")] private static extern bool BluetoothIsConnectable(IntPtr radio);
         [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
 
         [StructLayout(LayoutKind.Sequential)]

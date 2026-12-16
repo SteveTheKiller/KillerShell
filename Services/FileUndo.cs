@@ -24,7 +24,11 @@ namespace KillerShell.Services
             new(ChangeKind.Moved, from, to, folder, replaced) { DestinationIdentity = replaced ? null : Identify(to) };
 
         internal bool HasSameDestinationIdentity() => DestinationIdentity is { } identity && Identify(To) == identity;
-        internal static FileChange Recycled(string path, DateTime sinceUtc) => new(ChangeKind.Recycled, path, "", false, TimeUtc: sinceUtc);
+        /// <summary>Made once the delete is done, so the step knows when it ended as well as when it began.</summary>
+        internal static FileChange Recycled(string path, DateTime sinceUtc) => new(ChangeKind.Recycled, path, "", false, TimeUtc: sinceUtc) { UntilUtc = DateTime.UtcNow };
+
+        /// <summary>When a recycle finished. A later delete of the same path, made anywhere else, is not this step's.</summary>
+        internal DateTime UntilUtc { get; init; } = DateTime.MaxValue;
         /// <summary>An empty folder that was taken away for good, since there is nothing in it to keep.</summary>
         internal static FileChange Removed(string folder) => new(ChangeKind.Removed, folder, "", true);
 
@@ -267,7 +271,7 @@ namespace KillerShell.Services
             var items = bin.List();
             var found = new Dictionary<FileChange, BinItem>();
             foreach (var change in recycled)
-                if (RecycleBin.Find(items, change.From, change.TimeUtc) is { } item) found[change] = item;
+                if (RecycleBin.Find(items, change.From, change.TimeUtc, change.UntilUtc) is { } item) found[change] = item;
                 else result.Failed.Add((change.From, "not in the Recycle Bin"));
             if (found.Count == 0) return;
             var restored = bin.Restore([.. found.Values]);

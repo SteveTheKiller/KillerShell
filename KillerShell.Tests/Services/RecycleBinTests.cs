@@ -45,6 +45,15 @@ public sealed class RecycleBinTests : IDisposable
         Assert.Null(RecycleBin.Find(bin, Path.Combine(_root, "c.txt"), Noon));
     }
 
+    [Fact]
+    public void UndoLeavesTheSamePathDeletedAgainAfterTheStepEnded()
+    {
+        var ours = Item("a.txt", "1", Noon.AddSeconds(1));
+        var later = Item("a.txt", "2", Noon.AddMinutes(5));   // deleted again in Explorer
+        Assert.Same(ours, RecycleBin.Find([ours, later], Path.Combine(_root, "a.txt"), Noon, Noon.AddSeconds(2)));
+        Assert.Null(RecycleBin.Find([later], Path.Combine(_root, "a.txt"), Noon, Noon.AddSeconds(2)));
+    }
+
     /// <summary>The bin keeps whole seconds on some drives, so a delete can look a moment older than its own start.</summary>
     [Fact]
     public void AnItemStampedInTheSecondTheDeleteBeganCounts()
