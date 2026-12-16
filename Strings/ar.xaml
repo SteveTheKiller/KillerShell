@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">المؤشر</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">اضغط Ctrl لإظهار مكان المؤشر</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">إخفاء المؤشر أثناء الكتابة</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">الإضاءة الليلية</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">جعل الشاشات أدفأ ليلًا</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">من</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">حتى</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">الدفء</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">لون الخلفية</sys:String>
     <sys:String x:Key="Str_Pc_Time">التاريخ والوقت</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">إخفاء تلقائي</sys:String>

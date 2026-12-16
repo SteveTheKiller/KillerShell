@@ -400,6 +400,11 @@
     <sys:String x:Key="Str_Pc_Pointing">İşaretçi</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Ctrl'ye basınca işaretçinin yerini göster</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Yazarken işaretçiyi gizle</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Gece ışığı</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Ekranları gece daha sıcak yap</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Başlangıç</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Bitiş</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Sıcaklık</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Arka plan rengi</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tarih ve saat</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Otomatik gizle</sys:String>

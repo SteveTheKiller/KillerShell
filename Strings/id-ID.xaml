@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Penunjuk</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Tekan Ctrl untuk menunjukkan letak penunjuk</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Sembunyikan penunjuk saat mengetik</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Lampu malam</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Hangatkan layar pada malam hari</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Dari</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Sampai</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Kehangatan</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Warna latar belakang</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tanggal dan waktu</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Sembunyikan otomatis</sys:String>

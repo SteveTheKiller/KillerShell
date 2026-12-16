@@ -84,6 +84,7 @@ namespace KillerShell.Tools
             var all = new StackPanel();
             all.Children.Add(_keep);   // on top, where the question is in view however short the window is
             all.Children.Add(_settingRows);
+            all.Children.Add(NightCard());
             Children.Add(all);
 
             _countdown.Tick += (_, _) => { if (--_left > 0) Ask(); else Finish(keep: false); };
@@ -186,6 +187,49 @@ namespace KillerShell.Tools
             _keep.UpdateLayout();
             _keep.BringIntoView();
             _goBack.Focus();   // a stray Enter undoes the change and can't keep it
+        }
+
+        /// <summary>Where night light's settings are kept, and what puts a change on the screens. Tests put their own here.</summary>
+        internal static Func<string, string?> NightSaved { get; set; } = App.GetSetting;
+        internal static Action<string, string> NightSave { get; set; } = App.SetSetting;
+        internal static Action NightShow { get; set; } = () => NightLight.Apply(force: false);
+
+        private CheckBox? _nightOn;
+        private ComboBox? _nightFrom, _nightTo;
+        private Slider? _warmth;
+        private StackPanel? _nightRows;
+
+        /// <summary>Night light: one switch, the hours it covers and how warm it gets, like Ubuntu's.</summary>
+        private StackPanel NightCard()
+        {
+            void Save(string name, string value) { NightSave(name, value); NightShow(); ShowNight(); }
+            _nightOn = Check("NightLight", "Str_Pc_NightLightOn", on => Save(NightLightPlan.OnSetting, on ? "1" : "0"));
+            _nightFrom = Box<int>("NightFrom", hour => Save(NightLightPlan.FromSetting, hour.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            _nightTo = Box<int>("NightTo", hour => Save(NightLightPlan.ToSetting, hour.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            // Left is cool and right is warm, so the slider runs on the warmth taken away from daylight.
+            _warmth = Scale("NightWarmth", 0, (NightLightPlan.Daylight - NightLightPlan.Warmest) / 100,
+                step => Save(NightLightPlan.WarmthSetting, (NightLightPlan.Daylight - step * 100).ToString(System.Globalization.CultureInfo.InvariantCulture)));
+            _nightRows = new StackPanel();
+            _nightRows.Children.Add(Row("Str_Pc_NightFrom", _nightFrom));
+            _nightRows.Children.Add(Row("Str_Pc_NightTo", _nightTo));
+            _nightRows.Children.Add(Row("Str_Pc_Warmth", _warmth));
+            var card = Section("Str_Pc_NightLight", _nightOn, _nightRows);
+            ShowNight();
+            return card;
+        }
+
+        private void ShowNight()
+        {
+            var plan = NightLightPlan.Read(NightSaved);
+            Put(_nightOn!, plan.On);
+            _nightRows!.Visibility = Shown(plan.On);
+            var hours = Enumerable.Range(0, 24).Select(hour => (BidiText.Isolate(DateTime.Today.AddHours(hour).ToString("t"))!, (object)hour)).ToList();
+            Quietly(() =>
+            {
+                Fill(_nightFrom!, hours, plan.From);
+                Fill(_nightTo!, hours, plan.To);
+            });
+            Put(_warmth!, (NightLightPlan.Daylight - plan.Warmth) / 100);
         }
 
         private void Ask() => _question.Text = string.Format(Loc("Str_Pc_KeepAsk"), _left);

@@ -546,6 +546,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Ponteiro</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Pressionar Ctrl para mostrar onde está o ponteiro</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Ocultar o ponteiro ao digitar</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Luz noturna</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Deixar as telas mais quentes à noite</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">De</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Até</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Calor</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Cor da tela de fundo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e hora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ocultar automaticamente</sys:String>

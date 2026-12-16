@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Pointing</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Press Ctrl to show where the pointer is</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Hide the pointer while typing</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Night light</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Warm the screens at night</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">From</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Until</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Warmth</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Background color</sys:String>
     <sys:String x:Key="Str_Pc_Time">Date and time</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Time zone</sys:String>

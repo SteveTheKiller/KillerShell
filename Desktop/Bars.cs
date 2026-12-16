@@ -49,6 +49,7 @@ namespace KillerShell.Desktop
             void Ask() => app.Dispatcher.BeginInvoke(new Action(() => { _settle.Stop(); _settle.Start(); }));
             SystemEvents.DisplaySettingsChanged += (_, _) => Ask();
             SettingsWatch.Start(App.RegKey, Ask);
+            NightLight.Start(app);
             Desks.CoverChanged = FollowWindowsTaskbar;
             ShowBars();
             BarOrder.Start(() =>

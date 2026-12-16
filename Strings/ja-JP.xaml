@@ -455,6 +455,11 @@
     <sys:String x:Key="Str_Pc_Pointing">ポインター</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Ctrl キーでポインターの位置を表示</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">入力中はポインターを隠す</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">夜間モード</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">夜は画面を暖色にする</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">開始</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">終了</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">暖かさ</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日付と時刻</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動的に隠す</sys:String>

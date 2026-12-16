@@ -37,6 +37,11 @@ public static class NewPcPagesScenario
         BluetoothPage.Store = () => bluetooth;
         InputPage.Store = () => input;
         AccessPage.Store = () => access;
+        var night = new Dictionary<string, string> { [NightLightPlan.OnSetting] = "1" };
+        int shown = 0;
+        DisplayPage.NightSaved = name => night.TryGetValue(name, out var value) ? value : null;
+        DisplayPage.NightSave = (name, value) => night[name] = value;
+        DisplayPage.NightShow = () => shown++;
         using var fixture = new ShellWindowFixture();
         LayoutDirection.Install();
         var window = fixture.Window;
@@ -101,6 +106,26 @@ public static class NewPcPagesScenario
         ShellWindowFixture.PumpUntil(() => access.Changes.Count == 1);
         Assert.Equal(["Still True"], access.Changes);
         ShellWindowFixture.PumpUntil(() => Find<CheckBox>(page, "AccessStill")!.IsChecked == true);
+
+        // Night light: the hours and warmth are saved, the screens hear of each change, and the hours hide when it is off.
+        dialog.Settings.Open("display");
+        page = dialog.Settings.Page;
+        ShellWindowFixture.PumpUntil(() => Find<ComboBox>(page, "NightFrom")?.IsVisible == true);
+        Assert.Equal(21, (int)((ComboBoxItem)Find<ComboBox>(page, "NightFrom")!.SelectedItem).Tag);
+        Assert.Equal(7, (int)((ComboBoxItem)Find<ComboBox>(page, "NightTo")!.SelectedItem).Tag);
+        Assert.Equal(31, (int)Find<Slider>(page, "NightWarmth")!.Value);
+        var from = Find<ComboBox>(page, "NightFrom")!;
+        from.SelectedItem = from.Items.Cast<ComboBoxItem>().First(item => (int)item.Tag == 20);
+        Find<Slider>(page, "NightWarmth")!.Value = 38;
+        Assert.Equal(("20", "2700", 2), (night[NightLightPlan.FromSetting], night[NightLightPlan.WarmthSetting], shown));
+        var nightOn = Find<CheckBox>(page, "NightLight")!;
+        nightOn.UpdateLayout();
+        nightOn.BringIntoView();
+        Views.Pump(300);
+        BarTrayScenario.Save(dialog.Settings, "pc-night");
+        Toggle(nightOn);
+        ShellWindowFixture.PumpUntil(() => !from.IsVisible);
+        Assert.Equal(("0", 3), (night[NightLightPlan.OnSetting], shown));
 
         // Twelve tabs fit across the window without spilling past it.
         var tabs = MenuBarTabBlendScenario.Descendants<RadioButton>(dialog).Where(tab => tab.IsVisible).ToList();

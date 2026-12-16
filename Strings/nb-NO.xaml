@@ -546,6 +546,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Peker</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Trykk Ctrl for å vise hvor pekeren er</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Skjul pekeren mens du skriver</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Nattlys</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Gjør skjermene varmere om natten</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Fra</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Til</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Varme</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrunnsfarge</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dato og klokkeslett</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Skjul automatisk</sys:String>

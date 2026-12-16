@@ -553,6 +553,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Wskaźnik</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Naciśnij Ctrl, aby pokazać, gdzie jest wskaźnik</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Ukrywaj wskaźnik podczas pisania</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Światło nocne</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Ocieplaj ekrany w nocy</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Od</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Do</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Ciepło</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Kolor tła</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data i godzina</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ukrywaj automatycznie</sys:String>

@@ -546,6 +546,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Mutató</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">A Ctrl lenyomása megmutatja, hol a mutató</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Mutató elrejtése gépelés közben</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Éjszakai fény</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Melegebb képernyők éjszaka</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Ettől</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Eddig</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Melegség</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Háttérszín</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dátum és idő</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatikus elrejtés</sys:String>

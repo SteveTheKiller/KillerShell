@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">סמן</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">לחיצה על Ctrl מראה איפה הסמן</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">הסתרת הסמן בזמן הקלדה</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">תאורת לילה</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">צבעים חמים יותר במסכים בלילה</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">מ-</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">עד</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">חמימות</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">צבע רקע</sys:String>
     <sys:String x:Key="Str_Pc_Time">תאריך ושעה</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">הסתרה אוטומטית</sys:String>

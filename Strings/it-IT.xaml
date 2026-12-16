@@ -528,6 +528,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Puntatore</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Premi Ctrl per mostrare dov'è il puntatore</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Nascondi il puntatore durante la digitazione</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Luce notturna</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Rendi più calde le schermate di notte</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Dalle</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Alle</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Calore</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Colore di sfondo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e ora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Nascondi automaticamente</sys:String>

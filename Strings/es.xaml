@@ -400,6 +400,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Puntero</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Pulsar Ctrl para mostrar dónde está el puntero</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Ocultar el puntero al escribir</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Luz nocturna</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Calentar las pantallas por la noche</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Desde</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Hasta</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Calidez</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Color de fondo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Fecha y hora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ocultar automáticamente</sys:String>

@@ -367,6 +367,8 @@ namespace KillerShell
                 return;
             }
 
+            Services.NightLight.Start(this);   // every long-lived KillerShell process keeps the screens warm at night
+
             // PC Settings asked for the same way, from the taskbar, the desktop or the menu.
             if (AppMainWindow.PcSettingsPage(e.Args) is { } page)
             {

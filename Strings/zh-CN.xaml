@@ -400,6 +400,11 @@
     <sys:String x:Key="Str_Pc_Pointing">指针</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">按 Ctrl 显示指针位置</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">输入时隐藏指针</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">夜间模式</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">夜间让屏幕变暖</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">开始</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">结束</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">暖度</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景颜色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日期和时间</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自动隐藏</sys:String>

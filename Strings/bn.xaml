@@ -400,6 +400,11 @@
     <sys:String x:Key="Str_Pc_Pointing">পয়েন্টার</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">পয়েন্টার কোথায় দেখাতে Ctrl চাপুন</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">টাইপ করার সময় পয়েন্টার লুকান</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">নাইট লাইট</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">রাতে স্ক্রিন উষ্ণ রঙের করুন</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">থেকে</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">পর্যন্ত</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">উষ্ণতা</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>

@@ -1,0 +1,139 @@
+using System;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Threading;
+using Microsoft.Win32;
+
+namespace KillerShell.Services
+{
+    /// <summary>What night light is set to: on or off, how warm, and the hours it covers.</summary>
+    internal sealed record NightLightPlan(bool On, int Warmth, int From, int To)
+    {
+        internal const string OnSetting = "NightLight", WarmthSetting = "NightLightWarmth", FromSetting = "NightLightFrom", ToSetting = "NightLightTo";
+
+        /// <summary>Kelvin at the warm end. Warmer than this needs more than Windows lets a gamma ramp change.</summary>
+        internal const int Warmest = 2700, Daylight = 6500;
+
+        internal static NightLightPlan Read(Func<string, string?> saved) => new(
+            saved(OnSetting) == "1",
+            Number(saved(WarmthSetting), 3400, Warmest, Daylight),
+            Number(saved(FromSetting), 21, 0, 23),
+            Number(saved(ToSetting), 7, 0, 23));
+
+        private static int Number(string? text, int fallback, int min, int max)
+            => int.TryParse(text, out int value) && value >= min && value <= max ? value : fallback;
+
+        /// <summary>True when <paramref name="hour"/> falls in the hours, which may run past midnight.</summary>
+        internal bool Covers(int hour) => From == To || (From < To ? hour >= From && hour < To : hour >= From || hour < To);
+
+        internal bool WarmAt(DateTime now) => On && Covers(now.Hour);
+    }
+
+    /// <summary>
+    /// KillerShell's own night light. It warms every screen through its gamma ramp, which is all a desktop program has, so
+    /// it is undefined on HDR screens and Windows clamps how far it can go. Windows resets the ramp when displays change, so
+    /// every KillerShell process puts it back then, on the hour, and when the setting changes. The last one out restores it.
+    /// </summary>
+    internal static class NightLight
+    {
+        private static DispatcherTimer? _timer;
+        private static int _applied = NightLightPlan.Daylight;
+
+        internal static void Start(Application app)
+        {
+            if (_timer != null) return;
+            _timer = new DispatcherTimer(DispatcherPriority.Background, app.Dispatcher) { Interval = TimeSpan.FromMinutes(1) };
+            _timer.Tick += (_, _) => Apply(force: false);
+            _timer.Start();
+            SystemEvents.DisplaySettingsChanged += (_, _) => app.Dispatcher.BeginInvoke(new Action(() => Apply(force: true)));
+            SystemEvents.PowerModeChanged += (_, e) => { if (e.Mode == PowerModes.Resume) app.Dispatcher.BeginInvoke(new Action(() => Apply(force: true))); };
+            Desktop.SettingsWatch.Start(App.RegKey, () => app.Dispatcher.BeginInvoke(new Action(() => Apply(force: false))));
+            app.Exit += (_, _) => { if (LastOneOut()) Paint(NightLightPlan.Daylight); };
+            Apply(force: true);
+        }
+
+        /// <summary>Called by the settings page so a change shows at once.</summary>
+        internal static void Apply(bool force)
+        {
+            var plan = NightLightPlan.Read(App.GetSetting);
+            int kelvin = plan.WarmAt(DateTime.Now) ? plan.Warmth : NightLightPlan.Daylight;
+            if (!force && kelvin == _applied) return;
+            Paint(kelvin);
+        }
+
+        private static void Paint(int kelvin)
+        {
+            _applied = kelvin;
+            var ramp = Ramp(kelvin);
+            var device = new DisplayDevice { cb = Marshal.SizeOf<DisplayDevice>() };
+            for (uint i = 0; EnumDisplayDevices(null, i, ref device, 0); i++, device.cb = Marshal.SizeOf<DisplayDevice>())
+            {
+                if ((device.StateFlags & 1) == 0) continue;   // attached to the desktop
+                IntPtr dc = CreateDC(null, device.DeviceName, null, IntPtr.Zero);
+                if (dc == IntPtr.Zero) continue;
+                try { SetDeviceGammaRamp(dc, ramp); }
+                finally { DeleteDC(dc); }
+            }
+        }
+
+        private static bool LastOneOut()
+        {
+            using var me = Process.GetCurrentProcess();
+            var all = Process.GetProcessesByName(me.ProcessName);
+            foreach (var process in all) process.Dispose();
+            return all.Length <= 1;
+        }
+
+        /// <summary>Red, green and blue ramps for a color temperature, kept inside what Windows accepts.</summary>
+        internal static ushort[] Ramp(int kelvin)
+        {
+            var (red, green, blue) = Tint(kelvin);
+            var ramp = new ushort[768];
+            for (int i = 0; i < 256; i++)
+            {
+                int identity = i * 257;
+                ramp[i] = Clamp(identity, red);
+                ramp[256 + i] = Clamp(identity, green);
+                ramp[512 + i] = Clamp(identity, blue);
+            }
+            return ramp;
+        }
+
+        private static ushort Clamp(int identity, double scale)
+            => (ushort)Math.Max(identity - 32000, Math.Min(identity, (int)Math.Round(identity * scale)));
+
+        /// <summary>How much of each channel a white lit at <paramref name="kelvin"/> has, from 0 to 1.</summary>
+        internal static (double Red, double Green, double Blue) Tint(int kelvin)
+        {
+            if (kelvin >= NightLightPlan.Daylight) return (1, 1, 1);
+            double t = kelvin / 100.0;
+            double green = (99.4708025861 * Math.Log(t) - 161.1195681661) / 255;
+            double blue = t <= 19 ? 0 : (138.5177312231 * Math.Log(t - 10) - 305.0447927307) / 255;
+            return (1, Math.Max(0, Math.Min(1, green)), Math.Max(0, Math.Min(1, blue)));
+        }
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DisplayDevice
+        {
+            public int cb;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)] public string DeviceName;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceString;
+            public int StateFlags;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceID;
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)] public string DeviceKey;
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)]
+        private static extern bool EnumDisplayDevices(string? device, uint index, ref DisplayDevice info, uint flags);
+
+        [DllImport("gdi32.dll", CharSet = CharSet.Unicode)]
+        private static extern IntPtr CreateDC(string? driver, string device, string? output, IntPtr mode);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool DeleteDC(IntPtr dc);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool SetDeviceGammaRamp(IntPtr dc, ushort[] ramp);
+    }
+}

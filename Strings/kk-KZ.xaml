@@ -530,6 +530,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Меңзер</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Ctrl басқанда меңзердің орнын көрсету</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Теру кезінде меңзерді жасыру</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Түнгі жарық</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Түнде экрандарды жылырақ ету</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Басталуы</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Аяқталуы</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Жылылық</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Фон түсі</sys:String>
     <sys:String x:Key="Str_Pc_Time">Күні мен уақыты</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Автоматты жасыру</sys:String>

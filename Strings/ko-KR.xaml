@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">포인터</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Ctrl 키를 누르면 포인터 위치 표시</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">입력하는 동안 포인터 숨기기</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">야간 모드</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">밤에는 화면을 따뜻하게</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">시작</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">끝</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">따뜻함</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">배경색</sys:String>
     <sys:String x:Key="Str_Pc_Time">날짜 및 시간</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">자동 숨기기</sys:String>

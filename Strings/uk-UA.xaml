@@ -546,6 +546,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Вказівник</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Показувати вказівник натисканням Ctrl</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Ховати вказівник під час введення</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Нічне світло</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Робити екрани теплішими вночі</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">З</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">До</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Теплота</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Колір фону</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата й час</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Приховувати автоматично</sys:String>

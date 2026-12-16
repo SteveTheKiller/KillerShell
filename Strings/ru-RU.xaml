@@ -530,6 +530,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Указатель</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Показывать указатель по нажатию Ctrl</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Скрывать указатель при вводе текста</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Ночной свет</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Делать экраны теплее ночью</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">С</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">До</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Теплота</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Цвет фона</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата и время</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Скрывать автоматически</sys:String>

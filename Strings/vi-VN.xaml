@@ -527,6 +527,11 @@
   <sys:String x:Key="Str_Pc_Pointing">Con trỏ</sys:String>
   <sys:String x:Key="Str_Pc_FindPointer">Nhấn Ctrl để hiện vị trí con trỏ</sys:String>
   <sys:String x:Key="Str_Pc_HidePointer">Ẩn con trỏ khi gõ</sys:String>
+  <sys:String x:Key="Str_Pc_NightLight">Ánh sáng ban đêm</sys:String>
+  <sys:String x:Key="Str_Pc_NightLightOn">Làm ấm màn hình vào ban đêm</sys:String>
+  <sys:String x:Key="Str_Pc_NightFrom">Từ</sys:String>
+  <sys:String x:Key="Str_Pc_NightTo">Đến</sys:String>
+  <sys:String x:Key="Str_Pc_Warmth">Độ ấm</sys:String>
   <sys:String x:Key="Str_Pc_BackColor">Màu nền</sys:String>
   <sys:String x:Key="Str_Pc_Time">Ngày và giờ</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHideShort">Tự động ẩn</sys:String>

@@ -400,6 +400,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Zeigen</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Strg drücken, um den Mauszeiger anzuzeigen</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Mauszeiger beim Tippen ausblenden</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Nachtlicht</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Bildschirme nachts wärmer färben</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Von</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Bis</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Wärme</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Hintergrundfarbe</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum und Uhrzeit</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatisch ausblenden</sys:String>

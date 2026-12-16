@@ -547,6 +547,11 @@
     <sys:String x:Key="Str_Pc_Pointing">पॉइंटर</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">पॉइंटर कहाँ है, यह दिखाने के लिए Ctrl दबाएँ</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">टाइप करते समय पॉइंटर छिपाएँ</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">नाइट लाइट</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">रात में स्क्रीन को गर्म रंग दें</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">से</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">तक</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">गर्माहट</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">पृष्ठभूमि का रंग</sys:String>
     <sys:String x:Key="Str_Pc_Time">तारीख़ और समय</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">अपने आप छिपाएँ</sys:String>

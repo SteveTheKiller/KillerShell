@@ -489,6 +489,11 @@
     <sys:String x:Key="Str_Pc_Pointing">Kazalec</sys:String>
     <sys:String x:Key="Str_Pc_FindPointer">Pritisni Ctrl, da pokažeš, kje je kazalec</sys:String>
     <sys:String x:Key="Str_Pc_HidePointer">Med tipkanjem skrij kazalec</sys:String>
+    <sys:String x:Key="Str_Pc_NightLight">Nočna lučka</sys:String>
+    <sys:String x:Key="Str_Pc_NightLightOn">Ponoči naj bodo zasloni toplejši</sys:String>
+    <sys:String x:Key="Str_Pc_NightFrom">Od</sys:String>
+    <sys:String x:Key="Str_Pc_NightTo">Do</sys:String>
+    <sys:String x:Key="Str_Pc_Warmth">Toplina</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva ozadja</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum in čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Samodejno skrivanje</sys:String>
