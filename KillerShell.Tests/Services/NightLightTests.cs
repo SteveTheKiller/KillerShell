@@ -29,6 +29,19 @@ public sealed class NightLightTests
         Assert.Equal(new NightLightPlan(true, 3400, 21, 7), plan);
     }
 
+    [Theory]
+    [InlineData(false, 6500, false, null)]   // off, never touched: calibration stays
+    [InlineData(false, 6500, true, null)]    // off, a display change: still not touched
+    [InlineData(true, 6500, false, 3400)]    // night starts
+    [InlineData(true, 3400, false, null)]    // already warm
+    [InlineData(true, 3400, true, 3400)]     // Windows reset it, so paint again
+    [InlineData(false, 3400, false, 6500)]   // morning, or switched off: put back once
+    public void OnlyWhatNightLightWarmedIsPutBack(bool warm, int applied, bool force, int? paint)
+    {
+        var plan = new NightLightPlan(warm, 3400, 0, 0);
+        Assert.Equal(paint, NightLight.Next(plan, DateTime.Now, applied, force));
+    }
+
     [Fact]
     public void DaylightLeavesTheRampAlone()
     {

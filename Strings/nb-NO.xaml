@@ -551,6 +551,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Fra</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Til</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Varme</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Krever passord</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrunnsfarge</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dato og klokkeslett</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Skjul automatisk</sys:String>

@@ -551,6 +551,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Ettől</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Eddig</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Melegség</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Jelszó szükséges</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Háttérszín</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dátum és idő</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatikus elrejtés</sys:String>

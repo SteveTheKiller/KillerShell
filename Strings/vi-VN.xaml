@@ -532,6 +532,7 @@
   <sys:String x:Key="Str_Pc_NightFrom">Từ</sys:String>
   <sys:String x:Key="Str_Pc_NightTo">Đến</sys:String>
   <sys:String x:Key="Str_Pc_Warmth">Độ ấm</sys:String>
+  <sys:String x:Key="Str_Pc_Secured">Cần mật khẩu</sys:String>
   <sys:String x:Key="Str_Pc_BackColor">Màu nền</sys:String>
   <sys:String x:Key="Str_Pc_Time">Ngày và giờ</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHideShort">Tự động ẩn</sys:String>

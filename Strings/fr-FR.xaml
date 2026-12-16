@@ -405,6 +405,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">De</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Jusqu'à</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Chaleur</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Mot de passe requis</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Couleur d’arrière-plan</sys:String>
     <sys:String x:Key="Str_Pc_Time">Date et heure</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Masquer automatiquement</sys:String>

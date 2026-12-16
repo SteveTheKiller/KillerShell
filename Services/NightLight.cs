@@ -40,27 +40,42 @@ namespace KillerShell.Services
         private static DispatcherTimer? _timer;
         private static int _applied = NightLightPlan.Daylight;
 
+        private static System.Threading.Mutex? _here;
+
         internal static void Start(Application app)
         {
             if (_timer != null) return;
+            // Each process keeping the light holds a mutex named for it, so the last one out can tell it is last.
+            using (var me = Process.GetCurrentProcess()) _here = new System.Threading.Mutex(true, Marker(me.Id));
             _timer = new DispatcherTimer(DispatcherPriority.Background, app.Dispatcher) { Interval = TimeSpan.FromMinutes(1) };
-            _timer.Tick += (_, _) => Apply(force: false);
+            _timer.Tick += (_, _) => Apply(force: true);   // also wins back a ramp something else reset
             _timer.Start();
             SystemEvents.DisplaySettingsChanged += (_, _) => app.Dispatcher.BeginInvoke(new Action(() => Apply(force: true)));
             SystemEvents.PowerModeChanged += (_, e) => { if (e.Mode == PowerModes.Resume) app.Dispatcher.BeginInvoke(new Action(() => Apply(force: true))); };
             Desktop.SettingsWatch.Start(App.RegKey, () => app.Dispatcher.BeginInvoke(new Action(() => Apply(force: false))));
-            app.Exit += (_, _) => { if (LastOneOut()) Paint(NightLightPlan.Daylight); };
-            Apply(force: true);
+            app.Exit += (_, _) =>
+            {
+                _here?.ReleaseMutex();
+                _here?.Dispose();
+                if (_applied != NightLightPlan.Daylight && LastOneOut()) Paint(NightLightPlan.Daylight);
+            };
+            Apply(force: false);
         }
 
         /// <summary>Called by the settings page so a change shows at once.</summary>
         internal static void Apply(bool force)
         {
-            var plan = NightLightPlan.Read(App.GetSetting);
-            int kelvin = plan.WarmAt(DateTime.Now) ? plan.Warmth : NightLightPlan.Daylight;
-            if (!force && kelvin == _applied) return;
-            Paint(kelvin);
+            if (Next(NightLightPlan.Read(App.GetSetting), DateTime.Now, _applied, force) is { } kelvin) Paint(kelvin);
         }
+
+        /// <summary>What to paint, if anything. A screen night light never warmed is left alone, calibration and all.</summary>
+        internal static int? Next(NightLightPlan plan, DateTime now, int applied, bool force)
+        {
+            if (plan.WarmAt(now)) return force || applied != plan.Warmth ? plan.Warmth : null;
+            return applied != NightLightPlan.Daylight ? NightLightPlan.Daylight : null;
+        }
+
+        private static string Marker(int process) => @"Local\KillerShell.NightLight." + process;
 
         private static void Paint(int kelvin)
         {
@@ -80,9 +95,17 @@ namespace KillerShell.Services
         private static bool LastOneOut()
         {
             using var me = Process.GetCurrentProcess();
-            var all = Process.GetProcessesByName(me.ProcessName);
-            foreach (var process in all) process.Dispose();
-            return all.Length <= 1;
+            bool alone = true;
+            foreach (var process in Process.GetProcessesByName(me.ProcessName))
+            {
+                using (process)
+                {
+                    if (process.Id == me.Id || !alone) continue;
+                    // Helpers and windows that never kept the light hold no marker, so they don't count.
+                    if (System.Threading.Mutex.TryOpenExisting(Marker(process.Id), out var marker)) { marker.Dispose(); alone = false; }
+                }
+            }
+            return alone;
         }
 
         /// <summary>Red, green and blue ramps for a color temperature, kept inside what Windows accepts.</summary>

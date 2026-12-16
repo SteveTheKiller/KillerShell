@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">من</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">حتى</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">الدفء</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">تحتاج إلى كلمة مرور</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">لون الخلفية</sys:String>
     <sys:String x:Key="Str_Pc_Time">التاريخ والوقت</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">إخفاء تلقائي</sys:String>

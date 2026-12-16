@@ -460,6 +460,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">開始</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">終了</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">暖かさ</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">パスワードが必要</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色</sys:String>
     <sys:String x:Key="Str_Pc_Time">日付と時刻</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動的に隠す</sys:String>

@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Dari</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Sampai</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Kehangatan</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Perlu kata sandi</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Warna latar belakang</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tanggal dan waktu</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Sembunyikan otomatis</sys:String>

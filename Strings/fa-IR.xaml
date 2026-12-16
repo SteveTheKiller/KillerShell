@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">از</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">تا</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">گرمی</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">گذرواژه لازم است</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">رنگ پس‌زمینه</sys:String>
     <sys:String x:Key="Str_Pc_Time">تاریخ و زمان</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">پنهان شدن خودکار</sys:String>

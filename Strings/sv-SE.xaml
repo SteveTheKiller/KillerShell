@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Från</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Till</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Värme</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Kräver lösenord</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Bakgrundsfärg</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum och tid</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Dölj automatiskt</sys:String>

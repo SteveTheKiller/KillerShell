@@ -20,6 +20,7 @@ namespace KillerShell.Tools
         private readonly DispatcherTimer _again = new() { Interval = TimeSpan.FromSeconds(10) };
         private IWifiStore? _store;
         private string? _asking;   // the network whose password box is open
+        private PasswordBox? _typing;
 
         internal WifiPage()
         {
@@ -57,7 +58,7 @@ namespace KillerShell.Tools
             _on.Visibility = Shown(state.On != null);
             Put(_on, state.On == true);
             _listCard.Visibility = Shown(state.On == true);
-            if (_list.IsKeyboardFocusWithin && _asking != null) return;   // so a password being typed isn't taken away
+            if (_typing?.IsKeyboardFocusWithin == true && _asking != null) return;   // so a password being typed isn't taken away
 
             _list.Children.Clear();
             foreach (var network in state.Networks) _list.Children.Add(RowFor(network));
@@ -84,6 +85,7 @@ namespace KillerShell.Tools
             {
                 var locked = new TextBlock { Text = "", FontFamily = signal.FontFamily, FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
                 locked.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+                AutomationProperties.SetName(locked, Loc("Str_Pc_Secured"));
                 side.Children.Add(locked);
             }
             if (network.Connected)
@@ -102,7 +104,7 @@ namespace KillerShell.Tools
         /// <summary>The password box for a network joined for the first time. The password goes to Windows and nowhere else.</summary>
         private FrameworkElement PasswordRow(WifiNetwork network)
         {
-            var password = new PasswordBox { Height = 26, FontSize = 13, MinWidth = 200, VerticalContentAlignment = VerticalAlignment.Center };
+            var password = _typing = new PasswordBox { Height = 26, FontSize = 13, MinWidth = 200, VerticalContentAlignment = VerticalAlignment.Center };
             AutomationProperties.SetAutomationId(password, "WifiPassword");
             void Join()
             {

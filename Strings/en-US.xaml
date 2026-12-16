@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">From</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Until</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Warmth</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Needs a password</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Background color</sys:String>
     <sys:String x:Key="Str_Pc_Time">Date and time</sys:String>
     <sys:String x:Key="Str_Pc_TimeZone">Time zone</sys:String>

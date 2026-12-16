@@ -37,7 +37,7 @@ namespace KillerShell.Services
             var (auth, encryption) = network.Security switch
             {
                 WifiSecurity.Open => ("open", "none"),
-                WifiSecurity.Wpa => ("WPAPSK", "AES"),
+                WifiSecurity.Wpa => ("WPAPSK", "TKIP"),   // first-generation WPA routers mostly speak only TKIP
                 WifiSecurity.Wpa3 => ("WPA3SAE", "AES"),
                 _ => ("WPA2PSK", "AES"),
             };
@@ -55,7 +55,7 @@ namespace KillerShell.Services
         /// <summary>Windows' authentication number for a network, as the page groups them.</summary>
         internal static WifiSecurity Kind(int authentication, bool secured) => !secured ? WifiSecurity.Open : authentication switch
         {
-            1 => WifiSecurity.Open,    // DOT11_AUTH_ALGO_80211_OPEN with a secured flag is old WEP, which isn't offered
+            1 => WifiSecurity.Other,   // DOT11_AUTH_ALGO_80211_OPEN with a secured flag is old WEP, left to Windows
             4 => WifiSecurity.Wpa,     // WPA_PSK
             7 => WifiSecurity.Wpa2,    // RSNA_PSK
             9 => WifiSecurity.Wpa3,    // WPA3_SAE
@@ -118,7 +118,10 @@ namespace KillerShell.Services
                 profile = network.Name;
             }
             var how = new Connection { Mode = 0, Profile = profile, BssType = 1 };   // by profile, an access point
-            return WlanConnect(handle, ref adapter, ref how, IntPtr.Zero) == 0;
+            if (WlanConnect(handle, ref adapter, ref how, IntPtr.Zero) == 0) return true;
+            // A profile made just now for a join that never started isn't left behind looking like a known network.
+            if (!network.Known) WlanDeleteProfile(handle, ref adapter, profile, IntPtr.Zero);
+            return false;
         }) == true;
 
         public bool Leave() => With((handle, adapter) => WlanDisconnect(handle, ref adapter, IntPtr.Zero) == 0) == true;

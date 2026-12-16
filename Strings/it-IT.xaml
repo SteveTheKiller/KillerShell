@@ -533,6 +533,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Dalle</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Alle</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Calore</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Richiede una password</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Colore di sfondo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e ora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Nascondi automaticamente</sys:String>

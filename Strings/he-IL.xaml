@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">מ-</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">עד</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">חמימות</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">נדרשת סיסמה</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">צבע רקע</sys:String>
     <sys:String x:Key="Str_Pc_Time">תאריך ושעה</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">הסתרה אוטומטית</sys:String>

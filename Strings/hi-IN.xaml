@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">से</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">तक</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">गर्माहट</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">पासवर्ड चाहिए</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">पृष्ठभूमि का रंग</sys:String>
     <sys:String x:Key="Str_Pc_Time">तारीख़ और समय</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">अपने आप छिपाएँ</sys:String>

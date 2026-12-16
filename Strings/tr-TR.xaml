@@ -405,6 +405,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Başlangıç</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Bitiş</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Sıcaklık</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Parola gerekir</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Arka plan rengi</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tarih ve saat</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Otomatik gizle</sys:String>

@@ -58,6 +58,9 @@ public static class NewPcPagesScenario
         Assert.Null(Find<Button>(page, "Join:Office"));   // a company login is left to Windows
         Views.Pump(300);
         BarTrayScenario.Save(dialog.Settings, "pc-wifi");
+        // A mouse click leaves the keyboard on the button, which sits in the list being rebuilt.
+        window.Activate();
+        Find<Button>(page, "Join:Cafe")!.Focus();
         Click(Find<Button>(page, "Join:Cafe")!);
         ShellWindowFixture.PumpUntil(() => Find<PasswordBox>(page, "WifiPassword") != null);
         BarTrayScenario.Save(dialog.Settings, "pc-wifi-password");

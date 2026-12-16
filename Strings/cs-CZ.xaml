@@ -460,6 +460,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Od</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Do</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Teplota barev</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Vyžaduje heslo</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva pozadí</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum a čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automaticky skrývat</sys:String>

@@ -535,6 +535,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">С</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">До</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Теплота</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Нужен пароль</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Цвет фона</sys:String>
     <sys:String x:Key="Str_Pc_Time">Дата и время</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Скрывать автоматически</sys:String>

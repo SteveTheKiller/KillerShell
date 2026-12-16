@@ -405,6 +405,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">開始</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">結束</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">暖度</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">需要密碼</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">背景色彩</sys:String>
     <sys:String x:Key="Str_Pc_Time">日期和時間</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動隱藏</sys:String>

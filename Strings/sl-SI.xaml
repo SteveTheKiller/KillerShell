@@ -494,6 +494,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Od</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Do</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Toplina</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Zahteva geslo</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Barva ozadja</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum in čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Samodejno skrivanje</sys:String>

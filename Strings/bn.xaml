@@ -405,6 +405,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">থেকে</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">পর্যন্ত</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">উষ্ণতা</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">পাসওয়ার্ড লাগবে</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>

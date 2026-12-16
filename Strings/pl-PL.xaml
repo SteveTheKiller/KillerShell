@@ -558,6 +558,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">Od</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">Do</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">Ciepło</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">Wymaga hasła</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">Kolor tła</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data i godzina</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ukrywaj automatycznie</sys:String>

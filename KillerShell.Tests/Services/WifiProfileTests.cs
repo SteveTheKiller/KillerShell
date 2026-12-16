@@ -38,6 +38,8 @@ public sealed class WifiProfileTests
     [InlineData(9, true, "Wpa3")]
     [InlineData(4, true, "Wpa")]
     [InlineData(1, false, "Open")]
+    [InlineData(1, true, "Other")]   // old WEP needs a key the profile can't carry
+    [InlineData(4, false, "Open")]
     [InlineData(8, true, "Other")]   // a company login is left to Windows
     public void SecurityKinds(int authentication, bool secured, string kind) => Assert.Equal(kind, WifiProfile.Kind(authentication, secured).ToString());
 }

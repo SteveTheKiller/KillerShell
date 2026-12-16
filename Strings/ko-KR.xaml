@@ -552,6 +552,7 @@
     <sys:String x:Key="Str_Pc_NightFrom">시작</sys:String>
     <sys:String x:Key="Str_Pc_NightTo">끝</sys:String>
     <sys:String x:Key="Str_Pc_Warmth">따뜻함</sys:String>
+    <sys:String x:Key="Str_Pc_Secured">암호 필요</sys:String>
     <sys:String x:Key="Str_Pc_BackColor">배경색</sys:String>
     <sys:String x:Key="Str_Pc_Time">날짜 및 시간</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">자동 숨기기</sys:String>
