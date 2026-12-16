@@ -26,7 +26,7 @@ namespace KillerShell.Desktop
     /// </summary>
     internal sealed partial class Launcher : Window
     {
-        private const double Gap = 8, Wide = 640 + Gap + RailWidth, High = 620, ListWidth = 290;
+        private const double Gap = 8, Wide = 640 + Gap + RailWidth, High = 660, ListWidth = 290;
         private const int RowIcon = 20, TileIcon = 32;
         private static readonly IntPtr AlwaysOnTop = new(-1);
 
@@ -62,10 +62,11 @@ namespace KillerShell.Desktop
             SnapsToDevicePixels = true;
             AutomationProperties.SetAutomationId(this, "Launcher");
 
-            SetResourceReference(BackgroundProperty, "MenuBackgroundBrush");
-            _root.SetResourceReference(Border.BackgroundProperty, "MenuBackgroundBrush");
+            // The family dialog's look, as App Settings: the wordmark over the window's background, and panes on it.
+            SetResourceReference(BackgroundProperty, "BackgroundBrush");
+            _root.SetResourceReference(Border.BackgroundProperty, "BackgroundBrush");
             _root.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
-            ThemeMotif.SetBaseBrush(_root, "MenuBackgroundBrush");
+            ThemeMotif.SetBaseBrush(_root, "BackgroundBrush");
             ThemeMotif.SetPart(_root, MotifPart.Popup);
             var grain = new Border { IsHitTestVisible = false };
             grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
@@ -89,24 +90,32 @@ namespace KillerShell.Desktop
                 e.Handled = true;
             };
 
-            var top = new DockPanel { Margin = new Thickness(Gap) };
+            var title = new DockPanel { Margin = new Thickness(Gap, Gap, Gap, 0) };
             DockPanel.SetDock(_buttons, Dock.Right);
-            top.Children.Add(_buttons);
+            title.Children.Add(_buttons);
+            title.Children.Add(new ContentControl { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ContentTemplate = (DataTemplate)Resources["LauncherTitle"], Content = BarMenu.Artwork() });
+            var top = new Grid { Margin = new Thickness(Gap, Gap, Gap, 0) };
             top.Children.Add(_announcer);
             top.Children.Add(_box);
-            var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(Gap, 0, Gap, Gap) };
+            var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(4) };
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
-            var left = new Grid { Width = ListWidth, Margin = new Thickness(Gap, 0, 0, Gap) };
+            var left = new Grid { Width = ListWidth, Margin = new Thickness(4) };
             left.Children.Add(_list);
             BuildRail();
             var body = new DockPanel();
+            DockPanel.SetDock(title, Dock.Top);
             DockPanel.SetDock(_rail, Dock.Left);
             DockPanel.SetDock(top, Dock.Top);
-            DockPanel.SetDock(left, Dock.Left);
+            var list = Pane(left);
+            list.Margin = new Thickness(Gap, Gap, 0, Gap);
+            var tiles = Pane(right);
+            tiles.Margin = new Thickness(Gap);
+            DockPanel.SetDock(list, Dock.Left);
+            body.Children.Add(title);
             body.Children.Add(_rail);
             body.Children.Add(top);
-            body.Children.Add(left);
-            body.Children.Add(right);
+            body.Children.Add(list);
+            body.Children.Add(tiles);
             KeyboardNavigation.SetTabNavigation(body, KeyboardNavigationMode.Cycle);
             KeyboardNavigation.SetTabIndex(_box, 0);
             KeyboardNavigation.SetTabIndex(_buttons, 1);
@@ -138,6 +147,24 @@ namespace KillerShell.Desktop
             DesktopNative.AddExtendedStyle(_handle, 0x80);   // no button of its own, and not in Alt+Tab
             DesktopNative.Cloak(_handle, true);
             Closed += (_, _) => _icons.Dispose();
+        }
+
+        /// <summary>One of the dialog's panes: its face, edge and shadow, with the grain and ink on it.</summary>
+        private static Border Pane(UIElement content)
+        {
+            var grain = new Border { IsHitTestVisible = false };
+            grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
+            grain.SetResourceReference(OpacityProperty, "GrainOpacity");
+            var face = new Grid();
+            face.SetResourceReference(System.Windows.Controls.Panel.BackgroundProperty, "ContentPaneBrush");
+            ThemeMotif.SetPart(face, MotifPart.Window);
+            ThemeMotif.SetBaseBrush(face, "ContentPaneBrush");
+            face.Children.Add(grain);
+            face.Children.Add(content);
+            var pane = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Child = face };
+            pane.SetResourceReference(Border.BorderBrushProperty, "PaneEdgeBrush");
+            pane.SetResourceReference(EffectProperty, "PaneShadowEffect");
+            return pane;
         }
 
         internal bool IsUp { get; private set; }

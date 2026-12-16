@@ -1,7 +1,25 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:theme="clr-namespace:KillerFamily.Theming">
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as the family cards do: the menu's hover
          fill, its grain over that, and the words and glyphs on top. -->
+
+    <!-- The shell and the family wordmark, as a dialog's title bar has them (AppSettingsDialog.xaml). -->
+    <DataTemplate x:Key="LauncherTitle">
+        <StackPanel Orientation="Horizontal" Margin="2,0,0,0">
+            <Image Source="{Binding}" Width="26" Height="26" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Grid VerticalAlignment="Center">
+                <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}" IsHitTestVisible="False"
+                           Opacity="{DynamicResource WordmarkShadowOpacity}" Margin="1,2,0,0">
+                    <TextBlock.Effect><BlurEffect Radius="3"/></TextBlock.Effect>
+                    <Run Text="Killer" Foreground="#D8000000"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="#D8000000"/>
+                </TextBlock>
+                <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}">
+                    <Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/>
+                </TextBlock>
+            </Grid>
+        </StackPanel>
+    </DataTemplate>
 
     <!-- A glyph is the accent until what it sits on lights up. -->
     <Style x:Key="LauncherGlyph" TargetType="TextBlock">
@@ -21,7 +39,7 @@
     </Style>
 
     <Style x:Key="LauncherTile" TargetType="Button">
-        <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
         <Setter Property="FontSize" Value="11"/>
         <Setter Property="Padding" Value="4,8,4,6"/>
@@ -53,7 +71,7 @@
 
     <!-- The pointer and the arrow keys move one highlight, which is the list's selection. -->
     <Style x:Key="LauncherRow" TargetType="ListBoxItem">
-        <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="Height" Value="32"/>
         <Setter Property="AutomationProperties.Name" Value="{Binding Name}"/>

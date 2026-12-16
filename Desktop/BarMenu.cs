@@ -45,7 +45,7 @@ namespace KillerShell.Desktop
 
         /// <summary>The app's artwork without the empty margin its file has around it, which left the
         /// shell a fifth shorter than the bar.</summary>
-        private static BitmapSource Artwork()
+        internal static BitmapSource Artwork()
         {
             var whole = new FormatConvertedBitmap(
                 BitmapFrame.Create(new Uri("pack://application:,,,/Resources/app-icon-master.png"), BitmapCreateOptions.None, BitmapCacheOption.OnLoad),
