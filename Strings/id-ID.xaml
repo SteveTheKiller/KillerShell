@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Semua tab</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Seret untuk mengubah ukuran  -  klik dua kali untuk mengatur ulang</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Pembatas panel</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Dokumen baru  (F7)  |  Ctrl+F7 mencoba lagi penyimpanan admin jika ditolak</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Dokumen baru, coba lagi simpan sebagai admin  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">tanpa judul</sys:String>

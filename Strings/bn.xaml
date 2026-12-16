@@ -768,6 +768,7 @@
     <sys:String x:Key="Str_Ed_ChangedBeforeAdminSave">প্রশাসক হিসেবে সংরক্ষণের আগে {0} ডিস্কে পরিবর্তিত হয়েছে। কিছুই সংরক্ষিত হয়নি; কী রাখবেন বেছে নিতে আবার সংরক্ষণ করুন।</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">সব ট্যাব</sys:String>
     <sys:String x:Key="Str_TT_ColResize">টেনে প্রস্থ বদলান  -  ডাবল-ক্লিকে আগের অবস্থায়</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">প্যানের বিভাজক</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">নতুন নথি  (F7)  |  সংরক্ষণ প্রত্যাখ্যাত হলে Ctrl+F7 অ্যাডমিন হিসেবে আবার চেষ্টা করে</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">শিরোনামহীন</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">এইভাবে সংরক্ষণ করুন</sys:String>

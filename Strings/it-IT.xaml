@@ -722,6 +722,7 @@
     <!-- New blank document -->
     <sys:String x:Key="Str_TT_TabOverflow">Tutte le schede</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Trascina per ridimensionare  -  doppio clic per reimpostare</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Divisore dei riquadri</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nuovo documento  (F7)  |  Ctrl+F7 ritenta un salvataggio da admin se viene rifiutato</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nuovo documento, con nuovo tentativo di salvataggio da admin  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">senza titolo</sys:String>

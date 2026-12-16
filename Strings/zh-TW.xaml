@@ -768,6 +768,7 @@
     <sys:String x:Key="Str_Ed_ChangedBeforeAdminSave">以系統管理員身分儲存之前，{0} 已在磁碟上變更。未儲存任何內容；請再次儲存以選擇要保留的內容。</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">所有分頁</sys:String>
     <sys:String x:Key="Str_TT_ColResize">拖曳調整欄寬  -  按兩下還原</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">窗格分隔線</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">新增文件  (F7)  |  儲存遭拒時，Ctrl+F7 以系統管理員身分重試</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">未命名</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">另存新檔</sys:String>

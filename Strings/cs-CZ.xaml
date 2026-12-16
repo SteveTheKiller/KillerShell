@@ -769,6 +769,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Všechny karty</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Tažením změníte šířku  -  dvojklik obnoví výchozí</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Oddělovač panelů</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nový dokument  (F7)  |  Ctrl+F7 zopakuje uložení jako správce, pokud je odmítnuto</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">bez názvu</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">Uložit jako</sys:String>

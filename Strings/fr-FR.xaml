@@ -771,6 +771,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Tous les onglets</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Glisser pour redimensionner  -  double-clic pour réinitialiser</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Séparateur de volets</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nouveau document  (F7)  |  Ctrl+F7 réessaie l'enregistrement en administrateur s'il est refusé</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">sans titre</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">Enregistrer sous</sys:String>

@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">सभी टैब</sys:String>
     <sys:String x:Key="Str_TT_ColResize">आकार बदलने के लिए खींचें  -  रीसेट करने के लिए डबल-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">पेन विभाजक</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">नया दस्तावेज़  (F7)  |  व्यवस्थापक के रूप में सहेजना अस्वीकृत होने पर Ctrl+F7 उसे फिर आज़माता है</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">नया दस्तावेज़, व्यवस्थापक सेव पुनः प्रयास  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">शीर्षकहीन</sys:String>

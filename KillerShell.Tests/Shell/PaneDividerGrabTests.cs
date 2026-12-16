@@ -53,6 +53,11 @@ public static class PaneDividerGrabScenario
             }
         }
         Assert.True(misses.Count == 0, "The divider misses: " + string.Join("; ", misses));
+
+        // The keyboard can reach the divider, so a screen reader has a name for it and the eye has a mark for it.
+        var divider = (System.Windows.Controls.Primitives.Thumb)Assert.Single(ShellWindowFixture.Tiles(window).Dividers);
+        Assert.Equal(MainWindow.LocStatic("Str_Pane_Divider"), System.Windows.Automation.Peers.UIElementAutomationPeer.CreatePeerForElement(divider).GetName());
+        Assert.NotNull(divider.FocusVisualStyle);
     }
 
     private static bool Hits(Visual root, Point point, DependencyObject splitter)

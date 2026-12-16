@@ -740,6 +740,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Усі вкладки</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Перетягніть, щоб змінити розмір  -  подвійне клацання скидає</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Розділювач панелей</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Новий документ  (F7)  |  Ctrl+F7 повторює збереження від імені адміністратора, якщо його відхилено</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Новий документ, повтор збереження від імені адміністратора  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">без назви</sys:String>

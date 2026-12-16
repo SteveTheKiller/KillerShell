@@ -771,6 +771,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Tüm sekmeler</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Genişliği değiştirmek için sürükleyin  -  sıfırlamak için çift tıklayın</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Bölme ayırıcı</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Yeni belge  (F7)  |  Kaydetme reddedilirse Ctrl+F7 yönetici olarak yeniden dener</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">adsız</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">Farklı kaydet</sys:String>

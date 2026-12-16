@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">تمام ٹیبز</sys:String>
     <sys:String x:Key="Str_TT_ColResize">سائز بدلنے کے لیے گھسیٹیں  -  ری سیٹ کرنے کے لیے ڈبل کلک کریں</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">پین کی تقسیم کی لکیر</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">نئی دستاویز  (F7)  |  ایڈمن کے طور پر محفوظ کرنے سے انکار ہو تو Ctrl+F7 دوبارہ کوشش کرتا ہے</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">نئی دستاویز، ایڈمن کے طور پر محفوظ کرنے کی دوبارہ کوشش  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">بے عنوان</sys:String>

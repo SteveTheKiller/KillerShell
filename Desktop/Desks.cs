@@ -295,6 +295,9 @@ namespace KillerShell.Desktop
             private static void OnEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
             {
                 if (!_cover || window == IntPtr.Zero || item != 0 || child != 0) return;   // a caret or a button, not a window
+                // Every control shown in every program comes through here too. Only a top-level window can cover a desk,
+                // and the walk down the window order below is too dear to make for the rest.
+                if (GetAncestor(window, RootWindow) != window) return;
                 if (what == Foreground)
                 {
                     if (WindowsDesktop.Is(window)) (Open.FirstOrDefault(desk => desk.IsMain) ?? Open.FirstOrDefault())?.TakeKeyboard();
@@ -306,6 +309,8 @@ namespace KillerShell.Desktop
 
             [DllImport("user32.dll")] private static extern IntPtr SetWinEventHook(int first, int last, IntPtr module, WinEvent seen, int process, int thread, int flags);
             [DllImport("user32.dll")] private static extern bool UnhookWinEvent(IntPtr hook);
+            private const uint RootWindow = 2;   // GA_ROOT
+            [DllImport("user32.dll")] private static extern IntPtr GetAncestor(IntPtr window, uint flags);
         }
     }
 }

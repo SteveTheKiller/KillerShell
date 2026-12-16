@@ -740,6 +740,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Alle faner</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Dra for å endre størrelse  -  dobbeltklikk for å tilbakestille</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Skillelinje mellom ruter</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nytt dokument  (F7)  |  Ctrl+F7 prøver en administratorlagring på nytt hvis den blir avvist</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nytt dokument, ny administratorlagring  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">uten navn</sys:String>

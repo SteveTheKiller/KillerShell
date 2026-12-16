@@ -771,6 +771,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Alle Tabs</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Ziehen zum Ändern der Breite  -  Doppelklick setzt zurück</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Trennlinie zwischen Bereichen</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Neues Dokument  (F7)  |  Ctrl+F7 wiederholt ein abgelehntes Speichern als Administrator</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">unbenannt</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">Speichern unter</sys:String>

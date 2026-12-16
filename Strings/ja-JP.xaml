@@ -766,6 +766,7 @@
     <sys:String x:Key="Str_Ed_ChangedBeforeAdminSave">管理者として保存する前に {0} がディスク上で変更されました。何も保存されていません。もう一度保存して残す内容を選んでください。</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">すべてのタブ</sys:String>
     <sys:String x:Key="Str_TT_ColResize">ドラッグで幅を変更  -  ダブルクリックでリセット</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">ペインの区切り線</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">新しいドキュメント  (F7)  |  保存が拒否されたときは Ctrl+F7 で管理者として再試行</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">無題</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">名前を付けて保存</sys:String>

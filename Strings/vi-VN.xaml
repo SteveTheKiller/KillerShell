@@ -711,6 +711,7 @@
   <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
   <sys:String x:Key="Str_TT_TabOverflow">Tất cả các tab</sys:String>
   <sys:String x:Key="Str_TT_ColResize">Kéo để đổi kích thước, bấm đúp để đặt lại</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Đường chia ngăn</sys:String>
   <sys:String x:Key="Str_TT_NewDoc">Tài liệu mới  (F7)  |  Ctrl+F7 thử lưu lại với quyền quản trị viên nếu bị từ chối</sys:String>
   <sys:String x:Key="Str_TT_NewDocAdmin">Tài liệu mới, thử lưu lại với quyền quản trị viên  (Ctrl+F7)</sys:String>
   <sys:String x:Key="Str_Ed_Untitled">chưa đặt tên</sys:String>

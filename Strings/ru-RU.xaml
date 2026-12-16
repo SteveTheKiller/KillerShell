@@ -724,6 +724,7 @@
     <!-- New blank document -->
     <sys:String x:Key="Str_TT_TabOverflow">Все вкладки</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Потяните, чтобы изменить ширину  -  двойной клик сбрасывает</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Разделитель панелей</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Новый документ  (F7)  |  Ctrl+F7 повторяет сохранение с правами администратора, если оно отклонено</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Новый документ, повтор сохранения с правами администратора  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">без имени</sys:String>

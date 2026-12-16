@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">همه زبانه‌ها</sys:String>
     <sys:String x:Key="Str_TT_ColResize">برای تغییر اندازه بکشید  -  برای بازنشانی دوبار کلیک کنید</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">جداکننده پنل‌ها</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">سند جدید  (F7)  |  اگر ذخیره رد شود، Ctrl+F7 ذخیره با دسترسی مدیر را دوباره امتحان می‌کند</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">سند جدید، تلاش دوباره برای ذخیره با دسترسی مدیر  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">بدون عنوان</sys:String>

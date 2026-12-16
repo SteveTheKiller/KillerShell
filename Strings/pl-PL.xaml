@@ -727,6 +727,7 @@
   <sys:String x:Key="Str_Ed_OpenFailed">Nie udało się otworzyć {0}: {1}</sys:String>
   <sys:String x:Key="Str_TT_TabOverflow">Wszystkie karty</sys:String>
   <sys:String x:Key="Str_TT_ColResize">Przeciągnij, aby zmienić rozmiar - kliknij dwukrotnie, aby przywrócić</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Separator paneli</sys:String>
   <sys:String x:Key="Str_TT_NewDoc">Nowy dokument  (F7)  |  Ctrl+F7 ponawia odrzucony zapis jako administrator</sys:String>
   <sys:String x:Key="Str_TT_NewDocAdmin">Nowy dokument, ponów zapis jako administrator  (Ctrl+F7)</sys:String>
   <sys:String x:Key="Str_Ed_Untitled">bez tytułu</sys:String>

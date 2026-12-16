@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">כל הלשוניות</sys:String>
     <sys:String x:Key="Str_TT_ColResize">גרירה לשינוי גודל  -  לחיצה כפולה לאיפוס</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">מפריד חלוניות</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">מסמך חדש  (F7)  |  Ctrl+F7 מנסה שוב שמירה כמנהל אם היא נדחתה</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">מסמך חדש, ניסיון חוזר לשמירה כמנהל  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">ללא שם</sys:String>

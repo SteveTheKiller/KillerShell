@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
@@ -27,6 +28,20 @@ namespace KillerShell.Controls
 
         private const int SlideMs = 160;
         private const double KeyStep = 10;
+
+        // A solid line in the accent color fills the gap while the keyboard holds a divider.
+        private static readonly Style DividerFocus = MakeDividerFocus();
+
+        private static Style MakeDividerFocus()
+        {
+            var line = new FrameworkElementFactory(typeof(Border));
+            line.SetResourceReference(Border.BackgroundProperty, "PrimaryBrush");
+            line.SetValue(UIElement.OpacityProperty, 0.8);
+            var style = new Style(typeof(Control));
+            style.Setters.Add(new Setter(Control.TemplateProperty, new ControlTemplate(typeof(Control)) { VisualTree = line }));
+            style.Seal();
+            return style;
+        }
 
         private PaneTree<FilePane>? _tree;
         private readonly List<Thumb> _dividers = [];
@@ -232,9 +247,11 @@ namespace KillerShell.Controls
                 {
                     Template = new ControlTemplate(typeof(Thumb)) { VisualTree = surface },
                     Focusable = true,
-                    // It keeps focus after a drag, and the stock dotted focus box read as a dashed line between the panes.
-                    FocusVisualStyle = null,
+                    // The stock dotted focus box read as a dashed line between the panes. WPF draws this one only when
+                    // the keyboard brought focus, so a drag leaves nothing behind.
+                    FocusVisualStyle = DividerFocus,
                 };
+                divider.SetResourceReference(AutomationProperties.NameProperty, "Str_Pane_Divider");
                 divider.DragStarted += (_, _) => Land();
                 divider.DragDelta += (_, e) => Move(divider, e.HorizontalChange, e.VerticalChange);
                 divider.KeyDown += Divider_KeyDown;

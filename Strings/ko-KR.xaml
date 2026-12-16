@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">모든 탭</sys:String>
     <sys:String x:Key="Str_TT_ColResize">끌어서 크기 조정  -  두 번 클릭하여 초기화</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">창 구분선</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">새 문서  (F7)  |  저장이 거부되면 Ctrl+F7로 관리자 권한 저장을 다시 시도</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">새 문서, 관리자 권한 저장 다시 시도  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">제목 없음</sys:String>

@@ -771,6 +771,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Todas las pestañas</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Arrastra para redimensionar  -  doble clic para restablecer</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Divisor de paneles</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nuevo documento  (F7)  |  Ctrl+F7 reintenta el guardado como administrador si se rechaza</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">sin título</sys:String>
     <sys:String x:Key="Str_Ed_SaveAs">Guardar como</sys:String>

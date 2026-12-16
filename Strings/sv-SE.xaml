@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">Alla flikar</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Dra för att ändra storlek  -  dubbelklicka för att återställa</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Avdelare mellan fönsterrutor</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nytt dokument  (F7)  |  Ctrl+F7 försöker spara som administratör igen om sparningen nekas</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nytt dokument, nytt försök att spara som administratör  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">namnlös</sys:String>

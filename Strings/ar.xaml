@@ -741,6 +741,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">جميع علامات التبويب</sys:String>
     <sys:String x:Key="Str_TT_ColResize">اسحب لتغيير الحجم  -  انقر مرتين لإعادة الضبط</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">فاصل الأجزاء</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">مستند جديد  (F7)  |  يعيد Ctrl+F7 محاولة الحفظ كمسؤول إذا رُفض</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">مستند جديد، إعادة محاولة الحفظ كمسؤول  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">بدون عنوان</sys:String>

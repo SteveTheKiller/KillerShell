@@ -663,6 +663,7 @@
     <sys:String x:Key="Str_Ed_OpenFailed">Ni bilo mogoče odpreti {0}: {1}</sys:String>
     <sys:String x:Key="Str_TT_TabOverflow">Vsi zavihki</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Povlecite za spremembo velikosti, dvokliknite za ponastavitev</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Ločilo podoken</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">Nov dokument  (F7)  |  Ctrl+F7 ponovi zavrnjeno shranjevanje s skrbniškimi pravicami</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Nov dokument, ponovni poskus skrbniškega shranjevanja  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">brez naslova</sys:String>

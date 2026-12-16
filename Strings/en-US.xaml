@@ -743,6 +743,7 @@
     <!-- New blank document: the rail's pencil, its tab title, and the first save's dialog -->
     <sys:String x:Key="Str_TT_TabOverflow">All tabs</sys:String>
     <sys:String x:Key="Str_TT_ColResize">Drag to resize  -  double-click to reset</sys:String>
+    <sys:String x:Key="Str_Pane_Divider">Pane divider</sys:String>
     <sys:String x:Key="Str_TT_NewDoc">New document  (F7)  |  Ctrl+F7 retries an admin save if it's refused</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">New document, admin-save retry  (Ctrl+F7)</sys:String>
     <sys:String x:Key="Str_Ed_Untitled">untitled</sys:String>
