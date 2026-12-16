@@ -121,8 +121,24 @@ namespace KillerShell.Tools
             foreach (var row in rows) body.Children.Add(row);
             var section = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
             if (heading != null) section.Children.Add(heading);
-            section.Children.Add(ToolTabChrome.Card(body, new Thickness(14, 8, 14, 8)));
+            var card = ToolTabChrome.Card(body, new Thickness(14, 8, 14, 8));
+            ReadableOn98(card);
+            section.Children.Add(card);
             return section;
+        }
+
+        /// <summary>98SE's cell color is the Performance graphs' black, which its black labels disappear into,
+        /// so there a settings card takes the pane's face.</summary>
+        private static void ReadableOn98(Border card)
+        {
+            var style = new Style(typeof(Border));
+            style.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("MonitorCellBrush")));
+            var retro = new Trigger { Property = TagProperty, Value = Visibility.Visible };
+            retro.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("ContentPaneBrush")));
+            style.Triggers.Add(retro);
+            card.ClearValue(Border.BackgroundProperty);
+            card.SetResourceReference(TagProperty, "RetroTabJoinVisibility");   // visible on 98SE alone
+            card.Style = style;
         }
 
         protected static TextBlock Heading(string key)
