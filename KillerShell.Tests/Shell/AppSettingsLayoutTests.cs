@@ -35,14 +35,14 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("", (string?)gear.Attribute("Content"));
         }
 
-        // Laid out like KillerScan's App Settings (Steve 2026-11-28): 520 wide, the window's name in the title bar,
+        // Laid out like KillerScan's App Settings (Steve 2026-11-28), widened to 640 (2026-12-16), with the window's name in the title bar,
         // with the body 8px in from the sides and columns 4px apart. Every option is a SettingsCheck row that lights
         // up under the pointer. Clear all Data sits at the foot on the left and Close at the foot on the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            Assert.Equal("520", (string?)dialog.Root!.Attribute("Width"));
+            Assert.Equal("640", (string?)dialog.Root!.Attribute("Width"));
             Assert.Equal("Height", (string?)dialog.Root!.Attribute("SizeToContent"));
 
             XElement check = Assert.Single(dialog.Descendants(), e => e.Name.LocalName == "Style"
