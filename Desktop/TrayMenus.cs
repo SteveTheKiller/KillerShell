@@ -58,17 +58,30 @@ namespace KillerShell.Desktop
         internal static ContextMenu Taskbar(BarCard opened, BarShape shape, Action<string, string> save)
         {
             var edges = new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }.Select(edge =>
-            {
-                var row = Controls.CardMenus.FlyoutRow(Text("Str_Taskbar_" + edge), null, null, (_, _) => save(BarShape.EdgeSetting, edge.ToString()), edge.ToString());
-                row.IsChecked = shape.Edge == edge;
-                return (object)row;
-            }).ToList();
-            return Card(Text("Str_Settings_Taskbar"), null,
-                new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides },
-                new CardTile(Symbol(0xE90E), Text("Str_Taskbar_Edge"), null, null) { Flyout = edges },
-                Program(opened, 0xE8FD, "Str_TabTitle_Processes", "--processes"),
-                Program(opened, 0xE713, "Str_Taskbar_Settings", Shell.MainWindow.AppSettingsFlag + ":" + Shell.MainWindow.TaskbarSettingsTab));
+                new CardTile(Symbol(EdgeArrow(edge)), Text("Str_Taskbar_" + edge), null, () => save(BarShape.EdgeSetting, edge.ToString()))
+                    { Checked = shape.Edge == edge }).ToList();
+            // Two groups of two, so the card is as wide as every other one and not a row of four.
+            return Card(Text("Str_Settings_Taskbar"), null, null,
+            [
+                [
+                    new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides },
+                    new CardTile(Symbol(0xE90E), Text("Str_Taskbar_Edge"), null, null) { FlyoutTiles = [edges] },
+                ],
+                [
+                    Program(opened, 0xE8FD, "Str_TabTitle_Processes", "--processes"),
+                    Program(opened, 0xE713, "Str_Taskbar_Settings", Shell.MainWindow.AppSettingsFlag + ":" + Shell.MainWindow.TaskbarSettingsTab),
+                ],
+            ]);
         }
+
+        /// <summary>An arrow toward the side of the screen.</summary>
+        private static int EdgeArrow(BarEdge edge) => edge switch
+        {
+            BarEdge.Bottom => 0xE74B,
+            BarEdge.Top => 0xE74A,
+            BarEdge.Left => 0xE72B,
+            _ => 0xE72A,
+        };
 
         private static CardTile Program(BarCard opened, int glyph, string caption, string arguments)
             => new(Symbol(glyph), Text(caption), null, () => { opened.HandOn(); BarMenu.Start("--new-window " + arguments); });
@@ -85,7 +98,10 @@ namespace KillerShell.Desktop
         internal static ContextMenu Card(string title, string? detail, params CardTile[] tiles) => Card(title, detail, null, tiles);
 
         /// <param name="row">Goes between the name and the tiles.</param>
-        internal static ContextMenu Card(string title, string? detail, UIElement? row, CardTile[] tiles)
+        internal static ContextMenu Card(string title, string? detail, UIElement? row, CardTile[] tiles) => Card(title, detail, row, [tiles]);
+
+        /// <param name="groups">Each group starts a row of its own.</param>
+        private static ContextMenu Card(string title, string? detail, UIElement? row, CardTile[][] groups)
         {
             var card = CardBuilder.Menu();
             var header = CardBuilder.Header(BidiText.Isolate(title)!, string.IsNullOrEmpty(detail) ? null : detail);
@@ -93,7 +109,7 @@ namespace KillerShell.Desktop
             card.Items.Add(header);
             if (row != null) card.Items.Add(CardBuilder.Slot(row, new Thickness(0, 6, 0, 6)));
             double full = card.MaxWidth;
-            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Tray", [tiles]), new Thickness(0)));
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Tray", groups), new Thickness(0)));
             // With few tiles a card is only as wide as they are, and the name has to fit as well.
             double words = Math.Max(WidthOf(title, 14, FontWeights.SemiBold), WidthOf(detail ?? "", 11, FontWeights.Normal)) + BesideTheWords;
             if (words > card.MaxWidth) card.MinWidth = card.MaxWidth = Math.Min(words, Math.Max(full, card.MaxWidth));
