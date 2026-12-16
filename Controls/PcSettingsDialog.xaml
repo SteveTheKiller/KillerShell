@@ -147,9 +147,9 @@
 
                     <DockPanel Grid.Row="2" Margin="0,8,0,0">
                         <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Btn_Close}" Click="Close_Click"
-                                Style="{StaticResource OutlineButton}" MinWidth="80" IsCancel="True"/>
+                                Style="{StaticResource OutlineButton}" MinWidth="80" IsDefault="True" IsCancel="True"/>
                         <Button DockPanel.Dock="Left" x:Name="WindowsButton" Content="{DynamicResource Str_Pc_OpenWindows}"
-                                Click="Windows_Click" Style="{StaticResource OutlineButton}"/>
+                                Click="Windows_Click" Style="{StaticResource SurfaceButton}"/>
                         <TextBlock x:Name="Status" Margin="12,0" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource MutedTextBrush}"/>
                     </DockPanel>

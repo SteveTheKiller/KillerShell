@@ -112,7 +112,12 @@ namespace KillerShell.Tools
                 _asking = null;
                 Change(store => store.Join(network, typed));
             }
-            password.KeyDown += (_, e) => { if (e.Key == System.Windows.Input.Key.Enter) Join(); else if (e.Key == System.Windows.Input.Key.Escape) { _asking = null; Refresh(); } };
+            // Enter and Esc belong to the box here, not to the window's Close button.
+            password.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key == System.Windows.Input.Key.Enter) { e.Handled = true; Join(); }
+                else if (e.Key == System.Windows.Input.Key.Escape) { e.Handled = true; _asking = null; Refresh(); }
+            };
             var join = Action("WifiJoin", "Str_Pc_Connect", Join);
             join.Margin = new Thickness(8, 0, 0, 0);
             var line = new DockPanel();

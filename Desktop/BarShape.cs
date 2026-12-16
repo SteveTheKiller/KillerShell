@@ -54,7 +54,7 @@ namespace KillerShell.Desktop
             Names = saved(NamesSetting) != "0",
             ClockDate = saved(DateSetting) ?? "",
             ClockTime = saved(TimeSetting) ?? "",
-            ClockStyle = ClockFace.Styles.Contains(saved(ClockStyleSetting) ?? "") ? saved(ClockStyleSetting)! : "",
+            ClockStyle = saved(ClockStyleSetting) is { } style && ClockFace.Styles.Contains(style) ? style : "",
             ClockFont = saved(ClockFontSetting) ?? "",
             ClockColor = saved(ClockColorSetting) ?? "",
             ClockSeconds = saved(ClockSecondsSetting) == "1",
