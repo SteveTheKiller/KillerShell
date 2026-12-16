@@ -55,9 +55,11 @@ namespace KillerShell.Tests.Shell
             Assert.Same(Named(dialog, "BehaviorRows").ElementsAfterSelf().First(), Named(dialog, "FolderColorRows"));
             Stack(dialog, new[] { "StartWithWindowsBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
-            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", "DesktopBox", "TaskbarAllWindows", "TaskbarWinKey", "TaskbarWinR" });
+            // A SettingsRule line (the null entries) splits each column into its groups.
+            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", null, "DesktopBox", "TaskbarAllWindows", null, "TaskbarWinKey", "TaskbarWinR" });
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.
-            Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarSameAccent", "TaskbarAccents", "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
+            Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarClockSeconds", "TaskbarSameAccent", "TaskbarAccents",
+                null, "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
@@ -113,14 +115,18 @@ namespace KillerShell.Tests.Shell
             Assert.All(holds.Split(' '), name => Assert.Contains(page, Named(dialog, name).Ancestors()));
         }
 
-        // Every name sits in the same StackPanel, in the order given, one per child.
-        private static XElement Stack(XDocument xaml, string[] names)
+        // Every name sits in the same StackPanel, in the order given, one per child. A null is a SettingsRule line.
+        private static XElement Stack(XDocument xaml, string?[] names)
         {
-            XElement stack = Named(xaml, names[0]).Ancestors().First(e => e.Name.LocalName == "StackPanel");
+            XElement stack = Named(xaml, names[0]!).Ancestors().First(e => e.Name.LocalName == "StackPanel");
             var children = stack.Elements().ToList();
             Assert.Equal(names.Length, children.Count);
             for (int i = 0; i < names.Length; i++)
+            {
                 Assert.Equal(names[i], (string?)children[i].Attribute(X + "Name"));
+                if (names[i] == null)
+                    Assert.Equal("{StaticResource SettingsRule}", (string?)children[i].Attribute("Style"));
+            }
             return stack;
         }
     }
