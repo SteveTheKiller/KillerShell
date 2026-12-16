@@ -588,6 +588,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">کسی ایپ کو یہاں پن کرنے کے لیے اس پر دائیں کلک کریں۔</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">لانچر پر پن کریں</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">لانچر سے ان پن کریں</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">گھڑی کا انداز</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">متن</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">اینالاگ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">فلپ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">گھڑی کا فونٹ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">گھڑی کا رنگ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">گھڑی میں سیکنڈ دکھائیں</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">تھیم</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">ایکسنٹ رنگ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">گھڑی کا پیش منظر</sys:String>
     <sys:String x:Key="Str_Launcher_Power">پاور</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">لاک کریں</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">سائن آؤٹ کریں</sys:String>

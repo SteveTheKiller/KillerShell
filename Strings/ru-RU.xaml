@@ -571,6 +571,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Чтобы закрепить приложение здесь, щелкните его правой кнопкой мыши.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Закрепить в лаунчере</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Открепить от лаунчера</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль часов</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Текст</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Стрелочные</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Перекидные</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Шрифт часов</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Цвет часов</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Показывать секунды на часах</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Тема</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Цвет акцента</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Предпросмотр часов</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Выключение</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Заблокировать</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Выйти</sys:String>

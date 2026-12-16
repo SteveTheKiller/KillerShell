@@ -441,6 +441,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">在應用程式上按一下滑鼠右鍵，即可釘選到這裡。</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">釘選到啟動器</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">從啟動器取消釘選</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">時鐘樣式</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">文字</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">指針</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">翻頁</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">時鐘字型</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">時鐘色彩</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">在時鐘上顯示秒數</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">佈景主題</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">強調色彩</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">時鐘預覽</sys:String>
     <sys:String x:Key="Str_Launcher_Power">電源</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">鎖定</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">登出</sys:String>

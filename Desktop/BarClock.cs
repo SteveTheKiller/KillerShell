@@ -12,14 +12,13 @@ namespace KillerShell.Desktop
     internal sealed class BarClock : Button
     {
         private readonly DispatcherTimer _timer = new();
-        private readonly TextBlock _text = new() { TextAlignment = TextAlignment.Center };
         private BarShape _shape = null!;
 
-        internal string Text => _text.Text;
+        /// <summary>The date and time the clock shows, whatever face it has.</summary>
+        internal string Text { get; private set; } = "";
 
         internal BarClock()
         {
-            Content = _text;
             HorizontalContentAlignment = HorizontalAlignment.Center;
             SetResourceReference(StyleProperty, "BarButton");
             AutomationProperties.SetAutomationId(this, "BarClock");
@@ -51,28 +50,35 @@ namespace KillerShell.Desktop
         {
             set
             {
+                bool changed = _shape is null || _shape.ClockSeconds != value.ClockSeconds || _shape.ClockStyle != value.ClockStyle;
                 _shape = value;
-                _text.FontSize = value.Upright && value.Size < BarShape.FirstSize ? 11 : value.TextSize;
                 // The text stays where it was before the clock had a face to show under the pointer.
                 Margin = value.Upright ? new Thickness(2, 2, 2, 6) : new Thickness(2, 2, 6, 2);
                 Padding = value.Upright ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
-                Show(DateTime.Now);
+                if (changed && IsLoaded) Tick();
+                else Show(DateTime.Now);
             }
         }
 
         private void Show(DateTime now)
         {
             string whole = ClockFormats.Minutes(now, _shape.ClockDate, _shape.ClockTime), marked = BidiText.Date(whole)!;
-            _text.Text = _shape.Upright ? ClockFormats.Narrow(now, _shape.ClockDate, _shape.ClockTime) : marked;
-            ToolTip = _shape.Upright ? marked : null;
+            double room = (_shape.Upright ? _shape.Size - 4 : _shape.Size) - 10;
+            Content = ClockFace.Build(_shape, now, room);
+            // A face that leaves out the date, or a narrow bar, has it all under the pointer.
+            ToolTip = _shape.Upright || _shape.ClockStyle is ClockFace.Led or ClockFace.Flip ? marked : null;
+            Text = _shape.Upright ? ClockFormats.Narrow(now, _shape.ClockDate, _shape.ClockTime) : marked;
             AutomationProperties.SetName(this, whole);
         }
+
+        /// <summary>A face with seconds, or a dial's hands, moves every second; the rest when the minute turns.</summary>
+        private bool EverySecond => _shape.ClockSeconds;
 
         private void Tick()
         {
             var now = DateTime.Now;
             Show(now);
-            _timer.Interval = UntilNextMinute(now);
+            _timer.Interval = EverySecond ? TimeSpan.FromMilliseconds(1000 - now.Millisecond + 20) : UntilNextMinute(now);
             _timer.Start();
         }
 

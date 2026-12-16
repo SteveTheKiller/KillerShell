@@ -588,6 +588,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Högerklicka på en app för att fästa den här.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fäst i appstartaren</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Ta bort från appstartaren</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Klockstil</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Fällsiffror</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Klockans typsnitt</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Klockans färg</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Visa sekunder på klockan</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Accentfärg</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Förhandsvisning av klockan</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Av/på</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Lås</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Logga ut</sys:String>

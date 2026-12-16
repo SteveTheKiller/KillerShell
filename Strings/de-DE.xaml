@@ -441,6 +441,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Klicken Sie mit der rechten Maustaste auf eine App, um sie hier anzuheften.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">An den Launcher anheften</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Vom Launcher lösen</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Uhrenstil</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Klappzahlen</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Uhrenschrift</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Uhrenfarbe</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Sekunden auf der Uhr anzeigen</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Design</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Akzentfarbe</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Uhrvorschau</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Ein/Aus</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Sperren</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Abmelden</sys:String>

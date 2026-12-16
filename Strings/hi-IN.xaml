@@ -588,6 +588,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">किसी ऐप को यहाँ पिन करने के लिए उस पर राइट-क्लिक करें।</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">लॉन्चर में पिन करें</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">लॉन्चर से अनपिन करें</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">घड़ी की शैली</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">टेक्स्ट</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">एनालॉग</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">फ़्लिप</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">घड़ी का फ़ॉन्ट</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">घड़ी का रंग</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">घड़ी में सेकंड दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">थीम</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">एक्सेंट रंग</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">घड़ी का पूर्वावलोकन</sys:String>
     <sys:String x:Key="Str_Launcher_Power">पावर</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">लॉक करें</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">साइन आउट करें</sys:String>

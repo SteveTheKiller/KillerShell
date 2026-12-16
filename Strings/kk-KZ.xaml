@@ -571,6 +571,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Қолданбаны осында бекіту үшін оны тінтуірдің оң жақ түймесімен басыңыз.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Іске қосқышқа бекіту</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Іске қосқыштан босату</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Сағат стилі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Мәтін</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Тілді</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Аударылмалы</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Сағат қаріпі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Сағат түсі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Сағатта секундтарды көрсету</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Тақырып</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Екпін түсі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Сағатты алдын ала қарау</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Қуат</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Құлыптау</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Шығу</sys:String>

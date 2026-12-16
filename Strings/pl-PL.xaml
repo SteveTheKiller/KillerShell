@@ -594,6 +594,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Kliknij aplikację prawym przyciskiem myszy, aby ją tu przypiąć.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Przypnij do launchera</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odepnij od launchera</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Styl zegara</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Tekst</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analogowy</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Klapkowy</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Czcionka zegara</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Kolor zegara</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Pokaż sekundy na zegarze</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Motyw</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Kolor akcentu</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Podgląd zegara</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Zasilanie</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zablokuj</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Wyloguj się</sys:String>

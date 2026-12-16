@@ -530,6 +530,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Program pripnete sem tako, da ga kliknete z desno tipko miške.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Pripni v zaganjalnik</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odpni iz zaganjalnika</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Slog ure</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Besedilo</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analogna</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Preklopna</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Pisava ure</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Barva ure</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Prikaži sekunde na uri</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Barva poudarka</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Predogled ure</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Napajanje</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zakleni</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Odjava</sys:String>

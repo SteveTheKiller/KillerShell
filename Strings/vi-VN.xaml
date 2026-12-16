@@ -568,6 +568,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Nhấp chuột phải vào một ứng dụng để ghim vào đây.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Ghim vào trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi trình khởi chạy</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Kiểu đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Chữ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Kim</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Lật số</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Phông chữ đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Màu đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Hiện giây trên đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Chủ đề</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Màu nhấn</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Xem trước đồng hồ</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Nguồn</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Khóa</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Đăng xuất</sys:String>

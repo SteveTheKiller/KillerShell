@@ -587,6 +587,18 @@
     <sys:String x:Key="Str_Launcher_PinHint">Right-click an app to pin it here.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Pin to launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Unpin from launcher</sys:String>
+    <!-- The taskbar clock's faces (Desktop/ClockFace.cs) -->
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Clock style</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Flip</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Clock font</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Clock color</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Show seconds on the clock</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Theme</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Accent color</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Clock preview</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Power</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Lock</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Sign out</sys:String>

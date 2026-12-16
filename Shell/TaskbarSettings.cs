@@ -62,6 +62,36 @@ namespace KillerShell.Shell
                 Picks(box, setting, () => { });
             }
 
+            // The clock's face, font and color. Each name is shown in what it picks, so the list is its own preview.
+            foreach (string style in ClockFace.Styles)
+                dlg.TaskbarClockStyle.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (style.Length == 0 ? "Text" : style == ClockFace.Led ? "Led" : style)), Tag = style });
+            foreach (var (value, name, _) in ClockFace.Fonts)
+            {
+                var item = new ComboBoxItem { Content = value.Length == 0 ? Loc("Str_Taskbar_ClockTheme") : name, Tag = value };
+                if (ClockFace.FamilyOf(value) is { } family) item.FontFamily = family;
+                dlg.TaskbarClockFont.Items.Add(item);
+            }
+            foreach (var (value, hex) in ClockFace.Colors)
+            {
+                var swatch = new Border { Width = 12, Height = 12, CornerRadius = new CornerRadius(6), Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center };
+                ClockFace.Paint(swatch, Border.BackgroundProperty, value);
+                var row = new StackPanel { Orientation = Orientation.Horizontal };
+                row.Children.Add(swatch);
+                row.Children.Add(new TextBlock { Text = value switch { "" => Loc("Str_Taskbar_ClockTheme"), "Accent" => Loc("Str_Taskbar_ClockAccent"), _ => Loc("Str_Color_" + value) } });
+                var item = new ComboBoxItem { Content = row, Tag = value };
+                AutomationProperties.SetName(item, ((TextBlock)row.Children[1]).Text);
+                dlg.TaskbarClockColor.Items.Add(item);
+            }
+            Picks(dlg.TaskbarClockStyle, BarShape.ClockStyleSetting, () => ShowClockPreview(dlg));
+            Picks(dlg.TaskbarClockFont, BarShape.ClockFontSetting, () => ShowClockPreview(dlg));
+            Picks(dlg.TaskbarClockColor, BarShape.ClockColorSetting, () => ShowClockPreview(dlg));
+            // The preview keeps time while the page is open.
+            var ticks = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            ticks.Tick += (_, _) => ShowClockPreview(dlg);
+            dlg.TaskbarClockPreview.Loaded += (_, _) => { ShowClockPreview(dlg); ticks.Start(); };
+            dlg.TaskbarClockPreview.Unloaded += (_, _) => ticks.Stop();
+            dlg.Closed += (_, _) => ticks.Stop();
+
             void Picks(ComboBox box, string setting, Action then) => box.SelectionChanged += (_, _) =>
             {
                 if (_showingTaskbarRows || box.SelectedItem is not ComboBoxItem { Tag: string value }) return;
@@ -98,6 +128,11 @@ namespace KillerShell.Shell
             Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarClockSeconds, on =>
+            {
+                App.SetSetting(BarShape.ClockSecondsSetting, on ? "1" : "0");
+                ShowClockPreview(dlg);
+            });
             Saves(dlg.TaskbarSameEverywhere, on =>
             {
                 App.SetSetting(BarShape.EachSetting, on ? "0" : "1");
@@ -172,6 +207,11 @@ namespace KillerShell.Shell
             Choose(dlg.TaskbarTheme, App.GetSetting(BarAccent.ThemeSetting));
             Choose(dlg.TaskbarDate, shape.ClockDate);
             Choose(dlg.TaskbarTime, shape.ClockTime);
+            Choose(dlg.TaskbarClockStyle, shape.ClockStyle);
+            Choose(dlg.TaskbarClockFont, shape.ClockFont);
+            Choose(dlg.TaskbarClockColor, shape.ClockColor);
+            dlg.TaskbarClockSeconds.IsChecked = shape.ClockSeconds;
+            ShowClockPreview(dlg);
             static void Choose(ComboBox box, string? saved) => box.SelectedItem =
                 box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items[0];
 
@@ -229,6 +269,17 @@ namespace KillerShell.Shell
         }
 
         private static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
+
+        /// <summary>The clock as the bar has it now, on a strip of the bar's own color. The font only matters to
+        /// the faces that draw text with it, so it grays for the others.</summary>
+        private static void ShowClockPreview(Controls.AppSettingsDialog dlg)
+        {
+            var shape = BarShape.Read(App.GetSetting) with { Edge = BarEdge.Bottom, Size = 48 };
+            dlg.TaskbarClockPreview.Child = ClockFace.Build(shape, DateTime.Now, 38);
+            bool fonts = shape.ClockStyle is ClockFace.Text or ClockFace.Flip;
+            dlg.TaskbarClockFont.IsEnabled = fonts;
+            dlg.TaskbarClockFont.Opacity = fonts ? 1 : 0.4;
+        }
 
         internal static string NameOf(DesktopNative.Screen screen)
         {

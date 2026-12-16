@@ -496,6 +496,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Aplikaci sem připnete kliknutím pravým tlačítkem.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Připnout do spouštěče</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odepnout ze spouštěče</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Styl hodin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Ručičky</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Překlápěcí</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Písmo hodin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Barva hodin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Zobrazit na hodinách sekundy</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Motiv</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Barva zvýraznění</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Náhled hodin</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Napájení</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Zamknout</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Odhlásit se</sys:String>

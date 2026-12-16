@@ -587,6 +587,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Щоб закріпити програму тут, клацніть її правою кнопкою миші.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Закріпити в лаунчері</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від лаунчера</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль годинника</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Текст</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Стрілковий</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Перекидний</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Шрифт годинника</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Колір годинника</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Показувати секунди на годиннику</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Тема</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Колір акценту</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Попередній перегляд годинника</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Живлення</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Заблокувати</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Вийти</sys:String>

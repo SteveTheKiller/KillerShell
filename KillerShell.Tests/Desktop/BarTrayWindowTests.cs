@@ -86,6 +86,22 @@ public static class BarTrayScenario
             });
         }
 
+        // Every clock face, level and upright, fits the bar and still names the time for a screen reader.
+        ThemeManager.Apply(Theme.TrashPolka);
+        foreach (string style in ClockFace.Styles)
+            foreach (var (edge, color, seconds) in new[] { (BarEdge.Bottom, "", true), (BarEdge.Left, "Yellow", false), (BarEdge.Bottom, "Accent", false) })
+                Open(screen, new BarShape(edge, 48) { ClockStyle = style, ClockColor = color, ClockSeconds = seconds, ClockFont = style == ClockFace.Text ? "Lacquer" : "" },
+                    new TrayStatus(sound, network, battery), bar =>
+                {
+                    var clock = Find(bar, "BarClock");
+                    var content = (FrameworkElement)bar.Content;
+                    var place = clock.TransformToAncestor(content).TransformBounds(new Rect(clock.RenderSize));
+                    string name = $"clock-{(style.Length == 0 ? "text" : style)}-{edge}-{(color.Length == 0 ? "theme" : color)}".ToLowerInvariant();
+                    Assert.True(new Rect(content.RenderSize).Contains(place), $"{name}: the clock is at {place} in {content.RenderSize}.");
+                    Assert.False(string.IsNullOrEmpty(AutomationProperties.GetName(clock)), name);
+                    Save(clock, name);
+                });
+
         // Nothing to show for a battery the PC doesn't have, and no slider for sound it can't make.
         ThemeManager.Apply(Theme.Dark);
         Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(SoundState.None, new NetworkState(NetworkKind.None, false, ""), null), bar =>

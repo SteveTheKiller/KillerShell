@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Linq;
 
 namespace KillerShell.Desktop
 {
@@ -17,7 +18,15 @@ namespace KillerShell.Desktop
         internal string ClockDate { get; init; } = "";
         internal string ClockTime { get; init; } = "";
 
+        /// <summary>The clock's face (ClockFace.cs), its font and color, and whether it shows the seconds.</summary>
+        internal string ClockStyle { get; init; } = "";
+        internal string ClockFont { get; init; } = "";
+        internal string ClockColor { get; init; } = "";
+        internal bool ClockSeconds { get; init; }
+
         internal const string NamesSetting = "TaskbarNames", DateSetting = "TaskbarClockDate", TimeSetting = "TaskbarClockTime";
+        internal const string ClockStyleSetting = "TaskbarClockStyle", ClockFontSetting = "TaskbarClockFont",
+            ClockColorSetting = "TaskbarClockColor", ClockSecondsSetting = "TaskbarClockSeconds";
         internal const string EdgeSetting = "TaskbarEdge", SizeSetting = "TaskbarSize", HidesSetting = "TaskbarAutoHide";
         internal const int Smallest = 32, Largest = 72, Step = 4, FirstSize = 40;
 
@@ -45,6 +54,10 @@ namespace KillerShell.Desktop
             Names = saved(NamesSetting) != "0",
             ClockDate = saved(DateSetting) ?? "",
             ClockTime = saved(TimeSetting) ?? "",
+            ClockStyle = ClockFace.Styles.Contains(saved(ClockStyleSetting) ?? "") ? saved(ClockStyleSetting)! : "",
+            ClockFont = saved(ClockFontSetting) ?? "",
+            ClockColor = saved(ClockColorSetting) ?? "",
+            ClockSeconds = saved(ClockSecondsSetting) == "1",
         };
 
         /// <summary>On the left or right edge, where there is only room for the windows' icons.</summary>

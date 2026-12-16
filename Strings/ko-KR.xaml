@@ -588,6 +588,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">앱을 마우스 오른쪽 단추로 클릭하면 여기에 고정할 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">런처에 고정</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">런처에서 제거</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">시계 스타일</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">텍스트</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">아날로그</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">플립</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">시계 글꼴</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">시계 색</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">시계에 초 표시</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">테마</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">강조 색</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">시계 미리 보기</sys:String>
     <sys:String x:Key="Str_Launcher_Power">전원</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">잠금</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">로그아웃</sys:String>

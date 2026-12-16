@@ -441,6 +441,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">Bir uygulamayı buraya sabitlemek için sağ tıklayın.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Başlatıcıya sabitle</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Başlatıcıdan kaldır</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">Saat stili</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">Metin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">Çevirmeli</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">Saat yazı tipi</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">Saat rengi</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">Saatte saniyeleri göster</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">Tema</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">Vurgu rengi</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">Saat önizlemesi</sys:String>
     <sys:String x:Key="Str_Launcher_Power">Güç</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">Kilitle</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">Oturumu kapat</sys:String>

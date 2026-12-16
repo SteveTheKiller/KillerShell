@@ -588,6 +588,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">לחיצה ימנית על אפליקציה מאפשרת להצמיד אותה לכאן.</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">הצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה למשגר</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">סגנון השעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">טקסט</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">מחוגים</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">דפדוף</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">גופן השעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">צבע השעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">הצגת שניות בשעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">ערכת נושא</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">צבע הדגשה</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">תצוגה מקדימה של השעון</sys:String>
     <sys:String x:Key="Str_Launcher_Power">הפעלה/כיבוי</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">נעילה</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">יציאה מהחשבון</sys:String>

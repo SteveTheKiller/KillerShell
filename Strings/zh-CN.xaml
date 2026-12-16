@@ -441,6 +441,17 @@
     <sys:String x:Key="Str_Launcher_PinHint">右键单击应用即可将其固定到此处。</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">固定到启动器</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">从启动器取消固定</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockStyle">时钟样式</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockText">文字</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAnalog">指针</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFlip">翻页</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockFont">时钟字体</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockColor">时钟颜色</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSeconds">在时钟上显示秒</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockTheme">主题</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockAccent">强调色</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockPreview">时钟预览</sys:String>
     <sys:String x:Key="Str_Launcher_Power">电源</sys:String>
     <sys:String x:Key="Str_Launcher_Lock">锁定</sys:String>
     <sys:String x:Key="Str_Launcher_SignOut">注销</sys:String>
