@@ -90,6 +90,7 @@ namespace KillerShell.Tools
         private readonly CheckBox _shuffle;
         private readonly Button _stop;
         private Slideshow? _slides;
+        private string _picture = "";
 
         internal BackgroundPage()
         {
@@ -125,7 +126,8 @@ namespace KillerShell.Tools
             _turns = Box<int>("BackgroundTurns", minutes => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Minutes = minutes })); });
             _shuffle = Check("BackgroundShuffle", "Str_Pc_SlideShuffle", on => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Shuffle = on })); });
             // A picture of its own is what ends a slideshow in Windows.
-            _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _name.ToolTip as string ?? ""; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
+            // The picture on the chosen monitor stays, even when the monitors show different ones.
+            _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _picture; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
 
             var all = new StackPanel();
             all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
@@ -186,7 +188,7 @@ namespace KillerShell.Tools
             (_preview.Width, _preview.Height) = (Math.Round(here.Width * scale), Math.Round(here.Height * scale));
             _preview.Show(state.Paper, state.Picture, here, state.Screens.Select(Pixels).Aggregate(Rect.Union));
 
-            string picture = state.Paper.Picture;
+            string picture = _picture = state.Paper.Picture;
             _name.Text = state.Differ ? Loc("Str_Pc_PicturesDiffer") : picture.Length == 0 ? Loc("Str_Pc_NoPicture") : Services.BidiText.Isolate(Path.GetFileName(picture));
             _name.ToolTip = state.Differ || picture.Length == 0 ? null : picture;
             _clear.IsEnabled = state.Differ || picture.Length > 0;
@@ -198,7 +200,8 @@ namespace KillerShell.Tools
             // Windows' own settings can leave a time that isn't one of these, which is then listed too.
             Fill(_turns, Turns.Append(minutes).Distinct().OrderBy(turn => turn).Select(turn => (Span(turn), (object)turn)), minutes);
             Quietly(() => _shuffle.IsChecked = _slides?.Shuffle == true);
-            _turns.IsEnabled = _shuffle.IsEnabled = _stop.IsEnabled = _slides != null;
+            _turns.IsEnabled = _shuffle.IsEnabled = _slides != null;
+            _stop.IsEnabled = _slides != null && _picture.Length > 0;   // with no picture to keep, there is nothing to stop on
             ShowColors(state.Paper.Background);
             if (_color == state.Paper.Background) return;   // so a code being typed stays
             _color = state.Paper.Background;

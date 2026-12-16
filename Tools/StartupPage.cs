@@ -52,7 +52,13 @@ namespace KillerShell.Tools
 
         internal override void Refresh() => Run(() => true, () => Source(), Show);
 
-        private void Turn(Row row) => Run(() => Switch(row.App, !row.On), () => Source(), Show);
+        // Each press asks for the opposite of the last one, even while an earlier change is still on its way.
+        private void Turn(Row row)
+        {
+            bool want = !(row.Asked ?? row.On);
+            row.Asked = want;
+            Run(() => Switch(row.App, want), () => Source(), Show);
+        }
 
         private void Show(IReadOnlyList<StartupApp> apps)
         {
@@ -201,12 +207,16 @@ namespace KillerShell.Tools
             public string User => Loc(App.Everyone ? "Str_Pc_AllUsers" : "Str_Pc_ThisAccount");
             public ImageSource? Icon => IconCache.ForProgram(App.File, 32);
 
+            /// <summary>What the last press asked for, until Windows has been read again.</summary>
+            internal bool? Asked { get; set; }
+
             public event PropertyChangedEventHandler? PropertyChanged;
 
             /// <summary>Says everything again, as the words may be in another language now.</summary>
             internal void Take(StartupApp app)
             {
                 App = app;
+                Asked = null;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(""));
             }
         }

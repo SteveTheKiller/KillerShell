@@ -215,6 +215,25 @@ public static class DisplayPageScenario
         ShellWindowFixture.PumpUntil(() => windows.Places.Count == 2);
         Assert.Equal(("\\\\.\\DISPLAY2", -1080, 0), windows.Places[1]);
         ShellWindowFixture.PumpUntil(() => PowerPageScenario.Chosen(Box("Screen")).Contains("2"));
+
+        // A screen reader hears the boxes as a choice of monitors, and which one is chosen.
+        var peers = boxes.Select(box => UIElementAutomationPeer.CreatePeerForElement(box)).ToArray();
+        Assert.All(peers, peer => Assert.Equal(AutomationControlType.ListItem, peer.GetAutomationControlType()));
+        Assert.Equal([false, true], peers.Select(peer => ((System.Windows.Automation.Provider.ISelectionItemProvider)peer.GetPattern(PatternInterface.SelectionItem)).IsSelected));
+
+        // A monitor unplugged while another is being dragged takes its box with it when the drag ends.
+        boxes[0].RaiseEvent(new System.Windows.Input.MouseButtonEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0, System.Windows.Input.MouseButton.Left)
+            { RoutedEvent = UIElement.MouseLeftButtonDownEvent });
+        Assert.True(boxes[0].IsMouseCaptured);
+        windows.Shown.TryRemove("\\\\.\\DISPLAY2", out var unplugged);
+        page.Refresh();
+        Views.Pump(800);
+        boxes[0].ReleaseMouseCapture();
+        ShellWindowFixture.PumpUntil(() => MenuBarTabBlendScenario.Descendants<DisplayMap.Box>(page).Count() == 1);
+        windows.Shown["\\\\.\\DISPLAY2"] = unplugged!;
+        page.Refresh();
+        ShellWindowFixture.PumpUntil(() => MenuBarTabBlendScenario.Descendants<DisplayMap.Box>(page).Count() == 2);
+        boxes = MenuBarTabBlendScenario.Descendants<DisplayMap.Box>(page).OrderBy(box => box.Id).ToArray();
         Pick("Screen", "Monitor 1 (main), 2560 x 1440");
         ShellWindowFixture.PumpUntil(() => Plain(PowerPageScenario.Chosen(Box("Resolution"))) == "2560 x 1440");
 

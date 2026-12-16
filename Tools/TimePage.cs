@@ -124,11 +124,17 @@ namespace KillerShell.Tools
         private DateTime? Typed()
         {
             if (_setRow.IsKeyboardFocusWithin) _untouched = false;
-            return _state != null && Parse(_date.Text, _state.Date) is { } date && Parse(_time.Text, _state.Time) is { } time ? date.Date + time.TimeOfDay : null;
+            return _state != null && Parse(_date.Text, _state.Date, time: false) is { } date && Parse(_time.Text, _state.Time, time: true) is { } time ? date.Date + time.TimeOfDay : null;
+        }
 
-            static DateTime? Parse(string text, string pattern)
-                => DateTime.TryParseExact(text.Trim(), pattern, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out var exact) ? exact
-                    : DateTime.TryParse(text, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out var close) ? close : null;
+        /// <summary>A date or a time as typed: in the PC's own pattern, or failing that any way the language writes one.
+        /// A date in the time box, or a time in the date box, is no answer, so the clock is never set to midnight by mistake.</summary>
+        internal static DateTime? Parse(string text, string pattern, bool time)
+        {
+            if (DateTime.TryParseExact(text.Trim(), pattern, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces, out var exact)) return exact;
+            if (!DateTime.TryParse(text, CultureInfo.CurrentCulture, DateTimeStyles.AllowWhiteSpaces | DateTimeStyles.NoCurrentDateDefault, out var close)) return null;
+            bool hasDate = close.Date != DateTime.MinValue.Date;
+            return time ? (hasDate ? null : close) : (hasDate && close.TimeOfDay == TimeSpan.Zero ? close : null);
         }
 
         private void Change(Func<ITimeZones, IClockFormats, ITimeSync, bool> change)

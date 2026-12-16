@@ -123,6 +123,17 @@ public static class BackgroundPageScenario
             ShellWindowFixture.PumpUntil(() => !Box("BackgroundTurns").IsEnabled);
             Assert.Null(windows.Running);
 
+            // Stopping it keeps the chosen monitor's picture, even while the monitors show different ones.
+            page.Slide(folder);
+            ShellWindowFixture.PumpUntil(() => Box("BackgroundTurns").IsEnabled);
+            windows.Pictures["two"] = wide;
+            page.Refresh();
+            ShellWindowFixture.PumpUntil(() => Says("Different on each monitor"));
+            Assert.True(Button("BackgroundSlidesOff").IsEnabled);
+            Click("BackgroundSlidesOff");
+            ShellWindowFixture.PumpUntil(() => windows.Running == null);
+            Assert.Equal([square, square], windows.Pictures.Values);
+
             // One monitor has nothing to choose between.
             windows.Refuses = false;
             windows.One = true;

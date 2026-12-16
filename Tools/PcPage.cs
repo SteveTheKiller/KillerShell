@@ -51,10 +51,10 @@ namespace KillerShell.Tools
                 try { done = change(); state = read(); }
                 catch (Exception ex)
                 {
-                    // A task swallows what it throws. Hand it to the window so the crash log has it,
-                    // rather than leaving the page showing what was there before.
-                    var failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(ex);
-                    Dispatcher.BeginInvoke(new Action(failure.Throw));
+                    // A service that throws is a refusal, not a reason to take the shell down with it.
+                    // The crash log still gets the details.
+                    App.WriteCrashLog("pc settings", ex);
+                    Dispatcher.BeginInvoke(new Action(() => { if (!Closed) Told(false); }));
                     return;
                 }
                 Dispatcher.BeginInvoke(new Action(() =>

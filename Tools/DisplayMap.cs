@@ -72,6 +72,7 @@ namespace KillerShell.Tools
 
         private void Watch(Box box)
         {
+            box.Pick = () => _choose(box.Id);
             box.MouseLeftButtonDown += (_, e) =>
             {
                 e.Handled = true;
@@ -97,7 +98,7 @@ namespace KillerShell.Tools
                 SetZIndex(box, 0);
                 var screen = _screens.FirstOrDefault(found => found.Id == box.Id);
                 double left = GetLeft(box), top = GetTop(box);
-                Place();
+                Show(_screens, _chosen, _name);   // takes away boxes whose monitor left during the drag
                 if (screen == null) return;
                 if (Math.Abs(GetLeft(box) - left) + Math.Abs(GetTop(box) - top) > 6) _move(box.Id, (int)(left / _scale + _left), (int)(top / _scale + _top));
                 else _choose(box.Id);
@@ -140,8 +141,14 @@ namespace KillerShell.Tools
 
             internal string Id { get; }
 
+            internal bool Chosen { get; private set; }
+
+            /// <summary>Makes this the monitor the page shows, as a click or Space does.</summary>
+            internal Action Pick { get; set; } = () => { };
+
             internal void Look(string number, string name, bool chosen)
             {
+                Chosen = chosen;
                 _number.Text = number;
                 ToolTip = name;
                 AutomationProperties.SetName(this, name);
@@ -150,7 +157,21 @@ namespace KillerShell.Tools
                 _number.SetResourceReference(TextBlock.ForegroundProperty, chosen ? "SelectionFg" : "TextBrush");
             }
 
-            protected override AutomationPeer OnCreateAutomationPeer() => new FrameworkElementAutomationPeer(this);
+            protected override AutomationPeer OnCreateAutomationPeer() => new BoxPeer(this);
+        }
+
+        /// <summary>Tells a screen reader the boxes are a choice of monitors, and which one is chosen.</summary>
+        private sealed class BoxPeer(Box box) : FrameworkElementAutomationPeer(box), System.Windows.Automation.Provider.ISelectionItemProvider
+        {
+            protected override AutomationControlType GetAutomationControlTypeCore() => AutomationControlType.ListItem;
+            protected override string GetClassNameCore() => nameof(DisplayMap) + "." + nameof(Box);
+            public override object? GetPattern(PatternInterface pattern) => pattern == PatternInterface.SelectionItem ? this : base.GetPattern(pattern);
+
+            public bool IsSelected => box.Chosen;
+            public System.Windows.Automation.Provider.IRawElementProviderSimple? SelectionContainer => null;
+            public void Select() => box.Pick();
+            public void AddToSelection() => throw new InvalidOperationException();
+            public void RemoveFromSelection() => throw new InvalidOperationException();
         }
     }
 }

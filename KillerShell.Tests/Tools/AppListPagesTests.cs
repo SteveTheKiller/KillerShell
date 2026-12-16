@@ -71,6 +71,21 @@ public static class AppListPagesScenario
         Assert.False(Checks()[2].IsChecked);
         accepts = true;
 
+        // Two quick presses turn a program off and back on, not off twice.
+        Press(Checks()[0]);
+        Press(Checks()[0]);
+        ShellWindowFixture.PumpUntil(() => switched.Count == 4);
+        Assert.Equal([("Chat", false), ("Chat", true)], switched.Skip(2));
+        ShellWindowFixture.PumpUntil(() => Checks()[0].IsChecked == true && dialog.Message == MainWindow.LocStatic("Str_Status_Ready"));
+
+        // A service that throws is shown as a refusal and leaves the window running.
+        var answers = StartupPage.Switch;
+        StartupPage.Switch = (_, _) => throw new InvalidOperationException("The service is gone.");
+        Press(Checks()[1]);
+        ShellWindowFixture.PumpUntil(() => dialog.Message == MainWindow.LocStatic("Str_Assoc_Failed"));
+        Views.Pump(300);
+        StartupPage.Switch = answers;
+
         // The card has the same actions, and no folder to open for a program that isn't there.
         var page = (StartupPage)settings.Page;
         var card = page.CardFor((StartupPage.Row)table.Items[1]);
