@@ -77,7 +77,8 @@ namespace KillerShell.Shell
 
         // ---- IShellServices ----
 
-        Window IShellServices.Window => this;
+        // What a prompt is owned by. With App Settings up on its own, this window was never shown and can't own one.
+        Window IShellServices.Window => !IsVisible && _appSettings is { } alone ? alone : this;
         string IShellServices.Loc(string key) => Loc(key);
         void IShellServices.SetStatus(string text) => SetTabStatus(_active, text);
     }

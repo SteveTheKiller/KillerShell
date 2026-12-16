@@ -21,4 +21,12 @@ public sealed class PcSettingsFlagTests
     [InlineData("KillerShell.exe --pcsettings:power", null)]
     public void TheFlagNamesTheAppSettingsTabToOpen(string line, string? tab)
         => Assert.Equal(tab, MainWindow.AppSettingsTab(line.Split(' ')));
+
+    [Theory]
+    [InlineData("KillerShell.exe --new-window --settings:taskbar", true)]
+    [InlineData("KillerShell.exe --settings", true)]
+    [InlineData("KillerShell.exe --new-window --processes", false)]
+    [InlineData("KillerShell.exe", false)]
+    public void SettingsFromACommandLineOpenWithoutAWindowBehindThem(string line, bool alone)
+        => Assert.Equal(alone, MainWindow.SettingsAlone(line.Split(' ')));
 }

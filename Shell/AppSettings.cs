@@ -37,6 +37,12 @@ namespace KillerShell.Shell
                     || arg.StartsWith(AppSettingsFlag + ":", StringComparison.OrdinalIgnoreCase))
                 .Select(arg => arg.Substring(Math.Min(arg.Length, AppSettingsFlag.Length + 1))).FirstOrDefault();
 
+        /// <summary>A start that is only for App Settings, which then shows with no window behind it.</summary>
+        internal static bool SettingsAlone(string[] args) => AppSettingsTab(args) != null;
+
+        /// <summary>For a window that is made to hold the settings and is never shown.</summary>
+        internal void ShowSettingsAlone(string tab) => ShowAppSettings(tab);
+
         internal void ShowAppSettings() => ShowAppSettings("");
 
         private void ShowAppSettings(string tab)
@@ -44,7 +50,15 @@ namespace KillerShell.Shell
             if (_appSettings != null) { _appSettings.Activate(); return; }
             ThemeFlyout.IsOpen = false;
 
-            var dlg = new AppSettingsDialog { Owner = this };
+            var dlg = new AppSettingsDialog();
+            if (IsVisible) dlg.Owner = this;
+            else
+            {
+                // Nothing behind it to sit over, and it needs its own taskbar button to be found again.
+                dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
+                dlg.ShowInTaskbar = true;
+                dlg.Icon = Icon;
+            }
             Bind(dlg.StartupUpdateCheckBox, AboutStartupUpdateCheck);
             Bind(dlg.WhatsNewBox, AboutWhatsNewCheck);
             OnChoice(dlg.StartupUpdateCheckBox, _about.SetStartupCheck);

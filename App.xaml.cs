@@ -359,6 +359,14 @@ namespace KillerShell
             KillerFamily.Deployment.StartupRegistration.Refresh(Services.AppInfo.DisplayName);
             KillerFamily.Deployment.StartupRegistration.Refresh(Desktop.DesktopSession.RunEntry, Desktop.DesktopSession.KeeperArgument);
 
+            // Asked for from the taskbar or its menu: the settings come up with no window behind them.
+            if (AppMainWindow.SettingsAlone(e.Args))
+            {
+                new AppMainWindow().ShowSettingsAlone(AppMainWindow.AppSettingsTab(e.Args)!);
+                Shutdown();
+                return;
+            }
+
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new MainWindow();
             // Started from the Run value: open minimized on the taskbar. After SourceInitialized,
