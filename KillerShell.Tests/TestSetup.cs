@@ -15,6 +15,16 @@ namespace KillerShell.Tests
             _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
             RuntimeHelpers.RunClassConstructor(typeof(System.Windows.Application).TypeHandle);
         }
+
+        // Tests that hand bytes through a pipe in this one host (the elevated save transfer) need a free I/O thread
+        // for each end, while other tests in the run hold some for seconds. Above the minimum, the pool adds I/O
+        // threads slowly enough that a transfer timed out at 10 s, so the host starts with room for both.
+        [ModuleInitializer]
+        internal static void RoomForPipeTransfers()
+        {
+            System.Threading.ThreadPool.GetMinThreads(out int workers, out int io);
+            System.Threading.ThreadPool.SetMinThreads(workers, Math.Max(io, 256));
+        }
     }
 }
 

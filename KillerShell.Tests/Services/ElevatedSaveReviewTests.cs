@@ -1,7 +1,10 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.IO.Pipes;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using KillerShell.Services;
 using Xunit;
@@ -113,6 +116,34 @@ public sealed class ElevatedSaveReviewTests
             Assert.Equal("abc", File.ReadAllText(target));
         }
         finally { File.Delete(target); }
+    }
+
+    // Both ends of the transfer run in this one test host, so its I/O threads carry both. Other tests in the run
+    // hold I/O threads for a while; the transfer still finishes with 64 of them held.
+    [Fact]
+    public async Task TransferFinishesWhileOtherTestsHoldIoThreads()
+    {
+        using var gate = new ManualResetEventSlim();
+        var held = new List<IDisposable>();
+        try
+        {
+            for (int i = 0; i < 64; i++)
+            {
+                string name = "ks-held-" + Guid.NewGuid().ToString("N");
+                var server = new NamedPipeServerStream(name, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous);
+                held.Add(server);
+                server.BeginWaitForConnection(_ => gate.Wait(), null);
+                var client = new NamedPipeClientStream(".", name);
+                held.Add(client);
+                client.Connect(1000);
+            }
+            await ReviewedBytesReplaceOnlyTheFileHeldThroughConfirmation();
+        }
+        finally
+        {
+            gate.Set();
+            foreach (IDisposable pipe in held) pipe.Dispose();
+        }
     }
 
 }
