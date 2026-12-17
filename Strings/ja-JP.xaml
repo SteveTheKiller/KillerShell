@@ -339,7 +339,7 @@
     <sys:String x:Key="Str_Color_Blue">青</sys:String>
     <sys:String x:Key="Str_Color_Purple">紫</sys:String>
     <sys:String x:Key="Str_Color_Magenta">マゼンタ</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">サイズ</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">タスク バーのサイズ</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">画面の端</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">左</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">上</sys:String>

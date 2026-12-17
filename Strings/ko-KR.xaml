@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">파랑</sys:String>
     <sys:String x:Key="Str_Color_Purple">보라</sys:String>
     <sys:String x:Key="Str_Color_Magenta">마젠타</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">크기</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">작업 표시줄 크기</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">화면 가장자리</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">왼쪽</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">위쪽</sys:String>

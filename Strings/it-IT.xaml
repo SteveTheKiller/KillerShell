@@ -412,7 +412,7 @@
     <sys:String x:Key="Str_Color_Blue">Blu</sys:String>
     <sys:String x:Key="Str_Color_Purple">Viola</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Dimensioni</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Dimensioni della barra delle applicazioni</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Bordo dello schermo</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Sinistro</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Superiore</sys:String>

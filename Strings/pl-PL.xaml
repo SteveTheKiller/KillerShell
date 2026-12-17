@@ -437,7 +437,7 @@
     <sys:String x:Key="Str_Color_Blue">Niebieski</sys:String>
     <sys:String x:Key="Str_Color_Purple">Fioletowy</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Purpurowy</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Rozmiar</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Rozmiar paska zadań</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Krawędź ekranu</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Lewa</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Górna</sys:String>

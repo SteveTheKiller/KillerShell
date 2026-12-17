@@ -411,7 +411,7 @@
   <sys:String x:Key="Str_Color_Blue">Xanh dương</sys:String>
   <sys:String x:Key="Str_Color_Purple">Tím</sys:String>
   <sys:String x:Key="Str_Color_Magenta">Hồng tím</sys:String>
-  <sys:String x:Key="Str_Taskbar_Size">Kích thước</sys:String>
+  <sys:String x:Key="Str_Taskbar_Size">Kích thước thanh tác vụ</sys:String>
   <sys:String x:Key="Str_Taskbar_Edge">Cạnh màn hình</sys:String>
   <sys:String x:Key="Str_Taskbar_Left">Trái</sys:String>
   <sys:String x:Key="Str_Taskbar_Top">Trên</sys:String>

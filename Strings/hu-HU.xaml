@@ -430,7 +430,7 @@
     <sys:String x:Key="Str_Color_Blue">Kék</sys:String>
     <sys:String x:Key="Str_Color_Purple">Lila</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Bíborvörös</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Méret</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Tálca mérete</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Képernyő széle</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Bal</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Felső</sys:String>

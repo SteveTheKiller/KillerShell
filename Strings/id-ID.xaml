@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">Biru</sys:String>
     <sys:String x:Key="Str_Color_Purple">Ungu</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Ukuran</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Ukuran bilah tugas</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Tepi layar</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Kiri</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Atas</sys:String>

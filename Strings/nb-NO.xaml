@@ -430,7 +430,7 @@
     <sys:String x:Key="Str_Color_Blue">Blå</sys:String>
     <sys:String x:Key="Str_Color_Purple">Lilla</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Størrelse</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Størrelse på oppgavelinjen</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Skjermkant</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Venstre</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Øverst</sys:String>

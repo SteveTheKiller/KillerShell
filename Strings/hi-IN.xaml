@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">नीला</sys:String>
     <sys:String x:Key="Str_Color_Purple">बैंगनी</sys:String>
     <sys:String x:Key="Str_Color_Magenta">मैजेंटा</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">आकार</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">टास्कबार का आकार</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">स्क्रीन का किनारा</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">बायाँ</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">ऊपरी</sys:String>

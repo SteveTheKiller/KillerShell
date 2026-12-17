@@ -414,7 +414,7 @@
     <sys:String x:Key="Str_Color_Blue">Синий</sys:String>
     <sys:String x:Key="Str_Color_Purple">Фиолетовый</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Пурпурный</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Размер</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Размер панели задач</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Край экрана</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Левый</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Верхний</sys:String>

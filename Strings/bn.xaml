@@ -284,7 +284,7 @@
     <sys:String x:Key="Str_Color_Blue">নীল</sys:String>
     <sys:String x:Key="Str_Color_Purple">বেগুনি</sys:String>
     <sys:String x:Key="Str_Color_Magenta">ম্যাজেন্টা</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">আকার</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">টাস্কবারের আকার</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">স্ক্রিনের প্রান্ত</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">বাঁ দিক</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">উপর</sys:String>

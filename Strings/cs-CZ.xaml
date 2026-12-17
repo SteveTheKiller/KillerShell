@@ -339,7 +339,7 @@
     <sys:String x:Key="Str_Color_Blue">Modrá</sys:String>
     <sys:String x:Key="Str_Color_Purple">Fialová</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Purpurová</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Velikost</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Velikost hlavního panelu</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Okraj obrazovky</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Levý</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Horní</sys:String>

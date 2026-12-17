@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">Blå</sys:String>
     <sys:String x:Key="Str_Color_Purple">Lila</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Storlek</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Aktivitetsfältets storlek</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Skärmkant</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Vänster</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Överkant</sys:String>

@@ -284,7 +284,7 @@
     <sys:String x:Key="Str_Color_Blue">蓝色</sys:String>
     <sys:String x:Key="Str_Color_Purple">紫色</sys:String>
     <sys:String x:Key="Str_Color_Magenta">品红</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">大小</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">任务栏大小</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">屏幕边缘</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">左侧</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">顶部</sys:String>

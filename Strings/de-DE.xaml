@@ -284,7 +284,7 @@
     <sys:String x:Key="Str_Color_Blue">Blau</sys:String>
     <sys:String x:Key="Str_Color_Purple">Lila</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Größe</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Größe der Taskleiste</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Bildschirmrand</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Links</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Oben</sys:String>

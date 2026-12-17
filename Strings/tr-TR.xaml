@@ -284,7 +284,7 @@
     <sys:String x:Key="Str_Color_Blue">Mavi</sys:String>
     <sys:String x:Key="Str_Color_Purple">Mor</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Eflatun</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Boyut</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Görev çubuğu boyutu</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Ekran kenarı</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Sol</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Üst</sys:String>

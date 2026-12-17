@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">نیلا</sys:String>
     <sys:String x:Key="Str_Color_Purple">جامنی</sys:String>
     <sys:String x:Key="Str_Color_Magenta">میجنٹا</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">سائز</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">ٹاسک بار کا سائز</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">اسکرین کا کنارہ</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">بایاں</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">اوپری</sys:String>

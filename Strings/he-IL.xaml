@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">כחול</sys:String>
     <sys:String x:Key="Str_Color_Purple">סגול</sys:String>
     <sys:String x:Key="Str_Color_Magenta">מגנטה</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">גודל</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">גודל שורת המשימות</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">קצה המסך</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">שמאל</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">למעלה</sys:String>

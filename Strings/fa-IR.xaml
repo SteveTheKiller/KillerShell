@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">آبی</sys:String>
     <sys:String x:Key="Str_Color_Purple">بنفش</sys:String>
     <sys:String x:Key="Str_Color_Magenta">سرخابی</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">اندازه</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">اندازه نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">لبه صفحه</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">چپ</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">بالا</sys:String>
