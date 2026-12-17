@@ -149,19 +149,19 @@
     // The help page's compact mode heading carries its key and chevron after the name.
     var compact = String(dict.hx_170 || '').split('<')[0];
     var captions = [
-      dict.theme_cyanotic + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_preview_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_dark + ', ' + dict.site_ui_orange + ', ' + dict.f_desk_t + ': ' + dict.f_preview_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
+      dict.theme_dark + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
+      dict.theme_dark + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
       dict.theme_light + ', ' + dict.site_ui_blue + ', ' + dict.f_desk_t + ': ' + dict.f_pcset_t,
       dict.theme_sepulchre + ': ' + dict.f_browse_t + ', ' + dict.f_preview_t,
       dict.theme_sepulchre + ', ' + dict.site_ui_teal + ', ' + dict.f_desk_t + ': ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_ectoplasm + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_reg_t + ', ' + dict.f_term_t + ', ' + dict.f_browse_t + ', ' + dict.f_evt_t + ', ' + dict.f_procsvc_t,
-      dict.theme_hc + ', ' + dict.site_ui_red + ', ' + dict.f_desk_t + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,), ' + dict.f_browse_t + ', ' + dict.f_perf_t,
-      dict.theme_98se + ': ' + dict.f_fname_t + ', ' + dict.f_preview_t,
-      dict.theme_delirium + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_term_t + ', ' + dict.f_editor_t,
+      dict.theme_dark + ': ' + dict.f_perf_t + ', ' + dict.f_fname_t,
+      dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,), ' + dict.f_desk_t + ', ' + dict.f_fname_t,
+      dict.theme_dark + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_dark + ': ' + dict.f_fname_t + ', ' + dict.f_term_t,
       dict.theme_hc + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_preview_t + ', ' + dict.f_term_t,
       dict.theme_malaise + ', ' + dict.site_ui_green + ', ' + dict.f_desk_t + ': ' + dict.f_pcset_t + ' (Wi-Fi, Bluetooth)',
       dict.theme_decay + ', ' + compact + ' (F11), ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_procsvc_t + ', ' + dict.f_term_t + ', ' + dict.f_evt_t + ' (Ctrl+F12), ' + dict.f_preview_t + ', ' + dict.f_reg_t,
-      dict.theme_delirium + ', ' + dict.site_ui_purple + ', ' + dict.f_desk_t + ': ' + dict.f_pcset_t,
+      dict.theme_dark + ': ' + dict.f_procsvc_t,
       dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_pcset_t,
       'Trash Polka, ' + dict.site_ui_yellow + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_preview_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
       'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + dict.f_panes_t + ', ' + dict.f_browse_t + ', ' + dict.f_preview_t + ', ' + dict.f_procsvc_t
