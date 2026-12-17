@@ -254,6 +254,9 @@ namespace KillerShell.Tools
             return row;
         }
 
+        /// <summary>The widest a control in a row gets (Steve 2026-12-16: a dropdown holding "1:05 PM" ran 460 wide).</summary>
+        internal const double ControlMaxWidth = 300;
+
         /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
         protected static Grid Stacked(string key, FrameworkElement control)
         {
@@ -264,6 +267,9 @@ namespace KillerShell.Tools
             ((TextBlock)row.Children[0]).Margin = new Thickness(0, 0, 0, 4);
             SetColumn(control, 0);
             SetRow(control, 1);
+            // A long choice such as a time zone gets room, but not the whole page.
+            control.MaxWidth = 2 * ControlMaxWidth;
+            control.HorizontalAlignment = HorizontalAlignment.Left;
             return row;
         }
 
@@ -272,7 +278,8 @@ namespace KillerShell.Tools
         {
             var row = new Grid { Margin = new Thickness(0, 4, 0, 4), MinHeight = 26 };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = 200 });
+            // The control is as wide as a control needs and no wider, at the row's right end; the name takes the rest.
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = 200, MaxWidth = ControlMaxWidth });
             var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             AutomationProperties.SetName(control, name);

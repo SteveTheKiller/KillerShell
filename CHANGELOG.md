@@ -7,7 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [1.8.1] - Unreleased
 
 ### Changed
-- App Settings and PC Settings list their pages down the left side, as tabs that open into the page, with one column of settings per page. PC Settings is no longer as wide as all its tabs put together.
+- App Settings and PC Settings list their pages down the left side, as tabs that open into the page, with one column of settings per page. PC Settings is no longer as wide as all its tabs put together, and its dropdowns and sliders are no wider than they need to be.
 - The taskbar's clock and its date and time formats have a Date and time tab of their own in App Settings.
 
 ## [1.8.0] - 2026-12-16
