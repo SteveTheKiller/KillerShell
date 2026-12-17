@@ -77,20 +77,40 @@ namespace KillerShell.Services
 
         private static string Marker(int process) => @"Local\KillerShell.NightLight." + process;
 
+        // Each screen's own curve, kept from before night light first warmed it, so a calibrated screen gets its
+        // calibration back. Null is the straight line.
+        private static readonly System.Collections.Generic.Dictionary<string, ushort[]?> _original = new(StringComparer.OrdinalIgnoreCase);
+
         private static void Paint(int kelvin)
         {
-            _applied = kelvin;
-            var ramp = Ramp(kelvin);
+            bool painted = false;
             var device = new DisplayDevice { cb = Marshal.SizeOf<DisplayDevice>() };
             for (uint i = 0; EnumDisplayDevices(null, i, ref device, 0); i++, device.cb = Marshal.SizeOf<DisplayDevice>())
             {
                 if ((device.StateFlags & 1) == 0) continue;   // attached to the desktop
                 IntPtr dc = CreateDC(null, device.DeviceName, null, IntPtr.Zero);
                 if (dc == IntPtr.Zero) continue;
-                try { SetDeviceGammaRamp(dc, ramp); }
+                try
+                {
+                    if (kelvin != NightLightPlan.Daylight && !_original.ContainsKey(device.DeviceName))
+                    {
+                        var captured = new ushort[768];
+                        _original[device.DeviceName] = GetDeviceGammaRamp(dc, captured) ? Original(captured, kelvin) : null;
+                    }
+                    _original.TryGetValue(device.DeviceName, out var own);
+                    painted |= SetDeviceGammaRamp(dc, Ramp(kelvin, own));
+                }
                 finally { DeleteDC(dc); }
             }
+            // A ramp Windows refused leaves the screen as it was, so the next tick tries again.
+            if (!painted) return;
+            _applied = kelvin;
+            if (kelvin == NightLightPlan.Daylight) _original.Clear();   // calibration may change by tomorrow night
         }
+
+        /// <summary>The screen's own curve, or null when it is the warm one another KillerShell already painted.</summary>
+        internal static ushort[]? Original(ushort[] captured, int kelvin)
+            => System.Linq.Enumerable.SequenceEqual(captured, Ramp(kelvin)) ? null : captured;
 
         private static bool LastOneOut()
         {
@@ -108,23 +128,24 @@ namespace KillerShell.Services
             return alone;
         }
 
-        /// <summary>Red, green and blue ramps for a color temperature, kept inside what Windows accepts.</summary>
-        internal static ushort[] Ramp(int kelvin)
+        /// <summary>Red, green and blue ramps for a color temperature on top of the screen's own curve (the straight line
+        /// without one), kept inside what Windows accepts.</summary>
+        internal static ushort[] Ramp(int kelvin, ushort[]? own = null)
         {
             var (red, green, blue) = Tint(kelvin);
             var ramp = new ushort[768];
             for (int i = 0; i < 256; i++)
             {
                 int identity = i * 257;
-                ramp[i] = Clamp(identity, red);
-                ramp[256 + i] = Clamp(identity, green);
-                ramp[512 + i] = Clamp(identity, blue);
+                ramp[i] = Clamp(identity, own?[i] ?? identity, red);
+                ramp[256 + i] = Clamp(identity, own?[256 + i] ?? identity, green);
+                ramp[512 + i] = Clamp(identity, own?[512 + i] ?? identity, blue);
             }
             return ramp;
         }
 
-        private static ushort Clamp(int identity, double scale)
-            => (ushort)Math.Max(identity - 32000, Math.Min(identity, (int)Math.Round(identity * scale)));
+        private static ushort Clamp(int identity, int own, double scale)
+            => (ushort)Math.Max(identity - 32000, Math.Min(own, (int)Math.Round(own * scale)));
 
         /// <summary>How much of each channel a white lit at <paramref name="kelvin"/> has, from 0 to 1.</summary>
         internal static (double Red, double Green, double Blue) Tint(int kelvin)
@@ -158,5 +179,8 @@ namespace KillerShell.Services
 
         [DllImport("gdi32.dll")]
         private static extern bool SetDeviceGammaRamp(IntPtr dc, ushort[] ramp);
+
+        [DllImport("gdi32.dll")]
+        private static extern bool GetDeviceGammaRamp(IntPtr dc, [Out] ushort[] ramp);
     }
 }

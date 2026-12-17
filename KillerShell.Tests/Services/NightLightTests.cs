@@ -57,4 +57,33 @@ public sealed class NightLightTests
         Assert.True(ramp[512 + 255] < ramp[256 + 255]);
         for (int i = 0; i < 768; i++) Assert.InRange(i % 256 * 257 - ramp[i], 0, 32767);
     }
+
+    // A calibrated screen: its own curve, a little below the straight line.
+    private static ushort[] Calibrated()
+    {
+        var ramp = new ushort[768];
+        for (int i = 0; i < 768; i++) ramp[i] = (ushort)(i % 256 * 250);
+        return ramp;
+    }
+
+    [Fact]
+    public void DaylightPutsTheScreensOwnCurveBack()
+        => Assert.Equal(Calibrated(), NightLight.Ramp(NightLightPlan.Daylight, Calibrated()));
+
+    [Fact]
+    public void WarmBuildsOnTheScreensOwnCurve()
+    {
+        var calibrated = Calibrated();
+        var warm = NightLight.Ramp(3400, calibrated);
+        Assert.Equal(calibrated[255], warm[255]);   // red is untouched
+        Assert.True(warm[512 + 200] < calibrated[512 + 200]);
+        Assert.NotEqual(NightLight.Ramp(3400), warm);
+    }
+
+    [Fact]
+    public void ACurveAnotherKillerShellAlreadyWarmedIsNotTakenForTheScreens()
+    {
+        Assert.Null(NightLight.Original(NightLight.Ramp(3400), 3400));
+        Assert.Equal(Calibrated(), NightLight.Original(Calibrated(), 3400));
+    }
 }
