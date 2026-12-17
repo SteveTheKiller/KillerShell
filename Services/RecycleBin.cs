@@ -60,9 +60,11 @@ namespace KillerShell.Services
             Directory.CreateDirectory(item.Folder);   // it may have gone since
             string place = PlaceFor(item);
             var folder = ShellItems.At(item.Folder) ?? throw new DirectoryNotFoundException(item.Folder);
-            try { Run(operation => operation.MoveItem(found, folder, Path.GetFileName(place), null)); }
+            var moved = new ShellOperation.Outcome();
+            try { Run(operation => operation.MoveItem(found, folder, Path.GetFileName(place), moved)); }
             finally { Marshal.ReleaseComObject(folder); }
-            result.SucceededTargets.Add(place);
+            // A clash in between makes Windows number it again, and undo has to know the name it really has.
+            result.SucceededTargets.Add(moved.Made ?? place);
         });
 
         public FileOpResult Delete(IReadOnlyList<BinItem> items) => Act(items, (_, found, _) => Run(operation => operation.DeleteItem(found, null)));

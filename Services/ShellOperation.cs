@@ -99,6 +99,18 @@ namespace KillerShell.Services
             internal bool Skipped { get; private set; }
             internal int Error { get; private set; }
             internal bool Done => Ran && !Skipped && Error >= 0;
+            /// <summary>Where a moved or copied item really went, which a clash can make a numbered name.</summary>
+            internal string? Made { get; private set; }
+
+            private int NoteMade(int result, IntPtr made)
+            {
+                if (result >= 0 && made != IntPtr.Zero && Marshal.GetObjectForIUnknown(made) is ShellItems.IShellItem2 item)
+                {
+                    try { if (item.Name(ShellItems.FileSystemPath) is { Length: > 0 } path) Made = path; }
+                    finally { Marshal.ReleaseComObject(item); }
+                }
+                return Note(result);
+            }
 
             private int Note(int result)
             {
@@ -113,7 +125,7 @@ namespace KillerShell.Services
             public int PreRenameItem(uint flags, IntPtr item, IntPtr name) => 0;
             public int PostRenameItem(uint flags, IntPtr item, IntPtr name, int result, IntPtr made) => Note(result);
             public int PreMoveItem(uint flags, IntPtr item, IntPtr folder, IntPtr name) => 0;
-            public int PostMoveItem(uint flags, IntPtr item, IntPtr folder, IntPtr name, int result, IntPtr made) => Note(result);
+            public int PostMoveItem(uint flags, IntPtr item, IntPtr folder, IntPtr name, int result, IntPtr made) => NoteMade(result, made);
             public int PreCopyItem(uint flags, IntPtr item, IntPtr folder, IntPtr name) => 0;
             public int PostCopyItem(uint flags, IntPtr item, IntPtr folder, IntPtr name, int result, IntPtr made) => Note(result);
             public int PreDeleteItem(uint flags, IntPtr item) => 0;
