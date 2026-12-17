@@ -77,6 +77,17 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>True when a KillerShell process other than this one has its tray icon window,
+        /// which every open KillerShell window keeps for its notification area icon.</summary>
+        internal static bool OtherProcessHasTray()
+        {
+            using var me = Process.GetCurrentProcess();
+            int own = me.Id;
+            foreach (var (_, pid) in FindWindowsTitled(AppInfo.DisplayName + "TrayIcon"))
+                if (pid != 0 && pid != own) return true;
+            return false;
+        }
+
         private static List<(IntPtr Handle, int Pid)> FindWindowsTitled(string title)
         {
             var found = new List<(IntPtr, int)>();

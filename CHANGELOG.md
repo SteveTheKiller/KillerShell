@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
 - On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
+- The notification area shows one KillerShell icon instead of two while a KillerShell window is open beside the KillerShell taskbar.
 
 ### Added
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
