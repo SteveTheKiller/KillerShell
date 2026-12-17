@@ -4,7 +4,9 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.8.1] - Unreleased
+## [1.8.1] - 2026-12-17
+
+1.8.1 moves the settings tabs down the left side, makes the taskbar smaller by default, and brings back the Wi-Fi and Bluetooth pages.
 
 ### Fixed
 - The Wi-Fi and Bluetooth pages in PC Settings show the radio, its networks and devices again instead of failing to read them.
