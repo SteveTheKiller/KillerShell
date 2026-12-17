@@ -178,6 +178,15 @@ namespace KillerShell.Tests.Services
         }
 
         [Fact]
+        public void OneEnormousParagraphIsCutShortInsteadOfLoadedWhole()
+        {
+            string body = "<w:p><w:r><w:t>First words</w:t></w:r></w:p><w:p><w:r><w:t>" + new string('a', 20_000_000) + "</w:t></w:r></w:p>";
+            var document = Read(Samples.BareWord(At("Huge.docx"), body))!;
+            Assert.True(document.Partial);
+            Assert.Equal("First words", Text(Assert.Single(document.Blocks)));
+        }
+
+        [Fact]
         public void AListItemWithANegativeLevelStaysAtTheMargin()
         {
             var document = Read(Samples.BareWord(At("Odd.docx"), "<w:p><w:pPr><w:numPr><w:ilvl w:val=\"-1\"/><w:numId w:val=\"2\"/></w:numPr></w:pPr><w:r><w:t>Odd</w:t></w:r></w:p>"))!;

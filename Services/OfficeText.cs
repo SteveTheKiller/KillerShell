@@ -46,6 +46,18 @@ namespace KillerShell.Services
 
         internal XmlReader? Stream(string? name) => name != null && Open(name) is { } part ? XmlReader.Create(part, Settings) : null;
 
+        // A Word body is read a paragraph or table at a time, and each one is built whole, so one enormous paragraph
+        // would land in memory before the preview's own limits could stop it. A preview shows the first 400,000
+        // characters of text, which ordinary markup carries in well under this.
+        private static readonly XmlReaderSettings BodySettings = new()
+        {
+            DtdProcessing = DtdProcessing.Prohibit, XmlResolver = null, MaxCharactersInDocument = 16_000_000,
+            IgnoreComments = true, IgnoreProcessingInstructions = true,
+        };
+
+        /// <summary>The main part, read under the tighter limit a paragraph-at-a-time read needs.</summary>
+        internal XmlReader? Body(string name) => Open(name) is { } part ? XmlReader.Create(part, BodySettings) : null;
+
         internal XElement? Xml(string? name)
         {
             using var reader = Stream(name);
@@ -115,7 +127,7 @@ namespace KillerShell.Services
             ReadLists(_package.Xml(related.FirstOrDefault(part => part.Kind == "numbering")?.Target));
 
             bool partial = false;
-            using var reader = _package.Stream(main) ?? throw new InvalidDataException();
+            using var reader = _package.Body(main) ?? throw new InvalidDataException();
             try
             {
                 // One paragraph or table at a time, so a book doesn't have to fit in memory.
