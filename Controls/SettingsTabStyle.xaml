@@ -140,7 +140,9 @@
              not turned, so the open tab's ink is the page's ink with no seam. The dialog gives each tab the one ABOVE it
              as its Tag; the first tab, with none, stands on the page's top edge and has no curve or divider above. -->
         <Style x:Key="SettingsSideTab" TargetType="RadioButton">
-            <Setter Property="Height" Value="30"/>
+            <!-- The main window's tab, on its side: its height and its 12 px title. -->
+            <Setter Property="Height" Value="26"/>
+            <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
             <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
@@ -160,10 +162,10 @@
                             </Border>
                             <!-- The open tab's face: the page's ink and grain, then its outline over them. -->
                             <Grid x:Name="Face" Visibility="Collapsed" IsHitTestVisible="False">
-                                <Border CornerRadius="8,0,0,8" Background="{DynamicResource ContentPaneBrush}"
+                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" Background="{DynamicResource ContentPaneBrush}"
                                         icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
-                                <Border CornerRadius="8,0,0,8" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                <Border CornerRadius="8,0,0,8" BorderThickness="1,1,0,1" BorderBrush="{DynamicResource PaneBorderBrush}"/>
+                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" BorderThickness="1,1,0,1" BorderBrush="{DynamicResource PaneBorderBrush}"/>
                             </Grid>
                             <!-- The curves above and below, from the tab's outline into the page's left line. Each box is the
                                  corner beside the tab, the page's face inside the curve. -->

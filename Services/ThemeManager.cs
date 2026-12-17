@@ -1447,6 +1447,10 @@ namespace KillerShell.Services
                     if (p > 0) p = Math.Max(p, 8.0);
                     combined["TabCornerRadius"] = new CornerRadius(p, p, 0, 0);
                 }
+                // The settings windows' side tabs: the same corner, on the left where they stand out from the page.
+                if (!combined.Contains("SideTabCornerRadius"))
+                    combined["SideTabCornerRadius"] = combined["TabCornerRadius"] is CornerRadius tcr
+                        ? new CornerRadius(tcr.TopLeft, 0, 0, tcr.TopLeft) : new CornerRadius(8, 0, 0, 8);
 
                 // Menus, cards and dropdowns use their own copy of the panel radius. The workspace
                 // pane overrides PanelCornerRadius for its subtree to square the tab side, and a
