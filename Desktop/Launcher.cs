@@ -169,6 +169,24 @@ namespace KillerShell.Desktop
         /// virtual machine or on Windows 10 the menu would be a flat square box, so it draws its own.</summary>
         internal static bool DrawsOwnFrame(bool graphicsHardware, bool windows11) => !graphicsHardware || !windows11;
 
+        /// <summary>The window around a menu that draws its own shadow: the shadow's room on each side, cut back at the
+        /// edges of the free area (the screen beside the bar) so the window never runs off the screen or over the bar.
+        /// Room gives what is left on each side, in pixels.</summary>
+        internal static (DesktopNative.Rect Window, DesktopNative.Rect Room) ShadowRoom(DesktopNative.Rect menu, int shade, DesktopNative.Rect free)
+        {
+            var window = new DesktopNative.Rect
+            {
+                Left = Math.Max(free.Left, menu.Left - shade), Top = Math.Max(free.Top, menu.Top - shade),
+                Right = Math.Min(free.Right, menu.Right + shade), Bottom = Math.Min(free.Bottom, menu.Bottom + shade),
+            };
+            var room = new DesktopNative.Rect
+            {
+                Left = menu.Left - window.Left, Top = menu.Top - window.Top,
+                Right = window.Right - menu.Right, Bottom = window.Bottom - menu.Bottom,
+            };
+            return (window, room);
+        }
+
         private double Radius => TryFindResource("FlyoutCornerRadius") is CornerRadius r ? r.TopLeft : 0;
 
         private void ClipCorners(FrameworkElement layers)
@@ -240,7 +258,15 @@ namespace KillerShell.Desktop
                 _root.CornerRadius = new CornerRadius(Radius);
                 if (_root.Child is FrameworkElement layers) ClipCorners(layers);
                 int shade = (int)Math.Round(Shade * _scale);
-                x -= shade; y -= shade; wide += 2 * shade; high += 2 * shade;
+                // Its room stays on the screen and off the bar.
+                var free = screen;
+                if (shape.Edge == BarEdge.Left) free.Left = bar.Right;
+                else if (shape.Edge == BarEdge.Right) free.Right = bar.Left;
+                else if (shape.Edge == BarEdge.Top) free.Top = bar.Bottom;
+                else free.Bottom = bar.Top;
+                var (window, room) = ShadowRoom(new DesktopNative.Rect { Left = x, Top = y, Right = x + wide, Bottom = y + high }, shade, free);
+                _root.Margin = new Thickness(room.Left / _scale, room.Top / _scale, room.Right / _scale, room.Bottom / _scale);
+                x = window.Left; y = window.Top; wide = window.Width; high = window.Height;
             }
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
             UpdateLayout();
