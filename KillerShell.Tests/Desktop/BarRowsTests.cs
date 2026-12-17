@@ -30,6 +30,8 @@ public sealed class BarRowsTests
     }
 
     [Theory]
+    [InlineData(24, 16)]
+    [InlineData(28, 20)]
     [InlineData(32, 20)]
     [InlineData(40, 24)]
     [InlineData(56, 24)]

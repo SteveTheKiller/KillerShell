@@ -14,16 +14,17 @@ public sealed class BarShapeTests
     private static BarEdge Edge(string name) => (BarEdge)Enum.Parse(typeof(BarEdge), name);
 
     [Fact]
-    public void WithNothingSavedItIsTheBottomEdge()
-        => Assert.Equal(new BarShape(BarEdge.Bottom, 40), Read(null, null));
+    public void WithNothingSavedItIsAThirtyTwoPixelBarOnTheBottomEdge()
+        => Assert.Equal(new BarShape(BarEdge.Bottom, 32), Read(null, null));
 
     [Theory]
     [InlineData("Left", "64", "Left", 64)]
     [InlineData("Top", "32", "Top", 32)]
-    [InlineData("Right", "5", "Right", 32)]
+    [InlineData("Top", "24", "Top", 24)]
+    [InlineData("Right", "5", "Right", 24)]
     [InlineData("Right", "900", "Right", 72)]
-    [InlineData("7", "tall", "Bottom", 40)]
-    [InlineData("Middle", "", "Bottom", 40)]
+    [InlineData("7", "tall", "Bottom", 32)]
+    [InlineData("Middle", "", "Bottom", 32)]
     public void ADamagedSettingNeverBreaksTheBar(string edge, string size, string readEdge, int readSize)
         => Assert.Equal(new BarShape(Edge(readEdge), readSize), Read(edge, size));
 

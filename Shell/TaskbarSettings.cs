@@ -29,7 +29,7 @@ namespace KillerShell.Shell
             dlg.TaskbarSize.ValueChanged += (_, _) =>
             {
                 string size = ((int)dlg.TaskbarSize.Value).ToString(CultureInfo.InvariantCulture);
-                dlg.TaskbarSizeValue.Text = size;
+                dlg.TaskbarSizeValue.Text = size + " px";   // says what the number is: the bar's thickness
                 if (!_showingTaskbarRows) SaveShape(dlg, BarShape.SizeSetting, size);
             };
 
@@ -211,7 +211,7 @@ namespace KillerShell.Shell
 
             var shape = TaskbarMonitor(dlg) is { } monitor ? BarShape.Read(App.GetSetting, monitor) : BarShape.Read(App.GetSetting);
             dlg.TaskbarSize.Value = shape.Size;
-            dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture);
+            dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture) + " px";
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
 
             dlg.TaskbarAutoHide.IsChecked = shape.Hides;

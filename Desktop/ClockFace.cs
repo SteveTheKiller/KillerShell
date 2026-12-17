@@ -97,7 +97,7 @@ namespace KillerShell.Desktop
                     {
                         TextAlignment = TextAlignment.Center,
                         VerticalAlignment = VerticalAlignment.Center,
-                        FontSize = shape.Upright && shape.Size < BarShape.FirstSize ? 11 : shape.TextSize,
+                        FontSize = shape.Upright && shape.Size < 40 ? 11 : shape.TextSize,
                         Text = shape.Upright ? ClockFormats.Narrow(now, shape.ClockDate, shape.ClockTime) : BidiText.Date(whole),
                     };
                     if (FamilyOf(shape.ClockFont) is { } family) text.FontFamily = family;

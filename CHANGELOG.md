@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - App Settings and PC Settings list their pages down the left side, as tabs that open into the page, with one column of settings per page. PC Settings is no longer as wide as all its tabs put together, and its dropdowns and sliders are no wider than they need to be, but always wide enough to show the longest choice whole.
 - The taskbar's clock and its date and time formats have a Date and time tab of their own in App Settings.
+- The KillerShell taskbar starts at 32 pixels instead of 40 and can now go down to 24. App Settings calls the slider Taskbar size and shows the size in pixels.
 
 ## [1.8.0] - 2026-12-16
 

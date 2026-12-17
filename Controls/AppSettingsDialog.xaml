@@ -399,7 +399,7 @@
                                 <Slider x:Name="TaskbarSize" Grid.Column="1" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                                         AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
                                 <TextBlock x:Name="TaskbarSizeValue" Grid.Column="2" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
-                                           MinWidth="22" TextAlignment="Right"/>
+                                           MinWidth="40" TextAlignment="Right"/>
                                 <TextBlock Grid.Row="2" Text="{DynamicResource Str_Taskbar_Edge}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>

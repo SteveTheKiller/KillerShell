@@ -431,7 +431,7 @@
     <sys:String x:Key="Str_Color_Blue">Blue</sys:String>
     <sys:String x:Key="Str_Color_Purple">Purple</sys:String>
     <sys:String x:Key="Str_Color_Magenta">Magenta</sys:String>
-    <sys:String x:Key="Str_Taskbar_Size">Size</sys:String>
+    <sys:String x:Key="Str_Taskbar_Size">Taskbar size</sys:String>
     <sys:String x:Key="Str_Taskbar_Edge">Screen edge</sys:String>
     <sys:String x:Key="Str_Taskbar_Left">Left</sys:String>
     <sys:String x:Key="Str_Taskbar_Top">Top</sys:String>

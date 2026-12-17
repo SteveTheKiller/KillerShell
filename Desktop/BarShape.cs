@@ -28,7 +28,7 @@ namespace KillerShell.Desktop
         internal const string ClockStyleSetting = "TaskbarClockStyle", ClockFontSetting = "TaskbarClockFont",
             ClockColorSetting = "TaskbarClockColor", ClockSecondsSetting = "TaskbarClockSeconds";
         internal const string EdgeSetting = "TaskbarEdge", SizeSetting = "TaskbarSize", HidesSetting = "TaskbarAutoHide";
-        internal const int Smallest = 32, Largest = 72, Step = 4, FirstSize = 40;
+        internal const int Smallest = 24, Largest = 72, Step = 4, FirstSize = 32;
 
         /// <summary>"1" while each monitor's bar has a shape of its own.</summary>
         internal const string EachSetting = "TaskbarEachMonitor";
@@ -64,9 +64,9 @@ namespace KillerShell.Desktop
         internal bool Upright => Edge is BarEdge.Left or BarEdge.Right;
 
         /// <summary>The same for every button, whether its program is running or only pinned.</summary>
-        internal int IconSize => Size >= 60 ? 32 : Size >= 40 ? 24 : 20;
+        internal int IconSize => Size >= 60 ? 32 : Size >= 40 ? 24 : Size >= 28 ? 20 : 16;
 
-        internal double TextSize => Size >= 60 ? 14 : Size >= 48 ? 13 : 12;
+        internal double TextSize => Size >= 60 ? 14 : Size >= 48 ? 13 : Size >= 28 ? 12 : 11;
 
         /// <summary>The strip of <paramref name="room"/> along this edge.</summary>
         internal DesktopNative.Rect Strip(DesktopNative.Rect room, int thickness)
