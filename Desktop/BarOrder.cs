@@ -74,17 +74,17 @@ namespace KillerShell.Desktop
             return false;
         }
 
-        /// <summary>Whether the app in front on this screen fills it, as a game or a video does. One that fills the screen
+        /// <summary>The window of the app in front on this screen if it fills it, as a game or a video does. One that fills the screen
         /// behind other windows doesn't count: a remote desktop can lie over every screen all day.</summary>
-        internal static bool IsFilled(DesktopNative.Rect screen)
+        internal static IntPtr Filler(DesktopNative.Rect screen)
         {
-            bool filled = false;
+            var filler = IntPtr.Zero;
             EnumWindows((window, _) =>   // from front to back
             {
-                filled = Fills(window, screen);
-                return !filled && !IsAppOn(window, screen);
+                if (Fills(window, screen)) filler = window;
+                return filler == IntPtr.Zero && !IsAppOn(window, screen);
             }, IntPtr.Zero);
-            return filled;
+            return filler;
         }
 
         // A window kept above all others, such as a meter, doesn't say what is in use under it. Neither does an app's own dialog.

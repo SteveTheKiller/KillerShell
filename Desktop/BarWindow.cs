@@ -48,6 +48,7 @@ namespace KillerShell.Desktop
         // Windows said an app fills the screen, and the bar is behind one. The timer runs meanwhile.
         private readonly DispatcherTimer _behind = new() { Interval = TimeSpan.FromMilliseconds(500) };
         private bool _told, _under;
+        private IntPtr _filler;
         private DesktopNative.Rect _place;
         private double _out = 1, _from;
         private bool _wantOut = true;
@@ -247,7 +248,12 @@ namespace KillerShell.Desktop
         /// <summary>Goes behind everything while the app in front fills the screen, and comes back on top after.</summary>
         private void MakeWay()
         {
-            bool under = _told && BarOrder.IsFilled(DesktopNative.ScreenOf(_place));
+            var filler = _told ? BarOrder.Filler(DesktopNative.ScreenOf(_place)) : IntPtr.Zero;
+            // Windows doesn't always say when the app it named is gone. Once the window that filled the screen no longer
+            // does, it is, even if another window such as a remote desktop covers the screen as well.
+            if (_filler != IntPtr.Zero && filler != _filler) _told = false;
+            _filler = _told ? filler : IntPtr.Zero;
+            bool under = _told && filler != IntPtr.Zero;
             _behind.IsEnabled = under;
             if (under == _under) return;
             _under = under;
@@ -348,6 +354,7 @@ namespace KillerShell.Desktop
                     break;
                 case AppBarMessage when wParam.ToInt32() == DesktopNative.AbnFullScreenApp:
                     _told = lParam != IntPtr.Zero;
+                    _filler = IntPtr.Zero;   // a new app, or none
                     MakeWay();
                     if (_told) _behind.Start();   // the app may still be on its way to the front
                     else Raise();
