@@ -16,7 +16,7 @@ namespace KillerShell.Tools
         internal static Func<IWifiStore> Store { get; set; } = () => new WindowsWifi();
 
         private readonly CheckBox _on;
-        private readonly StackPanel _list = new(), _listCard, _noAdapter;
+        private readonly StackPanel _list = new(), _onCard, _listCard, _noAdapter;
         private readonly DispatcherTimer _again = new() { Interval = TimeSpan.FromSeconds(10) };
         private IWifiStore? _store;
         private string? _asking;   // the network whose password box is open
@@ -27,8 +27,9 @@ namespace KillerShell.Tools
             _on = Check("WifiOn", "Str_Pc_Wifi", on => Change(store => store.SetOn(on)));
             _noAdapter = Section(null, Note("Str_Pc_NoWifi"));
             _listCard = Section("Str_Pc_Networks", _list);
+            _onCard = Section(null, _on);
             var all = new StackPanel();
-            all.Children.Add(Section(null, _on));
+            all.Children.Add(_onCard);
             all.Children.Add(_noAdapter);
             all.Children.Add(_listCard);
             Children.Add(all);
@@ -68,7 +69,7 @@ namespace KillerShell.Tools
         private void Show(WifiState state)
         {
             _noAdapter.Visibility = Shown(state.On == null);
-            _on.Visibility = Shown(state.On != null);
+            _onCard.Visibility = Shown(state.On != null);
             Put(_on, state.On == true);
             _listCard.Visibility = Shown(state.On == true);
             if (_typing?.IsKeyboardFocusWithin == true && _asking != null) return;   // so a password being typed isn't taken away

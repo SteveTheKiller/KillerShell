@@ -18,21 +18,33 @@ namespace KillerShell.Services
         internal static Type Class(string name)
             => Type.GetType(string.Format(CultureInfo.InvariantCulture, "{0}, {1}, ContentType=WindowsRuntime", name, name.Substring(0, name.LastIndexOf('.'))), true)!;
 
-        /// <summary>Waits for an operation and gives its result, at most <paramref name="seconds"/> long.</summary>
+        /// <summary>Waits for an operation from <see cref="Call"/> or <see cref="Static"/> and gives its result, at most
+        /// <paramref name="seconds"/> long.</summary>
         internal static object? Wait(object operation, int seconds = 30)
         {
-            var kind = operation.GetType().GetInterfaces().First(face => face.IsGenericType && face.Name == "IAsyncOperation`1");
+            var pending = (Pending)operation;
             var task = (Task)AsTask.Single(m => m.IsGenericMethod && m.GetParameters()[0].ParameterType.Name == "IAsyncOperation`1")
-                .MakeGenericMethod(kind.GetGenericArguments()[0]).Invoke(null, [operation])!;
+                .MakeGenericMethod(pending.Result).Invoke(null, [pending.Operation])!;
             if (!task.Wait(TimeSpan.FromSeconds(seconds))) throw new TimeoutException();
             return task.GetType().GetProperty("Result")!.GetValue(task);
         }
 
         internal static object? Call(object target, string method, params object?[] arguments)
-            => target.GetType().GetMethods().First(m => m.Name == method && m.GetParameters().Length == arguments.Length).Invoke(target, arguments);
+            => Returned(target.GetType().GetMethods().First(m => m.Name == method && m.GetParameters().Length == arguments.Length), target, arguments);
 
         internal static object? Static(Type type, string method, params object?[] arguments)
-            => type.GetMethods(BindingFlags.Public | BindingFlags.Static).First(m => m.Name == method && m.GetParameters().Length == arguments.Length).Invoke(null, arguments);
+            => Returned(type.GetMethods(BindingFlags.Public | BindingFlags.Static).First(m => m.Name == method && m.GetParameters().Length == arguments.Length), null, arguments);
+
+        /// <summary>An operation comes back as a bare COM object with no interfaces to read its result type from,
+        /// so the type is taken from the method that returned it.</summary>
+        private static object? Returned(MethodInfo method, object? target, object?[] arguments)
+        {
+            object? result = method.Invoke(target, arguments);
+            var kind = method.ReturnType;
+            return result != null && kind.IsGenericType && kind.Name == "IAsyncOperation`1" ? new Pending(result, kind.GetGenericArguments()[0]) : result;
+        }
+
+        private sealed record Pending(object Operation, Type Result);
 
         internal static object? Get(object target, string property) => target.GetType().GetProperty(property)!.GetValue(target);
 

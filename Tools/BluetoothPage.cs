@@ -13,7 +13,7 @@ namespace KillerShell.Tools
         internal static Func<IBluetoothStore> Store { get; set; } = () => new WindowsBluetooth();
 
         private readonly CheckBox _on;
-        private readonly StackPanel _paired = new(), _nearby = new(), _pairedCard, _nearbyCard, _noRadio;
+        private readonly StackPanel _paired = new(), _nearby = new(), _onCard, _pairedCard, _nearbyCard, _noRadio;
         private readonly Button _look;
         private IBluetoothStore? _store;
         private bool _looked;
@@ -25,8 +25,9 @@ namespace KillerShell.Tools
             _noRadio = Section(null, Note("Str_Pc_NoBluetooth"));
             _pairedCard = Section("Str_Pc_MyDevices", _paired);
             _nearbyCard = Section("Str_Pc_Nearby", _nearby, Buttons(_look));
+            _onCard = Section(null, _on);
             var all = new StackPanel();
-            all.Children.Add(Section(null, _on));
+            all.Children.Add(_onCard);
             all.Children.Add(_noRadio);
             all.Children.Add(_pairedCard);
             all.Children.Add(_nearbyCard);
@@ -49,7 +50,7 @@ namespace KillerShell.Tools
         private void Show(BluetoothState state)
         {
             _noRadio.Visibility = Shown(state.On == null);
-            _on.Visibility = Shown(state.On != null);
+            _onCard.Visibility = Shown(state.On != null);
             Put(_on, state.On == true);
             _pairedCard.Visibility = Shown(state.On == true && state.Devices.Any(device => device.Paired));
             _nearbyCard.Visibility = Shown(state.On == true);

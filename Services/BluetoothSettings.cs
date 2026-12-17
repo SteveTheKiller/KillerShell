@@ -41,7 +41,7 @@ namespace KillerShell.Services
                             string name = (string)WinRt.Get(info, "Name")!;
                             string id = (string)WinRt.Get(info, "Id")!;
                             if (name.Length == 0 || devices.Any(device => device.Id == id)) continue;
-                            var properties = (IDictionary<string, object>)WinRt.Get(info, "Properties")!;
+                            var properties = (IReadOnlyDictionary<string, object>)WinRt.Get(info, "Properties")!;   // a read-only map in Windows
                             devices.Add(new(id, name, paired, properties.TryGetValue(Connected, out var yes) && yes is true));
                         }
             return new(on, [.. devices.OrderByDescending(device => device.Paired).ThenBy(device => device.Name, StringComparer.CurrentCultureIgnoreCase)]);
