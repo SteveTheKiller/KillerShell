@@ -74,12 +74,14 @@ namespace KillerShell.Tests.Services
         private Task<FileOpResult> CopyPausedPartway()
         {
             var partway = new ManualResetEventSlim();
-            var copy = Task.Run(() => Copy(progress =>
+            // A thread of its own: in the full suite every pool thread can be busy with other tests for longer than the
+            // wait below, and the copy would not start in time.
+            var copy = Task.Factory.StartNew(() => Copy(progress =>
             {
                 _seen.Enqueue(progress.BytesDone);
                 if (progress.BytesDone > 0 && !partway.IsSet) { _gate.Toggle(); partway.Set(); }
                 _gate.WaitWhilePaused(_stop.Token);
-            }));
+            }), CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             Assert.True(partway.Wait(20000));
             Assert.True(_gate.IsPaused);
             Assert.True(_seen.Last() < (long)Megabytes << 20);

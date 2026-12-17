@@ -11,6 +11,9 @@ using Xunit;
 
 namespace KillerShell.Tests.Shell;
 
+/// <summary>Uses the real clipboard, which any other program can hold open and which belongs to whoever is at the
+/// machine, so it runs with the window tests on SN01 or SN02.</summary>
+[Trait("Category", "Window")]
 public sealed class DriveNameCopyTests
 {
     [Fact]
