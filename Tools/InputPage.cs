@@ -18,6 +18,7 @@ namespace KillerShell.Tools
         private readonly StackPanel _padCard, _layoutRow;
         private IInputStore? _store;
         private InputState? _state;
+        private readonly TouchpadDraft _pad = new();
 
         internal InputPage()
         {
@@ -52,15 +53,15 @@ namespace KillerShell.Tools
 
         private void Change(Func<IInputStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
 
-        // The touchpad is set as a whole, so each switch starts from what is showing.
         private void Pad(Func<TouchpadState, TouchpadState> change)
         {
-            if (_state?.Touchpad is { } pad) Change(store => store.SetTouchpad(change(pad)));
+            if (_pad.Change(change) is { } pad) Change(store => store.SetTouchpad(pad));
         }
 
         private void Show(InputState state)
         {
             _state = state;
+            _pad.Shown(state.Touchpad);
             Put(_speed, state.PointerSpeed);
             Put(_lines, state.ScrollLines);
             Put(_swap, state.Swapped);
@@ -79,5 +80,20 @@ namespace KillerShell.Tools
             _layoutRow.Visibility = Shown(state.Layouts.Count > 1);
             Quietly(() => Fill(_layout, state.Layouts.Select(layout => (BidiText.Isolate(layout.Name)!, (object)layout.Id)), state.DefaultLayout));
         }
+    }
+
+    /// <summary>
+    /// The touchpad is written as a whole. Each switch builds on the last one asked for, since Windows' answer to the
+    /// first may still be on its way, and a switch built on the last read would put the first one back.
+    /// </summary>
+    internal sealed class TouchpadDraft
+    {
+        private TouchpadState? _wanted;
+
+        /// <summary>What Windows says now, which wins over anything asked for before it.</summary>
+        internal void Shown(TouchpadState? read) => _wanted = read;
+
+        /// <summary>The whole touchpad to write, or null with no touchpad read yet.</summary>
+        internal TouchpadState? Change(Func<TouchpadState, TouchpadState> change) => _wanted is { } pad ? _wanted = change(pad) : null;
     }
 }
