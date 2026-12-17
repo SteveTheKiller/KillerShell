@@ -8,6 +8,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - The Wi-Fi and Bluetooth pages in PC Settings show the radio, its networks and devices again instead of failing to read them.
+- The KillerShell menu has its rounded corners and shadow on PCs where Windows draws none, such as virtual machines without a graphics card and Windows 10.
 
 ### Changed
 - App Settings and PC Settings list their pages down the left side, as tabs that open into the page, with one column of settings per page. PC Settings is no longer as wide as all its tabs put together, and its dropdowns and sliders are no wider than they need to be, but always wide enough to show the longest choice whole.

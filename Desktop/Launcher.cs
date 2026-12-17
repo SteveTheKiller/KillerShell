@@ -12,6 +12,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Effects;
 using System.Windows.Threading;
 using KillerFamily.Controls;
 using KillerShell.Controls;
@@ -127,6 +128,16 @@ namespace KillerShell.Desktop
             layers.Children.Add(body);
             _root.Child = layers;
             Content = _root;
+            if (_ownFrame)
+            {
+                // Windows won't round or shade this window here, so it draws both itself: a see-through
+                // window with the menu inset by the shadow's room, its corners clipped to the theme's.
+                AllowsTransparency = true;
+                Background = Brushes.Transparent;
+                _root.Margin = new Thickness(Shade);
+                _root.Effect = new DropShadowEffect { BlurRadius = 16, ShadowDepth = 3, Direction = 270, Opacity = 0.55, Color = Colors.Black };
+                layers.SizeChanged += (_, _) => ClipCorners(layers);
+            }
 
             PreviewKeyDown += (_, e) => e.Handled = Press(e);
             PreviewTextInput += (_, e) =>
@@ -147,6 +158,23 @@ namespace KillerShell.Desktop
             DesktopNative.AddExtendedStyle(_handle, 0x80);   // no button of its own, and not in Alt+Tab
             DesktopNative.Cloak(_handle, true);
             Closed += (_, _) => _icons.Dispose();
+        }
+
+        /// <summary>The room the drawn shadow takes around the menu, in device-independent pixels.</summary>
+        private const double Shade = 12;
+
+        private readonly bool _ownFrame = DrawsOwnFrame(GraphicsHardware.Present, DesktopNative.IsWindows11);
+
+        /// <summary>Windows rounds a window and shades it only on Windows 11 with graphics hardware. In a
+        /// virtual machine or on Windows 10 the menu would be a flat square box, so it draws its own.</summary>
+        internal static bool DrawsOwnFrame(bool graphicsHardware, bool windows11) => !graphicsHardware || !windows11;
+
+        private double Radius => TryFindResource("FlyoutCornerRadius") is CornerRadius r ? r.TopLeft : 0;
+
+        private void ClipCorners(FrameworkElement layers)
+        {
+            double inner = Math.Max(0, Radius - 1);
+            layers.Clip = new RectangleGeometry(new Rect(0, 0, layers.ActualWidth, layers.ActualHeight), inner, inner);
         }
 
         /// <summary>One of the dialog's panes: its face, edge and shadow, with the grain and ink on it.</summary>
@@ -206,6 +234,14 @@ namespace KillerShell.Desktop
             int x = shape.Edge == BarEdge.Left ? bar.Right + gap : shape.Edge == BarEdge.Right ? bar.Left - gap - wide
                 : mirrored ? bar.Right - gap - wide : bar.Left + gap;
             int y = shape.Edge == BarEdge.Top ? bar.Bottom + gap : shape.Edge == BarEdge.Bottom ? bar.Top - gap - high : bar.Top + gap;
+            if (_ownFrame)
+            {
+                // The same menu in the same place, with the shadow's room around it. Corners follow the theme.
+                _root.CornerRadius = new CornerRadius(Radius);
+                if (_root.Child is FrameworkElement layers) ClipCorners(layers);
+                int shade = (int)Math.Round(Shade * _scale);
+                x -= shade; y -= shade; wide += 2 * shade; high += 2 * shade;
+            }
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
             UpdateLayout();
             IsUp = true;
