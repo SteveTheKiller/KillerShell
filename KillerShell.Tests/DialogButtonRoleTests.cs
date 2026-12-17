@@ -124,6 +124,9 @@ namespace KillerShell.Tests
                 if (file is "FileDialog.xaml" or "FolderPickerDialog.xaml") continue;
                 foreach (XElement row in XDocument.Load(path).Descendants().Where(e => e.Attribute("Grid.Row") != null))
                 {
+                    // Rows inside a box within the window's own border (a settings page in its pane) are the page's
+                    // layout, not the dialog's sides and body.
+                    if (row.Ancestors().Count(a => a.Name.LocalName == "PickerBorder") > 1) continue;
                     string[] m = ((string?)row.Attribute("Margin") ?? "").Split(',');
                     if (m.Length == 4 && m[0] == m[2] && double.TryParse(m[0], out double side) && side > 8)
                         wrong.Add($"{file}: a row sits {side} px from the sides");
