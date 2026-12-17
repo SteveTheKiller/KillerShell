@@ -11,7 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
 
 ### Added
-- App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick.
+- App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 
 ## [1.8.1] - 2026-12-17
 

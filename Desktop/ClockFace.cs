@@ -127,7 +127,7 @@ namespace KillerShell.Desktop
         {
             var rows = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             var lines = time.Split('\n');
-            double size = Math.Max(9, Sized(shape, height * (shape.Upright ? 0.24 : 0.42), height * (shape.Upright ? 0.3 : 0.7)));
+            double size = Math.Max(9, Sized(shape, height * (shape.Upright ? 0.36 : 0.6), height * (shape.Upright ? 0.42 : 0.7)));
             foreach (string line in lines)
             {
                 var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 1, 0, 1) };
