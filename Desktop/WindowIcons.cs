@@ -25,8 +25,16 @@ namespace KillerShell.Desktop
         {
             var thread = new Thread(() =>
             {
+                // One window's broken icon must not end the thread, or the process with it: the
+                // button keeps its placeholder and the next window still gets asked.
                 foreach (var (window, app, pixels, found) in _wanted.GetConsumingEnumerable())
-                    found(window == IntPtr.Zero || IsStoreFrame(window) && app.Known ? OfApp(app, pixels) : Find(window, pixels));
+                {
+                    ImageSource? icon = null;
+                    try { icon = window == IntPtr.Zero || IsStoreFrame(window) && app.Known ? OfApp(app, pixels) : Find(window, pixels); }
+                    catch (Exception) { }
+                    try { found(icon); }
+                    catch (Exception) { }
+                }
             }) { IsBackground = true, Name = "Taskbar icons" };
             thread.SetApartmentState(ApartmentState.STA);   // the shell's icon lookup expects one
             thread.Start();
