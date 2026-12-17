@@ -642,7 +642,7 @@ window.I18N["id"] = {
  "f_desk_t": "Bilah tugas &amp; desktop",
  "f_desk_d": "Aktifkan bilah tugas KillerShell dengan pratinjau jendela langsung, baki sistem, dan menu semua aplikasi di PC, di setiap monitor yang Anda pilih. Desktop KillerShell juga bisa menggantikan desktop Windows. Keduanya mati sampai Anda menyalakannya.",
  "f_pcset_t": "Pengaturan PC",
- "f_pcset_d": "Ubah monitor, suara, daya, jaringan, latar belakang, jam, program startup, dan aplikasi default di sebuah tab.",
+ "f_pcset_d": "Ubah monitor dan lampu malam, suara, daya, Wi-Fi, Bluetooth, jaringan, latar belakang dan mode gelap, mouse, keyboard dan touchpad, aksesibilitas, jam, program startup, dan aplikasi default dalam satu jendela.",
  "f_find_t": "Temukan alat apa pun",
  "f_find_d": "Tekan Ctrl+K dan ketik yang Anda butuhkan. Ia menemukan alat admin, terminal, editor teks, dan perintah jendela berdasarkan nama, termasuk nama yang dipakai Windows.",
  "hx_157": "Mengganti nama beberapa file<span class=\"kbd\">F2</span><span class=\"chev\">&#9656;</span>",
