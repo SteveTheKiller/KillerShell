@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Media;
 using KillerShell.Services;
 
 namespace KillerShell.Tools
@@ -102,6 +104,64 @@ namespace KillerShell.Tools
                 var item = new ComboBoxItem { Content = name, Tag = value };
                 box.Items.Add(item);
                 if (value.Equals(current)) box.SelectedItem = item;
+            }
+            Fit(box);
+        }
+
+        /// <summary>Makes a box as wide as its longest choice, so none is cut short when chosen and choosing one moves
+        /// nothing: in a row, the control column grows past its usual width for it; on its own, the box takes that width.</summary>
+        private static void Fit(ComboBox box)
+        {
+            if (!box.IsLoaded)
+            {
+                box.Loaded -= FitWhenLoaded;
+                box.Loaded += FitWhenLoaded;
+                return;
+            }
+            // What the box keeps for its padding, border and arrow, read off the laid-out box: the arrow's size is the theme's.
+            box.UpdateLayout();
+            var shown = Descendants(box).OfType<ContentPresenter>().FirstOrDefault(presenter => presenter.TemplatedParent == box);
+            if (shown == null || shown.ActualWidth <= 0) return;
+            double frame = box.ActualWidth - shown.ActualWidth;
+            // Measured as the box draws it: the window's Display text mode snaps glyphs to whole pixels.
+            var probe = new TextBlock
+            {
+                FontFamily = box.FontFamily, FontSize = box.FontSize, FontStyle = box.FontStyle, FontWeight = box.FontWeight,
+                FontStretch = box.FontStretch, FlowDirection = box.FlowDirection,
+            };
+            TextOptions.SetTextFormattingMode(probe, TextOptions.GetTextFormattingMode(box));
+            double longest = box.Items.OfType<ComboBoxItem>().Select(item => item.Content as string).Where(text => !string.IsNullOrEmpty(text))
+                .Select(text =>
+                {
+                    probe.Text = text;
+                    probe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                    return probe.DesiredSize.Width;
+                })
+                .DefaultIfEmpty(0).Max();
+            double need = Math.Ceiling(longest + frame + 1);
+            if (box.Parent is Grid row && row.ColumnDefinitions.Count > GetColumn(box))
+            {
+                var column = row.ColumnDefinitions[GetColumn(box)];
+                column.MaxWidth = Math.Max(ControlMaxWidth, need);
+                column.MinWidth = Math.Max(ControlMinWidth, need);
+            }
+            else box.Width = Math.Max(ControlMaxWidth, need);
+        }
+
+        private static void FitWhenLoaded(object sender, RoutedEventArgs e)
+        {
+            var box = (ComboBox)sender;
+            box.Loaded -= FitWhenLoaded;
+            Fit(box);
+        }
+
+        private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+            {
+                var child = VisualTreeHelper.GetChild(parent, i);
+                yield return child;
+                foreach (var below in Descendants(child)) yield return below;
             }
         }
 
@@ -254,8 +314,10 @@ namespace KillerShell.Tools
             return row;
         }
 
-        /// <summary>The widest a control in a row gets (Steve 2026-12-16: a dropdown holding "1:05 PM" ran 460 wide).</summary>
+        /// <summary>The widest a control in a row gets (Steve 2026-12-16: a dropdown holding "1:05 PM" ran 460 wide), unless a
+        /// dropdown's longest choice needs more (<see cref="Fit"/>).</summary>
         internal const double ControlMaxWidth = 300;
+        private const double ControlMinWidth = 200;
 
         /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
         protected static Grid Stacked(string key, FrameworkElement control)
@@ -267,8 +329,7 @@ namespace KillerShell.Tools
             ((TextBlock)row.Children[0]).Margin = new Thickness(0, 0, 0, 4);
             SetColumn(control, 0);
             SetRow(control, 1);
-            // A long choice such as a time zone gets room, but not the whole page.
-            control.MaxWidth = 2 * ControlMaxWidth;
+            // A long choice such as a time zone gets the room it needs (Fit), not the whole page.
             control.HorizontalAlignment = HorizontalAlignment.Left;
             return row;
         }
@@ -279,7 +340,7 @@ namespace KillerShell.Tools
             var row = new Grid { Margin = new Thickness(0, 4, 0, 4), MinHeight = 26 };
             row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             // The control is as wide as a control needs and no wider, at the row's right end; the name takes the rest.
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = 200, MaxWidth = ControlMaxWidth });
+            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = ControlMinWidth, MaxWidth = ControlMaxWidth });
             var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             AutomationProperties.SetName(control, name);

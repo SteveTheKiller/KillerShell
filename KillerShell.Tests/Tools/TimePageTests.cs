@@ -50,6 +50,9 @@ public static class TimePageScenario
         var dialog = MainWindow.PcSettingsWindow!;
         var page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Box()?.SelectedItem != null);
+        Views.Pump(200);
+        dialog.UpdateLayout();
+        double zoneWidth = Box()!.ActualWidth;
         Assert.Equal("Pacific Standard Time", Chosen());
         Assert.Empty(zones.Changes);
         // The name's first bracket jumped to its other end in a window that reads right to left.
@@ -62,6 +65,9 @@ public static class TimePageScenario
         Choose("Hawaiian Standard Time");
         ShellWindowFixture.PumpUntil(() => zones.Changes.Count == 1 && Chosen() == "Hawaiian Standard Time");
         Assert.Equal(["Hawaiian Standard Time"], zones.Changes);
+        // The box is as wide as its longest zone whichever is chosen, so choosing one moves nothing.
+        dialog.UpdateLayout();
+        Assert.Equal(zoneWidth, Box()!.ActualWidth);
 
         // One Windows refuses goes back to the zone in use, and the status line says so.
         zones.Refuses = true;
@@ -120,6 +126,27 @@ public static class TimePageScenario
         dialog.Width = dialog.MinWidth;
         Views.Pump(400);
         Views.Save((FrameworkElement)dialog.Content, "time-narrow");
+
+        // Every choice shows whole when it is chosen, even in the narrowest window, and choosing one moves nothing.
+        foreach (string id in new[] { "TimeZone", "DateFormat", "TimeFormat" })
+        {
+            var box = PowerPageScenario.Box(page, id)!;
+            dialog.UpdateLayout();
+            double width = box.ActualWidth;
+            foreach (object tag in box.Items.Cast<ComboBoxItem>().Select(item => item.Tag).ToArray())
+            {
+                box.SelectedItem = box.Items.Cast<ComboBoxItem>().Single(item => tag.Equals(item.Tag));
+                ShellWindowFixture.PumpUntil(() => tag.Equals((box.SelectedItem as ComboBoxItem)?.Tag));
+                Views.Pump(200);
+                dialog.UpdateLayout();
+                string text = (string)((ComboBoxItem)box.SelectedItem).Content;
+                var shown = MenuBarTabBlendScenario.Descendants<TextBlock>(box).Single(block => block.Text == text);
+                double room = shown.ActualWidth;
+                shown.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                Assert.True(shown.DesiredSize.Width <= room + 0.5, $"{id}: \"{text}\" is cut to {room:0} of {shown.DesiredSize.Width:0}.");
+                Assert.Equal((id, text, width), (id, text, box.ActualWidth));
+            }
+        }
 
         Button Button(string id) => MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => System.Windows.Automation.AutomationProperties.GetAutomationId(button) == id);
         TextBox Typed(string id) => MenuBarTabBlendScenario.Descendants<TextBox>(page).Single(box => System.Windows.Automation.AutomationProperties.GetAutomationId(box) == id);
