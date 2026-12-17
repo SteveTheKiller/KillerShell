@@ -113,21 +113,32 @@ namespace KillerShell.Shell
                 while (_findDevicesAgain)
                 {
                     _findDevicesAgain = false;
-                    found = await Task.Run(() => Devices.Devices());
+                    found = await AskDevices(Devices);
                 }
             }
-            catch (IOException) { }
             finally { _findingDevices = false; }
             if (found == null || found.SequenceEqual(_devices, StringComparer.OrdinalIgnoreCase)) return;
 
             _devices = found;
-            if (_treeOpen) LoadDriveRoots();   // FolderTree.cs
-            foreach (var pane in LivePanes().ToList())
+            // This runs from a timer as a device comes and goes, so nothing it meets may reach the dispatcher.
+            try
             {
-                if (pane.Active is not { IsBrowsing: true } tab) continue;
-                bool gone = DevicePath.Is(tab.CurrentFolder) && !found.Contains(DevicePath.Parts(tab.CurrentFolder)[0], StringComparer.OrdinalIgnoreCase);
-                if (gone || IsThisPc(tab.CurrentFolder)) await ListInPane(pane, ThisPc, keepSelection: !gone);   // Browse.cs
+                if (_treeOpen) LoadDriveRoots();   // FolderTree.cs
+                foreach (var pane in LivePanes().ToList())
+                {
+                    if (pane.Active is not { IsBrowsing: true } tab) continue;
+                    bool gone = DevicePath.Is(tab.CurrentFolder) && !found.Contains(DevicePath.Parts(tab.CurrentFolder)[0], StringComparer.OrdinalIgnoreCase);
+                    if (gone || IsThisPc(tab.CurrentFolder)) await ListInPane(pane, ThisPc, keepSelection: !gone);   // Browse.cs
+                }
             }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or COMException or InvalidOperationException) { }
+        }
+
+        /// <summary>What is plugged in, or null when the device layer fails: a phone pulled mid-question throws more than IOException.</summary>
+        internal static async Task<IReadOnlyList<string>?> AskDevices(IPortableDevices devices)
+        {
+            try { return await Task.Run(() => devices.Devices()); }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException or COMException or InvalidOperationException) { return null; }
         }
 
         // ── The card ─────────────────────────────────────────────
