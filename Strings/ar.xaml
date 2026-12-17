@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">تثبيت في المشغّل</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">إزالة التثبيت من المشغّل</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">نمط الساعة</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">حجم الساعة</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">صغير</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">متوسط</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">كبير</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">نص</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">عقارب</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

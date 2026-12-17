@@ -619,6 +619,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Aggiungi al launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Rimuovi dal launcher</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Stile dell’orologio</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Dimensione dell’orologio</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Piccola</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Media</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Grande</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Testo</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analogico</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

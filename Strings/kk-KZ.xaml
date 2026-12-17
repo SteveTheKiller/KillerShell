@@ -621,6 +621,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Іске қосқышқа бекіту</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Іске қосқыштан босату</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Сағат стилі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Сағат өлшемі</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Кіші</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Орташа</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Үлкен</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Мәтін</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Тілді</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

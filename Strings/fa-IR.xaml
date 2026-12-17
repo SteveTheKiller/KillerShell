@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">سنجاق کردن به لانچر</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">برداشتن سنجاق از لانچر</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">سبک ساعت</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">اندازه ساعت</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">کوچک</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">متوسط</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">بزرگ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">متن</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">عقربه‌ای</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

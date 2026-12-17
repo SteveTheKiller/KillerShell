@@ -491,6 +491,10 @@
     <sys:String x:Key="Str_Launcher_Pin">An den Launcher anheften</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Vom Launcher lösen</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Uhrenstil</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Uhrengröße</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Klein</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Mittel</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Groß</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

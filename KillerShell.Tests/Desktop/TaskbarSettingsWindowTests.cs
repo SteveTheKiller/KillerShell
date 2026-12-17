@@ -51,7 +51,7 @@ public static class TaskbarSettingsScenario
         StartupRegistration.RunKeyPath = Scratch;
         var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
-                BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting }
+                BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -72,7 +72,7 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarShape.HidesSetting, "0");
             App.SetSetting(BarShape.EachSetting, "0");
             App.SetSetting(BarScreens.AllWindowsSetting, "0");
-            foreach (string clock in new[] { BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting })
+            foreach (string clock in new[] { BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting })
                 App.SetSetting(clock, "");
 
             using var fixture = new ShellWindowFixture();
@@ -104,6 +104,14 @@ public static class TaskbarSettingsScenario
                 Assert.Equal((ClockFace.Led, "Yellow"), (App.GetSetting(BarShape.ClockStyleSetting), App.GetSetting(BarShape.ClockColorSetting)));
                 Assert.IsType<LedDigits>(dialog.TaskbarClockPreview.Child);
                 Assert.False(dialog.TaskbarClockFont.IsEnabled);   // LED draws its own digits
+                // Medium is chosen until another size is, and the preview grows with the clock.
+                Assert.Equal("", ((ComboBoxItem)dialog.TaskbarClockSize.SelectedItem).Tag);
+                double medium = ((LedDigits)dialog.TaskbarClockPreview.Child).DigitHeight;
+                dialog.TaskbarClockSize.SelectedIndex = 2;
+                Assert.Equal("Large", App.GetSetting(BarShape.ClockSizeSetting));
+                Assert.True(((LedDigits)dialog.TaskbarClockPreview.Child).DigitHeight > medium, "The preview didn't grow with the clock.");
+                dialog.TaskbarClockSize.SelectedIndex = 1;
+                Assert.Equal("", App.GetSetting(BarShape.ClockSizeSetting));
                 dialog.TaskbarClockStyle.SelectedIndex = 0;
                 dialog.TaskbarClockColor.SelectedIndex = 0;
                 dialog.TaskbarSize.Value = 64;

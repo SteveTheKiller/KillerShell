@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">런처에 고정</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">런처에서 제거</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">시계 스타일</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">시계 크기</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">작게</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">보통</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">크게</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">텍스트</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">아날로그</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

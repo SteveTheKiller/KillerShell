@@ -65,6 +65,8 @@ namespace KillerShell.Shell
             // The clock's face, font and color. Each name is shown in what it picks, so the list is its own preview.
             foreach (string style in ClockFace.Styles)
                 dlg.TaskbarClockStyle.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (style.Length == 0 ? "Text" : style == ClockFace.Led ? "Led" : style)), Tag = style });
+            foreach (var (value, _) in ClockFace.Sizes)
+                dlg.TaskbarClockSize.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (value.Length == 0 ? "Medium" : value)), Tag = value });
             foreach (var (value, name, _) in ClockFace.Fonts)
             {
                 var item = new ComboBoxItem { Content = value.Length == 0 ? Loc("Str_Taskbar_ClockTheme") : name, Tag = value };
@@ -99,6 +101,7 @@ namespace KillerShell.Shell
                 dlg.TaskbarClockColor.Items.Add(item);
             }
             Picks(dlg.TaskbarClockStyle, BarShape.ClockStyleSetting, () => ShowClockPreview(dlg));
+            Picks(dlg.TaskbarClockSize, BarShape.ClockSizeSetting, () => ShowClockPreview(dlg));
             Picks(dlg.TaskbarClockFont, BarShape.ClockFontSetting, () => ShowClockPreview(dlg));
             Picks(dlg.TaskbarClockColor, BarShape.ClockColorSetting, () => ShowClockPreview(dlg));
             // The preview keeps time while the page is open.
@@ -226,6 +229,7 @@ namespace KillerShell.Shell
             Choose(dlg.TaskbarDate, shape.ClockDate);
             Choose(dlg.TaskbarTime, shape.ClockTime);
             Choose(dlg.TaskbarClockStyle, shape.ClockStyle);
+            Choose(dlg.TaskbarClockSize, shape.ClockSize);
             Choose(dlg.TaskbarClockFont, shape.ClockFont);
             Choose(dlg.TaskbarClockColor, shape.ClockColor);
             dlg.TaskbarClockSeconds.IsChecked = shape.ClockSeconds;

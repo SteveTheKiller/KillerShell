@@ -37,6 +37,17 @@ namespace KillerShell.Desktop
             ("Teal", "#1FB8B0"), ("Blue", "#3D8BFF"), ("Purple", "#9B5CE0"), ("Magenta", "#E83CC8"), ("White", "#FFFFFF"), ("Gray", "#A0A0A0"),
         ];
 
+        /// <summary>Size choices by setting value, and how much each scales the face. Empty is medium.</summary>
+        internal static readonly (string Value, double Scale)[] Sizes = [("Small", 0.8), ("", 1), ("Large", 1.4)];
+
+        /// <summary>A measure <paramref name="normal"/> at medium, scaled by the clock's size. Bigger stops at
+        /// <paramref name="most"/>, the room across the bar, but never below medium.</summary>
+        private static double Sized(BarShape shape, double normal, double most)
+        {
+            double scale = Sizes.FirstOrDefault(s => s.Value == shape.ClockSize).Scale is > 0 and var found ? found : 1;
+            return scale <= 1 ? normal * scale : Math.Max(normal, Math.Min(normal * scale, most));
+        }
+
         internal static FontFamily? FamilyOf(string font)
             => Fonts.FirstOrDefault(f => f.Value == font) is { Family.Length: > 0 } found
                 ? new FontFamily(new Uri("pack://application:,,,/"), found.Family.StartsWith("/", StringComparison.Ordinal) ? "." + found.Family.Substring("/KillerShell;component".Length) : found.Family)
@@ -73,18 +84,19 @@ namespace KillerShell.Desktop
             switch (shape.ClockStyle)
             {
                 case Analog:
-                    var dial = new AnalogDial { Time = now, Seconds = shape.ClockSeconds, Width = height, Height = height };
+                    double across = Sized(shape, height, height);   // the dial fills the bar already
+                    var dial = new AnalogDial { Time = now, Seconds = shape.ClockSeconds, Width = across, Height = across };
                     Paint(dial, AnalogDial.InkProperty, shape.ClockColor);
                     if (shape.Upright) return dial;
                     // Beside a level bar's dial there is room for the date.
-                    var date = new TextBlock { Text = BidiText.Date(now.ToString(shape.ClockDate.Length > 0 ? shape.ClockDate : CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture)), FontSize = shape.TextSize, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
+                    var date = new TextBlock { Text = BidiText.Date(now.ToString(shape.ClockDate.Length > 0 ? shape.ClockDate : CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture)), FontSize = Sized(shape, shape.TextSize, height * 0.75), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
                     Paint(date, TextBlock.ForegroundProperty, shape.ClockColor);
                     var both = new StackPanel { Orientation = Orientation.Horizontal };
                     both.Children.Add(dial);
                     both.Children.Add(date);
                     return both;
                 case Led:
-                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = Math.Max(10, height * (shape.Upright ? 0.3 : 0.6)) };
+                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = Math.Max(10, Sized(shape, height * (shape.Upright ? 0.3 : 0.6), height * (shape.Upright ? 0.36 : 0.85))) };
                     Paint(led, LedDigits.InkProperty, shape.ClockColor);
                     return led;
                 case Flip:
@@ -97,12 +109,13 @@ namespace KillerShell.Desktop
                     {
                         TextAlignment = TextAlignment.Center,
                         VerticalAlignment = VerticalAlignment.Center,
-                        FontSize = shape.Upright && shape.Size < 40 ? 11 : shape.TextSize,
+                        FontSize = Math.Max(9, Sized(shape, shape.Upright && shape.Size < 40 ? 11 : shape.TextSize, height * (shape.Upright ? 0.36 : 0.75))),
                         Text = shape.Upright ? ClockFormats.Narrow(now, shape.ClockDate, shape.ClockTime) : BidiText.Date(whole),
                     };
                     if (FamilyOf(shape.ClockFont) is { } family) text.FontFamily = family;
                     Paint(text, TextBlock.ForegroundProperty, shape.ClockColor);
-                    return text;
+                    // A thin upright bar is narrower than the date: the text shrinks to fit across it.
+                    return shape.Upright ? new Viewbox { Child = text, StretchDirection = StretchDirection.DownOnly, MaxWidth = Math.Max(1, shape.Size - 4) } : text;
             }
         }
 
@@ -114,7 +127,7 @@ namespace KillerShell.Desktop
         {
             var rows = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
             var lines = time.Split('\n');
-            double size = Math.Max(9, height * (shape.Upright ? 0.24 : 0.42));
+            double size = Math.Max(9, Sized(shape, height * (shape.Upright ? 0.24 : 0.42), height * (shape.Upright ? 0.3 : 0.7)));
             foreach (string line in lines)
             {
                 var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 1, 0, 1) };

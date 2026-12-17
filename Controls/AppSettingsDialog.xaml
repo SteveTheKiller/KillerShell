@@ -437,6 +437,7 @@
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
                                     <RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="4"/><RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
                                 <TextBlock Grid.Row="0" Style="{StaticResource SettingsIcon}" Text="&#xE787;"/>
                                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Str_Pc_DateFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
@@ -450,13 +451,17 @@
                                 <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockStyle}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="TaskbarClockStyle" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockStyle}"/>
-                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE8D2;"/>
-                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockFont}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarClockFont" Grid.Row="6" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE740;"/>
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockSize}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockSize" Grid.Row="6" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockSize}"/>
+                                <TextBlock Grid.Row="8" Style="{StaticResource SettingsIcon}" Text="&#xE8D2;"/>
+                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockFont}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockFont" Grid.Row="8" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockFont}"/>
-                                <TextBlock Grid.Row="8" Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
-                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockColor}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarClockColor" Grid.Row="8" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                <TextBlock Grid.Row="10" Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
+                                <TextBlock Grid.Row="10" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockColor}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockColor" Grid.Row="10" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockColor}"/>
                             </Grid>
                             <CheckBox x:Name="TaskbarClockSeconds" icons:AppSettingsDialog.TabGlyph="&#xE916;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">

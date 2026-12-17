@@ -30,6 +30,10 @@ public sealed class BarTrayWindowTests
     [Fact]
     public Task EveryClockFaceFitsTheBar()
         => RuntimeComponentProcess.Run(nameof(BarClockScenario), 120000);
+
+    [Fact]
+    public Task EveryClockSizeFitsTheBar()
+        => RuntimeComponentProcess.Run(nameof(BarClockSizeScenario), 480000);
 }
 
 /// <summary>Every clock face (Desktop/ClockFace.cs), level and upright, in the real bar. With KILLERSHELL_UI_EVIDENCE
@@ -56,6 +60,49 @@ public static class BarClockScenario
                     Assert.False(string.IsNullOrEmpty(AutomationProperties.GetName(clock)), name);
                     BarTrayScenario.Save(clock, name);
                 });
+    }
+}
+
+/// <summary>Every clock face at every size (ClockFace.Sizes) on thin and thick bars, level and upright.</summary>
+public static class BarClockSizeScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        var screen = DesktopNative.Screens().First(s => s.IsMain);
+        var status = new TrayStatus(new SoundState("Speakers", 40, false), new NetworkState(NetworkKind.Wireless, true, "Home network"), null);
+        ThemeManager.Apply(Theme.TrashPolka);
+
+        // Each size on the thinnest bar, the one a bar starts at and the thickest. A large clock grows only as far as the bar.
+        foreach (string style in ClockFace.Styles)
+            foreach (var (size, _) in ClockFace.Sizes)
+                foreach (int thickness in new[] { BarShape.Smallest, BarShape.FirstSize, BarShape.Largest })
+                    foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Left })
+                        BarTrayScenario.Open(screen, new BarShape(edge, thickness) { ClockStyle = style, ClockSize = size, ClockSeconds = true }, status, bar =>
+                        {
+                            var clock = BarTrayScenario.Find(bar, "BarClock");
+                            var content = (FrameworkElement)bar.Content;
+                            var place = clock.TransformToAncestor(content).TransformBounds(new Rect(clock.RenderSize));
+                            var face = (FrameworkElement)clock.Content;
+                            var drawn = face.TransformToAncestor(content).TransformBounds(new Rect(face.RenderSize));
+                            string name = $"clock-size-{(style.Length == 0 ? "text" : style)}-{(size.Length == 0 ? "medium" : size)}-{edge}-{thickness}".ToLowerInvariant();
+                            Assert.True(new Rect(content.RenderSize).Contains(place), $"{name}: the clock is at {place} in {content.RenderSize}.");
+                            Assert.True(new Rect(content.RenderSize).Contains(drawn), $"{name}: the face is at {drawn} in {content.RenderSize}.");
+                            if (thickness == BarShape.FirstSize && edge == BarEdge.Bottom) BarTrayScenario.Save(clock, name);
+                        });
+
+        // At the size a bar starts at, a large face is bigger than a medium one, and a small one smaller.
+        foreach (string style in new[] { ClockFace.Text, ClockFace.Led, ClockFace.Flip })
+        {
+            double Tall(string size)
+            {
+                var face = ClockFace.Build(new BarShape(BarEdge.Bottom, BarShape.FirstSize) { ClockStyle = style, ClockSize = size }, new DateTime(2026, 12, 17, 11, 35, 0), BarShape.FirstSize - 10);
+                face.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                return face.DesiredSize.Height;
+            }
+            Assert.True(Tall("Small") < Tall("") && Tall("") < Tall("Large"), $"{style}: small {Tall("Small")}, medium {Tall("")}, large {Tall("Large")}.");
+        }
     }
 }
 
@@ -169,6 +216,25 @@ public static class BarTrayScenario
         }
         Pump(1500);
         Assert.True(OnTop(), "The app that filled the screen is gone, and the bar stayed behind the windows.");
+
+        // A screenshot tool's picture of the screen goes over a remote desktop that fills it too. Windows says the picture
+        // fills the screen and doesn't say when it is gone, and it never said so of the remote desktop.
+        Say(full: false);
+        using (var remote = new HwndSource(new HwndSourceParameters("remote desktop") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+        {
+            ToFront(remote);
+            Pump(1500);
+            Assert.True(OnTop(), "Windows never said the remote desktop fills the screen, and the bar went behind it.");
+            using (var picture = new HwndSource(new HwndSourceParameters("screenshot") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+            {
+                ToFront(picture);
+                Say(full: true);
+                Pump(1500);
+                Assert.False(OnTop(), "The bar came back over the screenshot tool's picture.");
+            }
+            Pump(1500);
+            Assert.True(OnTop(), "The screenshot tool's picture is gone, and the bar stayed behind the remote desktop.");
+        }
     }
 
     // Windows opens a background program's window behind the one in use. Above all others and back again ends up in front.

@@ -4,6 +4,15 @@ All notable changes to KillerShell are documented here.
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.8.2] - Unreleased
+
+### Fixed
+- The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
+- On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
+
+### Added
+- App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick.
+
 ## [1.8.1] - 2026-12-17
 
 1.8.1 moves the settings tabs down the left side, makes the taskbar smaller by default, and brings back the Wi-Fi and Bluetooth pages.

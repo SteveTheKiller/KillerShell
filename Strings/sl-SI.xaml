@@ -580,6 +580,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Pripni v zaganjalnik</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odpni iz zaganjalnika</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Slog ure</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Velikost ure</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Majhna</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Srednja</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Velika</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Besedilo</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analogna</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

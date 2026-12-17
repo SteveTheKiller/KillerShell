@@ -24,9 +24,12 @@ namespace KillerShell.Desktop
         internal string ClockColor { get; init; } = "";
         internal bool ClockSeconds { get; init; }
 
+        /// <summary>How big the clock is (ClockFace.Sizes), empty for medium.</summary>
+        internal string ClockSize { get; init; } = "";
+
         internal const string NamesSetting = "TaskbarNames", DateSetting = "TaskbarClockDate", TimeSetting = "TaskbarClockTime";
         internal const string ClockStyleSetting = "TaskbarClockStyle", ClockFontSetting = "TaskbarClockFont",
-            ClockColorSetting = "TaskbarClockColor", ClockSecondsSetting = "TaskbarClockSeconds";
+            ClockColorSetting = "TaskbarClockColor", ClockSecondsSetting = "TaskbarClockSeconds", ClockSizeSetting = "TaskbarClockSize";
         internal const string EdgeSetting = "TaskbarEdge", SizeSetting = "TaskbarSize", HidesSetting = "TaskbarAutoHide";
         internal const int Smallest = 24, Largest = 72, Step = 4, FirstSize = 32;
 
@@ -58,6 +61,7 @@ namespace KillerShell.Desktop
             ClockFont = saved(ClockFontSetting) ?? "",
             ClockColor = saved(ClockColorSetting) ?? "",
             ClockSeconds = saved(ClockSecondsSetting) == "1",
+            ClockSize = saved(ClockSizeSetting) is { } clockSize && ClockFace.Sizes.Any(s => s.Value == clockSize) ? clockSize : "",
         };
 
         /// <summary>On the left or right edge, where there is only room for the windows' icons.</summary>

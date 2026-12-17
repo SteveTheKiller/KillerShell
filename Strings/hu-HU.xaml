@@ -637,6 +637,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Rögzítés az indítóba</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Rögzítés feloldása az indítóból</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Óra stílusa</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Óra mérete</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Kicsi</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Közepes</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Nagy</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Szöveg</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Mutatós</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

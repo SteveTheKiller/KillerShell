@@ -637,6 +637,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Закріпити в лаунчері</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від лаунчера</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль годинника</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Розмір годинника</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Малий</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Середній</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Великий</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Текст</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Стрілковий</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

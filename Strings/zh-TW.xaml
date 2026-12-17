@@ -491,6 +491,10 @@
     <sys:String x:Key="Str_Launcher_Pin">釘選到啟動器</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">從啟動器取消釘選</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">時鐘樣式</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">時鐘大小</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">小</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">中</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">大</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">文字</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">指針</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

@@ -491,6 +491,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Épingler au lanceur</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Détacher du lanceur</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Style de l’horloge</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Taille de l’horloge</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Petite</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Moyenne</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Grande</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Texte</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analogique</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

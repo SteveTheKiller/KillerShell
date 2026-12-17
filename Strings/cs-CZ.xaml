@@ -546,6 +546,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Připnout do spouštěče</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odepnout ze spouštěče</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Styl hodin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Velikost hodin</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Malá</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Střední</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Velká</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Ručičky</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

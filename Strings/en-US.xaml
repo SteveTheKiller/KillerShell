@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Unpin">Unpin from launcher</sys:String>
     <!-- The taskbar clock's faces (Desktop/ClockFace.cs) -->
     <sys:String x:Key="Str_Taskbar_ClockStyle">Clock style</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Clock size</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Small</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Medium</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Large</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Text</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

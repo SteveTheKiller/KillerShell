@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">लॉन्चर में पिन करें</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">लॉन्चर से अनपिन करें</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">घड़ी की शैली</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">घड़ी का आकार</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">छोटा</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">मध्यम</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">बड़ा</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">टेक्स्ट</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">एनालॉग</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

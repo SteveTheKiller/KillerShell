@@ -491,6 +491,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Başlatıcıya sabitle</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Başlatıcıdan kaldır</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Saat stili</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Saat boyutu</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Küçük</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Orta</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Büyük</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Metin</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">لانچر پر پن کریں</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">لانچر سے ان پن کریں</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">گھڑی کا انداز</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">گھڑی کا سائز</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">چھوٹا</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">درمیانہ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">بڑا</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">متن</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">اینالاگ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

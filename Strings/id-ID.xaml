@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Sematkan ke peluncur</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Lepas sematan dari peluncur</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Gaya jam</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Ukuran jam</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Kecil</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Sedang</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Besar</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Teks</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

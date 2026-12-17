@@ -637,6 +637,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Fest til appstarteren</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Løsne fra appstarteren</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Klokkestil</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Klokkestørrelse</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Liten</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Middels</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Stor</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Tekst</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Analog</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

@@ -638,6 +638,10 @@
     <sys:String x:Key="Str_Launcher_Pin">הצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">סגנון השעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">גודל השעון</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">קטן</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">בינוני</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">גדול</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">טקסט</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">מחוגים</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

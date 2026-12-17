@@ -546,6 +546,10 @@
     <sys:String x:Key="Str_Launcher_Pin">ランチャーにピン留めする</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ランチャーからピン留めを外す</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">時計のスタイル</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">時計のサイズ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">小</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">中</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">大</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">テキスト</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">アナログ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>

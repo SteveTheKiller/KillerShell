@@ -618,6 +618,10 @@
     <sys:String x:Key="Str_Launcher_Pin">Ghim vào trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Kiểu đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSize">Cỡ đồng hồ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockSmall">Nhỏ</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockMedium">Vừa</sys:String>
+    <sys:String x:Key="Str_Taskbar_ClockLarge">Lớn</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockText">Chữ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockAnalog">Kim</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockLed">LED</sys:String>
