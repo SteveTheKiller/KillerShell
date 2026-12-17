@@ -27,7 +27,7 @@ namespace KillerShell.Controls
             RadioButton? before = null;
             foreach (var page in Settings.Pages)
             {
-                var tab = new RadioButton { GroupName = "PcSettingsTabs", Style = (Style)FindResource("SettingsTab"), MinWidth = 0 };
+                var tab = new RadioButton { GroupName = "PcSettingsTabs", Style = (Style)FindResource("SettingsSideTab") };
                 tab.SetResourceReference(ContentControl.ContentProperty, page.NameKey);
                 tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, page.NameKey);
                 AppSettingsDialog.SetTabGlyph(tab, ((char)page.Glyph).ToString());
@@ -38,18 +38,9 @@ namespace KillerShell.Controls
                     Settings.Open(id);
                 };
                 SettingsTabs.Children.Add(tab);
-                // Each tab's Tag is the tab after it, which drops this one's divider while it is open.
-                if (before != null) before.Tag = tab;
+                // Each tab's Tag is the tab above it, which drops this one's divider while that one is open.
+                tab.Tag = before;
                 before = tab;
-            }
-            // Where each tab's foot curves into the pane. The first stands on the pane's side and has no curve there.
-            foreach (RadioButton tab in SettingsTabs.Children)
-            {
-                tab.ApplyTemplate();
-                var face = (TabSurfaceBorder)tab.Template.FindName("Face", tab);
-                face.FootEdge = SettingsPane;
-                face.FootShade = TabsShadow;
-                face.FlareLeft = tab != SettingsTabs.Children[0];
             }
             Settings.PageChanged += ShowTab;
             ShowTab();
@@ -61,15 +52,6 @@ namespace KillerShell.Controls
                 if (Settings.Pages[i] == Settings.Page) ((RadioButton)SettingsTabs.Children[i]).IsChecked = true;
         }
 
-        // The window is never narrower than its row of tabs, whose names are longer in some languages.
-        private void FitTabs()
-        {
-            SettingsTabs.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            double edges = ActualWidth > 0 ? ActualWidth - SettingsPane.ActualWidth : 48;
-            MinWidth = Math.Max(640, Math.Ceiling(SettingsTabs.DesiredSize.Width + edges));
-            if (Width < MinWidth) Width = MinWidth;
-        }
-
         private void Windows_Click(object sender, RoutedEventArgs e) => ShellOpen.Open("ms-settings:" + Settings.Page.WindowsPage);
 
         internal PcSettingsDialog()
@@ -78,7 +60,6 @@ namespace KillerShell.Controls
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             BuildTabs();
             Body.Child = Settings;
-            ContentRendered += (_, _) => FitTabs();
             Settings.ReportStatus = key => Status.SetResourceReference(System.Windows.Controls.TextBlock.TextProperty, key);
             SourceInitialized += (_, _) =>
             {
@@ -91,7 +72,6 @@ namespace KillerShell.Controls
         internal void Relocalize()
         {
             Settings.Relocalize();
-            Dispatcher.BeginInvoke(new Action(FitTabs), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();

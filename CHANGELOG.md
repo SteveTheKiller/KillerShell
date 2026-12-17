@@ -7,7 +7,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [1.8.1] - Unreleased
 
 ### Changed
-- The taskbar's clock and its date and time formats have a Date and time tab of their own in App Settings, and the Taskbar tab's two columns are even again.
+- App Settings and PC Settings list their pages down the left side, as tabs that open into the page, with one column of settings per page. PC Settings is no longer as wide as all its tabs put together.
+- The taskbar's clock and its date and time formats have a Date and time tab of their own in App Settings.
 
 ## [1.8.0] - 2026-12-16
 

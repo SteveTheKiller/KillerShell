@@ -18,15 +18,6 @@ namespace KillerShell.Controls
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             SourceInitialized += (_, _) => Shell.MainWindow.ApplyThemeBorder(this);
             DangerPaint.Apply(ClearDataButton);
-            // Where each tab's foot curves into the pane. The first stands on the pane's side and has no curve there.
-            foreach (var tab in SettingsTabs.Children.OfType<RadioButton>())
-            {
-                tab.ApplyTemplate();
-                var face = (TabSurfaceBorder)tab.Template.FindName("Face", tab);
-                face.FootEdge = SettingsPane;
-                face.FootShade = TabsShadow;
-                face.FlareLeft = tab != GeneralTab;
-            }
             // Ctrl+, closes the window it opened, like Escape.
             PreviewKeyDown += (_, e) =>
             {

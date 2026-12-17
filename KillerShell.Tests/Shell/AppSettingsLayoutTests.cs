@@ -42,7 +42,7 @@ namespace KillerShell.Tests.Shell
         public void BoxesFollowTheFamilyDialogSpacing()
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            Assert.Equal("640", (string?)dialog.Root!.Attribute("Width"));
+            Assert.Equal("720", (string?)dialog.Root!.Attribute("Width"));
             Assert.Equal("Height", (string?)dialog.Root!.Attribute("SizeToContent"));
 
             XElement check = Assert.Single(dialog.Descendants(), e => e.Name.LocalName == "Style"
@@ -58,8 +58,13 @@ namespace KillerShell.Tests.Shell
             // A SettingsRule line (the null entries) splits each column into its groups.
             Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", null, "DesktopBox", "TaskbarAllWindows", null, "TaskbarWinKey", "TaskbarWinR" });
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.
-            Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarClockSeconds", "TaskbarSameAccent", "TaskbarAccents",
+            Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarSameAccent", "TaskbarAccents",
                 null, "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
+            // The clock has a tab of its own (Steve 2026-12-16): the choices, then the clock as the bar will show it.
+            Stack(dialog, new[] { "ClockRows", "TaskbarClockSeconds" });
+            Assert.Equal("ClockPage", (string?)Named(dialog, "TaskbarClockPreview").Parent!.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml")));
+            foreach (string clock in new[] { "TaskbarDate", "TaskbarTime", "TaskbarClockStyle", "TaskbarClockFont", "TaskbarClockColor" })
+                Assert.Same(Named(dialog, "ClockRows"), Named(dialog, clock).Parent);
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
@@ -68,9 +73,12 @@ namespace KillerShell.Tests.Shell
 
             XElement body = Named(dialog, "SettingsBody");
             Assert.Equal("8,6,8,8", (string?)body.Attribute("Margin"));
-            foreach (string split in new[] { "GeneralPage", "TaskbarOptions" })
-                Assert.Equal(new[] { "*", "4", "*" }, Named(dialog, split).Elements().Where(e => e.Name.LocalName == "Grid.ColumnDefinitions")
-                    .Elements().Select(c => (string?)c.Attribute("Width")));
+            // One column of settings per page beside the tabs down the left (Steve 2026-12-16), never two side by side.
+            foreach (string page in new[] { "GeneralPage", "TaskbarOptions", "ClockPage" })
+            {
+                Assert.DoesNotContain(Named(dialog, page).Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
+                Assert.Equal(2, Named(dialog, page).Elements().Where(e => e.Name.LocalName == "Grid.RowDefinitions").Elements().Count());
+            }
 
             // Both buttons stay put under every tab.
             XElement clear = Named(dialog, "ClearDataButton");
@@ -89,17 +97,19 @@ namespace KillerShell.Tests.Shell
         [Theory]
         [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
         [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
+        [InlineData("ClockTab", "ClockPage", "Str_Pc_Time", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
         [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
         public void EachTabOpensItsOwnPage(string tabName, string pageName, string label, string holds)
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
             XElement tab = Named(dialog, tabName);
-            Assert.Equal("{StaticResource SettingsTab}", (string?)tab.Attribute("Style"));
+            Assert.Equal("{StaticResource SettingsSideTab}", (string?)tab.Attribute("Style"));
+            Assert.Equal("1", (string?)Named(dialog, "SettingsPane").Attribute("Grid.Column"));
             Assert.Same(Named(dialog, "SettingsTabs"), tab.Parent);
             Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
             Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
             Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
-            Assert.Equal(3, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
+            Assert.Equal(4, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
 
             XElement page = Named(dialog, pageName);
             XElement pane = Named(dialog, "SettingsPane");

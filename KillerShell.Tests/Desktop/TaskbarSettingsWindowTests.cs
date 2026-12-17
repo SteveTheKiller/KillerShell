@@ -233,8 +233,9 @@ public static class TaskbarSettingsScenario
                 {
                     LocaleManager.Apply(locale);
                     dialog.UpdateLayout();
-                    Assert.True(dialog.SettingsTabs.ActualWidth <= dialog.SettingsPane.ActualWidth - 8,
-                        $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide on a pane of {dialog.SettingsPane.ActualWidth:0}.");
+                    // The tabs stand down the left and widen for long names; the page beside them keeps room for its rows.
+                    Assert.True(dialog.SettingsPane.ActualWidth >= 400,
+                        $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide, leaving a page of {dialog.SettingsPane.ActualWidth:0}.");
                 }
             });
         }
@@ -249,7 +250,7 @@ public static class TaskbarSettingsScenario
         // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
-        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.AssociationsTab };
+        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.ClockTab, dialog.AssociationsTab };
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
         foreach (var open in tabs)
         {
@@ -311,7 +312,7 @@ public static class TaskbarSettingsScenario
         var size = new Size(dialog.ActualWidth, dialog.ActualHeight);
         var body = dialog.SettingsBody;
         var tabs = new (RadioButton Tab, FrameworkElement Page)[]
-            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage) };
+            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.ClockTab, dialog.ClockPage) };
         Assert.True(dialog.GeneralPage.IsVisible, name + ": it opens on General.");
         foreach (var (tab, page) in tabs)
         {

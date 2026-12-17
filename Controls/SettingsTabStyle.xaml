@@ -132,4 +132,117 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- The same tab down the left side of the page (Steve 2026-12-16). The open tab is the page's own face and ink,
+             rounded on the left and open on the right where it runs into the page over the page's left line, with a curve
+             above and below carrying its outline into that line, as the top tab's foot does. Its title has the top tab's
+             fading line under it. Closed tabs are see-through with a divider above, fading out to the left. Drawn upright,
+             not turned, so the open tab's ink is the page's ink with no seam. The dialog gives each tab the one ABOVE it
+             as its Tag; the first tab, with none, stands on the page's top edge and has no curve or divider above. -->
+        <Style x:Key="SettingsSideTab" TargetType="RadioButton">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <Border x:Name="Divider" Height="1" VerticalAlignment="Top" Margin="0,0,1,0" IsHitTestVisible="False"
+                                    Background="{DynamicResource PaneBorderBrush}">
+                                <Border.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#FF000000" Offset="0.75"/>
+                                    </LinearGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
+                            <!-- The open tab's face: the page's ink and grain, then its outline over them. -->
+                            <Grid x:Name="Face" Visibility="Collapsed" IsHitTestVisible="False">
+                                <Border CornerRadius="8,0,0,8" Background="{DynamicResource ContentPaneBrush}"
+                                        icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                                <Border CornerRadius="8,0,0,8" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                <Border CornerRadius="8,0,0,8" BorderThickness="1,1,0,1" BorderBrush="{DynamicResource PaneBorderBrush}"/>
+                            </Grid>
+                            <!-- The curves above and below, from the tab's outline into the page's left line. Each box is the
+                                 corner beside the tab, the page's face inside the curve. -->
+                            <Grid x:Name="TopEar" Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-8,0,0"
+                                  Visibility="Collapsed" IsHitTestVisible="False">
+                                <Grid.Clip><PathGeometry Figures="M9,0 L9,9 L0,9 A9,9 0 0 0 9,0 Z"/></Grid.Clip>
+                                <Border Background="{DynamicResource ContentPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                                <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                <Path Data="M0,8.5 A8.5,8.5 0 0 0 8.5,0" Stroke="{DynamicResource PaneBorderBrush}" StrokeThickness="1"/>
+                            </Grid>
+                            <Grid x:Name="BottomEar" Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,-8"
+                                  Visibility="Collapsed" IsHitTestVisible="False">
+                                <Grid.Clip><PathGeometry Figures="M9,9 L9,0 L0,0 A9,9 0 0 1 9,9 Z"/></Grid.Clip>
+                                <Border Background="{DynamicResource ContentPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
+                                <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                <Path Data="M0,0.5 A8.5,8.5 0 0 1 8.5,9" Stroke="{DynamicResource PaneBorderBrush}" StrokeThickness="1"/>
+                            </Grid>
+                            <Grid HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,8,2">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"
+                                               FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <ContentPresenter VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="-4,0,-4,-4"
+                                        Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
+                                    <Border.OpacityMask>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                            <GradientStop Color="#00000000" Offset="0"/>
+                                            <GradientStop Color="#FF000000" Offset="0.3"/>
+                                            <GradientStop Color="#FF000000" Offset="0.7"/>
+                                            <GradientStop Color="#00000000" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.OpacityMask>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <DataTrigger Binding="{Binding Path=Tag, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
+                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <!-- Under the open tab, this one's divider is the open tab's outline. -->
+                            <DataTrigger Binding="{Binding Path=Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
+                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Panel.ZIndex" Value="1"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="Face" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="TopEar" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="BottomEar" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource TabActiveRingBrush}"/>
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="Tag" Value="{x:Null}"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
+                            </MultiTrigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="IsKeyboardFocused" Value="True"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            </MultiTrigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 </ResourceDictionary>

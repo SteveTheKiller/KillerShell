@@ -203,6 +203,8 @@ namespace KillerShell.Shell
             AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
             dlg.TaskbarOptions.IsEnabled = on;
             dlg.TaskbarOptions.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
+            dlg.ClockPage.IsEnabled = on;                 // the clock is the KillerShell taskbar's
+            dlg.ClockPage.Opacity = on ? 1 : 0.4;
             ShowTaskbarScreens(dlg);
             dlg.TaskbarHideWindows.IsChecked = App.GetSetting(WindowsTaskbar.Setting) == "1";
             ShowWindowsTaskbarRow(dlg);

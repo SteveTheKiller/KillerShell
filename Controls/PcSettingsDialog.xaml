@@ -7,7 +7,7 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - PC Settings" Width="900" Height="680" MinWidth="640" MinHeight="440"
+        Title="KillerShell - PC Settings" Width="900" Height="560" MinWidth="640" MinHeight="480"
         WindowStartupLocation="CenterOwner" WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize"
         Background="Transparent" FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
@@ -85,20 +85,21 @@
                      background under the pane. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
-                    <!-- The strip lies over the pane, which tucks a row under it, so the open tab covers the pane's
-                         top line. The shadow is the main window's, rising from the pane between the tabs. -->
-                    <Grid Panel.ZIndex="20">
+                    <!-- The tabs stand down the pane's left side, which tucks a column under them, so the open tab covers
+                         the pane's left line. The shadow is the main window's, cast from the pane across the tabs. -->
+                    <Grid Grid.Row="1" Panel.ZIndex="20">
                         <Border x:Name="TabsShadow" IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}">
                             <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#00000000" Offset="0"/>
-                                    <GradientStop Color="#00000000" Offset="0.45"/>
+                                    <GradientStop Color="#00000000" Offset="0.6"/>
                                     <GradientStop Color="#59000000" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Border.OpacityMask>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                     <GradientStop Color="#00FFFFFF" Offset="0"/>
                                     <GradientStop Color="#FFFFFFFF" Offset="0.06"/>
                                     <GradientStop Color="#FFFFFFFF" Offset="0.94"/>
@@ -106,25 +107,25 @@
                                 </LinearGradientBrush>
                             </Border.OpacityMask>
                         </Border>
-                        <StackPanel x:Name="SettingsTabs" Orientation="Horizontal" HorizontalAlignment="Left"/>
+                        <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180"/>
                     </Grid>
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
                     <Border x:Name="RetroPane" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
 
-                    <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Background="{DynamicResource ContentPaneBrush}"
+                    <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentPaneBrush}"
                                          BorderBrush="{DynamicResource PaneEdgeBrush}" Effect="{DynamicResource PaneShadowEffect}">
                     <picker:PickerBorder.Style>
                         <Style TargetType="picker:PickerBorder">
-                            <Setter Property="Margin" Value="0,-1,0,0"/>
+                            <Setter Property="Margin" Value="-1,0,0,0"/>
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="CornerRadius" Value="8,8,6,6"/>
                             <Style.Triggers>
-                                <!-- The first tab runs straight down into the pane's side. -->
+                                <!-- The first tab runs straight across into the pane's top. -->
                                 <DataTrigger Binding="{Binding FirstTabOpen, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
                                     <Setter Property="CornerRadius" Value="0,8,6,6"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding Visibility, ElementName=RetroPane}" Value="Visible">
-                                    <Setter Property="Margin" Value="0,-2,0,0"/>
+                                    <Setter Property="Margin" Value="-2,0,0,0"/>
                                     <Setter Property="BorderThickness" Value="0"/>
                                     <Setter Property="CornerRadius" Value="0"/>
                                 </DataTrigger>
@@ -145,7 +146,7 @@
                     </Grid>
                     </picker:PickerBorder>
 
-                    <DockPanel Grid.Row="2" Margin="0,8,0,0">
+                    <DockPanel Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
                         <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Btn_Close}" Click="Close_Click"
                                 Style="{StaticResource OutlineButton}" MinWidth="80" IsDefault="True" IsCancel="True"/>
                         <Button DockPanel.Dock="Left" x:Name="WindowsButton" Content="{DynamicResource Str_Pc_OpenWindows}"

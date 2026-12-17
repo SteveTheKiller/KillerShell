@@ -5,7 +5,7 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - App Settings" Width="640" SizeToContent="Height" WindowStartupLocation="CenterOwner"
+        Title="KillerShell - App Settings" Width="720" SizeToContent="Height" WindowStartupLocation="CenterOwner"
         WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent" ShowInTaskbar="False"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
@@ -139,20 +139,21 @@
                      background under the pane. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
 
-                    <!-- The strip lies over the pane, which tucks a row under it, so the open tab covers the pane's
-                         top line. The shadow is the main window's, rising from the pane between the tabs. -->
-                    <Grid Panel.ZIndex="20">
+                    <!-- The tabs stand down the pane's left side, which tucks a column under them, so the open tab covers
+                         the pane's left line. The shadow is the main window's, cast from the pane across the tabs. -->
+                    <Grid Grid.Row="1" Panel.ZIndex="20" VerticalAlignment="Stretch">
                         <Border x:Name="TabsShadow" IsHitTestVisible="False" Opacity="{DynamicResource BarShadowOpacity}">
                             <Border.Background>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                     <GradientStop Color="#00000000" Offset="0"/>
-                                    <GradientStop Color="#00000000" Offset="0.45"/>
+                                    <GradientStop Color="#00000000" Offset="0.6"/>
                                     <GradientStop Color="#59000000" Offset="1"/>
                                 </LinearGradientBrush>
                             </Border.Background>
                             <Border.OpacityMask>
-                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                     <GradientStop Color="#00FFFFFF" Offset="0"/>
                                     <GradientStop Color="#FFFFFFFF" Offset="0.06"/>
                                     <GradientStop Color="#FFFFFFFF" Offset="0.94"/>
@@ -160,35 +161,38 @@
                                 </LinearGradientBrush>
                             </Border.OpacityMask>
                         </Border>
-                        <!-- Each tab's Tag is the tab after it, which drops this one's divider while it is open. -->
-                        <StackPanel x:Name="SettingsTabs" Orientation="Horizontal" HorizontalAlignment="Left">
-                            <RadioButton x:Name="GeneralTab" GroupName="SettingsTabs" IsChecked="True" Style="{StaticResource SettingsTab}"
-                                         Content="{DynamicResource Str_Settings_General}" icons:AppSettingsDialog.TabGlyph="&#xE713;"
-                                         Tag="{Binding ElementName=TaskbarTab}"/>
-                            <RadioButton x:Name="TaskbarTab" GroupName="SettingsTabs" Style="{StaticResource SettingsTab}"
+                        <!-- Each tab's Tag is the tab above it, which drops this one's divider while that one is open. -->
+                        <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="160">
+                            <RadioButton x:Name="GeneralTab" GroupName="SettingsTabs" IsChecked="True" Style="{StaticResource SettingsSideTab}"
+                                         Content="{DynamicResource Str_Settings_General}" icons:AppSettingsDialog.TabGlyph="&#xE713;"/>
+                            <RadioButton x:Name="TaskbarTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Taskbar}" icons:AppSettingsDialog.TabGlyph="&#xE90E;"
-                                         Tag="{Binding ElementName=AssociationsTab}"/>
-                            <RadioButton x:Name="AssociationsTab" GroupName="SettingsTabs" Style="{StaticResource SettingsTab}"
-                                         Content="{DynamicResource Str_Settings_Associations}" icons:AppSettingsDialog.TabGlyph="&#xE8A5;"/>
+                                         Tag="{Binding ElementName=GeneralTab}"/>
+                            <RadioButton x:Name="ClockTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
+                                         Content="{DynamicResource Str_Pc_Time}" icons:AppSettingsDialog.TabGlyph="&#xE823;"
+                                         Tag="{Binding ElementName=TaskbarTab}"/>
+                            <RadioButton x:Name="AssociationsTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
+                                         Content="{DynamicResource Str_Settings_Associations}" icons:AppSettingsDialog.TabGlyph="&#xE8A5;"
+                                         Tag="{Binding ElementName=ClockTab}"/>
                         </StackPanel>
                     </Grid>
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
                     <Border x:Name="RetroPane" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
 
-                    <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Background="{DynamicResource ContentPaneBrush}"
+                    <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentPaneBrush}"
                                          BorderBrush="{DynamicResource PaneEdgeBrush}" Effect="{DynamicResource PaneShadowEffect}">
                     <picker:PickerBorder.Style>
                         <Style TargetType="picker:PickerBorder">
-                            <Setter Property="Margin" Value="0,-1,0,0"/>
+                            <Setter Property="Margin" Value="-1,0,0,0"/>
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="CornerRadius" Value="8,8,6,6"/>
                             <Style.Triggers>
-                                <!-- The first tab runs straight down into the pane's side. -->
+                                <!-- The first tab runs straight across into the pane's top. -->
                                 <DataTrigger Binding="{Binding IsChecked, ElementName=GeneralTab}" Value="True">
                                     <Setter Property="CornerRadius" Value="0,8,6,6"/>
                                 </DataTrigger>
                                 <DataTrigger Binding="{Binding Visibility, ElementName=RetroPane}" Value="Visible">
-                                    <Setter Property="Margin" Value="0,-2,0,0"/>
+                                    <Setter Property="Margin" Value="-2,0,0,0"/>
                                     <Setter Property="BorderThickness" Value="0"/>
                                     <Setter Property="CornerRadius" Value="0"/>
                                 </DataTrigger>
@@ -217,11 +221,7 @@
                                 </Style.Triggers>
                             </Style>
                         </Grid.Style>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="4"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                         <StackPanel>
                         <StackPanel Orientation="Horizontal" Margin="4,0,0,6">
                                 <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE9E9;"/>
@@ -259,7 +259,7 @@
                         </StackPanel>
                         </StackPanel>
 
-                        <StackPanel Grid.Column="2">
+                        <StackPanel Grid.Row="1" Margin="0,12,0,0">
                         <StackPanel Orientation="Horizontal" Margin="4,0,0,6">
                                 <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE7E8;"/>
                                 <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}" Margin="0" VerticalAlignment="Center"/>
@@ -333,11 +333,7 @@
                             </CheckBox>
                             <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
                             <Grid x:Name="TaskbarOptions" Margin="20,0,0,0">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="4"/>
-                                <ColumnDefinition Width="*"/>
-                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                             <StackPanel>
                             <StackPanel x:Name="TaskbarScreens"/>
                             <!-- Works only with a KillerShell taskbar on the main monitor (Desktop/WindowsTaskbar.cs). -->
@@ -360,7 +356,7 @@
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinR}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>
-                            <StackPanel Grid.Column="2">
+                            <StackPanel Grid.Row="1" Margin="0,12,0,0">
                             <CheckBox x:Name="TaskbarTray" icons:AppSettingsDialog.TabGlyph="&#xE70E;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Tray}" TextWrapping="Wrap"/>
                             </CheckBox>
@@ -376,43 +372,11 @@
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
-                                    <RowDefinition Height="4"/><RowDefinition Height="Auto"/>
-                                </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Style="{StaticResource SettingsIcon}" Text="&#xE771;"/>
-                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Str_Settings_Theme}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarTheme" Grid.Row="0" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE771;"/>
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Str_Settings_Theme}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarTheme" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Settings_Theme}"/>
-                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE787;"/>
-                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Pc_DateFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarDate" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Pc_DateFormat}"/>
-                                <TextBlock Grid.Row="4" Style="{StaticResource SettingsIcon}" Text="&#xE823;"/>
-                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Pc_TimeFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarTime" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Pc_TimeFormat}"/>
-                                <!-- The clock's face, font and color (Desktop/ClockFace.cs), shown as the bar will have it. -->
-                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE916;"/>
-                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockStyle}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarClockStyle" Grid.Row="6" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockStyle}"/>
-                                <TextBlock Grid.Row="8" Style="{StaticResource SettingsIcon}" Text="&#xE8D2;"/>
-                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockFont}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarClockFont" Grid.Row="8" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockFont}"/>
-                                <TextBlock Grid.Row="10" Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
-                                <TextBlock Grid.Row="10" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockColor}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
-                                <ComboBox x:Name="TaskbarClockColor" Grid.Row="10" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
-                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockColor}"/>
-                                <Border x:Name="TaskbarClockPreview" Grid.Row="12" Grid.Column="2" Height="48" HorizontalAlignment="Left" MinWidth="120" Padding="10,0"
-                                        Background="{DynamicResource FooterBackgroundBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
-                                        AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockPreview}"/>
                             </Grid>
-                            <CheckBox x:Name="TaskbarClockSeconds" icons:AppSettingsDialog.TabGlyph="&#xE916;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
-                                <TextBlock Text="{DynamicResource Str_Taskbar_ClockSeconds}" TextWrapping="Wrap"/>
-                            </CheckBox>
                             <CheckBox x:Name="TaskbarSameAccent" icons:AppSettingsDialog.TabGlyph="&#xE790;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameAccent}" TextWrapping="Wrap"/>
                             </CheckBox>
@@ -447,6 +411,62 @@
                             </Grid>
                         </StackPanel>
                     </Grid>
+
+                    <!-- The KillerShell taskbar's clock: its date and time formats and its face (Desktop/ClockFace.cs). The
+                         choices on the left, and on the right the clock as the bar will have it. Gray with the taskbar off,
+                         as the Taskbar tab's options are (Shell/TaskbarSettings.cs). -->
+                    <Grid x:Name="ClockPage">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=ClockTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <StackPanel>
+                            <Grid x:Name="ClockRows" Margin="4,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Grid.Row="0" Style="{StaticResource SettingsIcon}" Text="&#xE787;"/>
+                                <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Str_Pc_DateFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarDate" Grid.Row="0" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Pc_DateFormat}"/>
+                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE823;"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Pc_TimeFormat}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarTime" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Pc_TimeFormat}"/>
+                                <TextBlock Grid.Row="4" Style="{StaticResource SettingsIcon}" Text="&#xE916;"/>
+                                <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockStyle}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockStyle" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockStyle}"/>
+                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE8D2;"/>
+                                <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockFont}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockFont" Grid.Row="6" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockFont}"/>
+                                <TextBlock Grid.Row="8" Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
+                                <TextBlock Grid.Row="8" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockColor}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarClockColor" Grid.Row="8" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockColor}"/>
+                            </Grid>
+                            <CheckBox x:Name="TaskbarClockSeconds" icons:AppSettingsDialog.TabGlyph="&#xE916;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_ClockSeconds}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                        </StackPanel>
+                        <Border x:Name="TaskbarClockPreview" Grid.Row="1" Height="64" Margin="4,12,4,4" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" Padding="12,0"
+                                Background="{DynamicResource FooterBackgroundBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockPreview}"/>
+                    </Grid>
                     </Grid>
                     </Grid>
                     </picker:PickerBorder>
@@ -454,10 +474,10 @@
                     <!-- Clear all Data, the window's one destructive action, is a button in the danger red
                          (AppSettingsDialog.xaml.cs paints it), away from Close. It still asks before it
                          deletes anything. -->
-                    <Button x:Name="ClearDataButton" Grid.Row="2" Margin="0,8,0,0"
+                    <Button x:Name="ClearDataButton" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0"
                             Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
                             MinWidth="80" HorizontalAlignment="Left" IsDefault="False"/>
-                    <Button Grid.Row="2" Margin="0,8,0,0"
+                    <Button Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0"
                             Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
                             MinWidth="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
                 </Grid>
