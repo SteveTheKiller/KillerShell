@@ -172,7 +172,8 @@ jobs:
 
           # komac also copies the previous locale manifest, so the description stays at whatever an
           # old release said. Fill both description fields with the nuspec's one-line summary, and
-          # drop the dual-pane tag, which stopped being true when panes became tiles in 1.8.0.
+          # swap the dual-pane tag, which stopped being true when panes became tiles in 1.8.0, for split-view. A
+          # swap, never a drop: winget's validator flags a version with fewer tags than the published one.
           [xml]$spec = Get-Content (Join-Path $env:GITHUB_WORKSPACE 'choco\killershell.nuspec') -Raw
           $summary = $spec.package.metadata.summary.Trim()
           if ($summary.Length -gt 256) { Write-Error "The nuspec summary is longer than WinGet's 256-character ShortDescription"; exit 1 }
@@ -181,7 +182,7 @@ jobs:
           $loc = (Get-Content $locale -Raw) -replace '\r\n', "`n"
           $loc = [regex]::Replace($loc, '(?m)^ShortDescription:[^\n]*', { param($m) "ShortDescription: '" + $summary.Replace("'", "''") + "'" })
           $loc = [regex]::Replace($loc, '(?m)^Description:[^\n]*\n(?:(?:[ \t]+[^\n]*)?\n)*?(?=[A-Za-z])', { param($m) "Description: '" + $summary.Replace("'", "''") + "'`n" })
-          $loc = $loc -replace '(?m)^- dual-pane\n', ''
+          $loc = $loc -replace '(?m)^- dual-pane$', '- split-view'
           Set-Content $locale $loc -NoNewline -Encoding utf8
           Select-String -Path $locale -Pattern '^(ShortDescription|Description):'
 
