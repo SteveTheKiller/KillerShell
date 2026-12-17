@@ -146,13 +146,19 @@ namespace KillerShell.Tools
                 // Room for the longest choice when the row has it, but never so much that the setting's name is pushed out.
                 column.MinWidth = Math.Max(ControlMinWidth, Math.Min(need, ControlMaxWidth));
             }
-            else box.Width = Math.Max(ControlMaxWidth, need);
+            else
+            {
+                box.Width = Math.Max(ControlMaxWidth, need);
+                // A choice wider than the page still stops at the page's edge, where the box trims it.
+                if (box.Parent is FrameworkElement holder)
+                    box.SetBinding(MaxWidthProperty, new System.Windows.Data.Binding(nameof(ActualWidth)) { Source = holder });
+            }
         }
 
         protected PcPage()
         {
             // A theme's drop button has its own width, so a theme chosen while the page is open fits the boxes again.
-            Loaded += (_, _) => ThemeManager.ThemeChanged += FitAgain;
+            Loaded += (_, _) => { ThemeManager.ThemeChanged -= FitAgain; ThemeManager.ThemeChanged += FitAgain; };
             Unloaded += (_, _) => ThemeManager.ThemeChanged -= FitAgain;
         }
 

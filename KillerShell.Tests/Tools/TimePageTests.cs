@@ -23,6 +23,9 @@ public sealed class TimePageTests
     [Fact]
     public Task TheTimePageShowsTheClockAndSetsTheZone() => RuntimeComponentProcess.Run(nameof(TimePageScenario), 120000);
 
+    [Fact]
+    public Task AZoneNameWiderThanThePageKeepsTheBoxOnThePage() => RuntimeComponentProcess.Run(nameof(TimePageLongZoneScenario), 60000);
+
     [ChangesWindowsFact]
     public Task AFormatChosenOnThePageReachesWindowsAndTheClocks() => RuntimeComponentProcess.Run(nameof(RealClockFormatScenario), 60000);
 
@@ -225,6 +228,36 @@ public static class TimePageScenario
             if (!Refuses) _current = id;
             return !Refuses;
         }
+    }
+}
+
+/// <summary>A time zone whose name is wider than the page in the narrowest window: the box grows to the page's
+/// edge and no further, rather than running off it.</summary>
+public static class TimePageLongZoneScenario
+{
+    public static void Run()
+    {
+        TimePage.Zones = () => new LongZones();
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        fixture.Window.OpenPcSettings("time");
+        var dialog = MainWindow.PcSettingsWindow!;
+        dialog.Width = dialog.MinWidth;
+        var page = dialog.Settings.Page;
+        ShellWindowFixture.PumpUntil(() => PowerPageScenario.Box(page, "TimeZone")?.SelectedItem != null);
+        Views.Pump(400);
+        dialog.UpdateLayout();
+        var box = PowerPageScenario.Box(page, "TimeZone")!;
+        var row = (FrameworkElement)box.Parent;
+        double right = box.TranslatePoint(new Point(box.ActualWidth, 0), row).X;
+        Assert.True(box.ActualWidth > 0 && right <= row.ActualWidth + 0.5, $"The box ends at {right:0} on a row {row.ActualWidth:0} wide.");
+    }
+
+    private sealed class LongZones : ITimeZones
+    {
+        public IReadOnlyList<TimeZoneChoice> All() => [new("Long", "(UTC+08:00) " + string.Join(", ", Enumerable.Repeat("Beijing, Chongqing, Hong Kong, Urumqi", 4)))];
+        public string Current() => "Long";
+        public bool Set(string id) => true;
     }
 }
 
