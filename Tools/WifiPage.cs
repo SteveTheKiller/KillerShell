@@ -33,9 +33,22 @@ namespace KillerShell.Tools
             all.Children.Add(_listCard);
             Children.Add(all);
             // Networks come and go, so the list is read again while the page is in view.
-            _again.Tick += (_, _) => { if (_asking == null) Refresh(); };
-            IsVisibleChanged += (_, _) => { if (IsVisible && !Closed) _again.Start(); else _again.Stop(); };
+            _again.Tick += (_, _) =>
+            {
+                (bool refresh, _asking) = OnTick(_asking, _typing?.IsKeyboardFocusWithin == true);
+                if (refresh) Refresh();
+            };
+            IsVisibleChanged += (_, _) =>
+            {
+                if (IsVisible && !Closed) _again.Start();
+                else { _again.Stop(); _asking = null; }   // a password box left open stays behind with the page
+            };
         }
+
+        /// <summary>What the timer does: refresh, unless a password is being typed. A password box the user walked away
+        /// from closes, or the list would never be read again.</summary>
+        internal static (bool Refresh, string? Asking) OnTick(string? asking, bool typing)
+            => asking != null && typing ? (false, asking) : (true, null);
 
         internal override string Id => "wifi";
         internal override string NameKey => "Str_Pc_Wifi";
