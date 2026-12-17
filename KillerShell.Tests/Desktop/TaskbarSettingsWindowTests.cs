@@ -242,8 +242,8 @@ public static class TaskbarSettingsScenario
     }
 
     /// <summary>
-    /// The pane's top line runs under the closed tabs and breaks under the open one. It is looked at without grain, which
-    /// is noise on purpose, and at the display scales in use.
+    /// The tabs stand down the pane's left side: its left line runs beside the closed tabs and breaks beside the open one.
+    /// It is looked at without grain, which is noise on purpose, and at the display scales in use.
     /// </summary>
     private static void CheckJoins(AppSettingsDialog dialog, string name)
     {
@@ -255,14 +255,7 @@ public static class TaskbarSettingsScenario
         foreach (var open in tabs)
         {
             open.IsChecked = true;
-            dialog.UpdateLayout();
-            // Trash Polka's artwork is put together on another thread and painted when it is ready.
-            do
-            {
-                dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
-                ThemeMotif.FinishComposes();
-                dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
-            } while (ThemeMotif.ComposesPending > 0);
+            Settle(dialog);
             Save(dialog, name + "-" + open.Name.ToLowerInvariant());
             dialog.Resources["GrainOpacity"] = 0.0;
             dialog.UpdateLayout();
@@ -270,30 +263,70 @@ public static class TaskbarSettingsScenario
             {
                 var picture = Picture(dialog, scale);
                 if (scale > 1) Write(picture, $"{name}-{open.Name}-{scale * 100:0}".ToLowerInvariant());
-                int line = (int)Math.Round((Top(dialog.SettingsPane, root) + offset.Y) * scale), face = line + (int)(5 * scale);
+                int line = (int)Math.Round((Left(dialog.SettingsPane, root) + offset.X) * scale), face = line + (int)(5 * scale);
                 foreach (var tab in tabs)
                 {
                     Rect at = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
-                    int middle = (int)((offset.X + at.Left + at.Width / 2) * scale);
-                    // Under a closed tab the edge may round up a row, so the look starts on the background above it.
+                    // Rows clear of the tab's own top and bottom outline.
+                    int middle = (int)((offset.Y + at.Top + at.Height / 2) * scale);
+                    // Beside a closed tab the edge may round over a column, so the look starts on the background left of it.
                     int first = tab == open ? line : line - 2;
-                    int step = Enumerable.Range(middle - 12, 24).Max(x => Enumerable.Range(first, face - first)
-                        .Max(y => Distance(Pixel(picture, x, y), Pixel(picture, x, face))));
+                    int step = Enumerable.Range(middle - 12, 24).Max(y => Enumerable.Range(first, face - first)
+                        .Max(x => Distance(Pixel(picture, x, y), Pixel(picture, face, y))));
                     string state = $"{name}, {open.Name} open, {scale:P0}";
                     // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels.
                     int seam = scale > 1 ? 8 : 3;
                     if (inked && tab == open)
                     {
-                        // The artwork crosses the join, so a seam is most of the columns changing on one row.
+                        // The artwork crosses the join and may draw its own line along it, so the tab is held against the
+                        // page's own artwork in the tab's last columns, clear of its title. Both are pinned to the window.
                         seam = 12;
-                        step = Enumerable.Range(line, face - line).Max(y => Enumerable.Range(middle - 50, 100)
-                            .Select(x => Distance(Pixel(picture, x, y), Pixel(picture, x, y + 1))).OrderBy(d => d).ElementAt(50));
+                        var page = PageUnderTabs(dialog, scale);
+                        step = Enumerable.Range(middle - 8, 16).Max(y => Enumerable.Range(line - 3, 3)
+                            .Max(x => Distance(Pixel(picture, x, y), Pixel(page, x, y))));
                     }
                     if (tab == open) Assert.True(step <= seam, $"{state}: a step of {step} where the open tab meets the pane.");
-                    else if (!inked && scale == 1) Assert.True(step > 5, $"{state}: only a step of {step} under {tab.Name}, so the pane has no edge there.");
+                    else if (!inked && scale == 1) Assert.True(step > 5, $"{state}: only a step of {step} beside {tab.Name}, so the pane has no edge there.");
                 }
             }
             dialog.Resources.Remove("GrainOpacity");
+        }
+    }
+
+    /// <summary>Laid out, with Trash Polka's artwork, which is put together on another thread, painted.</summary>
+    private static void Settle(Window dialog)
+    {
+        dialog.UpdateLayout();
+        do
+        {
+            dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+            ThemeMotif.FinishComposes();
+            dialog.Dispatcher.Invoke(() => { }, DispatcherPriority.ApplicationIdle);
+        } while (ThemeMotif.ComposesPending > 0);
+    }
+
+    /// <summary>The page drawn bare, stretched under the hidden tabs, so its own artwork shows where the open tab stands.</summary>
+    private static BitmapSource PageUnderTabs(AppSettingsDialog dialog, double scale)
+    {
+        var tabs = (UIElement)VisualTreeHelper.GetParent(dialog.SettingsTabs);
+        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.ClockPage, dialog.AssociationsPage };
+        var shown = pages.Select(page => page.Visibility).ToArray();
+        tabs.Visibility = Visibility.Hidden;
+        foreach (var page in pages) page.Visibility = Visibility.Hidden;
+        Grid.SetColumn(dialog.SettingsPane, 0);
+        Grid.SetColumnSpan(dialog.SettingsPane, 2);
+        try
+        {
+            Settle(dialog);
+            return Picture(dialog, scale);
+        }
+        finally
+        {
+            Grid.SetColumn(dialog.SettingsPane, 1);
+            Grid.SetColumnSpan(dialog.SettingsPane, 1);
+            for (int i = 0; i < pages.Length; i++) pages[i].Visibility = shown[i];
+            tabs.Visibility = Visibility.Visible;
+            Settle(dialog);
         }
     }
 
@@ -355,6 +388,7 @@ public static class TaskbarSettingsScenario
             .GetPattern(System.Windows.Automation.Peers.PatternInterface.Toggle)).ToggleState == ToggleState.On;
 
     private static double Top(FrameworkElement part, Visual within) => part.TransformToAncestor(within).Transform(new Point()).Y;
+    private static double Left(FrameworkElement part, Visual within) => part.TransformToAncestor(within).TransformBounds(new Rect(part.RenderSize)).Left;
     private static double Bottom(FrameworkElement part, Visual within) => Top(part, within) + part.ActualHeight;
 
     private static DesktopNative.Screen Screen(int number, int left, int width, int height, bool main = false)
