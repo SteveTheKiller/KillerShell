@@ -123,6 +123,10 @@ public static class TimePageScenario
         LocaleManager.Apply(Locale.EnUS);
         ThemeManager.Apply(Theme.Dark);
         window.RelocalizeDynamicUi();
+        Views.Pump(400);
+        // A theme with a bigger drop button, chosen while the window is open, gets the boxes fitted to it.
+        ThemeManager.Apply(Theme.SE98);
+        Views.Pump(400);
         dialog.Width = dialog.MinWidth;
         Views.Pump(400);
         Views.Save((FrameworkElement)dialog.Content, "time-narrow");

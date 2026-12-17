@@ -143,10 +143,23 @@ namespace KillerShell.Tools
             {
                 var column = row.ColumnDefinitions[GetColumn(box)];
                 column.MaxWidth = Math.Max(ControlMaxWidth, need);
-                column.MinWidth = Math.Max(ControlMinWidth, need);
+                // Room for the longest choice when the row has it, but never so much that the setting's name is pushed out.
+                column.MinWidth = Math.Max(ControlMinWidth, Math.Min(need, ControlMaxWidth));
             }
             else box.Width = Math.Max(ControlMaxWidth, need);
         }
+
+        protected PcPage()
+        {
+            // A theme's drop button has its own width, so a theme chosen while the page is open fits the boxes again.
+            Loaded += (_, _) => ThemeManager.ThemeChanged += FitAgain;
+            Unloaded += (_, _) => ThemeManager.ThemeChanged -= FitAgain;
+        }
+
+        private void FitAgain() => Dispatcher.BeginInvoke(new Action(() =>
+        {
+            foreach (var box in Descendants(this).OfType<ComboBox>()) Fit(box);
+        }), System.Windows.Threading.DispatcherPriority.Loaded);
 
         private static void FitWhenLoaded(object sender, RoutedEventArgs e)
         {
