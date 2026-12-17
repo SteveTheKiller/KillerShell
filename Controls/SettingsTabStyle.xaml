@@ -210,8 +210,9 @@
                                     <ContentPresenter VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Grid>
-                            <!-- The fading line runs the tab's width, as the top tab's does, not just under its title. -->
-                            <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="8,0,8,3"
+                            <!-- The fading line runs the tab's width, as the top tab's does, not just under its title,
+                                 and sits on the tab's bottom edge, just inside its outline. -->
+                            <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="8,0,8,1"
                                     Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
                                 <Border.OpacityMask>
                                     <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
