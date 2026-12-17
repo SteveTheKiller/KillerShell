@@ -207,18 +207,19 @@
                                                FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                     <ContentPresenter VerticalAlignment="Center"/>
                                 </StackPanel>
-                                <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="-4,0,-4,-4"
-                                        Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
-                                    <Border.OpacityMask>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                            <GradientStop Color="#00000000" Offset="0"/>
-                                            <GradientStop Color="#FF000000" Offset="0.3"/>
-                                            <GradientStop Color="#FF000000" Offset="0.7"/>
-                                            <GradientStop Color="#00000000" Offset="1"/>
-                                        </LinearGradientBrush>
-                                    </Border.OpacityMask>
-                                </Border>
                             </Grid>
+                            <!-- The fading line runs the tab's width, as the top tab's does, not just under its title. -->
+                            <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="8,0,8,3"
+                                    Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
+                                <Border.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#FF000000" Offset="0.3"/>
+                                        <GradientStop Color="#FF000000" Offset="0.7"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <DataTrigger Binding="{Binding Path=Tag, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
