@@ -1340,6 +1340,8 @@
     <sys:String x:Key="Str_Term_MoveDown">Sposta giù</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Inserisci un nome e un eseguibile. Ogni profilo deve avere un nome univoco.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (PC host)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} su {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Salva</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell e il Prompt dei comandi sono integrati. Le distribuzioni WSL installate vengono visualizzate automaticamente e usano Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Tipo di shell</sys:String>

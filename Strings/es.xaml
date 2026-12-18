@@ -1331,6 +1331,8 @@
     <sys:String x:Key="Str_Term_MoveDown">Bajar</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Introduce un nombre y un ejecutable. Cada perfil debe tener un nombre único.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (equipo host)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} en {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Guardar</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell y el Símbolo del sistema están integrados. Las distribuciones de WSL instaladas aparecen automáticamente y usan Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Tipo de shell</sys:String>

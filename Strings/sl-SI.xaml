@@ -1251,6 +1251,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Term_MoveDown">Premakni navzdol</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Vnesite ime in izvedljivo datoteko. Vsak profil mora imeti enolično ime.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (gostiteljski računalnik)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} na {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Shrani</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell in ukazni poziv sta vgrajena. Nameščene distribucije WSL se prikažejo samodejno in uporabljajo Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Vrsta lupine</sys:String>

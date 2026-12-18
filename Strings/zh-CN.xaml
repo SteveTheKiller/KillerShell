@@ -1328,6 +1328,8 @@
     <sys:String x:Key="Str_Term_MoveDown">下移</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">请输入名称和可执行文件。每个配置文件的名称必须唯一。</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (主机电脑)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{1} 上的 {0}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">保存</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">内置 PowerShell 和命令提示符。已安装的 WSL 发行版会自动显示并使用 Bash。</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Shell 类型</sys:String>

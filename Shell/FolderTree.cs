@@ -395,6 +395,22 @@ namespace KillerShell.Shell
                             : n.Path.StartsWith(@"\\", StringComparison.Ordinal) ? 2 : 1)
                 .ThenBy(n => n.Path, StringComparer.OrdinalIgnoreCase), .. DeviceNodes()];   // DeviceView.cs
 
+            // Over a remote desktop, the drives of the PC it comes from, in a group named for that PC.
+            var hostDrives = Services.RemoteHostDrives.Read(Loc("Str_Tree_HostDrive"));
+            if (hostDrives.Count > 0)
+            {
+                string hostLabel = string.Format(Loc("Str_Tree_HostPc"), Services.RemoteHostDrives.HostName());
+                var host = _treeRoots.FirstOrDefault(n => n.IsGroup && n.Path == Services.RemoteHostDrives.Root)
+                           ?? new FolderNode(Services.RemoteHostDrives.Root, hostLabel, false, isGroup: true);
+                host.RefreshGroupName(hostLabel);
+                foreach (var old in host.Children.ToArray())
+                    if (!hostDrives.Any(d => string.Equals(d.Path, old.Path, StringComparison.OrdinalIgnoreCase))) host.Children.Remove(old);
+                foreach (var (path, name) in hostDrives)
+                    if (!host.Children.Any(n => string.Equals(n.Path, path, StringComparison.OrdinalIgnoreCase)))
+                        host.Children.Add(new FolderNode(path, name, mayHaveChildren: true, isDrive: true));
+                wanted.Add(host);
+            }
+
             var distros = Services.WslDistributions.Installed();
             if (distros.Count > 0)
             {

@@ -1378,6 +1378,8 @@
     <sys:String x:Key="Str_Term_MoveDown">نقل لأسفل</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">أدخل اسمًا وملفًا تنفيذيًا. يحتاج كل ملف تعريف إلى اسم فريد.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (الكمبيوتر المضيف)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} على {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">حفظ</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell وموجه الأوامر مدمجان. تظهر توزيعات WSL المثبتة تلقائيًا وتستخدم Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">نوع الصدفة</sys:String>

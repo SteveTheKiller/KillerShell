@@ -529,6 +529,20 @@ namespace KillerShell.Shell
                 });
             }
 
+            // Over a remote desktop, the drives of the PC it comes from, after this PC's own and named for it.
+            // Their space is a trip across the connection, so they list without a bar.
+            foreach (var (path, name) in Services.RemoteHostDrives.Read(Services.LocaleManager.Loc("Str_Tree_HostDrive")))
+                list.Add(new SearchResult
+                {
+                    FilePath    = path,
+                    FileName    = name,
+                    Directory   = string.Empty,
+                    IsDirectory = true,
+                    SizeBytes   = 0,
+                    Modified    = default,
+                    Seq         = seq++,
+                });
+
             return list;
         }
 

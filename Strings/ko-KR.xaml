@@ -1378,6 +1378,8 @@
     <sys:String x:Key="Str_Term_MoveDown">아래로 이동</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">이름과 실행 파일을 입력하세요. 프로필마다 고유한 이름이 필요합니다.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0}(호스트 PC)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{1}의 {0}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">저장</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell과 명령 프롬프트는 기본으로 들어 있습니다. 설치된 WSL 배포판은 자동으로 표시되며 Bash를 사용합니다.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">셸 유형</sys:String>

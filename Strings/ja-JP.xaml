@@ -1327,6 +1327,8 @@
     <sys:String x:Key="Str_Term_MoveDown">下へ移動</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">名前と実行ファイルを入力してください。各プロファイルには固有の名前が必要です。</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (ホスト PC)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{1} の {0}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">保存</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell とコマンドプロンプトは組み込まれています。インストール済みの WSL ディストリビューションは自動的に表示され、Bash を使用します。</sys:String>
     <sys:String x:Key="Str_Term_ShellType">シェルの種類</sys:String>

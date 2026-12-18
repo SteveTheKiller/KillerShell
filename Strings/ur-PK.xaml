@@ -1378,6 +1378,8 @@
     <sys:String x:Key="Str_Term_MoveDown">نیچے لے جائیں</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">نام اور قابلِ عمل فائل درج کریں۔ ہر پروفائل کا نام منفرد ہونا ضروری ہے۔</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (میزبان پی سی)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{1} پر {0}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">محفوظ کریں</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell اور کمانڈ پرامپٹ پہلے سے موجود ہیں۔ انسٹال شدہ WSL ڈسٹری بیوشنز خود بخود نظر آتی ہیں اور Bash استعمال کرتی ہیں۔</sys:String>
     <sys:String x:Key="Str_Term_ShellType">شیل کی قسم</sys:String>

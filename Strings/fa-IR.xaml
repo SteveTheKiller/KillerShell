@@ -1378,6 +1378,8 @@
     <sys:String x:Key="Str_Term_MoveDown">انتقال به پایین</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">یک نام و فایل اجرایی وارد کنید. هر نمایه به نامی منحصربه‌فرد نیاز دارد.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (رایانه میزبان)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} در {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">ذخیره</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell و Command Prompt به‌صورت داخلی موجودند. توزیع‌های نصب‌شده WSL به‌طور خودکار نمایش داده می‌شوند و از Bash استفاده می‌کنند.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">نوع پوسته</sys:String>

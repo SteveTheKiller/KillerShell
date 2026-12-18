@@ -1378,6 +1378,8 @@
     <sys:String x:Key="Str_Term_MoveDown">הזזה למטה</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">יש להזין שם וקובץ הפעלה. לכל פרופיל נדרש שם ייחודי.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (מחשב מארח)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} ב-{1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">שמירה</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell ושורת הפקודה מובנים. הפצות WSL מותקנות מופיעות אוטומטית ומשתמשות ב-Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">סוג מעטפת</sys:String>

@@ -1333,6 +1333,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Term_MoveDown">Di chuyển xuống</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Nhập tên và tệp thực thi. Mỗi hồ sơ phải có tên riêng.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (máy chủ)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} trên {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Lưu</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell và Dấu nhắc Lệnh được tích hợp sẵn. Các bản phân phối WSL đã cài đặt tự động xuất hiện và dùng Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Loại shell</sys:String>

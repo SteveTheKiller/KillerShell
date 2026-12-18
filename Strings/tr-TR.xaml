@@ -1331,6 +1331,8 @@
     <sys:String x:Key="Str_Term_MoveDown">Aşağı taşı</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Bir ad ve yürütülebilir dosya girin. Her profilin adı benzersiz olmalıdır.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (ana bilgisayar)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{1} üzerindeki {0}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Kaydet</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell ve Komut İstemi yerleşiktir. Yüklü WSL dağıtımları otomatik olarak görünür ve Bash kullanır.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Kabuk türü</sys:String>

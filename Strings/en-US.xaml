@@ -1380,6 +1380,8 @@
     <sys:String x:Key="Str_Term_MoveDown">Move down</sys:String>
     <sys:String x:Key="Str_Term_ProfileInvalid">Enter a name and executable. Each profile needs a unique name.</sys:String>
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
+    <sys:String x:Key="Str_Tree_HostPc">{0} (host PC)</sys:String>
+    <sys:String x:Key="Str_Tree_HostDrive">{0} on {1}</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Save</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell and Command Prompt are built in. Installed WSL distributions appear automatically and use Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Shell type</sys:String>
