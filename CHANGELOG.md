@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
+- Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
 
 ## [1.8.1] - 2026-12-17
 

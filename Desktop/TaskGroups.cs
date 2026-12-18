@@ -83,6 +83,9 @@ namespace KillerShell.Desktop
     {
         internal const string Setting = "TaskbarPins";
 
+        /// <summary>The drag format of an app dragged from the KillerShell menu: its pin, saved as Save saves it.</summary>
+        internal const string DragFormat = "KillerShell.TaskPin";
+
         internal static IReadOnlyList<TaskApp> Load(string? saved)
             => [.. (saved ?? "").Split(['\n'], StringSplitOptions.RemoveEmptyEntries)
                 .Select(line => line.Split(['|'], 3))
@@ -99,6 +102,30 @@ namespace KillerShell.Desktop
         {
             var pins = Load(saved);
             return Save(pins.Any(pin => pin.Id == app.Id) ? pins.Where(pin => pin.Id != app.Id) : pins.Append(app));
+        }
+
+        /// <summary>What to save after programs are dropped on the bar: each new one goes at the end.</summary>
+        internal static string Add(string? saved, IEnumerable<TaskApp> apps)
+        {
+            var pins = Load(saved).ToList();
+            foreach (var app in apps)
+                if (pins.All(pin => pin.Id != app.Id)) pins.Add(app);
+            return Save(pins);
+        }
+
+        /// <summary>A file, folder or shortcut dropped on the bar, as a pin. A program, or a shortcut to one, goes by
+        /// the program's file, so its windows join the button. A shortcut still starts itself, with its own settings.</summary>
+        /// <param name="link">A shortcut's target, or null when the file isn't one.</param>
+        /// <param name="described">A program's description, or empty.</param>
+        internal static TaskApp FromFile(string path, bool isFolder, Func<string, string?> link, Func<string, string> described)
+        {
+            string ext = System.IO.Path.GetExtension(path);
+            string name = isFolder ? (System.IO.Path.GetFileName(path.TrimEnd('\\')) is { Length: > 0 } folder ? folder : path) : System.IO.Path.GetFileName(path);
+            if (!isFolder && ext.Equals(".lnk", StringComparison.OrdinalIgnoreCase))
+                return new TaskApp(TaskApp.IdFrom("", "", link(path) is { Length: > 0 } target ? target : path), System.IO.Path.GetFileNameWithoutExtension(path), path);
+            if (!isFolder && ext.Equals(".exe", StringComparison.OrdinalIgnoreCase))
+                name = described(path) is { Length: > 0 } own ? own : System.IO.Path.GetFileNameWithoutExtension(path);
+            return new TaskApp(TaskApp.IdFrom("", "", path), name, path);
         }
     }
 }

@@ -112,6 +112,19 @@ namespace KillerShell.Desktop
             DragEnter += (_, _) => Reveal();
             Activated += (_, _) => Reveal();
             AllowDrop = true;
+            // A file, folder or shortcut from anywhere, or an app from the KillerShell menu, dropped on the bar is
+            // pinned there. A drop on a window's button stays that button's (TaskStrip).
+            DragOver += (_, e) =>
+            {
+                e.Effects = DroppedPins(e.Data).Count > 0 ? DragDropEffects.Link : DragDropEffects.None;
+                e.Handled = true;
+            };
+            Drop += (_, e) =>
+            {
+                var pins = DroppedPins(e.Data);
+                if (pins.Count > 0) App.SetSetting(TaskPins.Setting, TaskPins.Add(App.GetSetting(TaskPins.Setting), pins));
+                e.Handled = true;
+            };
             _watch.Tick += (_, _) => Watch();
             _behind.Tick += (_, _) => MakeWay();
 
@@ -182,6 +195,25 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The windows on this bar's screen, or on every one, and the pinned programs.</summary>
+        /// <summary>What a drag would pin: the KillerShell menu's app, or each file and folder that is there.</summary>
+        private static IReadOnlyList<TaskApp> DroppedPins(IDataObject data)
+        {
+            try
+            {
+                if (data.GetDataPresent(TaskPins.DragFormat) && data.GetData(TaskPins.DragFormat) is string pin) return TaskPins.Load(pin);
+                if (data.GetData(DataFormats.FileDrop) is not string[] files) return [];
+                return [.. files.Where(file => System.IO.File.Exists(file) || System.IO.Directory.Exists(file))
+                    .Select(file => TaskPins.FromFile(file, System.IO.Directory.Exists(file), Services.ShortcutTarget.RawPath, Described))];
+            }
+            catch (Exception error) when (error is COMException or System.IO.IOException or UnauthorizedAccessException) { return []; }
+        }
+
+        private static string Described(string program)
+        {
+            try { return FileVersionInfo.GetVersionInfo(program).FileDescription?.Trim() ?? ""; }
+            catch (System.IO.IOException) { return ""; }
+        }
+
         internal void ShowWindows(IOpenWindows open, bool everywhere, bool grouped, IReadOnlyList<TaskApp> pins)
         {
             _tasks.Show(TaskGroups.Of([.. open.Windows.Where(w => everywhere || w.Screen == _monitor)], grouped, pins), open.InFront);

@@ -82,8 +82,21 @@ namespace KillerShell.Desktop
             _list.SetResourceReference(StyleProperty, "LauncherList");
             AutomationProperties.SetAutomationId(_list, "LauncherList");
             _list.PreviewMouseMove += (_, e) => { if (RowUnder(e.OriginalSource) is { } row) _list.SelectedItem = row; };
-            _list.PreviewMouseLeftButtonDown += (_, e) => e.Handled = RowUnder(e.OriginalSource) != null;   // the box keeps the keyboard
-            _list.PreviewMouseLeftButtonUp += (_, e) => { if (RowUnder(e.OriginalSource) is { } row) Open(row.Row); };
+            _list.PreviewMouseLeftButtonDown += (_, e) =>
+            {
+                e.Handled = RowUnder(e.OriginalSource) != null;   // the box keeps the keyboard
+                _pressedApp = RowUnder(e.OriginalSource)?.Row.App;
+                _dragged = false;
+                _pressedAt = e.GetPosition(this);
+            };
+            _list.PreviewMouseMove += (_, e) => DragOut(e);
+            _list.PreviewMouseLeftButtonUp += (_, e) =>
+            {
+                bool dragged = _dragged;
+                _pressedApp = null;
+                _dragged = false;
+                if (!dragged && RowUnder(e.OriginalSource) is { } row) Open(row.Row);
+            };
             _list.PreviewMouseRightButtonUp += (_, e) =>
             {
                 if (RowUnder(e.OriginalSource) is not { Row.App: { } app }) return;
@@ -423,6 +436,9 @@ namespace KillerShell.Desktop
                     FindIcon(app, TileIcon, icon => picture.Source = icon);
                     var tile = Tile("LauncherPin", picture, app.Name, () => Open(new LauncherRow(app.Name, app)));
                     tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
+                    tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
+                    tile.PreviewMouseMove += (_, e) => DragOut(e);
+                    tile.PreviewMouseLeftButtonUp += (_, e) => { e.Handled = _dragged; _pressedApp = null; _dragged = false; };
                     tile.KeyDown += (_, e) =>
                     {
                         if (e.Key != Key.Apps) return;
@@ -434,6 +450,25 @@ namespace KillerShell.Desktop
             _right.Children.Add(Heading("KillerShell"));
             _right.Children.Add(Grid(_tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))
                 .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
+        }
+
+        // An app held under the pointer, ready to drag onto the bar, and whether it went.
+        private InstalledApp? _pressedApp;
+        private Point _pressedAt;
+        private bool _dragged;
+
+        /// <summary>An app from the list or the tiles, pulled out far enough, drags onto the bar to pin it, and as a
+        /// file into anything else that takes one.</summary>
+        private void DragOut(MouseEventArgs e)
+        {
+            if (_pressedApp is not { } app || e.LeftButton != MouseButtonState.Pressed || _dragged) return;
+            var at = e.GetPosition(this);
+            if (Math.Abs(at.X - _pressedAt.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(at.Y - _pressedAt.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+            _dragged = true;
+            var data = new DataObject(TaskPins.DragFormat, TaskPins.Save([app.OnBar]));
+            if (app.Target.Length > 2 && app.Target[1] == ':' && System.IO.File.Exists(app.Target)) data.SetFileDropList(new System.Collections.Specialized.StringCollection { app.Target });
+            DragDrop.DoDragDrop((DependencyObject)e.Source, data, DragDropEffects.Link | DragDropEffects.Copy);
+            _pressedApp = null;
         }
 
         private static UniformGrid Grid(IEnumerable<Button> tiles)

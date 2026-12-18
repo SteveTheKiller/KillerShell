@@ -19,6 +19,35 @@ public sealed class TaskGroupsTests
         => string.Join(" ", TaskGroups.Of(windows, grouped, pins).Select(g => g.Windows.Count == 0 ? g.App.Name : string.Join("+", g.Windows.Select(w => w.Handle.ToInt32()))));
 
     [Fact]
+    public void ADroppedProgramIsPinnedAsItsWindowsKnowIt()
+    {
+        var pin = TaskPins.FromFile(@"C:\Apps\Notes.exe", isFolder: false, link: _ => null, described: _ => "Notes");
+        Assert.Equal(new TaskApp(@"c:\apps\notes.exe", "Notes", @"C:\Apps\Notes.exe"), pin);
+    }
+
+    [Fact]
+    public void ADroppedShortcutStartsItselfAndGroupsWithItsProgramsWindows()
+    {
+        var pin = TaskPins.FromFile(@"C:\Links\My Notes.lnk", isFolder: false, link: _ => @"C:\Apps\Notes.exe", described: _ => "Notes");
+        Assert.Equal(new TaskApp(@"c:\apps\notes.exe", "My Notes", @"C:\Links\My Notes.lnk"), pin);
+    }
+
+    [Fact]
+    public void ADroppedFolderOrDocumentIsPinnedUnderItsOwnName()
+    {
+        Assert.Equal(new TaskApp(@"c:\work\songs", "Songs", @"C:\Work\Songs"), TaskPins.FromFile(@"C:\Work\Songs", isFolder: true, link: _ => null, described: _ => ""));
+        Assert.Equal(new TaskApp(@"c:\work\set.txt", "set.txt", @"C:\Work\set.txt"), TaskPins.FromFile(@"C:\Work\set.txt", isFolder: false, link: _ => null, described: _ => ""));
+        Assert.Equal(new TaskApp(@"d:\", @"D:\", @"D:\"), TaskPins.FromFile(@"D:\", isFolder: true, link: _ => null, described: _ => ""));
+    }
+
+    [Fact]
+    public void DroppingAddsNewPinsAfterTheOthersAndSkipsOnesAlreadyThere()
+    {
+        string saved = TaskPins.Save([Notes]);
+        Assert.Equal([Notes, Mail], TaskPins.Load(TaskPins.Add(saved, [Mail, Notes])));
+    }
+
+    [Fact]
     public void UngroupedEveryWindowHasItsOwnButton()
         => Assert.Equal("1 2 3", Shape([Window(1, Notes), Window(2, Mail), Window(3, Notes)], grouped: false));
 
