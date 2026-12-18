@@ -663,6 +663,7 @@
     <sys:String x:Key="Str_Taskbar_NeedsMain">Needs a KillerShell taskbar on the main monitor.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Hide the taskbar until the pointer reaches its edge</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Auto-hide</sys:String>
+    <sys:String x:Key="Str_Taskbar_NamesShort">Show names</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Taskbar settings</sys:String>
     <sys:String x:Key="Str_Taskbar_AllWindows">Show every window on every taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_SameEverywhere">Same size, edge and hiding on every monitor</sys:String>

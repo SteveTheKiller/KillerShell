@@ -124,7 +124,7 @@ public static class BarTrayScenario
         ("BarBattery", ["Power settings", "Power options"]),
         ("BarNotifications", ["Notification settings"]),
         ("BarClock", ["Date and time", "Notification settings"]),
-        ("BarMenu", ["Auto-hide", "Screen edge", "Processes", "Taskbar settings"]),   // the bar's own card
+        ("BarMenu", ["Show names", "Auto-hide", "Screen edge", "Processes", "Taskbar settings"]),   // the bar's own card
     ];
 
     public static void Run()
@@ -293,10 +293,10 @@ public static class BarTrayScenario
                 // Without a mark after it, the last bracket of an English name goes to the wrong end of an Arabic line.
                 if (id == "BarSound") Assert.Contains(Inside<TextBlock>(card), line => line.Text.EndsWith("Audio Device)‎", StringComparison.Ordinal));
                 if (name.EndsWith("enus")) Assert.Equal(tiles,Inside<Button>(card).Select(AutomationProperties.GetName));
-                // The bar's own four tiles are two by two, and every other card is one row.
+                // The bar's own tiles are three over two, and every other card is one row.
                 Assert.Equal(id == "BarMenu" ? 2 : 1, Inside<Button>(card).Select(tile => OnScreen(tile).Top).Distinct().Count());
-                // Two tiles wide, not two tiles stretched over three.
-                if (id == "BarMenu") Assert.True(card.ActualWidth < 300, $"{name}: the bar's card is {card.ActualWidth} wide.");
+                // Three tiles wide, not stretched past them.
+                if (id == "BarMenu") Assert.True(card.ActualWidth < 420, $"{name}: the bar's card is {card.ActualWidth} wide.");
             }, RightClick);
         static void MenuKey(Button button) => button.RaiseEvent(
             new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button), 0, Key.Apps) { RoutedEvent = Keyboard.KeyDownEvent });
@@ -326,6 +326,10 @@ public static class BarTrayScenario
             App.SetSetting(BarShape.EachSetting, "0");
             WithCard(bar, "BarMenu", card => Press(card, "Auto-hide"), RightClick);
             Assert.Equal("1", App.GetSetting(BarShape.HidesSetting));
+            string? shown = App.GetSetting(BarShape.NamesSetting);
+            WithCard(bar, "BarMenu", card => Press(card, "Show names"), RightClick);
+            Assert.Equal("0", App.GetSetting(BarShape.NamesSetting));
+            App.SetSetting(BarShape.NamesSetting, shown);
         }
         finally
         {

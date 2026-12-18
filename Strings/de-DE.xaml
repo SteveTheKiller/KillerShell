@@ -409,6 +409,7 @@
     <sys:String x:Key="Str_Pc_BackColor">Hintergrundfarbe</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum und Uhrzeit</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatisch ausblenden</sys:String>
+    <sys:String x:Key="Str_Taskbar_NamesShort">Namen anzeigen</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Taskleisteneinstellungen</sys:String>
     <sys:String x:Key="Str_Pc_DateFormat">Datumsformat</sys:String>
     <sys:String x:Key="Str_Pc_TimeFormat">Zeitformat</sys:String>

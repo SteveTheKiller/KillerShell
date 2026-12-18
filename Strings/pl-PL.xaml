@@ -562,6 +562,7 @@
     <sys:String x:Key="Str_Pc_BackColor">Kolor tła</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data i godzina</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ukrywaj automatycznie</sys:String>
+    <sys:String x:Key="Str_Taskbar_NamesShort">Pokaż nazwy</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Ustawienia paska zadań</sys:String>
     <sys:String x:Key="Str_Pc_DateFormat">Format daty</sys:String>
     <sys:String x:Key="Str_Pc_TimeFormat">Format godziny</sys:String>

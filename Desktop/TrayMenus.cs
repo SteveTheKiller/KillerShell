@@ -60,10 +60,11 @@ namespace KillerShell.Desktop
             var edges = new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }.Select(edge =>
                 new CardTile(Symbol(EdgeArrow(edge)), Text("Str_Taskbar_" + edge), null, () => save(BarShape.EdgeSetting, edge.ToString()))
                     { Checked = shape.Edge == edge }).ToList();
-            // Two groups of two: a card two tiles wide, not a row of four.
+            // The bar's own switches in one row, then the windows it opens in the next.
             return Card(Text("Str_Settings_Taskbar"), null, null,
             [
                 [
+                    new CardTile(Symbol(0xE8D2), Text("Str_Taskbar_NamesShort"), null, () => save(BarShape.NamesSetting, shape.Names ? "0" : "1")) { Checked = shape.Names },
                     new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides },
                     new CardTile(Symbol(0xE90E), Text("Str_Taskbar_Edge"), null, null) { FlyoutTiles = [edges] },
                 ],

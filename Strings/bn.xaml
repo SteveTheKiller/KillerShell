@@ -409,6 +409,7 @@
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>
+    <sys:String x:Key="Str_Taskbar_NamesShort">নাম দেখান</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">টাস্কবার সেটিংস</sys:String>
     <sys:String x:Key="Str_Pc_DateFormat">তারিখের বিন্যাস</sys:String>
     <sys:String x:Key="Str_Pc_TimeFormat">সময়ের বিন্যাস</sys:String>

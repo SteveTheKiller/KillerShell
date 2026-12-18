@@ -556,6 +556,7 @@
     <sys:String x:Key="Str_Pc_BackColor">צבע רקע</sys:String>
     <sys:String x:Key="Str_Pc_Time">תאריך ושעה</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">הסתרה אוטומטית</sys:String>
+    <sys:String x:Key="Str_Taskbar_NamesShort">הצגת שמות</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">הגדרות שורת המשימות</sys:String>
     <sys:String x:Key="Str_Pc_DateFormat">תבנית תאריך</sys:String>
     <sys:String x:Key="Str_Pc_TimeFormat">תבנית שעה</sys:String>
