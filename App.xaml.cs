@@ -300,6 +300,12 @@ namespace KillerShell
                 Shutdown();
                 return;
             }
+            // A folder from Explorer opens as a tab in the KillerShell window already open (Services/FolderToTab.cs).
+            if (Services.FolderToTab.FolderOf(e.Args) is { } folder && Services.FolderToTab.TryHandOver(folder))
+            {
+                Shutdown();
+                return;
+            }
 
             // An update helper killed before its cleanup leaves its finished one-time task behind.
             System.Threading.Tasks.Task.Run(() => Services.UpdateTaskSweep.Run());

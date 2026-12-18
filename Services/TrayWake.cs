@@ -13,8 +13,9 @@ namespace KillerShell.Services
     /// window hides it, and before this every launch was a new process, so the icon on the
     /// taskbar opened a second KillerShell while the first sat in the tray with its tabs.
     ///
-    /// KillerShell has no single-instance channel: Ctrl+N, Explorer's folder verbs, torn-out
-    /// documents and elevated windows are all processes of their own and stay that way. Only a
+    /// KillerShell has no single-instance channel: Ctrl+N, torn-out documents and elevated windows
+    /// are all processes of their own and stay that way, and Explorer's folder verb hands its folder
+    /// to an open window as a tab (FolderToTab.cs). Only a
     /// launch with no arguments at all looks for a hidden instance. It finds the tray's own
     /// message window (CloseToTray names it "&lt;App&gt;TrayIcon"), checks that its process has no
     /// window showing, and delivers the icon's click, which that process answers with
