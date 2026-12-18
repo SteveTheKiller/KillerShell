@@ -284,6 +284,8 @@ public static class BarTrayScenario
                 Save(Root(card), name + "-" + id.Substring(3).ToLowerInvariant());
                 Fits(card, id);
                 if (id == "BarSound") Assert.Equal(40, Inside<Slider>(card).Single().Value);
+                // The clock shows this month, today picked out, as Windows' own does.
+                if (id == "BarClock") Assert.Equal(DateTime.Today, Inside<Calendar>(card).Single().SelectedDate);
             });
         foreach (var (id, tiles) in Menus)
             WithCard(bar, id, card =>
@@ -292,9 +294,11 @@ public static class BarTrayScenario
                 Fits(card, id);
                 // Without a mark after it, the last bracket of an English name goes to the wrong end of an Arabic line.
                 if (id == "BarSound") Assert.Contains(Inside<TextBlock>(card), line => line.Text.EndsWith("Audio Device)‎", StringComparison.Ordinal));
-                if (name.EndsWith("enus")) Assert.Equal(tiles,Inside<Button>(card).Select(AutomationProperties.GetName));
+                // The clock's month has buttons of its own; the tiles are the rest.
+                var tileButtons = Inside<Button>(card).Where(b => !Inside<Calendar>(card).Any(month => b.IsDescendantOf(month))).ToList();
+                if (name.EndsWith("enus")) Assert.Equal(tiles, tileButtons.Select(AutomationProperties.GetName));
                 // The bar's own tiles are three over two, and every other card is one row.
-                Assert.Equal(id == "BarMenu" ? 2 : 1, Inside<Button>(card).Select(tile => OnScreen(tile).Top).Distinct().Count());
+                Assert.Equal(id == "BarMenu" ? 2 : 1, tileButtons.Select(tile => OnScreen(tile).Top).Distinct().Count());
                 // Three tiles wide, not stretched past them.
                 if (id == "BarMenu") Assert.True(card.ActualWidth < 420, $"{name}: the bar's card is {card.ActualWidth} wide.");
             }, RightClick);

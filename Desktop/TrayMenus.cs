@@ -51,7 +51,28 @@ namespace KillerShell.Desktop
         internal static ContextMenu Notifications(BarCard opened) => Card(Text("Str_Tray_Notifications"), null, NotificationSettings(opened));
 
         internal static ContextMenu Clock(BarCard opened, string now)
-            => Card(now, null, Ours(opened, 0xE823, "Str_Pc_Time", "time"), NotificationSettings(opened));
+            => Card(now, null, Month(), [Ours(opened, 0xE823, "Str_Pc_Time", "time"), NotificationSettings(opened)]);
+
+        /// <summary>This month, with today marked, as Windows' own clock shows it.</summary>
+        internal static Calendar Month()
+        {
+            var month = new Calendar
+            {
+                DisplayDate = DateTime.Today,
+                SelectedDate = DateTime.Today,
+                HorizontalAlignment = HorizontalAlignment.Center,
+                IsTodayHighlighted = true,
+            };
+            month.SetResourceReference(FrameworkElement.StyleProperty, "GrungeCalendar");
+            // Month and day names in the app's language, not Windows'.
+            month.Language = System.Windows.Markup.XmlLanguage.GetLanguage(LocaleManager.LanguageTag);
+            month.Background = System.Windows.Media.Brushes.Transparent;
+            month.BorderThickness = new Thickness(0);
+            System.Windows.Automation.AutomationProperties.SetAutomationId(month, "ClockMonth");
+            // A calendar keeps the mouse after a click, and the next click anywhere would only give it back.
+            month.PreviewMouseUp += (_, _) => { if (System.Windows.Input.Mouse.Captured is System.Windows.Controls.Primitives.CalendarItem) System.Windows.Input.Mouse.Capture(null); };
+            return month;
+        }
 
         /// <summary>The bar's own card, for a right-click beside its buttons.</summary>
         /// <param name="save">Takes the name of a setting of the bar's shape, and its value.</param>
