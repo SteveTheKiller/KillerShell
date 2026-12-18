@@ -185,7 +185,14 @@ namespace KillerShell.Desktop
         private void OpenThemes(Button button)
         {
             var chosen = ThemeManager.Current;
-            var accents = new StackPanel { Margin = new Thickness(8, 0, 0, 0) };
+            // The theme flyout's strip (MainWindow.xaml AccentStripHost): a divider, then pills that share the
+            // height of the theme list in equal rows.
+            var accents = new Grid { Margin = new Thickness(7, 0, 2, 6) };
+            var strip = new Grid { ClipToBounds = true };
+            var divider = new Border { Width = 1, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 6, 0, 6) };
+            divider.SetResourceReference(Border.BackgroundProperty, "MenuBorderBrush");
+            strip.Children.Add(divider);
+            strip.Children.Add(accents);
             var names = new StackPanel { MinWidth = 150 };
             foreach (var theme in Themes)
             {
@@ -208,16 +215,23 @@ namespace KillerShell.Desktop
             void ShowAccents()
             {
                 accents.Children.Clear();
-                if (!ThemeManager.SupportsAccents(chosen)) return;
+                accents.RowDefinitions.Clear();
+                strip.Visibility = ThemeManager.SupportsAccents(chosen) ? Visibility.Visible : Visibility.Collapsed;
+                if (strip.Visibility != Visibility.Visible) return;
                 var family = chosen;
                 string key = BarAccent.KeyOf(family), current = _saved(key) ?? ThemeManager.AccentChoiceFor(family).ToString();
-                foreach (var (accent, hex) in Shell.MainWindow.StripColorsFor(family))
+                var colors = Shell.MainWindow.StripColorsFor(family);
+                for (int i = 0; i < colors.Length; i++)
                 {
+                    var (accent, hex) = colors[i];
+                    accents.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
                     var dot = new Shell.MainWindow.AccentDot
                     {
-                        Style = (Style)FindResource("CardSwatch"), Background = Shell.MainWindow.AccentStripBrush(family, accent, hex),
+                        Style = StripPill, Background = Shell.MainWindow.AccentStripBrush(family, accent, hex),
                         Tag = accent.ToString() == current ? "on" : null, ToolTip = Text("Str_Color_" + accent),
                     };
+                    System.Windows.Controls.Grid.SetRow(dot, i);
+                    if (i < colors.Length - 1) dot.SetResourceReference(MarginProperty, "AccentStripDotMargin");
                     AutomationProperties.SetName(dot, Text("Str_Color_" + accent));
                     dot.Click += (_, _) =>
                     {
@@ -233,8 +247,38 @@ namespace KillerShell.Desktop
             var both = new StackPanel { Orientation = Orientation.Horizontal };
             both.SetResourceReference(MarginProperty, "ThemeFlyoutInnerMargin");
             both.Children.Add(names);
-            both.Children.Add(accents);
+            both.Children.Add(strip);
             OpenBeside(Panel(both), button);
+        }
+
+        // The theme flyout's AccentDot pill as a Button, so it takes focus and Enter. Tag "on" and the pointer
+        // ring it in TextBrush, as the flyout does; keyboard focus rings it in PrimaryBrush.
+        private static readonly Style StripPill = MakeStripPill();
+
+        private static Style MakeStripPill()
+        {
+            var pill = new FrameworkElementFactory(typeof(Border), "Pill");
+            pill.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(BackgroundProperty));
+            pill.SetValue(Border.BorderBrushProperty, System.Windows.Media.Brushes.Transparent);
+            pill.SetValue(Border.BorderThicknessProperty, new Thickness(2));
+            pill.SetResourceReference(Border.CornerRadiusProperty, "AccentSwatchCornerRadius");
+            pill.SetValue(SnapsToDevicePixelsProperty, true);
+            var template = new ControlTemplate(typeof(Button)) { VisualTree = pill };
+            Trigger Ring(DependencyProperty property, object value, string brush)
+            {
+                var trigger = new Trigger { Property = property, Value = value };
+                trigger.Setters.Add(new Setter(Border.BorderBrushProperty, new DynamicResourceExtension(brush), "Pill"));
+                return trigger;
+            }
+            template.Triggers.Add(Ring(IsMouseOverProperty, true, "TextBrush"));
+            template.Triggers.Add(Ring(TagProperty, "on", "TextBrush"));
+            template.Triggers.Add(Ring(IsKeyboardFocusedProperty, true, "PrimaryBrush"));
+            var style = new Style(typeof(Button));
+            style.Setters.Add(new Setter(WidthProperty, 26.0));
+            style.Setters.Add(new Setter(VerticalAlignmentProperty, VerticalAlignment.Stretch));
+            style.Setters.Add(new Setter(CursorProperty, System.Windows.Input.Cursors.Hand));
+            style.Setters.Add(new Setter(TemplateProperty, template));
+            return style;
         }
 
         private ContextMenu Panel(FrameworkElement content)
