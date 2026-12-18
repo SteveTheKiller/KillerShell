@@ -26,6 +26,7 @@
     <ReleaseDate>2026-12-17</ReleaseDate>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Resources\ksh-icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
     <PlatformTarget>x64</PlatformTarget>
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
@@ -70,6 +71,12 @@
          not Resource: Associations.cs points DefaultIcon at a real path on disk, so App.xaml.cs
          has to extract it beside the exe. Same arrangement as KillerPDF's pdf-file.ico. -->
     <EmbeddedResource Include="Resources\text-file.ico" />
+    <!-- The signed package that gives KillerShell its identity (Package\AppxManifest.xml). release.ps1
+         packs and signs it into obj\identity before the build; a build without it simply has no
+         identity to register (Services/PackageIdentity.cs). -->
+    <EmbeddedResource Include="obj\identity\KillerShell.Identity.msix" LogicalName="KillerShell.Identity.msix"
+                      Condition="Exists('obj\identity\KillerShell.Identity.msix')" />
+    <None Remove="Package\**" />
     <!-- The What's new card reads this version's notes from it (Services/ReleaseNotes.cs). -->
     <EmbeddedResource Include="CHANGELOG.md" LogicalName="CHANGELOG.md" />
     <!-- The family grab cursors (Controls\DragCursors.cs): open hand on a draggable surface,

@@ -306,6 +306,10 @@ namespace KillerShell
                 Shutdown();
                 return;
             }
+            // The package identity the notification drawer needs, once per user and version (Services/PackageIdentity.cs).
+            // A window's process does it, not the taskbar's or the desktop's, which all start together at sign-in.
+            if (!Array.Exists(e.Args, a => a is "--taskbar" or "--desktop"))
+                Services.PackageIdentity.EnsureRegistered(typeof(App).Assembly.GetName().Version!.ToString());
 
             // An update helper killed before its cleanup leaves its finished one-time task behind.
             System.Threading.Tasks.Task.Run(() => Services.UpdateTaskSweep.Run());
@@ -1019,6 +1023,8 @@ namespace KillerShell
                     if (!confirm.Confirmed) return KillerFamily.Deployment.InstallerExitCodes.Cancelled;
                 }
 
+                // The package identity goes too, once this process has finished (Services/PackageIdentity.cs).
+                Services.PackageIdentity.RemoveAfterExit();
                 const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerShell";
                 var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
                 var metadata = new Services.UninstallMetadata(hive, RegKey, uninstallKey);

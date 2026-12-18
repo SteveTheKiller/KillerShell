@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  KillerShell.exe's own manifest. The msix line ties the exe to its package identity
+  (Package\AppxManifest.xml): once that package is registered with the install folder as its
+  external location, Windows runs this exe as KillerShell the packaged app. Until then the line
+  does nothing. The rest is what the compiler's default manifest already said.
+-->
+<assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
+  <assemblyIdentity version="1.0.0.0" name="KillerShell.app" />
+  <msix xmlns="urn:schemas-microsoft-com:msix.v1"
+        publisher="CN=Open Source Developer Stephen Riley, O=Open Source Developer, L=Los Angeles, S=California, C=US"
+        packageName="KillerShell"
+        applicationId="KillerShell" />
+  <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2">
+    <security>
+      <requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3">
+        <requestedExecutionLevel level="asInvoker" uiAccess="false" />
+      </requestedPrivileges>
+    </security>
+  </trustInfo>
+</assembly>

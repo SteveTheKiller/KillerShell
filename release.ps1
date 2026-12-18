@@ -232,6 +232,32 @@ if ($dashMatches.Count -gt 0) {
 }
 Write-Host 'Punctuation OK'
 
+# --- 4a. Package identity (Package\AppxManifest.xml, build\identity-package.ps1) ---
+# Packed and signed BEFORE the build, because the exe carries it inside. It must be signed by the
+# same certificate as the exe, the one its manifest's Publisher names, or Windows refuses it. An
+# unsigned build carries none, so the app simply runs without an identity.
+$identityDir = Join-Path $PSScriptRoot 'obj\identity'
+if (Test-Path $identityDir) { Remove-Item $identityDir -Recurse -Force }
+if (-not $SkipSign) {
+    Step "Packing and signing the identity package"
+    if (-not (Get-Process -Name 'SimplySignDesktop' -ErrorAction SilentlyContinue)) {
+        Write-Warning 'SimplySign Desktop does not appear to be running.'
+        Write-Host 'Start it and wait for Connected, then press Enter to continue (Ctrl+C aborts).'
+        $null = Read-Host
+    }
+    $identitySignTool = (Get-Command signtool -ErrorAction SilentlyContinue).Source
+    if (-not $identitySignTool) {
+        $identitySignTool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue |
+                            Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
+    }
+    if (-not $identitySignTool) { Fail 'signtool.exe not found. Install the Windows SDK.' }
+    $identityCert = if ($CertThumbprint) { @('/sha1', $CertThumbprint) } else { @('/n', $CertName) }
+    & (Join-Path $PSScriptRoot 'build\identity-package.ps1') -Version $Version -SignTool $identitySignTool -CertArgs $identityCert
+    if (-not $?) { Fail 'The identity package could not be packed or signed.' }
+    & $identitySignTool verify /pa (Join-Path $identityDir 'KillerShell.Identity.msix')
+    if ($LASTEXITCODE -ne 0) { Fail 'The identity package does not pass trust validation. DO NOT RELEASE.' }
+}
+
 # --- 4. Clean Release publish (FolderProfile: net48, win-x64) ---
 Step "Building Release (publish)"
 if (Test-Path 'bin\Release') { Remove-Item 'bin\Release' -Recurse -Force }

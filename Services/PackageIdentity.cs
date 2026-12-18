@@ -1,0 +1,104 @@
+#nullable enable
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace KillerShell.Services
+{
+    /// <summary>
+    /// Gives KillerShell a package identity, which is what Windows asks of an app before it hands over other apps'
+    /// notifications. The identity is a sparse package (Package\AppxManifest.xml), signed by release.ps1 and carried
+    /// inside the exe. Each user gets it registered on their first run of a released build, with the install folder as
+    /// its external location, and Windows treats KillerShell as that package from the next launch on. A build without
+    /// the package, such as a developer's, has nothing to register and runs as it always has.
+    /// </summary>
+    internal static class PackageIdentity
+    {
+        internal const string PackageName = "KillerShell";
+        private const string Resource = "KillerShell.Identity.msix";
+        private const string RegisteredSetting = "PackageIdentityVersion";
+
+        /// <summary>True when this process runs as the packaged app.</summary>
+        internal static bool IsPackaged
+        {
+            get
+            {
+                try
+                {
+                    int length = 0;
+                    return GetCurrentPackageFullName(ref length, null) != 15700;   // APPMODEL_ERROR_NO_PACKAGE
+                }
+                catch (EntryPointNotFoundException) { return false; }
+            }
+        }
+
+        /// <summary>Registers the identity for this user, in the background, when this build carries one and it isn't
+        /// registered for this version yet.</summary>
+        internal static void EnsureRegistered(string version)
+        {
+            if (IsPackaged || App.GetSetting(RegisteredSetting) == version) return;
+            string? exe = Process.GetCurrentProcess().MainModule?.FileName;
+            if (exe == null) return;
+            using var package = typeof(PackageIdentity).Assembly.GetManifestResourceStream(Resource);
+            if (package == null) return;
+
+            string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppInfo.DisplayName, "identity");
+            string file = Path.Combine(folder, Resource);
+            try
+            {
+                Directory.CreateDirectory(folder);
+                using (var copy = File.Create(file)) package.CopyTo(copy);
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return; }
+
+            string script = "Add-AppxPackage -Path " + Quote(file) + " -ExternalLocation " + Quote(Path.GetDirectoryName(exe)!) + " -ErrorAction Stop";
+            Task.Run(() =>
+            {
+                if (RunPowerShell(script) == 0)
+                    System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() => App.SetSetting(RegisteredSetting, version)));
+            });
+        }
+
+        /// <summary>Takes the identity away again, for an uninstall. Removing a package ends its running processes, the
+        /// uninstall's own among them, so this is left to a hidden PowerShell that waits for the uninstall to finish.</summary>
+        internal static void RemoveAfterExit()
+        {
+            string script = "Wait-Process -Id " + Process.GetCurrentProcess().Id + " -Timeout 120 -ErrorAction SilentlyContinue; "
+                + "Get-AppxPackage -Name " + Quote(PackageName) + " | Remove-AppxPackage -ErrorAction SilentlyContinue";
+            Start(script);
+        }
+
+        private static Process? Start(string script)
+        {
+            try
+            {
+                string encoded = Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
+                return Process.Start(new ProcessStartInfo(
+                    Path.Combine(Environment.SystemDirectory, @"WindowsPowerShell\v1.0\powershell.exe"),
+                    "-NoProfile -NonInteractive -ExecutionPolicy Bypass -EncodedCommand " + encoded)
+                {
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                });
+            }
+            catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { return null; }
+        }
+
+        /// <summary>A PowerShell single-quoted string.</summary>
+        internal static string Quote(string value) => "'" + value.Replace("'", "''") + "'";
+
+        private static int RunPowerShell(string script)
+        {
+            using var run = Start(script);
+            if (run == null) return -1;
+            run.WaitForExit(60000);
+            return run.HasExited ? run.ExitCode : -1;
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
+        private static extern int GetCurrentPackageFullName(ref int length, StringBuilder? name);
+    }
+}
