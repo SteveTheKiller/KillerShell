@@ -773,7 +773,10 @@ public static class TrashPolkaTabSeamScenario
         // make up the number when a control has taken some.
         if (pageSide.Length < 4) pageSide = [.. Enumerable.Range(0, 2).Where(o => !skip.Contains(o)), .. pageSide];
         if (pageSide.Length == 0) pageSide = [1];
-        // Rows in skip (the accent line) are stepped over: each row is compared with the next row outside them.
+        // Rows in skip (the accent line) are left out of the jump. A jump is a change between neighboring rows, so the rows
+        // on either side of the line are not compared with each other: they lie four or more rows apart, and the artwork
+        // itself changes over that distance (the Performance tab on Trash Polka, where the tab's hexagons end at the line).
+        // The step below still holds the tab above the line to the page.
         var read = Enumerable.Range(-6, 9).Where(o => !skip.Contains(o)).ToArray();
         // Solid ink that ends near the join can cover most of a tab and is no seam. The columns without any are the
         // bare surface, and a seam runs through those too. When hardly any are bare, every column is read.
@@ -808,8 +811,8 @@ public static class TrashPolkaTabSeamScenario
         // Signed, so the grain's pixel-to-pixel noise cancels out and only a change most columns share is left. Read
         // through the tab and up to two rows into the page: a line or a shadow at the join sits there, while deeper
         // page rows carry the page's own pattern (the LCD screen's scanlines).
-        double jump = Enumerable.Range(0, read.Length - 1)
-            .Max(i => Math.Abs(Median(columns.Select(x => At(x, read[i + 1]) - At(x, read[i])))));
+        double jump = Enumerable.Range(0, read.Length - 1).Where(i => read[i + 1] - read[i] == 1)
+            .Select(i => Math.Abs(Median(columns.Select(x => At(x, read[i + 1]) - At(x, read[i]))))).DefaultIfEmpty(0).Max();
         // A different surface is a level change with flat sides. The soft edge of a brush stroke lying along the join
         // (Yellow's wide stroke under a bottom Performance tab) ramps the page rows themselves by more than the step,
         // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.
