@@ -126,6 +126,8 @@ namespace KillerShell
                 Shutdown(thumbnailExit);
                 return;
             }
+            // Fades, glides and their speed, in every process alike: the taskbar and the desktop leave just below.
+            Services.Motion.Start(this);
             // The background keeper, the taskbar and the request to stop them (Desktop/DesktopStart.cs).
             if (Desktop.DesktopStart.TryRun(this, e.Args)) return;
             Services.TrayWake.UseForUpdateRelaunch();   // the updated app opens a window, never wakes a tray copy

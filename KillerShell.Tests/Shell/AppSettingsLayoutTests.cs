@@ -98,6 +98,7 @@ namespace KillerShell.Tests.Shell
         [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
         [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
         [InlineData("ClockTab", "ClockPage", "Str_Pc_Time", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
+        [InlineData("MotionTab", "MotionPage", "Str_Settings_Animations", "MotionRows MotionNote")]
         [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
         public void EachTabOpensItsOwnPage(string tabName, string pageName, string label, string holds)
         {
@@ -109,7 +110,7 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
             Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
             Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
-            Assert.Equal(4, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
+            Assert.Equal(5, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
 
             XElement page = Named(dialog, pageName);
             XElement pane = Named(dialog, "SettingsPane");

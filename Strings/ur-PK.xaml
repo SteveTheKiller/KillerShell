@@ -1380,6 +1380,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (میزبان پی سی)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{1} پر {0}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">اینیمیشنز</sys:String>
+    <sys:String x:Key="Str_Motion_Style">حرکت</sys:String>
+    <sys:String x:Key="Str_Motion_Full">مدھم ہونا اور سرکنا</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">صرف مدھم ہونا</sys:String>
+    <sys:String x:Key="Str_Motion_Off">بند</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">رفتار</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Windows میں اینیمیشن کے اثرات بند ہیں، اس لیے یہ بھی بند ہیں۔</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">محفوظ کریں</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell اور کمانڈ پرامپٹ پہلے سے موجود ہیں۔ انسٹال شدہ WSL ڈسٹری بیوشنز خود بخود نظر آتی ہیں اور Bash استعمال کرتی ہیں۔</sys:String>
     <sys:String x:Key="Str_Term_ShellType">شیل کی قسم</sys:String>

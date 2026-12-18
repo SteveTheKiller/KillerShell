@@ -1379,6 +1379,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (gazdagép)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} itt: {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animációk</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Mozgás</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Áttűnés és csúszás</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Csak áttűnés</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Ki</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Sebesség</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Az animációs effektusok ki vannak kapcsolva a Windowsban, így ezek is ki vannak kapcsolva.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Mentés</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">A PowerShell és a Parancssor be van építve. A telepített WSL-disztribúciók automatikusan megjelennek, és Bash-t használnak.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Parancsértelmező típusa</sys:String>

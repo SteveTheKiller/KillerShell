@@ -171,9 +171,12 @@
                             <RadioButton x:Name="ClockTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Pc_Time}" icons:AppSettingsDialog.TabGlyph="&#xE823;"
                                          Tag="{Binding ElementName=TaskbarTab}"/>
+                            <RadioButton x:Name="MotionTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
+                                         Content="{DynamicResource Str_Settings_Animations}" icons:AppSettingsDialog.TabGlyph="&#xE768;"
+                                         Tag="{Binding ElementName=ClockTab}"/>
                             <RadioButton x:Name="AssociationsTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Associations}" icons:AppSettingsDialog.TabGlyph="&#xE8A5;"
-                                         Tag="{Binding ElementName=ClockTab}"/>
+                                         Tag="{Binding ElementName=MotionTab}"/>
                         </StackPanel>
                     </Grid>
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
@@ -472,6 +475,42 @@
                                 Background="{DynamicResource FooterBackgroundBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                 AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockPreview}"/>
                     </Grid>
+
+                    <!-- How much KillerShell moves, and how fast (Services/Motion.cs). Every KillerShell process follows
+                         the choice as soon as it is made. -->
+                    <StackPanel x:Name="MotionPage">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=MotionTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+                        <Grid x:Name="MotionRows" Margin="4,4,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE768;"/>
+                            <TextBlock Grid.Column="1" Text="{DynamicResource Str_Motion_Style}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <ComboBox x:Name="MotionLevel" Grid.Column="2" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
+                                      AutomationProperties.Name="{DynamicResource Str_Motion_Style}"/>
+                            <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE916;"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Motion_Speed}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                            <Slider x:Name="MotionSpeed" Grid.Row="2" Grid.Column="2" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
+                                    AutomationProperties.Name="{DynamicResource Str_Motion_Speed}"/>
+                            <TextBlock x:Name="MotionSpeedValue" Grid.Row="2" Grid.Column="3" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
+                                       MinWidth="40" TextAlignment="Right"/>
+                        </Grid>
+                        <!-- Shown while Windows' own animation effects are off: then nothing moves, whatever is picked here. -->
+                        <TextBlock x:Name="MotionNote" Text="{DynamicResource Str_Motion_WindowsOff}" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
+                    </StackPanel>
                     </Grid>
                     </Grid>
                     </picker:PickerBorder>

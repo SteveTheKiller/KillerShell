@@ -231,6 +231,7 @@ namespace KillerShell.Desktop
     {
         private readonly Image _icon = new() { VerticalAlignment = VerticalAlignment.Center };
         private readonly TextBlock _title = new() { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0), TextTrimming = TextTrimming.CharacterEllipsis };
+        private readonly Border _titleClip = new() { ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
         private readonly TextBlock _count = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
         // The count on an upright bar, which has no room beside the icon.
         private readonly Border _badge = new()
@@ -256,7 +257,13 @@ namespace KillerShell.Desktop
             _count.Margin = new Thickness(6, 0, 0, 0);
             row.Children.Add(_icon);
             row.Children.Add(_count);
-            row.Children.Add(_title);
+            // A name too long for its button scrolls to its end while the pointer is on the button, as a tab's
+            // title does (Controls/TabTitleScroll.cs).
+            _title.TextTrimming = TextTrimming.None;
+            _title.Margin = new Thickness(0);
+            _titleClip.Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _title } };
+            Controls.TabTitleScroll.SetHoverSource(_titleClip, this);
+            row.Children.Add(_titleClip);
             _badge.SetResourceReference(Border.BackgroundProperty, "FooterBackgroundBrush");
             _badge.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
             var layers = new Grid();
@@ -306,7 +313,7 @@ namespace KillerShell.Desktop
             bool iconAlone = _shape.Upright || !_shape.Names || Group.Windows.Count == 0;
             _open.Visibility = !_shape.Names && Group.Windows.Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             _icon.Width = _icon.Height = _shape.IconSize;
-            _title.Visibility = iconAlone ? Visibility.Collapsed : Visibility.Visible;
+            _titleClip.Visibility = iconAlone ? Visibility.Collapsed : Visibility.Visible;
             bool counted = _count.Text.Length > 0;
             _count.Visibility = counted && !iconAlone ? Visibility.Visible : Visibility.Collapsed;
             _badge.Visibility = counted && iconAlone ? Visibility.Visible : Visibility.Collapsed;

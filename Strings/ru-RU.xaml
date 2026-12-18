@@ -1345,6 +1345,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (компьютер-хост)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} на {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анимация</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Движение</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Затухание и скольжение</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Только затухание</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Выключено</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Скорость</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Эффекты анимации отключены в Windows, поэтому эти тоже отключены.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Сохранить</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell и Командная строка встроены. Установленные дистрибутивы WSL отображаются автоматически и используют Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Тип оболочки</sys:String>

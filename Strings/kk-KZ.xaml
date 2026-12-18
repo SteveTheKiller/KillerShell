@@ -1345,6 +1345,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (хост компьютер)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{1} ішіндегі {0}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анимациялар</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Қозғалыс</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Бәсеңдеу және сырғу</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Тек бәсеңдеу</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Өшірулі</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Жылдамдық</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Windows жүйесінде анимация әсерлері өшірулі, сондықтан бұлар да өшірулі.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Сақтау</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell мен пәрмен жолы кірістірілген. Орнатылған WSL дистрибутивтері автоматты түрде көрсетіледі және Bash пайдаланады.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Қабық түрі</sys:String>

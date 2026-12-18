@@ -286,7 +286,21 @@ namespace KillerShell.Desktop
             IsUp = true;
             DesktopNative.GiveKeyboardTo(_handle);
             _box.Focus();
-            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => { if (IsUp) DesktopNative.Cloak(_handle, false); }));   // once it is drawn
+            // It rises out of the bar it belongs to, from whichever edge that is.
+            _root.Opacity = 0;
+            Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>   // once it is drawn
+            {
+                if (!IsUp) return;
+                DesktopNative.Cloak(_handle, false);
+                const double rise = 16;
+                switch (shape.Edge)
+                {
+                    case BarEdge.Left: Controls.Anim.SlideInX(_root, -rise); break;
+                    case BarEdge.Right: Controls.Anim.SlideInX(_root, rise); break;
+                    case BarEdge.Top: Controls.Anim.SlideInY(_root, -rise); break;
+                    default: Controls.Anim.SlideInY(_root, rise); break;
+                }
+            }));
         }
 
         /// <summary>Out of sight. The window is kept, as the previews are (TaskPreviews.cs).</summary>

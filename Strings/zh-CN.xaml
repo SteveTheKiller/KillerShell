@@ -1330,6 +1330,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (主机电脑)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{1} 上的 {0}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">动画</sys:String>
+    <sys:String x:Key="Str_Motion_Style">动效</sys:String>
+    <sys:String x:Key="Str_Motion_Full">淡入淡出和滑动</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">仅淡入淡出</sys:String>
+    <sys:String x:Key="Str_Motion_Off">关闭</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">速度</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Windows 中的动画效果已关闭，因此这些动画也会关闭。</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">保存</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">内置 PowerShell 和命令提示符。已安装的 WSL 发行版会自动显示并使用 Bash。</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Shell 类型</sys:String>

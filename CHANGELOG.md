@@ -25,6 +25,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
+- More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.
+- App Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. Turning off Windows' animation effects turns these off as well.
 
 ## [1.8.1] - 2026-12-17
 

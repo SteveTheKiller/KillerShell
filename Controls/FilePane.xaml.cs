@@ -27,6 +27,7 @@ namespace KillerShell
         public FilePane()
         {
             InitializeComponent();
+            TabGlide.Follow(TabStrip);   // tabs slide to their new places (TabGlide.cs)
 
             // Clicking anywhere in a pane makes it the one every command acts on. Preview, so
             // it lands before the click is handled by whatever was actually hit - a button in

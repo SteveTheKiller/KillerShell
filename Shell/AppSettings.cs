@@ -70,6 +70,7 @@ namespace KillerShell.Shell
             // don't-ask-again box has been ticked.
             OnChoice(dlg.ConfirmFolderDeleteBox, on => ConfirmFolderDelete = on);   // FileCommands.cs
             WireTaskbarRows(dlg);                                // TaskbarSettings.cs
+            WireMotionRows(dlg);                                 // MotionSettings.cs
             dlg.AssocRegisterBtn.Click += AssocToggle_Click;     // AssociationsCard.cs
             dlg.AssocSettingsBtn.Click += AssocSettings_Click;
             dlg.ClearDataButton.Click += ClearData_Click;

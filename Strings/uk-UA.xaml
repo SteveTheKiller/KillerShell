@@ -1379,6 +1379,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (комп'ютер-хост)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} на {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Анімація</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Рух</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Згасання й ковзання</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Лише згасання</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Вимкнено</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Швидкість</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Ефекти анімації вимкнено у Windows, тож ці теж вимкнено.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Зберегти</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell і Командний рядок вбудовані. Установлені дистрибутиви WSL відображаються автоматично й використовують Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Тип оболонки</sys:String>

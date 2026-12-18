@@ -1379,6 +1379,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (vertsmaskin)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} på {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasjoner</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Bevegelse</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Toning og gliding</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Bare toning</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Av</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Hastighet</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Animasjonseffekter er slått av i Windows, så disse er også av.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Lagre</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell og Ledetekst er innebygd. Installerte WSL-distribusjoner vises automatisk og bruker Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Shelltype</sys:String>

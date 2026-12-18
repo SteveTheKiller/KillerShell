@@ -1342,6 +1342,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (PC host)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} su {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animazioni</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Movimento</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Dissolvenze e scorrimenti</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Solo dissolvenze</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Disattivato</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Velocità</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Gli effetti di animazione sono disattivati in Windows, quindi lo sono anche questi.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Salva</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell e il Prompt dei comandi sono integrati. Le distribuzioni WSL installate vengono visualizzate automaticamente e usano Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Tipo di shell</sys:String>

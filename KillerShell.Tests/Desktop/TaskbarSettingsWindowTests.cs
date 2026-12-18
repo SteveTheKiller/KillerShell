@@ -51,7 +51,8 @@ public static class TaskbarSettingsScenario
         StartupRegistration.RunKeyPath = Scratch;
         var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
-                BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting }
+                BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting,
+                Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -74,6 +75,9 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarScreens.AllWindowsSetting, "0");
             foreach (string clock in new[] { BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting })
                 App.SetSetting(clock, "");
+            App.SetSetting(Motion.LevelSetting, "");
+            App.SetSetting(Motion.SpeedSetting, "");
+            App.SetSetting(BarShape.NamesSetting, "");   // the shapes below are read whole, names included
 
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
@@ -114,6 +118,19 @@ public static class TaskbarSettingsScenario
                 Assert.Equal("", App.GetSetting(BarShape.ClockSizeSetting));
                 dialog.TaskbarClockStyle.SelectedIndex = 0;
                 dialog.TaskbarClockColor.SelectedIndex = 0;
+
+                // Animations: full motion at the usual speed until something else is picked, and a pick takes hold here
+                // at once, without waiting for the saved setting to come back around.
+                Assert.Equal((Motion.Full, 1d, "1\u00D7"), (((ComboBoxItem)dialog.MotionLevel.SelectedItem).Tag, dialog.MotionSpeed.Value, dialog.MotionSpeedValue.Text));
+                dialog.MotionLevel.SelectedIndex = 1;
+                Assert.Equal((Motion.Subtle, 0d), (App.GetSetting(Motion.LevelSetting), Anim.Travel));
+                dialog.MotionSpeed.Value = 1.5;
+                Assert.Equal(("1.5", 1.5, "1.5\u00D7"), (App.GetSetting(Motion.SpeedSetting), Anim.Speed, dialog.MotionSpeedValue.Text));
+                dialog.MotionLevel.SelectedIndex = 2;
+                Assert.Equal((Motion.Off, false, false), (App.GetSetting(Motion.LevelSetting), Anim.Enabled, dialog.MotionSpeed.IsEnabled));
+                dialog.MotionLevel.SelectedIndex = 0;
+                Assert.Equal((Motion.Full, 1d, true), (App.GetSetting(Motion.LevelSetting), Anim.Travel, dialog.MotionSpeed.IsEnabled));
+
                 dialog.TaskbarSize.Value = 64;
                 dialog.TaskbarEdge.SelectedIndex = 1;
                 Assert.Equal(("64", "Top"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting)));
@@ -258,7 +275,7 @@ public static class TaskbarSettingsScenario
         // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
-        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.ClockTab, dialog.AssociationsTab };
+        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.ClockTab, dialog.MotionTab, dialog.AssociationsTab };
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
         foreach (var open in tabs)
         {
@@ -317,7 +334,7 @@ public static class TaskbarSettingsScenario
     private static BitmapSource PageUnderTabs(AppSettingsDialog dialog, double scale)
     {
         var tabs = (UIElement)VisualTreeHelper.GetParent(dialog.SettingsTabs);
-        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.ClockPage, dialog.AssociationsPage };
+        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.ClockPage, dialog.MotionPage, dialog.AssociationsPage };
         var shown = pages.Select(page => page.Visibility).ToArray();
         tabs.Visibility = Visibility.Hidden;
         foreach (var page in pages) page.Visibility = Visibility.Hidden;
@@ -353,7 +370,8 @@ public static class TaskbarSettingsScenario
         var size = new Size(dialog.ActualWidth, dialog.ActualHeight);
         var body = dialog.SettingsBody;
         var tabs = new (RadioButton Tab, FrameworkElement Page)[]
-            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.ClockTab, dialog.ClockPage) };
+            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.ClockTab, dialog.ClockPage),
+              (dialog.MotionTab, dialog.MotionPage) };
         Assert.True(dialog.GeneralPage.IsVisible, name + ": it opens on General.");
         foreach (var (tab, page) in tabs)
         {

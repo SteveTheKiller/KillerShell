@@ -1333,6 +1333,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (ana bilgisayar)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{1} üzerindeki {0}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animasyonlar</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Hareket</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Solma ve kayma</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Yalnızca solma</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Kapalı</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Hız</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Windows'ta animasyon efektleri kapalı, bu yüzden bunlar da kapalı.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Kaydet</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell ve Komut İstemi yerleşiktir. Yüklü WSL dağıtımları otomatik olarak görünür ve Bash kullanır.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Kabuk türü</sys:String>

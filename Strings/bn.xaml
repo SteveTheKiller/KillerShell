@@ -1330,6 +1330,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (হোস্ট পিসি)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{1}-এ {0}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">অ্যানিমেশন</sys:String>
+    <sys:String x:Key="Str_Motion_Style">গতি</sys:String>
+    <sys:String x:Key="Str_Motion_Full">ফেড ও স্লাইড</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">শুধু ফেড</sys:String>
+    <sys:String x:Key="Str_Motion_Off">বন্ধ</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">গতিবেগ</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Windows-এ অ্যানিমেশন ইফেক্ট বন্ধ, তাই এগুলোও বন্ধ থাকে।</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">সংরক্ষণ করুন</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell ও কমান্ড প্রম্পট বিল্ট-ইন। ইনস্টল করা WSL ডিস্ট্রিবিউশনগুলো স্বয়ংক্রিয়ভাবে দেখা যায় এবং Bash ব্যবহার করে।</sys:String>
     <sys:String x:Key="Str_Term_ShellType">শেলের ধরন</sys:String>

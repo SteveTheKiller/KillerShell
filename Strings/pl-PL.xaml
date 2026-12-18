@@ -1248,6 +1248,13 @@
     <sys:String x:Key="Str_Term_Linux">Linux</sys:String>
     <sys:String x:Key="Str_Tree_HostPc">{0} (komputer hosta)</sys:String>
     <sys:String x:Key="Str_Tree_HostDrive">{0} na {1}</sys:String>
+    <sys:String x:Key="Str_Settings_Animations">Animacje</sys:String>
+    <sys:String x:Key="Str_Motion_Style">Ruch</sys:String>
+    <sys:String x:Key="Str_Motion_Full">Przenikanie i przesuwanie</sys:String>
+    <sys:String x:Key="Str_Motion_Subtle">Tylko przenikanie</sys:String>
+    <sys:String x:Key="Str_Motion_Off">Wyłączone</sys:String>
+    <sys:String x:Key="Str_Motion_Speed">Szybkość</sys:String>
+    <sys:String x:Key="Str_Motion_WindowsOff">Efekty animacji są wyłączone w systemie Windows, więc te również są wyłączone.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Zapisz</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell i Wiersz polecenia są wbudowane. Zainstalowane dystrybucje WSL pojawiają się automatycznie i używają Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Typ powłoki</sys:String>

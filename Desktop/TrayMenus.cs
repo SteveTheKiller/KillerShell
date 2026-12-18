@@ -69,6 +69,14 @@ namespace KillerShell.Desktop
             month.Background = System.Windows.Media.Brushes.Transparent;
             month.BorderThickness = new Thickness(0);
             System.Windows.Automation.AutomationProperties.SetAutomationId(month, "ClockMonth");
+            // The days slide in from the side the new month lies on.
+            month.DisplayDateChanged += (_, change) =>
+            {
+                if (month.Template?.FindName("PART_CalendarItem", month) is not System.Windows.Controls.Primitives.CalendarItem item
+                    || item.Template?.FindName("PART_MonthView", item) is not UIElement days) return;
+                bool later = change.AddedDate > change.RemovedDate;
+                Controls.Anim.SlideInX(days, later ? 24 : -24);
+            };
             // A calendar keeps the mouse after a click, and the next click anywhere would only give it back.
             month.PreviewMouseUp += (_, _) => { if (System.Windows.Input.Mouse.Captured is System.Windows.Controls.Primitives.CalendarItem) System.Windows.Input.Mouse.Capture(null); };
             return month;
