@@ -56,11 +56,28 @@ namespace KillerShell.Desktop
 
         private static void OnEvent(IntPtr hook, int what, IntPtr window, int item, int child, int thread, int time)
         {
+            if (what != Foreground && (item != 0 || child != 0)) return;
+            Heard(what, window);
+        }
+
+        // A look is waiting in the queue.
+        private static bool _queued;
+
+        /// <summary>Notes what happened, and looks once Windows has let go. The hook is called from inside Windows' own
+        /// message handling, where any error ends the whole process and takes the taskbar with it.</summary>
+        internal static void Heard(int what, IntPtr window)
+        {
             // Win+B goes to a part of the Windows taskbar first, and then to the whole.
             if (what == Foreground && (window = GetAncestor(window, 2)) != _last) (_before, _last) = (_last, window);   // GA_ROOT
-            if (what != Foreground && (item != 0 || child != 0 || !IsWindowsTaskbar(window))) return;
-            _look?.Invoke();
-            if (!Again.IsEnabled) Again.Start();
+            if (what != Foreground && !IsWindowsTaskbar(window)) return;
+            if (_queued) return;
+            _queued = true;
+            Again.Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
+            {
+                _queued = false;
+                _look?.Invoke();
+                if (!Again.IsEnabled) Again.Start();
+            }));
         }
 
         /// <summary>True while the Windows taskbar is in front of this bar and wasn't asked for. Win+B asks for it, and
