@@ -12,12 +12,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Start menu's theme panel shows its accent colors as the same tall pills, lined up beside the themes, that the windows' theme menu uses.
 - The notification area shows one KillerShell icon instead of two while a KillerShell window is open beside the KillerShell taskbar.
 - The KillerShell taskbar no longer vanishes now and then during the day. It closed when switching windows ran into an error, and it now catches up a moment later instead.
+- Copying a big folder from a slow source, such as a remote desktop's drive or a network share, starts sooner, because the copy no longer asks for each file's size twice before it begins.
 
 ### Changed
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
 - The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
 - Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
 - Clicking the taskbar clock shows this month's calendar with today marked.
+- A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
 
 ### Added
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.

@@ -181,15 +181,17 @@ namespace KillerShell.Services
                     WalkDirectory(d, sub, move, work, dirsToCreate, result, ct);
                 }
 
-                foreach (var f in Directory.EnumerateFiles(srcDir))
+                // The listing already carries each file's size. Asking every file again is one more round trip
+                // apiece, and over a remote desktop's drive or a slow share that is most of the wait.
+                foreach (var f in new DirectoryInfo(srcDir).EnumerateFiles())
                 {
                     ct.ThrowIfCancellationRequested();
                     long size;
-                    try { size = new FileInfo(f).Length; } catch { size = 0; }
+                    try { size = f.Length; } catch { size = 0; }
                     work.Add(new WorkItem
                     {
-                        Source = f,
-                        Target = Path.Combine(dstDir, Path.GetFileName(f)),
+                        Source = f.FullName,
+                        Target = Path.Combine(dstDir, f.Name),
                         Size   = size,
                     });
                 }
