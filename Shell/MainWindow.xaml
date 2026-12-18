@@ -2202,8 +2202,12 @@
             <Border x:Name="TabDropPreview" Visibility="Collapsed" SnapsToDevicePixels="True"
                     BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"
                     CornerRadius="{DynamicResource PanelCornerRadius}">
-                <Border Background="{DynamicResource PrimaryBrush}" Opacity="0.2"
-                        CornerRadius="{DynamicResource PanelCornerRadius}"/>
+                <Grid>
+                    <!-- The tab's own page, live, in the place it would take (PaneDrag.cs ShowDrop). -->
+                    <Border x:Name="TabDropLive" CornerRadius="{DynamicResource PanelCornerRadius}"/>
+                    <Border Background="{DynamicResource PrimaryBrush}" Opacity="0.2" x:Name="TabDropTint"
+                            CornerRadius="{DynamicResource PanelCornerRadius}"/>
+                </Grid>
             </Border>
 
             <snap:TabDragPreview x:Name="TabDragGhost" Opacity="0.82"/>

@@ -85,7 +85,16 @@ namespace KillerShell.Shell
             Canvas.SetTop(TabDragGhost, at.Y - 10);
             if (DropAt(p, e) is { } drop) { ShowDrop(drop, e); return; }   // PaneDrag.cs
             HideDropPreview();
-            ShowDropCaret(p, e);   // only over the strip
+            // Over its own strip the tabs move apart where it would go, and it sits in the gap (PaneDrag.cs).
+            if (OnStrip(p, e.GetPosition(p.TabStrip)) is { } slot)
+            {
+                TabDragGhost.Visibility = Visibility.Visible;
+                PartStrip(p, slot, TabDragGhost.ActualWidth);
+                var place = p.TabStrip.TransformToVisual(DragLayer).Transform(new Point(StripSlotX(p, slot), 0));
+                Canvas.SetLeft(TabDragGhost, place.X);
+                Canvas.SetTop(TabDragGhost, place.Y);
+            }
+            else { CloseStrip(); TabDragGhost.Visibility = Visibility.Visible; }
         }
 
         private void OverflowDrag_Up(object sender, MouseButtonEventArgs e)

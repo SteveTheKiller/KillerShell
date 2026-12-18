@@ -12,6 +12,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Start menu's theme panel shows its accent colors as the same tall pills, lined up beside the themes, that the windows' theme menu uses.
 - The notification area shows one KillerShell icon instead of two while a KillerShell window is open beside the KillerShell taskbar.
 
+### Changed
+- A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
+- The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
+
 ### Added
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.

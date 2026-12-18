@@ -2855,7 +2855,7 @@
                    right-clicked and middle-clicked like the tab (Shell/LoneTabGrip.cs). It is the bar's own
                    surface with an outline on its three free sides, and it lies over the pane so nothing moves. -->
               <Border x:Name="LoneTabGrip" Grid.Row="1" Panel.ZIndex="40" Visibility="Collapsed"
-                      HorizontalAlignment="Center" VerticalAlignment="Top" Width="64" Height="11"
+                      HorizontalAlignment="Center" VerticalAlignment="Top" Width="96" Height="16"
                       Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource PrimaryBrush}"
                       Cursor="Hand" SnapsToDevicePixels="True" UseLayoutRounding="True"
                       ToolTip="{Binding Title}" AutomationProperties.Name="{Binding Title}">

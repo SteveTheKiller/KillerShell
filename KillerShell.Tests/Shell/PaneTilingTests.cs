@@ -25,6 +25,10 @@ public sealed class PaneTilingTests
         => RuntimeComponentProcess.Run(nameof(PaneDropScenario), timeoutMilliseconds: 180000);
 
     [Fact]
+    public Task ADraggedTabShowsWhereItIsReallyGoing()
+        => RuntimeComponentProcess.Run(nameof(LiveDragPreviewScenario), timeoutMilliseconds: 180000);
+
+    [Fact]
     public Task TheKeyboardSplitsAndTurnsPanes()
         => RuntimeComponentProcess.Run(nameof(PaneSplitKeysScenario));
 
@@ -84,6 +88,70 @@ internal static class PaneTiling
         Assert.True(Math.Abs(expected.X - actual.X) <= 1 && Math.Abs(expected.Y - actual.Y) <= 1
             && Math.Abs(expected.Width - actual.Width) <= 1.5 && Math.Abs(expected.Height - actual.Height) <= 1.5,
             "Expected " + expected + " but the pane is at " + actual);
+    }
+}
+
+/// <summary>A tab on the move shows where it would land: over another strip that strip's tabs part and the tab sits in
+/// the gap, and over a place of its own the tab grows into it with its page in it, live.</summary>
+public static class LiveDragPreviewScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        var window = fixture.Window;
+        var tiles = ShellWindowFixture.Tiles(window);
+        window.Left = SystemParameters.WorkArea.Left;
+        window.Top = SystemParameters.WorkArea.Top;
+        window.Width = 1400;
+        window.Height = 760;
+        window.UpdateLayout();
+        var left = window.Pane;
+        var tabs = new List<SearchTab> { left.Active! };
+        foreach (string name in new[] { "Music", "Photos", "Projects", "Scripts" })
+        {
+            string folder = Path.Combine(fixture.Root, name);
+            Directory.CreateDirectory(folder);
+            foreach (string file in new[] { "one.txt", "two.log", "three.csv" }) File.WriteAllText(Path.Combine(folder, name + "-" + file), name);
+            window.OpenFolderTabLeft(folder);
+            ShellWindowFixture.PumpUntil(() => left.Active?.Title == name && left.Active.Results.Count == 3);
+            tabs.Add(left.Active!);
+        }
+        PaneTiling.Drop(window, tabs[1], left, 0.97, 0.5);
+        var right = window.Pane;
+        Assert.NotSame(left, right);
+        PaneTiling.Drop(window, tabs[2], right, 0.5, 0.5);
+        Assert.Equal(2, right.Tabs.Count);
+        PaneTiling.Settle(window);
+
+        window.FocusPane(left);
+        var moving = left.Active!;
+        var ghost = (FrameworkElement)window.FindName("TabDragGhost");
+        var area = (FrameworkElement)window.FindName("TabDropPreview");
+        double Moved(SearchTab tab) => right.TabStrip.ItemContainerGenerator.ContainerFromItem(tab) is FrameworkElement { RenderTransform: TranslateTransform move } ? move.X : 0;
+
+        // Over the front of the other strip: both of its tabs move along to make room, and the tab sits there.
+        var strip = right.TabStrip.TranslatePoint(new Point(4, right.TabBar.ActualHeight / 2), tiles);
+        Assert.True(window.ShowDragAt(left, moving, strip));
+        TrashPolkaTabSeamScenario.Settle(window, 300);
+        Assert.All(right.Tabs, tab => Assert.True(Moved(tab) > 10, tab.Title + " moved " + Moved(tab)));
+        Assert.Equal(Visibility.Visible, ghost.Visibility);
+        Assert.Equal(Visibility.Collapsed, area.Visibility);
+        var slot = right.TabStrip.TranslatePoint(new Point(0, 0), (UIElement)window.FindName("DragLayer"));
+        Assert.InRange(Canvas.GetLeft(ghost) - slot.X, -1, 1);        RightToLeftWindowScenario.Capture(window, "live-drag-strip");
+
+        // Down at the other pane's bottom edge: the tab grows into the half it would take, showing its page.
+        var page = right.ResultsPane.TransformToVisual(tiles).TransformBounds(new Rect(right.ResultsPane.RenderSize));
+        Assert.True(window.ShowDragAt(left, moving, new Point(page.X + page.Width / 2, page.Bottom - 6)));
+        TrashPolkaTabSeamScenario.Settle(window, 300);
+        Assert.All(right.Tabs, tab => Assert.Equal(0, Moved(tab)));
+        Assert.Equal(Visibility.Visible, area.Visibility);
+        Assert.Equal(Visibility.Hidden, ghost.Visibility);
+        Assert.IsType<VisualBrush>(((Border)window.FindName("TabDropLive")).Background);
+        RightToLeftWindowScenario.Capture(window, "live-drag-split");
+
+        window.EndDragPreview();
+        Assert.Equal(Visibility.Collapsed, ((UIElement)window.FindName("DragLayer")).Visibility);
+        Assert.Equal(Visibility.Visible, ghost.Visibility);
     }
 }
 

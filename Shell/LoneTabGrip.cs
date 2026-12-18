@@ -21,12 +21,12 @@ namespace KillerShell.Shell
     public partial class MainWindow
     {
         // How close to the edge brings the lip out, and how far from it the pointer may wander before it goes back.
-        private const double GripReach = 10;
-        private const double GripLeash = 20;
+        private const double GripReach = 16;
+        private const double GripLeash = 32;
         private const double GripRadius = 5;
 
         // A pointer on its way across the edge to the bar behind it does not bring the lip out.
-        private static readonly TimeSpan GripRest = TimeSpan.FromMilliseconds(120);
+        private static readonly TimeSpan GripRest = TimeSpan.FromMilliseconds(60);
 
         private DispatcherTimer? _gripRest;
         private FilePane? _gripWaiting;
@@ -142,11 +142,12 @@ namespace KillerShell.Shell
                 var picture = LoneTabPicture(t);
                 _tabGrabDX = picture.Width / 2;
                 LiftGhost(picture);   // PaneDrag.cs
+                _liveSource = p.ResultsPane;
             }
             Canvas.SetLeft(TabDragGhost, at.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, at.Y - 10);
             if (DropAt(p, e) is { } drop) ShowDrop(drop, e);   // PaneDrag.cs
-            else { HideDropPreview(); TabDropCaret.Visibility = Visibility.Collapsed; }
+            else { HideDropPreview(); CloseStrip(); TabDragGhost.Visibility = Visibility.Visible; TabDropCaret.Visibility = Visibility.Collapsed; }
             UpdateCrossWindowHover(e);   // TabHandoff.cs
         }
 
