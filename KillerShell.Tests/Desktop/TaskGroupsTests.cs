@@ -18,6 +18,33 @@ public sealed class TaskGroupsTests
     private static string Shape(OpenWindow[] windows, bool grouped, params TaskApp[] pins)
         => string.Join(" ", TaskGroups.Of(windows, grouped, pins).Select(g => g.Windows.Count == 0 ? g.App.Name : string.Join("+", g.Windows.Select(w => w.Handle.ToInt32()))));
 
+    private static string Keys(System.Collections.Generic.IEnumerable<TaskGroup> groups) => string.Join(" ", groups.Select(g => g.App.Name));
+
+    [Fact]
+    public void AnOpenProgramCanBeMovedInFrontOfAPinnedOne()
+    {
+        var shown = TaskGroups.Of([Window(1, Mail)], grouped: true, [Notes]);
+        Assert.Equal("Notes Mail", Keys(shown));
+        var order = TaskOrder.Move([.. shown.Select(g => g.Key)], shown[1].Key, shown[0].Key, after: false);
+        Assert.Equal("Mail Notes", Keys(TaskOrder.Apply(shown, order)));
+    }
+
+    [Fact]
+    public void ANewButtonOpensBesideTheOneBeforeItAndNotAtTheFront()
+    {
+        var files = new TaskApp("files", "Files", @"C:\Apps\files.exe");
+        string[] order = ["app mail", "app notes"];   // the user put Mail first
+        var shown = TaskGroups.Of([Window(1, Notes), Window(2, files), Window(3, Mail)], grouped: true, []);
+        Assert.Equal("Mail Notes Files", Keys(TaskOrder.Apply(shown, order)));
+    }
+
+    [Fact]
+    public void OnlyProgramsAreKeptInTheSavedOrder()
+    {
+        Assert.Equal(["app mail", "app notes"], TaskOrder.Load(TaskOrder.Save(["app mail", "window 77", "app notes"])));
+        Assert.Empty(TaskOrder.Load(null));
+    }
+
     [Fact]
     public void ADroppedProgramIsPinnedAsItsWindowsKnowIt()
     {

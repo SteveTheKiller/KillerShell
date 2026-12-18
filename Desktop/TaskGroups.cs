@@ -50,7 +50,48 @@ namespace KillerShell.Desktop
             => windows.GroupBy(w => grouped && w.App.Known ? KeyOf(w.App) : "window " + w.Handle)
                 .Select(same => new TaskGroup(same.Key, same.First().App, [.. same]));
 
-        private static string KeyOf(TaskApp app) => "app " + app.Id;
+        internal static string KeyOf(TaskApp app) => "app " + app.Id;
+    }
+
+    /// <summary>The order the user dragged the buttons into, pinned and open alike. A button it doesn't know yet stays
+    /// beside the one it came after.</summary>
+    internal static class TaskOrder
+    {
+        internal const string Setting = "TaskbarOrder";
+
+        internal static IReadOnlyList<TaskGroup> Apply(IReadOnlyList<TaskGroup> groups, IReadOnlyList<string> order)
+        {
+            if (order.Count == 0) return groups;
+            int before = -1;
+            var ranked = new List<(int Rank, int New, int At, TaskGroup Group)>();
+            for (int i = 0; i < groups.Count; i++)
+            {
+                int known = IndexOf(order, groups[i].Key);
+                if (known >= 0) before = known;
+                ranked.Add((known >= 0 ? known : before, known >= 0 ? 0 : 1, i, groups[i]));
+            }
+            return [.. ranked.OrderBy(r => r.Rank).ThenBy(r => r.New).ThenBy(r => r.At).Select(r => r.Group)];
+        }
+
+        /// <summary>The buttons shown, with one moved before or after another.</summary>
+        internal static IReadOnlyList<string> Move(IReadOnlyList<string> shown, string moved, string beside, bool after)
+        {
+            if (moved == beside || !shown.Contains(moved) || !shown.Contains(beside)) return shown;
+            var rest = shown.Where(key => key != moved).ToList();
+            rest.Insert(rest.IndexOf(beside) + (after ? 1 : 0), moved);
+            return rest;
+        }
+
+        /// <summary>A window's place lasts while it is open. A program's is saved.</summary>
+        internal static string Save(IEnumerable<string> order) => string.Join("\n", order.Where(key => key.StartsWith("app ", StringComparison.Ordinal)));
+
+        internal static IReadOnlyList<string> Load(string? saved) => [.. (saved ?? "").Split(['\n'], StringSplitOptions.RemoveEmptyEntries)];
+
+        private static int IndexOf(IReadOnlyList<string> order, string key)
+        {
+            for (int i = 0; i < order.Count; i++) if (order[i] == key) return i;
+            return -1;
+        }
     }
 
     /// <summary>Where a dragged button goes.</summary>

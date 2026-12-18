@@ -134,6 +134,9 @@ namespace KillerShell.Desktop
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
+            // The windows' own places stay; the programs' come from what was saved, which only a drag changes.
+            var saved = TaskOrder.Load(App.GetSetting(TaskOrder.Setting));
+            if (!saved.SequenceEqual(_order.Where(key => key.StartsWith("app ", StringComparison.Ordinal)))) _order = saved;
             ShowWindows();
             Desks.Follow();
             FollowWindowsTaskbar();
@@ -152,22 +155,22 @@ namespace KillerShell.Desktop
         /// <summary>Off this thread, because it waits for Explorer's answer.</summary>
         internal static void FollowWindowsTaskbar() => System.Threading.Tasks.Task.Run(WindowsTaskbar.Follow);
 
-        /// <summary>A button was dragged past another. The pinned ones stay together at the start of the bar.</summary>
+        /// <summary>A button was dragged past another. Pinned and open buttons go in any order, and a program's place
+        /// is kept for next time.</summary>
         private static void Move(TaskGroup moved, TaskGroup beside, bool after)
         {
-            bool Pinned(TaskGroup group) => _pins.Any(pin => pin.Id == group.App.Id);
-            if (TaskMoves.Pins(_pins, moved.App, beside.App, after) is { } pins)
-            {
-                _pins = pins;
-                App.SetSetting(TaskPins.Setting, TaskPins.Save(pins));
-                ShowWindows();
-            }
-            else if (Pinned(moved) == Pinned(beside)) _windows.Move(moved, beside, after);
+            var shown = TaskOrder.Apply(TaskGroups.Of(_windows.Windows, _grouped, _pins), _order).Select(group => group.Key).ToList();
+            _order = TaskOrder.Move(shown, moved.Key, beside.Key, after);
+            App.SetSetting(TaskOrder.Setting, TaskOrder.Save(_order));
+            ShowWindows();
         }
+
+        // What the user dragged the buttons into. Windows' places last while they are open; programs' are saved.
+        private static IReadOnlyList<string> _order = [];
 
         private static void ShowWindows()
         {
-            foreach (var bar in Open) bar.ShowWindows(_windows, _everywhere, _grouped, _pins);
+            foreach (var bar in Open) bar.ShowWindows(_windows, _everywhere, _grouped, _pins, _order);
         }
     }
 }

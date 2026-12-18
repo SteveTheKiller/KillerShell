@@ -214,9 +214,9 @@ namespace KillerShell.Desktop
             catch (System.IO.IOException) { return ""; }
         }
 
-        internal void ShowWindows(IOpenWindows open, bool everywhere, bool grouped, IReadOnlyList<TaskApp> pins)
+        internal void ShowWindows(IOpenWindows open, bool everywhere, bool grouped, IReadOnlyList<TaskApp> pins, IReadOnlyList<string> order)
         {
-            _tasks.Show(TaskGroups.Of([.. open.Windows.Where(w => everywhere || w.Screen == _monitor)], grouped, pins), open.InFront);
+            _tasks.Show(TaskOrder.Apply(TaskGroups.Of([.. open.Windows.Where(w => everywhere || w.Screen == _monitor)], grouped, pins), order), open.InFront);
             if (_shape.Hides && _tasks.Busy) Reveal();   // a window wants attention
         }
 
