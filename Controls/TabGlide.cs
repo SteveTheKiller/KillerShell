@@ -63,11 +63,12 @@ namespace KillerShell.Controls
             return places;
         }
 
-        // Where the tab is laid out, without whatever transform is still on it.
+        // Where the tab is laid out, without whatever transform is still on it. A finished glide or drag sets the
+        // transform back to null (Anim.EndSlide, Shell/Tabs.cs), so null means nothing is moving it.
         private static Point LaidOut(ItemsControl strip, UIElement tab)
         {
             var at = tab.TranslatePoint(new Point(), strip);
-            var moved = tab.RenderTransform.Value;
+            var moved = tab.RenderTransform?.Value ?? Matrix.Identity;
             at.Offset(-moved.OffsetX, -moved.OffsetY);
             return at;
         }
