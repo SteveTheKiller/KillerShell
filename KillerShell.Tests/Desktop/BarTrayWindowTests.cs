@@ -333,7 +333,7 @@ public static class BarTrayScenario
             string? shown = App.GetSetting(BarShape.NamesSetting);
             WithCard(bar, "BarMenu", card => Press(card, "Show names"), RightClick);
             Assert.Equal("0", App.GetSetting(BarShape.NamesSetting));
-            App.SetSetting(BarShape.NamesSetting, shown);
+            App.SetSetting(BarShape.NamesSetting, shown ?? "1");   // names on is the default
         }
         finally
         {
