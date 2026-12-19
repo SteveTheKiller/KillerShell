@@ -38,6 +38,14 @@ namespace KillerShell.Desktop
         private IntPtr _handle, _monitor, _before;
         private int _rows = 1;
 
+        // A dock's gap to the edge of its screen and to the windows beside it, and the room inside its own ends. Its
+        // length follows what is on it, but small losses are let go: a clock's digits aren't all one width, and the
+        // whole dock would move with every second.
+        private const double Float = 4, End = 4, Slack = 12;
+        private readonly BarRow _row;
+        private readonly Grid _layers = new();
+        private double _length;
+
         // Hiding. The bar shrinks to a sliver instead of sliding off the edge, where the next screen would show it.
         private const double Sliver = 2, GlideTime = 160;
         private readonly Border _face = new();
@@ -93,18 +101,14 @@ namespace KillerShell.Desktop
                 _rows = _tasks.Rows = rows;
                 Place();
             };
+            _row = new BarRow(_tasks);
+            _row.Wants += () => { if (_shape.Dock && Keep(_row.Wanted)) Fit(); };
             Take(shape);
-            var row = new DockPanel();
-            row.Children.Add(_menu);
-            row.Children.Add(_clock);
-            row.Children.Add(_tray);
-            row.Children.Add(_tasks);
-            var layers = new Grid();
-            layers.Children.Add(grain);
-            layers.Children.Add(row);
+            _layers.Children.Add(grain);
+            _layers.Children.Add(_row);
             _line.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
-            layers.Children.Add(_line);
-            _face.Child = layers;
+            _layers.Children.Add(_line);
+            _face.Child = _layers;
             Content = _face;
             // The buttons that have a card of their own answer first.
             BarCard.OnRightClick(_face, at => OpenOptions(at is { } point ? (_shape.Upright ? point.Y : point.X) : 0));
@@ -129,15 +133,8 @@ namespace KillerShell.Desktop
             _behind.Tick += (_, _) => MakeWay();
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
-            KeyboardNavigation.SetDirectionalNavigation(row, KeyboardNavigationMode.Cycle);
-            // The tray and the clock are docked before the windows' buttons and come after them.
-            KeyboardNavigation.SetTabNavigation(row, KeyboardNavigationMode.Cycle);
-            FrameworkElement[] inOrder = [_menu, _tasks, _tray, _clock];
-            for (int i = 0; i < inOrder.Length; i++)
-            {
-                KeyboardNavigation.SetTabIndex(inOrder[i], i);
-                if (i > 0) KeyboardNavigation.SetTabNavigation(inOrder[i], KeyboardNavigationMode.Local);
-            }
+            KeyboardNavigation.SetDirectionalNavigation(_row, KeyboardNavigationMode.Cycle);
+            KeyboardNavigation.SetTabNavigation(_row, KeyboardNavigationMode.Cycle);
             PreviewKeyDown += (_, e) =>
             {
                 if (e.Key != Key.Escape) return;
@@ -172,7 +169,44 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The whole bar, also while it is put away or on its way.</summary>
-        internal DesktopNative.Rect FullPlace => _place;
+        internal DesktopNative.Rect FullPlace
+            => _shape.Dock ? _shape.Segment(_place, (int)Math.Ceiling((_length + 2 * End) * DesktopNative.ScaleOf(_handle)), Gap) : _place;
+
+        private int Gap => (int)Math.Round(Float * DesktopNative.ScaleOf(_handle));
+
+        /// <summary>From the screen's edges to the bar's start and its end, the way it reads. Nothing, unless it is a dock.</summary>
+        internal (double Before, double After) RoomAround
+        {
+            get
+            {
+                var bar = FullPlace;
+                var screen = DesktopNative.ScreenOf(bar);
+                double scale = DesktopNative.ScaleOf(_handle);
+                if (_shape.Upright) return ((bar.Top - screen.Top) / scale, (screen.Bottom - bar.Bottom) / scale);
+                double left = (bar.Left - screen.Left) / scale, right = (screen.Right - bar.Right) / scale;
+                return FlowDirection == FlowDirection.RightToLeft ? (right, left) : (left, right);
+            }
+        }
+
+        /// <summary>Takes the length a dock asked for. True when that changes it.</summary>
+        private bool Keep(double wanted)
+        {
+            if (wanted <= _length && wanted >= _length - Slack) return false;
+            _length = wanted;
+            return true;
+        }
+
+        /// <summary>Measures a dock now, so it is its new length before it is drawn with a new button on it.</summary>
+        private bool Settle()
+        {
+            if (!_shape.Dock || _handle == IntPtr.Zero) return false;
+            double across = _shape.Size * _rows;
+            _row.Most = Math.Max(0, (_shape.Upright ? _place.Height : _place.Width) - 2 * Gap) / DesktopNative.ScaleOf(_handle) - 2 * End;
+            _row.InvalidateMeasure();
+            _row.Measure(_shape.Upright ? new Size(across, double.PositiveInfinity) : new Size(double.PositiveInfinity, across));
+            _layers.InvalidateMeasure();   // which measures the row again, for the length it gets
+            return Keep(_row.Wanted);
+        }
 
         internal void ToggleMenu()
         {
@@ -217,6 +251,7 @@ namespace KillerShell.Desktop
         internal void ShowWindows(IOpenWindows open, bool everywhere, bool grouped, IReadOnlyList<TaskApp> pins, IReadOnlyList<string> order)
         {
             _tasks.Show(TaskOrder.Apply(TaskGroups.Of([.. open.Windows.Where(w => everywhere || w.Screen == _monitor)], grouped, pins), order), open.InFront);
+            if (Settle()) Fit();
             if (_shape.Hides && _tasks.Busy) Reveal();   // a window wants attention
         }
 
@@ -246,16 +281,24 @@ namespace KillerShell.Desktop
         {
             _shape = shape;
             SetValue(UprightProperty, shape.Upright);
-            _line.BorderThickness = shape.Edge switch   // on the side the windows are on
+            _line.BorderThickness = shape.Edge switch   // on the side the windows are on, or all around a dock
             {
+                _ when shape.Dock => new Thickness(1),
                 BarEdge.Left => new Thickness(0, 0, 1, 0),
                 BarEdge.Top => new Thickness(0, 0, 0, 1),
                 BarEdge.Right => new Thickness(1, 0, 0, 0),
                 _ => new Thickness(0, 1, 0, 0),
             };
-            DockPanel.SetDock(_menu, shape.Upright ? Dock.Top : Dock.Left);
-            DockPanel.SetDock(_clock, shape.Upright ? Dock.Bottom : Dock.Right);
-            DockPanel.SetDock(_tray, shape.Upright ? Dock.Bottom : Dock.Right);
+            _row.Put(shape.Parts.Select(part => part switch
+            {
+                BarPart.Start => (UIElement)_menu,
+                BarPart.Tray => _tray,
+                BarPart.Clock => _clock,
+                _ => _tasks,
+            }).ToList(), shape.Upright);
+            _row.Margin = !shape.Dock ? new Thickness() : shape.Upright ? new Thickness(0, End, 0, End) : new Thickness(End, 0, End, 0);
+            _row.Most = double.NaN;   // until Settle knows the screen
+            _length = 0;
             _menu.Shape = _tasks.Shape = _tray.Shape = _clock.Shape = shape;
             _wantOut = true;
             _out = 1;
@@ -304,10 +347,26 @@ namespace KillerShell.Desktop
         /// <summary>Puts the bar away once nothing has needed it for a moment.</summary>
         private void Watch()
         {
-            if (IsMouseOver || IsActive || _tasks.Busy || _launcher.IsUp) { _idle = 0; return; }
+            if (IsMouseOver || InGap() || IsActive || _tasks.Busy || _launcher.IsUp) { _idle = 0; return; }
             if (++_idle < 3) return;
             _watch.Stop();
             Go(false);
+        }
+
+        /// <summary>The pointer is against the edge of the screen, where it brought a dock out, and in the gap under it.</summary>
+        private bool InGap() => _shape.Dock && DesktopNative.PointerIn(ToEdge(FullPlace, Gap, keep: true));
+
+        /// <summary>A dock's place moved this much nearer the edge it is on, or reaching that much further to it.</summary>
+        private DesktopNative.Rect ToEdge(DesktopNative.Rect place, int by, bool keep)
+        {
+            switch (_shape.Edge)
+            {
+                case BarEdge.Left: place.Left -= by; if (!keep) place.Right -= by; break;
+                case BarEdge.Top: place.Top -= by; if (!keep) place.Bottom -= by; break;
+                case BarEdge.Right: place.Right += by; if (!keep) place.Left += by; break;
+                default: place.Bottom += by; if (!keep) place.Top += by; break;
+            }
+            return place;
         }
 
         private void Go(bool wantOut)
@@ -334,8 +393,10 @@ namespace KillerShell.Desktop
         private void Fit()
         {
             double scale = DesktopNative.ScaleOf(_handle);
-            int full = _shape.Upright ? _place.Width : _place.Height, sliver = (int)Math.Round(Sliver * scale);
-            var bounds = _shape.Strip(_place, (int)Math.Round(sliver + (full - sliver) * _out));
+            var place = FullPlace;
+            int full = _shape.Upright ? place.Width : place.Height, sliver = (int)Math.Round(Sliver * scale);
+            if (_shape.Dock) place = ToEdge(place, (int)Math.Round(Gap * (1 - _out)), keep: false);   // put away, it is at the edge
+            var bounds = _shape.Strip(place, (int)Math.Round(sliver + (full - sliver) * _out));
             bool away = _shape.Hides && _out < 1;
             _face.Width = away && _shape.Upright ? full / scale : double.NaN;
             _face.Height = away && !_shape.Upright ? full / scale : double.NaN;
@@ -345,6 +406,27 @@ namespace KillerShell.Desktop
             _face.VerticalAlignment = !away || _shape.Upright ? VerticalAlignment.Stretch
                 : _shape.Edge == BarEdge.Top ? VerticalAlignment.Bottom : VerticalAlignment.Top;
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, bounds.Left, bounds.Top, bounds.Width, bounds.Height, 0x14);   // order kept: a full-screen app may be over it
+            if (!OwnCorners) return;
+            int radius = (int)Math.Round(Radius * scale);
+            if (radius == 0 && !_cut) return;
+            DesktopNative.CutCorners(_handle, bounds.Width, bounds.Height, radius);
+            _cut = radius > 0;
+        }
+
+        // A dock's corners are the theme's. Windows rounds them where it can, with an edge of its own (DwmChrome.cs).
+        private static readonly bool OwnCorners = Launcher.DrawsOwnFrame(GraphicsHardware.Present, DesktopNative.IsWindows11);
+        private bool _cut;
+
+        private double Radius => _shape.Dock && TryFindResource("FlyoutCornerRadius") is CornerRadius corner ? corner.TopLeft : 0;
+
+        private void DrawEdge()
+        {
+            bool rounded = Radius > 0;
+            _line.CornerRadius = new CornerRadius(OwnCorners ? Radius : 0);
+            _line.Visibility = rounded && !OwnCorners ? Visibility.Collapsed : Visibility.Visible;
+            if (OwnCorners) return;
+            DwmChrome.SetRoundedCorners(this, rounded);
+            if (rounded) DwmChrome.SetThemeBorder(this);
         }
 
         /// <summary>Asks Windows for the edge and moves there. Windows moves the bar in past its own
@@ -354,7 +436,7 @@ namespace KillerShell.Desktop
             var screen = DesktopNative.Screens().FirstOrDefault(s => s.Id == ScreenId);
             if (screen == null || _handle == IntPtr.Zero) return;   // unplugged; Bars.cs is about to close this one
             _monitor = screen.Handle;
-            int thickness = (int)Math.Round(_shape.Size * _rows * DesktopNative.ScaleOf(_handle));
+            int thickness = (int)Math.Round(_shape.Size * _rows * DesktopNative.ScaleOf(_handle)) + (_shape.Dock ? 2 * Gap : 0);
             var data = Data();
             data.Bounds = _shape.Strip(screen.Bounds, thickness);
             DesktopNative.SHAppBarMessage(DesktopNative.AbmQueryPos, ref data);
@@ -363,6 +445,8 @@ namespace KillerShell.Desktop
             DesktopNative.SHAppBarMessage(DesktopNative.AbmSetPos, ref data);
             if (!_shape.Hides) _place = data.Bounds;
             Raise();
+            Settle();
+            DrawEdge();
             Fit();
         }
 

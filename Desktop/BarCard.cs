@@ -87,15 +87,16 @@ namespace KillerShell.Desktop
             // From the bar's own start, whichever way it reads. A window mirrors what is in it and not itself.
             var bar = (FrameworkElement)Window.GetWindow(button)!.Content;
             var start = button.TranslatePoint(new Point(), bar);
+            var (before, after) = ((BarWindow)Window.GetWindow(button)!).RoomAround;   // a dock's ends aren't the screen's
             card.ApplyTemplate();
             var halo = new Thickness();
             if (card.Template?.FindName("MenuRoot", card) is FrameworkElement root)
             {
                 halo = root.Margin;
-                if (atEnd && shape.Upright) halo.Bottom = Math.Min(halo.Bottom, Math.Max(Inset, bar.ActualHeight - start.Y - button.ActualHeight));
-                else if (atEnd) halo.Right = Math.Min(halo.Right, Math.Max(Inset, bar.ActualWidth - start.X - button.ActualWidth));
-                else if (shape.Upright) halo.Top = Math.Min(halo.Top, Math.Max(Inset, start.Y + along));
-                else halo.Left = Math.Min(halo.Left, Math.Max(Inset, start.X + along));
+                if (atEnd && shape.Upright) halo.Bottom = Math.Min(halo.Bottom, Math.Max(Inset, after + bar.ActualHeight - start.Y - button.ActualHeight));
+                else if (atEnd) halo.Right = Math.Min(halo.Right, Math.Max(Inset, after + bar.ActualWidth - start.X - button.ActualWidth));
+                else if (shape.Upright) halo.Top = Math.Min(halo.Top, Math.Max(Inset, before + start.Y + along));
+                else halo.Left = Math.Min(halo.Left, Math.Max(Inset, before + start.X + along));
                 root.Margin = halo;
             }
             card.HorizontalOffset = card.VerticalOffset = 0;   // the style's own are for a menu at the mouse

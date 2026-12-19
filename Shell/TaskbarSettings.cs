@@ -43,6 +43,32 @@ namespace KillerShell.Shell
                     ShowWindowsTaskbarRow(dlg);
                 }
             };
+            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_FullWidth"), Tag = "0" });
+            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Dock"), Tag = "1" });
+            dlg.TaskbarDock.SelectionChanged += (_, _) =>
+            {
+                if (!_showingTaskbarRows && dlg.TaskbarDock.SelectedItem is ComboBoxItem { Tag: string dock }) SaveShape(dlg, BarShape.DockSetting, dock);
+            };
+
+            // Each with the icon its own row on this page has.
+            dlg.TaskbarParts.Fill(part => part switch
+            {
+                BarPart.Start => ("\uE71D", Loc("Str_Taskbar_PartStart")),
+                BarPart.Apps => ("\uE8FD", Loc("Str_Taskbar_PartApps")),
+                BarPart.Tray => ("\uE70E", Loc("Str_Taskbar_PartTray")),
+                _ => ("\uE823", Loc("Str_Taskbar_PartClock")),
+            });
+            dlg.TaskbarParts.Moved += () =>
+            {
+                SaveShape(dlg, BarShape.OrderSetting, dlg.TaskbarParts.Order);
+                ShowPartButtons(dlg);
+            };
+            dlg.TaskbarParts.SelectionChanged += (_, _) => ShowPartButtons(dlg);
+            dlg.TaskbarPartBack.Click += (_, _) => dlg.TaskbarParts.Move(-1);
+            dlg.TaskbarPartOn.Click += (_, _) => dlg.TaskbarParts.Move(1);
+            // The list runs the other way in a right-to-left language, and the arrows point along it.
+            if (LayoutDirection.Current == FlowDirection.RightToLeft)
+                (dlg.TaskbarPartBack.Content, dlg.TaskbarPartOn.Content) = (dlg.TaskbarPartOn.Content, dlg.TaskbarPartBack.Content);
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
             dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_SameAsWindows"), Tag = "" });
@@ -172,7 +198,14 @@ namespace KillerShell.Shell
             return own == "98SE" ? Theme.SE98 : Enum.TryParse<Theme>(own, out var theme) && Enum.IsDefined(typeof(Theme), theme) ? theme : ThemeManager.Current;
         }
 
-        /// <summary>The monitor the size, edge and hiding rows are about, or null while they are about all of them.</summary>
+        /// <summary>The first part can't go further back, nor the last one further on.</summary>
+        private static void ShowPartButtons(Controls.AppSettingsDialog dlg)
+        {
+            dlg.TaskbarPartBack.IsEnabled = dlg.TaskbarParts.SelectedIndex > 0;
+            dlg.TaskbarPartOn.IsEnabled = dlg.TaskbarParts.SelectedIndex >= 0 && dlg.TaskbarParts.SelectedIndex < dlg.TaskbarParts.Items.Count - 1;
+        }
+
+        /// <summary>The monitor the size, edge, style, order and hiding rows are about, or null while they are about all of them.</summary>
         private static string? TaskbarMonitor(Controls.AppSettingsDialog dlg)
             => App.GetSetting(BarShape.EachSetting) == "1" ? (dlg.TaskbarWhich.SelectedItem as ComboBoxItem)?.Tag as string : null;
 
@@ -216,6 +249,10 @@ namespace KillerShell.Shell
             dlg.TaskbarSize.Value = shape.Size;
             dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture) + " px";
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
+
+            dlg.TaskbarDock.SelectedIndex = shape.Dock ? 1 : 0;
+            dlg.TaskbarParts.Order = shape.Order;
+            ShowPartButtons(dlg);
 
             dlg.TaskbarAutoHide.IsChecked = shape.Hides;
             dlg.DesktopBox.IsChecked = App.GetSetting(Desks.Setting) == "1";

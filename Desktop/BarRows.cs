@@ -21,6 +21,14 @@ namespace KillerShell.Desktop
         /// <summary>A button that is an icon and nothing else.</summary>
         private static double IconAlone(BarShape shape) => shape.Upright ? Shortest(shape) : shape.IconSize + 20;
 
+        /// <summary>How long these buttons are side by side with none of them shortened, which is what a dock has room for.</summary>
+        internal static double Length(IReadOnlyList<bool> iconAlone, BarShape shape)
+        {
+            double length = 0;
+            foreach (bool small in iconAlone) length += small ? Math.Min(Longest(shape), IconAlone(shape)) : Longest(shape);
+            return length;
+        }
+
         /// <summary>The rows for these buttons in the room <paramref name="along"/> the bar. It gives a row back only
         /// once there is a button's room to spare, so opening and closing one window can't make the bar, and every
         /// maximized window with it, jump each time.</summary>

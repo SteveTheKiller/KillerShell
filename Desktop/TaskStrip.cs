@@ -36,8 +36,31 @@ namespace KillerShell.Desktop
             set
             {
                 _rows = value;
-                InvalidateMeasure();
+                MeasureAgain();
             }
+        }
+
+        /// <summary>The longest the strip could get. A dock has more than its strip shows, and fills that before it grows a row.</summary>
+        internal double Room
+        {
+            set
+            {
+                if (Math.Abs(value - _room) < 0.01) return;
+                _room = value;
+                InvalidateArrange();
+            }
+        }
+
+        private double _room;
+
+        /// <summary>The length with no button shortened, which is endless once they need more than one row.</summary>
+        internal double Natural => _rows > 1 ? double.PositiveInfinity : BarRows.Length(IconsAlone(), _shape);
+
+        /// <summary>The row around it too, which a dock's length comes from.</summary>
+        private void MeasureAgain()
+        {
+            InvalidateMeasure();
+            (VisualTreeHelper.GetParent(this) as UIElement)?.InvalidateMeasure();
         }
 
         /// <param name="move">Puts the first button's windows or pin before the second's, or after them.</param>
@@ -67,7 +90,7 @@ namespace KillerShell.Desktop
                 _previews?.Dismiss();
                 foreach (var button in _buttons.Values) button.Fit(_shape);
                 RefreshIcons();
-                InvalidateMeasure();
+                MeasureAgain();
             }
         }
 
@@ -92,7 +115,7 @@ namespace KillerShell.Desktop
                 if (button.Take(groups[i], inFront)) AskForIcon(button);
                 _previews?.Follow(button, groups[i]);
             }
-            InvalidateMeasure();   // a pinned program's button changes length when it opens
+            MeasureAgain();   // a pinned program's button changes length when it opens
         }
 
         /// <summary>The icons again, at the size a new scaling needs.</summary>
@@ -220,7 +243,7 @@ namespace KillerShell.Desktop
             bool[] alone = IconsAlone();
             var places = BarRows.Places(alone, Along(final), _shape, _rows);
             for (int i = 0; i < places.Count; i++) InternalChildren[i].Arrange(RectOf(places[i], final));
-            int needed = BarRows.Needed(alone, Along(final), _shape, _rows);
+            int needed = BarRows.Needed(alone, _room, _shape, _rows);
             if (needed != _rows) Dispatcher.BeginInvoke(new Action(() => NeedsRows?.Invoke(needed)));
             return final;
         }

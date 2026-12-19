@@ -22,7 +22,7 @@ namespace KillerShell.Desktop
             HorizontalContentAlignment = HorizontalAlignment.Center;
             SetResourceReference(StyleProperty, "BarButton");
             AutomationProperties.SetAutomationId(this, "BarClock");
-            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, BidiText.Date(ClockFormats.Minutes(DateTime.Now, _shape.ClockDate, _shape.ClockTime))!), atEnd: true);
+            void Open() => BarCard.Open(this, _shape, opened => TrayMenus.Clock(opened, BidiText.Date(ClockFormats.Minutes(DateTime.Now, _shape.ClockDate, _shape.ClockTime))!), _shape.AtEnd(BarPart.Clock));
             Click += (_, _) => Open();
             BarCard.OnRightClick(this, Open);
             _timer.Tick += (_, _) => Tick();
@@ -52,8 +52,11 @@ namespace KillerShell.Desktop
             {
                 bool changed = _shape is null || _shape.ClockSeconds != value.ClockSeconds || _shape.ClockStyle != value.ClockStyle;
                 _shape = value;
-                // The text stays where it was before the clock had a face to show under the pointer.
-                Margin = value.Upright ? new Thickness(2, 2, 2, 6) : new Thickness(2, 2, 6, 2);
+                // At either end of a bar that fills its edge, the text stays off the corner of the screen. A dock has
+                // room of its own at its ends.
+                int at = value.Dock ? -1 : Array.IndexOf(value.Parts, BarPart.Clock);
+                double first = at == 0 ? 6 : 2, last = at == value.Parts.Length - 1 ? 6 : 2;
+                Margin = value.Upright ? new Thickness(2, first, 2, last) : new Thickness(first, 2, last, 2);
                 Padding = value.Upright ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
                 if (changed && IsLoaded) Tick();
                 else Show(DateTime.Now);

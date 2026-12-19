@@ -31,7 +31,7 @@ namespace KillerShell.Desktop
             _battery = Add("BarBattery", 0);
             _notifications = Add("BarNotifications", 0xEA8F);
             _hidden.Click += (_, _) => HiddenIcons.Show(closed: () => Dispatcher.BeginInvoke(new Action(() => Covered?.Invoke())));
-            void Open(Button button, Func<BarCard, ContextMenu> card) => BarCard.Open(button, _shape, card, atEnd: true);
+            void Open(Button button, Func<BarCard, ContextMenu> card) => BarCard.Open(button, _shape, card, _shape.AtEnd(BarPart.Tray));
             _network.Click += (_, _) => Open(_network, NetworkCard);
             _bluetooth.Click += (_, _) => Open(_bluetooth, opened => TrayMenus.Card("Bluetooth", null, QuickSettings(opened), TrayMenus.BluetoothSettings(opened)));
             _sound.Click += (_, _) => Open(_sound, SoundCard);

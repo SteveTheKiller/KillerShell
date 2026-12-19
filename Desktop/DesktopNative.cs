@@ -171,6 +171,20 @@ namespace KillerShell.Desktop
 
         private delegate bool MonitorCallback(IntPtr monitor, IntPtr dc, ref Rect bounds, IntPtr parameter);
 
+        /// <summary>True while the pointer is in a rectangle, whatever window is under it.</summary>
+        internal static bool PointerIn(Rect place)
+            => GetCursorPos(out var at) && at.X >= place.Left && at.X < place.Right && at.Y >= place.Top && at.Y < place.Bottom;
+
+        /// <summary>Cuts a window's corners round where Windows won't, or gives it its square ones back with a radius of 0.</summary>
+        internal static void CutCorners(IntPtr window, int width, int height, int radius)
+            => SetWindowRgn(window, radius > 0 ? CreateRoundRectRgn(0, 0, width + 1, height + 1, 2 * radius, 2 * radius) : IntPtr.Zero, true);   // Windows owns the region after
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct Spot { internal int X, Y; }
+
+        [DllImport("user32.dll")] private static extern bool GetCursorPos(out Spot at);
+        [DllImport("user32.dll")] private static extern int SetWindowRgn(IntPtr window, IntPtr region, bool draw);
+        [DllImport("gdi32.dll")] private static extern IntPtr CreateRoundRectRgn(int left, int top, int right, int bottom, int width, int height);
         [DllImport("user32.dll")] private static extern bool SetProcessDpiAwarenessContext(IntPtr context);
         [DllImport("user32.dll")] private static extern int GetDpiForWindow(IntPtr window);
         [DllImport("user32.dll")] private static extern bool GetWindowRect(IntPtr window, out Rect bounds);

@@ -243,6 +243,11 @@ namespace KillerShell.Desktop
             else Open(button, shape);
         }
 
+        /// <summary>Where the menu starts along the bar: where its button does, or ending there when the button comes after
+        /// the apps, and always a gap inside the room it has.</summary>
+        internal static int Along(int start, int end, int length, bool atEnd, int from, int to, int gap)
+            => Math.Max(from + gap, Math.Min(to - gap - length, atEnd ? end - length : start));
+
         /// <summary>Opens beside the bar, starting where its KillerShell button does.</summary>
         internal void Open(Button button, BarShape shape)
         {
@@ -261,10 +266,14 @@ namespace KillerShell.Desktop
             int gap = (int)Math.Round(Gap * _scale);
             int wide = Math.Min((int)Math.Round(Wide * _scale), screen.Width - 2 * gap - (shape.Upright ? bar.Width : 0));
             int high = Math.Min((int)Math.Round(High * _scale), screen.Height - 2 * gap - (shape.Upright ? 0 : bar.Height));
-            bool mirrored = button.FlowDirection == FlowDirection.RightToLeft;
+            // A mirrored button's own start is its right side. A dock can be shorter than the menu, which has the whole screen then.
+            Point one = button.PointToScreen(new Point()), two = button.PointToScreen(new Point(button.ActualWidth, button.ActualHeight));
+            bool atEnd = shape.AtEnd(BarPart.Start), mirrored = button.FlowDirection == FlowDirection.RightToLeft;
+            var along = shape.Dock ? screen : bar;
             int x = shape.Edge == BarEdge.Left ? bar.Right + gap : shape.Edge == BarEdge.Right ? bar.Left - gap - wide
-                : mirrored ? bar.Right - gap - wide : bar.Left + gap;
-            int y = shape.Edge == BarEdge.Top ? bar.Bottom + gap : shape.Edge == BarEdge.Bottom ? bar.Top - gap - high : bar.Top + gap;
+                : Along((int)Math.Min(one.X, two.X), (int)Math.Max(one.X, two.X), wide, atEnd != mirrored, along.Left, along.Right, gap);
+            int y = shape.Edge == BarEdge.Top ? bar.Bottom + gap : shape.Edge == BarEdge.Bottom ? bar.Top - gap - high
+                : Along((int)one.Y, (int)two.Y, high, atEnd, along.Top, along.Bottom, gap);
             if (_ownFrame)
             {
                 // The same menu in the same place, with the shadow's room around it. Corners follow the theme.

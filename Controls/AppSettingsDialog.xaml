@@ -72,6 +72,39 @@
             <Setter Property="Margin" Value="4,8,4,8"/>
             <Setter Property="Background" Value="{DynamicResource PaneBorderBrush}"/>
         </Style>
+        <!-- One of the taskbar's parts in the order list (BarPartsList.cs): its icon and name on a button's face. -->
+        <Style x:Key="BarPartChip" TargetType="ListBoxItem">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="Margin" Value="0,0,4,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="face" Background="{DynamicResource ChipFaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
+                                CornerRadius="{DynamicResource ControlCornerRadius}" Padding="7,4">
+                            <DockPanel>
+                                <TextBlock Style="{StaticResource SettingsIcon}" Foreground="{TemplateBinding Foreground}" Margin="0,0,6,0"
+                                           Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="face" Property="Background" Value="{DynamicResource SelectionBg}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         </ResourceDictionary>
     </Window.Resources>
     <picker:PickerBorder x:Name="RootBorder" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
@@ -388,7 +421,7 @@
                             <CheckBox x:Name="TaskbarSameEverywhere" icons:AppSettingsDialog.TabGlyph="&#xE8C8;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_SameEverywhere}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <!-- The monitor whose size, edge and hiding the rows below it show. -->
+                            <!-- The monitor whose size, edge, style, order and hiding the rows below it show. -->
                             <ComboBox x:Name="TaskbarWhich" Margin="4,4,0,0" FontFamily="{DynamicResource UiFont}"
                                       AutomationProperties.Name="{DynamicResource Str_Taskbar_WhichMonitor}"/>
                             <Grid x:Name="TaskbarLook" Margin="4,4,0,4">
@@ -397,7 +430,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="Auto"/>
                                 </Grid.ColumnDefinitions>
-                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/><RowDefinition Height="4"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Size}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <Slider x:Name="TaskbarSize" Grid.Column="1" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                                         AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
@@ -406,6 +439,23 @@
                                 <TextBlock Grid.Row="2" Text="{DynamicResource Str_Taskbar_Edge}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
+                                <TextBlock Grid.Row="4" Text="{DynamicResource Str_Taskbar_Style}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarDock" Grid.Row="4" Grid.Column="1" Grid.ColumnSpan="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_Style}"/>
+                                <TextBlock Grid.Row="6" Text="{DynamicResource Str_Taskbar_Order}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,4"/>
+                                <DockPanel Grid.Row="6" Grid.Column="1" Grid.ColumnSpan="2">
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+                                        <Button x:Name="TaskbarPartBack" Style="{StaticResource SurfaceButton}" ToolTip="{DynamicResource Str_Taskbar_MoveBack}" Margin="0,0,4,4"
+                                                FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="7,6" Content="&#xE76B;"/>
+                                        <Button x:Name="TaskbarPartOn" Style="{StaticResource SurfaceButton}" ToolTip="{DynamicResource Str_Taskbar_MoveOn}" Margin="0,0,0,4"
+                                                FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="7,6" Content="&#xE76C;"/>
+                                    </StackPanel>
+                                    <icons:BarPartsList x:Name="TaskbarParts" ItemContainerStyle="{StaticResource BarPartChip}" Background="Transparent" BorderThickness="0"
+                                                        KeyboardNavigation.DirectionalNavigation="Contained" AutomationProperties.Name="{DynamicResource Str_Taskbar_Order}">
+                                        <ListBox.Template><ControlTemplate TargetType="ListBox"><ItemsPresenter/></ControlTemplate></ListBox.Template>
+                                        <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                                    </icons:BarPartsList>
+                                </DockPanel>
                             </Grid>
                             <CheckBox x:Name="TaskbarAutoHide" icons:AppSettingsDialog.TabGlyph="&#xE70D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>

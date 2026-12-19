@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "SHREDDER (host PC)", and in This PC as "C on SHREDDER".
 
 ### Added
+- The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in App Settings, for all monitors or each one.
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
 - More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.

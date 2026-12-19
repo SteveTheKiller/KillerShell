@@ -52,7 +52,8 @@ public static class TaskbarSettingsScenario
         var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
                 BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting,
-                Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting }
+                Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting,
+                BarShape.OrderSetting, BarShape.DockSetting, BarShape.NameOn(BarShape.OrderSetting, "one"), BarShape.NameOn(BarShape.DockSetting, "one") }
             .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
@@ -77,6 +78,8 @@ public static class TaskbarSettingsScenario
                 App.SetSetting(clock, "");
             App.SetSetting(Motion.LevelSetting, "");
             App.SetSetting(Motion.SpeedSetting, "");
+            App.SetSetting(BarShape.OrderSetting, "");
+            App.SetSetting(BarShape.DockSetting, "");
             App.SetSetting(BarShape.NamesSetting, "");   // the shapes below are read whole, names included
 
             using var fixture = new ShellWindowFixture();
@@ -134,6 +137,21 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarSize.Value = 64;
                 dialog.TaskbarEdge.SelectedIndex = 1;
                 Assert.Equal(("64", "Top"), (App.GetSetting(BarShape.SizeSetting), App.GetSetting(BarShape.EdgeSetting)));
+
+                // The style, and the order with the buttons beside it: Start goes to the far end and back, and they gray there.
+                static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+                Assert.Equal((0, "", ""), (dialog.TaskbarDock.SelectedIndex, App.GetSetting(BarShape.DockSetting), App.GetSetting(BarShape.OrderSetting)));
+                dialog.TaskbarDock.SelectedIndex = 1;
+                Assert.Equal("1", App.GetSetting(BarShape.DockSetting));
+                Assert.Equal((false, true), (dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
+                for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartOn);
+                Assert.Equal(("Apps,Tray,Clock,Start", true, false), (App.GetSetting(BarShape.OrderSetting), dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
+                dialog.TaskbarTab.IsChecked = true;
+                dialog.UpdateLayout();
+                Save(dialog, "settings-layout");
+                for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartBack);
+                dialog.TaskbarDock.SelectedIndex = 0;
+                Assert.Equal((BarShape.UsualOrder, "0"), (App.GetSetting(BarShape.OrderSetting), App.GetSetting(BarShape.DockSetting)));
 
                 var dots = dialog.TaskbarAccents.Children.OfType<Button>().ToArray();
                 Assert.Equal(["Teal"], dots.Where(IsOn).Select(AutomationProperties.GetName));

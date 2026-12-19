@@ -7,6 +7,9 @@ namespace KillerShell.Desktop
     /// <summary>A screen's edges, by the numbers Windows gives them (ABE_LEFT to ABE_BOTTOM).</summary>
     internal enum BarEdge { Left, Top, Right, Bottom }
 
+    /// <summary>What is on the bar. The names are what the order is saved as.</summary>
+    internal enum BarPart { Start, Apps, Tray, Clock }
+
     /// <summary>Which edge of the screen the taskbar is on, how far it reaches in from it, and whether it hides
     /// until the pointer gets there.</summary>
     internal sealed record BarShape(BarEdge Edge, int Size, bool Hides = false)
@@ -26,6 +29,16 @@ namespace KillerShell.Desktop
 
         /// <summary>How big the clock is (ClockFace.Sizes), empty for medium.</summary>
         internal string ClockSize { get; init; } = "";
+
+        /// <summary>The bar's parts from its start to its end, each one once. Text, so that two shapes read from the same
+        /// settings are equal and the bar isn't laid out again for nothing.</summary>
+        internal string Order { get; init; } = UsualOrder;
+
+        /// <summary>A bar that floats centered on its edge, only as long as what is on it.</summary>
+        internal bool Dock { get; init; }
+
+        internal const string UsualOrder = "Start,Apps,Tray,Clock";
+        internal const string OrderSetting = "TaskbarParts", DockSetting = "TaskbarDock";
 
         internal const string NamesSetting = "TaskbarNames", DateSetting = "TaskbarClockDate", TimeSetting = "TaskbarClockTime";
         internal const string ClockStyleSetting = "TaskbarClockStyle", ClockFontSetting = "TaskbarClockFont",
@@ -55,6 +68,8 @@ namespace KillerShell.Desktop
             saved(HidesSetting) == "1")
         {
             Names = saved(NamesSetting) != "0",
+            Order = Repaired(saved(OrderSetting)),
+            Dock = saved(DockSetting) == "1",
             ClockDate = saved(DateSetting) ?? "",
             ClockTime = saved(TimeSetting) ?? "",
             ClockStyle = saved(ClockStyleSetting) is { } style && ClockFace.Styles.Contains(style) ? style : "",
@@ -63,6 +78,40 @@ namespace KillerShell.Desktop
             ClockSeconds = saved(ClockSecondsSetting) == "1",
             ClockSize = saved(ClockSizeSetting) is { } clockSize && ClockFace.Sizes.Any(s => s.Value == clockSize) ? clockSize : "",
         };
+
+        /// <summary>What was saved without the parts it names twice or that don't exist, and with the missing ones after them.</summary>
+        private static string Repaired(string? saved)
+        {
+            string[] known = UsualOrder.Split(',');
+            return string.Join(",", (saved ?? "").Split(',').Where(known.Contains).Concat(known).Distinct());
+        }
+
+        internal BarPart[] Parts => [.. Order.Split(',').Select(name => (BarPart)Enum.Parse(typeof(BarPart), name))];
+
+        /// <summary>Past the apps' buttons, so what a part opens ends where the part does.</summary>
+        internal bool AtEnd(BarPart part) => Array.IndexOf(Parts, part) > Array.IndexOf(Parts, BarPart.Apps);
+
+        /// <summary>Where a dock this long goes in the strip the bar claimed: in the middle, with a gap all around it.</summary>
+        internal DesktopNative.Rect Segment(DesktopNative.Rect strip, int length, int gap)
+        {
+            strip.Left += gap;
+            strip.Top += gap;
+            strip.Right -= gap;
+            strip.Bottom -= gap;
+            if (Upright)
+            {
+                length = Math.Min(length, strip.Height);
+                strip.Top += (strip.Height - length) / 2;
+                strip.Bottom = strip.Top + length;
+            }
+            else
+            {
+                length = Math.Min(length, strip.Width);
+                strip.Left += (strip.Width - length) / 2;
+                strip.Right = strip.Left + length;
+            }
+            return strip;
+        }
 
         /// <summary>On the left or right edge, where there is only room for the windows' icons.</summary>
         internal bool Upright => Edge is BarEdge.Left or BarEdge.Right;
