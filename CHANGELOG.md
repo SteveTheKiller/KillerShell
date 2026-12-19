@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
+- Each edge of a tiled pane can be dragged without resizing the panes that don't touch it. With four panes, the right half of the middle line changes only the two on the right, and the top half of the center line only the two on top. Drag the point where the lines cross to move both lines whole. An edge dragged close to level with the one beside it goes level.
 - The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
 - Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
 - Clicking the taskbar clock shows this month's calendar with today marked.

@@ -13,9 +13,9 @@ using KillerShell.Services;
 namespace KillerShell.Controls
 {
     /// <summary>
-    /// Lays the panes out the way its <see cref="PaneTree{T}"/> says, with a draggable divider in every gap. A pane
-    /// is added once and shown or hidden from then on, so no layout change rebuilds one or costs it a tab or a scroll
-    /// position. Which pane goes where is Shell/Tiling.cs's business.
+    /// Lays the panes out the way its <see cref="PaneTree{T}"/> says, with a draggable divider in every gap, in
+    /// pieces that move alone where two gaps cross. A pane is added once and shown or hidden from then on, so no layout
+    /// change rebuilds one or costs it a tab or a scroll position. Which pane goes where is Shell/Tiling.cs's business.
     /// </summary>
     public sealed class PaneTiles : Panel
     {
@@ -28,6 +28,10 @@ namespace KillerShell.Controls
 
         private const int SlideMs = 160;
         private const double KeyStep = 10;
+
+        /// <summary>How close a divider comes to the next one along before it goes level with it. Less than a key's
+        /// step, so the arrow keys get away again.</summary>
+        internal const double SnapReach = 6;
 
         // A solid line in the accent color fills the gap while the keyboard holds a divider.
         private static readonly Style DividerFocus = MakeDividerFocus();
@@ -87,7 +91,7 @@ namespace KillerShell.Controls
             _leaving = animate && leaving != null && from.ContainsKey(leaving) ? leaving : null;
             foreach (var pane in InternalChildren.OfType<FilePane>())
                 pane.Visibility = Tree.Contains(pane) || ReferenceEquals(pane, _leaving) ? Visibility.Visible : Visibility.Collapsed;
-            SyncDividers();
+            _held = null;
 
             // Replacing the clock drops the old slide, whose Completed then never comes; everything it would have
             // settled was set again above.
@@ -208,12 +212,15 @@ namespace KillerShell.Controls
             }
             if (_leaving != null && _from != null && !_drawn.ContainsKey(_leaving)) _drawn[_leaving] = _from[_leaving];
 
+            SyncDividers(arrangement);
             var bars = new List<Rect>();
             for (int i = 0; i < _dividers.Count; i++)
             {
                 var divider = arrangement.Dividers[i];
                 _dividers[i].Tag = divider;
-                _dividers[i].Cursor = divider.Columns ? Cursors.SizeWE : Cursors.SizeNS;
+                _dividers[i].Cursor = divider.Cross != null ? Cursors.SizeAll : divider.Columns ? Cursors.SizeWE : Cursors.SizeNS;
+                // From the keyboard the pieces around a crossing reach everything it does.
+                _dividers[i].Focusable = divider.Cross == null;
                 bars.Add(Snap(divider.Bounds));
             }
             return bars;
@@ -230,14 +237,22 @@ namespace KillerShell.Controls
 
         // ── Dividers ────────────────────────────────────────────
 
-        // One per gap, which is always one fewer than the panes.
-        private void SyncDividers()
+        // The divider last moved, by mouse or keys. Lines come level and part as they move, which changes how many
+        // dividers there are and their order, and the one in the hand has to stay the one in the hand.
+        private Thumb? _held;
+
+        /// <summary>A drag nested the layout another way, which can change the least room it needs.</summary>
+        internal event Action? Renested;
+
+        // One per piece of a gap and one per crossing.
+        private void SyncDividers(PaneTree<FilePane>.Arrangement arrangement)
         {
-            int wanted = Tree.Count - 1;
+            int wanted = arrangement.Dividers.Count;
             while (_dividers.Count > wanted)
             {
-                InternalChildren.Remove(_dividers[^1]);
-                _dividers.RemoveAt(_dividers.Count - 1);
+                var spare = _dividers.Last(divider => _dividers.Count == 1 || !ReferenceEquals(divider, _held));
+                InternalChildren.Remove(spare);
+                _dividers.Remove(spare);
             }
             while (_dividers.Count < wanted)
             {
@@ -259,17 +274,27 @@ namespace KillerShell.Controls
                 _dividers.Add(divider);
                 InternalChildren.Add(divider);
             }
+            if (_held is { Tag: PaneTree<FilePane>.Divider old } && _dividers.Contains(_held) && arrangement.Find(old) is { } now)
+            {
+                _dividers.Remove(_held);
+                _dividers.Insert(arrangement.Dividers.IndexOf(now), _held);
+            }
         }
 
         private void Move(Thumb divider, double across, double down)
         {
             if (divider.Tag is not PaneTree<FilePane>.Divider gap) return;
             var area = new Rect(_size);
-            var now = Tree.Arrange(area, Least, Gap).Dividers.First(d => ReferenceEquals(d.Branch, gap.Branch) && d.Index == gap.Index).Bounds;
+            if (Tree.Arrange(area, Least, Gap).Find(gap) is not { } now) return;
             // A Thumb reports the pointer against where it is drawn, and two moves can arrive before the next layout.
             var drawn = VisualTreeHelper.GetOffset(divider);
-            Tree.MoveDivider(gap, gap.Columns ? drawn.X + across - now.X : drawn.Y + down - now.Y, area, Least, Gap);
+            double x = drawn.X + across - now.Bounds.X, y = drawn.Y + down - now.Bounds.Y;
+            var moved = now.Cross != null ? Tree.MoveCross(now, x, y, area, Least, Gap)
+                : Tree.MoveDivider(now, now.Columns ? x : y, area, Least, Gap, SnapReach);
+            divider.Tag = moved;
+            _held = divider;
             InvalidateMeasure();
+            if (!ReferenceEquals(moved.Branch, now.Branch)) Renested?.Invoke();
         }
 
         private void Divider_KeyDown(object sender, KeyEventArgs e)

@@ -145,6 +145,174 @@ public sealed class PaneTreeTests
         Assert.Equal(new[] { 500.0, 300, 400 }, tree.Panes.Select(p => At(tree, p).Width));
     }
 
+    // Quarters, made as two rows and as two columns. They look alike, and every edge has to move alone in both.
+    private const string Rows = "r(1:c(1:0,1:1),1:c(1:2,1:3))", Columns = "c(1:r(1:0,1:2),1:r(1:1,1:3))";
+
+    private static PaneTree<string>.Divider Piece(PaneTree<string> tree, bool columns, double x, double y)
+        => tree.Arrange(Host, Min, Gap).Dividers.Single(d => d.Cross == null && d.Columns == columns && d.Bounds.Contains(new Point(x, y)));
+
+    private static void Near(Rect expected, Rect actual)
+        => Assert.True(Math.Abs(expected.X - actual.X) < 0.01 && Math.Abs(expected.Y - actual.Y) < 0.01
+            && Math.Abs(expected.Width - actual.Width) < 0.01 && Math.Abs(expected.Height - actual.Height) < 0.01, expected + " became " + actual);
+
+    [Theory]
+    [InlineData(Rows)]
+    [InlineData(Columns)]
+    public void EachPieceOfACrossMovesOnlyThePanesBesideIt(string layout)
+    {
+        // The bottom of the top right pane.
+        var tree = Tree(layout);
+        tree.MoveDivider(Piece(tree, false, 900, 402), 100, Host, Min, Gap);
+        Near(new Rect(0, 0, 602, 400), At(tree, "a"));
+        Near(new Rect(0, 404, 602, 400), At(tree, "c"));
+        Near(new Rect(606, 0, 602, 500), At(tree, "b"));
+        Near(new Rect(606, 504, 602, 300), At(tree, "d"));
+        Assert.Equal(Text(tree), Text(Tree(Text(tree))));   // and it can be saved
+
+        // The top half of the center line.
+        tree = Tree(layout);
+        tree.MoveDivider(Piece(tree, true, 604, 100), -100, Host, Min, Gap);
+        Near(new Rect(0, 0, 502, 400), At(tree, "a"));
+        Near(new Rect(506, 0, 702, 400), At(tree, "b"));
+        Near(new Rect(0, 404, 602, 400), At(tree, "c"));
+        Near(new Rect(606, 404, 602, 400), At(tree, "d"));
+        Assert.Equal(Text(tree), Text(Tree(Text(tree))));
+    }
+
+    [Theory]
+    [InlineData(Rows)]
+    [InlineData(Columns)]
+    public void TheCrossingMovesBothWholeLines(string layout)
+    {
+        var tree = Tree(layout);
+        var cross = Assert.Single(tree.Arrange(Host, Min, Gap).Dividers, d => d.Cross != null);
+        Near(new Rect(602, 400, 4, 4), cross.Bounds);
+        cross = tree.MoveCross(cross, 50, -60, Host, Min, Gap);
+        Near(new Rect(0, 0, 652, 340), At(tree, "a"));
+        Near(new Rect(656, 0, 552, 340), At(tree, "b"));
+        Near(new Rect(0, 344, 652, 460), At(tree, "c"));
+        Near(new Rect(656, 344, 552, 460), At(tree, "d"));
+        // And it stops where the smallest pane does.
+        tree.MoveCross(cross, 5000, 5000, Host, Min, Gap);
+        Near(new Rect(0, 0, 904, 680), At(tree, "a"));
+    }
+
+    [Fact]
+    public void ALineSnapsLevelWithItsNeighborAndThenSplitsTheOtherWay()
+    {
+        var tree = Tree(Rows);
+        tree.MoveDivider(Piece(tree, false, 900, 402), 100, Host, Min, Gap, snap: 6);
+        // Off level the center line has no cross: half of it could only move by leaving a hole.
+        Assert.Single(tree.Arrange(Host, Min, Gap).Dividers, d => d.Columns);
+        tree.MoveDivider(Piece(tree, false, 900, 502), -95, Host, Min, Gap, snap: 6);
+        Assert.Equal(400, At(tree, "b").Height, 3);
+        tree.MoveDivider(Piece(tree, true, 604, 700), 80, Host, Min, Gap, snap: 6);
+        Assert.Equal(602, At(tree, "a").Width, 3);
+        Assert.Equal(682, At(tree, "c").Width, 3);
+    }
+
+    [Fact]
+    public void AGridOfSixMovesOneEdgeAtATime()
+    {
+        var tree = Tree("r(1:c(1:0,1:1,1:2),1:c(1:3,1:4,1:5))");
+        Assert.Equal(9, tree.Arrange(Host, Min, Gap).Dividers.Count);   // three level, four upright, two crossings
+        var before = tree.Panes.ToDictionary(p => p, p => At(tree, p));
+        tree.MoveDivider(Piece(tree, false, 600, 402), 70, Host, Min, Gap);
+        foreach (string pane in new[] { "a", "c", "d", "f" }) Near(before[pane], At(tree, pane));
+        Near(new Rect(404, 0, 400, 470), At(tree, "b"));
+        Near(new Rect(404, 474, 400, 330), At(tree, "e"));
+    }
+
+    [Fact]
+    public void ThreeRowsGiveUpOnlyTheTwoThatMeet()
+    {
+        var tree = Tree("r(1:c(1:0,1:1),1:c(1:2,1:3),1:c(1:4,2:5))");
+        var before = tree.Panes.ToDictionary(p => p, p => At(tree, p));
+        tree.MoveDivider(Piece(tree, false, 900, before["b"].Bottom + 2), 40, Host, Min, Gap);
+        foreach (string pane in new[] { "a", "c", "e", "f" }) Near(before[pane], At(tree, pane));
+        Assert.Equal(before["b"].Height + 40, At(tree, "b").Height, 3);
+        Assert.Equal(before["d"].Height - 40, At(tree, "d").Height, 3);
+        Assert.Equal(6, Tree(Text(tree)).Count);
+    }
+
+    [Fact]
+    public void ALineDeeperInTheLayoutSplitsTheGapToo()
+    {
+        // Left: one over two. Right: one tall pane. Below: thirds, level with both of the lines above.
+        var tree = Tree("r(1:c(812:r(1:0,1:c(1:1,1:2)),404:3),1:c(1:4,1:5,1:6))");
+        var host = new Rect(0, 0, 1220, 804);
+        Size Small(string pane) => new(50, 50);
+        Rect Now(string pane) => tree.Arrange(host, Small, Gap).Panes[pane];
+        Assert.Equal(Now("b").Right, Now("e").Right, 3);
+        Assert.Equal(Now("a").Right, Now("f").Right, 3);
+
+        var before = tree.Panes.ToDictionary(p => p, Now);
+        var piece = tree.Arrange(host, Small, Gap).Dividers.Single(d => !d.Columns && d.Cross == null && d.Bounds.Contains(new Point(100, 402)));
+        tree.MoveDivider(piece, -60, host, Small, Gap);
+        foreach (string pane in new[] { "a", "c", "d", "f", "g" }) Near(before[pane], Now(pane));
+        Assert.Equal(before["b"].Height - 60, Now("b").Height, 3);
+        Assert.Equal(before["e"].Height + 60, Now("e").Height, 3);
+    }
+
+    [Fact]
+    public void NoDragInAnyLayoutMovesAPaneThatIsNotBesideIt()
+    {
+        var random = new Random(182);
+        var host = new Rect(0, 0, 3000, 2000);
+        Size Small(string pane) => new(40, 40);
+        int crossings = 0;
+        for (int round = 0; round < 400; round++)
+        {
+            var tree = new PaneTree<string>("a");
+            for (int i = 1; i < 3 + random.Next(8); i++)
+                tree.Split(tree.Panes[random.Next(tree.Count)], (PaneSide)random.Next(4), string.Intern(((char)('a' + i)).ToString()));
+            for (int drag = 0; drag < 12; drag++)
+            {
+                var was = tree.Arrange(host, Small, Gap);
+                crossings += was.Dividers.Count(d => d.Cross != null);
+                var pieces = was.Dividers.Where(d => d.Cross == null).ToArray();
+                var piece = pieces[random.Next(pieces.Length)];
+                tree.MoveDivider(piece, random.Next(-150, 150), host, Small, Gap, snap: drag % 2 == 0 ? 60 : 0);
+                var now = tree.Arrange(host, Small, Gap);
+                var reach = piece.Bounds;
+                reach.Inflate(Gap / 2, Gap / 2);
+                // Two rows half a gap off level count as level, and go exactly level as the piece comes away.
+                // Once a pane at the edge is at its smallest, the ones behind it do give way.
+                bool full = was.Panes.Where(pair => pair.Value.IntersectsWith(reach)).Any(pair => (piece.Columns ? now.Panes[pair.Key].Width : now.Panes[pair.Key].Height) < 41);
+                foreach (var pair in was.Panes.Where(pair => !full && !pair.Value.IntersectsWith(reach)))
+                    Assert.True(Math.Abs(pair.Value.X - now.Panes[pair.Key].X) <= Gap && Math.Abs(pair.Value.Y - now.Panes[pair.Key].Y) <= Gap
+                        && Math.Abs(pair.Value.Right - now.Panes[pair.Key].Right) <= Gap && Math.Abs(pair.Value.Bottom - now.Panes[pair.Key].Bottom) <= Gap,
+                        "round " + round + ": " + pair.Key + " went from " + pair.Value + " to " + now.Panes[pair.Key] + " in " + Text(tree));
+                Assert.Equal(was.Panes.Count, now.Panes.Count);
+                Assert.Equal(3000.0 * 2000, now.Panes.Values.Sum(r => r.Width * r.Height) + now.Dividers.Sum(d => d.Bounds.Width * d.Bounds.Height), 0);
+                Assert.Equal(tree.Panes, Tree(Text(tree)).Panes);
+            }
+        }
+        Assert.True(crossings > 100, "only " + crossings + " crossings");
+    }
+
+    [Fact]
+    public void OnlyThePaneAtTheEdgeOfAStackGivesWay()
+    {
+        // Left: three stacked. Right: one. Below them all: one, whose top edge only the lowest of the three touches.
+        var tree = Tree("r(3:c(1:r(1:0,1:1,1:2),1:3),1:4)");
+        var before = tree.Panes.ToDictionary(p => p, p => At(tree, p));
+        tree.MoveDivider(Piece(tree, false, 300, before["e"].Top - 2), 60, Host, Min, Gap);
+        Near(before["a"], At(tree, "a"));
+        Near(before["b"], At(tree, "b"));
+        Assert.Equal(before["c"].Height + 60, At(tree, "c").Height, 3);
+    }
+
+    [Fact]
+    public void LinesThatDoNotMeetMoveWhole()
+    {
+        var tree = Tree("r(1:c(1:0,2:1),1:c(2:2,1:3))");
+        var level = Assert.Single(tree.Arrange(Host, Min, Gap).Dividers, d => !d.Columns);
+        Assert.Equal(1208, level.Bounds.Width);
+        tree.MoveDivider(level, 50, Host, Min, Gap);
+        Assert.All(new[] { "a", "b" }, pane => Assert.Equal(450, At(tree, pane).Height, 3));
+    }
+
     [Fact]
     public void DraggingTheWindowEdgeResizesOnlyTheLastPaneUntilItsMinimum()
     {

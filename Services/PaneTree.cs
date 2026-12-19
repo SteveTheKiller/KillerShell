@@ -28,20 +28,50 @@ namespace KillerShell.Services
             internal readonly List<Node> Children = [];
         }
 
-        /// <summary>The gap between two neighbors, and the handle that resizes them.</summary>
-        internal sealed class Divider(Node branch, int index, Rect bounds)
+        /// <summary>
+        /// A piece of the gap between two neighbors, and the handle that resizes them. Where the lines inside the two
+        /// meet across the gap it comes in pieces that move alone, with a crossing between them that moves every line
+        /// that meets there.
+        /// </summary>
+        internal sealed class Divider(Node branch, int index, Rect bounds, Crossing? cross = null)
         {
             internal Node Branch { get; } = branch;
             internal int Index { get; } = index;
             internal Rect Bounds { get; } = bounds;
+            /// <summary>The two lines that meet here, on a crossing only.</summary>
+            internal Crossing? Cross { get; } = cross;
             /// <summary>True between two panes side by side, so it drags left and right.</summary>
             internal bool Columns => Branch.Columns;
+
+            /// <summary>Whether both are on one gap, or are one crossing.</summary>
+            internal bool IsOn(Divider other) => ReferenceEquals(Branch, other.Branch) && Index == other.Index
+                && (Cross == null) == (other.Cross == null)
+                && (Cross == null || (ReferenceEquals(Cross.Before, other.Cross!.Before) && Cross.BeforeIndex == other.Cross.BeforeIndex));
+        }
+
+        /// <summary>The lines on either side of a gap that end at the same place.</summary>
+        internal sealed class Crossing(Node before, int beforeIndex, Node after, int afterIndex)
+        {
+            internal Node Before { get; } = before;
+            internal int BeforeIndex { get; } = beforeIndex;
+            internal Node After { get; } = after;
+            internal int AfterIndex { get; } = afterIndex;
         }
 
         internal sealed class Arrangement
         {
             internal Dictionary<T, Rect> Panes { get; } = [];
             internal List<Divider> Dividers { get; } = [];
+
+            /// <summary>Where a divider is now: the piece of its gap nearest to where it was.</summary>
+            internal Divider? Find(Divider old) => Dividers.Where(old.IsOn)
+                .OrderBy(d => Math.Abs(d.Bounds.X - old.Bounds.X) + Math.Abs(d.Bounds.Y - old.Bounds.Y)).FirstOrDefault();
+        }
+
+        private readonly struct Piece(Node node, Rect bounds)
+        {
+            internal Node Node { get; } = node;
+            internal Rect Bounds { get; } = bounds;
         }
 
         // Well past what any screen fits at the minimum pane size; it stops a damaged setting from nesting the parser.
@@ -206,17 +236,93 @@ namespace KillerShell.Services
             void Place(Node node, Rect bounds)
             {
                 if (node.Pane != null) { result.Panes[node.Pane] = bounds; return; }
-                double[] lengths = Lengths(node, Along(node, bounds), minimum, gap);
-                double at = node.Columns ? bounds.X : bounds.Y;
-                for (int i = 0; i < lengths.Length; i++)
+                var pieces = Pieces(node, bounds, minimum, gap);
+                for (int i = 0; i < pieces.Count; i++)
                 {
-                    Place(node.Children[i], Slice(node, bounds, at, lengths[i]));
-                    at += lengths[i];
-                    if (i == lengths.Length - 1) break;
-                    result.Dividers.Add(new Divider(node, i, Slice(node, bounds, at, gap)));
-                    at += gap;
+                    Place(pieces[i].Node, pieces[i].Bounds);
+                    if (i == pieces.Count - 1) break;
+                    var line = Slice(node, bounds, End(pieces[i].Bounds, node.Columns), gap);
+                    Divide(node, i, line, Start(line, !node.Columns), End(line, !node.Columns),
+                        Face(pieces[i], node.Columns, true, minimum, gap), Face(pieces[i + 1], node.Columns, false, minimum, gap));
                 }
             }
+
+            // Cuts a gap where the panes on both sides of it end together, then looks again inside each piece.
+            void Divide(Node branch, int index, Rect line, double from, double to, List<Piece> before, List<Piece> after)
+            {
+                var cuts = Cuts(before, after, branch.Columns, gap);
+                if (cuts.Count == 0)
+                {
+                    var deeperBefore = before.Count == 1 ? Face(before[0], branch.Columns, true, minimum, gap) : before;
+                    var deeperAfter = after.Count == 1 ? Face(after[0], branch.Columns, false, minimum, gap) : after;
+                    if (deeperBefore.Count == before.Count && deeperAfter.Count == after.Count)
+                        result.Dividers.Add(new Divider(branch, index, Stretch(from, to)));
+                    else
+                        Divide(branch, index, line, from, to, deeperBefore, deeperAfter);
+                    return;
+                }
+                int b = 0, a = 0;
+                foreach (var (lastBefore, lastAfter) in cuts)
+                {
+                    double at = End(before[lastBefore].Bounds, !branch.Columns);
+                    Divide(branch, index, line, from, at, before.GetRange(b, lastBefore + 1 - b), after.GetRange(a, lastAfter + 1 - a));
+                    Node one = before[lastBefore].Node, other = after[lastAfter].Node;
+                    result.Dividers.Add(new Divider(branch, index, Stretch(at, at + gap),
+                        new Crossing(one.Parent!, one.Parent!.Children.IndexOf(one), other.Parent!, other.Parent!.Children.IndexOf(other))));
+                    from = at + gap;
+                    b = lastBefore + 1;
+                    a = lastAfter + 1;
+                }
+                Divide(branch, index, line, from, to, before.GetRange(b, before.Count - b), after.GetRange(a, after.Count - a));
+
+                Rect Stretch(double start, double end) => branch.Columns
+                    ? new Rect(line.X, start, line.Width, Math.Max(0, end - start))
+                    : new Rect(start, line.Y, Math.Max(0, end - start), line.Height);
+            }
+        }
+
+        private static double Start(Rect r, bool columns) => columns ? r.X : r.Y;
+        private static double End(Rect r, bool columns) => columns ? r.Right : r.Bottom;
+
+        private static List<Piece> Pieces(Node node, Rect bounds, Func<T, Size> minimum, double gap)
+        {
+            var pieces = new List<Piece>();
+            double at = Start(bounds, node.Columns);
+            double[] lengths = Lengths(node, Along(node, bounds), minimum, gap);
+            for (int i = 0; i < lengths.Length; i++)
+            {
+                pieces.Add(new Piece(node.Children[i], Slice(node, bounds, at, lengths[i])));
+                at += lengths[i] + gap;
+            }
+            return pieces;
+        }
+
+        // What stands along one side of a gap, in order. Of children stacked away from the gap only the last or the
+        // first one meets it.
+        private static List<Piece> Face(Piece piece, bool columns, bool last, Func<T, Size> minimum, double gap)
+        {
+            while (piece.Node.Pane == null)
+            {
+                var pieces = Pieces(piece.Node, piece.Bounds, minimum, gap);
+                if (piece.Node.Columns != columns) return pieces;
+                piece = pieces[last ? pieces.Count - 1 : 0];
+            }
+            return [piece];
+        }
+
+        // Where both sides of a gap end a pane at the same place, as the last piece of each before it. Half a gap off
+        // still counts as level: rows with different numbers of panes drift a pixel or two apart as the window grows.
+        private static List<(int Before, int After)> Cuts(List<Piece> before, List<Piece> after, bool columns, double gap)
+        {
+            var cuts = new List<(int, int)>();
+            for (int b = 0, a = 0; b < before.Count - 1 && a < after.Count - 1;)
+            {
+                double off = End(before[b].Bounds, !columns) - End(after[a].Bounds, !columns);
+                if (Math.Abs(off) <= gap / 2) cuts.Add((b++, a++));
+                else if (off < 0) b++;
+                else a++;
+            }
+            return cuts;
         }
 
         /// <summary>The nearest pane on that side of <paramref name="pane"/>, the one it shares the most edge with
@@ -277,18 +383,153 @@ namespace KillerShell.Services
             }
         }
 
-        /// <summary>Moves a divider. Only the two sides it separates trade room, each down to its minimum.</summary>
-        internal void MoveDivider(Divider divider, double delta, Rect area, Func<T, Size> minimum, double gap)
+        /// <summary>
+        /// Moves one piece of a divider. Only the panes it separates trade room, each down to its minimum. Within
+        /// <paramref name="snap"/> of the next piece along it goes level with that one, which is what lets the line
+        /// across them come apart again. Returns the divider as it is afterwards, because moving a piece alone can
+        /// take another nesting of the same layout.
+        /// </summary>
+        internal Divider MoveDivider(Divider divider, double delta, Rect area, Func<T, Size> minimum, double gap, double snap = 0)
         {
-            var branch = divider.Branch;
-            if (BoundsOf(branch, area, minimum, gap) is not { } bounds) return;
+            if (snap > 0)
+            {
+                double at = Start(divider.Bounds, divider.Columns);
+                double from = Start(divider.Bounds, !divider.Columns), to = End(divider.Bounds, !divider.Columns);
+                foreach (double off in Arrange(area, minimum, gap).Dividers
+                    .Where(d => d.Cross == null && d.Columns == divider.Columns
+                        && (Math.Abs(End(d.Bounds, !d.Columns) + gap - from) <= gap / 2 || Math.Abs(to + gap - Start(d.Bounds, !d.Columns)) <= gap / 2))
+                    .Select(d => Start(d.Bounds, d.Columns) - at)
+                    .Where(off => Math.Abs(off - delta) <= snap).OrderBy(off => Math.Abs(off - delta)).Take(1).ToArray())
+                    delta = off;
+            }
+            if (delta == 0) return divider;
+            var (branch, index) = Isolate(divider, area, minimum, gap);
+            var (low, high) = Reach(branch, index, area, minimum, gap);
+            Shift(branch, index, Math.Max(low, Math.Min(high, delta)), area, minimum, gap);
+            return Arrange(area, minimum, gap).Find(new Divider(branch, index, divider.Bounds)) ?? divider;
+        }
+
+        /// <summary>Moves a crossing, and with it the whole of its own gap and the two lines that end there.</summary>
+        internal Divider MoveCross(Divider divider, double across, double down, Rect area, Func<T, Size> minimum, double gap)
+        {
+            if (divider.Cross is not { } cross) return divider;
+            var (low, high) = Reach(divider.Branch, divider.Index, area, minimum, gap);
+            double along = Math.Max(low, Math.Min(high, divider.Columns ? across : down));
+            var (lowBefore, highBefore) = Reach(cross.Before, cross.BeforeIndex, area, minimum, gap);
+            var (lowAfter, highAfter) = Reach(cross.After, cross.AfterIndex, area, minimum, gap);
+            double other = Math.Max(Math.Max(lowBefore, lowAfter), Math.Min(Math.Min(highBefore, highAfter), divider.Columns ? down : across));
+            Shift(divider.Branch, divider.Index, along, area, minimum, gap);
+            Shift(cross.Before, cross.BeforeIndex, other, area, minimum, gap);
+            Shift(cross.After, cross.AfterIndex, other, area, minimum, gap);
+            return Arrange(area, minimum, gap).Find(divider) ?? divider;
+        }
+
+        // How far a gap can go each way before a side is at its minimum.
+        private (double Low, double High) Reach(Node branch, int index, Rect area, Func<T, Size> minimum, double gap)
+        {
+            if (BoundsOf(branch, area, minimum, gap) is not { } bounds) return (0, 0);
             double[] lengths = Lengths(branch, Along(branch, bounds), minimum, gap), least = Minimums(branch, minimum, gap);
-            int i = divider.Index;
-            double low = Math.Min(0, least[i] - lengths[i]), high = Math.Max(0, lengths[i + 1] - least[i + 1]);
-            delta = Math.Max(low, Math.Min(high, delta));
-            lengths[i] += delta;
-            lengths[i + 1] -= delta;
+            return (Math.Min(0, least[index] - lengths[index]), Math.Max(0, lengths[index + 1] - least[index + 1]));
+        }
+
+        private void Shift(Node branch, int index, double delta, Rect area, Func<T, Size> minimum, double gap)
+        {
+            if (delta == 0 || BoundsOf(branch, area, minimum, gap) is not { } bounds) return;
+            var was = Pieces(branch, bounds, minimum, gap);
+            double[] lengths = Lengths(branch, Along(branch, bounds), minimum, gap);
+            lengths[index] += delta;
+            lengths[index + 1] -= delta;
             SetWeights(branch, lengths);
+            // Panes stacked up behind the ones at the gap hold still.
+            var now = Pieces(branch, bounds, minimum, gap);
+            Absorb(branch.Children[index], was[index].Bounds, now[index].Bounds, minimum, gap, first: false);
+            Absorb(branch.Children[index + 1], was[index + 1].Bounds, now[index + 1].Bounds, minimum, gap, first: true);
+        }
+
+        /// <summary>
+        /// Nests the layout so that one piece of a gap is a whole gap of its own, with every pane where it was. Two
+        /// rows whose lines meet are the same picture as columns of two, so the rows are cut at those lines and
+        /// stacked the other way round.
+        /// </summary>
+        private (Node Branch, int Index) Isolate(Divider divider, Rect area, Func<T, Size> minimum, double gap)
+        {
+            var (branch, index) = (divider.Branch, divider.Index);
+            bool columns = branch.Columns;
+            double middle = (Start(divider.Bounds, !columns) + End(divider.Bounds, !columns)) / 2;
+            while (BoundsOf(branch, area, minimum, gap) is { } bounds)
+            {
+                var sides = Pieces(branch, bounds, minimum, gap);
+                Piece one = sides[index], other = sides[index + 1];
+                if (one.Node.Pane != null || other.Node.Pane != null) break;
+                var before = Pieces(one.Node, one.Bounds, minimum, gap);
+                var after = Pieces(other.Node, other.Bounds, minimum, gap);
+                var cuts = Cuts(before, after, columns, gap);
+                if (cuts.Count == 0) break;
+
+                // Every share becomes a length first, so a child that changes branches keeps its place on screen.
+                var parent = branch.Parent;
+                var exact = new List<(Node Node, double[] Lengths)>();
+                foreach (var node in new[] { parent, branch, one.Node, other.Node }.Concat(one.Node.Children).Concat(other.Node.Children))
+                    if (node is { Pane: null } && BoundsOf(node, area, minimum, gap) is { } room)
+                        exact.Add((node, Lengths(node, Along(node, room), minimum, gap)));
+                foreach (var (node, lengths) in exact) SetWeights(node, lengths);
+
+                var turned = new Node { Columns = !columns, Weight = one.Node.Weight + gap + other.Node.Weight };
+                Node? found = null;
+                int foundIndex = 0, b = 0, a = 0;
+                cuts.Add((before.Count - 1, after.Count - 1));
+                foreach (var (lastBefore, lastAfter) in cuts)
+                {
+                    double start = Start(before[b].Bounds, !columns), end = End(before[lastBefore].Bounds, !columns);
+                    var stack = new Node { Columns = columns, Weight = end - start, Parent = turned };
+                    turned.Children.Add(stack);
+                    Put(stack, before.GetRange(b, lastBefore + 1 - b), one.Node.Weight);
+                    int split = stack.Children.Count - 1;
+                    Put(stack, after.GetRange(a, lastAfter + 1 - a), other.Node.Weight);
+                    if (found == null && (middle <= end || lastBefore == before.Count - 1)) { found = stack; foundIndex = split; }
+                    b = lastBefore + 1;
+                    a = lastAfter + 1;
+                }
+
+                if (branch.Children.Count > 2)
+                {
+                    turned.Parent = branch;
+                    branch.Children.RemoveAt(index + 1);
+                    branch.Children[index] = turned;
+                }
+                else if (parent == null) _root = turned;
+                else
+                {
+                    // The branch is gone, and what replaces it runs the way its parent does.
+                    int place = parent.Children.IndexOf(branch);
+                    parent.Children.RemoveAt(place);
+                    foreach (var stack in turned.Children) stack.Parent = parent;
+                    parent.Children.InsertRange(place, turned.Children);
+                }
+                branch = found!;
+                index = foundIndex;
+            }
+            return (branch, index);
+
+            static void Put(Node stack, List<Piece> pieces, double length)
+            {
+                var only = pieces[0].Node;
+                if (pieces.Count == 1 && only.Pane == null)
+                {
+                    // It runs the way the stack does, so its children join it, lengths and all.
+                    foreach (var child in only.Children) child.Parent = stack;
+                    stack.Children.AddRange(only.Children);
+                    return;
+                }
+                if (pieces.Count > 1)
+                {
+                    only = new Node { Columns = !stack.Columns };
+                    foreach (var piece in pieces) { piece.Node.Parent = only; only.Children.Add(piece.Node); }
+                }
+                only.Weight = length;
+                only.Parent = stack;
+                stack.Children.Add(only);
+            }
         }
 
         private Rect? BoundsOf(Node wanted, Rect area, Func<T, Size> minimum, double gap)
@@ -321,29 +562,29 @@ namespace KillerShell.Services
         /// until it reaches its minimum and the one before it gives way.
         /// </summary>
         internal void Absorb(Rect before, Rect after, Func<T, Size> minimum, double gap)
-        {
-            Walk(_root, before, after);
+            => Absorb(_root, before, after, minimum, gap, first: false);
 
-            void Walk(Node node, Rect was, Rect now)
+        // The same for part of the layout, whose moving edge is at its end or, with first, at its start.
+        private static void Absorb(Node node, Rect was, Rect now, Func<T, Size> minimum, double gap, bool first)
+        {
+            if (node.Pane != null) return;
+            double[] old = Lengths(node, Along(node, was), minimum, gap), least = Minimums(node, minimum, gap);
+            double[] lengths = [.. old];
+            double change = Along(node, now) - Along(node, was);
+            for (int step = 0; step < lengths.Length && change != 0; step++)
             {
-                if (node.Pane != null) return;
-                double[] old = Lengths(node, Along(node, was), minimum, gap), least = Minimums(node, minimum, gap);
-                double[] lengths = [.. old];
-                double change = Along(node, now) - Along(node, was);
-                for (int i = lengths.Length - 1; i >= 0 && change != 0; i--)
-                {
-                    double next = Math.Max(Math.Min(least[i], lengths[i]), lengths[i] + change);
-                    change -= next - lengths[i];
-                    lengths[i] = next;
-                }
-                if (Along(node, now) != Along(node, was)) SetWeights(node, lengths);
-                double atOld = 0, atNew = 0;
-                for (int i = 0; i < lengths.Length; i++)
-                {
-                    Walk(node.Children[i], Slice(node, was, atOld, old[i]), Slice(node, now, atNew, lengths[i]));
-                    atOld += old[i] + gap;
-                    atNew += lengths[i] + gap;
-                }
+                int i = first ? step : lengths.Length - 1 - step;
+                double next = Math.Max(Math.Min(least[i], lengths[i]), lengths[i] + change);
+                change -= next - lengths[i];
+                lengths[i] = next;
+            }
+            if (Along(node, now) != Along(node, was)) SetWeights(node, lengths);
+            double atOld = 0, atNew = 0;
+            for (int i = 0; i < lengths.Length; i++)
+            {
+                Absorb(node.Children[i], Slice(node, was, atOld, old[i]), Slice(node, now, atNew, lengths[i]), minimum, gap, first);
+                atOld += old[i] + gap;
+                atNew += lengths[i] + gap;
             }
         }
 

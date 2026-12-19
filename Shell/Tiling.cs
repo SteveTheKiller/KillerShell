@@ -348,6 +348,7 @@ namespace KillerShell.Shell
         {
             if (_watchingTileRoom) return;
             _watchingTileRoom = true;
+            PaneHost.Renested += UpdatePaneWindowMinimum;
             ScaleHost.LayoutUpdated += (_, _) =>
             {
                 double width = PaneChromeWidth() * _appScale, height = ActualHeight - PaneHost.ActualHeight * _appScale;

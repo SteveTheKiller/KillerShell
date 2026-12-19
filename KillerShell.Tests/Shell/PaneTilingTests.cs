@@ -83,6 +83,58 @@ internal static class PaneTiling
         Assert.Same(tab, home.Active);
     }
 
+    /// <summary>Drags the four arms of the cross and then its middle, as the mouse would, one divider in the hand all the
+    /// way through. An arm moves the two panes beside it and nothing else.</summary>
+    internal static void DragEachEdgeOfQuarters(MainWindow window)
+    {
+        var tiles = ShellWindowFixture.Tiles(window);
+        double middleX = tiles.ActualWidth / 2, middleY = tiles.ActualHeight / 2;
+        foreach (var (name, at, by) in new[]
+        {
+            ("right", new Point(middleX * 1.5, middleY), new Vector(0, 90)),
+            ("top", new Point(middleX, middleY * 0.5), new Vector(-120, 0)),
+            ("left", new Point(middleX * 0.5, middleY), new Vector(0, -90)),
+            ("bottom", new Point(middleX, middleY * 1.5), new Vector(120, 0)),
+        })
+        {
+            var before = tiles.Tree.Panes.ToDictionary(pane => pane, pane => Place(window, pane));
+            var held = At(at);
+            Drag(held, by / 3);
+            Drag(held, by - by / 3);   // the pieces changed under it in between
+            foreach (var pair in before)
+            {
+                var near = pair.Value;
+                near.Inflate(PaneTiles.Gap, PaneTiles.Gap);
+                var now = Place(window, pair.Key);
+                if (!near.Contains(at)) { AssertRect(pair.Value, now); continue; }
+                double grown = by.X != 0 ? Math.Abs(now.Width - pair.Value.Width) : Math.Abs(now.Height - pair.Value.Height);
+                Assert.InRange(grown, by.Length - 1.5, by.Length + 1.5);
+            }
+            RightToLeftWindowScenario.Capture(window, "tiles-edge-" + name);
+            // Back to a few pixels short of level, and it goes the rest of the way.
+            Drag(held, by * (4 / by.Length) - by);
+            foreach (var pair in before) AssertRect(pair.Value, Place(window, pair.Key));
+            Assert.Equal(5, tiles.Dividers.Count);
+        }
+
+        var cross = At(new Point(middleX, middleY));
+        Drag(cross, new Vector(60, 50));
+        var corner = tiles.Tree.Panes.Select(pane => Place(window, pane)).Single(place => place.X < 1 && place.Y < 1);
+        AssertRect(new Rect(0, 0, middleX - PaneTiles.Gap / 2 + 60, middleY - PaneTiles.Gap / 2 + 50), corner);
+        Drag(cross, new Vector(-60, -50));
+
+        System.Windows.Controls.Primitives.Thumb At(Point point) => tiles.Dividers.Single(divider =>
+            divider.TransformToAncestor(tiles).TransformBounds(new Rect(divider.RenderSize)).Contains(point));
+
+        void Drag(System.Windows.Controls.Primitives.Thumb divider, Vector way)
+        {
+            divider.RaiseEvent(new System.Windows.Controls.Primitives.DragDeltaEventArgs(way.X, way.Y)
+                { RoutedEvent = System.Windows.Controls.Primitives.Thumb.DragDeltaEvent });
+            window.UpdateLayout();
+            Assert.Contains(divider, tiles.Dividers);
+        }
+    }
+
     internal static void AssertRect(Rect expected, Rect actual)
     {
         Assert.True(Math.Abs(expected.X - actual.X) <= 1 && Math.Abs(expected.Y - actual.Y) <= 1
@@ -204,7 +256,10 @@ public static class PaneDropScenario
             Assert.Equal(!ReferenceEquals(pane, first), window.HasLoneTabGrip(pane));
             Assert.Same(pane.Active!.Results, pane.ResultsList.ItemsSource);
         }
-        Assert.Equal(3, tiles.Dividers.Count);
+        Assert.Equal(5, tiles.Dividers.Count);   // both lines in two pieces, and their crossing
+
+        // A grid again after each drag, so every one starts from quarters.
+        PaneTiling.DragEachEdgeOfQuarters(window);
 
         // A third one on top, beside the other two: real thirds.
         PaneTiling.Drop(window, tabs[4], first, 0.1, 0.5);
