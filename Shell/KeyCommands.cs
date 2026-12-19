@@ -21,6 +21,23 @@ namespace KillerShell.Shell
         // KillerScan use. The wheel over the wordmark keeps its finer AppScaleStep.
         private const double AppScaleKeyStep = 0.05;
 
+        private bool _zeroKeyDown;
+
+        /// <summary>Windows keeps Ctrl+Shift+0 for switching the input language and takes its key-down,
+        /// so only the key-up arrives. The missing press is raised then, and goes where a press would.</summary>
+        private void InitSizeResetKey()
+        {
+            AddHandler(Keyboard.PreviewKeyDownEvent, new KeyEventHandler((_, e) => _zeroKeyDown |= e.Key == Key.D0), handledEventsToo: true);
+            AddHandler(Keyboard.PreviewKeyUpEvent, new KeyEventHandler((_, e) =>
+            {
+                if (e.Key != Key.D0) return;
+                if (!_zeroKeyDown && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+                    (e.OriginalSource as IInputElement ?? this).RaiseEvent(
+                        new KeyEventArgs(e.KeyboardDevice, e.InputSource, e.Timestamp, Key.D0) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+                _zeroKeyDown = false;
+            }), handledEventsToo: true);
+        }
+
         /// <summary>
         /// Runs the command bound to this key, if there is one. True when the key was used.
         /// </summary>

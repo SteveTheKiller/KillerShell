@@ -57,6 +57,9 @@ internal static class ReviewKeys
     // Raises PreviewKeyDown with exactly these virtual keys held, so AltGr (left Ctrl + right
     // Alt) can be told apart from left Ctrl + left Alt.
     internal static KeyEventArgs Raise(UIElement target, Key key, params int[] heldVirtualKeys)
+        => Raise(target, key, Keyboard.PreviewKeyDownEvent, heldVirtualKeys);
+
+    internal static KeyEventArgs Raise(UIElement target, Key key, RoutedEvent routed, params int[] heldVirtualKeys)
     {
         var original = new byte[256];
         Assert.True(GetKeyboardState(original));
@@ -75,7 +78,7 @@ internal static class ReviewKeys
             }
             Assert.Equal(expected, Keyboard.Modifiers);
             var input = new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(target), Environment.TickCount, key)
-                { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+                { RoutedEvent = routed };
             target.RaiseEvent(input);
             return input;
         }

@@ -155,6 +155,7 @@ namespace KillerShell.Shell
             // Restore the saved app-wide accessibility size (AppScale.cs). After the tabs so
             // _active exists, though the restore path never writes a status line.
             InitAppScale();
+            InitSizeResetKey();   // KeyCommands.cs
 
             // Restore the saved results view mode and tile size (ResultsView.cs). Also after the
             // tabs, since applying the view reads _active to redraw the sort arrows.
