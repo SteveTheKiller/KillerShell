@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Linq;
@@ -26,10 +27,12 @@ namespace KillerShell.Desktop
 
         internal static ContextMenu Bluetooth(BarCard opened)
             => Card("Bluetooth", null,
-                Windows(opened, 0xE710, "Str_Tray_AddDevice", "DevicePairingWizard.exe"),
+                AddDevice(opened),
                 Windows(opened, 0xE724, "Str_Tray_SendFile", "fsquirt.exe", "-send"),
                 Windows(opened, 0xE896, "Str_Tray_ReceiveFile", "fsquirt.exe", "-receive"),
                 BluetoothSettings(opened));
+
+        internal static CardTile AddDevice(BarCard opened) => Windows(opened, 0xE710, "Str_Tray_AddDevice", "DevicePairingWizard.exe");
 
         internal static CardTile BluetoothSettings(BarCard opened) => Windows(opened, 0xE713, "Str_Tray_BluetoothSettings", "ms-settings:bluetooth");
 
@@ -134,17 +137,38 @@ namespace KillerShell.Desktop
         private static ContextMenu Card(string title, string? detail, UIElement? row, CardTile[][] groups)
         {
             var card = CardBuilder.Menu();
-            var header = CardBuilder.Header(BidiText.Isolate(title)!, string.IsNullOrEmpty(detail) ? null : detail);
-            System.Windows.Automation.AutomationProperties.SetName(header, title);
-            card.Items.Add(header);
+            card.Items.Add(Header(title, detail));
             if (row != null) card.Items.Add(CardBuilder.Slot(row, new Thickness(0, 6, 0, 6)));
             double full = card.MaxWidth;
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Tray", groups), new Thickness(0)));
             // With few tiles a card is only as wide as they are, and the name has to fit as well.
-            double words = Math.Max(WidthOf(title, 14, FontWeights.SemiBold), WidthOf(detail ?? "", 11, FontWeights.Normal)) + BesideTheWords;
-            if (words > card.MaxWidth) card.MinWidth = card.MaxWidth = Math.Min(words, Math.Max(full, card.MaxWidth));
+            Widen(card, Math.Max(WidthOf(title, 14, FontWeights.SemiBold), WidthOf(detail ?? "", 11, FontWeights.Normal)) + BesideTheWords, full);
             return card;
         }
+
+        private static MenuItem Header(string title, string? detail)
+        {
+            var header = CardBuilder.Header(BidiText.Isolate(title)!, string.IsNullOrEmpty(detail) ? null : detail);
+            System.Windows.Automation.AutomationProperties.SetName(header, title);
+            return header;
+        }
+
+        private static void Widen(ContextMenu card, double words, double full)
+        {
+            if (words > card.MaxWidth) card.MinWidth = card.MaxWidth = Math.Min(words, Math.Max(full, card.MaxWidth));
+        }
+
+        /// <summary>Puts another name on a card that is open.</summary>
+        internal static void Rename(ContextMenu card, string title)
+        {
+            card.Items.RemoveAt(0);
+            card.Items.Insert(0, Header(title, null));
+            Widen(card, WidthOf(title, 14, FontWeights.SemiBold) + BesideTheWords, CardBuilder.Menu().MaxWidth);
+        }
+
+        /// <summary>Makes room for rows of these names, up to the width of a full card.</summary>
+        internal static void RoomFor(ContextMenu card, IEnumerable<string> names)
+            => Widen(card, names.Select(name => WidthOf(name, 13, FontWeights.SemiBold)).DefaultIfEmpty(0).Max() + BesideTheWords + 36, CardBuilder.Menu().MaxWidth);
 
         private const double BesideTheWords = 69;   // the card's edges, its shadow and the space around its name
 

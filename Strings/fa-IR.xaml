@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">افزودن دستگاه</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">ارسال فایل</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">دریافت فایل</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">اتصال</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">قطع اتصال</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">پخش در اینجا</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">متصل، در حال پخش صدا</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">یک لحظه...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">پاسخی نداد. آیا روشن و نزدیک است؟</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">دستگاه جفت‌شده‌ای وجود ندارد</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">تنظیمات بلوتوث</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">میکسر صدا</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">دستگاه‌های صوتی</sys:String>

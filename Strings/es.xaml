@@ -479,6 +479,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Agregar un dispositivo</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Enviar un archivo</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Recibir un archivo</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Conectar</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Desconectar</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Reproducir aquí</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Conectado, reproduciendo sonido</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Un momento...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">No responde. ¿Está encendido y cerca?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">No hay dispositivos emparejados</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Configuración de Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Mezclador de volumen</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Dispositivos de sonido</sys:String>

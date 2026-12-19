@@ -625,6 +625,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Eszköz hozzáadása</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Fájl küldése</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Fájl fogadása</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Csatlakozás</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Leválasztás</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Lejátszás itt</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Csatlakoztatva, ezen szól a hang</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Egy pillanat...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Nem válaszol. Be van kapcsolva és a közelben van?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Nincs párosított eszköz</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth-beállítások</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Hangerőkeverő</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Hangeszközök</sys:String>

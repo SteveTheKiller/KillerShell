@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">डिवाइस जोड़ें</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">फ़ाइल भेजें</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">फ़ाइल प्राप्त करें</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">डिस्कनेक्ट करें</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">यहाँ चलाएँ</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">कनेक्ट है, ध्वनि चल रही है</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">एक क्षण...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">कोई जवाब नहीं। क्या यह चालू और पास में है?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">कोई युग्मित डिवाइस नहीं</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">ब्लूटूथ सेटिंग्स</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">वॉल्यूम मिक्सर</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">ध्वनि डिवाइस</sys:String>

@@ -367,7 +367,7 @@ public static class BarTrayScenario
         }
     }
 
-    private static void WithCard(BarWindow bar, string id, Action<ContextMenu> check, Action<Button>? press = null)
+    internal static void WithCard(BarWindow bar, string id, Action<ContextMenu> check, Action<Button>? press = null)
     {
         if (press != null) press(Find(bar, id));
         else Find(bar, id).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
@@ -382,7 +382,7 @@ public static class BarTrayScenario
         }
     }
 
-    private static FrameworkElement Root(ContextMenu card) => (FrameworkElement)card.Template.FindName("MenuRoot", card);
+    internal static FrameworkElement Root(ContextMenu card) => (FrameworkElement)card.Template.FindName("MenuRoot", card);
 
     internal static Button Find(BarWindow bar, string id) => Inside<Button>(bar).Single(button => AutomationProperties.GetAutomationId(button) == id);
 

@@ -26,6 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in App Settings, for all monitors or each one.
+- The taskbar's Bluetooth card lists your paired devices and whether each is connected. One click connects headphones or a speaker and moves the sound to it, and another disconnects it. The Sound card lists everything sound can play on, to switch with one click.
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
 - More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.

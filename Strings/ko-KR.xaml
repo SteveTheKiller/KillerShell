@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">장치 추가</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">파일 보내기</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">파일 받기</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">연결</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">연결 끊기</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">여기서 재생</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">연결됨, 소리 재생 중</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">잠시만요...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">응답이 없습니다. 켜져 있고 가까이 있나요?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">페어링된 장치 없음</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth 설정</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">볼륨 믹서</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">소리 장치</sys:String>

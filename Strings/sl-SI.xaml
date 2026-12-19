@@ -568,6 +568,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Dodaj napravo</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Pošlji datoteko</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Prejmi datoteko</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Poveži</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Prekini povezavo</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Predvajaj tukaj</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Povezano, predvaja zvok</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Trenutek...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Ni odziva. Je naprava vklopljena in v bližini?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Ni seznanjenih naprav</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Nastavitve Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Mešalnik glasnosti</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Zvočne naprave</sys:String>

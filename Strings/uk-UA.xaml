@@ -625,6 +625,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Додати пристрій</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Надіслати файл</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Отримати файл</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Підключити</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Відключити</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Відтворювати тут</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Підключено, відтворює звук</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Хвилинку...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Немає відповіді. Пристрій увімкнено і він поруч?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Немає сполучених пристроїв</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Налаштування Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Мікшер гучності</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Звукові пристрої</sys:String>

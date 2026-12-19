@@ -33,7 +33,7 @@ namespace KillerShell.Desktop
             _hidden.Click += (_, _) => HiddenIcons.Show(closed: () => Dispatcher.BeginInvoke(new Action(() => Covered?.Invoke())));
             void Open(Button button, Func<BarCard, ContextMenu> card) => BarCard.Open(button, _shape, card, _shape.AtEnd(BarPart.Tray));
             _network.Click += (_, _) => Open(_network, NetworkCard);
-            _bluetooth.Click += (_, _) => Open(_bluetooth, opened => TrayMenus.Card("Bluetooth", null, QuickSettings(opened), TrayMenus.BluetoothSettings(opened)));
+            _bluetooth.Click += (_, _) => Open(_bluetooth, BluetoothCard);
             _sound.Click += (_, _) => Open(_sound, SoundCard);
             _battery.Click += (_, _) => Open(_battery, BatteryCard);
             BarCard.OnRightClick(_hidden, () => Open(_hidden, TrayMenus.HiddenIcons));
@@ -126,6 +126,13 @@ namespace KillerShell.Desktop
                 [QuickSettings(opened), OurSettings(opened, 0xE7E8, "Str_Tray_PowerSettings", "power")]);
         }
 
+        private ContextMenu BluetoothCard(BarCard opened)
+        {
+            var card = Card("Bluetooth", null, [QuickSettings(opened), TrayMenus.AddDevice(opened), TrayMenus.BluetoothSettings(opened)]);
+            TrayRows.Paired(card, _status, at: 1);
+            return card;
+        }
+
         private static CardTile OurSettings(BarCard opened, int glyph, string caption, string page) => TrayMenus.Ours(opened, glyph, caption, page);
 
         /// <summary>A slider that follows the volume while the card is open. Up, Down and the wheel move it too.</summary>
@@ -146,6 +153,8 @@ namespace KillerShell.Desktop
             row.Children.Add(slider);
 
             var card = Card(_status.Sound.Device, null, [mute, settings], row);
+            TrayRows.Outputs(card, _status, at: 2);
+            string device = _status.Sound.Device;
             bool showing = false;
             void Follow()
             {
@@ -154,6 +163,7 @@ namespace KillerShell.Desktop
                 number.Text = _status.Sound.Percent.ToString(System.Globalization.CultureInfo.InvariantCulture);
                 AutomationProperties.SetName(slider, TrayLook.Words(_status.Sound, Text));
                 showing = false;
+                if (device != _status.Sound.Device && _status.Sound.Device.Length > 0) TrayMenus.Rename(card, device = _status.Sound.Device);
                 foreach (var tile in Inside<Button>(card).Where(tile => AutomationProperties.GetName(tile) == mute.Caption))
                     CardBuilder.ShowTileState(tile, _status.Sound.Muted);
             }
@@ -161,7 +171,7 @@ namespace KillerShell.Desktop
             card.PreviewMouseWheel += (_, e) => Turn(e);
             card.PreviewKeyDown += (_, e) =>
             {
-                if (e.Key is not (Key.Up or Key.Down)) return;
+                if (e.Key is not (Key.Up or Key.Down) || TrayRows.Has(e.OriginalSource)) return;   // the list of devices has those keys itself
                 _status.SetVolume(TrayLook.Step(_status.Sound.Percent, e.Key == Key.Up ? 2 : -2));
                 e.Handled = true;
             };

@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">آلہ شامل کریں</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">فائل بھیجیں</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">فائل وصول کریں</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">جوڑیں</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">منقطع کریں</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">یہاں چلائیں</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">جڑا ہوا، آواز چل رہی ہے</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">ایک لمحہ...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">جواب نہیں ملا۔ کیا یہ آن اور قریب ہے؟</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">کوئی جوڑا بنایا ہوا آلہ نہیں</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">بلوٹوتھ کی ترتیبات</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">والیوم مکسر</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">آواز کے آلات</sys:String>

@@ -609,6 +609,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Добавить устройство</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Отправить файл</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Принять файл</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Подключить</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Отключить</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Воспроизводить здесь</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Подключено, воспроизводит звук</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Минутку...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Нет ответа. Устройство включено и рядом?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Нет сопряжённых устройств</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Параметры Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Микшер громкости</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Звуковые устройства</sys:String>

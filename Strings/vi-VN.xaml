@@ -606,6 +606,13 @@
   <sys:String x:Key="Str_Tray_AddDevice">Thêm thiết bị</sys:String>
   <sys:String x:Key="Str_Tray_SendFile">Gửi tệp</sys:String>
   <sys:String x:Key="Str_Tray_ReceiveFile">Nhận tệp</sys:String>
+  <sys:String x:Key="Str_Tray_Connect">Kết nối</sys:String>
+  <sys:String x:Key="Str_Tray_Disconnect">Ngắt kết nối</sys:String>
+  <sys:String x:Key="Str_Tray_PlayHere">Phát ở đây</sys:String>
+  <sys:String x:Key="Str_Tray_Playing">Đã kết nối, đang phát âm thanh</sys:String>
+  <sys:String x:Key="Str_Tray_Connecting">Chờ một chút...</sys:String>
+  <sys:String x:Key="Str_Tray_CantConnect">Không phản hồi. Thiết bị có đang bật và ở gần không?</sys:String>
+  <sys:String x:Key="Str_Tray_NoPaired">Không có thiết bị đã ghép đôi</sys:String>
   <sys:String x:Key="Str_Tray_BluetoothSettings">Cài đặt Bluetooth</sys:String>
   <sys:String x:Key="Str_Tray_Mixer">Bộ trộn âm lượng</sys:String>
   <sys:String x:Key="Str_Tray_SoundDevices">Thiết bị âm thanh</sys:String>

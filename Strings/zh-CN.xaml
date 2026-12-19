@@ -479,6 +479,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">添加设备</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">发送文件</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">接收文件</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">连接</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">断开连接</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">在此播放</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">已连接，正在播放声音</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">请稍候...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">没有响应。设备是否已打开并在附近？</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">没有已配对的设备</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">蓝牙设置</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">音量合成器</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">声音设备</sys:String>

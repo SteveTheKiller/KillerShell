@@ -625,6 +625,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Legg til en enhet</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Send en fil</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Motta en fil</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Koble til</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Koble fra</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Spill av her</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Tilkoblet, spiller av lyd</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Et øyeblikk...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Svarer ikke. Er enheten på og i nærheten?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Ingen sammenkoblede enheter</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth-innstillinger</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Volummikser</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Lydenheter</sys:String>

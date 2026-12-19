@@ -609,6 +609,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Құрылғы қосу</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Файл жіберу</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Файл қабылдау</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Қосу</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Ажырату</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Осында ойнату</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Қосылған, дыбыс ойнатуда</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Бір сәт...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Жауап жоқ. Ол қосулы әрі жақын ба?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Жұпталған құрылғылар жоқ</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth параметрлері</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Дыбыс микшері</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Дыбыс құрылғылары</sys:String>

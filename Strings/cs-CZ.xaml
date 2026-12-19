@@ -534,6 +534,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Přidat zařízení</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Odeslat soubor</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Přijmout soubor</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Připojit</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Odpojit</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Přehrávat zde</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Připojeno, přehrává zvuk</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Okamžik...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Neodpovídá. Je zapnuté a v dosahu?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Žádná spárovaná zařízení</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Nastavení Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Směšovač hlasitosti</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Zvuková zařízení</sys:String>

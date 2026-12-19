@@ -534,6 +534,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">デバイスを追加</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">ファイルを送信</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">ファイルを受信</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">接続</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">切断</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">ここで再生</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">接続済み、音声を再生中</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">お待ちください...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">応答がありません。電源が入っていて近くにありますか?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">ペアリング済みのデバイスはありません</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth の設定</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">音量ミキサー</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">サウンド デバイス</sys:String>

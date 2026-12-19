@@ -479,6 +479,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Aygıt ekle</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Dosya gönder</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Dosya al</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Bağlan</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Bağlantıyı kes</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Burada çal</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Bağlı, ses çalıyor</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Bir saniye...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Yanıt yok. Açık ve yakında mı?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Eşleştirilmiş cihaz yok</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth ayarları</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Ses karıştırıcısı</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Ses aygıtları</sys:String>

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Runtime.InteropServices;
@@ -12,7 +13,8 @@ namespace KillerShell.Desktop
     internal sealed class TrayStatus
     {
         private readonly Dispatcher _dispatcher = Dispatcher.CurrentDispatcher;
-        private readonly Sound? _sound;
+        private readonly ISound? _sound;
+        private readonly ITrayBluetooth? _bluetooth;
         private readonly Timer? _look;
 
         internal SoundState Sound { get; private set; } = SoundState.None;
@@ -22,12 +24,22 @@ namespace KillerShell.Desktop
         /// <summary>Whether this PC has Bluetooth and it is on.</summary>
         internal bool Bluetooth { get; private set; }
 
+        /// <summary>The paired devices, as last looked at. Null until then.</summary>
+        internal IReadOnlyList<TrayDevice>? Paired { get; private set; }
+
+        /// <summary>What sound can come out of, as last looked at. Null until then.</summary>
+        internal SoundDevices? Outputs { get; private set; }
+
+        /// <summary>The devices being connected, with null, and the ones that couldn't be, with false.</summary>
+        internal Dictionary<string, bool?> Links { get; } = [];
+
         /// <summary>Raised on the bar's own thread.</summary>
         internal event Action? Changed;
 
         internal TrayStatus()
         {
-            _sound = new Sound(sound => Take(() => Sound = sound));
+            var sound = new Sound(sound => Take(() => Sound = sound));
+            (_sound, _bluetooth) = (sound, new TrayBluetooth(sound));
             // Windows says when an address or the power changes. Whether the internet can be reached, and how much
             // battery is left, change without a word, so both are also looked at now and then.
             _look = new Timer(_ => Look(), null, 0, 15000);
@@ -37,12 +49,55 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>One that stays as it is given, for drawing a bar without the PC's own.</summary>
-        internal TrayStatus(SoundState sound, NetworkState network, BatteryState? battery, bool bluetooth = false)
-            => (Sound, Network, Battery, Bluetooth) = (sound, network, battery, bluetooth);
+        internal TrayStatus(SoundState sound, NetworkState network, BatteryState? battery, bool bluetooth = false, ISound? device = null, ITrayBluetooth? paired = null)
+            => (Sound, Network, Battery, Bluetooth, _sound, _bluetooth) = (sound, network, battery, bluetooth, device, paired);
 
         internal void SetVolume(int percent) => _sound?.Set(percent);
 
         internal void Mute(bool muted) => _sound?.Mute(muted);
+
+        internal void LookAtOutputs() => _sound?.LookAtDevices(found => { if (!found.SameAs(Outputs)) Take(() => Outputs = found); });
+
+        /// <summary>Moves the sound to another device.</summary>
+        internal void Play(string output) => _sound?.Use(output, _ => LookAtOutputs());
+
+        private int _lookingAtPaired;
+
+        internal void LookAtPaired()
+        {
+            if (_bluetooth == null || Interlocked.Exchange(ref _lookingAtPaired, 1) == 1) return;
+            _bluetooth.Look(found =>
+            {
+                Volatile.Write(ref _lookingAtPaired, 0);
+                if (Paired?.SequenceEqual(found) != true) Take(() => Paired = found);
+            });
+        }
+
+        internal void Connect(TrayDevice device) => Link(device, done => _bluetooth?.Connect(device, done));
+
+        internal void Disconnect(TrayDevice device) => Link(device, done => _bluetooth?.Disconnect(device, done));
+
+        internal void Play(TrayDevice device) => Link(device, done => _bluetooth?.Play(device, done));
+
+        /// <summary>A card that opens again starts without the last one's failures.</summary>
+        internal void ForgetFailures()
+        {
+            foreach (string id in Links.Where(link => link.Value == false).Select(link => link.Key).ToList()) Links.Remove(id);
+        }
+
+        /// <summary>A second click while the first is still at work does nothing.</summary>
+        private void Link(TrayDevice device, Action<Action<bool>> link)
+        {
+            if (Links.TryGetValue(device.Id, out bool? state) && state == null) return;
+            Links[device.Id] = null;
+            Changed?.Invoke();
+            link(done => Take(() =>
+            {
+                if (done) Links.Remove(device.Id);
+                else Links[device.Id] = false;
+                LookAtPaired();
+            }));
+        }
 
         private void Soon() => _look?.Change(500, 15000);   // changes come in bursts
 
@@ -57,6 +112,8 @@ namespace KillerShell.Desktop
                 var network = ReadNetwork();
                 var battery = GetSystemPowerStatus(out var power) ? BatteryState.From(power.Line, power.Flags, power.Percent, power.SecondsLeft) : null;
                 bool bluetooth = ReadBluetooth();
+                if (bluetooth && Paired == null) LookAtPaired();   // so the card has them the first time it opens
+                if (Outputs == null) LookAtOutputs();
                 if (network != Network || battery != Battery || bluetooth != Bluetooth) Take(() => (Network, Battery, Bluetooth) = (network, battery, bluetooth));
             }
             finally { Volatile.Write(ref _looking, 0); }

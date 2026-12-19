@@ -623,6 +623,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Add a device</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Send a file</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Receive a file</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Connect</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Disconnect</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Play here</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Connected, playing sound</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Just a moment...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Didn't respond. Is it on and nearby?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">No paired devices</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Bluetooth settings</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Volume mixer</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Sound devices</sys:String>

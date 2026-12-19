@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">הוספת התקן</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">שליחת קובץ</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">קבלת קובץ</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">התחברות</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">ניתוק</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">השמעה כאן</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">מחובר, משמיע צליל</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">רק רגע...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">אין תגובה. האם ההתקן דלוק וקרוב?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">אין התקנים משויכים</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">הגדרות Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">מערבל עוצמת קול</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">התקני שמע</sys:String>

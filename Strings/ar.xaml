@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">إضافة جهاز</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">إرسال ملف</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">استلام ملف</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">اتصال</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">قطع الاتصال</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">تشغيل هنا</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">متصل، يشغّل الصوت</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">لحظة من فضلك...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">لم يستجب. هل هو قيد التشغيل وقريب؟</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">لا توجد أجهزة مقترنة</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">إعدادات Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">خالط الصوت</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">أجهزة الصوت</sys:String>

@@ -161,6 +161,7 @@ namespace KillerShell.Desktop
             [PreserveSig] int Activate(ref Guid wanted, int context, IntPtr parameters, [MarshalAs(UnmanagedType.IUnknown)] out object made);
             [PreserveSig] int OpenPropertyStore(int access, out IPropertyStore properties);
             [PreserveSig] int GetId([MarshalAs(UnmanagedType.LPWStr)] out string id);
+            [PreserveSig] int GetState(out int state);
         }
 
         [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

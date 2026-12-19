@@ -626,6 +626,13 @@
     <sys:String x:Key="Str_Tray_AddDevice">Tambahkan perangkat</sys:String>
     <sys:String x:Key="Str_Tray_SendFile">Kirim file</sys:String>
     <sys:String x:Key="Str_Tray_ReceiveFile">Terima file</sys:String>
+    <sys:String x:Key="Str_Tray_Connect">Sambungkan</sys:String>
+    <sys:String x:Key="Str_Tray_Disconnect">Putuskan</sys:String>
+    <sys:String x:Key="Str_Tray_PlayHere">Putar di sini</sys:String>
+    <sys:String x:Key="Str_Tray_Playing">Tersambung, memutar suara</sys:String>
+    <sys:String x:Key="Str_Tray_Connecting">Sebentar...</sys:String>
+    <sys:String x:Key="Str_Tray_CantConnect">Tidak merespons. Apakah menyala dan dekat?</sys:String>
+    <sys:String x:Key="Str_Tray_NoPaired">Tidak ada perangkat yang dipasangkan</sys:String>
     <sys:String x:Key="Str_Tray_BluetoothSettings">Pengaturan Bluetooth</sys:String>
     <sys:String x:Key="Str_Tray_Mixer">Mixer volume</sys:String>
     <sys:String x:Key="Str_Tray_SoundDevices">Perangkat suara</sys:String>
