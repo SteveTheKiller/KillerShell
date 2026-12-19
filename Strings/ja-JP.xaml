@@ -329,6 +329,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell のタスク バーで問題が繰り返し発生したため、オフにしました。「アプリの設定」でもう一度オンにできます。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">スタートアップ</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">タスク バー</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">タスク バーの外観</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell のタスク バーを表示する</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X でキーボード操作をタスク バーに移します。</sys:String>
     <sys:String x:Key="Str_Color_Red">赤</sys:String>

@@ -420,6 +420,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Oppgavelinjen i KillerShell sviktet gang på gang, så den er slått av. Du kan slå den på igjen i Appinnstillinger.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Oppstart</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Oppgavelinje</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Oppgavelinjens utseende</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Vis oppgavelinjen i KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X flytter tastaturet dit.</sys:String>
     <sys:String x:Key="Str_Color_Red">Rød</sys:String>

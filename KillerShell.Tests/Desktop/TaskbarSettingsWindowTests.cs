@@ -146,7 +146,7 @@ public static class TaskbarSettingsScenario
                 Assert.Equal((false, true), (dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
                 for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartOn);
                 Assert.Equal(("Apps,Tray,Clock,Start", true, false), (App.GetSetting(BarShape.OrderSetting), dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
-                dialog.TaskbarTab.IsChecked = true;
+                dialog.BarLookTab.IsChecked = true;
                 dialog.UpdateLayout();
                 Save(dialog, "settings-layout");
                 for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartBack);
@@ -199,7 +199,7 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal((new BarShape(BarEdge.Right, 40), new BarShape(BarEdge.Top, 64, Hides: true)),
                     (BarShape.Read(App.GetSetting, "one"), BarShape.Read(App.GetSetting, "two")));
-                dialog.TaskbarTab.IsChecked = true;
+                dialog.BarLookTab.IsChecked = true;
                 dialog.UpdateLayout();
                 Save(dialog, "settings-each");
                 dialog.TaskbarWhich.SelectedIndex = 1;
@@ -293,7 +293,7 @@ public static class TaskbarSettingsScenario
         // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
-        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.ClockTab, dialog.MotionTab, dialog.AssociationsTab };
+        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.BarLookTab, dialog.ClockTab, dialog.MotionTab, dialog.AssociationsTab };
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
         foreach (var open in tabs)
         {
@@ -352,7 +352,7 @@ public static class TaskbarSettingsScenario
     private static BitmapSource PageUnderTabs(AppSettingsDialog dialog, double scale)
     {
         var tabs = (UIElement)VisualTreeHelper.GetParent(dialog.SettingsTabs);
-        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.ClockPage, dialog.MotionPage, dialog.AssociationsPage };
+        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.BarLookPage, dialog.ClockPage, dialog.MotionPage, dialog.AssociationsPage };
         var shown = pages.Select(page => page.Visibility).ToArray();
         tabs.Visibility = Visibility.Hidden;
         foreach (var page in pages) page.Visibility = Visibility.Hidden;
@@ -388,7 +388,7 @@ public static class TaskbarSettingsScenario
         var size = new Size(dialog.ActualWidth, dialog.ActualHeight);
         var body = dialog.SettingsBody;
         var tabs = new (RadioButton Tab, FrameworkElement Page)[]
-            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.ClockTab, dialog.ClockPage),
+            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.BarLookTab, dialog.BarLookPage), (dialog.ClockTab, dialog.ClockPage),
               (dialog.MotionTab, dialog.MotionPage) };
         Assert.True(dialog.GeneralPage.IsVisible, name + ": it opens on General.");
         foreach (var (tab, page) in tabs)
@@ -402,6 +402,8 @@ public static class TaskbarSettingsScenario
             Assert.True(Bottom(page, body) <= Bottom(dialog.SettingsPane, body), name + ": " + page.Name + " runs out of its pane.");
             Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.ClearDataButton, body), name + ": the pane reaches the buttons.");
         }
+        // It was 763 tall with everything about the taskbar on one page, which is too tall for a small laptop's screen.
+        Assert.True(size.Height <= 640, $"{name}: the window is {size.Height:0} tall.");
         bool accents = ThemeManager.SupportsAccents(ThemeManager.Current);
         Assert.Equal((name, 3, accents ? 8 : 0), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
         if (accents) Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");

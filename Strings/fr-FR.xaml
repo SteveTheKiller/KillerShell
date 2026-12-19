@@ -274,6 +274,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">La barre des tâches KillerShell plantait à répétition, elle a donc été désactivée. Vous pouvez la réactiver dans les Paramètres de l'application.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Barre des tâches</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Aspect de la barre</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Afficher la barre des tâches KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X y amène le clavier.</sys:String>
     <sys:String x:Key="Str_Color_Red">Rouge</sys:String>

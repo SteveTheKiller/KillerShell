@@ -420,6 +420,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Панель завдань KillerShell кілька разів поспіль давала збій, тому її вимкнено. Увімкнути її знову можна в параметрах застосунку.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Панель завдань</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Вигляд панелі завдань</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Показувати панель завдань KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X переводить на неї клавіатуру.</sys:String>
     <sys:String x:Key="Str_Color_Red">Червоний</sys:String>

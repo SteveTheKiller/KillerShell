@@ -420,6 +420,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">A KillerShell tálcája többször leállt, ezért ki lett kapcsolva. Az Alkalmazásbeállításokban újra bekapcsolható.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Tálca</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">A tálca megjelenése</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">A KillerShell tálcájának megjelenítése</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">A Win+Alt+X a tálcára viszi a billentyűzetet.</sys:String>
     <sys:String x:Key="Str_Color_Red">Piros</sys:String>

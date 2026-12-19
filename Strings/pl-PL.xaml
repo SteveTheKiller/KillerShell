@@ -427,6 +427,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Pasek zadań KillerShell ciągle ulegał awarii, więc został wyłączony. Możesz go ponownie włączyć w Ustawieniach aplikacji.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Pasek zadań</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Wygląd paska zadań</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Pokaż pasek zadań KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X przenosi na niego klawiaturę.</sys:String>
     <sys:String x:Key="Str_Color_Red">Czerwony</sys:String>

@@ -421,6 +421,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">تكرر تعطل شريط مهام KillerShell، لذلك تم إيقافه. يمكنك تشغيله مجددًا من إعدادات التطبيق.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">بدء التشغيل</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">شريط المهام</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">مظهر شريط المهام</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">إظهار شريط مهام KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">ينقل Win+Alt+X لوحة المفاتيح إليه.</sys:String>
     <sys:String x:Key="Str_Color_Red">أحمر</sys:String>

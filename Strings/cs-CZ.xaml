@@ -329,6 +329,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Hlavní panel KillerShell opakovaně selhával, proto byl vypnut. Znovu ho můžete zapnout v Nastavení aplikace.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Hlavní panel</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Vzhled hlavního panelu</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Zobrazit hlavní panel KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X na něj přesune klávesnici.</sys:String>
     <sys:String x:Key="Str_Color_Red">Červená</sys:String>

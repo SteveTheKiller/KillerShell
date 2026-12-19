@@ -421,6 +421,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell टास्कबार लगातार विफल हो रहा था, इसलिए उसे बंद कर दिया गया। आप उसे ऐप सेटिंग में फिर से चालू कर सकते हैं।</sys:String>
     <sys:String x:Key="Str_Settings_Startup">स्टार्टअप</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">टास्कबार</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">टास्कबार का रूप</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell टास्कबार दिखाएँ</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X कीबोर्ड को उस पर ले जाता है।</sys:String>
     <sys:String x:Key="Str_Color_Red">लाल</sys:String>

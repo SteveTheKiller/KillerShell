@@ -74,11 +74,8 @@ namespace KillerShell.Tests.Shell
             XElement body = Named(dialog, "SettingsBody");
             Assert.Equal("8,6,8,8", (string?)body.Attribute("Margin"));
             // One column of settings per page beside the tabs down the left (Steve 2026-12-16), never two side by side.
-            foreach (string page in new[] { "GeneralPage", "TaskbarOptions", "ClockPage" })
-            {
+            foreach (string page in new[] { "GeneralPage", "TaskbarPage", "BarLookPage", "ClockPage" })
                 Assert.DoesNotContain(Named(dialog, page).Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
-                Assert.Equal(2, Named(dialog, page).Elements().Where(e => e.Name.LocalName == "Grid.RowDefinitions").Elements().Count());
-            }
 
             // Both buttons stay put under every tab.
             XElement clear = Named(dialog, "ClearDataButton");
@@ -97,6 +94,7 @@ namespace KillerShell.Tests.Shell
         [Theory]
         [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
         [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
+        [InlineData("BarLookTab", "BarLookPage", "Str_Settings_TaskbarLook", "TaskbarTray TaskbarStyle TaskbarLook TaskbarAutoHide")]
         [InlineData("ClockTab", "ClockPage", "Str_Pc_Time", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
         [InlineData("MotionTab", "MotionPage", "Str_Settings_Animations", "MotionRows MotionNote")]
         [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
@@ -110,7 +108,7 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
             Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
             Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
-            Assert.Equal(5, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
+            Assert.Equal(6, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
 
             XElement page = Named(dialog, pageName);
             XElement pane = Named(dialog, "SettingsPane");

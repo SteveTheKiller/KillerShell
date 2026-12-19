@@ -421,6 +421,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 작업 표시줄에 문제가 반복되어 꺼졌습니다. 앱 설정에서 다시 켤 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">시작</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">작업 표시줄</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">작업 표시줄 모양</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell 작업 표시줄 표시</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X를 누르면 키보드 포커스가 작업 표시줄로 이동합니다.</sys:String>
     <sys:String x:Key="Str_Color_Red">빨강</sys:String>

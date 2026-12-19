@@ -401,6 +401,7 @@
   <sys:String x:Key="Str_Taskbar_Stopped">Thanh tác vụ KillerShell liên tục gặp lỗi nên đã bị tắt. Bạn có thể bật lại trong Cài đặt ứng dụng.</sys:String>
   <sys:String x:Key="Str_Settings_Startup">Khởi động</sys:String>
   <sys:String x:Key="Str_Settings_Taskbar">Thanh tác vụ</sys:String>
+  <sys:String x:Key="Str_Settings_TaskbarLook">Giao diện thanh tác vụ</sys:String>
   <sys:String x:Key="Str_Taskbar_Show">Hiện thanh tác vụ KillerShell</sys:String>
   <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X chuyển bàn phím đến đó.</sys:String>
   <sys:String x:Key="Str_Color_Red">Đỏ</sys:String>

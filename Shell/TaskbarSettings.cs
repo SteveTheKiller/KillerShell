@@ -11,7 +11,7 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the Taskbar section of App Settings. It only saves what is chosen. The KillerShell taskbar
+    // APP-OWNED: the Taskbar, Taskbar look and Date and time tabs of App Settings. It only saves what is chosen. The KillerShell taskbar
     // watches the settings and changes by itself (Desktop/Bars.cs).
     public partial class MainWindow
     {
@@ -237,10 +237,11 @@ namespace KillerShell.Shell
             dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
             dlg.TaskbarNote.Visibility = Shown(dlg.TaskbarNote.Text.Length > 0);
             AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
-            dlg.TaskbarOptions.IsEnabled = on;
-            dlg.TaskbarOptions.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
-            dlg.ClockPage.IsEnabled = on;                 // the clock is the KillerShell taskbar's
-            dlg.ClockPage.Opacity = on ? 1 : 0.4;
+            foreach (FrameworkElement part in new FrameworkElement[] { dlg.TaskbarOptions, dlg.BarLookPage, dlg.ClockPage })   // the clock is the KillerShell taskbar's
+            {
+                part.IsEnabled = on;
+                part.Opacity = on ? 1 : 0.4;   // as the family's buttons gray
+            }
             ShowTaskbarScreens(dlg);
             dlg.TaskbarHideWindows.IsChecked = App.GetSetting(WindowsTaskbar.Setting) == "1";
             ShowWindowsTaskbarRow(dlg);

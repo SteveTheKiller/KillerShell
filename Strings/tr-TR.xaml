@@ -274,6 +274,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell görev çubuğu sürekli hata verdiği için kapatıldı. Uygulama Ayarları'ndan yeniden açabilirsiniz.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Görev çubuğu</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Görev çubuğu görünümü</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell görev çubuğunu göster</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X klavyeyi görev çubuğuna taşır.</sys:String>
     <sys:String x:Key="Str_Color_Red">Kırmızı</sys:String>

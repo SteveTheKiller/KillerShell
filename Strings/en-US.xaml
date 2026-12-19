@@ -421,6 +421,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">The KillerShell taskbar kept failing, so it was turned off. You can turn it back on in App Settings.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Startup</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Taskbar</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Taskbar look</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Show the KillerShell taskbar</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X moves the keyboard to it.</sys:String>
     <sys:String x:Key="Str_Color_Red">Red</sys:String>

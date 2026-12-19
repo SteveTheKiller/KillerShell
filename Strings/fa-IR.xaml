@@ -421,6 +421,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">نوار وظیفه KillerShell پی‌درپی از کار می‌افتاد، بنابراین خاموش شد. می‌توانید آن را دوباره در تنظیمات برنامه روشن کنید.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">شروع</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">نوار وظیفه</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">ظاهر نوار وظیفه</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">نمایش نوار وظیفه KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X صفحه‌کلید را به آن می‌برد.</sys:String>
     <sys:String x:Key="Str_Color_Red">قرمز</sys:String>

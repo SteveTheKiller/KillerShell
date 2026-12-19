@@ -363,6 +363,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Opravilna vrstica KillerShell je večkrat odpovedala, zato je izklopljena. Znova jo lahko vklopite v nastavitvah aplikacije.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Zagon</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Opravilna vrstica</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Videz opravilne vrstice</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Pokaži opravilno vrstico KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X premakne tipkovnico nanjo.</sys:String>
     <sys:String x:Key="Str_Color_Red">Rdeča</sys:String>

@@ -420,6 +420,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">A barra de tarefas do KillerShell falhou várias vezes e foi desativada. Você pode ativá-la de novo em Configurações do aplicativo.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Inicialização</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Barra de tarefas</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Aparência da barra</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Mostrar a barra de tarefas do KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X leva o teclado até ela.</sys:String>
     <sys:String x:Key="Str_Color_Red">Vermelho</sys:String>

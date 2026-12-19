@@ -404,6 +404,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">KillerShell тапсырмалар тақтасы қайта-қайта істен шыққандықтан өшірілді. Оны «Қолданба параметрлері» бөлімінде қайта қосуға болады.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Тапсырмалар тақтасы</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Тақтаның көрінісі</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell тапсырмалар тақтасын көрсету</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X пернетақтаны соған ауыстырады.</sys:String>
     <sys:String x:Key="Str_Color_Red">Қызыл</sys:String>

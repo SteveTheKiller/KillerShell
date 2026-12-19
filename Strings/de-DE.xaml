@@ -274,6 +274,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Die KillerShell-Taskleiste ist wiederholt ausgefallen und wurde deshalb ausgeschaltet. Sie können sie in den App-Einstellungen wieder einschalten.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Taskleiste</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Taskleisten-Aussehen</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">KillerShell-Taskleiste anzeigen</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X setzt die Tastatur darauf.</sys:String>
     <sys:String x:Key="Str_Color_Red">Rot</sys:String>

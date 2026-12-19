@@ -404,6 +404,7 @@
     <sys:String x:Key="Str_Taskbar_Stopped">Панель задач KillerShell несколько раз подряд давала сбой, поэтому она отключена. Включить её снова можно в параметрах приложения.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Панель задач</sys:String>
+    <sys:String x:Key="Str_Settings_TaskbarLook">Вид панели задач</sys:String>
     <sys:String x:Key="Str_Taskbar_Show">Показывать панель задач KillerShell</sys:String>
     <sys:String x:Key="Str_Taskbar_Keyboard">Win+Alt+X переводит на неё клавиатуру.</sys:String>
     <sys:String x:Key="Str_Color_Red">Красный</sys:String>

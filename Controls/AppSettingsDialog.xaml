@@ -201,9 +201,12 @@
                             <RadioButton x:Name="TaskbarTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Taskbar}" icons:AppSettingsDialog.TabGlyph="&#xE90E;"
                                          Tag="{Binding ElementName=GeneralTab}"/>
+                            <RadioButton x:Name="BarLookTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
+                                         Content="{DynamicResource Str_Settings_TaskbarLook}" icons:AppSettingsDialog.TabGlyph="&#xE771;"
+                                         Tag="{Binding ElementName=TaskbarTab}"/>
                             <RadioButton x:Name="ClockTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Pc_Time}" icons:AppSettingsDialog.TabGlyph="&#xE823;"
-                                         Tag="{Binding ElementName=TaskbarTab}"/>
+                                         Tag="{Binding ElementName=BarLookTab}"/>
                             <RadioButton x:Name="MotionTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Animations}" icons:AppSettingsDialog.TabGlyph="&#xE768;"
                                          Tag="{Binding ElementName=ClockTab}"/>
@@ -349,9 +352,8 @@
                             </WrapPanel>
                     </StackPanel>
 
-                    <!-- The KillerShell taskbar. Its options are gray while it is off instead of hidden, so the
-                         page keeps its shape (Shell/TaskbarSettings.cs). On the left, what every bar shares. On
-                         the right, what each monitor's bar can have of its own. -->
+                    <!-- The KillerShell taskbar: where it shows and what it takes over from Windows. Its options are gray
+                         while it is off instead of hidden, so the page keeps its shape (Shell/TaskbarSettings.cs). -->
                     <Grid x:Name="TaskbarPage">
                         <Grid.Style>
                             <Style TargetType="Grid">
@@ -368,9 +370,7 @@
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Show}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="TaskbarNote" Style="{StaticResource SettingsNote}"/>
-                            <Grid x:Name="TaskbarOptions" Margin="20,0,0,0">
-                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                            <StackPanel>
+                            <StackPanel x:Name="TaskbarOptions" Margin="20,0,0,0">
                             <StackPanel x:Name="TaskbarScreens"/>
                             <!-- Works only with a KillerShell taskbar on the main monitor (Desktop/WindowsTaskbar.cs). -->
                             <CheckBox x:Name="TaskbarHideWindows" icons:AppSettingsDialog.TabGlyph="&#xED1A;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
@@ -392,7 +392,23 @@
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinR}" TextWrapping="Wrap"/>
                             </CheckBox>
                             </StackPanel>
-                            <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- What is on the taskbar and how it looks, gray with the taskbar off. Under the line, what each monitor's
+                         bar can have of its own. -->
+                    <Grid x:Name="BarLookPage">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsChecked, ElementName=BarLookTab}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <StackPanel>
                             <CheckBox x:Name="TaskbarTray" icons:AppSettingsDialog.TabGlyph="&#xE70E;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Tray}" TextWrapping="Wrap"/>
                             </CheckBox>
@@ -460,8 +476,6 @@
                             <CheckBox x:Name="TaskbarAutoHide" icons:AppSettingsDialog.TabGlyph="&#xE70D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            </StackPanel>
-                            </Grid>
                         </StackPanel>
                     </Grid>
 
