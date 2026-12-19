@@ -134,7 +134,9 @@ internal sealed class ShellWindowFixture : IDisposable
             {
                 settings[pair.Key] = pair.Value;
                 // An administrator window reads only its own view settings (WindowViewSettings.cs), and over SSH the tests run in one.
-                settings["WindowView.admin.0." + pair.Key] = pair.Value;
+                // Only the first window of either kind falls back to the plain key, and KillerShell may be open already.
+                for (int slot = 0; slot < 10; slot++)
+                    foreach (string role in new[] { "normal", "admin" }) settings["WindowView." + role + "." + slot + "." + pair.Key] = pair.Value;
             }
         ThemeManager.GetSetting = key => settings.TryGetValue(key, out var value) ? value : null;
         ThemeManager.SetSetting = (key, value) => settings[key] = value;
