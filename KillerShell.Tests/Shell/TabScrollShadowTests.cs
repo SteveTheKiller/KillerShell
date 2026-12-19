@@ -312,13 +312,7 @@ public static class PerformanceMinimumWidthScenario
         window.FocusPane(pane);
         window.Width = 1100; window.Height = 600;
         window.UpdateLayout();
-        window.OpenPerformanceMonitor();
-        ShellWindowFixture.PumpUntil(() => pane.Active?.Perf != null);
-        var perf = pane.Active!.Perf!;
-        var hardware = new PerformanceHardwareInfo("AMD Ryzen 7 5700X 8-Core Processor", "DDR4-3200", "GPU", "Network", 8, 1, 1, 1000, [], ["Realtek PCIe GbE Family Controller"], []);
-        typeof(PerformanceMonitorControl).GetMethod("BuildTiles", BindingFlags.NonPublic | BindingFlags.Instance)!
-            .Invoke(perf, new object[] { hardware });
-        window.UpdateLayout();
+        var perf = OpenWithKnownHardware(window, pane);
         ShellWindowFixture.PumpUntil(() => perf.ActualWidth > 0);
 
         // A wide window: the page is exactly as wide as its slot, and nothing scrolls sideways.
@@ -373,14 +367,9 @@ public static class PerformanceMinimumWidthScenario
         Settle(window);
         double ordinaryMin = window.MinWidth;
         window.FocusPane(right);
-        window.OpenPerformanceMonitor();
-        ShellWindowFixture.PumpUntil(() => right.Active?.Perf != null);
-        var perfB = right.Active!.Perf!;
-        var hardware = new PerformanceHardwareInfo("AMD Ryzen 7 5700X 8-Core Processor", "DDR4-3200", "GPU", "Network", 8, 1, 1, 1000, [], ["Realtek PCIe GbE Family Controller"], []);
-        typeof(PerformanceMonitorControl).GetMethod("BuildTiles", BindingFlags.NonPublic | BindingFlags.Instance)!
-            .Invoke(perfB, new object[] { hardware });
-        window.UpdateLayout();
+        var perfB = OpenWithKnownHardware(window, right);
         Settle(window);
+        Assert.NotNull(GpuLegend(window, perfB));
         Assert.InRange(window.MinWidth, ordinaryMin - 0.5, ordinaryMin + 0.5);
         Assert.True(window.MinWidth > 2 * KillerShell.Controls.PaneTiles.LeastPane.Width,
             "The window's minimum must hold both panes at their minimums: " + window.MinWidth);
@@ -399,6 +388,25 @@ public static class PerformanceMinimumWidthScenario
         right.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         ShellWindowFixture.PumpUntil(() => right.PerformanceHost.Visibility != Visibility.Visible && Math.Abs(window.MinWidth - ordinaryMin) < 0.5,
             diagnostic: () => "MinWidth " + window.MinWidth + " was " + ordinaryMin);
+    }
+
+    /// <summary>Opens the Performance page on one set of hardware with a GPU in it, and returns once
+    /// the page has loaded it and is sampling. The hardware goes in as the page's own discovery
+    /// result: tiles swapped in from outside race that discovery, which replaces them whenever it
+    /// lands, and the GPU card is there or not depending on which came last.</summary>
+    private static PerformanceMonitorControl OpenWithKnownHardware(KillerShell.Shell.MainWindow window, FilePane pane)
+    {
+        var hardware = new PerformanceHardwareInfo("AMD Ryzen 7 5700X 8-Core Processor", "DDR4-3200", "GPU", "Network", 8, 1, 1, 1000,
+            [], ["NVIDIA GeForce RTX 3060"], ["Realtek PCIe GbE Family Controller"],
+            new System.Collections.Generic.Dictionary<string, string> { ["0x7FFFFFFF_0x00000001"] = "NVIDIA GeForce RTX 3060" });
+        window.OpenPerformanceMonitor();
+        var page = pane.Active!.Perf!;
+        var discovery = typeof(PerformanceMonitorControl).GetField("_discoveryTask", BindingFlags.NonPublic | BindingFlags.Instance)!;
+        Assert.Null(discovery.GetValue(page));   // the page must not have started reading this PC yet
+        discovery.SetValue(page, Task.FromResult(hardware));
+        ShellWindowFixture.PumpUntil(() => page.IsSampling);
+        window.UpdateLayout();
+        return page;
     }
 
     private static void Settle(Window window)
@@ -431,7 +439,18 @@ public static class PerformanceMinimumWidthScenario
         var cut = new System.Collections.Generic.List<string>();
         window.Dispatcher.Invoke(new Action(() =>
         {
-            foreach (var tb in Descend(page).OfType<TextBlock>().Where(t => t.IsVisible && t.Text.Length > 0 && char.IsDigit(t.Text[0])))
+            // A summary box draws its number and its smaller unit as two runs, so the widest reading
+            // goes into both. Setting Text would draw it all at the number's size, wider than the box
+            // ever shows, and only when the reading on screen happens to fill its padding.
+            foreach (var parts in Descend(page).OfType<TextBlock>().Where(t => t.IsVisible).Select(PerformanceFit.Runs).Where(r => r.Length == 2))
+            {
+                if (parts[1].Text.Length == 0) continue;   // "-": no reading yet
+                bool speed = parts[1].Text.EndsWith("/s", StringComparison.Ordinal);
+                parts[0].Text = speed ? "999.9" : "100";
+                parts[1].Text = speed ? " MB/s" : " %";
+            }
+            foreach (var tb in Descend(page).OfType<TextBlock>().Where(t => t.IsVisible && t.Text.Length > 0 && char.IsDigit(t.Text[0])
+                && PerformanceFit.Runs(t).Length < 2))
                 tb.Text = tb.Text.EndsWith("/s") ? "999.9 MB/s"
                         : System.Text.RegularExpressions.Regex.IsMatch(tb.Text, @"^\d+ %$") ? "100 %"
                         : tb.Text.Contains(" GB (") ? "99.9/99.9 GB (100%)"
@@ -483,6 +502,10 @@ public static class PerformanceSplitMinimumWidthScenario
 /// <summary>Every visible line of text on the Performance page that does not fit its box.</summary>
 internal static class PerformanceFit
 {
+    /// <summary>The runs a text block is made of, each with its own size; none for plain Text.</summary>
+    internal static System.Windows.Documents.Run[] Runs(TextBlock block)
+        => [.. LogicalTreeHelper.GetChildren(block).OfType<System.Windows.Documents.Run>()];
+
     internal static System.Collections.Generic.List<string> Clipped(FrameworkElement root, Func<DependencyObject, bool>? skip = null)
     {
         var found = new System.Collections.Generic.List<string>();
@@ -493,8 +516,10 @@ internal static class PerformanceFit
             if (skip != null && skip(node)) return;
             if (node is TextBlock tb && !string.IsNullOrEmpty(tb.Text) && tb.ActualWidth > 0)
             {
-                var text = new FormattedText(tb.Text, System.Globalization.CultureInfo.CurrentUICulture, tb.FlowDirection,
-                    new Typeface(tb.FontFamily, tb.FontStyle, tb.FontWeight, tb.FontStretch), tb.FontSize, Brushes.Black, dip);
+                double Wide(string part, double size) => new FormattedText(part, System.Globalization.CultureInfo.CurrentUICulture, tb.FlowDirection,
+                    new Typeface(tb.FontFamily, tb.FontStyle, tb.FontWeight, tb.FontStretch), size, Brushes.Black, dip).WidthIncludingTrailingWhitespace;
+                var runs = Runs(tb);
+                double needs = runs.Length > 1 ? runs.Sum(run => Wide(run.Text, run.FontSize)) : Wide(tb.Text, tb.FontSize);
                 double room = tb.ActualWidth - tb.Padding.Left - tb.Padding.Right;
                 // A box can hold all of its text and still be cut by a parent that is narrower
                 // (a grid column or a card edge), so the room is the least any of them leaves.
@@ -508,8 +533,8 @@ internal static class PerformanceFit
                 }
                 // Room of zero or less is text parked out of view at every width (two digits of
                 // that kind show up even on a 1000px page), not text a narrow page cut off.
-                if (tb.TextWrapping == TextWrapping.NoWrap && room > 0 && text.WidthIncludingTrailingWhitespace > room + 3)
-                    found.Add("\"" + tb.Text + "\" " + room.ToString("0") + "<" + text.WidthIncludingTrailingWhitespace.ToString("0"));
+                if (tb.TextWrapping == TextWrapping.NoWrap && room > 0 && needs > room + 3)
+                    found.Add("\"" + tb.Text + "\" " + room.ToString("0") + "<" + needs.ToString("0"));
             }
             for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++) Walk(VisualTreeHelper.GetChild(node, i));
         }
