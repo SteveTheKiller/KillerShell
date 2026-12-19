@@ -34,6 +34,10 @@ public sealed class BarTrayWindowTests
     [Fact]
     public Task EveryClockSizeFitsTheBar()
         => RuntimeComponentProcess.Run(nameof(BarClockSizeScenario), 480000);
+
+    [Fact]
+    public Task ABarGivesItsEdgeBack()
+        => RuntimeComponentProcess.Run(nameof(BarEdgeScenario), 60000);
 }
 
 /// <summary>Every clock face (Desktop/ClockFace.cs), level and upright, in the real bar. With KILLERSHELL_UI_EVIDENCE
@@ -63,6 +67,23 @@ public static class BarClockScenario
     }
 }
 
+/// <summary>A bar that is turned off leaves its edge of the screen to the windows again.</summary>
+public static class BarEdgeScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        static DesktopNative.Screen Main() => DesktopNative.Screens().First(s => s.IsMain);
+        var status = new TrayStatus(SoundState.None, new NetworkState(NetworkKind.Wired, true, ""), null);
+        var before = Main().WorkArea;
+        foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
+        {
+            BarTrayScenario.Open(Main(), new BarShape(edge, 40), status, _ => Assert.NotEqual(before, Main().WorkArea));
+            Assert.True(before.Equals(Main().WorkArea), $"The {edge} bar is gone and still has its edge.");
+        }
+    }
+}
+
 /// <summary>Every clock face at every size (ClockFace.Sizes) on thin and thick bars, level and upright.</summary>
 public static class BarClockSizeScenario
 {
@@ -84,7 +105,7 @@ public static class BarClockSizeScenario
                             var clock = BarTrayScenario.Find(bar, "BarClock");
                             var content = (FrameworkElement)bar.Content;
                             var place = clock.TransformToAncestor(content).TransformBounds(new Rect(clock.RenderSize));
-                            var face = (FrameworkElement)clock.Content;
+                            var face= (FrameworkElement)clock.Content;
                             var drawn = face.TransformToAncestor(content).TransformBounds(new Rect(face.RenderSize));
                             string name = $"clock-size-{(style.Length == 0 ? "text" : style)}-{(size.Length == 0 ? "medium" : size)}-{edge}-{thickness}".ToLowerInvariant();
                             Assert.True(new Rect(content.RenderSize).Contains(place), $"{name}: the clock is at {place} in {content.RenderSize}.");
@@ -224,6 +245,8 @@ public static class BarTrayScenario
         {
             ToFront(remote);
             Pump(1500);
+            Say(full: false);   // some Windows do announce a window the test made, and this is about the ones that don't
+            Pump(300);
             Assert.True(OnTop(), "Windows never said the remote desktop fills the screen, and the bar went behind it.");
             using (var picture = new HwndSource(new HwndSourceParameters("screenshot") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
             {
@@ -362,7 +385,7 @@ public static class BarTrayScenario
         }
         finally
         {
-            bar.Close();
+            bar.Leave();   // Close alone is refused, as Alt+F4 is
             Pump(100);
         }
     }
