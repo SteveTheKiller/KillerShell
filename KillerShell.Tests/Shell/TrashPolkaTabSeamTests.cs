@@ -721,20 +721,29 @@ public static class TrashPolkaTabSeamScenario
                 if (edge is >= 3 and <= 6) for (int y = edge - 1; y <= 6; y++) accentRows.Add(y);
             }
         Console.WriteLine($"{label} rows left out {string.Join(",", accentRows.OrderBy(y => y))}");
-        string? rendered = Join(pixels!, stride, height, seam, left, right, bottom, accentRows);
+        // Brightness alone only says whether a line or a shadow runs along the join: no row may jump from its neighbor.
+        // Whether the two sides are one surface is the picture's question (Picture below), because the Trash Polka
+        // artwork can be lighter or darker on one side of the join by itself (a dark trace lying right along it).
+        string? rendered = Join(pixels!, stride, height, seam, left, right, bottom, accentRows, levels: false);
         if (stable && rendered == null)
         {
-            // The same frame with the page made a little lighter or darker has to fail, or the pass says nothing.
+            // The same frame with a faint line drawn along the join, in the first page row the reader reads next to
+            // another read row, has to fail, or the pass says nothing. Where a toolbar's controls fill every row there,
+            // the picture check below stands alone.
+            int[] readable = new[] { 1, 2, 0 }.Where(o => !accentRows.Contains(o)
+                && (!accentRows.Contains(o - 1) || (o < 2 && !accentRows.Contains(o + 1)))).ToArray();
+            if (readable.Length == 0) return Picture(window, pane, tab, bottom, label, seam, left, right, accentRows);
+            int planted = seam + readable[0] * (bottom ? -1 : 1);
             bool sees = new[] { 8, -8 }.Any(by =>
             {
                 var moved = (byte[])pixels!.Clone();
-                for (int y = bottom ? 0 : seam; y < (bottom ? seam + 1 : height); y++)
-                    for (int x = left; x < right; x++)
-                        for (int c = 0; c < 3; c++)
-                            moved[y * stride + x * 4 + c] = (byte)Math.Max(0, Math.Min(255, moved[y * stride + x * 4 + c] + by));
-                return Join(moved, stride, height, seam, left, right, bottom, accentRows) != null;
+                for (int x = left; x < right; x++)
+                    for (int c = 0; c < 3; c++)
+                        moved[planted * stride + x * 4 + c] = (byte)Math.Max(0, Math.Min(255, moved[planted * stride + x * 4 + c] + by));
+                return Join(moved, stride, height, seam, left, right, bottom, accentRows, levels: false) != null;
             });
-            return sees ? null : $"{label}: the reader misses a seam put into this frame";
+            if (!sees) return $"{label}: the reader misses a seam put into this frame";
+            return Picture(window, pane, tab, bottom, label, seam, left, right, accentRows);
         }
         SaveMagnified(pixels!, stride, width, height,
             new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
@@ -742,11 +751,157 @@ public static class TrashPolkaTabSeamScenario
     }
 
     /// <summary>
+    /// Whether the active tab shows the page's own picture. The inked surface just across the join is found, and a
+    /// patch carrying exactly its ink (part, base brush, strength) is laid over the tab's face, under the pane's
+    /// shadows like the tab itself. The ink is pinned to the window, so the patch shows what the page would show at
+    /// those pixels. With grain and the accent line put away on both, the tab's rows next to the join have to match it
+    /// pixel for pixel; a tab inked with another brush or strength does not, and the check proves that on every run.
+    /// </summary>
+    internal static string? Picture(Window window, FilePane pane, SearchTab tab, bool bottom, string label,
+        int seam, int left, int right, ISet<int> skip)
+    {
+        var root = PaneRender.Screen(window);
+        double scale = PaneRender.DeviceScale(window);
+        var tabBorder = MenuBarTabBlendScenario.TabBorder(pane, tab);
+        var parts = Visuals(tabBorder).OfType<Border>().ToArray();
+        int into = bottom ? -1 : 1;
+
+        // The page surface: the topmost inked element three rows across the join that is not part of the tab. Hit testing
+        // skips surfaces that ignore the mouse (the tool pages' face backing), so the tree is walked in drawing order
+        // instead, and the last inked element drawn over that point wins. A scroller's clip hides what lies outside it.
+        var probe = new Point((left + right) / 2.0 / scale, (seam + 3 * into + 0.5) / scale);
+        bool Shown(FrameworkElement fe)
+        {
+            if (!PaneRender.BoundsIn(fe, root).Contains(probe)) return false;
+            for (var at = VisualTreeHelper.GetParent(fe) as FrameworkElement; at != null && !ReferenceEquals(at, root);
+                 at = VisualTreeHelper.GetParent(at) as FrameworkElement)
+                if ((at is ScrollContentPresenter || at.ClipToBounds || at.Clip != null) && !PaneRender.BoundsIn(at, root).Contains(probe))
+                    return false;
+            return true;
+        }
+        var page = Visuals(root).OfType<FrameworkElement>()
+            .Where(fe => ThemeMotif.GetPart(fe) != MotifPart.None && fe.IsVisible && fe.ActualWidth > 0 && fe.Opacity > 0
+                && !ReferenceEquals(fe, tabBorder) && !fe.IsAncestorOf(tabBorder) && !tabBorder.IsAncestorOf(fe) && Shown(fe))
+            .LastOrDefault();
+        if (page == null) return $"{label}: no inked page surface across the join";
+        string pageInk = $"page {page.GetType().Name}/{page.Name} {ThemeMotif.GetBaseBrush(page)} screen={ThemeMotif.GetScreen(page)} cell={ThemeMotif.GetCell(page)}";
+
+        var stack = pane.PaneStack;
+        Rect box = tabBorder.TransformToAncestor(stack).TransformBounds(new Rect(tabBorder.RenderSize));
+        var patch = new Border
+        {
+            IsHitTestVisible = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Top,
+            Margin = new Thickness(box.X, box.Y, 0, 0), Width = box.Width, Height = box.Height,
+        };
+        Grid.SetRowSpan(patch, Math.Max(1, stack.RowDefinitions.Count));
+        Grid.SetColumnSpan(patch, Math.Max(1, stack.ColumnDefinitions.Count));
+        Panel.SetZIndex(patch, 25);   // over the tab bar (20), under the scroll shadow (30)
+        patch.SetResourceReference(Border.BackgroundProperty, ThemeMotif.GetBaseBrush(page));
+        ThemeMotif.SetBaseBrush(patch, ThemeMotif.GetBaseBrush(page));
+        ThemeMotif.SetMotifBrush(patch, ThemeMotif.GetMotifBrush(page));
+        ThemeMotif.SetScreen(patch, ThemeMotif.GetScreen(page));
+        ThemeMotif.SetCell(patch, ThemeMotif.GetCell(page));
+        ThemeMotif.SetPage(patch, ThemeMotif.GetPage(page));
+        ThemeMotif.SetPreview(patch, ThemeMotif.GetPreview(page));
+        ThemeMotif.SetSecondPane(patch, ThemeMotif.GetSecondPane(page));
+        ThemeMotif.SetPart(patch, ThemeMotif.GetPart(page));
+
+        var hidden = parts.Where(b => b.Name is "tabGrain" or "tabAccentLine" or "tabListPeek" && b.Visibility == Visibility.Visible).ToArray();
+        foreach (var part in hidden) part.Visibility = Visibility.Hidden;
+        string original = pane.ActiveTabInkBrush;
+        try
+        {
+            int stride = (int)Math.Ceiling(root.ActualWidth * scale) * 4;
+            // Only the compared rows have to hold still: the live graphs elsewhere on a Performance page never do.
+            int from = bottom ? seam : seam - 8, to = bottom ? seam + 8 : seam;
+            bool Same(byte[] a, byte[] b)
+            {
+                if (a.Length != b.Length) return false;
+                for (int y = from; y < to; y++)
+                    for (int i = y * stride + left * 4; i < y * stride + right * 4; i++)
+                        if (a[i] != b[i]) return false;
+                return true;
+            }
+            byte[] Steady()
+            {
+                byte[]? last = null;
+                for (int attempt = 0; attempt < 6; attempt++)
+                {
+                    Settle(window, attempt == 0 ? 250 : 150);
+                    var frame = Render(window, out _, out _, out _);
+                    if (last != null && Same(last, frame)) return frame;
+                    last = frame;
+                }
+                return last!;
+            }
+            var withTab = Steady();
+            stack.Children.Add(patch);
+            var withPage = Steady();
+            stack.Children.Remove(patch);
+
+            // The tab's rows next to the join, inside its width; the title and the close button sit above them.
+            (double Median, double Tail) Compare(byte[] tabFrame)
+            {
+                var diffs = new List<int>();
+                for (int o = 1; o <= 8; o++)
+                {
+                    int y = bottom ? seam + o - 1 : seam - o;
+                    for (int x = left; x < right; x++)
+                    {
+                        int i = y * stride + x * 4, worst = 0;
+                        for (int c = 0; c < 3; c++) worst = Math.Max(worst, Math.Abs(tabFrame[i + c] - withPage[i + c]));
+                        diffs.Add(worst);
+                    }
+                }
+                diffs.Sort();
+                return (diffs[diffs.Count / 2], diffs[diffs.Count * 9 / 10]);
+            }
+            var (median, tail) = Compare(withTab);
+            Console.WriteLine($"{label} picture median {median} tail {tail}; {pageInk}; tab ink {pane.ActiveTabInkBrush}");
+
+            // The same tab inked with another surface's brush has to fail, or the pass says nothing. Several surfaces
+            // share a color on some themes (the terminal and the list), so the one furthest from the tab's own is used.
+            Color Of(string key) => (Application.Current.TryFindResource(key) as SolidColorBrush)?.Color ?? Colors.Transparent;
+            int Distance(Color a, Color b) => Math.Abs(a.R - b.R) + Math.Abs(a.G - b.G) + Math.Abs(a.B - b.B);
+            pane.ActiveTabInkBrush = new[] { "ListPaneBrush", "MenuBackgroundBrush", "PaneBrush", "ToolBarBrush" }
+                .Where(key => key != original).OrderByDescending(key => Distance(Of(key), Of(original))).First();
+            var (wrongMedian, wrongTail) = Compare(Steady());
+            pane.ActiveTabInkBrush = original;
+            Console.WriteLine($"{label} picture with the wrong brush: median {wrongMedian} tail {wrongTail}");
+            if (Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is { Length: > 0 } evidence)
+                File.AppendAllText(Path.Combine(evidence, "seam-picture.txt"),
+                    $"{label} median {median} tail {tail}, wrong brush median {wrongMedian} tail {wrongTail}; {pageInk}{Environment.NewLine}");
+
+            if (median > PictureMedian || tail > PictureTail)
+            {
+                var crop = new Int32Rect(left - 34, Math.Min(seam, seam - 40 * into), right - left + 68, 40);
+                SaveMagnified(withTab, stride, stride / 4, withTab.Length / stride, crop, 4, label + "-tab");
+                SaveMagnified(withPage, stride, stride / 4, withPage.Length / stride, crop, 4, label + "-page");
+                return $"{label}: the tab's picture is not the page's (median {median}, 90% {tail}); {pageInk}; tab ink {original}";
+            }
+            if (wrongMedian <= PictureMedian && wrongTail <= PictureTail)
+                return $"{label}: the picture check misses a tab inked with the wrong brush";
+            return null;
+        }
+        finally
+        {
+            if (stack.Children.Contains(patch)) stack.Children.Remove(patch);
+            if (pane.ActiveTabInkBrush != original) pane.ActiveTabInkBrush = original;
+            foreach (var part in hidden) part.Visibility = Visibility.Visible;
+            Settle(window, 200);
+        }
+    }
+
+    /// <summary>How far the tab's picture may stray from the page's: rounding where two pieces of one bitmap are drawn
+    /// at different places, and the odd glyph pixel of the title.</summary>
+    private const int PictureMedian = 3, PictureTail = 12;
+
+    /// <summary>
     /// The join test itself on one frame: the rows across the join inside the tab's width, column by column, medians
     /// over the columns. Null when the tab and the page are one surface, otherwise what the rows read.
     /// </summary>
     internal static string? Join(byte[] frame, int stride, int height, int seam, int left, int right, bool bottom,
-        ISet<int>? skip = null)
+        ISet<int>? skip = null, bool levels = true)
     {
         skip ??= new HashSet<int>();
         // Positive offsets go into the page, negative ones into the tab.
@@ -818,7 +973,7 @@ public static class TrashPolkaTabSeamScenario
         // with no row jumping, and the tab carries the same ink on through: that is the art, not a seam.
         var pageRows = pageSide.Select(o => Median(columns.Select(x => At(x, o)))).ToArray();
         bool pageRamps = pageRows.Max() - pageRows.Min() > Math.Abs(step);
-        if ((Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
+        if ((!levels || Math.Abs(step) < 6 || pageRamps) && jump < 6) return null;
         string rows = string.Join(" ", Enumerable.Range(-6, 12).Select(o => $"{o}:{Median(columns.Select(x => At(x, o))):0}"));
         return $"step {step:0.0} jump {jump:0.0} rows {rows}";
     }
