@@ -274,8 +274,40 @@
       "儲存資料夾清單的兩個工具是例外。它們各自寫入新的 PDF 或筆記，絕不會取代現有檔案。"
   ]
   };
+  // The bold opening of sh_priv_1. Two tools now write a new file, so the rest of that text stays and only this changes.
+  var leads = {
+    "ar": "أدوات KillerShell في MCP للقراءة فقط، مع استثناء واحد.",
+    "he": "כלי KillerShell MCP הם לקריאה בלבד, עם יוצא מן הכלל אחד.",
+    "fa": "ابزارهای MCP در KillerShell فقط‌خواندنی هستند، با یک استثنا.",
+    "ur": "KillerShell کے MCP ٹولز صرف پڑھنے والے ہیں، ایک استثنا کے ساتھ۔",
+    "hi": "KillerShell के MCP टूल केवल-पढ़ने वाले हैं, एक अपवाद के साथ।",
+    "id": "Alat MCP KillerShell hanya-baca, dengan satu pengecualian.",
+    "sl": "Orodja KillerShell MCP so samo za branje, z eno izjemo.",
+    "vi": "Các công cụ MCP của KillerShell chỉ đọc, với một ngoại lệ.",
+    "hu": "A KillerShell MCP-eszközei csak olvashatók, egy kivétellel.",
+    "pl": "Narzędzia MCP KillerShell są tylko do odczytu, z jednym wyjątkiem.",
+    "es": "Las herramientas MCP de KillerShell son de solo lectura, con una excepción.",
+    "de": "Die MCP-Werkzeuge von KillerShell sind schreibgeschützt, mit einer Ausnahme.",
+    "fr": "Les outils MCP de KillerShell sont en lecture seule, à une exception près.",
+    "tr": "KillerShell MCP araçları bir istisna dışında salt okunurdur.",
+    "zh-cn": "KillerShell 的 MCP 工具都是只读的，只有一个例外。",
+    "zh": "KillerShell 的 MCP 工具都是唯讀的，只有一個例外。",
+    "cs": "Nástroje MCP pro KillerShell jsou pouze pro čtení, s jednou výjimkou.",
+    "ja": "KillerShell の MCP ツールは、1 つの例外を除いて読み取り専用です。",
+    "bn": "KillerShell-এর MCP টুলগুলি শুধু পড়ার জন্য, একটি ব্যতিক্রম ছাড়া।",
+    "it": "Gli strumenti MCP di KillerShell sono di sola lettura, con un'eccezione.",
+    "ru": "Инструменты MCP KillerShell работают только для чтения, за одним исключением.",
+    "kk": "KillerShell MCP құралдары бір ерекшелікті қоспағанда тек оқуға арналған.",
+    "ko": "KillerShell MCP 도구는 한 가지 예외를 제외하고 읽기 전용입니다.",
+    "pt": "As ferramentas MCP do KillerShell são somente leitura, com uma exceção.",
+    "sv": "KillerShells MCP-verktyg är skrivskyddade, med ett undantag.",
+    "uk": "Інструменти MCP KillerShell працюють лише для читання, за одним винятком.",
+    "nb": "KillerShells MCP-verktøy er skrivebeskyttet, med ett unntak."
+  };
   Object.keys(texts).forEach(function (locale) {
     if (!I18N[locale]) return;
     keys.forEach(function (key, i) { I18N[locale][key] = texts[locale][i]; });
+    if (leads[locale] && I18N[locale].sh_priv_1)
+      I18N[locale].sh_priv_1 = I18N[locale].sh_priv_1.replace(/<strong>[\s\S]*?<\/strong>/, "<strong>" + leads[locale] + "</strong>");
   });
 }());
