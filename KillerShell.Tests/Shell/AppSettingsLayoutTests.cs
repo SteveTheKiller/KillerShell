@@ -57,7 +57,8 @@ namespace KillerShell.Tests.Shell
             Stack(dialog, new[] { "StartWithWindowsBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });
             // A SettingsRule line (the null entries) splits each column into its groups.
-            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", null, "DesktopBox", "TaskbarAllWindows", null, "TaskbarWinKey", "TaskbarWinR" });
+            Stack(dialog, new[] { "TaskbarScreens", "TaskbarHideWindows", "TaskbarHideNote", null, "DesktopBox", "TaskbarAllWindows",
+                null, "TaskbarMenuRow", "TaskbarWinKey", "TaskbarWinR", "TaskbarWinApps", null, "TaskbarSwitchRows" });
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.
             Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarSameAccent", "TaskbarAccents",
                 null, "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });

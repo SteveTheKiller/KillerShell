@@ -453,7 +453,7 @@
                             </CheckBox>
                             <Border Style="{StaticResource SettingsRule}"/>
                             <!-- The menu beside the bar, or in the middle of the screen (Desktop/LauncherCenter.cs). -->
-                            <Grid Margin="4,4,0,4">
+                            <Grid x:Name="TaskbarMenuRow" Margin="4,4,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="Auto"/>
@@ -475,7 +475,7 @@
                             </CheckBox>
                             <Border Style="{StaticResource SettingsRule}"/>
                             <!-- What each of the two shows (Desktop/Switcher.cs). Key names are the same in every language. -->
-                            <Grid Margin="4,4,0,4">
+                            <Grid x:Name="TaskbarSwitchRows" Margin="4,4,0,4">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
                                     <ColumnDefinition Width="Auto"/>
