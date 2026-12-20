@@ -61,6 +61,7 @@ namespace KillerShell.Services
                         // Frameworks and language packs are parts, and Windows' own parts can't be removed.
                         if (WinRt.Get(package, "IsFramework") is true || WinRt.Get(package, "IsResourcePackage") is true || Convert.ToInt32(WinRt.Get(package, "SignatureKind")) == 4) continue;
                         object id = WinRt.Get(package, "Id")!;
+                        if (!IsListed((string)WinRt.Get(id, "Name")!)) continue;
                         string name = (string)WinRt.Get(package, "DisplayName")!;
                         if (name.Length == 0) continue;
                         found.Add(new(name, WinRt.Get(package, "PublisherDisplayName") as string ?? "", VersionOf(WinRt.Get(id, "Version")!), 0,
@@ -72,6 +73,9 @@ namespace KillerShell.Services
             catch (Exception error) when (error is TargetInvocationException or TypeLoadException or FileNotFoundException or InvalidCastException) { /* a copy of Windows with no Store apps */ }
             return found;
         }
+
+        /// <summary>KillerShell's package identity is a part of KillerShell, which is in the list as a program already.</summary>
+        internal static bool IsListed(string packageName) => packageName != PackageIdentity.PackageName;
 
         private static string VersionOf(object version)
         {

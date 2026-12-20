@@ -68,9 +68,11 @@ namespace KillerShell.Tools
             string wanted = _find.Text.Trim();
             var chosen = (_table.SelectedItem as Row)?.Program;
             var sort = _table.Items.SortDescriptions.ToList();
+            var arrows = _table.Columns.Select(column => (Column: column, column.SortDirection)).ToList();
             var rows = _programs.Where(one => Has(one.Name) || Has(one.Publisher)).Select(one => new Row(one)).ToList();
-            _table.ItemsSource = rows;
+            _table.ItemsSource = rows;   // which forgets both
             foreach (var by in sort) _table.Items.SortDescriptions.Add(by);
+            foreach (var (column, direction) in arrows) column.SortDirection = direction;
             _table.SelectedItem = rows.FirstOrDefault(row => row.Program == chosen);
 
             bool Has(string text) => text.IndexOf(wanted, StringComparison.CurrentCultureIgnoreCase) >= 0;

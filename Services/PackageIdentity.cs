@@ -35,13 +35,21 @@ namespace KillerShell.Services
             }
         }
 
+        private static string Mark(string version, string exeFolder) => version + "|" + exeFolder;
+
+        /// <summary>The identity belongs to one folder, so a portable copy that gets installed has to register again.</summary>
+        internal static bool NeedsRegistering(string? saved, string version, string exeFolder)
+            => !string.Equals(saved, Mark(version, exeFolder), StringComparison.OrdinalIgnoreCase);
+
         /// <summary>Registers the identity for this user, in the background, when this build carries one and it isn't
-        /// registered for this version yet.</summary>
+        /// registered for this version in this folder yet.</summary>
         internal static void EnsureRegistered(string version)
         {
-            if (IsPackaged || App.GetSetting(RegisteredSetting) == version) return;
+            if (IsPackaged) return;
             string? exe = Process.GetCurrentProcess().MainModule?.FileName;
             if (exe == null) return;
+            string exeFolder = Path.GetDirectoryName(exe)!;
+            if (!NeedsRegistering(App.GetSetting(RegisteredSetting), version, exeFolder)) return;
             using var package = typeof(PackageIdentity).Assembly.GetManifestResourceStream(Resource);
             if (package == null) return;
 
@@ -54,11 +62,11 @@ namespace KillerShell.Services
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { return; }
 
-            string script = "Add-AppxPackage -Path " + Quote(file) + " -ExternalLocation " + Quote(Path.GetDirectoryName(exe)!) + " -ErrorAction Stop";
+            string script = "Add-AppxPackage -Path " + Quote(file) + " -ExternalLocation " + Quote(exeFolder) + " -ErrorAction Stop";
             Task.Run(() =>
             {
                 if (RunPowerShell(script) == 0)
-                    System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() => App.SetSetting(RegisteredSetting, version)));
+                    System.Windows.Application.Current?.Dispatcher.BeginInvoke(new Action(() => App.SetSetting(RegisteredSetting, Mark(version, exeFolder))));
             });
         }
 

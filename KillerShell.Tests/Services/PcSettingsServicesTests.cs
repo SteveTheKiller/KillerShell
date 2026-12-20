@@ -93,6 +93,59 @@ public sealed class PcSettingsServicesTests
     public void AnInstallerPackageIsRemovedAndNotRepaired(string command, bool msi, string key, string expected)
         => Assert.Equal(expected, InstalledPrograms.UninstallCommand(command, msi, key));
 
+    [Theory]
+    [InlineData(1, 9, 23, "9-23")]        // Windows goes by when the PC is used
+    [InlineData(1, 9, null, "8-17")]
+    [InlineData(0, 9, 23, "8-17")]
+    [InlineData(null, null, null, "8-17")]
+    public void TheActiveHoursAreTheOnesWindowsGoesBy(int? state, int? from, int? to, string expected)
+    {
+        var hours = WindowsUpdates.ActiveHours(name => name switch
+        {
+            "SmartActiveHoursState" => state, "SmartActiveHoursStart" => from, "SmartActiveHoursEnd" => to,
+            "ActiveHoursStart" => 8, "ActiveHoursEnd" => 17, _ => null,
+        });
+        Assert.Equal(expected, hours is { } set ? $"{set.From}-{set.To}" : "");
+    }
+
+    [Fact]
+    public void NoActiveHoursAreShownWhenWindowsHasNone() => Assert.Null(WindowsUpdates.ActiveHours(_ => null));
+
+    [Fact]
+    public void KillerShellsOwnIdentityIsNotAProgramOfItsOwn()
+    {
+        Assert.False(InstalledPrograms.IsListed(PackageIdentity.PackageName));
+        Assert.True(InstalledPrograms.IsListed("Northwind.Reader"));
+    }
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData("1.8.2.0", true)]             // saved before the folder was
+    [InlineData("1.8.1.0|C:\\App", true)]
+    [InlineData("1.8.2.0|C:\\Downloads", true)]
+    [InlineData("1.8.2.0|c:\\app", false)]
+    public void TheIdentityFollowsTheVersionAndTheFolder(string? saved, bool registers)
+        => Assert.Equal(registers, PackageIdentity.NeedsRegistering(saved, "1.8.2.0", "C:\\App"));
+
+    [Fact]
+    public void OnlyTheNotificationServiceOfThisSignInIsRestarted()
+    {
+        var asked = new System.Collections.Generic.List<string>();
+        bool Restart(string name) { asked.Add(name); return name == "WpnUserService_ours"; }
+        Assert.True(WindowsNotifications.RestartOwn([("WpnUserService_theirs", 2), ("WpnUserService_ours", 1), ("WpnUserService_stopped", null)], 1, Restart));
+        Assert.Equal(["WpnUserService_ours"], asked);
+        Assert.False(WindowsNotifications.RestartOwn([("WpnUserService_theirs", 1)], 1, Restart));
+    }
+
+    [Fact]
+    public void AServiceTellsWhoseSignInItBelongsTo()
+    {
+        using var self = System.Diagnostics.Process.GetCurrentProcess();
+        Assert.Contains(self.SessionId, System.ServiceProcess.ServiceController.GetServices()
+            .Where(service => service.ServiceName.StartsWith("WpnUserService_")).Select(service => WindowsNotifications.SessionOf(service.ServiceName) ?? -1));
+        Assert.Null(WindowsNotifications.SessionOf("KillerShell has no such service"));
+    }
+
     [Fact]
     public void AnInstallDateIsReadHoweverItWasWritten()
     {

@@ -52,11 +52,23 @@ namespace KillerShell.Services
             using var policy = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");
             using var automatic = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU");
             bool blocked = policy?.GetValue("SetDisableUXWUAccess") is 1;
-            return new(LastCheck(), (bool)Make("SystemInfo").RebootRequired, HasOtherProducts(),
+            return new(Answer(LastCheck, null), Answer(() => (bool)Make("SystemInfo").RebootRequired, false), Answer(HasOtherProducts, false),
                 blocked || policy?.GetValue("WUServer") is string || automatic?.GetValue("NoAutoUpdate") is 1, blocked,
                 PausedUntil(settings?.GetValue("PauseUpdatesExpiryTime") as string, DateTime.Now),
-                settings?.GetValue("ActiveHoursStart") is int from && settings.GetValue("ActiveHoursEnd") is int to ? (from, to) : null, Past());
+                ActiveHours(name => settings?.GetValue(name)), Answer(Past, []));
         }
+
+        /// <summary>What Windows Update says, or <paramref name="none"/>. Its service may be off, and each part fails on its own.</summary>
+        private static T Answer<T>(Func<T> ask, T none)
+        {
+            try { return ask(); }
+            catch (Exception error) when (error is ExternalException or SystemException or Microsoft.CSharp.RuntimeBinder.RuntimeBinderException) { return none; }
+        }
+
+        /// <summary>The hours Windows goes by: the ones it worked out from when the PC is used while that is on, or the ones that were set.</summary>
+        internal static (int From, int To)? ActiveHours(Func<string, object?> value)
+            => value("SmartActiveHoursState") is 1 && value("SmartActiveHoursStart") is int first && value("SmartActiveHoursEnd") is int last ? (first, last)
+                : value("ActiveHoursStart") is int from && value("ActiveHoursEnd") is int to ? (from, to) : null;
 
         private static DateTime? LastCheck() => Make("AutoUpdate").Results.LastSearchSuccessDate is DateTime when ? Local(when) : null;
 

@@ -29,7 +29,7 @@ namespace KillerShell.Tools
         private volatile IReadOnlyList<PcUpdate>? _found;
         private volatile string? _doing;   // the key of what is going on, or null
         private volatile bool _failed;
-        private bool _looked;
+        private bool _looked, _blocked;
 
         internal UpdatePage()
         {
@@ -98,6 +98,7 @@ namespace KillerShell.Tools
                     _failed = true;
                 }
                 _doing = null;
+                Dispatcher.BeginInvoke(new Action(ShowDoing));   // now, because reading the rest again may fail
                 return true;   // a failure is told in the page's own words
             });
         }
@@ -108,11 +109,12 @@ namespace KillerShell.Tools
             // What there is to say with nothing going on: a failure, or whether there is anything to install.
             string? say = doing ?? (_failed ? "Str_Pc_UpdateFailed" : _found is not { } found ? null : found.All(update => update.Optional) ? "Str_Pc_UpToDate" : "Str_Pc_Available");
             _status.Text = say == null ? "" : Loc(say);
-            _check.IsEnabled = _wantedCard.IsEnabled = _optionalCard.IsEnabled = doing == null;
+            _check.IsEnabled = _wantedCard.IsEnabled = _optionalCard.IsEnabled = doing == null && !_blocked;
         }
 
         private void Show(UpdateState state)
         {
+            _blocked = state.Blocked;
             ShowDoing();
             _checked.Text = state.PausedUntil is { } end ? string.Format(Loc("Str_Pc_PausedUntil"), BidiText.Isolate(end.ToString("g")))
                 : state.Checked is { } when ? string.Format(Loc("Str_Pc_LastCheck"), BidiText.Isolate(when.ToString("g"))) : "";
@@ -120,8 +122,7 @@ namespace KillerShell.Tools
             _policy.Visibility = Shown(state.Managed);
             _restartCard.Visibility = Shown(state.Restart);
             Put(_products, state.OtherProducts);
-            _products.IsEnabled = !state.Blocked;
-            if (state.Blocked) _check.IsEnabled = _wantedCard.IsEnabled = _optionalCard.IsEnabled = false;
+            _products.IsEnabled = !_blocked;
             _hoursRow.Visibility = Shown(state.ActiveHours != null);
             if (state.ActiveHours is { } hours) _hours.Text = BidiText.Isolate($"{Hour(hours.From)} - {Hour(hours.To)}");
 

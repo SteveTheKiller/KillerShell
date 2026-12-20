@@ -128,8 +128,15 @@ public static class WindowsPagesScenario
         // Installed apps: typing narrows the list, and uninstalling asks first.
         Open("installed", () => MenuBarTabBlendScenario.Descendants<DataGrid>(page).Any() && Table().Items.Count == 4);
         Assert.False(Find<Button>(page, "UninstallProgram")!.IsEnabled);
+
+        // A sorted list stays sorted, arrow included, and the next click on its header turns it around.
+        Sort(2);
         Find<TextBox>(page, "FindInstalled")!.Text = "northwind";
-        Assert.Equal(["Northwind Player", "Northwind Reader"], Table().Items.Cast<InstalledAppsPage.Row>().Select(row => row.Name));
+        Assert.Equal(("Northwind Player, Northwind Reader", System.ComponentModel.ListSortDirection.Ascending), (Names(), Table().Columns[2].SortDirection));
+        Sort(2);
+        Assert.Equal("Northwind Reader, Northwind Player", Names());
+        Sort(0);
+        Assert.Equal("Northwind Player, Northwind Reader", Names());
         Table().SelectedIndex = 1;
         agrees = false;
         Click(Find<Button>(page, "UninstallProgram")!);
@@ -167,6 +174,14 @@ public static class WindowsPagesScenario
         ShellWindowFixture.PumpUntil(() => Find<TextBlock>(page, "UpdateStatus")!.Text.StartsWith("Windows couldn't finish"));
         Assert.True(Find<Button>(page, "CheckUpdates")!.IsEnabled);
 
+        // A look that ends is over, even when the rest of the page can't be read again.
+        (windows.Fails, windows.Unreadable) = (false, true);
+        Click(Find<Button>(page, "CheckUpdates")!);
+        Assert.False(Find<Button>(page, "CheckUpdates")!.IsEnabled);
+        ShellWindowFixture.PumpUntil(() => Find<Button>(page, "CheckUpdates")!.IsEnabled);
+        Assert.Equal("Available updates", Find<TextBlock>(page, "UpdateStatus")!.Text);
+        windows.Unreadable = false;
+
         // An organization that runs the updates itself leaves them to be read.
         windows.Blocked = true;
         page.Refresh();
@@ -180,6 +195,9 @@ public static class WindowsPagesScenario
             ShellWindowFixture.PumpUntil(ready);
         }
         DataGrid Table() => MenuBarTabBlendScenario.Descendants<DataGrid>(page).Single();
+        string Names() => string.Join(", ", Table().Items.Cast<InstalledAppsPage.Row>().Select(row => row.Name));
+        void Sort(int column) => typeof(System.Windows.Controls.Primitives.ButtonBase).GetMethod("OnClick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+            .Invoke(MenuBarTabBlendScenario.Descendants<System.Windows.Controls.Primitives.DataGridColumnHeader>(page).Single(header => header.Column == Table().Columns[column]), null);
         MainWindow.AccentDot Dot(string name) => MenuBarTabBlendScenario.Descendants<MainWindow.AccentDot>(page).Single(dot => AutomationProperties.GetName(dot) == name);
         bool Says(string text) => MenuBarTabBlendScenario.Descendants<TextBlock>(page).Any(block => block.IsVisible && Plain(block.Text).Contains(text));
 
@@ -226,7 +244,7 @@ public static class WindowsPagesScenario
     {
         internal readonly List<string> Changes = [], Installed = [];
         internal readonly List<bool> Looks = [];
-        internal volatile bool Fails, Blocked;
+        internal volatile bool Fails, Blocked, Unreadable;
 
         internal AccentState Look = new(Color.FromRgb(0x00, 0x78, 0xD4), false, true);
         AccentState IAccentStore.Read() => Look;
@@ -276,7 +294,7 @@ public static class WindowsPagesScenario
             new("2026-11 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000002)", new DateTime(2026, 11, 11), true, ""),
             new("Example - Net - 2.1.0.4", new DateTime(2026, 10, 30), false, ""),
         ];
-        UpdateState IUpdateStore.Read() => new(new DateTime(2026, 12, 18, 9, 30, 0), _restart, false, Blocked, Blocked, null, (8, 17), Before);
+        UpdateState IUpdateStore.Read() => Unreadable ? throw new System.Runtime.InteropServices.COMException() : new(new DateTime(2026, 12, 18, 9, 30, 0), _restart, false, Blocked, Blocked, null, (8, 17), Before);
         public IReadOnlyList<PcUpdate>? Find(bool online)
         {
             Looks.Add(online);
