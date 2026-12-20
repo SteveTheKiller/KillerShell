@@ -14,6 +14,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The KillerShell taskbar no longer vanishes now and then during the day. It closed when switching windows ran into an error, and it now catches up a moment later instead.
 - Copying a big folder from a slow source, such as a remote desktop's drive or a network share, starts sooner, because the copy no longer asks for each file's size twice before it begins.
 - Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
+- Clicking PORTABLE in the footer opens the install window. It did nothing before. The footer's links also work from the keyboard, with Tab and Enter.
+- In the file picker's list view, a long name ends in "..." instead of being cut off, and letters such as g and j show whole.
+- In right-to-left languages, a tab title too long for its tab shows its beginning instead of its end.
+- Resizing a window with Alt and the right mouse button keeps the edge under the pointer when the window crosses to a monitor with different scaling.
 
 ### Changed
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.

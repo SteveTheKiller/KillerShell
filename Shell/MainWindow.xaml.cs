@@ -107,6 +107,8 @@ namespace KillerShell.Shell
                 .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? "1.0.0";
             // Demo used to fake "v1.0.0" pre-release; versions are real now, so always show the truth.
             VersionLabel.Text = $"v{ver}";
+            KillerFamily.Controls.FooterLink.AddClickHandler(VersionLabel, VersionLabel_Click);   // About.cs
+            KillerFamily.Controls.FooterLink.AddClickHandler(PortableBadge, Install_Click);       // Session.cs
 
             // Titlebar + About icons: ksh-icon.ico is multi-size, so pick the frame nearest
             // each display size (a raw Image Source=.ico can grab the 16px frame and
