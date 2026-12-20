@@ -560,7 +560,7 @@ namespace KillerShell.Desktop
 
         private static Button Tile(string id, FrameworkElement picture, string name, Action run)
         {
-            var words = new TextBlock { Text = BidiText.Isolate(name), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis, MaxHeight = 34, Margin = new Thickness(0, 6, 0, 0) };
+            var words = new TextBlock { Text = BidiText.Isolate(name), TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, TextTrimming = TextTrimming.CharacterEllipsis, LineHeight = 15, LineStackingStrategy = LineStackingStrategy.BlockLineHeight, MaxHeight = 32, Margin = new Thickness(0, 6, 0, 0) };
             var content = new StackPanel();
             content.Children.Add(picture);
             content.Children.Add(words);
@@ -691,6 +691,9 @@ namespace KillerShell.Desktop
                 .. shells,
             ];
         }
+
+        /// <summary>One of those without the menu, for a shortcut of its own.</summary>
+        internal static void StartTool(string id) => BarMenu.Start("--new-window " + Tools().First(tool => tool.Id == id).Arguments);
 
         private static string Text(string key) => Shell.MainWindow.LocStatic(key);
     }

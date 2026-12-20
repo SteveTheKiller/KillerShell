@@ -470,6 +470,29 @@
                             <CheckBox x:Name="TaskbarWinR" icons:AppSettingsDialog.TabGlyph="&#xE7AC;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinR}" TextWrapping="Wrap"/>
                             </CheckBox>
+                            <CheckBox x:Name="TaskbarWinApps" icons:AppSettingsDialog.TabGlyph="&#xE765;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_WinApps}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <Border Style="{StaticResource SettingsRule}"/>
+                            <!-- What each of the two shows (Desktop/Switcher.cs). Key names are the same in every language. -->
+                            <Grid Margin="4,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="4"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8AB;"/>
+                                <TextBlock Grid.Column="1" Text="Alt+Tab" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarAltTab" Grid.Column="2" FontFamily="{DynamicResource UiFont}" AutomationProperties.Name="Alt+Tab"/>
+                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xECA5;"/>
+                                <TextBlock Grid.Row="2" Grid.Column="1" Text="Win+Tab" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarWinTab" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}" AutomationProperties.Name="Win+Tab"/>
+                            </Grid>
                             </StackPanel>
                         </StackPanel>
                     </Grid>

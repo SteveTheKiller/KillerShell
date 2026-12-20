@@ -37,6 +37,7 @@ public static class BarLayoutScenario
     {
         IReadOnlyList<OpenWindow> IOpenWindows.Windows { get; } = [.. Enumerable.Range(1, count).Select(i =>
             new OpenWindow(new IntPtr(i), "Window " + i, IntPtr.Zero, false, new TaskApp("app" + i, "App " + i, "")))];
+        IReadOnlyList<OpenWindow> IOpenWindows.Recent => ((IOpenWindows)this).Windows;
         public IntPtr InFront => new(1);
         public event Action? Changed { add { } remove { } }
         public void Move(TaskGroup moved, TaskGroup beside, bool after) { }

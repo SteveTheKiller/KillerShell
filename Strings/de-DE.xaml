@@ -588,6 +588,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Neu starten</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Herunterfahren</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">KillerShell-Menü mit der Windows-Taste öffnen</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Wie in Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karussell</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Raster</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">KillerShell mit Win+E und sein Terminal mit Win+Enter öffnen</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">„Ausführen“ von KillerShell mit Win+R öffnen</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Erfordert eine KillerShell-Taskleiste auf dem Hauptmonitor.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Taskleiste ausblenden, bis der Zeiger ihren Rand erreicht</sys:String>

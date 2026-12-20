@@ -643,6 +643,10 @@
     <sys:String x:Key="Str_Launcher_Restart">再起動</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">シャットダウン</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Windows キーで KillerShell のメニューを開く</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows の標準</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">カルーセル</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">グリッド</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Win+E で KillerShell を、Win+Enter でそのターミナルを開く</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Win+R で KillerShell の「ファイル名を指定して実行」を開く</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">メイン モニターに KillerShell のタスク バーが必要です。</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">ポインターが端に届くまでタスク バーを隠す</sys:String>

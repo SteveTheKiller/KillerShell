@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Starta om</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Stäng av</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Öppna KillerShell-menyn med Windows-tangenten</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Som i Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karusell</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Rutnät</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Öppna KillerShell med Win+E och dess terminal med Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Öppna KillerShells Kör-ruta med Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Kräver ett KillerShell-aktivitetsfält på huvudskärmen.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Dölj aktivitetsfältet tills pekaren når kanten</sys:String>

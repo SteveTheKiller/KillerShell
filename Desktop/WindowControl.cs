@@ -32,6 +32,8 @@ namespace KillerShell.Desktop
         /// <summary>Brings a window forward, out of the bar first if it is minimized.</summary>
         internal static void Show(IntPtr window) { if (IsIconic(window)) Restore(window); else Switch(window); }
 
+        internal static bool IsMinimized(IntPtr window) => IsIconic(window);
+
         // A dialog the program has open is what takes the keyboard, not the window behind it.
         private static void Switch(IntPtr window) => SetForegroundWindow(GetLastActivePopup(window));
 

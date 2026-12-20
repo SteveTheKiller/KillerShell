@@ -588,6 +588,10 @@
     <sys:String x:Key="Str_Launcher_Restart">重启</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">关机</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">用 Windows 键打开 KillerShell 菜单</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows 自带</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">轮播</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">网格</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">用 Win+E 打开 KillerShell，用 Win+Enter 打开其终端</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">用 Win+R 打开 KillerShell 的运行框</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">需要主显示器上有 KillerShell 任务栏。</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">隐藏任务栏，直到指针移到其边缘</sys:String>

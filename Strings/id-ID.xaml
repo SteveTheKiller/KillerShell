@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Mulai ulang</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Matikan</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Buka menu KillerShell dengan tombol Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Bawaan Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karusel</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Kisi</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Buka KillerShell dengan Win+E dan terminalnya dengan Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Buka kotak Jalankan KillerShell dengan Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Memerlukan bilah tugas KillerShell di monitor utama.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Sembunyikan bilah tugas sampai penunjuk mencapai tepinya</sys:String>

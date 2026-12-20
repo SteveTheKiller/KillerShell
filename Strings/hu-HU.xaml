@@ -734,6 +734,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Újraindítás</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Leállítás</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">A KillerShell menüjének megnyitása a Windows billentyűvel</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Mint a Windowsban</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Körhinta</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Rács</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">A KillerShell megnyitása a Win+E, a termináljáé a Win+Enter billentyűkkel</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">A KillerShell Futtatás ablakának megnyitása a Win+R billentyűkkel</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Ehhez KillerShell-tálca kell a fő monitoron.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">A tálca elrejtése, amíg a mutató el nem éri a szélét</sys:String>

@@ -16,6 +16,9 @@ namespace KillerShell.Desktop
     {
         IReadOnlyList<OpenWindow> Windows { get; }
 
+        /// <summary>The same windows, the last used first.</summary>
+        IReadOnlyList<OpenWindow> Recent { get; }
+
         /// <summary>The button's window that is in front, or zero.</summary>
         IntPtr InFront { get; }
         event Action? Changed;
@@ -45,7 +48,7 @@ namespace KillerShell.Desktop
         private readonly List<IntPtr> _hooks = [];
         private readonly HashSet<IntPtr> _flashing = [];
         private readonly WindowApps _apps;
-        private IReadOnlyList<IntPtr> _order = [];
+        private IReadOnlyList<IntPtr> _order = [], _recent = [];
 
         internal OpenWindows()
         {
@@ -67,6 +70,7 @@ namespace KillerShell.Desktop
         }
 
         public IReadOnlyList<OpenWindow> Windows { get; private set; } = [];
+        public IReadOnlyList<OpenWindow> Recent => [.. _recent.Select(handle => Windows.First(window => window.Handle == handle))];
         public IntPtr InFront { get; private set; }
         public event Action? Changed;
 
@@ -127,6 +131,7 @@ namespace KillerShell.Desktop
             if (front == InFront && now.SequenceEqual(Windows)) return;
             InFront = front;
             Windows = now;
+            _recent = SwitchMoves.Recent(_recent.Count == 0 ? found : _recent, _order, front);   // Windows lists them front to back
             Changed?.Invoke();
         }
 

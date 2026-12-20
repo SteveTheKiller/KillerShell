@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">راه‌اندازی مجدد</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">خاموش کردن</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">باز کردن منوی KillerShell با کلید Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">مانند Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">چرخ‌فلک</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">شبکه‌ای</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">باز کردن KillerShell با Win+E و ترمینال آن با Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">باز کردن کادر اجرای KillerShell با Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">به نوار وظیفه KillerShell روی نمایشگر اصلی نیاز دارد.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">پنهان کردن نوار وظیفه تا رسیدن اشاره‌گر به لبه آن</sys:String>

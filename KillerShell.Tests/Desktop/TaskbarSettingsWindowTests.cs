@@ -49,12 +49,12 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        var before = new[] { Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
+        string[] changed = [Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
                 BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting,
-                Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting,
-                BarShape.OrderSetting, BarShape.DockSetting, BarShape.NameOn(BarShape.OrderSetting, "one"), BarShape.NameOn(BarShape.DockSetting, "one") }
-            .Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
+                Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting, .. UntilAsked,
+                BarShape.OrderSetting, BarShape.DockSetting, BarShape.NameOn(BarShape.OrderSetting, "one"), BarShape.NameOn(BarShape.DockSetting, "one")];
+        var before = changed.Select(name => (Name: name, Value: App.GetSetting(name))).ToArray();
         try
         {
             Assert.True(StartupRegistration.Set(DesktopSession.RunEntry, true, DesktopSession.KeeperArgument));
@@ -76,6 +76,7 @@ public static class TaskbarSettingsScenario
             App.SetSetting(BarScreens.AllWindowsSetting, "0");
             foreach (string clock in new[] { BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting })
                 App.SetSetting(clock, "");
+            foreach (string setting in UntilAsked) App.SetSetting(setting, "");
             App.SetSetting(Motion.LevelSetting, "");
             App.SetSetting(Motion.SpeedSetting, "");
             App.SetSetting(BarShape.OrderSetting, "");
@@ -189,6 +190,15 @@ public static class TaskbarSettingsScenario
                 Assert.Equal((0, 2), (dialog.TaskbarMenuPlace.SelectedIndex, dialog.TaskbarMenuPlace.Items.Count));   // beside the taskbar until asked
                 dialog.TaskbarMenuPlace.SelectedIndex = 1;
                 Assert.Equal(KillerSearch.Center, App.GetSetting(KillerSearch.PlaceSetting));
+                Saves(dialog.TaskbarWinApps, () => App.GetSetting(WinKeys.AppsSetting) == "1");
+                foreach (var (box, setting) in new[] { (dialog.TaskbarAltTab, SwitchKeys.AltTabSetting), (dialog.TaskbarWinTab, SwitchKeys.WinTabSetting) })
+                {
+                    Assert.Equal((0, 3), (box.SelectedIndex, box.Items.Count));   // Windows' own until asked
+                    box.SelectedIndex = 1;
+                    Assert.Equal(Switcher.Flow, App.GetSetting(setting));
+                    box.SelectedIndex = 2;
+                    Assert.Equal(Switcher.InGrid, App.GetSetting(setting));
+                }
                 Saves(dialog.TaskbarAllWindows,() => App.GetSetting(BarScreens.AllWindowsSetting) == "1");
 
                 // A shape for each monitor. The bars on "three" and "one" are ticked now, and the first of those is picked.
@@ -490,6 +500,10 @@ public static class TaskbarSettingsScenario
         using var file = File.Create(Path.Combine(directory, name + ".png"));
         encoder.Save(file);
     }
+
+    /// <summary>What Windows keeps until it is asked for. This writes to the settings of whoever runs it, so all of them
+    /// are put back.</summary>
+    private static readonly string[] UntilAsked = [KillerSearch.PlaceSetting, SwitchKeys.AltTabSetting, SwitchKeys.WinTabSetting, WinKeys.MenuSetting, WinKeys.RunSetting, WinKeys.AppsSetting];
 
     private static void Put(string name, string? value)
     {

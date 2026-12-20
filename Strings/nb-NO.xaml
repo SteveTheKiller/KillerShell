@@ -734,6 +734,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Start på nytt</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Slå av</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Åpne KillerShell-menyen med Windows-tasten</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Som i Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karusell</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Rutenett</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Åpne KillerShell med Win+E og terminalen med Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Åpne Kjør-vinduet i KillerShell med Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Krever en KillerShell-oppgavelinje på hovedskjermen.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skjul oppgavelinjen til pekeren når kanten</sys:String>

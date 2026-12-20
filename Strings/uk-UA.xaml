@@ -734,6 +734,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Перезавантажити</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Завершити роботу</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Відкривати меню KillerShell клавішею Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Як у Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Карусель</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Сітка</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Відкривати KillerShell клавішами Win+E, а його термінал клавішами Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Відкривати вікно «Виконати» KillerShell клавішами Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Потрібна панель завдань KillerShell на головному моніторі.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Приховувати панель завдань, доки вказівник не дійде до її краю</sys:String>

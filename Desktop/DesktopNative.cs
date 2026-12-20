@@ -110,9 +110,12 @@ namespace KillerShell.Desktop
         /// only to the one the last input came from, which a mouse event that does nothing makes this one.</summary>
         internal static void GiveKeyboardTo(IntPtr window)
         {
-            SendInput(1, [new Input()], Marshal.SizeOf(typeof(Input)));
+            TakeTurn();
             SetForegroundWindow(window);
         }
+
+        /// <summary>That mouse event alone, for a window about to be put in front some other way.</summary>
+        internal static void TakeTurn() => SendInput(1, [new Input()], Marshal.SizeOf(typeof(Input)));
 
         /// <summary>Out of sight, and out of the pointer's way, without hiding it. WPF sometimes draws into a window
         /// that Windows is still bringing back, and then it stays empty.</summary>

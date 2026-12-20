@@ -588,6 +588,10 @@
     <sys:String x:Key="Str_Launcher_Restart">রিস্টার্ট করুন</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">শাট ডাউন করুন</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Windows কী দিয়ে KillerShell মেনু খুলুন</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows-এর নিজস্ব</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">ক্যারোসেল</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">গ্রিড</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Win+E দিয়ে KillerShell আর Win+Enter দিয়ে এর টার্মিনাল খুলুন</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Win+R দিয়ে KillerShell-এর চালান বক্স খুলুন</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">প্রধান মনিটরে একটি KillerShell টাস্কবার থাকতে হবে।</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">পয়েন্টার কিনারায় না পৌঁছানো পর্যন্ত টাস্কবার লুকিয়ে রাখুন</sys:String>

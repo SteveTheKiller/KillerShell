@@ -741,6 +741,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Uruchom ponownie</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Zamknij system</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Otwieraj menu KillerShell klawiszem Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Jak w systemie Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karuzela</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Siatka</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Otwieraj KillerShell klawiszami Win+E, a jego terminal klawiszami Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Otwieraj okno Uruchom programu KillerShell klawiszami Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Wymaga paska zadań KillerShell na głównym monitorze.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Ukryj pasek zadań, dopóki wskaźnik nie dotrze do jego krawędzi</sys:String>

@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
@@ -27,7 +26,7 @@ namespace KillerShell.Desktop
         private readonly WindowIcons _icons;
         private readonly DispatcherTimer _wait = new();
         private readonly Grid _cells = new() { Margin = new Thickness(Gap / 2) };
-        private readonly List<(IntPtr Thumbnail, FrameworkElement Place)> _pictures = [];
+        private readonly LivePictures _pictures;
         private readonly IntPtr _handle;
         private Button? _button;
         private Action? _next;
@@ -74,6 +73,7 @@ namespace KillerShell.Desktop
             };
 
             _handle = new WindowInteropHelper(this).EnsureHandle();
+            _pictures = new LivePictures(_handle);
             DesktopNative.AddExtendedStyle(_handle, 0x80 | 0x8000000);   // no button of its own, and a click never takes the focus
             HwndSource.FromHwnd(_handle)!.AddHook((IntPtr _, int message, IntPtr _, IntPtr _, ref bool handled) =>
             {
@@ -161,7 +161,6 @@ namespace KillerShell.Desktop
 
         private void Clear()
         {
-            foreach (var (thumbnail, _) in _pictures) DwmUnregisterThumbnail(thumbnail);
             _pictures.Clear();
             _cells.Children.Clear();
             _windows = [];
@@ -201,10 +200,8 @@ namespace KillerShell.Desktop
                 _cells.Children.Add(cell);
             }
 
-            // Only as tall as the tallest picture, so wide windows don't sit in an empty band.
-            double tallest = _pictures.Select(p => DwmQueryThumbnailSourceSize(p.Thumbnail, out var size) == 0 && size.Width > 0
-                ? Math.Min(size.Height / scale, picture * size.Height / size.Width) : 0).DefaultIfEmpty(0).Max();
-            foreach (var (_, place) in _pictures) place.Height = Math.Max(picture / 4, Math.Min(picture * 5 / 8, Math.Ceiling(tallest)));
+            double tall = _pictures.HeightFor(picture, scale);
+            foreach (var place in _pictures.Places) place.Height = tall;
 
             _cells.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             int wide = (int)Math.Ceiling(_cells.DesiredSize.Width * scale), high = (int)Math.Ceiling(_cells.DesiredSize.Height * scale), gap = (int)Math.Round(Gap * scale);
@@ -217,7 +214,7 @@ namespace KillerShell.Desktop
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
             UpdateLayout();
-            foreach (var (thumbnail, place) in _pictures) Draw(thumbnail, place, scale);
+            _pictures.Draw((FrameworkElement)Content, scale);
             IsUp = true;
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => { if (IsUp) Cloak(false); }));   // once it is drawn
         }
@@ -269,45 +266,8 @@ namespace KillerShell.Desktop
             cell.DragEnter += (_, _) => After(400, () => { Close(giveBack: false); WindowControl.Show(window.Handle); });
             cell.DragLeave += (_, _) => Leave();
             cell.DragOver += (_, e) => { e.Effects = DragDropEffects.None; e.Handled = true; };
-            if (DwmRegisterThumbnail(_handle, window.Handle, out IntPtr thumbnail) == 0) _pictures.Add((thumbnail, place));
+            _pictures.Add(window.Handle, place);
             return cell;
         }
-
-        /// <summary>Fits the window's picture in its place, whole and in proportion, and never larger than life.</summary>
-        private void Draw(IntPtr thumbnail, FrameworkElement place, double scale)
-        {
-            if (DwmQueryThumbnailSourceSize(thumbnail, out var source) != 0 || source.Width <= 0 || source.Height <= 0) return;
-            var content = (FrameworkElement)Content;
-            var at = place.TranslatePoint(new Point(), content);
-            if (FlowDirection == FlowDirection.RightToLeft) at.X = content.ActualWidth - at.X - place.ActualWidth;
-            double room = place.ActualWidth * scale, down = place.ActualHeight * scale;
-            double fit = Math.Min(1, Math.Min(room / source.Width, down / source.Height));
-            int width = (int)(source.Width * fit), height = (int)(source.Height * fit);
-            int left = (int)Math.Round(at.X * scale + (room - width) / 2), top = (int)Math.Round(at.Y * scale + (down - height) / 2);
-            var properties = new ThumbnailProperties
-            {
-                Flags = 1 | 4 | 8,   // where, how solid, and shown
-                Destination = new DesktopNative.Rect { Left = left, Top = top, Right = left + width, Bottom = top + height },
-                Opacity = 255, Visible = 1,
-            };
-            DwmUpdateThumbnailProperties(thumbnail, ref properties);
-        }
-
-        [StructLayout(LayoutKind.Sequential)]
-        private struct PictureSize { internal int Width, Height; }
-
-        [StructLayout(LayoutKind.Sequential, Pack = 1)]
-        private struct ThumbnailProperties
-        {
-            internal int Flags;
-            internal DesktopNative.Rect Destination, Source;
-            internal byte Opacity;
-            internal int Visible, ClientAreaOnly;
-        }
-
-        [DllImport("dwmapi.dll")] private static extern int DwmRegisterThumbnail(IntPtr onto, IntPtr of, out IntPtr thumbnail);
-        [DllImport("dwmapi.dll")] private static extern int DwmUnregisterThumbnail(IntPtr thumbnail);
-        [DllImport("dwmapi.dll")] private static extern int DwmQueryThumbnailSourceSize(IntPtr thumbnail, out PictureSize size);
-        [DllImport("dwmapi.dll")] private static extern int DwmUpdateThumbnailProperties(IntPtr thumbnail, ref ThumbnailProperties properties);
     }
 }

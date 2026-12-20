@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">रीस्टार्ट करें</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">शट डाउन करें</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Windows कुंजी से KillerShell मेनू खोलें</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows जैसा</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">कैरोसेल</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">ग्रिड</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Win+E से KillerShell और Win+Enter से उसका टर्मिनल खोलें</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Win+R से KillerShell का चलाएँ बॉक्स खोलें</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">मुख्य मॉनिटर पर KillerShell टास्कबार होना ज़रूरी है।</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">पॉइंटर के किनारे तक पहुँचने तक टास्कबार छिपाएँ</sys:String>

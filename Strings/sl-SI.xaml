@@ -677,6 +677,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Vnovični zagon</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Zaustavitev sistema</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Odpri meni KillerShell s tipko Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Kot v sistemu Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Vrtiljak</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Mreža</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Odpri KillerShell s tipkama Win+E, njegov terminal pa s tipkama Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Odpri okno Zaženi programa KillerShell s tipkama Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Zahteva opravilno vrstico KillerShell na glavnem monitorju.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrij opravilno vrstico, dokler kazalec ne doseže njenega roba</sys:String>

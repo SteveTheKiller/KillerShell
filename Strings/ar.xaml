@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">إعادة التشغيل</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">إيقاف التشغيل</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">فتح قائمة KillerShell بمفتاح Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">الخاص بـ Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">عرض دوّار</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">شبكة</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">فتح KillerShell باستخدام Win+E ومحطته الطرفية باستخدام Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">فتح مربع التشغيل في KillerShell باستخدام Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">يتطلب وجود شريط مهام KillerShell على الشاشة الرئيسية.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">إخفاء شريط المهام حتى يصل المؤشر إلى حافته</sys:String>

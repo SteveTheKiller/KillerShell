@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">הפעלה מחדש</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">כיבוי</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">פתיחת התפריט של KillerShell במקש Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">כמו ב-Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">קרוסלה</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">רשת</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">פתיחת KillerShell באמצעות Win+E והמסוף שלו באמצעות Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">פתיחת תיבת ההפעלה של KillerShell באמצעות Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">נדרשת שורת משימות של KillerShell במסך הראשי.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">הסתרת שורת המשימות עד שהמצביע מגיע לקצה שלה</sys:String>

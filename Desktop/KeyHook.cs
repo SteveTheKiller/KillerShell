@@ -6,7 +6,7 @@ using System.Windows.Threading;
 namespace KillerShell.Desktop
 {
     /// <summary>
-    /// Hears the keyboard before Windows does, for the two shortcuts Explorer won't give up otherwise. It only listens
+    /// Hears the keyboard before Windows does, for the shortcuts Explorer won't give up otherwise. It only listens
     /// while one of them is turned on, on a thread that does nothing else, because all typing waits for its answer.
     /// Windows drops it when this process ends, so a crashed bar can't take the keys with it. Windows keeps it from
     /// hearing keys typed into an administrator's window.
@@ -16,6 +16,7 @@ namespace KillerShell.Desktop
         private const int Keyboard = 13, KeyDown = 0x100, SystemKeyDown = 0x104;
 
         private readonly WinKeys _keys = new(key => GetAsyncKeyState(key) < 0);
+        private readonly SwitchKeys _switch = new(key => GetAsyncKeyState(key) < 0);
         private readonly Action<KeyAnswer> _pressed;
         private readonly Callback _callback;   // kept, or it is collected while Windows still calls it
         private Dispatcher? _thread;
@@ -27,13 +28,19 @@ namespace KillerShell.Desktop
             _callback = Hear;
         }
 
-        internal void Listen(bool menu, bool run)
+        internal void Listen(bool menu, bool run, bool apps, bool altTab, bool winTab)
         {
             _keys.Menu = menu;
             _keys.Run = run;
-            if (menu || run) Start();
+            _keys.Apps = apps;
+            _switch.AltTab = altTab;
+            _switch.WinTab = winTab;
+            if (menu || run || apps || altTab || winTab) Start();
             else Stop();
         }
+
+        /// <summary>Either Alt is held right now.</summary>
+        internal static bool AltIsDown => GetAsyncKeyState(0x12) < 0;
 
         private void Start()
         {
@@ -62,11 +69,14 @@ namespace KillerShell.Desktop
             if (code < 0 || move.Extra == DesktopNative.OwnKeys) return CallNextHookEx(IntPtr.Zero, code, message, ref move);
             bool press = message.ToInt32() is KeyDown or SystemKeyDown;
             var answer = press ? _keys.Press(move.Key) : _keys.Release(move.Key);
-            if (answer == KeyAnswer.Pass) return CallNextHookEx(IntPtr.Zero, code, message, ref move);
+            if (answer == KeyAnswer.Pass) answer = press ? _switch.Press(move.Key) : _switch.Release(move.Key);
+            if (answer == KeyAnswer.LetGo) _pressed(answer);
+            if (answer is KeyAnswer.Pass or KeyAnswer.LetGo) return CallNextHookEx(IntPtr.Zero, code, message, ref move);
 
-            // Windows opens Start for a Windows key that had no other key in between, so it gets one that means nothing.
+            // Windows opens Start for a Windows key that had no other key in between, and a program its menu bar for such
+            // an Alt, so they get one that means nothing.
             if (answer == KeyAnswer.Menu) DesktopNative.ReleaseWindowsKeyQuietly((ushort)move.Key);
-            else if (answer == KeyAnswer.Run) DesktopNative.PressNothing();
+            else if (answer is KeyAnswer.Run or KeyAnswer.Files or KeyAnswer.Terminal or KeyAnswer.Tasks or KeyAnswer.Next or KeyAnswer.Back) DesktopNative.PressNothing();
             if (answer != KeyAnswer.Swallow) _pressed(answer);
             return new IntPtr(1);
         }

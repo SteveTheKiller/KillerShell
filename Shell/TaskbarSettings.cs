@@ -58,6 +58,8 @@ namespace KillerShell.Shell
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
             Picks(dlg.TaskbarMenuPlace, KillerSearch.PlaceSetting, () => { });
+            Picks(dlg.TaskbarAltTab, SwitchKeys.AltTabSetting, () => { });
+            Picks(dlg.TaskbarWinTab, SwitchKeys.WinTabSetting, () => { });
             Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
             Picks(dlg.TaskbarDate, BarShape.DateSetting, () => { });
             Picks(dlg.TaskbarTime, BarShape.TimeSetting, () => { });
@@ -106,6 +108,7 @@ namespace KillerShell.Shell
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarWinApps, on => App.SetSetting(WinKeys.AppsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAllWindows, on => App.SetSetting(BarScreens.AllWindowsSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarAutoHide, on => SaveShape(dlg, BarShape.HidesSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarClockSeconds, on =>
@@ -124,11 +127,17 @@ namespace KillerShell.Shell
         private void FillTaskbarChoices(Controls.AppSettingsDialog dlg)
         {
             foreach (var box in new[] { dlg.TaskbarEdge, dlg.TaskbarDock, dlg.TaskbarTheme, dlg.TaskbarDate, dlg.TaskbarTime,
-                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor, dlg.TaskbarMenuPlace })
+                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor, dlg.TaskbarMenuPlace, dlg.TaskbarAltTab, dlg.TaskbarWinTab })
                 box.Items.Clear();
 
             dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuAtBar"), Tag = "" });
             dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuCenter"), Tag = KillerSearch.Center });
+            foreach (var box in new[] { dlg.TaskbarAltTab, dlg.TaskbarWinTab })
+            {
+                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Switch_Windows"), Tag = "" });
+                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Switch_Flow"), Tag = Switcher.Flow });
+                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Switch_Grid"), Tag = Switcher.InGrid });
+            }
 
             foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right })
                 dlg.TaskbarEdge.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_" + edge), Tag = edge });
@@ -286,6 +295,9 @@ namespace KillerShell.Shell
 
             dlg.TaskbarNames.IsChecked = shape.Names;
             Choose(dlg.TaskbarMenuPlace, App.GetSetting(KillerSearch.PlaceSetting));
+            Choose(dlg.TaskbarAltTab, App.GetSetting(SwitchKeys.AltTabSetting));
+            Choose(dlg.TaskbarWinTab, App.GetSetting(SwitchKeys.WinTabSetting));
+            dlg.TaskbarWinApps.IsChecked = App.GetSetting(WinKeys.AppsSetting) == "1";
             Choose(dlg.TaskbarTheme, App.GetSetting(BarAccent.ThemeSetting));
             Choose(dlg.TaskbarDate, shape.ClockDate);
             Choose(dlg.TaskbarTime, shape.ClockTime);

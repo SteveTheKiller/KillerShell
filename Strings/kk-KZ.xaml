@@ -718,6 +718,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Қайта іске қосу</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Жұмысты аяқтау</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">KillerShell мәзірін Windows пернесімен ашу</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows жүйесіндегідей</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Карусель</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Тор</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">KillerShell қолданбасын Win+E, оның терминалын Win+Enter арқылы ашу</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">KillerShell «Орындау» терезесін Win+R арқылы ашу</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Негізгі мониторда KillerShell тапсырмалар тақтасы болуы керек.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Меңзер шетіне жеткенше тапсырмалар тақтасын жасыру</sys:String>

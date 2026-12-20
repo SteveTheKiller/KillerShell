@@ -10,7 +10,7 @@ public sealed class WinKeysTests
 {
     private static readonly Dictionary<string, int> Keys = new()
     {
-        ["LWin"] = 0x5B, ["RWin"] = 0x5C, ["R"] = 0x52, ["L"] = 0x4C, ["Ctrl"] = 0xA2, ["Shift"] = 0xA0, ["Alt"] = 0xA4,
+        ["LWin"] = 0x5B, ["RWin"] = 0x5C, ["R"] = 0x52, ["L"] = 0x4C, ["Ctrl"] = 0xA2, ["Shift"] = 0xA0, ["Alt"] = 0xA4, ["E"] = 0x45, ["Enter"] = 0x0D,
     };
 
     private readonly HashSet<int> _down = [];
@@ -53,6 +53,21 @@ public sealed class WinKeysTests
     [InlineData("+Ctrl +LWin +R -R -LWin -Ctrl", "Pass Pass Pass Pass Pass Pass")]
     [InlineData("+Alt +LWin +R -R -LWin -Alt", "Pass Pass Pass Pass Pass Pass")]
     public void OnlyWinAndROpenTheRunBox(string moves, string answers) => Assert.Equal(answers, Type(moves));
+
+    [Theory]
+    [InlineData("+LWin +E -E -LWin", "Pass Files Swallow Pass")]
+    [InlineData("+LWin +Enter +Enter -Enter -LWin", "Pass Terminal Swallow Swallow Pass")]
+    [InlineData("+LWin +E +R -E -R -LWin", "Pass Files Run Swallow Swallow Pass")]   // each key is let go of by itself
+    [InlineData("+E -E +Enter -Enter", "Pass Pass Pass Pass")]
+    [InlineData("+Ctrl +LWin +Enter -Enter -LWin -Ctrl", "Pass Pass Pass Pass Pass Pass")]   // Narrator's
+    public void WinAndEOrEnterOpenFilesOrATerminal(string moves, string answers)
+    {
+        _keys.Apps = true;
+        Assert.Equal(answers, Type(moves));
+    }
+
+    [Fact]
+    public void WinAndEStayWithWindowsUntilAskedFor() => Assert.Equal("Pass Pass Pass Pass", Type("+LWin +E -E -LWin"));
 
     [Fact]
     public void WhatHappenedOnTheLockScreenIsForgotten()

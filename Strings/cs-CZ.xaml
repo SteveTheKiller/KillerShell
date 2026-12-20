@@ -643,6 +643,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Restartovat</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Vypnout</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Otevírat nabídku KillerShell klávesou Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Jako ve Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karusel</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Mřížka</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Otevírat KillerShell klávesami Win+E a jeho terminál klávesami Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Otevírat okno Spustit v KillerShell klávesami Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Vyžaduje hlavní panel KillerShell na hlavním monitoru.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Skrýt hlavní panel, dokud ukazatel nedosáhne jeho okraje</sys:String>

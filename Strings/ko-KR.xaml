@@ -735,6 +735,10 @@
     <sys:String x:Key="Str_Launcher_Restart">다시 시작</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">시스템 종료</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Windows 키로 KillerShell 메뉴 열기</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows 기본</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">캐러셀</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">격자</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Win+E로 KillerShell 열기, Win+Enter로 해당 터미널 열기</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Win+R로 KillerShell 실행 창 열기</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">주 모니터에 KillerShell 작업 표시줄이 있어야 합니다.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">포인터가 가장자리에 닿을 때까지 작업 표시줄 숨기기</sys:String>

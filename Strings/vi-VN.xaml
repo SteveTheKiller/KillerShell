@@ -715,6 +715,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Khởi động lại</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Tắt máy</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Mở menu KillerShell bằng phím Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Như trong Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Băng chuyền</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Lưới</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Mở KillerShell bằng Win+E và terminal của nó bằng Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Mở hộp Chạy của KillerShell bằng Win+R</sys:String>
   <sys:String x:Key="Str_Taskbar_NeedsMain">Cần có thanh tác vụ KillerShell trên màn hình chính.</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHide">Ẩn thanh tác vụ cho đến khi con trỏ chạm cạnh của nó</sys:String>

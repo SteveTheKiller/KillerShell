@@ -588,6 +588,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Yeniden başlat</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Bilgisayarı kapat</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">KillerShell menüsünü Windows tuşuyla aç</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Windows'taki gibi</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Karusel</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Izgara</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">KillerShell'i Win+E ile, terminalini Win+Enter ile aç</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">KillerShell Çalıştır kutusunu Win+R ile aç</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Ana monitörde bir KillerShell görev çubuğu gerekir.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">İşaretçi kenarına ulaşana kadar görev çubuğunu gizle</sys:String>

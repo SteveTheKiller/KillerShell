@@ -716,6 +716,10 @@
     <sys:String x:Key="Str_Launcher_Restart">Riavvia</sys:String>
     <sys:String x:Key="Str_Launcher_ShutDown">Arresta il sistema</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Apri il menu di KillerShell con il tasto Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Windows">Come in Windows</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Carosello</sys:String>
+    <sys:String x:Key="Str_Switch_Grid">Griglia</sys:String>
+    <sys:String x:Key="Str_Taskbar_WinApps">Apri KillerShell con Win+E e il suo terminale con Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Apri la finestra Esegui di KillerShell con Win+R</sys:String>
     <sys:String x:Key="Str_Taskbar_NeedsMain">Richiede una barra delle applicazioni di KillerShell sul monitor principale.</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHide">Nascondi la barra delle applicazioni finché il puntatore non raggiunge il bordo</sys:String>

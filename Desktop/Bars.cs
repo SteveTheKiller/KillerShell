@@ -21,6 +21,7 @@ namespace KillerShell.Desktop
         private static TrayStatus _status = null!;
         private static Launcher _launcher = null!;
         private static KeyHook _keys = null!;
+        private static Switcher? _switcher;
         private static DispatcherTimer _settle = null!;
         private static IReadOnlyList<TaskApp> _pins = [];
         private static bool _grouped, _everywhere;
@@ -41,6 +42,9 @@ namespace KillerShell.Desktop
             {
                 if (answer == KeyAnswer.Run) _launcher.ShowRun("");
                 else if (answer == KeyAnswer.Menu) ToggleMenu();
+                else if (answer == KeyAnswer.Files) Launcher.StartTool("newwindow");
+                else if (answer == KeyAnswer.Terminal) Launcher.StartTool("terminal");
+                else _switcher?.Press(answer);
             })));
 
             // Screens and settings both change in bursts. The last of a burst is the one to act on.
@@ -130,7 +134,9 @@ namespace KillerShell.Desktop
             // Without a bar there is nowhere to open the menu, and Windows' own has to work.
             bool menuKey = App.GetSetting(WinKeys.MenuSetting) == "1";
             foreach (var bar in Open) bar.ShowKeys(menuKey);
-            _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1");
+            bool altTab = Switcher.LookOf(App.GetSetting(SwitchKeys.AltTabSetting)) != null, winTab = Switcher.LookOf(App.GetSetting(SwitchKeys.WinTabSetting)) != null;
+            if (altTab || winTab) _switcher ??= new Switcher(_windows, _icons, App.GetSetting);   // made ahead of the first press
+            _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1", App.GetSetting(WinKeys.AppsSetting) == "1", altTab, winTab);
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
