@@ -40,7 +40,6 @@ public static class BarLayoutScenario
         IReadOnlyList<OpenWindow> IOpenWindows.Recent => ((IOpenWindows)this).Windows;
         public IntPtr InFront => new(1);
         public event Action? Changed { add { } remove { } }
-        public void Move(TaskGroup moved, TaskGroup beside, bool after) { }
         public void Dispose() { }
     }
 

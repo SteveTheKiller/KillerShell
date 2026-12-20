@@ -88,7 +88,7 @@ namespace KillerShell.Desktop
 
             _soon.Tick += (_, _) => { _soon.Stop(); Appear(); };
             // An Alt that came up on the lock screen or in an administrator's window is never heard of.
-            _watch.Tick += (_, _) => { if (_held && !_altIsDown()) PutAway(giveBack: false); };
+            _watch.Tick += (_, _) => { if (_held && !_altIsDown()) PutAway(giveBack: true); };
             _flow.Clicked += index => { _selected = index; Choose(); };
             MouseWheel += (_, e) => { if (_shown) Press(e.Delta < 0 ? KeyAnswer.Right : KeyAnswer.Left, turned: true); };
             PreviewKeyDown += (_, e) =>
@@ -101,7 +101,7 @@ namespace KillerShell.Desktop
                 };
                 if (answer == KeyAnswer.Pass) return;
                 e.Handled = true;
-                Move(answer);
+                if (IsUp) Move(answer);
             };
             Deactivated += (_, _) => { if (IsUp && !_held) PutAway(giveBack: false); };
             Closing += (_, e) => { if (!_leaving) { e.Cancel = true; PutAway(giveBack: true); } };   // Alt+F4 puts it away, to be shown again
@@ -170,7 +170,6 @@ namespace KillerShell.Desktop
             _screen = DesktopNative.ScreenOf(DesktopNative.BoundsOf(_before));
             IsUp = true;
             _stills.Keep(_windows.Select(window => window.Handle));
-            if (_look == Flow) foreach (var window in _windows) _stills.Ask(window.Handle, picture => Show(window.Handle, picture));
             if (!_held) { Appear(); return; }
             // A quick Alt+Tab switches without a flash of this on the way.
             _soon.Start();
@@ -194,7 +193,18 @@ namespace KillerShell.Desktop
             DesktopNative.Cloak(_handle, true);
             Clear();
             _windows = [];
-            if (giveBack && !_held) DesktopNative.SetForegroundWindow(_before);
+            if (giveBack) GiveBack();
+        }
+
+        /// <summary>The keyboard goes back to the window that had it, or the last used one if that has closed. Alt+Tab never
+        /// takes it, unless it took over from Win+Tab.</summary>
+        private void GiveBack()
+        {
+            foreach (var window in new[] { _before }.Concat(_open.Recent.Select(one => one.Handle)))
+            {
+                if (DesktopNative.GetForegroundWindow() != _handle) return;
+                DesktopNative.SetForegroundWindow(window);
+            }
         }
 
         private void Clear()
@@ -229,6 +239,8 @@ namespace KillerShell.Desktop
             DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
             AutomationProperties.SetName(this, Shell.MainWindow.LocStatic("Str_Launcher_Windows"));
             _shown = true;
+            // Not before, because a quick Alt+Tab never shows them and every window would draw itself for nothing.
+            if (_look == Flow) foreach (var window in _windows) _stills.Ask(window.Handle, picture => Show(window.Handle, picture));
             Fill();
             if (!_held)
             {

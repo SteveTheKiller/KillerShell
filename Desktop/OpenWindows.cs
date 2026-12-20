@@ -22,9 +22,6 @@ namespace KillerShell.Desktop
         /// <summary>The button's window that is in front, or zero.</summary>
         IntPtr InFront { get; }
         event Action? Changed;
-
-        /// <summary>Puts one button's windows before or after another's.</summary>
-        void Move(TaskGroup moved, TaskGroup beside, bool after);
     }
 
     /// <summary>
@@ -101,12 +98,6 @@ namespace KillerShell.Desktop
             if (window == IntPtr.Zero || part != 0 || child != 0) return;   // a button or a caret, not a window
             if (what is EventNameChange && !_order.Contains(window)) return; // clocks and spinners rename themselves all day
             Ask();
-        }
-
-        public void Move(TaskGroup moved, TaskGroup beside, bool after)
-        {
-            _order = TaskMoves.Windows(_order, moved, beside, after);
-            Look();
         }
 
         private void Ask() { if (!_soon.IsEnabled) _soon.Start(); }

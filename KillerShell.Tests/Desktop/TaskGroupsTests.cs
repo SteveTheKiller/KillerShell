@@ -25,7 +25,7 @@ public sealed class TaskGroupsTests
     {
         var shown = TaskGroups.Of([Window(1, Mail)], grouped: true, [Notes]);
         Assert.Equal("Notes Mail", Keys(shown));
-        var order = TaskOrder.Move([.. shown.Select(g => g.Key)], shown[1].Key, shown[0].Key, after: false);
+        var order = TaskOrder.Move([], shown, shown[1].Key, shown[0].Key, after: false);
         Assert.Equal("Mail Notes", Keys(TaskOrder.Apply(shown, order)));
     }
 
@@ -38,11 +38,56 @@ public sealed class TaskGroupsTests
         Assert.Equal("Mail Notes Files", Keys(TaskOrder.Apply(shown, order)));
     }
 
+    private static readonly TaskApp Files = new("files", "Files", @"C:\Apps\files.exe");
+
+    // The order after one button was dragged to another and the bar started again, so it went through the settings.
+    private static string[] Drag(string[] order, OpenWindow[] open, bool grouped, TaskApp[] pins, TaskApp moved, TaskApp beside, bool after)
+    {
+        var shown = TaskOrder.Apply(TaskGroups.Of(open, grouped, pins), order);
+        string Key(TaskApp app) => shown.First(g => g.App == app).Key;
+        return [.. TaskOrder.Load(TaskOrder.Save(TaskOrder.Move(order, shown, Key(moved), Key(beside), after)))];
+    }
+
+    [Fact]
+    public void AProgramKeepsThePlaceItWasDraggedToWhenItOpens()
+    {
+        TaskApp[] pins = [Notes, Mail, Files];
+        string[] order = Drag([], [], grouped: false, pins, Notes, Files, after: true);
+        Assert.Equal("Mail Files Notes", Keys(TaskOrder.Apply(TaskGroups.Of([], false, pins), order)));
+        Assert.Equal("Mail Files Notes", Keys(TaskOrder.Apply(TaskGroups.Of([Window(1, Notes)], false, pins), order)));
+        Assert.Equal("Mail Files Notes Notes", Keys(TaskOrder.Apply(TaskGroups.Of([Window(1, Notes), Window(2, Notes)], false, pins), order)));
+    }
+
+    [Fact]
+    public void AProgramDraggedWhileItIsOpenKeepsThePlaceWhenItCloses()
+    {
+        TaskApp[] pins = [Notes, Mail, Files];
+        string[] order = Drag([], [Window(1, Notes), Window(2, Mail), Window(3, Files)], grouped: false, pins, Notes, Files, after: true);
+        Assert.Equal("Mail Files Notes", Keys(TaskOrder.Apply(TaskGroups.Of([], false, pins), order)));
+    }
+
+    [Fact]
+    public void DraggingOneButtonKeepsThePlaceOfAClosedProgram()
+    {
+        string[] order = Drag(["app files", "app mail", "app notes"], [Window(1, Notes), Window(2, Mail)], grouped: true, [], Notes, Mail, after: false);
+        Assert.Equal("Files Notes Mail",Keys(TaskOrder.Apply(TaskGroups.Of([Window(1, Notes), Window(2, Mail), Window(3, Files)], true, []), order)));
+    }
+
     [Fact]
     public void OnlyProgramsAreKeptInTheSavedOrder()
     {
         Assert.Equal(["app mail", "app notes"], TaskOrder.Load(TaskOrder.Save(["app mail", "window 77", "app notes"])));
         Assert.Empty(TaskOrder.Load(null));
+    }
+
+    // Windows asks again and again while something is dragged over the bar, and a share that is gone takes seconds to say so.
+    [Fact]
+    public void ADragOverTheBarNeverLooksAtTheFiles()
+    {
+        var files = new System.Windows.DataObject(System.Windows.DataFormats.FileDrop, new[] { @"\\gone\share\set.lnk" });
+        Assert.True(TaskPins.CanTake(files));
+        Assert.True(TaskPins.CanTake(new System.Windows.DataObject(TaskPins.DragFormat, "x")));
+        Assert.False(TaskPins.CanTake(new System.Windows.DataObject("some text")));
     }
 
     [Fact]
@@ -128,27 +173,6 @@ public sealed class TaskGroupsTests
         Assert.Equal([Notes, Mail], TaskPins.Load(saved));
         Assert.Equal([Mail], TaskPins.Load(TaskPins.Toggle(saved, Notes)));
         Assert.Empty(TaskPins.Load(null));
-    }
-
-    [Fact]
-    public void ADraggedButtonLandsBesideTheOneItIsOver()
-    {
-        TaskGroup Group(params int[] handles) => new("key", Notes, [.. handles.Select(h => Window(h, Notes))]);
-        int[] Order(TaskGroup moved, TaskGroup beside, bool after)
-            => [.. TaskMoves.Windows([new(1), new(2), new(3), new(4)], moved, beside, after).Select(h => h.ToInt32())];
-        Assert.Equal([2, 1, 3, 4], Order(Group(1), Group(2), after: true));
-        Assert.Equal([4, 1, 2, 3], Order(Group(4), Group(1), after: false));
-        Assert.Equal([2, 1, 3, 4], Order(Group(1, 3), Group(2), after: true));   // a whole group moves together
-        Assert.Equal([1, 2, 3, 4], Order(Group(1), Group(1), after: true));
-    }
-
-    [Fact]
-    public void PinnedProgramsMoveAmongThemselves()
-    {
-        var third = new TaskApp("calc", "Calc", "");
-        Assert.Equal([Mail, third, Notes], TaskMoves.Pins([Notes, Mail, third], Notes, third, after: true));
-        Assert.Null(TaskMoves.Pins([Notes, Mail], Notes, third, after: true));   // past the pins
-        Assert.Null(TaskMoves.Pins([Notes, Mail], third, Notes, after: true));   // among them
     }
 
     [Theory]

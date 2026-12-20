@@ -234,6 +234,20 @@ public static class BarTrayScenario
             Say(full: true);
             Pump(1500);
             Assert.False(OnTop(), "The app that fills the screen is in front again, and the bar is over it.");
+
+            // A screenshot tool's picture over it, whether or not Windows says so, and then the app is all there is again.
+            foreach (bool said in new[] { false, true })
+            {
+                using (var over = new HwndSource(new HwndSourceParameters("over it") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+                {
+                    if (said) Say(full: true);   // a moment before it is in front
+                    ToFront(over);
+                    Pump(800);
+                    Assert.False(OnTop(), $"The bar came out over a picture of the screen (said: {said}).");
+                }
+                Pump(1500);
+                Assert.False(OnTop(), $"The picture is gone, and the bar is over the app that still fills the screen (said: {said}).");
+            }
         }
         Pump(1500);
         Assert.True(OnTop(), "The app that filled the screen is gone, and the bar stayed behind the windows.");
@@ -248,15 +262,19 @@ public static class BarTrayScenario
             Say(full: false);   // some Windows do announce a window the test made, and this is about the ones that don't
             Pump(300);
             Assert.True(OnTop(), "Windows never said the remote desktop fills the screen, and the bar went behind it.");
-            using (var picture = new HwndSource(new HwndSourceParameters("screenshot") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+            foreach (bool early in new[] { false, true })
             {
-                ToFront(picture);
-                Say(full: true);
+                using (var picture = new HwndSource(new HwndSourceParameters("screenshot") { WindowStyle = popup, PositionX = at.Left, PositionY = at.Top, Width = at.Width, Height = at.Height }))
+                {
+                    if (early) { DesktopNative.SetWindowPos(picture.Handle, remote.Handle, 0, 0, 0, 0, 0x13); Say(full: true); }
+                    ToFront(picture);
+                    if (!early) Say(full: true);
+                    Pump(800);
+                    Assert.False(OnTop(), $"The bar came back over the screenshot tool's picture (early: {early}).");
+                }
                 Pump(1500);
-                Assert.False(OnTop(), "The bar came back over the screenshot tool's picture.");
+                Assert.True(OnTop(), $"The screenshot tool's picture is gone, and the bar stayed behind the remote desktop (early: {early}).");
             }
-            Pump(1500);
-            Assert.True(OnTop(), "The screenshot tool's picture is gone, and the bar stayed behind the remote desktop.");
         }
     }
 

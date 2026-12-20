@@ -40,6 +40,8 @@ public sealed class SwitchKeysTests
     [InlineData("+Alt +Tab -Alt -Tab", "Pass Next LetGo Swallow")]
     [InlineData("+Alt +Tab -Tab +Right -Right +Down -Down +Enter -Enter -Alt", "Pass Next Swallow Right Swallow Down Swallow Choose Swallow Pass")]
     [InlineData("+Alt +Tab -Tab +Esc -Esc -Alt", "Pass Next Swallow Cancel Swallow Pass")]
+    [InlineData("+Alt +Tab -Tab +Enter +Enter -Enter -Alt", "Pass Next Swallow Choose Swallow Swallow Pass")]   // held a little long
+    [InlineData("+Alt +Tab -Tab +Esc +Esc -Esc -Alt", "Pass Next Swallow Cancel Swallow Swallow Pass")]
     [InlineData("+Alt +Tab -Tab +F4 -F4 -Alt", "Pass Next Swallow Swallow Swallow LetGo")]   // not for the window behind
     public void AltAndTabSwitchWindows(string moves, string answers) => Assert.Equal(answers, Type(moves));
 

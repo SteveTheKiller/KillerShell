@@ -166,8 +166,8 @@ namespace KillerShell.Desktop
         /// is kept for next time.</summary>
         private static void Move(TaskGroup moved, TaskGroup beside, bool after)
         {
-            var shown = TaskOrder.Apply(TaskGroups.Of(_windows.Windows, _grouped, _pins), _order).Select(group => group.Key).ToList();
-            _order = TaskOrder.Move(shown, moved.Key, beside.Key, after);
+            var shown = TaskOrder.Apply(TaskGroups.Of(_windows.Windows, _grouped, _pins), _order);
+            _order = TaskOrder.Move(_order, shown, moved.Key, beside.Key, after);
             App.SetSetting(TaskOrder.Setting, TaskOrder.Save(_order));
             ShowWindows();
         }

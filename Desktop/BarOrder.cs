@@ -109,7 +109,7 @@ namespace KillerShell.Desktop
             => (DesktopNative.ExtendedStyle(window) & 8) == 0 && !IsIconic(window) && OpenWindows.GetsButton(window)
                 && DesktopNative.ScreenOf(DesktopNative.BoundsOf(window)).Equals(screen);
 
-        private static bool Fills(IntPtr window, DesktopNative.Rect screen)
+        internal static bool Fills(IntPtr window, DesktopNative.Rect screen)
         {
             if (!IsWindowVisible(window) || IsIconic(window)) return false;
             var at = DesktopNative.BoundsOf(window);

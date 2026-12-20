@@ -38,6 +38,7 @@ namespace KillerShell.Desktop
             }
             if (!_open)
             {
+                if (Alt && _taken.Contains(key)) return KeyAnswer.Swallow;   // the Enter or Escape that ended it, still held
                 _taken.Remove(key);
                 return KeyAnswer.Pass;
             }

@@ -32,7 +32,6 @@ public static class SwitcherScenario
         public IReadOnlyList<OpenWindow> Recent => Windows;
         public IntPtr InFront { get; set; }
         public event Action? Changed;
-        public void Move(TaskGroup moved, TaskGroup beside, bool after) { }
         public void Dispose() { }
         internal void Tell() => Changed?.Invoke();
     }
@@ -136,6 +135,24 @@ public static class SwitcherScenario
                 Views.Pump(200);
             }
             LocaleManager.Apply(Locale.EnUS);
+
+            // Alt+Tab over them and then Escape, or an Alt nobody heard come up, gives the keyboard back. Whatever is
+            // typed next has nothing to switch to.
+            foreach (bool unheard in new[] { false, true })
+            {
+                switcher.Press(KeyAnswer.Tasks);
+                Views.Pump(400);
+                alt = true;
+                switcher.Press(KeyAnswer.Next);
+                if (unheard) { alt = false; Views.Pump(400); }
+                else switcher.Press(KeyAnswer.Cancel);
+                Assert.False(switcher.IsUp);
+                Assert.NotEqual(handle, DesktopNative.GetForegroundWindow());
+                Press(switcher, Key.Enter);
+                Press(switcher, Key.Space);
+                Views.Pump(200);
+            }
+            alt = false;
 
             // A window that closes leaves, and the same one stays chosen.
             switcher.Press(KeyAnswer.Tasks);

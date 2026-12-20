@@ -66,20 +66,37 @@ namespace KillerShell.Desktop
             var ranked = new List<(int Rank, int New, int At, TaskGroup Group)>();
             for (int i = 0; i < groups.Count; i++)
             {
-                int known = IndexOf(order, groups[i].Key);
+                int own = IndexOf(order, groups[i].Key), known = own >= 0 ? own : IndexOf(order, TaskGroups.KeyOf(groups[i].App));
                 if (known >= 0) before = known;
                 ranked.Add((known >= 0 ? known : before, known >= 0 ? 0 : 1, i, groups[i]));
             }
             return [.. ranked.OrderBy(r => r.Rank).ThenBy(r => r.New).ThenBy(r => r.At).Select(r => r.Group)];
         }
 
-        /// <summary>The buttons shown, with one moved before or after another.</summary>
-        internal static IReadOnlyList<string> Move(IReadOnlyList<string> shown, string moved, string beside, bool after)
+        /// <summary>The order with one of the buttons shown moved before or after another. A program keeps its own place beside
+        /// its first window's, for when that closes, and one that isn't open keeps its place among the others.</summary>
+        internal static IReadOnlyList<string> Move(IReadOnlyList<string> order, IReadOnlyList<TaskGroup> groups, string moved, string beside, bool after)
         {
-            if (moved == beside || !shown.Contains(moved) || !shown.Contains(beside)) return shown;
+            var shown = groups.Select(group => group.Key).ToList();
+            if (moved == beside || !shown.Contains(moved) || !shown.Contains(beside)) return order;
             var rest = shown.Where(key => key != moved).ToList();
             rest.Insert(rest.IndexOf(beside) + (after ? 1 : 0), moved);
-            return rest;
+
+            var now = new List<string>();
+            foreach (string key in rest)
+            {
+                now.Add(key);
+                var app = groups.First(group => group.Key == key).App;
+                if (app.Known && !now.Contains(TaskGroups.KeyOf(app))) now.Add(TaskGroups.KeyOf(app));
+            }
+            var own = now.Where(key => key == moved || key == TaskGroups.KeyOf(groups.First(group => group.Key == moved).App)).ToList();
+            int at = 0;
+            foreach (string key in order)
+            {
+                if (now.Contains(key)) { if (!own.Contains(key)) at = now.IndexOf(key) + 1; }
+                else if (key.StartsWith("app ", StringComparison.Ordinal)) now.Insert(at++, key);
+            }
+            return now;
         }
 
         /// <summary>A window's place lasts while it is open. A program's is saved.</summary>
@@ -94,31 +111,6 @@ namespace KillerShell.Desktop
         }
     }
 
-    /// <summary>Where a dragged button goes.</summary>
-    internal static class TaskMoves
-    {
-        /// <summary>The open windows with a button's own put before or after another button's.</summary>
-        internal static IReadOnlyList<IntPtr> Windows(IReadOnlyList<IntPtr> order, TaskGroup moved, TaskGroup beside, bool after)
-        {
-            var own = moved.Windows.Select(w => w.Handle).ToList();
-            var others = beside.Windows.Select(w => w.Handle).Except(own).ToList();
-            if (own.Count == 0 || others.Count == 0) return order;
-            var rest = order.Except(own).ToList();
-            int at = after ? others.Max(w => rest.IndexOf(w)) + 1 : others.Min(w => rest.IndexOf(w));
-            rest.InsertRange(Math.Max(0, at), own);
-            return rest;
-        }
-
-        /// <summary>The pinned programs in their new order, or null when either button isn't one of them.</summary>
-        internal static IReadOnlyList<TaskApp>? Pins(IReadOnlyList<TaskApp> pins, TaskApp moved, TaskApp beside, bool after)
-        {
-            if (moved.Id == beside.Id || pins.All(pin => pin.Id != beside.Id) || pins.FirstOrDefault(pin => pin.Id == moved.Id) is not { } own) return null;
-            var rest = pins.Where(pin => pin.Id != moved.Id).ToList();
-            rest.Insert(rest.FindIndex(pin => pin.Id == beside.Id) + (after ? 1 : 0), own);
-            return rest;
-        }
-    }
-
     /// <summary>The programs pinned to the bar, as they are saved: one to a line, its name last.</summary>
     internal static class TaskPins
     {
@@ -126,6 +118,11 @@ namespace KillerShell.Desktop
 
         /// <summary>The drag format of an app dragged from the KillerShell menu: its pin, saved as Save saves it.</summary>
         internal const string DragFormat = "KillerShell.TaskPin";
+
+        /// <summary>Whether a drag could be pinned. Asked over and over during the drag, so the files are only looked at
+        /// once they are dropped.</summary>
+        internal static bool CanTake(System.Windows.IDataObject data)
+            => data.GetDataPresent(DragFormat) || data.GetDataPresent(System.Windows.DataFormats.FileDrop);
 
         internal static IReadOnlyList<TaskApp> Load(string? saved)
             => [.. (saved ?? "").Split(['\n'], StringSplitOptions.RemoveEmptyEntries)

@@ -56,7 +56,9 @@ namespace KillerShell.Desktop
         // Windows said an app fills the screen, and the bar is behind one. The timer runs meanwhile.
         private readonly DispatcherTimer _behind = new() { Interval = TimeSpan.FromMilliseconds(500) };
         private bool _told, _under;
-        private IntPtr _filler;
+        private IntPtr _filler, _earlier;   // the app Windows named, and the one it named before
+        private const int OnItsWay = 1500;   // what Windows names may not be in front yet
+        private readonly Stopwatch _sinceTold = new();
         private DesktopNative.Rect _place;
         private double _out = 1, _from;
         private bool _wantOut = true;
@@ -120,7 +122,7 @@ namespace KillerShell.Desktop
             // pinned there. A drop on a window's button stays that button's (TaskStrip).
             DragOver += (_, e) =>
             {
-                e.Effects = DroppedPins(e.Data).Count > 0 ? DragDropEffects.Link : DragDropEffects.None;
+                e.Effects = TaskPins.CanTake(e.Data) ? DragDropEffects.Link : DragDropEffects.None;
                 e.Handled = true;
             };
             Drop += (_, e) =>
@@ -323,11 +325,18 @@ namespace KillerShell.Desktop
         /// <summary>Goes behind everything while the app in front fills the screen, and comes back on top after.</summary>
         private void MakeWay()
         {
-            var filler = _told ? BarOrder.Filler(DesktopNative.ScreenOf(_place)) : IntPtr.Zero;
-            // Windows doesn't always say when the app it named is gone. Once the window that filled the screen no longer
-            // does, it is, even if another window such as a remote desktop covers the screen as well.
-            if (_filler != IntPtr.Zero && filler != _filler) _told = false;
-            _filler = _told ? filler : IntPtr.Zero;
+            var screen = DesktopNative.ScreenOf(_place);
+            var filler = _told ? BarOrder.Filler(screen) : IntPtr.Zero;
+            // Windows doesn't always say when the app it named is gone. Once its window no longer fills the screen it is,
+            // even if another window such as a remote desktop covers the screen as well. The app named before it may still be there.
+            if (_filler != IntPtr.Zero && !BarOrder.Fills(_filler, screen))
+            {
+                _filler = _earlier != IntPtr.Zero && BarOrder.Fills(_earlier, screen) ? _earlier : IntPtr.Zero;
+                _earlier = IntPtr.Zero;
+                _told = _filler != IntPtr.Zero;
+            }
+            else if (filler != IntPtr.Zero && (_filler == IntPtr.Zero || _sinceTold.ElapsedMilliseconds < OnItsWay)) _filler = filler;
+            if (!_told) _filler = _earlier = IntPtr.Zero;
             bool under = _told && filler != IntPtr.Zero;
             _behind.IsEnabled = under;
             if (under == _under) return;
@@ -470,7 +479,9 @@ namespace KillerShell.Desktop
                     break;
                 case AppBarMessage when wParam.ToInt32() == DesktopNative.AbnFullScreenApp:
                     _told = lParam != IntPtr.Zero;
+                    if (_filler != IntPtr.Zero) _earlier = _filler;
                     _filler = IntPtr.Zero;   // a new app, or none
+                    _sinceTold.Restart();
                     MakeWay();
                     if (_told) _behind.Start();   // the app may still be on its way to the front
                     else Raise();
