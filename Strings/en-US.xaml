@@ -735,7 +735,7 @@
     <sys:String x:Key="Str_Launcher_ShutDown">Shut down</sys:String>
     <sys:String x:Key="Str_Taskbar_WinKey">Open the KillerShell menu with the Windows key</sys:String>
     <sys:String x:Key="Str_Switch_Windows">Windows' own</sys:String>
-    <sys:String x:Key="Str_Switch_Flow">Album flow</sys:String>
+    <sys:String x:Key="Str_Switch_Flow">Carousel</sys:String>
     <sys:String x:Key="Str_Switch_Grid">Grid</sys:String>
     <sys:String x:Key="Str_Taskbar_WinApps">Open KillerShell with Win+E, and its terminal with Win+Enter</sys:String>
     <sys:String x:Key="Str_Taskbar_WinR">Open KillerShell's Run box with Win+R</sys:String>
