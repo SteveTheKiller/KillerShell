@@ -1034,11 +1034,11 @@
                             </ContextMenu>
                         </Button.ContextMenu>
                     </Button>
-                    <!-- E713 (the standard gear): App Settings, Ctrl+, (Shell/AppSettings.cs). Last on
+                    <!-- E713 (the standard gear): Settings, Ctrl+, (Shell/AppSettings.cs). Last on
                          the rail, directly below Theme. -->
                     <Button x:Name="SettingsButton" Style="{StaticResource RailButton}" Content="&#xE713;"
-                            Click="SettingsButton_Click" AutomationProperties.Name="{DynamicResource Str_Settings_Title}">
-                        <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Settings_Title}"/><Run Text="  (Ctrl+,)"/></TextBlock></Button.ToolTip>
+                            Click="SettingsButton_Click" AutomationProperties.Name="{DynamicResource Str_Sys_Settings}">
+                        <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Sys_Settings}"/><Run Text="  (Ctrl+,)"/></TextBlock></Button.ToolTip>
                     </Button>
                 </StackPanel>
             </Grid>

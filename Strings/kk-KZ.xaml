@@ -400,8 +400,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} қаріпінде оқылатын әріптер жоқ - алдыңғы қаріп қалдырылды</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Settings_Title">Қолданба параметрлері</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell тапсырмалар тақтасы қайта-қайта істен шыққандықтан өшірілді. Оны «Қолданба параметрлері» бөлімінде қайта қосуға болады.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell тапсырмалар тақтасы қайта-қайта істен шыққандықтан өшірілді. Оны «Параметрлер» бөлімінде қайта қосуға болады.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Іске қосу</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Тапсырмалар тақтасы</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Тақтаның көрінісі</sys:String>

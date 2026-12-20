@@ -20,6 +20,7 @@ namespace KillerShell.Controls
 
         internal void Fill(Func<BarPart, (string Glyph, string Name)> look)
         {
+            Items.Clear();
             foreach (BarPart part in Enum.GetValues(typeof(BarPart)))
             {
                 var (glyph, name) = look(part);

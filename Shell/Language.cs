@@ -221,7 +221,8 @@ namespace KillerShell.Shell
         /// re-rendered from their stored resource key + raw args.</summary>
         internal void RelocalizeDynamicUi()
         {
-            _pcSettings?.Relocalize();
+            RefillAppSettings();                      // AppSettings.cs
+            _appSettings?.Settings.Relocalize();      // its Windows pages
             foreach (var pane in AllPanes)
             {
                 UpdateDetailsPaneButton(pane);

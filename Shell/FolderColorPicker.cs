@@ -8,7 +8,7 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the folder color row of App Settings. Every window shows the color that is saved, so a change goes to
+    // APP-OWNED: the folder color row of Settings. Every window shows the color that is saved, so a change goes to
     // the others by message, as a theme does (SharedTheme.cs). The KillerShell desktop watches the settings itself.
     public partial class MainWindow
     {

@@ -1,7 +1,7 @@
 using System;
 using System.Windows;
 
-// The File associations box in App Settings (Controls/AppSettingsDialog.xaml, Shell/AppSettings.cs).
+// The File associations tab in Settings (Controls/AppSettingsDialog.xaml, Shell/AppSettings.cs).
 //
 // The box's whole job is to be honest about a distinction Windows makes and most apps blur:
 // REGISTERING puts KillerShell in the Open With list and in Settings' Default apps list, and we
@@ -18,6 +18,7 @@ namespace KillerShell.Shell
         private void SyncAssocCard()
         {
             if (_appSettings is not { } dlg) return;
+            dlg.AssocStatus.Tag = AssocState();
             // One block per extension, so a line only ever breaks between two of them. As one string,
             // the narrow column broke ".properties" after its "p".
             dlg.AssocExtList.Children.Clear();
@@ -28,8 +29,7 @@ namespace KillerShell.Shell
                 dlg.AssocExtList.Children.Add(item);
             }
 
-            bool user    = App.AssociationsRegistered(machine: false);
-            bool machine = App.AssociationsRegistered(machine: true);
+            var (user, machine) = AssocState();
 
             // The all-users box is only meaningful from an elevated window, because HKLM is
             // not writable otherwise. Rather than let the click fail silently, say why.
@@ -51,6 +51,10 @@ namespace KillerShell.Shell
             // legitimate thing to want associations for - but it is worth saying out loud.
             if (App.IsPortable()) dlg.AssocStatus.Text += "\n" + Loc("Str_Assoc_Portable");
         }
+
+        /// <summary>Whether KillerShell is registered for this user, and for the whole PC.</summary>
+        private static (bool User, bool Machine) AssocState()
+            => (App.AssociationsRegistered(machine: false), App.AssociationsRegistered(machine: true));
 
         private void AssocToggle_Click(object sender, RoutedEventArgs e)
         {

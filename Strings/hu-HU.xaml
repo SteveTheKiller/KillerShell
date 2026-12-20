@@ -416,8 +416,7 @@
     <!-- Associations card (Associations.cs, AssociationsCard.cs). Registering is something we
          can do; DEFAULTING is the user's call in Settings, and the wording has to keep those
          two apart or the card is promising something Windows will not let it deliver. -->
-    <sys:String x:Key="Str_Settings_Title">Alkalmazásbeállítások</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">A KillerShell tálcája többször leállt, ezért ki lett kapcsolva. Az Alkalmazásbeállításokban újra bekapcsolható.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">A KillerShell tálcája többször leállt, ezért ki lett kapcsolva. A Beállításokban újra bekapcsolható.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Indítás</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Tálca</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">A tálca megjelenése</sys:String>

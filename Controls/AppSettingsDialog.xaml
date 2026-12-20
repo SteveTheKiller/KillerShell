@@ -5,16 +5,16 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - App Settings" Width="720" SizeToContent="Height" WindowStartupLocation="CenterOwner"
-        WindowStyle="None" AllowsTransparency="True" ResizeMode="NoResize" Background="Transparent" ShowInTaskbar="False"
+        Title="KillerShell - Settings" Width="1000" Height="640" MinWidth="640" MinHeight="560" WindowStartupLocation="CenterOwner"
+        WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize" Background="Transparent" ShowInTaskbar="False"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
-    <!-- App Settings (Ctrl+, or the gear under Theme on the rail): every app-wide choice in one
-         ordinary dialog, laid out like KillerScan's App Settings but 640 wide for its row icons, the window's name in the
-         title bar beside the wordmark, and the body 8px in from the window's sides. Shell/AppSettings.cs
-         fills every tab each time it opens and acts on every click. Headings sit above their settings
-         with no boxes. -->
+    <!-- Settings (Ctrl+, or the gear under Theme on the rail): KillerShell's own choices and, under a second
+         heading, the Windows settings people change most (Tools/PcSettingsControl.cs), with a side tab for each. The
+         window's name sits in the title bar beside the wordmark, and the body 8px in from the window's sides.
+         Shell/AppSettings.cs fills KillerShell's tabs and acts on every click; the Windows tabs are built in code from
+         PcCategories. It resizes, since a Windows page can be a long table. -->
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -105,8 +105,65 @@
                 </Setter.Value>
             </Setter>
         </Style>
+        <!-- The name over a group of side tabs. -->
+        <Style x:Key="SettingsGroup" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="12,4,8,6"/>
+        </Style>
+        <!-- A Windows page's tab: the side tabs' type and fading line, with no face of its own. -->
+        <Style x:Key="PcPageTab" TargetType="RadioButton">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+            <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Background="Transparent">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="10,0,10,2">
+                                <TextBlock Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"
+                                           FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="4,0,4,1"
+                                    Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
+                                <Border.OpacityMask>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                        <GradientStop Color="#00000000" Offset="0"/>
+                                        <GradientStop Color="#FF000000" Offset="0.3"/>
+                                        <GradientStop Color="#FF000000" Offset="0.7"/>
+                                        <GradientStop Color="#00000000" Offset="1"/>
+                                    </LinearGradientBrush>
+                                </Border.OpacityMask>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource TabActiveRingBrush}"/>
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
         </ResourceDictionary>
     </Window.Resources>
+    <!-- All but clear, so the window's edges can be dragged from just outside the card. -->
+    <Grid Background="#01000000" MouseMove="Resize_MouseMove" MouseLeftButtonDown="Resize_MouseDown">
     <picker:PickerBorder x:Name="RootBorder" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}"
             BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="{DynamicResource PanelCornerRadius}" Margin="{DynamicResource DialogHaloMargin}">
         <Border.Effect>
@@ -125,7 +182,7 @@
             <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
                     Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
             <Grid Margin="{DynamicResource DialogContentMargin}">
-                <Grid.RowDefinitions><RowDefinition Height="{DynamicResource DialogTitleBarRowHeight}"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                <Grid.RowDefinitions><RowDefinition Height="{DynamicResource DialogTitleBarRowHeight}"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                 <!-- The caption is the Terminal profiles dialog's, with this window's name beside the
                      wordmark as in KillerScan's App Settings. -->
                 <Border Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
@@ -149,12 +206,12 @@
                             <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"
                                        Visibility="{DynamicResource DialogWordmarkVisibility}"><Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                         </Grid>
-                            <TextBlock x:Name="SettingsCaption" Text="{DynamicResource Str_Settings_Title}" Margin="10,0,0,0"
+                            <TextBlock x:Name="SettingsCaption" Text="{DynamicResource Str_Sys_Settings}" Margin="10,0,0,0"
                                        FontFamily="{DynamicResource BrandSansFont}" FontSize="18" VerticalAlignment="Center"
                                        Foreground="{DynamicResource MutedTextBrush}" Visibility="{DynamicResource DialogWordmarkVisibility}"/>
                             <TextBlock FontFamily="{DynamicResource ChromeFontFamily}" VerticalAlignment="Center"
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
-                                       Visibility="{DynamicResource DialogPlainTitleVisibility}"><Run Text="KillerShell"/><Run Text=" - "/><Run Text="{DynamicResource Str_Settings_Title}"/></TextBlock>
+                                       Visibility="{DynamicResource DialogPlainTitleVisibility}"><Run Text="KillerShell"/><Run Text=" - "/><Run Text="{DynamicResource Str_Sys_Settings}"/></TextBlock>
                         </StackPanel>
                             <Button Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click"
                                     ToolTip="{DynamicResource Str_Btn_Close}"
@@ -165,11 +222,10 @@
                     </Grid>
                 </Border>
 
-                <!-- Laid out like the main window: the background, and on it a content pane with its tabs on top,
-                     one page each. The closed pages are hidden, not collapsed, so the window is as tall as its
-                     tallest page and holds still when the tab changes. Columns are 4px apart, as KillerScan's App
-                     Settings. Clear all Data and Close, the default button Enter and Esc press, stay on the
-                     background under the pane. -->
+                <!-- Laid out like the main window: the background, and on it a content pane with its tabs beside it, one
+                     page each. The window keeps its size when the tab changes, and a page taller than it scrolls. Close,
+                     the default button Enter and Esc press, stays on the background under the pane, with Clear all Data
+                     across from it under KillerShell's tabs and the way to Windows' own settings under the others. -->
                 <Grid x:Name="SettingsBody" Grid.Row="1" Margin="8,6,8,8">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
@@ -194,10 +250,14 @@
                                 </LinearGradientBrush>
                             </Border.OpacityMask>
                         </Border>
-                        <!-- Each tab's Tag is the tab above it, which drops this one's divider while that one is open. -->
-                        <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="160">
+                        <!-- Each tab's Tag is what is above it: a tab drops this one's divider while it is open, and a heading
+                             keeps it. The tabs scroll, with no bar, on a screen too short for all of them. -->
+                        <ScrollViewer x:Name="TabsScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                        <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180">
+                            <TextBlock x:Name="KillerShellHeading" Text="KillerShell" Style="{StaticResource SettingsGroup}"/>
                             <RadioButton x:Name="GeneralTab" GroupName="SettingsTabs" IsChecked="True" Style="{StaticResource SettingsSideTab}"
-                                         Content="{DynamicResource Str_Settings_General}" icons:AppSettingsDialog.TabGlyph="&#xE713;"/>
+                                         Content="{DynamicResource Str_Settings_General}" icons:AppSettingsDialog.TabGlyph="&#xE713;"
+                                         Tag="{Binding ElementName=KillerShellHeading}"/>
                             <RadioButton x:Name="TaskbarTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Taskbar}" icons:AppSettingsDialog.TabGlyph="&#xE90E;"
                                          Tag="{Binding ElementName=GeneralTab}"/>
@@ -205,7 +265,7 @@
                                          Content="{DynamicResource Str_Settings_TaskbarLook}" icons:AppSettingsDialog.TabGlyph="&#xE771;"
                                          Tag="{Binding ElementName=TaskbarTab}"/>
                             <RadioButton x:Name="ClockTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
-                                         Content="{DynamicResource Str_Pc_Time}" icons:AppSettingsDialog.TabGlyph="&#xE823;"
+                                         Content="{DynamicResource Str_Taskbar_PartClock}" icons:AppSettingsDialog.TabGlyph="&#xE823;"
                                          Tag="{Binding ElementName=BarLookTab}"/>
                             <RadioButton x:Name="MotionTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Animations}" icons:AppSettingsDialog.TabGlyph="&#xE768;"
@@ -213,7 +273,10 @@
                             <RadioButton x:Name="AssociationsTab" GroupName="SettingsTabs" Style="{StaticResource SettingsSideTab}"
                                          Content="{DynamicResource Str_Settings_Associations}" icons:AppSettingsDialog.TabGlyph="&#xE8A5;"
                                          Tag="{Binding ElementName=MotionTab}"/>
+                            <!-- AppSettingsDialog.Windows.cs adds a tab for each PcCategories group under this. -->
+                            <TextBlock x:Name="WindowsHeading" Text="Windows" Style="{StaticResource SettingsGroup}" Margin="12,12,8,6"/>
                         </StackPanel>
+                        </ScrollViewer>
                     </Grid>
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
                     <Border x:Name="RetroPane" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
@@ -226,10 +289,6 @@
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="CornerRadius" Value="8,8,6,6"/>
                             <Style.Triggers>
-                                <!-- The first tab runs straight across into the pane's top. -->
-                                <DataTrigger Binding="{Binding IsChecked, ElementName=GeneralTab}" Value="True">
-                                    <Setter Property="CornerRadius" Value="0,8,6,6"/>
-                                </DataTrigger>
                                 <DataTrigger Binding="{Binding Visibility, ElementName=RetroPane}" Value="Visible">
                                     <Setter Property="Margin" Value="-2,0,0,0"/>
                                     <Setter Property="BorderThickness" Value="0"/>
@@ -248,11 +307,19 @@
                         <Border BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="0,0,1,1" Margin="1,1,1,1"/>
                         <Border BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="0,0,1,1"/>
                     </Grid>
-                    <Grid x:Name="SettingsPages" Margin="8">
+                    <!-- The open Windows category's pages. Their tabs lie on the page itself, so the open one has no seam, and wrap
+                         to a second line when a language or a narrow window needs it. -->
+                    <DockPanel x:Name="WindowsPages" Margin="0,4,0,0" Visibility="Collapsed">
+                        <Grid x:Name="PageTabs" DockPanel.Dock="Top" Margin="8,2,8,2"/>
+                        <Border x:Name="Body" Margin="0,4,0,0"/>
+                    </DockPanel>
+                    <ScrollViewer x:Name="KillerShellPages" Style="{StaticResource ShadowScrollViewer}" Focusable="False"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid x:Name="SettingsPages" Margin="12,8,16,12">
                     <Grid x:Name="GeneralPage">
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=GeneralTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -325,7 +392,7 @@
                     <StackPanel x:Name="AssociationsPage">
                         <StackPanel.Style>
                             <Style TargetType="StackPanel">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=AssociationsTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -357,7 +424,7 @@
                     <Grid x:Name="TaskbarPage">
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=TaskbarTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -400,7 +467,7 @@
                     <Grid x:Name="BarLookPage">
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=BarLookTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -485,7 +552,7 @@
                     <Grid x:Name="ClockPage">
                         <Grid.Style>
                             <Style TargetType="Grid">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=ClockTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -545,7 +612,7 @@
                     <StackPanel x:Name="MotionPage">
                         <StackPanel.Style>
                             <Style TargetType="StackPanel">
-                                <Setter Property="Visibility" Value="Hidden"/>
+                                <Setter Property="Visibility" Value="Collapsed"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding IsChecked, ElementName=MotionTab}" Value="True">
                                         <Setter Property="Visibility" Value="Visible"/>
@@ -576,20 +643,27 @@
                         <TextBlock x:Name="MotionNote" Text="{DynamicResource Str_Motion_WindowsOff}" Visibility="Collapsed" Style="{StaticResource SettingsNote}"/>
                     </StackPanel>
                     </Grid>
+                    </ScrollViewer>
                     </Grid>
                     </picker:PickerBorder>
 
                     <!-- Clear all Data, the window's one destructive action, is a button in the danger red
                          (AppSettingsDialog.xaml.cs paints it), away from Close. It still asks before it
                          deletes anything. -->
-                    <Button x:Name="ClearDataButton" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0"
-                            Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
-                            MinWidth="80" HorizontalAlignment="Left" IsDefault="False"/>
-                    <Button Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0"
-                            Content="{DynamicResource Str_Btn_Close}" Click="Close_Click" Style="{StaticResource OutlineButton}"
-                            MinWidth="80" HorizontalAlignment="Right" IsDefault="True" IsCancel="True"/>
+                    <DockPanel x:Name="SettingsFoot" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
+                        <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Btn_Close}" Click="Close_Click"
+                                Style="{StaticResource OutlineButton}" MinWidth="80" IsDefault="True" IsCancel="True"/>
+                        <Button x:Name="ClearDataButton" DockPanel.Dock="Left" HorizontalAlignment="Left"
+                                Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
+                                MinWidth="80" IsDefault="False"/>
+                        <Button x:Name="WindowsButton" DockPanel.Dock="Left" Content="{DynamicResource Str_Pc_OpenWindows}"
+                                Click="Windows_Click" Style="{StaticResource SurfaceButton}" Visibility="Collapsed"/>
+                        <TextBlock x:Name="Status" Margin="12,0" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                   Foreground="{DynamicResource MutedTextBrush}" Visibility="Collapsed"/>
+                    </DockPanel>
                 </Grid>
             </Grid>
         </Grid>
     </picker:PickerBorder>
+    </Grid>
 </Window>

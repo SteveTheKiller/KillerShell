@@ -6,58 +6,78 @@ using System.Windows.Data;
 using KillerShell.Controls;
 using KillerShell.Desktop;
 using KillerShell.Features.About;
+using KillerShell.Services;
 
-// APP-OWNED: the App Settings window (Controls/AppSettingsDialog.xaml), opened by Ctrl+, or the
-// gear under Theme on the rail. It holds every app-wide choice the About card used to carry
-// (Start with Windows, Close to tray, the startup update check, What's new, the default terminal,
-// open folders, the Recycle Bin question, shortcuts in menus, Clear all Data) and the file
-// associations card that used to hang off the theme menu.
+// APP-OWNED: the Settings window (Controls/AppSettingsDialog.xaml), opened by Ctrl+, or the
+// gear under Theme on the rail. Its KillerShell tabs, filled here, hold every app-wide choice the
+// About card used to carry (Start with Windows, the startup update check, What's new, the default
+// terminal, open folders, the Recycle Bin question, shortcuts in menus, Clear all Data) and the file
+// associations card that used to hang off the theme menu. PcSettingsTabs.cs opens its Windows tabs.
 namespace KillerShell.Shell
 {
     public partial class MainWindow : IAboutStartup, IAboutShell
     {
-        /// <summary>The open window, null while it is closed. One at a time.</summary>
-        private AppSettingsDialog? _appSettings;
+        /// <summary>The open window, null while it is closed. There is one for the whole program.</summary>
+        private static AppSettingsDialog? _appSettings;
 
         // The kit's Shell/About.cs and Shell/WhatsNew.cs still write these two by their old About
         // card names. They are detached boxes that only hold the value; the window's own boxes bind
         // to them, so the startup prompt's "Always check" box and the What's new card's box stay in
-        // step with App Settings without either kit file changing.
+        // step with Settings without either kit file changing.
         private readonly CheckBox AboutStartupUpdateCheck = new();
         private readonly CheckBox AboutWhatsNewCheck = new();
 
         private void SettingsButton_Click(object sender, RoutedEventArgs e) => ShowAppSettings();
 
-        /// <summary>Opens App Settings in a new window. With ":taskbar" after it, on that tab.</summary>
+        /// <summary>Opens Settings on KillerShell's own tabs. With ":taskbar" after it, on that one.</summary>
         internal const string AppSettingsFlag = "--settings", TaskbarSettingsTab = "taskbar";
 
-        /// <summary>The tab a command line asks for, "" for the first one, or null when it doesn't ask for App Settings.</summary>
+        /// <summary>The tab a command line asks for, "" for the first one, or null when it doesn't ask for KillerShell's settings.</summary>
         internal static string? AppSettingsTab(string[] args)
             => args.Where(arg => string.Equals(arg, AppSettingsFlag, StringComparison.OrdinalIgnoreCase)
                     || arg.StartsWith(AppSettingsFlag + ":", StringComparison.OrdinalIgnoreCase))
                 .Select(arg => arg.Substring(Math.Min(arg.Length, AppSettingsFlag.Length + 1))).FirstOrDefault();
 
-        /// <summary>A start that is only for App Settings, which then shows with no window behind it.</summary>
+        /// <summary>A start that is only for KillerShell's settings, which then show with no window behind them.</summary>
         internal static bool SettingsAlone(string[] args) => AppSettingsTab(args) != null;
-
-        /// <summary>For a window that is made to hold the settings and is never shown.</summary>
-        internal void ShowSettingsAlone(string tab) => ShowAppSettings(tab);
 
         internal void ShowAppSettings() => ShowAppSettings("");
 
-        private void ShowAppSettings(string tab)
-        {
-            if (_appSettings != null) { _appSettings.Activate(); return; }
-            ThemeFlyout.IsOpen = false;
+        /// <summary>Opens Settings on one of KillerShell's own tabs, or on the one last open in it.</summary>
+        internal void ShowAppSettings(string tab) => OpenSettings(dlg => dlg.OpenKillerShellTab(
+            string.Equals(tab, TaskbarSettingsTab, StringComparison.OrdinalIgnoreCase) ? dlg.TaskbarTab : null));
 
-            var dlg = new AppSettingsDialog();
-            if (IsVisible) dlg.Owner = this;
+        /// <summary>Brings the Settings window up, or forward when it is open already, on the tab <paramref name="go"/> picks.</summary>
+        private void OpenSettings(Action<AppSettingsDialog> go)
+        {
+            ThemeFlyout.IsOpen = false;
+            if (_appSettings is { } open)
+            {
+                if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
+                open.Activate();
+                go(open);
+                return;
+            }
+
+            var dlg = new AppSettingsDialog { Icon = Icon };
+            if (IsVisible)
+            {
+                dlg.Owner = this;
+                // A tab of its own, so whatever the window was showing stays.
+                dlg.Settings.OpenFolder = folder =>
+                {
+                    CaptureTab(_active);
+                    ActivateTab(CreateTab());
+                    _ = NavigateTo(folder);
+                    Activate();
+                };
+            }
             else
             {
                 // Nothing behind it to sit over, and it needs its own taskbar button to be found again.
                 dlg.WindowStartupLocation = WindowStartupLocation.CenterScreen;
                 dlg.ShowInTaskbar = true;
-                dlg.Icon = Icon;
+                dlg.Settings.OpenFolder = folder => BarMenu.Start("--new-window \"" + folder + "\"");
             }
             Bind(dlg.StartupUpdateCheckBox, AboutStartupUpdateCheck);
             Bind(dlg.WhatsNewBox, AboutWhatsNewCheck);
@@ -75,14 +95,30 @@ namespace KillerShell.Shell
             dlg.AssocSettingsBtn.Click += AssocSettings_Click;
             dlg.ClearDataButton.Click += ClearData_Click;
 
-            _appSettings = dlg;
-            try
+            // The main window stays usable beside it, so its theme can change, and so can a choice in Windows
+            // Settings or another KillerShell window.
+            Action themed = () => Dispatcher.BeginInvoke(new Action(RefillAppSettings));
+            ThemeManager.ThemeChanged += themed;
+            dlg.Activated += (_, _) => SyncAppSettings();
+            dlg.Closed += (_, _) =>
             {
-                FillAppSettings();
-                if (string.Equals(tab, TaskbarSettingsTab, StringComparison.OrdinalIgnoreCase)) dlg.TaskbarTab.IsChecked = true;
-                dlg.ShowDialog();
-            }
-            finally { _appSettings = null; }
+                ThemeManager.ThemeChanged -= themed;
+                _appSettings = null;
+            };
+
+            _appSettings = dlg;
+            FillAppSettings();
+            go(dlg);
+            dlg.Show();
+        }
+
+        /// <summary>Everything again, names included, for a new language or theme.</summary>
+        private void RefillAppSettings()
+        {
+            if (_appSettings is not { } dlg) return;
+            FillTaskbarChoices(dlg);                             // TaskbarSettings.cs
+            FillMotionChoices(dlg);                              // MotionSettings.cs
+            FillAppSettings();
         }
 
         private bool _showingChoices;   // a box is being set to what is saved, which is not a choice
@@ -105,9 +141,19 @@ namespace KillerShell.Shell
             => shown.SetBinding(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty,
                 new Binding(nameof(CheckBox.IsChecked)) { Source = value, Mode = BindingMode.TwoWay });
 
-        /// <summary>Reads every value fresh: the delete prompt's don't-ask-again box, another
-        /// KillerShell window and Windows Settings can all change one while this window is shut.</summary>
         private void FillAppSettings()
+        {
+            if (_appSettings is not { } dlg) return;
+            FolderColorChanged();                                  // FolderColorPicker.cs, back to black after Clear all Data
+            ShowFolderColors(dlg);
+            SyncAssocCard();                                       // AssociationsCard.cs
+            SyncAppSettings();
+        }
+
+        /// <summary>Reads every value fresh: the delete prompt's don't-ask-again box, another
+        /// KillerShell window and Windows Settings can all change one. It runs each time the window comes
+        /// forward, even under a click on one of its boxes, so it changes the boxes and never replaces them.</summary>
+        private void SyncAppSettings()
         {
             if (_appSettings is not { } dlg) return;
             _showingChoices = true;
@@ -118,10 +164,9 @@ namespace KillerShell.Shell
                 dlg.ConfirmFolderDeleteBox.IsChecked = ConfirmFolderDelete;   // FileCommands.cs
             }
             finally { _showingChoices = false; }
-            FolderColorChanged();                                  // FolderColorPicker.cs, back to black after Clear all Data
-            ShowFolderColors(dlg);
             SyncTaskbarRows();
-            SyncAssocCard();                                       // AssociationsCard.cs
+            ShowMotionRows(dlg);
+            if (!Equals(dlg.AssocStatus.Tag, AssocState())) SyncAssocCard();   // a ticked All users box waits for Register
         }
 
         /// <summary>Opens the window when KillerShell was started with --settings, as the KillerShell

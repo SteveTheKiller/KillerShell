@@ -85,10 +85,10 @@ public static class DialogCaptionScenario
                         // The bold plain caption shows only in 98SE. A file picker's plain caption is the
                         // caller's title, because it names the operation, and outside 98SE that title sits
                         // beside the wordmark instead, in the filename font.
-                        // App Settings names itself after the app, as KillerScan's does: "KillerShell - App Settings".
+                        // Settings names itself after the app: "KillerShell - Settings".
                         bool namesOperation = dialog is FileDialog;
                         string captionText = namesOperation ? PickerCaption
-                            : dialog is AppSettingsDialog ? "KillerShell - " + (string)dialog.FindResource("Str_Settings_Title")
+                            : dialog is AppSettingsDialog ? "KillerShell - " + (string)dialog.FindResource("Str_Sys_Settings")
                             : "KillerShell";
                         var caption = Descendants(dialog).OfType<TextBlock>()
                             .SingleOrDefault(text => (text.Text == captionText

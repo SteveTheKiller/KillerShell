@@ -11,7 +11,7 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the Taskbar, Taskbar look and Date and time tabs of App Settings. It only saves what is chosen. The KillerShell taskbar
+    // APP-OWNED: the Taskbar, Taskbar look and Clock tabs of Settings. It only saves what is chosen. The KillerShell taskbar
     // watches the settings and changes by itself (Desktop/Bars.cs).
     public partial class MainWindow
     {
@@ -33,8 +33,7 @@ namespace KillerShell.Shell
                 if (!_showingTaskbarRows) SaveShape(dlg, BarShape.SizeSetting, size);
             };
 
-            foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right })
-                dlg.TaskbarEdge.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_" + edge), Tag = edge });
+            FillTaskbarChoices(dlg);
             dlg.TaskbarEdge.SelectionChanged += (_, _) =>
             {
                 if (!_showingTaskbarRows && dlg.TaskbarEdge.SelectedItem is ComboBoxItem { Tag: BarEdge edge })
@@ -43,21 +42,11 @@ namespace KillerShell.Shell
                     ShowWindowsTaskbarRow(dlg);
                 }
             };
-            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_FullWidth"), Tag = "0" });
-            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Dock"), Tag = "1" });
             dlg.TaskbarDock.SelectionChanged += (_, _) =>
             {
                 if (!_showingTaskbarRows && dlg.TaskbarDock.SelectedItem is ComboBoxItem { Tag: string dock }) SaveShape(dlg, BarShape.DockSetting, dock);
             };
 
-            // Each with the icon its own row on this page has.
-            dlg.TaskbarParts.Fill(part => part switch
-            {
-                BarPart.Start => ("\uE71D", Loc("Str_Taskbar_PartStart")),
-                BarPart.Apps => ("\uE8FD", Loc("Str_Taskbar_PartApps")),
-                BarPart.Tray => ("\uE70E", Loc("Str_Taskbar_PartTray")),
-                _ => ("\uE823", Loc("Str_Taskbar_PartClock")),
-            });
             dlg.TaskbarParts.Moved += () =>
             {
                 SaveShape(dlg, BarShape.OrderSetting, dlg.TaskbarParts.Order);
@@ -66,66 +55,11 @@ namespace KillerShell.Shell
             dlg.TaskbarParts.SelectionChanged += (_, _) => ShowPartButtons(dlg);
             dlg.TaskbarPartBack.Click += (_, _) => dlg.TaskbarParts.Move(-1);
             dlg.TaskbarPartOn.Click += (_, _) => dlg.TaskbarParts.Move(1);
-            // The list runs the other way in a right-to-left language, and the arrows point along it.
-            if (LayoutDirection.Current == FlowDirection.RightToLeft)
-                (dlg.TaskbarPartBack.Content, dlg.TaskbarPartOn.Content) = (dlg.TaskbarPartOn.Content, dlg.TaskbarPartBack.Content);
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
-            dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_SameAsWindows"), Tag = "" });
-            foreach (var theme in BarThemes)
-                dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Theme_" + theme), Tag = theme == Theme.SE98 ? "98SE" : theme.ToString() });
             Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
-
-            var region = System.Globalization.CultureInfo.CurrentCulture;
-            foreach (var (box, choices, setting) in new[]
-            {
-                (dlg.TaskbarDate, ClockFormats.DateChoices(region.DateTimeFormat.ShortDatePattern, region), BarShape.DateSetting),
-                (dlg.TaskbarTime, ClockFormats.TimeChoices(region.DateTimeFormat.ShortTimePattern, region), BarShape.TimeSetting),
-            })
-            {
-                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_WindowsFormat"), Tag = "" });
-                foreach (var (name, pattern) in choices) box.Items.Add(new ComboBoxItem { Content = BidiText.Isolate(name), Tag = pattern });
-                Picks(box, setting, () => { });
-            }
-
-            // The clock's face, font and color. Each name is shown in what it picks, so the list is its own preview.
-            foreach (string style in ClockFace.Styles)
-                dlg.TaskbarClockStyle.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (style.Length == 0 ? "Text" : style == ClockFace.Led ? "Led" : style)), Tag = style });
-            foreach (var (value, _) in ClockFace.Sizes)
-                dlg.TaskbarClockSize.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (value.Length == 0 ? "Medium" : value)), Tag = value });
-            foreach (var (value, name, _) in ClockFace.Fonts)
-            {
-                var item = new ComboBoxItem { Content = value.Length == 0 ? Loc("Str_Taskbar_ClockTheme") : name, Tag = value };
-                if (ClockFace.FamilyOf(value) is { } family) item.FontFamily = family;
-                dlg.TaskbarClockFont.Items.Add(item);
-            }
-            // A dot of each color before its name. A template, not a panel, so the closed box draws its own copy in
-            // its own text color instead of borrowing the list's highlighted one.
-            var dotted = new DataTemplate();
-            var line = new FrameworkElementFactory(typeof(StackPanel));
-            line.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
-            var dot = new FrameworkElementFactory(typeof(Border));
-            dot.SetValue(WidthProperty, 12d);
-            dot.SetValue(HeightProperty, 12d);
-            dot.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
-            dot.SetValue(MarginProperty, new Thickness(0, 0, 8, 0));
-            dot.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
-            dot.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Item2"));
-            var words = new FrameworkElementFactory(typeof(TextBlock));
-            words.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Item1"));
-            line.AppendChild(dot);
-            line.AppendChild(words);
-            dotted.VisualTree = line;
-            foreach (var (value, hex) in ClockFace.Colors)
-            {
-                string name = value switch { "" => Loc("Str_Taskbar_ClockTheme"), "Accent" => Loc("Str_Taskbar_ClockAccent"), _ => Loc("Str_Color_" + value) };
-                var swatch = new Border();
-                ClockFace.Paint(swatch, Border.BackgroundProperty, value);
-                var brush = hex.Length > 0 ? swatch.Background : dlg.TryFindResource(value == "Accent" ? "PrimaryBrush" : "TextBrush") as System.Windows.Media.Brush;
-                var item = new ComboBoxItem { Content = Tuple.Create(name, brush), ContentTemplate = dotted, Tag = value };
-                AutomationProperties.SetName(item, name);
-                dlg.TaskbarClockColor.Items.Add(item);
-            }
+            Picks(dlg.TaskbarDate, BarShape.DateSetting, () => { });
+            Picks(dlg.TaskbarTime, BarShape.TimeSetting, () => { });
             Picks(dlg.TaskbarClockStyle, BarShape.ClockStyleSetting, () => ShowClockPreview(dlg));
             Picks(dlg.TaskbarClockSize, BarShape.ClockSizeSetting, () => ShowClockPreview(dlg));
             Picks(dlg.TaskbarClockFont, BarShape.ClockFontSetting, () => ShowClockPreview(dlg));
@@ -185,6 +119,86 @@ namespace KillerShell.Shell
             });
         }
 
+        /// <summary>The choices by name, and in the theme's colors where they show one. SyncTaskbarRows picks the saved ones.</summary>
+        private void FillTaskbarChoices(Controls.AppSettingsDialog dlg)
+        {
+            foreach (var box in new[] { dlg.TaskbarEdge, dlg.TaskbarDock, dlg.TaskbarTheme, dlg.TaskbarDate, dlg.TaskbarTime,
+                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor })
+                box.Items.Clear();
+
+            foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right })
+                dlg.TaskbarEdge.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_" + edge), Tag = edge });
+            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_FullWidth"), Tag = "0" });
+            dlg.TaskbarDock.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Dock"), Tag = "1" });
+
+            // Each with the icon its own row on this page has.
+            dlg.TaskbarParts.Fill(part => part switch
+            {
+                BarPart.Start => ("\uE71D", Loc("Str_Taskbar_PartStart")),
+                BarPart.Apps => ("\uE8FD", Loc("Str_Taskbar_PartApps")),
+                BarPart.Tray => ("\uE70E", Loc("Str_Taskbar_PartTray")),
+                _ => ("\uE823", Loc("Str_Taskbar_PartClock")),
+            });
+            // The list runs the other way in a right-to-left language, and the arrows point along it.
+            bool mirrored = LayoutDirection.Current == FlowDirection.RightToLeft;
+            dlg.TaskbarPartBack.Content = mirrored ? "\uE76C" : "\uE76B";
+            dlg.TaskbarPartOn.Content = mirrored ? "\uE76B" : "\uE76C";
+
+            dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_SameAsWindows"), Tag = "" });
+            foreach (var theme in BarThemes)
+                dlg.TaskbarTheme.Items.Add(new ComboBoxItem { Content = Loc("Str_Theme_" + theme), Tag = theme == Theme.SE98 ? "98SE" : theme.ToString() });
+
+            var region = System.Globalization.CultureInfo.CurrentCulture;
+            foreach (var (box, choices) in new[]
+            {
+                (dlg.TaskbarDate, ClockFormats.DateChoices(region.DateTimeFormat.ShortDatePattern, region)),
+                (dlg.TaskbarTime, ClockFormats.TimeChoices(region.DateTimeFormat.ShortTimePattern, region)),
+            })
+            {
+                box.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_WindowsFormat"), Tag = "" });
+                foreach (var (name, pattern) in choices) box.Items.Add(new ComboBoxItem { Content = BidiText.Isolate(name), Tag = pattern });
+            }
+
+            // The clock's face, font and color. Each name is shown in what it picks, so the list is its own preview.
+            foreach (string style in ClockFace.Styles)
+                dlg.TaskbarClockStyle.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (style.Length == 0 ? "Text" : style == ClockFace.Led ? "Led" : style)), Tag = style });
+            foreach (var (value, _) in ClockFace.Sizes)
+                dlg.TaskbarClockSize.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_Clock" + (value.Length == 0 ? "Medium" : value)), Tag = value });
+            foreach (var (value, name, _) in ClockFace.Fonts)
+            {
+                var item = new ComboBoxItem { Content = value.Length == 0 ? Loc("Str_Taskbar_ClockTheme") : name, Tag = value };
+                if (ClockFace.FamilyOf(value) is { } family) item.FontFamily = family;
+                dlg.TaskbarClockFont.Items.Add(item);
+            }
+            // A dot of each color before its name. A template, not a panel, so the closed box draws its own copy in
+            // its own text color instead of borrowing the list's highlighted one.
+            var dotted = new DataTemplate();
+            var line = new FrameworkElementFactory(typeof(StackPanel));
+            line.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
+            var dot = new FrameworkElementFactory(typeof(Border));
+            dot.SetValue(WidthProperty, 12d);
+            dot.SetValue(HeightProperty, 12d);
+            dot.SetValue(Border.CornerRadiusProperty, new CornerRadius(6));
+            dot.SetValue(MarginProperty, new Thickness(0, 0, 8, 0));
+            dot.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
+            dot.SetBinding(Border.BackgroundProperty, new System.Windows.Data.Binding("Item2"));
+            var words = new FrameworkElementFactory(typeof(TextBlock));
+            words.SetBinding(TextBlock.TextProperty, new System.Windows.Data.Binding("Item1"));
+            line.AppendChild(dot);
+            line.AppendChild(words);
+            dotted.VisualTree = line;
+            foreach (var (value, hex) in ClockFace.Colors)
+            {
+                string name = value switch { "" => Loc("Str_Taskbar_ClockTheme"), "Accent" => Loc("Str_Taskbar_ClockAccent"), _ => Loc("Str_Color_" + value) };
+                var swatch = new Border();
+                ClockFace.Paint(swatch, Border.BackgroundProperty, value);
+                var brush = hex.Length > 0 ? swatch.Background : dlg.TryFindResource(value == "Accent" ? "PrimaryBrush" : "TextBrush") as System.Windows.Media.Brush;
+                var item = new ComboBoxItem { Content = Tuple.Create(name, brush), ContentTemplate = dotted, Tag = value };
+                AutomationProperties.SetName(item, name);
+                dlg.TaskbarClockColor.Items.Add(item);
+            }
+        }
+
         private static readonly Theme[] BarThemes =
         [
             Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Blood, Theme.Greed, Theme.Cyanotic,
@@ -217,9 +231,13 @@ namespace KillerShell.Shell
             if (_showingTaskbarRows || _appSettings is not { } dlg) return;
             bool on = dlg.TaskbarBox.IsChecked == true;
             dlg.TaskbarBox.IsEnabled = false;   // until the taskbar has really come or gone
-            await System.Threading.Tasks.Task.Run(() => TaskbarSwitch.Set(on));
+            _switchingTaskbar = true;
+            try { await System.Threading.Tasks.Task.Run(() => TaskbarSwitch.Set(on)); }
+            finally { _switchingTaskbar = false; }
             SyncTaskbarRows();
         }
+
+        private bool _switchingTaskbar;   // the taskbar is on its way in or out, so its box holds still
 
         private void SyncTaskbarRows()
         {
@@ -232,8 +250,8 @@ namespace KillerShell.Shell
         private void ShowTaskbarRows(Controls.AppSettingsDialog dlg)
         {
             bool on = TaskbarSwitch.IsOn, allowed = on || TaskbarSwitch.CanTurnOn;
-            dlg.TaskbarBox.IsChecked = on;
-            dlg.TaskbarBox.IsEnabled = allowed;
+            if (!_switchingTaskbar) dlg.TaskbarBox.IsChecked = on;
+            dlg.TaskbarBox.IsEnabled = allowed && !_switchingTaskbar;
             dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
             dlg.TaskbarNote.Visibility = Shown(dlg.TaskbarNote.Text.Length > 0);
             AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
@@ -282,6 +300,14 @@ namespace KillerShell.Shell
             dlg.TaskbarSameAccent.Visibility = Shown(takesAccents);
             dlg.TaskbarSameAccent.IsChecked = own == null;
             dlg.TaskbarAccents.Visibility = Shown(takesAccents && own != null);
+            // The same dots stay, since one of them may be under the click that brought the window forward.
+            object dots = (look, LocaleManager.Current, takesAccents && own != null);
+            if (dots.Equals(dlg.TaskbarAccents.Tag))
+            {
+                foreach (AccentDot dot in dlg.TaskbarAccents.Children) dot.Tag = Equals(dot.DataContext, own) ? "on" : null;
+                return;
+            }
+            dlg.TaskbarAccents.Tag = dots;
             dlg.TaskbarAccents.Children.Clear();
             if (!takesAccents || own == null) return;
             foreach (var (accent, hex) in StripColorsFor(look))
@@ -291,6 +317,7 @@ namespace KillerShell.Shell
                     Style = (Style)dlg.FindResource("CardSwatch"),
                     Background = AccentStripBrush(look, accent, hex),
                     Tag = accent == own ? "on" : null,
+                    DataContext = accent,
                     ToolTip = Loc("Str_Color_" + accent),
                 };
                 AutomationProperties.SetName(dot, Loc("Str_Color_" + accent));
@@ -349,7 +376,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>One box per monitor and what sets them apart, when there is more than one.</summary>
-        private static void ShowTaskbarScreens(Controls.AppSettingsDialog dlg)
+        private void ShowTaskbarScreens(Controls.AppSettingsDialog dlg)
         {
             var screens = BarScreens.Connected().OrderBy(s => s.Device, StringComparer.OrdinalIgnoreCase).ToList();
             var chosen = BarScreens.Pick(screens, App.GetSetting(BarScreens.Setting));
@@ -365,6 +392,14 @@ namespace KillerShell.Shell
             dlg.TaskbarSameEverywhere.IsChecked = !each;
             dlg.TaskbarAllWindows.IsChecked = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
 
+            // The same boxes stay while the monitors do, for the same reason as the accents' dots.
+            string monitors = string.Join("|", screens.Select(screen => screen.Id + "=" + NameOf(screen)));
+            if (Equals(dlg.TaskbarScreens.Tag, monitors))
+            {
+                foreach (CheckBox box in dlg.TaskbarScreens.Children) box.IsChecked = chosen.Any(screen => screen.Id == (string)box.Tag);
+                return;
+            }
+            dlg.TaskbarScreens.Tag = monitors;
             dlg.TaskbarScreens.Children.Clear();
             if (!several) return;
             foreach (var screen in screens)
@@ -372,6 +407,7 @@ namespace KillerShell.Shell
                 var box = new CheckBox
                 {
                     IsChecked = chosen.Contains(screen),
+                    Tag = screen.Id,
                     Style = (Style)dlg.FindResource("SettingsCheck"),
                     Content = new TextBlock { Text = NameOf(screen), TextWrapping = TextWrapping.Wrap },
                 };
@@ -379,6 +415,7 @@ namespace KillerShell.Shell
                 Controls.AppSettingsDialog.SetTabGlyph(box, "\uE7F4");
                 void Choose(object? _, RoutedEventArgs __)
                 {
+                    if (_showingTaskbarRows) return;
                     App.SetSetting(BarScreens.Setting, BarScreens.Choose(
                         BarScreens.Connected(), App.GetSetting(BarScreens.Setting), screen.Id, box.IsChecked == true));
                     ShowWindowsTaskbarRow(dlg);

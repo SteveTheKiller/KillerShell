@@ -1,7 +1,6 @@
 using System;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
@@ -14,6 +13,7 @@ using KillerShell.Controls;
 using KillerShell.Desktop;
 using KillerShell.Services;
 using KillerShell.Shell;
+using KillerShell.Tools;
 using Microsoft.Win32;
 using Xunit;
 
@@ -29,7 +29,7 @@ public sealed class TaskbarSettingsWindowTests
 
     [Fact]
     public Task TheTabsStandOnTheirPaneInEveryThemeAndLanguage()
-        => RuntimeComponentProcess.Run(nameof(SettingsTabsScenario));
+        => RuntimeComponentProcess.Run(nameof(SettingsTabsScenario), 300000);
 }
 
 public static class SettingsTabsScenario
@@ -38,7 +38,7 @@ public static class SettingsTabsScenario
 }
 
 /// <summary>
-/// App Settings with the taskbar on and three monitors connected, which is as tall as its Taskbar section gets. With
+/// Settings with the taskbar on and three monitors connected, which is as tall as its Taskbar section gets. With
 /// KILLERSHELL_UI_EVIDENCE set, each state is saved as a picture.
 /// </summary>
 public static class TaskbarSettingsScenario
@@ -265,7 +265,7 @@ public static class TaskbarSettingsScenario
             Open(fixture.Window, dialog => CheckJoins(dialog, "join-" + theme.ToString().ToLowerInvariant()));
         }
 
-        // The three tabs stand on the pane in every language, in the family's font and in 98SE's.
+        // Every tab is in view beside the pane in every language, in the family's font and in 98SE's.
         LocaleManager.Apply(Locale.EnUS);
         foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
         {
@@ -279,6 +279,8 @@ public static class TaskbarSettingsScenario
                     // The tabs stand down the left and widen for long names; the page beside them keeps room for its rows.
                     Assert.True(dialog.SettingsPane.ActualWidth >= 400,
                         $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide, leaving a page of {dialog.SettingsPane.ActualWidth:0}.");
+                    Assert.True(dialog.TabsScroll.ScrollableHeight < 1,
+                        $"{locale}, {theme}: {dialog.TabsScroll.ScrollableHeight:0} of the tabs are out of view.");
                 }
             });
         }
@@ -293,30 +295,33 @@ public static class TaskbarSettingsScenario
         // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
-        var tabs = new[] { dialog.GeneralTab, dialog.TaskbarTab, dialog.BarLookTab, dialog.ClockTab, dialog.MotionTab, dialog.AssociationsTab };
+        var tabs = dialog.SettingsTabs.Children.OfType<RadioButton>().ToArray();
+        Assert.Equal(6 + PcCategories.All.Count, tabs.Length);
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
-        foreach (var open in tabs)
+        // KillerShell's tabs, and the first and last of Windows' that only read.
+        foreach (int at in new[] { 0, 1, 2, 3, 4, 5, 6, 12 })
         {
+            var open = tabs[at];
             open.IsChecked = true;
             Settle(dialog);
-            Save(dialog, name + "-" + open.Name.ToLowerInvariant());
+            Save(dialog, name + "-" + at);
             dialog.Resources["GrainOpacity"] = 0.0;
             dialog.UpdateLayout();
             foreach (double scale in new[] { 1, 1.1, 1.25 })
             {
                 var picture = Picture(dialog, scale);
-                if (scale > 1) Write(picture, $"{name}-{open.Name}-{scale * 100:0}".ToLowerInvariant());
+                if (scale > 1) Write(picture, $"{name}-{at}-{scale * 100:0}");
                 int line = (int)Math.Round((Left(dialog.SettingsPane, root) + offset.X) * scale), face = line + (int)(5 * scale);
                 foreach (var tab in tabs)
                 {
-                    Rect at = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
+                    Rect box = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
                     // Rows clear of the tab's own top and bottom outline.
-                    int middle = (int)((offset.Y + at.Top + at.Height / 2) * scale);
+                    int middle = (int)((offset.Y + box.Top + box.Height / 2) * scale);
                     // Beside a closed tab the edge may round over a column, so the look starts on the background left of it.
                     int first = tab == open ? line : line - 2;
-                    int step = Enumerable.Range(middle - 12, 24).Max(y => Enumerable.Range(first, face - first)
+                    int step = Enumerable.Range(middle - 10, 20).Max(y => Enumerable.Range(first, face - first)
                         .Max(x => Distance(Pixel(picture, x, y), Pixel(picture, face, y))));
-                    string state = $"{name}, {open.Name} open, {scale:P0}";
+                    string state = $"{name}, {open.Content} open, {scale:P0}";
                     // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels.
                     int seam = scale > 1 ? 8 : 3;
                     if (inked && tab == open)
@@ -329,7 +334,7 @@ public static class TaskbarSettingsScenario
                             .Max(x => Distance(Pixel(picture, x, y), Pixel(page, x, y))));
                     }
                     if (tab == open) Assert.True(step <= seam, $"{state}: a step of {step} where the open tab meets the pane.");
-                    else if (!inked && scale == 1) Assert.True(step > 5, $"{state}: only a step of {step} beside {tab.Name}, so the pane has no edge there.");
+                    else if (!inked && scale == 1) Assert.True(step > 5, $"{state}: only a step of {step} beside {tab.Content}, so the pane has no edge there.");
                 }
             }
             dialog.Resources.Remove("GrainOpacity");
@@ -351,8 +356,8 @@ public static class TaskbarSettingsScenario
     /// <summary>The page drawn bare, stretched under the hidden tabs, so its own artwork shows where the open tab stands.</summary>
     private static BitmapSource PageUnderTabs(AppSettingsDialog dialog, double scale)
     {
-        var tabs = (UIElement)VisualTreeHelper.GetParent(dialog.SettingsTabs);
-        var pages = new FrameworkElement[] { dialog.GeneralPage, dialog.TaskbarPage, dialog.BarLookPage, dialog.ClockPage, dialog.MotionPage, dialog.AssociationsPage };
+        var tabs = (UIElement)dialog.TabsScroll.Parent;
+        var pages = new FrameworkElement[] { dialog.KillerShellPages, dialog.WindowsPages };
         var shown = pages.Select(page => page.Visibility).ToArray();
         tabs.Visibility = Visibility.Hidden;
         foreach (var page in pages) page.Visibility = Visibility.Hidden;
@@ -399,19 +404,19 @@ public static class TaskbarSettingsScenario
             Assert.Equal((name, tab.Name, size), (name, tab.Name, new Size(dialog.ActualWidth, dialog.ActualHeight)));
             Assert.Equal([page], tabs.Select(t => t.Page).Where(p => p.IsVisible));
             Assert.True(tab.TransformToAncestor(body).TransformBounds(new Rect(tab.RenderSize)).Right <= body.ActualWidth, name + ": the tabs run off the window.");
-            Assert.True(Bottom(page, body) <= Bottom(dialog.SettingsPane, body), name + ": " + page.Name + " runs out of its pane.");
+            // With its usual size the window shows each page whole.
+            Assert.True(dialog.KillerShellPages.ScrollableHeight < 1, $"{name}: {page.Name} is {dialog.KillerShellPages.ScrollableHeight:0} too tall for the window.");
             Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.ClearDataButton, body), name + ": the pane reaches the buttons.");
+            if (page == dialog.BarLookPage) Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
+            if (page == dialog.TaskbarPage)
+                foreach (CheckBox box in dialog.TaskbarScreens.Children)
+                    Assert.True(box.ActualHeight >= box.DesiredSize.Height - 0.5 && box.ActualWidth > 0, name + ": a monitor's row is cut off.");
         }
         // It was 763 tall with everything about the taskbar on one page, which is too tall for a small laptop's screen.
         Assert.True(size.Height <= 640, $"{name}: the window is {size.Height:0} tall.");
         bool accents = ThemeManager.SupportsAccents(ThemeManager.Current);
         Assert.Equal((name, 3, accents ? 8 : 0), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
-        if (accents) Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAccents, body), name + ": the buttons sit on the accents.");
-        Assert.True(Top(dialog.ClearDataButton, body) >= Bottom(dialog.TaskbarAutoHide, body), name + ": the buttons sit on the last box.");
         Assert.True(Bottom(dialog.ClearDataButton, body) <= body.ActualHeight + 0.5, name + ": the window cuts off its foot.");
-        Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
-        foreach (CheckBox box in dialog.TaskbarScreens.Children)
-            Assert.True(box.ActualHeight >= box.DesiredSize.Height - 0.5 && box.ActualWidth > 0, name + ": a monitor's row is cut off.");
     }
 
     /// <summary>Toggled the way a screen reader does it, which raises no Click.</summary>
@@ -443,24 +448,19 @@ public static class TaskbarSettingsScenario
         return new DesktopNative.Screen(new IntPtr(number), @"\\.\DISPLAY9" + number, new[] { "one", "two", "three" }[number - 1], bounds, bounds, main);
     }
 
-    /// <summary>App Settings is modal, so what looks at it runs from inside and then closes it.</summary>
+    /// <summary>Opens Settings as the gear does, looks at it and closes it.</summary>
     internal static void Open(MainWindow window, Action<AppSettingsDialog> look)
     {
-        Exception? failed = null;
-        window.Dispatcher.BeginInvoke(DispatcherPriority.ApplicationIdle, new Action(() =>
-        {
-            var dialog = (AppSettingsDialog)typeof(MainWindow).GetField("_appSettings", BindingFlags.NonPublic | BindingFlags.Instance)!.GetValue(window);
-            try
-            {
-                ShellWindowFixture.PumpUntil(() => dialog.IsLoaded);
-                dialog.UpdateLayout();
-                look(dialog);
-            }
-            catch (Exception error) { failed = error; }
-            finally { dialog.Close(); }
-        }));
         window.ShowAppSettings();
-        if (failed != null) throw new Xunit.Sdk.XunitException(failed.ToString());
+        var dialog = MainWindow.PcSettingsWindow!;
+        try
+        {
+            ShellWindowFixture.PumpUntil(() => dialog.IsLoaded);
+            dialog.UpdateLayout();
+            look(dialog);
+        }
+        finally { dialog.Close(); }
+        Assert.Null(MainWindow.PcSettingsWindow);
     }
 
     internal static void Save(Window dialog, string name)

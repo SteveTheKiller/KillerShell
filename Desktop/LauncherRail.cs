@@ -41,7 +41,7 @@ namespace KillerShell.Desktop
             ((TextBlock)keys.Content).FontSize = 20;
             Rail("Language", 0xF2B7, "Str_TT_Language", OpenLanguages);
             Rail("Theme", 0xE790, "Str_TT_Theme", OpenThemes);
-            Rail("Settings", 0xE713, "Str_Settings_Title", _ => OpenTool("settings"));
+            Rail("Settings", 0xE713, "Str_Sys_Settings", _ => OpenTool("settings"));
             LocaleManager.LocaleChanged += LanguageChanged;
             Closed += (_, _) => LocaleManager.LocaleChanged -= LanguageChanged;
         }

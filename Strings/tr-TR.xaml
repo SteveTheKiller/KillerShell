@@ -270,8 +270,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} okunabilir harf içermiyor - önceki yazı tipi korunuyor</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">Uygulama Ayarları</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell görev çubuğu sürekli hata verdiği için kapatıldı. Uygulama Ayarları'ndan yeniden açabilirsiniz.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell görev çubuğu sürekli hata verdiği için kapatıldı. Ayarlar'dan yeniden açabilirsiniz.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Başlangıç</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Görev çubuğu</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Görev çubuğu görünümü</sys:String>

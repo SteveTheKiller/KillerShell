@@ -423,8 +423,7 @@
     <sys:String x:Key="Str_Fonts_Default">Domyślna</sys:String>
     <sys:String x:Key="Str_Fonts_Hint">Przewijaj nad listą, aby przeglądać kroje. Każda zmiana jest stosowana od razu.</sys:String>
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nie ma czytelnych liter - pozostawiono poprzednią czcionkę</sys:String>
-    <sys:String x:Key="Str_Settings_Title">Ustawienia aplikacji</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">Pasek zadań KillerShell ciągle ulegał awarii, więc został wyłączony. Możesz go ponownie włączyć w Ustawieniach aplikacji.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Pasek zadań KillerShell ciągle ulegał awarii, więc został wyłączony. Możesz go ponownie włączyć w Ustawieniach.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Uruchamianie</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Pasek zadań</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Wygląd paska zadań</sys:String>

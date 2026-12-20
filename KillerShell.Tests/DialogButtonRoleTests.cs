@@ -45,7 +45,7 @@ namespace KillerShell.Tests
             }
         }
 
-        // App Settings' Close is the default button Enter and Esc both press, and Clear all Data, the window's one
+        // Settings' Close is the default button Enter and Esc both press, and Clear all Data, the window's one
         // destructive action, is a red button rather than a dim link.
         [Fact]
         public void AppSettingsCloseIsDefaultAndClearAllDataIsRed()

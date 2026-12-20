@@ -270,8 +270,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} hat keine lesbaren Buchstaben - die vorherige Schriftart bleibt</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">App-Einstellungen</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">Die KillerShell-Taskleiste ist wiederholt ausgefallen und wurde deshalb ausgeschaltet. Sie können sie in den App-Einstellungen wieder einschalten.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Die KillerShell-Taskleiste ist wiederholt ausgefallen und wurde deshalb ausgeschaltet. Sie können sie in den Einstellungen wieder einschalten.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Start</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Taskleiste</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Taskleisten-Aussehen</sys:String>

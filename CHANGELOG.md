@@ -20,21 +20,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Each edge of a tiled pane can be dragged without resizing the panes that don't touch it. With four panes, the right half of the middle line changes only the two on the right, and the top half of the center line only the two on top. Drag the point where the lines cross to move both lines whole. An edge dragged close to level with the one beside it goes level.
 - The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
 - Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
-- The Taskbar tab in App Settings is two shorter ones, Taskbar and Taskbar look, and the window is shorter too.
+- App Settings and PC Settings are one Settings window, with KillerShell's own tabs and Windows' under headings down the left side. It can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
+- The Taskbar settings are two shorter tabs, Taskbar and Taskbar look, and the taskbar clock's tab is named Clock.
 - Clicking the taskbar clock shows this month's calendar with today marked.
 - A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
 - Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "OFFICE-PC (host PC)", and in This PC as "C on OFFICE-PC".
-- PC Settings groups its pages into eight categories down the left side, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
+- The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 
 ### Added
-- PC Settings has a Windows Update category: check for updates, install all of them or one at a time, restart when one needs it, and see what was installed before. Pausing updates and changing the active hours open the right page of Windows Settings.
-- PC Settings has new pages for notifications, storage, this PC's name and hardware, printers and installed apps with uninstall, and one that shows whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
-- The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in App Settings, for all monitors or each one.
+- The Windows settings have a Windows Update category: check for updates, install all of them or one at a time, restart when one needs it, and see what was installed before. Pausing updates and changing the active hours open the right page of Windows Settings.
+- The Windows settings have new pages for notifications, storage, this PC's name and hardware, printers and installed apps with uninstall, and one that shows whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
+- The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in Settings, for all monitors or each one.
 - The taskbar's Bluetooth card lists your paired devices and whether each is connected. One click connects headphones or a speaker and moves the sound to it, and another disconnects it. The Sound card lists everything sound can play on, to switch with one click.
-- App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
+- Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
 - More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.
-- App Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. Turning off Windows' animation effects turns these off as well.
+- Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. Turning off Windows' animation effects turns these off as well.
 
 ## [1.8.1] - 2026-12-17
 

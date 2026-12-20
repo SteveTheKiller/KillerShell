@@ -7,8 +7,8 @@ namespace KillerShell.Controls
     /// The danger red for a destructive dialog button that Enter does not press, the same paint ConfirmDialog gives
     /// its destructive answer: hollow with a red outline and red words at rest, filled red on hover and press with
     /// whichever of white or near-black reads on it, and the red words alone on 98SE's beveled button. The button
-    /// keeps the OutlineButton style; only its own resources change. The dialogs that use it are modal, so the theme
-    /// can't change under them.
+    /// keeps the OutlineButton style; only its own resources change. They are copies, so a window that stays open through
+    /// a theme change clears them and applies this again.
     /// </summary>
     internal static class DangerPaint
     {

@@ -6,7 +6,7 @@ using Xunit;
 
 namespace KillerShell.Tests.Shell
 {
-    // The app's settings live in a normal App Settings window, opened from the gear under Theme on the rail and with
+    // The app's settings live in a normal Settings window, above the Windows ones, opened from the gear under Theme on the rail and with
     // Ctrl+, (Steve 2026-11-27). AboutOptionsLayoutTests checks that About and the theme menu let them go.
     public sealed class AppSettingsLayoutTests
     {
@@ -35,15 +35,16 @@ namespace KillerShell.Tests.Shell
             Assert.Equal("", (string?)gear.Attribute("Content"));
         }
 
-        // Laid out like KillerScan's App Settings (Steve 2026-11-28), widened to 640 (2026-12-16), with the window's name in the title bar,
+        // Laid out like KillerScan's App Settings, with the window's name in the title bar,
         // with the body 8px in from the sides and columns 4px apart. Every option is a SettingsCheck row that lights
         // up under the pointer. Clear all Data sits at the foot on the left and Close at the foot on the right.
         [Fact]
         public void BoxesFollowTheFamilyDialogSpacing()
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            Assert.Equal("720", (string?)dialog.Root!.Attribute("Width"));
-            Assert.Equal("Height", (string?)dialog.Root!.Attribute("SizeToContent"));
+            // The Windows pages hold long tables, so it resizes.
+            Assert.Equal("CanResize", (string?)dialog.Root!.Attribute("ResizeMode"));
+            Assert.Null(dialog.Root!.Attribute("SizeToContent"));
 
             XElement check = Assert.Single(dialog.Descendants(), e => e.Name.LocalName == "Style"
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsCheck"));
@@ -68,7 +69,7 @@ namespace KillerShell.Tests.Shell
 
             // The name sits in the title bar beside the wordmark, not as a heading in the body.
             XElement caption = Named(dialog, "SettingsCaption");
-            Assert.Equal("{DynamicResource Str_Settings_Title}", (string?)caption.Attribute("Text"));
+            Assert.Equal("{DynamicResource Str_Sys_Settings}", (string?)caption.Attribute("Text"));
             Assert.Contains(caption.Ancestors(), e => (string?)e.Attribute("MouseLeftButtonDown") == "TitleBar_MouseLeftButtonDown");
 
             XElement body = Named(dialog, "SettingsBody");
@@ -77,25 +78,28 @@ namespace KillerShell.Tests.Shell
             foreach (string page in new[] { "GeneralPage", "TaskbarPage", "BarLookPage", "ClockPage" })
                 Assert.DoesNotContain(Named(dialog, page).Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
 
-            // Both buttons stay put under every tab.
-            XElement clear = Named(dialog, "ClearDataButton");
-            Assert.Same(body, clear.Parent);
-            Assert.Equal("2", (string?)clear.Attribute("Grid.Row"));
-            Assert.Equal("Left", (string?)clear.Attribute("HorizontalAlignment"));
-            Assert.Contains(body.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
-                && (string?)e.Attribute("Grid.Row") == "2" && (string?)e.Attribute("HorizontalAlignment") == "Right");
+            // Under the pane, Close stays at the right and what belongs to the open half sits at the left.
+            XElement foot = Named(dialog, "SettingsFoot");
+            Assert.Same(body, foot.Parent);
+            Assert.Equal("2", (string?)foot.Attribute("Grid.Row"));
+            foreach (string name in new[] { "ClearDataButton", "WindowsButton" })
+            {
+                Assert.Same(foot, Named(dialog, name).Parent);
+                Assert.Equal("Left", (string?)Named(dialog, name).Attribute("DockPanel.Dock"));
+            }
+            Assert.Contains(foot.Elements(), e => e.Name.LocalName == "Button" && (string?)e.Attribute("IsCancel") == "True"
+                && (string?)e.Attribute("DockPanel.Dock") == "Right");
             Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Style"
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
         }
 
-        // The main window's tabs standing on a content pane, with the window's background around both, one page each. A
-        // page that is not open is hidden rather than collapsed, so the window is as tall as its tallest page and never
-        // jumps when the tab changes.
+        // The tabs beside a content pane, with the window's background around both, one page each. A page that is not open
+        // is collapsed, so the open one scrolls only for its own height.
         [Theory]
         [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
         [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
         [InlineData("BarLookTab", "BarLookPage", "Str_Settings_TaskbarLook", "TaskbarTray TaskbarStyle TaskbarLook TaskbarAutoHide")]
-        [InlineData("ClockTab", "ClockPage", "Str_Pc_Time", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
+        [InlineData("ClockTab", "ClockPage", "Str_Taskbar_PartClock", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
         [InlineData("MotionTab", "MotionPage", "Str_Settings_Animations", "MotionRows MotionNote")]
         [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
         public void EachTabOpensItsOwnPage(string tabName, string pageName, string label, string holds)
@@ -118,7 +122,7 @@ namespace KillerShell.Tests.Shell
             Assert.Same(Named(dialog, "SettingsPages"), page.Parent);
             Assert.Contains(pane, page.Ancestors());
             var setters = page.Descendants().Where(e => e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "Visibility");
-            Assert.Equal(new[] { "Hidden", "Visible" }, setters.Select(s => (string?)s.Attribute("Value")));
+            Assert.Equal(new[] { "Collapsed", "Visible" }, setters.Select(s => (string?)s.Attribute("Value")));
             Assert.Equal("{Binding IsChecked, ElementName=" + tabName + "}",
                 (string?)page.Descendants().Single(e => e.Name.LocalName == "DataTrigger").Attribute("Binding"));
             Assert.All(holds.Split(' '), name => Assert.Contains(page, Named(dialog, name).Ancestors()));

@@ -270,8 +270,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0}-তে পাঠযোগ্য অক্ষর নেই - আগের ফন্ট রাখা হচ্ছে</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">অ্যাপ সেটিংস</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell টাস্কবার ক্রমাগত বিকল হচ্ছিল, তাই সেটি বন্ধ করা হয়েছে। অ্যাপ সেটিংস থেকে আবার চালু করতে পারেন।</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell টাস্কবার ক্রমাগত বিকল হচ্ছিল, তাই সেটি বন্ধ করা হয়েছে। সেটিংস থেকে আবার চালু করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Settings_Startup">স্টার্টআপ</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">টাস্কবার</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">টাস্কবারের চেহারা</sys:String>

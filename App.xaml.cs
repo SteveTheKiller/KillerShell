@@ -371,22 +371,17 @@ namespace KillerShell
             KillerFamily.Deployment.StartupRegistration.Refresh(Services.AppInfo.DisplayName);
             KillerFamily.Deployment.StartupRegistration.Refresh(Desktop.DesktopSession.RunEntry, Desktop.DesktopSession.KeeperArgument);
 
-            // Asked for from the taskbar or its menu: the settings come up with no window behind them.
-            if (AppMainWindow.SettingsAlone(e.Args))
-            {
-                new AppMainWindow().ShowSettingsAlone(AppMainWindow.AppSettingsTab(e.Args)!);
-                Shutdown();
-                return;
-            }
-
             Services.NightLight.Start(this);   // every long-lived KillerShell process keeps the screens warm at night
 
-            // PC Settings asked for the same way, from the taskbar, the desktop or the menu.
-            if (AppMainWindow.PcSettingsPage(e.Args) is { } page)
+            // Asked for from the taskbar, the desktop or the menu: Settings comes up with no window behind it.
+            string? page = AppMainWindow.PcSettingsPage(e.Args);
+            if (page != null || AppMainWindow.SettingsAlone(e.Args))
             {
-                // The window that opens it is never shown, so closing the settings has to end the program itself.
+                // The window that opens it is never shown, so closing Settings has to end the program itself.
                 ShutdownMode = ShutdownMode.OnExplicitShutdown;
-                new AppMainWindow().OpenPcSettings(page);
+                var opener = new AppMainWindow();
+                if (page != null) opener.OpenPcSettings(page);
+                else opener.ShowAppSettings(AppMainWindow.AppSettingsTab(e.Args)!);
                 AppMainWindow.PcSettingsWindow!.Closed += (_, _) => Shutdown();
                 return;
             }

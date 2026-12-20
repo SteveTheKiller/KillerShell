@@ -398,8 +398,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} non ha lettere leggibili - mantengo il font precedente</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Settings_Title">Impostazioni app</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">La barra delle applicazioni di KillerShell continuava a bloccarsi, quindi è stata disattivata. Puoi riattivarla in Impostazioni app.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">La barra delle applicazioni di KillerShell continuava a bloccarsi, quindi è stata disattivata. Puoi riattivarla in Impostazioni.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Avvio</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Barra delle applicazioni</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Aspetto della barra</sys:String>

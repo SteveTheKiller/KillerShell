@@ -5,7 +5,7 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the Animations tab of App Settings. It saves the choice and applies it here at once; every other
+    // APP-OWNED: the Animations tab of Settings. It saves the choice and applies it here at once; every other
     // KillerShell process, the taskbar's included, follows the saved setting by itself (Services/Motion.cs).
     public partial class MainWindow
     {
@@ -13,8 +13,7 @@ namespace KillerShell.Shell
 
         private void WireMotionRows(Controls.AppSettingsDialog dlg)
         {
-            foreach (var (level, name) in new[] { (Motion.Full, "Str_Motion_Full"), (Motion.Subtle, "Str_Motion_Subtle"), (Motion.Off, "Str_Motion_Off") })
-                dlg.MotionLevel.Items.Add(new ComboBoxItem { Content = Loc(name), Tag = level });
+            FillMotionChoices(dlg);
             dlg.MotionLevel.SelectionChanged += (_, _) =>
             {
                 if (_showingMotionRows || dlg.MotionLevel.SelectedItem is not ComboBoxItem { Tag: string level }) return;
@@ -35,6 +34,14 @@ namespace KillerShell.Shell
             };
             dlg.MotionTab.Checked += (_, _) => ShowMotionRows(dlg);   // Windows' switch may have moved since it opened
             ShowMotionRows(dlg);
+        }
+
+        /// <summary>The choices by name. ShowMotionRows picks the saved one.</summary>
+        private void FillMotionChoices(Controls.AppSettingsDialog dlg)
+        {
+            dlg.MotionLevel.Items.Clear();
+            foreach (var (level, name) in new[] { (Motion.Full, "Str_Motion_Full"), (Motion.Subtle, "Str_Motion_Subtle"), (Motion.Off, "Str_Motion_Off") })
+                dlg.MotionLevel.Items.Add(new ComboBoxItem { Content = Loc(name), Tag = level });
         }
 
         /// <summary>"1.5×": how many times the usual speed.</summary>

@@ -270,8 +270,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} 没有可读字母 - 保留上一个字体</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">应用设置</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 任务栏反复出现故障，因此已将其关闭。您可以在“应用设置”中重新打开它。</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">KillerShell 任务栏反复出现故障，因此已将其关闭。您可以在“设置”中重新打开它。</sys:String>
     <sys:String x:Key="Str_Settings_Startup">启动</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">任务栏</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">任务栏外观</sys:String>

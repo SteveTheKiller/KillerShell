@@ -1,14 +1,16 @@
-using System.Linq;
+using System;
+using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Interop;
 
 namespace KillerShell.Controls
 {
     /// <summary>
-    /// App Settings, opened by Ctrl+, or the gear under Theme on the rail. The window holds the
-    /// controls and nothing else: Shell/AppSettings.cs fills them each time it opens and acts on
-    /// every click, because the settings themselves belong to the main window.
+    /// Settings, opened by Ctrl+, or the gear under Theme on the rail. For KillerShell's own tabs the window holds
+    /// the controls and nothing else: Shell/AppSettings.cs fills them and acts on every click, because those
+    /// settings belong to the main window. The Windows tabs are in AppSettingsDialog.Windows.cs.
     /// </summary>
     public partial class AppSettingsDialog : Window
     {
@@ -16,17 +18,28 @@ namespace KillerShell.Controls
         {
             InitializeComponent();
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
-            SourceInitialized += (_, _) => Shell.MainWindow.ApplyThemeBorder(this);
+            BuildWindowsTabs();
+            SourceInitialized += (_, _) =>
+            {
+                Shell.MainWindow.ApplyThemeBorder(this);
+                KillerFamily.Windowing.WorkAreaFit.Fit(this);
+            };
             DangerPaint.Apply(ClearDataButton);
-            // Ctrl+, closes the window it opened, like Escape.
+            // Ctrl+, closes the window it opened. Esc is the Close button's, so an open list can take it first.
             PreviewKeyDown += (_, e) =>
             {
-                if (e.Key == Key.Escape || (e.Key == Key.OemComma && Keyboard.Modifiers == ModifierKeys.Control))
-                {
-                    Close();
-                    e.Handled = true;
-                }
+                if (e.Key != Key.OemComma || Keyboard.Modifiers != ModifierKeys.Control) return;
+                Close();
+                e.Handled = true;
             };
+            Action themed = () => Dispatcher.BeginInvoke(new Action(() =>
+            {
+                // The red is copied out of the theme, so it is taken again from the new one.
+                ClearDataButton.Resources.Clear();
+                DangerPaint.Apply(ClearDataButton);
+            }));
+            Services.ThemeManager.ThemeChanged += themed;
+            Closed += (_, _) => Services.ThemeManager.ThemeChanged -= themed;
         }
 
         /// <summary>The icon in front of a tab's name.</summary>
@@ -37,6 +50,46 @@ namespace KillerShell.Controls
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
-        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => DialogChrome.Drag(this, e);
+        private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (HitTestEdge(e.GetPosition(this)) != 0) return;
+            e.Handled = true;
+            DialogChrome.Drag(this, e);
+        }
+
+        // Edge resize by hand, as FileDialog does it: a layered window has no frame of its own to drag.
+        private const double ResizeGrabInside = 4;
+
+        private int HitTestEdge(Point p)
+        {
+            Thickness halo = RootBorder.Margin;
+            bool left = p.X <= halo.Left + ResizeGrabInside, right = p.X >= ActualWidth - halo.Right - ResizeGrabInside;
+            bool top = p.Y <= halo.Top + ResizeGrabInside, bottom = p.Y >= ActualHeight - halo.Bottom - ResizeGrabInside;
+            // WM_NCLBUTTONDOWN's hit codes.
+            if (top) return left ? 13 : right ? 14 : 12;
+            if (bottom) return left ? 16 : right ? 17 : 15;
+            return left ? 10 : right ? 11 : 0;
+        }
+
+        private void Resize_MouseMove(object sender, MouseEventArgs e) => Cursor = HitTestEdge(e.GetPosition(this)) switch
+        {
+            10 or 11 => Cursors.SizeWE,
+            12 or 15 => Cursors.SizeNS,
+            13 or 17 => Cursors.SizeNWSE,
+            14 or 16 => Cursors.SizeNESW,
+            _ => Cursors.Arrow,
+        };
+
+        private void Resize_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.ButtonState != MouseButtonState.Pressed || Mouse.LeftButton != MouseButtonState.Pressed) return;
+            int edge = HitTestEdge(e.GetPosition(this));
+            if (edge == 0) return;
+            e.Handled = true;
+            SendMessage(new WindowInteropHelper(this).Handle, 0x00A1, new IntPtr(edge), IntPtr.Zero);
+        }
+
+        [DllImport("user32.dll", EntryPoint = "SendMessageW")]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
     }
 }

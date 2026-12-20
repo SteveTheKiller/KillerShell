@@ -220,7 +220,7 @@ public static class LauncherScenario
         Assert.Equal(["Bookmarks", "NewDocument", "Terminal", "SystemTools", "Shortcuts", "Language", "Theme", "Settings"],
             rail.Select(button => AutomationProperties.GetAutomationId(button).Substring("LauncherRail".Length)));
         if (LocaleManager.Current == Locale.EnUS)
-            Assert.Equal(["Bookmarks", "New document", "Terminal", "System tools", "Shortcuts", "Language", "Theme", "App Settings"], rail.Select(AutomationProperties.GetName));
+            Assert.Equal(["Bookmarks", "New document", "Terminal", "System tools", "Shortcuts", "Language", "Theme", "Settings"], rail.Select(AutomationProperties.GetName));
 
         foreach (string id in new[] { "Bookmarks", "Terminal", "SystemTools", "Language", "Theme" })
         {

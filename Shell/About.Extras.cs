@@ -3,7 +3,7 @@ using KillerShell.Features;
 
 // APP-OWNED: KillerShell's half of the About overlay that the kit's Shell/About.cs does not
 // cover: the startup update check and the What's new card's hooks. The settings the card used to
-// carry live in the App Settings window now (Shell/AppSettings.cs).
+// carry live in the Settings window now (Shell/AppSettings.cs).
 namespace KillerShell.Shell
 {
     public partial class MainWindow
@@ -77,7 +77,7 @@ namespace KillerShell.Shell
 
         // ---- IShellServices ----
 
-        // What a prompt is owned by. With App Settings up on its own, this window was never shown and can't own one.
+        // What a prompt is owned by. With Settings up on its own, this window was never shown and can't own one.
         Window IShellServices.Window => !IsVisible && _appSettings is { } alone ? alone : this;
         string IShellServices.Loc(string key) => Loc(key);
         void IShellServices.SetStatus(string text) => SetTabStatus(_active, text);

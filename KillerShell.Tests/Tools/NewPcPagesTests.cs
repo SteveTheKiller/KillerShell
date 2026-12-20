@@ -146,9 +146,9 @@ public static class NewPcPagesScenario
         ShellWindowFixture.PumpUntil(() => !from.IsVisible);
         Assert.Equal(("0", 3), (night[NightLightPlan.OnSetting], shown));
 
-        // The eight categories, and over the page the seven pages of the one that is open.
+        // The eight categories under KillerShell's own six tabs, and over the page the seven pages of the one that is open.
         var tabs = MenuBarTabBlendScenario.Descendants<RadioButton>(dialog).Where(tab => tab.IsVisible).ToList();
-        Assert.Equal((8, 7), (tabs.Count(tab => tab.GroupName == "PcSettingsTabs"), tabs.Count(tab => tab.GroupName.StartsWith("PcPages"))));
+        Assert.Equal((6 + 8, 7), (tabs.Count(tab => tab.GroupName == "SettingsTabs"), tabs.Count(tab => tab.GroupName.StartsWith("PcPages"))));
         Assert.Equal(["System", "Night light"], tabs.Where(tab => tab.IsChecked == true).Select(tab => (string)tab.Content).OrderByDescending(name => name));
         BarTrayScenario.Save(dialog, "pc-window");
 
@@ -157,7 +157,7 @@ public static class NewPcPagesScenario
         Assert.Equal("keyboard", dialog.Settings.Page.Id);
         Category("System").IsChecked = true;
         Assert.Equal("night", dialog.Settings.Page.Id);
-        RadioButton Category(string name) => tabs.Single(tab => tab.GroupName == "PcSettingsTabs" && (string)tab.Content == name);
+        RadioButton Category(string name) => tabs.Single(tab => tab.GroupName == "SettingsTabs" && (string)tab.Content == name);
     }
 
     internal static T? Find<T>(DependencyObject root, string id) where T : FrameworkElement

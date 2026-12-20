@@ -400,8 +400,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">У {0} нет читаемых букв - оставлен предыдущий шрифт</sys:String>
 
     <!-- Associations card -->
-    <sys:String x:Key="Str_Settings_Title">Параметры приложения</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">Панель задач KillerShell несколько раз подряд давала сбой, поэтому она отключена. Включить её снова можно в параметрах приложения.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Панель задач KillerShell несколько раз подряд давала сбой, поэтому она отключена. Включить её снова можно в параметрах.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Запуск</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Панель задач</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Вид панели задач</sys:String>

@@ -325,8 +325,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} nemá čitelná písmena - zůstává předchozí písmo</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">Nastavení aplikace</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">Hlavní panel KillerShell opakovaně selhával, proto byl vypnut. Znovu ho můžete zapnout v Nastavení aplikace.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">Hlavní panel KillerShell opakovaně selhával, proto byl vypnut. Znovu ho můžete zapnout v Nastavení.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Spuštění</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Hlavní panel</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Vzhled hlavního panelu</sys:String>

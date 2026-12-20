@@ -6,8 +6,8 @@ using System.Windows.Controls;
 namespace KillerShell.Tools
 {
     /// <summary>
-    /// PC Settings' pages: the Windows settings people change most. The dialog around them has a tab for each group of
-    /// them (PcCategories.cs, Controls/PcSettingsDialog.xaml), and this shows the one that is picked.
+    /// PC Settings' pages: the Windows settings people change most. The Settings window has a tab for each group of
+    /// them (PcCategories.cs, Controls/AppSettingsDialog.Windows.cs), and this shows the one that is picked.
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
@@ -80,7 +80,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>Choices are built as text, so a page is filled again in the new language.</summary>
-        internal void Relocalize() => Page.Refresh();
+        internal void Relocalize() { if (IsVisible) Page.Refresh(); }
 
         internal void Shutdown()
         {

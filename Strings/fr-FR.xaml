@@ -270,8 +270,7 @@
     <sys:String x:Key="Str_Fonts_Unreadable">{0} n'a aucune lettre lisible - la police précédente est conservée</sys:String>
 
     <!-- Associations card (Associations.cs, AssociationsCard.cs) -->
-    <sys:String x:Key="Str_Settings_Title">Paramètres de l'application</sys:String>
-    <sys:String x:Key="Str_Taskbar_Stopped">La barre des tâches KillerShell plantait à répétition, elle a donc été désactivée. Vous pouvez la réactiver dans les Paramètres de l'application.</sys:String>
+    <sys:String x:Key="Str_Taskbar_Stopped">La barre des tâches KillerShell plantait à répétition, elle a donc été désactivée. Vous pouvez la réactiver dans les Paramètres.</sys:String>
     <sys:String x:Key="Str_Settings_Startup">Démarrage</sys:String>
     <sys:String x:Key="Str_Settings_Taskbar">Barre des tâches</sys:String>
     <sys:String x:Key="Str_Settings_TaskbarLook">Aspect de la barre</sys:String>
