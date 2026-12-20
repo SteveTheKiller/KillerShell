@@ -64,7 +64,9 @@ namespace KillerShell.Desktop
                 oldShrunk = SelectObject(small, shrunk);
                 if (!PrintWindow(window, full, 2)) return null;   // PW_RENDERFULLCONTENT, which browsers need
                 SetStretchBltMode(small, 4);   // HALFTONE
-                StretchBlt(small, 0, 0, width, height, full, seen.Left - whole.Left, seen.Top - whole.Top, seen.Width, seen.Height, 0xCC0020);
+                GetDpiForMonitor(MonitorFromWindow(window, 2), 0, out int screenDpi, out _);
+                var part = PartDrawn(whole, seen, GetDpiForWindow(window), screenDpi);
+                StretchBlt(small, 0, 0, width, height, full, part.Left, part.Top, part.Width, part.Height, 0xCC0020);
                 GdiFlush();
                 var copy = new byte[width * height * 4];
                 Marshal.Copy(pixels, copy, 0, copy.Length);
@@ -81,6 +83,19 @@ namespace KillerShell.Desktop
                 DeleteDC(small);
                 ReleaseDC(IntPtr.Zero, screen);
             }
+        }
+
+        /// <summary>Where in its own drawing the seen part of a window is. A program that leaves scaling to Windows draws
+        /// itself at its own size, and only the screen shows it bigger.</summary>
+        internal static DesktopNative.Rect PartDrawn(DesktopNative.Rect whole, DesktopNative.Rect seen, int windowDpi, int screenDpi)
+        {
+            double scale = windowDpi > 0 && screenDpi > 0 ? (double)windowDpi / screenDpi : 1;
+            int Drawn(int distance) => (int)Math.Round(distance * scale);
+            return new DesktopNative.Rect
+            {
+                Left = Drawn(seen.Left - whole.Left), Top = Drawn(seen.Top - whole.Top),
+                Right = Drawn(seen.Right - whole.Left), Bottom = Drawn(seen.Bottom - whole.Top),
+            };
         }
 
         internal static void TurnAround(byte[] pixels, int width)
@@ -108,6 +123,9 @@ namespace KillerShell.Desktop
 
         [DllImport("user32.dll")] private static extern bool PrintWindow(IntPtr window, IntPtr dc, int flags);
         [DllImport("user32.dll")] private static extern bool IsHungAppWindow(IntPtr window);
+        [DllImport("user32.dll")] private static extern int GetDpiForWindow(IntPtr window);
+        [DllImport("user32.dll")] private static extern IntPtr MonitorFromWindow(IntPtr window, int otherwise);
+        [DllImport("shcore.dll")] private static extern int GetDpiForMonitor(IntPtr monitor, int kind, out int across, out int down);
         [DllImport("user32.dll")] private static extern IntPtr GetDC(IntPtr window);
         [DllImport("user32.dll")] private static extern int ReleaseDC(IntPtr window, IntPtr dc);
         [DllImport("gdi32.dll")] private static extern IntPtr CreateCompatibleDC(IntPtr dc);

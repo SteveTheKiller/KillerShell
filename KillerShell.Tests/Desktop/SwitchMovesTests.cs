@@ -44,6 +44,19 @@ public sealed class SwitchMovesTests
         Assert.Equal(2, SwitchMoves.Step(1, 7, 3, KeyAnswer.Next, mirrored: true));
     }
 
+    /// <summary>Windows shows an older program at 125% by stretching it, and it still draws itself at 100%.</summary>
+    [Theory]
+    [InlineData(96, 120, 8, 0, 800, 480)]
+    [InlineData(120, 120, 10, 0, 1000, 600)]
+    [InlineData(0, 0, 10, 0, 1000, 600)]
+    public void AStretchedWindowsPictureIsTakenAtTheSizeItDraws(int windowDpi, int screenDpi, int left, int top, int width, int height)
+    {
+        var whole = new DesktopNative.Rect { Left = 100, Top = 50, Right = 1120, Bottom = 660 };
+        var seen = new DesktopNative.Rect { Left = 110, Top = 50, Right = 1110, Bottom = 650 };
+        var part = WindowPictures.PartDrawn(whole, seen, windowDpi, screenDpi);
+        Assert.Equal((left, top, width, height), (part.Left, part.Top, part.Width, part.Height));
+    }
+
     [Theory]
     [InlineData(1)]
     [InlineData(2)]
