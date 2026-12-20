@@ -67,7 +67,7 @@ namespace KillerShell.Shell
             double from = (double)GetValue(bar), to = away ? 1 : 0;
             bool slides = animate && from != to && Services.Motion.Slides;
             // Started before the value under it changes, so nothing sees the end before the slide.
-            BeginAnimation(bar, !slides ? null : new DoubleAnimation(from, to, TimeSpan.FromMilliseconds(MenuSlideMs))
+            BeginAnimation(bar, !slides ? null : new DoubleAnimation(from, to, Controls.Anim.Length(MenuSlideMs))
             {
                 EasingFunction = MenuSlideEase(),
                 FillBehavior = FillBehavior.Stop,

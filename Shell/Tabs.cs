@@ -1452,13 +1452,10 @@ namespace KillerShell.Shell
         private static void AnimateTabSlide(FrameworkElement? tab, double fromX)
         {
             if (tab == null) return;
-            if (tab.RenderTransform is not System.Windows.Media.TranslateTransform tt)
-            {
-                tt = new System.Windows.Media.TranslateTransform();
-                tab.RenderTransform = tt;
-            }
-            tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
-            var anim = new System.Windows.Media.Animation.DoubleAnimation(fromX, 0, TimeSpan.FromMilliseconds(140))
+            SetTabOffsetX(tab, 0);
+            if (!Services.Motion.Slides) return;
+            var tt = (System.Windows.Media.TranslateTransform)tab.RenderTransform;
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(fromX, 0, Controls.Anim.Length(140))
             {
                 EasingFunction = new System.Windows.Media.Animation.CubicEase
                     { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },

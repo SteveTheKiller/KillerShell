@@ -200,8 +200,40 @@ public static class LiveDragPreviewScenario
         Assert.Equal(Visibility.Hidden, ghost.Visibility);
         Assert.IsType<VisualBrush>(((Border)window.FindName("TabDropLive")).Background);
         RightToLeftWindowScenario.Capture(window, "live-drag-split");
-
         window.EndDragPreview();
+
+        // A tab its pane isn't showing has no page to draw, and its place must not show the one on screen instead.
+        var bottom = new Point(page.X + page.Width / 2, page.Bottom - 6);
+        Assert.True(window.ShowDragAt(left, left.Tabs.First(tab => tab != left.Active), bottom));
+        TrashPolkaTabSeamScenario.Settle(window, 300);
+        Assert.Equal((Visibility.Visible, null), (area.Visibility, ((Border)window.FindName("TabDropLive")).Background));
+        RightToLeftWindowScenario.Capture(window, "live-drag-split-other");
+        window.EndDragPreview();
+
+        // With sliding off in App Settings everything is in its place at once.
+        foreach (string level in new[] { Motion.Off, Motion.Subtle })
+        {
+            App.SetSetting(Motion.LevelSetting, level);
+            Motion.Apply();
+            try
+            {
+                Assert.True(window.ShowDragAt(left, moving, strip));
+                Assert.All(right.Tabs, tab => Assert.True(Moved(tab) > 10, level + ": " + tab.Title + " moved " + Moved(tab)));
+                Assert.True(window.ShowDragAt(left, moving, bottom));
+                Assert.False(area.HasAnimatedProperties, level + ": the place the tab would take is still gliding.");
+                window.EndDragPreview();
+
+                window.SetMenuBar(left, hidden: true, animate: true, persist: false);
+                Assert.Equal(Visibility.Collapsed, left.LocationRow.Visibility);
+                window.SetMenuBar(left, hidden: false, animate: true, persist: false);
+                Assert.Equal((Visibility.Visible, false), (left.LocationRow.Visibility, left.LocationRow.HasAnimatedProperties));
+            }
+            finally
+            {
+                App.SetSetting(Motion.LevelSetting, "");
+                Motion.Apply();
+            }
+        }
         Assert.Equal(Visibility.Collapsed, ((UIElement)window.FindName("DragLayer")).Visibility);
         Assert.Equal(Visibility.Visible, ghost.Visibility);
     }

@@ -133,7 +133,7 @@ namespace KillerShell.Shell
             // The box grows out of the button, then the list drops from it.
             if (Services.Motion.Slides)
             {
-                var grow = new DoubleAnimation(buttonWidth, width, TimeSpan.FromMilliseconds(140))
+                var grow = new DoubleAnimation(buttonWidth, width, Controls.Anim.Length(140))
                 {
                     EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut },
                 };

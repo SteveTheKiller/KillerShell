@@ -86,7 +86,7 @@ namespace KillerShell.Controls
         private void Start(Dictionary<FilePane, Rect> from, FilePane? leaving, bool animate)
         {
             _edgeFrom = null;
-            animate &= IsVisible && from.Count > 0;
+            animate &= IsVisible && from.Count > 0 && Motion.Slides;
             _from = animate ? from : null;
             _leaving = animate && leaving != null && from.ContainsKey(leaving) ? leaving : null;
             foreach (var pane in InternalChildren.OfType<FilePane>())
@@ -96,7 +96,7 @@ namespace KillerShell.Controls
             // Replacing the clock drops the old slide, whose Completed then never comes; everything it would have
             // settled was set again above.
             if (!animate) { Land(); return; }
-            var slide = new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(SlideMs)))
+            var slide = new DoubleAnimation(0, 1, Anim.Length(SlideMs))
                 { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
             slide.Completed += (_, _) => { if (ReferenceEquals(_from, from)) Land(); };
             BeginAnimation(ProgressProperty, slide);

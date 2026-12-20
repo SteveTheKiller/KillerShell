@@ -78,12 +78,12 @@ namespace KillerShell.Shell
 
         private void OverflowDrag_Move(object sender, MouseEventArgs e)
         {
-            if (_overflowDragTab is null || _overflowDragPane is not { } p) return;
+            if (_overflowDragTab is not { } t || _overflowDragPane is not { } p) return;
             e.Handled = true;
             var at = e.GetPosition(DragLayer);
             Canvas.SetLeft(TabDragGhost, at.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, at.Y - 10);
-            if (DropAt(p, e) is { } drop) { ShowDrop(drop, e); return; }   // PaneDrag.cs
+            if (DropAt(p, e) is { } drop) { ShowDrop(p, t, drop, e); return; }   // PaneDrag.cs
             HideDropPreview();
             // Over its own strip the tabs move apart where it would go, and it sits in the gap (PaneDrag.cs).
             if (OnStrip(p, e.GetPosition(p.TabStrip)) is { } slot)

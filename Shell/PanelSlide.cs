@@ -39,7 +39,7 @@ namespace KillerShell.Shell
 
             double target = open ? width : 0;
 
-            if (!animate)
+            if (!animate || !Services.Motion.Slides)
             {
                 col.BeginAnimation(ColumnDefinition.WidthProperty, null);
                 // MinWidth wins over Width in a Grid, so a column pinned at a MinWidth cannot be
@@ -75,7 +75,7 @@ namespace KillerShell.Shell
             {
                 From = from,
                 To   = target,
-                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
+                Duration = Anim.Length(160),
                 EasingFunction = new QuadraticEase
                     { EasingMode = open ? EasingMode.EaseOut : EasingMode.EaseIn },
             };

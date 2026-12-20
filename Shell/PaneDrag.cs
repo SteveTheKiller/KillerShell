@@ -80,7 +80,7 @@ namespace KillerShell.Shell
             Canvas.SetLeft(TabDragGhost, p.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, p.Y - 10);
 
-            ShowDrop(drop, e);
+            ShowDrop(Pane, t, drop, e);
         }
 
         /// <summary>The tab as it looks when picked up, to carry about: a copy of its pixels, which stays put while the
@@ -113,16 +113,13 @@ namespace KillerShell.Shell
             Anim.FadeIn(DragLayer);   // Anim.cs
         }
 
-        // The page whose tab is on the move, drawn live where it would land; null means the focused pane's.
-        private FrameworkElement? _liveSource;
-
         // A strip whose tabs moved apart to make room, and where the room is.
         private FilePane? _partedPane;
         private int _partedAt = -1;
 
         /// <summary>Shows where the tab is really going. Over another strip that strip's tabs move apart and the tab
         /// sits in the gap. Anywhere else the tab grows into the place it would take, with its own page in it.</summary>
-        private void ShowDrop(PaneDrop<FilePane> drop, MouseEventArgs e) => ShowDrop(drop, e.GetPosition);
+        private void ShowDrop(FilePane source, SearchTab t, PaneDrop<FilePane> drop, MouseEventArgs e) => ShowDrop(source, t, drop, e.GetPosition);
 
         /// <summary>The drag's feedback for a pointer at <paramref name="at"/> in the pane area, as a drag of
         /// <paramref name="t"/> out of <paramref name="source"/> would show it. False where the strip's own reorder
@@ -135,14 +132,14 @@ namespace KillerShell.Shell
             var onLayer = PaneHost.TranslatePoint(at, DragLayer);
             Canvas.SetLeft(TabDragGhost, onLayer.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, onLayer.Y - 10);
-            ShowDrop(drop, element => PaneHost.TranslatePoint(at, element));
+            ShowDrop(source, t, drop, element => PaneHost.TranslatePoint(at, element));
             return true;
         }
 
         /// <summary>Ends what <see cref="ShowDragAt"/> showed.</summary>
         internal void EndDragPreview() => HideDragFeedback();
 
-        private void ShowDrop(PaneDrop<FilePane> drop, Func<UIElement, Point> pointer)
+        private void ShowDrop(FilePane source, SearchTab t, PaneDrop<FilePane> drop, Func<UIElement, Point> pointer)
         {
             TabDropCaret.Visibility = Visibility.Collapsed;
             if (drop is { Side: null, Pane: { } target } && OnStrip(target, pointer(target.TabStrip)) is { } slot)
@@ -166,10 +163,12 @@ namespace KillerShell.Shell
                 foreach (var (property, value) in new[] { (Canvas.LeftProperty, _previewAt.X), (Canvas.TopProperty, _previewAt.Y), (WidthProperty, _previewAt.Width), (HeightProperty, _previewAt.Height) })
                     if (!_previewAt.IsEmpty) { TabDropPreview.BeginAnimation(property, null); TabDropPreview.SetValue(property, value); }
             }
-            var page = _liveSource ?? Pane.ResultsPane;
-            if (TabDropLive.Background is not VisualBrush { Visual: var shown } || !ReferenceEquals(shown, page))
+            // Only the tab its pane shows has a page on screen to draw. Another's place is tinted, with nothing in it.
+            var page = ReferenceEquals(source.Active, t) ? source.ResultsPane : null;
+            if (page == null) TabDropLive.Background = null;
+            else if (TabDropLive.Background is not VisualBrush { Visual: var shown } || !ReferenceEquals(shown, page))
                 TabDropLive.Background = new VisualBrush(page) { Stretch = Stretch.UniformToFill, AlignmentX = AlignmentX.Left, AlignmentY = AlignmentY.Top };
-            TabDropTint.Opacity = 0.12;
+            TabDropTint.Opacity = page == null ? 0.2 : 0.12;
             TabDragGhost.Visibility = Visibility.Hidden;
             ShowDropPreview(drop.Preview);
         }
@@ -190,9 +189,20 @@ namespace KillerShell.Shell
             {
                 if (!target.Tabs[i].IsStripVisible || target.TabStrip.ItemContainerGenerator.ContainerFromItem(target.Tabs[i]) is not FrameworkElement c) continue;
                 if (c.RenderTransform is not TranslateTransform move) c.RenderTransform = move = new TranslateTransform();
-                move.BeginAnimation(TranslateTransform.XProperty, new DoubleAnimation(i >= slot ? room : 0, new Duration(TimeSpan.FromMilliseconds(120)))
-                    { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+                Glide(move, TranslateTransform.XProperty, i >= slot ? room : 0, 120);
             }
+        }
+
+        /// <summary>Moves a value to <paramref name="to"/>, at once where nothing is to slide (Services/Motion.cs).</summary>
+        private static void Glide(IAnimatable what, DependencyProperty property, double to, double ms, bool slide = true)
+        {
+            if (slide && Motion.Slides)
+            {
+                what.BeginAnimation(property, new DoubleAnimation(to, Anim.Length(ms)) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+                return;
+            }
+            what.BeginAnimation(property, null);
+            ((DependencyObject)what).SetValue(property, to);
         }
 
         /// <summary>Puts a parted strip's tabs back.</summary>
@@ -227,27 +237,7 @@ namespace KillerShell.Shell
                 (Canvas.LeftProperty, at.X), (Canvas.TopProperty, at.Y),
                 (WidthProperty, at.Width), (HeightProperty, at.Height),
             })
-            {
-                // Glides from one place to the next, so the eye can follow which one is meant.
-                if (!slide) { TabDropPreview.BeginAnimation(property, null); TabDropPreview.SetValue(property, value); continue; }
-                TabDropPreview.BeginAnimation(property, new DoubleAnimation(value, new Duration(TimeSpan.FromMilliseconds(90)))
-                    { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
-            }
-        }
-
-        private void ShowDropCaret(FilePane target, MouseEventArgs e)
-        {
-            var strip = e.GetPosition(target.TabStrip);
-            bool onStrip = target.TabBar.Visibility == Visibility.Visible
-                           && strip.Y >= 0 && strip.Y <= target.TabBar.ActualHeight;
-
-            if (!onStrip)
-            {
-                TabDropCaret.Visibility = Visibility.Collapsed;
-                return;
-            }
-
-            PositionDropCaret(target, strip);
+                Glide(TabDropPreview, property, value, 90, slide);   // from one place to the next, so the eye can follow which one is meant
         }
 
         /// <summary>
@@ -268,9 +258,8 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// Positions and shows TabDropCaret at the insertion point implied by
-        /// <paramref name="stripLocal"/> in <paramref name="target"/>'s own strip - the shared
-        /// core of the in-process ghost-drag caret (ShowDropCaret above) and the cross-window
-        /// incoming-hover caret (TabHandoff.cs ShowIncomingDropCaret). Caller is responsible for
+        /// <paramref name="stripLocal"/> in <paramref name="target"/>'s own strip, for a tab that
+        /// another window is dragging (TabHandoff.cs ShowIncomingDropCaret). Caller is responsible for
         /// DragLayer's own visibility and for the on/off-strip check.
         /// </summary>
         private void PositionDropCaret(FilePane target, Point stripLocal)
@@ -290,7 +279,6 @@ namespace KillerShell.Shell
         {
             if (!_ghostShown) return;
             _ghostShown = false;
-            _liveSource = null;
             CloseStrip();
             TabDragGhost.Source = null;
             TabDragGhost.Visibility = Visibility.Visible;

@@ -94,6 +94,7 @@ namespace KillerShell.Shell
         /// </summary>
         private void ApplyMenuBar(FilePane pane, bool animate)
         {
+            animate &= Services.Motion.Slides;
             RefreshActiveTabSurface(pane);
             bool hidden = pane.MenuBarHidden;
             double start = pane.MenuBarBlend;
@@ -102,7 +103,7 @@ namespace KillerShell.Shell
             pane.MenuBarBlend = animate ? start : target;
             if (animate)
             {
-                var blend = new DoubleAnimation(start, target, TimeSpan.FromMilliseconds(MenuSlideMs))
+                var blend = new DoubleAnimation(start, target, Controls.Anim.Length(MenuSlideMs))
                 {
                     EasingFunction = MenuSlideEase()
                 };
@@ -174,7 +175,7 @@ namespace KillerShell.Shell
             FreezeBarContent(row);
             row.Height = start;
             var ease = MenuSlideEase();
-            var dur  = new Duration(TimeSpan.FromMilliseconds(MenuSlideMs));
+            var dur  = Controls.Anim.Length(MenuSlideMs);
 
             if (hidden)
             {

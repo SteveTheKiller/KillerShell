@@ -512,14 +512,14 @@ namespace KillerShell.Shell
             if (show == _stripOpen && animate) return;
             _stripOpen = show;
             AccentStripHost.BeginAnimation(WidthProperty, null);
-            if (!animate)
+            if (!animate || !Motion.Slides)
             {
                 AccentStripHost.Width = show ? AccentStripWidth : 0;
                 return;
             }
             double from = double.IsNaN(AccentStripHost.Width) ? AccentStripHost.ActualWidth : AccentStripHost.Width;
             var animation = new DoubleAnimation(from, show ? AccentStripWidth : 0,
-                TimeSpan.FromMilliseconds(AccentStripSlideMs))
+                Anim.Length(AccentStripSlideMs))
             {
                 EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
             };

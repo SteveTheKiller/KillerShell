@@ -142,11 +142,10 @@ namespace KillerShell.Shell
                 var picture = LoneTabPicture(t);
                 _tabGrabDX = picture.Width / 2;
                 LiftGhost(picture);   // PaneDrag.cs
-                _liveSource = p.ResultsPane;
             }
             Canvas.SetLeft(TabDragGhost, at.X - _tabGrabDX);
             Canvas.SetTop(TabDragGhost, at.Y - 10);
-            if (DropAt(p, e) is { } drop) ShowDrop(drop, e);   // PaneDrag.cs
+            if (DropAt(p, e) is { } drop) ShowDrop(p, t, drop, e);   // PaneDrag.cs
             else { HideDropPreview(); CloseStrip(); TabDragGhost.Visibility = Visibility.Visible; TabDropCaret.Visibility = Visibility.Collapsed; }
             UpdateCrossWindowHover(e);   // TabHandoff.cs
         }

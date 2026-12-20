@@ -385,13 +385,13 @@ namespace KillerShell.Shell
                 if (collapseWhenDone) el.Visibility = Visibility.Collapsed;
             }
 
-            if (!animate) { Settle(); return; }
+            if (!animate || !Services.Motion.Slides) { Settle(); return; }
 
             var anim = new DoubleAnimation
             {
                 From = pane.DetailsPaneOnRight ? el.ActualWidth : el.ActualHeight,
                 To = target,
-                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
+                Duration = Controls.Anim.Length(160),
                 EasingFunction = new QuadraticEase { EasingMode = collapseWhenDone ? EasingMode.EaseIn : EasingMode.EaseOut },
             };
             anim.Completed += (_, _) => Settle();
