@@ -86,6 +86,8 @@ namespace KillerShell.Controls
             tt.BeginAnimation(TranslateTransform.YProperty, a);
         }
 
+#if NET48 || WINDOWS
+        // WPF only: class handlers and the menu template do not exist on Linux, whose menus carry their own fade.
         private static bool _menusFollowed;
 
         /// <summary>
@@ -114,6 +116,7 @@ namespace KillerShell.Controls
                     root.Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, new Action(() => SlideInY(root, rise)));
                 }));
         }
+#endif
 
         /// <summary>Fades an element out to 0 and calls <paramref name="done"/> when it lands.
         /// EaseIn mirrors FadeIn's EaseOut, so the surface accelerates away as smoothly as it

@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using KillerShell.Services;
@@ -167,7 +168,11 @@ namespace KillerShell.Controls
         {
             if (string.IsNullOrEmpty(path)) return (Presence.No, "");
             try { return (await OnStaWorker(() => probe(path), ProbeTimeout, ProbeKey(probe, path)) ? Presence.Yes : Presence.No, ""); }
+#if NET48 || WINDOWS
             catch (TimeoutException) { return (Presence.Unknown, new System.ComponentModel.Win32Exception(1460).Message); }
+#else
+            catch (TimeoutException error) { return (Presence.Unknown, error.Message); }
+#endif
             catch (Exception error) { return (Presence.Unknown, error.Message); }
         }
 
@@ -186,6 +191,10 @@ namespace KillerShell.Controls
         {
             // Written by hand: .NET Framework apps share this file and lack the two-argument GetFullPath.
             if (typed.Length == 0 || _currentDir.Length == 0) return typed;
+#if !(NET48 || WINDOWS)
+            return Path.GetFullPath(typed == "~" || typed.StartsWith("~/")
+                ? Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) + typed[1..] : typed, _currentDir);
+#else
             if (typed.StartsWith(@"\\") || typed.StartsWith("//")) return typed;
             string combined = typed;
             try
@@ -205,6 +214,7 @@ namespace KillerShell.Controls
             }
             catch (Exception error) when (error is ArgumentException or NotSupportedException or PathTooLongException)
             { return combined; }
+#endif
         }
 
         /// <summary>Whether typed text holds a character or a name length no path can carry. The
@@ -212,6 +222,10 @@ namespace KillerShell.Controls
         /// these on .NET Framework.</summary>
         internal static bool IsMalformedTyped(string typed)
         {
+#if !(NET48 || WINDOWS)
+            // Every character but the zero one is allowed in a name here, and the limit counts bytes.
+            return typed.Contains('\0') || typed.Split('/').Any(part => System.Text.Encoding.UTF8.GetByteCount(part) > 255);
+#else
             string rest = typed.StartsWith(@"\\?\") ? typed.Substring(4) : typed;
             for (int index = 0; index < rest.Length; index++)
             {
@@ -222,6 +236,7 @@ namespace KillerShell.Controls
             foreach (string part in rest.Split('\\', '/'))
                 if (part.Length > 255) return true;
             return false;
+#endif
         }
 
         /// <summary>The names in quoted multiselect text such as "a.txt" "b.txt", or null when the
@@ -249,8 +264,12 @@ namespace KillerShell.Controls
 
         private static bool IsFullyQualified(string path)
         {
+#if !(NET48 || WINDOWS)
+            return Path.IsPathFullyQualified(path);
+#else
             if (path.StartsWith(@"\\") || path.StartsWith("//")) return true;
             return path.Length >= 3 && char.IsLetter(path[0]) && path[1] == ':' && (path[2] == '\\' || path[2] == '/');
+#endif
         }
 
         private void RejectTyped()
@@ -492,6 +511,10 @@ namespace KillerShell.Controls
             // visible. Open: caret at the end. Folder: there is no name box, so the button.
             if (_mode == FileDialogMode.Folder) AcceptButton.Focus();
             else FileNameBox.Focus();
+#if !(NET48 || WINDOWS)
+            // Avalonia drops a focus request made before the window is up.
+            Opened += (_, _) => { if (_mode == FileDialogMode.Folder) AcceptButton.Focus(); else FileNameBox.Focus(); };
+#endif
             if (_mode == FileDialogMode.Save && seedName.Length > 0)
             {
                 int dot = seedName.LastIndexOf('.');
@@ -684,6 +707,11 @@ namespace KillerShell.Controls
             foreach (var place in ExplorerQuickAccessPlaces())
                 if (added.Add(place.Path.TrimEnd('\\'))) found.Add((place.Label.Length > 0 ? place.Label : null, place.Path, false, false));
 
+#if !(NET48 || WINDOWS)
+            foreach (var (label, path) in MountedPlaces())
+                if (added.Add(path)) found.Add((label, path, false, true));
+            return found;
+#else
             try
             {
                 foreach (var d in DriveInfo.GetDrives().Where(d => d.IsReady))
@@ -715,6 +743,7 @@ namespace KillerShell.Controls
                 found.Insert(at++, (null, folder, false, true));
             }
             return found;
+#endif
         }
 
         private static bool PlaceExists(string path) => !string.IsNullOrEmpty(path) && Directory.Exists(path);
@@ -752,7 +781,9 @@ namespace KillerShell.Controls
                 if (slot != null) lock (InFlight) InFlight.Remove(slot);
                 if (failure != null) done.SetException(failure); else done.SetResult(result);
             }) { IsBackground = true };
+#if NET48 || WINDOWS
             thread.SetApartmentState(System.Threading.ApartmentState.STA);
+#endif
             thread.Start();
             return WithTimeout(done.Task, timeout);
         }
@@ -763,6 +794,7 @@ namespace KillerShell.Controls
             return await work;
         }
 
+#if NET48 || WINDOWS
         /// <summary>
         /// Explorer's Quick Access entries, read through the Shell.Application COM object.
         ///
@@ -814,6 +846,7 @@ namespace KillerShell.Controls
             }
             return places;
         }
+#endif
 
         /// <summary>
         /// The persisted pin list. First run (key absent, null) seeds the five standard folders;
@@ -921,9 +954,13 @@ namespace KillerShell.Controls
             while (d != null)
             {
                 if (d is ListBoxItem lbi) return lbi.DataContext as T;
+#if NET48 || WINDOWS
                 d = d is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
                     ? System.Windows.Media.VisualTreeHelper.GetParent(d)
                     : LogicalTreeHelper.GetParent(d);
+#else
+                d = System.Windows.Media.VisualTreeHelper.GetParent(d) ?? LogicalTreeHelper.GetParent(d);
+#endif
             }
             return null;
         }
@@ -1121,13 +1158,13 @@ namespace KillerShell.Controls
 
         // FindDescendant takes the FIRST match of a type, and a ScrollViewer has two scrollbars,
         // so the orientation has to be checked rather than assumed.
-        private static System.Windows.Controls.Primitives.ScrollBar? FindHorizontalBar(DependencyObject root)
+        private static ScrollBar? FindHorizontalBar(DependencyObject root)
         {
             int n = System.Windows.Media.VisualTreeHelper.GetChildrenCount(root);
             for (int i = 0; i < n; i++)
             {
                 var c = System.Windows.Media.VisualTreeHelper.GetChild(root, i);
-                if (c is System.Windows.Controls.Primitives.ScrollBar sb &&
+                if (c is ScrollBar sb &&
                     sb.Orientation == Orientation.Horizontal) return sb;
                 var deeper = FindHorizontalBar(c);
                 if (deeper != null) return deeper;
@@ -1181,9 +1218,13 @@ namespace KillerShell.Controls
             while (d != null)
             {
                 if (d is TreeViewItem tvi) return tvi.DataContext as FolderNode;
+#if NET48 || WINDOWS
                 d = d is System.Windows.Media.Visual or System.Windows.Media.Media3D.Visual3D
                     ? System.Windows.Media.VisualTreeHelper.GetParent(d)
                     : LogicalTreeHelper.GetParent(d);
+#else
+                d = System.Windows.Media.VisualTreeHelper.GetParent(d) ?? LogicalTreeHelper.GetParent(d);
+#endif
             }
             return null;
         }
@@ -1492,7 +1533,7 @@ namespace KillerShell.Controls
         {
             // F4 or Alt+Down drops the recent locations, as in Explorer's address bar, since the
             // chevron is not a tab stop.
-            if (e.Key == Key.F4 || (e.Key == Key.System && e.SystemKey == Key.Down))
+            if (e.Key == Key.F4 || (e.SystemKey == Key.Down && Keyboard.Modifiers.HasFlag(ModifierKeys.Alt)))
             {
                 e.Handled = true;
                 OpenRecentsFromKeyboard();
@@ -2057,11 +2098,20 @@ namespace KillerShell.Controls
             int ht = HitTestEdge(e.GetPosition(this));
             if (ht == 0) return;
             e.Handled = true;
+#if NET48 || WINDOWS
             SendMessage(new System.Windows.Interop.WindowInteropHelper(this).Handle,
                         WM_NCLBUTTONDOWN, new IntPtr(ht), IntPtr.Zero);
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "SendMessageW")]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+#else
+            DragEdge(ht switch
+            {
+                HTLEFT => WindowEdge.West, HTRIGHT => WindowEdge.East, HTTOP => WindowEdge.North, HTBOTTOM => WindowEdge.South,
+                HTTOPLEFT => WindowEdge.NorthWest, HTTOPRIGHT => WindowEdge.NorthEast, HTBOTTOMLEFT => WindowEdge.SouthWest, _ => WindowEdge.SouthEast,
+            });
+        }
+#endif
     }
 }

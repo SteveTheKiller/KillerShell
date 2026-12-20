@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Navigation;
@@ -88,7 +89,7 @@ namespace KillerShell.Shell
             AfterWindowStateChanged();
         }
 
-        private static void SetMaximizeGlyph(System.Windows.Controls.Button button, string glyph)
+        private static void SetMaximizeGlyph(Button button, string glyph)
         {
             if (button.Content is null or string) { button.Content = glyph; return; }
             if (button.Content is DependencyObject root) SetGlyphText(root, glyph);
