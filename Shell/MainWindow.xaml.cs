@@ -1559,10 +1559,11 @@ namespace KillerShell.Shell
                      || (e.Key == System.Windows.Input.Key.System
                          && e.SystemKey == System.Windows.Input.Key.Enter))
             {
-                // Let open dropdowns, the date box, the filter box, and the address bar handle
-                // Enter themselves, otherwise the window preview handler runs a search before
-                // their ordinary KeyDown handlers ever receive the key.
+                // Let open dropdowns, the date box, the filter box, the address bar and the footer's
+                // links handle Enter themselves, otherwise the window preview handler runs a search
+                // before their ordinary KeyDown handlers ever receive the key.
                 if (e.OriginalSource is ComboBoxItem ||
+                    (e.OriginalSource is DependencyObject source && KillerFamily.Controls.FooterLink.GetIsLink(source)) ||
                     (e.OriginalSource is ComboBox cb && cb.IsDropDownOpen) ||
                     e.OriginalSource is System.Windows.Controls.Primitives.DatePickerTextBox ||
                     ReferenceEquals(e.OriginalSource, Pane.ResultFilterBox) ||

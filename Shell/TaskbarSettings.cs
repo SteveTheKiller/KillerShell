@@ -104,7 +104,7 @@ namespace KillerShell.Shell
             });
             Saves(dlg.DesktopBox, on => App.SetSetting(Desks.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
-            Saves(dlg.TaskbarNames, on => App.SetSetting(BarShape.NamesSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarNames, on => SaveShape(dlg, BarShape.NamesSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));

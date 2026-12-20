@@ -50,7 +50,7 @@ public static class TaskbarSettingsScenario
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
         string[] changed = [Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
-                BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"),
+                BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"), BarShape.NameOn(BarShape.NamesSetting, "one"),
                 BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting,
                 Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting, .. UntilAsked,
                 BarShape.OrderSetting, BarShape.DockSetting, BarShape.NameOn(BarShape.OrderSetting, "one"), BarShape.NameOn(BarShape.DockSetting, "one")];
@@ -210,7 +210,8 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarEdge.SelectedIndex = 3;
                 dialog.TaskbarSize.Value = 40;
                 dialog.TaskbarAutoHide.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
-                Assert.Equal((new BarShape(BarEdge.Right, 40), new BarShape(BarEdge.Top, 64, Hides: true)),
+                dialog.TaskbarNames.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
+                Assert.Equal((new BarShape(BarEdge.Right, 40) { Names = false }, new BarShape(BarEdge.Top, 64, Hides: true)),
                     (BarShape.Read(App.GetSetting, "one"), BarShape.Read(App.GetSetting, "two")));
                 dialog.BarLookTab.IsChecked = true;
                 dialog.UpdateLayout();

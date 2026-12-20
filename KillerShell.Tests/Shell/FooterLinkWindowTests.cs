@@ -44,8 +44,18 @@ public static class FooterLinkScenario
         closer.Stop();
         Assert.True(asked, "PORTABLE did not open the install window.");
 
-        Click(window, "VersionLabel");
+        // Enter on a link is the link's: the window sees the key first, and Enter nearly everywhere else starts a search.
+        var version = (TextBlock)window.FindName("VersionLabel");
+        Assert.False(Enter(UIElement.PreviewKeyDownEvent), "The window took Enter from the version link.");
+        Assert.True(Enter(UIElement.KeyDownEvent), "Enter did nothing on the version link.");
         Assert.Equal(Visibility.Visible, ((FrameworkElement)window.FindName("AboutOverlay")).Visibility);
+
+        bool Enter(RoutedEvent which)
+        {
+            var key = new System.Windows.Input.KeyEventArgs(System.Windows.Input.Keyboard.PrimaryDevice, PresentationSource.FromVisual(version)!, 0, System.Windows.Input.Key.Enter) { RoutedEvent = which };
+            version.RaiseEvent(key);
+            return key.Handled;
+        }
     }
 
     private static void Click(Window window, string name)
