@@ -16,7 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
 - The footer's links work from the keyboard, with Tab and Enter.
 - In the file list and the file and folder pickers, a long name ends in "..." instead of being cut off, and letters such as g and j show whole. The pickers' icon view shows names on two lines.
-- In right-to-left languages, a long tab title or file name shows its beginning instead of its end.
+- In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles, drive letters in the file picker and the quotes around a name in About keep their order.
 - Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
 - The app icon in a dialog's title bar sits evenly in the corner.
 

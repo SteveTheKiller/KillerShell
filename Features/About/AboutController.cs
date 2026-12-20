@@ -63,6 +63,7 @@ namespace KillerShell.Features.About
         partial void AfterUpdateHandoff(bool started);
 
         private readonly IAboutHost _host;
+        private readonly IAboutUpdateOperations _updates;
 
         /// <summary>Tag of the newer release found by the check, null when there is nothing to
         /// install.</summary>
@@ -76,7 +77,11 @@ namespace KillerShell.Features.About
         private static bool _startupCheckStarted;
         private bool _updating;
 
-        internal AboutController(IAboutHost host) => _host = host;
+        internal AboutController(IAboutHost host, IAboutUpdateOperations? updates = null)
+        {
+            _host = host;
+            _updates = updates ?? SystemAboutUpdateOperations.Instance;
+        }
 
         /// <summary>Reads the running exe's signature. WinVerifyTrust checks revocation over the network,
         /// which a firewall that drops that traffic can stall for many seconds. Tests replace it.</summary>
@@ -120,7 +125,7 @@ namespace KillerShell.Features.About
             SkipStartupCheck(ref skip);
             if (_startupCheckStarted || skip || !StartupCheckEnabled) return;
             _startupCheckStarted = true;
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -148,8 +153,8 @@ namespace KillerShell.Features.About
 
             // Only the quoted alias goes here; the prefix and the surrounding hyperlink live in the
             // XAML. 0x201C / 0x201D are the curly quotes, built from codepoints so this line adds no
-            // non-ASCII bytes to the source.
-            _host.Alias        = (char)0x201C + AppInfo.AkaName + (char)0x201D;
+            // non-ASCII bytes to the source. Marked, so a right-to-left window keeps a quote at each end.
+            _host.Alias        = BidiText.LeftToRight((char)0x201C + AppInfo.AkaName + (char)0x201D)!;
             _host.AliasVisible = false;
             _host.Publisher    = _host.Loc("Str_About_Computing");
             _host.Thumbprint   = _host.Loc("Str_About_Computing");
@@ -192,6 +197,11 @@ namespace KillerShell.Features.About
 
         private void ShowSignature(bool sigValid, string subject, string thumb)
         {
+#if !NET48 && !WINDOWS
+            // A Linux program carries no signature to read the publisher from, so the card names them itself.
+            _host.Publisher = AppInfo.SignerName;
+            _host.AliasVisible = true;
+#else
             AdjustSignature(ref sigValid, ref subject, ref thumb);
             _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
 
@@ -202,6 +212,7 @@ namespace KillerShell.Features.About
             string shownThumb = thumb;
             ShownValue(ref shownThumb);
             _host.Thumbprint = shownThumb;
+#endif
         }
 
         /// <summary>Opens the release page for the running version.</summary>
@@ -210,7 +221,7 @@ namespace KillerShell.Features.About
         /// <summary>Shows the update button if a newer release exists. Silent when offline.</summary>
         private async void CheckForUpdate()
         {
-            var tag = await UpdateService.CheckAsync(AppInfo.AssemblyVersion);
+            var tag = await _updates.CheckAsync(AppInfo.AssemblyVersion);
             if (tag is null || _updating) return;
 
             _updateTag          = tag;
@@ -249,7 +260,7 @@ namespace KillerShell.Features.About
             string? newExe;
             try
             {
-                newExe = await UpdateService.DownloadAsync(tag!);
+                newExe = await _updates.DownloadAsync(tag!);
             }
             catch (UpdateVerificationException ex)
             {
@@ -291,7 +302,7 @@ namespace KillerShell.Features.About
             // Off the UI thread: the machine path waits while the elevated helper hashes, stages and
             // verifies the release, which takes seconds.
             string version = tag!.TrimStart('v', 'V');
-            try { await System.Threading.Tasks.Task.Run(() => UpdateService.StartSwap(newExe, version)); }
+            try { await System.Threading.Tasks.Task.Run(() => _updates.StartSwap(newExe, version)); }
             catch (Exception ex)
             {
                 AfterUpdateHandoff(false);
