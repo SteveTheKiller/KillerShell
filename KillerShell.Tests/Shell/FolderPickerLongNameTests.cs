@@ -137,7 +137,7 @@ public static class FolderPickerLongNameScenario
 
     private static void Check(TextBlock name, FlowDirection window, string where)
     {
-        var expected = name.Text.Contains("تقرير") ? window : FlowDirection.LeftToRight;
+        var expected = name.Text.Contains("تقرير") ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
         Assert.True(name.FlowDirection == expected, $"{where}, {window}: \"{name.Text}\" reads {name.FlowDirection}");
         // The row it sits in, or its own panel for the line beside the buttons: a panel stacked sideways grows
         // with the name, so measuring only that would miss a name the row cuts off.
