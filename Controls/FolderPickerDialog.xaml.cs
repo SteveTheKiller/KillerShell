@@ -303,9 +303,7 @@ namespace KillerShell
         private void ApplyView()
         {
             Resources["PickerIconSize"] = (double)_pickerIconSize;
-            Resources["PickerIconContentWidth"] = (double)Math.Max(84, _pickerIconSize + 24);
             Resources["PickerIconTileWidth"] = (double)Math.Max(96, _pickerIconSize + 36);
-            Resources["PickerIconTileHeight"] = (double)(_pickerIconSize + 44);
             switch (_viewMode)
             {
                 case 1:  // icons: grid, wraps across, scrolls down
