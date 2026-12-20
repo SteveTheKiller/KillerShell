@@ -215,9 +215,9 @@ public static class MenuBarEditorSlideScenario
         pane.Tabs.Add(tab);
         var report = new System.Collections.Generic.List<string>();
 
-        // Alt+M the way a person presses it: the document focused, tabs on top and along the bottom. One dispatcher
-        // turn after the key the bar must still be visible, partly open and held by a running height animation; a
-        // snap shows up as a bar already collapsed or set straight to its end height. The folder bar is the control.
+        // Alt+M the way a person presses it: the document focused, tabs on top and along the bottom. Some frame has to
+        // draw the bar partly open; a snap goes straight from one end to the other. The folder bar is the control. The
+        // frames are what counts, because a busy PC can take longer than the whole slide to reach any one moment in it.
         void Settle(int ms)
         {
             var clock = System.Diagnostics.Stopwatch.StartNew();
@@ -226,14 +226,14 @@ public static class MenuBarEditorSlideScenario
 
         string Check(string what, FrameworkElement row, bool hidden)
         {
+            var heights = new System.Collections.Generic.List<double>();
+            void Frame(object? sender, EventArgs e) => heights.Add(row.Visibility == Visibility.Visible ? row.Height : 0);
+            CompositionTarget.Rendering += Frame;
             window.SetMenuBar(pane, hidden, animate: true, persist: false);
-            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.Background);
-            // A show starts at 0, so the height says nothing yet; a hide must not have dropped to 0 already.
-            bool moving = row.HasAnimatedProperties && row.Visibility == Visibility.Visible && (!hidden || row.Height > 0.5);
-            string line = $"{what} {(hidden ? "hide" : "show")}: animated {row.HasAnimatedProperties}, "
-                        + $"{row.Visibility}, height {row.Height:0.#}" + (moving ? "" : "  <-- snapped");
             Settle(500);
-            return line;
+            CompositionTarget.Rendering -= Frame;
+            bool moving = heights.Any(height => height is > 0.01 and < 32.9);   // a snap has only 0 and the full 33
+            return $"{what} {(hidden ? "hide" : "show")}: " + string.Join(" ", heights.Select(height => height.ToString("0.#"))) + (moving ? "" : "  <-- snapped");
         }
 
         foreach (bool bottom in new[] { false, true })

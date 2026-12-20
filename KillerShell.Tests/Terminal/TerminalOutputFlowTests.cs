@@ -21,7 +21,18 @@ public sealed class TerminalOutputFlowTests
 
 internal static class RuntimeComponentProcess
 {
+    // One at a time. Two at once take the keyboard from each other, and an open menu or search box closes when its
+    // window loses it, as it should.
+    private static readonly System.Threading.SemaphoreSlim Turn = new(1);
+
     internal static async Task Run(string scenario, int timeoutMilliseconds = 60000)
+    {
+        await Turn.WaitAsync();
+        try { await RunNow(scenario, timeoutMilliseconds); }
+        finally { Turn.Release(); }
+    }
+
+    private static async Task RunNow(string scenario, int timeoutMilliseconds)
     {
         string assembly = typeof(TerminalOutputFlowTests).Assembly.Location.Replace("'", "''");
         string application = typeof(TerminalControl).Assembly.Location.Replace("'", "''");
