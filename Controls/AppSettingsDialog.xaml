@@ -452,6 +452,18 @@
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <Border Style="{StaticResource SettingsRule}"/>
+                            <!-- The menu beside the bar, or in the middle of the screen (Desktop/LauncherCenter.cs). -->
+                            <Grid Margin="4,4,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8A9;"/>
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_MenuPlace}" Foreground="{DynamicResource TextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="TaskbarMenuPlace" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_MenuPlace}"/>
+                            </Grid>
                             <CheckBox x:Name="TaskbarWinKey" icons:AppSettingsDialog.TabGlyph="&#xE71D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_WinKey}" TextWrapping="Wrap"/>
                             </CheckBox>

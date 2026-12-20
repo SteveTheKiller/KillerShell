@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Terbaru</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Disematkan</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Klik kanan aplikasi untuk menyematkannya di sini.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Cari aplikasi, file, dan pengaturan, atau hitung sesuatu</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Jendela yang terbuka</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">File terbaru</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Semua aplikasi</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menu KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Di samping bilah tugas</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Di tengah layar</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Sematkan ke peluncur</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Lepas sematan dari peluncur</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Gaya jam</sys:String>

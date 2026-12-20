@@ -685,6 +685,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Recenti</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Aggiunte</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Fai clic con il pulsante destro del mouse su un'app per aggiungerla qui.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Cerca app, file e impostazioni, o fai un calcolo</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Finestre aperte</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">File recenti</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Tutte le app</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menu di KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Accanto alla barra delle applicazioni</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Al centro dello schermo</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Aggiungi al launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Rimuovi dal launcher</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Stile dell’orologio</sys:String>

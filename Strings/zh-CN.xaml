@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">最近使用</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">已固定</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">右键单击应用即可将其固定到此处。</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">搜索应用、文件和设置，或进行计算</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">打开的窗口</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">最近的文件</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">所有应用</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell 菜单</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">任务栏旁</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">屏幕中央</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">固定到启动器</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">从启动器取消固定</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">时钟样式</sys:String>

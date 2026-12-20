@@ -703,6 +703,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Нещодавні</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Закріплені</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Щоб закріпити програму тут, клацніть її правою кнопкою миші.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Пошук програм, файлів і параметрів або обчислення</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Відкриті вікна</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Нещодавні файли</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Усі програми</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Меню KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Поруч із панеллю завдань</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">У центрі екрана</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Закріпити в лаунчері</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від лаунчера</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль годинника</sys:String>

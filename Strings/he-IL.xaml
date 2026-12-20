@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">אחרונות</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">מוצמדות</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">לחיצה ימנית על אפליקציה מאפשרת להצמיד אותה לכאן.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">חיפוש אפליקציות, קבצים והגדרות, או חישוב</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">חלונות פתוחים</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">קבצים אחרונים</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">כל האפליקציות</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">התפריט של KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">ליד שורת המשימות</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">במרכז המסך</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">הצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">סגנון השעון</sys:String>

@@ -33,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 
 ### Added
+- The KillerShell menu can open in the center of the screen, about half its width, with your open windows, pinned apps and recent files. Type to find apps, files, settings and commands, or to work out a sum, which Enter copies. Settings has the choice on the Taskbar tab.
 - The Windows settings have a Windows Update category: check for updates, install all of them or one at a time, restart when one needs it, and see what was installed before. Pausing updates and changing the active hours open the right page of Windows Settings.
 - The Windows settings have new pages for notifications, storage, this PC's name and hardware, printers and installed apps with uninstall, and one that shows whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
 - The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in Settings, for all monitors or each one.

@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">সাম্প্রতিক</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">পিন করা</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">কোনো অ্যাপ এখানে পিন করতে সেটিতে ডান-ক্লিক করুন।</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">অ্যাপ, ফাইল ও সেটিংস খুঁজুন, অথবা হিসাব করুন</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">খোলা উইন্ডো</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">সাম্প্রতিক ফাইল</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">সব অ্যাপ</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell মেনু</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">টাস্কবারের পাশে</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">স্ক্রিনের মাঝখানে</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">লঞ্চারে পিন করুন</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">লঞ্চার থেকে আনপিন করুন</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">ঘড়ির ধরন</sys:String>

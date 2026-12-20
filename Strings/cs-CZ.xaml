@@ -612,6 +612,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Poslední</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Připnuté</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Aplikaci sem připnete kliknutím pravým tlačítkem.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Hledejte aplikace, soubory a nastavení, nebo počítejte</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Otevřená okna</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Poslední soubory</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Všechny aplikace</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Nabídka KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">U hlavního panelu</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Uprostřed obrazovky</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Připnout do spouštěče</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Odepnout ze spouštěče</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Styl hodin</sys:String>

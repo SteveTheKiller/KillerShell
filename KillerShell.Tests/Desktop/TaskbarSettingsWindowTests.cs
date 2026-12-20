@@ -186,6 +186,9 @@ public static class TaskbarSettingsScenario
                 Assert.Equal((false, false), (dialog.TaskbarWinKey.IsChecked, dialog.TaskbarWinR.IsChecked));   // Windows keeps its keys until asked
                 Saves(dialog.TaskbarWinKey, () => App.GetSetting(WinKeys.MenuSetting) == "1");
                 Saves(dialog.TaskbarWinR, () => App.GetSetting(WinKeys.RunSetting) == "1");
+                Assert.Equal((0, 2), (dialog.TaskbarMenuPlace.SelectedIndex, dialog.TaskbarMenuPlace.Items.Count));   // beside the taskbar until asked
+                dialog.TaskbarMenuPlace.SelectedIndex = 1;
+                Assert.Equal(KillerSearch.Center, App.GetSetting(KillerSearch.PlaceSetting));
                 Saves(dialog.TaskbarAllWindows,() => App.GetSetting(BarScreens.AllWindowsSetting) == "1");
 
                 // A shape for each monitor. The bars on "three" and "one" are ticked now, and the first of those is picked.

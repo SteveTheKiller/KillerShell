@@ -19,7 +19,7 @@ namespace KillerShell.Desktop
     {
         private const int GetIcon = 0x7F, AnswerWithin = 500;
 
-        private readonly BlockingCollection<(IntPtr Window, TaskApp App, int Pixels, Action<ImageSource?> Found)> _wanted = [];
+        private readonly BlockingCollection<(Func<ImageSource?> Look, Action<ImageSource?> Found)> _wanted = [];
 
         internal WindowIcons()
         {
@@ -27,10 +27,10 @@ namespace KillerShell.Desktop
             {
                 // One window's broken icon must not end the thread, or the process with it: the
                 // button keeps its placeholder and the next window still gets asked.
-                foreach (var (window, app, pixels, found) in _wanted.GetConsumingEnumerable())
+                foreach (var (look, found) in _wanted.GetConsumingEnumerable())
                 {
                     ImageSource? icon = null;
-                    try { icon = window == IntPtr.Zero || IsStoreFrame(window) && app.Known ? OfApp(app, pixels) : Find(window, pixels); }
+                    try { icon = look(); }
                     catch (Exception) { }
                     try { found(icon); }
                     catch (Exception) { }
@@ -41,7 +41,11 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>A window's icon, or with no window its program's. <paramref name="found"/> is called on the icon thread.</summary>
-        internal void Ask(IntPtr window, TaskApp app, int pixels, Action<ImageSource?> found) => _wanted.Add((window, app, pixels, found));
+        internal void Ask(IntPtr window, TaskApp app, int pixels, Action<ImageSource?> found)
+            => _wanted.Add((() => window == IntPtr.Zero || IsStoreFrame(window) && app.Known ? OfApp(app, pixels) : Find(window, pixels), found));
+
+        /// <summary>A file's icon, or a small picture of it for a photo, as the file list has it.</summary>
+        internal void AskFile(string file, int pixels, Action<ImageSource?> found) => _wanted.Add((() => IconCache.For(file, pixels), found));
 
         public void Dispose() => _wanted.CompleteAdding();
 

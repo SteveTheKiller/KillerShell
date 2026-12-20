@@ -703,6 +703,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Legutóbbiak</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Rögzítettek</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Ide rögzítéshez kattintson a jobb gombbal egy alkalmazásra.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Alkalmazások, fájlok és beállítások keresése, vagy számolás</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Megnyitott ablakok</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Legutóbbi fájlok</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Minden alkalmazás</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">A KillerShell menüje</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">A tálca mellett</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">A képernyő közepén</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Rögzítés az indítóba</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Rögzítés feloldása az indítóból</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Óra stílusa</sys:String>

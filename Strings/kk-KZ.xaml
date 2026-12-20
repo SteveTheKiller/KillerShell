@@ -687,6 +687,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Соңғылары</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Бекітілгендер</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Қолданбаны осында бекіту үшін оны тінтуірдің оң жақ түймесімен басыңыз.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Қолданбаларды, файлдарды және параметрлерді іздеу немесе есептеу</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Ашық терезелер</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Соңғы файлдар</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Барлық қолданбалар</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell мәзірі</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Тапсырмалар тақтасының жанында</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Экранның ортасында</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Іске қосқышқа бекіту</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Іске қосқыштан босату</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Сағат стилі</sys:String>

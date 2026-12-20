@@ -87,6 +87,8 @@
                                     <Image Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock Text="{Binding Glyph}" FontSize="16" Style="{StaticResource LauncherGlyph}"/>
                                 </Grid>
+                                <TextBlock x:Name="detail" DockPanel.Dock="Right" Text="{Binding Detail}" MaxWidth="280" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"
+                                           Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                 <TextBlock Text="{Binding Label}" FontFamily="{DynamicResource UiFont}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </DockPanel>
                         </Grid>
@@ -95,8 +97,12 @@
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                         </Trigger>
+                        <DataTrigger Binding="{Binding Detail}" Value="">
+                            <Setter TargetName="detail" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

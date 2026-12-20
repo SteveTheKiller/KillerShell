@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Récentes</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Épinglées</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Cliquez avec le bouton droit sur une application pour l'épingler ici.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Rechercher des applications, fichiers et paramètres, ou calculer</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Fenêtres ouvertes</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Fichiers récents</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Toutes les applications</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menu KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">À côté de la barre des tâches</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Au centre de l'écran</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Épingler au lanceur</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Détacher du lanceur</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Style de l’horloge</sys:String>

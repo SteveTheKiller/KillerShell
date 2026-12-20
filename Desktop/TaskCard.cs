@@ -59,6 +59,9 @@ namespace KillerShell.Desktop
             });
         }
 
+        /// <summary>Opens a file in the program Windows has for it.</summary>
+        internal static void OpenFile(string file) => DeskCommands.OffTheBeat(() => TryStart(file));
+
         /// <summary>Windows asks before it starts one, and no is an answer.</summary>
         internal static void StartAsAdministrator(string file) => DeskCommands.OffTheBeat(() => TryStart(file, "runas"));
 

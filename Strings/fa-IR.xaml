@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">اخیر</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">سنجاق‌شده</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">برای سنجاق کردن یک برنامه در اینجا، روی آن راست‌کلیک کنید.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">برنامه‌ها، فایل‌ها و تنظیمات را جستجو کنید یا حساب کنید</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">پنجره‌های باز</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">فایل‌های اخیر</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">همه برنامه‌ها</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">منوی KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">کنار نوار وظیفه</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">وسط صفحه</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">سنجاق کردن به لانچر</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">برداشتن سنجاق از لانچر</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">سبک ساعت</sys:String>

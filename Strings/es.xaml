@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Recientes</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Ancladas</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Haz clic con el botón derecho en una aplicación para anclarla aquí.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Busca aplicaciones, archivos y ajustes, o haz cálculos</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Ventanas abiertas</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Archivos recientes</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Todas las aplicaciones</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menú de KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Junto a la barra de tareas</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">En el centro de la pantalla</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Anclar al lanzador</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Desanclar del lanzador</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Estilo del reloj</sys:String>

@@ -684,6 +684,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Gần đây</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Đã ghim</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Nhấp chuột phải vào một ứng dụng để ghim vào đây.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Tìm ứng dụng, tệp và cài đặt, hoặc làm phép tính</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Cửa sổ đang mở</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Tệp gần đây</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Tất cả ứng dụng</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menu KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Bên cạnh thanh tác vụ</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Giữa màn hình</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Ghim vào trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Kiểu đồng hồ</sys:String>

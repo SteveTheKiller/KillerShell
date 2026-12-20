@@ -23,7 +23,7 @@ namespace KillerShell.Desktop
     /// <summary>
     /// The KillerShell menu: every app on the computer, the pinned ones, KillerShell's own tools, and one box that
     /// searches them. The keyboard stays in the box while the arrows move through the list. What is listed and how it
-    /// ranks is LauncherList.
+    /// ranks is LauncherList. It opens beside the bar, or in the middle of the screen (LauncherCenter.cs).
     /// </summary>
     internal sealed partial class Launcher : Window
     {
@@ -48,11 +48,12 @@ namespace KillerShell.Desktop
         private IntPtr _before;
         private double _scale = 1;
 
-        internal Launcher(InstalledApps apps, Func<string, string?> saved, Action<string, string> save)
+        internal Launcher(InstalledApps apps, Func<string, string?> saved, Action<string, string> save, LauncherSources? sources = null)
         {
             _apps = apps;
             _saved = saved;
             _save = save;
+            _sources = sources ?? new LauncherSources();
             Title = "KillerShell";
             Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Desktop/LauncherStyles.xaml") });
             WindowStyle = WindowStyle.None;
@@ -116,20 +117,24 @@ namespace KillerShell.Desktop
             top.Children.Add(_box);
             var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(4) };
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
-            var left = new Grid { Width = ListWidth, Margin = new Thickness(4) };
+            var left = new Grid { Margin = new Thickness(4) };
             left.Children.Add(_list);
             var body = new DockPanel();
             DockPanel.SetDock(title, Dock.Top);
             DockPanel.SetDock(top, Dock.Top);
-            var list = Pane(left);
-            list.Margin = new Thickness(Gap, Gap, 0, Gap);
-            var tiles = Pane(right);
-            tiles.Margin = new Thickness(Gap);
-            DockPanel.SetDock(list, Dock.Left);
+            _listPane = Pane(left);
+            _tilePane = Pane(right);
+            _tilePane.Margin = new Thickness(Gap);
+            var panes = new Grid();
+            panes.ColumnDefinitions.Add(_listColumn);
+            panes.ColumnDefinitions.Add(_tileColumn);
+            System.Windows.Controls.Grid.SetColumn(_tilePane, 1);
+            panes.Children.Add(_listPane);
+            panes.Children.Add(_tilePane);
+            ShowPanes();
             body.Children.Add(title);
             body.Children.Add(top);
-            body.Children.Add(list);
-            body.Children.Add(tiles);
+            body.Children.Add(panes);
             KeyboardNavigation.SetTabNavigation(body, KeyboardNavigationMode.Cycle);
             KeyboardNavigation.SetTabIndex(_box, 0);
             KeyboardNavigation.SetTabIndex(_buttons, 1);
@@ -166,6 +171,8 @@ namespace KillerShell.Desktop
             // Alt+F4 puts it away. It is made once and opened again and again.
             Closing += (_, e) => { if (!_leaving) { e.Cancel = true; Dismiss(giveBack: true); } };
             _apps.Changed += () => Dispatcher.BeginInvoke(new Action(() => { if (IsUp) { ShowRows(); ShowTiles(); } }));
+            _seek.Tick += (_, _) => SeekFiles();
+            LookForRecentFiles();
 
             _handle = new WindowInteropHelper(this).EnsureHandle();
             DesktopNative.AddExtendedStyle(_handle, 0x80);   // no button of its own, and not in Alt+Tab
@@ -240,6 +247,7 @@ namespace KillerShell.Desktop
         internal void Toggle(Button button, BarShape shape)
         {
             if (IsUp) Dismiss(giveBack: true);
+            else if (Centers) OpenCenter(DesktopNative.ScreenOf(((BarWindow)GetWindow(button)).FullPlace));
             else Open(button, shape);
         }
 
@@ -253,16 +261,7 @@ namespace KillerShell.Desktop
         {
             var bar = ((BarWindow)GetWindow(button)).FullPlace;
             var screen = DesktopNative.ScreenOf(bar);
-            _before = DesktopNative.GetForegroundWindow();
-            _apps.Refresh();
-            _tools = Tools();
-            Fill();
-
-            // Onto the bar's screen first, so this window has that screen's scaling before it is measured.
-            if (!IsVisible) Show();
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
-            _scale = DesktopNative.ScaleOf(_handle);
-            DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
+            Prepare(screen, center: false);
             int gap = (int)Math.Round(Gap * _scale);
             int wide = Math.Min((int)Math.Round(Wide * _scale), screen.Width - 2 * gap - (shape.Upright ? bar.Width : 0));
             int high = Math.Min((int)Math.Round(High * _scale), screen.Height - 2 * gap - (shape.Upright ? 0 : bar.Height));
@@ -274,35 +273,56 @@ namespace KillerShell.Desktop
                 : Along((int)Math.Min(one.X, two.X), (int)Math.Max(one.X, two.X), wide, atEnd != mirrored, along.Left, along.Right, gap);
             int y = shape.Edge == BarEdge.Top ? bar.Bottom + gap : shape.Edge == BarEdge.Bottom ? bar.Top - gap - high
                 : Along((int)one.Y, (int)two.Y, high, atEnd, along.Top, along.Bottom, gap);
+            // A drawn shadow's room stays on the screen and off the bar.
+            var free = screen;
+            if (shape.Edge == BarEdge.Left) free.Left = bar.Right;
+            else if (shape.Edge == BarEdge.Right) free.Right = bar.Left;
+            else if (shape.Edge == BarEdge.Top) free.Top = bar.Bottom;
+            else free.Bottom = bar.Top;
+            // It rises out of the bar it belongs to, from whichever edge that is.
+            Appear(new DesktopNative.Rect { Left = x, Top = y, Right = x + wide, Bottom = y + high }, free, shape.Edge);
+        }
+
+        /// <summary>Fills the menu and puts it on the screen, unseen, so it has that screen's scaling before it is measured.</summary>
+        private void Prepare(DesktopNative.Rect screen, bool center)
+        {
+            _before = DesktopNative.GetForegroundWindow();
+            _center = center;
+            _allApps = false;
+            _apps.Refresh();
+            _tools = Tools();
+            if (!IsVisible) Show();
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
+            _scale = DesktopNative.ScaleOf(_handle);
+            DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
+            ShowPanes();
+            Fill();
+        }
+
+        /// <summary>Shows the menu in its place with the keyboard in the search box, sliding in from an edge.</summary>
+        private void Appear(DesktopNative.Rect place, DesktopNative.Rect free, BarEdge from)
+        {
             if (_ownFrame)
             {
                 // The same menu in the same place, with the shadow's room around it. Corners follow the theme.
                 _root.CornerRadius = new CornerRadius(Radius);
                 if (_root.Child is FrameworkElement layers) ClipCorners(layers);
-                int shade = (int)Math.Round(Shade * _scale);
-                // Its room stays on the screen and off the bar.
-                var free = screen;
-                if (shape.Edge == BarEdge.Left) free.Left = bar.Right;
-                else if (shape.Edge == BarEdge.Right) free.Right = bar.Left;
-                else if (shape.Edge == BarEdge.Top) free.Top = bar.Bottom;
-                else free.Bottom = bar.Top;
-                var (window, room) = ShadowRoom(new DesktopNative.Rect { Left = x, Top = y, Right = x + wide, Bottom = y + high }, shade, free);
+                DesktopNative.Rect room;
+                (place, room) = ShadowRoom(place, (int)Math.Round(Shade * _scale), free);
                 _root.Margin = new Thickness(room.Left / _scale, room.Top / _scale, room.Right / _scale, room.Bottom / _scale);
-                x = window.Left; y = window.Top; wide = window.Width; high = window.Height;
             }
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, place.Left, place.Top, place.Width, place.Height, 0x10);
             UpdateLayout();
             IsUp = true;
             DesktopNative.GiveKeyboardTo(_handle);
             _box.Focus();
-            // It rises out of the bar it belongs to, from whichever edge that is.
             _root.Opacity = 0;
             Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>   // once it is drawn
             {
                 if (!IsUp) return;
                 DesktopNative.Cloak(_handle, false);
                 const double rise = 16;
-                switch (shape.Edge)
+                switch (from)
                 {
                     case BarEdge.Left: Controls.Anim.SlideInX(_root, -rise); break;
                     case BarEdge.Right: Controls.Anim.SlideInX(_root, rise); break;
@@ -318,15 +338,18 @@ namespace KillerShell.Desktop
             if (!IsUp) return;
             IsUp = false;
             DesktopNative.Cloak(_handle, true);
+            StopSeeking();
             _list.ItemsSource = null;
             if (giveBack) DesktopNative.SetForegroundWindow(_before);
         }
 
         private void Fill()
         {
-            InputContentHost.SetHint(_box, Text("Str_Launcher_Search"));
-            AutomationProperties.SetName(_box, Text("Str_Launcher_Search"));
+            string search = Text(_center ? "Str_Launcher_SearchAll" : "Str_Launcher_Search");
+            InputContentHost.SetHint(_box, search);
+            AutomationProperties.SetName(_box, search);
             _buttons.Children.Clear();
+            if (_center) _buttons.Children.Add(TopButton("LauncherAllApps", 0xE71D, "Str_Launcher_AllApps", _ => ShowAllApps(!_allApps)));
             var run = TopButton("LauncherRun", 0xE7AC, "Str_Run_Tile", _ => ShowRun(""));
             if (_saved(WinKeys.RunSetting) == "1") run.ToolTip += " (Win+R)";
             _buttons.Children.Add(run);
@@ -344,10 +367,17 @@ namespace KillerShell.Desktop
             string query = _box.Text;
             var recent = LauncherList.Recent(_saved(LauncherList.RecentSetting));
             bool searching = !string.IsNullOrWhiteSpace(query);
+            StopSeeking();
+            if (_center)
+            {
+                ShowPanes();
+                ShowCenterRows(query, recent, searching);
+                return;
+            }
             var rows = searching ? LauncherList.Find(query, _apps.Now, _tools, recent).ToList()
                 : LauncherList.All(_apps.Now, recent, Text("Str_Launcher_Recent")).ToList();
             // Anything else may be a file, a folder or an address, which is what the Run box is for.
-            if (searching && rows.Count == 0) rows.Add(new LauncherRow(Text("Str_Run_Tile"), Tool: new LauncherTool("run", "", "", "", 0xE7AC, query)));
+            if (searching && rows.Count == 0) rows.Add(KillerSearch.RunRow(Text("Str_Run_Tile"), query));
             _list.ItemsSource = rows.Select(row => new Line(this, row)).ToList();
             if (rows.Count > 0) _list.ScrollIntoView(_list.Items[0]);
             if (searching) Select(0);
@@ -372,9 +402,11 @@ namespace KillerShell.Desktop
             if (e.Key == Key.Escape)
             {
                 if (_box.Text.Length > 0) { _box.Text = ""; _box.Focus(); }
+                else if (_allApps) ShowAllApps(false);
                 else Dismiss(giveBack: true);
                 return true;
             }
+            if (AtHome && MoveToTiles(e.Key)) return true;
             if (!_box.IsKeyboardFocused) return false;
             int page = Math.Max(1, (int)(_list.ActualHeight / 32) - 1);
             switch (e.Key)
@@ -411,21 +443,25 @@ namespace KillerShell.Desktop
             public LauncherRow Row => row;
             public string Name => row.Name;
             public string? Label => BidiText.Isolate(row.Name);
+            public string? Detail => row.Detail.Length == 0 ? "" : BidiText.Isolate(row.Detail);
             public bool Heading => row.Heading;
             public string Glyph => row.Tool == null ? "" : char.ConvertFromUtf32(row.Tool.Glyph);
             public ImageSource? Icon
             {
                 get
                 {
-                    if (_asked || row.App == null) return _icon;
+                    if (_asked || row.App == null && row.File.Length == 0) return _icon;
                     _asked = true;
-                    owner.FindIcon(row.App, RowIcon, found =>
-                    {
-                        _icon = found;
-                        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Icon)));
-                    });
+                    if (row.App != null) owner.FindIcon(row.App, RowIcon, Found);
+                    else owner.FindFileIcon(row.File, RowIcon, Found);
                     return _icon;
                 }
+            }
+
+            private void Found(ImageSource? found)
+            {
+                _icon = found;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Icon)));
             }
         }
 
@@ -441,18 +477,19 @@ namespace KillerShell.Desktop
         private void ShowTiles()
         {
             _right.Children.Clear();
+            if (_center) ShowWindowTiles();
             var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
                 .Select(pin => _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
-            _right.Children.Add(Heading("Str_Launcher_Pinned"));
+            var pinned = Group("Str_Launcher_Pinned");
             if (pins.Count == 0)
             {
                 var hint = new TextBlock { Text = Text("Str_Launcher_PinHint"), FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8, 4, 8, 8) };
                 hint.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
                 hint.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
-                _right.Children.Add(hint);
+                pinned.Children.Add(hint);
             }
             else
-                _right.Children.Add(Grid(pins.Select(app =>
+                pinned.Children.Add(Grid(pins.Select(app =>
                 {
                     var picture = new Image { Width = TileIcon, Height = TileIcon };
                     RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
@@ -470,6 +507,11 @@ namespace KillerShell.Desktop
                     };
                     return tile;
                 })));
+            if (_center)
+            {
+                ShowFileTiles();
+                return;   // the tools are along the top, and typing finds them
+            }
             _right.Children.Add(Heading("KillerShell"));
             _right.Children.Add(Grid(_tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))
                 .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
@@ -494,9 +536,9 @@ namespace KillerShell.Desktop
             _pressedApp = null;
         }
 
-        private static UniformGrid Grid(IEnumerable<Button> tiles)
+        private UniformGrid Grid(IEnumerable<Button> tiles)
         {
-            var grid = new UniformGrid { Columns = 3 };
+            var grid = new UniformGrid { Columns = _center ? _columns : 3 };
             foreach (var tile in tiles) grid.Children.Add(tile);
             return grid;
         }
@@ -590,8 +632,12 @@ namespace KillerShell.Desktop
 
         private void Open(LauncherRow row, bool asAdministrator = false)
         {
+            if (row.Tool?.Id == KillerSearch.Sum) { CopyAnswer(row.Tool.Arguments); return; }
             Dismiss(giveBack: false);
-            if (row.App is { } app)
+            if (row.File.Length > 0) TaskCard.OpenFile(row.File);
+            else if (row.Tool?.Id.StartsWith(KillerSearch.Power, StringComparison.Ordinal) == true)
+                Power.Do((PowerAction)Enum.Parse(typeof(PowerAction), row.Tool.Id.Substring(KillerSearch.Power.Length)));
+            else if (row.App is { } app)
             {
                 _save(LauncherList.RecentSetting, LauncherList.Remember(_saved(LauncherList.RecentSetting), app.Id));
                 if (asAdministrator && app.IsProgramFile) TaskCard.StartAsAdministrator(app.Target);

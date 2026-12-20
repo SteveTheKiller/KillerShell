@@ -687,6 +687,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Недавние</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Закрепленные</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Чтобы закрепить приложение здесь, щелкните его правой кнопкой мыши.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Поиск приложений, файлов и параметров или вычисления</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Открытые окна</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Недавние файлы</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Все приложения</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Меню KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Рядом с панелью задач</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">В центре экрана</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Закрепить в лаунчере</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Открепить от лаунчера</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль часов</sys:String>

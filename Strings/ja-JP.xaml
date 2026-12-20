@@ -612,6 +612,13 @@
     <sys:String x:Key="Str_Launcher_Recent">最近使ったアプリ</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">ピン留め済み</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">アプリを右クリックすると、ここにピン留めできます。</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">アプリ、ファイル、設定の検索や計算</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">開いているウィンドウ</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">最近使ったファイル</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">すべてのアプリ</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell のメニュー</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">タスク バーの横</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">画面の中央</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">ランチャーにピン留めする</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ランチャーからピン留めを外す</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">時計のスタイル</sys:String>

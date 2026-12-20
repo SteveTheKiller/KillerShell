@@ -57,6 +57,7 @@ namespace KillerShell.Shell
             dlg.TaskbarPartOn.Click += (_, _) => dlg.TaskbarParts.Move(1);
             dlg.TaskbarWhich.SelectionChanged += (_, _) => { if (!_showingTaskbarRows) SyncTaskbarRows(); };
 
+            Picks(dlg.TaskbarMenuPlace, KillerSearch.PlaceSetting, () => { });
             Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
             Picks(dlg.TaskbarDate, BarShape.DateSetting, () => { });
             Picks(dlg.TaskbarTime, BarShape.TimeSetting, () => { });
@@ -123,8 +124,11 @@ namespace KillerShell.Shell
         private void FillTaskbarChoices(Controls.AppSettingsDialog dlg)
         {
             foreach (var box in new[] { dlg.TaskbarEdge, dlg.TaskbarDock, dlg.TaskbarTheme, dlg.TaskbarDate, dlg.TaskbarTime,
-                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor })
+                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor, dlg.TaskbarMenuPlace })
                 box.Items.Clear();
+
+            dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuAtBar"), Tag = "" });
+            dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuCenter"), Tag = KillerSearch.Center });
 
             foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right })
                 dlg.TaskbarEdge.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_" + edge), Tag = edge });
@@ -281,6 +285,7 @@ namespace KillerShell.Shell
             dlg.TaskbarWinR.IsChecked = App.GetSetting(WinKeys.RunSetting) == "1";
 
             dlg.TaskbarNames.IsChecked = shape.Names;
+            Choose(dlg.TaskbarMenuPlace, App.GetSetting(KillerSearch.PlaceSetting));
             Choose(dlg.TaskbarTheme, App.GetSetting(BarAccent.ThemeSetting));
             Choose(dlg.TaskbarDate, shape.ClockDate);
             Choose(dlg.TaskbarTime, shape.ClockTime);

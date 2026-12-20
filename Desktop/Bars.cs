@@ -35,7 +35,7 @@ namespace KillerShell.Desktop
             _status = new TrayStatus();
             var apps = new InstalledApps();
             apps.Refresh();
-            _launcher = new Launcher(apps, App.GetSetting, App.SetSetting);
+            _launcher = new Launcher(apps, App.GetSetting, App.SetSetting, new LauncherSources(() => _windows.Windows, RecentFiles.Now, FileIndex.Find));
             _windows.Changed += ShowWindows;
             _keys = new KeyHook(answer => app.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
             {
@@ -146,6 +146,7 @@ namespace KillerShell.Desktop
         {
             if (Open.Count == 0) return;
             var here = DesktopNative.ScreenOf(DesktopNative.BoundsOf(DesktopNative.GetForegroundWindow()));
+            if (_launcher.ToggleCenter(here)) return;
             string chosen = BarScreens.ForMenu([.. Open.Select(bar => bar.ScreenId)],
                 main: DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id,
                 here: Open.FirstOrDefault(bar => DesktopNative.ScreenOf(bar.FullPlace).Equals(here))?.ScreenId);

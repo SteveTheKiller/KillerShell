@@ -34,10 +34,15 @@ namespace KillerShell.Desktop
     /// <summary>One of KillerShell's own tools, and what opens a window with it.</summary>
     internal sealed record LauncherTool(string Id, string Name, string English, string Keywords, int Glyph, string Arguments);
 
-    /// <summary>A row of the list: an app, a tool, or a heading with neither.</summary>
+    /// <summary>A row of the list: an app, a tool, a file, or a heading with none of them.</summary>
     internal sealed record LauncherRow(string Name, InstalledApp? App = null, LauncherTool? Tool = null)
     {
-        internal bool Heading => App == null && Tool == null;
+        internal string File { get; init; } = "";
+
+        /// <summary>Said quietly at the end of the row, as a file's folder is.</summary>
+        internal string Detail { get; init; } = "";
+
+        internal bool Heading => App == null && Tool == null && File.Length == 0;
     }
 
     /// <summary>What the KillerShell menu lists and how it ranks. Free of Windows calls and of WPF.</summary>

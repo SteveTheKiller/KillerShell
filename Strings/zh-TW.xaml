@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">最近使用</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">已釘選</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">在應用程式上按一下滑鼠右鍵，即可釘選到這裡。</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">搜尋應用程式、檔案和設定，或進行計算</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">開啟的視窗</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">最近的檔案</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">所有應用程式</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell 功能表</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">工作列旁</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">螢幕中央</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">釘選到啟動器</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">從啟動器取消釘選</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">時鐘樣式</sys:String>

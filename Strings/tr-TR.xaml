@@ -557,6 +557,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Son kullanılanlar</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Sabitlenenler</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Bir uygulamayı buraya sabitlemek için sağ tıklayın.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Uygulama, dosya ve ayar arayın ya da hesap yapın</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Açık pencereler</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Son dosyalar</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Tüm uygulamalar</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell menüsü</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Görev çubuğunun yanında</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Ekranın ortasında</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Başlatıcıya sabitle</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Başlatıcıdan kaldır</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Saat stili</sys:String>

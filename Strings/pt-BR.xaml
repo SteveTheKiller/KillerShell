@@ -703,6 +703,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Recentes</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Fixados</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Clique com o botão direito em um aplicativo para fixá-lo aqui.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Pesquise aplicativos, arquivos e configurações, ou faça contas</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Janelas abertas</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Arquivos recentes</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Todos os aplicativos</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">Menu do KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Ao lado da barra de tarefas</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">No centro da tela</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fixar no inicializador</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Desafixar do inicializador</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Estilo do relógio</sys:String>

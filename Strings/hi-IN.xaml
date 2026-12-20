@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">हाल के</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">पिन किए गए</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">किसी ऐप को यहाँ पिन करने के लिए उस पर राइट-क्लिक करें।</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">ऐप, फ़ाइलें और सेटिंग खोजें, या हिसाब करें</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">खुली विंडो</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">हाल की फ़ाइलें</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">सभी ऐप</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell मेनू</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">टास्कबार के पास</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">स्क्रीन के बीच में</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">लॉन्चर में पिन करें</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">लॉन्चर से अनपिन करें</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">घड़ी की शैली</sys:String>

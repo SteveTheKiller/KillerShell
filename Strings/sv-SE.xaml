@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Senaste</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Fästa</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Högerklicka på en app för att fästa den här.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Sök efter appar, filer och inställningar, eller räkna</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Öppna fönster</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Senaste filer</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Alla appar</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell-menyn</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Bredvid aktivitetsfältet</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Mitt på skärmen</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fäst i appstartaren</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Ta bort från appstartaren</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Klockstil</sys:String>

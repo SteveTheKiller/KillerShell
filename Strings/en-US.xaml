@@ -702,6 +702,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Recent</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Pinned</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Right-click an app to pin it here.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Search apps, files and settings, or do math</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Open windows</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Recent files</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">All apps</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell menu</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Beside the taskbar</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Center of the screen</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Pin to launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Unpin from launcher</sys:String>
     <!-- The taskbar clock's faces (Desktop/ClockFace.cs) -->

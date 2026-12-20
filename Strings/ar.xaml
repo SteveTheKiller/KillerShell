@@ -704,6 +704,13 @@
     <sys:String x:Key="Str_Launcher_Recent">الأخيرة</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">المثبتة</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">انقر بزر الماوس الأيمن فوق تطبيق لتثبيته هنا.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">ابحث عن التطبيقات والملفات والإعدادات، أو أجرِ عملية حسابية</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">النوافذ المفتوحة</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">الملفات الأخيرة</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">كل التطبيقات</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">قائمة KillerShell</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">بجانب شريط المهام</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">وسط الشاشة</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">تثبيت في المشغّل</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">إزالة التثبيت من المشغّل</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">نمط الساعة</sys:String>

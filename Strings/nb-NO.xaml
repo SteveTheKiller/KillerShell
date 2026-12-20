@@ -703,6 +703,13 @@
     <sys:String x:Key="Str_Launcher_Recent">Nylig brukt</sys:String>
     <sys:String x:Key="Str_Launcher_Pinned">Festet</sys:String>
     <sys:String x:Key="Str_Launcher_PinHint">Høyreklikk på en app for å feste den her.</sys:String>
+    <sys:String x:Key="Str_Launcher_SearchAll">Søk etter apper, filer og innstillinger, eller regn ut noe</sys:String>
+    <sys:String x:Key="Str_Launcher_Windows">Åpne vinduer</sys:String>
+    <sys:String x:Key="Str_Launcher_RecentFiles">Nylige filer</sys:String>
+    <sys:String x:Key="Str_Launcher_AllApps">Alle apper</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuPlace">KillerShell-menyen</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuAtBar">Ved siden av oppgavelinjen</sys:String>
+    <sys:String x:Key="Str_Taskbar_MenuCenter">Midt på skjermen</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fest til appstarteren</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Løsne fra appstarteren</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Klokkestil</sys:String>
