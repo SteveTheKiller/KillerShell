@@ -6,15 +6,24 @@ using System.Windows.Controls;
 namespace KillerShell.Tools
 {
     /// <summary>
-    /// PC Settings' pages: the Windows settings people change most. The dialog around them has a tab for each
-    /// (Controls/PcSettingsDialog.xaml), and this shows the one that is picked.
+    /// PC Settings' pages: the Windows settings people change most. The dialog around them has a tab for each group of
+    /// them (PcCategories.cs, Controls/PcSettingsDialog.xaml), and this shows the one that is picked.
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
         private const double PageInset = 16;
 
-        private readonly PcPage[] _pages = [new DisplayPage(), new SoundPage(), new WifiPage(), new BluetoothPage(), new NetworkPage(), new PowerPage(), new BackgroundPage(),
-            new InputPage(), new AccessPage(), new TimePage(), new StartupPage(), new DefaultAppsPage()];
+        private readonly PcPage[] _pages =
+        [
+            new DisplayPage(), new NightPage(), new SoundPage(), new PowerPage(), new NotificationsPage(), new StoragePage(), new AboutPage(),
+            new BluetoothPage(), new MousePage(), new KeyboardPage(), new PrintersPage(),
+            new WifiPage(), new NetworkPage(),
+            new BackgroundPage(), new ColorsPage(),
+            new InstalledAppsPage(), new DefaultAppsPage(), new StartupPage(),
+            new TimePage(), new AccessPage(),
+            new PrivacyPage(),
+            new UpdatePage(),
+        ];
         private readonly ScrollViewer _view;
         private readonly Grid _room = new(), _whole = new();
         private Window? _window;
@@ -62,7 +71,8 @@ namespace KillerShell.Tools
         /// <summary>Goes to a page by its id. One that doesn't exist leaves the window where it is.</summary>
         internal void Open(string id)
         {
-            int index = Array.FindIndex(_pages, page => string.Equals(page.Id, id, StringComparison.OrdinalIgnoreCase));
+            id = PcCategories.Page(id) ?? "";
+            int index = Array.FindIndex(_pages, page => page.Id == id);
             if (index < 0 || index == _index) return;
             _index = index;
             ShowPage();

@@ -1,0 +1,136 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+
+namespace KillerShell.Services
+{
+    /// <summary>An update Windows has for this PC. An optional one, such as a driver, waits to be asked for.</summary>
+    internal sealed record PcUpdate(string Id, string Title, bool Optional);
+
+    /// <summary>An update that was installed, or that failed to. <paramref name="Source"/> is the service it came from.</summary>
+    internal sealed record PastUpdate(string Title, DateTime When, bool Worked, string Source);
+
+    /// <param name="Managed">An organization decides where updates come from, or when.</param>
+    /// <param name="Blocked">An organization has taken updating out of the user's hands.</param>
+    internal sealed record UpdateState(DateTime? Checked, bool Restart, bool OtherProducts, bool Managed, bool Blocked, DateTime? PausedUntil, (int From, int To)? ActiveHours,
+        IReadOnlyList<PastUpdate> History);
+
+    internal interface IUpdateStore
+    {
+        UpdateState Read();
+        /// <summary>The updates there are, from Windows Update itself or from what this PC already knows. Null when Windows couldn't look.</summary>
+        IReadOnlyList<PcUpdate>? Find(bool online);
+        bool Install(IReadOnlyList<string> ids);
+        bool SetOtherProducts(bool on);
+    }
+
+    /// <summary>
+    /// Windows Update through the objects Windows documents for it. Looking needs no administrator; installing asks for one.
+    /// Pausing and the active hours can only be read here: the documented way to set them is an organization's policy, which
+    /// would leave the PC saying it is managed, so the page sends the user to Windows Settings for those two.
+    /// </summary>
+    internal sealed class WindowsUpdates : IUpdateStore
+    {
+        private const string Ours = "KillerShell", MicrosoftUpdate = "7971f918-a847-4430-9279-4a52d1efe18d", Store = "855e8a7c-ecb4-4ca3-b045-1dfa50104289";
+        private const string Waiting = "IsInstalled=0 and IsHidden=0";
+
+        private static dynamic Make(string name) => Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update." + name, true))!;
+
+        private static dynamic Searcher()
+        {
+            dynamic session = Make("Session");
+            session.ClientApplicationID = Ours;
+            return session.CreateUpdateSearcher();
+        }
+
+        public UpdateState Read()
+        {
+            using var settings = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings");
+            using var policy = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");
+            using var automatic = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU");
+            bool blocked = policy?.GetValue("SetDisableUXWUAccess") is 1;
+            return new(LastCheck(), (bool)Make("SystemInfo").RebootRequired, HasOtherProducts(),
+                blocked || policy?.GetValue("WUServer") is string || automatic?.GetValue("NoAutoUpdate") is 1, blocked,
+                PausedUntil(settings?.GetValue("PauseUpdatesExpiryTime") as string, DateTime.Now),
+                settings?.GetValue("ActiveHoursStart") is int from && settings.GetValue("ActiveHoursEnd") is int to ? (from, to) : null, Past());
+        }
+
+        private static DateTime? LastCheck() => Make("AutoUpdate").Results.LastSearchSuccessDate is DateTime when ? Local(when) : null;
+
+        private static bool HasOtherProducts()
+        {
+            foreach (dynamic service in Make("ServiceManager").Services)
+                if (string.Equals((string)service.ServiceID, MicrosoftUpdate, StringComparison.OrdinalIgnoreCase)) return (bool)service.IsRegisteredWithAU;
+            return false;
+        }
+
+        /// <summary>When a pause ends, or nothing when there is none or it has run out.</summary>
+        internal static DateTime? PausedUntil(string? stored, DateTime now)
+            => DateTime.TryParse(stored, CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal | DateTimeStyles.AssumeUniversal, out var end) && end.ToLocalTime() > now ? end.ToLocalTime() : null;
+
+        private static IReadOnlyList<PastUpdate> Past()
+        {
+            dynamic searcher = Searcher();
+            int count = Math.Min((int)searcher.GetTotalHistoryCount(), 300);   // enough to get past the Store's and the daily ones
+            if (count == 0) return [];
+            var past = new List<PastUpdate>();
+            foreach (dynamic one in searcher.QueryHistory(0, count))
+                if ((int)one.Operation == 1 && one.Title is string { Length: > 0 } title)
+                    past.Add(new(title, Local((DateTime)one.Date), (int)one.ResultCode is 2 or 3, one.ServiceID as string ?? ""));
+            return [.. Worth(past).Take(20)];
+        }
+
+        /// <summary>The history without the Store's apps, and with only the newest of the virus definitions that come every day.</summary>
+        internal static IEnumerable<PastUpdate> Worth(IEnumerable<PastUpdate> past)
+        {
+            bool definitions = false;
+            foreach (var one in past)
+            {
+                if (string.Equals(one.Source, Store, StringComparison.OrdinalIgnoreCase)) continue;
+                if (one.Title.Contains("KB2267602"))
+                {
+                    if (definitions) continue;
+                    definitions = true;
+                }
+                yield return one;
+            }
+        }
+
+        private static DateTime Local(DateTime utc) => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime();
+
+        public IReadOnlyList<PcUpdate>? Find(bool online)
+        {
+            try
+            {
+                dynamic searcher = Searcher();
+                searcher.Online = online;
+                var found = new List<PcUpdate>();
+                foreach (dynamic update in searcher.Search(Waiting).Updates) found.Add(new((string)update.Identity.UpdateID, (string)update.Title, (bool)update.BrowseOnly));
+                return found;
+            }
+            catch (COMException) { return null; }   // no connection, or the service is off
+        }
+
+        public bool Install(IReadOnlyList<string> ids) => AdminTask.Run(InstallScript(ids), minutes: 240);
+
+        /// <summary>Looks for the same updates again, since nothing found here may be handed to an administrator, and installs the ones whose ids were chosen.</summary>
+        internal static string InstallScript(IReadOnlyList<string> ids)
+            => "$s=New-Object -ComObject Microsoft.Update.Session;$s.ClientApplicationID='" + Ours + "';"
+                + "$want=@(" + string.Join(",", ids.Select(id => "'" + Guid.Parse(id).ToString("D") + "'")) + ");"
+                + "$pick=New-Object -ComObject Microsoft.Update.UpdateColl;"
+                + "foreach($u in $s.CreateUpdateSearcher().Search('" + Waiting + "').Updates){if($want -contains $u.Identity.UpdateID){if(-not $u.EulaAccepted){$u.AcceptEula()};[void]$pick.Add($u)}};"
+                + "if($pick.Count -eq 0){throw 'none'};"
+                + "$d=$s.CreateUpdateDownloader();$d.Updates=$pick;[void]$d.Download();"
+                + "$ready=New-Object -ComObject Microsoft.Update.UpdateColl;foreach($u in $pick){if($u.IsDownloaded){[void]$ready.Add($u)}};"
+                + "if($ready.Count -eq 0){throw 'download'};"
+                + "$i=$s.CreateUpdateInstaller();$i.Updates=$ready;$r=$i.Install();"
+                + "if($r.ResultCode -ne 2 -or $ready.Count -ne $pick.Count){throw 'install'}";
+
+        public bool SetOtherProducts(bool on)
+            => AdminTask.Run("$m=New-Object -ComObject Microsoft.Update.ServiceManager;$m.ClientApplicationID='" + Ours + "';"
+                + (on ? "[void]$m.AddService2('" + MicrosoftUpdate + "',7,'')" : "$m.RemoveService('" + MicrosoftUpdate + "')"));
+    }
+}

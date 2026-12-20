@@ -40,8 +40,6 @@ public static class BackgroundPageScenario
             string wide = Picture(folder, "wide picture.png", 640, 240, Colors.SteelBlue), square = Picture(folder, "square.png", 200, 200, Colors.Tomato);
             var windows = new TwoWallpapers(wide);
             BackgroundPage.Store = windows;
-            var modes = new ModesStandIn();
-            BackgroundPage.Modes = modes;
             using var fixture = new ShellWindowFixture();
             LayoutDirection.Install();
             var window = fixture.Window;
@@ -54,13 +52,6 @@ public static class BackgroundPageScenario
             ShellWindowFixture.PumpUntil(() => Box("BackgroundFit").SelectedItem != null);
             Assert.Equal(("All monitors", "Fill"), (PowerPageScenario.Chosen(Box("BackgroundScreen")), PowerPageScenario.Chosen(Box("BackgroundFit"))));
 
-            // Windows' own mix is shown while it is in use. Light or dark sets apps and Windows together, and the mix goes away.
-            Assert.Equal(["Light", "Dark", "Dark Windows, light apps"], Box("ColorMode").Items.Cast<ComboBoxItem>().Select(item => (string)item.Content));
-            Assert.Equal("Dark Windows, light apps", PowerPageScenario.Chosen(Box("ColorMode")));
-            Assert.Empty(modes.Set);
-            Box("ColorMode").SelectedIndex = 1;
-            ShellWindowFixture.PumpUntil(() => Box("ColorMode").Items.Count == 2 && PowerPageScenario.Chosen(Box("ColorMode")) == "Dark");
-            Assert.Equal([new ColorModes(true, true)], modes.Set);
             Assert.True(Says("wide picture.png"));
             Assert.Equal(0, windows.Changes);   // showing it changes nothing
 

@@ -31,6 +31,12 @@ public sealed class ToolSearchCatalogTests
     [InlineData("pc settings", "pcsettings")]
     [InlineData("control panel", "pcsettings")]
     [InlineData("power plan", "pcsettings")]
+    [InlineData("windows update", "pcsettings")]
+    [InlineData("uninstall", "pcsettings")]
+    [InlineData("printers", "pcsettings")]
+    [InlineData("storage", "storage")]
+    [InlineData("theme", "theme")]
+    [InlineData("about", "about")]
     [InlineData("dark mode", "theme")]
     public void TypingAToolsNameFindsItFirst(string query, string expected)
         => Assert.Equal(expected, ToolSearchCatalog.Find(query, English()).First().Id);

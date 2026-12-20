@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -22,22 +24,35 @@ namespace KillerShell.Controls
         /// <summary>The pane's corner is square under the first tab, which runs down into its side.</summary>
         public bool FirstTabOpen => (bool)GetValue(FirstTabOpenProperty);
 
+        private readonly Dictionary<PcCategory, (RadioButton Tab, WrapPanel Strip)> _categories = [];
+        private readonly Dictionary<string, RadioButton> _pageTabs = [];
+
+        /// <summary>A tab down the side for each category, and over the page a strip with that category's pages.</summary>
         private void BuildTabs()
         {
             RadioButton? before = null;
-            foreach (var page in Settings.Pages)
+            foreach (var category in PcCategories.All)
             {
-                var tab = new RadioButton { GroupName = "PcSettingsTabs", Style = (Style)FindResource("SettingsSideTab") };
-                tab.SetResourceReference(ContentControl.ContentProperty, page.NameKey);
-                tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, page.NameKey);
-                AppSettingsDialog.SetTabGlyph(tab, ((char)page.Glyph).ToString());
-                string id = page.Id;
+                var tab = Tab("SettingsSideTab", "PcSettingsTabs", category.NameKey, category.Glyph);
+                string open = category.Pages[0];   // or the page last open in it
+                var strip = new WrapPanel { Visibility = Visibility.Collapsed };
+                System.Windows.Automation.AutomationProperties.SetAutomationId(strip, "PcPages");
+                foreach (string id in category.Pages)
+                {
+                    var page = Settings.Pages.Single(one => one.Id == id);
+                    var pageTab = Tab("PcPageTab", "PcPages:" + category.NameKey, page.NameKey, page.Glyph);
+                    pageTab.Checked += (_, _) => { open = id; Settings.Open(id); };
+                    strip.Children.Add(pageTab);
+                    _pageTabs[id] = pageTab;
+                }
                 tab.Checked += (_, _) =>
                 {
-                    SetValue(FirstTabOpenProperty, Settings.Pages[0].Id == id);
-                    Settings.Open(id);
+                    SetValue(FirstTabOpenProperty, category == PcCategories.All[0]);
+                    if (!category.Pages.Contains(Settings.Page.Id)) Settings.Open(open);
                 };
                 SettingsTabs.Children.Add(tab);
+                PageTabs.Children.Add(strip);
+                _categories[category] = (tab, strip);
                 // Each tab's Tag is the tab above it, which drops this one's divider while that one is open.
                 tab.Tag = before;
                 before = tab;
@@ -46,13 +61,26 @@ namespace KillerShell.Controls
             ShowTab();
         }
 
-        private void ShowTab()
+        private RadioButton Tab(string style, string group, string nameKey, int glyph)
         {
-            for (int i = 0; i < Settings.Pages.Count; i++)
-                if (Settings.Pages[i] == Settings.Page) ((RadioButton)SettingsTabs.Children[i]).IsChecked = true;
+            var tab = new RadioButton { GroupName = group, Style = (Style)FindResource(style) };
+            tab.SetResourceReference(ContentControl.ContentProperty, nameKey);
+            tab.SetResourceReference(System.Windows.Automation.AutomationProperties.NameProperty, nameKey);
+            AppSettingsDialog.SetTabGlyph(tab, ((char)glyph).ToString());
+            return tab;
         }
 
-        private void Windows_Click(object sender, RoutedEventArgs e) => ShellOpen.Open("ms-settings:" + Settings.Page.WindowsPage);
+        private void ShowTab()
+        {
+            var now = PcCategories.Of(Settings.Page.Id);
+            // A category of one page needs no tabs of its own.
+            foreach (var pair in _categories)
+                pair.Value.Strip.Visibility = pair.Key == now && now.Pages.Length > 1 ? Visibility.Visible : Visibility.Collapsed;
+            _pageTabs[Settings.Page.Id].IsChecked = true;
+            _categories[now].Tab.IsChecked = true;
+        }
+
+        private void Windows_Click(object sender, RoutedEventArgs e) => PcPage.OpenWindows(Settings.Page.WindowsPage);
 
         internal PcSettingsDialog()
         {

@@ -23,9 +23,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Taskbar tab in App Settings is two shorter ones, Taskbar and Taskbar look, and the window is shorter too.
 - Clicking the taskbar clock shows this month's calendar with today marked.
 - A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
-- Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "SHREDDER (host PC)", and in This PC as "C on SHREDDER".
+- Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "OFFICE-PC (host PC)", and in This PC as "C on OFFICE-PC".
+- PC Settings groups its pages into eight categories down the left side, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 
 ### Added
+- PC Settings has a Windows Update category: check for updates, install all of them or one at a time, restart when one needs it, and see what was installed before. Pausing updates and changing the active hours open the right page of Windows Settings.
+- PC Settings has new pages for notifications, storage, this PC's name and hardware, printers and installed apps with uninstall, and one that shows whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
 - The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in App Settings, for all monitors or each one.
 - The taskbar's Bluetooth card lists your paired devices and whether each is connected. One click connects headphones or a speaker and moves the sound to it, and another disconnects it. The Sound card lists everything sound can play on, to switch with one click.
 - App Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.

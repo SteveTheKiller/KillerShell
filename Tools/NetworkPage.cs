@@ -26,6 +26,9 @@ namespace KillerShell.Tools
             var page = new StackPanel();
             page.Children.Add(_all);
             page.Children.Add(_none);
+            var vpn = WindowsButton("Vpn", "Str_Pc_OpenWindows", "network-vpn");
+            vpn.Content = "VPN";
+            page.Children.Add(Buttons(vpn));
             Children.Add(page);
             IsVisibleChanged += (_, _) =>
             {
@@ -37,7 +40,7 @@ namespace KillerShell.Tools
         }
 
         internal override string Id => "network";
-        internal override string NameKey => "Str_Perf_Network";
+        internal override string NameKey => "Str_Pc_Addresses";
         internal override int Glyph => 0xE968;
         internal override string WindowsPage => "network-status";
 

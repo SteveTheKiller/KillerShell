@@ -260,11 +260,26 @@ namespace KillerShell.Tools
             return field;
         }
 
+        private static readonly DataTemplate Wrapped = WrappedText();
+
+        private static DataTemplate WrappedText()
+        {
+            var text = new FrameworkElementFactory(typeof(TextBlock));
+            text.SetBinding(TextBlock.TextProperty, new Binding());
+            text.SetValue(TextBlock.TextWrappingProperty, TextWrapping.Wrap);
+            var template = new DataTemplate { VisualTree = text };
+            template.Seal();
+            return template;
+        }
+
         /// <param name="chosen">Hears which way the user wants it. The page checks the box once Windows agrees.</param>
         protected static CheckBox Check(string id, string key, Action<bool> chosen)
         {
             var check = new Controls.SwitchBox { Style = (Style)Application.Current.FindResource("ThemeCheck"), FontSize = 13, Margin = new Thickness(4, 4, 0, 4), HorizontalAlignment = HorizontalAlignment.Left };
             check.SetResourceReference(ContentControl.ContentProperty, key);
+            // Long words in a narrow window go on a second line, and the box stays on the first.
+            check.ContentTemplate = Wrapped;
+            check.VerticalContentAlignment = VerticalAlignment.Top;
             AutomationProperties.SetAutomationId(check, id);
             check.AddHandler(Controls.SwitchBox.AskedEvent, new RoutedEventHandler((_, _) => chosen(check.IsChecked != true)));
             return check;
@@ -311,12 +326,30 @@ namespace KillerShell.Tools
             return button;
         }
 
-        protected static StackPanel Buttons(params Button[] buttons)
+        /// <summary>Opens a page of Windows Settings, for what KillerShell leaves to it. Tests put their own here.</summary>
+        internal static Action<string> OpenWindows { get; set; } = page => ShellOpen.Open("ms-settings:" + page);
+
+        /// <summary>A button to a page of Windows Settings.</summary>
+        protected static Button WindowsButton(string id, string key, string page) => Action(id, key, () => OpenWindows(page));
+
+        /// <summary>Asks before something that can't be taken back. Tests put their own here.</summary>
+        internal static Func<Window?, string, string, bool> Confirm { get; set; } = (owner, question, button) =>
         {
-            var row = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 6, 0, 4) };
+            var dialog = new Controls.ConfirmDialog(question, "", button) { Owner = owner };
+            dialog.DefaultToCancel();
+            dialog.ShowDialog();
+            return dialog.Confirmed;
+        };
+
+        protected bool Agreed(string question, string buttonKey) => Confirm(Window.GetWindow(this), question, Loc(buttonKey));
+
+        /// <summary>Buttons side by side. Ones that don't fit, as in a language with longer words, go on a line of their own.</summary>
+        protected static WrapPanel Buttons(params Button[] buttons)
+        {
+            var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 2) };
             foreach (var button in buttons)
             {
-                if (row.Children.Count > 0) button.Margin = new Thickness(8, 0, 0, 0);
+                button.Margin = new Thickness(0, 2, 8, 2);
                 row.Children.Add(button);
             }
             return row;

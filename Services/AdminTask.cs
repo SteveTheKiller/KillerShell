@@ -11,7 +11,8 @@ namespace KillerShell.Services
     internal static class AdminTask
     {
         /// <summary>True when the script ran to its end. False when it failed or the user said no. Waits, so call it off the window's thread.</summary>
-        internal static bool Run(string script)
+        /// <param name="minutes">How long it may take, for the few that run longer than a setting does.</param>
+        internal static bool Run(string script, int minutes = 10)
         {
             script = "$ErrorActionPreference='Stop';try{" + script + ";exit 0}catch{exit 1}";
             try
@@ -20,14 +21,32 @@ namespace KillerShell.Services
                 if (Shell.MainWindow.IsElevated) start = ElevatedStart.PowerShell(script);
                 else
                 {
-                    start = ElevatedRelaunch.Info(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe"),
-                        ImmutablePowerShell.Arguments(script));
+                    start = ElevatedRelaunch.Info(PowerShell, ImmutablePowerShell.Arguments(script));
                     start.WindowStyle = ProcessWindowStyle.Hidden;
                 }
-                using var process = Process.Start(start);
-                return process != null && process.WaitForExit(600000) && process.ExitCode == 0;
+                return Finished(start, minutes);
             }
             catch (Exception error) when (error is Win32Exception or SecurityException or InvalidOperationException or IOException) { return false; }
+        }
+
+        /// <summary>The same for what the user's own account may do, with no question from Windows.</summary>
+        internal static bool RunAsUser(string script)
+        {
+            script = "$ErrorActionPreference='Stop';try{" + script + ";exit 0}catch{exit 1}";
+            try
+            {
+                return Finished(Shell.MainWindow.IsElevated ? ElevatedStart.PowerShell(script)
+                    : new ProcessStartInfo(PowerShell, ImmutablePowerShell.Arguments(script)) { UseShellExecute = false, CreateNoWindow = true }, 10);
+            }
+            catch (Exception error) when (error is Win32Exception or SecurityException or InvalidOperationException or IOException) { return false; }
+        }
+
+        private static string PowerShell => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), @"WindowsPowerShell\v1.0\powershell.exe");
+
+        private static bool Finished(ProcessStartInfo start, int minutes)
+        {
+            using var process = Process.Start(start);
+            return process != null && process.WaitForExit(minutes * 60000) && process.ExitCode == 0;
         }
     }
 }

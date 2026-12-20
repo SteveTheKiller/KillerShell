@@ -29,7 +29,7 @@ namespace KillerShell.Tools
         private readonly TextBlock _policy = Note("Str_Pc_Policy");
         private readonly CheckBox _automatic;
         private readonly Button _set;
-        private readonly StackPanel _syncRow;
+        private readonly WrapPanel _syncRow;
         private readonly TextBox _date = Field("ClockDate"), _time = Field("ClockTime");
         private readonly Grid _setRow;
         private readonly ComboBox _zones, _dates, _times;

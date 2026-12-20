@@ -1,26 +1,34 @@
 using System;
 using System.Linq;
-using System.Windows;
 using System.Windows.Controls;
 using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
-    /// <summary>The mouse, the touchpad and the keyboard: how fast, which way, and which layout comes first.</summary>
-    internal sealed class InputPage : PcPage
+    /// <summary>What the Mouse and Keyboard pages share: one place Windows' input settings come from.</summary>
+    internal abstract class InputPage : PcPage
     {
         /// <summary>Where the settings come from. Tests put their own here.</summary>
         internal static Func<IInputStore> Store { get; set; } = () => new WindowsInput();
 
-        private readonly Slider _speed, _lines, _delay, _rate, _padSpeed;
-        private readonly CheckBox _swap, _tap, _twoFinger, _natural, _withMouse;
-        private readonly ComboBox _layout;
-        private readonly StackPanel _padCard, _layoutRow;
         private IInputStore? _store;
-        private InputState? _state;
+
+        internal override void Refresh() => Change(_ => true);
+
+        protected void Change(Func<IInputStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
+
+        protected abstract void Show(InputState state);
+    }
+
+    /// <summary>The mouse and the touchpad: how fast, which way, and what a tap does.</summary>
+    internal sealed class MousePage : InputPage
+    {
+        private readonly Slider _speed, _lines, _padSpeed;
+        private readonly CheckBox _swap, _tap, _twoFinger, _natural, _withMouse;
+        private readonly StackPanel _padCard;
         private readonly TouchpadDraft _pad = new();
 
-        internal InputPage()
+        internal MousePage()
         {
             _speed = Scale("PointerSpeed", 1, 20, value => Change(store => store.SetPointerSpeed(value)));
             _lines = Scale("ScrollLines", 1, 20, value => Change(store => store.SetScrollLines(value)));
@@ -30,52 +38,68 @@ namespace KillerShell.Tools
             _twoFinger = Check("TwoFingerTap", "Str_Pc_TwoFingerTap", on => Pad(pad => pad with { TwoFingerTap = on }));
             _natural = Check("NaturalScrolling", "Str_Pc_NaturalScroll", on => Pad(pad => pad with { Natural = on }));
             _withMouse = Check("TouchpadWithMouse", "Str_Pc_PadWithMouse", on => Pad(pad => pad with { WithMouse = on }));
-            _delay = Scale("RepeatDelay", 0, 3, value => Change(store => store.SetRepeatDelay(value)));
-            _rate = Scale("RepeatRate", 0, 31, value => Change(store => store.SetRepeatRate(value)));
-            _layout = Box<string>("KeyboardLayout", id => Change(store => store.SetDefaultLayout(id)));
 
             _padCard = Section("Str_Pc_Touchpad", Row("Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse);
-            _layoutRow = Section(null, Row("Str_Pc_KeyboardLayout", _layout));
             var all = new StackPanel();
             all.Children.Add(Section("Str_Pc_Mouse", Row("Str_Pc_PointerSpeed", _speed), Row("Str_Pc_ScrollLines", _lines), _swap));
             all.Children.Add(_padCard);
-            all.Children.Add(Section("Str_Pc_Keyboard", Row("Str_Pc_RepeatDelay", _delay), Row("Str_Pc_RepeatRate", _rate)));
-            all.Children.Add(_layoutRow);
             Children.Add(all);
         }
 
-        internal override string Id => "input";
-        internal override string NameKey => "Str_Pc_MouseKeyboard";
+        internal override string Id => "mouse";
+        internal override string NameKey => "Str_Pc_MouseTouchpad";
         internal override int Glyph => 0xE962;   // a mouse
         internal override string WindowsPage => "mousetouchpad";
-
-        internal override void Refresh() => Change(_ => true);
-
-        private void Change(Func<IInputStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
 
         private void Pad(Func<TouchpadState, TouchpadState> change)
         {
             if (_pad.Change(change) is { } pad) Change(store => store.SetTouchpad(pad));
         }
 
-        private void Show(InputState state)
+        protected override void Show(InputState state)
         {
-            _state = state;
             _pad.Shown(state.Touchpad);
             Put(_speed, state.PointerSpeed);
             Put(_lines, state.ScrollLines);
             Put(_swap, state.Swapped);
+            _padCard.Visibility = Shown(state.Touchpad != null);
+            if (state.Touchpad is not { } pad) return;
+            Put(_padSpeed, pad.Speed);
+            Put(_tap, pad.Tap);
+            Put(_twoFinger, pad.TwoFingerTap);
+            Put(_natural, pad.Natural);
+            Put(_withMouse, pad.WithMouse);
+        }
+    }
+
+    /// <summary>The keyboard: how its keys repeat, and which layout comes first.</summary>
+    internal sealed class KeyboardPage : InputPage
+    {
+        private readonly Slider _delay, _rate;
+        private readonly ComboBox _layout;
+        private readonly Grid _layoutRow;
+
+        internal KeyboardPage()
+        {
+            _delay = Scale("RepeatDelay", 0, 3, value => Change(store => store.SetRepeatDelay(value)));
+            _rate = Scale("RepeatRate", 0, 31, value => Change(store => store.SetRepeatRate(value)));
+            _layout = Box<string>("KeyboardLayout", id => Change(store => store.SetDefaultLayout(id)));
+            _layoutRow = Row("Str_Pc_KeyboardLayout", _layout);
+            var all = new StackPanel();
+            all.Children.Add(Section(null, Row("Str_Pc_RepeatDelay", _delay), Row("Str_Pc_RepeatRate", _rate)));
+            all.Children.Add(Section(null, _layoutRow, Buttons(WindowsButton("LanguageSettings", "Str_Pc_Languages", "regionlanguage"))));
+            Children.Add(all);
+        }
+
+        internal override string Id => "keyboard";
+        internal override string NameKey => "Str_Pc_Keyboard";
+        internal override int Glyph => 0xE765;
+        internal override string WindowsPage => "typing";
+
+        protected override void Show(InputState state)
+        {
             Put(_delay, state.RepeatDelay);
             Put(_rate, state.RepeatRate);
-            _padCard.Visibility = Shown(state.Touchpad != null);
-            if (state.Touchpad is { } pad)
-            {
-                Put(_padSpeed, pad.Speed);
-                Put(_tap, pad.Tap);
-                Put(_twoFinger, pad.TwoFingerTap);
-                Put(_natural, pad.Natural);
-                Put(_withMouse, pad.WithMouse);
-            }
             // With one layout there is nothing to choose.
             _layoutRow.Visibility = Shown(state.Layouts.Count > 1);
             Quietly(() => Fill(_layout, state.Layouts.Select(layout => (BidiText.Isolate(layout.Name)!, (object)layout.Id)), state.DefaultLayout));

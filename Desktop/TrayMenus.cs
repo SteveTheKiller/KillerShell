@@ -119,7 +119,7 @@ namespace KillerShell.Desktop
         private static CardTile Program(BarCard opened, int glyph, string caption, string arguments)
             => new(Symbol(glyph), Text(caption), null, () => { opened.HandOn(); BarMenu.Start("--new-window " + arguments); });
 
-        private static CardTile NotificationSettings(BarCard opened) => Windows(opened, 0xEA8F, "Str_Tray_NotificationSettings", "ms-settings:notifications");
+        private static CardTile NotificationSettings(BarCard opened) => Ours(opened, 0xEA8F, "Str_Tray_NotificationSettings", "notifications");
 
         /// <summary>One of KillerShell's own pages.</summary>
         internal static CardTile Ours(BarCard opened, int glyph, string caption, string page)

@@ -83,7 +83,7 @@ namespace KillerShell.Services
             new("invert", "File", "Str_Menu_InvertSelection", "", "select the other files opposite reverse selection"),
             new("settings", "File", "Str_Settings_Title", "Str_Settings_Title", "options preferences config"),
             // After the app's own settings, so "settings" finds those first. An empty box still lists it with the tools.
-            new("pcsettings", Tools, "Str_TabTitle_PcSettings", "", "windows settings control panel power plan sleep screen timeout powercfg"),
+            new("pcsettings", Tools, "Str_TabTitle_PcSettings", "", "windows settings control panel power plan sleep screen timeout powercfg windows update printers uninstall programs notifications privacy camera microphone accent rename computer"),
             new("shortcuts", "Help", "Str_Help_Shortcuts", "Str_Ks_Help", "keyboard keys hotkeys help"),
             new("about", "Help", "Str_About_Title", "Str_Ks_About", "version update"),
         ];

@@ -75,17 +75,7 @@ namespace KillerShell.Tools
 
         private DataGrid BuildTable()
         {
-            var table = new DataGrid
-            {
-                AutoGenerateColumns = false, IsReadOnly = true, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
-                GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column,
-                SelectionMode = DataGridSelectionMode.Single, SelectionUnit = DataGridSelectionUnit.FullRow,
-                ColumnHeaderHeight = 26, RowHeight = 30, AlternationCount = 2, FontSize = 13,
-                RowStyle = Found("DarkDataGridRow"), CellStyle = Found("DarkDataGridCell"), ColumnHeaderStyle = Found("DarkDataGridColumnHeader"),
-            };
-            table.SetResourceReference(Control.ForegroundProperty, "TextBrush");
-            table.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
-            table.SetResourceReference(AutomationProperties.NameProperty, NameKey);
+            var table = PcTable.Build(NameKey);
 
             var on = new FrameworkElementFactory(typeof(SwitchBox));
             on.SetResourceReference(StyleProperty, "ThemeCheck");
@@ -96,21 +86,9 @@ namespace KillerShell.Tools
             on.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(Row.Name)));
             on.AddHandler(SwitchBox.AskedEvent, new RoutedEventHandler((sender, _) => Turn((Row)((SwitchBox)sender).DataContext)));
             // The least widths fit the narrowest window together, with no sideways scrolling.
-            table.Columns.Add(Column("Str_Pc_On", on, nameof(Row.On), new DataGridLength(64), least: 64));
-
-            var icon = new FrameworkElementFactory(typeof(Image));
-            icon.SetBinding(Image.SourceProperty, new Binding(nameof(Row.Icon)));
-            icon.SetValue(WidthProperty, 20.0);
-            icon.SetValue(HeightProperty, 20.0);
-            icon.SetValue(MarginProperty, new Thickness(0, 0, 8, 0));
-            icon.SetValue(RenderOptions.BitmapScalingModeProperty, BitmapScalingMode.HighQuality);
-            icon.SetValue(DockPanel.DockProperty, Dock.Left);
-            var name = Text(nameof(Row.Name));
-            var both = new FrameworkElementFactory(typeof(DockPanel));
-            both.SetBinding(ToolTipProperty, new Binding("App.Command"));
-            both.AppendChild(icon);
-            both.AppendChild(name);
-            table.Columns.Add(Column("Str_Col_ProcName", both, nameof(Row.Name), new DataGridLength(1, DataGridLengthUnitType.Star), least: 96));
+            table.Columns.Add(PcTable.Column("Str_Pc_On", on, nameof(Row.On), new DataGridLength(64), least: 64));
+            table.Columns.Add(PcTable.Column("Str_Col_ProcName", PcTable.Program(nameof(Row.Icon), nameof(Row.Name), "App.Command"), nameof(Row.Name),
+                new DataGridLength(1, DataGridLengthUnitType.Star), least: 96));
 
             // Underlined in the row's own color, so it still reads on a selected row in every theme.
             var run = new FrameworkElementFactory(typeof(System.Windows.Documents.Run));
@@ -126,10 +104,10 @@ namespace KillerShell.Tools
             folder.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Left);
             folder.SetBinding(ToolTipProperty, new Binding(nameof(Row.Folder)));
             folder.AppendChild(link);
-            table.Columns.Add(Column("Str_Card_Folder", folder, nameof(Row.Folder), new DataGridLength(1.2, DataGridLengthUnitType.Star), least: 100));
+            table.Columns.Add(PcTable.Column("Str_Card_Folder", folder, nameof(Row.Folder), new DataGridLength(1.2, DataGridLengthUnitType.Star), least: 100));
 
-            var user = Text(nameof(Row.User), ours: true);
-            table.Columns.Add(Column("Str_Col_ProcUser", user, nameof(Row.User), new DataGridLength(0.6, DataGridLengthUnitType.Star), least: 112));
+            var user = PcTable.Text(nameof(Row.User), ours: true);
+            table.Columns.Add(PcTable.Column("Str_Col_ProcUser", user, nameof(Row.User), new DataGridLength(0.6, DataGridLengthUnitType.Star), least: 112));
 
             table.PreviewKeyDown += (_, e) =>
             {
@@ -139,10 +117,6 @@ namespace KillerShell.Tools
                 else if (e.Key == Key.Enter && !control || e.Key == Key.O && control) OpenFolder(row.Folder);
                 else return;
                 e.Handled = true;
-            };
-            table.PreviewMouseRightButtonDown += (_, e) =>
-            {
-                if (ItemsControl.ContainerFromElement(table, (DependencyObject)e.OriginalSource) is DataGridRow row) row.IsSelected = true;
             };
             table.ContextMenu = new ContextMenu();   // or nothing asks for one
             table.ContextMenuOpening += (_, e) =>
@@ -175,25 +149,6 @@ namespace KillerShell.Tools
         {
             try { Clipboard.SetText(path); }
             catch (System.Runtime.InteropServices.ExternalException) { /* another program has the clipboard open */ }
-        }
-
-        private static Style Found(string key) => (Style)Application.Current.FindResource(key);
-
-        /// <param name="ours">True for KillerShell's own words, which already read the way the window does.</param>
-        private static FrameworkElementFactory Text(string path, bool ours = false)
-        {
-            var text = new FrameworkElementFactory(typeof(TextBlock));
-            text.SetBinding(TextBlock.TextProperty, new Binding(path) { Converter = ours ? null : BidiText.Converter });
-            text.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
-            text.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
-            return text;
-        }
-
-        private static DataGridTemplateColumn Column(string key, FrameworkElementFactory cell, string sort, DataGridLength width, double least = 48)
-        {
-            var header = new TextBlock();
-            header.SetResourceReference(TextBlock.TextProperty, key);
-            return new DataGridTemplateColumn { Header = header, CellTemplate = new DataTemplate { VisualTree = cell }, Width = width, MinWidth = least, SortMemberPath = sort };
         }
 
         /// <summary>One program in the table.</summary>

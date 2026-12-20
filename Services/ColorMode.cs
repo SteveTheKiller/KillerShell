@@ -32,9 +32,12 @@ namespace KillerShell.Services
                 key.SetValue("AppsUseLightTheme", modes.AppsDark ? 0 : 1, RegistryValueKind.DWord);
                 key.SetValue("SystemUsesLightTheme", modes.WindowsDark ? 0 : 1, RegistryValueKind.DWord);
             }
-            SendMessageTimeout((IntPtr)0xFFFF, 0x001A, IntPtr.Zero, "ImmersiveColorSet", 2, 3000, out _);   // WM_SETTINGCHANGE, abort if hung
+            Announce();
             return true;
         }
+
+        /// <summary>Tells every window that Windows' colors are different now.</summary>
+        internal static void Announce() => SendMessageTimeout((IntPtr)0xFFFF, 0x001A, IntPtr.Zero, "ImmersiveColorSet", 2, 3000, out _);   // WM_SETTINGCHANGE, abort if hung
 
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         private static extern IntPtr SendMessageTimeout(IntPtr window, uint message, IntPtr wParam, string lParam, uint flags, uint timeout, out IntPtr result);

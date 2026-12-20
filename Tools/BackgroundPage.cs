@@ -56,10 +56,6 @@ namespace KillerShell.Tools
     internal sealed class BackgroundPage : PcPage
     {
         internal static IWallpaperStore Store { get; set; } = new WindowsWallpaper();
-        internal static IColorModeStore Modes { get; set; } = new WindowsColorMode();
-
-        // Light, dark, and the mix Windows ships with: dark Windows around light apps. The mix is offered only while it is in use.
-        private const int Light = 0, Dark = 1, Mixed = 2;
 
         private static readonly (WallpaperFit Fit, string Key)[] Fits =
         [
@@ -74,19 +70,19 @@ namespace KillerShell.Tools
             ("Str_Color_Blue", 0x004E8C), ("Str_Color_Purple", 0x5C2E91), ("Str_Color_Magenta", 0x9A0089),
         ];
 
-        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture, Slideshow? Slides, ColorModes Modes);
+        private sealed record State(IReadOnlyList<DesktopNative.Screen> Screens, DesktopNative.Screen Screen, Wallpaper Paper, bool Differ, BitmapSource? Picture, Slideshow? Slides);
 
         private const string Every = "";
         private const int FirstMinutes = 30;
         private static readonly int[] Turns = [1, 10, 30, 60, 360, 1440];
 
-        private readonly ComboBox _screens, _fits, _mode;
+        private readonly ComboBox _screens, _fits;
         private readonly Grid _screenRow;
         private readonly Border _frame = new() { HorizontalAlignment = HorizontalAlignment.Left, BorderThickness = new Thickness(1), Margin = new Thickness(0, 4, 0, 8) };
         private readonly WallpaperView _preview = new();
         private readonly TextBlock _name = new() { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _clear, _use;
-        private readonly WrapPanel _colors = new();
+        private readonly SwatchRow _colors;
         private readonly TextBox _code = Field("BackgroundCode");
         private Color? _color;
         private string _chosen = Every;
@@ -134,9 +130,8 @@ namespace KillerShell.Tools
             // The picture on the chosen monitor stays, even when the monitors show different ones.
             _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _picture; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
 
-            _mode = Box<int>("ColorMode", mode => { if (mode != Mixed) Change(() => Modes.Set(new ColorModes(mode == Dark, mode == Dark))); });
+            _colors = new SwatchRow(Swatches, color => Change(() => Store.SetBackground(color)));
             var all = new StackPanel();
-            all.Children.Add(Section(null, Row("Str_Pc_ColorMode", _mode)));
             all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
             all.Children.Add(Section("Str_Pc_Slideshow", Row("Str_Pc_SlideFolder", _folder), Buttons(Action("BackgroundSlidesBrowse", "Str_Run_Browse", BrowseFolder), _stop),
                 Row("Str_Pc_SlideEvery", _turns), _shuffle));
@@ -156,8 +151,6 @@ namespace KillerShell.Tools
             return code.Length == 6 && uint.TryParse(code, System.Globalization.NumberStyles.AllowHexSpecifier, System.Globalization.CultureInfo.InvariantCulture, out uint rgb)
                 ? Color.FromRgb((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb) : null;
         }
-
-        private static string CodeOf(Color color) => $"#{color.R:X2}{color.G:X2}{color.B:X2}";
 
         internal override string Id => "background";
         internal override string NameKey => "Str_Pc_Background";
@@ -180,16 +173,12 @@ namespace KillerShell.Tools
             var screen = one ?? screens.FirstOrDefault(found => found.IsMain) ?? screens[0];
             var paper = Store.Of(screen.Id);
             bool differ = one == null && screens.Any(other => Store.Of(other.Id).Picture != paper.Picture);
-            return new State(screens, screen, paper, differ, paper.Load(640), Store.Slides(), Modes.Read());
+            return new State(screens, screen, paper, differ, paper.Load(640), Store.Slides());
         }
 
         private void Show(State? state)
         {
             if (state == null) return;
-            int mode = state.Modes.AppsDark == state.Modes.WindowsDark ? (state.Modes.AppsDark ? Dark : Light) : Mixed;
-            var modes = new List<(string, object)> { (Loc("Str_Pc_Light"), Light), (Loc("Str_Pc_Dark"), Dark) };
-            if (mode == Mixed) modes.Add((Loc("Str_Pc_Mixed"), Mixed));
-            Fill(_mode, modes, mode);
             Fill(_screens, state.Screens.Select(screen => (MainWindow.NameOf(screen), (object)screen.Id)).Prepend((Loc("Str_Pc_EveryMonitor"), Every)),
                 state.Screens.Any(screen => screen.Id == _chosen) ? _chosen : Every);
             _screenRow.Visibility = Shown(state.Screens.Count > 1);
@@ -213,38 +202,14 @@ namespace KillerShell.Tools
             Quietly(() => _shuffle.IsChecked = _slides?.Shuffle == true);
             _turns.IsEnabled = _shuffle.IsEnabled = _slides != null;
             _stop.IsEnabled = _slides != null && _picture.Length > 0;   // with no picture to keep, there is nothing to stop on
-            ShowColors(state.Paper.Background);
+            _colors.Show(state.Paper.Background);
             if (_color == state.Paper.Background) return;   // so a code being typed stays
             _color = state.Paper.Background;
-            _code.Text = CodeOf(state.Paper.Background);
+            _code.Text = SwatchRow.CodeOf(state.Paper.Background);
             _use.IsEnabled = false;
         }
 
         private static Rect Pixels(DesktopNative.Screen screen) => new(screen.Bounds.Left, screen.Bounds.Top, screen.Bounds.Width, screen.Bounds.Height);
-
-        private void ShowColors(Color current)
-        {
-            var colors = Swatches.Select(swatch => (Name: Loc(swatch.Key), Color: Color.FromRgb((byte)(swatch.Rgb >> 16), (byte)(swatch.Rgb >> 8), (byte)swatch.Rgb))).ToList();
-            // Any other color in use is listed too, by its code.
-            if (colors.All(swatch => swatch.Color != current)) colors.Add((CodeOf(current), current));
-            while (_colors.Children.Count > colors.Count) _colors.Children.RemoveAt(_colors.Children.Count - 1);
-            for (int i = 0; i < colors.Count; i++)
-            {
-                if (i == _colors.Children.Count) _colors.Children.Add(Swatch());
-                var dot = (MainWindow.AccentDot)_colors.Children[i];
-                dot.Background = new SolidColorBrush(colors[i].Color);
-                dot.Tag = colors[i].Color == current ? "on" : null;
-                dot.ToolTip = colors[i].Name;
-                AutomationProperties.SetName(dot, colors[i].Name);
-            }
-        }
-
-        private MainWindow.AccentDot Swatch()
-        {
-            var dot = new MainWindow.AccentDot { Style = (Style)Application.Current.FindResource("CardSwatch") };
-            dot.Click += (_, _) => { var color = ((SolidColorBrush)dot.Background).Color; Change(() => Store.SetBackground(color)); };
-            return dot;
-        }
 
         private void Browse()
         {

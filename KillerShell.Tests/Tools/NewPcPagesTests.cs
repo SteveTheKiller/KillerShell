@@ -40,9 +40,9 @@ public static class NewPcPagesScenario
         AccessPage.Store = () => access;
         var night = new Dictionary<string, string> { [NightLightPlan.OnSetting] = "1" };
         int shown = 0;
-        DisplayPage.NightSaved = name => night.TryGetValue(name, out var value) ? value : null;
-        DisplayPage.NightSave = (name, value) => night[name] = value;
-        DisplayPage.NightShow = () => shown++;
+        NightPage.Saved = name => night.TryGetValue(name, out var value) ? value : null;
+        NightPage.Save = (name, value) => night[name] = value;
+        NightPage.Apply = () => shown++;
         using var fixture = new ShellWindowFixture();
         LayoutDirection.Install();
         var window = fixture.Window;
@@ -94,8 +94,8 @@ public static class NewPcPagesScenario
         ShellWindowFixture.PumpUntil(() => Find<CheckBox>(page, "BluetoothOn") == null);
         Assert.False(Card(page, "BluetoothOn").IsVisible);
 
-        // Mouse and keyboard: showing chooses nothing, and a switch and a slider reach Windows.
-        dialog.Settings.Open("input");
+        // Mouse and touchpad, then the keyboard: showing chooses nothing, and a switch and a slider reach Windows.
+        dialog.Settings.Open("input");   // the name the two had as one page
         page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Find<Slider>(page, "PointerSpeed")?.Value == 12);
         Assert.Empty(input.Changes);
@@ -104,6 +104,12 @@ public static class NewPcPagesScenario
         BarTrayScenario.Save(dialog.Settings, "pc-input");
         Toggle(Find<CheckBox>(page, "NaturalScrolling")!);
         ShellWindowFixture.PumpUntil(() => input.Changes.Count == 1);
+        Assert.DoesNotContain(MenuBarTabBlendScenario.Descendants<Slider>(page), unnamed => UIElementAutomationPeer.CreatePeerForElement(unnamed).GetName().Length == 0);
+        dialog.Settings.Open("keyboard");
+        page = dialog.Settings.Page;
+        ShellWindowFixture.PumpUntil(() => Find<Slider>(page, "RepeatRate")?.Value == 31);
+        Views.Pump(300);
+        BarTrayScenario.Save(dialog.Settings, "pc-keyboard");
         Find<Slider>(page, "RepeatRate")!.Value = 20;
         ShellWindowFixture.PumpUntil(() => input.Changes.Count == 2);
         Assert.Equal(["touchpad natural False", "rate 20"], input.Changes);
@@ -121,7 +127,7 @@ public static class NewPcPagesScenario
         ShellWindowFixture.PumpUntil(() => Find<CheckBox>(page, "AccessStill")!.IsChecked == true);
 
         // Night light: the hours and warmth are saved, the screens hear of each change, and the hours hide when it is off.
-        dialog.Settings.Open("display");
+        dialog.Settings.Open("night");
         page = dialog.Settings.Page;
         ShellWindowFixture.PumpUntil(() => Find<ComboBox>(page, "NightFrom")?.IsVisible == true);
         Assert.Equal(21, (int)((ComboBoxItem)Find<ComboBox>(page, "NightFrom")!.SelectedItem).Tag);
@@ -140,13 +146,21 @@ public static class NewPcPagesScenario
         ShellWindowFixture.PumpUntil(() => !from.IsVisible);
         Assert.Equal(("0", 3), (night[NightLightPlan.OnSetting], shown));
 
-        // Twelve tabs fit across the window without spilling past it.
+        // The eight categories, and over the page the seven pages of the one that is open.
         var tabs = MenuBarTabBlendScenario.Descendants<RadioButton>(dialog).Where(tab => tab.IsVisible).ToList();
-        Assert.Equal(12, tabs.Count);
+        Assert.Equal((8, 7), (tabs.Count(tab => tab.GroupName == "PcSettingsTabs"), tabs.Count(tab => tab.GroupName.StartsWith("PcPages"))));
+        Assert.Equal(["System", "Night light"], tabs.Where(tab => tab.IsChecked == true).Select(tab => (string)tab.Content).OrderByDescending(name => name));
         BarTrayScenario.Save(dialog, "pc-window");
+
+        // A category goes back to the page last open in it.
+        Category("Devices").IsChecked = true;
+        Assert.Equal("keyboard", dialog.Settings.Page.Id);
+        Category("System").IsChecked = true;
+        Assert.Equal("night", dialog.Settings.Page.Id);
+        RadioButton Category(string name) => tabs.Single(tab => tab.GroupName == "PcSettingsTabs" && (string)tab.Content == name);
     }
 
-    private static T? Find<T>(DependencyObject root, string id) where T : FrameworkElement
+    internal static T? Find<T>(DependencyObject root, string id) where T : FrameworkElement
         => MenuBarTabBlendScenario.Descendants<T>(root).FirstOrDefault(found => AutomationProperties.GetAutomationId(found) == id && found.IsVisible);
 
     /// <summary>The card a control sits on: the page's own child that holds it.</summary>
@@ -157,9 +171,9 @@ public static class NewPcPagesScenario
         return (FrameworkElement)at;
     }
 
-    private static void Click(Button button) => ((IInvokeProvider)UIElementAutomationPeer.CreatePeerForElement(button).GetPattern(PatternInterface.Invoke)).Invoke();
+    internal static void Click(Button button) => ((IInvokeProvider)UIElementAutomationPeer.CreatePeerForElement(button).GetPattern(PatternInterface.Invoke)).Invoke();
 
-    private static void Toggle(CheckBox check) => ((IToggleProvider)UIElementAutomationPeer.CreatePeerForElement(check).GetPattern(PatternInterface.Toggle)).Toggle();
+    internal static void Toggle(CheckBox check) => ((IToggleProvider)UIElementAutomationPeer.CreatePeerForElement(check).GetPattern(PatternInterface.Toggle)).Toggle();
 
     private sealed class WifiStandIn : IWifiStore
     {
