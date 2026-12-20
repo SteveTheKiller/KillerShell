@@ -2369,10 +2369,10 @@
                                          the default text color. Scoped to this tile template only;
                                          the details/list view's Name column still uses ResultText
                                          and keeps its selected-row-turns-green behavior. -->
-                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource TileResultText}"
+                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" svc:BidiText.Name="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource TileResultText}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5"
                                                TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
-                                               MaxHeight="30"
+                                               MaxHeight="32"
                                                Margin="{Binding Tag.TileNamePad, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
                                 </StackPanel>
                                 <!-- On a chip of its own, since a photo can fill the corner it sits in. -->
@@ -2429,8 +2429,8 @@
                                            shellns:TileArt.IsDirectory="True"
                                            shellns:TileArt.Size="48"/>
                                     <StackPanel Grid.Column="1" Margin="8,0,0,0" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
-                                                   TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" svc:BidiText.Name="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
+                                                   HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"/>
                                         <Border Height="12" Margin="0,4,0,3" BorderThickness="1"
                                                 BorderBrush="{DynamicResource PaneBorderBrush}"
                                                 Background="{DynamicResource SurfaceBrush}"
@@ -2509,18 +2509,19 @@
                                 </Border.Style>
                                 <Grid>
                                 <Border Style="{StaticResource RowHoverGrain}"/>
-                                <StackPanel Orientation="Horizontal" Margin="4,2">
-                                    <Image Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                <!-- As wide as its content, and no wider than the column, so a long name ends in "..." with the cloud mark beside it. -->
+                                <DockPanel HorizontalAlignment="Left" Margin="4,2">
+                                    <Image DockPanel.Dock="Left" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="{Binding IsDirectory}" shellns:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                            shellns:TileArt.Size="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
-                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
+                                    <TextBlock DockPanel.Dock="Right" Style="{StaticResource CloudMarkRow}" Margin="8,0,4,0"/>
+                                    <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" svc:BidiText.Name="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
                                                Margin="6,0,0,0" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Style="{StaticResource CloudMarkRow}" Margin="8,0,4,0"/>
-                                </StackPanel>
+                                </DockPanel>
                                 </Grid>
                             </Border>
                         </DataTemplate>
@@ -2583,8 +2584,8 @@
                                            RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <DockPanel Grid.Column="1" Margin="0,0,10,0">
                                         <TextBlock DockPanel.Dock="Right" Style="{StaticResource CloudMarkRow}" Margin="8,0,0,0"/>
-                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultText}"
-                                                   FontFamily="{DynamicResource MonoFont}" FontSize="11" VerticalAlignment="Center"
+                                        <TextBlock Text="{Binding NameLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" svc:BidiText.Name="{Binding NameLabel, Mode=OneWay}" Style="{StaticResource ResultText}"
+                                                   FontFamily="{DynamicResource MonoFont}" FontSize="11" HorizontalAlignment="Left" VerticalAlignment="Center"
                                                    TextTrimming="CharacterEllipsis"/>
                                     </DockPanel>
                                     <TextBlock Grid.Column="2" Text="{Binding Directory}" Style="{StaticResource ResultDim}"

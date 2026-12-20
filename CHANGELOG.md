@@ -15,8 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Copying a big folder from a slow source, such as a remote desktop's drive or a network share, starts sooner, because the copy no longer asks for each file's size twice before it begins.
 - Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
 - The footer's links work from the keyboard, with Tab and Enter.
-- In the file and folder pickers, a long name ends in "..." instead of being cut off. Icon view shows names on two lines, and list view shows letters such as g and j whole.
-- In right-to-left languages, a tab title too long for its tab shows its beginning instead of its end.
+- In the file list and the file and folder pickers, a long name ends in "..." instead of being cut off, and letters such as g and j show whole. The pickers' icon view shows names on two lines.
+- In right-to-left languages, a long tab title or file name shows its beginning instead of its end.
 
 ### Changed
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.

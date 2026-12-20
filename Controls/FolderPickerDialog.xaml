@@ -162,8 +162,8 @@
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <StackPanel Orientation="Horizontal" Style="{StaticResource PickerRowContent}">
-                                    <TextBlock Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                <DockPanel Style="{StaticResource PickerRowContent}">
+                                    <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" FontFamily="Segoe MDL2 Assets" FontSize="14"
                                                VerticalAlignment="Center" Margin="0,0,8,0">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
@@ -176,9 +176,9 @@
                                             </Style>
                                         </TextBlock.Style>
                                     </TextBlock>
-                                    <TextBlock Text="{Binding Label, Converter={x:Static svc:BidiText.Converter}}" FontFamily="{DynamicResource MonoFont}" FontSize="12" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/>
-                                </StackPanel>
+                                    <TextBlock Text="{Binding Label, Converter={x:Static svc:BidiText.Converter}}" svc:BidiText.Name="{Binding Label}" FontFamily="{DynamicResource MonoFont}" FontSize="12"
+                                               HorizontalAlignment="Left" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" ToolTip="{Binding Label}"/>
+                                </DockPanel>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
@@ -252,7 +252,7 @@
                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0"
                             Visibility="{DynamicResource DialogInlineSelVisibility}">
                     <TextBlock x:Name="SelName" FontFamily="{DynamicResource MonoFont}" FontSize="12" Foreground="{DynamicResource TextBrush}"
-                               TextTrimming="CharacterEllipsis"/>
+                               HorizontalAlignment="Left" TextTrimming="CharacterEllipsis"/>
                     <TextBlock x:Name="SelMeta" FontFamily="{DynamicResource MonoFont}" FontSize="10" Foreground="{DynamicResource MutedTextBrush}"
                                TextTrimming="CharacterEllipsis" Margin="0,2,0,0"/>
                 </StackPanel>

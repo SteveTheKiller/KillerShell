@@ -361,7 +361,8 @@ namespace KillerShell.Shell
         // Tiles. The name keeps its two lines at every level - trimming a file name to one line
         // is lost information, which is the opposite of what density is for.
         private static readonly double[] TileExtraW = [30, 16, 12, 8, 4];
-        private static readonly double[] TileExtraH = [62, 52, 46, 40, 34];
+        // The level's margins, border and padding below, plus 32 for two whole lines of name.
+        private static readonly double[] TileExtraH = [70, 58, 50, 42, 37];
 
         private static readonly Thickness[] TilePads =
         [
