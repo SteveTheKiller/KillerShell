@@ -122,7 +122,7 @@
                         RenderTransform="{DynamicResource TitleLogoTransform}">
                 <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                        Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
-                       Margin="{DynamicResource TitleIconMargin}"
+                       Margin="{DynamicResource MainTitleIconMargin}"
                        RenderOptions.BitmapScalingMode="NearestNeighbor"
                        shell:WindowChrome.IsHitTestVisibleInChrome="True"
                        MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown"/>
@@ -1838,7 +1838,7 @@
                                             RenderTransform="{DynamicResource TitleLogoTransform}" IsHitTestVisible="False">
                                     <icons:AppIcon x:Name="WhatsNewIcon" VerticalAlignment="Center"
                                            Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
-                                           Margin="{DynamicResource TitleIconMargin}"
+                                           Margin="{DynamicResource MainTitleIconMargin}"
                                            RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                     <TextBlock Text="KillerShell" VerticalAlignment="Center"
                                                Visibility="{DynamicResource PlainTitleVisibility}"

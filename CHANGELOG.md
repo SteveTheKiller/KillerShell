@@ -17,6 +17,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The footer's links work from the keyboard, with Tab and Enter.
 - In the file list and the file and folder pickers, a long name ends in "..." instead of being cut off, and letters such as g and j show whole. The pickers' icon view shows names on two lines.
 - In right-to-left languages, a long tab title or file name shows its beginning instead of its end.
+- Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
+- The app icon in a dialog's title bar sits evenly in the corner.
 
 ### Changed
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.

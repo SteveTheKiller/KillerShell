@@ -76,7 +76,7 @@
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Center"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
-                               Margin="{DynamicResource TitleIconMargin}"
+                               Margin="{DynamicResource MainTitleIconMargin}"
                                RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                         <Grid VerticalAlignment="Center" Margin="0,-18,0,-22">
                             <Grid.RenderTransform><TranslateTransform Y="-5"/></Grid.RenderTransform>

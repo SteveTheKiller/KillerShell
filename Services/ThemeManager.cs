@@ -266,6 +266,9 @@ namespace KillerShell.Services
             var merged = app.Resources.MergedDictionaries;
             if (merged.Count > 0) merged[0] = combined;
             else merged.Add(combined);
+            // Text laid out while a theme without the accent outline showed was set aside; a switch
+            // to Light/Yellow or Light/Orange has to outline it now, not only text created afterward.
+            KillerFamily.Theming.AccentShadow.Refresh();
         }
 
         /// <summary>The app's first-run theme, for a standalone installer window that saves nothing.</summary>
@@ -564,7 +567,9 @@ namespace KillerShell.Services
             SetIfAbsent("DialogOuterBorderThickness", new Thickness(1));
             // Right 2: the card themes' close X has no visible face, so it reads against the card's
             // corner and sits as far in from the right edge as down from the top (16 px).
-            SetIfAbsent("DialogTitleBarPadding", new Thickness(6, 0, 2, 0));
+            // Left 2: the caption icon sits as far in from the card's left edge as down from its top
+            // (TitleIconMargin), so it reads square in the corner.
+            SetIfAbsent("DialogTitleBarPadding", new Thickness(2, 0, 2, 0));
             SetIfAbsent("DialogFieldMargin", new Thickness(16, 12, 16, 0));
             // 10, the halo every dialog already reserved for its drop shadow. 98SE sets 0: it
             // casts no shadow, and an invisible 10px gutter would put the resize grab outside
@@ -611,7 +616,7 @@ namespace KillerShell.Services
             combined["DialogCaptionRow36"] = dialogCaptionBand ? bandRow : new GridLength(36);
             // Their caption padding: 16 or 14 a side on the card themes, and the confirm dialog's
             // own caption padding on a band theme so the X sits in the same place in every dialog.
-            var bandPadding = combined["DialogTitleBarPadding"] is Thickness tp ? tp : new Thickness(6, 0, 2, 0);
+            var bandPadding = combined["DialogTitleBarPadding"] is Thickness tp ? tp : new Thickness(2, 0, 2, 0);
             combined["DialogCaptionPadding16"] = dialogCaptionBand ? bandPadding : new Thickness(16, 0, 16, 0);
             combined["DialogCaptionPadding14"] = dialogCaptionBand ? bandPadding : new Thickness(14, 0, 14, 0);
             SetIfAbsent("EdgeFadeOpacity", 1.0);
@@ -1161,7 +1166,13 @@ namespace KillerShell.Services
             // completed here rather than in AppStyles.xaml so 98SE can state its own face; a font
             // picked in Fonts still overrides it from the top-level application dictionary.
             SetIfAbsent("MonoFont", KillerSansUiStack);
-            SetIfAbsent("TitleIconMargin", new Thickness(0, 0, 7, 0));
+            // The main window's title icon, and the icon of a dialog with a taller caption row, are centered in
+            // their row, so they take no top margin of their own. A theme that states TitleIconMargin states both.
+            SetIfAbsent("MainTitleIconMargin", combined["TitleIconMargin"] is Thickness iconMargin ? iconMargin : new Thickness(0, 0, 7, 0));
+            // Top 2: the other dialog caption icons are pinned to the band's top (27 in 32 centered is
+            // 2.5, which rounds a pixel either way per dialog), 2 down matching DialogTitleBarPadding's
+            // 2 in, so the icon sits square in the corner.
+            SetIfAbsent("TitleIconMargin", new Thickness(0, 2, 7, 0));
             SetIfAbsent("TitleIconSize", 27.0);
             SetIfAbsent("TitleTextMargin", new Thickness(0));
             SetIfAbsent("TitleWordmarkBoldSize", 22.52);
