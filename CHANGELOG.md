@@ -27,6 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The performance page no longer shows an "Unassigned GPU counters" card for the software renderer that is part of Windows. On a PC without a graphics card, the GPU reading at the top is a dash.
 - When KillerShell reopens your tabs, the folder tree marks the folder you were in, and the star is filled in every pane whose folder is a saved place.
 - With Theme all windows off, turning film grain on or off in one window no longer replaces the theme you saved from another window.
+- With KillerShell running as administrator, Windows settings such as the clock and the PC's name can be changed on a PC that has two environment variables whose names differ only by case, such as HTTP_PROXY and http_proxy.
 
 ### Changed
 - On a PC whose monitors have different scales, KillerShell's windows are sharp on every one of them, and change size as you move them across. The window still opens where you left it, and on a monitor you still have if that one is gone.

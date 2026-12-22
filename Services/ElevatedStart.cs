@@ -159,6 +159,10 @@ namespace KillerShell.Services
             var values = SystemValues().Where(pair => !string.IsNullOrEmpty(pair.value)).ToList();
             string windows = values.First(pair => pair.name == "SystemRoot").value;
             string system = Environment.GetFolderPath(Environment.SpecialFolder.System, Environment.SpecialFolderOption.DoNotVerify);
+            // The first read copies this process's variables, and .NET Framework throws when two names differ only by case, such
+            // as HTTP_PROXY and http_proxy. The list is there by then, and all of it goes. Without it, Clear throws and nothing starts.
+            try { _ = start.Environment; }
+            catch (ArgumentException) { }
             start.Environment.Clear();
             foreach (var (name, value) in values) start.Environment[name] = value;
             start.Environment["Path"] = string.Join(";", system, windows, Path.Combine(system, "Wbem"),
