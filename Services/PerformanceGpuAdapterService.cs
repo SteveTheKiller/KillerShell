@@ -10,15 +10,18 @@ namespace KillerShell.Services
     {
         // DXGI returns adapter names and the exact locally unique IDs in GPU counters.
         // Enumeration is read-only and runs on the existing hardware discovery worker.
-        internal static IReadOnlyDictionary<string, string> ReadAdapterNames(CancellationToken cancellationToken)
+        // The software renderers' IDs come back apart, so their counters can be left out.
+        internal static (IReadOnlyDictionary<string, string> Names, IReadOnlyCollection<string> SoftwareLuids)
+            ReadAdapters(CancellationToken cancellationToken)
         {
             var names = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            var software = new List<string>();
             IntPtr factory = IntPtr.Zero;
             try
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var factoryId = new Guid("770aae78-f26f-4dba-a829-253c83d1b387");
-                if (CreateDXGIFactory1(ref factoryId, out factory) < 0 || factory == IntPtr.Zero) return names;
+                if (CreateDXGIFactory1(ref factoryId, out factory) < 0 || factory == IntPtr.Zero) return (names, software);
                 var enumerate = Method<EnumAdapters1>(factory, 12);
                 for (uint index = 0; index < 64; index++)
                 {
@@ -28,11 +31,11 @@ namespace KillerShell.Services
                     {
                         if (enumerate(factory, index, out adapter) < 0 || adapter == IntPtr.Zero) break;
                         if (Method<GetDesc1>(adapter, 10)(adapter, out AdapterDescription description) < 0) continue;
-                        if (!IsHardwareAdapter(description.Flags)) continue;
-                        string name = (description.Description ?? string.Empty).Trim();
-                        if (name.Length == 0) continue;
                         string luid = "0x" + unchecked((uint)description.LuidHigh).ToString("x8", CultureInfo.InvariantCulture)
                             + "_0x" + description.LuidLow.ToString("x8", CultureInfo.InvariantCulture);
+                        if (!IsHardwareAdapter(description.Flags)) { software.Add(luid); continue; }
+                        string name = (description.Description ?? string.Empty).Trim();
+                        if (name.Length == 0) continue;
                         names[luid] = name;
                     }
                     finally { if (adapter != IntPtr.Zero) Marshal.Release(adapter); }
@@ -43,7 +46,7 @@ namespace KillerShell.Services
                 // WMI names and explicitly unassigned counter cards remain available on failure.
             }
             finally { if (factory != IntPtr.Zero) Marshal.Release(factory); }
-            return names;
+            return (names, software);
         }
 
         // DXGI always lists the Microsoft Basic Render Driver, a software renderer, last.

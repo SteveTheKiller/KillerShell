@@ -17,6 +17,62 @@ public sealed class GpuAttributionTests
     [Fact]
     public Task ReversedCounterOrderDoesNotAssignReadingsToNamedAdapters()
         => RuntimeComponentProcess.Run(nameof(GpuAttributionScenario));
+
+    [Fact]
+    public Task SoftwareRendererCountersGetNoCard()
+        => RuntimeComponentProcess.Run(nameof(SoftwareGpuCountersScenario));
+
+    [Fact]
+    public void TheSoftwareRendererIsReadApartFromTheGraphicsCards()
+    {
+        // Every Windows PC has Microsoft Basic Render Driver.
+        var (names, software) = PerformanceGpuAdapterService.ReadAdapters(default);
+        Assert.NotEmpty(software);
+        Assert.All(software, luid => Assert.Matches("^0x[0-9a-f]{8}_0x[0-9a-f]{8}$", luid));
+        Assert.DoesNotContain(software, names.ContainsKey);
+    }
+}
+
+public static class SoftwareGpuCountersScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        var control = new PerformanceMonitorControl(_ => Task.FromResult(PerformanceHardwareInfo.Empty));
+        try
+        {
+            const string real = "0x00000000_0x0000d99d", software = "0x00000000_0x0001314c", unknown = "0x00000000_0x00000abc";
+            var hardware = new PerformanceHardwareInfo("CPU", "RAM", "GPU", "Network", 8, 1, 1, 1000,
+                [], ["Adapter"], [], new Dictionary<string, string> { [real] = "Adapter" }, [software]);
+            typeof(PerformanceMonitorControl).GetMethod("BuildTiles", BindingFlags.NonPublic | BindingFlags.Instance)!
+                .Invoke(control, new object[] { hardware });
+            var live = (IDictionary)GpuAttributionScenario.Field(control, "_gpuCounterTiles");
+
+            // Counter names spell the LUID in capitals. A counter no adapter explains still shows.
+            var values = new Dictionary<string, double>
+            { [real] = 10, ["0x00000000_0x0001314C"] = 90, [unknown] = 5 };
+            control.PublishGpuSamples(values.Keys, values, values, values);
+            Assert.Equal(new[] { unknown, real }, live.Keys.Cast<string>().OrderBy(k => k, StringComparer.Ordinal));
+            Assert.Equal("10%", Summary(control));
+
+            // With only the software renderer, the page has no GPU reading to show.
+            values = new Dictionary<string, double> { [software] = 90 };
+            control.PublishGpuSamples(values.Keys, values, values, values);
+            Assert.Empty(live);
+            Assert.Equal("-", Summary(control));
+        }
+        finally { control.Shutdown(); app.Shutdown(); }
+    }
+
+    /// <summary>The GPU box at the top of the page. Its number and unit are two runs, and
+    /// TextBlock.Text doesn't follow them, so the runs are read.</summary>
+    internal static string Summary(PerformanceMonitorControl control)
+    {
+        typeof(PerformanceMonitorControl).GetMethod("UpdateSummary", BindingFlags.NonPublic | BindingFlags.Instance)!
+            .Invoke(control, null);
+        var value = (TextBlock)GpuAttributionScenario.Field(GpuAttributionScenario.Field(control, "_sumGpu"), "Value");
+        return string.Concat(value.Inlines.OfType<System.Windows.Documents.Run>().Select(run => run.Text)).Replace(" ", "");
+    }
 }
 
 public static class GpuAttributionScenario
@@ -67,13 +123,11 @@ public static class GpuAttributionScenario
             var empty = new Dictionary<string, double>();
             control.PublishGpuSamples(empty.Keys, empty, empty, empty);
             Assert.Empty(live);
-            typeof(PerformanceMonitorControl).GetMethod("UpdateSummary", BindingFlags.NonPublic | BindingFlags.Instance)!
-                .Invoke(control, null);
-            Assert.Equal("-", ((TextBlock)Field(Field(control, "_sumGpu"), "Value")).Text);
+            Assert.Equal("-", SoftwareGpuCountersScenario.Summary(control));
         }
         finally { control.Shutdown(); app.Shutdown(); }
     }
 
-    private static object Field(object value, string name)
+    internal static object Field(object value, string name)
         => value.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(value)!;
 }

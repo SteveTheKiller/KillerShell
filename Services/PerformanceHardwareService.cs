@@ -36,11 +36,14 @@ namespace KillerShell.Services
         internal List<string> Gpus { get; }
         internal List<string> NetAdapters { get; }
         internal IReadOnlyDictionary<string, string> GpuAdapterNames { get; }
+        // Windows' own software renderers: they have GPU counters too, but no card is shown for them.
+        internal IReadOnlyCollection<string> SoftwareGpuLuids { get; }
 
         internal PerformanceHardwareInfo(string cpu, string ram, string gpu, string network,
             double totalRamGb, int cpuCores, int cpuThreads, int cpuBaseMhz,
             List<PerformanceDiskInfo> disks, List<string> gpus, List<string> netAdapters,
-            IReadOnlyDictionary<string, string>? gpuAdapterNames = null)
+            IReadOnlyDictionary<string, string>? gpuAdapterNames = null,
+            IReadOnlyCollection<string>? softwareGpuLuids = null)
         {
             Cpu = cpu;
             Ram = ram;
@@ -54,6 +57,7 @@ namespace KillerShell.Services
             Gpus = gpus;
             NetAdapters = netAdapters;
             GpuAdapterNames = gpuAdapterNames ?? new Dictionary<string, string>();
+            SoftwareGpuLuids = softwareGpuLuids ?? [];
         }
 
         internal static PerformanceHardwareInfo Empty => new(
@@ -152,7 +156,7 @@ namespace KillerShell.Services
             }
             catch (Exception ex) when (ex is not OperationCanceledException) { }
 
-            var gpuAdapterNames = PerformanceGpuAdapterService.ReadAdapterNames(cancellationToken);
+            var (gpuAdapterNames, softwareGpuLuids) = PerformanceGpuAdapterService.ReadAdapters(cancellationToken);
             if (gpuAdapterNames.Count > 0) gpu = string.Join(", ", gpuAdapterNames.Values);
 
             var models = new Dictionary<int, string>();
@@ -233,7 +237,7 @@ namespace KillerShell.Services
             catch (Exception ex) when (ex is not OperationCanceledException) { }
 
             return new PerformanceHardwareInfo(cpu, ram, gpu, network, totalRamGb, cores, threads,
-                baseMhz, disks, gpus, counterAdapters, gpuAdapterNames);
+                baseMhz, disks, gpus, counterAdapters, gpuAdapterNames, softwareGpuLuids);
         }
 
         private static List<string> ReadDriveLetters(
