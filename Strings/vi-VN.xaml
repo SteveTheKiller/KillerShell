@@ -1159,7 +1159,7 @@
   <sys:String x:Key="Str_About_UpdateAvailable">Có bản cập nhật: {0}</sys:String>
   <sys:String x:Key="Str_About_UpdateNotVerified">Không thể xác minh bản cập nhật đã tải xuống nên bản cập nhật đã bị loại bỏ. Chưa có gì được cài đặt.</sys:String>
   <sys:String x:Key="Str_About_CheckFailed">Không thể kiểm tra bản cập nhật</sys:String>
-  <sys:String x:Key="Str_About_AlreadyUpdated">{0} đã được cập nhật từ một cửa sổ khác. Hãy đóng bản cũ này rồi mở lại {0}.</sys:String>
+  <sys:String x:Key="Str_About_AlreadyUpdated">{0} đã được cập nhật trong khi cửa sổ này đang mở. Hãy đóng cửa sổ này, và nếu {0} vẫn còn trong vùng thông báo, hãy nhấp chuột phải vào biểu tượng của ứng dụng rồi chọn {1}. Sau đó mở lại {0}.</sys:String>
   <sys:String x:Key="Str_UpdateResult_Failed">Không thể cập nhật lên {0}</sys:String>
   <sys:String x:Key="Str_UpdateResult_StillOn">Bạn vẫn đang dùng {0}.</sys:String>
   <sys:String x:Key="Str_UpdateResult_StepLeft">Đã cài đặt {0}, nhưng một bước cuối chưa hoàn tất</sys:String>

@@ -1277,7 +1277,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Update verfügbar: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Suche nach Updates fehlgeschlagen</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} wurde bereits in einem anderen Fenster aktualisiert. Schließen Sie diese ältere Kopie und öffnen Sie {0} dann erneut.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} wurde aktualisiert, während dieses Fenster geöffnet war. Schließen Sie dieses Fenster. Bleibt {0} im Infobereich, klicken Sie mit der rechten Maustaste auf das Symbol und wählen Sie „{1}“. Öffnen Sie {0} dann erneut.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Das Update auf {0} ist fehlgeschlagen</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Sie verwenden weiterhin {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} ist installiert, aber ein letzter Schritt wurde nicht abgeschlossen</sys:String>

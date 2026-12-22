@@ -51,9 +51,10 @@ public sealed class UpdateHandoffFailureTests
         => Assert.StartsWith("<" + key + ">",
             AboutController.HandoffReason(new KillerShell.Services.UpdateCopyException(code), k => "<" + k + ">"));
 
-    // A window that another one already updated names the app in this notice, so a language without the name would read wrong.
+    // A window that was open during an update names the app and the tray menu's Exit in this notice. Closing the window can leave
+    // the app in the notification area, so a language without either one would send the user the wrong way.
     [Fact]
-    public void EveryLanguageSaysThatAnotherWindowAlreadyUpdatedTheApp()
+    public void EveryLanguageSaysHowToLeaveAWindowThatWasOpenDuringAnUpdate()
     {
         string? dir = AppContext.BaseDirectory;
         while (dir != null && !File.Exists(Path.Combine(dir, "Strings", "en-US.xaml"))) dir = Path.GetDirectoryName(dir);
@@ -63,7 +64,7 @@ public sealed class UpdateHandoffFailureTests
         {
             string? text = System.Xml.Linq.XDocument.Load(file).Root!.Elements()
                 .SingleOrDefault(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "Str_About_AlreadyUpdated"))?.Value;
-            Assert.True(text?.Contains("{0}") == true, Path.GetFileName(file) + " doesn't have the notice with the app's name.");
+            Assert.True(text?.Contains("{0}") == true && text.Contains("{1}"), Path.GetFileName(file) + " doesn't have the notice with the app's name and Exit.");
         }
     }
 

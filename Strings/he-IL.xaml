@@ -1203,7 +1203,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">עדכון זמין: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">לא ניתן היה לבדוק אם יש עדכונים</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">התוכנה {0} כבר עודכנה מחלון אחר. יש לסגור את העותק הישן הזה ואז לפתוח שוב את {0}.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">התוכנה {0} עודכנה בזמן שהחלון הזה היה פתוח. יש לסגור את החלון הזה, ואם {0} נשארת באזור ההודעות, יש ללחוץ לחיצה ימנית על הסמל שלה ולבחור {1}. לאחר מכן יש לפתוח שוב את {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">העדכון לגרסה {0} לא הושלם</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">הגרסה המותקנת היא עדיין {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">הגרסה {0} הותקנה, אך שלב אחרון לא הושלם</sys:String>

@@ -1202,7 +1202,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Oppdatering tilgjengelig: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Den nedlastede oppdateringen kunne ikke bekreftes og ble forkastet. Ingenting ble installert.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Kunne ikke se etter oppdateringer</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} er allerede oppdatert fra et annet vindu. Lukk denne eldre kopien, og åpne {0} på nytt.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} ble oppdatert mens dette vinduet var åpent. Lukk dette vinduet, og hvis {0} blir værende i systemstatusfeltet, høyreklikker du ikonet og velger {1}. Åpne deretter {0} på nytt.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Oppdateringen til {0} mislyktes</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Du bruker fortsatt {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} er installert, men et siste trinn ble ikke fullført</sys:String>

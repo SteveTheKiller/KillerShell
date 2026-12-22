@@ -1203,7 +1203,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">به‌روزرسانی دانلودشده تأیید نشد و کنار گذاشته شد. چیزی نصب نشد.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">بررسی به‌روزرسانی‌ها انجام نشد</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} قبلاً از پنجره دیگری به‌روزرسانی شده است. این نسخه قدیمی را ببندید و سپس {0} را دوباره باز کنید.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">وقتی این پنجره باز بود، {0} به‌روزرسانی شد. این پنجره را ببندید و اگر {0} در ناحیه اعلان‌ها باقی ماند، روی نماد آن راست‌کلیک کنید و {1} را انتخاب کنید. سپس {0} را دوباره باز کنید.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">به‌روزرسانی به {0} انجام نشد</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">شما همچنان از {0} استفاده می‌کنید.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} نصب شد، اما آخرین مرحله کامل نشد</sys:String>

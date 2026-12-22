@@ -1205,7 +1205,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Update available: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">The downloaded update could not be verified and was discarded. Nothing was installed.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Couldn't check for updates</sys:String>
-    <sys:String x:Key="Str_About_AlreadyUpdated">{0} was already updated from another window. Close this older copy, then open {0} again.</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} was updated while this window was open. Close this window, and if {0} stays in the notification area, right-click its icon and choose {1}. Then open {0} again.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">The update to {0} didn't go through</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">You're still on {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} is installed, but one last step didn't finish</sys:String>
