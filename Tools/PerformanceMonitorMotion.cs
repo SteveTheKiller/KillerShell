@@ -16,7 +16,7 @@ using System.Windows.Media;
 // Driven per composition frame, like Controls/Anim.cs and for the same reason: a Timeline
 // animation is suppressed outright over a remote session, and this tab is often watched over one.
 // The frame callback is hooked only for the second after a sample, only while the tab is on screen
-// and only while things may slide (Services/Motion.cs). Otherwise each new reading is written
+// and only while things may slide (Services/Motion.cs) on a PC with a graphics card. Otherwise each new reading is written
 // straight in, with no per-frame work at all.
 namespace KillerShell.Tools
 {
@@ -39,9 +39,13 @@ namespace KillerShell.Tools
 
         private static double MotionNow() => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
-        /// <summary>On screen and worth moving: the Animations setting lets things slide, and the tab is
-        /// loaded, visible, in a window that is not minimized, and not shut down.</summary>
-        private bool CanAnimate => Controls.Anim.Enabled && Controls.Anim.Travel > 0 && IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
+        /// <summary>Without a graphics card the processor draws every frame, and the slide alone keeps it
+        /// almost fully busy. A test can stand in for either kind of PC.</summary>
+        internal static bool GraphicsCard { get; set; } = Desktop.GraphicsHardware.Present;
+
+        /// <summary>On screen and worth moving: the PC has a graphics card, the Animations setting lets things
+        /// slide, and the tab is loaded, visible, in a window that is not minimized, and not shut down.</summary>
+        private bool CanAnimate => GraphicsCard && Controls.Anim.Enabled && Controls.Anim.Travel > 0 && IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
             && Window.GetWindow(this) is { WindowState: not WindowState.Minimized };
 
         /// <summary>Counts a number readout toward its new sample.</summary>

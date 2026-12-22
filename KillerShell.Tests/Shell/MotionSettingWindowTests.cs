@@ -103,23 +103,26 @@ public static class MotionSettingScenario
             }
         }
 
-        // The Performance page's graphs slide and its numbers count between samples only at Fades and slides.
+        // The Performance page's graphs slide and its numbers count between samples only at Fades and slides,
+        // and only on a PC with a graphics card.
         window.OpenPerformanceMonitor();
         ShellWindowFixture.PumpUntil(() => window.Pane.Active?.Perf != null);
         var perf = window.Pane.Active!.Perf!;
         var moving = perf.GetType().GetField("_framesHooked", Inside)!;
-        foreach (string level in new[] { Motion.Full, Motion.Subtle, Motion.Off })
+        foreach (var (level, card) in new[] { (Motion.Full, true), (Motion.Subtle, true), (Motion.Off, true), (Motion.Full, false) })
         {
+            KillerShell.Tools.PerformanceMonitorControl.GraphicsCard = card;
             App.SetSetting(Motion.LevelSetting, level);
             Motion.Apply();
             Rest(window, 1500);   // a sample already on its way finishes first
-            bool moved = false;
-            for (int look = 0; look < 30; look++)
+            // The page's first reading can take a while, so the case that slides comes first and gets longer.
+            bool slides = level == Motion.Full && card, moved = false;
+            for (int look = 0; look < (slides ? 200 : 30) && !(slides && moved); look++)
             {
                 Rest(window, 100);
                 moved |= (bool)moving.GetValue(perf)!;
             }
-            if (moved != (level == Motion.Full)) failures.Add(level + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
+            if (moved != slides) failures.Add(level + (card ? "" : " without a graphics card") + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
         }
         App.SetSetting(Motion.LevelSetting, "");
         Motion.Apply();
