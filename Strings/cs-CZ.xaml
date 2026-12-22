@@ -1542,6 +1542,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Kopírovat</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Vložit</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Vybrat vše</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Zpět</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Znovu</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nová složka (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nová složka</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Zadejte název složky.</sys:String>

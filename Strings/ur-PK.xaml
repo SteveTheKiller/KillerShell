@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">کاپی کریں</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">چسپاں کریں</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">سب منتخب کریں</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">کالعدم کریں</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">دوبارہ کریں</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">نیا فولڈر (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">نیا فولڈر</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">فولڈر کا نام لکھیں۔</sys:String>

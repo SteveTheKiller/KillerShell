@@ -172,6 +172,7 @@ namespace KillerShell
                     w.SetResourceReference(System.Windows.Controls.Control.FontFamilyProperty, "UiFont");
             }));
             ContextMenuFlip.Register();   // Controls/ContextMenuFlip.cs - menus that open upward
+            Controls.TextInputMenu.Register();   // the right-click card of every text box
             // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
             Services.LayoutDirection.Install();
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step

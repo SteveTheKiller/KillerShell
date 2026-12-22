@@ -1544,6 +1544,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Copiar</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Pegar</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Seleccionar todo</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Deshacer</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Rehacer</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nueva carpeta (Ctrl+Mayús+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nueva carpeta</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Escribe un nombre para la carpeta.</sys:String>

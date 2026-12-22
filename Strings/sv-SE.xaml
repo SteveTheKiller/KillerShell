@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Kopiera</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Klistra in</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Markera allt</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Ångra</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Gör om</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Ny mapp (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Ny mapp</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Skriv ett namn på mappen.</sys:String>

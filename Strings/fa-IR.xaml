@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">کپی</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">چسباندن</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">انتخاب همه</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">واگرد</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">انجام دوباره</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">پوشه جدید (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">پوشه جدید</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">یک نام برای پوشه تایپ کنید.</sys:String>

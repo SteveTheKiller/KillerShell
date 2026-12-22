@@ -1592,6 +1592,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Copy</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Paste</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Select all</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Undo</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Redo</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">New folder (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">New folder</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Type a name for the folder.</sys:String>

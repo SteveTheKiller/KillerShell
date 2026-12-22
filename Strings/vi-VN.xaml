@@ -1545,6 +1545,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Ctx_Copy">Sao chép</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Dán</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Chọn tất cả</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Hoàn tác</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Làm lại</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Thư mục mới (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Thư mục mới</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Hãy nhập tên cho thư mục.</sys:String>

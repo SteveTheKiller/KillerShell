@@ -1541,6 +1541,8 @@
     <sys:String x:Key="Str_Ctx_Copy">複製</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">貼上</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">全選</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">復原</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">重做</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">新增資料夾 (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">新增資料夾</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">請輸入資料夾名稱。</sys:String>

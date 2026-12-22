@@ -1552,6 +1552,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Copia</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Incolla</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Seleziona tutto</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Annulla</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Ripeti</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nuova cartella (Ctrl+Maiusc+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nuova cartella</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Digita un nome per la cartella.</sys:String>

@@ -242,10 +242,9 @@ namespace KillerShell.Tools
             var value = new TextBox
             {
                 Style = new Style(typeof(TextBox)), Template = new ControlTemplate(typeof(TextBox)) { VisualTree = host },
-                Text = text, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(-2, 0, 0, 0),
+                Text = text, IsReadOnly = true, IsUndoEnabled = false /* the page's own changes are not the user's to undo */, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(-2, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
                 FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
-                ContextMenu = (ContextMenu)Application.Current.FindResource("TextInputContextMenu"),
             };
             value.SetResourceReference(Control.ForegroundProperty, "TextBrush");
             value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "PrimaryBrush");

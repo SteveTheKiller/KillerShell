@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">복사</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">붙여넣기</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">모두 선택</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">실행 취소</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">다시 실행</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">새 폴더 (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">새 폴더</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">폴더 이름을 입력하세요.</sys:String>

@@ -1589,6 +1589,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Copiar</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Colar</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Selecionar tudo</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Desfazer</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Refazer</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nova pasta (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nova pasta</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Digite um nome para a pasta.</sys:String>

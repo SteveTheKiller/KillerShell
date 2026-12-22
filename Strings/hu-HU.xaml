@@ -1588,7 +1588,9 @@
     <sys:String x:Key="Str_Ctx_Cut">Kivágás</sys:String>
     <sys:String x:Key="Str_Ctx_Copy">Másolás</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Beillesztés</sys:String>
-    <sys:String x:Key="Str_Ctx_SelectAll">Válassza ki az összeset</sys:String>
+    <sys:String x:Key="Str_Ctx_SelectAll">Összes kijelölése</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Visszavonás</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Újra</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Új mappa (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Új mappa</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Adjon nevet a mappának.</sys:String>

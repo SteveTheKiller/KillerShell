@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">העתקה</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">הדבקה</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">בחירת הכול</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">ביטול פעולה</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">ביצוע חוזר</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">תיקייה חדשה (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">תיקייה חדשה</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">יש להקליד שם לתיקייה.</sys:String>

@@ -24,4 +24,14 @@ public sealed class ShellIconsThumbnailTests
         }
         finally { Directory.Delete(folder, true); }
     }
+
+    [Fact]
+    public void AGoodPictureIsItsOwnIcon()
+    {
+        string file = Path.Combine(Path.GetTempPath(), "KillerShell-thumb-" + Guid.NewGuid().ToString("N") + ".png");
+        // One pixel.
+        File.WriteAllBytes(file, Convert.FromBase64String("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="));
+        try { Assert.NotNull(ShellIcons.Thumbnail(file, 48)); }
+        finally { File.Delete(file); }
+    }
 }

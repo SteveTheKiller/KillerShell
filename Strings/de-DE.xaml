@@ -1544,6 +1544,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Kopieren</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Einfügen</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Alles auswählen</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Rückgängig</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Wiederholen</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Neuer Ordner (Strg+Umschalt+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Neuer Ordner</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Geben Sie einen Namen für den Ordner ein.</sys:String>

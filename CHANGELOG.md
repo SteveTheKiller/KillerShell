@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.2] - Unreleased
 
+1.8.2 puts KillerShell's settings and Windows' settings in one window, with an updated style for the tabs down its left side.
+
 ### Fixed
 - A taskbar button's right-click card has Move again, so the arrow keys can bring back a window that opened off the screen.
 - The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
@@ -20,18 +22,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles, drive letters in the file picker and the quotes around a name in About keep their order.
 - Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
 - The app icon in a dialog's title bar sits evenly in the corner.
+- The file and folder pickers show a picture file as a small picture of itself instead of a plain icon.
 
 ### Changed
+- App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
+- The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
+- Right-clicking a text box opens a card with a tile each for cut, copy, paste, undo, redo and select all, in place of Windows' plain menu.
+- The ring around the control the keyboard is on is easier to see on every theme, and a click on that control puts it away.
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
 - Each edge of a tiled pane can be dragged without resizing the panes that don't touch it. With four panes, the right half of the middle line changes only the two on the right, and the top half of the center line only the two on top. Drag the point where the lines cross to move both lines whole. An edge dragged close to level with the one beside it goes level.
 - The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
 - Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
-- App Settings and PC Settings are one Settings window, with KillerShell's own tabs and Windows' under headings down the left side. It can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
 - The Taskbar settings are two shorter tabs, Taskbar and Taskbar look, and the taskbar clock's tab is named Clock.
 - Clicking the taskbar clock shows this month's calendar with today marked.
 - A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
 - Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "OFFICE-PC (host PC)", and in This PC as "C on OFFICE-PC".
-- The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 
 ### Added
 - The KillerShell menu can open in the center of the screen, about half its width, with your open windows, pinned apps and recent files. Type to find apps, files, settings and commands, or to work out a sum, which Enter copies. Settings has the choice on the Taskbar tab.

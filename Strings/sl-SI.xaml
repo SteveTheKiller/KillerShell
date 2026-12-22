@@ -1462,6 +1462,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ctx_Copy">Kopiraj</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Prilepi</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Izberi vse</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Razveljavi</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Uveljavi</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nova mapa (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nova mapa</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Vnesite ime mape.</sys:String>

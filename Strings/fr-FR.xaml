@@ -1544,6 +1544,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Copier</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Coller</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Tout sélectionner</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Annuler</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Rétablir</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Nouveau dossier (Ctrl+Maj+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Nouveau dossier</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Saisissez un nom pour le dossier.</sys:String>

@@ -1555,6 +1555,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Көшіру</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Қою</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Бәрін таңдау</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Болдырмау</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Қайталау</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Жаңа қалта (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Жаңа қалта</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Қалтаның атауын енгізіңіз.</sys:String>

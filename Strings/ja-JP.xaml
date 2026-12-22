@@ -1540,6 +1540,8 @@
     <sys:String x:Key="Str_Ctx_Copy">コピー</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">貼り付け</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">すべて選択</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">元に戻す</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">やり直し</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">新しいフォルダー (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">新しいフォルダー</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">フォルダーの名前を入力してください。</sys:String>

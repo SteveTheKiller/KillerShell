@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">نسخ</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">لصق</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">تحديد الكل</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">تراجع</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">إعادة</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">مجلد جديد (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">مجلد جديد</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">اكتب اسمًا للمجلد.</sys:String>

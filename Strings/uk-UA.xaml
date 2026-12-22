@@ -1589,6 +1589,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Копіювати</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Вставити</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Вибрати все</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Скасувати</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Повторити</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Нова папка (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Нова папка</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Введіть назву папки.</sys:String>

@@ -31,6 +31,7 @@ namespace KillerShell.Desktop
         {
             LoadLook();
             App.ScrollLongCardTitles();
+            Controls.TextInputMenu.Register();   // the menu's search box
             _windows = new OpenWindows();
             _icons = new WindowIcons();
             _status = new TrayStatus();

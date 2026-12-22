@@ -1541,6 +1541,8 @@
     <sys:String x:Key="Str_Ctx_Copy">কপি</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">পেস্ট</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">সব নির্বাচন করুন</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">পূর্বাবস্থা</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">পুনরায় করুন</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">নতুন ফোল্ডার (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">নতুন ফোল্ডার</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">ফোল্ডারের একটি নাম লিখুন।</sys:String>

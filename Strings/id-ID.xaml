@@ -1590,6 +1590,8 @@
     <sys:String x:Key="Str_Ctx_Copy">Salin</sys:String>
     <sys:String x:Key="Str_Ctx_Paste">Tempel</sys:String>
     <sys:String x:Key="Str_Ctx_SelectAll">Pilih semua</sys:String>
+    <sys:String x:Key="Str_Kb_Undo">Urungkan</sys:String>
+    <sys:String x:Key="Str_Kb_Redo">Ulangi</sys:String>
     <sys:String x:Key="Str_TT_NewFolder">Folder baru (Ctrl+Shift+N)</sys:String>
     <sys:String x:Key="Str_FD_NewFolder">Folder baru</sys:String>
     <sys:String x:Key="Str_FD_FolderEmpty">Ketikkan nama untuk folder.</sys:String>
