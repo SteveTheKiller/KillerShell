@@ -617,6 +617,18 @@ namespace ICSharpCode.AvalonEdit.Rendering
 
 		#region Redraw methods / VisualLine invalidation
 		/// <summary>
+		/// KillerShell: the visual lines are fitted to one scale's pixels, so moving to a monitor with
+		/// another scale lays them out again.
+		/// </summary>
+		protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+		{
+			base.OnDpiChanged(oldDpi, newDpi);
+			RecreateCachedElements();
+			InvalidateDefaultTextMetrics();
+			Redraw();
+		}
+
+		/// <summary>
 		/// Causes the text editor to regenerate all visual lines.
 		/// </summary>
 		public void Redraw()
@@ -1063,6 +1075,7 @@ namespace ICSharpCode.AvalonEdit.Rendering
 			};
 			ExtensionMethods.CheckIsFrozen(p.foregroundBrush);
 			p.cultureInfo = CultureInfo.CurrentCulture;
+			p.PixelsPerDip = VisualTreeHelper.GetDpi(this).PixelsPerDip;
 			return p;
 		}
 
@@ -1095,7 +1108,8 @@ namespace ICSharpCode.AvalonEdit.Rendering
 			VisualLineTextSource textSource = new(visualLine) {
 				Document = document!,
 				GlobalTextRunProperties = globalTextRunProperties,
-				TextView = this
+				TextView = this,
+				PixelsPerDip = globalTextRunProperties.PixelsPerDip
 			};
 
 			visualLine.ConstructVisualElements(textSource, elementGeneratorsArray);

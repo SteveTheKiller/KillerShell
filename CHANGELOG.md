@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - With Theme all windows off, turning film grain on or off in one window no longer replaces the theme you saved from another window.
 
 ### Changed
+- On a PC whose monitors have different scales, KillerShell's windows are sharp on every one of them, and change size as you move them across. The window still opens where you left it, and on a monitor you still have if that one is gone.
 - App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
 - The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 - Right-clicking a text box opens a card with a tile each for cut, copy, paste, undo, redo and select all, in place of Windows' plain menu.

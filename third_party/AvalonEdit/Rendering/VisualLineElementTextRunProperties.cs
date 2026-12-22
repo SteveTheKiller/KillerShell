@@ -78,6 +78,8 @@ namespace ICSharpCode.AvalonEdit.Rendering
 			}
 			typographyProperties = textRunProperties.TypographyProperties;
 			numberSubstitution = textRunProperties.NumberSubstitution;
+			// KillerShell: see TextView.OnDpiChanged.
+			PixelsPerDip = textRunProperties.PixelsPerDip;
 		}
 
 		/// <summary>

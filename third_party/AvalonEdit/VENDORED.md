@@ -59,6 +59,12 @@ Keep this list current. An upgrade is a fresh extract of the new tag with these 
    their declaration. `Init()` assigned them and `Reformat` calls `Init` first, but `Step` is
    public and reachable without it, which was a null dereference waiting for a caller.
 
+8. **Text is laid out for the monitor it is on.** Upstream never tells WPF the scale, so WPF uses the
+   main monitor's. `TextView` now sets `PixelsPerDip` on its text source and its global run
+   properties, `VisualLineElementTextRunProperties` copies it, `SimpleTextSource` takes it from the
+   properties it is given, and `TextView.OnDpiChanged` lays everything out again. WPF overwrites each
+   run's value with its text source's, so setting the runs alone does nothing.
+
 ## The style audit
 
 The IDE analyzers were turned up to warning for this tree (`third_party/.editorconfig`) so that

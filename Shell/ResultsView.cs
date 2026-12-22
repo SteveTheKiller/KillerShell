@@ -490,12 +490,31 @@ namespace KillerShell.Shell
             }
         }
 
+        /// <summary>A monitor with a higher scale needs a larger picture. The one shown stays until that arrives.</summary>
+        private static void OnScaleChanged(object sender, DpiChangedEventArgs e)
+        {
+            var img = (Image)sender;
+            string? path = GetPath(img);
+            int size = GetSize(img);
+            if (string.IsNullOrEmpty(path) || !Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)
+                || Services.FileThumbnails.Bucket(size, e.OldDpi.DpiScaleX) == Services.FileThumbnails.Bucket(size, e.NewDpi.DpiScaleX)) return;
+            StopWaiting(img);
+            ShowThumbnail(img, path!, size);
+        }
+
+        private static void StopWaiting(Image img)
+        {
+            (img.GetValue(WaitingProperty) as Services.HelperTicket<BitmapSource>)?.Cancel();
+            img.ClearValue(WaitingProperty);
+        }
+
         private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             if (d is not Image img) return;
 
-            (img.GetValue(WaitingProperty) as Services.HelperTicket<BitmapSource>)?.Cancel();
-            img.ClearValue(WaitingProperty);
+            StopWaiting(img);
+            img.DpiChanged -= OnScaleChanged;
+            img.DpiChanged += OnScaleChanged;
 
             string? path = GetPath(img);
             int     size = GetSize(img);

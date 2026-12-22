@@ -1,5 +1,7 @@
 using System;
 using System.Windows;
+using System.Windows.Interop;
+using System.Windows.Media;
 using KillerFamily.Windowing;
 using KillerShell.Services;
 
@@ -21,32 +23,44 @@ namespace KillerShell.Shell
         private void RestoreWindowBounds()
         {
             if (DemoMode) return;
-            if (!SavedWindowBounds.TryParse(Services.ThemeManager.GetSetting(SavedWindowBounds.Setting),
-                                            out Rect bounds, out bool maximized)) return;
+            var screens = SavedWindowBounds.ReadScreens(out double oldScale);
+            if (!SavedWindowBounds.TryPlace(Services.ThemeManager.GetSetting(SavedWindowBounds.Setting), screens, oldScale,
+                                            new Size(MinWidth, MinHeight), out Rect place, out bool maximized)) return;
             WindowStartupLocation = WindowStartupLocation.Manual;
-            Left = bounds.X;
-            Top = bounds.Y;
-            Width = bounds.Width;
-            Height = bounds.Height;
+            // In screen pixels, twice: moving onto a monitor with another scale makes Windows resize the window for
+            // that scale, and the second call puts back the size that was asked for.
+            var hwnd = new WindowInteropHelper(this).Handle;
+            for (int pass = 0; pass < 2; pass++)
+                SetWindowPos(hwnd, IntPtr.Zero, (int)place.X, (int)place.Y, (int)place.Width, (int)place.Height,
+                             SWP_NOZORDER | SWP_NOACTIVATE);
             WorkAreaFit.Fit(this, keepMargin: false);
             if (maximized && WindowState == WindowState.Normal) WindowState = WindowState.Maximized;
         }
 
         /// <summary>
-        /// On close: where this window is, snapped size included (Left, Top and Actual* follow the
-        /// snap; RestoreBounds is the size before it), or its ordinary size when maximized.
+        /// On close: where this window is in screen pixels, snapped size included (RestoreBounds is the size
+        /// before the snap), or its ordinary size when maximized.
         /// </summary>
         private void SaveWindowBounds()
         {
             if (DemoMode) return;
             try
             {
-                Rect bounds = WindowState == WindowState.Normal
-                    ? new Rect(Left, Top, ActualWidth, ActualHeight)
-                    : RestoreBounds;
-                if (bounds.IsEmpty || bounds.Width <= 0 || bounds.Height <= 0) return;
+                Rect pixels;
+                if (WindowState == WindowState.Normal)
+                {
+                    if (!GetWindowRect(new WindowInteropHelper(this).Handle, out RECT now)) return;
+                    pixels = new Rect(now.left, now.top, Math.Max(0, now.right - now.left), Math.Max(0, now.bottom - now.top));
+                }
+                else
+                {
+                    if (RestoreBounds.IsEmpty) return;
+                    var dpi = VisualTreeHelper.GetDpi(this);
+                    pixels = Rect.Transform(RestoreBounds, new Matrix(dpi.DpiScaleX, 0, 0, dpi.DpiScaleY, 0, 0));
+                }
+                if (pixels.Width <= 0 || pixels.Height <= 0) return;
                 Services.ThemeManager.SetSetting(SavedWindowBounds.Setting,
-                    SavedWindowBounds.Format(bounds, WindowState == WindowState.Maximized));
+                    SavedWindowBounds.Format(pixels, SavedWindowBounds.ReadScreens(out _), WindowState == WindowState.Maximized));
             }
             catch { /* a window size is never worth a failed close */ }
         }

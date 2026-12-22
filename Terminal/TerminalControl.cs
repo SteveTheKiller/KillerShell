@@ -593,13 +593,25 @@ namespace KillerShell.Terminal
             // still its 1.0 default. Re-snapping whenever the DPI actually changes is what makes
             // the text crisp on a high-DPI monitor and after a drag to a monitor with different
             // scaling, rather than only on a 96 DPI display.
-            float ppd = (float)VisualTreeHelper.GetDpi(this).PixelsPerDip;
-            if (Math.Abs(ppd - _pixelsPerDip) > 0.0001f)
-            {
-                _pixelsPerDip = ppd;
-                LoadFont();
-            }
+            FitGridTo(VisualTreeHelper.GetDpi(this).PixelsPerDip);
             ApplySize();
+        }
+
+        /// <summary>A move to a monitor with another scale leaves this control's size in DIPs alone, so
+        /// OnRenderSizeChanged may never run for it.</summary>
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            FitGridTo(newDpi.PixelsPerDip);
+            ApplySize();
+            InvalidateVisual();
+        }
+
+        private void FitGridTo(double pixelsPerDip)
+        {
+            if (Math.Abs(pixelsPerDip - _pixelsPerDip) <= 0.0001) return;
+            _pixelsPerDip = (float)pixelsPerDip;
+            LoadFont();
         }
 
         private void ApplySize()

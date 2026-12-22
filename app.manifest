@@ -3,7 +3,9 @@
   KillerShell.exe's own manifest. The msix line ties the exe to its package identity
   (Package\AppxManifest.xml): once that package is registered with the install folder as its
   external location, Windows runs this exe as KillerShell the packaged app. Until then the line
-  does nothing. The rest is what the compiler's default manifest already said.
+  does nothing. PerMonitorV2 draws each window at the scale of the monitor it is on, instead of
+  Windows stretching a picture drawn at the main monitor's scale. The rest is what the compiler's
+  default manifest already said.
 -->
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
   <assemblyIdentity version="1.0.0.0" name="KillerShell.app" />
@@ -18,4 +20,16 @@
       </requestedPrivileges>
     </security>
   </trustInfo>
+  <compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1">
+    <application>
+      <supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}" /> <!-- Windows 10 and 11 -->
+      <supportedOS Id="{1f676c76-80e1-4239-95bb-83d0f6d0da78}" /> <!-- Windows 8.1 -->
+    </application>
+  </compatibility>
+  <application xmlns="urn:schemas-microsoft-com:asm.v3">
+    <windowsSettings>
+      <dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2, PerMonitor</dpiAwareness>
+      <dpiAware xmlns="http://schemas.microsoft.com/SMI/2005/WindowsSettings">true/PM</dpiAware>
+    </windowsSettings>
+  </application>
 </assembly>

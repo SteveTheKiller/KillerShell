@@ -146,12 +146,22 @@ namespace KillerShell.Shell
                 double target = Math.Ceiling(want + chrome);
                 if (target <= ActualWidth) return;            // already wide enough
 
-                // Never wider than the screen it is on, and never off the left edge.
-                double max = SystemParameters.WorkArea.Width;
-                Width = Math.Min(target, max);
-                Left  = Math.Max(SystemParameters.WorkArea.Left,
-                                 Left - (Width - ActualWidth) / 2);
+                // Within the monitor it is on, which need not be the main one (Chrome.Extras.cs).
+                var (grown, left) = GrowthWithin(target - ActualWidth, MonitorRoomToGrowLeftDip(), MonitorRoomToGrowRightDip());
+                if (grown <= 0) return;
+                ShiftWindowDip(-left);
+                Width = ActualWidth + grown;
             }), System.Windows.Threading.DispatcherPriority.Loaded);
+        }
+
+        /// <summary>How much wider a window can get with this much room on each side, and how much of that goes to
+        /// its left: half, unless one side runs out.</summary>
+        internal static (double Grown, double Left) GrowthWithin(double wanted, double roomLeft, double roomRight)
+        {
+            roomLeft = Math.Max(0, roomLeft);
+            roomRight = Math.Max(0, roomRight);
+            double grown = Math.Min(wanted, roomLeft + roomRight);
+            return (grown, Math.Min(roomLeft, Math.Max(grown / 2, grown - roomRight)));
         }
 
         private string Resolve(string? folder)

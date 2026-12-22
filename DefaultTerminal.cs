@@ -69,7 +69,9 @@ namespace KillerShell
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new AppMainWindow();
             MainWindow.ContentRendered += (_, _) => HandoffLog("shown pid=" + connection.ProcessId);
-            if (info.StartsMaximized) MainWindow.WindowState = WindowState.Maximized;
+            // After the window has taken its saved place (WindowBounds.cs), so that restoring it goes back there.
+            var window = MainWindow;
+            if (info.StartsMaximized) window.SourceInitialized += (_, _) => window.WindowState = WindowState.Maximized;
             MainWindow.ShowActivated = info.StartsActivated;
             MainWindow.Show();
             if (info.StartsActivated) BringForward(MainWindow);

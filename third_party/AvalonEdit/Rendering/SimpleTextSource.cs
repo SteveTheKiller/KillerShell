@@ -30,6 +30,7 @@ namespace ICSharpCode.AvalonEdit.Rendering
 		{
 			this.text = text;
 			this.properties = properties;
+			PixelsPerDip = properties.PixelsPerDip;
 		}
 
 		public override TextRun GetTextRun(int textSourceCharacterIndex)

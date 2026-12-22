@@ -93,6 +93,13 @@ namespace KillerShell.Shell
             p.ResultsPane.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
+            // A monitor with a higher scale needs a larger picture. One being read as a document is drawn by WPF.
+            p.DetailsPreviewImage.DpiChanged += (_, e) =>
+            {
+                if (p.DetailsThumbnail != null && !p.DetailsDocument.IsShowing
+                    && Services.FileThumbnails.Bucket(DetailsPreviewPx, e.OldDpi.DpiScaleX) != Services.FileThumbnails.Bucket(DetailsPreviewPx, e.NewDpi.DpiScaleX))
+                    UpdateDetailsPaneForSelection(p, animate: false);
+            };
             ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
         }
 

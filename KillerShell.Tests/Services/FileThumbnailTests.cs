@@ -2,9 +2,13 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Threading;
+using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Threading;
 using KillerShell.Services;
+using KillerShell.Shell;
 using Xunit;
 
 namespace KillerShell.Tests.Services;
@@ -118,6 +122,48 @@ public sealed class FileThumbnailTests : IDisposable
         using var thumbnails = Pretend(() => started++, Answer);
         Assert.Null(Ask(thumbnails, Path.Combine(_folder, "gone.pdf")));
         Assert.Equal(0, started);
+    }
+
+    [Fact]
+    public void ATileAsksForASharperPictureWhenItsScreensScaleGoesUp()
+    {
+        string file = Make("a.pdf");
+        Exception? failure = null;
+        var before = FileThumbnails.Shared;
+        // Answers with a picture as wide as the size asked for.
+        using var thumbnails = Pretend(() => { }, () => "$o.Write([int]$px); $o.Write([int]1); $o.Write((New-Object byte[] ($px*4))); $o.Flush()");
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                FileThumbnails.Shared = thumbnails;
+                var tile = new Image();
+                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
+                TileArt.SetSize(tile, 96);
+                TileArt.SetPath(tile, file);
+                PumpUntil(() => tile.Source is BitmapSource { PixelWidth: 96, PixelHeight: 1 });
+
+                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.5, 1.5));
+                PumpUntil(() => tile.Source is BitmapSource { PixelWidth: 256, PixelHeight: 1 });
+            }
+            catch (Exception error) { failure = error; }
+            finally { FileThumbnails.Shared = before; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (failure != null) throw new Xunit.Sdk.XunitException(failure.ToString());
+
+        static void PumpUntil(Func<bool> met)
+        {
+            var clock = Stopwatch.StartNew();
+            while (!met())
+            {
+                Assert.True(clock.Elapsed.TotalSeconds < 15, "the picture never came");
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+                Thread.Sleep(20);
+            }
+        }
     }
 
     private static string Answer() => "$o.Write([int]2); $o.Write([int]1); $o.Write([byte[]](1,2,3,255,4,5,6,255)); $o.Flush()";

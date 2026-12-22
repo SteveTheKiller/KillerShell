@@ -4,9 +4,9 @@ using System.Runtime.CompilerServices;
 namespace KillerShell.Desktop
 {
     /// <summary>
-    /// Where KillerShell.exe starts. Windows lets a process choose its scaling once, and WPF chooses as
-    /// soon as it loads, so the taskbar has to choose before any of WPF is touched. Every other start
-    /// goes straight on and keeps the scaling it has always had.
+    /// Where KillerShell.exe starts. app.manifest asks for each window to be drawn at its own monitor's scale, and
+    /// Windows applies that before any code runs. The taskbar can't work at one scale, so it also asks in code, before
+    /// WPF loads. Windows turns that call down when the manifest has already settled it, which changes nothing.
     /// </summary>
     internal static class EntryPoint
     {
