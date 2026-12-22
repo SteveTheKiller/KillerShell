@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.2 puts KillerShell's settings and Windows' settings in one window, with an updated style for the tabs down its left side.
 
 ### Fixed
-- A taskbar button's right-click card has Move again, so the arrow keys can bring back a window that opened off the screen.
+- A taskbar button's right-click card has Move, so the arrow keys can bring back a window that opened off the screen.
 - The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
 - On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
 - The Start menu's theme panel shows its accent colors as the same tall pills, lined up beside the themes, that the windows' theme menu uses.
@@ -22,13 +22,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles, drive letters in the file picker and the quotes around a name in About keep their order.
 - Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
 - The app icon in a dialog's title bar sits evenly in the corner.
-- The file and folder pickers show a picture file as a small picture of itself instead of a plain icon.
+- The file picker shows a picture file as a small picture of itself instead of a plain icon.
 
 ### Changed
 - App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
 - The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 - Right-clicking a text box opens a card with a tile each for cut, copy, paste, undo, redo and select all, in place of Windows' plain menu.
-- The ring around the control the keyboard is on is easier to see on every theme, and a click on that control puts it away.
+- The ring around the control the keyboard is on is easier to see on every theme except 98SE and Windows' contrast themes, and a click on that control puts it away.
 - A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
 - Each edge of a tiled pane can be dragged without resizing the panes that don't touch it. With four panes, the right half of the middle line changes only the two on the right, and the top half of the center line only the two on top. Drag the point where the lines cross to move both lines whole. An edge dragged close to level with the one beside it goes level.
 - The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.

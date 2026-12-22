@@ -149,7 +149,7 @@ namespace KillerShell.Shell
                 frame?.Invoke();
                 return;
             }
-            var fade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(220))
+            var fade = new DoubleAnimation(1, 0, Anim.Length(220))
             { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
             var g = ghost;
             fade.Completed += (_, _) => RootGrid.Children.Remove(g);
@@ -180,7 +180,7 @@ namespace KillerShell.Shell
                             {
                                 // Its own animation instance, same parameters: an Animation
                                 // already started on one target cannot be reused on another.
-                                var mfade = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(220))
+                                var mfade = new DoubleAnimation(1, 0, Anim.Length(220))
                                 { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
                                 mfade.Completed += (_, _) => (mg.Parent as System.Windows.Controls.Panel)?.Children.Remove(mg);
                                 mg.BeginAnimation(OpacityProperty, mfade);
@@ -473,9 +473,9 @@ namespace KillerShell.Shell
                 if (dot.RenderTransform is ScaleTransform scale)
                 {
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                        new DoubleAnimation(pop ? 1.06 : 1, TimeSpan.FromMilliseconds(100)));
+                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(100)));
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                        new DoubleAnimation(pop ? 1.03 : 1, TimeSpan.FromMilliseconds(100)));
+                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(100)));
                 }
                 dot.Effect = pop
                     ? new System.Windows.Media.Effects.DropShadowEffect
@@ -493,12 +493,12 @@ namespace KillerShell.Shell
                 if (animate && _stripOpen && _stripFamily != current)
                 {
                     var target = current;
-                    var fadeOut = new DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(90));
+                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(90));
                     fadeOut.Completed += (_, _) =>
                     {
                         PopulateAccentStrip(target);
                         AccentStrip.BeginAnimation(OpacityProperty,
-                            new DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(90)));
+                            new DoubleAnimation(0, 1, Anim.Length(90)));
                     };
                     AccentStrip.BeginAnimation(OpacityProperty, fadeOut);
                 }
@@ -549,7 +549,7 @@ namespace KillerShell.Shell
 
             menu.IsOpen = true;
             menu.BeginAnimation(UIElement.OpacityProperty,
-                new DoubleAnimation(0, 1, new Duration(TimeSpan.FromMilliseconds(150)))
+                new DoubleAnimation(0, 1, Anim.Length())
                 {
                     EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
                 });

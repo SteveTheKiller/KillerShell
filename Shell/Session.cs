@@ -239,7 +239,7 @@ namespace KillerShell.Shell
                 ShutdownAllPerformanceMonitors();// PerformanceTabs.cs
                 ShutdownAllRegistryEditors();    // RegistryEditorTabs.cs
                 ShutdownAllStorageAnalyzers();   // StorageTabs.cs
-                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(140))
+                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, Anim.Length(140))
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },

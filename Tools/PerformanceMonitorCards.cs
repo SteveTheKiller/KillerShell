@@ -460,7 +460,7 @@ namespace KillerShell.Tools
         private const double FlipBackDistance = 24;
 
         /// <summary>The same glide a card menu's tiles take (CardBuilder Glide).</summary>
-        private static readonly Duration GlideTime = TimeSpan.FromMilliseconds(170);
+        private static Duration GlideTime => Anim.Length(170);
 
         /// <summary>The drag runs on the control rather than the card: a card is moved into
         /// another column or band while it is carried, and a capture held by the card would be lost with it.</summary>
@@ -607,6 +607,7 @@ namespace KillerShell.Tools
         {
             foreach (var card in _stripCards.Concat(_panelCards)) card.Frame.RenderTransform = Transform.Identity;
             UpdateLayout();
+            if (!KillerShell.Services.Motion.Slides) return;
             var ease = new CubicEase { EasingMode = EasingMode.EaseOut };
             foreach (var card in _stripCards.Concat(_panelCards))
             {

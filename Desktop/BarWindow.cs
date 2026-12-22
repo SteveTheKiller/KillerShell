@@ -390,7 +390,7 @@ namespace KillerShell.Desktop
 
         private void Glide(object? sender, EventArgs e)
         {
-            double done = Services.Motion.Slides ? Math.Min(1, _glide.Elapsed.TotalMilliseconds / GlideTime) : 1;
+            double done = Services.Motion.Slides ? Math.Min(1, _glide.Elapsed.TotalMilliseconds * Controls.Anim.Speed / GlideTime) : 1;
             double target = _wantOut ? 1 : 0;
             _out = _from + (target - _from) * (1 - Math.Pow(1 - done, 3));
             if (done >= 1) { _out = target; CompositionTarget.Rendering -= Glide; }

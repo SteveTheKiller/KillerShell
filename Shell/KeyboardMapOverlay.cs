@@ -329,7 +329,7 @@ namespace KillerShell.Shell
                         KbShowDetail(keyId);
                         if (_kbLit.ContainsKey(keyId))   // only bound keys lift; the rest stay put
                         {
-                            lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-3, TimeSpan.FromMilliseconds(90)));
+                            if (Services.Motion.Slides) lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-3, Controls.Anim.Length(90)));
                             KbMarqueeStart(act);
                         }
                     };
@@ -337,7 +337,7 @@ namespace KillerShell.Shell
                     {
                         _kbHoverAct = null; _kbHoverId = null;
                         _kbDetail?.Text = " ";
-                        lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, TimeSpan.FromMilliseconds(130)));
+                        lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, Controls.Anim.Length(130)));
                         KbMarqueeStop(act);
                     };
 

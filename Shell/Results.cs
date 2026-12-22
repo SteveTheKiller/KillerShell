@@ -266,10 +266,11 @@ namespace KillerShell.Shell
             Pane.ResultFilterBar.RenderTransform = tt;
             var ease = new System.Windows.Media.Animation.QuadraticEase
                 { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
-            tt.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
-                new System.Windows.Media.Animation.DoubleAnimation(-14, 0, TimeSpan.FromMilliseconds(140)) { EasingFunction = ease });
+            if (Services.Motion.Slides)
+                tt.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
+                    new System.Windows.Media.Animation.DoubleAnimation(-14, 0, Controls.Anim.Length(140)) { EasingFunction = ease });
             Pane.ResultFilterBar.BeginAnimation(OpacityProperty,
-                new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(140)));
+                new System.Windows.Media.Animation.DoubleAnimation(0, 1, Controls.Anim.Length(140)));
             Pane.ResultFilterBox.Focus();
             Pane.ResultFilterBox.SelectAll();
         }

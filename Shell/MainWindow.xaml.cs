@@ -478,6 +478,15 @@ namespace KillerShell.Shell
             // MDL2 chevron down / right, from codepoints so the source stays ASCII.
             AdvancedChevron.Text = ((char)(show ? 0xE70D : 0xE76C)).ToString();
 
+            if (!Services.Motion.Slides)
+            {
+                AdvancedPanel.BeginAnimation(MaxHeightProperty, null);
+                AdvancedPanel.MaxHeight = double.PositiveInfinity;
+                AdvancedPanel.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+                if (show) Anim.FadeIn(AdvancedPanel);
+                return;
+            }
+
             var ease = new System.Windows.Media.Animation.QuadraticEase
                 { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
             if (show)
@@ -487,7 +496,7 @@ namespace KillerShell.Shell
                                                double.PositiveInfinity));
                 double target = AdvancedPanel.DesiredSize.Height;
                 var grow = new System.Windows.Media.Animation.DoubleAnimation(0, target,
-                    TimeSpan.FromMilliseconds(Anim.FadeMs)) { EasingFunction = ease };
+                    Anim.Length()) { EasingFunction = ease };
                 grow.Completed += (_, _) =>
                 {
                     AdvancedPanel.BeginAnimation(MaxHeightProperty, null);
@@ -495,12 +504,12 @@ namespace KillerShell.Shell
                 };
                 AdvancedPanel.BeginAnimation(MaxHeightProperty, grow);
                 AdvancedPanel.BeginAnimation(OpacityProperty,
-                    new System.Windows.Media.Animation.DoubleAnimation(0, 1, TimeSpan.FromMilliseconds(Anim.FadeMs)));
+                    new System.Windows.Media.Animation.DoubleAnimation(0, 1, Anim.Length()));
             }
             else
             {
                 var shrink = new System.Windows.Media.Animation.DoubleAnimation(AdvancedPanel.ActualHeight, 0,
-                    TimeSpan.FromMilliseconds(Anim.FadeMs)) { EasingFunction = ease };
+                    Anim.Length()) { EasingFunction = ease };
                 shrink.Completed += (_, _) =>
                 {
                     AdvancedPanel.Visibility = Visibility.Collapsed;
@@ -509,7 +518,7 @@ namespace KillerShell.Shell
                 };
                 AdvancedPanel.BeginAnimation(MaxHeightProperty, shrink);
                 AdvancedPanel.BeginAnimation(OpacityProperty,
-                    new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(Anim.FadeMs)));
+                    new System.Windows.Media.Animation.DoubleAnimation(1, 0, Anim.Length()));
             }
         }
 

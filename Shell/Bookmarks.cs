@@ -691,13 +691,13 @@ namespace KillerShell.Shell
                 if (!_bookmarksOpen) BookmarksPanel.Visibility = Visibility.Collapsed;
             }
 
-            if (!animate) { Settle(); return; }
+            if (!animate || !Services.Motion.Slides) { Settle(); return; }
 
             var anim = new DoubleAnimation
             {
                 From = BookmarksPanel.ActualHeight,
                 To   = target,
-                Duration = new Duration(TimeSpan.FromMilliseconds(160)),
+                Duration = Controls.Anim.Length(160),
                 EasingFunction = new QuadraticEase
                     { EasingMode = _bookmarksOpen ? EasingMode.EaseOut : EasingMode.EaseIn },
             };

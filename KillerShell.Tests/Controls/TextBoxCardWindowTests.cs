@@ -31,7 +31,7 @@ public sealed class TextBoxCardWindowTests
     [InlineData("App.xaml.cs")]
     [InlineData("Desktop/Bars.cs")]
     public void BothProcessesGiveTheirTextBoxesTheCard(string file)
-        => Assert.Contains("Controls.TextInputMenu.Register();", File.ReadAllText(Path.Combine(Root(), file)));
+        => Assert.Contains(File.ReadLines(Path.Combine(Root(), file)), line => line.TrimStart().StartsWith("Controls.TextInputMenu.Register();"));
 
     private static string Root([System.Runtime.CompilerServices.CallerFilePath] string here = "")
         => Path.GetFullPath(Path.Combine(Path.GetDirectoryName(here)!, "..", ".."));

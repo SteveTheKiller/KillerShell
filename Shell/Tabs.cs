@@ -1246,7 +1246,7 @@ namespace KillerShell.Shell
             ghost.Source     = snap;
             ghost.Opacity    = 1;
             ghost.Visibility = Visibility.Visible;
-            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, TimeSpan.FromMilliseconds(140))
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, Controls.Anim.Length(140))
             {
                 EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                     { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
@@ -1319,7 +1319,7 @@ namespace KillerShell.Shell
             if (cont != null && owner.Tabs.Count > 1)
             {
                 cont.IsHitTestVisible = false;   // no clicks on a dying tab
-                var chipFade = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(110))
+                var chipFade = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(110))
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
@@ -1613,9 +1613,9 @@ namespace KillerShell.Shell
         private void SettleDraggedTab(SearchTab? t)
         {
             var cont = t != null ? TabContainer(t) : null;
-            if (cont?.RenderTransform is System.Windows.Media.TranslateTransform tt && Math.Abs(tt.X) > 0.5)
+            if (Services.Motion.Slides && cont?.RenderTransform is System.Windows.Media.TranslateTransform tt && Math.Abs(tt.X) > 0.5)
             {
-                var settle = new System.Windows.Media.Animation.DoubleAnimation(0, TimeSpan.FromMilliseconds(120))
+                var settle = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(120))
                 {
                     EasingFunction = new System.Windows.Media.Animation.CubicEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },

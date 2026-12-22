@@ -484,7 +484,7 @@ namespace KillerShell.Shell
             if (pane.DimTarget == target) return;
             pane.DimTarget = target;
             pane.BeginAnimation(UIElement.OpacityProperty,
-                new System.Windows.Media.Animation.DoubleAnimation(target, new Duration(TimeSpan.FromMilliseconds(Anim.FadeMs)))
+                new System.Windows.Media.Animation.DoubleAnimation(target, Anim.Length())
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut }
