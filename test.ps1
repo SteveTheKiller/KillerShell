@@ -19,6 +19,12 @@ function Step([string]$Message) {
     Write-Host "==> $Message" -ForegroundColor Cyan
 }
 
+# These files never need the tests again. Anything a test reads must stay out of this list.
+$docs = '^shell-landing/(?!(help\.html|shortcuts\.generated\.js)$)|^docs/|^(README|CONTRIBUTING|TRANSLATING)\.md$'
+. (Join-Path $PSScriptRoot 'build\docs-only-tests.ps1')
+$pass = Start-TestPass $PSScriptRoot $docs
+if ($pass.Kept) { exit 0 }
+
 # WPF FontCache requires WINDIR even for isolated resource tests.
 if (-not $env:WINDIR) { $env:WINDIR = $env:SYSTEMROOT }
 
@@ -36,6 +42,7 @@ foreach ($check in 'Test-ReleaseAudit', 'Test-ReleaseGit', 'Test-ReleaseSafety',
     catch { Fail "$check failed - fix it before releasing: $($_.Exception.Message)" }
 }
 
+Save-TestPass $pass
 Write-Host ""
 Write-Host "GREEN: release.ps1 is clear to run." -ForegroundColor Green
 exit 0
