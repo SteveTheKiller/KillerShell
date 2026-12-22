@@ -20,7 +20,7 @@ namespace KillerShell.Shell
     public partial class MainWindow
     {
         // BitmapImage.DecodePixelWidth cap for the real image preview - a downscaled decode, not
-        // a full-resolution load, so scrolling through a folder of large photos never hitches.
+        // a full-resolution load, so scrolling through a folder of large photos never hitches. At 100%.
         private const int DetailsPreviewPx = 220;
 
         // The preview column's WIDTH is no longer independently draggable (the old
@@ -94,10 +94,9 @@ namespace KillerShell.Shell
             p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
             // A monitor with a higher scale needs a larger picture. One being read as a document is drawn by WPF.
-            p.DetailsPreviewImage.DpiChanged += (_, e) =>
+            p.DetailsPreviewImage.DpiChanged += (_, _) =>
             {
-                if (p.DetailsThumbnail != null && !p.DetailsDocument.IsShowing
-                    && Services.FileThumbnails.Bucket(DetailsPreviewPx, e.OldDpi.DpiScaleX) != Services.FileThumbnails.Bucket(DetailsPreviewPx, e.NewDpi.DpiScaleX))
+                if ((p.DetailsThumbnail != null || p.DetailsPreviewImage.Source != null) && !p.DetailsDocument.IsShowing)
                     UpdateDetailsPaneForSelection(p, animate: false);
             };
             ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
@@ -642,11 +641,12 @@ namespace KillerShell.Shell
             // pictures, and the strip then keeps the generic icon it already painted above.
             if (!isDir && IsDetailsImageFile(path))
             {
+                int px = (int)Math.Ceiling(DetailsPreviewPx * VisualTreeHelper.GetDpi(pane).DpiScaleX);
                 _ = Task.Run(() =>
                 {
                     BitmapSource? bmp = DemoMode
-                        ? Services.DemoImages.Render(path, DetailsPreviewPx)
-                        : DecodeDetailsPreview(path, DetailsPreviewPx);
+                        ? Services.DemoImages.Render(path, px)
+                        : DecodeDetailsPreview(path, px);
                     Show(bmp);
                 });
             }

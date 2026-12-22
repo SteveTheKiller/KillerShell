@@ -166,6 +166,39 @@ public sealed class FileThumbnailTests : IDisposable
         }
     }
 
+    [Fact]
+    public void APhotoIsReadAtThePixelsItsTileCovers()
+    {
+        string file = Path.Combine(_folder, "photo.png");
+        var photo = new PngBitmapEncoder();
+        photo.Frames.Add(BitmapFrame.Create(BitmapSource.Create(600, 300, 96, 96, PixelFormats.Gray8, null, new byte[600 * 300], 600)));
+        using (var to = File.Create(file)) photo.Save(to);
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                int Wide(Image tile) => ((BitmapSource)tile.Source).PixelWidth;
+                var tile = new Image();
+                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
+                TileArt.SetSize(tile, 100);
+                TileArt.SetPath(tile, file);
+                Assert.Equal(100, Wide(tile));
+
+                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.5, 1.5));
+                Assert.Equal(150, Wide(tile));
+
+                TileArt.SetSize(tile, 200);
+                Assert.Equal(300, Wide(tile));
+            }
+            catch (Exception error) { failure = error; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (failure != null) throw new Xunit.Sdk.XunitException(failure.ToString());
+    }
+
     private static string Answer() => "$o.Write([int]2); $o.Write([int]1); $o.Write([byte[]](1,2,3,255,4,5,6,255)); $o.Flush()";
 
     private FileThumbnails Pretend(Action starting, Func<string> afterEachRequest) => new(arguments =>

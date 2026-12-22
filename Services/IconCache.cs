@@ -279,7 +279,7 @@ namespace KillerShell.Services
                 }
                 else
                 {
-                    var thumb = ImageThumbnail(filePath, px, shil);
+                    var thumb = ImageThumbnail(filePath, Math.Max(px, 32));   // a small row's photo still fills 200%
                     if (thumb != null) return thumb;
                 }
                 // Falls through to the generic icon below on any failure (corrupt file, unsupported
@@ -368,13 +368,14 @@ namespace KillerShell.Services
             catch { return false; }
         }
 
-        private static ImageSource? ImageThumbnail(string filePath, int px, int shil)
+        private static ImageSource? ImageThumbnail(string filePath, int px)
         {
             string key;
             try
             {
                 if (!File.Exists(filePath)) return null;
-                key = filePath + "|" + shil + "|thumb|" + File.GetLastWriteTimeUtc(filePath).Ticks;
+                // By the pixels asked for: a photo read for a small tile is soft in a larger one.
+                key = filePath + "|" + px + "|thumb|" + File.GetLastWriteTimeUtc(filePath).Ticks;
             }
             catch { return null; }
 

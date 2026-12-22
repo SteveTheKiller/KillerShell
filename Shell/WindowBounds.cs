@@ -17,8 +17,8 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// Before the first show (Chrome.cs SourceInitialized): the last window's bounds, kept
-        /// inside the monitor they land on. A window already opening maximized or minimized (a
-        /// handed-off program that asked for it, Start with Windows) keeps that state.
+        /// inside the monitor they land on. A handed-off program that asked for a maximized window and
+        /// Start with Windows' minimized one set that after this, so restoring them brings them here.
         /// </summary>
         private void RestoreWindowBounds()
         {

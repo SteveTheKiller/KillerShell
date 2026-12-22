@@ -479,7 +479,7 @@ namespace KillerShell.Shell
             {
                 if (img.GetValue(WaitingProperty) != ticket) return;
                 if (picture != null) Show(picture);
-                else { img.Source = Services.IconCache.For(path, size); img.ClearValue(UIElement.EffectProperty); }
+                else { img.Source = Services.IconCache.For(path, Pixels(img, size)); img.ClearValue(UIElement.EffectProperty); }
             })));
             img.SetValue(WaitingProperty, ticket);
 
@@ -490,16 +490,19 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>A monitor with a higher scale needs a larger picture. The one shown stays until that arrives.</summary>
+        /// <summary>The screen pixels a tile of this size covers on its monitor.</summary>
+        private static int Pixels(Image img, int size) => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX);
+
+        /// <summary>A monitor with a higher scale needs a larger picture. A video's or a document's stays until that arrives.</summary>
         private static void OnScaleChanged(object sender, DpiChangedEventArgs e)
         {
             var img = (Image)sender;
             string? path = GetPath(img);
             int size = GetSize(img);
-            if (string.IsNullOrEmpty(path) || !Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)
-                || Services.FileThumbnails.Bucket(size, e.OldDpi.DpiScaleX) == Services.FileThumbnails.Bucket(size, e.NewDpi.DpiScaleX)) return;
+            if (string.IsNullOrEmpty(path) || size <= 0) return;
             StopWaiting(img);
-            ShowThumbnail(img, path!, size);
+            if (Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)) ShowThumbnail(img, path!, size);
+            else img.Source = Services.IconCache.For(path!, Pixels(img, size), GetIsDirectory(img));
         }
 
         private static void StopWaiting(Image img)
@@ -523,7 +526,7 @@ namespace KillerShell.Shell
 
             // Synchronous and cheap: the shell icon is cached per extension and per size, so a
             // screen of tiles costs a handful of shell calls no matter how many results there are.
-            img.Source = Services.IconCache.For(path!, size, GetIsDirectory(img));
+            img.Source = Services.IconCache.For(path!, Pixels(img, size), GetIsDirectory(img));
 
             // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
             // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this
