@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles, drive letters in the file picker and the quotes around a name in About keep their order.
 - Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
 - The app icon in a dialog's title bar sits evenly in the corner.
-- The file picker shows a picture file as a small picture of itself instead of a plain icon.
+- The file picker shows a picture file as a small picture of itself, the right way up, instead of a plain icon. A picture that is only online, in OneDrive for example, keeps the plain icon, so opening its folder downloads nothing.
 
 ### Changed
 - App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
