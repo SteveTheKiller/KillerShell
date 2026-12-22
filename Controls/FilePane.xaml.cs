@@ -815,6 +815,9 @@ namespace KillerShell
         /// </summary>
         internal int DetailsGen;
 
+        /// <summary>The picture the details strip shows, read again when its monitor's scale changes (Shell/DetailsPane.cs).</summary>
+        internal Services.ScaledPicture? DetailsPicture;
+
         /// <summary>The picture of a video or document the details strip is waiting for (Shell/DetailsPane.cs).</summary>
         internal Services.HelperTicket<System.Windows.Media.Imaging.BitmapSource>? DetailsThumbnail;
 

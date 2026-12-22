@@ -479,7 +479,7 @@ namespace KillerShell.Shell
             {
                 if (img.GetValue(WaitingProperty) != ticket) return;
                 if (picture != null) Show(picture);
-                else { img.Source = Services.IconCache.For(path, Pixels(img, size)); img.ClearValue(UIElement.EffectProperty); }
+                else { ShowIcon(img, path, size); img.ClearValue(UIElement.EffectProperty); }
             })));
             img.SetValue(WaitingProperty, ticket);
 
@@ -493,22 +493,55 @@ namespace KillerShell.Shell
         /// <summary>The screen pixels a tile of this size covers on its monitor.</summary>
         private static int Pixels(Image img, int size) => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX);
 
-        /// <summary>A monitor with a higher scale needs a larger picture. A video's or a document's stays until that arrives.</summary>
+        private static void ShowIcon(Image img, string path, int size)
+            => img.Source = Services.IconCache.For(path, Pixels(img, size), GetIsDirectory(img), size);
+
+        /// <summary>A photo being read again for a tile that already shows it.</summary>
+        private sealed class Reading { internal volatile bool Dropped; }
+
+        private static readonly DependencyProperty ReadingProperty =
+            DependencyProperty.RegisterAttached("Reading", typeof(Reading), typeof(TileArt));
+
+        /// <summary>Another size of the file already shown. A photo keeps the one it has until the new one has been read.</summary>
+        private static void Resize(Image img, string path, int size)
+        {
+            int px = Pixels(img, size);
+            if (img.Source == null || !Services.IconCache.NeedsReading(path, px, GetIsDirectory(img))) { ShowIcon(img, path, size); return; }
+            var reading = new Reading();
+            img.SetValue(ReadingProperty, reading);
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                if (reading.Dropped) return;
+                Services.IconCache.ReadPhoto(path, px);
+                img.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (reading.Dropped) return;
+                    img.ClearValue(ReadingProperty);
+                    ShowIcon(img, path, size);
+                }));
+            });
+        }
+
+        /// <summary>A monitor with a higher scale needs a larger picture. The one shown stays until that arrives.</summary>
         private static void OnScaleChanged(object sender, DpiChangedEventArgs e)
         {
+            // WPF raises this on a picture's first measure too, with the scale it already had.
+            if (e.OldDpi.DpiScaleX == e.NewDpi.DpiScaleX) return;
             var img = (Image)sender;
             string? path = GetPath(img);
             int size = GetSize(img);
             if (string.IsNullOrEmpty(path) || size <= 0) return;
             StopWaiting(img);
             if (Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)) ShowThumbnail(img, path!, size);
-            else img.Source = Services.IconCache.For(path!, Pixels(img, size), GetIsDirectory(img));
+            else Resize(img, path!, size);
         }
 
         private static void StopWaiting(Image img)
         {
             (img.GetValue(WaitingProperty) as Services.HelperTicket<BitmapSource>)?.Cancel();
             img.ClearValue(WaitingProperty);
+            if (img.GetValue(ReadingProperty) is Reading reading) reading.Dropped = true;
+            img.ClearValue(ReadingProperty);
         }
 
         private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -526,7 +559,9 @@ namespace KillerShell.Shell
 
             // Synchronous and cheap: the shell icon is cached per extension and per size, so a
             // screen of tiles costs a handful of shell calls no matter how many results there are.
-            img.Source = Services.IconCache.For(path!, Pixels(img, size), GetIsDirectory(img));
+            // A photo is read here the first time, and in the background when only its size changes.
+            if (e.Property == SizeProperty) Resize(img, path!, size);
+            else ShowIcon(img, path!, size);
 
             // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
             // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this

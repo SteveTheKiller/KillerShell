@@ -94,11 +94,7 @@ namespace KillerShell.Shell
             p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
             // A monitor with a higher scale needs a larger picture. One being read as a document is drawn by WPF.
-            p.DetailsPreviewImage.DpiChanged += (_, _) =>
-            {
-                if ((p.DetailsThumbnail != null || p.DetailsPreviewImage.Source != null) && !p.DetailsDocument.IsShowing)
-                    UpdateDetailsPaneForSelection(p, animate: false);
-            };
+            p.DetailsPreviewImage.DpiChanged += (_, _) => { if (!p.DetailsDocument.IsShowing) p.DetailsPicture?.Refresh(); };
             ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
         }
 
@@ -492,6 +488,7 @@ namespace KillerShell.Shell
             var list = pane.ResultsList;
             int count = list?.SelectedItems.Count ?? 0;
             int gen = ++pane.DetailsGen;   // invalidates any async stat/decode already in flight
+            pane.DetailsPicture = null;
             pane.DetailsThumbnail?.Cancel();
             pane.DetailsThumbnail = null;
             pane.DetailsReading?.Cancel();
@@ -573,9 +570,11 @@ namespace KillerShell.Shell
             {
                 pane.DetailsCreatedText.Text = "-";
                 pane.DetailsAttrText.Text = "-";
-                pane.DetailsPreviewIcon.Source = Services.IconCache.For(r.ArtPath, 128, isDir);
+                pane.DetailsPreviewIcon.Source = Services.IconCache.StandIn(r.ArtPath, 128, isDir);
                 pane.DetailsPreviewIcon.Visibility = Visibility.Visible;
                 pane.DetailsPreviewImage.Visibility = Visibility.Collapsed;
+                // A photo in the Recycle Bin is still a file, under the name it was given there.
+                if (r.Binned != null && !isDir && IsDetailsImageFile(r.ArtPath)) ReadPhoto(r.ArtPath);
                 CorrectDetailsPaneHeight(pane);
                 return;
             }
@@ -631,7 +630,7 @@ namespace KillerShell.Shell
             // Preview: a real downscaled decode for an image file, the shell's own big icon for
             // everything else (including folders). The icon shows immediately as a placeholder
             // under an image too, so the slot is never blank while the decode is in flight.
-            pane.DetailsPreviewIcon.Source = Services.IconCache.For(path, 128, isDir);
+            pane.DetailsPreviewIcon.Source = Services.IconCache.StandIn(path, 128, isDir);
             pane.DetailsPreviewIcon.Visibility = Visibility.Visible;
 
             // --demo has no file behind the selected row, so there is nothing at this path to
@@ -639,20 +638,13 @@ namespace KillerShell.Shell
             // photograph from the demo folder beside the repo when there is one and a picture drawn
             // from the path when there is not. Null for a path that is not one of the fabricated
             // pictures, and the strip then keeps the generic icon it already painted above.
-            if (!isDir && IsDetailsImageFile(path))
-            {
-                int px = (int)Math.Ceiling(DetailsPreviewPx * VisualTreeHelper.GetDpi(pane).DpiScaleX);
-                _ = Task.Run(() =>
-                {
-                    BitmapSource? bmp = DemoMode
-                        ? Services.DemoImages.Render(path, px)
-                        : DecodeDetailsPreview(path, px);
-                    Show(bmp);
-                });
-            }
+            if (!isDir && IsDetailsImageFile(path)) ReadPhoto(path);
             else if (Services.FileThumbnails.Wanted(path, isDir, DetailsPreviewPx))
-                pane.DetailsThumbnail = Services.FileThumbnails.Shared.Load(path,
-                    Services.FileThumbnails.Bucket(DetailsPreviewPx, VisualTreeHelper.GetDpi(pane).DpiScaleX), Show);
+                ReadPicture(scale => Services.FileThumbnails.Bucket(DetailsPreviewPx, scale), (px, answer) =>
+                {
+                    pane.DetailsThumbnail?.Cancel();
+                    pane.DetailsThumbnail = Services.FileThumbnails.Shared.Load(path, px, answer);
+                });
 
             // A document can be read right here, and keeps its picture or icon until the reading is done.
             if (!isDir && Services.PreviewDocument.Wanted(path))
@@ -673,14 +665,21 @@ namespace KillerShell.Shell
                 CorrectDetailsPaneHeight(pane);
             }
 
-            void Show(BitmapSource? picture) => Dispatcher.BeginInvoke(new Action(() =>
+            void ReadPhoto(string file) => ReadPicture(scale => (int)Math.Ceiling(DetailsPreviewPx * scale), (px, answer) =>
+                Task.Run(() => answer(DemoMode ? Services.DemoImages.Render(file, px) : DecodeDetailsPreview(file, px))));
+
+            void ReadPicture(Func<double, int> pixels, Action<int, Action<BitmapSource?>> read)
             {
-                if (gen != pane.DetailsGen || picture == null || pane.DetailsDocument.IsShowing) return;
-                pane.DetailsPreviewImage.Source = picture;
-                pane.DetailsPreviewImage.Visibility = Visibility.Visible;
-                pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
-                CorrectDetailsPaneHeight(pane);
-            }));
+                pane.DetailsPicture = new Services.ScaledPicture(pane.DetailsPreviewImage, pixels, read, picture =>
+                {
+                    if (gen != pane.DetailsGen || pane.DetailsDocument.IsShowing) return;
+                    pane.DetailsPreviewImage.Source = picture;
+                    pane.DetailsPreviewImage.Visibility = Visibility.Visible;
+                    pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
+                    CorrectDetailsPaneHeight(pane);
+                });
+                pane.DetailsPicture.Refresh();
+            }
         }
 
         private static void ApplyDetailsMetadata(FilePane pane, Services.FileDetailsMetadata details, string cloud = "")

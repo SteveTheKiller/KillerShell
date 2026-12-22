@@ -167,36 +167,105 @@ public sealed class FileThumbnailTests : IDisposable
     }
 
     [Fact]
-    public void APhotoIsReadAtThePixelsItsTileCovers()
+    public void APhotoIsReadAtThePixelsItsTileCoversAndTheOldOneStaysUntilThen() => OnAWindowThread(() =>
     {
-        string file = Path.Combine(_folder, "photo.png");
+        string file = Photo("photo.png");
+        var tile = new Image();
+        VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
+        TileArt.SetSize(tile, 100);
+        TileArt.SetPath(tile, file);
+        Assert.Equal(100, Wide(tile));
+
+        VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.5, 1.5));
+        Assert.Equal(100, Wide(tile));
+        PumpUntil(() => Wide(tile) == 150);
+
+        TileArt.SetSize(tile, 200);
+        Assert.Equal(150, Wide(tile));
+        PumpUntil(() => Wide(tile) == 300);
+    });
+
+    [Fact]
+    public void ATileHandedAnotherFileDropsThePhotoItWasWaitingFor() => OnAWindowThread(() =>
+    {
+        string first = Photo("first.png"), second = Photo("second.png");
+        var tile = new Image();
+        VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
+        TileArt.SetSize(tile, 100);
+        TileArt.SetPath(tile, first);
+        TileArt.SetSize(tile, 200);
+        TileArt.SetPath(tile, second);
+        var shown = tile.Source;
+        Assert.Equal(200, Wide(tile));
+
+        var clock = Stopwatch.StartNew();
+        PumpUntil(() => clock.ElapsedMilliseconds > 500);
+        Assert.Same(shown, tile.Source);
+    });
+
+    // WPF raises DpiChanged on a picture's first measure, whether its scale changed or not.
+    [Fact]
+    public void ATilesFirstMeasureReadsNothingAgain() => OnAWindowThread(() =>
+    {
+        string file = Photo("photo.png");
+        var tile = new Image();
+        VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
+        TileArt.SetSize(tile, 100);
+        TileArt.SetPath(tile, file);
+        var shown = tile.Source;
+        File.Delete(file);   // read again, it could only be its type's icon
+
+        tile.Measure(new Size(100, 100));
+        Assert.Same(shown, tile.Source);
+    });
+
+    // Windows has only small art for many types, in the middle of a large empty square. Cropped out of it, these
+    // came back 34 by 44 and the like, and drew larger than their neighbors.
+    [Fact]
+    public void ASmallTilesIconKeepsItsOwnMarginsOnAScaledMonitor() => OnAWindowThread(() =>
+    {
+        foreach (string type in new[] { ".cer", ".cat", ".chm", ".msc", ".txt", ".zip" })
+        {
+            var tile = new Image();
+            VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.25, 1.25));
+            TileArt.SetSize(tile, 48);
+            TileArt.SetPath(tile, @"C:\a\file" + type);
+            var icon = (BitmapSource)tile.Source;
+            Assert.True(icon.PixelWidth == icon.PixelHeight && icon.PixelWidth >= 48, $"{type} is {icon.PixelWidth} by {icon.PixelHeight}");
+        }
+    });
+
+    private static int Wide(Image tile) => ((BitmapSource)tile.Source).PixelWidth;
+
+    private string Photo(string name)
+    {
+        string file = Path.Combine(_folder, name);
         var photo = new PngBitmapEncoder();
         photo.Frames.Add(BitmapFrame.Create(BitmapSource.Create(600, 300, 96, 96, PixelFormats.Gray8, null, new byte[600 * 300], 600)));
-        using (var to = File.Create(file)) photo.Save(to);
+        using var to = File.Create(file);
+        photo.Save(to);
+        return file;
+    }
+
+    private static void OnAWindowThread(Action body)
+    {
         Exception? failure = null;
-        var thread = new Thread(() =>
-        {
-            try
-            {
-                int Wide(Image tile) => ((BitmapSource)tile.Source).PixelWidth;
-                var tile = new Image();
-                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
-                TileArt.SetSize(tile, 100);
-                TileArt.SetPath(tile, file);
-                Assert.Equal(100, Wide(tile));
-
-                VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.5, 1.5));
-                Assert.Equal(150, Wide(tile));
-
-                TileArt.SetSize(tile, 200);
-                Assert.Equal(300, Wide(tile));
-            }
-            catch (Exception error) { failure = error; }
-        });
+        var thread = new Thread(() => { try { body(); } catch (Exception error) { failure = error; } });
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         thread.Join();
         if (failure != null) throw new Xunit.Sdk.XunitException(failure.ToString());
+    }
+
+    private static void PumpUntil(Func<bool> met)
+    {
+        var clock = Stopwatch.StartNew();
+        while (!met())
+        {
+            Assert.True(clock.Elapsed.TotalSeconds < 15, "the picture never came");
+            Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+            Thread.Sleep(20);
+        }
     }
 
     private static string Answer() => "$o.Write([int]2); $o.Write([int]1); $o.Write([byte[]](1,2,3,255,4,5,6,255)); $o.Flush()";

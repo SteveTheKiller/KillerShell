@@ -231,13 +231,16 @@ namespace KillerShell.Services
         private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, bool> RemoteShortcuts =
             new(StringComparer.OrdinalIgnoreCase);
 
-        public static ImageSource? For(string filePath, int px, bool isDirectory = false)
+        /// <param name="size">The size it is drawn at, when a monitor's scale makes <paramref name="px"/> larger than that.
+        /// Art drawn for a small size goes by this, so an icon looks the same on every monitor.</param>
+        public static ImageSource? For(string filePath, int px, bool isDirectory = false, int size = 0)
         {
+            if (size <= 0) size = px;
             // Directories are drawn from the brand pack, never the shell: its own art for a
             // special folder, drive or This PC art for those, the generic folder for the rest.
             if (isDirectory)
             {
-                var art = FolderArtFor(filePath, px);
+                var art = FolderArtFor(filePath, size);
                 if (art != null) return art;
             }
 
@@ -279,7 +282,7 @@ namespace KillerShell.Services
                 }
                 else
                 {
-                    var thumb = ImageThumbnail(filePath, Math.Max(px, 32));   // a small row's photo still fills 200%
+                    var thumb = ImageThumbnail(filePath, PhotoPixels(px));
                     if (thumb != null) return thumb;
                 }
                 // Falls through to the generic icon below on any failure (corrupt file, unsupported
@@ -310,7 +313,9 @@ namespace KillerShell.Services
                 if (doc != null) return doc;
             }
 
-            string key = (perFile ? filePath : ext) + "|" + shil + (isDirectory ? "|d" : string.Empty);
+            // A tile up to 48 on a scaled monitor, where a type with only small art keeps the margins it has at 100%.
+            bool small = shil == SHIL_JUMBO && size <= 48;
+            string key = (perFile ? filePath : ext) + "|" + shil + (isDirectory ? "|d" : string.Empty) + (small ? "|s" : string.Empty);
 
             lock (Cache)
                 if (Cache.TryGetValue(key, out var hit)) return hit;
@@ -334,6 +339,9 @@ namespace KillerShell.Services
 
             var img = shil == SHIL_LARGE ? LoadSmallPath(target, real)
                                          : LoadFromImageList(target, real, shil);
+
+            // Smaller than the 256 px canvas, so TrimCanvas cut it out: this type has no large art.
+            if (small && img is { PixelWidth: < 256 }) img = LoadFromImageList(target, real, SHIL_EXTRALARGE) ?? img;
 
             // The image list can legitimately come up empty on a locked-down or unusual shell.
             // Falling back to the 32px path is better than a blank tile.
@@ -368,28 +376,47 @@ namespace KillerShell.Services
             catch { return false; }
         }
 
-        private static ImageSource? ImageThumbnail(string filePath, int px)
-        {
-            string key;
-            try
-            {
-                if (!File.Exists(filePath)) return null;
-                // By the pixels asked for: a photo read for a small tile is soft in a larger one.
-                key = filePath + "|" + px + "|thumb|" + File.GetLastWriteTimeUtc(filePath).Ticks;
-            }
-            catch { return null; }
+        private static readonly PhotoCache Photos = new(256L * 1024 * 1024);
 
-            lock (Cache)
-                if (Cache.TryGetValue(key, out var hit)) return hit;
+        /// <summary>The pixels a photo is read at. A small row's still fills 200%.</summary>
+        private static int PhotoPixels(int px) => Math.Max(px, 32);
+
+        /// <summary>When a photo was last written, or null when there is no such file.</summary>
+        private static long? Written(string filePath)
+        {
+            try { return File.Exists(filePath) ? File.GetLastWriteTimeUtc(filePath).Ticks : null; }
+            catch { return null; }
+        }
+
+        private static BitmapSource? ImageThumbnail(string filePath, int px)
+        {
+            if (Written(filePath) is not { } written) return null;
+            if (Photos.TryGet(filePath, px, written, out var hit)) return hit;
 
             // Downsampled during the decode and turned the right way up: a portrait phone photo is
             // stored as a landscape frame plus an EXIF tag, and nothing in WPF reads that tag, so
             // every one of them used to tile on its side. Null on a corrupt file, an unsupported
             // variant of the format, or a file that went away (Services\ImageOrientation.cs).
-            ImageSource? img = ImageOrientation.Load(filePath, px, ignoreColorProfile: true);
-
-            lock (Cache) Cache[key] = img;
+            var img = ImageOrientation.Load(filePath, px, ignoreColorProfile: true);
+            Photos.Add(filePath, px, written, img);
             return img;
+        }
+
+        /// <summary>True when For() would have to read this photo from disk first.</summary>
+        internal static bool NeedsReading(string filePath, int px, bool isDirectory)
+            => IsPhoto(filePath, isDirectory) && !MainWindow.DemoMode && !CloudFiles.IsOnlineOnly(filePath)
+            && Written(filePath) is { } written && !Photos.TryGet(filePath, PhotoPixels(px), written, out _);
+
+        /// <summary>Reads a photo so that For() has it ready. Safe on any thread.</summary>
+        internal static void ReadPhoto(string filePath, int px) => ImageThumbnail(filePath, PhotoPixels(px));
+
+        /// <summary>What to show while a file's picture is being read: the photo at a size already read, or the
+        /// type's icon. It never reads the photo itself.</summary>
+        internal static ImageSource? StandIn(string filePath, int px, bool isDirectory = false)
+        {
+            if (!NeedsReading(filePath, px, isDirectory)) return For(filePath, px, isDirectory);
+            return (Written(filePath) is { } written ? Photos.Largest(filePath, written) : null)
+                ?? For("x" + Path.GetExtension(filePath), px);   // no such file, so only its type's icon
         }
 
         private static int ShilFor(int px)
