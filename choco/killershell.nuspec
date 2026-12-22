@@ -29,7 +29,7 @@
 - Browse and extract ZIP, TAR, TAR.GZ, TGZ and GZ archives; edit ZIP contents without changing the original when a rewrite is canceled
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart and elevation where needed
 - Monitor CPU, RAM, disks, networks and GPUs with live graphs and per-core CPU history
-- Use the built-in Event Viewer, Registry Editor, Storage Analyzer and PC Settings without leaving the tab strip
+- Use the built-in Event Viewer, Registry Editor and Storage Analyzer without leaving the tab strip, and change Windows settings in PC Settings
 - A read-only command-line mode returns JSON for files, search, processes, services, events, registry, drives and SHA-256 hashes, and KillerMCP uses the installed app to inspect a machine without changing it
 - Keyboard-first operation using familiar Explorer keys plus Ctrl+K tool search, F7 edit, F8 shell, F9 processes, F11 compact mode, Shift+F4 storage, Shift+F11 performance and F1 for the complete shortcut overlay
 - Fourteen themes including a full 98SE recreation; Dark, Light, Black, 98SE and Trash Polka each carry eight accent colors for 49 looks in all

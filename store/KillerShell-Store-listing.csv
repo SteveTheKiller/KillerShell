@@ -47,7 +47,7 @@ Taskbar & desktop
 Turn on a KillerShell taskbar with live window previews, the system tray and a menu of every app on the PC, on each monitor you choose. A KillerShell desktop can take the place of the Windows one too. Both are off until you turn them on.
 
 PC Settings
-Change your monitors, sound, power, background and time zone in a tab. Your network connections, startup programs and default apps are listed there too.
+Change your monitors, sound, power, background and time zone in one window. Your network connections, startup programs and default apps are listed there too.
 
 Find any tool
 Press Ctrl+K and type what you need. It finds the admin tools, terminals, text editor and window commands by name, including the names Windows uses.
@@ -127,7 +127,7 @@ Ctrl+F12 অ্যাপ্লিকেশন, সিস্টেম ও সি�
 আপনার বেছে নেওয়া প্রতিটি মনিটরে লাইভ উইন্ডো প্রিভিউ, সিস্টেম ট্রে আর পিসির সব অ্যাপের মেনুসহ একটি KillerShell টাস্কবার চালু করুন। একটি KillerShell ডেস্কটপও Windows-এর ডেস্কটপের জায়গা নিতে পারে। দুটোই আপনি চালু না করা পর্যন্ত বন্ধ থাকে।
 
 পিসি সেটিংস
-একটি ট্যাবেই মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল বদলান। আপনার নেটওয়ার্ক সংযোগ, স্টার্টআপ প্রোগ্রাম ও ডিফল্ট অ্যাপও সেখানে তালিকায় আছে।
+একটি উইন্ডোতেই মনিটর, শব্দ, পাওয়ার, ব্যাকগ্রাউন্ড ও সময় অঞ্চল বদলান। আপনার নেটওয়ার্ক সংযোগ, স্টার্টআপ প্রোগ্রাম ও ডিফল্ট অ্যাপও সেখানে তালিকায় আছে।
 
 যেকোনো টুল খুঁজুন
 Ctrl+K চাপুন আর যা দরকার লিখুন। অ্যাডমিন টুল, টার্মিনাল, টেক্সট এডিটর ও উইন্ডো কমান্ড নাম ধরে খুঁজে দেয়, Windows যে নামগুলো ব্যবহার করে সেগুলোও।
@@ -207,7 +207,7 @@ Hlavní panel a plocha
 Zapněte hlavní panel KillerShell s živými náhledy oken, oznamovací oblastí a nabídkou všech aplikací v počítači, na každém monitoru, který zvolíte. Plocha KillerShell může také nahradit plochu Windows. Obojí je vypnuté, dokud to nezapnete.
 
 Nastavení počítače
-Změňte monitory, zvuk, napájení, pozadí a časové pásmo na jedné kartě. Najdete tam také síťová připojení, aplikace po spuštění a výchozí aplikace.
+Změňte monitory, zvuk, napájení, pozadí a časové pásmo v jednom okně. Najdete tam také síťová připojení, aplikace po spuštění a výchozí aplikace.
 
 Najděte jakýkoli nástroj
 Stiskněte Ctrl+K a napište, co potřebujete. Podle názvu najde nástroje pro správu, terminály, textový editor i příkazy okna, včetně názvů, které používá Windows.
@@ -287,7 +287,7 @@ Taskleiste und Desktop
 Schalte auf jedem Monitor, den du wählst, eine KillerShell-Taskleiste mit Live-Fenstervorschau, Infobereich und einem Menü aller Apps auf dem PC ein. Ein KillerShell-Desktop kann auch den von Windows ersetzen. Beides ist aus, bis du es einschaltest.
 
 PC-Einstellungen
-Ändere Monitore, Ton, Energie, Hintergrund und Zeitzone in einem Tab. Deine Netzwerkverbindungen, Autostart-Programme und Standard-Apps sind dort ebenfalls aufgelistet.
+Ändere Monitore, Ton, Energie, Hintergrund und Zeitzone in einem Fenster. Deine Netzwerkverbindungen, Autostart-Programme und Standard-Apps sind dort ebenfalls aufgelistet.
 
 Jedes Werkzeug finden
 Drücke Ctrl+K und tippe, was du brauchst. Es findet die Verwaltungswerkzeuge, Terminals, den Texteditor und Fensterbefehle nach Namen, auch unter den Namen, die Windows verwendet.
@@ -367,7 +367,7 @@ Barra de tareas y escritorio
 Activa una barra de tareas de KillerShell con vistas previas de ventanas en vivo, la bandeja del sistema y un menú con todas las aplicaciones del PC, en cada monitor que elijas. Un escritorio de KillerShell también puede ocupar el lugar del de Windows. Ambos están desactivados hasta que los actives.
 
 Configuración del PC
-Cambia tus monitores, el sonido, la energía, el fondo y la zona horaria en una pestaña. Tus conexiones de red, los programas de inicio y las aplicaciones predeterminadas también aparecen ahí.
+Cambia tus monitores, el sonido, la energía, el fondo y la zona horaria en una sola ventana. Tus conexiones de red, los programas de inicio y las aplicaciones predeterminadas también aparecen ahí.
 
 Encuentra cualquier herramienta
 Pulsa Ctrl+K y escribe lo que necesitas. Encuentra por su nombre las herramientas de administración, los terminales, el editor de texto y los comandos de la ventana, incluidos los nombres que usa Windows.
@@ -447,7 +447,7 @@ Barre des tâches et bureau
 Activez une barre des tâches KillerShell avec des aperçus de fenêtres en direct, la zone de notification et un menu de toutes les applications du PC, sur chaque écran de votre choix. Un bureau KillerShell peut aussi remplacer celui de Windows. Les deux sont désactivés tant que vous ne les activez pas.
 
 Paramètres du PC
-Changez vos écrans, le son, l'alimentation, le fond d'écran et le fuseau horaire dans un onglet. Vos connexions réseau, les programmes de démarrage et les applications par défaut y sont aussi listés.
+Changez vos écrans, le son, l'alimentation, le fond d'écran et le fuseau horaire dans une seule fenêtre. Vos connexions réseau, les programmes de démarrage et les applications par défaut y sont aussi listés.
 
 Trouver n'importe quel outil
 Appuyez sur Ctrl+K et tapez ce dont vous avez besoin. Il trouve par leur nom les outils d'administration, les terminaux, l'éditeur de texte et les commandes de la fenêtre, y compris les noms que Windows utilise.
@@ -527,7 +527,7 @@ Tálca és asztal
 Kapcsoljon be egy KillerShell-tálcát élő ablakelőnézettel, értesítési területtel és a számítógép összes alkalmazását tartalmazó menüvel minden Ön által választott monitoron. A KillerShell asztala a Windowsét is helyettesítheti. Mindkettő ki van kapcsolva, amíg be nem kapcsolja.
 
 Számítógép beállításai
-Módosítsa a monitorokat, a hangot, az energiaellátást, a hátteret és az időzónát egy lapon. A hálózati kapcsolatok, az indítási programok és az alapértelmezett alkalmazások is fel vannak sorolva ott.
+Módosítsa a monitorokat, a hangot, az energiaellátást, a hátteret és az időzónát egy ablakban. A hálózati kapcsolatok, az indítási programok és az alapértelmezett alkalmazások is fel vannak sorolva ott.
 
 Bármely eszköz megtalálása
 Nyomja meg a Ctrl+K billentyűt, és írja be, amire szüksége van. Név alapján megtalálja a rendszergazdai eszközöket, a terminálokat, a szövegszerkesztőt és az ablakparancsokat, a Windows által használt nevekkel együtt.
@@ -607,7 +607,7 @@ Barra delle applicazioni e desktop
 Attiva una barra delle applicazioni di KillerShell con anteprime delle finestre dal vivo, l'area di notifica e un menu con tutte le app del PC, su ogni monitor che scegli. Un desktop di KillerShell può anche prendere il posto di quello di Windows. Entrambi restano disattivati finché non li attivi.
 
 Impostazioni PC
-Cambia monitor, audio, alimentazione, sfondo e fuso orario in una scheda. Lì trovi anche l'elenco di connessioni di rete, programmi di avvio e app predefinite.
+Cambia monitor, audio, alimentazione, sfondo e fuso orario in un'unica finestra. Lì trovi anche l'elenco di connessioni di rete, programmi di avvio e app predefinite.
 
 Trova qualsiasi strumento
 Premi Ctrl+K e scrivi ciò che ti serve. Trova per nome gli strumenti di amministrazione, i terminali, l'editor di testo e i comandi della finestra, compresi i nomi che usa Windows.
@@ -687,7 +687,7 @@ PDF、Word、Excel、テキスト ファイルを選択すると、詳細の帯�
 選んだモニターごとに、ライブのウィンドウ プレビュー、システム トレイ、PC のすべてのアプリのメニューを備えた KillerShell のタスク バーを表示できます。KillerShell のデスクトップで Windows のデスクトップを置き換えることもできます。どちらも、オンにするまでオフです。
 
 PC の設定
-モニター、サウンド、電源、背景、タイム ゾーンをタブの中で変更できます。ネットワーク接続、スタートアップ プログラム、既定のアプリも一覧で確認できます。
+モニター、サウンド、電源、背景、タイム ゾーンを 1 つのウィンドウで変更できます。ネットワーク接続、スタートアップ プログラム、既定のアプリも一覧で確認できます。
 
 どんなツールもすぐ見つかる
 Ctrl+K を押して、必要なものを入力します。管理ツール、ターミナル、テキスト エディター、ウィンドウのコマンドを、Windows が使う名前も含めて名前で見つけます。
@@ -767,7 +767,7 @@ PDF, Word, Excel немесе мәтін файлын таңдап, оны мә�
 Таңдаған әр мониторда терезелердің тірі алдын ала көрінісі, жүйелік трей және компьютердегі барлық қолданбаның мәзірі бар KillerShell тапсырмалар тақтасын қосыңыз. KillerShell жұмыс үстелі де Windows жұмыс үстелінің орнын баса алады. Екеуі де өзіңіз қоспайынша өшірулі тұрады.
 
 Компьютер параметрлері
-Мониторларды, дыбысты, қуатты, фонды және уақыт белдеуін бір қойындыда өзгертіңіз. Желі қосылымдары, іске қосылатын қолданбалар және әдепкі қолданбалар да сонда тізілген.
+Мониторларды, дыбысты, қуатты, фонды және уақыт белдеуін бір терезеде өзгертіңіз. Желі қосылымдары, іске қосылатын қолданбалар және әдепкі қолданбалар да сонда тізілген.
 
 Кез келген құралды табыңыз
 Ctrl+K басып, қажетіңізді теріңіз. Ол әкімшілік құралдарын, терминалдарды, мәтін редакторын және терезе пәрмендерін атауы бойынша, соның ішінде Windows қолданатын атаулар бойынша да табады.
@@ -847,7 +847,7 @@ Oppgavelinje og skrivebord
 Slå på en oppgavelinje i KillerShell med direkte vindusforhåndsvisning, varslingsområdet og en meny med alle appene på PC-en, på hver skjerm du velger. Et skrivebord i KillerShell kan også ta over etter det i Windows. Begge er av til du slår dem på.
 
 PC-innstillinger
-Endre skjermer, lyd, strøm, bakgrunn og tidssone i en fane. Nettverkstilkoblingene, oppstartsprogrammene og standardappene dine er også listet der.
+Endre skjermer, lyd, strøm, bakgrunn og tidssone i ett vindu. Nettverkstilkoblingene, oppstartsprogrammene og standardappene dine er også listet der.
 
 Finn alle verktøy
 Trykk Ctrl+K og skriv det du trenger. Den finner administrasjonsverktøy, terminaler, tekstredigereren og vindukommandoer etter navn, også navnene Windows bruker.
@@ -927,7 +927,7 @@ Pasek zadań i pulpit
 Włącz pasek zadań KillerShell z podglądem okien na żywo, zasobnikiem systemowym i menu wszystkich aplikacji na komputerze, na każdym wybranym monitorze. Pulpit KillerShell może też zastąpić pulpit Windows. Oba są wyłączone, dopóki ich nie włączysz.
 
 Ustawienia komputera
-Zmieniaj monitory, dźwięk, zasilanie, tło i strefę czasową na jednej karcie. Są tam też połączenia sieciowe, programy startowe i aplikacje domyślne.
+Zmieniaj monitory, dźwięk, zasilanie, tło i strefę czasową w jednym oknie. Są tam też połączenia sieciowe, programy startowe i aplikacje domyślne.
 
 Znajdź każde narzędzie
 Naciśnij Ctrl+K i wpisz, czego potrzebujesz. Wyszukuje narzędzia administracyjne, terminale, edytor tekstu i polecenia okna po nazwie, także po nazwach używanych w Windows.
@@ -1007,7 +1007,7 @@ Barra de tarefas e área de trabalho
 Ative uma barra de tarefas do KillerShell com visualizações de janelas ao vivo, a bandeja do sistema e um menu com todos os aplicativos do PC, em cada monitor que você escolher. Uma área de trabalho do KillerShell também pode ocupar o lugar da do Windows. As duas ficam desativadas até você ativá-las.
 
 Configurações do PC
-Altere monitores, som, energia, plano de fundo e fuso horário em uma aba. As conexões de rede, os programas de inicialização e os aplicativos padrão também aparecem listados ali.
+Altere monitores, som, energia, plano de fundo e fuso horário em uma única janela. As conexões de rede, os programas de inicialização e os aplicativos padrão também aparecem listados ali.
 
 Encontre qualquer ferramenta
 Pressione Ctrl+K e digite o que você precisa. Ele encontra pelo nome as ferramentas de administração, os terminais, o editor de texto e os comandos da janela, inclusive os nomes que o Windows usa.
@@ -1087,7 +1087,7 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Включите панель задач KillerShell с живым просмотром окон, областью уведомлений и меню всех приложений компьютера на каждом выбранном мониторе. Рабочий стол KillerShell тоже может заменить рабочий стол Windows. Оба выключены, пока вы их не включите.
 
 Параметры компьютера
-Меняйте мониторы, звук, питание, фон и часовой пояс на одной вкладке. Там же перечислены сетевые подключения, автозагрузка и приложения по умолчанию.
+Меняйте мониторы, звук, питание, фон и часовой пояс в одном окне. Там же перечислены сетевые подключения, автозагрузка и приложения по умолчанию.
 
 Найдите любой инструмент
 Нажмите Ctrl+K и введите, что нужно. Он находит инструменты администрирования, терминалы, текстовый редактор и команды окна по названию, в том числе по названиям, которые использует Windows.
@@ -1167,7 +1167,7 @@ Görev çubuğu ve masaüstü
 Seçtiğiniz her monitörde canlı pencere önizlemeleri, sistem tepsisi ve bilgisayardaki tüm uygulamaların menüsüyle bir KillerShell görev çubuğu açın. Bir KillerShell masaüstü de Windows masaüstünün yerini alabilir. İkisi de siz açana kadar kapalıdır.
 
 Bilgisayar Ayarları
-Monitörlerinizi, sesi, gücü, arka planı ve saat dilimini bir sekmeden değiştirin. Ağ bağlantılarınız, başlangıç programlarınız ve varsayılan uygulamalarınız da orada listelenir.
+Monitörlerinizi, sesi, gücü, arka planı ve saat dilimini tek bir pencereden değiştirin. Ağ bağlantılarınız, başlangıç programlarınız ve varsayılan uygulamalarınız da orada listelenir.
 
 Her aracı bulun
 Ctrl+K tuşlarına basın ve ihtiyacınız olanı yazın. Yönetim araçlarını, terminalleri, metin düzenleyiciyi ve pencere komutlarını, Windows'un kullandığı adlar da dahil, adlarıyla bulur.
@@ -1247,7 +1247,7 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Увімкніть панель завдань KillerShell із живим переглядом вікон, областю сповіщень і меню всіх програм комп'ютера на кожному вибраному моніторі. Робочий стіл KillerShell також може замінити робочий стіл Windows. Обидва вимкнені, доки ви їх не ввімкнете.
 
 Налаштування комп'ютера
-Змінюйте монітори, звук, живлення, тло та часовий пояс в одній вкладці. Там же перелічено мережеві підключення, програми автозапуску та стандартні програми.
+Змінюйте монітори, звук, живлення, тло та часовий пояс в одному вікні. Там же перелічено мережеві підключення, програми автозапуску та стандартні програми.
 
 Знайдіть будь-який інструмент
 Натисніть Ctrl+K і введіть, що потрібно. Він знаходить інструменти адміністрування, термінали, текстовий редактор і команди вікна за назвою, зокрема за назвами, які використовує Windows.
@@ -1327,7 +1327,7 @@ Thanh tác vụ và màn hình nền
 Bật thanh tác vụ KillerShell với bản xem trước cửa sổ trực tiếp, khay hệ thống và menu gồm mọi ứng dụng trên PC, trên từng màn hình bạn chọn. Màn hình nền KillerShell cũng có thể thay thế màn hình nền Windows. Cả hai đều tắt cho đến khi bạn bật.
 
 Cài đặt PC
-Thay đổi màn hình, âm thanh, nguồn, hình nền và múi giờ ngay trong một tab. Các kết nối mạng, ứng dụng khởi động và ứng dụng mặc định cũng được liệt kê tại đó.
+Thay đổi màn hình, âm thanh, nguồn, hình nền và múi giờ ngay trong một cửa sổ. Các kết nối mạng, ứng dụng khởi động và ứng dụng mặc định cũng được liệt kê tại đó.
 
 Tìm mọi công cụ
 Nhấn Ctrl+K rồi gõ thứ bạn cần. Nó tìm theo tên các công cụ quản trị, terminal, trình soạn thảo văn bản và lệnh cửa sổ, kể cả những tên mà Windows dùng.
@@ -1407,7 +1407,7 @@ Ctrl+F12 打开“应用程序”“系统”和“安全”日志，支持按�
 在你选择的每台显示器上开启 KillerShell 任务栏，带有实时窗口预览、系统托盘和列出电脑上所有应用的菜单。KillerShell 桌面也可以取代 Windows 桌面。两者在你开启之前都是关闭的。
 
 电脑设置
-在一个标签页中更改显示器、声音、电源、背景和时区。网络连接、启动程序和默认应用也列在那里。
+在一个窗口中更改显示器、声音、电源、背景和时区。网络连接、启动程序和默认应用也列在那里。
 
 找到任何工具
 按 Ctrl+K 并输入你需要的内容。它按名称查找管理工具、终端、文本编辑器和窗口命令，包括 Windows 使用的名称。
@@ -1487,7 +1487,7 @@ Ctrl+F12 開啟「應用程式」「系統」和「安全性」記錄檔，支�
 在你選擇的每台顯示器上開啟 KillerShell 工作列，附有即時視窗預覽、系統匣和列出電腦上所有應用程式的選單。KillerShell 桌面也可以取代 Windows 桌面。兩者在你開啟之前都是關閉的。
 
 電腦設定
-在一個分頁中變更顯示器、音效、電源、背景和時區。網路連線、啟動程式和預設應用程式也列在那裡。
+在一個視窗中變更顯示器、音效、電源、背景和時區。網路連線、啟動程式和預設應用程式也列在那裡。
 
 找到任何工具
 按 Ctrl+K 並輸入你需要的內容。它依名稱尋找系統管理工具、終端機、文字編輯器和視窗命令，包括 Windows 使用的名稱。
@@ -1567,7 +1567,7 @@ Opravilna vrstica in namizje
 Vklopite opravilno vrstico KillerShell z živimi predogledi oken, sistemsko vrstico in menijem vseh programov v računalniku, na vsakem zaslonu, ki ga izberete. Namizje KillerShell lahko tudi nadomesti namizje Windows. Oboje je izklopljeno, dokler ga ne vklopite.
 
 Nastavitve računalnika
-V zavihku spremenite zaslone, zvok, napajanje, ozadje in časovni pas. Tam so navedene tudi omrežne povezave, zagonski programi in privzeti programi.
+V enem oknu spremenite zaslone, zvok, napajanje, ozadje in časovni pas. Tam so navedene tudi omrežne povezave, zagonski programi in privzeti programi.
 
 Poiščite katero koli orodje
 Pritisnite Ctrl+K in vnesite, kar potrebujete. Po imenu najde skrbniška orodja, terminale, urejevalnik besedila in ukaze oken, tudi z imeni, ki jih uporablja Windows.
@@ -1647,7 +1647,7 @@ Aktivitetsfält och skrivbord
 Slå på ett aktivitetsfält från KillerShell med levande fönsterförhandsvisningar, systemfältet och en meny med alla appar på datorn, på varje skärm du väljer. Ett skrivbord från KillerShell kan också ersätta det i Windows. Båda är avstängda tills du slår på dem.
 
 Datorinställningar
-Ändra dina skärmar, ljud, ström, bakgrund och tidszon i en flik. Dina nätverksanslutningar, startprogram och standardappar finns också listade där.
+Ändra dina skärmar, ljud, ström, bakgrund och tidszon i ett fönster. Dina nätverksanslutningar, startprogram och standardappar finns också listade där.
 
 Hitta alla verktyg
 Tryck på Ctrl+K och skriv vad du behöver. Den hittar administrationsverktygen, terminalerna, textredigeraren och fönsterkommandona på namn, även de namn som Windows använder.
@@ -1727,7 +1727,7 @@ PDF, Word, Excel 또는 텍스트 파일을 선택하면 세부 정보 띠에서
 선택한 모니터마다 실시간 창 미리 보기, 시스템 트레이, PC의 모든 앱이 있는 메뉴를 갖춘 KillerShell 작업 표시줄을 켤 수 있습니다. KillerShell 바탕 화면이 Windows 바탕 화면을 대신할 수도 있습니다. 둘 다 켜기 전까지는 꺼져 있습니다.
 
 PC 설정
-모니터, 소리, 전원, 배경, 표준 시간대를 탭 하나에서 바꿉니다. 네트워크 연결, 시작 프로그램, 기본 앱도 거기에 나열됩니다.
+모니터, 소리, 전원, 배경, 표준 시간대를 창 하나에서 바꿉니다. 네트워크 연결, 시작 프로그램, 기본 앱도 거기에 나열됩니다.
 
 어떤 도구든 찾기
 Ctrl+K를 누르고 필요한 것을 입력하세요. 관리 도구, 터미널, 텍스트 편집기, 창 명령을 Windows가 쓰는 이름까지 포함해 이름으로 찾아 줍니다.
@@ -1807,7 +1807,7 @@ HTML 및 CSV 내보내기
 شغّل شريط مهام KillerShell بمعاينات حية للنوافذ ومنطقة الإشعارات وقائمة بكل التطبيقات على الكمبيوتر، على كل شاشة تختارها. ويمكن لسطح مكتب KillerShell أن يحل محل سطح مكتب Windows أيضًا. كلاهما متوقف حتى تشغّله.
 
 إعدادات الكمبيوتر
-غيّر الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية في علامة تبويب. وتُعرض هناك أيضًا اتصالات الشبكة وتطبيقات بدء التشغيل والتطبيقات الافتراضية.
+غيّر الشاشات والصوت والطاقة والخلفية والمنطقة الزمنية في نافذة واحدة. وتُعرض هناك أيضًا اتصالات الشبكة وتطبيقات بدء التشغيل والتطبيقات الافتراضية.
 
 اعثر على أي أداة
 اضغط Ctrl+K واكتب ما تحتاج إليه. يعثر بالاسم على أدوات الإدارة والطرفيات ومحرر النصوص وأوامر النوافذ، بما في ذلك الأسماء التي يستخدمها Windows.
@@ -1887,7 +1887,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 אפשר להפעיל שורת משימות של KillerShell עם תצוגות מקדימות חיות של חלונות, אזור ההודעות ותפריט של כל היישומים במחשב, בכל צג שתבחרו. שולחן עבודה של KillerShell יכול גם לתפוס את מקומו של שולחן העבודה של Windows. שניהם כבויים עד שמפעילים אותם.
 
 הגדרות המחשב
-משנים בלשונית את הצגים, הקול, החשמל, הרקע ואזור הזמן. חיבורי הרשת, יישומי ההפעלה ויישומי ברירת המחדל מופיעים שם גם הם.
+משנים בחלון אחד את הצגים, הקול, החשמל, הרקע ואזור הזמן. חיבורי הרשת, יישומי ההפעלה ויישומי ברירת המחדל מופיעים שם גם הם.
 
 למצוא כל כלי
 לוחצים Ctrl+K ומקלידים מה שצריך. הוא מוצא לפי שם את כלי הניהול, המסופים, עורך הטקסט ופקודות החלון, כולל השמות שבהם Windows משתמשת.
@@ -1967,7 +1967,7 @@ Ctrl+F12 گزارش‌های Application، System و Security را با فیلت
 یک نوار وظیفه KillerShell را با پیش‌نمایش زنده پنجره‌ها، سینی سیستم و منویی از همه برنامه‌های رایانه روی هر نمایشگری که انتخاب می‌کنید روشن کنید. یک میز کار KillerShell هم می‌تواند جای میز کار Windows را بگیرد. هر دو تا وقتی روشنشان نکنید خاموش‌اند.
 
 تنظیمات رایانه
-نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی را در یک زبانه تغییر دهید. اتصال‌های شبکه، برنامه‌های راه‌اندازی و برنامه‌های پیش‌فرض هم همان‌جا فهرست شده‌اند.
+نمایشگرها، صدا، برق، پس‌زمینه و منطقه زمانی را در یک پنجره تغییر دهید. اتصال‌های شبکه، برنامه‌های راه‌اندازی و برنامه‌های پیش‌فرض هم همان‌جا فهرست شده‌اند.
 
 هر ابزاری را پیدا کنید
 Ctrl+K را بزنید و آنچه لازم دارید را تایپ کنید. ابزارهای مدیریتی، ترمینال‌ها، ویرایشگر متن و فرمان‌های پنجره را با نام پیدا می‌کند، از جمله نام‌هایی که Windows به کار می‌برد.
@@ -2047,7 +2047,7 @@ Ctrl+F12 ایپلیکیشن، سسٹم اور سیکیورٹی لاگز کھول
 اپنے چنے ہوئے ہر مانیٹر پر لائیو ونڈو پیش منظر، سسٹم ٹرے اور کمپیوٹر کی ہر ایپ کے مینو والا KillerShell ٹاسک بار آن کریں۔ KillerShell ڈیسک ٹاپ بھی Windows کے ڈیسک ٹاپ کی جگہ لے سکتا ہے۔ دونوں اس وقت تک بند رہتے ہیں جب تک آپ انہیں آن نہ کریں۔
 
 کمپیوٹر کی ترتیبات
-ایک ٹیب میں اپنے مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون بدلیں۔ آپ کے نیٹ ورک کنکشنز، اسٹارٹ اپ پروگرام اور ڈیفالٹ ایپس بھی وہیں درج ہیں۔
+ایک ونڈو میں اپنے مانیٹرز، آواز، پاور، پس منظر اور ٹائم زون بدلیں۔ آپ کے نیٹ ورک کنکشنز، اسٹارٹ اپ پروگرام اور ڈیفالٹ ایپس بھی وہیں درج ہیں۔
 
 کوئی بھی ٹول ڈھونڈیں
 Ctrl+K دبائیں اور جو چاہیے وہ ٹائپ کریں۔ یہ ایڈمن ٹولز، ٹرمینلز، ٹیکسٹ ایڈیٹر اور ونڈو کمانڈز کو نام سے ڈھونڈ دیتا ہے، ان ناموں سمیت جو Windows استعمال کرتا ہے۔
@@ -2127,7 +2127,7 @@ Ctrl+F12 Application, System और Security लॉग खोलता है, �
 अपने चुने हुए हर मॉनिटर पर लाइव विंडो पूर्वावलोकन, सिस्टम ट्रे और पीसी के हर ऐप के मेनू वाला KillerShell टास्कबार चालू करें। KillerShell डेस्कटॉप भी Windows के डेस्कटॉप की जगह ले सकता है। दोनों तब तक बंद रहते हैं जब तक आप उन्हें चालू न करें।
 
 पीसी सेटिंग्स
-एक टैब में अपने मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र बदलें। आपके नेटवर्क कनेक्शन, स्टार्टअप ऐप और डिफ़ॉल्ट ऐप भी वहीं सूचीबद्ध हैं।
+एक विंडो में अपने मॉनिटर, ध्वनि, पावर, पृष्ठभूमि और समय क्षेत्र बदलें। आपके नेटवर्क कनेक्शन, स्टार्टअप ऐप और डिफ़ॉल्ट ऐप भी वहीं सूचीबद्ध हैं।
 
 कोई भी टूल ढूँढें
 Ctrl+K दबाएँ और जो चाहिए वह टाइप करें। यह एडमिन टूल, टर्मिनल, टेक्स्ट एडिटर और विंडो कमांड नाम से ढूँढ देता है, उन नामों से भी जो Windows इस्तेमाल करता है।
@@ -2207,7 +2207,7 @@ Bilah tugas & desktop
 Aktifkan bilah tugas KillerShell dengan pratinjau jendela langsung, baki sistem, dan menu semua aplikasi di PC, di setiap monitor yang Anda pilih. Desktop KillerShell juga bisa menggantikan desktop Windows. Keduanya mati sampai Anda menyalakannya.
 
 Pengaturan PC
-Ubah monitor, suara, daya, latar belakang, dan zona waktu di sebuah tab. Koneksi jaringan, program startup, dan aplikasi default Anda juga tercantum di sana.
+Ubah monitor, suara, daya, latar belakang, dan zona waktu di satu jendela. Koneksi jaringan, program startup, dan aplikasi default Anda juga tercantum di sana.
 
 Temukan alat apa pun
 Tekan Ctrl+K dan ketik yang Anda butuhkan. Ia menemukan alat admin, terminal, editor teks, dan perintah jendela berdasarkan nama, termasuk nama yang dipakai Windows.
