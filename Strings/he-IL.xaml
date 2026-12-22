@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">מוריד...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">עדכון זמין: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">לא ניתן היה לאמת את העדכון שהורד והוא נמחק. דבר לא הותקן.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">לא ניתן היה לבדוק אם יש עדכונים</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">העדכון לגרסה {0} לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">הגרסה המותקנת היא עדיין {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">הגרסה {0} הותקנה, אך שלב אחרון לא הושלם</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">פתיחת הדוח</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">דף ההורדה</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">לא ניתן היה להפעיל את העדכון.&#10;{0}&#10;&#10;לפתוח את דף הגרסאות כדי להוריד אותו בעצמך?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">העדכון נדחה כי ההורדה או תיקיית ההתקנה לא עברו את בדיקות האבטחה. דבר לא הותקן.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">התקנה או עדכון אחר של KillerShell מתבצעים כעת. דבר לא הותקן.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">אין מספיק מקום בדיסק להתקנת העדכון.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows דחתה את הגישה לתיקיית ההתקנה.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">הגרסה החדשה לא הופעלה בתוך דקה.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">מסייע העדכון נעצר עם קוד {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">מיקומים אחרונים</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">תצוגה מקדימה</sys:String>

@@ -1084,11 +1084,18 @@
     <sys:String x:Key="Str_About_Downloading">Prenašanje...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Na voljo je posodobitev: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Prenesene posodobitve ni bilo mogoče preveriti, zato je bila zavržena. Nič ni bilo nameščeno.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Posodobitev ni bilo mogoče preveriti</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Posodobitev na {0} ni uspela</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Še vedno uporabljate {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Različica {0} je nameščena, vendar zadnji korak ni bil dokončan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Odpri poročilo</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Stran za prenos</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Posodobitve ni bilo mogoče zagnati.&#10;{0}&#10;&#10;Želite odpreti stran z izdajami in jo prenesti sami?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Posodobitev je bila zavrnjena, ker prenos ali namestitvena mapa nista prestala varnostnih preverjanj. Nič ni bilo nameščeno.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">Drugo nameščanje ali posodabljanje programa KillerShell je v teku. Nič ni bilo nameščeno.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Za namestitev posodobitve ni dovolj prostora na disku.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows je zavrnil dostop do namestitvene mape.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Nova različica se ni zagnala v eni minuti.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Pomočnik za posodobitev se je ustavil s kodo {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Nedavne lokacije</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Predogled</sys:String>

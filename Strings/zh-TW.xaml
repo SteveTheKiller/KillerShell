@@ -1273,11 +1273,18 @@
     <sys:String x:Key="Str_About_Downloading">正在下載...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">有可用更新: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">無法驗證已下載的更新，已將其捨棄。未安裝任何內容。</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">無法檢查更新</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">未能更新至 {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">您仍在使用 {0}。</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 已安裝，但最後一步未完成</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">開啟報告</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">下載頁面</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">無法啟動更新。&#10;{0}&#10;&#10;要開啟發行頁面自行下載嗎？</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">更新已被拒絕，因為下載內容或安裝資料夾未通過安全檢查。未安裝任何內容。</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">另一個 KillerShell 的安裝或更新正在執行。未安裝任何內容。</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">磁碟空間不足，無法安裝更新。</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows 拒絕存取安裝資料夾。</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">新版本未能在一分鐘內啟動。</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">更新輔助程式已停止，代碼為 {0}。</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">最近位置</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">預覽</sys:String>

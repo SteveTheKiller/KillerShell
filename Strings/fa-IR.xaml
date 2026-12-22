@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">در حال دانلود...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">به‌روزرسانی در دسترس است: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">به‌روزرسانی دانلودشده تأیید نشد و کنار گذاشته شد. چیزی نصب نشد.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">بررسی به‌روزرسانی‌ها انجام نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">به‌روزرسانی به {0} انجام نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">شما همچنان از {0} استفاده می‌کنید.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} نصب شد، اما آخرین مرحله کامل نشد</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">باز کردن گزارش</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">صفحه دانلود</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">به‌روزرسانی شروع نشد.&#10;{0}&#10;&#10;صفحه نسخه‌ها باز شود تا خودتان آن را دانلود کنید؟</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">به‌روزرسانی رد شد، چون دانلود یا پوشه نصب بررسی‌های ایمنی را نگذراند. چیزی نصب نشد.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">نصب یا به‌روزرسانی دیگری از KillerShell در حال اجراست. چیزی نصب نشد.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">فضای دیسک برای نصب به‌روزرسانی کافی نیست.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows دسترسی به پوشه نصب را رد کرد.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">نسخهٔ جدید ظرف یک دقیقه شروع نشد.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">کمک‌کننده به‌روزرسانی با کد {0} متوقف شد.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">مکان‌های اخیر</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">پیش‌نمایش</sys:String>

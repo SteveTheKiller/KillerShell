@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">डाउनलोड हो रहा है...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">अपडेट उपलब्ध है: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">डाउनलोड किए गए अपडेट की पुष्टि नहीं हो सकी और उसे हटा दिया गया। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">अपडेट की जाँच नहीं हो सकी</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} पर अपडेट नहीं हो सका</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">आप अब भी {0} इस्तेमाल कर रहे हैं।</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} इंस्टॉल हो गया है, लेकिन एक आखिरी चरण पूरा नहीं हुआ</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">रिपोर्ट खोलें</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">डाउनलोड पेज</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">अपडेट शुरू नहीं हो सका।&#10;{0}&#10;&#10;खुद डाउनलोड करने के लिए रिलीज़ पेज खोलें?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">अपडेट अस्वीकार कर दिया गया क्योंकि डाउनलोड या इंस्टॉलेशन फ़ोल्डर सुरक्षा जाँच में विफल रहा। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">KillerShell का कोई दूसरा इंस्टॉलेशन या अपडेट चल रहा है। कुछ भी इंस्टॉल नहीं हुआ।</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">अपडेट इंस्टॉल करने के लिए डिस्क में पर्याप्त जगह नहीं है।</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows ने इंस्टॉलेशन फ़ोल्डर तक पहुँच देने से मना कर दिया।</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">नया संस्करण एक मिनट के भीतर शुरू नहीं हुआ।</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">अपडेट हेल्पर कोड {0} के साथ रुक गया।</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">हाल के स्थान</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">पूर्वावलोकन</sys:String>

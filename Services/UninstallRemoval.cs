@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
-using System.Text;
 
 namespace KillerShell.Services
 {
@@ -18,7 +18,13 @@ namespace KillerShell.Services
         internal sealed class EnvironmentBoundary
         {
             internal Func<Environment.SpecialFolder, string> Folder = Environment.GetFolderPath;
-            internal Action<string> Cleanup = StartImageCleanup;
+            /// <summary>Stands in for the last step, which gets rid of the removed exe.</summary>
+            internal Action<string>? Cleanup;
+            internal Action<string> DeleteAtRestart = path =>
+            {
+                const uint delayUntilRestart = 0x4;
+                if (!MoveFileEx(path, null, delayUntilRestart)) throw LastError();
+            };
             internal Func<Process[]> Processes = () => Process.GetProcessesByName("KillerShell");
             internal Func<string, DirectorySecurity> ReadDirectorySecurity = path =>
                 Directory.GetAccessControl(path, AccessControlSections.Owner | AccessControlSections.Access);
@@ -54,7 +60,20 @@ namespace KillerShell.Services
             string icon = Path.Combine(directory, "text-file.ico");
             RejectLinks(directory);
             if (machine) ValidateMachineSecurity(directory, parent, environment, validateRecoveryOwner: true);
-            var transaction = new Transaction(directory, image, icon, parent, environment.Cleanup);
+            // The exe is often the program running this, and Windows moves a running exe but won't delete it.
+            // A just-me one can stay in Temp, which is normally on the same drive and gets cleaned up. An
+            // all-users one stays in Program Files, where only an administrator can touch it, until a restart.
+            string imageParent = machine ? parent
+                : Path.Combine(environment.Folder(Environment.SpecialFolder.LocalApplicationData), "Temp");
+            Action<string> cleanup = environment.Cleanup ?? (path =>
+            {
+                try { File.Delete(path); }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                {
+                    if (machine) environment.DeleteAtRestart(path);
+                }
+            });
+            var transaction = new Transaction(directory, image, icon, parent, imageParent, cleanup);
             if (!Directory.Exists(directory)) return transaction;
             var recoveries = RecoveryImages.Read(image);
             var ownedRecovery = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -245,7 +264,7 @@ namespace KillerShell.Services
 
         internal sealed class Transaction : IDisposable
         {
-            private readonly string _directory, _image, _icon, _parent;
+            private readonly string _directory, _image, _icon, _parent, _imageParent;
             private readonly Action<string> _cleanup;
             private string? _detachedImage, _detachedIcon;
             private byte[]? _iconRecoveryBytes;
@@ -253,12 +272,14 @@ namespace KillerShell.Services
             /// <summary>Set when the taskbar was stopped for this: a removal that backs out starts it again.</summary>
             internal Action<string>? RestartDesktop;
             internal string? RecoveryImagePath => _detachedImage != null && File.Exists(_detachedImage) ? _detachedImage : null;
-            internal Transaction(string directory, string image, string icon, string parent, Action<string> cleanup)
-            { _directory=directory; _image=image; _icon=icon; _parent=parent; _cleanup=cleanup; }
+            internal Transaction(string directory, string image, string icon, string parent, string imageParent, Action<string> cleanup)
+            { _directory=directory; _image=image; _icon=icon; _parent=parent; _imageParent=imageParent; _cleanup=cleanup; }
             internal void StageImage()
             {
-                string destination = Path.Combine(_parent, ".KillerShell-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
-                File.Move(_image, destination);
+                Directory.CreateDirectory(_imageParent);
+                string destination = Path.Combine(_imageParent, ".KillerShell-uninstall-" + Guid.NewGuid().ToString("N") + ".exe");
+                // File.Move copies when Temp is on another drive, and leaves a running exe where it was.
+                if (!MoveFileEx(_image, destination, 0)) throw LastError();
                 _detachedImage = destination;
             }
             internal void StageIcon()
@@ -325,32 +346,14 @@ namespace KillerShell.Services
                     throw new UnauthorizedAccessException("Uninstall cannot traverse a linked installation path.");
         }
 
-        private static void StartImageCleanup(string image)
+        private static IOException LastError()
         {
-            using var child = Process.Start(CleanupStartInfo(image));
-            if (child == null) throw new IOException("The uninstall image cleanup helper did not start.");
+            int error = Marshal.GetLastWin32Error();
+            return new IOException(new System.ComponentModel.Win32Exception(error).Message, unchecked((int)0x80070000) | error);
         }
 
-        internal static ProcessStartInfo CleanupStartInfo(string image)
-        {
-            string data = Convert.ToBase64String(Encoding.Unicode.GetBytes(image));
-            // The executable is the fixed Windows system helper. All code is immutable in
-            // its command line; the path is decoded as data, never interpreted as commands.
-            string script = "$ErrorActionPreference='Stop'; try { "
-                + "$path=[Text.Encoding]::Unicode.GetString([Convert]::FromBase64String('" + data + "')); "
-                + "for($attempt=0;$attempt -lt 300;$attempt++){try{[IO.File]::Delete($path);exit 0}catch [IO.IOException]{[Threading.Thread]::Sleep(100)}catch [UnauthorizedAccessException]{[Threading.Thread]::Sleep(100)}};exit 1 "
-                + "} catch { exit 1 }";
-            string helper = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),
-                @"WindowsPowerShell\v1.0\powershell.exe");
-            return new ProcessStartInfo(helper)
-            {
-                UseShellExecute = false,
-                CreateNoWindow = true,
-                WindowStyle = ProcessWindowStyle.Hidden,
-                Arguments = "-NoLogo -NoProfile -NonInteractive -EncodedCommand "
-                    + Convert.ToBase64String(Encoding.Unicode.GetBytes(script)),
-                WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.System),
-            };
-        }
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool MoveFileEx(string source, string? destination, uint flags);
     }
 }

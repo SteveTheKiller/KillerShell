@@ -1276,11 +1276,18 @@
     <sys:String x:Key="Str_About_Downloading">Wird heruntergeladen...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Update verfügbar: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Das heruntergeladene Update konnte nicht überprüft werden und wurde verworfen. Es wurde nichts installiert.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Suche nach Updates fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Das Update auf {0} ist fehlgeschlagen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Sie verwenden weiterhin {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} ist installiert, aber ein letzter Schritt wurde nicht abgeschlossen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Bericht öffnen</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Downloadseite</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Das Update konnte nicht gestartet werden.&#10;{0}&#10;&#10;Die Releases-Seite öffnen, um es selbst herunterzuladen?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Das Update wurde abgelehnt, weil der Download oder der Installationsordner die Sicherheitsprüfungen nicht bestanden hat. Es wurde nichts installiert.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">Eine andere Installation oder ein anderes Update von KillerShell läuft gerade. Es wurde nichts installiert.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Es ist nicht genug Speicherplatz vorhanden, um das Update zu installieren.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows hat den Zugriff auf den Installationsordner verweigert.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Die neue Version ist nicht innerhalb einer Minute gestartet.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Das Update-Hilfsprogramm wurde mit dem Code {0} beendet.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Zuletzt besuchte Orte</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Vorschau</sys:String>

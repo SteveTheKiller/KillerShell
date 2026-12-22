@@ -131,6 +131,12 @@ namespace KillerShell
             // The background keeper, the taskbar and the request to stop them (Desktop/DesktopStart.cs).
             if (Desktop.DesktopStart.TryRun(this, e.Args)) return;
             Services.TrayWake.UseForUpdateRelaunch();   // the updated app opens a window, never wakes a tray copy
+            // The new version's copy, finishing an update without a window (Services/FinishUpdate.cs).
+            if (Services.FinishUpdate.Run(e.Args, new Services.UpdateComputer()) is int updated)
+            {
+                Shutdown(updated);
+                return;
+            }
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
@@ -275,23 +281,7 @@ namespace KillerShell
             // and without this the app would come up on Home and quietly ignore what it was
             // asked to open. Collected here, consumed once the window exists - a folder needs
             // the tree built before it can be navigated, and a file needs an editor tab.
-            //
-            // --shell and --cwd each take a VALUE, so their value is skipped rather than
-            // treated as a path; otherwise an elevated relaunch would open its own working
-            // directory a second time as a browse tab.
-            for (int i = 0; i < e.Args.Length; i++)
-            {
-                string a = e.Args[i];
-                if (a.Length == 0) continue;
-                if (a[0] == '-' || a[0] == '/')
-                {
-                    if (string.Equals(a, "--shell", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(a, "--terminal-profile", StringComparison.OrdinalIgnoreCase) ||
-                        string.Equals(a, "--cwd",   StringComparison.OrdinalIgnoreCase)) i++;
-                    continue;
-                }
-                AppMainWindow.StartupPaths.Add(a);
-            }
+            AppMainWindow.StartupPaths.AddRange(AppMainWindow.PathsIn(e.Args));
 
             // The taskbar or Start icon while a KillerShell is hidden in the notification area
             // (Close to system tray, About card): bring that one back instead of starting a
@@ -387,6 +377,8 @@ namespace KillerShell
                 return;
             }
 
+            // What the last update left to say, and to clear away (Features/About/UpdateResult.cs).
+            var update = AppMainWindow.DemoMode ? null : Features.About.UpdateResult.Take(e.Args);
             ShutdownMode = ShutdownMode.OnLastWindowClose;
             MainWindow = new MainWindow();
             // Started from the Run value: open minimized on the taskbar. After SourceInitialized,
@@ -398,6 +390,8 @@ namespace KillerShell
                 window.SourceInitialized += (_, _) => KillerFamily.Deployment.StartupRegistration.StartMinimized(window);
             }
             MainWindow.Show();
+            if (update != null)
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => Features.About.UpdateResult.Tell(update, MainWindow)));
             // Fills the motif disk cache in the background so a first switch to Trash Polka decodes instead of rendering.
             Controls.ThemeMotif.PrewarmWhenIdle(MainWindow);
             // Only from the window someone lives in: a folder opened after an Exit doesn't bring all of KillerShell back.

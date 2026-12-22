@@ -629,6 +629,9 @@ namespace KillerShell.Editing
             : !string.Equals(Text, _savedTextOverride, StringComparison.Ordinal))
             || !SameEncoding(_encoding, _savedEncoding);
 
+        /// <summary>Stands for what is unsaved now: equal until the next change, and null with nothing unsaved.</summary>
+        internal object? UnsavedState => Dirty ? (Document.Version, _encoding) : null;
+
         internal void CompleteSave(Encoding encoding, string savedText)
         {
             _savedEncoding = encoding;

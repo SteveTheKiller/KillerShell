@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">Mengunduh...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Pembaruan tersedia: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Pembaruan yang diunduh tidak dapat diverifikasi dan dibuang. Tidak ada yang diinstal.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Tidak dapat memeriksa pembaruan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Pembaruan ke {0} gagal</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Anda masih menggunakan {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} sudah terinstal, tetapi satu langkah terakhir belum selesai</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Buka laporan</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Halaman unduhan</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Pembaruan tidak dapat dimulai.&#10;{0}&#10;&#10;Buka halaman rilis untuk mengunduhnya sendiri?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Pembaruan ditolak karena unduhan atau folder instalasi tidak lolos pemeriksaan keamanannya. Tidak ada yang diinstal.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">Instalasi atau pembaruan KillerShell lain sedang berjalan. Tidak ada yang diinstal.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Ruang disk tidak cukup untuk menginstal pembaruan.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows menolak akses ke folder instalasi.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Versi baru tidak dimulai dalam satu menit.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Pembantu pembaruan berhenti dengan kode {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Lokasi terbaru</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Pratinjau</sys:String>

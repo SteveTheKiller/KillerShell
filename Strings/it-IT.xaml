@@ -1167,11 +1167,18 @@
     <sys:String x:Key="Str_About_Downloading">Download in corso...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Aggiornamento disponibile: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Non è stato possibile verificare l'aggiornamento scaricato, che è stato scartato. Non è stato installato nulla.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Impossibile cercare aggiornamenti</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">L'aggiornamento a {0} non è riuscito</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">La versione in uso è ancora {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} è installata, ma un ultimo passaggio non è stato completato</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Apri rapporto</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Pagina di download</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Impossibile avviare l'aggiornamento.&#10;{0}&#10;&#10;Aprire la pagina delle versioni per scaricarlo manualmente?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">L'aggiornamento è stato rifiutato perché il download o la cartella di installazione non ha superato i controlli di sicurezza. Non è stato installato nulla.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">È in corso un'altra installazione o un altro aggiornamento di KillerShell. Non è stato installato nulla.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Lo spazio su disco non è sufficiente per installare l'aggiornamento.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows ha negato l'accesso alla cartella di installazione.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">La nuova versione non si è avviata entro un minuto.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">L'helper di aggiornamento si è arrestato con il codice {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Posizioni recenti</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Anteprima</sys:String>

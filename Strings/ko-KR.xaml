@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">다운로드 중...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">업데이트 사용 가능: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">다운로드한 업데이트를 확인할 수 없어 삭제했습니다. 아무것도 설치되지 않았습니다.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">업데이트를 확인할 수 없습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} 버전으로 업데이트하지 못했습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">아직 {0} 버전을 사용 중입니다.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 버전이 설치되었지만 마지막 단계가 완료되지 않았습니다</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">보고서 열기</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">다운로드 페이지</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">업데이트를 시작할 수 없습니다.&#10;{0}&#10;&#10;릴리스 페이지를 열어 직접 다운로드하시겠습니까?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">다운로드한 파일이나 설치 폴더가 안전 검사를 통과하지 못해 업데이트가 거부되었습니다. 아무것도 설치되지 않았습니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">다른 KillerShell 설치 또는 업데이트가 진행 중입니다. 아무것도 설치되지 않았습니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">업데이트를 설치할 디스크 공간이 부족합니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows에서 설치 폴더에 대한 액세스를 거부했습니다.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">새 버전이 1분 안에 시작되지 않았습니다.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">업데이트 도우미가 코드 {0}(으)로 중지되었습니다.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">최근 위치</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">미리 보기</sys:String>

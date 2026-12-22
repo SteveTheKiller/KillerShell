@@ -27,6 +27,7 @@ public sealed class UninstallLeftoverTests
             {
                 "KillerShell.exe.old-" + id, "KillerShell.exe.new-" + id, "KillerShell.exe.restore-" + id,
                 ".update-" + id + ".exe", ".update-" + id + ".exe.recovery.txt", "KillerShell.exe." + id + ".bak",
+                ".update-" + id + ".status", ".update-" + id + ".txt",
             };
             foreach (string name in names) File.WriteAllText(Path.Combine(directory, name), "x");
             using (var removal = UninstallRemoval.Begin(false, environment)) removal.Commit();

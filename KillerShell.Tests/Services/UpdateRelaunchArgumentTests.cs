@@ -11,7 +11,8 @@ namespace KillerShell.Tests.Services;
 
 // The kit's update helpers reopen the app with UpdateService.RelaunchArgument, empty unless the app
 // sets it. KillerShell sets it to the argument that makes the reopened copy open its own window
-// instead of waking a hidden one in the tray and exiting.
+// instead of waking a hidden one in the tray and exiting. SelfFinishingUpdateTests covers the update
+// KillerShell itself now uses, which has no helper script.
 [Collection("UpdateRelaunchArgument")]
 public sealed class UpdateRelaunchArgumentTests
 {
@@ -42,41 +43,6 @@ public sealed class UpdateRelaunchArgumentTests
     private static void Clean(string download)
     {
         try { File.Delete(download); File.Delete(download + ".recovery.txt"); } catch { }
-    }
-
-    private static string SwapScript(string download)
-    {
-        ProcessStartInfo? captured = null;
-        var platform = new UpdateService.Platform { CanWrite = _ => true, IsElevated = () => false, Start = psi => { captured = psi; return Process.GetCurrentProcess(); } };
-        UpdateService.StartSwap(download, "1.5.1", platform);
-        Assert.NotNull(captured);
-        return Decompressed(captured!);
-    }
-
-    [Fact]
-    public void KitDefaultReopensWithNoArgument()
-    {
-        string download = Download();
-        try
-        {
-            Assert.Equal("", UpdateService.RelaunchArgument);
-            Assert.Contains(Reopen(""), SwapScript(download));
-        }
-        finally { Clean(download); }
-    }
-
-    [Fact]
-    public void UpdateHelperRelaunchesWithAnArgumentThatSkipsTrayWake()
-    {
-        string download = Download();
-        try
-        {
-            TrayWake.UseForUpdateRelaunch();
-            Assert.Equal(TrayWake.NoWakeArgument, UpdateService.RelaunchArgument);
-            Assert.Contains(Reopen(TrayWake.NoWakeArgument), SwapScript(download));
-            Assert.False(TrayWake.IsPlainLaunch(new[] { TrayWake.NoWakeArgument }));
-        }
-        finally { UpdateService.RelaunchArgument = ""; Clean(download); }
     }
 
     [Fact]

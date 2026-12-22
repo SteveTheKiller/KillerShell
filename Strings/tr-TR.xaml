@@ -1276,11 +1276,18 @@
     <sys:String x:Key="Str_About_Downloading">İndiriliyor...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Güncelleme var: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">İndirilen güncelleme doğrulanamadı ve silindi.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Güncellemeler denetlenemedi</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} sürümüne güncellenemedi</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Hâlâ {0} sürümünü kullanıyorsunuz.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} yüklendi, ancak son bir adım tamamlanmadı</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Raporu aç</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">İndirme sayfası</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Güncelleme başlatılamadı.&#10;{0}&#10;&#10;Kendiniz indirmek için sürümler sayfası açılsın mı?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Güncelleme, indirilen dosya veya kurulum klasörü güvenlik denetimlerini geçemediği için reddedildi. Hiçbir şey kurulmadı.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">KillerShell için başka bir kurulum veya güncelleme çalışıyor. Hiçbir şey kurulmadı.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Güncellemeyi kurmak için yeterli disk alanı yok.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows, kurulum klasörüne erişimi reddetti.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Yeni sürüm bir dakika içinde başlamadı.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Güncelleme yardımcısı {0} koduyla durdu.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Son konumlar</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Önizleme</sys:String>

@@ -36,6 +36,8 @@ public sealed class WindowCloseTests
     [InlineData("generic-cancel")]
     [InlineData("generic-cancel-watcher")]
     [InlineData("session-ending")]
+    [InlineData("update")]
+    [InlineData("update-edited")]
     public async Task ClosingRespectsUnsavedDocuments(string scenario)
     {
         // Each WPF Application needs its own process, including when other UI tests run first.
@@ -121,7 +123,7 @@ public static class WindowCloseScenario
                 dialog.Opacity = 0;
                 bool discard = ((TextBlock)dialog.FindName("HeadingText")).Text == (string)app.FindResource("Str_Dlg_DiscardMsg");
                 if (discard) discardPrompts++;
-                bool accept = finishing || acceptClose || (twoPanes && discardPrompts == 1)
+                bool accept = finishing || acceptClose || ((twoPanes || scenario.StartsWith("update", StringComparison.Ordinal)) && discardPrompts == 1)
                     || (!discard && !scenario.StartsWith("generic-cancel", StringComparison.Ordinal));
                 Click(dialog, accept ? "OkButton" : "CancelButton");
             }
@@ -159,6 +161,20 @@ public static class WindowCloseScenario
             }
             if (scenario == "clean") editors[0].IsModified = false;
             timer.Start();
+            if (scenario.StartsWith("update", StringComparison.Ordinal))
+            {
+                // Update asks once, then the app stays usable while the new version gets ready.
+                var shell = (KillerShell.Features.About.IAboutShell)window;
+                Assert.True(shell.ConfirmShutdown());
+                Assert.Equal(1, discardPrompts);
+                bool edited = scenario == "update-edited";
+                if (edited) editors[0].Text = "typed after agreeing";
+                bool exited = shell.ExitForUpdate();
+                Pump(TimeSpan.FromMilliseconds(300));
+                Assert.Equal((!edited, !edited, edited ? 2 : 1), (exited, closed, discardPrompts));
+                if (edited) Assert.Equal("typed after agreeing", editors[0].Text);
+                return;
+            }
             if (scenario == "session-ending")
                 Assert.True(app.EndSession().Cancel, "Cancel must veto session ending before shutdown starts.");
             else

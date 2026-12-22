@@ -42,7 +42,8 @@ namespace KillerShell.Services
         internal static string MachineDirectory =>
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), AppInfo.DisplayName);
 
-        internal static void Start(string download, string? version, UpdateService.Platform platform)
+        /// <summary>Runs the elevated step and gives the id its staged copy is named by.</summary>
+        internal static string Start(string download, string? version, UpdateService.Platform platform)
         {
             string current = Process.GetCurrentProcess().MainModule!.FileName;
             string directory = MachineDirectory;
@@ -78,6 +79,7 @@ namespace KillerShell.Services
             // the download and the report written above are no longer anyone's recovery path.
             UpdateService.DiscardDownload(download);
             UpdateService.DiscardDownload(download + ".recovery.txt");
+            return identity;
         }
 
         internal static int Apply(string[] args)
@@ -125,6 +127,12 @@ namespace KillerShell.Services
                     signer = thumb;
                     if (image == download) UpdateImagePublication.RememberVerified(download, expected, signer);
                 });
+                if (UpdateService.Target().FinishesItself)
+                {
+                    // The staged copy does the rest, as this same administrator, and has said it is ready when this returns.
+                    UpdateHandoff.Start(target, args[6], UpdateKind.Machine, parentId, parentTicks, version, expected, new UpdateLauncher());
+                    return 0;
+                }
                 string originalHash, originalSigner;
                 using (var original = new FileStream(target, FileMode.Open, FileAccess.Read, FileShare.Read))
                 {

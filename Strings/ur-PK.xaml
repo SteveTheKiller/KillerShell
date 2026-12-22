@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">ڈاؤن لوڈ ہو رہا ہے...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">اپ ڈیٹ دستیاب ہے: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">ڈاؤن لوڈ کی گئی اپ ڈیٹ کی تصدیق نہیں ہو سکی اور اسے مسترد کر دیا گیا۔ کچھ بھی انسٹال نہیں ہوا۔</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">اپ ڈیٹس چیک نہیں ہو سکیں</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">{0} پر اپ ڈیٹ نہیں ہو سکی</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">آپ اب بھی {0} استعمال کر رہے ہیں۔</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} انسٹال ہو گیا ہے، لیکن ایک آخری مرحلہ مکمل نہیں ہوا</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">رپورٹ کھولیں</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">ڈاؤن لوڈ کا صفحہ</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">اپ ڈیٹ شروع نہیں ہو سکی۔&#10;{0}&#10;&#10;کیا ریلیزز کا صفحہ کھولیں تاکہ آپ اسے خود ڈاؤن لوڈ کر سکیں؟</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">اپ ڈیٹ مسترد کر دی گئی کیونکہ ڈاؤن لوڈ یا انسٹالیشن فولڈر حفاظتی جانچ میں کامیاب نہیں ہوا۔ کچھ انسٹال نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">KillerShell کی کوئی اور انسٹالیشن یا اپ ڈیٹ چل رہی ہے۔ کچھ انسٹال نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">اپ ڈیٹ انسٹال کرنے کے لیے ڈسک پر کافی جگہ نہیں ہے۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows نے انسٹالیشن فولڈر تک رسائی سے انکار کر دیا۔</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">نیا ورژن ایک منٹ کے اندر شروع نہیں ہوا۔</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">اپ ڈیٹ ہیلپر کوڈ {0} کے ساتھ رک گیا۔</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">حالیہ مقامات</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">پیش منظر</sys:String>

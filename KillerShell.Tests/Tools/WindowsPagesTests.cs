@@ -294,7 +294,7 @@ public static class WindowsPagesScenario
             new("2026-11 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000002)", new DateTime(2026, 11, 11), true, ""),
             new("Example - Net - 2.1.0.4", new DateTime(2026, 10, 30), false, ""),
         ];
-        UpdateState IUpdateStore.Read() => Unreadable ? throw new System.Runtime.InteropServices.COMException() : new(new DateTime(2026, 12, 18, 9, 30, 0), _restart, false, Blocked, Blocked, null, (8, 17), Before);
+        WindowsUpdateState IUpdateStore.Read() => Unreadable ? throw new System.Runtime.InteropServices.COMException() : new(new DateTime(2026, 12, 18, 9, 30, 0), _restart, false, Blocked, Blocked, null, (8, 17), Before);
         public IReadOnlyList<PcUpdate>? Find(bool online)
         {
             Looks.Add(online);

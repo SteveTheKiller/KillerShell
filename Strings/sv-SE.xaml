@@ -1202,11 +1202,18 @@
     <sys:String x:Key="Str_About_Downloading">Laddar ned...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Uppdatering tillgänglig: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Den nedladdade uppdateringen kunde inte verifieras och har tagits bort. Inget installerades.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Det gick inte att söka efter uppdateringar</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Uppdateringen till {0} misslyckades</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Du använder fortfarande {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">{0} är installerad, men ett sista steg slutfördes inte</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Öppna rapporten</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Nedladdningssida</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Uppdateringen kunde inte starta.&#10;{0}&#10;&#10;Vill du öppna sidan med versioner och ladda ned den själv?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Uppdateringen nekades eftersom nedladdningen eller installationsmappen inte klarade säkerhetskontrollerna. Inget installerades.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">En annan installation eller uppdatering av KillerShell pågår. Inget installerades.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Det finns inte tillräckligt med diskutrymme för att installera uppdateringen.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows nekade åtkomst till installationsmappen.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Den nya versionen startade inte inom en minut.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Uppdateringshjälpen avslutades med kod {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Senaste platser</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Förhandsgranskning</sys:String>

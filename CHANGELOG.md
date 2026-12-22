@@ -40,6 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
 - The Taskbar settings are two shorter tabs, Taskbar and Taskbar look, and the taskbar clock's tab is named Clock.
 - Clicking the taskbar clock shows this month's calendar with today marked.
+- The new version now finishes an update itself: it waits for KillerShell to close, takes its place and opens it again. If an update doesn't go through, KillerShell says so and offers the report and the download page. About also says when it couldn't check for updates.
 - A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
 - Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "OFFICE-PC (host PC)", and in This PC as "C on OFFICE-PC".
 

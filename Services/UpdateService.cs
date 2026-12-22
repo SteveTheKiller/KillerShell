@@ -21,6 +21,10 @@ namespace KillerShell.Services
     /// </summary>
     internal static partial class UpdateService
     {
+#if NET48 || WINDOWS
+        // The exe swap, the installers and the publisher's signature are Windows'. Linux keeps the check, the
+        // download and the checksum below, and adds its own ways in its kit (Linux/Kit/LinuxUpdate.cs).
+
         /// <summary>How this copy updates. The default swaps this exe for the released one. An app
         /// that installs through its own installer, or runs behind a portable launcher, describes
         /// that in <see cref="ChooseUpdateTarget"/> (KillerBench's installer and launcher modes).</summary>
@@ -44,6 +48,9 @@ namespace KillerShell.Services
             /// under a handle that keeps the file from changing until it has started. The installer
             /// closes this process itself (KillerPDF).</summary>
             internal bool DirectInstaller { get; set; }
+            /// <summary>Opt-in for the exe swap: the new version puts itself in place (<see cref="FinishUpdate"/>), without
+            /// PowerShell. The app has to answer those switches first thing at startup.</summary>
+            internal bool FinishesItself { get; set; }
 
             internal bool IsPackage => InstallerArguments is not null || Replace is not null;
         }
@@ -57,6 +64,7 @@ namespace KillerShell.Services
             ChooseUpdateTarget(target);
             return target;
         }
+#endif
 
         /// <summary>Latest release page, used as the fallback whenever an automatic step fails.</summary>
         internal static string ReleasesUrl =>
@@ -71,12 +79,16 @@ namespace KillerShell.Services
         internal static string ReleaseUrl(string version) =>
             $"https://github.com/{AppInfo.GitHubRepo}/releases/tag/v{version}";
 
-        private static HttpClient NewClient(int timeoutSeconds)
+        /// <summary>Tests answer for GitHub with this. Null, always outside tests, is the network.</summary>
+        internal static HttpMessageHandler? Handler { get; set; }
+
+        private static HttpClient NewClient(int timeoutSeconds, bool followRedirects = true)
         {
 #if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 #endif
-            var http = new HttpClient { Timeout = TimeSpan.FromSeconds(timeoutSeconds) };
+            var http = Handler is null ? new HttpClient(new HttpClientHandler { AllowAutoRedirect = followRedirects }) : new HttpClient(Handler, disposeHandler: false);
+            http.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.DisplayName}-UpdateCheck");
             return http;
         }
@@ -86,16 +98,32 @@ namespace KillerShell.Services
         /// failure: with no internet this has to stay quiet. Times out fast.</summary>
         internal static async Task<string?> CheckAsync(Version? current)
         {
-            if (current is null) return null;
-            try
-            {
-                using var http = NewClient(4);
-                var json = await DownloadMetadataAsync(http,
-                    new Uri($"https://api.github.com/repos/{AppInfo.GitHubRepo}/releases/latest"), TimeSpan.FromSeconds(4))
-                    .ConfigureAwait(false);
-                return NewerReleaseTag(json, current);
-            }
+            try { return await LatestAsync(current).ConfigureAwait(false); }
             catch { return null; }
+        }
+
+        /// <summary>The same check for a caller that tells the user when it fails: throws when GitHub gave no answer.</summary>
+        internal static async Task<string?> LatestAsync(Version? current)
+        {
+            if (current is null) return null;
+            using (var http = NewClient(4))
+            {
+                http.MaxResponseContentBufferSize = 1024 * 1024;
+                using var answer = await http.GetAsync(new Uri($"https://api.github.com/repos/{AppInfo.GitHubRepo}/releases/latest")).ConfigureAwait(false);
+                if (answer.IsSuccessStatusCode)
+                    return NewerReleaseTag(await answer.Content.ReadAsStringAsync().ConfigureAwait(false), current);
+            }
+
+            // GitHub answers only 60 of these an hour for a whole network, so a busy office gets refused. The release page
+            // has no such limit, and it names the latest release in the address it leads to.
+            using (var http = NewClient(4, followRedirects: false))
+            using (var answer = await http.GetAsync(new Uri(ReleasesUrl), HttpCompletionOption.ResponseHeadersRead).ConfigureAwait(false))
+            {
+                string release = $"https://github.com/{AppInfo.GitHubRepo}/releases/tag/", leads = answer.Headers.Location?.OriginalString ?? "";
+                if (!leads.StartsWith(release, StringComparison.OrdinalIgnoreCase))
+                    throw new HttpRequestException("GitHub refused the update check.");
+                return NewerTag(leads.Substring(release.Length), current);
+            }
         }
 
         /// <summary>The release's tag_name exactly as GitHub publishes it in the latest-release
@@ -106,6 +134,11 @@ namespace KillerShell.Services
             // The fields are read from the document's top level, not matched in its text: the release
             // notes in the same JSON can quote any of these names.
             if (!ReadReleaseFields(json, out string? tag, out bool unpublished) || unpublished || tag is null) return null;
+            return NewerTag(tag, current);
+        }
+
+        private static string? NewerTag(string tag, Version current)
+        {
             if (!Regex.IsMatch(tag, "^v?[0-9]+\\.[0-9]+\\.[0-9]+\\z")) return null;
             if (!Version.TryParse(tag.TrimStart('v'), out var latest))
                 return null;
@@ -240,14 +273,20 @@ namespace KillerShell.Services
             return i > start && Regex.IsMatch(json.Substring(start, i - start), "^(true|false|null|-?(0|[1-9][0-9]*)(\\.[0-9]+)?([eE][+-]?[0-9]+)?)\\z");
         }
 
+#if NET48 || WINDOWS
         /// <summary>Downloads the released exe for <paramref name="tag"/>, checks it against the
         /// published SHA256SUMS.txt and writes it to a temp file, whose path is returned. Throws if
         /// the download fails, the checksum entry is missing, or the hash does not match: an update
         /// that cannot be verified must not be installed.</summary>
-        internal static async Task<string> DownloadAsync(string tag)
+        internal static async Task<string> DownloadAsync(string tag, Platform? platform = null)
         {
             var target = Target();
             if (target.Unsupported) throw new InvalidOperationException("This copy is neither installed nor portable.");
+            // Only the all-users copy can ask for permission, so any other in a folder it can't write to has to be updated by
+            // hand. The caller opens the release page for that, as it does for every download that fails.
+            string own = UpdateComputer.OwnPath();
+            if (target.FinishesItself && RegistryHiveFor(own) != "HKLM" && !(platform ?? new Platform()).CanWrite(Path.GetDirectoryName(own)!))
+                throw new IOException("This copy can't write to its own folder.");
             using var http = NewClient(90);
 
             var exeUrl = $"https://github.com/{AppInfo.GitHubRepo}/releases/download/{tag}/{target.Asset}";
@@ -258,6 +297,7 @@ namespace KillerShell.Services
             return await DownloadVerifiedAsync(http, new Uri(exeUrl), new Uri(sumsUrl), target.Asset, target.IsPackage,
                 tag, Path.GetTempPath(), MaximumDownloadBytes, DownloadDeadline).ConfigureAwait(false);
         }
+#endif
 
         /// <summary>The largest installer or exe the update will download; the releases are far smaller.</summary>
         internal const long MaximumDownloadBytes = 400L * 1024 * 1024;
@@ -266,6 +306,7 @@ namespace KillerShell.Services
         /// the response headers, so a slow link has this long to finish the body.</summary>
         internal static readonly TimeSpan DownloadDeadline = TimeSpan.FromMinutes(10);
 
+#if NET48 || WINDOWS
         /// <summary>Fetches the checksum list, streams the release into a new file under
         /// <paramref name="directory"/> and verifies it. The file exists only when every check passed;
         /// a refused download (<see cref="UpdateVerificationException"/>) is told apart from a
@@ -304,6 +345,7 @@ namespace KillerShell.Services
             UpdateImagePublication.RememberVerified(path, actual, signer);
             return path;
         }
+#endif
 
         internal static async Task<string> DownloadMetadataAsync(HttpClient http, Uri url, TimeSpan deadline)
         {
@@ -355,6 +397,7 @@ namespace KillerShell.Services
             return true;
         }
 
+#if NET48 || WINDOWS
         /// <summary>Starts a helper that waits for this process to exit, swaps
         /// <paramref name="newExe"/> over the running exe and relaunches it. Throws if the helper
         /// cannot be started, including when the user declines the UAC prompt (Win32 1223) - the
@@ -387,6 +430,12 @@ namespace KillerShell.Services
                 return;
             }
             string hive = RegistryHiveFor(curExe);
+            if (target.FinishesItself)
+            {
+                SelfUpdate.Start(newExe, newVersion, curExe,
+                    hive == "HKLM" ? UpdateKind.Machine : hive == "HKCU" ? UpdateKind.User : UpdateKind.Portable, platform);
+                return;
+            }
 
             // The machine install always goes through the trusted helper, elevated or not. A per-user
             // or portable copy run as administrator can still write its own folder, and the trusted
@@ -561,6 +610,7 @@ namespace KillerShell.Services
                 catch { /* In use or protected: a later sweep gets it. */ }
             }
         }
+#endif
 
         /// <summary>Deletes a downloaded update that will not be installed.</summary>
         internal static void DiscardDownload(string? path)
@@ -568,6 +618,7 @@ namespace KillerShell.Services
             try { if (path is not null && File.Exists(path)) File.Delete(path); } catch { }
         }
 
+#if NET48 || WINDOWS
         /// <summary>True if this process can create a file in <paramref name="dir"/>. Decides whether
         /// the swap needs elevating: Program Files installs are not writable by a normal user,
         /// per-user installs under LOCALAPPDATA always are.</summary>
@@ -582,6 +633,7 @@ namespace KillerShell.Services
             }
             catch { return false; }
         }
+#endif
     }
 
     /// <summary>A downloaded update was refused: its checksum is missing or wrong, or it is not signed

@@ -1201,11 +1201,18 @@
     <sys:String x:Key="Str_About_Downloading">Letöltés...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Frissítés érhető el: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">A letöltött frissítést nem sikerült ellenőrizni, ezért elvetettük. Semmi sem lett telepítve.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Nem sikerült frissítést keresni</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Nem sikerült a frissítés erre: {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Továbbra is ezt a verziót használja: {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">A(z) {0} telepítve van, de egy utolsó lépés nem fejeződött be</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Jelentés megnyitása</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Letöltési oldal</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">A frissítést nem sikerült elindítani.&#10;{0}&#10;&#10;Megnyitja a kiadások oldalát, hogy saját maga letöltse?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">A frissítést elutasítottuk, mert a letöltés vagy a telepítési mappa nem felelt meg a biztonsági ellenőrzéseknek. Semmi sem lett telepítve.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">A KillerShell egy másik telepítése vagy frissítése már fut. Semmi sem lett telepítve.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Nincs elég lemezterület a frissítés telepítéséhez.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">A Windows megtagadta a hozzáférést a telepítési mappához.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Az új verzió nem indult el egy percen belül.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">A frissítési segédprogram a következő kóddal állt le: {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Legutóbbi helyek</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Előnézet</sys:String>

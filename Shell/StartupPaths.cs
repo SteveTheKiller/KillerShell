@@ -18,6 +18,21 @@ namespace KillerShell.Shell
         internal static readonly List<string> StartupPaths = [];
 
         /// <summary>
+        /// The bare paths on a command line. A switch that takes a value has it skipped with it, or an elevated relaunch
+        /// would open its own working directory a second time as a browse tab.
+        /// </summary>
+        internal static IEnumerable<string> PathsIn(string[] args)
+        {
+            for (int i = 0; i < args.Length; i++)
+            {
+                string a = args[i];
+                if (a.Length == 0) continue;
+                if (a[0] != '-' && a[0] != '/') yield return a;
+                else if (a.ToLowerInvariant() is "--shell" or "--terminal-profile" or "--cwd" or KillerShell.Services.FinishUpdate.FailedArgument) i++;
+            }
+        }
+
+        /// <summary>
         /// Opens whatever the shell asked us to open: a folder becomes a browse tab, a file
         /// becomes an editor tab. Anything that is neither is skipped rather than reported -
         /// a stale shortcut is not worth a dialog on startup.

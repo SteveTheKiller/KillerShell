@@ -15,12 +15,12 @@ namespace KillerShell.Services
 
     /// <param name="Managed">An organization decides where updates come from, or when.</param>
     /// <param name="Blocked">An organization has taken updating out of the user's hands.</param>
-    internal sealed record UpdateState(DateTime? Checked, bool Restart, bool OtherProducts, bool Managed, bool Blocked, DateTime? PausedUntil, (int From, int To)? ActiveHours,
+    internal sealed record WindowsUpdateState(DateTime? Checked, bool Restart, bool OtherProducts, bool Managed, bool Blocked, DateTime? PausedUntil, (int From, int To)? ActiveHours,
         IReadOnlyList<PastUpdate> History);
 
     internal interface IUpdateStore
     {
-        UpdateState Read();
+        WindowsUpdateState Read();
         /// <summary>The updates there are, from Windows Update itself or from what this PC already knows. Null when Windows couldn't look.</summary>
         IReadOnlyList<PcUpdate>? Find(bool online);
         bool Install(IReadOnlyList<string> ids);
@@ -46,7 +46,7 @@ namespace KillerShell.Services
             return session.CreateUpdateSearcher();
         }
 
-        public UpdateState Read()
+        public WindowsUpdateState Read()
         {
             using var settings = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\WindowsUpdate\UX\Settings");
             using var policy = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate");

@@ -112,7 +112,7 @@ namespace KillerShell.Tools
             _check.IsEnabled = _wantedCard.IsEnabled = _optionalCard.IsEnabled = doing == null && !_blocked;
         }
 
-        private void Show(UpdateState state)
+        private void Show(WindowsUpdateState state)
         {
             _blocked = state.Blocked;
             ShowDoing();

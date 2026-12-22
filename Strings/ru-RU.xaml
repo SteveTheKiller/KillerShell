@@ -1170,11 +1170,18 @@
     <sys:String x:Key="Str_About_Downloading">Загрузка...</sys:String>
     <sys:String x:Key="Str_About_UpdateAvailable">Доступно обновление: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не удалось проверить загруженное обновление, поэтому оно было удалено. Ничего не установлено.</sys:String>
+    <sys:String x:Key="Str_About_CheckFailed">Не удалось проверить обновления</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Failed">Не удалось обновиться до {0}</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StillOn">Вы по-прежнему используете {0}.</sys:String>
+    <sys:String x:Key="Str_UpdateResult_StepLeft">Версия {0} установлена, но последний шаг не завершён</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Report">Открыть отчёт</sys:String>
+    <sys:String x:Key="Str_UpdateResult_Page">Страница загрузки</sys:String>
     <sys:String x:Key="Str_About_UpdateHandoffFailed" xml:space="preserve">Не удалось запустить обновление.&#10;{0}&#10;&#10;Открыть страницу релизов, чтобы скачать его самостоятельно?</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperRefused">Обновление отклонено, так как загруженный файл или папка установки не прошли проверки безопасности. Ничего не установлено.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperBusy">Уже выполняется другая установка или обновление KillerShell. Ничего не установлено.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDiskFull">Недостаточно места на диске для установки обновления.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperDenied">Windows отказала в доступе к папке установки.</sys:String>
+    <sys:String x:Key="Str_About_UpdateCopyTimedOut">Новая версия не запустилась в течение минуты.</sys:String>
     <sys:String x:Key="Str_About_UpdateHelperFailed">Вспомогательная программа обновления завершилась с кодом {0}.</sys:String>
     <sys:String x:Key="Str_TT_RecentLocations">Недавние расположения</sys:String>
     <sys:String x:Key="Str_Dlg_Preview">Предпросмотр</sys:String>

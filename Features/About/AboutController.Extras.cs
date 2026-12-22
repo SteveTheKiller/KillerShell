@@ -35,6 +35,9 @@ namespace KillerShell.Features.About
 
         /// <summary>Restores close prompts when a relaunch fails.</summary>
         void CancelShutdown();
+
+        /// <summary>Closes the app so the waiting update can finish. False when it stays open.</summary>
+        bool ExitForUpdate();
     }
 
     /// <summary>
@@ -84,6 +87,16 @@ namespace KillerShell.Features.About
         }
 
         partial void UpdateShutdownCanceled() => Shell?.CancelShutdown();
+
+        // The app stayed usable while the new version got ready, so what changed since is asked about here.
+        partial void ShutdownForUpdate(ref bool handled)
+        {
+            if (Shell is not { } shell) return;
+            handled = true;
+            if (shell.ExitForUpdate()) return;
+            // Off this thread, because ending the waiting copy can take a moment. The button comes back once it's gone.
+            if (SelfUpdate.Pending is { } waiting) System.Threading.Tasks.Task.Run(waiting.Cancel);
+        }
 
         /// <summary>Turns KillerShell on or off as the default terminal from the About checkbox,
         /// then shows what the registry actually holds, so a refused write unchecks the box again.</summary>
@@ -152,18 +165,22 @@ namespace KillerShell.Features.About
         internal static bool OffersManualDownload(Exception failure)
             => !(failure is Win32Exception { NativeErrorCode: 1223 });
 
-        /// <summary>The reason line of the failed hand-off dialog. An elevated helper's exit code is
-        /// explained in the interface language; any other failure keeps its own message.</summary>
+        /// <summary>The reason line of the failed hand-off dialog. The exit code of an elevated helper
+        /// or of the new version's copy is explained in the interface language; any other failure keeps its own message.</summary>
         internal static string HandoffReason(Exception failure, Func<string, string> loc)
-            => failure is Services.UpdateHelperException helper
-                ? helper.ExitCode switch
+        {
+            if (failure is Services.UpdateCopyException { ExitCode: null }) return loc("Str_About_UpdateCopyTimedOut");
+            int? exitCode = (failure as Services.UpdateHelperException)?.ExitCode ?? (failure as Services.UpdateCopyException)?.ExitCode;
+            return exitCode is int code
+                ? code switch
                 {
                     KillerFamily.Deployment.InstallerExitCodes.SecurityRejected => loc("Str_About_UpdateHelperRefused"),
                     KillerFamily.Deployment.InstallerExitCodes.Busy => loc("Str_About_UpdateHelperBusy"),
                     KillerFamily.Deployment.InstallerExitCodes.DiskFull => loc("Str_About_UpdateHelperDiskFull"),
                     KillerFamily.Deployment.InstallerExitCodes.AccessDenied => loc("Str_About_UpdateHelperDenied"),
-                    _ => string.Format(loc("Str_About_UpdateHelperFailed"), helper.ExitCode.ToString(System.Globalization.CultureInfo.InvariantCulture)),
+                    _ => string.Format(loc("Str_About_UpdateHelperFailed"), code.ToString(System.Globalization.CultureInfo.InvariantCulture)),
                 }
                 : failure.Message;
+        }
     }
 }

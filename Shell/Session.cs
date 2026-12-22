@@ -88,7 +88,7 @@ namespace KillerShell.Shell
         //  SMART QUIT (Esc key AND the window close button)
         // ═══════════════════════════════════════════════════════════
         private bool _closeConfirmed;
-        private bool _editorCloseConfirmed;
+        private readonly DiscardApproval<SearchTab> _discards = new();
         private bool _confirmingEditorClose;
 
         private bool ConfirmShutdown()
@@ -100,9 +100,20 @@ namespace KillerShell.Shell
 
         private void CancelShutdown()
         {
-            _editorCloseConfirmed = false;
+            _discards.Forget();
             _closeConfirmed = false;
             _exitingFromIcon = false;
+        }
+
+        /// <summary>Closes the app for an update that waits for it. False when it stays open: the user kept a document that
+        /// changed since they agreed to the update, or answered too late.</summary>
+        private bool ExitForUpdate()
+        {
+            if (!ConfirmShutdown()) return false;
+            // That question can stay on screen longer than the new version waits. Closing now would close for nothing.
+            if (Services.SelfUpdate.Pending is { StillWaiting: false }) return false;
+            Application.Current.Shutdown();   // the window saves its tabs as it closes
+            return true;
         }
 
         /// <summary>Closes the KillerShell taskbar. Replaced by tests.</summary>
@@ -124,20 +135,14 @@ namespace KillerShell.Shell
 
         private bool ConfirmEditorClose()
         {
-            if (_editorCloseConfirmed) return true;
             // A modal discard dialog pumps the dispatcher. Another exit must wait for it.
             if (_confirmingEditorClose) return false;
             _confirmingEditorClose = true;
             try
             {
-                foreach (var tab in AllPanes.SelectMany(pane => pane.Tabs).ToArray())
-                    if (!ConfirmDiscard(tab))
-                    {
-                        _closeConfirmed = false;
-                        return false;
-                    }
-                _editorCloseConfirmed = true;
-                return true;
+                if (_discards.Confirm(AllPanes.SelectMany(pane => pane.Tabs).ToArray(), tab => tab.Editor?.UnsavedState, ConfirmDiscard)) return true;
+                _closeConfirmed = false;
+                return false;
             }
             finally { _confirmingEditorClose = false; }
         }

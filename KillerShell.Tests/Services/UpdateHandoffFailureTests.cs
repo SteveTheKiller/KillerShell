@@ -38,6 +38,18 @@ public sealed class UpdateHandoffFailureTests
         Assert.StartsWith("<" + key + ">", reason);
     }
 
+    // A just-me or portable update is finished by the new version's own copy, which stops with the same codes.
+    // Null means it never got ready.
+    [Theory]
+    [InlineData(1625, "Str_About_UpdateHelperRefused")]
+    [InlineData(112, "Str_About_UpdateHelperDiskFull")]
+    [InlineData(5, "Str_About_UpdateHelperDenied")]
+    [InlineData(1, "Str_About_UpdateHelperFailed")]
+    [InlineData(null, "Str_About_UpdateCopyTimedOut")]
+    public void ANewVersionThatDoesNotGetReadyIsExplainedInTheInterfaceLanguage(int? code, string key)
+        => Assert.StartsWith("<" + key + ">",
+            AboutController.HandoffReason(new KillerShell.Services.UpdateCopyException(code), k => "<" + k + ">"));
+
     [Fact]
     public void AnyOtherFailureKeepsItsOwnMessage()
         => Assert.Equal("The update helper did not start.",
