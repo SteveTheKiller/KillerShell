@@ -102,6 +102,27 @@ public static class MotionSettingScenario
                 Motion.Apply();
             }
         }
+
+        // The Performance page's graphs slide and its numbers count between samples only at Fades and slides.
+        window.OpenPerformanceMonitor();
+        ShellWindowFixture.PumpUntil(() => window.Pane.Active?.Perf != null);
+        var perf = window.Pane.Active!.Perf!;
+        var moving = perf.GetType().GetField("_framesHooked", Inside)!;
+        foreach (string level in new[] { Motion.Full, Motion.Subtle, Motion.Off })
+        {
+            App.SetSetting(Motion.LevelSetting, level);
+            Motion.Apply();
+            Rest(window, 1500);   // a sample already on its way finishes first
+            bool moved = false;
+            for (int look = 0; look < 30; look++)
+            {
+                Rest(window, 100);
+                moved |= (bool)moving.GetValue(perf)!;
+            }
+            if (moved != (level == Motion.Full)) failures.Add(level + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
+        }
+        App.SetSetting(Motion.LevelSetting, "");
+        Motion.Apply();
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures.Distinct()));
     }
 

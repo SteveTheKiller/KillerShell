@@ -14,10 +14,10 @@ using System.Windows.Media;
 // like a clock. The arithmetic is Services/MetricMotion.cs.
 //
 // Driven per composition frame, like Controls/Anim.cs and for the same reason: a Timeline
-// animation is suppressed outright when Windows animations are off or over a remote session, and
-// this tab is often watched over one. The frame callback is hooked only for the second after a
-// sample and only while the tab is on screen. A hidden or minimized tab writes each new reading
-// straight in, the way it always did, and does no per-frame work at all.
+// animation is suppressed outright over a remote session, and this tab is often watched over one.
+// The frame callback is hooked only for the second after a sample, only while the tab is on screen
+// and only while things may slide (Services/Motion.cs). Otherwise each new reading is written
+// straight in, with no per-frame work at all.
 namespace KillerShell.Tools
 {
     internal sealed partial class PerformanceMonitorControl
@@ -39,9 +39,9 @@ namespace KillerShell.Tools
 
         private static double MotionNow() => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
-        /// <summary>On screen and worth moving: loaded, visible, in a window that is not
-        /// minimized, and not shut down.</summary>
-        private bool CanAnimate => IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
+        /// <summary>On screen and worth moving: the Animations setting lets things slide, and the tab is
+        /// loaded, visible, in a window that is not minimized, and not shut down.</summary>
+        private bool CanAnimate => Controls.Anim.Enabled && Controls.Anim.Travel > 0 && IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
             && Window.GetWindow(this) is { WindowState: not WindowState.Minimized };
 
         /// <summary>Counts a number readout toward its new sample.</summary>

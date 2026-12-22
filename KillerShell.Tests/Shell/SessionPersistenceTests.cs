@@ -287,6 +287,9 @@ public static class SessionPersistenceScenario
 
             if (scenario == "layout")
             {
+                // The test's folders are under AppData, which is hidden.
+                settings["TreeShowHidden"] = settings["TreePanelOpen"] = "1";
+                settings["Bookmarks"] = string.Join("|", folders);
                 var original = ShowWindow();
                 original.Width = 1400;
                 // Two over one, with the lower pane made shorter than its half.
@@ -324,6 +327,15 @@ public static class SessionPersistenceScenario
                 // Every pane lists its folder, not only the one with focus.
                 foreach (var pane in ((KillerShell.Controls.PaneTiles)again.FindName("PaneHost")).Tree.Panes)
                     Assert.Equal("fixture.txt", Assert.Single(pane.Active!.Results).FileName);
+                // The saved place's star is filled in every pane, and the tree marks the folder of the one with focus.
+                var wrong = ((KillerShell.Controls.PaneTiles)again.FindName("PaneHost")).Tree.Panes
+                    .Where(pane => !"on".Equals(pane.FavoriteStarBtn.Tag)).Select(pane => "no star on " + pane.Active!.CurrentFolder).ToList();
+                var tree = (TreeView)again.FindName("FolderTree");
+                for (int wait = 0; wait < 30 && tree.SelectedItem == null; wait++) Pump(TimeSpan.FromMilliseconds(100));
+                string? marked = (tree.SelectedItem as FolderNode)?.Path;
+                if (!string.Equals(marked, again.Pane.Active!.CurrentFolder, StringComparison.OrdinalIgnoreCase))
+                    wrong.Add("the tree marks " + (marked ?? "nothing"));
+                Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
                 CloseWindow(again);
                 return;
             }

@@ -115,11 +115,15 @@ namespace KillerShell.Shell
         /// <summary>
         /// Replaces the placeholder with the real subfolders. Enumeration happens off the UI
         /// thread - a slow or disconnected network drive would otherwise freeze the window for
-        /// as long as the SMB timeout takes.
+        /// as long as the SMB timeout takes. A second caller waits for the same load, or it would look
+        /// for a subfolder among children that are not there yet.
         /// </summary>
-        public async Task LoadChildrenAsync()
+        public Task LoadChildrenAsync() => _loading ??= IsLoaded ? Task.CompletedTask : LoadAsync();
+
+        private Task? _loading;
+
+        private async Task LoadAsync()
         {
-            if (IsLoaded) return;
             IsLoaded = true;
 
             string path = Path;

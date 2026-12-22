@@ -51,6 +51,12 @@ public static class PerformanceStripCarryScenario
         var from = new Point(ram.Left + 30, ram.Top + 12);
         var to = new Point(cpu.Left + 10, cpu.Top + 12);
         perf.TestPickUp("ram", from, strip: true);
+        // The box is second in the strip, so its picture must not be taken from the strip's start.
+        var carried = (System.Windows.Media.Imaging.BitmapSource)perf.TestCarriedPicture!;
+        var pixels = new byte[carried.PixelWidth * carried.PixelHeight * 4];
+        carried.CopyPixels(pixels, carried.PixelWidth * 4, 0);
+        int drawn = Enumerable.Range(0, pixels.Length / 4).Count(i => pixels[i * 4 + 3] > 0);
+        Assert.True(drawn > pixels.Length / 4 * 0.9, $"{drawn} of {pixels.Length / 4} pixels of the carried box are drawn");
         int steps = (int)Math.Ceiling((to - from).Length / 2);
         for (int i = 1; i <= steps; i++)
         {

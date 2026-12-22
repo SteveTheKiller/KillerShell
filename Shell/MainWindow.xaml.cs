@@ -249,7 +249,12 @@ namespace KillerShell.Shell
                     bool hasSearch = _active.Groups.Any(
                         g => g.Terms.Any(t => !string.IsNullOrWhiteSpace(t.Pattern)));
 
-                    if (resume) _ = NavigateTo(back, record: false);                   // Browse.cs
+                    if (resume)
+                    {
+                        _ = NavigateTo(back, record: false);                   // Browse.cs
+                        // The tab was already in this folder, so the listing counts as a refresh and leaves the tree alone.
+                        if (!IsListingOnly(back)) _ = RevealInTree(back);      // FolderTree.cs
+                    }
                     else if (!hasSearch)
                         _ = NavigateTo(Directory.Exists(_active.RootPath)              // Browse.cs
                                        ? _active.RootPath : HomeFolder);

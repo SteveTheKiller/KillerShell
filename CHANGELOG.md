@@ -23,6 +23,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
 - The app icon in a dialog's title bar sits evenly in the corner.
 - The file picker shows a picture file as a small picture of itself, the right way up, instead of a plain icon. A picture that is only online, in OneDrive for example, keeps the plain icon, so opening its folder downloads nothing.
+- Dragging a card on the performance page shows the card under the pointer, whichever card it is. Every card but the first in its row was invisible while you dragged it.
+- When KillerShell reopens your tabs, the folder tree marks the folder you were in, and the star is filled in every pane whose folder is a saved place.
 
 ### Changed
 - App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
@@ -48,7 +50,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
 - More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.
-- Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. Turning off Windows' animation effects turns these off as well.
+- Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. The performance page's graphs slide only with the first. Turning off Windows' animation effects turns these off as well.
 
 ## [1.8.1] - 2026-12-17
 

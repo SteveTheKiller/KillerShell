@@ -607,16 +607,19 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// Repoints the star at the active tab's folder. Called from navigation as well as from
+        /// Points each pane's star at its own tab's folder. Called from navigation as well as from
         /// add/remove, since moving to a new folder changes the answer without touching the list.
         /// </summary>
         internal void UpdateFavoriteStar()
         {
-            bool on = _active != null && _active.IsBrowsing && IsBookmarked(_active.CurrentFolder);
+            foreach (var pane in LivePanes())
+            {
+                bool on = pane.Active is { IsBrowsing: true } tab && IsBookmarked(tab.CurrentFolder);
 
-            // E735 filled, E734 outline.
-            Pane.FavoriteStarBtn.Content = ((char)(on ? 0xE735 : 0xE734)).ToString();
-            Pane.FavoriteStarBtn.Tag     = on ? "on" : null;
+                // E735 filled, E734 outline.
+                pane.FavoriteStarBtn.Content = ((char)(on ? 0xE735 : 0xE734)).ToString();
+                pane.FavoriteStarBtn.Tag     = on ? "on" : null;
+            }
 
             UpdateBookmarksSelection();
         }

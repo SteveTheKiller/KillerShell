@@ -544,6 +544,9 @@ namespace KillerShell.Tools
 
         internal void TestDrop(bool commit) => EndCardDrag(commit);
 
+        /// <summary>The picture of the carried card that follows the pointer, for a test.</summary>
+        internal ImageSource? TestCarriedPicture => _ghost?.Image;
+
         /// <summary>The panels as shown, for a test: each band's columns, each column's card ids.</summary>
         internal string TestPanelPicture() => Picture(Services.DashboardLayout.Panels);
 
@@ -824,6 +827,8 @@ namespace KillerShell.Tools
             private readonly Size _size;
             private Point _at;
 
+            internal ImageSource Image => _image;
+
             internal CardGhost(UIElement page, ImageSource image, Size size) : base(page)
             {
                 _image = image;
@@ -845,15 +850,17 @@ namespace KillerShell.Tools
             }
 
             /// <summary>The card as drawn now, at the screen's own scale. Through a VisualBrush, because
-            /// RenderTargetBitmap draws an element where it sits in its parent, margin and all.</summary>
+            /// RenderTargetBitmap draws an element where it sits in its parent, margin and all. The brush
+            /// counts from the parent's corner too, so its box starts at the card's place there.</summary>
             internal static ImageSource? Of(FrameworkElement frame)
             {
                 if (frame.ActualWidth < 1 || frame.ActualHeight < 1) return null;
                 var dpi = VisualTreeHelper.GetDpi(frame);
                 var size = new Size(frame.ActualWidth, frame.ActualHeight);
                 var drawn = new DrawingVisual();
+                var card = new VisualBrush(frame) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect((Point)VisualTreeHelper.GetOffset(frame), size) };
                 using (var dc = drawn.RenderOpen())
-                    dc.DrawRectangle(new VisualBrush(frame) { ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect(size) }, null, new Rect(size));
+                    dc.DrawRectangle(card, null, new Rect(size));
                 var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * dpi.DpiScaleX), (int)Math.Ceiling(size.Height * dpi.DpiScaleY),
                     dpi.PixelsPerInchX, dpi.PixelsPerInchY, PixelFormats.Pbgra32);
                 bitmap.Render(drawn);
