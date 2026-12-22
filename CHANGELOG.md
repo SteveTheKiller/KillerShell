@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [1.8.2] - Unreleased
 
 ### Fixed
+- A taskbar button's right-click card has Move again, so the arrow keys can bring back a window that opened off the screen.
 - The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
 - On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
 - The Start menu's theme panel shows its accent colors as the same tall pills, lined up beside the themes, that the windows' theme menu uses.

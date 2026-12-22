@@ -10,7 +10,7 @@ namespace KillerShell.Desktop
     /// </summary>
     internal static class WindowControl
     {
-        private const int SysCommand = 0x112, MinimizeCommand = 0xF020, MaximizeCommand = 0xF030, RestoreCommand = 0xF120, CloseCommand = 0xF060;
+        private const int SysCommand = 0x112, MinimizeCommand = 0xF020, MaximizeCommand = 0xF030, RestoreCommand = 0xF120, CloseCommand = 0xF060, MoveCommand = 0xF010;
         private const long HasMaximize = 0x10000, HasMinimize = 0x20000;
 
         internal static void Click(IntPtr window, IntPtr inFront)
@@ -44,6 +44,12 @@ namespace KillerShell.Desktop
         internal static void Restore(IntPtr window) { Send(window, RestoreCommand); SetForegroundWindow(window); }
 
         internal static void Close(IntPtr window) => Send(window, CloseCommand);
+
+        /// <summary>Windows' own Move: the arrow keys move the window, Enter leaves it there and Escape puts it back.
+        /// It ends when another window takes the keyboard, so the window comes to the front first.</summary>
+        internal static void Move(IntPtr window) { Switch(window); Send(window, MoveCommand); }
+
+        internal static bool CanMove(IntPtr window) => !CanRestore(window);
 
         internal static bool CanMinimize(IntPtr window) => !IsIconic(window) && (Style(window) & HasMinimize) != 0;
 

@@ -37,13 +37,19 @@ namespace KillerShell.Desktop
             else
             {
                 IntPtr window = group.Windows[0].Handle;
+                // One of the first three never applies. It steps out, as on a window's own card, so there are two rows of three.
                 tiles =
                 [
-                    Tile(0xE923, "Str_Sys_Restore", WindowControl.CanRestore(window), () => { opened.HandOn(); WindowControl.Restore(window); }),
-                    Tile(0xE921, "Str_Sys_Minimize", WindowControl.CanMinimize(window), () => { opened.GiveBack(); WindowControl.Minimize(window); }),
-                    Tile(0xE922, "Str_Sys_Maximize", WindowControl.CanMaximize(window), () => { opened.HandOn(); WindowControl.Maximize(window); }),
-                    open, pin,
-                    Tile(0xE8BB, "Str_Sys_Close", true, () => { opened.GiveBack(); WindowControl.Close(window); }),
+                    .. Shell.MainWindow.PackSystemMenuTiles(
+                    [
+                        [
+                            Tile(0xE923, "Str_Sys_Restore", WindowControl.CanRestore(window), () => { opened.HandOn(); WindowControl.Restore(window); }),
+                            Tile(0xE921, "Str_Sys_Minimize", WindowControl.CanMinimize(window), () => { opened.GiveBack(); WindowControl.Minimize(window); }),
+                            Tile(0xE922, "Str_Sys_Maximize", WindowControl.CanMaximize(window), () => { opened.HandOn(); WindowControl.Maximize(window); }),
+                        ],
+                        [Tile(0xE7C2, "Str_Sys_Move", WindowControl.CanMove(window), () => { opened.HandOn(); WindowControl.Move(window); })],
+                        [open, pin, Tile(0xE8BB, "Str_Sys_Close", true, () => { opened.GiveBack(); WindowControl.Close(window); })],
+                    ]),
                 ];
             }
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Taskbar", [tiles]), new Thickness(0)));
