@@ -1085,6 +1085,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Na voljo je posodobitev: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Prenesene posodobitve ni bilo mogoče preveriti, zato je bila zavržena. Nič ni bilo nameščeno.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Posodobitev ni bilo mogoče preveriti</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Program {0} je bil že posodobljen iz drugega okna. Zaprite to starejšo kopijo in znova odprite {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Posodobitev na {0} ni uspela</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Še vedno uporabljate {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">Različica {0} je nameščena, vendar zadnji korak ni bil dokončan</sys:String>

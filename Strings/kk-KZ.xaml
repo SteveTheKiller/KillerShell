@@ -1171,6 +1171,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Жаңарту қолжетімді: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Жүктелген жаңартуды тексеру мүмкін болмады, сондықтан ол жойылды. Ештеңе орнатылған жоқ.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Жаңартуларды тексеру мүмкін болмады</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} басқа терезеден жаңартылып қойған. Осы ескі көшірмені жауып, {0} қолданбасын қайта ашыңыз.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">{0} нұсқасына жаңарту мүмкін болмады</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Сіз әлі де {0} нұсқасын пайдаланып отырсыз.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} нұсқасы орнатылды, бірақ соңғы қадам аяқталмады</sys:String>

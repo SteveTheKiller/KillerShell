@@ -1277,6 +1277,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Actualización disponible: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">No se pudo verificar la actualización descargada y se ha descartado. No se ha instalado nada.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">No se pudieron buscar actualizaciones</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} ya se actualizó desde otra ventana. Cierre esta copia anterior y vuelva a abrir {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">No se pudo actualizar a {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Sigue usando {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} está instalada, pero un último paso no se completó</sys:String>

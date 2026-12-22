@@ -1203,6 +1203,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">يتوفر تحديث: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">تعذر التحقق من التحديث الذي تم تنزيله وتم تجاهله. لم يتم تثبيت أي شيء.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">تعذر البحث عن تحديثات</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">تم تحديث {0} بالفعل من نافذة أخرى. أغلق هذه النسخة القديمة، ثم افتح {0} مرة أخرى.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">لم يكتمل التحديث إلى {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">ما زلت تستخدم {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">تم تثبيت {0}، لكن خطوة أخيرة لم تكتمل</sys:String>

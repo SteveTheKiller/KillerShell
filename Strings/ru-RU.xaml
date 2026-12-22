@@ -1171,6 +1171,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">Доступно обновление: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">Не удалось проверить загруженное обновление, поэтому оно было удалено. Ничего не установлено.</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">Не удалось проверить обновления</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">Программа {0} уже обновлена из другого окна. Закройте эту старую копию и снова откройте {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">Не удалось обновиться до {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">Вы по-прежнему используете {0}.</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">Версия {0} установлена, но последний шаг не завершён</sys:String>

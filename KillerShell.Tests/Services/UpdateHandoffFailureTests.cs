@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.IO;
+using System.Linq;
 using System.Security;
 using KillerShell.Features.About;
 using Xunit;
@@ -49,6 +50,22 @@ public sealed class UpdateHandoffFailureTests
     public void ANewVersionThatDoesNotGetReadyIsExplainedInTheInterfaceLanguage(int? code, string key)
         => Assert.StartsWith("<" + key + ">",
             AboutController.HandoffReason(new KillerShell.Services.UpdateCopyException(code), k => "<" + k + ">"));
+
+    // A window that another one already updated names the app in this notice, so a language without the name would read wrong.
+    [Fact]
+    public void EveryLanguageSaysThatAnotherWindowAlreadyUpdatedTheApp()
+    {
+        string? dir = AppContext.BaseDirectory;
+        while (dir != null && !File.Exists(Path.Combine(dir, "Strings", "en-US.xaml"))) dir = Path.GetDirectoryName(dir);
+        string[] files = Directory.GetFiles(Path.Combine(dir!, "Strings"), "*.xaml");
+        Assert.Equal(28, files.Length);
+        foreach (string file in files)
+        {
+            string? text = System.Xml.Linq.XDocument.Load(file).Root!.Elements()
+                .SingleOrDefault(e => e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "Str_About_AlreadyUpdated"))?.Value;
+            Assert.True(text?.Contains("{0}") == true, Path.GetFileName(file) + " doesn't have the notice with the app's name.");
+        }
+    }
 
     [Fact]
     public void AnyOtherFailureKeepsItsOwnMessage()

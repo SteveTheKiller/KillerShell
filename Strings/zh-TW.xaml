@@ -1274,6 +1274,7 @@
     <sys:String x:Key="Str_About_UpdateAvailable">有可用更新: {0}</sys:String>
     <sys:String x:Key="Str_About_UpdateNotVerified">無法驗證已下載的更新，已將其捨棄。未安裝任何內容。</sys:String>
     <sys:String x:Key="Str_About_CheckFailed">無法檢查更新</sys:String>
+    <sys:String x:Key="Str_About_AlreadyUpdated">{0} 已在另一個視窗中更新。請關閉這個舊版本，然後重新開啟 {0}。</sys:String>
     <sys:String x:Key="Str_UpdateResult_Failed">未能更新至 {0}</sys:String>
     <sys:String x:Key="Str_UpdateResult_StillOn">您仍在使用 {0}。</sys:String>
     <sys:String x:Key="Str_UpdateResult_StepLeft">{0} 已安裝，但最後一步未完成</sys:String>
