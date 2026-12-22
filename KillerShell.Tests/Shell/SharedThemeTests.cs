@@ -31,6 +31,42 @@ public sealed class SharedThemeMenuTests
     }
 }
 
+/// <summary>Film grain has its own setting, so turning it on or off saves that and never the theme.</summary>
+public sealed class FilmGrainSavingTests
+{
+    [Fact]
+    public Task ChangingTheGrainKeepsTheThemeAnotherWindowSaved()
+        => RuntimeComponentProcess.Run(nameof(FilmGrainSavingScenario));
+}
+
+public static class FilmGrainSavingScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            var saved = new System.Collections.Generic.Dictionary<string, string>();
+            ThemeManager.GetSetting = key => saved.TryGetValue(key, out string value) ? value : null;
+            ThemeManager.SetSetting = (key, value) => saved[key] = value;
+            ThemeManager.Apply(Theme.Dark);
+            saved["Theme"] = "Light";   // picked in another window, with "Theme all windows" off
+            var before = app.Resources.MergedDictionaries[0];
+            int redrawn = 0;
+            ThemeManager.ThemeChanged += () => redrawn++;
+
+            FilmGrain.Set(false);
+
+            Assert.Equal("Light", saved["Theme"]);
+            Assert.Equal("0", saved["FilmGrain"]);
+            Assert.Equal(Theme.Dark, ThemeManager.Current);
+            Assert.NotSame(before, app.Resources.MergedDictionaries[0]);
+            Assert.Equal(1, redrawn);
+        }
+        finally { app.Shutdown(); }
+    }
+}
+
 [Collection(NativeAccessibilityCollection.Name)]
 [Trait("Category", "Window")]
 public sealed class SharedThemeTests

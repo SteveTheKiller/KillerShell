@@ -141,6 +141,13 @@ namespace KillerShell.Services
         public static Theme Current => _current;
         public static Accent AccentChoiceFor(Theme t) => AccentFor(t);
 
+        /// <summary>Publishes the theme on show again, as after a change to what it is built from, and saves nothing.</summary>
+        public static void Reload()
+        {
+            LoadDict(_current);
+            ThemeChanged?.Invoke();
+        }
+
         private static Accent AccentFor(Theme t) =>
             t == Theme.Light ? _lightAccent
             : t == Theme.Black ? _blackAccent

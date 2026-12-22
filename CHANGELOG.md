@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file picker shows a picture file as a small picture of itself, the right way up, instead of a plain icon. A picture that is only online, in OneDrive for example, keeps the plain icon, so opening its folder downloads nothing.
 - Dragging a card on the performance page shows the card under the pointer, whichever card it is. Every card but the first in its row was invisible while you dragged it.
 - When KillerShell reopens your tabs, the folder tree marks the folder you were in, and the star is filled in every pane whose folder is a saved place.
+- With Theme all windows off, turning film grain on or off in one window no longer replaces the theme you saved from another window.
 
 ### Changed
 - App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
