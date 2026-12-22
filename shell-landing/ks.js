@@ -129,16 +129,14 @@
     }
     if (intro) document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]').forEach(function (meta) { meta.content = intro.textContent.trim(); });
   }
-  // The app's own title for its App Settings window (Str_Settings_Title), for the screenshot caption.
-  var APP_SETTINGS = {
-    ar: 'إعدادات التطبيق', bn: 'অ্যাপ সেটিংস', cs: 'Nastavení aplikace', de: 'App-Einstellungen',
-    es: 'Configuración de la aplicación', fa: 'تنظیمات برنامه', fr: "Paramètres de l'application",
-    he: 'הגדרות היישום', hi: 'ऐप सेटिंग', hu: 'Alkalmazásbeállítások', id: 'Pengaturan Aplikasi',
-    it: 'Impostazioni app', ja: 'アプリの設定', kk: 'Қолданба параметрлері', ko: '앱 설정',
-    nb: 'Appinnstillinger', pl: 'Ustawienia aplikacji', pt: 'Configurações do aplicativo',
-    ru: 'Параметры приложения', sl: 'Nastavitve aplikacije', sv: 'Appinställningar',
-    tr: 'Uygulama Ayarları', uk: 'Параметри застосунку', ur: 'ایپ کی ترتیبات', vi: 'Cài đặt ứng dụng',
-    'zh-cn': '应用设置', zh: '應用程式設定'
+  // The app's own title for its Settings window (Str_Sys_Settings), for the screenshot captions.
+  var SETTINGS = {
+    ar: 'الإعدادات', bn: 'সেটিংস', cs: 'Nastavení', de: 'Einstellungen', es: 'Configuración',
+    fa: 'تنظیمات', fr: 'Paramètres', he: 'הגדרות', hi: 'सेटिंग', hu: 'Beállítások',
+    id: 'Pengaturan', it: 'Impostazioni', ja: '設定', kk: 'Параметрлер', ko: '설정',
+    nb: 'Innstillinger', pl: 'Ustawienia', pt: 'Configurações', ru: 'Параметры', sl: 'Nastavitve',
+    sv: 'Inställningar', tr: 'Ayarlar', uk: 'Параметри', ur: 'ترتیبات', vi: 'Cài đặt',
+    'zh-cn': '设置', zh: '設定'
   };
   function screenshotDescription(index, english) {
     var lang = root.getAttribute('lang') || 'en';
@@ -146,25 +144,23 @@
     if (lang === 'zh-Hans') lang = 'zh-cn';
     var dict = window.I18N && window.I18N[lang];
     if (!dict) return english;
-    // The help page's compact mode heading carries its key and chevron after the name.
-    var compact = String(dict.hx_170 || '').split('<')[0];
+    var settings = SETTINGS[lang] || 'Settings';
     var captions = [
-      dict.theme_dark + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_dark + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_light + ', ' + dict.site_ui_blue + ', ' + dict.f_desk_t + ': ' + dict.f_pcset_t + ', ' + dict.f_fname_t,
+      dict.theme_dark + ', ' + dict.site_ui_green + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
+      dict.theme_dark + ', ' + dict.site_ui_purple + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_light + ', ' + dict.site_ui_blue + ', ' + dict.f_desk_t + ': ' + settings + ' (Ctrl+,), ' + dict.f_fname_t,
       dict.theme_sepulchre + ': ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_sepulchre + ', ' + dict.site_ui_teal + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
-      dict.theme_dark + ': ' + dict.f_perf_t + ', ' + dict.f_fname_t,
-      dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + (APP_SETTINGS[lang] || 'App Settings') + ' (Ctrl+,), ' + dict.f_desk_t + ', ' + dict.f_fname_t,
-      dict.theme_dark + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
-      dict.theme_dark + ': ' + dict.f_fname_t + ', ' + dict.f_term_t,
+      dict.theme_dark + ', ' + dict.site_ui_red + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
+      dict.theme_hc + ', ' + dict.site_ui_magenta + ': ' + dict.f_perf_t,
+      dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + settings + ' (Ctrl+,), ' + dict.f_desk_t + ', ' + dict.f_fname_t,
+      dict.theme_blood + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
+      dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_fname_t + ', ' + dict.f_term_t,
       dict.theme_hc + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_malaise + ', ' + dict.site_ui_green + ', ' + dict.f_desk_t + ': ' + dict.f_pcset_t + ' (Wi-Fi), ' + dict.f_fname_t,
-      dict.theme_decay + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t + ', ' + dict.f_procsvc_t,
-      dict.theme_dark + ': ' + dict.f_procsvc_t,
-      dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_pcset_t + ', ' + dict.f_fname_t,
+      dict.theme_malaise + ', ' + dict.f_desk_t + ': ' + settings + ' (Ctrl+,), ' + dict.f_fname_t,
+      dict.theme_98se + ': ' + dict.f_reg_t,
+      dict.theme_cyanotic + ': ' + dict.f_evt_t,
       'Trash Polka, ' + dict.site_ui_yellow + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
-      'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_blue + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t
+      'العربية, ' + dict.theme_dark + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t
     ];
     // Demo is a fixed command-line mode; feature and theme names use the site locale.
     var caption = captions[index - 1];
