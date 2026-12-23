@@ -1312,6 +1312,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">større, mindre eller standard tekststørrelse</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">rull utdataene en linje eller en side</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">rull til toppen eller bunnen av utdataene</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">tøm kommandoen du har skrevet (Ctrl+U i WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">åpne detaljkortet</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">last inn valgt nøkkel på nytt fra disk</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">stopp skanningen som kjører (Lagringsanalyse)</sys:String>

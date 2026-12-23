@@ -1280,6 +1280,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">крупнее, мельче или стандартный размер текста</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">прокрутить вывод на строку или страницу</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">прокрутить к началу или концу вывода</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">стереть набранную команду (в WSL Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">открыть карточку сведений</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">перечитать выбранный раздел с диска</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">остановить идущее сканирование (Анализатор хранилища)</sys:String>

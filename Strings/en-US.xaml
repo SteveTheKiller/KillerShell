@@ -1315,6 +1315,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">larger, smaller or default text size</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">scroll the output a line or a page</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">scroll to the top or bottom of the output</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">clear the typed command (Ctrl+U in WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">open the details card</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">reload the selected key from disk</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">stop a running scan (Storage Analyzer)</sys:String>

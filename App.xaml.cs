@@ -50,6 +50,8 @@ namespace KillerShell
                     false);
             }
             catch { /* an older framework without the switch: the selection just stays as it was */ }
+
+            Services.BundledFonts.KeepInMemory();   // before any text, in every process alike
         }
 
         internal const string RegKey = @"Software\KillerShell";

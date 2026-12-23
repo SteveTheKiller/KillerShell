@@ -304,7 +304,9 @@ namespace KillerShell.Shell
             // is not in IsWindowChord. Only the two chords this scope column was built to settle
             // are tabled; the shell's own line editor bindings (Ctrl+A, Ctrl+E, Ctrl+R and the
             // rest of PSReadLine) belong to the shell, not to this app, and are deliberately not
-            // restated here.
+            // restated here. Clearing the typed command is the one exception: it is the way out of
+            // a long wrong paste, and nobody guesses it. Esc in PowerShell and CMD, Ctrl+U in bash.
+            new(KsScope.Terminal, "Edit", "Esc",            "Str_Ks_TermClearLine", KbLayer.Base, "Esc"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+C",   "Str_Term_Copy",       KbLayer.CtrlShift, "C"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+A",   "Str_Term_SelectAll",  KbLayer.CtrlShift, "A"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+V / Ctrl+V", "Str_Term_Paste", KbLayer.CtrlShift, "V"),

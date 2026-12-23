@@ -1382,6 +1382,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">文字サイズを大きく/小さく/既定に戻す</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">出力を 1 行または 1 ページずつスクロール</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">出力の先頭または末尾へスクロール</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">入力中のコマンドを消去 (WSL では Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">詳細カードを開く</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">選択したキーをディスクから再読み込み</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">実行中のスキャンを停止（ストレージ分析）</sys:String>

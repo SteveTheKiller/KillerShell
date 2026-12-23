@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">ukuran teks lebih besar, lebih kecil, atau default</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">gulir output satu baris atau satu halaman</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">gulir ke atas atau bawah output</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">hapus perintah yang diketik (Ctrl+U di WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">buka kartu detail</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">muat ulang kunci terpilih dari disk</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">hentikan pemindaian yang sedang berjalan (Penganalisis Penyimpanan)</sys:String>

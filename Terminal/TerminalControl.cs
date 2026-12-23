@@ -245,8 +245,9 @@ namespace KillerShell.Terminal
 
             try
             {
+                // Lowercase, the address BundledFonts keeps it in memory under.
                 var gt = new GlyphTypeface(
-                    new Uri("pack://application:,,,/KillerShell;component/Fonts/KillerGlyphs.ttf"));
+                    new Uri("pack://application:,,,/KillerShell;component/Fonts/killerglyphs.ttf"));
                 if (gt.CharacterToGlyphMap.ContainsKey(0xE0B0)) { _fallbackFace = gt; return gt; }
                 errors.Add("direct: loaded but no E0B0");
             }

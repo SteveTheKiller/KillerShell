@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">टेक्स्ट बड़ा, छोटा या डिफ़ॉल्ट आकार का करें</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">आउटपुट को एक पंक्ति या एक पृष्ठ स्क्रॉल करें</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">आउटपुट के शीर्ष या अंत तक स्क्रॉल करें</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">टाइप किया गया कमांड मिटाएँ (WSL में Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">विवरण कार्ड खोलें</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">चुनी हुई कुंजी डिस्क से फिर से लोड करें</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">चल रहा स्कैन रोकें (संग्रहण विश्लेषक)</sys:String>

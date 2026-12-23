@@ -1386,6 +1386,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">metni büyüt, küçült veya varsayılan boyuta döndür</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">çıktıyı bir satır veya bir sayfa kaydır</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">çıktının başına veya sonuna kaydır</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">yazılan komutu temizle (WSL'de Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">ayrıntılar kartını aç</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">seçili anahtarı diskten yeniden yükle</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">süren taramayı durdur (Depolama Çözümleyicisi)</sys:String>

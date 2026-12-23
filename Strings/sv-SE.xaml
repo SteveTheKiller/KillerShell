@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">större, mindre eller standardstorlek på texten</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">rulla utdata en rad eller en sida</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">rulla till början eller slutet av utdata</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">rensa det skrivna kommandot (Ctrl+U i WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">öppna informationskortet</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">läs in den markerade nyckeln från disken igen</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">stoppa en pågående genomsökning (Lagringsanalys)</sys:String>

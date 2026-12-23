@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">متن کا سائز بڑا، چھوٹا یا طے شدہ کریں</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">آؤٹ پٹ کو ایک سطر یا ایک صفحہ اسکرول کریں</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">آؤٹ پٹ کے اوپر یا نیچے تک اسکرول کریں</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">ٹائپ کی گئی کمانڈ صاف کریں (WSL میں Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">تفصیلات کا کارڈ کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">منتخب کلید کو ڈسک سے دوبارہ لوڈ کریں</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">چلتا ہوا اسکین روکیں (اسٹوریج اینالائزر)</sys:String>

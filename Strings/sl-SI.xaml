@@ -1198,6 +1198,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ks_TermTextSize">večje, manjše ali privzeto besedilo</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">pomakni izpis za vrstico ali stran</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">pomakni se na začetek ali konec izpisa</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">počisti vtipkani ukaz (Ctrl+U v WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">odpri kartico podrobnosti</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">znova naloži izbrani ključ z diska</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">ustavi trenutni pregled (analizator shrambe)</sys:String>

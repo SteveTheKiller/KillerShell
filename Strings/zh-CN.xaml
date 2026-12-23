@@ -1383,6 +1383,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">放大、缩小或恢复默认文字大小</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">按行或按页滚动输出</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">滚动到输出的顶部或底部</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">清除已输入的命令（WSL 中为 Ctrl+U）</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">打开详细信息卡片</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">从磁盘重新加载所选的项</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">停止正在进行的扫描（存储分析器）</sys:String>

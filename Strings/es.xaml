@@ -1386,6 +1386,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">texto más grande, más pequeño o tamaño predeterminado</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">desplazar la salida una línea o una página</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">desplazarse al principio o al final de la salida</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">borrar el comando escrito (Ctrl+U en WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">abrir la tarjeta de detalles</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">recargar la clave seleccionada desde el disco</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">detener el análisis en curso (Analizador de almacenamiento)</sys:String>

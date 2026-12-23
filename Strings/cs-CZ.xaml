@@ -1384,6 +1384,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">větší, menší nebo výchozí velikost textu</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">posunout výstup o řádek nebo stránku</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">posunout na začátek nebo konec výstupu</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">smazat napsaný příkaz (ve WSL Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">otevřít kartu podrobností</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">znovu načíst vybraný klíč z disku</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">zastavit probíhající analýzu (Analýza úložiště)</sys:String>

@@ -1383,6 +1383,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">লেখা বড়, ছোট বা ডিফল্ট মাপে</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">আউটপুট এক লাইন বা এক পাতা স্ক্রল করুন</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">আউটপুটের শুরুতে বা শেষে যান</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">টাইপ করা কমান্ড মুছুন (WSL-এ Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">বিস্তারিত কার্ড খুলুন</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">নির্বাচিত কী ডিস্ক থেকে আবার লোড করুন</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">চলমান স্ক্যান থামান (স্টোরেজ বিশ্লেষক)</sys:String>

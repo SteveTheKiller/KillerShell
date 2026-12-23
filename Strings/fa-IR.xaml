@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">اندازه متن بزرگ‌تر، کوچک‌تر یا پیش‌فرض</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">پیمایش خروجی به اندازه یک خط یا یک صفحه</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">پیمایش به ابتدا یا انتهای خروجی</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">پاک کردن فرمان تایپ‌شده (Ctrl+U در WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">باز کردن کارت جزئیات</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">بارگذاری مجدد کلید انتخاب‌شده از دیسک</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">توقف اسکن در حال اجرا (تحلیلگر فضای ذخیره‌سازی)</sys:String>

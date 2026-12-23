@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">حجم نص أكبر أو أصغر أو افتراضي</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">تمرير الإخراج سطرًا أو صفحة</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">التمرير إلى أعلى الإخراج أو أسفله</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">مسح الأمر المكتوب (Ctrl+U في WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">فتح بطاقة التفاصيل</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">إعادة تحميل المفتاح المحدد من القرص</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">إيقاف فحص قيد التشغيل (محلل التخزين)</sys:String>

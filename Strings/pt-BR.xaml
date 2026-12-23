@@ -1312,6 +1312,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">texto maior, menor ou tamanho padrão</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">rolar a saída uma linha ou uma página</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">rolar até o início ou o fim da saída</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">limpar o comando digitado (Ctrl+U no WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">abrir o cartão de detalhes</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">recarregar a chave selecionada do disco</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">parar a verificação em andamento (Analisador de Armazenamento)</sys:String>

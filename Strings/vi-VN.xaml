@@ -1274,6 +1274,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Ks_TermTextSize">chữ lớn hơn, nhỏ hơn hoặc cỡ mặc định</sys:String>
   <sys:String x:Key="Str_Ks_TermScroll">cuộn đầu ra một dòng hoặc một trang</sys:String>
   <sys:String x:Key="Str_Ks_TermScrollEnds">cuộn lên đầu hoặc xuống cuối đầu ra</sys:String>
+  <sys:String x:Key="Str_Ks_TermClearLine">xóa lệnh đã gõ (Ctrl+U trong WSL)</sys:String>
   <sys:String x:Key="Str_Ks_OpenDetails">mở thẻ chi tiết</sys:String>
   <sys:String x:Key="Str_Ks_RegRefresh">tải lại khóa đã chọn từ đĩa</sys:String>
   <sys:String x:Key="Str_Ks_StorageCancel">dừng lần quét đang chạy (Trình phân tích lưu trữ)</sys:String>

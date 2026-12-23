@@ -1280,6 +1280,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">мәтін өлшемін үлкейту, кішірейту немесе әдепкіге қайтару</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">шығысты бір жолға немесе бір бетке айналдыру</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">шығыстың басына немесе соңына айналдыру</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">терілген пәрменді өшіру (WSL ішінде Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">мәліметтер картасын ашу</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">таңдалған бөлімді дискіден қайта оқу</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">жүріп жатқан қарауды тоқтату (Жинақтауыш талдағышы)</sys:String>

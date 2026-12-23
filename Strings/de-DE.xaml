@@ -1386,6 +1386,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">Schrift größer, kleiner oder Standardgröße</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">Ausgabe um eine Zeile oder Seite scrollen</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">zum Anfang oder Ende der Ausgabe scrollen</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">eingegebenen Befehl löschen (Ctrl+U in WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">Detailkarte öffnen</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">den ausgewählten Schlüssel von der Festplatte neu laden</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">laufenden Scan stoppen (Speicheranalyse)</sys:String>

@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">텍스트 크게, 작게 또는 기본 크기</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">출력을 한 줄 또는 한 페이지 스크롤</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">출력의 맨 위 또는 맨 아래로 스크롤</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">입력한 명령 지우기 (WSL에서는 Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">세부 정보 카드 열기</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">선택한 키를 디스크에서 다시 로드</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">진행 중인 검사 중지 (저장 공간 분석기)</sys:String>

@@ -1312,6 +1312,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">nagyobb, kisebb vagy alapértelmezett szövegméret</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">a kimenet görgetése egy sorral vagy oldallal</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">görgetés a kimenet elejére vagy végére</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">a beírt parancs törlése (WSL-ben Ctrl+U)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">a részletek kártya megnyitása</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">a kiválasztott kulcs újratöltése a lemezről</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">a futó vizsgálat leállítása (Tároláselemző)</sys:String>

@@ -1313,6 +1313,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">גודל טקסט גדול יותר, קטן יותר או ברירת מחדל</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">גלילת הפלט שורה אחת או עמוד אחד</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">גלילה לראש הפלט או לסופו</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">מחיקת הפקודה שהוקלדה (Ctrl+U ב-WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">פתיחת כרטיס הפרטים</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">טעינה מחדש של המפתח שנבחר מהכונן</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">עצירת סריקה פעילה (מנתח האחסון)</sys:String>

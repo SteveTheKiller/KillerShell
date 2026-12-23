@@ -1193,6 +1193,7 @@
   <sys:String x:Key="Str_Ks_TermTextSize">większy, mniejszy lub domyślny rozmiar tekstu</sys:String>
   <sys:String x:Key="Str_Ks_TermScroll">przewiń wyjście o wiersz lub stronę</sys:String>
   <sys:String x:Key="Str_Ks_TermScrollEnds">przewiń na początek lub koniec wyjścia</sys:String>
+  <sys:String x:Key="Str_Ks_TermClearLine">wyczyść wpisane polecenie (Ctrl+U w WSL)</sys:String>
   <sys:String x:Key="Str_Ks_OpenDetails">otwórz kartę szczegółów</sys:String>
   <sys:String x:Key="Str_Ks_RegRefresh">załaduj ponownie wybrany klucz z dysku</sys:String>
   <sys:String x:Key="Str_Ks_StorageCancel">zatrzymaj trwające skanowanie (Analizator miejsca)</sys:String>

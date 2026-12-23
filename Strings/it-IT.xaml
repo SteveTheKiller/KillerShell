@@ -1277,6 +1277,7 @@
     <sys:String x:Key="Str_Ks_TermTextSize">testo più grande, più piccolo o dimensione predefinita</sys:String>
     <sys:String x:Key="Str_Ks_TermScroll">scorrere l'output di una riga o di una pagina</sys:String>
     <sys:String x:Key="Str_Ks_TermScrollEnds">scorrere all'inizio o alla fine dell'output</sys:String>
+    <sys:String x:Key="Str_Ks_TermClearLine">cancellare il comando digitato (Ctrl+U in WSL)</sys:String>
     <sys:String x:Key="Str_Ks_OpenDetails">aprire la scheda dei dettagli</sys:String>
     <sys:String x:Key="Str_Ks_RegRefresh">ricaricare la chiave selezionata dal disco</sys:String>
     <sys:String x:Key="Str_Ks_StorageCancel">fermare la scansione in corso (Analizzatore di spazio)</sys:String>
