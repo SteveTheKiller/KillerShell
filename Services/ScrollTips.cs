@@ -3,6 +3,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 
@@ -33,6 +34,9 @@ namespace KillerShell.Services
         {
             if (_registered) return;
             _registered = true;
+            // The wheel closes an open tip before the view is laid out again, or the tip is resized for the next tile first.
+            EventManager.RegisterClassHandler(typeof(ScrollViewer), UIElement.PreviewMouseWheelEvent,
+                new MouseWheelEventHandler((sender, _) => CloseIn((ScrollViewer)sender)), true);
             EventManager.RegisterClassHandler(typeof(ScrollViewer), ScrollViewer.ScrollChangedEvent, new ScrollChangedEventHandler(OnScrolled), true);
             EventManager.RegisterClassHandler(typeof(FrameworkElement), ToolTipService.ToolTipOpeningEvent, new ToolTipEventHandler(OnOpening));
             EventManager.RegisterClassHandler(typeof(ToolTip), ToolTip.OpenedEvent, new RoutedEventHandler(OnOpened));
@@ -47,6 +51,11 @@ namespace KillerShell.Services
             var timer = Moving.GetValue(view, NewTimer);
             timer.Stop();
             timer.Start();
+            CloseIn(view);
+        }
+
+        private static void CloseIn(ScrollViewer view)
+        {
             if (_open is { } tip && IsInside(_owner, view)) tip.IsOpen = false;
         }
 
