@@ -70,14 +70,20 @@ namespace KillerShell.Services
             });
         }
 
-        /// <summary>Takes the identity away again, for an uninstall. Removing a package ends its running processes, the
-        /// uninstall's own among them, so this is left to a hidden PowerShell that waits for the uninstall to finish.</summary>
-        internal static void RemoveAfterExit()
+        /// <summary>Takes the identity away from the user this runs as, for an uninstall. Removing a package ends its running
+        /// processes, the uninstall's own among them, so this is left to a hidden PowerShell that waits for the uninstall to
+        /// finish. An elevated uninstall names the copy that started it as <paramref name="other"/>: it still cleans up after
+        /// this one, and it is the same user's when nobody else's password was typed.</summary>
+        internal static void RemoveAfterExit(Process? other = null)
         {
-            string script = "Wait-Process -Id " + Process.GetCurrentProcess().Id + " -Timeout 120 -ErrorAction SilentlyContinue; "
-                + "Get-AppxPackage -Name " + Quote(PackageName) + " | Remove-AppxPackage -ErrorAction SilentlyContinue";
-            Start(script);
+            int own = Process.GetCurrentProcess().Id;
+            Start(AfterExit("Get-AppxPackage -Name " + Quote(PackageName) + " | Remove-AppxPackage -ErrorAction SilentlyContinue",
+                other == null ? [own] : [own, other.Id]));
         }
+
+        /// <summary>A script that runs <paramref name="step"/> once all of these processes have closed.</summary>
+        internal static string AfterExit(string step, params int[] processes)
+            => "Wait-Process -Id " + string.Join(",", processes) + " -Timeout 120 -ErrorAction SilentlyContinue; " + step;
 
         private static Process? Start(string script)
         {

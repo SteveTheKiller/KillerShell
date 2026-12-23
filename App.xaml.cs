@@ -957,6 +957,8 @@ namespace KillerShell
                 if (child.ExitCode == 0)
                 {
                     removed = true;
+                    // The child took the package identity from its own account, once this process has finished.
+                    Services.PackageIdentity.RemoveAfterExit();
                     RemoveTerminalClass(machine: false, restoreDefault: true);   // DefaultTerminal.cs
                     try { FolderOpenerSetting().TurnOff(); } catch { }
                     // Likewise "Start with Windows": the child removed the Run value from the
@@ -1018,9 +1020,9 @@ namespace KillerShell
                 const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerShell";
                 var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
                 var metadata = new Services.UninstallMetadata(hive, RegKey, uninstallKey);
-                // The package identity goes with the app, once this process has finished (Services/PackageIdentity.cs).
+                // The package identity goes with the app, once this process and the one that elevated it have finished (Services/PackageIdentity.cs).
                 using var removal = Services.UninstallRemoval.Begin(machine,
-                    new Services.UninstallRemoval.EnvironmentBoundary { WhenRemoved = Services.PackageIdentity.RemoveAfterExit }, coordinator);
+                    new Services.UninstallRemoval.EnvironmentBoundary { WhenRemoved = () => Services.PackageIdentity.RemoveAfterExit(coordinator) }, coordinator);
                 try
                 {
                     string startMenuDir = machine
