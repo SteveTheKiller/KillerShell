@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
 
@@ -228,14 +229,27 @@ namespace KillerShell.Terminal
         public Color Readable(Color fg, Color bg)
         {
             if (Skin == TerminalSkin.Lcd) return fg;
+
+            // The terminal asks at every character of every frame, and working one out can take a hundred powers.
+            long pair = (long)Bits(fg) << 32 | Bits(bg);
+            if (_readable.TryGetValue(pair, out var known)) return known;
+            if (_readable.Count >= 4096) _readable.Clear();   // a program painting endless shades cannot grow it for good
+            return _readable[pair] = Lift(fg, bg);
+        }
+
+        private readonly Dictionary<long, Color> _readable = [];
+
+        private static uint Bits(Color c) => (uint)(c.A << 24 | c.R << 16 | c.G << 8 | c.B);
+
+        private static Color Lift(Color fg, Color bg)
+        {
             if (Contrast(fg, bg) >= MinContrast) return fg;
 
             // Away from the background, not toward a fixed white or black: on a mid-gray pane
             // the nearer extreme is the one that gets there with the least distortion.
             var target = Relative(bg) > 0.18 ? Colors.Black : Colors.White;
 
-            // Sixteen steps is finer than the eye resolves at this size and cheap enough to run
-            // per distinct color per frame - the caller only asks once per run of like cells.
+            // Sixteen steps is finer than the eye resolves at this size.
             for (int i = 1; i <= 16; i++)
             {
                 var mixed = Mix(fg, target, i / 16.0);
