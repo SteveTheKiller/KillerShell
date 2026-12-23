@@ -112,6 +112,36 @@ public sealed class WrapPanelReuseTests
         }
     });
 
+    // A view first tries to do without its scroll bar. That fits one more file across, so the list looks shorter for a
+    // moment. The place in the list may not be cut to that length: End never got to the last file, and kept trying.
+    [Fact]
+    public void AViewWithAScrollBar_CanBeScrolledToTheLastFile() => OnUiThread(() =>
+    {
+        var list = new CountingList(Orientation.Horizontal, 1000, bar: ScrollBarVisibility.Auto);
+        list.ScrollTo(1e6);
+        for (int again = 0; again < 3; again++)
+        {
+            list.Scroller.InvalidateMeasure();
+            list.UpdateLayout();
+            Assert.Equal(list.Scroller.ScrollableHeight, list.Scroller.VerticalOffset);
+            Assert.Equal("file 999", list.Tiles().Last().Content);
+        }
+        Assert.Equal(250 * Tile - 400, list.Scroller.ScrollableHeight);   // four across, not five
+    });
+
+    [Fact]
+    public void AListThatGetsShorter_StaysAtItsNewEnd() => OnUiThread(() =>
+    {
+        var list = new CountingList(Orientation.Horizontal, 1000);
+        list.ScrollTo(1e6);
+        while (list.Files.Count > 500) list.Files.RemoveAt(list.Files.Count - 1);
+        list.UpdateLayout();
+        Assert.Equal(100 * Tile - 400, list.Panel.VerticalOffset);
+        for (int i = 0; i < 500; i++) list.Files.Add("later " + i);
+        list.UpdateLayout();
+        Assert.Equal(100 * Tile - 400, list.Panel.VerticalOffset);
+    });
+
     private static void AssertEveryTileKnowsItsList(CountingList list)
     {
         Assert.Equal(list.Tiles().Count, list.Pictures().Count);
@@ -149,7 +179,7 @@ public sealed class WrapPanelReuseTests
         internal int Made;
         internal ObservableCollection<string> Files { get; }
 
-        internal CountingList(Orientation orientation, int count, bool fromList = false)
+        internal CountingList(Orientation orientation, int count, bool fromList = false, ScrollBarVisibility bar = ScrollBarVisibility.Hidden)
         {
             if (fromList)
             {
@@ -166,7 +196,7 @@ public sealed class WrapPanelReuseTests
             panel.SetValue(VirtualizingWrapPanel.ItemWidthProperty, Tile);
             panel.SetValue(VirtualizingWrapPanel.ItemHeightProperty, Tile);
             ItemsPanel = new ItemsPanelTemplate(panel);
-            Template = new System.Windows.Controls.ControlTemplate(typeof(ListBox)) { VisualTree = Scroller() };
+            Template = new System.Windows.Controls.ControlTemplate(typeof(ListBox)) { VisualTree = MakeScroller(bar) };
             VirtualizingPanel.SetVirtualizationMode(this, VirtualizationMode.Recycling);
             ScrollViewer.SetCanContentScroll(this, true);
             Width = 500; Height = 400;
@@ -175,12 +205,12 @@ public sealed class WrapPanelReuseTests
             UpdateLayout();
         }
 
-        private static FrameworkElementFactory Scroller()
+        private static FrameworkElementFactory MakeScroller(ScrollBarVisibility bar)
         {
             var scroller = new FrameworkElementFactory(typeof(ScrollViewer));
             scroller.SetValue(ScrollViewer.CanContentScrollProperty, true);
             scroller.SetValue(ScrollViewer.HorizontalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
-            scroller.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, ScrollBarVisibility.Hidden);
+            scroller.SetValue(ScrollViewer.VerticalScrollBarVisibilityProperty, bar);
             scroller.AppendChild(new FrameworkElementFactory(typeof(ItemsPresenter)));
             return scroller;
         }
@@ -188,6 +218,7 @@ public sealed class WrapPanelReuseTests
         protected override DependencyObject GetContainerForItemOverride() { Made++; return base.GetContainerForItemOverride(); }
 
         internal VirtualizingWrapPanel Panel => Below<VirtualizingWrapPanel>(this).First();
+        internal ScrollViewer Scroller => Below<ScrollViewer>(this).First();
         internal List<ListBoxItem> Tiles() => [.. Below<ListBoxItem>(this)];
 
         /// <summary>What the item template puts in each tile: the only border whose size comes from the list.</summary>

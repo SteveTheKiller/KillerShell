@@ -228,6 +228,7 @@ namespace KillerShell
         {
             var generator = ItemContainerGenerator;
             _perLine = PerLineFor(finalSize);
+            KeepOffsetInside();
 
             for (int index = 0; index < _shown.Count; index++)
             {
@@ -324,13 +325,20 @@ namespace KillerShell
             if (extent != _extent)     { _extent = extent;     changed = true; }
             if (viewport != _viewport) { _viewport = viewport; changed = true; }
 
-            // Shrinking content (a new search, a filter) can strand the offset past the end.
-            double maxY = Math.Max(0, _extent.Height - _viewport.Height);
-            if (_offset.Y > maxY) { _offset.Y = maxY; changed = true; }
-            double maxX = Math.Max(0, _extent.Width - _viewport.Width);
-            if (_offset.X > maxX) { _offset.X = maxX; changed = true; }
-
             if (changed) ScrollOwner?.InvalidateScrollInfo();
+        }
+
+        // Shrinking content (a new search, a filter) can strand the offset past the end. This waits for the arrange,
+        // because a ScrollViewer first measures without its scroll bar. More files fit across then, so the list is
+        // shorter for a moment, and an offset cut to that length kept End from ever reaching the last file.
+        private void KeepOffsetInside()
+        {
+            double y = Math.Min(_offset.Y, Math.Max(0, _extent.Height - _viewport.Height));
+            double x = Math.Min(_offset.X, Math.Max(0, _extent.Width - _viewport.Width));
+            if (y == _offset.Y && x == _offset.X) return;
+
+            _offset = new Point(x, y);
+            ScrollOwner?.InvalidateScrollInfo();
         }
 
         public void SetVerticalOffset(double offset)
