@@ -9,56 +9,41 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.2 puts KillerShell's settings and Windows' settings in one window, with an updated style for the tabs down its left side.
 
 ### Fixed
-- With monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge, with the minimize, maximize and close buttons out of sight, and moving it with Win+Shift+an arrow key kept the other monitor's size.
-- On 98SE, folders in the file list are as sharp as in the folder tree on a monitor scaled above 100%, instead of smeared. A tile for a file that KillerShell opens shows the large page picture, not the small one stretched.
-- Uninstalling with a KillerShell window open says that KillerShell is still running and to close it. It said that it couldn't get administrator access and that another installation was in progress.
-- A taskbar button's right-click card has Move, so the arrow keys can bring back a window that opened off the screen.
-- The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
-- On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
-- The Start menu's theme panel shows its accent colors as the same tall pills, lined up beside the themes, that the windows' theme menu uses.
-- The notification area shows one KillerShell icon instead of two while a KillerShell window is open beside the KillerShell taskbar.
-- The KillerShell taskbar no longer vanishes now and then during the day. It closed when switching windows ran into an error, and it now catches up a moment later instead.
-- Copying a big folder from a slow source, such as a remote desktop's drive or a network share, starts sooner, because the copy no longer asks for each file's size twice before it begins.
-- Ctrl+Shift+0 puts the app back to 100% size. Windows kept the key for switching keyboard languages, so it did nothing.
-- The footer's links work from the keyboard, with Tab and Enter.
-- In the file list and the file and folder pickers, a long name ends in "..." instead of being cut off, and letters such as g and j show whole. The pickers' icon view shows names on two lines.
-- In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles, drive letters in the file picker and the quotes around a name in About keep their order.
-- Switching to the Light theme with a Yellow or Orange accent outlines the accent text already on screen, not only text that appears later.
-- The app icon in a dialog's title bar sits evenly in the corner.
-- The file picker shows a picture file as a small picture of itself, the right way up, instead of a plain icon. A picture that is only online, in OneDrive for example, keeps the plain icon, so opening its folder downloads nothing.
-- Dragging a card on the performance page shows the card under the pointer, whichever card it is. Every card but the first in its row was invisible while you dragged it.
-- The performance page no longer shows an "Unassigned GPU counters" card for the software renderer that is part of Windows. On a PC without a graphics card, the GPU reading at the top is a dash.
-- When KillerShell reopens your tabs, the folder tree marks the folder you were in, and the star is filled in every pane whose folder is a saved place.
+- The KillerShell taskbar no longer vanishes now and then during the day, and it comes back after a screenshot tool's capture instead of staying hidden until you click the screen.
+- KillerShell no longer gets slower the longer its performance page stays open, until holding Backspace in a terminal barely moved. The shortcut list now names Esc, which clears the whole typed command (Ctrl+U in WSL).
+- With monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
+- A taskbar button's right-click card has Move, so the arrow keys can bring back a window that opened off the screen. The text clock fits a left or right taskbar at its thinnest, and the notification area shows one KillerShell icon instead of two while a window is open beside the taskbar.
+- Uninstalling with a KillerShell window open tells you to close it, instead of saying that another installation was in progress.
 - With Theme all windows off, turning film grain on or off in one window no longer replaces the theme you saved from another window.
-- With KillerShell running as administrator, Windows settings such as the clock and the PC's name can be changed on a PC that has two environment variables whose names differ only by case, such as HTTP_PROXY and http_proxy.
+- Ctrl+Shift+0 puts the app back to 100% size, where it did nothing before, and the footer's links work with Tab and Enter.
+- On the performance page, a card stays visible while you drag it, whichever card it is. The "Unassigned GPU counters" card for the software renderer that is part of Windows is gone.
+- When KillerShell reopens your tabs, the folder tree marks the folder you were in, and the star is filled in every pane whose folder is a saved place.
+- Copying a big folder from a slow source, such as a remote desktop's drive or a network share, starts sooner.
+- In the file list and the file and folder pickers, a long name ends in "..." instead of being cut off. The file picker shows pictures as small pictures, the right way up, and doesn't download one that is only online.
+- In right-to-left languages, a long tab title or file name shows its beginning instead of its end, and shortcuts on tiles and drive letters in the file picker keep their order.
+- With KillerShell running as administrator, Windows settings such as the clock can be changed on a PC with two environment variables whose names differ only by case, such as HTTP_PROXY and http_proxy.
+- On 98SE, folders in the file list are sharp on a monitor scaled above 100%. Switching to the Light theme with a Yellow or Orange accent also outlines the accent text already on screen.
 
 ### Changed
-- On a PC whose monitors have different scales, KillerShell's windows are sharp on every one of them, and change size as you move them across. The window still opens where you left it, and on a monitor you still have if that one is gone.
-- App Settings and PC Settings are one Settings window. The tabs down its left side come in two groups with a heading each, KillerShell's own first and Windows' under them, and they scroll when the window is too short for all of them. The window can be resized, and the KillerShell window stays usable while it is open. Every shortcut and menu item still opens it on the right tab.
+- App Settings and PC Settings are one Settings window, with KillerShell's own tabs first down the left side and Windows' under them. It can be resized, and the KillerShell window stays usable while it is open.
 - The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
-- Right-clicking a text box opens a card with a tile each for cut, copy, paste, undo, redo and select all, in place of Windows' plain menu.
-- The ring around the control the keyboard is on is easier to see on every theme except 98SE and Windows' contrast themes, and a click on that control puts it away.
-- A tab you drag shows where it will land before you let go. Over another tab strip, that strip's tabs move apart and the tab sits in the gap. Over a place of its own, the tab grows into that space with its page showing.
-- Each edge of a tiled pane can be dragged without resizing the panes that don't touch it. With four panes, the right half of the middle line changes only the two on the right, and the top half of the center line only the two on top. Drag the point where the lines cross to move both lines whole. An edge dragged close to level with the one beside it goes level.
-- The grip that comes out of a single-tab pane is bigger, and it comes out sooner and from farther away, so it's easier to catch.
-- Taskbar buttons can be dragged into any order, pinned and open ones mixed, and pinned programs keep their places next time. The taskbar's right-click card has a Show names switch, for icons alone.
-- The Taskbar settings are two shorter tabs, Taskbar and Taskbar look, and the taskbar clock's tab is named Clock.
-- Clicking the taskbar clock shows this month's calendar with today marked.
-- The new version now finishes an update itself: it waits for KillerShell to close, takes its place and opens it again. If an update doesn't go through, KillerShell says so and offers the report and the download page. About also says when it couldn't check for updates.
+- On a PC whose monitors have different scales, KillerShell's windows are sharp on every one of them, and change size as you move them across.
 - A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
-- Over a remote desktop, the drives of the PC you're connecting from show in the folder tree under a group named for that PC, such as "OFFICE-PC (host PC)", and in This PC as "C on OFFICE-PC".
+- The new version now finishes an update itself and opens KillerShell again. If an update doesn't go through, KillerShell says so and offers the report and the download page.
+- Taskbar buttons can be dragged into any order, and pinned programs keep their places next time. The taskbar's right-click card can hide the names, and clicking the clock shows this month's calendar.
+- A tab you drag shows where it will land before you let go. Each edge of a tiled pane can be dragged without resizing the panes that don't touch it, and the grip on a single-tab pane is easier to catch.
+- Over a remote desktop, the drives of the PC you're connecting from have a group of their own in the folder tree, named for that PC.
+- Right-clicking a text box opens a card with cut, copy, paste, undo, redo and select all. On most themes, the ring around the control the keyboard is on is easier to see.
 
 ### Added
-- The KillerShell menu can open in the center of the screen, about half its width, with your open windows, pinned apps and recent files. Type to find apps, files, settings and commands, or to work out a sum, which Enter copies. Settings has the choice on the Taskbar tab.
-- Alt+Tab and Win+Tab can each show your open windows as a carousel or as a grid of live pictures. Win+E can open KillerShell, and Win+Enter its terminal. Windows keeps all four until you choose otherwise on the Taskbar tab in Settings, and whenever an administrator's window is in front.
-- The Windows settings have a Windows Update category: check for updates, install all of them or one at a time, restart when one needs it, and see what was installed before. Pausing updates and changing the active hours open the right page of Windows Settings.
-- The Windows settings have new pages for notifications, storage, this PC's name and hardware, printers and installed apps with uninstall, and one that shows whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
-- The taskbar's Start button, apps, tray and clock can go in any order, so Start can sit on the right, and the taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Both are in Settings, for all monitors or each one.
-- The taskbar's Bluetooth card lists your paired devices and whether each is connected. One click connects headphones or a speaker and moves the sound to it, and another disconnects it. The Sound card lists everything sound can play on, to switch with one click.
-- Settings has a Clock size choice for the taskbar clock: small, medium or large. A large clock grows only as far as the taskbar is thick. The flip clock's cards are bigger at every size.
+- The KillerShell menu can open in the center of the screen, with your open windows, pinned apps and recent files. Type to find apps, files, settings and commands, or to work out a sum.
+- The Windows settings have a Windows Update category: check for updates, install all of them or one at a time, and see what was installed before.
+- The taskbar can be a dock: a bar that floats centered on its edge and grows as apps open. Start, apps, the tray and the clock can go in any order, and the clock comes in three sizes.
+- Alt+Tab and Win+Tab can each show your open windows as a carousel or as a grid of live pictures, Win+E can open KillerShell, and Win+Enter its terminal. Windows keeps all four until you choose otherwise in Settings.
+- The Windows settings have new pages for notifications, storage, this PC's name and hardware, printers, installed apps with uninstall, and whether apps may use the camera, microphone and location. The Colors page sets Windows' accent color and transparency.
 - Drag a program, shortcut, file or folder from a file window, the desktop or the KillerShell menu onto the taskbar to pin it there.
-- More things move. Menus and cards glide out of where they open, the Start menu rises from the taskbar, tabs slide into their new places, and the clock's calendar slides between months. A taskbar name too long for its button scrolls to its end while you point at it.
-- Settings has an Animations tab: fades and slides, fades only, or off, and how fast they run. The performance page's graphs slide only with the first, and on a PC without a graphics card they always move in steps, which takes far less of the processor. Turning off Windows' animation effects turns these off as well.
+- The taskbar's Bluetooth card connects headphones or a speaker with one click and moves the sound to it. The Sound card lists everything sound can play on, to switch with one click.
+- Menus, cards, tabs and the clock's calendar slide and fade as they open and move. Settings has an Animations tab for fades and slides, fades only, or off, and for how fast they run.
 
 ## [1.8.1] - 2026-12-17
 
