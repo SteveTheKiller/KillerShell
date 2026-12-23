@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Windows;
 using System.Windows.Controls;
@@ -25,9 +26,9 @@ namespace KillerShell
     // columns on screen. The mouse wheel follows the scrolling axis in both.
     //
     // Container recycling is supported and is what the results list uses
-    // (VirtualizingPanel.VirtualizationMode="Recycling"): the generator hands back an existing
-    // container instead of building one, and the only extra work here is re-parenting it to the
-    // right child slot when it comes back at a different position.
+    // (VirtualizingPanel.VirtualizationMode="Recycling"): tiles that scroll out are handed back
+    // first, so the files that scroll in take them over. A tile taken over stays in the tree, since
+    // building one from its template, or taking it out and putting it back, is what makes scrolling slow.
     public class VirtualizingWrapPanel : VirtualizingPanel, IScrollInfo
     {
         // ── Tile size ────────────────────────────────────────────
@@ -123,22 +124,28 @@ namespace KillerShell
             if (_itemCount == 0)
             {
                 RemoveInternalChildRange(0, children.Count);
+                _shown.Clear();
                 return new Size(0, 0);
             }
 
             int first = FirstVisibleIndex();
             int last  = Math.Min(LastVisibleIndex(), _itemCount - 1);
 
+            CleanUpOutside(first, last, GetVirtualizationMode(itemsCtrl) == VirtualizationMode.Recycling);
             RealizeRange(first, last);
-            CleanUpOutside(first, last);
+            DropSpares();
 
             var tile = new Size(ItemWidth, ItemHeight);
-            foreach (UIElement child in InternalChildren) child.Measure(tile);
+            foreach (var child in _shown) child.Measure(tile);
 
             return new Size(
                 double.IsInfinity(availableSize.Width)  ? extent.Width  : availableSize.Width,
                 double.IsInfinity(availableSize.Height) ? extent.Height : availableSize.Height);
         }
+
+        // The tiles in use, in item order, which is how the generator counts them. InternalChildren holds the
+        // same tiles in any order, so one that takes over another file never has to change its place there.
+        private readonly List<UIElement> _shown = [];
 
         // Generates containers for [first, last], reusing whatever the generator hands back.
         private void RealizeRange(int first, int last)
@@ -146,64 +153,56 @@ namespace KillerShell
             var generator = ItemContainerGenerator;
             var startPos  = generator.GeneratorPositionFromIndex(first);
 
-            // Offset 0 means the position IS a realized container, so we insert AT its child index;
+            // Offset 0 means the position IS a realized container, so we insert AT its index;
             // anything else means we are between containers and the new one goes after.
-            int childIndex = startPos.Offset == 0 ? startPos.Index : startPos.Index + 1;
+            int index = startPos.Offset == 0 ? startPos.Index : startPos.Index + 1;
 
             using (generator.StartAt(startPos, GeneratorDirection.Forward, true))
             {
-                for (int i = first; i <= last; i++, childIndex++)
+                for (int i = first; i <= last; i++, index++)
                 {
-                    if (generator.GenerateNext(out bool newlyRealized) is not UIElement child) break;
+                    if (generator.GenerateNext(out _) is not UIElement child) break;
+                    if (index < _shown.Count && ReferenceEquals(_shown[index], child)) continue;   // it was there already
 
-                    if (newlyRealized)
-                    {
-                        InsertOrAdd(childIndex, child);
-                        generator.PrepareItemContainer(child);
-                    }
-                    else
-                    {
-                        // Recycling can hand back a container that is already a child. If it is
-                        // sitting in the wrong slot, move it rather than adding a duplicate; if it
-                        // is not a child at all, it still needs preparing.
-                        int existing = InternalChildren.IndexOf(child);
-                        if (existing < 0)
-                        {
-                            InsertOrAdd(childIndex, child);
-                            generator.PrepareItemContainer(child);
-                        }
-                        else if (existing != childIndex)
-                        {
-                            RemoveInternalChildRange(existing, 1);
-                            InsertOrAdd(childIndex, child);
-                        }
-                    }
+                    // Built just now, or handed back earlier and still a child unless it was dropped as a spare.
+                    if (!ReferenceEquals(VisualTreeHelper.GetParent(child), this)) AddInternalChild(child);
+                    _shown.Insert(index, child);
+                    generator.PrepareItemContainer(child);
                 }
             }
-        }
-
-        private void InsertOrAdd(int index, UIElement child)
-        {
-            if (index >= InternalChildren.Count) AddInternalChild(child);
-            else                                 InsertInternalChild(index, child);
         }
 
         // Hands back every container whose item has scrolled out of range. Walking backwards keeps
-        // the child indices stable as entries are removed.
-        private void CleanUpOutside(int first, int last)
+        // the indices stable as entries are removed. The tile with the keyboard focus is taken out
+        // for good, or the focus would move on to whichever file got the tile next.
+        private void CleanUpOutside(int first, int last, bool reuse)
         {
             var generator = ItemContainerGenerator;
-            for (int childIndex = InternalChildren.Count - 1; childIndex >= 0; childIndex--)
+            for (int index = _shown.Count - 1; index >= 0; index--)
             {
-                var pos       = new GeneratorPosition(childIndex, 0);
+                var pos       = new GeneratorPosition(index, 0);
                 int itemIndex = generator.IndexFromGeneratorPosition(pos);
-                if (itemIndex < 0) continue;
-                if (itemIndex < first || itemIndex > last)
+                if (itemIndex >= first && itemIndex <= last) continue;
+
+                var child = _shown[index];
+                _shown.RemoveAt(index);
+                if (reuse && !child.IsKeyboardFocusWithin && generator is IRecyclingItemContainerGenerator recycler)
                 {
-                    generator.Remove(pos, 1);
-                    RemoveInternalChildRange(childIndex, 1);
+                    recycler.Recycle(pos, 1);
+                    continue;
                 }
+                generator.Remove(pos, 1);
+                TakeOut(child);
             }
+        }
+
+        private void TakeOut(UIElement child) => RemoveInternalChildRange(InternalChildren.IndexOf(child), 1);
+
+        // Tiles handed back that no file has taken over leave the tree. The generator still keeps them for later.
+        private void DropSpares()
+        {
+            for (int i = InternalChildren.Count - 1; i >= 0 && InternalChildren.Count > _shown.Count; i--)
+                if (!_shown.Contains(InternalChildren[i])) RemoveInternalChildRange(i, 1);
         }
 
         // ── Arrange ──────────────────────────────────────────────
@@ -212,10 +211,10 @@ namespace KillerShell
             var generator = ItemContainerGenerator;
             _perLine = PerLineFor(finalSize);
 
-            for (int childIndex = 0; childIndex < InternalChildren.Count; childIndex++)
+            for (int index = 0; index < _shown.Count; index++)
             {
-                var child     = InternalChildren[childIndex];
-                int itemIndex = generator.IndexFromGeneratorPosition(new GeneratorPosition(childIndex, 0));
+                var child     = _shown[index];
+                int itemIndex = generator.IndexFromGeneratorPosition(new GeneratorPosition(index, 0));
                 if (itemIndex < 0) continue;
 
                 int line = itemIndex / _perLine;
@@ -235,17 +234,52 @@ namespace KillerShell
             switch (args.Action)
             {
                 case NotifyCollectionChangedAction.Remove:
-                case NotifyCollectionChangedAction.Replace:
+                    Forget(args.Position.Index, args.ItemUICount);
+                    break;
                 case NotifyCollectionChangedAction.Move:
-                    RemoveInternalChildRange(args.Position.Index, args.ItemUICount);
+                    Forget(args.OldPosition.Index, args.ItemUICount);   // Position is where it went, which has no tile yet
+                    break;
+                case NotifyCollectionChangedAction.Replace:
+                    Replace(args.Position, args.ItemUICount);
                     break;
                 case NotifyCollectionChangedAction.Reset:
                     RemoveInternalChildRange(0, InternalChildren.Count);
+                    _shown.Clear();
                     SetVerticalOffset(0);
                     SetHorizontalOffset(0);
                     break;
             }
             InvalidateMeasure();
+        }
+
+        private void Forget(int index, int count)
+        {
+            for (; count > 0; count--)
+            {
+                TakeOut(_shown[index]);
+                _shown.RemoveAt(index);
+            }
+        }
+
+        // The generator already counts the new item as shown, so its tile goes in here and not at the next measure.
+        private void Replace(GeneratorPosition at, int count)
+        {
+            if (count == 0) return;
+            var generator = ItemContainerGenerator;
+            using (generator.StartAt(at, GeneratorDirection.Forward, true))
+            {
+                for (int index = at.Index; count > 0; count--, index++)
+                {
+                    if (generator.GenerateNext(out _) is not UIElement child) break;
+                    if (!ReferenceEquals(_shown[index], child))
+                    {
+                        TakeOut(_shown[index]);
+                        AddInternalChild(child);
+                        _shown[index] = child;
+                    }
+                    generator.PrepareItemContainer(child);
+                }
+            }
         }
 
         // ── IScrollInfo ──────────────────────────────────────────
@@ -336,11 +370,11 @@ namespace KillerShell
         {
             if (visual is not UIElement child) return rectangle;
 
-            int childIndex = InternalChildren.IndexOf(child);
-            if (childIndex < 0) return rectangle;
+            int index = _shown.IndexOf(child);
+            if (index < 0) return rectangle;
 
             int itemIndex = ItemContainerGenerator.IndexFromGeneratorPosition(
-                new GeneratorPosition(childIndex, 0));
+                new GeneratorPosition(index, 0));
             if (itemIndex < 0) return rectangle;
 
             ScrollLineIntoView(itemIndex);
