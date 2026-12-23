@@ -87,9 +87,19 @@ namespace KillerShell.Services
 #if NETFRAMEWORK
             ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
 #endif
-#pragma warning disable CA2000 // disposed by the HttpClient it is handed to, and every caller disposes that
-            var http = Handler is null ? new HttpClient(new HttpClientHandler { AllowAutoRedirect = followRedirects }) : new HttpClient(Handler, disposeHandler: false);
-#pragma warning restore CA2000
+            HttpClient http;
+            if (Handler is not null) http = new HttpClient(Handler, disposeHandler: false);
+            else
+            {
+                HttpClientHandler? network = null;
+                try
+                {
+                    network = new HttpClientHandler { AllowAutoRedirect = followRedirects };
+                    http = new HttpClient(network, disposeHandler: true);
+                    network = null;   // the client's now, and closed with it
+                }
+                finally { network?.Dispose(); }
+            }
             http.Timeout = TimeSpan.FromSeconds(timeoutSeconds);
             http.DefaultRequestHeaders.UserAgent.ParseAdd($"{AppInfo.DisplayName}-UpdateCheck");
             return http;
