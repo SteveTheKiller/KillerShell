@@ -23,7 +23,8 @@
 
     <!-- Row, view and column styles live in Controls.xaml, shared with FileDialog. -->
 
-<picker:PickerBorder x:Name="RootBorder" Tag="{DynamicResource UseDialogCaption}" Opacity="0" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="0">
+<!-- The window's own fill again, because Trash Polka's artwork needs an element to be on. -->
+<picker:PickerBorder x:Name="RootBorder" Tag="{DynamicResource UseDialogCaption}" Opacity="0" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}" CornerRadius="0">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="{DynamicResource DialogCaptionRow40}"/>
@@ -152,7 +153,7 @@
                 <!-- PanelCornerRadius is 6 on all twelve rounded themes, the literal it replaces
                      here and on the results pane below, and 0 on 98SE - where a client area is a
                      square white well, never a rounded card. -->
-                <Border Grid.Column="0" Background="{DynamicResource FileDialogPaneBrush}"
+                <Border Grid.Column="0" Background="{DynamicResource FileDialogPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="FileDialogPaneBrush"
                         BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                   <Grid>
                     <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"
@@ -185,7 +186,7 @@
                   </Grid>
                 </Border>
 
-                <Border Grid.Column="2" Background="{DynamicResource FileDialogPaneBrush}"
+                <Border Grid.Column="2" Background="{DynamicResource FileDialogPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="FileDialogPaneBrush"
                         BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource PanelCornerRadius}">
                   <Grid>
                     <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}"

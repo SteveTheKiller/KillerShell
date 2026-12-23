@@ -21,7 +21,8 @@
                             GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
     </shell:WindowChrome.WindowChrome>
 
-    <Border x:Name="RootBorder" Opacity="0" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}">
+    <!-- The window's own fill again, because Trash Polka's artwork needs an element to be on. -->
+    <Border x:Name="RootBorder" Opacity="0" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="{DynamicResource DialogOuterBorderThickness}">
         <Grid>
             <!-- BodyRow starts Auto and becomes Star after the first render
                  (Controls/DialogContentSize.cs). Auto is what SizeToContent="Height" above needs,
