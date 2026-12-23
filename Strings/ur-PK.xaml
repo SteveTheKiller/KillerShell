@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">اندراج نکالنے کے فولڈر سے باہر نکل گیا</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">دو اندراجات ایک ہی فائل میں نکلتے ہیں</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">اس میں پہلے سے ایسے نام موجود ہیں جنہیں Windows الگ الگ فائلوں کے طور پر نہیں لکھ سکتا: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell دو بار انسٹال ہے۔ کیا دوسری فی صارف کاپی ابھی ہٹا دیں؟&#10;&#10;آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell دو بار انسٹال ہے۔ کیا دوسری تمام صارفین والی کاپی ابھی ہٹا دیں؟&#10;&#10;آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">تنصیب ناکام ہو گئی:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell دو بار انسٹال ہے۔ کیا دوسری فی صارف کاپی ابھی ہٹا دیں؟&#10;&#10;آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell دو بار انسٹال ہے۔ کیا دوسری تمام صارفین والی کاپی ابھی ہٹا دیں؟&#10;&#10;آپ کی ترتیبات نہیں ہٹائی جائیں گی۔</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">تنصیب ناکام ہو گئی:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">ہاں</sys:String>
     <sys:String x:Key="Str_Btn_OK">ٹھیک ہے</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">ان انسٹال ایڈمنسٹریٹر رسائی کی درخواست نہیں کر سکا:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">ان انسٹال ایڈمنسٹریٹر رسائی کی درخواست نہیں کر سکا:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">ان انسٹال ناکام ہو گیا:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell ابھی چل رہا ہے۔&#10;اسے بند کریں، پھر دوبارہ ان انسٹال کرنے کی کوشش کریں۔</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">کیا KillerShell کو اس کمپیوٹر سے ان انسٹال کریں؟</sys:String>

@@ -1326,12 +1326,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">položka mířila mimo složku pro rozbalení</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">dvě položky se rozbalují do stejného souboru</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">už obsahuje názvy, které Windows nedokáže zapsat jako samostatné soubory: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell je nainstalován dvakrát. Odebrat nyní druhou kopii, tu pro tohoto uživatele?&#x0A;&#x0A;Vaše nastavení odebráno nebude.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell je nainstalován dvakrát. Odebrat nyní druhou kopii, tu pro všechny uživatele?&#x0A;&#x0A;Vaše nastavení odebráno nebude.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Instalace se nezdařila:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell je nainstalován dvakrát. Odebrat nyní druhou kopii, tu pro tohoto uživatele?&#x0A;&#x0A;Vaše nastavení odebráno nebude.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell je nainstalován dvakrát. Odebrat nyní druhou kopii, tu pro všechny uživatele?&#x0A;&#x0A;Vaše nastavení odebráno nebude.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Instalace se nezdařila:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Ano</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Odinstalace nemohla požádat o práva správce:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Odinstalace nemohla požádat o práva správce:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Odinstalace se nezdařila:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell stále běží.&#x0A;Zavřete ho a zkuste odinstalaci znovu.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Odinstalovat KillerShell z tohoto počítače?</sys:String>

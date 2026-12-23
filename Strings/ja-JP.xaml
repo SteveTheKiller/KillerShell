@@ -1324,12 +1324,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">エントリが展開先フォルダーの外を指していました</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">2 つのエントリが同じファイルに展開されます</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">Windows が別々のファイルとして書き込めない名前が含まれています: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell が 2 つインストールされています。もう一方の、このユーザー用のコピーを今すぐ削除しますか?&#x0A;&#x0A;設定は削除されません。</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell が 2 つインストールされています。もう一方の、すべてのユーザー用のコピーを今すぐ削除しますか?&#x0A;&#x0A;設定は削除されません。</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">インストールに失敗しました:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell が 2 つインストールされています。もう一方の、このユーザー用のコピーを今すぐ削除しますか?&#x0A;&#x0A;設定は削除されません。</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell が 2 つインストールされています。もう一方の、すべてのユーザー用のコピーを今すぐ削除しますか?&#x0A;&#x0A;設定は削除されません。</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">インストールに失敗しました:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">はい</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">アンインストールで管理者権限を要求できませんでした:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">アンインストールで管理者権限を要求できませんでした:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">アンインストールに失敗しました:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell はまだ実行中です。&#x0A;終了してから、もう一度アンインストールしてください。</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">このコンピューターから KillerShell をアンインストールしますか?</sys:String>

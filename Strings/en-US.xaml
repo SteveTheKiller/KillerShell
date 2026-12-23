@@ -1256,12 +1256,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">entry escaped extraction folder</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">two entries extract to the same file</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">it already holds names that Windows cannot write as separate files: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell is installed twice. Remove the other per-user copy now?&#x0A;&#x0A;Your settings will not be removed.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell is installed twice. Remove the other all-users copy now?&#x0A;&#x0A;Your settings will not be removed.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Installation failed:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell is installed twice. Remove the other per-user copy now?&#x0A;&#x0A;Your settings will not be removed.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell is installed twice. Remove the other all-users copy now?&#x0A;&#x0A;Your settings will not be removed.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Installation failed:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Yes</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Uninstall could not request administrator access:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Uninstall could not request administrator access:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Uninstall failed:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell is still running.&#x0A;Close it, then try uninstalling again.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Uninstall KillerShell from this computer?</sys:String>

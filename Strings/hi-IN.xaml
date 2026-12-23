@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">प्रविष्टि निकालने वाले फ़ोल्डर से बाहर निकल गई</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">दो प्रविष्टियाँ एक ही फ़ाइल में निकलती हैं</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">इसमें पहले से ऐसे नाम हैं जिन्हें Windows अलग फ़ाइलों के रूप में नहीं लिख सकता: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell दो बार इंस्टॉल है। दूसरी प्रति-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell दो बार इंस्टॉल है। दूसरी सभी-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">इंस्टॉलेशन विफल रहा:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell दो बार इंस्टॉल है। दूसरी प्रति-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell दो बार इंस्टॉल है। दूसरी सभी-उपयोगकर्ता कॉपी अभी हटाएँ?&#10;&#10;आपकी सेटिंग नहीं हटाई जाएँगी।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">इंस्टॉलेशन विफल रहा:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">हाँ</sys:String>
     <sys:String x:Key="Str_Btn_OK">ठीक है</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">अनइंस्टॉल व्यवस्थापक एक्सेस का अनुरोध नहीं कर सका:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">अनइंस्टॉल व्यवस्थापक एक्सेस का अनुरोध नहीं कर सका:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">अनइंस्टॉल विफल रहा:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell अब भी चल रहा है।&#10;उसे बंद करें, फिर दोबारा अनइंस्टॉल करने की कोशिश करें।</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">इस कंप्यूटर से KillerShell अनइंस्टॉल करें?</sys:String>

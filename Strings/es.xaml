@@ -1328,12 +1328,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">la entrada salía de la carpeta de extracción</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">dos entradas se extraen al mismo archivo</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">ya contiene nombres que Windows no puede escribir como archivos independientes: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell está instalado dos veces. ¿Quitar ahora la otra copia, la de este usuario?&#x0A;&#x0A;Tu configuración no se eliminará.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell está instalado dos veces. ¿Quitar ahora la otra copia, la de todos los usuarios?&#x0A;&#x0A;Tu configuración no se eliminará.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">La instalación falló:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell está instalado dos veces. ¿Quitar ahora la otra copia, la de este usuario?&#x0A;&#x0A;Tu configuración no se eliminará.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell está instalado dos veces. ¿Quitar ahora la otra copia, la de todos los usuarios?&#x0A;&#x0A;Tu configuración no se eliminará.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">La instalación falló:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Sí</sys:String>
     <sys:String x:Key="Str_Btn_OK">Aceptar</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">La desinstalación no pudo solicitar acceso de administrador:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">La desinstalación no pudo solicitar acceso de administrador:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">La desinstalación falló:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell todavía se está ejecutando.&#x0A;Ciérrelo y vuelva a intentar la desinstalación.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">¿Desinstalar KillerShell de este equipo?</sys:String>

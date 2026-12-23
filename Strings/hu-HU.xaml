@@ -1253,12 +1253,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">a bejegyzés a kibontási mappán kívülre mutatott</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">két bejegyzés ugyanabba a fájlba bontódik ki</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">már tartalmaz olyan neveket, amelyeket a Windows nem tud külön fájlként kiírni: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">A KillerShell kétszer van telepítve. Eltávolítja most a másik, csak ennek a felhasználónak szóló példányt?&#x0A;&#x0A;A beállításai megmaradnak.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">A KillerShell kétszer van telepítve. Eltávolítja most a másik, minden felhasználónak szóló példányt?&#x0A;&#x0A;A beállításai megmaradnak.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">A telepítés sikertelen:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">A KillerShell kétszer van telepítve. Eltávolítja most a másik, csak ennek a felhasználónak szóló példányt?&#x0A;&#x0A;A beállításai megmaradnak.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">A KillerShell kétszer van telepítve. Eltávolítja most a másik, minden felhasználónak szóló példányt?&#x0A;&#x0A;A beállításai megmaradnak.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">A telepítés sikertelen:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Igen</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Az eltávolítás sikertelen:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">A KillerShell még fut.&#x0A;Zárja be, majd próbálja újra az eltávolítást.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Eltávolítja a KillerShell alkalmazást erről a számítógépről?</sys:String>

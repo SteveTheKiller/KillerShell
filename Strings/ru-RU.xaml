@@ -1222,12 +1222,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">элемент выходил за пределы папки извлечения</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">два элемента извлекаются в один и тот же файл</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">в нём уже есть имена, которые Windows не может записать как отдельные файлы: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell установлен дважды. Удалить сейчас другую копию, установленную для этого пользователя?&#x0A;&#x0A;Ваши настройки удалены не будут.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell установлен дважды. Удалить сейчас другую копию, установленную для всех пользователей?&#x0A;&#x0A;Ваши настройки удалены не будут.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Установка не удалась:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell установлен дважды. Удалить сейчас другую копию, установленную для этого пользователя?&#x0A;&#x0A;Ваши настройки удалены не будут.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell установлен дважды. Удалить сейчас другую копию, установленную для всех пользователей?&#x0A;&#x0A;Ваши настройки удалены не будут.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Установка не удалась:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Да</sys:String>
     <sys:String x:Key="Str_Btn_OK">ОК</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Не удалось запросить права администратора для удаления:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Не удалось запросить права администратора для удаления:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Удаление не удалось:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell всё ещё работает.&#x0A;Закройте его и повторите удаление.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Удалить KillerShell с этого компьютера?</sys:String>

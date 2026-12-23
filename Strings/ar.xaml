@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">تجاوز الإدخال مجلد الاستخراج</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">يتم استخراج إدخالين إلى الملف نفسه</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">يحتوي بالفعل على أسماء لا يستطيع Windows كتابتها كملفات منفصلة: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell مثبت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بالمستخدم الآن؟&#10;&#10;لن تتم إزالة إعداداتك.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell مثبت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بجميع المستخدمين الآن؟&#10;&#10;لن تتم إزالة إعداداتك.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">فشل التثبيت:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell مثبت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بالمستخدم الآن؟&#10;&#10;لن تتم إزالة إعداداتك.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell مثبت مرتين. هل تريد إزالة النسخة الأخرى الخاصة بجميع المستخدمين الآن؟&#10;&#10;لن تتم إزالة إعداداتك.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">فشل التثبيت:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">نعم</sys:String>
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">تعذّر على إلغاء التثبيت طلب صلاحيات المسؤول:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">تعذّر على إلغاء التثبيت طلب صلاحيات المسؤول:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">فشل إلغاء التثبيت:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell لا يزال قيد التشغيل.&#10;أغلقه، ثم حاول إلغاء التثبيت مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">هل تريد إلغاء تثبيت KillerShell من هذا الكمبيوتر؟</sys:String>

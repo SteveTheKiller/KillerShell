@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">항목이 압축 풀기 폴더 밖으로 벗어남</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">두 항목이 같은 파일로 풀림</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">Windows에서 별도 파일로 쓸 수 없는 이름이 이미 들어 있습니다: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell이 두 번 설치되어 있습니다. 다른 사용자별 사본을 지금 제거하시겠습니까?&#x0A;&#x0A;설정은 제거되지 않습니다.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell이 두 번 설치되어 있습니다. 다른 모든 사용자용 사본을 지금 제거하시겠습니까?&#x0A;&#x0A;설정은 제거되지 않습니다.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">설치하지 못했습니다:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell이 두 번 설치되어 있습니다. 다른 사용자별 사본을 지금 제거하시겠습니까?&#x0A;&#x0A;설정은 제거되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell이 두 번 설치되어 있습니다. 다른 모든 사용자용 사본을 지금 제거하시겠습니까?&#x0A;&#x0A;설정은 제거되지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">설치하지 못했습니다:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">예</sys:String>
     <sys:String x:Key="Str_Btn_OK">확인</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">제거 프로그램이 관리자 권한을 요청할 수 없습니다:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">제거 프로그램이 관리자 권한을 요청할 수 없습니다:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">제거하지 못했습니다:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell이 아직 실행 중입니다.&#x0A;닫은 후 다시 제거하세요.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">이 컴퓨터에서 KillerShell을 제거하시겠습니까?</sys:String>

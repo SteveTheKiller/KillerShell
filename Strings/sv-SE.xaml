@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">posten hamnade utanför extraheringsmappen</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">två poster extraheras till samma fil</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">det innehåller redan namn som Windows inte kan skriva som separata filer: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell är installerat två gånger. Vill du ta bort den andra kopian för den här användaren nu?&#x0A;&#x0A;Dina inställningar tas inte bort.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell är installerat två gånger. Vill du ta bort den andra kopian för alla användare nu?&#x0A;&#x0A;Dina inställningar tas inte bort.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Installationen misslyckades:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell är installerat två gånger. Vill du ta bort den andra kopian för den här användaren nu?&#x0A;&#x0A;Dina inställningar tas inte bort.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell är installerat två gånger. Vill du ta bort den andra kopian för alla användare nu?&#x0A;&#x0A;Dina inställningar tas inte bort.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Installationen misslyckades:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Ja</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Avinstallationen kunde inte begära administratörsåtkomst:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Avinstallationen kunde inte begära administratörsåtkomst:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Avinstallationen misslyckades:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell körs fortfarande.&#x0A;Stäng programmet och försök sedan avinstallera igen.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Vill du avinstallera KillerShell från den här datorn?</sys:String>

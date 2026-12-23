@@ -1328,12 +1328,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">l'entrée sortait du dossier d'extraction</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">deux entrées s'extraient vers le même fichier</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">il contient déjà des noms que Windows ne peut pas écrire comme fichiers distincts : {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell est installé deux fois. Supprimer maintenant l'autre copie, celle de cet utilisateur ?&#x0A;&#x0A;Vos paramètres ne seront pas supprimés.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell est installé deux fois. Supprimer maintenant l'autre copie, celle de tous les utilisateurs ?&#x0A;&#x0A;Vos paramètres ne seront pas supprimés.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Échec de l'installation :&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell est installé deux fois. Supprimer maintenant l'autre copie, celle de cet utilisateur ?&#x0A;&#x0A;Vos paramètres ne seront pas supprimés.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell est installé deux fois. Supprimer maintenant l'autre copie, celle de tous les utilisateurs ?&#x0A;&#x0A;Vos paramètres ne seront pas supprimés.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Échec de l'installation :&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Oui</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">La désinstallation n'a pas pu demander l'accès administrateur :&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">La désinstallation n'a pas pu demander l'accès administrateur :&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Échec de la désinstallation :&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell est toujours en cours d'exécution.&#x0A;Fermez-le, puis réessayez la désinstallation.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Désinstaller KillerShell de cet ordinateur ?</sys:String>

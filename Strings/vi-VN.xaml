@@ -1210,17 +1210,17 @@
   <sys:String x:Key="Str_Err_EntryEscaped">mục đã thoát khỏi thư mục giải nén</sys:String>
   <sys:String x:Key="Str_Err_ArchiveSamePath">hai mục được giải nén vào cùng một tệp</sys:String>
   <sys:String x:Key="Str_Err_ArchiveNamesCollide">đã có các tên mà Windows không thể ghi thành các tệp riêng biệt: {0}</sys:String>
-  <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell đã được cài đặt hai lần. Bạn có muốn xóa ngay bản cài đặt khác dành cho người dùng hiện tại không?
+  <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell đã được cài đặt hai lần. Bạn có muốn xóa ngay bản cài đặt khác dành cho người dùng hiện tại không?
 
 Các cài đặt của bạn sẽ không bị xóa.</sys:String>
-  <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell đã được cài đặt hai lần. Bạn có muốn xóa ngay bản cài đặt khác dành cho tất cả người dùng không?
+  <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell đã được cài đặt hai lần. Bạn có muốn xóa ngay bản cài đặt khác dành cho tất cả người dùng không?
 
 Các cài đặt của bạn sẽ không bị xóa.</sys:String>
-  <sys:String x:Key="Str_Dlg_InstallFailed">Cài đặt không thành công:
+  <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Cài đặt không thành công:
 {0}</sys:String>
   <sys:String x:Key="Str_Btn_Yes">Có</sys:String>
   <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-  <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Trình gỡ cài đặt không thể yêu cầu quyền quản trị viên:
+  <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Trình gỡ cài đặt không thể yêu cầu quyền quản trị viên:
 {0}</sys:String>
   <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Gỡ cài đặt không thành công:&#x0A;{0}</sys:String>
   <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell vẫn đang chạy.&#x0A;Hãy đóng ứng dụng, rồi thử gỡ cài đặt lại.</sys:String>

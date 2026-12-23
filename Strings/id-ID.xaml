@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">entri keluar dari folder ekstraksi</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">dua entri diekstrak ke file yang sama</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">sudah berisi nama yang tidak dapat ditulis Windows sebagai file terpisah: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell terinstal dua kali. Hapus salinan per pengguna yang lain sekarang?&#10;&#10;Pengaturan Anda tidak akan dihapus.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell terinstal dua kali. Hapus salinan semua pengguna yang lain sekarang?&#10;&#10;Pengaturan Anda tidak akan dihapus.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Penginstalan gagal:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell terinstal dua kali. Hapus salinan per pengguna yang lain sekarang?&#10;&#10;Pengaturan Anda tidak akan dihapus.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell terinstal dua kali. Hapus salinan semua pengguna yang lain sekarang?&#10;&#10;Pengaturan Anda tidak akan dihapus.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Penginstalan gagal:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Ya</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Pencopotan pemasangan tidak dapat meminta akses administrator:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Pencopotan pemasangan tidak dapat meminta akses administrator:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Pencopotan pemasangan gagal:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell masih berjalan.&#10;Tutup, lalu coba copot lagi.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Copot KillerShell dari komputer ini?</sys:String>

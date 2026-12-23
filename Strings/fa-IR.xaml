@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">مورد از پوشه استخراج بیرون زده است</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">دو مورد در یک فایل استخراج می‌شوند</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">از قبل نام‌هایی دارد که Windows نمی‌تواند به‌صورت فایل‌های جداگانه بنویسد: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell دو بار نصب شده است. نسخه دیگر مخصوص کاربر اکنون حذف شود؟&#10;&#10;تنظیمات شما حذف نمی‌شود.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell دو بار نصب شده است. نسخه دیگر مخصوص همه کاربران اکنون حذف شود؟&#10;&#10;تنظیمات شما حذف نمی‌شود.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">نصب ناموفق بود:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell دو بار نصب شده است. نسخه دیگر مخصوص کاربر اکنون حذف شود؟&#10;&#10;تنظیمات شما حذف نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell دو بار نصب شده است. نسخه دیگر مخصوص همه کاربران اکنون حذف شود؟&#10;&#10;تنظیمات شما حذف نمی‌شود.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">نصب ناموفق بود:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">بله</sys:String>
     <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">حذف نصب نتوانست دسترسی مدیر را درخواست کند:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">حذف نصب نتوانست دسترسی مدیر را درخواست کند:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">حذف نصب ناموفق بود:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell هنوز در حال اجراست.&#10;آن را ببندید، سپس دوباره حذف نصب را امتحان کنید.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell از این رایانه حذف نصب شود؟</sys:String>

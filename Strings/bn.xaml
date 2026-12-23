@@ -1325,12 +1325,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">এন্ট্রিটি এক্সট্র্যাকশন ফোল্ডারের বাইরে নির্দেশ করছিল</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">দুটি এন্ট্রি একই ফাইলে এক্সট্র্যাক্ট হয়</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">এতে এমন নাম আছে যেগুলো Windows আলাদা ফাইল হিসেবে লিখতে পারে না: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell দুবার ইনস্টল করা আছে। অন্য কপিটি, অর্থাৎ শুধু এই ব্যবহারকারীর জন্য যেটি, এখনই সরাবেন?&#x0A;&#x0A;আপনার সেটিংস সরানো হবে না।</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell দুবার ইনস্টল করা আছে। অন্য কপিটি, অর্থাৎ সব ব্যবহারকারীর জন্য যেটি, এখনই সরাবেন?&#x0A;&#x0A;আপনার সেটিংস সরানো হবে না।</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">ইনস্টলেশন ব্যর্থ হয়েছে:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell দুবার ইনস্টল করা আছে। অন্য কপিটি, অর্থাৎ শুধু এই ব্যবহারকারীর জন্য যেটি, এখনই সরাবেন?&#x0A;&#x0A;আপনার সেটিংস সরানো হবে না।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell দুবার ইনস্টল করা আছে। অন্য কপিটি, অর্থাৎ সব ব্যবহারকারীর জন্য যেটি, এখনই সরাবেন?&#x0A;&#x0A;আপনার সেটিংস সরানো হবে না।</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">ইনস্টলেশন ব্যর্থ হয়েছে:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">হ্যাঁ</sys:String>
     <sys:String x:Key="Str_Btn_OK">ঠিক আছে</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">আনইনস্টল করার জন্য প্রশাসক অ্যাক্সেসের অনুরোধ করা যায়নি:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">আনইনস্টল করার জন্য প্রশাসক অ্যাক্সেসের অনুরোধ করা যায়নি:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">আনইনস্টল ব্যর্থ হয়েছে:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell এখনও চলছে।&#x0A;এটি বন্ধ করে আবার আনইনস্টল করার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">এই কম্পিউটার থেকে KillerShell আনইনস্টল করবেন?</sys:String>

@@ -1325,12 +1325,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">该项指向解压文件夹之外</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">有两个项解压到同一个文件</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">其中已有 Windows 无法写成独立文件的名称：{0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell 安装了两次。是否立即移除另一个仅限当前用户的副本?&#x0A;&#x0A;你的设置不会被移除。</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell 安装了两次。是否立即移除另一个面向所有用户的副本?&#x0A;&#x0A;你的设置不会被移除。</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">安装失败:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell 安装了两次。是否立即移除另一个仅限当前用户的副本?&#x0A;&#x0A;你的设置不会被移除。</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell 安装了两次。是否立即移除另一个面向所有用户的副本?&#x0A;&#x0A;你的设置不会被移除。</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">安装失败:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">是</sys:String>
     <sys:String x:Key="Str_Btn_OK">确定</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">卸载无法请求管理员权限:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">卸载无法请求管理员权限:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">卸载失败:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell 仍在运行。&#x0A;请关闭它，然后重试卸载。</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">是否从此计算机卸载 KillerShell?</sys:String>

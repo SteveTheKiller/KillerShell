@@ -1328,12 +1328,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">giriş, çıkarma klasörünün dışına taşıyordu</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">iki giriş aynı dosyaya çıkarılıyor</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">Windows'un ayrı dosyalar olarak yazamadığı adlar zaten içeriyor: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell iki kez kurulmuş. Diğer kopya, yani bu kullanıcıya özel olan şimdi kaldırılsın mı?&#x0A;&#x0A;Ayarlarınız kaldırılmaz.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell iki kez kurulmuş. Diğer kopya, yani tüm kullanıcılar için olan şimdi kaldırılsın mı?&#x0A;&#x0A;Ayarlarınız kaldırılmaz.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Kurulum başarısız oldu:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell iki kez kurulmuş. Diğer kopya, yani bu kullanıcıya özel olan şimdi kaldırılsın mı?&#x0A;&#x0A;Ayarlarınız kaldırılmaz.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell iki kez kurulmuş. Diğer kopya, yani tüm kullanıcılar için olan şimdi kaldırılsın mı?&#x0A;&#x0A;Ayarlarınız kaldırılmaz.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Kurulum başarısız oldu:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Evet</sys:String>
     <sys:String x:Key="Str_Btn_OK">Tamam</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Kaldırma işlemi yönetici erişimi isteyemedi:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Kaldırma işlemi yönetici erişimi isteyemedi:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Kaldırma başarısız oldu:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell hâlâ çalışıyor.&#x0A;Kapatın, ardından kaldırmayı yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell bu bilgisayardan kaldırılsın mı?</sys:String>

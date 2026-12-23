@@ -1136,17 +1136,17 @@
     <sys:String x:Key="Str_Err_EntryEscaped">vnos je zunaj mape za razširjanje</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">dva vnosa se razširita v isto datoteko</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">že vsebuje imena, ki jih Windows ne more zapisati kot ločene datoteke: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell je nameščen dvakrat. Odstranim drugo kopijo za uporabnika?
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell je nameščen dvakrat. Odstranim drugo kopijo za uporabnika?
 
 Nastavitve bodo ohranjene.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell je nameščen dvakrat. Odstranim drugo kopijo za vse uporabnike?
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell je nameščen dvakrat. Odstranim drugo kopijo za vse uporabnike?
 
 Nastavitve bodo ohranjene.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Namestitev ni uspela:
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Namestitev ni uspela:
 {0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Da</sys:String>
     <sys:String x:Key="Str_Btn_OK">V redu</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Odstranjevalnik ni mogel zahtevati skrbniškega dostopa:
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Odstranjevalnik ni mogel zahtevati skrbniškega dostopa:
 {0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Odstranitev ni uspela:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell še vedno deluje.&#x0A;Zaprite ga in znova poskusite odstranitev.</sys:String>

@@ -1253,12 +1253,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">запис вийшов за межі папки видобування</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">два записи видобуваються в один і той самий файл</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">в ньому вже є імена, які Windows не може записати як окремі файли: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell установлено двічі. Видалити іншу копію для користувача зараз?&#x0A;&#x0A;Ваші налаштування не буде видалено.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell установлено двічі. Видалити іншу копію для всіх користувачів зараз?&#x0A;&#x0A;Ваші налаштування не буде видалено.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Не вдалося встановити:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell установлено двічі. Видалити іншу копію для користувача зараз?&#x0A;&#x0A;Ваші налаштування не буде видалено.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell установлено двічі. Видалити іншу копію для всіх користувачів зараз?&#x0A;&#x0A;Ваші налаштування не буде видалено.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Не вдалося встановити:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Так</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Не вдалося запросити для видалення доступ адміністратора:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Не вдалося запросити для видалення доступ адміністратора:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Не вдалося видалити:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell усе ще працює.&#x0A;Закрийте його та спробуйте видалити знову.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Видалити KillerShell із цього комп'ютера?</sys:String>

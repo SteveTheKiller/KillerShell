@@ -1254,12 +1254,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">הרשומה יצאה מתיקיית החילוץ</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">שתי רשומות מחולצות לאותו קובץ</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">הוא כבר מכיל שמות ש-Windows אינה יכולה לכתוב כקבצים נפרדים: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell מותקן פעמיים. להסיר עכשיו את העותק האחר של המשתמש?&#10;&#10;ההגדרות שלך לא יוסרו.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell מותקן פעמיים. להסיר עכשיו את העותק האחר של כל המשתמשים?&#10;&#10;ההגדרות שלך לא יוסרו.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">ההתקנה נכשלה:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell מותקן פעמיים. להסיר עכשיו את העותק האחר של המשתמש?&#10;&#10;ההגדרות שלך לא יוסרו.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell מותקן פעמיים. להסיר עכשיו את העותק האחר של כל המשתמשים?&#10;&#10;ההגדרות שלך לא יוסרו.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">ההתקנה נכשלה:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">כן</sys:String>
     <sys:String x:Key="Str_Btn_OK">אישור</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">לא ניתן היה לבקש הרשאות מנהל עבור ההסרה:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">לא ניתן היה לבקש הרשאות מנהל עבור ההסרה:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">הסרת ההתקנה נכשלה:&#10;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell עדיין פועל.&#10;סגרו אותו ונסו להסיר שוב.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">להסיר את KillerShell מהמחשב הזה?</sys:String>

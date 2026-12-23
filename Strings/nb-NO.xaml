@@ -1253,12 +1253,12 @@
     <sys:String x:Key="Str_Err_EntryEscaped">oppføringen havnet utenfor utpakkingsmappen</sys:String>
     <sys:String x:Key="Str_Err_ArchiveSamePath">to oppføringer pakkes ut til samme fil</sys:String>
     <sys:String x:Key="Str_Err_ArchiveNamesCollide">den inneholder allerede navn som Windows ikke kan skrive som egne filer: {0}</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceUser">KillerShell er installert to ganger. Fjerne den andre kopien per bruker nå?&#x0A;&#x0A;Innstillingene dine fjernes ikke.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine">KillerShell er installert to ganger. Fjerne den andre kopien for alle brukere nå?&#x0A;&#x0A;Innstillingene dine fjernes ikke.</sys:String>
-    <sys:String x:Key="Str_Dlg_InstallFailed">Installasjonen mislyktes:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceUser" xml:space="preserve">KillerShell er installert to ganger. Fjerne den andre kopien per bruker nå?&#x0A;&#x0A;Innstillingene dine fjernes ikke.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstalledTwiceMachine" xml:space="preserve">KillerShell er installert to ganger. Fjerne den andre kopien for alle brukere nå?&#x0A;&#x0A;Innstillingene dine fjernes ikke.</sys:String>
+    <sys:String x:Key="Str_Dlg_InstallFailed" xml:space="preserve">Installasjonen mislyktes:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Btn_Yes">Ja</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
-    <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Avinstalleringen kunne ikke be om administratortilgang:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallElevateFailed" xml:space="preserve">Avinstalleringen kunne ikke be om administratortilgang:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Avinstalleringen mislyktes:&#x0A;{0}</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell kjører fortsatt.&#x0A;Lukk programmet, og prøv å avinstallere på nytt.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Avinstallere KillerShell fra denne datamaskinen?</sys:String>
