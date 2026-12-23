@@ -9,6 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.2 puts KillerShell's settings and Windows' settings in one window, with an updated style for the tabs down its left side.
 
 ### Fixed
+- With monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge, with the minimize, maximize and close buttons out of sight, and moving it with Win+Shift+an arrow key kept the other monitor's size.
 - A taskbar button's right-click card has Move, so the arrow keys can bring back a window that opened off the screen.
 - The KillerShell taskbar comes back after a screenshot tool's capture instead of staying hidden until you click the screen, even when a window such as a full-screen remote desktop covers that screen too.
 - On a left or right taskbar at its thinnest, the text clock shrinks to fit across the bar instead of running past its edge.
