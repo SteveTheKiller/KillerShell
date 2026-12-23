@@ -125,7 +125,14 @@ namespace KillerShell.Desktop
 
         private static bool IsWindowsTaskbar(IntPtr window) => ClassOf(window) is "Shell_TrayWnd" or "Shell_SecondaryTrayWnd";
 
-        private static string ClassOf(IntPtr window)
+        /// <summary>The nearest window in front of this one that can be seen, or none.</summary>
+        internal static IntPtr Above(IntPtr window)
+        {
+            do window = GetWindow(window, 3); while (window != IntPtr.Zero && (!IsWindowVisible(window) || DesktopNative.IsCloaked(window)));   // GW_HWNDPREV
+            return window;
+        }
+
+        internal static string ClassOf(IntPtr window)
         {
             var name = new StringBuilder(64);
             return GetClassName(window, name, name.Capacity) > 0 ? name.ToString() : "";

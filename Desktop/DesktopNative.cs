@@ -125,6 +125,20 @@ namespace KillerShell.Desktop
             DwmSetWindowAttribute(window, 13, ref value, sizeof(int));   // DWMWA_CLOAK
         }
 
+        /// <summary>Out of sight through <see cref="Cloak"/>. Windows does it too, to a window on another virtual desktop.</summary>
+        internal static bool IsCloaked(IntPtr window) => DwmGetWindowAttribute(window, 14, out int why, sizeof(int)) == 0 && (why & 1) != 0;   // DWMWA_CLOAKED, DWM_CLOAKED_APP
+
+        /// <summary>One of the windows that stay above all others.</summary>
+        internal static bool IsOnTop(IntPtr window) => (ExtendedStyle(window) & 8) != 0;   // WS_EX_TOPMOST
+
+        internal static bool IsShown(IntPtr window) => IsWindowVisible(window) && !IsIconic(window);
+
+        /// <summary>All of that in words, for a log.</summary>
+        internal static string StateOf(IntPtr window)
+            => (IsOnTop(window) ? "on top" : "not on top") + (IsShown(window) ? "" : ", hidden") + (IsCloaked(window) ? ", unseen" : "");
+
+        internal static int ProcessOf(IntPtr window) => GetWindowThreadProcessId(window, out int process) == 0 ? 0 : process;
+
         internal static long ExtendedStyle(IntPtr window) => GetWindowLongPtr(window, -20).ToInt64();
 
         internal static void AddExtendedStyle(IntPtr window, long style)
@@ -205,7 +219,12 @@ namespace KillerShell.Desktop
         [DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")] private static extern IntPtr GetWindowLongPtr(IntPtr window, int index);
         [DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")] private static extern IntPtr SetWindowLongPtr(IntPtr window, int index, IntPtr value);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] internal static extern int RegisterWindowMessage(string name);
-        [DllImport("user32.dll")] internal static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, int flags);
+        [DllImport("user32.dll", SetLastError = true)] internal static extern bool SetWindowPos(IntPtr window, IntPtr after, int x, int y, int width, int height, int flags);
+        [DllImport("user32.dll")] internal static extern bool ShowWindow(IntPtr window, int how);
+        [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
+        [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr window);
+        [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);
+        [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
         [DllImport("dwmapi.dll")] private static extern int DwmSetWindowAttribute(IntPtr window, int attribute, ref int value, int size);
         [DllImport("shell32.dll")] internal static extern IntPtr SHAppBarMessage(int message, ref AppBarData data);
     }

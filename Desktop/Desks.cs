@@ -196,6 +196,13 @@ namespace KillerShell.Desktop
         /// <summary>Draws the icons again in a new theme or language.</summary>
         internal static void Redraw() { foreach (var desk in Open) desk.Redraw(); }
 
+        /// <summary>Puts the desktop behind this window when it is in front of it.</summary>
+        internal static void GoBehind(IntPtr window)
+        {
+            if (Open.Any(desk => desk.IsInFrontOf(window)))
+                foreach (var desk in Open) desk.GoBack();
+        }
+
         /// <summary>The nearest screen that way, or null when there is none.</summary>
         internal static DeskWindow? Beside(DeskWindow desk, int across, int down)
         {
@@ -306,8 +313,7 @@ namespace KillerShell.Desktop
                         if (WindowsDesktop.Is(window)) (Open.FirstOrDefault(desk => desk.IsMain) ?? Open.FirstOrDefault())?.TakeKeyboard();
                     }
                     else if (what == Shown && WindowsDesktop.Is(window)) CoverChanged();
-                    else if (Open.Any(desk => desk.IsInFrontOf(window)))
-                        foreach (var desk in Open) desk.GoBack();
+                    else GoBehind(window);
                 }));
             }
 

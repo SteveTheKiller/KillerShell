@@ -6,9 +6,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.3] - Unreleased
 
-1.8.3 makes the KillerShell menu in the center of the screen fit what's in it.
+1.8.3 keeps the taskbar in sight after a full screen remote desktop or a screen capture, and makes the KillerShell menu in the center of the screen fit what's in it.
 
 ### Fixed
+- The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
 
 ## [1.8.2] - 2026-12-23

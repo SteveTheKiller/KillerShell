@@ -26,7 +26,7 @@ namespace KillerShell.Desktop
         private const int AppBarMessage = 0x8001;   // WM_APP + 1
         private const int WmEnable = 0x0A, WmMouseActivate = 0x21, WmDpiChanged = 0x2E0, WmDisplayChange = 0x7E;
         private const int ToolWindowStyle = 0x80, NoActivateStyle = 0x8000000;
-        private static readonly IntPtr AlwaysOnTop = new(-1), AtTheBack = new(1);
+        private static readonly IntPtr AlwaysOnTop = new(-1);
         private static readonly int TaskbarCreated = DesktopNative.RegisterWindowMessage("TaskbarCreated");
 
         private readonly TaskStrip _tasks;
@@ -53,9 +53,12 @@ namespace KillerShell.Desktop
         private readonly Stopwatch _glide = new();
         private readonly Border _line = new() { IsHitTestVisible = false, FlowDirection = FlowDirection.LeftToRight };
 
-        // Windows said an app fills the screen, and the bar is behind one. The timer runs meanwhile.
+        // Windows said an app fills the screen, and the bar is out of sight for one. The first timer runs meanwhile, and the
+        // other one always: what else can put the bar away doesn't say so.
         private readonly DispatcherTimer _behind = new() { Interval = TimeSpan.FromMilliseconds(500) };
-        private bool _told, _under;
+        private readonly DispatcherTimer _check = new() { Interval = TimeSpan.FromSeconds(2) };
+        private bool _told, _under, _refused;
+        private DesktopNative.Rect _put;   // where the window was put last
         private IntPtr _filler, _earlier;   // the app Windows named, and the one it named before
         private const int OnItsWay = 1500;   // what Windows names may not be in front yet
         private readonly Stopwatch _sinceTold = new();
@@ -133,6 +136,7 @@ namespace KillerShell.Desktop
             };
             _watch.Tick += (_, _) => Watch();
             _behind.Tick += (_, _) => MakeWay();
+            _check.Tick += (_, _) => StayOnTop();
 
             // The arrows and Tab go round the bar, and Escape goes back to where the keyboard was.
             KeyboardNavigation.SetDirectionalNavigation(_row, KeyboardNavigationMode.Cycle);
@@ -146,7 +150,7 @@ namespace KillerShell.Desktop
 
             SourceInitialized += (_, _) => Claim();
             Closing += (_, e) => e.Cancel = !_leaving;   // Alt+F4 would leave the screen without its taskbar
-            Closed += (_, _) => { _watch.Stop(); _behind.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
+            Closed += (_, _) => { _watch.Stop(); _behind.Stop(); _check.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
         }
 
         internal string ScreenId { get; }
@@ -166,6 +170,7 @@ namespace KillerShell.Desktop
         {
             IntPtr front = DesktopNative.GetForegroundWindow();
             if (front != _handle) _before = front;
+            if (_under) DesktopNative.Cloak(_handle, false);   // it can't be used unseen
             DesktopNative.SetForegroundWindow(_handle);
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
         }
@@ -263,6 +268,7 @@ namespace KillerShell.Desktop
             DesktopNative.AddExtendedStyle(_handle, ToolWindowStyle | NoActivateStyle);
             HwndSource.FromHwnd(_handle)!.AddHook(Hook);
             Register();
+            _check.Start();
         }
 
         private void Register()
@@ -309,12 +315,57 @@ namespace KillerShell.Desktop
             _watch.IsEnabled = shape.Hides;
         }
 
-        /// <summary>Puts the bar where it belongs after another window came to the front: behind an app that fills the
-        /// screen, and over the Windows taskbar when that has come out on top of it.</summary>
+        /// <summary>Puts the bar where it belongs after another window came to the front, and every other second besides: out
+        /// of the way of an app that fills the screen, and else above all windows, the Windows taskbar included.</summary>
         internal void StayOnTop()
         {
             MakeWay();
+            Mend();
             if (BarOrder.IsUnderWindowsTaskbar(_handle)) Raise();
+        }
+
+        /// <summary>Puts the bar right when something hid it, moved it or put it behind the other windows, and writes down
+        /// what was wrong. Windows can take the call that raises it and still leave it where it is. Then the bar can at least
+        /// be in front of KillerShell's desktop, which covers all of the screen.</summary>
+        private void Mend()
+        {
+            if (_under) return;
+            if (!DesktopNative.IsShown(_handle))
+            {
+                BarLog.Note("something hid the bar", _handle);
+                DesktopNative.ShowWindow(_handle, 4);   // SW_SHOWNOACTIVATE
+            }
+            if (!DesktopNative.BoundsOf(_handle).Equals(_put))
+            {
+                BarLog.Note("something moved the bar", _handle);
+                Fit();
+            }
+            if (!DesktopNative.IsOnTop(_handle))
+            {
+                bool first = !_refused;
+                if (first) BarLog.Note("something put the bar behind other windows", _handle);
+                string raised = TryToRaise();
+                if (_refused && first)
+                {
+                    DesktopNative.TakeTurn();
+                    raised += ", and as the program in use " + TryToRaise();
+                }
+                if (_refused) Desks.GoBehind(_handle);
+                if (first) BarLog.Note("raising it was " + raised, _handle);
+            }
+            else if (_refused)
+            {
+                _refused = false;
+                BarLog.Note("the bar is on top again", _handle);
+            }
+        }
+
+        private string TryToRaise()
+        {
+            bool taken = DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
+            int error = Marshal.GetLastWin32Error();
+            _refused = !DesktopNative.IsOnTop(_handle);
+            return (taken ? "accepted" : "refused with error " + error) + (_refused ? " without effect" : "");
         }
 
         private void Raise()
@@ -322,7 +373,8 @@ namespace KillerShell.Desktop
             if (!_under) DesktopNative.SetWindowPos(_handle, AlwaysOnTop, 0, 0, 0, 0, 0x13);
         }
 
-        /// <summary>Goes behind everything while the app in front fills the screen, and comes back on top after.</summary>
+        /// <summary>Goes out of sight while the app in front fills the screen, and comes back after. It keeps its place above all
+        /// windows meanwhile, because a bar that gives it up doesn't always get it back.</summary>
         private void MakeWay()
         {
             var screen = DesktopNative.ScreenOf(_place);
@@ -339,10 +391,10 @@ namespace KillerShell.Desktop
             if (!_told) _filler = _earlier = IntPtr.Zero;
             bool under = _told && filler != IntPtr.Zero;
             _behind.IsEnabled = under;
-            if (under == _under) return;
+            bool changed = under != _under, unseen = under && !IsActive;   // with the keyboard on it, it is in use
             _under = under;
-            if (under) DesktopNative.SetWindowPos(_handle, AtTheBack, 0, 0, 0, 0, 0x13);
-            else Raise();
+            if (unseen != DesktopNative.IsCloaked(_handle)) DesktopNative.Cloak(_handle, unseen);
+            if (changed) BarLog.Note(under ? "out of the way of an app that fills the screen" : "back", _handle, filler);
         }
 
         private void Reveal()
@@ -414,7 +466,8 @@ namespace KillerShell.Desktop
                 : _shape.Edge == BarEdge.Left == mirrored ? HorizontalAlignment.Left : HorizontalAlignment.Right;
             _face.VerticalAlignment = !away || _shape.Upright ? VerticalAlignment.Stretch
                 : _shape.Edge == BarEdge.Top ? VerticalAlignment.Bottom : VerticalAlignment.Top;
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, bounds.Left, bounds.Top, bounds.Width, bounds.Height, 0x14);   // order kept: a full-screen app may be over it
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, bounds.Left, bounds.Top, bounds.Width, bounds.Height, 0x14);   // order kept
+            _put = DesktopNative.BoundsOf(_handle);
             if (!OwnCorners) return;
             int radius = (int)Math.Round(Radius * scale);
             if (radius == 0 && !_cut) return;

@@ -159,7 +159,6 @@ public static class BarTrayScenario
         var battery = new BatteryState(64, false, false, 8100);
 
         ThemeManager.Apply(Theme.Dark);
-        Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound, network, battery), bar => StaysOnTop(bar, screen));
         Open(screen, new BarShape(BarEdge.Bottom, 40), new TrayStatus(sound, network, battery), SavesWhatIsChosen);
 
         foreach (BarEdge edge in Enum.GetValues(typeof(BarEdge)))
@@ -200,11 +199,11 @@ public static class BarTrayScenario
     }
 
     /// <summary>Windows says when an app fills the screen, and doesn't always say when it stops.</summary>
-    private static void StaysOnTop(BarWindow bar, DesktopNative.Screen screen)
+    internal static void StaysOnTop(BarWindow bar, DesktopNative.Screen screen)
     {
         var handle = new WindowInteropHelper(bar).Handle;
-        bool OnTop() => (DesktopNative.ExtendedStyle(handle) & 8) != 0;
-        void Say(bool full) => SendMessage(handle, 0x8001, new IntPtr(DesktopNative.AbnFullScreenApp), new IntPtr(full ? 1 : 0));
+        bool OnTop() => Shows(handle);
+        void Say(bool full) => BarTrayScenario.Say(handle, full);
 
         Say(full: true);
         Pump(1500);
@@ -279,11 +278,26 @@ public static class BarTrayScenario
     }
 
     // Windows opens a background program's window behind the one in use. Above all others and back again ends up in front.
-    private static void ToFront(HwndSource window)
+    internal static void ToFront(HwndSource window)
     {
         foreach (int place in new[] { -1, -2 }) DesktopNative.SetWindowPos(window.Handle, new IntPtr(place), 0, 0, 0, 0, 0x13);
     }
 
+    /// <summary>A window over the whole screen, as a game, a video or a remote desktop has.</summary>
+    internal static HwndSource Full(string name, DesktopNative.Screen screen) => new(new HwndSourceParameters(name)
+    {
+        WindowStyle = unchecked((int)0x90000000), PositionX = screen.Bounds.Left, PositionY = screen.Bounds.Top, Width = screen.Bounds.Width, Height = screen.Bounds.Height,   // WS_POPUP, WS_VISIBLE
+    });
+
+    /// <summary>What Windows tells a bar when an app fills the screen, or stops.</summary>
+    internal static void Say(IntPtr bar, bool full) => SendMessage(bar, 0x8001, new IntPtr(DesktopNative.AbnFullScreenApp), new IntPtr(full ? 1 : 0));
+
+    /// <summary>The bar can be seen above the other windows.</summary>
+    internal static bool Shows(IntPtr bar)
+        => IsWindowVisible(bar) && (DesktopNative.ExtendedStyle(bar) & 8) != 0 && DwmGetWindowAttribute(bar, 14, out int cloaked, sizeof(int)) == 0 && cloaked == 0;
+
+    [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
+    [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
     [DllImport("user32.dll")] private static extern IntPtr SendMessage(IntPtr window, int message, IntPtr wParam, IntPtr lParam);
 
     private static void Check(BarWindow bar, DesktopNative.Screen screen, string name)
