@@ -150,7 +150,9 @@ namespace KillerShell.Services
 
         public IUpdateChild Start(string exe, string arguments, bool asDesktopUser)
         {
+#pragma warning disable CA2000 // owned by the UpdateProcess, whose Dispose closes it
             if (asDesktopUser && InstallerExitCodes.IsElevated()) return new UpdateProcess(DesktopLaunch.Start(exe, arguments));
+#pragma warning restore CA2000
             var start = new ProcessStartInfo(exe, arguments) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(exe)! };
             var process = UpdateComputer.StartChild(start, noRuntimeMessage: "1") ?? throw new IOException("The new version didn't start.");
             return new UpdateProcess(process.SafeHandle);
@@ -173,7 +175,9 @@ namespace KillerShell.Services
         /// <summary>The running process with this id and start time (UTC ticks), or null when there is none.</summary>
         internal static UpdateProcess? Find(int id, long start)
         {
+#pragma warning disable CA2000 // owned by found below, which closes it on every way out that doesn't return it
             var handle = OpenProcess(Synchronize | QueryLimited, false, id);
+#pragma warning restore CA2000
             int error = Marshal.GetLastWin32Error();
             var found = new UpdateProcess(handle);
             try
