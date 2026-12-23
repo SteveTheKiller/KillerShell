@@ -34,9 +34,8 @@ public sealed class AboutSignatureTests
 
     private static void Body()
     {
-        // The app's theme resources use pack URIs; reading the scheme registers it.
-        _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
-        if (Application.Current is null) _ = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        // No Application here. A process keeps its first one for good, and every other test in this host that asked
+        // it for the main window failed from then on, because it belongs to this thread.
         var original = AboutController.ReadSigner;
         using var release = new ManualResetEventSlim();
         int uiThread = Environment.CurrentManagedThreadId, lookupThread = 0;
