@@ -108,6 +108,10 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>True for 98SE's 16px pictures, which <see cref="Art"/> hands out below 32.</summary>
+        internal static bool IsSmallArt(ImageSource? picture)
+            => picture is BitmapImage { UriSource: { } from } && from.OriginalString.Contains("/98/small_");
+
         private static BitmapImage? Load(string relative)
         {
             try
@@ -309,7 +313,7 @@ namespace KillerShell.Services
             // picture format, a real thumbnail still beats a generic document.
             if (!isDirectory && HandledByThisApp(ext))
             {
-                var doc = Art("text_document_icon");
+                var doc = Art("text_document_icon", size);
                 if (doc != null) return doc;
             }
 

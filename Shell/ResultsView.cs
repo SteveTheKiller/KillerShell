@@ -494,7 +494,13 @@ namespace KillerShell.Shell
         private static int Pixels(Image img, int size) => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX);
 
         private static void ShowIcon(Image img, string path, int size)
-            => img.Source = Services.IconCache.For(path, Pixels(img, size), GetIsDirectory(img), size);
+        {
+            int px = Pixels(img, size);
+            img.Source = Services.IconCache.For(path, px, GetIsDirectory(img), size);
+            // Smoothing smears 98SE's 16px art, so a row draws it as the folder tree does, and a larger row where the pixels fit.
+            bool pixels = Services.IconCache.IsSmallArt(img.Source) && (size == 16 || px % 16 == 0);
+            RenderOptions.SetBitmapScalingMode(img, pixels ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality);
+        }
 
         /// <summary>A photo being read again for a tile that already shows it.</summary>
         private sealed class Reading { internal volatile bool Dropped; }

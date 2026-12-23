@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
@@ -32,8 +33,59 @@ namespace KillerShell.Tests.Terminal
                 TileArt.SetSize(row, 16);
                 TileArt.SetPath(row, @"C:\a\b");
                 Assert.Same(small, row.Source);
+
+                var tree = new Image { Source = small };
+                RenderOptions.SetBitmapScalingMode(tree, BitmapScalingMode.NearestNeighbor);   // MainWindow.xaml, SidebarIconScaling
+                foreach (double scale in new[] { 1, 1.25, 1.5, 2, 3 })
+                {
+                    row = Row(scale);
+                    Fill(row, @"C:\a\b", folder: true);
+                    Assert.True(Drawn(tree, scale).SequenceEqual(Drawn(row, scale)), $"at {scale:P0} a folder in a row isn't drawn as the tree draws it");
+                }
+
+                // A row is handed another file as the list scrolls, and that file's icon is smoothed as before.
+                Fill(row, @"C:\a\file.zip", folder: false);
+                Assert.Equal(BitmapScalingMode.HighQuality, RenderOptions.GetBitmapScalingMode(row));
+
+                // A file KillerShell opens gets a page from the same pack, and a tile gets the large one. Here the
+                // program is PowerShell, which opens .psc1 files.
+                Assert.Equal(16, ((BitmapSource)IconCache.For("page.psc1", 16)!).PixelWidth);
+                Assert.Equal(160, ((BitmapSource)IconCache.For("page.psc1", 96)!).PixelWidth);
             }
             finally { app.Shutdown(); }
+        }
+
+        /// <summary>A row's icon as the list makes it (FilePane.xaml), on a monitor at this scale.</summary>
+        private static Image Row(double scale)
+        {
+            var icon = new FrameworkElementFactory(typeof(Image));
+            icon.SetValue(RenderOptions.BitmapScalingModeProperty, BitmapScalingMode.HighQuality);
+            var template = new DataTemplate { VisualTree = icon };
+            template.Seal();
+            var row = (Image)template.LoadContent();
+            VisualTreeHelper.SetRootDpi(row, new DpiScale(scale, scale));
+            return row;
+        }
+
+        private static void Fill(Image row, string path, bool folder)
+        {
+            TileArt.SetIsDirectory(row, folder);
+            TileArt.SetSize(row, 16);
+            TileArt.SetPath(row, path);
+        }
+
+        private static byte[] Drawn(Image image, double scale)
+        {
+            image.Width = image.Height = 16;
+            image.Measure(new Size(16, 16));
+            image.Arrange(new Rect(0, 0, 16, 16));
+            int side = (int)(16 * scale);
+            var picture = new RenderTargetBitmap(side, side, 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+            picture.Render(image);
+            var pixels = new byte[side * side * 4];
+            picture.CopyPixels(pixels, side * 4, 0);
+            Assert.Contains(pixels, b => b != 0);
+            return pixels;
         }
     }
 }
