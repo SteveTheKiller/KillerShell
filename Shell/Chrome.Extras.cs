@@ -22,6 +22,7 @@ namespace KillerShell.Shell
         {
             SourceInitialized += (_, _) =>
             {
+                Services.PackageIdentity.GoByFile(this);   // before Windows' taskbar gets to see the window
                 SyncWindowCorners(force: true);
                 // Snapping moves and resizes a window without changing its state.
                 LocationChanged += (_, _) => SyncWindowCorners();

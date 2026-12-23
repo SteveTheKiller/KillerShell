@@ -56,7 +56,7 @@ namespace KillerShell.Desktop
 
         private static TaskApp Find(IntPtr window)
         {
-            string own = IdOfWindow(window);
+            string own = Services.WindowAppId.Of(window);
             IntPtr inside = ClassOf(window) == "ApplicationFrameWindow" ? FindWindowEx(window, IntPtr.Zero, "Windows.UI.Core.CoreWindow", null) : window;
             int id = 0;
             if (inside != IntPtr.Zero) GetWindowThreadProcessId(inside, out id);
@@ -81,6 +81,9 @@ namespace KillerShell.Desktop
                 }
                 finally { CloseHandle(handle); }
             }
+            // KillerShell's own windows name their file for Windows' taskbar (PackageIdentity.GoByFile). That tells nothing new here,
+            // and taken for another app it would part them from a pinned KillerShell.
+            if (path.Length > 0 && own.Equals(Services.PackageIdentity.TaskbarId(path), StringComparison.OrdinalIgnoreCase)) own = "";
             string app = TaskApp.IdFrom(own, process, path);
             return app.Length == 0 ? TaskApp.Unknown : new TaskApp(app, NameOf(own.Length > 0 ? own : process, path), path) { Escalated = escalated };
         }
@@ -116,23 +119,6 @@ namespace KillerShell.Desktop
             return Path.GetFileNameWithoutExtension(path);
         }
 
-        private static string IdOfWindow(IntPtr window)
-        {
-            Guid iid = typeof(IPropertyStore).GUID;
-            if (SHGetPropertyStoreForWindow(window, ref iid, out var store) != 0) return "";
-            var value = new PropVariant();
-            try
-            {
-                var key = new PropertyKey { FormatId = new Guid("9F4C2855-9F79-4B39-A8D0-E1D42DE1D5F3"), PropertyId = 5 };
-                return store.GetValue(ref key, out value) == 0 && value.Type == 31 ? Marshal.PtrToStringUni(value.Pointer) ?? "" : "";
-            }
-            finally
-            {
-                PropVariantClear(ref value);
-                Marshal.ReleaseComObject(store);
-            }
-        }
-
         private static string ClassOf(IntPtr window)
         {
             var text = new StringBuilder(256);
@@ -148,28 +134,6 @@ namespace KillerShell.Desktop
             return read(text, ref length) ? text.ToString() : "";
         }
 
-        [StructLayout(LayoutKind.Sequential)]
-        private struct PropertyKey
-        {
-            internal Guid FormatId;
-            internal uint PropertyId;
-        }
-
-        [StructLayout(LayoutKind.Explicit, Size = 24)]
-        private struct PropVariant
-        {
-            [FieldOffset(0)] internal ushort Type;
-            [FieldOffset(8)] internal IntPtr Pointer;
-        }
-
-        [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
-        private interface IPropertyStore
-        {
-            [PreserveSig] int GetCount(out uint count);
-            [PreserveSig] int GetAt(uint index, out PropertyKey key);
-            [PreserveSig] int GetValue(ref PropertyKey key, out PropVariant value);
-        }
-
         [ComImport, Guid("43826D1E-E718-42EE-BC55-A1E261C37BFE"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
         private interface IShellItem
         {
@@ -178,11 +142,8 @@ namespace KillerShell.Desktop
             [PreserveSig] int GetDisplayName(int kind, [MarshalAs(UnmanagedType.LPWStr)] out string name);
         }
 
-        [DllImport("shell32.dll")]
-        private static extern int SHGetPropertyStoreForWindow(IntPtr window, ref Guid iid, out IPropertyStore store);
         [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
         private static extern int SHCreateItemFromParsingName(string path, IntPtr context, ref Guid iid, out IShellItem item);
-        [DllImport("ole32.dll")] private static extern int PropVariantClear(ref PropVariant value);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern int GetClassName(IntPtr window, StringBuilder text, int length);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr FindWindowEx(IntPtr parent, IntPtr after, string className, string? title);
         [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);

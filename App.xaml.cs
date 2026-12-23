@@ -178,6 +178,8 @@ namespace KillerShell
             {
                 if (s is Window w && DependencyPropertyHelper.GetValueSource(w, System.Windows.Controls.Control.FontFamilyProperty).BaseValueSource == BaseValueSource.Default)
                     w.SetResourceReference(System.Windows.Controls.Control.FontFamilyProperty, "UiFont");
+                // Settings opened from the taskbar, and messages without a main window, have buttons of their own.
+                if (s is Window { ShowInTaskbar: true } shown) Services.PackageIdentity.GoByFile(shown);
             }));
             ContextMenuFlip.Register();   // Controls/ContextMenuFlip.cs - menus that open upward
             Controls.TextInputMenu.Register();   // the right-click card of every text box

@@ -35,6 +35,39 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>
+        /// Lets Windows' own taskbar know a window by KillerShell's file, as it does without a package. Windows draws a
+        /// packaged app's button from picture files in the install folder. KillerShell is one file and has none there, so
+        /// its button was a gray square. By its file, it gets the Start menu shortcut's icon and shares a button with a
+        /// pinned KillerShell. Windows takes this from the window only: set for the whole process, the package wins.
+        /// </summary>
+        internal static void GoByFile(System.Windows.Window window)
+        {
+            IntPtr handle = new System.Windows.Interop.WindowInteropHelper(window).Handle;
+            // The installer's windows have a name of their own already (Controls/TaskbarIdentity.cs).
+            if (!IsPackaged || handle == IntPtr.Zero || WindowAppId.Of(handle).Length > 0) return;
+            if (Process.GetCurrentProcess().MainModule?.FileName is not { } exe) return;
+            WindowAppId.Set(handle, TaskbarId(exe));
+            System.Windows.Interop.HwndSource.FromHwnd(handle)?.AddHook(TakeBack);
+        }
+
+        private static IntPtr TakeBack(IntPtr window, int message, IntPtr wParam, IntPtr lParam, ref bool handled)
+        {
+            if (message == 0x0002) WindowAppId.Set(window, null);   // WM_DESTROY
+            return IntPtr.Zero;
+        }
+
+        internal static string TaskbarId(string exe) => TaskbarId(exe, Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles));
+
+        /// <summary>The id Windows gives a program that has none of its own: its path, with Program Files as that folder's
+        /// number. An id can have 128 characters.</summary>
+        internal static string TaskbarId(string exe, string programFiles)
+        {
+            string id = exe.StartsWith(programFiles + @"\", StringComparison.OrdinalIgnoreCase)
+                ? "{6D809377-6AF0-444B-8957-A3773F02200E}" + exe.Substring(programFiles.Length) : exe;
+            return id.Length <= 128 ? id : "SteveTheKiller." + AppInfo.DisplayName;
+        }
+
         private static string Mark(string version, string exeFolder) => version + "|" + exeFolder;
 
         /// <summary>The identity belongs to one folder, so a portable copy that gets installed has to register again.</summary>
@@ -113,6 +146,5 @@ namespace KillerShell.Services
         }
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
-        private static extern int GetCurrentPackageFullName(ref int length, StringBuilder? name);
-    }
+        private static extern int GetCurrentPackageFullName(ref int length, StringBuilder? name);    }
 }

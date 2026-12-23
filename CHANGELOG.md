@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
+- On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
 - Performance no longer lists virtual displays, such as Remote Desktop's, as extra graphics cards under the real card's name.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
@@ -20,7 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
 ### Changed
-- In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell.
+- In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
 - The Settings window opens a quarter narrower. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
