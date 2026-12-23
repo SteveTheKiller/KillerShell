@@ -220,8 +220,11 @@ public static class WindowCloseScenario
         {
             finishing = true;
             settings["CloseToTray"] = "0";
-            foreach (var editor in editors) editor.IsModified = false;
-            if (window != null && !closed) window.Close();
+            if (window != null && !closed)   // an update ended the application with the window
+            {
+                foreach (var editor in editors) editor.IsModified = false;
+                window.Close();
+            }
             Pump(TimeSpan.FromMilliseconds(300));
             timer.Stop();
             app.Shutdown();
