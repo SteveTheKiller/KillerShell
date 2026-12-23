@@ -26,6 +26,7 @@ namespace KillerShell.Tools
         private readonly TextBlock _none = Note("Str_About_None");
         private readonly DataGrid _table;
         private IReadOnlyList<Row> _rows = [];
+        private double _userWide;
 
         internal StartupPage()
         {
@@ -63,6 +64,7 @@ namespace KillerShell.Tools
         private void Show(IReadOnlyList<StartupApp> apps)
         {
             _none.Visibility = Shown(apps.Count == 0);
+            FitUser();
             // The rows stay while the programs are the same, so the one in use keeps the keyboard and its place.
             if (_rows.Count == apps.Count && _rows.Zip(apps, (row, app) => row.App with { On = app.On } == app).All(same => same))
             {
@@ -71,6 +73,25 @@ namespace KillerShell.Tools
             }
             _rows = [.. apps.Select(app => new Row(app))];
             _table.ItemsSource = _rows;
+        }
+
+        /// <summary>Gives the last column the width of its words, so none is cut off and the others share the rest. WPF's own
+        /// automatic width stays as it was when the words change with the language.</summary>
+        private void FitUser()
+        {
+            double Wide(string key, double size)
+            {
+                var words = new TextBlock { Text = Loc(key), FontFamily = _table.FontFamily, FontSize = size };
+                TextOptions.SetTextFormattingMode(words, TextOptions.GetTextFormattingMode(_table));
+                words.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                return words.DesiredSize.Width;
+            }
+            const double Sides = 24, Arrow = 14;
+            double wide = Math.Ceiling(Sides + Math.Max(Wide("Str_Col_ProcUser", 11) + Arrow,
+                Math.Max(Wide("Str_Pc_AllUsers", _table.FontSize), Wide("Str_Pc_ThisAccount", _table.FontSize))));
+            if (wide == _userWide) return;   // a width someone dragged it to stays
+            _userWide = wide;
+            _table.Columns[3].Width = wide;
         }
 
         private DataGrid BuildTable()
@@ -107,7 +128,7 @@ namespace KillerShell.Tools
             table.Columns.Add(PcTable.Column("Str_Card_Folder", folder, nameof(Row.Folder), new DataGridLength(1.2, DataGridLengthUnitType.Star), least: 100));
 
             var user = PcTable.Text(nameof(Row.User), ours: true);
-            table.Columns.Add(PcTable.Column("Str_Col_ProcUser", user, nameof(Row.User), new DataGridLength(0.6, DataGridLengthUnitType.Star), least: 112));
+            table.Columns.Add(PcTable.Column("Str_Col_ProcUser", user, nameof(Row.User), new DataGridLength(112), least: 64));   // FitUser gives it its width
 
             table.PreviewKeyDown += (_, e) =>
             {

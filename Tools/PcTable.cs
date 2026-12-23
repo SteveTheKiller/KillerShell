@@ -19,6 +19,7 @@ namespace KillerShell.Tools
                 SelectionMode = DataGridSelectionMode.Single, SelectionUnit = DataGridSelectionUnit.FullRow,
                 ColumnHeaderHeight = 26, RowHeight = 30, AlternationCount = 2, FontSize = 13,
                 RowStyle = Found("DarkDataGridRow"), CellStyle = Found("DarkDataGridCell"), ColumnHeaderStyle = Found("DarkDataGridColumnHeader"),
+                HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,   // the columns share the width out, and rounding it at 110% scaling would bring the bar up
             };
             table.SetResourceReference(Control.ForegroundProperty, "TextBrush");
             table.SetResourceReference(DataGrid.HorizontalGridLinesBrushProperty, "PaneBorderBrush");
@@ -48,9 +49,11 @@ namespace KillerShell.Tools
         }
 
         /// <param name="ours">True for KillerShell's own words, which already read the way the window does.</param>
-        internal static FrameworkElementFactory Text(string path, bool ours = false)
+        /// <param name="tip">Shows the whole text as a tooltip too, for a column that is often too narrow for it.</param>
+        internal static FrameworkElementFactory Text(string path, bool ours = false, bool tip = false)
         {
             var text = new FrameworkElementFactory(typeof(TextBlock));
+            if (tip) text.SetBinding(FrameworkElement.ToolTipProperty, new Binding(path));
             text.SetBinding(TextBlock.TextProperty, new Binding(path) { Converter = ours ? null : BidiText.Converter });
             text.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
             text.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);

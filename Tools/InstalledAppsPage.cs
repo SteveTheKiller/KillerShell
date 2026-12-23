@@ -88,9 +88,9 @@ namespace KillerShell.Tools
         {
             var table = PcTable.Build(NameKey);
             // The least widths fit the narrowest window together, with no sideways scrolling.
-            table.Columns.Add(PcTable.Column("Str_Col_ProcName", PcTable.Program(nameof(Row.Icon), nameof(Row.Name), nameof(Row.Name)), nameof(Row.Name), new DataGridLength(2, DataGridLengthUnitType.Star), least: 110));
-            table.Columns.Add(PcTable.Column("Str_Pc_Publisher", PcTable.Text(nameof(Row.Publisher)), nameof(Row.Publisher), new DataGridLength(1.3, DataGridLengthUnitType.Star), least: 80));
-            table.Columns.Add(PcTable.Column("Str_Pc_Version", PcTable.Text(nameof(Row.Version)), nameof(Row.Version), new DataGridLength(1, DataGridLengthUnitType.Star), least: 64));
+            table.Columns.Add(PcTable.Column("Str_Col_ProcName", PcTable.Program(nameof(Row.Icon), nameof(Row.Name), nameof(Row.Name)), nameof(Row.Name), new DataGridLength(3, DataGridLengthUnitType.Star), least: 110));
+            table.Columns.Add(PcTable.Column("Str_Pc_Publisher", PcTable.Text(nameof(Row.Publisher), tip: true), nameof(Row.Publisher), new DataGridLength(1.3, DataGridLengthUnitType.Star), least: 80));
+            table.Columns.Add(PcTable.Column("Str_Pc_Version", PcTable.Text(nameof(Row.Version), tip: true), nameof(Row.Version), new DataGridLength(1, DataGridLengthUnitType.Star), least: 64));
             table.Columns.Add(PcTable.Column("Str_StRpt_Size", PcTable.Text(nameof(Row.Size)), nameof(Row.Bytes), new DataGridLength(80), least: 64));
             table.Columns.Add(PcTable.Column("Str_Pc_InstalledOn", PcTable.Text(nameof(Row.Day)), nameof(Row.When), new DataGridLength(96), least: 80));
             table.SelectionChanged += (_, _) => _uninstall.IsEnabled = table.SelectedItem is Row;

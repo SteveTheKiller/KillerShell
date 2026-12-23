@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -47,6 +48,18 @@ namespace KillerShell.Shell
         internal void ShowAppSettings(string tab) => OpenSettings(dlg => dlg.OpenKillerShellTab(
             string.Equals(tab, TaskbarSettingsTab, StringComparison.OrdinalIgnoreCase) ? dlg.TaskbarTab : null));
 
+        /// <summary>The size someone gave the window by its edges. Without one it opens as big as its pages need.</summary>
+        internal const string SettingsSizeSetting = "SettingsWindowSize";
+
+        private static void KeepSize(AppSettingsDialog dlg)
+        {
+            string[] saved = (App.GetSetting(SettingsSizeSetting) ?? "").Split('x');
+            if (saved.Length == 2 && int.TryParse(saved[0], NumberStyles.None, CultureInfo.InvariantCulture, out int width)
+                && int.TryParse(saved[1], NumberStyles.None, CultureInfo.InvariantCulture, out int height))
+                (dlg.Width, dlg.Height, dlg.HasOwnSize) = (width, height, true);
+            dlg.SizedByHand = () => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
+        }
+
         /// <summary>Brings the Settings window up, or forward when it is open already, on the tab <paramref name="go"/> picks.</summary>
         private void OpenSettings(Action<AppSettingsDialog> go)
         {
@@ -60,6 +73,7 @@ namespace KillerShell.Shell
             }
 
             var dlg = new AppSettingsDialog { Icon = Icon };
+            KeepSize(dlg);
             if (IsVisible)
             {
                 dlg.Owner = this;

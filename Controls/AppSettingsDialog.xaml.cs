@@ -22,7 +22,7 @@ namespace KillerShell.Controls
             SourceInitialized += (_, _) =>
             {
                 Shell.MainWindow.ApplyThemeBorder(this);
-                KillerFamily.Windowing.WorkAreaFit.Fit(this);
+                KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: !HasOwnSize);
             };
             DangerPaint.Apply(ClearDataButton);
             // Ctrl+, closes the window it opened. Esc is the Close button's, so an open list can take it first.
@@ -86,8 +86,16 @@ namespace KillerShell.Controls
             int edge = HitTestEdge(e.GetPosition(this));
             if (edge == 0) return;
             e.Handled = true;
-            SendMessage(new WindowInteropHelper(this).Handle, 0x00A1, new IntPtr(edge), IntPtr.Zero);
+            var before = RenderSize;
+            SendMessage(new WindowInteropHelper(this).Handle, 0x00A1, new IntPtr(edge), IntPtr.Zero);   // back once the edge is let go
+            if (RenderSize != before) SizedByHand?.Invoke();
         }
+
+        /// <summary>Called when an edge was dragged.</summary>
+        internal Action? SizedByHand { get; set; }
+
+        /// <summary>It opens with a size it was given before, and not its usual one.</summary>
+        internal bool HasOwnSize { get; set; }
 
         [DllImport("user32.dll", EntryPoint = "SendMessageW")]
         private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);

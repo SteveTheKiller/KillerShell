@@ -6,12 +6,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.3] - Unreleased
 
-1.8.3 keeps the taskbar in sight after a full screen remote desktop or a screen capture, and makes the KillerShell menu in the center of the screen fit what's in it.
+1.8.3 brings the taskbar back after a full screen remote desktop or a screen capture, and the KillerShell menu shows your other Killer apps and fits what's in it.
 
 ### Fixed
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
+- In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
+
+### Changed
+- The Settings window opens a quarter narrower, which is all its pages need. Once you resize it, it opens at your size.
+- The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
+
+### Added
+- The KillerShell menu lists the other Killer apps you have installed, in a section of their own.
 
 ## [1.8.2] - 2026-12-23
 

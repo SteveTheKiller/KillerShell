@@ -5,7 +5,7 @@
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
-        Title="KillerShell - Settings" Width="1000" Height="640" MinWidth="640" MinHeight="560" WindowStartupLocation="CenterOwner"
+        Title="KillerShell - Settings" Width="760" Height="640" MinWidth="640" MinHeight="560" WindowStartupLocation="CenterOwner"
         WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResize" Background="Transparent" ShowInTaskbar="False"
         FontFamily="{DynamicResource UiFont}" FontSize="12"
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
