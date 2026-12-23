@@ -39,14 +39,6 @@ public sealed class ReleaseReviewRegressionTests
     [Fact]
     public Task SavingAnUntitledDocumentAsTextDropsGuessedColors()
         => RuntimeComponentProcess.Run(nameof(AdoptedPlainTextScenario));
-
-    [Theory]
-    [InlineData(0u, true)]    // hardware
-    [InlineData(1u, true)]    // remote
-    [InlineData(2u, false)]   // software: Microsoft Basic Render Driver
-    [InlineData(3u, false)]
-    public void SoftwareGpuAdaptersAreNotListed(uint flags, bool listed)
-        => Assert.Equal(listed, PerformanceGpuAdapterService.IsHardwareAdapter(flags));
 }
 
 internal static class ReviewKeys

@@ -72,7 +72,7 @@ namespace KillerShell.Tools
         private readonly List<MetricTile> _gpuTiles = [];
         private readonly Dictionary<string, MetricTile> _gpuCounterTiles = new(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<string, MetricTile> _gpuHardwareTiles = new(StringComparer.OrdinalIgnoreCase);
-        private IReadOnlyCollection<string> _softwareGpuLuids = [];
+        private IReadOnlyCollection<string> _noCardGpuLuids = [];
 
         private bool _countersAvailable;
 
@@ -523,7 +523,7 @@ namespace KillerShell.Tools
             _gpuTiles.Clear();
             _gpuCounterTiles.Clear();
             _gpuHardwareTiles.Clear();
-            _softwareGpuLuids = info.SoftwareGpuLuids;
+            _noCardGpuLuids = info.NoCardGpuLuids;
 
             // Local, cheap, no WMI: whether these two counter categories exist at all on this
             // machine, checked once so SampleGpus doesn't have to probe (and possibly throw)
@@ -1205,7 +1205,7 @@ namespace KillerShell.Tools
             IReadOnlyDictionary<string, double> luidDedicated, IReadOnlyDictionary<string, double> luidShared)
         {
             var current = new HashSet<string>(allLuids, StringComparer.OrdinalIgnoreCase);
-            current.ExceptWith(_softwareGpuLuids);   // Windows' own renderer is no graphics card
+            current.ExceptWith(_noCardGpuLuids);   // Windows' own renderer is no graphics card
             bool cardsChanged = false;
             foreach (string missing in _gpuCounterTiles.Keys.Where(key => !current.Contains(key)).ToList())
             {

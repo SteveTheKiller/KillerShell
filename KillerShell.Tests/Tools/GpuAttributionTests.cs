@@ -22,14 +22,31 @@ public sealed class GpuAttributionTests
     public Task SoftwareRendererCountersGetNoCard()
         => RuntimeComponentProcess.Run(nameof(SoftwareGpuCountersScenario));
 
+    [Theory]
+    [InlineData(0u, 0x230bu, true)]    // a Radeon with the screens on it: render, display, start screen
+    [InlineData(0u, 0x101u, true)]     // a card that only renders, such as the second one in a laptop
+    [InlineData(1u, 0x103u, true)]     // remote
+    [InlineData(0u, null, true)]       // Windows doesn't say
+    [InlineData(2u, 0x105u, false)]    // software: Microsoft Basic Render Driver
+    [InlineData(3u, null, false)]
+    [InlineData(0u, 0x42u, false)]     // a display that isn't on a card, which Remote Desktop adds under the card's name
+    [InlineData(0u, 0x43u, false)]
+    public void OnlyGraphicsCardsAreListed(uint flags, uint? type, bool listed)
+        => Assert.Equal(listed, PerformanceGpuAdapterService.IsGraphicsCard(flags, type));
+
     [Fact]
     public void TheSoftwareRendererIsReadApartFromTheGraphicsCards()
     {
         // Every Windows PC has Microsoft Basic Render Driver.
-        var (names, software) = PerformanceGpuAdapterService.ReadAdapters(default);
-        Assert.NotEmpty(software);
-        Assert.All(software, luid => Assert.Matches("^0x[0-9a-f]{8}_0x[0-9a-f]{8}$", luid));
-        Assert.DoesNotContain(software, names.ContainsKey);
+        var (names, others) = PerformanceGpuAdapterService.ReadAdapters(default);
+        Assert.NotEmpty(others);
+        Assert.All(others, luid => Assert.Matches("^0x[0-9a-f]{8}_0x[0-9a-f]{8}$", luid));
+        Assert.DoesNotContain(others, names.ContainsKey);
+
+        // Windows' graphics kernel answers for it too, and calls it software.
+        const uint SoftwareDevice = 4;
+        Assert.Contains(others, luid => PerformanceGpuAdapterService.AdapterType(Convert.ToUInt32(luid.Substring(13), 16), Convert.ToInt32(luid.Substring(2, 8), 16)) is { } type && (type & SoftwareDevice) != 0);
+        Assert.Null(PerformanceGpuAdapterService.AdapterType(0xFFFFFFF0, -1));
     }
 }
 

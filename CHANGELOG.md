@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
+- Performance no longer lists virtual displays, such as Remote Desktop's, as extra graphics cards under the real card's name.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
