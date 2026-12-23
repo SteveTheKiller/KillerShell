@@ -1,91 +1,90 @@
 param([string]$ReleasePath = (Join-Path $PSScriptRoot '..\..\release.ps1'))
 $ErrorActionPreference = 'Stop'
-$source = [IO.File]::ReadAllText((Resolve-Path -LiteralPath $ReleasePath))
-# Replace build/preflight preparation with fixture values. Keep the actual parameter
-# policy, helper functions and every publication branch, including their exit paths.
-$preparation = $source.IndexOf('# --- 1. Read version')
-$publication = $source.IndexOf('if ($DryRun) {', $source.IndexOf("if (`$themeCount -gt 0)"))
-if ($preparation -lt 0 -or $publication -lt 0) { throw 'Release fixture boundaries changed.' }
+# release.ps1 needs PowerShell 7, so Windows PowerShell hands these checks over to it.
+if ($PSVersionTable.PSVersion.Major -lt 7) {
+    & pwsh -NoProfile -ExecutionPolicy Bypass -File $PSCommandPath -ReleasePath (Resolve-Path -LiteralPath $ReleasePath)
+    if ($LASTEXITCODE -ne 0) { throw 'The release safety checks failed in PowerShell 7.' }
+    return
+}
+# Fixed values replace everything between the options and the first line that writes a page. The parameters, the helper
+# functions, the option check and every publishing step are release.ps1's own, with the real shared steps behind them.
+$release = [Management.Automation.Language.Parser]::ParseFile((Resolve-Path -LiteralPath $ReleasePath), [ref]$null, [ref]$null)
+$statements = $release.EndBlock.Statements
+$preparation = @($statements | Where-Object { $_.Extent.Text -match '^\$csproj = ' })[0]
+$publication = @($statements | Where-Object { $_.Extent.Text -match '^if \(-not \$DryRun\) \{ Assert-PublishableArtifact \}' })[0]
+$options = @($statements | Where-Object { $_.Extent.Text -match '^Assert-ReleaseOptions\b' })[0]
+if (-not $preparation -or -not $publication -or -not $options -or $options.Extent.StartOffset -gt $preparation.Extent.StartOffset) { throw 'Release fixture boundaries changed.' }
+$source = $release.Extent.Text
 $fixture = @'
-$PSScriptRoot = 'C:\fixture'
 $Version = '1.4.1'
 $Tag = 'v1.4.1'
-$defaultBranch = 'main'
-$local = 'BASE'
-$exe = 'fixture.exe'
+$repo = [pscustomobject]@{ Branch = 'main'; Commit = 'BASE000' }
+$exe = Join-Path $PSScriptRoot 'fixture.exe'
 $exeHash = 'ABC123'
-$srcZip = 'fixture-src.zip'
-$sumsFile = 'fixture-sums.txt'
-$exeMB = '1 MB'
-$srcZipMB = '1 MB'
+$assets = @($exe)
+$notesFile = 'fixture-notes.md'
+$pages = [ordered]@{ 'README.md' = 'release metadata' }
+$storeScript = Join-Path $PSScriptRoot 'store.ps1'
+$storeArgs = @{ ProductId = 'FIXTURE'; PackageUrl = 'https://example.invalid/fixture.exe' }
 '@
-$scriptText = $source.Substring(0, $preparation) + $fixture + "`n" + $source.Substring($publication)
-# Adapt process exits to exceptions at the fixture's host boundary.
-$scriptText = $scriptText -replace '\bexit ([01])', 'throw "FIXTURE_EXIT_$1"'
-$cases = @(
-    @{ Name = 'unsigned'; Args = @{ SkipSign = $true }; Expected = 1; Calls = 0 },
-    @{ Name = 'unsigned-dry'; Args = @{ SkipSign = $true; DryRun = $true; Choco = $true }; Expected = 0; Calls = 0 },
-    @{ Name = 'invalid-signature'; Args = @{}; Expected = 1; Calls = 0; Invalid = $true },
-    @{ Name = 'signed'; Args = @{ Choco = $true; ChocoApiKey = 'fixture' }; Expected = 0; Calls = 5 },
-    @{ Name = 'changed-after-site'; Args = @{}; Expected = 1; Calls = 1; Tamper = $true }
-)
-foreach ($case in $cases) {
-    $global:releaseFixtureCalls = [Collections.Generic.List[string]]::new()
-    $global:releaseFixtureInvalid = [bool]$case.Invalid
-    $global:releaseFixtureTamper = [bool]$case.Tamper
-    $global:releaseFixtureWrites = 0
-    # Execute in a child PowerShell pipeline so script exit cannot terminate the runner.
-    $pipeline = [PowerShell]::Create()
-    try {
-        $pipeline.Runspace.SessionStateProxy.SetVariable('releaseFixtureCalls', $global:releaseFixtureCalls)
-        $pipeline.Runspace.SessionStateProxy.SetVariable('releaseFixtureInvalid', $global:releaseFixtureInvalid)
-        $pipeline.Runspace.SessionStateProxy.SetVariable('releaseFixtureTamper', $global:releaseFixtureTamper)
-        $null = $pipeline.AddScript(@'
-param($text, $arguments)
-function Set-Location { param($Path) }
-function Get-AuthenticodeSignature { param($LiteralPath) [pscustomobject]@{ Status = $(if ($global:releaseFixtureInvalid) { 'NotSigned' } else { 'Valid' }) } }
-function Get-FileHash { param($LiteralPath, $Algorithm) [pscustomobject]@{ Hash = 'ABC123' } }
+$scriptText = $source.Substring(0, $preparation.Extent.StartOffset) + $fixture + "`n" + $source.Substring($publication.Extent.StartOffset)
+# Everything a release would call only writes its name down. Change names the call after which the exe is no longer valid.
+$driver = @'
+param([string[]]$Switches, [string]$ChocoApiKey, [string]$Change)
+$global:changed = $Change -eq 'at once'
+$global:committed = $false
+function Write-Call([string]$Call) {
+    Add-Content -LiteralPath (Join-Path $PSScriptRoot 'calls.txt') $Call
+    if ($Change -and $Call.StartsWith($Change)) { $global:changed = $true }
+    $global:LASTEXITCODE = 0
+}
+function Get-AuthenticodeSignature { [pscustomobject]@{ Status = $(if ($global:changed) { 'NotSigned' } else { 'Valid' }) } }
+function Get-FileHash { [pscustomobject]@{ Hash = 'ABC123' } }
 function git {
     $global:LASTEXITCODE = 0
-    if ($args[0] -eq 'status') { if ($args.Count -gt 2) { return ' M shell-landing/index.html' }; return }
-    if ($args[0] -eq 'rev-parse') {
-        if ($args[1] -eq 'HEAD^{tree}') { return 'TREE' }
-        if ($args[1] -eq 'HEAD^') { return 'BASE' }
-        return $(if ($global:releaseFixtureCommitted) { 'RELEASE' } else { 'BASE' })
+    switch ($args[0]) {
+        'rev-parse' { if ($args[1] -like '*^') { 'BASE000' } elseif ($global:committed) { 'FACTS00' } else { 'BASE000' } }
+        'diff' { 'README.md' }
+        'commit' { $global:committed = $true }
+        { $_ -in 'tag', 'push' } { Write-Call "git $_" }
     }
-    if ($args[0] -eq 'write-tree') { return 'TREE' }
-    if ($args[0] -eq 'diff') { return 'README.md' }
-    if ($args[0] -eq 'commit') { $global:releaseFixtureCommitted = $true }
-    if ($args[0] -eq 'push') {
-        $global:releaseFixtureCalls.Add('git push')
-        if ($global:releaseFixtureTamper) { $global:releaseFixtureInvalid = $true }
+}
+function gh { Write-Call "gh $($args[0]) $($args[1])" }
+function choco { Write-Call 'choco' }
+$options = @{}
+foreach ($name in $Switches) { $options[$name] = $true }
+if ($ChocoApiKey) { $options.ChocoApiKey = $ChocoApiKey }
+& (Join-Path $PSScriptRoot 'fixture.ps1') @options
+exit ($? ? 0 : 1)
+'@
+$store = "param(`$ProductId, `$PackageUrl)`nWrite-Call 'store'"
+$cases = @(
+    @{ Name = 'unsigned'; Switches = 'SkipSign'; Expected = 1; Calls = ''; Says = '-SkipSign needs -DryRun' },
+    @{ Name = 'dry'; Switches = 'DryRun'; Expected = 0; Calls = ''; Says = 'Rehearsal finished' },
+    @{ Name = 'unsigned-dry'; Switches = 'SkipSign,DryRun,Choco'; Expected = 0; Calls = ''; Says = 'Rehearsal finished' },
+    @{ Name = 'invalid-signature'; Expected = 1; Calls = ''; Change = 'at once'; Says = 'no valid trusted signature' },
+    @{ Name = 'signed'; Switches = 'Choco'; ChocoApiKey = 'fixture'; Expected = 0; Calls = 'git tag, git push, gh release create, gh workflow run, store'; Says = '(?s)chocolatey-release\.yml again with the tag v1\.4\.1.*API key given here is not used' },
+    @{ Name = 'changed-after-push'; Expected = 1; Calls = 'git tag, git push'; Change = 'git push'; Says = 'no valid trusted signature' },
+    @{ Name = 'changed-after-release'; Expected = 1; Calls = 'git tag, git push, gh release create'; Change = 'gh release'; Says = 'no valid trusted signature' }
+)
+foreach ($case in $cases) {
+    $root = Join-Path ([IO.Path]::GetTempPath()) ('ks-release-safety-' + [guid]::NewGuid().ToString('N'))
+    [IO.Directory]::CreateDirectory((Join-Path $root 'build\kit')) | Out-Null
+    try {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot '..\..\build\kit\ReleaseSteps.ps1') -Destination (Join-Path $root 'build\kit')
+        foreach ($file in @{ 'fixture.ps1' = $scriptText; 'driver.ps1' = $driver; 'store.ps1' = $store; 'fixture.exe' = 'fixture'; 'README.md' = 'old metadata' }.GetEnumerator()) {
+            [IO.File]::WriteAllText((Join-Path $root $file.Key), $file.Value)
+        }
+        $command = "& '$root\driver.ps1' -Switches @($(($case.Switches -split ',' | Where-Object { $_ } | ForEach-Object { "'$_'" }) -join ', ')) -ChocoApiKey '$($case.ChocoApiKey)' -Change '$($case.Change)'; exit `$LASTEXITCODE"
+        $output = & pwsh -NoProfile -NonInteractive -Command $command 2>&1 | Out-String
+        $exit = $LASTEXITCODE
+        if ($exit -ne $case.Expected) { throw "$($case.Name): expected exit $($case.Expected), got $exit`n$output" }
+        if ($output -notmatch $case.Says) { throw "$($case.Name): the release never said '$($case.Says)'`n$output" }
+        $log = Join-Path $root 'calls.txt'
+        $calls = $(if (Test-Path -LiteralPath $log) { Get-Content -LiteralPath $log }) -join ', '
+        if ($calls -cne $case.Calls) { throw "$($case.Name): expected these publication calls: $($case.Calls)`ngot: $calls" }
+        Write-Host "PASS $($case.Name): $(@($calls -split ', ' | Where-Object { $_ }).Count) publication calls"
     }
-    if ($args[0] -eq 'tag') { $global:releaseFixtureCalls.Add('git tag') }
-    $global:LASTEXITCODE = 0
+    finally { Remove-Item -LiteralPath $root -Recurse -Force }
 }
-function gh {
-    if ($args[0] -ne 'release' -or $args[1] -ne 'view') { $global:releaseFixtureCalls.Add('gh ' + ($args -join ' ')) }
-    $global:LASTEXITCODE = 0
-}
-function choco { if ($args[0] -eq 'push') { $global:releaseFixtureCalls.Add('choco push') }; $global:LASTEXITCODE = 0 }
-function Get-Content { param($Path, [switch]$Raw) if ($Raw) { return 'REPLACE_VERSION REPLACE_HASH' }; @('## [1.4.1]', 'fixture notes') }
-function Set-Content { param($Path, $Value, $Encoding, [switch]$NoNewline) $global:releaseFixtureWrites++ }
-function Test-Path { param($Path) return $true }
-function Push-Location { param($Path) }
-function Pop-Location { }
-try { & ([scriptblock]::Create($text)) @arguments; $global:fixtureExit = 0 }
-catch {
-    if ($_.Exception.Message -match '^FIXTURE_EXIT_([01])$') { $global:fixtureExit = [int]$Matches[1] }
-    else { throw }
-}
-'@).AddArgument($scriptText).AddArgument($case.Args)
-        $null = $pipeline.Invoke()
-        $exit = $pipeline.Runspace.SessionStateProxy.GetVariable('fixtureExit')
-        if ([int]$exit -ne $case.Expected) { throw "$($case.Name): expected exit $($case.Expected), got $exit" }
-        if ($pipeline.Streams.Error.Count) { throw ($pipeline.Streams.Error | Out-String) }
-        $calls = $pipeline.Runspace.SessionStateProxy.GetVariable('releaseFixtureCalls')
-        if ($calls.Count -ne $case.Calls) { throw "$($case.Name): expected $($case.Calls) publication calls, got $($calls.Count): $calls" }
-        Write-Host "PASS $($case.Name): $($calls.Count) publication calls"
-    }
-    finally { $pipeline.Dispose() }
-}
+$global:LASTEXITCODE = 0
