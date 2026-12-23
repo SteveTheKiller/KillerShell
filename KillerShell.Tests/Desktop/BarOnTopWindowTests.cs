@@ -40,6 +40,21 @@ public static class BarOnTopScenario
         WithBar(bar => ShowsWithTheKeyboardOnIt(bar, screen));
         WithBar(bar => StaysOnTop(bar, screen));
         WithDesktop(() => WithBar(StaysInFrontOfTheDesktop));
+        StopsListening();
+    }
+
+    /// <summary>A call from Windows while the taskbar's process ends is a crash.</summary>
+    private static void StopsListening()
+    {
+        int looks = 0;
+        void AnotherWindowInFront() { NotifyWinEvent(3, GetDesktopWindow(), 0, 0); Pump(600); }   // EVENT_SYSTEM_FOREGROUND
+        BarOrder.Start(() => looks++);
+        AnotherWindowInFront();
+        Assert.NotEqual(0, looks);
+        BarOrder.Stop();
+        looks = 0;
+        AnotherWindowInFront();
+        Assert.Equal(0, looks);
     }
 
     /// <summary>On some PCs a bar that went to the back can't get above the other windows again: Windows takes the call and
@@ -156,4 +171,6 @@ public static class BarOnTopScenario
     }
 
     [DllImport("user32.dll")] private static extern bool ShowWindow(IntPtr window, int how);
+    [DllImport("user32.dll")] private static extern void NotifyWinEvent(int what, IntPtr window, int item, int child);
+    [DllImport("user32.dll")] private static extern IntPtr GetDesktopWindow();
 }

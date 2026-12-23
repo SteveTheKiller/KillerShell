@@ -34,9 +34,28 @@ namespace KillerShell.Desktop
             if (_front == IntPtr.Zero)
             {
                 _front = SetWinEventHook(Foreground, Foreground, IntPtr.Zero, Seen, 0, 0, 0);
-                Again.Tick += (_, _) => { Again.Stop(); _look(); };
+                Again.Tick += SecondLook;
             }
             FollowExplorer();
+        }
+
+        private static void SecondLook(object? sender, EventArgs e)
+        {
+            Again.Stop();
+            _look?.Invoke();
+        }
+
+        /// <summary>Before the process ends. .NET still answers Windows' messages while it shuts down, and a call to code that
+        /// is no longer there then ends as a crash.</summary>
+        internal static void Stop()
+        {
+            foreach (var hook in new[] { _front, _show, _order, _move })
+                if (hook != IntPtr.Zero) UnhookWinEvent(hook);
+            _front = _show = _order = _move = IntPtr.Zero;
+            _thread = 0;
+            _look = null;
+            Again.Stop();
+            Again.Tick -= SecondLook;
         }
 
         /// <summary>Again after Explorer restarts, because only its taskbar's thread is listened to. Everything on the

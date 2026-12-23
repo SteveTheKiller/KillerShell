@@ -62,6 +62,7 @@ namespace KillerShell.Desktop
                 WindowsTaskbarWindows.LookAgain();
                 foreach (var bar in Open) bar.StayOnTop();
             });
+            app.Exit += (_, _) => StopListening();
 
             // Pressed again, the shortcut moves to the next bar.
             BarShortcut.Claim();
@@ -72,6 +73,15 @@ namespace KillerShell.Desktop
                 Open[(current + 1) % Open.Count].TakeKeyboard();
                 handled = true;
             };
+        }
+
+        /// <summary>Everything Windows calls here for stops, or it still calls while the process ends (BarOrder.Stop).</summary>
+        private static void StopListening()
+        {
+            BarOrder.Stop();
+            Desks.StopListening();
+            _keys.Listen(false, false, false, false, false);
+            _windows.Dispose();
         }
 
         private static string? Read(string name) => BarAccent.Read(name, App.GetSetting);
