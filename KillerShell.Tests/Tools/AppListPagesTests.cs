@@ -139,7 +139,7 @@ public static class AppListPagesScenario
             Views.Save((FrameworkElement)dialog.Content, name + "-narrow");
             // Every column fits the narrowest window, the boxes in the first one whole.
             if (name == "startup")
-                Assert.True(table.Columns.Sum(column => column.ActualWidth) <= table.ActualWidth && table.Columns[0].ActualWidth >= 64,
+                Assert.True(table.Columns.Where(column => column.Visibility == Visibility.Visible).Sum(column => column.ActualWidth) <= table.ActualWidth && table.Columns[0].ActualWidth >= 64,
                     $"{string.Join(", ", table.Columns.Select(column => column.ActualWidth))} in {table.ActualWidth}");
             dialog.Width = 1000;
             Views.Pump(200);

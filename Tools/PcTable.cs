@@ -1,8 +1,10 @@
+using System;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Threading;
 using KillerShell.Services;
 
 namespace KillerShell.Tools
@@ -31,8 +33,47 @@ namespace KillerShell.Tools
             return table;
         }
 
-        /// <summary>A program's icon and name.</summary>
-        internal static FrameworkElementFactory Program(string iconPath, string namePath, string tipPath)
+        /// <summary>Names come first: in a table narrower than <paramref name="roomy"/>, <paramref name="others"/> give their room to
+        /// the names, and <paramref name="both"/> is the name's cell with what they said on a line under it.</summary>
+        internal static void NamesFirst(DataGrid table, DataGridTemplateColumn name, FrameworkElementFactory both, double roomy, params DataGridColumn[] others)
+        {
+            var alone = name.CellTemplate;
+            var together = new DataTemplate { VisualTree = both };
+            var share = name.Width;
+            table.SizeChanged += (_, e) =>
+            {
+                bool wide = e.NewSize.Width >= roomy;
+                var wanted = wide ? alone : together;
+                if (name.CellTemplate == wanted) return;
+                name.CellTemplate = wanted;
+                table.RowHeight = wide ? 30 : 42;
+                foreach (var other in others) other.Visibility = wide ? Visibility.Visible : Visibility.Collapsed;
+                // When the table got narrower, WPF takes the difference off the columns a moment later, though the others gave more
+                // than that already, and the name is left at its least width. So it gets its share again after that.
+                table.Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    name.Width = name.MinWidth;
+                    name.Width = share;
+                }), DispatcherPriority.Input);
+            };
+        }
+
+        /// <summary>Makes a cell's text the smaller line under a name. It is in the row's own color, so it still reads on a selected
+        /// row in every theme, and takes no room when there is nothing to say.</summary>
+        internal static FrameworkElementFactory Under(FrameworkElementFactory text, string path)
+        {
+            var empty = new DataTrigger { Binding = new Binding(path), Value = "" };
+            empty.Setters.Add(new Setter(UIElement.VisibilityProperty, Visibility.Collapsed));
+            var style = new Style(typeof(TextBlock));
+            style.Triggers.Add(empty);
+            text.SetValue(FrameworkElement.StyleProperty, style);
+            text.SetValue(TextBlock.FontSizeProperty, 11.0);
+            text.SetValue(UIElement.OpacityProperty, 0.8);
+            return text;
+        }
+
+        /// <summary>A program's icon and name, with <paramref name="under"/> on a second line.</summary>
+        internal static FrameworkElementFactory Program(string iconPath, string namePath, string tipPath, FrameworkElementFactory? under = null)
         {
             var icon = new FrameworkElementFactory(typeof(Image));
             icon.SetBinding(Image.SourceProperty, new Binding(iconPath));
@@ -44,7 +85,15 @@ namespace KillerShell.Tools
             var both = new FrameworkElementFactory(typeof(DockPanel));
             both.SetBinding(FrameworkElement.ToolTipProperty, new Binding(tipPath));
             both.AppendChild(icon);
-            both.AppendChild(Text(namePath));
+            if (under == null) both.AppendChild(Text(namePath));
+            else
+            {
+                var lines = new FrameworkElementFactory(typeof(StackPanel));
+                lines.SetValue(FrameworkElement.VerticalAlignmentProperty, VerticalAlignment.Center);
+                lines.AppendChild(Text(namePath));
+                lines.AppendChild(under);
+                both.AppendChild(lines);
+            }
             return both;
         }
 

@@ -93,6 +93,10 @@ namespace KillerShell.Tools
             table.Columns.Add(PcTable.Column("Str_Pc_Version", PcTable.Text(nameof(Row.Version), tip: true), nameof(Row.Version), new DataGridLength(1, DataGridLengthUnitType.Star), least: 64));
             table.Columns.Add(PcTable.Column("Str_StRpt_Size", PcTable.Text(nameof(Row.Size)), nameof(Row.Bytes), new DataGridLength(80), least: 64));
             table.Columns.Add(PcTable.Column("Str_Pc_InstalledOn", PcTable.Text(nameof(Row.Day)), nameof(Row.When), new DataGridLength(96), least: 80));
+            // At 690 five columns leave a name about 35 letters. The window opens with less than that.
+            PcTable.NamesFirst(table, (DataGridTemplateColumn)table.Columns[0],
+                PcTable.Program(nameof(Row.Icon), nameof(Row.Name), nameof(Row.Name), PcTable.Under(PcTable.Text(nameof(Row.Maker), ours: true, tip: true), nameof(Row.Maker))),
+                690, table.Columns[1], table.Columns[2]);
             table.SelectionChanged += (_, _) => _uninstall.IsEnabled = table.SelectedItem is Row;
             table.PreviewKeyDown += (_, e) =>
             {
@@ -110,6 +114,8 @@ namespace KillerShell.Tools
             public string Name => Program.Name;
             public string Publisher => Program.Publisher;
             public string Version => Program.Version;
+            /// <summary>The publisher and the version, for the line under the name.</summary>
+            public string Maker => string.Join(" · ", new[] { Publisher, Version }.Where(part => part.Length > 0).Select(BidiText.Isolate));
             public long Bytes => Program.Size;
             public string Size => Program.Size > 0 ? StorageAnalysisLogic.FormatSize(Program.Size) : "";
             public DateTime When => Program.Installed ?? DateTime.MinValue;

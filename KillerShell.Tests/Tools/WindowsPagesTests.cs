@@ -129,11 +129,17 @@ public static class WindowsPagesScenario
         Open("installed", () => MenuBarTabBlendScenario.Descendants<DataGrid>(page).Any() && Table().Items.Count == 4);
         Assert.False(Find<Button>(page, "UninstallProgram")!.IsEnabled);
 
-        // A sorted list stays sorted, arrow included, and the next click on its header turns it around.
+        // A sorted list stays sorted, arrow included, and the next click on its header turns it around. The version has a header only in a wide window.
+        double usual = dialog.Width;
+        dialog.Width = 1100;
+        Views.Pump(200);
         Sort(2);
         Find<TextBox>(page, "FindInstalled")!.Text = "northwind";
         Assert.Equal(("Northwind Player, Northwind Reader", System.ComponentModel.ListSortDirection.Ascending), (Names(), Table().Columns[2].SortDirection));
         Sort(2);
+        Assert.Equal("Northwind Reader, Northwind Player", Names());
+        dialog.Width = usual;
+        Views.Pump(200);
         Assert.Equal("Northwind Reader, Northwind Player", Names());
         Sort(0);
         Assert.Equal("Northwind Player, Northwind Reader", Names());

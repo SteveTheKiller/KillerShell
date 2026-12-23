@@ -17,7 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
 ### Changed
-- The Settings window opens a quarter narrower. Once you resize it, it opens at your size.
+- The Settings window opens a quarter narrower. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 
 ### Added
