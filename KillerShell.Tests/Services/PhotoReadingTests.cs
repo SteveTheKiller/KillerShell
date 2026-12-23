@@ -153,6 +153,61 @@ public sealed class PhotoReadingTests
         finally { File.Delete(file); }
     }
 
+    /// <summary>Photos used to be read by the interface thread as their rows scrolled in, so a folder of them stood still
+    /// for seconds.</summary>
+    [Fact]
+    public void ARowThatScrollsInShowsAnIconUntilItsPhotoIsRead()
+    {
+        string first = PhotoFile(), second = PhotoFile();
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                var row = new Image();
+                VisualTreeHelper.SetRootDpi(row, new DpiScale(1, 1));
+                TileArt.SetSize(row, 64);
+                var icon = IconCache.For("missing.png", 64);
+                TileArt.SetPath(row, first);
+                Assert.Same(icon, row.Source);
+
+                // The row is handed another file before the first one is ready, and only the last one may show.
+                TileArt.SetPath(row, second);
+                Assert.Same(icon, row.Source);
+                var until = DateTime.UtcNow.AddSeconds(10);
+                while (ReferenceEquals(row.Source, icon) && DateTime.UtcNow < until)
+                    Dispatcher.CurrentDispatcher.Invoke(() => Thread.Sleep(5), DispatcherPriority.Background);
+                Assert.Same(IconCache.For(second, 64), row.Source);
+                Dispatcher.CurrentDispatcher.Invoke(() => { }, DispatcherPriority.Background);
+                Assert.Same(IconCache.For(second, 64), row.Source);
+
+                // One that has been read shows at once.
+                var again = new Image();
+                VisualTreeHelper.SetRootDpi(again, new DpiScale(1, 1));
+                TileArt.SetSize(again, 64);
+                TileArt.SetPath(again, second);
+                Assert.Same(row.Source, again.Source);
+            }
+            catch (Exception error) { failure = error; }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        File.Delete(first);
+        File.Delete(second);
+        if (failure != null) throw new Xunit.Sdk.XunitException(failure.ToString());
+    }
+
+    private static string PhotoFile()
+    {
+        string file = Path.Combine(Path.GetTempPath(), "ks-photo-" + Guid.NewGuid().ToString("N") + ".png");
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(Picture(300)));
+        using var to = File.Create(file);
+        encoder.Save(to);
+        return file;
+    }
+
     [Fact]
     public void ThePictureIsReadOncePerScaleAndALateAnswerIsDropped()
     {

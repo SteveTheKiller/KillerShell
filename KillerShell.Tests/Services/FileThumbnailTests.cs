@@ -174,7 +174,7 @@ public sealed class FileThumbnailTests : IDisposable
         VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
         TileArt.SetSize(tile, 100);
         TileArt.SetPath(tile, file);
-        Assert.Equal(100, Wide(tile));
+        PumpUntil(() => Wide(tile) == 100);
 
         VisualTreeHelper.SetRootDpi(tile, new DpiScale(1.5, 1.5));
         Assert.Equal(100, Wide(tile));
@@ -195,8 +195,9 @@ public sealed class FileThumbnailTests : IDisposable
         TileArt.SetPath(tile, first);
         TileArt.SetSize(tile, 200);
         TileArt.SetPath(tile, second);
-        var shown = tile.Source;
-        Assert.Equal(200, Wide(tile));
+        PumpUntil(() => Wide(tile) == 200);
+        var shown = IconCache.For(second, 200);
+        Assert.Same(shown, tile.Source);
 
         var clock = Stopwatch.StartNew();
         PumpUntil(() => clock.ElapsedMilliseconds > 500);
@@ -212,6 +213,7 @@ public sealed class FileThumbnailTests : IDisposable
         VisualTreeHelper.SetRootDpi(tile, new DpiScale(1, 1));
         TileArt.SetSize(tile, 100);
         TileArt.SetPath(tile, file);
+        PumpUntil(() => Wide(tile) == 100);
         var shown = tile.Source;
         File.Delete(file);   // read again, it could only be its type's icon
 

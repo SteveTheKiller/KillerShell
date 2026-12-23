@@ -407,9 +407,13 @@ namespace KillerShell.Services
         }
 
         /// <summary>True when For() would have to read this photo from disk first.</summary>
-        internal static bool NeedsReading(string filePath, int px, bool isDirectory)
-            => IsPhoto(filePath, isDirectory) && !MainWindow.DemoMode && !CloudFiles.IsOnlineOnly(filePath)
-            && Written(filePath) is { } written && !Photos.TryGet(filePath, PhotoPixels(px), written, out _);
+        internal static bool NeedsReading(string filePath, int px, bool isDirectory, out long written)
+        {
+            written = 0;
+            if (!IsPhoto(filePath, isDirectory) || MainWindow.DemoMode || CloudFiles.IsOnlineOnly(filePath) || Written(filePath) is not { } when) return false;
+            written = when;
+            return !Photos.TryGet(filePath, PhotoPixels(px), when, out _);
+        }
 
         /// <summary>Reads a photo so that For() has it ready. Safe on any thread.</summary>
         internal static void ReadPhoto(string filePath, int px) => ImageThumbnail(filePath, PhotoPixels(px));
@@ -417,11 +421,10 @@ namespace KillerShell.Services
         /// <summary>What to show while a file's picture is being read: the photo at a size already read, or the
         /// type's icon. It never reads the photo itself.</summary>
         internal static ImageSource? StandIn(string filePath, int px, bool isDirectory = false)
-        {
-            if (!NeedsReading(filePath, px, isDirectory)) return For(filePath, px, isDirectory);
-            return (Written(filePath) is { } written ? Photos.Largest(filePath, written) : null)
-                ?? For("x" + Path.GetExtension(filePath), px);   // no such file, so only its type's icon
-        }
+            => NeedsReading(filePath, px, isDirectory, out long written) ? StandIn(filePath, px, 0, written) : For(filePath, px, isDirectory);
+
+        internal static ImageSource? StandIn(string filePath, int px, int size, long written)
+            => Photos.Largest(filePath, written) ?? For("x" + Path.GetExtension(filePath), px, size: size);   // no such file, so only its type's icon
 
         private static int ShilFor(int px)
             => px <= 32 ? SHIL_LARGE

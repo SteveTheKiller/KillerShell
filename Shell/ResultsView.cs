@@ -493,26 +493,45 @@ namespace KillerShell.Shell
         /// <summary>The screen pixels a tile of this size covers on its monitor.</summary>
         private static int Pixels(Image img, int size) => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX);
 
+        // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
+        // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this
+        // follows a theme switch on its own - a hard-coded effect here would not.
         private static void ShowIcon(Image img, string path, int size)
         {
             int px = Pixels(img, size);
-            img.Source = Services.IconCache.For(path, px, GetIsDirectory(img), size);
+            Draw(img, Services.IconCache.For(path, px, GetIsDirectory(img), size), px, size);
+            if (!GetOnlineOnly(img) && Services.IconCache.IsPhoto(path, GetIsDirectory(img)))
+                img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
+            else
+                img.ClearValue(UIElement.EffectProperty);
+        }
+
+        private static void Draw(Image img, ImageSource? picture, int px, int size)
+        {
+            img.Source = picture;
             // Smoothing smears 98SE's 16px art, so a row draws it as the folder tree does, and a larger row where the pixels fit.
-            bool pixels = Services.IconCache.IsSmallArt(img.Source) && (size == 16 || px % 16 == 0);
+            bool pixels = Services.IconCache.IsSmallArt(picture) && (size == 16 || px % 16 == 0);
             RenderOptions.SetBitmapScalingMode(img, pixels ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality);
         }
 
-        /// <summary>A photo being read again for a tile that already shows it.</summary>
+        /// <summary>A photo being read for a tile.</summary>
         private sealed class Reading { internal volatile bool Dropped; }
 
         private static readonly DependencyProperty ReadingProperty =
             DependencyProperty.RegisterAttached("Reading", typeof(Reading), typeof(TileArt));
 
-        /// <summary>Another size of the file already shown. A photo keeps the one it has until the new one has been read.</summary>
-        private static void Resize(Image img, string path, int size)
+        /// <summary>A photo that hasn't been read at this size is read in the background, because a large one takes long
+        /// enough to hold up scrolling. Until then the tile keeps the size it has of the same photo, or shows its type's
+        /// icon. A tile that has been handed another file by then drops it.</summary>
+        private static void ShowPicture(Image img, string path, int size, bool sameFile)
         {
             int px = Pixels(img, size);
-            if (img.Source == null || !Services.IconCache.NeedsReading(path, px, GetIsDirectory(img))) { ShowIcon(img, path, size); return; }
+            if (!Services.IconCache.NeedsReading(path, px, GetIsDirectory(img), out long written)) { ShowIcon(img, path, size); return; }
+            if (!sameFile || img.Source == null)
+            {
+                Draw(img, Services.IconCache.StandIn(path, px, size, written), px, size);
+                img.ClearValue(UIElement.EffectProperty);
+            }
             var reading = new Reading();
             img.SetValue(ReadingProperty, reading);
             System.Threading.Tasks.Task.Run(() =>
@@ -539,7 +558,7 @@ namespace KillerShell.Shell
             if (string.IsNullOrEmpty(path) || size <= 0) return;
             StopWaiting(img);
             if (Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)) ShowThumbnail(img, path!, size);
-            else Resize(img, path!, size);
+            else ShowPicture(img, path!, size, sameFile: true);
         }
 
         private static void StopWaiting(Image img)
@@ -563,19 +582,9 @@ namespace KillerShell.Shell
 
             if (string.IsNullOrEmpty(path) || size <= 0) { img.Source = null; img.Effect = null; return; }
 
-            // Synchronous and cheap: the shell icon is cached per extension and per size, so a
-            // screen of tiles costs a handful of shell calls no matter how many results there are.
-            // A photo is read here the first time, and in the background when only its size changes.
-            if (e.Property == SizeProperty) Resize(img, path!, size);
-            else ShowIcon(img, path!, size);
-
-            // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
-            // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this
-            // follows a theme switch on its own - a hard-coded effect here would not.
-            if (!GetOnlineOnly(img) && Services.IconCache.IsPhoto(path!, GetIsDirectory(img)))
-                img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
-            else
-                img.ClearValue(UIElement.EffectProperty);
+            // Cheap: the shell icon is cached per extension and per size, so a screen of tiles
+            // costs a handful of shell calls no matter how many results there are.
+            ShowPicture(img, path!, size, sameFile: e.Property == SizeProperty);
 
             if (Services.FileThumbnails.Wanted(path!, GetIsDirectory(img), size)) ShowThumbnail(img, path!, size);
         }
