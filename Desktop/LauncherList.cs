@@ -51,6 +51,11 @@ namespace KillerShell.Desktop
         internal const string PinsSetting = "LauncherPins", RecentSetting = "LauncherRecent";
 
         private const int MostRecent = 5, MostFound = 12;
+        private static readonly string[] FamilyNames = ["Killendar", "KillerBench", "KillerMCP", "KillerNotes", "KillerPDF", "KillerScan", "KillerShot"];
+
+        /// <summary>The other Killer apps among these. One that is installed twice, as from the Store too, counts once.</summary>
+        internal static IReadOnlyList<InstalledApp> Family(IReadOnlyList<InstalledApp> apps)
+            => [.. FamilyNames.Select(name => apps.FirstOrDefault(app => app.Name == name)).OfType<InstalledApp>()];
 
         /// <summary>What was used last, then every app under its first letter.</summary>
         internal static IReadOnlyList<LauncherRow> All(IReadOnlyList<InstalledApp> apps, IReadOnlyList<string> recent, string recentHeading = "")

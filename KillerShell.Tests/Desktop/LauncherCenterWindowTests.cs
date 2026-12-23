@@ -28,6 +28,64 @@ public sealed class LauncherCenterWindowTests
     [Fact]
     public Task TheMenuInTheMiddleFitsWhatIsInIt()
         => RuntimeComponentProcess.Run(nameof(LauncherFitScenario), 240000);
+
+    [Fact]
+    public Task TheOtherKillerAppsHaveAGroupOfTheirOwn()
+        => RuntimeComponentProcess.Run(nameof(LauncherFamilyScenario), 120000);
+}
+
+/// <summary>The Killer apps that are installed, in the middle of the screen and beside the bar.</summary>
+public static class LauncherFamilyScenario
+{
+    private static readonly string[] Names = ["Killendar", "KillerBench", "KillerMCP", "KillerNotes", "KillerPDF", "KillerScan", "KillerShot"];
+
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        ThemeManager.Apply(Theme.Dark);
+        var main = DesktopNative.Screens().First(one => one.IsMain);
+        // For pictures with the right icons, put them in the evidence folder's icons folder, as KillerPDF.ico and so on.
+        string icons = Path.Combine(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is { Length: > 0 } evidence ? evidence : Path.GetTempPath(), "icons");
+        InstalledApp App(string name) => new(name, name, File.Exists(Path.Combine(icons, name + ".ico")) ? Path.Combine(icons, name + ".ico") : Path.Combine(Environment.SystemDirectory, "notepad.exe"));
+        foreach (int count in new[] { 0, 1, 4, 7 })
+        {
+            InstalledApp[] apps = [App("Notepad"), App("Paint"), App("KillerShell"), .. Names.Take(count).Select(App)];
+            var settings = new Dictionary<string, string?>
+            {
+                [KillerSearch.PlaceSetting] = KillerSearch.Center,
+                [LauncherList.PinsSetting] = TaskPins.Save([new TaskApp("Notepad", "Notepad", ""), new TaskApp("Paint", "Paint", "")]),
+            };
+            var center = new Launcher(new InstalledApps(apps), key => settings.TryGetValue(key, out var value) ? value : null, (key, value) => settings[key] = value, new LauncherSources(() => [], () => [], _ => []));
+            try
+            {
+                LauncherCenterScenario.Open(center, main.Bounds);
+                Views.Save(LauncherCenterScenario.Root(center), $"family-center-{count}");
+                Check(center, count, across: Math.Max(1, count));
+            }
+            finally { center.Leave(); }
+            LauncherScenario.Open(main, new BarShape(BarEdge.Bottom, 40), (_, beside) =>
+            {
+                Views.Pump(500);
+                Views.Save(LauncherCenterScenario.Root(beside), $"family-bar-{count}");
+                Check(beside, count, across: 3);
+            }, apps);
+        }
+    }
+
+    private static void Check(Launcher launcher, int count, int across)
+    {
+        var tiles = LauncherCenterScenario.Inside<Button>(launcher).Where(button => AutomationProperties.GetAutomationId(button) == "LauncherKiller").ToList();
+        Assert.Equal(Names.Take(count), tiles.Select(AutomationProperties.GetName));
+        Assert.Equal(count > 0, LauncherCenterScenario.Inside<TextBlock>(launcher).Any(text => text.Text == "Killer Tools"));
+        Assert.Equal((count + across - 1) / across, tiles.Select(tile => tile.TranslatePoint(new Point(), launcher).Y).Distinct().Count());
+        foreach (var name in tiles.SelectMany(LauncherCenterScenario.Inside<TextBlock>).Where(text => text.Text.Contains("Kill")))
+        {
+            var whole = new TextBlock { Text = name.Text, FontSize = name.FontSize, FontWeight = name.FontWeight, FontFamily = name.FontFamily };
+            whole.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            Assert.True(whole.DesiredSize.Width <= name.ActualWidth + 1, $"The name {name.Text} is cut off.");
+        }
+    }
 }
 
 /// <summary>The menu in the middle of the screen around few and many windows, pins and recent files: nothing in it stands

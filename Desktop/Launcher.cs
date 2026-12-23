@@ -154,8 +154,8 @@ namespace KillerShell.Desktop
                 Background = Brushes.Transparent;
                 _root.Margin = new Thickness(Shade);
                 _root.Effect = new DropShadowEffect { BlurRadius = 16, ShadowDepth = 3, Direction = 270, Opacity = 0.55, Color = Colors.Black };
-                layers.SizeChanged += (_, _) => ClipCorners(layers);
             }
+            layers.SizeChanged += (_, _) => ClipCorners(layers);
 
             PreviewKeyDown += (_, e) => e.Handled = Press(e);
             PreviewTextInput += (_, e) =>
@@ -207,7 +207,11 @@ namespace KillerShell.Desktop
             return (window, room);
         }
 
-        private double Radius => TryFindResource("FlyoutCornerRadius") is CornerRadius r ? r.TopLeft : 0;
+        private double Radius => TryFindResource("FlyoutCornerRadius") is CornerRadius r ? CornerFor(r.TopLeft) : 0;
+
+        /// <summary>The corner Windows gives a window. The theme only says whether there is one, because its own is for
+        /// small cards, and on something as big as the menu that looks square.</summary>
+        internal static double CornerFor(double theme) => theme > 0 ? 8 : 0;
 
         private void ClipCorners(FrameworkElement layers)
         {
@@ -294,7 +298,7 @@ namespace KillerShell.Desktop
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
             _scale = DesktopNative.ScaleOf(_handle);
-            DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
+            DwmChrome.SetRoundedCorners(this, Radius > 0);
             ShowPanes();
             Fill();
         }
@@ -302,12 +306,9 @@ namespace KillerShell.Desktop
         /// <summary>Shows the menu in its place with the keyboard in the search box, sliding in from an edge.</summary>
         private void Appear(DesktopNative.Rect place, DesktopNative.Rect free, BarEdge from)
         {
-            if (_ownFrame)
-            {
-                // Corners follow the theme.
-                _root.CornerRadius = new CornerRadius(Radius);
-                if (_root.Child is FrameworkElement layers) ClipCorners(layers);
-            }
+            // Also where Windows cuts the corners, or the edge would stop short of each one.
+            _root.CornerRadius = new CornerRadius(Radius);
+            if (_root.Child is FrameworkElement layers) ClipCorners(layers);
             Settle(place, free);
             IsUp = true;
             DesktopNative.GiveKeyboardTo(_handle);
@@ -489,7 +490,8 @@ namespace KillerShell.Desktop
             _right.Children.Clear();
             var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
                 .Select(pin => _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
-            if (_center) ShowWindowTiles(pins.Count);
+            var family = LauncherList.Family(_apps.Now);
+            if (_center) ShowWindowTiles(pins.Count, family.Count);
             var pinned = Group("Str_Launcher_Pinned");
             if (pins.Count == 0)
             {
@@ -499,33 +501,39 @@ namespace KillerShell.Desktop
                 pinned.Children.Add(hint);
             }
             else
-                pinned.Children.Add(Grid(pins.Select(app =>
-                {
-                    var picture = new Image { Width = TileIcon, Height = TileIcon };
-                    RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
-                    FindIcon(app, TileIcon, icon => picture.Source = icon);
-                    var tile = Tile("LauncherPin", picture, app.Name, () => Open(new LauncherRow(app.Name, app)));
-                    tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
-                    tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
-                    tile.PreviewMouseMove += (_, e) => DragOut(e);
-                    tile.PreviewMouseLeftButtonUp += (_, e) => { e.Handled = _dragged; _pressedApp = null; _dragged = false; };
-                    tile.KeyDown += (_, e) =>
-                    {
-                        if (e.Key != Key.Apps) return;
-                        OpenCard(app, tile, keyboard: true, new Rect(tile.ActualWidth / 2, tile.ActualHeight / 2, 0, 0));
-                        e.Handled = true;
-                    };
-                    return tile;
-                })));
+                pinned.Children.Add(Grid(pins.Select(app => AppTile("LauncherPin", app))));
+            if (_center) ShowFileTiles();
+            if (family.Count > 0)
+            {
+                _right.Children.Add(Heading("Killer Tools"));
+                var others = Grid(family.Select(app => AppTile("LauncherKiller", app)));
+                if (_center) others.Columns = Math.Max(family.Count, _shares.Sum());   // one row, under the columns above it
+                _right.Children.Add(others);
+            }
             if (_center)
             {
-                ShowFileTiles();
                 Refit();
                 return;   // the tools are along the top, and typing finds them
             }
             _right.Children.Add(Heading("KillerShell"));
             _right.Children.Add(Grid(_tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))
                 .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
+        }
+
+        private Button AppTile(string id, InstalledApp app)
+        {
+            var tile = PictureTile(id, app.Name, picture => FindIcon(app, TileIcon, icon => picture.Source = icon), () => Open(new LauncherRow(app.Name, app)));
+            tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
+            tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
+            tile.PreviewMouseMove += (_, e) => DragOut(e);
+            tile.PreviewMouseLeftButtonUp += (_, e) => { e.Handled = _dragged; _pressedApp = null; _dragged = false; };
+            tile.KeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Apps) return;
+                OpenCard(app, tile, keyboard: true, new Rect(tile.ActualWidth / 2, tile.ActualHeight / 2, 0, 0));
+                e.Handled = true;
+            };
+            return tile;
         }
 
         // An app held under the pointer, ready to drag onto the bar, and whether it went.

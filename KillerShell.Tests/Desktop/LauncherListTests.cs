@@ -46,6 +46,16 @@ public sealed class LauncherListTests
     }
 
     [Fact]
+    public void TheOtherKillerAppsAreFoundOnceEachAndNothingThatOnlySoundsLikeOne()
+    {
+        InstalledApp App(string name, string id) => new(id, name, @"C:\Contoso\" + id + ".exe");
+        InstalledApp notes = App("KillerNotes", "notes"), calendar = App("Killendar", "calendar"), pdf = App("KillerPDF", "pdf"), fromStore = App("KillerPDF", "store");
+        Assert.Equal([calendar, notes, pdf], LauncherList.Family(
+            [Word, pdf, App("KILL KNIGHT", "game"), notes, App("KillerShell", "this"), App("KillerPDF Help", "help"), App("Killer Control Center", "network"), fromStore, calendar]));
+        Assert.Empty(LauncherList.Family(Apps));
+    }
+
+    [Fact]
     public void ProgramsComeBeforeTheirManualsAndWebPages()
     {
         var found = Find("word");

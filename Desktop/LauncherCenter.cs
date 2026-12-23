@@ -182,7 +182,7 @@ namespace KillerShell.Desktop
         // ── The tiles ───────────────────────────────────────────────────────────────────────────
 
         /// <summary>Shares the width among the groups with something in them, side by side, and then shows the first one.</summary>
-        private void ShowWindowTiles(int pins)
+        private void ShowWindowTiles(int pins, int family)
         {
             var windows = _sources.Windows?.Invoke() ?? [];
             // The words that stand in for pins take the room of two tiles.
@@ -194,7 +194,7 @@ namespace KillerShell.Desktop
             groups = [.. groups.Where(group => group.Tiles > 0)];
             double room = KillerSearch.Place(_screen, _scale, 0).Width / _scale - TileEdges;
             _shares = KillerSearch.Share([.. groups.Select(group => group.Tiles)], [.. groups.Select(group => Math.Max(group.Least, HeadingTiles(group.Heading)))], (int)(room / TileWidth));
-            _most = _shares.Sum() * WidestTile + TileEdges;
+            _most = Math.Max(_shares.Sum() * WidestTile, family * TileWidth) + TileEdges;
             _groups = new Grid();
             foreach (int share in _shares) _groups.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });
             _right.Children.Add(_groups);

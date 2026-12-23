@@ -304,9 +304,9 @@ public static class LauncherScenario
         Settings.Clear();
     }
 
-    private static void Open(DesktopNative.Screen screen, BarShape shape, Action<BarWindow, Launcher> check)
+    internal static void Open(DesktopNative.Screen screen, BarShape shape, Action<BarWindow, Launcher> check, InstalledApp[]? apps = null)
     {
-        var launcher = new Launcher(new InstalledApps(Apps), key => Settings.TryGetValue(key, out var value) ? value : null, (key, value) => Settings[key] = value);
+        var launcher = new Launcher(new InstalledApps(apps ?? Apps), key => Settings.TryGetValue(key, out var value) ? value : null, (key, value) => Settings[key] = value);
         var bar = new BarWindow(screen, shape, new WindowIcons(), new TrayStatus(SoundState.None, new NetworkState(NetworkKind.None, false, ""), null), launcher, (_, _, _) => { });
         bar.Show();
         try

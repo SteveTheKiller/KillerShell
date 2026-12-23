@@ -15,6 +15,12 @@ public sealed class LauncherFrameTests
     public void TheMenuDrawsItsOwnFrameWhenWindowsWillNot(bool graphicsHardware, bool windows11, bool drawsOwn)
         => Assert.Equal(drawsOwn, Launcher.DrawsOwnFrame(graphicsHardware, windows11));
 
+    // As round as Windows makes a window, unless the theme's corners are square.
+    [Theory]
+    [InlineData(4, 8)]
+    [InlineData(0, 0)]
+    public void TheMenusCornersAreAsRoundAsAWindows(double theme, double corner) => Assert.Equal(corner, Launcher.CornerFor(theme));
+
     // The shadow's room around the menu stops at the screen's edges, and the menu stays where it was.
     [Fact]
     public void TheShadowsRoomStaysOnTheMenusScreen()
