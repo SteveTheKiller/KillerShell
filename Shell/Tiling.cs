@@ -370,7 +370,10 @@ namespace KillerShell.Shell
             // Only who touches which side matters here, so any large area answers it, laid out or not.
             const double across = 10000;
             foreach (var pair in PaneHost.Tree.Arrange(new Rect(0, 0, across, across), _ => default, PaneTiles.Gap).Panes)
+            {
                 SetPaneMargin(pair.Key, pair.Value.Left < 0.5 ? outerLeft : 0, pair.Value.Right > across - 0.5 ? outerRight : 0);
+                pair.Key.RoomAbove = pair.Value.Top < 0.5 ? _gapAbovePanes : 0;   // TitleTabs.cs
+            }
         }
 
         // The window-edge inset comes from PaneOuterMargin's right: 4 by default, the family gutter, and 0 on 98SE,

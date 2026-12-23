@@ -104,7 +104,7 @@ namespace KillerShell.Shell
             var drop = DropAt(p, e);
             var strip = e.GetPosition(p.TabStrip);
             var band = e.GetPosition(p.TabBar);
-            bool onStrip = band.X >= 0 && band.X <= p.TabBar.ActualWidth && band.Y >= 0 && band.Y <= p.TabBar.ActualHeight;
+            bool onStrip = band.X >= 0 && band.X <= p.TabBar.ActualWidth && p.OnStripRow(band.Y);
             EndOverflowDrag();
 
             if (drop != null)

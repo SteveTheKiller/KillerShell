@@ -26,6 +26,7 @@ namespace KillerShell.Shell
 
         private readonly Dictionary<FilePane, (double Left, double Right)> _titleTabs = [];
         private double _titleTabsRise;
+        private double _gapAbovePanes;   // compact mode's, 0 under a title bar
         private bool _titleTabsFlat;
         private (double Title, double Footer) _titleTabsAway;
 
@@ -64,13 +65,15 @@ namespace KillerShell.Shell
             _titleTabsFlat = FlatChrome;
             _titleTabsAway = away;
 
+            // With the title bar and the footer gone the panes keep the same gutter at the top and the foot as at the side.
+            double gutter = (TryFindResource("PaneOuterMargin") as Thickness? ?? new Thickness(0, -1, 4, 0)).Right;
+            _gapAbovePanes = gutter * TitleAway;
             if (rise > 0 || FooterAway > 0)
             {
                 var own = TryFindResource("ContentPaneMargin") as Thickness? ?? new Thickness(0);
-                // With the footer gone the panes keep the same gutter at the foot as at the side. As the title bar
-                // slides away the strips in it come down to the top of the window.
-                double foot = (TryFindResource("PaneOuterMargin") as Thickness? ?? new Thickness(0, -1, 4, 0)).Right * FooterAway;
-                PaneHost.Margin = new Thickness(own.Left, rise > 0 ? -rise * (1 - TitleAway) : own.Top, own.Right, own.Bottom + foot);
+                // As the title bar slides away the strips in it come down to the top of the window.
+                PaneHost.Margin = new Thickness(own.Left, (rise > 0 ? -rise * (1 - TitleAway) : own.Top) + _gapAbovePanes,
+                    own.Right, own.Bottom + gutter * FooterAway);
             }
             else PaneHost.SetResourceReference(MarginProperty, "ContentPaneMargin");
             // The tab beside it says what the caption would.

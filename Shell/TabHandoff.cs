@@ -159,8 +159,7 @@ namespace KillerShell.Shell
             var target = Pane;   // Panes.cs - this window's own focused pane
             var stripPt = target.TabStrip.PointFromScreen(screenPt);
 
-            bool onStrip = target.TabBar.Visibility == Visibility.Visible
-                           && stripPt.Y >= 0 && stripPt.Y <= target.TabBar.ActualHeight;
+            bool onStrip = target.TabBar.Visibility == Visibility.Visible && target.OnStripRow(stripPt.Y);
             if (!onStrip) { HideIncomingDropCaret(); return; }
 
             TabDragGhost.Visibility = Visibility.Collapsed;   // caret only - no ghost to show

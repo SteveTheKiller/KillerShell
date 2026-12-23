@@ -37,7 +37,9 @@ namespace KillerShell.Shell
                 if (strip.X >= 0 && strip.X <= source.TabBar.ActualWidth
                     && strip.Y >= -ReorderSlack && strip.Y <= source.TabBar.ActualHeight + ReorderSlack) return null;
             }
-            return DropAt(source, e.GetPosition(PaneHost));
+            // The gap above the panes in compact mode belongs to their top edge.
+            var at = e.GetPosition(PaneHost);
+            return DropAt(source, at.Y < 0 && at.Y >= -_gapAbovePanes ? new Point(at.X, 0) : at);
         }
 
         /// <summary>The same for a point among the panes, with the strip's own reordering out of the picture.</summary>
@@ -175,8 +177,8 @@ namespace KillerShell.Shell
 
         /// <summary>The slot under a point on a strip that is showing, or null off it.</summary>
         private static int? OnStrip(FilePane target, Point strip)
-            => target.TabBar.Visibility == Visibility.Visible && strip.Y >= 0 && strip.Y <= target.TabBar.ActualHeight
-                ? InsertIndexForPoint(target, strip) : null;
+            => target.TabBar.Visibility == Visibility.Visible && target.OnStripRow(strip.Y)
+                ?InsertIndexForPoint(target, strip) : null;
 
         /// <summary>Moves the tabs from <paramref name="slot"/> on along by <paramref name="room"/>, sliding.</summary>
         private void PartStrip(FilePane target, int slot, double room)
@@ -249,7 +251,7 @@ namespace KillerShell.Shell
         internal static int InsertIndexForPoint(FilePane target, Point p)
         {
             if (target.TabBar.Visibility != Visibility.Visible) return target.Tabs.Count;
-            if (p.Y < 0 || p.Y > target.TabBar.ActualHeight) return target.Tabs.Count;
+            if (!target.OnStripRow(p.Y)) return target.Tabs.Count;
 
             // The tabs the strip shows, not all of them: with some in the overflow list, dividing
             // the strip by every tab put the slot several tabs off (OverflowDrag.cs).

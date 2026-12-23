@@ -67,6 +67,8 @@ namespace KillerShell.Shell
             if (_gripPane != null || p.LoneTabGrip.ContextMenu.IsOpen) return;
             bool shown = p.LoneTabGrip.Visibility == Visibility.Visible;
             double fromEdge = TabsAtBottom ? p.ResultsPane.ActualHeight - at.Y : at.Y;
+            // The pointer in the gap above the pane counts as being on its edge (FilePane.RoomAbove).
+            if (fromEdge < 0 && fromEdge >= -1 - p.RoomAbove && !TabsAtBottom) fromEdge = 0;
             // A pane along the window's top edge in compact mode shares it with the window's resize border, where the
             // pointer belongs to Windows and the pane hears nothing. The lip's reach starts below that border.
             double lost = 0;

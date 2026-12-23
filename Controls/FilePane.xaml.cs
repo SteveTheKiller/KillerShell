@@ -70,6 +70,41 @@ namespace KillerShell
                 new ScrollChangedEventHandler(PaneScroller_ScrollChanged), handledEventsToo: true);
         }
 
+        // ---- The gap above the pane in compact mode (Shell/TitleTabs.cs) ----
+
+        private double _roomAbove;
+
+        /// <summary>The gap between this pane and the top of the window, 0 for a pane that isn't along it. The edge of
+        /// the screen stops the pointer there, so the gap answers the mouse as the pane's own top row does: a tab, the
+        /// empty part of the strip, or the edge a lone tab's lip comes out of.</summary>
+        internal double RoomAbove
+        {
+            get => _roomAbove;
+            set
+            {
+                if (_roomAbove == value) return;
+                _roomAbove = value;
+                InvalidateVisual();
+            }
+        }
+
+        /// <summary>Whether a height measured from the top of the tab strip is on the strip, the gap above included.</summary>
+        internal bool OnStripRow(double y) => y >= -_roomAbove && y <= TabBar.ActualHeight;
+
+        protected override void OnRender(DrawingContext drawingContext)
+        {
+            base.OnRender(drawingContext);
+            // Unseen, but the mouse finds only what is drawn.
+            if (_roomAbove > 0) drawingContext.DrawRectangle(Brushes.Transparent, null, new Rect(0, -_roomAbove, ActualWidth, _roomAbove));
+        }
+
+        protected override HitTestResult HitTestCore(PointHitTestParameters hitTestParameters)
+        {
+            Point at = hitTestParameters.HitPoint;
+            return at.Y < 0 && InputHitTest(new Point(at.X, 1)) is Visual under
+                ? new PointHitTestResult(under, at) : base.HitTestCore(hitTestParameters);
+        }
+
         /// <summary>
         /// Lands the pane's left and right edges on whole device pixels under the app scale
         /// (AppScale.cs ScaleHost.LayoutTransform). Layout rounding works in the element's own
