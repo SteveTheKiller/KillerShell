@@ -184,6 +184,7 @@ namespace KillerShell
             // Right-to-left languages turn every window, menu and tooltip around (LayoutDirection.cs).
             Services.LayoutDirection.Install();
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
+            Services.ScrollTips.Register();     // no tooltip opens while its view scrolls
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
             AppMainWindow.PublishGrainTile();   // install and uninstall dialogs open before any main window
 
