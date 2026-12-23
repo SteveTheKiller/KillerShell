@@ -116,6 +116,7 @@ namespace KillerShell.Shell
         private void ApplySort(SearchTab t)
         {
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(t.Results);
+            using var once = view.DeferRefresh();   // or every line that touches the sort below puts all the rows in order again
             view.SortDescriptions.Clear();
             t.SortRun++;
 

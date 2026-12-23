@@ -367,19 +367,19 @@ namespace KillerShell.Shell
                 // Only while a selection is being carried. Every other navigation goes through
                 // untouched, selection changes and all - a move to a new folder SHOULD blank the strip.
                 bool keeping = keptPaths != null;
-                // Clearing the collection collapses the list's extent to nothing, which pins the scroll
-                // offset to the top, so the refill came back at the top or wherever the restored
-                // selection pulled it. Read the offset before the refill and put it back after.
-                var scroller = relisting ? FindDescendant<System.Windows.Controls.ScrollViewer>(pane.ResultsList) : null;
+                // Read the offset before the refill and put it back after, or the refill ends up at the
+                // top or wherever the restored selection pulls it. Another folder starts at the top,
+                // which the list doesn't do by itself: it stays as far down as the last folder was.
+                var scroller = FindDescendant<System.Windows.Controls.ScrollViewer>(pane.ResultsList);
                 double keptX = scroller?.HorizontalOffset ?? 0, keptY = scroller?.VerticalOffset ?? 0;
                 if (keeping) _restoringSelection = true;
                 try
                 {
-                    tab.Results.Clear();
-                    foreach (var e in entries) tab.Results.Add(e);
-
-                    ApplySort(tab);       // Results.cs - folders-first is added there while browsing
-                    ApplyFilter(tab);
+                    tab.Results.Refill(entries, () =>
+                    {
+                        ApplySort(tab);       // Results.cs - folders-first is added there while browsing
+                        ApplyFilter(tab);
+                    });
                 }
                 finally { if (keeping) _restoringSelection = false; }
 
@@ -390,8 +390,10 @@ namespace KillerShell.Shell
                 if (scroller != null && (keptX > 0 || keptY > 0))
                 {
                     pane.ResultsList.UpdateLayout();
-                    scroller.ScrollToHorizontalOffset(keptX);
-                    scroller.ScrollToVerticalOffset(keptY);
+                    scroller.ScrollToHorizontalOffset(relisting ? keptX : 0);
+                    scroller.ScrollToVerticalOffset(relisting ? keptY : 0);
+                    // Done before anyone scrolls to a row of the new folder, which it would undo.
+                    if (!relisting) pane.ResultsList.UpdateLayout();
                 }
 
                 pane.ResultsHeader.Text = string.Format(Loc("Str_Lbl_ResultsCount"), tab.Results.Count);

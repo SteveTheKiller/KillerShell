@@ -17,7 +17,7 @@ namespace KillerShell.Models
     {
         public ObservableCollection<TermGroup>    Groups  { get; } = [];
         public ObservableCollection<SearchFilter> Filters { get; } = [];
-        public ObservableCollection<SearchResult> Results { get; } = [];
+        public ResultRows Results { get; } = [];
 
         // Each tab owns its engine so searches on different tabs never share state.
         public SearchEngine Engine { get; } = new();
