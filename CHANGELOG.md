@@ -28,7 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - App Settings and PC Settings are one Settings window, with KillerShell's own tabs first down the left side and Windows' under them. It can be resized, and the KillerShell window stays usable while it is open.
 - The Windows settings are in eight categories, with each category's pages as tabs across the top. Night light, light and dark mode, and the keyboard have pages of their own.
 - On a PC whose monitors have different scales, KillerShell's windows are sharp on every one of them, and change size as you move them across.
-- A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when none is open.
+- A folder opened from Explorer opens as a new tab in the KillerShell window you were using, and only gets a window of its own when no open one can take it.
 - The new version now finishes an update itself and opens KillerShell again. If an update doesn't go through, KillerShell says so and offers the report and the download page.
 - Taskbar buttons can be dragged into any order, and pinned programs keep their places next time. The taskbar's right-click card can hide the names, and clicking the clock shows this month's calendar.
 - A tab you drag shows where it will land before you let go. Each edge of a tiled pane can be dragged without resizing the panes that don't touch it, and the grip on a single-tab pane is easier to catch.
