@@ -123,6 +123,9 @@ public sealed class WrapPanelReuseTests
     {
         var tiles = list.Tiles();
         Assert.Equal(tiles.Count, tiles.Select(t => t.Content).Distinct().Count());
+        // Home, End and Tab take the first, the last and the next tile in the tree.
+        var order = tiles.Select(t => list.Items.IndexOf(t.Content)).ToList();
+        Assert.Equal(order.OrderBy(i => i), order);
         var seen = new HashSet<int>();
         foreach (var tile in tiles)
         {

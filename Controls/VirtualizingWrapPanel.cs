@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -136,8 +137,28 @@ namespace KillerShell
         }
 
         // The tiles in use, in item order, which is how the generator counts them. InternalChildren holds the
-        // same tiles in any order, so one that takes over another file never has to change its place there.
+        // same tiles in the same order, because Home, End and Tab go by it, and for a moment also those
+        // handed back.
         private readonly List<UIElement> _shown = [];
+
+        // How WPF's own list panel gives a reused row its new place. It isn't public, but without it the
+        // tile has to leave the tree and come back, which is slow.
+        private static readonly Action<UIElementCollection, Visual, Visual?>? MoveChild =
+            (Action<UIElementCollection, Visual, Visual?>?)typeof(UIElementCollection)
+                .GetMethod("MoveVisualChild", BindingFlags.Instance | BindingFlags.NonPublic)
+                ?.CreateDelegate(typeof(Action<UIElementCollection, Visual, Visual?>));
+
+        // Puts a tile in front of the one of the next file, or last without one.
+        private void PutBefore(UIElement? next, UIElement child)
+        {
+            if (ReferenceEquals(VisualTreeHelper.GetParent(child), this))
+            {
+                if (MoveChild != null) { MoveChild(InternalChildren, child, next); return; }
+                TakeOut(child);
+            }
+            if (next == null) AddInternalChild(child);
+            else InsertInternalChild(InternalChildren.IndexOf(next), child);
+        }
 
         // Generates containers for [first, last], reusing whatever the generator hands back.
         private void RealizeRange(int first, int last)
@@ -154,10 +175,11 @@ namespace KillerShell
                 for (int i = first; i <= last; i++, index++)
                 {
                     if (generator.GenerateNext(out _) is not UIElement child) break;
-                    if (index < _shown.Count && ReferenceEquals(_shown[index], child)) continue;   // it was there already
+                    var next = index < _shown.Count ? _shown[index] : null;
+                    if (ReferenceEquals(next, child)) continue;   // it was there already
 
                     // Built just now, or handed back a moment ago and still a child.
-                    if (!ReferenceEquals(VisualTreeHelper.GetParent(child), this)) AddInternalChild(child);
+                    PutBefore(next, child);
                     _shown.Insert(index, child);
                     generator.PrepareItemContainer(child);
                 }
@@ -269,8 +291,8 @@ namespace KillerShell
                     if (generator.GenerateNext(out _) is not UIElement child) break;
                     if (!ReferenceEquals(_shown[index], child))
                     {
+                        PutBefore(_shown[index], child);
                         TakeOut(_shown[index]);
-                        AddInternalChild(child);
                         _shown[index] = child;
                     }
                     generator.PrepareItemContainer(child);
