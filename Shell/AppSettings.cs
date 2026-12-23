@@ -72,7 +72,7 @@ namespace KillerShell.Shell
                 return;
             }
 
-            var dlg = new AppSettingsDialog { Icon = Icon };
+            var dlg = new AppSettingsDialog { Icon = _shellIcon ?? Icon };   // the window's own is its tab's (TitleContext.cs)
             KeepSize(dlg);
             if (IsVisible)
             {

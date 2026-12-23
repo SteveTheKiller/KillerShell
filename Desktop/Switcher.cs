@@ -378,6 +378,7 @@ namespace KillerShell.Desktop
             body.Children.Add(place);
             var button = new Button { Content = body, Padding = new Thickness(Gap), Margin = new Thickness(Gap / 2), Focusable = false };
             button.SetResourceReference(StyleProperty, "BarButton");
+            EscalatedMark.SetIsOn(button, window.App.Escalated);
             AutomationProperties.SetName(button, window.Title);
             button.Click += (_, _) => { _selected = index; Choose(); };
 

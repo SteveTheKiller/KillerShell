@@ -9,7 +9,12 @@ using System.Windows.Threading;
 namespace KillerShell.Desktop
 {
     /// <summary>One window with a button. Equal when nothing a button shows has changed.</summary>
-    internal sealed record OpenWindow(IntPtr Handle, string Title, IntPtr Screen, bool Flashing, TaskApp App);
+    internal sealed record OpenWindow(IntPtr Handle, string Title, IntPtr Screen, bool Flashing, TaskApp App)
+    {
+        /// <summary>Goes up each time Windows asks for the window's button to be drawn again. A new icon is announced
+        /// by nothing else.</summary>
+        internal int Redraws { get; init; }
+    }
 
     /// <summary>What the bars need to know about other programs' windows.</summary>
     internal interface IOpenWindows : IDisposable
@@ -32,7 +37,7 @@ namespace KillerShell.Desktop
     /// </summary>
     internal sealed class OpenWindows : IOpenWindows
     {
-        private const int HshellFlash = 0x8006, HshellActivated = 4, HshellRudeActivated = 0x8004;
+        private const int HshellFlash = 0x8006, HshellActivated = 4, HshellRudeActivated = 0x8004, HshellRedraw = 6;
         private const uint EventForeground = 3, EventMoveSizeEnd = 0xB, EventMinimizeStart = 0x16, EventMinimizeEnd = 0x17,
             EventDestroy = 0x8001, EventHide = 0x8003, EventNameChange = 0x800C, EventCloaked = 0x8017, EventUncloaked = 0x8018;
 
@@ -44,6 +49,7 @@ namespace KillerShell.Desktop
         private readonly WinEventCallback _callback;   // held, or the collector takes it from under Windows
         private readonly List<IntPtr> _hooks = [];
         private readonly HashSet<IntPtr> _flashing = [];
+        private readonly Dictionary<IntPtr, int> _redraws = [];
         private readonly WindowApps _apps;
         private IReadOnlyList<IntPtr> _order = [], _recent = [];
 
@@ -88,6 +94,7 @@ namespace KillerShell.Desktop
                 int what = wParam.ToInt32();
                 if (what == HshellFlash) _flashing.Add(lParam);
                 if (what is HshellActivated or HshellRudeActivated) _flashing.Remove(lParam);
+                if (what == HshellRedraw) _redraws[lParam] = RedrawsOf(lParam) + 1;
                 Ask();
             }
             return IntPtr.Zero;
@@ -102,6 +109,8 @@ namespace KillerShell.Desktop
 
         private void Ask() { if (!_soon.IsEnabled) _soon.Start(); }
 
+        private int RedrawsOf(IntPtr window) => _redraws.TryGetValue(window, out int count) ? count : 0;
+
         private void Look()
         {
             var found = new List<IntPtr>();
@@ -115,10 +124,11 @@ namespace KillerShell.Desktop
 
             _order = TaskWindows.Order(_order, found);
             _flashing.IntersectWith(_order);
+            foreach (var gone in _redraws.Keys.Except(_order).ToList()) _redraws.Remove(gone);
             _apps.Keep(_order);
             IntPtr front = OwnerWithButton(GetForegroundWindow());
             _flashing.Remove(front);
-            List<OpenWindow> now = [.. _order.Select(w => new OpenWindow(w, titles[w], MonitorFromWindow(w, 2), _flashing.Contains(w), _apps.Of(w)))];
+            List<OpenWindow> now = [.. _order.Select(w => new OpenWindow(w, titles[w], MonitorFromWindow(w, 2), _flashing.Contains(w), _apps.Of(w)) { Redraws = RedrawsOf(w) })];
             if (front == InFront && now.SequenceEqual(Windows)) return;
             InFront = front;
             Windows = now;

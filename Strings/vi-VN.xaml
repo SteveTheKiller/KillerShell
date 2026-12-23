@@ -759,6 +759,7 @@
   <sys:String x:Key="Str_Assoc_Failed">Windows không chấp nhận thay đổi đó</sys:String>
   <!-- Title-bar caption on an elevated window, beside the wordmark -->
   <sys:String x:Key="Str_Title_Elevated">Đặc quyền nâng cao</sys:String>
+  <sys:String x:Key="Str_Title_EscalatedName">Quyền nâng cao: {0}</sys:String>
   <sys:String x:Key="Str_Ks_MenuBar">ẩn hoặc hiện thanh menu của ngăn</sys:String>
   <sys:String x:Key="Str_Ks_Compact">chế độ thu gọn</sys:String>
   <sys:String x:Key="Str_Ks_NewWindow">mở cửa sổ mới</sys:String>

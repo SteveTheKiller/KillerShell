@@ -779,6 +779,7 @@
 
     <!-- Title-bar caption on an elevated window, beside the wordmark -->
     <sys:String x:Key="Str_Title_Elevated">Privilégios elevados</sys:String>
+    <sys:String x:Key="Str_Title_EscalatedName">Elevado: {0}</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">ocultar ou mostrar a barra de menus do painel</sys:String>
     <sys:String x:Key="Str_Ks_Compact">modo compacto</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">abrir uma nova janela</sys:String>

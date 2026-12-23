@@ -77,6 +77,12 @@ namespace KillerShell.Desktop
                 if (group.Windows.Count == 1) WindowControl.Show(group.Windows[0].Handle);
                 else if (group.Windows.Count > 1) Previews().Toggle(_dragOver, group, _shape, keyboard: false);
             };
+            _iconRest.Tick += (_, _) =>
+            {
+                if (_iconWaits.Count == 0) { _iconRest.Stop(); return; }
+                foreach (var button in _iconWaits.Where(_buttons.ContainsValue)) AskForIcon(button);
+                _iconWaits.Clear();
+            };
         }
 
         /// <summary>Something here needs the bar to stay out.</summary>
@@ -112,7 +118,9 @@ namespace KillerShell.Desktop
                     if (at >= 0) Children.RemoveAt(at);
                     Children.Insert(i, button);
                 }
+                var before = button.Group?.Windows.FirstOrDefault();
                 if (button.Take(groups[i], inFront)) AskForIcon(button);
+                else if (before != null && groups[i].Windows[0] is var now && (before.Title != now.Title || before.Redraws != now.Redraws)) AskForIconAgain(button);
                 _previews?.Follow(button, groups[i]);
             }
             MeasureAgain();   // a pinned program's button changes length when it opens
@@ -218,9 +226,25 @@ namespace KillerShell.Desktop
         {
             double scale = PresentationSource.FromVisual(this)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
             var group = button.Group;
-            _icons.Ask(group.Windows.Count > 0 ? group.Windows[0].Handle : IntPtr.Zero, group.App, (int)Math.Round(_shape.IconSize * scale),
+            // KillerShell's windows each have their own tab's icon, and one tab can't stand for several windows.
+            bool program = group.Windows.Count == 0 || group.Windows.Count > 1 && string.Equals(group.App.Path, OwnProgram, StringComparison.OrdinalIgnoreCase);
+            _icons.Ask(program ? IntPtr.Zero : group.Windows[0].Handle, group.App, (int)Math.Round(_shape.IconSize * scale),
                 found => Dispatcher.BeginInvoke(new Action(() => button.Icon = found)));
         }
+
+        private static readonly string OwnProgram = typeof(App).Assembly.Location;
+
+        /// <summary>For a window that may have changed its icon. Some programs rename theirs many times a second, so
+        /// after one question the next ones wait and are asked together.</summary>
+        private void AskForIconAgain(TaskButton button)
+        {
+            if (_iconRest.IsEnabled) { _iconWaits.Add(button); return; }
+            AskForIcon(button);
+            _iconRest.Start();
+        }
+
+        private readonly HashSet<TaskButton> _iconWaits = [];
+        private readonly DispatcherTimer _iconRest = new() { Interval = TimeSpan.FromMilliseconds(300) };
 
         private bool[] IconsAlone() => [.. InternalChildren.Cast<TaskButton>().Select(button => !_shape.Names || button.Group.Windows.Count == 0)];
 
@@ -318,6 +342,7 @@ namespace KillerShell.Desktop
         {
             var before = Group;
             Group = group;
+            EscalatedMark.SetIsOn(this, group.Escalated);
             Tag = group.Flashing ? "attention" : group.Windows.Any(w => w.Handle == inFront) ? "front" : null;
             string shown = BidiText.Isolate(group.Title) ?? "", count = group.Windows.Count > 1 ? group.Windows.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
             if (_title.Text != shown || _count.Text != count || before == null || before.Windows.Count == 0 != (group.Windows.Count == 0))
@@ -328,7 +353,8 @@ namespace KillerShell.Desktop
                 AutomationProperties.SetName(this, count.Length > 0 ? group.Title + " (" + count + ")" : group.Title);
                 Arrange();
             }
-            return before == null || before.App.Id != group.App.Id || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
+            return before == null || before.App.Id != group.App.Id || before.Windows.Count > 1 != group.Windows.Count > 1
+                || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
         }
 
         private void Arrange()

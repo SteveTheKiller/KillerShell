@@ -164,11 +164,7 @@ namespace KillerShell.Shell
             // Every folder opens in its own remembered sort, Modified newest first until you pick
             // another one there (ResultsView.cs). ApplySort below puts it on the new rows.
             ApplyFolderSort(tab, folder);
-            tab.Title         = thisPc  ? Loc("Str_Nav_ThisPc")
-                              : bin     ? Loc("Str_Nav_RecycleBin")
-                              : network ? Loc("Str_Perf_Network")
-                              : archive ? ArchiveTitle(arcPath, arcEntry)
-                              : FolderTitle(folder);
+            tab.Title         = PlaceTitle(folder) ?? (archive ? ArchiveTitle(arcPath, arcEntry) : FolderTitle(folder));   // TitleContext.cs
 
             // Cancel a listing still running for the folder we just left, or a slow network
             // share would land its results on top of the folder you moved to.

@@ -763,6 +763,7 @@
 
     <!-- Title-bar caption on an elevated window -->
     <sys:String x:Key="Str_Title_Elevated">Повышенные привилегии</sys:String>
+    <sys:String x:Key="Str_Title_EscalatedName">Повышенные права: {0}</sys:String>
     <sys:String x:Key="Str_Ks_MenuBar">скрыть или показать строку меню панели</sys:String>
     <sys:String x:Key="Str_Ks_Compact">компактный режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">открыть новое окно</sys:String>

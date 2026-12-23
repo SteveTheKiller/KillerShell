@@ -541,15 +541,7 @@ namespace KillerShell.Shell
             // is what says WHAT. Accent, same as the ring, so the two are obviously one signal;
             // 98SE's title bar is the accent itself, so its ElevatedTagBrush is white.
             ElevatedTag.SetResourceReference(TextBlock.ForegroundProperty, "ElevatedTagBrush");
-            ElevatedTag.Visibility = Visibility.Visible;
-
-            // The taskbar and Alt+Tab read this, so an admin window is identifiable even when
-            // it is not the one you are looking at. Localized (not a hardcoded English literal):
-            // the exact same string the custom title bar shows beside the wordmark
-            // (MainWindow.xaml ElevatedTag, Str_Title_Elevated), so the one thing a user actually
-            // reads and the one thing Windows itself reports for the window agree.
-            // The caption string carries no separator of its own, so the window title adds it.
-            Title = "KillerShell - " + Loc("Str_Title_Elevated");
+            ElevatedTag.Visibility = Visibility.Visible;   // the window's name in the taskbar says it too (TitleContext.cs)
             SyncElevationHaloCorners();
         }
 

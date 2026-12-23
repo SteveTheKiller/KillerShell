@@ -1,8 +1,10 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:desktop="clr-namespace:KillerShell.Desktop">
     <!-- A button on the taskbar. Flat, with no shadow. Hovering or being the window in front lifts its
          face, the accent line along the foot marks the one in front, and a window asking for attention
-         takes the selection colors until it is opened. Tag is "front", "attention" or nothing. -->
+         takes the selection colors until it is opened. Tag is "front", "attention" or nothing. An
+         administrator's window is red in any of them (EscalatedMark.cs). -->
     <Style x:Key="BarButton" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
@@ -20,6 +22,18 @@
                                 Background="{DynamicResource ToolHoverFaceBrush}"/>
                         <Border x:Name="grain" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
                                 Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                        <!-- A window that runs as administrator: red, brightest at the foot. The same red on every theme
+                             (DangerRed), and color inside the button only, never a blur or a shadow. -->
+                        <Border x:Name="escalated" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                BorderBrush="#D0E04444" BorderThickness="1">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Offset="0" Color="#24E04444"/>
+                                    <GradientStop Offset="0.5" Color="#50E04444"/>
+                                    <GradientStop Offset="1" Color="#B0E04444"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                        </Border>
                         <!-- The toolbar button's 1px edge on 98SE: raised under the pointer, sunk for the window in
                              front. Nothing on any other theme. -->
                         <Border x:Name="light" Visibility="Collapsed" IsHitTestVisible="False"
@@ -65,6 +79,9 @@
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource SelectionBg}"/>
                             <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                        </Trigger>
+                        <Trigger Property="desktop:EscalatedMark.IsOn" Value="True">
+                            <Setter TargetName="escalated" Property="Visibility" Value="Visible"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

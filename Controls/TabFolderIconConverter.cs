@@ -26,10 +26,15 @@ namespace KillerShell
             t.PipeFiles != null || t.Filters.Count > 0
             || t.Groups.Any(g => g.Terms.Any(x => !string.IsNullOrWhiteSpace(x.Pattern)));
 
+        // The size the strip draws it at (FilePane.xaml tabFolderIcon).
         public object? Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (value is not SearchTab t) return null;
+            => value is SearchTab t ? PictureOf(t, 20, onDisk: true) : null;
 
+        /// <summary>A tab's picture, for the strip and for its window's icon (Services/WindowArt.cs).</summary>
+        /// <param name="pixels">Below 32, 98SE has pictures of its own.</param>
+        /// <param name="onDisk">Leaves out the picture of a folder that is gone. That asks the disk, or a network that may not answer.</param>
+        internal static ImageSource? PictureOf(SearchTab t, int pixels, bool onDisk)
+        {
             // Ordered by how specific the test is. IsBrowsing is LAST of the real kinds because a
             // tab can be browsing and something else at the same time.
             if (t.IsTerminal)
@@ -44,16 +49,16 @@ namespace KillerShell
                     (char)0xE711 => "dead_shell_icon",
                     (char)0xE7EF => "admin_term_icon",
                     _            => "term_icon",
-                });
+                }, pixels);
             }
-            if (t.IsEditor)             return IconCache.Art("text_editor_icon");
-            if (t.IsProcessList)        return IconCache.Art("task_manager");
-            if (t.IsEventViewer)        return IconCache.Art("event_viewer");
-            if (t.IsPerformanceMonitor) return IconCache.Art("perf_icon");
-            if (t.IsRegistryEditor)     return IconCache.Art("registry_editor_icon");
+            if (t.IsEditor)             return IconCache.Art("text_editor_icon", pixels);
+            if (t.IsProcessList)        return IconCache.Art("task_manager", pixels);
+            if (t.IsEventViewer)        return IconCache.Art("event_viewer", pixels);
+            if (t.IsPerformanceMonitor) return IconCache.Art("perf_icon", pixels);
+            if (t.IsRegistryEditor)     return IconCache.Art("registry_editor_icon", pixels);
             // The analyzer represents disk usage, so use the exact theme-aware hard-drive art
             // the folder tree uses for drive roots instead of its old generic MDL2 dash.
-            if (t.IsStorageAnalyzer)    return IconCache.Art("drive_icon");
+            if (t.IsStorageAnalyzer)    return IconCache.Art("drive_icon", pixels);
 
             // A SEARCH tab. Tested on IsSearching, NOT on !IsBrowsing: a fresh or Home tab is
             // also not browsing, and keying off that would have stamped the search icon on every
@@ -61,23 +66,20 @@ namespace KillerShell
             // folder - which is why this has to come before the folder branch.
             // IsSearching is only true while the engine runs, so a finished search, a piped tab
             // and a restored or --demo search tab are recognized by what they hold instead.
-            if (t.IsSearching || (!t.IsBrowsing && (t.HasSearch || IsSearchTab(t)))) return IconCache.Art("search_results_icon");
+            if (t.IsSearching || (!t.IsBrowsing && (t.HasSearch || IsSearchTab(t)))) return IconCache.Art("search_results_icon", pixels);
 
             if (!t.IsBrowsing || string.IsNullOrEmpty(t.CurrentFolder)) return null;
             // This PC is a sentinel, not a directory, so the existence check below would drop it.
-            if (Shell.MainWindow.IsThisPc(t.CurrentFolder)) return IconCache.Art("my_pc_icon");
-            if (Shell.MainWindow.IsRecycleBin(t.CurrentFolder)) return IconCache.ForRecycleBin(20);
+            if (Shell.MainWindow.IsThisPc(t.CurrentFolder)) return IconCache.Art("my_pc_icon", pixels);
+            if (Shell.MainWindow.IsRecycleBin(t.CurrentFolder)) return IconCache.ForRecycleBin(pixels);
             // A --demo folder is fabricated (DemoFileSystem.cs) and not on disk, so ask the demo
             // table too; IconCache answers demo paths from the same table the folder tree uses.
-            if (!Shell.MainWindow.IsListingOnly(t.CurrentFolder) && !Directory.Exists(t.CurrentFolder)
+            if (onDisk && !Shell.MainWindow.IsListingOnly(t.CurrentFolder) && !Directory.Exists(t.CurrentFolder)
                 && !(Shell.MainWindow.DemoMode && DemoFs.Has(t.CurrentFolder))) return null;
 
-            // Matches the Image's draw size (FilePane.xaml tabFolderIcon). Note the px argument
-            // only selects the shell image LIST, and ShilFor buckets everything up to 32 the same
-            // way - so between 14 and 32 this changes the cache key and nothing else. The brand
-            // art ignores it entirely and is scaled by the Image, which is why the fix for a
-            // crushed tab icon is the Width/Height there, not this number.
-            return IconCache.For(t.CurrentFolder, 20, isDirectory: true);
+            // The brand art is one size and is scaled by whoever draws it, which is why the fix for a
+            // crushed tab icon is the Width/Height in FilePane.xaml, not this number.
+            return IconCache.For(t.CurrentFolder, pixels, isDirectory: true);
         }
 
         private static char Glyph(SearchTab t) =>

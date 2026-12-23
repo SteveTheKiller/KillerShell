@@ -358,6 +358,7 @@ namespace KillerShell.Shell
             // Window-level: the tree and the saved locations are shared by every pane.
             try { FolderTree?.Items.Refresh();    } catch { }
             try { BookmarksList?.Items.Refresh(); } catch { }
+            System.Windows.Data.BindingOperations.GetMultiBindingExpression(this, IconProperty)?.UpdateTarget();   // TitleContext.cs
         }
 
         private void Wordmark_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)

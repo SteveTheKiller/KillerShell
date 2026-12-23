@@ -253,6 +253,7 @@ namespace KillerShell.Desktop
 
             var cell = new Button { Content = body, Padding = new Thickness(Gap), Margin = new Thickness(Gap / 2) };
             cell.SetResourceReference(StyleProperty, "BarButton");
+            EscalatedMark.SetIsOn(cell, window.App.Escalated);
             AutomationProperties.SetName(cell, window.Title);
             cell.Click += (_, _) => { Close(giveBack: false); WindowControl.Show(window.Handle); };
             cell.MouseUp += (_, e) =>

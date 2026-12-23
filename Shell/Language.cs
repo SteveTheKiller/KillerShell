@@ -257,6 +257,7 @@ namespace KillerShell.Shell
                         [.. tab.Filters.Where(f => f.IsActive)]);
                 if (tab.PipeArgs is { Length: 3 })
                     tab.PipeLabel = string.Format(Loc("Str_Pipe_Scope"), tab.PipeArgs);
+                RetitleInLanguage(tab);   // TitleContext.cs
             }
 
             // The footer belongs to the focused tab; each visible pane owns its other lines.
@@ -273,7 +274,9 @@ namespace KillerShell.Shell
                     int c = _active.Results.Count;
                     Pane.ResultsHeader.Text = c > 0 ? string.Format(Loc("Str_Lbl_ResultsCount"), c) : Loc("Str_Lbl_Results");
                 }
-                if (_active.PipeFiles != null)
+                if (_active.IsBrowsing && PlaceTitle(_active.CurrentFolder) is { } place)
+                    Pane.RootPathBox.Text = Pane.ScopePathLabel.Text = place;
+                else if (_active.PipeFiles != null)
                     Pane.ScopePathLabel.Text = _active.PipeLabel;
                 else if (string.IsNullOrWhiteSpace(Pane.RootPathBox.Text))
                     Pane.ScopePathLabel.Text = Loc("Str_Scope_Empty");

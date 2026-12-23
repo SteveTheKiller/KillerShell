@@ -13,6 +13,9 @@ namespace KillerShell.Desktop
 
         internal bool Known => Id.Length > 0;
 
+        /// <summary>This one runs as administrator, and the taskbar doesn't.</summary>
+        internal bool Escalated { get; init; }
+
         /// <summary>A window can name an app of its own, as each browser profile does. After that comes the app
         /// Windows started the program as, and after that the program's file.</summary>
         internal static string IdFrom(string window, string process, string file)
@@ -24,6 +27,7 @@ namespace KillerShell.Desktop
     {
         internal string Title => Windows.Count == 1 ? Windows[0].Title : App.Name;
         internal bool Flashing => Windows.Any(w => w.Flashing);
+        internal bool Escalated => Windows.Any(w => w.App.Escalated);
     }
 
     /// <summary>Shares the windows out over buttons. Free of Windows calls and of WPF, like TaskWindows.</summary>

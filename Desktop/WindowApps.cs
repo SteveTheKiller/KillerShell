@@ -69,6 +69,7 @@ namespace KillerShell.Desktop
         private static TaskApp Find(string own, int id)
         {
             string process = "", path = "";
+            bool escalated = false;
             IntPtr handle = id == 0 ? IntPtr.Zero : OpenProcess(0x1000, false, id);   // limited information, granted even for an administrator's
             if (handle != IntPtr.Zero)
             {
@@ -76,11 +77,24 @@ namespace KillerShell.Desktop
                 {
                     process = Read((StringBuilder text, ref int length) => GetApplicationUserModelId(handle, ref length, text) == 0);
                     path = Read((StringBuilder text, ref int length) => QueryFullProcessImageName(handle, 0, text, ref length));
+                    escalated = !AllElevated.Value && IsElevated(handle);
                 }
                 finally { CloseHandle(handle); }
             }
             string app = TaskApp.IdFrom(own, process, path);
-            return app.Length == 0 ? TaskApp.Unknown : new TaskApp(app, NameOf(own.Length > 0 ? own : process, path), path);
+            return app.Length == 0 ? TaskApp.Unknown : new TaskApp(app, NameOf(own.Length > 0 ? own : process, path), path) { Escalated = escalated };
+        }
+
+        /// <summary>With User Account Control off, or on the built-in Administrator account, every program is an
+        /// administrator's, the taskbar too. Being one is nothing special there.</summary>
+        private static readonly Lazy<bool> AllElevated = new(() => { using var own = Process.GetCurrentProcess(); return IsElevated(own.Handle); });
+
+        /// <summary>Windows answers for this account's programs. One of another account is refused, and counts as no.</summary>
+        private static bool IsElevated(IntPtr process)
+        {
+            if (!OpenProcessToken(process, 8, out IntPtr token)) return false;   // query only
+            try { return GetTokenInformation(token, 20, out int elevated, sizeof(int), out _) && elevated != 0; }
+            finally { CloseHandle(token); }
         }
 
         /// <summary>The name the Start menu has for the app, or the one in its file.</summary>
@@ -174,6 +188,8 @@ namespace KillerShell.Desktop
         [DllImport("user32.dll")] private static extern int GetWindowThreadProcessId(IntPtr window, out int process);
         [DllImport("kernel32.dll")] private static extern IntPtr OpenProcess(int access, bool inherit, int process);
         [DllImport("kernel32.dll")] private static extern bool CloseHandle(IntPtr handle);
+        [DllImport("advapi32.dll")] private static extern bool OpenProcessToken(IntPtr process, int access, out IntPtr token);
+        [DllImport("advapi32.dll")] private static extern bool GetTokenInformation(IntPtr token, int kind, out int value, int length, out int returned);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] private static extern int GetApplicationUserModelId(IntPtr process, ref int length, StringBuilder id);
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode)]
         private static extern bool QueryFullProcessImageName(IntPtr process, int flags, StringBuilder path, ref int length);
