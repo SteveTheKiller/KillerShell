@@ -83,18 +83,13 @@ namespace KillerShell
             return Math.Max(1, (int)Math.Floor(space / item));
         }
 
-        private int FirstVisibleIndex()
+        // The files that get a tile. That is always as many lines as the view can touch, which is one more than
+        // fit into it, so scrolling needs the same number of tiles wherever it stops and never builds or drops any.
+        private (int First, int Last) TiledRange(int lines)
         {
-            int line = (int)Math.Floor(ScrollPos / LineSize);
-            return Math.Max(0, line * _perLine);
-        }
-
-        private int LastVisibleIndex()
-        {
-            int lastLine = (int)Math.Floor((ScrollPos + ViewSpan - 0.1) / LineSize);
-            // One line of overscan keeps a wheel notch from exposing blank tiles before the next
-            // measure pass lands.
-            return Math.Min(_itemCount - 1, ((lastLine + 1) * _perLine) + _perLine - 1);
+            int touched = (int)Math.Ceiling(ViewSpan / LineSize) + 1;
+            int line    = Math.Max(0, Math.Min((int)Math.Floor(ScrollPos / LineSize), lines - touched));
+            return (line * _perLine, Math.Min(_itemCount, (line + touched) * _perLine) - 1);
         }
 
         // ── Measure ──────────────────────────────────────────────
@@ -128,12 +123,9 @@ namespace KillerShell
                 return new Size(0, 0);
             }
 
-            int first = FirstVisibleIndex();
-            int last  = Math.Min(LastVisibleIndex(), _itemCount - 1);
-
+            var (first, last) = TiledRange(lines);
             CleanUpOutside(first, last, GetVirtualizationMode(itemsCtrl) == VirtualizationMode.Recycling);
             RealizeRange(first, last);
-            DropSpares();
 
             var tile = new Size(ItemWidth, ItemHeight);
             foreach (var child in _shown) child.Measure(tile);
@@ -164,7 +156,7 @@ namespace KillerShell
                     if (generator.GenerateNext(out _) is not UIElement child) break;
                     if (index < _shown.Count && ReferenceEquals(_shown[index], child)) continue;   // it was there already
 
-                    // Built just now, or handed back earlier and still a child unless it was dropped as a spare.
+                    // Built just now, or handed back a moment ago and still a child.
                     if (!ReferenceEquals(VisualTreeHelper.GetParent(child), this)) AddInternalChild(child);
                     _shown.Insert(index, child);
                     generator.PrepareItemContainer(child);
@@ -172,12 +164,22 @@ namespace KillerShell
             }
         }
 
-        // Hands back every container whose item has scrolled out of range. Walking backwards keeps
-        // the indices stable as entries are removed. The tile with the keyboard focus is taken out
-        // for good, or the focus would move on to whichever file got the tile next.
+        // Hands back the containers whose items have scrolled out of range, as many as there are files
+        // without a tile, and takes the others out for good. The generator would keep one that nobody
+        // takes over, and WPF gives up on the bindings of a new tile that is out of the tree for a
+        // moment, so it would come back with a name and no icon. Walking backwards keeps the indices
+        // stable as entries are removed. The tile with the keyboard focus is taken out for good too,
+        // or the focus would move on to whichever file got the tile next.
         private void CleanUpOutside(int first, int last, bool reuse)
         {
             var generator = ItemContainerGenerator;
+            int wanted = last - first + 1;
+            for (int index = 0; index < _shown.Count; index++)
+            {
+                int itemIndex = generator.IndexFromGeneratorPosition(new GeneratorPosition(index, 0));
+                if (itemIndex >= first && itemIndex <= last) wanted--;
+            }
+
             for (int index = _shown.Count - 1; index >= 0; index--)
             {
                 var pos       = new GeneratorPosition(index, 0);
@@ -186,9 +188,10 @@ namespace KillerShell
 
                 var child = _shown[index];
                 _shown.RemoveAt(index);
-                if (reuse && !child.IsKeyboardFocusWithin && generator is IRecyclingItemContainerGenerator recycler)
+                if (reuse && wanted > 0 && !child.IsKeyboardFocusWithin && generator is IRecyclingItemContainerGenerator recycler)
                 {
                     recycler.Recycle(pos, 1);
+                    wanted--;
                     continue;
                 }
                 generator.Remove(pos, 1);
@@ -197,13 +200,6 @@ namespace KillerShell
         }
 
         private void TakeOut(UIElement child) => RemoveInternalChildRange(InternalChildren.IndexOf(child), 1);
-
-        // Tiles handed back that no file has taken over leave the tree. The generator still keeps them for later.
-        private void DropSpares()
-        {
-            for (int i = InternalChildren.Count - 1; i >= 0 && InternalChildren.Count > _shown.Count; i--)
-                if (!_shown.Contains(InternalChildren[i])) RemoveInternalChildRange(i, 1);
-        }
 
         // ── Arrange ──────────────────────────────────────────────
         protected override Size ArrangeOverride(Size finalSize)

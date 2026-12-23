@@ -77,6 +77,47 @@ public sealed class WrapPanelReuseTests
         Assert.Equal("file 2", Assert.Single(list.Tiles(), t => t.IsSelected).Content);
     });
 
+    // The icon view's tiles take their size and their padding from the list, and WPF looks that list up once, after a
+    // layout. A tile that was out of the tree by then never found it, and showed a name without an icon from then on.
+    [Fact]
+    public void ATileThatComesBack_StillReadsItsSettingsFromTheList() => OnUiThread(() =>
+    {
+        var list = new CountingList(Orientation.Horizontal, 1000, fromList: true);
+        AssertEveryTileKnowsItsList(list);
+        var view = new Size(500, 400);
+        // Two wheel movements before the layout is finished: the first needs a line of tiles more than the second.
+        list.Panel.SetVerticalOffset(1050); list.Panel.Measure(view);
+        list.Panel.SetVerticalOffset(1000); list.Panel.Measure(view);
+        list.UpdateLayout();
+        // WPF's last try at finding the list for a new tile, after which it gives up on it.
+        System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+        AssertEveryTileKnowsItsList(list);
+        for (int step = 0; step < 20; step++) { list.ScrollBy(130); AssertEveryTileKnowsItsList(list); }
+    });
+
+    [Fact]
+    public void AViewThatChangesSize_KeepsEveryTileInItsPlace() => OnUiThread(() =>
+    {
+        var list = new CountingList(Orientation.Horizontal, 1000, fromList: true);
+        list.ScrollTo(7350);
+        foreach (double height in new double[] { 250, 400, 120, 400, 330, 400 })
+        {
+            list.Height = height;
+            list.Measure(new Size(500, height)); list.Arrange(new Rect(0, 0, 500, height)); list.UpdateLayout();
+            AssertEveryTileIsInItsPlace(list);
+            AssertEveryTileKnowsItsList(list);
+            list.ScrollBy(130);
+            AssertEveryTileIsInItsPlace(list);
+            AssertEveryTileKnowsItsList(list);
+        }
+    });
+
+    private static void AssertEveryTileKnowsItsList(CountingList list)
+    {
+        Assert.Equal(list.Tiles().Count, list.Pictures().Count);
+        Assert.All(list.Pictures(), picture => Assert.Equal(48, picture.Width));
+    }
+
     // Each tile sits where its file belongs, no file is there twice, and the view is full.
     private static void AssertEveryTileIsInItsPlace(CountingList list)
     {
@@ -105,8 +146,16 @@ public sealed class WrapPanelReuseTests
         internal int Made;
         internal ObservableCollection<string> Files { get; }
 
-        internal CountingList(Orientation orientation, int count)
+        internal CountingList(Orientation orientation, int count, bool fromList = false)
         {
+            if (fromList)
+            {
+                Tag = 48.0;
+                // From XAML like the app's own tiles, because WPF looks the list up later for those than for a template made in code.
+                ItemTemplate = (DataTemplate)System.Windows.Markup.XamlReader.Parse(
+                    "<DataTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation'><Grid>" +
+                    "<Border Width='{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}'/></Grid></DataTemplate>");
+            }
             Files = new(Enumerable.Range(0, count).Select(i => "file " + i));
             ItemsSource = Files;
             var panel = new FrameworkElementFactory(typeof(VirtualizingWrapPanel));
@@ -137,6 +186,9 @@ public sealed class WrapPanelReuseTests
 
         internal VirtualizingWrapPanel Panel => Below<VirtualizingWrapPanel>(this).First();
         internal List<ListBoxItem> Tiles() => [.. Below<ListBoxItem>(this)];
+
+        /// <summary>What the item template puts in each tile: the only border whose size comes from the list.</summary>
+        internal List<Border> Pictures() => [.. Below<ListBoxItem>(this).SelectMany(Below<ContentPresenter>).SelectMany(Below<Border>)];
 
         internal void ScrollBy(double pixels) => ScrollTo(pixels + (Panel.Orientation == Orientation.Vertical ? Panel.HorizontalOffset : Panel.VerticalOffset));
 
