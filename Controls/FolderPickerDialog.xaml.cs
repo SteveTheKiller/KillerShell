@@ -373,7 +373,7 @@ namespace KillerShell
             if (_viewMode != 0) return;
             var sv = FindScrollViewer(FolderList);
             if (sv == null) return;
-            sv.ScrollToHorizontalOffset(sv.HorizontalOffset - e.Delta);
+            KillerFamily.Controls.WheelScroll.By(sv, -e.Delta, sideways: true);
             e.Handled = true;
         }
 

@@ -2249,11 +2249,13 @@
                      Nothing is lost at rest: each tile already carries TileMargin (6 at the
                      loosest density) plus TilePad's 8 on top, so the first row still has room.
                      The 8 left and right stays - horizontal scrolling is disabled, so a permanent
-                     side inset is exactly what is wanted there. -->
+                     side inset is exactly what is wanted there.
+                     CacheLength is 0 because WPF otherwise lays out a page of rows above and
+                     below the view after every scroll, which costs more than the scroll itself. -->
                 <ListBox x:Name="ResultsList" AutomationProperties.Name="{DynamicResource Str_Ks_ScopeFiles}" Background="Transparent" BorderThickness="0" Padding="8,0,8,0" Focusable="True"
                          FocusVisualStyle="{x:Null}" SelectionMode="Extended"
                          VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
-                         VirtualizingPanel.ScrollUnit="Pixel"
+                         VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLength="0"
                          VirtualizingPanel.IsVirtualizingWhenGrouping="True"
                          PreviewMouseWheel="ResultsList_PreviewMouseWheel"
                          PreviewMouseLeftButtonDown="ResultsList_PreviewMouseLeftButtonDown"
