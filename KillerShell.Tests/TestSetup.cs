@@ -19,11 +19,14 @@ namespace KillerShell.Tests
         // Tests that hand bytes through a pipe in this one host (the elevated save transfer) need a free I/O thread
         // for each end, while other tests in the run hold some for seconds. Above the minimum, the pool adds I/O
         // threads slowly enough that a transfer timed out at 10 s, so the host starts with room for both.
+        // Reading a child's redirected output holds a worker thread for each stream as long as the child runs.
+        // One test runs per processor, so on a busy run the readers alone used up the workers, and the terminal
+        // test's own output was not read within its 5 s.
         [ModuleInitializer]
         internal static void RoomForPipeTransfers()
         {
             System.Threading.ThreadPool.GetMinThreads(out int workers, out int io);
-            System.Threading.ThreadPool.SetMinThreads(workers, Math.Max(io, 256));
+            System.Threading.ThreadPool.SetMinThreads(Math.Max(workers, Environment.ProcessorCount * 4), Math.Max(io, 256));
         }
     }
 }

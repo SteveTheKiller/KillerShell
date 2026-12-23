@@ -106,9 +106,13 @@ namespace KillerShell.Tests.Services
                 {
                     var root = new StorageReportNode("root", @"C:\root", 1572864, true);
                     var report = new StorageReport(@"C:\root", @"C:\root", 1572864, 0, 0, false, root);
+                    static string Minute() => DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture);
+                    string before = Minute();
                     StorageHtmlExporter.Export(output, report);
+                    string after = Minute();
                     string html = File.ReadAllText(output);
-                    Assert.Contains(DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), html);
+                    // The minute can change while the report is written.
+                    Assert.Contains(html.Contains(before) ? before : after, html);
                     Assert.Contains("1.5 MB", html);
                 }
                 finally { if (File.Exists(output)) File.Delete(output); }
