@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - The KillerShell taskbar no longer vanishes now and then during the day, and it comes back after a screenshot tool's capture instead of staying hidden until you click the screen.
 - KillerShell no longer gets slower the longer its performance page stays open, until holding Backspace in a terminal barely moved. The shortcut list now names Esc, which clears the whole typed command (Ctrl+U in WSL).
+- Scrolling is faster in big folders, the folder tree and folders full of photos, and every notch of a fast wheel spin counts. In the icon view of a big folder, End goes to the last file instead of freezing KillerShell.
 - With monitors of different sizes, a maximized window fits the one it is on. On a monitor bigger than the main one it ran past the right edge and hid the minimize, maximize and close buttons.
 - A taskbar button's right-click card has Move, so the arrow keys can bring back a window that opened off the screen. The text clock fits a left or right taskbar at its thinnest, and the notification area shows one KillerShell icon instead of two while a window is open beside the taskbar.
 - Uninstalling with a KillerShell window open tells you to close it, instead of saying that another installation was in progress.
