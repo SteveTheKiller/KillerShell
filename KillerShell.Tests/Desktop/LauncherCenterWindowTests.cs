@@ -24,6 +24,125 @@ public sealed class LauncherCenterWindowTests
     [Fact]
     public Task TheMenuOpensInTheMiddleOfTheScreenAndFindsEverything()
         => RuntimeComponentProcess.Run(nameof(LauncherCenterScenario), 240000);
+
+    [Fact]
+    public Task TheMenuInTheMiddleFitsWhatIsInIt()
+        => RuntimeComponentProcess.Run(nameof(LauncherFitScenario), 240000);
+}
+
+/// <summary>The menu in the middle of the screen around few and many windows, pins and recent files: nothing in it stands
+/// empty. With KILLERSHELL_UI_EVIDENCE set each is saved as a picture, before anything is checked.</summary>
+public static class LauncherFitScenario
+{
+    private static readonly (string Name, string File)[] Programs =
+    [
+        ("Notepad", "notepad.exe"), ("Paint", "mspaint.exe"), ("Command Prompt", "cmd.exe"), ("Task Manager", "taskmgr.exe"),
+        ("Remote Desktop Connection", "mstsc.exe"), ("Character Map", "charmap.exe"), ("System Information", "msinfo32.exe"), ("Event Viewer", "eventvwr.exe"),
+        ("Disk Cleanup", "cleanmgr.exe"), ("Performance Monitor", "perfmon.exe"),
+    ];
+    private static readonly string[] Names = ["budget 2027.xlsx", "invoice 06.pdf", "setlist.txt", "deploy.ps1", "network plan.docx", "old invoices.zip", "router notes.txt", "site survey.pdf"];
+
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        ThemeManager.Apply(Theme.Dark);
+        var main = DesktopNative.Screens().First(one => one.IsMain).Bounds;
+        DesktopNative.Rect Sized(int wide, int high)
+        {
+            int left = (main.Left + main.Right - wide) / 2, top = (main.Top + main.Bottom - high) / 2;
+            return new DesktopNative.Rect { Left = left, Top = top, Right = left + wide, Bottom = top + high };
+        }
+        InstalledApp[] apps = [.. Enumerable.Range(0, 30).Select(at => new InstalledApp("app" + at, Programs[at % 10].Name, Path.Combine(Environment.SystemDirectory, Programs[at % 10].File)))];
+        int open = 0, recent = 0;
+        var settings = new Dictionary<string, string?> { [KillerSearch.PlaceSetting] = KillerSearch.Center };
+        var launcher = new Launcher(new InstalledApps(apps), key => settings.TryGetValue(key, out var value) ? value : null, (key, value) => settings[key] = value,
+            new LauncherSources(() => [.. apps.Take(open).Select(app => new OpenWindow(IntPtr.Zero, app.Name, IntPtr.Zero, false, new TaskApp(app.Id, app.Name, app.Target)))],
+                () => [.. Names.Take(recent).Select(name => @"C:\Contoso\" + name)], _ => []));
+        var problems = new List<string>();
+        void Show(DesktopNative.Rect screen, int windows, int pins, int files, string name)
+        {
+            (open, recent) = (windows, files);
+            settings[LauncherList.PinsSetting] = TaskPins.Save([.. apps.Take(pins).Select(app => new TaskApp(app.Id, app.Name, app.Target))]);
+            LauncherCenterScenario.Open(launcher, screen);   // the recent files of the case before are still in it for a moment
+            Views.Save(LauncherCenterScenario.Root(launcher), "fit-" + name);
+            problems.AddRange(Empty(launcher, windows, pins, files).Select(what => $"{name}: {what}"));
+            var place = Place(launcher);
+            if (Math.Abs(place.Left + place.Right - screen.Left - screen.Right) > 2 || Math.Abs(place.Top + place.Bottom - screen.Top - screen.Bottom) > 2)
+                problems.Add($"{name}: it isn't in the middle of the screen.");
+        }
+        try
+        {
+            foreach (var (windows, pins, files) in new[]
+            {
+                (1, 10, 0), (1, 10, 8), (1, 3, 0), (1, 1, 0), (1, 0, 0), (1, 0, 8), (1, 30, 0), (1, 30, 8), (2, 12, 1), (4, 6, 6),
+                (7, 10, 8), (12, 3, 0), (12, 3, 8), (20, 10, 8), (0, 6, 0), (0, 3, 8), (0, 0, 0),
+            })
+            {
+                Show(main, windows, pins, files, $"w{windows}-p{pins}-f{files}");
+                launcher.ToggleCenter(main);
+            }
+            foreach (var (wide, high) in new[] { (1280, 720), (2560, 1440) })
+                foreach (var (windows, pins, files) in new[] { (1, 10, 0), (1, 3, 0), (4, 6, 6) })
+                {
+                    Show(Sized(wide, high), windows, pins, files, $"{wide}-w{windows}-p{pins}-f{files}");
+                    launcher.ToggleCenter(main);
+                }
+            foreach (var locale in new[] { Locale.RuRU, Locale.Bn, Locale.JaJP, Locale.Ar })
+            {
+                LocaleManager.Apply(locale);
+                Show(main, 1, 10, 1, $"{locale}-w1-p10-f1".ToLowerInvariant());
+                launcher.ToggleCenter(main);
+            }
+            LocaleManager.Apply(Locale.EnUS);
+
+            // A short menu grows down for the list, under a search box that stays where it is, and shrinks back.
+            Show(main, 1, 3, 0, "typing-home");
+            var home = Place(launcher);
+            LauncherCenterScenario.Box(launcher).Text = "e";
+            Views.Pump(500);
+            Views.Save(LauncherCenterScenario.Root(launcher), "fit-typing-list");
+            var list = Place(launcher);
+            if ((list.Left, list.Top, list.Right) != (home.Left, home.Top, home.Right)) problems.Add("The search box moved while something was typed.");
+            if (LauncherCenterScenario.Inside<ListBox>(launcher).Single().ActualHeight < 250) problems.Add("The list has too little height to be of use.");
+            LauncherCenterScenario.Box(launcher).Text = "";
+            Views.Pump(500);
+            if (Place(launcher) is var back && (back.Left, back.Top, back.Right, back.Bottom) != (home.Left, home.Top, home.Right, home.Bottom)) problems.Add("The menu didn't go back to the size of its tiles.");
+        }
+        finally { launcher.Leave(); }
+        Assert.True(problems.Count == 0, string.Join(Environment.NewLine, problems));
+    }
+
+    /// <summary>What stands empty: a gap in the first row of tiles, or under the last one.</summary>
+    private static IEnumerable<string> Empty(Launcher launcher, int windows, int pins, int files)
+    {
+        const double most = 24;
+        var pane = LauncherCenterScenario.Inside<ScrollViewer>(launcher).Single(scroller => scroller.Content is StackPanel);
+        Rect In(FrameworkElement part) => part.TransformToAncestor(pane).TransformBounds(new Rect(part.RenderSize));
+        var tiles = LauncherCenterScenario.Inside<Button>(pane).Cast<FrameworkElement>().ToList();
+        if (tiles.Count != windows + pins + files) yield return $"it shows {tiles.Count} tiles, not {windows + pins + files}.";
+        string hint = MainWindow.LocStatic("Str_Launcher_PinHint");
+        tiles.AddRange(LauncherCenterScenario.Inside<TextBlock>(pane).Where(text => text.Text == hint));
+        var places = tiles.Select(In).ToList();
+        double top = places.Min(place => place.Top), edge = 0;
+        foreach (var place in places.Where(place => place.Top < top + 12).OrderBy(place => place.Left))
+        {
+            if (place.Left - edge > most) yield return $"{place.Left - edge:0} of {pane.ViewportWidth:0} are empty between {edge:0} and {place.Left:0}.";
+            edge = Math.Max(edge, place.Right);
+        }
+        if (pane.ViewportWidth - edge > most) yield return $"{pane.ViewportWidth - edge:0} of {pane.ViewportWidth:0} are empty after {edge:0}.";
+        double under = pane.ViewportHeight - places.Max(place => place.Bottom);
+        if (under > most) yield return $"{under:0} of {pane.ViewportHeight:0} are empty under the last row.";
+        if (places.Any(place => place.Width < 96)) yield return $"a tile is only {places.Min(place => place.Width):0} wide.";
+        foreach (var heading in LauncherCenterScenario.Inside<TextBlock>(pane).Where(text => text.FontWeight == FontWeights.Bold))
+        {
+            var whole = new TextBlock { Text = heading.Text, FontSize = heading.FontSize, FontWeight = heading.FontWeight, FontFamily = heading.FontFamily };
+            whole.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            if (whole.DesiredSize.Width > heading.ActualWidth + 1) yield return $"the heading {heading.Text} is cut off.";
+        }
+    }
+
+    private static DesktopNative.Rect Place(Launcher launcher) => DesktopNative.BoundsOf(new WindowInteropHelper(launcher).Handle);
 }
 
 /// <summary>The menu in the middle of the screen, over apps, windows and files the test made up. With KILLERSHELL_UI_EVIDENCE
@@ -142,7 +261,7 @@ public static class LauncherCenterScenario
         finally { launcher.Leave(); }
     }
 
-    private static void Open(Launcher launcher, DesktopNative.Rect screen)
+    internal static void Open(Launcher launcher, DesktopNative.Rect screen)
     {
         Views.Pump(200);   // the window before it has the keyboard back
         Assert.True(launcher.ToggleCenter(screen));
@@ -173,11 +292,11 @@ public static class LauncherCenterScenario
 
     private static List<string> Names(ListBox list) => [.. list.Items.Cast<Launcher.Line>().Select(line => line.Name)];
 
-    private static TextBox Box(Launcher launcher) => Inside<TextBox>(launcher).Single(box => AutomationProperties.GetAutomationId(box) == "LauncherSearch");
+    internal static TextBox Box(Launcher launcher) => Inside<TextBox>(launcher).Single(box => AutomationProperties.GetAutomationId(box) == "LauncherSearch");
 
-    private static FrameworkElement Root(Launcher launcher) => (FrameworkElement)launcher.Content;
+    internal static FrameworkElement Root(Launcher launcher) => (FrameworkElement)launcher.Content;
 
-    private static IEnumerable<T> Inside<T>(DependencyObject from) where T : DependencyObject
+    internal static IEnumerable<T> Inside<T>(DependencyObject from) where T : DependencyObject
     {
         for (int i = 0; i < VisualTreeHelper.GetChildrenCount(from); i++)
         {

@@ -7,7 +7,6 @@ using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
@@ -24,15 +23,17 @@ namespace KillerShell.Desktop
     /// and then one list of everything that matches (KillerSearch.cs).</summary>
     internal sealed partial class Launcher
     {
-        private const double TileWidth = 100, Lowest = 420;
-        private const int TypingPause = 120;
+        private const double TileWidth = 100, WidestTile = 150, TileEdges = 28, Lowest = 420;   // the edges are all there is beside the tiles
+        private const int TypingPause = 120, HintTiles = 2;
 
         private readonly LauncherSources _sources;
         private readonly DispatcherTimer _seek = new() { Interval = TimeSpan.FromMilliseconds(TypingPause) };
         private readonly ColumnDefinition _listColumn = new(), _tileColumn = new();
         private readonly Border _listPane, _tilePane;
-        private DesktopNative.Rect _screen;
-        private UniformGrid _groups = new();
+        private DesktopNative.Rect _screen, _home;   // where the tiles have the menu
+        private Grid _groups = new();
+        private int[] _shares = [];
+        private double _most;
         private IReadOnlyList<LauncherRow> _rows = [];
         private IReadOnlyList<string> _recentFiles = [];
         private bool _center, _allApps;
@@ -56,11 +57,33 @@ namespace KillerShell.Desktop
         {
             _screen = screen;
             Prepare(screen, center: true);
-            double width = KillerSearch.Place(screen, _scale, 0).Width / _scale;
-            _root.Margin = new Thickness(0);
-            _root.Measure(new Size(width, double.PositiveInfinity));
-            Appear(KillerSearch.Place(screen, _scale, (int)Math.Ceiling(Math.Max(Lowest, _root.DesiredSize.Height) * _scale)), screen, BarEdge.Bottom);
+            Appear(_home = AroundTiles(), screen, BarEdge.Bottom);
             LookForRecentFiles();
+        }
+
+        /// <summary>The place in the middle of the screen that just holds the tiles.</summary>
+        private DesktopNative.Rect AroundTiles()
+        {
+            _root.Margin = new Thickness(0);
+            _root.Measure(new Size(KillerSearch.Place(_screen, _scale, 0, _most).Width / _scale, double.PositiveInfinity));
+            (VisualTreeHelper.GetParent(_root) as UIElement)?.InvalidateMeasure();   // so it is measured again for the height it gets
+            return KillerSearch.Place(_screen, _scale, (int)Math.Ceiling(_root.DesiredSize.Height * _scale), _most);
+        }
+
+        /// <summary>Keeps the open menu the size of what it shows. A list is no use at the height of a row of tiles, so it
+        /// grows down from there, and the box being typed in stays where it is.</summary>
+        private void Refit()
+        {
+            if (!_center || !IsUp) return;
+            if (AtHome) _home = AroundTiles();
+            var place = _home;
+            if (!AtHome)
+            {
+                int high = KillerSearch.Place(_screen, _scale, Math.Max(_home.Height, (int)Math.Round(Lowest * _scale))).Height;
+                place.Top = Math.Min(_home.Top, _screen.Bottom - high);
+                place.Bottom = place.Top + high;
+            }
+            Settle(place, _screen);
         }
 
         /// <summary>Beside the bar the list and the tiles share the menu. In the middle of the screen one of them has it all.</summary>
@@ -158,14 +181,22 @@ namespace KillerShell.Desktop
 
         // ── The tiles ───────────────────────────────────────────────────────────────────────────
 
-        private void ShowWindowTiles()
+        /// <summary>Shares the width among the groups with something in them, side by side, and then shows the first one.</summary>
+        private void ShowWindowTiles(int pins)
         {
             var windows = _sources.Windows?.Invoke() ?? [];
-            // The groups stand side by side and share the width, so none of them leaves the rest of its row empty.
-            int groups = 1 + (windows.Count > 0 ? 1 : 0) + (_recentFiles.Count > 0 ? 1 : 0);
-            double width = KillerSearch.Place(_screen, _scale, 0).Width / _scale - 28;
-            _columns = Math.Max(1, (int)(width / groups / TileWidth));
-            _groups = new UniformGrid { Rows = 1 };
+            // The words that stand in for pins take the room of two tiles.
+            (string Heading, int Tiles, int Least)[] groups =
+            [
+                ("Str_Launcher_Windows", windows.Count, 1), ("Str_Launcher_Pinned", pins > 0 ? pins : HintTiles, pins > 0 ? 1 : HintTiles),
+                ("Str_Launcher_RecentFiles", _recentFiles.Count, 1),
+            ];
+            groups = [.. groups.Where(group => group.Tiles > 0)];
+            double room = KillerSearch.Place(_screen, _scale, 0).Width / _scale - TileEdges;
+            _shares = KillerSearch.Share([.. groups.Select(group => group.Tiles)], [.. groups.Select(group => Math.Max(group.Least, HeadingTiles(group.Heading)))], (int)(room / TileWidth));
+            _most = _shares.Sum() * WidestTile + TileEdges;
+            _groups = new Grid();
+            foreach (int share in _shares) _groups.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(share, GridUnitType.Star) });
             _right.Children.Add(_groups);
             if (windows.Count == 0) return;
             var group = Group("Str_Launcher_Windows");
@@ -180,8 +211,22 @@ namespace KillerShell.Desktop
         {
             var group = new StackPanel();
             group.Children.Add(Heading(key));
-            (_center ? (Panel)_groups : _right).Children.Add(group);
+            if (!_center) _right.Children.Add(group);
+            else
+            {
+                _columns = _shares[_groups.Children.Count];
+                System.Windows.Controls.Grid.SetColumn(group, _groups.Children.Count);
+                _groups.Children.Add(group);
+            }
             return group;
+        }
+
+        /// <summary>How many tiles wide a heading is. Some languages need more than one.</summary>
+        private static int HeadingTiles(string key)
+        {
+            var heading = Heading(key);
+            heading.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return (int)Math.Ceiling(heading.DesiredSize.Width / TileWidth);
         }
 
         private void ShowFileTiles()

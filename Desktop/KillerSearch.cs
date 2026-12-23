@@ -83,12 +83,30 @@ namespace KillerShell.Desktop
                 : query.Length >= 4 && names.Any(name => name.StartsWith(query, StringComparison.Ordinal)) ? false : null;
         }
 
-        /// <summary>The middle of the screen and half its width, within reason, and as tall as what is in it up to three
-        /// fifths of the screen. In pixels.</summary>
-        internal static DesktopNative.Rect Place(DesktopNative.Rect screen, double scale, int wanted)
+        /// <summary>How many tiles across each group gets, side by side, in a menu that has room for so many. Groups that come
+        /// out about as tall as each other share it equally. Otherwise each has just enough for the fewest rows that fit,
+        /// so one with little in it leaves its room to the others. None is narrower than its heading needs (least).</summary>
+        internal static int[] Share(IReadOnlyList<int> tiles, IReadOnlyList<int> least, int across)
+        {
+            const int oneRow = 6;   // as many as the narrowest menu holds; more make a long strip of a single row
+            static int Rows(int many, int wide) => (many + wide - 1) / wide;
+            int equal = Math.Max(1, across / tiles.Count);
+            int[] shares = [.. tiles.Select(_ => equal)];
+            if (tiles.All(many => many >= equal) && tiles.Max(many => Rows(many, equal)) - tiles.Min(many => Rows(many, equal)) <= 1) return shares;
+            for (int rows = 1; rows <= tiles.Max(); rows++)
+            {
+                int[] needed = [.. tiles.Zip(least, (many, fewest) => Math.Max(fewest, Rows(many, rows)))];
+                if (needed.Sum() <= (rows == 1 ? Math.Min(across, oneRow) : across)) return needed;
+            }
+            return shares;
+        }
+
+        /// <summary>The middle of the screen and half its width, within reason and up to the most it can fill, and as tall as
+        /// what is in it up to three fifths of the screen. In pixels.</summary>
+        internal static DesktopNative.Rect Place(DesktopNative.Rect screen, double scale, int wanted, double most = 1200)
         {
             int Pixels(double units) => (int)Math.Round(units * scale);
-            int wide = Math.Min(screen.Width, Math.Max(Pixels(640), Math.Min(Pixels(1200), screen.Width / 2)));
+            int wide = Math.Min(screen.Width, Math.Max(Pixels(640), Math.Min(Pixels(Math.Min(1200, most)), screen.Width / 2)));
             int high = Math.Min(wanted, screen.Height * 3 / 5);
             int left = screen.Left + (screen.Width - wide) / 2, top = screen.Top + (screen.Height - high) / 2;
             return new DesktopNative.Rect { Left = left, Top = top, Right = left + wide, Bottom = top + high };

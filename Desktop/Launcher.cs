@@ -304,15 +304,11 @@ namespace KillerShell.Desktop
         {
             if (_ownFrame)
             {
-                // The same menu in the same place, with the shadow's room around it. Corners follow the theme.
+                // Corners follow the theme.
                 _root.CornerRadius = new CornerRadius(Radius);
                 if (_root.Child is FrameworkElement layers) ClipCorners(layers);
-                DesktopNative.Rect room;
-                (place, room) = ShadowRoom(place, (int)Math.Round(Shade * _scale), free);
-                _root.Margin = new Thickness(room.Left / _scale, room.Top / _scale, room.Right / _scale, room.Bottom / _scale);
             }
-            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, place.Left, place.Top, place.Width, place.Height, 0x10);
-            UpdateLayout();
+            Settle(place, free);
             IsUp = true;
             DesktopNative.GiveKeyboardTo(_handle);
             _box.Focus();
@@ -330,6 +326,19 @@ namespace KillerShell.Desktop
                     default: Controls.Anim.SlideInY(_root, rise); break;
                 }
             }));
+        }
+
+        /// <summary>Gives the menu its place and size, with the shadow's room around it when it draws its own.</summary>
+        private void Settle(DesktopNative.Rect place, DesktopNative.Rect free)
+        {
+            if (_ownFrame)
+            {
+                DesktopNative.Rect room;
+                (place, room) = ShadowRoom(place, (int)Math.Round(Shade * _scale), free);
+                _root.Margin = new Thickness(room.Left / _scale, room.Top / _scale, room.Right / _scale, room.Bottom / _scale);
+            }
+            DesktopNative.SetWindowPos(_handle, AlwaysOnTop, place.Left, place.Top, place.Width, place.Height, 0x10);
+            UpdateLayout();
         }
 
         /// <summary>Out of sight. The window is kept, as the previews are (TaskPreviews.cs).</summary>
@@ -372,6 +381,7 @@ namespace KillerShell.Desktop
             {
                 ShowPanes();
                 ShowCenterRows(query, recent, searching);
+                Refit();
                 return;
             }
             var rows = searching ? LauncherList.Find(query, _apps.Now, _tools, recent).ToList()
@@ -477,9 +487,9 @@ namespace KillerShell.Desktop
         private void ShowTiles()
         {
             _right.Children.Clear();
-            if (_center) ShowWindowTiles();
             var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
                 .Select(pin => _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
+            if (_center) ShowWindowTiles(pins.Count);
             var pinned = Group("Str_Launcher_Pinned");
             if (pins.Count == 0)
             {
@@ -510,6 +520,7 @@ namespace KillerShell.Desktop
             if (_center)
             {
                 ShowFileTiles();
+                Refit();
                 return;   // the tools are along the top, and typing finds them
             }
             _right.Children.Add(Heading("KillerShell"));
@@ -538,8 +549,9 @@ namespace KillerShell.Desktop
 
         private UniformGrid Grid(IEnumerable<Button> tiles)
         {
-            var grid = new UniformGrid { Columns = _center ? _columns : 3 };
+            var grid = new UniformGrid();
             foreach (var tile in tiles) grid.Children.Add(tile);
+            grid.Columns = _center ? Math.Min(_columns, grid.Children.Count) : 3;   // a long heading can be wider than its tiles
             return grid;
         }
 
