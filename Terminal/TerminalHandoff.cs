@@ -135,8 +135,6 @@ namespace KillerShell.Terminal
 
             internal Handoff(Action<HandoffConnection, HandoffStartupInfo> received) => _received = received;
 
-            [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope",
-                Justification = "The connection belongs to the receiver once handed over; the catch disposes it otherwise.")]
             public int EstablishPtyHandoff(out IntPtr input, out IntPtr output, IntPtr signal, IntPtr reference,
                                            IntPtr server, IntPtr client, IntPtr startupInfo)
             {
@@ -148,6 +146,7 @@ namespace KillerShell.Terminal
                     var info = HandoffStartupInfo.Read(startupInfo);
                     connection = HandoffConnection.Accept(signal, reference, server, client, out input, out output);
                     _received(connection, info);
+                    connection = null;   // the receiver's now
                     return 0;
                 }
                 catch (Exception ex)

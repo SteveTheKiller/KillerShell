@@ -66,12 +66,11 @@ namespace KillerShell.Terminal
         /// <paramref name="consoleOutput"/> are the console host's ends of the two text pipes;
         /// ownership passes to the caller, which hands them back through the COM call.
         /// </summary>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope",
-            Justification = "Each pipe end has an owner: two go to the connection's FileStreams, two back to the console host; the catch disposes all four.")]
         internal static HandoffConnection Accept(IntPtr signal, IntPtr reference, IntPtr server, IntPtr client,
                                                  out IntPtr consoleInput, out IntPtr consoleOutput)
         {
-            var c = new HandoffConnection();
+            // A variable here is emptied when its object gets another owner. What is still in one at the end is closed.
+            HandoffConnection? c = new();
             SafeFileHandle? inRead = null, inWrite = null, outRead = null, outWrite = null;
             try
             {
@@ -88,18 +87,21 @@ namespace KillerShell.Terminal
 
                 c._signalStream = new FileStream(c._signal, FileAccess.Write, 1, isAsync: false);
                 c.Input  = new FileStream(inWrite, FileAccess.Write, 4096, isAsync: false);
+                inWrite = null;
                 c.Output = new FileStream(outRead, FileAccess.Read, 4096, isAsync: false);
+                outRead = null;
 
                 consoleInput  = Release(inRead);
                 consoleOutput = Release(outWrite);
                 c.WatchForExit();
-                return c;
+                var accepted = c;
+                c = null;
+                return accepted;
             }
-            catch
+            finally
             {
                 inRead?.Dispose(); inWrite?.Dispose(); outRead?.Dispose(); outWrite?.Dispose();
-                c.Dispose();
-                throw;
+                c?.Dispose();
             }
         }
 
@@ -132,15 +134,14 @@ namespace KillerShell.Terminal
         /// child or a launcher's program. The exit code is still the first program's, which is
         /// what a console window reports.
         /// </summary>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Reliability", "CA2000:Dispose objects before losing scope",
-            Justification = "The wait belongs to the watch thread, which disposes it with a using.")]
         private void WatchForExit()
         {
             // Both references are taken here, on the calling thread. Dispose can follow Accept
             // at once, and an AddRef on the watch thread would then throw there and end the process.
-            var host = new ProcessWait(_server!);
+            var server = _server!;
             var client = _client!;
-            bool clientAdded = false;
+            bool serverAdded = false, clientAdded = false;
+            server.DangerousAddRef(ref serverAdded);
             client.DangerousAddRef(ref clientAdded);
 
             var t = new Thread(() =>
@@ -148,7 +149,7 @@ namespace KillerShell.Terminal
                 try
                 {
                     Action<int>? handlers;
-                    using (host)
+                    using (var host = new ProcessWait(server))
                     {
                         host.WaitOne();
                         int code = GetExitCodeProcess(client, out int c) ? c : -1;
@@ -166,30 +167,22 @@ namespace KillerShell.Terminal
                     handlers?.Invoke(_exitCode);
                 }
                 catch { /* a dying tab is not worth a crash */ }
-                finally { if (clientAdded) client.DangerousRelease(); }
+                finally
+                {
+                    if (clientAdded) client.DangerousRelease();
+                    if (serverAdded) server.DangerousRelease();
+                }
             })
             { IsBackground = true, Name = "Handoff exit watch" };
             t.Start();
         }
 
-        /// <summary>Lets WaitOne block on a process handle without taking ownership of it.</summary>
+        /// <summary>Lets WaitOne block on a process handle without taking ownership of it. Its maker keeps a
+        /// reference to the handle for as long as this is used.</summary>
         private sealed class ProcessWait : WaitHandle
         {
             internal ProcessWait(SafeFileHandle process)
-            {
-                bool added = false;
-                process.DangerousAddRef(ref added);
-                _process = process;
-                SafeWaitHandle = new SafeWaitHandle(process.DangerousGetHandle(), ownsHandle: false);
-            }
-
-            private readonly SafeFileHandle _process;
-
-            protected override void Dispose(bool explicitDisposing)
-            {
-                base.Dispose(explicitDisposing);
-                _process.DangerousRelease();
-            }
+                => SafeWaitHandle = new SafeWaitHandle(process.DangerousGetHandle(), ownsHandle: false);
         }
 
         public void Dispose()

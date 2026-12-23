@@ -45,6 +45,7 @@ namespace KillerShell.Terminal
         private readonly VtParser _parser;
         private ITerminalConnection? _pty;
         private TerminalInput? _input;
+        private StagedInput? _staged;
         private TerminalPalette _palette;
 
         private readonly Queue<byte[]> _incoming = new();
@@ -81,11 +82,6 @@ namespace KillerShell.Terminal
 
         /// <summary>Raised when the child exits, so the tab can close or show a notice.</summary>
         public event Action<int>? Exited;
-
-        /// <summary>Raised once when the terminal is closed for good (its tab closed), as opposed to
-        /// the control merely leaving the visual tree when another tab is shown.</summary>
-        public event Action? Closed;
-        private int _closedRaised;
 
         public TerminalBuffer Buffer => _buf;
 
@@ -424,6 +420,7 @@ namespace KillerShell.Terminal
             _pty.Exited += code => Dispatcher.BeginInvoke(new Action(() =>
             {
                 if (_closing) return;
+                _staged?.Dispose();
                 _input?.Stop();
                 WriteLocal("\r\n" + string.Format(MainWindow.LocStatic("Str_Term_Exited"), code) + "\r\n");
                 Exited?.Invoke(code);
@@ -560,8 +557,21 @@ namespace KillerShell.Terminal
                 WriteLocal("\r\n" + MainWindow.LocStatic("Str_Term_InputBusy") + "\r\n");
         }
 
+        /// <summary>
+        /// Types a command into a fresh shell without running it. It is sent on the first prompt report, a short
+        /// settle after the first title for a shell that reports no directory, or after the timeout, so cmd and a
+        /// shell without the prompt script still get it. A terminal whose shell ends or that is closed first drops it.
+        /// </summary>
+        internal void Stage(string command, bool reportsDirectory)
+        {
+            _staged?.Dispose();
+            _staged = new StagedInput(_buf, command, text => Dispatcher.BeginInvoke(new Action(() => Send(text))),
+                TimeSpan.FromSeconds(3), reportsDirectory);
+        }
+
         public void Close()
         {
+            _staged?.Dispose();
             _pump?.Stop();
             _blink?.Stop();
             _automationEvents?.Stop();
@@ -578,7 +588,6 @@ namespace KillerShell.Terminal
             _pty = null;
             if (pty != null)
                 new Thread(pty.Dispose) { IsBackground = true, Name = "ConPTY cleanup" }.Start();
-            if (Interlocked.Exchange(ref _closedRaised, 1) == 0) Closed?.Invoke();
         }
 
         // ═══════════════════════════════════════════════════════════
