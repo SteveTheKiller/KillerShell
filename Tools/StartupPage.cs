@@ -99,7 +99,11 @@ namespace KillerShell.Tools
             var table = PcTable.Build(NameKey);
 
             var on = new FrameworkElementFactory(typeof(SwitchBox));
-            on.SetResourceReference(StyleProperty, "ThemeCheck");
+            var look = new Style(typeof(SwitchBox), PcTable.Found("ThemeCheck"));
+            var selected = new DataTrigger { Binding = new Binding(nameof(DataGridRow.IsSelected)) { RelativeSource = new RelativeSource(RelativeSourceMode.FindAncestor, typeof(DataGridRow), 1) }, Value = true };
+            selected.Setters.Add(new Setter(SwitchBox.InkProperty, new DynamicResourceExtension("GridSelectedTextBrush")));
+            look.Triggers.Add(selected);
+            on.SetValue(StyleProperty, look);
             on.SetValue(MarginProperty, new Thickness(8, 0, 0, 0));
             on.SetValue(HorizontalAlignmentProperty, HorizontalAlignment.Center);
             on.SetValue(FocusableProperty, false);   // Space on the row turns it

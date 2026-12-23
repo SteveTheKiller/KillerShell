@@ -116,6 +116,6 @@ namespace KillerShell.Tools
             return new DataGridTemplateColumn { Header = header, CellTemplate = new DataTemplate { VisualTree = cell }, Width = width, MinWidth = least, SortMemberPath = sort };
         }
 
-        private static Style Found(string key) => (Style)Application.Current.FindResource(key);
+        internal static Style Found(string key) => (Style)Application.Current.FindResource(key);
     }
 }
