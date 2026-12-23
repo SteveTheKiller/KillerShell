@@ -1332,6 +1332,8 @@
     <sys:String x:Key="Str_Btn_Yes">Ano</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Odinstalace nemohla požádat o práva správce:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Odinstalace se nezdařila:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell stále běží.&#x0A;Zavřete ho a zkuste odinstalaci znovu.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Odinstalovat KillerShell z tohoto počítače?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Odinstalovat</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB volných</sys:String>

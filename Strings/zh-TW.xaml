@@ -1331,6 +1331,8 @@
     <sys:String x:Key="Str_Btn_Yes">是</sys:String>
     <sys:String x:Key="Str_Btn_OK">確定</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">解除安裝無法要求系統管理員權限:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">解除安裝失敗:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell 仍在執行。&#x0A;請關閉它，然後再試一次解除安裝。</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">要從這部電腦解除安裝 KillerShell 嗎?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">解除安裝</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB 可用</sys:String>

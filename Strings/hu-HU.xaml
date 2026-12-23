@@ -1259,6 +1259,8 @@
     <sys:String x:Key="Str_Btn_Yes">Igen</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Az eltávolítás nem tudott rendszergazdai jogosultságot kérni:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Az eltávolítás sikertelen:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">A KillerShell még fut.&#x0A;Zárja be, majd próbálja újra az eltávolítást.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Eltávolítja a KillerShell alkalmazást erről a számítógépről?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Eltávolítás</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB szabad</sys:String>

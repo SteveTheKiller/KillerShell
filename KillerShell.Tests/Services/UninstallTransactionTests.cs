@@ -34,12 +34,12 @@ public sealed class UninstallTransactionTests
                 Folder = _ => root,
                 Processes = () => new[] {Process.GetProcessById(coordinator.Id), Process.GetProcessById(other.Id)},
             };
-            var busy = Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, environment, coordinator));
+            var busy = Assert.Throws<UninstallRemoval.StillRunningException>(() => UninstallRemoval.Begin(false, environment, coordinator));
             Assert.Equal(KillerFamily.Deployment.InstallerExitCodes.Busy, busy.NativeErrorCode);
             other.StandardInput.WriteLine();
             Assert.True(other.WaitForExit(5000));
             environment.Processes = () => new[] {Process.GetProcessById(coordinator.Id)};
-            Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, environment));
+            Assert.Throws<UninstallRemoval.StillRunningException>(() => UninstallRemoval.Begin(false, environment));
             using (UninstallRemoval.Begin(false, environment, coordinator)) Assert.False(File.Exists(image));
             Assert.True(File.Exists(image));
             Assert.False(coordinator.HasExited);
@@ -102,9 +102,11 @@ public sealed class UninstallTransactionTests
         string sibling = Path.Combine(parent, "unrelated.txt");
         File.WriteAllText(sibling, "preserve sibling");
         bool cleanupStarted = false;
+        int removed = 0;
         var environment = new UninstallRemoval.EnvironmentBoundary
         {
             Folder = _ => root,
+            WhenRemoved = () => removed++,
             Cleanup = owned =>
             {
                 cleanupStarted = true;
@@ -120,6 +122,7 @@ public sealed class UninstallTransactionTests
                 Assert.Throws<IOException>(() => UninstallRemoval.Begin(false, environment));
                 Assert.Equal("original executable bytes", File.ReadAllText(image));
                 Assert.False(cleanupStarted);
+                Assert.Equal(0, removed);
                 return;
             }
             if (scenario == "untrusted-machine")
@@ -127,6 +130,7 @@ public sealed class UninstallTransactionTests
                 Assert.Throws<UnauthorizedAccessException>(() => UninstallRemoval.Begin(true, environment));
                 Assert.Equal("original executable bytes", File.ReadAllText(image));
                 Assert.False(cleanupStarted);
+                Assert.Equal(0, removed);
                 return;
             }
             using var removal = UninstallRemoval.Begin(false, environment);
@@ -159,6 +163,7 @@ public sealed class UninstallTransactionTests
                 Assert.False(File.Exists(recovery));
             }
             Assert.Equal("preserve sibling", File.ReadAllText(sibling));
+            Assert.Equal(scenario == "commit" ? 1 : 0, removed);
         }
         finally
         {

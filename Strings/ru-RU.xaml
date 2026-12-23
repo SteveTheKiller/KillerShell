@@ -1228,6 +1228,8 @@
     <sys:String x:Key="Str_Btn_Yes">Да</sys:String>
     <sys:String x:Key="Str_Btn_OK">ОК</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Не удалось запросить права администратора для удаления:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Удаление не удалось:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell всё ещё работает.&#x0A;Закройте его и повторите удаление.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Удалить KillerShell с этого компьютера?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Удалить</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} МБ свободно</sys:String>

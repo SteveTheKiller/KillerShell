@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">ہاں</sys:String>
     <sys:String x:Key="Str_Btn_OK">ٹھیک ہے</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">ان انسٹال ایڈمنسٹریٹر رسائی کی درخواست نہیں کر سکا:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">ان انسٹال ناکام ہو گیا:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell ابھی چل رہا ہے۔&#10;اسے بند کریں، پھر دوبارہ ان انسٹال کرنے کی کوشش کریں۔</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">کیا KillerShell کو اس کمپیوٹر سے ان انسٹال کریں؟</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">ان انسٹال کریں</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB خالی</sys:String>

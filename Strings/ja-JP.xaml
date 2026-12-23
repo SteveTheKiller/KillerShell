@@ -1330,6 +1330,8 @@
     <sys:String x:Key="Str_Btn_Yes">はい</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">アンインストールで管理者権限を要求できませんでした:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">アンインストールに失敗しました:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell はまだ実行中です。&#x0A;終了してから、もう一度アンインストールしてください。</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">このコンピューターから KillerShell をアンインストールしますか?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">アンインストール</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">空き {0} MB</sys:String>

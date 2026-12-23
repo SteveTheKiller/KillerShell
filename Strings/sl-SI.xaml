@@ -1148,6 +1148,8 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Btn_OK">V redu</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Odstranjevalnik ni mogel zahtevati skrbniškega dostopa:
 {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Odstranitev ni uspela:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell še vedno deluje.&#x0A;Zaprite ga in znova poskusite odstranitev.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Odstranim KillerShell iz tega računalnika?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Odstrani</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">Prosto: {0} MB</sys:String>

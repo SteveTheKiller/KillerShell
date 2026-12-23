@@ -1259,6 +1259,8 @@
     <sys:String x:Key="Str_Btn_Yes">Ja</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Avinstalleringen kunne ikke be om administratortilgang:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Avinstalleringen mislyktes:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell kjører fortsatt.&#x0A;Lukk programmet, og prøv å avinstallere på nytt.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Avinstallere KillerShell fra denne datamaskinen?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Avinstaller</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB ledig</sys:String>

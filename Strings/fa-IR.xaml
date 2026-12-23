@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">بله</sys:String>
     <sys:String x:Key="Str_Btn_OK">تأیید</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">حذف نصب نتوانست دسترسی مدیر را درخواست کند:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">حذف نصب ناموفق بود:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell هنوز در حال اجراست.&#10;آن را ببندید، سپس دوباره حذف نصب را امتحان کنید.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell از این رایانه حذف نصب شود؟</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">حذف نصب</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB آزاد</sys:String>

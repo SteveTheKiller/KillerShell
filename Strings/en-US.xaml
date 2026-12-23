@@ -1262,6 +1262,8 @@
     <sys:String x:Key="Str_Btn_Yes">Yes</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Uninstall could not request administrator access:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Uninstall failed:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell is still running.&#x0A;Close it, then try uninstalling again.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Uninstall KillerShell from this computer?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Uninstall</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB free</sys:String>

@@ -136,6 +136,8 @@
     <sys:String x:Key="Str_Btn_Yes">Tak</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Odinstalowanie nie mogło poprosić o uprawnienia administratora:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Odinstalowanie nie powiodło się:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell nadal działa.&#x0A;Zamknij go i spróbuj odinstalować ponownie.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Odinstalować program KillerShell z tego komputera?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Odinstaluj</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB wolne</sys:String>

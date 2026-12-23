@@ -1334,6 +1334,8 @@
     <sys:String x:Key="Str_Btn_Yes">Evet</sys:String>
     <sys:String x:Key="Str_Btn_OK">Tamam</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Kaldırma işlemi yönetici erişimi isteyemedi:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Kaldırma başarısız oldu:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell hâlâ çalışıyor.&#x0A;Kapatın, ardından kaldırmayı yeniden deneyin.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell bu bilgisayardan kaldırılsın mı?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Kaldır</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB boş</sys:String>

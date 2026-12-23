@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">हाँ</sys:String>
     <sys:String x:Key="Str_Btn_OK">ठीक है</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">अनइंस्टॉल व्यवस्थापक एक्सेस का अनुरोध नहीं कर सका:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">अनइंस्टॉल विफल रहा:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell अब भी चल रहा है।&#10;उसे बंद करें, फिर दोबारा अनइंस्टॉल करने की कोशिश करें।</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">इस कंप्यूटर से KillerShell अनइंस्टॉल करें?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">अनइंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB खाली</sys:String>

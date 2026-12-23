@@ -1225,6 +1225,8 @@
     <sys:String x:Key="Str_Btn_Yes">Sì</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">La disinstallazione non è riuscita a richiedere l'accesso come amministratore:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Disinstallazione non riuscita:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell è ancora in esecuzione.&#x0A;Chiudilo, poi riprova la disinstallazione.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Disinstallare KillerShell da questo computer?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Disinstalla</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB liberi</sys:String>

@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">نعم</sys:String>
     <sys:String x:Key="Str_Btn_OK">موافق</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">تعذّر على إلغاء التثبيت طلب صلاحيات المسؤول:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">فشل إلغاء التثبيت:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell لا يزال قيد التشغيل.&#10;أغلقه، ثم حاول إلغاء التثبيت مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">هل تريد إلغاء تثبيت KillerShell من هذا الكمبيوتر؟</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">إلغاء التثبيت</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB خالية</sys:String>

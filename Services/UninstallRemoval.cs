@@ -39,6 +39,19 @@ namespace KillerShell.Services
             internal Func<Process, bool> IsDesktopProcess = Desktop.DesktopSession.IsMember;
             internal Func<string, bool> StopDesktop = image => Desktop.DesktopSession.Stop(image);
             internal Action<string> StartDesktop = image => Desktop.DesktopSession.Start(image);
+            /// <summary>Runs once the app is gone, and never when the removal was refused or backed out.</summary>
+            internal Action WhenRemoved = () => { };
+        }
+
+        /// <summary>What the user is told when an uninstall didn't go through.</summary>
+        internal static string FailureMessage(Exception failure, Func<string, string> loc)
+            => failure is StillRunningException ? loc("Str_Dlg_UninstallStillRunning")
+                : string.Format(loc("Str_Dlg_UninstallFailed"), failure.Message);
+
+        /// <summary>KillerShell itself is in the way. The code is what the uninstall exits with.</summary>
+        internal sealed class StillRunningException : System.ComponentModel.Win32Exception
+        {
+            internal StillRunningException(int code = KillerFamily.Deployment.InstallerExitCodes.Busy) : base(code) { }
         }
 
         internal static void Remove(bool machine)
@@ -73,7 +86,7 @@ namespace KillerShell.Services
                     if (machine) environment.DeleteAtRestart(path);
                 }
             });
-            var transaction = new Transaction(directory, image, icon, parent, imageParent, cleanup);
+            var transaction = new Transaction(directory, image, icon, parent, imageParent, cleanup, environment.WhenRemoved);
             if (!Directory.Exists(directory)) return transaction;
             var recoveries = RecoveryImages.Read(image);
             var ownedRecovery = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -104,15 +117,20 @@ namespace KillerShell.Services
                         {
                             if (environment.IsDesktopProcess(process)) desktop = true;
                             else if (!HasClosed(process))
-                                throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+                                throw new StillRunningException();
                         }
                     }
                     catch (InvalidOperationException) { /* Exited before inspection. */ }
+                    catch (System.ComponentModel.Win32Exception unreadable) when (unreadable is not StillRunningException)
+                    {
+                        // Open, and Windows won't say from where: as administrator, for one, or for another user.
+                        throw new StillRunningException(unreadable.NativeErrorCode);
+                    }
                 }
             if (desktop)
             {
                 if (!environment.StopDesktop(image))
-                    throw new System.ComponentModel.Win32Exception(KillerFamily.Deployment.InstallerExitCodes.Busy);
+                    throw new StillRunningException();
                 transaction.RestartDesktop = environment.StartDesktop;
             }
             try
@@ -266,14 +284,15 @@ namespace KillerShell.Services
         {
             private readonly string _directory, _image, _icon, _parent, _imageParent;
             private readonly Action<string> _cleanup;
+            private readonly Action _whenRemoved;
             private string? _detachedImage, _detachedIcon;
             private byte[]? _iconRecoveryBytes;
             private bool _finished;
             /// <summary>Set when the taskbar was stopped for this: a removal that backs out starts it again.</summary>
             internal Action<string>? RestartDesktop;
             internal string? RecoveryImagePath => _detachedImage != null && File.Exists(_detachedImage) ? _detachedImage : null;
-            internal Transaction(string directory, string image, string icon, string parent, string imageParent, Action<string> cleanup)
-            { _directory=directory; _image=image; _icon=icon; _parent=parent; _imageParent=imageParent; _cleanup=cleanup; }
+            internal Transaction(string directory, string image, string icon, string parent, string imageParent, Action<string> cleanup, Action whenRemoved)
+            { _directory=directory; _image=image; _icon=icon; _parent=parent; _imageParent=imageParent; _cleanup=cleanup; _whenRemoved=whenRemoved; }
             internal void StageImage()
             {
                 Directory.CreateDirectory(_imageParent);
@@ -303,6 +322,7 @@ namespace KillerShell.Services
                     _finished = true;
                 }
                 catch (Exception error) { Rollback(error); throw; }
+                _whenRemoved();
             }
             internal void Rollback(Exception? original = null)
             {

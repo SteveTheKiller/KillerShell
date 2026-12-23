@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">Ya</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Pencopotan pemasangan tidak dapat meminta akses administrator:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Pencopotan pemasangan gagal:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell masih berjalan.&#10;Tutup, lalu coba copot lagi.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">Copot KillerShell dari komputer ini?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Copot pemasangan</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB kosong</sys:String>

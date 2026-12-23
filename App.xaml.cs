@@ -1015,12 +1015,12 @@ namespace KillerShell
                     if (!confirm.Confirmed) return KillerFamily.Deployment.InstallerExitCodes.Cancelled;
                 }
 
-                // The package identity goes too, once this process has finished (Services/PackageIdentity.cs).
-                Services.PackageIdentity.RemoveAfterExit();
                 const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerShell";
                 var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
                 var metadata = new Services.UninstallMetadata(hive, RegKey, uninstallKey);
-                using var removal = Services.UninstallRemoval.Begin(machine, coordinator);
+                // The package identity goes with the app, once this process has finished (Services/PackageIdentity.cs).
+                using var removal = Services.UninstallRemoval.Begin(machine,
+                    new Services.UninstallRemoval.EnvironmentBoundary { WhenRemoved = Services.PackageIdentity.RemoveAfterExit }, coordinator);
                 try
                 {
                     string startMenuDir = machine
@@ -1073,7 +1073,7 @@ namespace KillerShell
             }
             catch (Exception ex)
             {
-                string message = string.Format(AppMainWindow.LocStatic("Str_Dlg_UninstallElevateFailed"), ex.Message);
+                string message = Services.UninstallRemoval.FailureMessage(ex, AppMainWindow.LocStatic);
                 if (silent) Console.Error.WriteLine(message);
                 else new ConfirmDialog(message, "", AppMainWindow.LocStatic("Str_Btn_OK"), installer: true, notice: true).ShowDialog();
                 return KillerFamily.Deployment.InstallerExitCodes.FromException(ex);

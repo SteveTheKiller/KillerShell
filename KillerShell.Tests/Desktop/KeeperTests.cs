@@ -283,7 +283,7 @@ public sealed class DesktopRemovalTests
         try
         {
             // Windows never lets a program read the System process.
-            Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, new UninstallRemoval.EnvironmentBoundary
+            Assert.Throws<UninstallRemoval.StillRunningException>(() => UninstallRemoval.Begin(false, new UninstallRemoval.EnvironmentBoundary
             {
                 Folder = folder => Path.Combine(root, folder.ToString()),
                 Cleanup = File.Delete,
@@ -308,7 +308,7 @@ public sealed class DesktopRemovalTests
         Process keeper = Start(), window = Start();
         try
         {
-            int stops = 0, starts = 0;
+            int stops = 0, starts = 0, removed = 0;
             var environment = new UninstallRemoval.EnvironmentBoundary
             {
                 Folder = folder => Path.Combine(root, folder.ToString()),
@@ -323,25 +323,27 @@ public sealed class DesktopRemovalTests
                     return keeper.WaitForExit(5000);
                 },
                 StartDesktop = path => { Assert.Equal(image, path); starts++; },
+                WhenRemoved = () => removed++,   // the Windows package goes with the app, so an app that stays keeps it
             };
 
             // A window is open, so nothing happens and the bar stays up.
-            var busy = Assert.Throws<System.ComponentModel.Win32Exception>(() => UninstallRemoval.Begin(false, environment));
+            var busy = Assert.Throws<UninstallRemoval.StillRunningException>(() => UninstallRemoval.Begin(false, environment));
             Assert.Equal(KillerFamily.Deployment.InstallerExitCodes.Busy, busy.NativeErrorCode);
-            Assert.Equal(0, stops);
+            Assert.Equal((0, 0), (stops, removed));
+            Assert.Equal("Str_Dlg_UninstallStillRunning", UninstallRemoval.FailureMessage(busy, key => key));
             Assert.False(keeper.HasExited);
 
             window.Kill();
             Assert.True(window.WaitForExit(5000));
             // Backed out: the files come back, and so does the bar.
             UninstallRemoval.Begin(false, environment).Dispose();
-            Assert.Equal((1, 1), (stops, starts));
+            Assert.Equal((1, 1, 0), (stops, starts, removed));
             Assert.True(File.Exists(image));
 
             keeper.Dispose();
             keeper = Start();
             UninstallRemoval.Begin(false, environment).Commit();
-            Assert.Equal((2, 1), (stops, starts));
+            Assert.Equal((2, 1, 1), (stops, starts, removed));
             Assert.False(File.Exists(image));
         }
         finally

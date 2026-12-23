@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">예</sys:String>
     <sys:String x:Key="Str_Btn_OK">확인</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">제거 프로그램이 관리자 권한을 요청할 수 없습니다:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">제거하지 못했습니다:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell이 아직 실행 중입니다.&#x0A;닫은 후 다시 제거하세요.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">이 컴퓨터에서 KillerShell을 제거하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">제거</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0}MB 사용 가능</sys:String>

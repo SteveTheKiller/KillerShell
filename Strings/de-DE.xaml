@@ -1334,6 +1334,8 @@
     <sys:String x:Key="Str_Btn_Yes">Ja</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Deinstallation konnte keine Administratorrechte anfordern:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Deinstallation fehlgeschlagen:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell läuft noch.&#x0A;Schließen Sie es und versuchen Sie die Deinstallation erneut.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell von diesem Computer deinstallieren?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Deinstallieren</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB frei</sys:String>

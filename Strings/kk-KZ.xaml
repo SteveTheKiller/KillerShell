@@ -1228,6 +1228,8 @@
     <sys:String x:Key="Str_Btn_Yes">Иә</sys:String>
     <sys:String x:Key="Str_Btn_OK">OK</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Жоюда әкімші рұқсатын сұрау мүмкін болмады:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Жою сәтсіз аяқталды:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell әлі жұмыс істеп тұр.&#x0A;Оны жауып, жоюды қайталап көріңіз.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">KillerShell бағдарламасын осы компьютерден жою керек пе?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Жою</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} МБ бос</sys:String>

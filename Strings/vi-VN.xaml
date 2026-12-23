@@ -1222,6 +1222,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Btn_OK">OK</sys:String>
   <sys:String x:Key="Str_Dlg_UninstallElevateFailed">Trình gỡ cài đặt không thể yêu cầu quyền quản trị viên:
 {0}</sys:String>
+  <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">Gỡ cài đặt không thành công:&#x0A;{0}</sys:String>
+  <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell vẫn đang chạy.&#x0A;Hãy đóng ứng dụng, rồi thử gỡ cài đặt lại.</sys:String>
   <sys:String x:Key="Str_Dlg_UninstallConfirm">Gỡ cài đặt KillerShell khỏi máy tính này?</sys:String>
   <sys:String x:Key="Str_Btn_Uninstall">Gỡ cài đặt</sys:String>
   <sys:String x:Key="Str_Perf_MbFree">còn trống {0} MB</sys:String>

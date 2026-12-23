@@ -1260,6 +1260,8 @@
     <sys:String x:Key="Str_Btn_Yes">כן</sys:String>
     <sys:String x:Key="Str_Btn_OK">אישור</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">לא ניתן היה לבקש הרשאות מנהל עבור ההסרה:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">הסרת ההתקנה נכשלה:&#10;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell עדיין פועל.&#10;סגרו אותו ונסו להסיר שוב.</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">להסיר את KillerShell מהמחשב הזה?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">הסרת התקנה</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB פנויים</sys:String>

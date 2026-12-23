@@ -1331,6 +1331,8 @@
     <sys:String x:Key="Str_Btn_Yes">হ্যাঁ</sys:String>
     <sys:String x:Key="Str_Btn_OK">ঠিক আছে</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallElevateFailed">আনইনস্টল করার জন্য প্রশাসক অ্যাক্সেসের অনুরোধ করা যায়নি:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallFailed" xml:space="preserve">আনইনস্টল ব্যর্থ হয়েছে:&#x0A;{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_UninstallStillRunning" xml:space="preserve">KillerShell এখনও চলছে।&#x0A;এটি বন্ধ করে আবার আনইনস্টল করার চেষ্টা করুন।</sys:String>
     <sys:String x:Key="Str_Dlg_UninstallConfirm">এই কম্পিউটার থেকে KillerShell আনইনস্টল করবেন?</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">আনইনস্টল</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">{0} MB খালি</sys:String>
