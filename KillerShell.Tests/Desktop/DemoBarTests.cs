@@ -2,6 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Principal;
+using System.Threading;
 using KillerShell.Desktop;
 using KillerShell.Services;
 using Xunit;
@@ -33,6 +36,27 @@ public sealed class DemoBarTests
         Assert.Equal(["Notepad"], TaskPins.Load(Shown(LauncherList.PinsSetting)).Select(pin => pin.Name));
         Assert.Equal("Dark", Shown("Theme"));
         Assert.Null(Shown("NotSaved"));
+    }
+
+    // The names of pinned servers are on their buttons' tooltips and cards.
+    [Fact]
+    public void NoRealConnectionIsOnTheBar()
+    {
+        TaskApp notes = new("notepad", "Notepad", "notepad.exe"), server = new("connection:real-number", "Real server", "mstsc.exe");
+        Assert.Equal([notes], DemoBar.Pins([notes, server], isOn: true));
+        Assert.Equal([notes, server], DemoBar.Pins([notes, server], isOn: false));
+    }
+
+    // Windows keeps an ordinary program out of what an administrator's window made. That it is there says enough.
+    [Fact]
+    public void AnAdministratorsDemoWindowCountsToo()
+    {
+        string name = @"Local\KillerShell.Tests.Demo." + Guid.NewGuid().ToString("N");
+        Assert.False(DesktopSession.IsThere(name));
+        var closed = new EventWaitHandleSecurity();
+        closed.AddAccessRule(new EventWaitHandleAccessRule(new SecurityIdentifier(WellKnownSidType.WorldSid, null), EventWaitHandleRights.FullControl, AccessControlType.Deny));
+        using (new EventWaitHandle(false, EventResetMode.ManualReset, name, out _, closed)) Assert.True(DesktopSession.IsThere(name));
+        Assert.False(DesktopSession.IsThere(name));
     }
 
     [Fact]

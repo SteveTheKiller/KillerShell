@@ -543,6 +543,22 @@ public sealed class ClipboardHistoryTests : IDisposable
         Assert.Equal(["one"], Texts(Open()));
     }
 
+    // The taskbar listens before it has read the disk, so what was pinned long ago can come in as if it were new.
+    [Fact]
+    public void APinThatIsCopiedAgainBeforeItWasReadStaysAPin()
+    {
+        var before = Open();
+        Copy(before, "one");
+        before.Pin(before.Entries[0].Id, true);
+
+        var history = new ClipboardHistory(_folder, Settings, () => _now);
+        Copy(history, "one", "two");
+        history.Sweep();
+        Assert.Equal([("two", false), ("one", true)], history.Entries.Select(entry => (entry.Start, entry.Pinned)));
+        Assert.Equal(2, Files.Length);
+        Assert.Equal([("two", false), ("one", true)], Open().Entries.Select(entry => (entry.Start, entry.Pinned)));
+    }
+
     // Deleting waits for its turn, and until then a look at the folder must not bring anything back.
     [Fact]
     public void WhatWaitsToBeDeletedIsGoneFromTheListAtOnce()

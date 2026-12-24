@@ -231,8 +231,13 @@ namespace KillerShell.Services
                 SetRight(read, changed);
                 var all = new List<Held>();
                 foreach (var held in _held.Concat(read).OrderByDescending(held => held.Entry.Time))
-                    if (all.Exists(one => one.Print.SequenceEqual(held.Print))) doubles.Add(held.Entry.Id);
-                    else all.Add(held);
+                {
+                    if (all.Find(one => one.Print.SequenceEqual(held.Print)) is not { } newer) { all.Add(held); continue; }
+                    doubles.Add(held.Entry.Id);
+                    if (!held.Entry.Pinned || newer.Entry.Pinned) continue;
+                    newer.Entry = newer.Entry with { Pinned = true };   // copied again before its pin was read
+                    changed.Add(newer.Entry.Id);
+                }
                 _held = all;
             }
             Delete(doubles);

@@ -220,7 +220,8 @@ namespace KillerShell.Desktop
 
         private static void ShowWindows()
         {
-            foreach (var bar in Open) bar.ShowWindows(_windows, _everywhere, _grouped, _pins, _order);
+            var pins = DemoBar.Pins(_pins, DemoBar.IsOn);
+            foreach (var bar in Open) bar.ShowWindows(_windows, _everywhere, _grouped, pins, _order);
         }
     }
 }

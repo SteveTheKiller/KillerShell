@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,6 +23,10 @@ namespace KillerShell.Desktop
             LauncherList.PinsSetting => real(name) is { } pins ? BarConnections.Without(pins) : null,
             _ => real(name),
         };
+
+        /// <summary>What is pinned to the bar, as it shows it. The saved pins stay as they are.</summary>
+        internal static IReadOnlyList<TaskApp> Pins(IReadOnlyList<TaskApp> pins, bool isOn)
+            => isOn ? [.. pins.Where(pin => BarConnections.NumberIn(pin.Id) == null)] : pins;
 
         internal static ClipSettings ClipboardSettings { get; } = new(_ => null, () => true);
 

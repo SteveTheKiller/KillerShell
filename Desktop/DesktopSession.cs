@@ -55,7 +55,20 @@ namespace KillerShell.Desktop
 
         /// <summary>Kept by a KillerShell window in demo mode for as long as it runs (DemoBar.cs).</summary>
         internal static EventWaitHandle Demo() => new(false, EventResetMode.ManualReset, Prefix + "Demo");
-        internal static bool IsDemo() => With("Demo", _ => true);
+        internal static bool IsDemo() => IsThere(Prefix + "Demo");
+
+        /// <summary>Whether another process has made one by this name. An ordinary program is kept out of what an administrator's
+        /// window made, and that says that it is there too.</summary>
+        internal static bool IsThere(string name)
+        {
+            try
+            {
+                if (!EventWaitHandle.TryOpenExisting(name, out var made)) return false;
+                made.Dispose();
+                return true;
+            }
+            catch (UnauthorizedAccessException) { return true; }
+        }
 
         /// <summary>Uses what another process made. False when it isn't there.</summary>
         private static bool With(string name, Func<EventWaitHandle, bool> use)
