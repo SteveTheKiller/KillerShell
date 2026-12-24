@@ -1334,6 +1334,13 @@
     <sys:String x:Key="Str_Remote_Unusable">この接続には使用できない文字が含まれています。変更して保存し直してください。</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows の OpenSSH クライアントがインストールされていません。Windows の設定の [オプション機能] から追加できます。</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows のリモート デスクトップ接続がこの PC にインストールされていません。</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp ファイルはもうありません。</sys:String>
+    <sys:String x:Key="Str_Remote_Import">インポート</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">記憶している PC</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">ファイル自体の設定で開きます。毎回 Windows の警告が出ます。</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">記載されたホスト (ワイルドカード、Include ファイル、Match ブロックを除く)</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">新しいものはありません</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">使用できない数: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">リモート デスクトップは専用のウィンドウで開きます。</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH はタブで開きます。</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">パスワードは保存されません。</sys:String>

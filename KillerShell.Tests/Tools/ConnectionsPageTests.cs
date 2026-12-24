@@ -52,9 +52,11 @@ public static class ConnectionsPageScenario
                 EntriesStandUnderTheirGroups, TheSearchFindsNamesAddressesAndGroups, AnEmptyListSaysSo, AddingSavesWhatWasTyped,
                 SshHasAUserAndRemoteDesktopAView, WhatCannotBeUsedIsNamedAndNothingIsSaved, ChangingKeepsTheNumber, AGroupIsCompletedAndSpelledOneWay,
                 EnterSavesAndEscapeCancels, RemovingAsksFirst, ConnectGoesByNumberAndSaysWhatIsWrong, MissingProgramsAreNamedWhereTheyMatter,
-                AnotherWindowsChangeShowsAndTheOpenCardStays, EverythingToPressHasAName, TheTilesFillTheirRowsAtEveryWidth, TheFormStandsUnderTheList,
-                ALongListTakesMoreColumns, AGroupsNameIsRepeatedOnlyWhereItIsNeeded, AddKeepsWhatWasTypedForANewOne,
-                WhatTellsHowItWorksIsAsHighAsATileInEveryLanguage,
+                AnotherWindowsChangeShowsAndTheOpenCardStays, EverythingToPressHasAName, TheTilesFillTheirRowsAtEveryWidth, AGroupIsABlockOfItsOwn,
+                TheRoomInAGroupAddsToIt, TheFormStandsUnderTheListAndTheImportUnderIt, ALongListTakesMoreColumns, AddKeepsWhatWasTypedForANewOne,
+                NoRoomIsKeptForAScrollBarThatIsNotNeeded, TheTilesStayWhereTheyAreWhateverTheFormShows, TheTilesStayWhereTheyAreWhileAnImportIsOpen,
+                NothingIsReadUntilItIsAskedForAndNothingAddedUntilItIsChosen, AllCanBeChosenAtOnceAndAnImportCalledOff, WhatCannotBeImportedIsSaid,
+                AFileStaysLinked, AFileThatCannotBeUsedIsSaidWhenItIsSaved,
             ];
             foreach (var one in cases)
             {
@@ -325,11 +327,11 @@ public static class ConnectionsPageScenario
                 Assert.True(view.ScrollableHeight > 0 || Math.Abs(view.ViewportWidth - wide) < 0.5, where + "room for a scroll bar that isn't there");
                 var tiles = Places("Connection:");
                 Assert.Equal(count, tiles.Count);
-                foreach (var tile in tiles.Concat(Places("ConnectionsHow").Where(how => tiles.Any(tile => Math.Abs(tile.Top - how.Top) < 1))))
+                foreach (var tile in tiles.Concat(Places("GroupAdd:")))
                     Assert.True(Math.Abs(tile.Height - tiles[0].Height) < 1.5, where + "one tile is " + tile.Height + " high, another " + tiles[0].Height);
                 foreach (var tile in tiles) Assert.True(Math.Abs(tile.Width - tiles[0].Width) < 1.5, where + "one tile is " + tile.Width + " wide, another " + tiles[0].Width);
                 Assert.True(tiles[0].Width >= 240, where + "a tile is only " + tiles[0].Width + " wide.");
-                foreach (var row in tiles.Concat(Places("ConnectionsHow")).GroupBy(tile => Math.Round(tile.Top)))
+                foreach (var row in tiles.Concat(Places("GroupAdd:")).GroupBy(tile => Math.Round(tile.Top)))
                 {
                     var across = row.OrderBy(tile => tile.Left).ToList();
                     Assert.True(Math.Abs(across[0].Left - 8) < 1.5, where + "a row begins at " + across[0].Left);
@@ -352,37 +354,194 @@ public static class ConnectionsPageScenario
         }
     }
 
-    private static void WhatTellsHowItWorksIsAsHighAsATileInEveryLanguage()
+    // Its name once at the left edge, its tiles right under it, and nothing of another group beside them.
+    private static void AGroupIsABlockOfItsOwn()
     {
-        var high = new List<string>();
-        try
+        var entries = Enumerable.Range(10, 8).Select(at => new RemoteConnection { Address = "pc" + at, Group = at < 14 ? "Fairview" : at < 16 ? "Lab" : "" });
+        foreach (var (wide, high) in new[] { (560, 400), (900, 590), (1100, 590), (1880, 920) })
         {
-            foreach (Locale locale in Enum.GetValues(typeof(Locale)))
-            {
-                LocaleManager.Apply(locale);
-                _saved = null;
-                Open(Desk);
-                Settle(560, 400);
-                double tile = Inside("Connection:").OfType<PcRow>().Single().ActualHeight, how = Inside("ConnectionsHow").OfType<EvenColumns>().Single().ActualHeight;
-                if (how > tile) high.Add(locale + ": " + how + " beside " + tile);
-            }
+            _saved = null;
+            Open([.. entries]);
+            Settle(wide, high);
+            Assert.Equal(["pc16", "pc17", "Fairview", "pc10", "pc11", "pc12", "pc13", "Lab", "pc14", "pc15"], Names());
+            var names = Parts<TextBlock>().Where(text => Visible(text) && text.FontSize == 14 && Plain(text.Text) is "Fairview" or "Lab").Select(text => text.TranslatePoint(new Point(0, text.ActualHeight), _page)).ToList();
+            Assert.Equal(2, names.Count);
+            Assert.All(names, name => Assert.InRange(name.X, 8, 10));
+            var tops = Places("Connection:").Select(tile => tile.Top).ToList();
+            Assert.InRange(tops[2] - names[0].Y, 0, 8);
+            Assert.InRange(tops[6] - names[1].Y, 0, 8);
+            Assert.True(tops[1] < names[0].Y && tops[5] < names[1].Y, "A tile stands beside another group's name.");
         }
-        finally { LocaleManager.Apply(Locale.EnUS); }
-        Assert.True(high.Count == 0, string.Join(", ", high));
-
-        static IEnumerable<FrameworkElement> Inside(string id) => MenuBarTabBlendScenario.Descendants<FrameworkElement>(Parts<Border>().Single(part => AutomationProperties.GetAutomationId(part).StartsWith(id)));
     }
 
-    private static void TheFormStandsUnderTheList()
+    // What a group's last row has left adds one to it.
+    private static void TheRoomInAGroupAddsToIt()
+    {
+        Open(Web, Files, Backup, Desk);
+        Settle(1100, 590);
+        Assert.Equal(["GroupAdd:", "GroupAdd:Fairview", "GroupAdd:Lab"], Parts<Border>().Select(AutomationProperties.GetAutomationId).Where(id => id.StartsWith("GroupAdd:")));
+        Type("ConnectionAddress", "web02");
+        Press("AddTo:Fairview");
+        Assert.Equal(("web02", "Fairview", false), (Part<TextBox>("ConnectionAddress").Text, Part<TextBox>("ConnectionGroup").Text, Editing()));
+        Press("ConnectionSave");
+        Assert.Equal("Fairview", _list.Load().Single(entry => entry.Address == "web02").Group);
+        Press("Change:" + Web.Id);
+        Press("AddTo:");
+        Assert.Equal(("", "", false), (Part<TextBox>("ConnectionAddress").Text, Part<TextBox>("ConnectionGroup").Text, Editing()));
+    }
+
+    private static void TheFormStandsUnderTheListAndTheImportUnderIt()
     {
         foreach (var entries in new RemoteConnection[][] { [], [Desk], [Web, Files, Backup, Desk] })
         {
             _saved = null;
             Open(entries);
-            double foot = Assert.Single(Places("ConnectionsHow")).Bottom, name = Part<TextBox>("ConnectionName").TranslatePoint(new Point(), _page).Y;
+            Settle(900, 1200);
+            double foot = Places("Connection:").Select(tile => tile.Bottom).DefaultIfEmpty(70).Max(), name = At<TextBox>("ConnectionName");
             Assert.InRange(name - foot, 0, 60);
+            Assert.True(At<Button>("ImportDesktop") > At<Button>("ConnectionSave"));
             Assert.False(Editing());
+            Assert.Equal(3, new[] { "Str_Remote_HowDesktop", "Str_Remote_HowSsh", "Str_Remote_HowPassword" }.Count(key => Shown().Contains(Words(key))));
         }
+
+        static double At<T>(string id) where T : FrameworkElement => Part<T>(id).TranslatePoint(new Point(), _page).Y;
+    }
+
+    // ───────────────────────────── Import ─────────────────────────────
+
+    private static readonly List<string> Read = [];
+
+    /// <summary>A page whose three sources are made up. Each reading of one is written down.</summary>
+    private static void OpenWith(RemoteFound found, IReadOnlyList<string>? picked = null, params RemoteConnection[] entries)
+    {
+        Read.Clear();
+        Open(entries);
+        _page.Sources = new(() => { Read.Add("desktop"); return found; }, () => { Read.Add("ssh"); return found; }, _ => { Read.Add("files"); return picked ?? []; });
+    }
+
+    private static RemoteFound Pcs(int leftOut, params string[] addresses) => new([.. addresses.Select(address => new RemoteConnection { Address = address })], leftOut);
+
+    private static List<string> Offered() => [.. Parts<CheckBox>().Where(Visible).Select(AutomationProperties.GetAutomationId).Where(id => id.StartsWith("Import:")).Select(id => id.Substring(7))];
+
+    private static void Tick(string id)
+    {
+        var box = Part<CheckBox>(id);
+        box.IsChecked = box.IsChecked != true;
+        box.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+        Settle();
+    }
+
+    private static void NothingIsReadUntilItIsAskedForAndNothingAddedUntilItIsChosen()
+    {
+        OpenWith(Pcs(0, "fs_01", "FAIRVIEW-PC07", "new02"), null, Desk);
+        Settle(1100, 590);
+        _page.Refresh();
+        Assert.Empty(Read);
+        Assert.False(Is("ImportAdd"));
+
+        Press("ImportDesktop");
+        Assert.Equal(["desktop"], Read);
+        Assert.Equal(["fs_01", "new02"], Offered());   // what is in the list already isn't offered
+        Assert.Contains("fs_01", Shown());             // and an underscore is no shortcut
+        Assert.Equal([Desk], _list.Load());
+        Tick("Import:new02");
+        Press("ImportAdd");
+        Assert.Equal(["fairview-pc07", "fs_01"], _list.Load().Select(entry => entry.Address));
+        Assert.False(Is("ImportAdd"));
+        Assert.Contains("fs_01", Names());
+    }
+
+    private static void AllCanBeChosenAtOnceAndAnImportCalledOff()
+    {
+        OpenWith(Pcs(0, "one", "two"));
+        Press("ImportSsh");
+        Assert.Equal(["ssh"], Read);
+        Assert.True(Part<CheckBox>("ImportAll").IsChecked);
+        Tick("ImportAll");
+        Assert.All(["one", "two"], name => Assert.False(Part<CheckBox>("Import:" + name).IsChecked));
+        Assert.False(Part<Button>("ImportAdd").IsEnabled);
+        Tick("Import:two");
+        Assert.True(Part<Button>("ImportAdd").IsEnabled);
+        Tick("Import:one");
+        Assert.True(Part<CheckBox>("ImportAll").IsChecked);
+        Press("ImportCancel");
+        Assert.False(Is("ImportAdd"));
+        Assert.Empty(_list.Load());
+        Press("ImportSsh");
+        Press(Part<CheckBox>("ImportAll"), Key.Escape);
+        Assert.False(Is("ImportAdd"));
+    }
+
+    private static void WhatCannotBeImportedIsSaid()
+    {
+        OpenWith(Pcs(3, "fairview-pc07"), null, Desk);
+        Press("ImportDesktop");
+        Assert.Empty(Offered());
+        Assert.Contains(Words("Str_Remote_NothingNew"), Shown());
+        Assert.Contains(string.Format(Words("Str_Remote_LeftOut"), 3), Shown());
+        Assert.False(Is("ImportAdd"));
+
+        OpenWith(Pcs(2, "one"));
+        Press("ImportDesktop");
+        Assert.DoesNotContain(Words("Str_Remote_NothingNew"), Shown());
+        Assert.Contains(string.Format(Words("Str_Remote_LeftOut"), 2), Shown());
+        Assert.True(Is("ImportAdd"));
+    }
+
+    private static void AFileStaysLinked()
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "ks-page-" + Guid.NewGuid().ToString("N")), file = Path.Combine(folder, "Office.rdp");
+        Directory.CreateDirectory(folder);
+        try
+        {
+            File.WriteAllText(file, "full address:s:fairview-dc01");
+            OpenWith(Pcs(0), [file]);
+            Press("ImportFiles");
+            Assert.Equal(["files"], Read);
+            Assert.Contains("Office", Shown());
+            Press("ImportAdd");
+            var entry = Assert.Single(_list.Load());
+            Assert.Equal(file, entry.File);
+            Assert.Equal(["Office"], Names());
+            Assert.Contains("Office.rdp", Shown());
+
+            // The rest is the file's own, so there is only a name and a group to change.
+            Press("Change:" + entry.Id);
+            Assert.Equal((true, true, false, false, false, false, false), (Is("ConnectionName"), Is("ConnectionGroup"), Is("ConnectionKind"), Is("ConnectionAddress"), Is("ConnectionPort"), Is("ConnectionUser"), Is("ConnectionView")));
+            Assert.Equal(file, Plain(Part<TextBox>("ConnectionFile").Text));
+            Type("ConnectionName", "Main office");
+            Type("ConnectionGroup", "Fairview");
+            Press("ConnectionSave");
+            Assert.Equal(entry with { Name = "Main office", Group = "Fairview" }, Assert.Single(_list.Load()));
+            Assert.True(Is("ConnectionAddress"));
+            Assert.False(Is("ConnectionFile"));
+
+            Press("ImportFiles");
+            Assert.Contains(Words("Str_Remote_NothingNew"), Shown());
+        }
+        finally { Directory.Delete(folder, true); }
+    }
+
+    // As another program could have written it into the registry.
+    private static void AFileThatCannotBeUsedIsSaidWhenItIsSaved()
+    {
+        var bad = new RemoteConnection { Name = "Bad", File = "C:\\a\" /v:other.rdp" };
+        _saved = RemoteConnections.Serialize([bad]);
+        Open();
+        Press("Change:" + bad.Id);
+        Press("ConnectionSave");
+        Assert.True(Editing());
+        Assert.Contains(Words("Str_Remote_Unusable"), Shown());
+    }
+
+    private static void TheTilesStayWhereTheyAreWhileAnImportIsOpen()
+    {
+        OpenWith(Pcs(0, [.. Enumerable.Range(1, 30).Select(at => "pc" + at)]), null, Web, Files, Backup, Desk);
+        Settle(900, 590);
+        var before = Places("Connection:").Select(tile => tile.Left).ToList();
+        Press("ImportDesktop");
+        Settle(900, 590);
+        Assert.Equal(before.Distinct().Count(), Places("Connection:").Select(tile => tile.Left).Distinct().Count());
     }
 
     // A short list uses the height there is, and a long one the width, so there is less to scroll.
@@ -397,14 +556,41 @@ public static class ConnectionsPageScenario
         }
     }
 
-    // Over its first tile, and again only where a row that goes on with it has another group too.
-    private static void AGroupsNameIsRepeatedOnlyWhereItIsNeeded()
+    // A form that says what is wrong is taller, and one that changes an entry may be lower.
+    private static void TheTilesStayWhereTheyAreWhateverTheFormShows()
     {
-        var entries = Enumerable.Range(10, 9).Select(at => new RemoteConnection { Address = "pc" + at, Group = at < 18 ? "Fairview" : "Lab" });
-        Open([.. entries]);
-        Settle(900, 400);
-        Assert.Equal(3, Places("Connection:").Select(tile => Math.Round(tile.Left)).Distinct().Count());
-        Assert.Equal(["Fairview", "Fairview", "Lab"], Parts<TextBlock>().Where(text => Visible(text) && text.FontSize == 14 && Plain(text.Text) is "Fairview" or "Lab").Select(text => Plain(text.Text)));
+        Open(Web, Files, Backup, Desk, new RemoteConnection { Address = "fairview-dc01", Group = "Fairview" });
+        Settle(900, 590);
+        var before = Places("Connection:");
+        Press("ConnectionSave");   // nothing typed
+        Settle(900, 590);
+        Assert.Contains(Words("Str_Remote_BadAddress"), Shown());
+        Assert.Equal(before.Select(tile => tile.Top), Places("Connection:").Select(tile => tile.Top));
+        Press("Change:" + Web.Id);
+        Settle(900, 590);
+        Assert.Equal(Columns(before), Columns(Places("Connection:")));
+
+        static int Columns(List<Rect> tiles) => tiles.Select(tile => Math.Round(tile.Left)).Distinct().Count();
+    }
+
+    // Also at once, not only after the next change of size.
+    private static void NoRoomIsKeptForAScrollBarThatIsNotNeeded()
+    {
+        foreach (var (wide, high) in new[] { (900, 590), (1100, 590), (1880, 920) })
+        {
+            _saved = null;
+            foreach (var entry in new[] { Desk }) Assert.Equal(RemoteField.None, _list.Put(entry));
+            _page = new ConnectionsControl(_list);
+            _page.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "UiFont");
+            _page.Refresh();
+            Views.Pump(15);
+            var size = new Size(wide, high);
+            _page.Measure(size);
+            _page.Arrange(new Rect(size));
+            _page.UpdateLayout();
+            var view = Parts<ScrollViewer>().Single(view => view.Content is StackPanel);
+            Assert.Equal((0, wide), (view.ScrollableHeight, view.ViewportWidth));
+        }
     }
 
     private static void AddKeepsWhatWasTypedForANewOne()
@@ -465,15 +651,13 @@ public static class ConnectionsPageScenario
 
     private static List<string> Shown() => [.. Parts<TextBlock>().Where(Visible).Select(text => Plain(text.Text)).Where(text => text.Length > 0)];
 
-    /// <summary>The headings and the names of the tiles, in reading order. A group that goes on in the next row has its name there too,
-    /// which counts once here.</summary>
+    /// <summary>The headings and the names of the tiles, in reading order.</summary>
     private static List<string> Names()
     {
         var names = new List<string>();
-        string? under = null;
         foreach (var part in Parts<FrameworkElement>().Where(Visible))
             if (part is PcRow row && MenuBarTabBlendScenario.Descendants<Button>(row).Any(button => AutomationProperties.GetAutomationId(button).StartsWith("Connect:"))) names.Add(Plain(row.Title.Text));
-            else if (part is TextBlock { FontSize: 14 } heading && heading.FontWeight == FontWeights.SemiBold && heading.Text != under) names.Add(Plain(under = heading.Text));
+            else if (part is TextBlock { FontSize: 14 } heading && heading.FontWeight == FontWeights.SemiBold) names.Add(Plain(heading.Text));
         return names;
     }
 
@@ -540,13 +724,16 @@ public static class ConnectionsPictureScenario
                 LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
                 ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
                 double high = wanted.Length > 4 ? double.Parse(wanted[4], CultureInfo.InvariantCulture) : 590;
-                foreach (string state in new[] { "list", "one", "none", "many", "wrong", "change" })
+                foreach (string state in new[] { "list", "one", "none", "many", "wrong", "change", "import", "nothing", "linked" })
                 {
                     var made = RemoteConnections.Demo();
                     var entries = RemoteConnections.Sorted(made.Load()).ToList();
                     if (state is "one" or "none") foreach (var entry in entries.Skip(state == "one" ? 1 : 0)) made.Remove(entry.Id);
                     if (state == "many") for (int i = 0; i < 30; i++) made.Put(new RemoteConnection { Name = "Station " + (i + 1), Address = "fairview-pc" + (i + 10), Group = i < 14 ? "Fairview" : "Harbor clinic" });
-                    var page = new ConnectionsControl(made) { FlowDirection = LayoutDirection.Current };
+                    var linked = new RemoteConnection { File = @"C:\Users\demo\Documents\Customers\Harbor clinic.rdp", Group = "Lab" };
+                    if (state == "linked") made.Put(linked);
+                    var page = new ConnectionsControl(made) { FlowDirection = LayoutDirection.Current, Sources = RemoteSources.Demo };
+                    if (state == "nothing") page.Sources = RemoteSources.Demo with { Desktop = () => new([], 2) };
                     // What a pane has under every tool page.
                     var room = new Grid { Width = wide, Height = high, Children = { page } };
                     room.SetResourceReference(Panel.BackgroundProperty, "MenuBackgroundBrush");
@@ -555,9 +742,10 @@ public static class ConnectionsPictureScenario
                     if (scale != 1) VisualTreeHelper.SetRootDpi(room, new DpiScale(scale, scale));
                     page.Refresh();
                     Lay();
-                    if (state == "change")
+                    if (state is "change" or "linked" or "import" or "nothing")
                     {
-                        Views.Click(MenuBarTabBlendScenario.Descendants<Button>(page).First(button => AutomationProperties.GetAutomationId(button).StartsWith("Change:")));
+                        string press = state switch { "change" => "Change:" + entries[0].Id, "linked" => "Change:" + linked.Id, _ => "ImportDesktop" };
+                        Views.Click(MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => AutomationProperties.GetAutomationId(button) == press));
                         Lay();
                     }
                     if (state == "wrong")

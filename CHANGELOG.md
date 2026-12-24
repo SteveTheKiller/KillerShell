@@ -31,7 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 
 ### Added
-- Remote connections, under System Tools, keeps a list of the PCs and servers you connect to, in groups and with a search. Remote Desktop opens in Windows' own window and SSH in a tab, where Enter connects again after a connection ends. KillerShell never asks for a password or saves one, and uninstalling removes your list.
+- Remote connections, under System Tools, keeps a list of the PCs and servers you connect to, in groups and with a search, and imports the PCs that Remote Desktop remembers, .rdp files and the hosts of your SSH config. Remote Desktop opens in Windows' own window and SSH in a tab, where Enter connects again after a connection ends. KillerShell never asks for a password or saves one, and uninstalling removes your list.
 - The KillerShell menu lists the other Killer apps you have installed, in a section of their own.
 
 ## [1.8.2] - 2026-12-23

@@ -12,9 +12,9 @@ using KillerShell.Services;
 // The Remote connections tab (Shell/ConnectionsTabs.cs): a tile for each saved PC and server under its group, a search, and a
 // form that adds one or changes one. It is the only place where the list can be changed.
 //
-// The tiles run on from group to group, so every row reaches both edges, and what the last row has left tells how connecting
-// works. The form stands under them from the start. A short list has few columns, which uses the height there is, and a long
-// one as many as fit, which saves scrolling.
+// Each group is a block: its name once, its tiles under it, and what its last row has left adds one to it, so every row
+// reaches both edges. The form stands under them from the start, and under that what can be imported (Services/RemoteImport.cs).
+// A short list has few columns, which uses the height there is, and a long one as many as fit, which saves scrolling.
 //
 // It never asks for a password, and it doesn't hold the list: every KillerShell window has its own page over the same
 // setting, so each change is made to what is saved at that moment (Services/RemoteConnections.cs).
@@ -23,20 +23,19 @@ namespace KillerShell.Tools
     /// <summary>The saved connections, built from the parts of the Settings pages.</summary>
     internal sealed class ConnectionsControl : PcPage
     {
-        // How narrow and how wide a tile gets, and the narrowest a field of the form does before there is one column less.
-        private const double TileLeast = 250, TileMost = 470, FieldLeast = 420;
+        // How narrow and how wide a tile gets, and how narrow a field of the form and a source of the import.
+        private const double TileLeast = 250, TileMost = 470, FieldLeast = 420, SourceLeast = 350;
         private const double Side = 8, Half = 2;   // beside the page, and half of what is between two tiles
-        private const int DesktopGlyph = 0xE8AF, SshGlyph = 0xE756;
+        private const int DesktopGlyph = 0xE8AF, SshGlyph = 0xE756, FileGlyph = 0xE8A5, ImportGlyph = 0xE8B5;
 
         private readonly RemoteConnections _connections;
         private readonly TextBox _search = Field("ConnectionSearch");
         private readonly Button _add;
         private readonly ScrollViewer _view;
         private readonly Grid _list = new() { Margin = new Thickness(-Half, 0, -Half, 0) };
-        private readonly List<(string Group, Border Tile)> _tiles = [];
-        private readonly EvenColumns _howLines = new();
-        private readonly Border _how;
+        private readonly List<(string Name, List<Border> Tiles, Border Add)> _groups = [];
         private int _across;
+        private double _below;
         private readonly PcRow _none = Line(DesktopGlyph, "Str_Remote_None"), _noMatch = Line(0xE721, "Str_Remote_NoMatch");
         private readonly PcRow _noDesktop = Named(new PcRow(0xE7BA, "WarnBrush"), "Str_Remote_NoDesktop");
         private readonly PcRow _noSsh = Named(new PcRow(0xE7BA, "WarnBrush", WindowsButton("ConnectionGetSsh", "Str_Pc_OpenWindows", 0xE713, "optionalfeatures")), "Str_Remote_NoSsh");
@@ -48,14 +47,26 @@ namespace KillerShell.Tools
 
         // The form.
         private readonly TextBox _name = Typed("ConnectionName", RemoteConnections.LongestText), _address = Typed("ConnectionAddress", RemoteConnections.LongestAddress),
-            _port = Typed("ConnectionPort", 5), _user = Typed("ConnectionUser", RemoteConnections.LongestUser), _group = Typed("ConnectionGroup", RemoteConnections.LongestText);
+            _port = Typed("ConnectionPort", 5), _user = Typed("ConnectionUser", RemoteConnections.LongestUser), _group = Typed("ConnectionGroup", RemoteConnections.LongestText),
+            _file = Value(string.Empty);
         private readonly ComboBox _kind, _show;
         private readonly Dictionary<RemoteField, (PcRow Row, TextBox Box, string Wrong)> _fields;
-        private readonly PcRow _showRow, _adding = Head(0xE710, "Str_Btn_ArchiveAdd"), _changing = Head(0xE70F, "Str_Card_Edit");
-        private readonly EvenColumns _fieldRows = new();
+        private readonly PcRow _kindRow, _showRow, _adding = Head(0xE710, "Str_Btn_ArchiveAdd"), _changing = Head(0xE70F, "Str_Card_Edit");
+        private readonly EvenColumns _fieldRows = new(), _how = new() { Margin = new Thickness(8, 4, 0, 4), VerticalAlignment = VerticalAlignment.Center };
         private readonly Border _form;
         private readonly Button _cancel;
         private RemoteConnection _open = new();
+
+        // The import.
+        private readonly Border _import;
+        private readonly EvenColumns _sources = new(), _offers = new();
+        private readonly PcRow _fromDesktop, _fromFiles, _fromSsh;
+        private readonly PcRow _nothingNew = Line(0xE946, "Str_Remote_NothingNew"), _leftOut = new(0xE7BA, "WarnBrush");
+        private readonly CheckBox _all = Tick();
+        private readonly Button _take;
+        private readonly StackPanel _found;
+        private readonly WrapPanel _choose;
+        private readonly List<(CheckBox Box, RemoteConnection Entry)> _offered = [];
 
         internal ConnectionsControl(RemoteConnections connections)
         {
@@ -69,11 +80,7 @@ namespace KillerShell.Tools
             SetRowSpan(grain, 2);
             Children.Add(grain);
 
-            _add = Action("ConnectionAdd", "Str_Btn_ArchiveAdd", 0xE710, () =>
-            {
-                if (Changing) Blank();   // what was typed for a new one stays
-                ToForm();
-            });
+            _add = Action("ConnectionAdd", "Str_Btn_ArchiveAdd", 0xE710, () => AddOne(null));
             _add.Margin = new Thickness(4, 0, 0, 0);
             _search.SetResourceReference(InputContentHost.HintProperty, "Str_Card_Search");
             _search.SetResourceReference(AutomationProperties.NameProperty, "Str_Card_Search");
@@ -86,9 +93,14 @@ namespace KillerShell.Tools
             ToolTabChrome.SetBarFoot(barHost, 4);
             Children.Add(barHost);
 
+            _missing = Card(_noDesktop, _noSsh);
+            _missing.Visibility = Visibility.Collapsed;
+
             _kind = Box<RemoteKind>("ConnectionKind", _ => FitKind());
             _show = Box<RemoteView>("ConnectionView", _ => { });
+            _kindRow = Set(0xE71D, "Str_Col_RegType", _kind);
             _showRow = Set(0xE7F4, "Str_Pc_DisplayPage", _show);
+            AutomationProperties.SetAutomationId(_file, "ConnectionFile");
             _fields = new()
             {
                 [RemoteField.Name] = (Set(0xE8AC, "Str_Card_Name", _name), _name, "Str_Remote_BadText"),
@@ -96,40 +108,57 @@ namespace KillerShell.Tools
                 [RemoteField.Port] = (Set(0xE968, "Str_Remote_Port", _port), _port, "Str_Remote_BadPort"),
                 [RemoteField.User] = (Set(0xE77B, "Str_Remote_User", _user), _user, "Str_Remote_BadUser"),
                 [RemoteField.Group] = (Set(0xE8B7, "Str_Remote_Group", _group), _group, "Str_Remote_BadText"),
+                [RemoteField.File] = (Fact(FileGlyph, "Str_Details_NoExt", _file), _file, "Str_Remote_Unusable"),
             };
             foreach (var row in new[]
             {
-                _fields[RemoteField.Name].Row, Set(0xE71D, "Str_Col_RegType", _kind), _fields[RemoteField.Address].Row, _fields[RemoteField.Port].Row,
-                _fields[RemoteField.User].Row, _showRow, _fields[RemoteField.Group].Row,
+                _fields[RemoteField.Name].Row, _kindRow, _fields[RemoteField.Address].Row, _fields[RemoteField.Port].Row,
+                _fields[RemoteField.User].Row, _showRow, _fields[RemoteField.Group].Row, _fields[RemoteField.File].Row,
             }) _fieldRows.Children.Add(row);
             _group.PreviewTextInput += CompleteGroup;
-            _cancel = Action("ConnectionCancel", "Str_Btn_Cancel", 0xE711, Cancel);
-            _form = Card(_adding, _changing, _fieldRows, Buttons(Action("ConnectionSave", "Str_Btn_Save", 0xE74E, Save), _cancel));
-            _form.PreviewKeyDown += OnFormKey;
-            _missing = Card(_noDesktop, _noSsh);
-            _missing.Visibility = Visibility.Collapsed;
             foreach (var (glyph, key) in new[] { (DesktopGlyph, "Str_Remote_HowDesktop"), (SshGlyph, "Str_Remote_HowSsh"), (0xE72E, "Str_Remote_HowPassword") })
+                _how.Children.Add(new DockPanel { Children = { Icon(glyph, 14, "MutedTextBrush"), Note(key) } });
+            _cancel = Action("ConnectionCancel", "Str_Btn_Cancel", 0xE711, Cancel);
+            var press = Buttons(Action("ConnectionSave", "Str_Btn_Save", 0xE74E, Save), _cancel);
+            DockPanel.SetDock(press, Dock.Left);
+            _form = Card(_adding, _changing, _fieldRows, new DockPanel { Children = { press, _how } });
+            _form.PreviewKeyDown += OnFormKey;
+
+            _fromDesktop = Named(new PcRow(DesktopGlyph, "TextBrush", Action("ImportDesktop", "Str_Remote_Import", ImportGlyph, () => Offer(Sources.Desktop()))), "Str_Remote_Desktop");
+            _fromFiles = new PcRow(FileGlyph, "TextBrush", Action("ImportFiles", "Str_Run_Browse", 0xE838, PickFiles));
+            _fromSsh = Called(new PcRow(SshGlyph, "TextBrush", Action("ImportSsh", "Str_Remote_Import", ImportGlyph, () => Offer(Sources.Ssh()))), @".ssh\config");
+            foreach (var source in new[] { _fromDesktop, _fromFiles, _fromSsh }) _sources.Children.Add(source);
+            _all.SetResourceReference(ContentControl.ContentProperty, "Str_Card_SelectAll");
+            AutomationProperties.SetAutomationId(_all, "ImportAll");
+            _all.Click += (_, _) =>
             {
-                var line = new DockPanel { Margin = new Thickness(0, 1, 0, 1), Children = { Icon(glyph, 14, "MutedTextBrush"), Note(key) } };
-                _howLines.Children.Add(line);
-            }
-            _howLines.VerticalAlignment = VerticalAlignment.Center;
-            _how = Around(_howLines);
-            _how.Margin = new Thickness(Half, 0, Half, 4);
-            AutomationProperties.SetAutomationId(_how, "ConnectionsHow");
+                foreach (var (box, _) in _offered) box.IsChecked = _all.IsChecked;
+                Chosen();
+            };
+            _take = Action("ImportAdd", "Str_Btn_ArchiveAdd", 0xE710, Take);
+            _choose = Buttons(_take, Action("ImportCancel", "Str_Btn_Cancel", 0xE711, CloseOffer));
+            _nothingNew.Margin = new Thickness(0);
+            _found = Stack(_nothingNew, _leftOut, _all, _offers, _choose);
+            _found.Visibility = Visibility.Collapsed;
+            _import = Card(Head(ImportGlyph, "Str_Remote_Import"), _sources, _found);
+            _import.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.Escape || !Offering) return;
+                CloseOffer();
+                e.Handled = true;
+            };
 
             _view = new ScrollViewer
             {
                 Style = (Style)Application.Current.FindResource("ShadowScrollViewer"), Focusable = false,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
-                Content = Stack(_missing, _none, _noMatch, _list, _form),
+                Content = Stack(_missing, _none, _noMatch, _list, _form, _import),
             };
             ((StackPanel)_view.Content).Margin = new Thickness(Side, Side, Side, 4);
             SetRow(_view, 1);
             Children.Add(_view);
-            // Neither depends on how many columns there are, so this comes to rest.
-            _view.SizeChanged += (_, _) => Spread();
-            _form.SizeChanged += (_, _) => Spread();
+            // None of them depends on how many columns there are, so this comes to rest.
+            foreach (var part in new FrameworkElement[] { _view, _form, _import }) part.SizeChanged += (_, _) => Spread();
             Blank();
 
             Loaded += (_, _) => { Watch(Window.GetWindow(this)); Refresh(); };
@@ -143,6 +172,9 @@ namespace KillerShell.Tools
 
         /// <summary>Connects to an entry by its number. Returns the key of the text that says why it couldn't, or null.</summary>
         internal Func<string, string?> Connect { get; set; } = _ => null;
+
+        /// <summary>Where an import looks. Nothing asks them before their button is pressed.</summary>
+        internal RemoteSources Sources { get; set; } = RemoteSources.Shared;
 
         internal void FocusSearch() => _search.Focus();
 
@@ -180,6 +212,9 @@ namespace KillerShell.Tools
         {
             if (Closed) return;
             FillChoices();
+            _fromDesktop.Under = Loc("Str_Remote_FromDesktop");
+            (_fromFiles.Title.Text, _fromFiles.Under) = (string.Format(Loc("Str_FD_FilesOfType"), BidiText.Isolate(RemoteConnections.Ending)), Loc("Str_Remote_FromFiles"));
+            _fromSsh.Under = Loc("Str_Remote_FromSsh");
             var entries = _connections.Load();
             string words = _search.Text;
             bool desktop = Installed(RemoteKind.Desktop), ssh = Installed(RemoteKind.Ssh);
@@ -193,12 +228,13 @@ namespace KillerShell.Tools
             _shown = state;
             string? focused = Focused();
 
-            _tiles.Clear();
+            _groups.Clear();
             _buttons.Clear();
             var found = RemoteConnections.Sorted(entries.Where(entry => RemoteConnections.Matches(entry, words))).ToList();
             _none.Visibility = Shown(entries.Count == 0);
             _noMatch.Visibility = Shown(entries.Count > 0 && found.Count == 0);
-            foreach (var entry in found) _tiles.Add((entry.Group, TileFor(entry)));
+            foreach (var group in found.GroupBy(entry => entry.Group, StringComparer.CurrentCultureIgnoreCase))
+                _groups.Add((group.Key, [.. group.Select(TileFor)], AddTo(group.Key)));
             _across = 0;
             Spread();
             if (focused != null) FocusOn(focused);
@@ -230,12 +266,36 @@ namespace KillerShell.Tools
             var row = Called(new PcRow(entry.Kind == RemoteKind.Ssh ? SshGlyph : DesktopGlyph).Below(press), entry.Title);
             row.RowDefinitions[0].MinHeight = PcRow.High;   // also without a second line, so the buttons are level across a row
             row.Read = entry.Kind == RemoteKind.Ssh ? "SSH" : Loc("Str_Remote_Desktop");
+            // Of a file only its name, since a whole path would need more lines than the other tiles have.
+            string under = entry.File.Length > 0 ? entry.File.Substring(entry.File.LastIndexOf('\\') + 1) : entry.Place;
             if (_trouble?.Id == entry.Id) row.Warn(Loc(_trouble.Value.Key));
-            else if (entry.Place != entry.Title) row.Under = BidiText.Isolate(entry.Place) ?? entry.Place;
-            var tile = Card(row);
-            tile.Margin = new Thickness(Half, 0, Half, 4);
-            AutomationProperties.SetAutomationId(tile, "Connection:" + entry.Id);
-            return tile;
+            else if (under != entry.Title) row.Under = BidiText.Isolate(under) ?? under;
+            if (entry.File.Length > 0) row.Tip = entry.File;
+            return Tile(Card(row), "Connection:" + entry.Id);
+        }
+
+        /// <summary>What a group's last row has left: it adds one to the group. Its glyph and word stand where the next one will have
+        /// them, however wide it is.</summary>
+        private Border AddTo(string group)
+        {
+            var add = new Button
+            {
+                Style = (Style)Application.Current.FindResource("BarButton"), HorizontalContentAlignment = HorizontalAlignment.Left,
+                Margin = new Thickness(-1, 0, -1, 0),   // the button's own edge
+                Content = Named(new PcRow(0xE710), "Str_Btn_ArchiveAdd"),
+            };
+            AutomationProperties.SetAutomationId(add, "AddTo:" + group);
+            add.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_ArchiveAdd");
+            AutomationProperties.SetHelpText(add, group);
+            add.Click += (_, _) => AddOne(group);
+            return Tile(Around(add), "GroupAdd:" + group);
+        }
+
+        private static Border Tile(Border card, string id)
+        {
+            card.Margin = new Thickness(Half, 0, Half, 4);
+            AutomationProperties.SetAutomationId(card, id);
+            return card;
         }
 
         /// <summary>A button with a glyph alone, for what a row has beside its main one.</summary>
@@ -270,71 +330,60 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         //  ROWS AND COLUMNS
         // ═══════════════════════════════════════════════════════════
-        /// <summary>The fewest columns with which everything can be seen without scrolling, or else as many as there is room for.</summary>
+        /// <summary>The fewest columns with which everything can be seen without scrolling, or else with which there is the least of it.</summary>
         private void Spread()
         {
             double wide = _view.ActualWidth - 2 * Side, high = _view.ActualHeight - Side;
             if (wide <= 0) return;
+            // Its scroll bar was decided on before these columns, and it doesn't look again by itself when they make the page lower.
+            _view.InvalidateMeasure();
             _fieldRows.Columns = Math.Max(1, Math.Min(3, (int)(wide / FieldLeast)));
-            int across = Math.Max(1, (int)Math.Ceiling(wide / TileMost)), most = Math.Max(across, (int)(wide / TileLeast));
-            double tile = _tiles.Select(one => one.Tile.DesiredSize.Height).DefaultIfEmpty(0).Max();
+            _how.Columns = _fieldRows.Columns > 1 ? _how.Children.Count : 1;
+            _sources.Columns = wide >= _sources.Children.Count * SourceLeast ? _sources.Children.Count : 1;
+            _offers.Columns = Math.Max(1, (int)(wide / TileLeast));
+            // At rest only: the tiles mustn't move under the pointer when the form says what is wrong or an import opens.
+            if (!Changing && !Offering && _fields.Values.All(field => field.Row.Under.Length == 0)) _below = _form.DesiredSize.Height + _import.DesiredSize.Height;
+
+            int least = Math.Max(1, (int)Math.Ceiling(wide / TileMost)), most = Math.Max(least, (int)(wide / TileLeast));
+            double tile = _groups.SelectMany(group => group.Tiles).Select(one => one.DesiredSize.Height).DefaultIfEmpty(0).Max();
             if (tile <= 0) tile = 98;   // before the first layout
-            while (across < most && High(across) > high) across++;
+            int across = Enumerable.Range(least, most - least + 1).OrderBy(columns => High(columns) is var all && all > high ? all : 0).First();
             if (across == _across) return;
             _across = across;
             string? focused = Focused();
             Place();
             if (focused != null) FocusOn(focused);
 
-            double High(int columns)
-            {
-                double all = _missing.DesiredSize.Height + _form.DesiredSize.Height + (_tiles.Count % columns == 0 ? 40 : 0);
-                for (int first = 0; first < _tiles.Count; first += columns) all += tile + (HasNames(first, columns) ? 28 : 0);
-                return all;
-            }
+            double High(int columns) => _missing.DesiredSize.Height + _below
+                + _groups.Sum(group => (group.Tiles.Count + columns - 1) / columns * tile + (group.Name.Length > 0 ? 28 : 0));
         }
 
-        private bool Begins(int at) => _tiles[at].Group.Length > 0 && (at == 0 || !string.Equals(_tiles[at].Group, _tiles[at - 1].Group, StringComparison.CurrentCultureIgnoreCase));
-
-        /// <summary>A row names its groups when one begins in it. One that only goes on with the group over it needs no name.</summary>
-        private bool HasNames(int first, int across) => Enumerable.Range(first, Math.Min(across, _tiles.Count - first)).Any(Begins);
-
-        /// <summary>Puts the tiles into their rows under the names of their groups, and what tells how it works into the room that is left.</summary>
+        /// <summary>Puts each group into rows of its own under its name.</summary>
         private void Place()
         {
             _list.Children.Clear();
             _list.ColumnDefinitions.Clear();
             _list.RowDefinitions.Clear();
             for (int i = 0; i < _across; i++) _list.ColumnDefinitions.Add(new ColumnDefinition());
-            for (int first = 0; first <= _tiles.Count; first += _across)
+            foreach (var (name, tiles, add) in _groups)
             {
-                _list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // the names
-                _list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                int row = _list.RowDefinitions.Count - 1, column = 0;
-                bool names = HasNames(first, _across);
-                TextBlock? name = null;
-                for (; column < _across && first + column < _tiles.Count; column++)
+                if (name.Length > 0)
                 {
-                    var (group, tile) = _tiles[first + column];
-                    if (names && group.Length > 0 && (column == 0 || Begins(first + column)))
-                    {
-                        name = TitleFor(group);
-                        name.Margin = new Thickness(Half + 1, 4, 12, 4);
-                        Put(name, row - 1, column);
-                    }
-                    else if (name != null) SetColumnSpan(name, GetColumnSpan(name) + 1);
-                    Put(tile, row, column);
+                    var title = TitleFor(name);
+                    title.Margin = new Thickness(Half + 1, 4, 12, 4);
+                    Put(title, 0, _across);
                 }
-                if (column == _across) continue;
-                SetColumnSpan(_how, _across - column);
-                _howLines.Columns = column == 0 ? _howLines.Children.Count : 1;
-                Put(_how, row, column);
+                for (int i = 0; i < tiles.Count; i++) Put(tiles[i], i % _across, 1);
+                int used = tiles.Count % _across;
+                if (used > 0) Put(add, used, _across - used);
             }
 
-            void Put(UIElement what, int row, int column)
+            void Put(UIElement what, int column, int columns)
             {
-                SetRow(what, row);
+                if (column == 0) _list.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                SetRow(what, _list.RowDefinitions.Count - 1);
                 SetColumn(what, column);
+                SetColumnSpan(what, columns);
                 _list.Children.Add(what);
             }
         }
@@ -362,6 +411,15 @@ namespace KillerShell.Tools
             ToForm();
         }
 
+        /// <summary>Goes to the form for a new one. What was typed for it already stays.</summary>
+        /// <param name="group">Null for the one that is typed there.</param>
+        private void AddOne(string? group)
+        {
+            if (Changing) Blank();
+            if (group != null) _group.Text = group;
+            ToForm();
+        }
+
         private void ToForm()
         {
             _form.BringIntoView();
@@ -373,7 +431,7 @@ namespace KillerShell.Tools
             _adding.Visibility = Shown(!known);
             _changing.Visibility = _cancel.Visibility = Shown(known);
             _open = entry;
-            (_name.Text, _address.Text, _user.Text, _group.Text) = (entry.Name, entry.Address, entry.User, entry.Group);
+            (_name.Text, _address.Text, _user.Text, _group.Text, _file.Text) = (entry.Name, entry.Address, entry.User, entry.Group, entry.File);
             _port.Text = entry.Port > 0 ? entry.Port.ToString(System.Globalization.CultureInfo.InvariantCulture) : string.Empty;
             foreach (var (row, _, _) in _fields.Values) row.Warn(string.Empty);
             FillChoices(entry.Kind, entry.View);
@@ -391,12 +449,14 @@ namespace KillerShell.Tools
             });
         }
 
-        /// <summary>SSH has a user name, and Remote Desktop a way to show the other screen.</summary>
+        /// <summary>SSH has a user name, and Remote Desktop a way to show the other screen. An entry with a file has all of that in it.</summary>
         private void FitKind()
         {
-            bool ssh = Kind == RemoteKind.Ssh;
-            _fields[RemoteField.User].Row.Visibility = Shown(ssh);
-            _showRow.Visibility = Shown(!ssh);
+            bool file = _open.File.Length > 0, ssh = Kind == RemoteKind.Ssh;
+            _kindRow.Visibility = _fields[RemoteField.Address].Row.Visibility = _fields[RemoteField.Port].Row.Visibility = Shown(!file);
+            _fields[RemoteField.User].Row.Visibility = Shown(!file && ssh);
+            _showRow.Visibility = Shown(!file && !ssh);
+            _fields[RemoteField.File].Row.Visibility = Shown(file);
             InputContentHost.SetHint(_port, ssh ? "22" : "3389");
             Refresh();
         }
@@ -455,6 +515,82 @@ namespace KillerShell.Tools
             bool known = Changing;
             Blank();
             if (known) FocusOn("Change:" + id);
+        }
+
+        // ═══════════════════════════════════════════════════════════
+        //  THE IMPORT
+        // ═══════════════════════════════════════════════════════════
+        private bool Offering => _found.Visibility == Visibility.Visible;
+
+        private static CheckBox Tick() => new()
+        {
+            Style = (Style)Application.Current.FindResource("ThemeCheck"), FontSize = 13, Margin = new Thickness(4),
+            HorizontalAlignment = HorizontalAlignment.Left, VerticalContentAlignment = VerticalAlignment.Top,
+        };
+
+        private void PickFiles()
+        {
+            var files = Sources.Pick(Window.GetWindow(this));
+            if (files.Count > 0) Offer(RemoteImport.FromFiles(files));
+        }
+
+        /// <summary>Shows what was found and isn't in the list, with a tick box each. Nothing is added yet.</summary>
+        private void Offer(RemoteFound found)
+        {
+            CloseOffer();
+            foreach (var entry in RemoteConnections.New(found.Entries, _connections.Load()))
+            {
+                // In lines of their own, because a tick box takes the underscore in a plain name for a shortcut. A file has its name
+                // and its path, and the others only where they go.
+                bool file = entry.File.Length > 0;
+                var words = new StackPanel { Children = { new TextBlock { Text = BidiText.Isolate(file ? entry.Title : entry.Place), TextWrapping = TextWrapping.Wrap } } };
+                if (file)
+                {
+                    var place = new TextBlock { Text = BidiText.Isolate(entry.File), TextWrapping = TextWrapping.Wrap, FontSize = 12 };
+                    place.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+                    words.Children.Add(place);
+                }
+                var box = Tick();
+                (box.Content, box.IsChecked) = (words, true);
+                AutomationProperties.SetAutomationId(box, "Import:" + entry.Place);
+                AutomationProperties.SetName(box, entry.Place);
+                box.Click += (_, _) => Chosen();
+                _offered.Add((box, entry));
+                _offers.Children.Add(box);
+            }
+            bool any = _offered.Count > 0;
+            _nothingNew.Visibility = Shown(!any);
+            _all.Visibility = _choose.Visibility = Shown(any);
+            _leftOut.Title.Text = string.Format(Loc("Str_Remote_LeftOut"), found.LeftOut);
+            _leftOut.Visibility = Shown(found.LeftOut > 0);
+            _found.Visibility = Visibility.Visible;
+            Chosen();
+            _import.BringIntoView();
+            if (any) _all.Focus();
+            else Say(Loc("Str_Remote_NothingNew"));
+        }
+
+        private void Chosen()
+        {
+            int ticked = _offered.Count(one => one.Box.IsChecked == true);
+            _all.IsChecked = ticked == _offered.Count;
+            _take.IsEnabled = ticked > 0;
+        }
+
+        private void Take()
+        {
+            var chosen = _offered.Where(one => one.Box.IsChecked == true).Select(one => one.Entry).ToList();
+            _connections.Add(chosen);
+            CloseOffer();
+            Refresh();
+            if (chosen.Count > 0) FocusOn("Connect:" + chosen[0].Id);
+        }
+
+        private void CloseOffer()
+        {
+            _found.Visibility = Visibility.Collapsed;
+            _offered.Clear();
+            _offers.Children.Clear();
         }
     }
 }

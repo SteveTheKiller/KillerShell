@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">این اتصال نویسه‌ای دارد که مجاز نیست. آن را تغییر دهید و دوباره ذخیره کنید.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">کلاینت OpenSSH در Windows نصب نیست. می‌توانید آن را در تنظیمات Windows، بخش ویژگی‌های اختیاری اضافه کنید.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">اتصال دسکتاپ راه دور Windows روی این رایانه نصب نیست.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">فایل &#x200E;.rdp دیگر آنجا نیست.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">وارد کردن</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">رایانه‌هایی که به یاد دارد</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">با تنظیمات خودشان باز می‌شوند. Windows هر بار هشدار می‌دهد.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">میزبان‌های آن، به‌جز عبارت‌های جایگزین، فایل‌های Include و بلوک‌های Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">چیز تازه‌ای پیدا نشد</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">غیرقابل استفاده: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">دسکتاپ راه دور پنجره خودش را باز می‌کند.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH در یک زبانه باز می‌شود.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell هرگز گذرواژه‌ها را ذخیره نمی‌کند.</sys:String>

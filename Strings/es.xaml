@@ -1338,6 +1338,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Esta conexión tiene un carácter no permitido. Cámbiala y guárdala de nuevo.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">El cliente OpenSSH de Windows no está instalado. Puedes agregarlo en Configuración de Windows, en Características opcionales.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">La Conexión a Escritorio remoto de Windows no está instalada en este equipo.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">El archivo .rdp ya no está.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importar</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Los equipos que recuerda</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Se abren con su propia configuración. Windows avisa cada vez.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Sus hosts, excepto comodines, archivos Include y bloques Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">No se encontró nada nuevo</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">No se pueden usar: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Escritorio remoto se abre en su propia ventana.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH se abre en una pestaña.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell nunca guarda contraseñas.</sys:String>

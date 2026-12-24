@@ -1146,6 +1146,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Ta povezava vsebuje znak, ki ni dovoljen. Spremenite jo in jo znova shranite.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Odjemalec OpenSSH sistema Windows ni nameščen. Dodate ga lahko v nastavitvah sistema Windows pod Izbirne funkcije.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Povezava z oddaljenim namizjem sistema Windows ni nameščena v tem računalniku.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Datoteke .rdp ni več.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Uvozi</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Računalniki, ki si jih je zapomnilo</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Odprejo se s svojimi nastavitvami. Windows vsakič opozori.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Gostitelji v njej, razen nadomestnih znakov, datotek Include in blokov Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nič novega</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Ni mogoče uporabiti: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Oddaljeno namizje se odpre v svojem oknu.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH se odpre na zavihku.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell nikoli ne shranjuje gesel.</sys:String>

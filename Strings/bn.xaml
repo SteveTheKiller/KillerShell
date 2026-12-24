@@ -1335,6 +1335,13 @@
     <sys:String x:Key="Str_Remote_Unusable">এই সংযোগে এমন একটি অক্ষর আছে যা অনুমোদিত নয়। এটি বদলে আবার সংরক্ষণ করুন।</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows-এর OpenSSH ক্লায়েন্ট ইনস্টল করা নেই। Windows সেটিংসে ঐচ্ছিক বৈশিষ্ট্যের অধীনে এটি যোগ করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">এই PC-তে Windows-এর রিমোট ডেস্কটপ সংযোগ ইনস্টল করা নেই।</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp ফাইলটি আর সেখানে নেই।</sys:String>
+    <sys:String x:Key="Str_Remote_Import">আমদানি</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">এটি যেসব পিসি মনে রেখেছে</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">নিজস্ব সেটিংস দিয়ে খোলে। Windows প্রতিবার সতর্ক করে।</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">এর হোস্টগুলো, তবে ওয়াইল্ডকার্ড, Include ফাইল ও Match ব্লক ছাড়া</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">নতুন কিছু পাওয়া যায়নি</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">ব্যবহার করা যাবে না: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">রিমোট ডেস্কটপ নিজের উইন্ডোতে খোলে।</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH একটি ট্যাবে খোলে।</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell কখনো পাসওয়ার্ড সংরক্ষণ করে না।</sys:String>

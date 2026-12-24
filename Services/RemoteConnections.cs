@@ -25,7 +25,7 @@ namespace KillerShell.Services
     internal enum RemoteView { Full, AllMonitors, Window }
 
     /// <summary>The part of an entry that can't be used as it is.</summary>
-    internal enum RemoteField { None, Name, Address, Port, User, Group }
+    internal enum RemoteField { None, Name, Address, Port, User, Group, File }
 
     internal sealed record RemoteConnection
     {
@@ -43,10 +43,23 @@ namespace KillerShell.Services
         public string Group { get; init; } = string.Empty;
         public RemoteView View { get; init; }
 
-        public string Title => Name.Length > 0 ? Name : Address;
+        /// <summary>An .rdp file to open with Remote Desktop as it is, in place of an address and a view.</summary>
+        public string File { get; init; } = string.Empty;
 
-        /// <summary>Where it goes, for the eye: user@address:port, with the parts that were filled in.</summary>
-        public string Place => (Kind == RemoteKind.Ssh && User.Length > 0 ? User + "@" : string.Empty)
+        public string Title => Name.Length > 0 ? Name : File.Length > 0 ? FileName : Address;
+
+        // Not with Path, which fails on a character that no file name has, and one like that can be in the registry.
+        private string FileName
+        {
+            get
+            {
+                string name = File.Substring(File.LastIndexOf('\\') + 1);
+                return name.EndsWith(RemoteConnections.Ending, StringComparison.OrdinalIgnoreCase) ? name.Substring(0, name.Length - RemoteConnections.Ending.Length) : name;
+            }
+        }
+
+        /// <summary>Where it goes, for the eye: its file, or user@address:port with the parts that were filled in.</summary>
+        public string Place => File.Length > 0 ? File : (Kind == RemoteKind.Ssh && User.Length > 0 ? User + "@" : string.Empty)
             + (Port <= 0 ? Address : (Address.IndexOf(':') >= 0 ? "[" + Address + "]" : Address) + ":" + Port.ToString(CultureInfo.InvariantCulture));
     }
 
@@ -57,7 +70,11 @@ namespace KillerShell.Services
     internal sealed class RemoteConnections(Func<string?> read, Action<string> write, bool madeUp = false)
     {
         internal const string Setting = "RemoteConnections";
-        internal const int LongestText = 100, LongestAddress = 253, LongestUser = 104;
+        internal const string Ending = ".rdp";
+        internal const int LongestText = 100, LongestAddress = 253, LongestUser = 104, LongestFile = 259;
+
+        /// <summary>The usual one of Remote Desktop.</summary>
+        internal const int DesktopPort = 3389;
 
         private static readonly RemoteConnections Real = new(() => ThemeManager.GetSetting(Setting), value => ThemeManager.SetSetting(Setting, value));
         private static readonly Lazy<RemoteConnections> MadeUp = new(Demo);
@@ -79,7 +96,10 @@ namespace KillerShell.Services
             {
                 Name = entry.Name.Trim(' '), Address = entry.Address.Trim(' '), Group = entry.Group.Trim(' '),
                 User = entry.Kind == RemoteKind.Ssh ? entry.User.Trim(' ') : string.Empty,
+                File = entry.Kind == RemoteKind.Desktop ? entry.File : string.Empty,
             };
+            // All of it is in the file, and nothing is kept that nobody would ever see.
+            if (entry.File.Length > 0) entry = entry with { Address = string.Empty, Port = 0, View = RemoteView.Full };
             var problem = Problem(entry);
             if (problem != RemoteField.None) return problem;
             var entries = Load();
@@ -96,6 +116,28 @@ namespace KillerShell.Services
             if (entries.RemoveAll(entry => entry.Id == id) > 0) write(Serialize(entries));
         }
 
+        /// <summary>Adds what an import found, as far as it can be used and isn't in the list.</summary>
+        internal void Add(IEnumerable<RemoteConnection> found)
+        {
+            var entries = Load();
+            int before = entries.Count;
+            foreach (var entry in found) if (Problem(entry) == RemoteField.None && !entries.Any(one => Same(one, entry))) entries.Add(entry);
+            if (entries.Count > before) write(Serialize(entries));
+        }
+
+        /// <summary>What isn't in the list yet.</summary>
+        internal static List<RemoteConnection> New(IEnumerable<RemoteConnection> found, IReadOnlyCollection<RemoteConnection> have)
+            => [.. found.Where(entry => !have.Any(one => Same(one, entry)))];
+
+        /// <summary>Whether both open the same thing. A name from an SSH config stands for its user and port too, so those don't count.</summary>
+        internal static bool Same(RemoteConnection one, RemoteConnection other)
+        {
+            return one.Kind == other.Kind && Equal(one.File, other.File) && Equal(one.Address, other.Address) && (one.Kind == RemoteKind.Ssh || Port(one) == Port(other));
+
+            static bool Equal(string a, string b) => string.Equals(a, b, StringComparison.OrdinalIgnoreCase);
+            static int Port(RemoteConnection entry) => entry.Port == 0 ? DesktopPort : entry.Port;
+        }
+
         /// <summary>The ones without a group first, then group by group, by name.</summary>
         internal static IEnumerable<RemoteConnection> Sorted(IEnumerable<RemoteConnection> entries)
             => entries.OrderBy(entry => entry.Group.Length > 0)
@@ -106,7 +148,7 @@ namespace KillerShell.Services
         internal static bool Matches(RemoteConnection entry, string words)
         {
             string port = entry.Port > 0 ? entry.Port.ToString(CultureInfo.InvariantCulture) : string.Empty;
-            string[] parts = [entry.Name, entry.Address, port, entry.User, entry.Group];
+            string[] parts = [entry.Name, entry.Address, port, entry.User, entry.Group, entry.File];
             return words.Split([' '], StringSplitOptions.RemoveEmptyEntries)
                         .All(word => parts.Any(part => part.IndexOf(word, StringComparison.CurrentCultureIgnoreCase) >= 0));
         }
@@ -116,6 +158,7 @@ namespace KillerShell.Services
         // ═══════════════════════════════════════════════════════════
         internal static RemoteField Problem(RemoteConnection entry)
             => !IsText(entry.Name) ? RemoteField.Name
+             : entry.File.Length > 0 ? entry.Kind != RemoteKind.Desktop || !IsFile(entry.File) ? RemoteField.File : IsText(entry.Group) ? RemoteField.None : RemoteField.Group
              : !IsAddress(entry.Address) ? RemoteField.Address
              : entry.Port is < 0 or > 65535 ? RemoteField.Port
              : entry.Kind == RemoteKind.Ssh && entry.User.Length > 0 && !IsUser(entry.User) ? RemoteField.User
@@ -153,10 +196,27 @@ namespace KillerShell.Services
             => user.Length <= LongestUser && IsWord(user[0]) && user[user.Length - 1] != '\\'
             && user.All(c => IsWord(c) || c is '.' or '-' or '+' or '@' or '\\');
 
-        /// <summary>A name or a group is only ever shown, so any alphabet will do, but nothing that breaks the line or turns the
-        /// text around it.</summary>
-        private static bool IsText(string text)
-            => text.Length <= LongestText && !text.Any(c => char.IsControl(c)
+        /// <summary>The whole path of an .rdp file on a drive or a share, spelled the one way that Windows does. A file name has no
+        /// quotation mark, so between two of them the path is one argument, whatever else is in it.</summary>
+        private static bool IsFile(string path)
+        {
+            if (path.Length is < 4 or > LongestFile || !IsLine(path)) return false;
+            bool share = path.StartsWith(@"\\", StringComparison.Ordinal);
+            if (!share && !(path[0] is (>= 'a' and <= 'z') or (>= 'A' and <= 'Z') && path[1] == ':' && path[2] == '\\')) return false;
+            string[] parts = path.Substring(share ? 2 : 3).Split('\\');
+            string name = parts[parts.Length - 1];
+            return parts.Length >= (share ? 3 : 1) && name.Length > Ending.Length && name.EndsWith(Ending, StringComparison.OrdinalIgnoreCase)
+                && parts.All(part => part.Length > 0 && part[part.Length - 1] is not (' ' or '.') && part.IndexOfAny(NotInNames) < 0);
+        }
+
+        private static readonly char[] NotInNames = Path.GetInvalidFileNameChars();
+
+        /// <summary>A name or a group is only ever shown, so any alphabet will do.</summary>
+        private static bool IsText(string text) => text.Length <= LongestText && IsLine(text);
+
+        /// <summary>Has nothing that breaks the line or turns the text around it.</summary>
+        private static bool IsLine(string text)
+            => !text.Any(c => char.IsControl(c)
                 || c is '\u2028' or '\u2029' or '\u061C' or '\u200E' or '\u200F' or (>= '\u202A' and <= '\u202E') or (>= '\u2066' and <= '\u2069'));
 
         // ═══════════════════════════════════════════════════════════
@@ -174,8 +234,15 @@ namespace KillerShell.Services
         internal static string? Trouble(RemoteConnection? entry)
             => entry == null ? "Str_Remote_Gone"
              : Problem(entry) != RemoteField.None ? "Str_Remote_Unusable"
-             : Installed(Program(entry.Kind)) ? null
-             : entry.Kind == RemoteKind.Ssh ? "Str_Remote_NoSsh" : "Str_Remote_NoDesktop";
+             : !Installed(Program(entry.Kind)) ? entry.Kind == RemoteKind.Ssh ? "Str_Remote_NoSsh" : "Str_Remote_NoDesktop"
+             : IsGone(entry.File) ? "Str_Remote_FileGone" : null;
+
+        // Only on a drive of this PC. A share that doesn't answer would hold the window up, and Remote Desktop says so itself.
+        private static bool IsGone(string file)
+        {
+            if (file.Length == 0 || file[0] == '\\') return false;
+            return new DriveInfo(file.Substring(0, 1)).DriveType != DriveType.Network && !File.Exists(file);
+        }
 
         /// <summary>What connects to a saved entry. Null when there is none with this number, when a part of it can't be used,
         /// and for the made up ones.</summary>
@@ -187,6 +254,9 @@ namespace KillerShell.Services
             if (entry.Kind == RemoteKind.Ssh)
                 return new(Program(entry.Kind), (port.Length > 0 ? "-p " + port + " " : string.Empty)
                     + (entry.User.Length > 0 ? "-l " + entry.User + " " : string.Empty) + "-- " + entry.Address);
+
+            // The file's own settings count, and Windows shows its warning for such a file each time.
+            if (entry.File.Length > 0) return new(Program(entry.Kind), "\"" + entry.File + "\"");
 
             string server = (entry.Address.IndexOf(':') >= 0 ? "[" + entry.Address + "]" : entry.Address) + (port.Length > 0 ? ":" + port : string.Empty);
             return new(Program(entry.Kind), "/v:" + server + entry.View switch
@@ -207,7 +277,8 @@ namespace KillerShell.Services
             => new XElement("connections", entries.Select(entry => new XElement("connection",
                 new XAttribute("id", entry.Id), new XAttribute("name", entry.Name), new XAttribute("kind", entry.Kind),
                 new XAttribute("address", entry.Address), new XAttribute("port", entry.Port), new XAttribute("user", entry.User),
-                new XAttribute("group", entry.Group), new XAttribute("view", entry.View)))).ToString(SaveOptions.DisableFormatting);
+                new XAttribute("group", entry.Group), new XAttribute("view", entry.View),
+                entry.File.Length > 0 ? new XAttribute("file", entry.File) : null))).ToString(SaveOptions.DisableFormatting);
 
         // An entry with a part that can't be used stays in the list, where it can be seen, changed and removed. It just doesn't start.
         private static List<RemoteConnection> Deserialize(string? xml)
@@ -229,6 +300,7 @@ namespace KillerShell.Services
                         Id = id, Name = Text("name"), Kind = kind, Address = Text("address"), User = Text("user"), Group = Text("group"),
                         Port = port is "" or "0" ? 0 : TryPort(port, out int number) ? number : -1,
                         View = TryName(Text("view"), out RemoteView view) ? view : RemoteView.Full,
+                        File = kind == RemoteKind.Desktop ? Text("file") : string.Empty,
                     });
                 }
             }

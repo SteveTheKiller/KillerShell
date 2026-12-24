@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Koneksi ini berisi karakter yang tidak diizinkan. Ubah lalu simpan lagi.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Klien OpenSSH Windows tidak terinstal. Anda dapat menambahkannya di Pengaturan Windows pada Fitur opsional.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Koneksi Desktop Jarak Jauh Windows tidak terinstal di PC ini.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">File .rdp sudah tidak ada.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Impor</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">PC yang diingatnya</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Dibuka dengan pengaturannya sendiri. Windows selalu memberi peringatan.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Host di dalamnya, kecuali wildcard, file Include, dan blok Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Tidak ada yang baru</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Tidak dapat digunakan: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Desktop Jarak Jauh dibuka di jendelanya sendiri.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH dibuka di tab.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">Kata sandi tidak pernah disimpan.</sys:String>

@@ -1263,6 +1263,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Ebben a kapcsolatban nem megengedett karakter van. Módosítsa, és mentse újra.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">A Windows OpenSSH-ügyfele nincs telepítve. A Windows beállításaiban, a Választható funkciók alatt adhatja hozzá.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">A Windows Távoli asztali kapcsolata nincs telepítve ezen a gépen.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Az .rdp fájl már nincs meg.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importálás</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">A gépek, amelyekre emlékszik</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">A saját beállításaikkal nyílnak meg. A Windows mindig figyelmeztet.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">A benne lévő gazdagépek, kivéve a helyettesítő karaktereket, az Include fájlokat és a Match blokkokat</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nincs semmi új</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Nem használható: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">A Távoli asztal saját ablakban nyílik meg.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">Az SSH egy lapon nyílik meg.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">A KillerShell soha nem ment jelszavakat.</sys:String>

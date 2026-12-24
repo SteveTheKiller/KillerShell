@@ -126,6 +126,13 @@
     <sys:String x:Key="Str_Remote_Unusable">To połączenie zawiera niedozwolony znak. Zmień je i zapisz ponownie.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Klient OpenSSH systemu Windows nie jest zainstalowany. Możesz go dodać w ustawieniach Windows w sekcji Funkcje opcjonalne.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Podłączanie pulpitu zdalnego systemu Windows nie jest zainstalowane na tym komputerze.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Pliku .rdp już nie ma.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importuj</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Komputery, które pamięta</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Otwierają się z własnymi ustawieniami. Windows ostrzega za każdym razem.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Zapisane w nim hosty oprócz symboli wieloznacznych, plików Include i bloków Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nie znaleziono nic nowego</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Nie można użyć: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Pulpit zdalny otwiera się we własnym oknie.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH otwiera się na karcie.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell nigdy nie zapisuje haseł.</sys:String>

@@ -1220,6 +1220,13 @@
   <sys:String x:Key="Str_Remote_Unusable">Kết nối này có một ký tự không được phép. Hãy sửa rồi lưu lại.</sys:String>
   <sys:String x:Key="Str_Remote_NoSsh">Máy khách OpenSSH của Windows chưa được cài đặt. Bạn có thể thêm trong Cài đặt Windows, mục Tính năng tùy chọn.</sys:String>
   <sys:String x:Key="Str_Remote_NoDesktop">Kết nối Máy tính từ xa của Windows chưa được cài đặt trên máy tính này.</sys:String>
+  <sys:String x:Key="Str_Remote_FileGone">Tệp .rdp không còn ở đó.</sys:String>
+  <sys:String x:Key="Str_Remote_Import">Nhập</sys:String>
+  <sys:String x:Key="Str_Remote_FromDesktop">Các PC mà nó ghi nhớ</sys:String>
+  <sys:String x:Key="Str_Remote_FromFiles">Mở bằng thiết lập riêng của tệp. Windows luôn cảnh báo.</sys:String>
+  <sys:String x:Key="Str_Remote_FromSsh">Các máy chủ trong đó, trừ ký tự đại diện, tệp Include và khối Match</sys:String>
+  <sys:String x:Key="Str_Remote_NothingNew">Không tìm thấy gì mới</sys:String>
+  <sys:String x:Key="Str_Remote_LeftOut">Không dùng được: {0}</sys:String>
   <sys:String x:Key="Str_Remote_HowDesktop">Máy tính từ xa mở trong cửa sổ riêng.</sys:String>
   <sys:String x:Key="Str_Remote_HowSsh">SSH mở trong một tab.</sys:String>
   <sys:String x:Key="Str_Remote_HowPassword">KillerShell không bao giờ lưu mật khẩu.</sys:String>

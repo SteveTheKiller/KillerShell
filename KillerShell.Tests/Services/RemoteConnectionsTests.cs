@@ -76,6 +76,61 @@ public sealed class RemoteConnectionsTests
         NotStarted(Server(port: port));
     }
 
+    public static IEnumerable<object[]> HostileFiles() => new[]
+    {
+        "office.rdp", "C:office.rdp", @"\office.rdp", "C:/office.rdp", @"C:\x\..\office.rdp", @"C:\.\office.rdp", @"C:\\office.rdp", @"C:\office", @"C:\office.txt", @"C:\office.rdp.exe",
+        @"C:\.rdp", "C:\\office.rdp\" /v:other", "\"C:\\office.rdp\"", @"\\?\C:\office.rdp", @"\\.\C:\office.rdp", @"\\server\office.rdp", @"\\\server\share\office.rdp",
+        @"C:\office.txt:other.rdp", @"C:\office*.rdp", @"C:\a|b.rdp", @"C:\a<b.rdp", "C:\\office\n.rdp", "C:\\office\0.rdp", "C:\\office\u202Epdr.rdp", @"/edit C:\office.rdp", @"-C:\office.rdp",
+        @" C:\office.rdp", @"C:\office.rdp ", @"C:\office.rdp.", @"C:\work \office.rdp", @"1:\office.rdp", @"https://server/office.rdp", @"file:\\server\share\office.rdp",
+        @"C:\" + new string('a', 260) + ".rdp",
+    }.Select(file => new object[] { file });
+
+    [Theory]
+    [MemberData(nameof(HostileFiles))]
+    public void AHostileFileIsNeitherSavedNorStarted(string file)
+    {
+        Assert.Equal(RemoteField.File, List().Put(new() { File = file }));
+        Assert.Equal(0, _writes);
+        NotStarted(new() { File = file });
+        NotStarted(new() { File = file, Address = "fairview-dc01" });   // the address must not take its place
+        Assert.NotNull(new RemoteConnection { File = file }.Title);     // it is still listed
+    }
+
+    [Theory]
+    [InlineData(@"C:\Users\demo\Documents\office.rdp")]
+    [InlineData(@"D:\Remote desktops\Büro 1 & 2 (100%).RDP")]
+    [InlineData(@"\\fileserver\share$\Kunden\Удалённый.rdp")]
+    public void AFileIsOpenedAsItIsWithNothingAdded(string file)
+        => Starts(new() { File = file, View = RemoteView.AllMonitors }, Path.Combine(System32, "mstsc.exe"), "\"" + file + "\"");
+
+    [Fact]
+    public void AnEntryWithAFileKeepsNothingBesideIt()
+    {
+        List().Put(new() { File = @"C:\Work\office.rdp", Address = "fairview-dc01", Port = 3390, User = "jane", View = RemoteView.Window, Group = "Fairview" });
+        var saved = Assert.Single(List().Load());
+        Assert.Equal((@"C:\Work\office.rdp", "", 0, "", RemoteView.Full, "Fairview"), (saved.File, saved.Address, saved.Port, saved.User, saved.View, saved.Group));
+        Assert.Equal(("office", @"C:\Work\office.rdp"), (saved.Title, saved.Place));
+        Assert.True(RemoteConnections.Matches(saved, "work office"));
+        List().Put(saved with { Kind = RemoteKind.Ssh, Address = "web01" });
+        Assert.Equal("", Assert.Single(List().Load()).File);
+    }
+
+    [Fact]
+    public void AFileThatIsGoneIsNamed()
+    {
+        string file = Path.Combine(Path.GetTempPath(), "ks-" + Guid.NewGuid().ToString("N") + ".rdp");
+        var before = RemoteConnections.Installed;
+        try
+        {
+            RemoteConnections.Installed = _ => true;
+            Assert.Equal("Str_Remote_FileGone", RemoteConnections.Trouble(new() { File = file }));
+            File.WriteAllText(file, "full address:s:fairview-dc01");
+            Assert.Null(RemoteConnections.Trouble(new() { File = file }));
+            Assert.Null(RemoteConnections.Trouble(new() { File = @"\\nowhere.invalid\share\office.rdp" }));   // asking a share that is gone can take half a minute
+        }
+        finally { RemoteConnections.Installed = before; File.Delete(file); }
+    }
+
     // Spaces at the ends are taken off when an entry is saved, so in the registry they are somebody else's.
     [Fact]
     public void ASpaceInTheRegistryIsNotStarted()

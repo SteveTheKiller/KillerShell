@@ -1263,6 +1263,13 @@
     <sys:String x:Key="Str_Remote_Unusable">У цьому підключенні є недозволений символ. Змініть його та збережіть знову.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Клієнт OpenSSH для Windows не встановлено. Його можна додати в налаштуваннях Windows у розділі «Додаткові функції».</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Підключення до віддаленого робочого стола Windows не встановлено на цьому комп'ютері.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Файлу .rdp уже немає.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Імпорт</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Комп'ютери, які він пам'ятає</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Відкриваються зі своїми налаштуваннями. Windows щоразу попереджає.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Вузли з нього, крім шаблонів, файлів Include і блоків Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Нічого нового не знайдено</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Не можна використати: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Віддалений робочий стіл відкривається у своєму вікні.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH відкривається у вкладці.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell ніколи не зберігає паролі.</sys:String>

@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Anslutningen innehåller ett tecken som inte är tillåtet. Ändra den och spara igen.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">OpenSSH-klienten i Windows är inte installerad. Du kan lägga till den i Windows-inställningar under Valfria funktioner.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Anslutning till fjärrskrivbord i Windows är inte installerat på den här datorn.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp-filen finns inte längre.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importera</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Datorerna som det kommer ihåg</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Öppnas med sina egna inställningar. Windows varnar varje gång.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Värdarna i den, utom jokertecken, Include-filer och Match-block</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Inget nytt hittades</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Kan inte användas: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Fjärrskrivbord öppnas i ett eget fönster.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH öppnas i en flik.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell sparar aldrig lösenord.</sys:String>

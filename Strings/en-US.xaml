@@ -1267,6 +1267,13 @@
     <sys:String x:Key="Str_Remote_NoSsh">Windows' OpenSSH Client isn't installed. You can add it in Windows Settings under Optional features.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows' Remote Desktop Connection isn't installed on this PC.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows couldn't start the connection.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">The .rdp file isn't there anymore.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Import</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">The PCs it remembers</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Opened with their own settings. Windows warns each time.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Its hosts, except wildcards, Include files and Match blocks</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nothing new found</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Can't be used: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Remote Desktop opens its own window.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH opens in a tab.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell never saves passwords.</sys:String>

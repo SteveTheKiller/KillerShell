@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">이 연결에 허용되지 않는 문자가 있습니다. 변경한 후 다시 저장하세요.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows의 OpenSSH 클라이언트가 설치되어 있지 않습니다. Windows 설정의 선택적 기능에서 추가할 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows의 원격 데스크톱 연결이 이 PC에 설치되어 있지 않습니다.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp 파일이 더 이상 없습니다.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">가져오기</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">기억하고 있는 PC</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">파일 자체 설정으로 열립니다. Windows가 매번 경고합니다.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">와일드카드, Include 파일, Match 블록을 제외한 호스트</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">새로운 항목이 없습니다</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">사용할 수 없음: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">원격 데스크톱은 별도의 창에서 열립니다.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH는 탭에서 열립니다.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell은 암호를 저장하지 않습니다.</sys:String>

@@ -1338,6 +1338,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Cette connexion contient un caractère non autorisé. Modifiez-la et enregistrez-la à nouveau.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Le client OpenSSH de Windows n’est pas installé. Vous pouvez l’ajouter dans les paramètres Windows, sous Fonctionnalités facultatives.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">La Connexion Bureau à distance de Windows n’est pas installée sur ce PC.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Le fichier .rdp n’existe plus.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importer</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Les PC qu’il a en mémoire</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Ouverts avec leurs propres réglages. Windows avertit à chaque fois.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Ses hôtes, sauf les jokers, les fichiers Include et les blocs Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Rien de nouveau</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Inutilisables : {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Bureau à distance ouvre sa propre fenêtre.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH s’ouvre dans un onglet.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">Aucun mot de passe n’est enregistré.</sys:String>

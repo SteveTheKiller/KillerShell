@@ -1338,6 +1338,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Diese Verbindung enthält ein Zeichen, das nicht erlaubt ist. Bitte ändern und erneut speichern.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Der OpenSSH-Client von Windows ist nicht installiert. Er lässt sich in den Windows-Einstellungen unter Optionale Features hinzufügen.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Die Remotedesktopverbindung von Windows ist auf diesem PC nicht installiert.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">Die .rdp-Datei ist nicht mehr da.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importieren</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Die PCs, die es sich gemerkt hat</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Öffnen sich mit ihren eigenen Einstellungen. Windows warnt jedes Mal.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Die Hosts darin, außer Wildcards, Include-Dateien und Match-Blöcken</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nichts Neues gefunden</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Nicht verwendbar: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Remotedesktop öffnet ein eigenes Fenster.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH öffnet sich in einem Tab.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell speichert nie Kennwörter.</sys:String>

@@ -1263,6 +1263,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Esta conexão tem um caractere que não é permitido. Altere-a e salve novamente.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">O Cliente OpenSSH do Windows não está instalado. Você pode adicioná-lo nas Configurações do Windows, em Recursos opcionais.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">A Conexão de Área de Trabalho Remota do Windows não está instalada neste PC.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">O arquivo .rdp não está mais lá.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">Importar</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Os PCs de que ela se lembra</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Abrem com as próprias configurações. O Windows avisa todas as vezes.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">Os hosts dele, exceto curingas, arquivos Include e blocos Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Nada de novo encontrado</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Não podem ser usados: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">A Área de Trabalho Remota abre em uma janela própria.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">O SSH abre em uma guia.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">O KillerShell nunca salva senhas.</sys:String>

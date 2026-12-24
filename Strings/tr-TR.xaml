@@ -1338,6 +1338,13 @@
     <sys:String x:Key="Str_Remote_Unusable">Bu bağlantıda izin verilmeyen bir karakter var. Değiştirip yeniden kaydedin.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows'un OpenSSH İstemcisi yüklü değil. Windows Ayarlarında İsteğe bağlı özellikler altından ekleyebilirsiniz.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows'un Uzak Masaüstü Bağlantısı bu bilgisayarda yüklü değil.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp dosyası artık yok.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">İçe aktar</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">Hatırladığı bilgisayarlar</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">Kendi ayarlarıyla açılır. Windows her seferinde uyarır.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">İçindeki ana bilgisayarlar; jokerler, Include dosyaları ve Match blokları hariç</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">Yeni bir şey bulunamadı</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">Kullanılamayan: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">Uzak Masaüstü kendi penceresinde açılır.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH bir sekmede açılır.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell parolaları asla kaydetmez.</sys:String>

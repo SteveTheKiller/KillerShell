@@ -1335,6 +1335,13 @@
     <sys:String x:Key="Str_Remote_Unusable">此連線包含不允許的字元。請修改後重新儲存。</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">未安裝 Windows 的 OpenSSH 用戶端。您可以在 Windows 設定的「選用功能」中新增。</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">這台電腦未安裝 Windows 的遠端桌面連線。</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">.rdp 檔案已不存在。</sys:String>
+    <sys:String x:Key="Str_Remote_Import">匯入</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">它記住的電腦</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">以檔案本身的設定開啟。Windows 每次都會警告。</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">其中的主機，不含萬用字元、Include 檔案和 Match 區塊</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">沒有發現新的連線</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">無法使用：{0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">遠端桌面會在獨立的視窗中開啟。</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH 會在分頁中開啟。</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell 絕不儲存密碼。</sys:String>

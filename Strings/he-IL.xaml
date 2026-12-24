@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">בחיבור הזה יש תו שאינו מותר. יש לשנות אותו ולשמור שוב.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">לקוח OpenSSH של Windows אינו מותקן. אפשר להוסיף אותו בהגדרות Windows תחת תכונות אופציונליות.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">חיבור לשולחן עבודה מרוחק של Windows אינו מותקן במחשב הזה.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">קובץ ה-&#x200E;.rdp כבר לא שם.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">ייבוא</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">המחשבים שהוא זוכר</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">נפתחים עם ההגדרות שלהם. Windows מזהיר בכל פעם.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">המארחים שבו, מלבד תווים כלליים, קובצי Include ובלוקים של Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">לא נמצא שום דבר חדש</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">לא ניתן להשתמש: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">שולחן עבודה מרוחק נפתח בחלון משלו.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">SSH נפתח בלשונית.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">KillerShell לעולם לא שומר סיסמאות.</sys:String>

@@ -1264,6 +1264,13 @@
     <sys:String x:Key="Str_Remote_Unusable">يحتوي هذا الاتصال على حرف غير مسموح به. غيّره واحفظه مرة أخرى.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">عميل OpenSSH من Windows غير مثبت. يمكنك إضافته في إعدادات Windows ضمن الميزات الاختيارية.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">اتصال سطح المكتب البعيد من Windows غير مثبت على هذا الكمبيوتر.</sys:String>
+    <sys:String x:Key="Str_Remote_FileGone">لم يعد ملف &#x200E;.rdp موجودًا.</sys:String>
+    <sys:String x:Key="Str_Remote_Import">استيراد</sys:String>
+    <sys:String x:Key="Str_Remote_FromDesktop">أجهزة الكمبيوتر التي يتذكرها</sys:String>
+    <sys:String x:Key="Str_Remote_FromFiles">تُفتح بإعداداتها الخاصة. يعرض Windows تحذيرًا كل مرة.</sys:String>
+    <sys:String x:Key="Str_Remote_FromSsh">المضيفون فيه، باستثناء أحرف البدل وملفات Include وكتل Match</sys:String>
+    <sys:String x:Key="Str_Remote_NothingNew">لم يُعثر على جديد</sys:String>
+    <sys:String x:Key="Str_Remote_LeftOut">لا يمكن استخدامها: {0}</sys:String>
     <sys:String x:Key="Str_Remote_HowDesktop">سطح المكتب البعيد يفتح نافذته الخاصة.</sys:String>
     <sys:String x:Key="Str_Remote_HowSsh">يفتح SSH في علامة تبويب.</sys:String>
     <sys:String x:Key="Str_Remote_HowPassword">لا يحفظ KillerShell كلمات المرور أبدًا.</sys:String>
