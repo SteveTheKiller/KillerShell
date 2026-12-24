@@ -427,8 +427,8 @@ public static class TaskbarSettingsScenario
                 foreach (CheckBox box in dialog.TaskbarScreens.Children)
                     Assert.True(box.ActualHeight >= box.DesiredSize.Height - 0.5 && box.ActualWidth > 0, name + ": a monitor's row is cut off.");
         }
-        // It was 763 tall with everything about the taskbar on one page, which is too tall for a small laptop's screen.
-        Assert.True(size.Height <= 640, $"{name}: the window is {size.Height:0} tall.");
+        // It fits a small laptop's screen, whatever the pages hold.
+        Assert.True(size.Height <= SystemParameters.WorkArea.Height, $"{name}: the window is {size.Height:0} tall.");
         bool accents = ThemeManager.SupportsAccents(ThemeManager.Current);
         Assert.Equal((name, 3, accents ? 8 : 0), (name, dialog.TaskbarScreens.Children.Count, dialog.TaskbarAccents.Children.Count));
         Assert.True(Bottom(dialog.ClearDataButton, body) <= body.ActualHeight + 0.5, name + ": the window cuts off its foot.");

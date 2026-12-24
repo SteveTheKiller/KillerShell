@@ -94,15 +94,41 @@ namespace KillerShell.Controls
             BuildSearch();
         }
 
+        /// <summary>What stands in the column besides the tabs: the names over their groups, and the room at both ends.</summary>
+        private double AroundTabs => SettingsTabs.Children.OfType<TextBlock>().Sum(heading => heading.DesiredSize.Height)
+            + SettingsTabs.Margin.Top + SettingsTabs.Margin.Bottom;
+
         private void FitTabs()
         {
-            double headings = SettingsTabs.Children.OfType<TextBlock>().Sum(heading => heading.DesiredSize.Height);
-            double around = SettingsTabs.Margin.Top + SettingsTabs.Margin.Bottom;
-            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - headings - around) / _tabs.Count)));
+            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - AroundTabs) / _tabs.Count)));
             foreach (var tab in _tabs.Values) tab.Height = each;
         }
 
-        /// <summary>Goes to a page by the name of one of its parts, such as "power" or "clock" (SettingsMap.cs). Without a name
+        // The height it opens with leaves no margin on its screen, so none is taken off it again.
+        private bool _tight;
+
+        /// <summary>Makes the window high enough to show every tab, before it opens on a screen with this much room.</summary>
+        internal void OpenTall(double room)
+        {
+            var content = (FrameworkElement)Content;
+            var size = new Size(Width, Height);
+            content.Measure(size);
+            content.Arrange(new Rect(size));
+            content.UpdateLayout();
+            double full = Math.Ceiling(Height - TabsScroll.ActualHeight + AroundTabs + _tabs.Count * TabHeight);
+            (Height, _tight) = OpeningHeight(full, full - _tabs.Count * (TabHeight - LowTabHeight), room, Height);
+        }
+
+        /// <summary>How high the window opens. <paramref name="full"/> shows every tab, and so does <paramref name="low"/> when each
+        /// gives up its two pixels, which a screen with little room gets even if no margin is left. When not even that fits, it
+        /// opens with its usual height and the tabs scroll.</summary>
+        internal static (double Height, bool Tight) OpeningHeight(double full, double low, double room, double usual)
+        {
+            double easy = Math.Floor(room * KillerFamily.Windowing.WorkAreaFit.MarginFill);
+            return easy >= low ? (Math.Min(full, easy), false) : room >= low ? (low, true) : (usual, false);
+        }
+
+        /// <summary>Goes to a page by the name of one of its parts,such as "power" or "clock" (SettingsMap.cs). Without a name
         /// it stays where it is, or opens on <paramref name="first"/>.</summary>
         internal void Open(string id, string first = "general")
         {
@@ -116,7 +142,8 @@ namespace KillerShell.Controls
             tab.IsChecked = true;
             tab.BringIntoView();
             bool windows = Settings.WindowsPart != null;
-            WindowsButton.Visibility = Status.Visibility = windows ? Visibility.Visible : Visibility.Collapsed;
+            WindowsButton.Visibility = windows ? Visibility.Visible : Visibility.Hidden;
+            Status.Visibility = windows ? Visibility.Visible : Visibility.Collapsed;
             ClearDataButton.Visibility = Settings.Part == "general" ? Visibility.Visible : Visibility.Collapsed;
         }
 

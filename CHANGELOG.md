@@ -26,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Every Settings page shows at a glance what is on it and how things stand, with an icon for each setting, less empty space and what belongs together in one box. An update says what it is for, and how far it is while it goes in, and a paired Bluetooth device is listed once.
 - In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
-- The Settings window opens a quarter narrower. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.
+- The Settings window opens a quarter narrower, and tall enough for its whole list when the screen has room. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too, and the preview in Settings is the same size as the clock on your bar.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 

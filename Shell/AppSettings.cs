@@ -48,16 +48,25 @@ namespace KillerShell.Shell
         /// open, and starts on General otherwise.</summary>
         internal void ShowAppSettings(string tab) => OpenSettings(dlg => dlg.Open(tab));
 
-        /// <summary>The size someone gave the window by its edges. Without one it opens as big as its pages need.</summary>
+        /// <summary>The size someone gave the window by its edges. Without one it opens as wide as its pages need, and high enough
+        /// for every tab when the screen has the room.</summary>
         internal const string SettingsSizeSetting = "SettingsWindowSize";
 
-        private static void KeepSize(AppSettingsDialog dlg)
+        private void KeepSize(AppSettingsDialog dlg)
         {
             string[] saved = (App.GetSetting(SettingsSizeSetting) ?? "").Split('x');
             if (saved.Length == 2 && int.TryParse(saved[0], NumberStyles.None, CultureInfo.InvariantCulture, out int width)
                 && int.TryParse(saved[1], NumberStyles.None, CultureInfo.InvariantCulture, out int height))
                 (dlg.Width, dlg.Height, dlg.HasOwnSize) = (width, height, true);
-            dlg.SizedByHand = () => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
+            else
+            {
+                // It opens over this window, or without one on the screen the pointer is on.
+                var pointer = System.Windows.Forms.Cursor.Position;
+                var over = DesktopNative.BoundsOf(new System.Windows.Interop.WindowInteropHelper(this).Handle);
+                dlg.OpenTall(SavedWindowBounds.RoomAt(IsVisible ? new Rect(over.Left, over.Top, over.Width, over.Height) : new Rect(pointer.X, pointer.Y, 0, 0),
+                    SavedWindowBounds.ReadScreens(out _)));
+            }
+            dlg.SizedByHand =() => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
         }
 
         /// <summary>Brings the Settings window up, or forward when it is open already, on the page <paramref name="go"/> picks.</summary>

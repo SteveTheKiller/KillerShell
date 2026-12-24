@@ -24,6 +24,28 @@ public sealed class SettingsSidebarTests
 
     [Fact]
     public Task TheTabsNamesAreReadableAndLevelWithTheirGlyphs() => RuntimeComponentProcess.Run(nameof(SettingsTabTitlesScenario), 240000);
+
+    [Fact]
+    public Task TheWindowOpensTallEnoughForEveryTab() => RuntimeComponentProcess.Run(nameof(SettingsTallScenario), 240000);
+
+    // 760 shows every tab, and 718 does with two pixels less for each. The usual height is 640.
+    [Theory]
+    [InlineData(1032, 760, false)]   // a screen of 1080
+    [InlineData(845, 760, false)]    // the least that also leaves the margin
+    [InlineData(844, 759, false)]
+    [InlineData(800, 720, false)]
+    [InlineData(797, 718, true)]     // it takes from the margin what the tabs need
+    [InlineData(718, 718, true)]
+    [InlineData(717, 640, false)]    // they don't fit, so it is as high as before
+    [InlineData(500, 640, false)]
+    [InlineData(double.NaN, 640, false)]
+    public void ItsHeightFollowsTheRoomOnTheScreen(double room, double height, bool tight)
+        => Assert.Equal((height, tight), AppSettingsDialog.OpeningHeight(760, 718, room, 640));
+}
+
+public static class SettingsTallScenario
+{
+    public static void Run() => SettingsSidebarScenario.With(SettingsSidebarScenario.Tall);
 }
 
 public static class SettingsTabsScrollScenario
@@ -74,7 +96,7 @@ public static class SettingsSidebarScenario
     private static void Names()
     {
         var dialog = Dialog(out var look);
-        Assert.Equal(("General", Visibility.Visible, Visibility.Collapsed), (Open(dialog), dialog.ClearDataButton.Visibility, dialog.WindowsButton.Visibility));
+        Assert.Equal(("General", Visibility.Visible, Visibility.Hidden),(Open(dialog), dialog.ClearDataButton.Visibility, dialog.WindowsButton.Visibility));
         foreach (var part in SettingsMap.Parts)
         {
             // From another page, and from the same page scrolled elsewhere.
@@ -252,6 +274,52 @@ public static class SettingsSidebarScenario
             Assert.Equal((theme, "26", true, null), (theme, Heights(), dialog.TabsScroll.ScrollableHeight < 1, Mask(dialog)));
             look.Close();
         }
+    }
+
+    // With room on the screen the window opens just tall enough for every tab, in every language and theme. With a little less
+    // each tab gives up its two pixels, and with less than that it opens as it did before and the tabs scroll.
+    internal static void Tall()
+    {
+        foreach (Theme theme in Enum.GetValues(typeof(Theme)))
+        {
+            ThemeManager.Apply(theme);
+            var dialog = Dialog(out var look);
+            Assert.Equal(640, dialog.Height);
+            foreach (Locale locale in theme is Theme.Dark or Theme.SE98 ? [.. Enum.GetValues(typeof(Locale)).Cast<Locale>()] : new[] { Locale.EnUS })
+            {
+                LocaleManager.Apply(locale);
+                double full = Opened(3000, "26", scrolls: false);
+                Assert.True(full is > 640 and < 800, $"{theme}, {locale}: {full:0} high.");
+                if (locale == Locale.EnUS)
+                {
+                    foreach (var entry in SettingsMap.Entries)   // whichever page it opens on, some of which have another foot
+                    {
+                        dialog.Open(entry.Parts[0]);
+                        Assert.Equal((theme, entry.Parts[0], full), (theme, entry.Parts[0], Opened(3000, "26", scrolls: false)));
+                    }
+                    var early = new AppSettingsDialog();   // measured before any page is open, as in the program
+                    early.OpenTall(3000);
+                    Assert.Equal((theme, full), (theme, early.Height));
+                    early.Settings.Shutdown();
+                }
+                Assert.Equal(full - 42, Opened(full - 42, "24", scrolls: false));
+                Assert.Equal(640, Opened(full - 43, "24", scrolls: true));
+
+                double Opened(double room, string rows, bool scrolls)
+                {
+                    dialog.Height = 640;   // as a new one has it
+                    dialog.OpenTall(room);
+                    look.Lay();
+                    look.Lay();
+                    string heights = string.Join(", ", dialog.SettingsTabs.Children.OfType<RadioButton>().Select(tab => tab.ActualHeight).Distinct());
+                    Assert.True(heights == rows, $"{theme}, {locale}: rows of {heights} in a window of {dialog.Height:0} on a screen with {room:0}.");
+                    Assert.Equal((theme, locale, scrolls, scrolls), (theme, locale, dialog.TabsScroll.ScrollableHeight >= 1, Mask(dialog) != null));
+                    return dialog.Height;
+                }
+            }
+            look.Close();
+        }
+        LocaleManager.Apply(Locale.EnUS);
     }
 
     /// <summary>The open page's tab is whole, and the tabs fade at an edge exactly when there are more past it.</summary>

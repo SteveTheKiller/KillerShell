@@ -22,7 +22,7 @@ namespace KillerShell.Controls
             SourceInitialized += (_, _) =>
             {
                 Shell.MainWindow.ApplyThemeBorder(this);
-                KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: !HasOwnSize);
+                KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: !HasOwnSize && !_tight);
             };
             DangerPaint.Apply(ClearDataButton);
             // Ctrl+, closes the window it opened. Esc is the Close button's, so an open list can take it first.

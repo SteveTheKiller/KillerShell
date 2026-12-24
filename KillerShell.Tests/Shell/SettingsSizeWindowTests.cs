@@ -47,7 +47,9 @@ public static class SettingsSizeScenario
         var dialog = MainWindow.PcSettingsWindow!;
         ShellWindowFixture.PumpUntil(() => dialog.IsLoaded);
         double wide = dialog.Width, high = dialog.Height;
-        var content = (FrameworkElement)dialog.Content;
+        dialog.UpdateLayout();
+        bool everyTab = dialog.TabsScroll.ScrollableHeight < 1;
+        var content =(FrameworkElement)dialog.Content;
         foreach (var page in dialog.Settings.Pages) { dialog.Open(page.Id); Views.Pump(150); }   // each reads what it shows
 
         var faults = new List<string>();
@@ -90,8 +92,12 @@ public static class SettingsSizeScenario
         if (!string.IsNullOrEmpty(evidence))
             File.WriteAllLines(Path.Combine(evidence, "settings-needs.txt"), heights.OrderByDescending(need => need.Height).Select(need => $"{need.Height:0}  {need.Page}").Concat(faults));
         Assert.True(faults.Count == 0, $"It opens {wide:0} wide. " + string.Join("\n", faults.Take(12)));
-        // The width that was settled on, a quarter less than the 1000 before, and the height that shows every tab. Longer pages scroll.
-        Assert.Equal((760, 640), (wide, high));
+        // The width that was settled on, a quarter less than the 1000 before, and the height that shows every tab when the screen has
+        // room for it. Longer pages scroll.
+        double room = SystemParameters.WorkArea.Height;
+        Assert.Equal(760, wide);
+        Assert.True(high <= room, $"It opens {high:0} high on a screen with {room:0}.");
+        Assert.True(everyTab || high == 640 || high < 640 && high == Math.Floor(room * 0.9), $"It opens {high:0} high on a screen with {room:0} and doesn't show every tab.");
 
         // A size set by hand is the one it opens with from then on, and just looking at it doesn't count as one.
         window.ShowAppSettings();

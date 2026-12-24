@@ -101,6 +101,14 @@ namespace KillerShell.Services
                 })
                 .First();
 
+        /// <summary>How high the monitor is that a place in screen pixels is on, without its taskbar and in DIPs. NaN without a monitor.</summary>
+        internal static double RoomAt(Rect place, IReadOnlyList<Screen> screens)
+        {
+            if (screens.Count == 0) return double.NaN;
+            var screen = Nearest(screens, one => one.Bounds, place);
+            return screen.Work.Height / screen.Scale;
+        }
+
         /// <summary>The monitors as they are now, and the scale an app drawn at one scale would use on them. That is the
         /// main monitor's when this process started, which can differ from its scale now.</summary>
         internal static IReadOnlyList<Screen> ReadScreens(out double oldScale)

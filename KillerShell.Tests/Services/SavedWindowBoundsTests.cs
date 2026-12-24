@@ -103,6 +103,19 @@ public sealed class SavedWindowBoundsTests
         finally { Thread.CurrentThread.CurrentCulture = before; }
     }
 
+    [Theory]
+    [InlineData(-540, 100, 1200, 700, 1048)]    // most of it is on the main screen
+    [InlineData(-2880, -540, 1500, 1050, 1440)] // 2160 pixels at 150%
+    [InlineData(-1, 0, 0, 0, 1440)]             // the pointer
+    [InlineData(0, 0, 0, 0, 1048)]
+    [InlineData(5000, 5000, 10, 10, 1048)]      // off every screen: the nearest one's
+    public void TheRoomIsTheHeightOfTheScreenAPlaceIsOn(double left, double top, double width, double height, double room)
+        => Assert.Equal(room, SavedWindowBounds.RoomAt(new Rect(left, top, width, height), [Main, Large]));
+
+    [Fact]
+    public void WithoutAScreenTheRoomIsNotKnown()
+        => Assert.Equal(double.NaN, SavedWindowBounds.RoomAt(new Rect(0, 0, 10, 10), []));
+
     [Fact]
     public void WithNoScreenToReadTheWindowOpensAtTheDefaultSize()
         => Assert.False(SavedWindowBounds.TryPlace("0,0,800,600,0", [], 1, Minimum, out _, out _));

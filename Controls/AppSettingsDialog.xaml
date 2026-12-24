@@ -694,8 +694,9 @@
                         <Button x:Name="ClearDataButton" DockPanel.Dock="Left" HorizontalAlignment="Left"
                                 Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
                                 MinWidth="80" IsDefault="False"/>
+                        <!-- Hidden and not collapsed, because it is the highest of the three: the foot stays as high on every page. -->
                         <Button x:Name="WindowsButton" DockPanel.Dock="Left" Content="{DynamicResource Str_Pc_OpenWindows}"
-                                Click="Windows_Click" Style="{StaticResource SurfaceButton}" Visibility="Collapsed"/>
+                                Click="Windows_Click" Style="{StaticResource SurfaceButton}" Visibility="Hidden"/>
                         <TextBlock x:Name="Status" Margin="12,0" FontSize="11" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
                                    Foreground="{DynamicResource MutedTextBrush}" Visibility="Collapsed"/>
                     </DockPanel>
