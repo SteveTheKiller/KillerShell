@@ -54,6 +54,9 @@ namespace KillerShell.Shell
         internal void NotifyNickname()
             => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(NameLabel)));
 
+        internal void NotifyIcon()
+            => PropertyChanged?.Invoke(this, new System.ComponentModel.PropertyChangedEventArgs(nameof(Icon)));
+
         /// <summary>The language changed: the place names and the "not reachable" tooltip are
         /// read from the strings each time, so asking for them again is all a switch needs.</summary>
         internal void NotifyLocalized()

@@ -92,6 +92,7 @@ namespace KillerShell.Tools
             _items = state.Items;
             _bin.Under = string.Concat(BidiText.Isolate(StorageAnalysisLogic.FormatSize(state.Size)));
             _empty.IsEnabled = state.Items > 0;
+            BinState.LookAgain();
         }
 
         /// <summary>The file copy window's bar: two columns, as wide as the parts they stand for.</summary>

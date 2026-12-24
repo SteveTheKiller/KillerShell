@@ -196,6 +196,9 @@ namespace KillerShell.Desktop
         /// <summary>Draws the icons again in a new theme or language.</summary>
         internal static void Redraw() { foreach (var desk in Open) desk.Redraw(); }
 
+        /// <summary>Draws the Recycle Bin again, which was filled or emptied.</summary>
+        internal static void RedrawBin() { foreach (var desk in Open) desk.RedrawBin(); }
+
         /// <summary>Before the process ends (BarOrder.Stop).</summary>
         internal static void StopListening() => Guard.Stop();
 

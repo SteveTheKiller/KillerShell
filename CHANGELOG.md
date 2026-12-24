@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
+- The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
 - Performance no longer lists virtual displays, such as Remote Desktop's, as extra graphics cards under the real card's name.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.

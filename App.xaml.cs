@@ -377,8 +377,12 @@ namespace KillerShell
             KillerFamily.Deployment.StartupRegistration.Refresh(Desktop.DesktopSession.RunEntry, Desktop.DesktopSession.KeeperArgument);
 
             Services.NightLight.Start(this);   // every long-lived KillerShell process keeps the screens warm at night
-            // What was copied too long ago goes, also when the taskbar that kept it hasn't run since.
-            if (!AppMainWindow.DemoMode) System.Threading.Tasks.Task.Run(Desktop.ClipboardSwitch.Account.Sweep);
+            if (!AppMainWindow.DemoMode)
+            {
+                // What was copied too long ago goes, also when the taskbar that kept it hasn't run since.
+                System.Threading.Tasks.Task.Run(Desktop.ClipboardSwitch.Account.Sweep);
+                Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.ApplicationIdle, new Action(() => Services.WindowsBin.Follow(this)));
+            }
 
             // Asked for from the taskbar, the desktop or the menu: Settings comes up with no window behind it.
             string? page = AppMainWindow.PcSettingsPage(e.Args);

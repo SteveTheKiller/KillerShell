@@ -77,35 +77,35 @@ namespace KillerShell.Services
         /// <summary>Changes whenever the art does: the period pack, or the brand pack in a color.</summary>
         internal static string Look => MainWindow.FlatChrome ? "98" : FolderColors.Current;
 
-        public static ImageSource? Art(string name, int pixels = 16)
+        // A 98 pack that is missing one of the names falls back to the brand art rather
+        // than drawing blank. This is so adding a brand icon cannot silently break the
+        // flat theme before its period version is drawn.
+        public static ImageSource? Art(string name, int pixels = 16) => Own(name, pixels) ?? Loaded(name);
+
+        /// <summary>
+        /// The picture that the active pack has under this name, in the color picked, or null when it has none. For a picture
+        /// that only some packs have, where another pack's would look foreign and the caller knows something better.
+        /// </summary>
+        internal static ImageSource? Own(string name, int pixels = 16)
         {
             string pack = Pack;
-            bool small = pack.Length > 0 && pixels < 32;
+            // Native small artwork retains details lost by shrinking dithered 32px art.
+            if (pack.Length > 0 && pixels < 32 && Loaded(pack + "small_" + name) is { } small) return small;
+            // An icon in a color is a file of its own (FolderColors.cs).
+            return Loaded(pack.Length > 0 ? pack + name : FolderColors.FileOf(name, FolderColors.Current));
+        }
 
-            // Cached by PACK AND name, not name alone. The tab strip asks per tab per repaint, and
-            // without this every repaint would decode the PNG again; a null is cached too, so a
-            // missing resource costs one failed load rather than one per frame. Keying the pack in
-            // lets both sets sit in the cache at once, so switching theme and back does not redecode
-            // and cannot hand back the other theme's art.
-            // An icon in a color is a file of its own (FolderColors.cs), so it has a key of its own too.
-            string file = pack.Length > 0 ? pack + name : FolderColors.FileOf(name, FolderColors.Current);
-            string key = small ? pack + "small_" + name : file;
-
+        // Cached by PACK AND name, not name alone. The tab strip asks per tab per repaint, and
+        // without this every repaint would decode the PNG again; a null is cached too, so a
+        // missing resource costs one failed load rather than one per frame. Keying the pack in
+        // lets both sets sit in the cache at once, so switching theme and back does not redecode
+        // and cannot hand back the other theme's art.
+        private static ImageSource? Loaded(string file)
+        {
             lock (ArtCache)
             {
-                if (ArtCache.TryGetValue(key, out var hit)) return hit;
-
-                // Native small artwork retains details lost by shrinking dithered 32px art.
-                var img = small ? Load(pack + "small_" + name) : null;
-                img ??= Load(file);
-
-                // A 98 pack that is missing one of the names falls back to the brand art rather
-                // than drawing blank. Nothing is missing today; this is so adding a 25th brand icon
-                // cannot silently break the flat theme before its period version is drawn.
-                if (img == null && file != name) img = Load(name);
-
-                ArtCache[key] = img;
-                return img;
+                if (!ArtCache.TryGetValue(file, out var picture)) ArtCache[file] = picture = Load(file);
+                return picture;
             }
         }
 
@@ -484,13 +484,18 @@ namespace KillerShell.Services
         private static extern int ExtractIconEx(string file, int index,
                                                 out IntPtr large, out IntPtr small, int count);
 
-        /// <summary>The Recycle Bin's themed art, with the Windows icon as a missing-resource fallback.</summary>
+        /// <summary>The Recycle Bin, empty or with something in it (BinState.cs): the pack's own picture, or Windows' where the
+        /// pack has none.</summary>
         public static ImageSource? ForRecycleBin(int px)
         {
-            var art = Art("dead_shell_icon", px);
-            if (art != null) return art;
+            bool full = BinState.IsFull;
+            return Own(full ? "bin_full_icon" : "bin_empty_icon", px) ?? StockBin(full, px);
+        }
 
-            string key = ":recyclebin:|" + px;
+        private static ImageSource? StockBin(bool full, int px)
+        {
+            int shil = px <= 16 ? SHIL_SMALL : ShilFor(px);
+            string key = (full ? ":fullbin:|" : ":emptybin:|") + shil;
             lock (Cache)
                 if (Cache.TryGetValue(key, out var hit)) return hit;
 
@@ -498,24 +503,18 @@ namespace KillerShell.Services
             var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf(typeof(SHSTOCKICONINFO)) };
             try
             {
-                uint size = px <= 16 ? SHGSI_SMALLICON : SHGSI_LARGEICON;
-                if (SHGetStockIconInfo(SIID_RECYCLER, SHGSI_ICON | size, ref info) == 0 && info.hIcon != IntPtr.Zero)
-                    img = FromHIcon(info.hIcon, crop: false);
+                if (SHGetStockIconInfo(full ? SIID_RECYCLERFULL : SIID_RECYCLER, SHGSI_SYSICONINDEX, ref info) == 0)
+                    img = FromImageList(info.iSysImageIndex, shil);
             }
             catch { /* an unusual or locked-down shell: no icon rather than a wrong one */ }
-            finally
-            {
-                if (info.hIcon != IntPtr.Zero) DestroyIcon(info.hIcon);
-            }
 
             lock (Cache) Cache[key] = img;
             return img;
         }
 
-        private const uint SIID_RECYCLER   = 31;
-        private const uint SHGSI_ICON      = 0x000000100;
-        private const uint SHGSI_LARGEICON = 0x000000000;
-        private const uint SHGSI_SMALLICON = 0x000000001;
+        private const uint SIID_RECYCLER      = 31;
+        private const uint SIID_RECYCLERFULL  = 32;
+        private const uint SHGSI_SYSICONINDEX = 0x000004000;
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHSTOCKICONINFO
@@ -614,15 +613,18 @@ namespace KillerShell.Services
 
             IntPtr r = SHGetFileInfo(pathOrName, FILE_ATTRIBUTE_NORMAL, ref info,
                                      (uint)Marshal.SizeOf<SHFILEINFO>(), flags);
-            if (r == IntPtr.Zero) return null;
+            return r == IntPtr.Zero ? null : FromImageList(info.iIcon, shil);
+        }
 
+        private static BitmapSource? FromImageList(int index, int shil)
+        {
             IImageList? list = null;
             IntPtr hIcon = IntPtr.Zero;
             try
             {
                 var iid = IID_IImageList;
                 if (SHGetImageList(shil, ref iid, out list) != 0 || list == null) return null;
-                if (list.GetIcon(info.iIcon, ILD_TRANSPARENT, ref hIcon) != 0 || hIcon == IntPtr.Zero)
+                if (list.GetIcon(index, ILD_TRANSPARENT, ref hIcon) != 0 || hIcon == IntPtr.Zero)
                     return null;
 
                 // Jumbo only: see TrimCanvas for why.
@@ -707,6 +709,7 @@ namespace KillerShell.Services
         private const uint FILE_ATTRIBUTE_NORMAL   = 0x80;
 
         private const int SHIL_LARGE      = 0;   // 32px
+        private const int SHIL_SMALL      = 1;   // 16px
         private const int SHIL_EXTRALARGE = 2;   // 48px
         private const int SHIL_JUMBO      = 4;   // 256px
 

@@ -21,6 +21,21 @@ namespace KillerShell.Shell
         /// <summary>The bin this window works with. Tests put a made-up one here.</summary>
         internal static IRecycleBin Bin { get; set; } = new Services.RecycleBin();
 
+        /// <summary>Draws the bin again when it was filled or emptied, for as long as the window is open. Only the bin: its place
+        /// among the bookmarks, and the tabs that show it with their window's icon.</summary>
+        private void FollowBin()
+        {
+            BinState.Changed += DrawBin;
+            Closed += (_, _) => BinState.Changed -= DrawBin;
+        }
+
+        private void DrawBin()
+        {
+            foreach (var place in _bookmarks.Where(place => IsRecycleBin(place.Path))) place.NotifyIcon();
+            foreach (var tab in AllPanes.SelectMany(pane => pane.Tabs).Where(tab => tab.IsBrowsing && IsRecycleBin(tab.CurrentFolder)))
+                tab.TabGlyph = tab.TabGlyph;   // has the picture worked out again (TabFolderIconConverter.cs, TitleContext.cs)
+        }
+
         private static bool InBin(FilePane pane) => pane.Active is { IsBrowsing: true } tab && IsRecycleBin(tab.CurrentFolder);
 
         /// <summary>The pointer is on the Recycle Bin: its saved place, or a pane listing it.</summary>
@@ -106,6 +121,7 @@ namespace KillerShell.Shell
         /// <summary>Lists every pane showing one of these places again. Nothing watches the bin, and only the focused pane's folder is watched.</summary>
         private async Task ListAgain(IReadOnlyCollection<string> places)
         {
+            if (places.Contains(RecycleBin)) BinState.LookAgain();
             foreach (var pane in LivePanes().ToList())
                 if (pane.Active is { IsBrowsing: true } tab && places.Contains(tab.CurrentFolder, StringComparer.OrdinalIgnoreCase)
                     && !(_watcher != null && ReferenceEquals(tab, _active)))   // that one is kept current row by row (BrowseWatcher.cs)

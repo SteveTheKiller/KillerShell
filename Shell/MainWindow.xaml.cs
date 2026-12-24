@@ -53,6 +53,7 @@ namespace KillerShell.Shell
                 foreach (var other in Application.Current.Windows.OfType<MainWindow>().Where(window => window != this)) other._tray.RefreshIcon();
             };
             TakeTaskbarAlongOnExit();                            // Session.cs
+            FollowBin();                                         // RecycleBinView.cs
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, WhatsNewOverlay);
             _about = new Features.About.AboutController(this);   // Features/About

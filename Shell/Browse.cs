@@ -98,6 +98,7 @@ namespace KillerShell.Shell
 
             // The Recycle Bin is another listing with no folder of its own (RecycleBinView.cs).
             bool bin = IsRecycleBin(folder);
+            if (bin) Services.BinState.LookAgain();
 
             // So are the network and a computer on it, which is listed by its shares (NetworkView.cs).
             bool network = IsNetwork(folder);

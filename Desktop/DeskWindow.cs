@@ -194,6 +194,8 @@ namespace KillerShell.Desktop
 
         internal void Redraw() { foreach (var icon in _icons) { icon.Reword(); icon.Redraw(); } }
 
+        internal void RedrawBin() { foreach (var icon in _icons.Where(icon => icon.Item.Place == DeskPlace.RecycleBin)) icon.Redraw(); }
+
         private string _painted = "";
         private int _painting;
 

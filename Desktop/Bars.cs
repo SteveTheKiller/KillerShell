@@ -61,6 +61,8 @@ namespace KillerShell.Desktop
             SystemEvents.DisplaySettingsChanged += (_, _) => Ask();
             SettingsWatch.Start(App.RegKey, Ask);
             NightLight.Start(app);
+            BinState.Changed += Desks.RedrawBin;
+            WindowsBin.Follow(app);
             Desks.CoverChanged = FollowWindowsTaskbar;
             ShowBars();
             BarOrder.Start(() =>
