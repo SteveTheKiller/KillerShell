@@ -6,7 +6,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.3] - Unreleased
 
-1.8.3 brings the taskbar back after a full screen remote desktop or a screen capture, and the KillerShell menu shows your other Killer apps and fits what's in it.
+1.8.3 adds remote connections and a clipboard history, and brings the taskbar back after a full screen remote desktop or a screen capture.
 
 ### Fixed
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
