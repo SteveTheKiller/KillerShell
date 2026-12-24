@@ -28,6 +28,9 @@ namespace KillerShell.Controls
         private readonly List<(Button Row, SettingsHit Hit)> _found = [];
         private int _chosen = -1;
 
+        /// <summary>Whether the left mouse button is down. A test says so itself.</summary>
+        internal Func<bool> MouseHeld = () => Mouse.LeftButton == MouseButtonState.Pressed;
+
         private void BuildSidebar()
         {
             foreach (var (id, page) in new (string, FrameworkElement)[] { ("general", GeneralPage), ("taskbar", TaskbarPage), ("taskbarlook", BarLookPage), ("clock", ClockPage),
@@ -73,10 +76,13 @@ namespace KillerShell.Controls
             // whose other lists end at a hard edge beside their bar.
             TabsScroll.Resources["EdgeFadeOpacity"] = 1.0;
             SidebarEdgeFade.Attach(TabsScroll);
-            // A tab comes into view clear of the fade, opened or reached with the keyboard.
+            // A tab comes into view clear of the fade, opened or reached with the keyboard. A mouse button going down on one asks
+            // for it too, and waits until the tab opens, or it would slide out from under the pointer and the click be lost.
             SettingsTabs.RequestBringIntoView += (_, e) =>
             {
-                if (e.TargetObject is not RadioButton tab || !e.TargetRect.IsEmpty) return;
+                if (e.TargetObject is not RadioButton tab) return;
+                if (MouseHeld()) { e.Handled = true; return; }
+                if (!e.TargetRect.IsEmpty) return;
                 e.Handled = true;
                 tab.BringIntoView(new Rect(0, -SidebarEdgeFade.Reach, tab.ActualWidth, tab.ActualHeight + 2 * SidebarEdgeFade.Reach));
             };

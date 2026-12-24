@@ -217,6 +217,19 @@ public static class SettingsSidebarScenario
                     InView(dialog, $"{theme}, {height:0}: {entry.Parts[0]}");
                 }
             }
+            // The mouse button going down gives a tab the keyboard, which asks for it to be in view. The list waits for the
+            // button to come up, or the tab would slide out from under the pointer and the click be lost.
+            dialog.Open("general");
+            look.Settle(10);
+            var held = tabs.Single(tab => (string)tab.Content == "Accessibility");
+            dialog.MouseHeld = () => true;
+            held.BringIntoView();
+            look.Settle(10);
+            Assert.Equal((theme, 0.0), (theme, dialog.TabsScroll.VerticalOffset));
+            dialog.MouseHeld = () => false;
+            held.BringIntoView();
+            look.Settle(10);
+            Assert.True(dialog.TabsScroll.VerticalOffset > 0, $"{theme}: the keyboard on Accessibility doesn't bring it out of the fade.");
             // Opened straight on a page, and made lower under it.
             foreach (string page in new[] { "startup", "about" })
             {
