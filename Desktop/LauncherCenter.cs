@@ -238,7 +238,7 @@ namespace KillerShell.Desktop
 
         private static Button PictureTile(string id, string name, Action<Image> find, Action run)
         {
-            var picture = new Image { Width = TileIcon, Height = TileIcon };
+            var picture = new Controls.PixelImage { Width = TileIcon, Height = TileIcon };
             RenderOptions.SetBitmapScalingMode(picture, BitmapScalingMode.HighQuality);
             find(picture);
             return Tile(id, picture, name, run);

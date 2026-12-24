@@ -90,7 +90,7 @@ namespace KillerShell.Shell
 
             // The card names the place it acts on, the same header the tree card draws.
             var source = sentinel ? null : Services.IconCache.For(b.Path, 32, isDirectory: true);
-            var icon = source == null ? null : new Image { Source = source, Width = 32, Height = 32 };
+            var icon = source == null ? null : new Controls.PixelImage { Source = source, Width = 32, Height = 32 };
             card.Items.Add(Controls.CardMenus.HeaderSlot(card, Controls.CardMenus.Header(icon, b.NameLabel, sentinel ? "" : b.Path)));
 
             // The tree card's verbs on the place's path. Each runs once the card has closed, for the

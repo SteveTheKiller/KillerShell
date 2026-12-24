@@ -23,15 +23,14 @@ namespace KillerShell.Services
         /// <summary>The icon, or nothing for a tab without a picture of its own.</summary>
         internal static BitmapFrame? Of(SearchTab tab)
         {
-            // 98SE has other pictures below 32 than above.
-            if (TabFolderIconConverter.PictureOf(tab, 32, onDisk: false) is not BitmapSource large) return null;
-            var small = TabFolderIconConverter.PictureOf(tab, 16, onDisk: false) as BitmapSource ?? large;
-            return Made.GetValue(large, _ => Make(small, large));
+            if (TabFolderIconConverter.PictureOf(tab, 32, onDisk: false) is not BitmapSource picture) return null;
+            // 98SE has another picture for each size.
+            return Made.GetValue(picture, _ => Make(size => TabFolderIconConverter.PictureOf(tab, size, onDisk: false) as BitmapSource ?? picture));
         }
 
-        private static BitmapFrame Make(BitmapSource small, BitmapSource large)
+        private static BitmapFrame Make(Func<int, BitmapSource> of)
         {
-            byte[][] pictures = [.. Sizes.Select(size => Png(size < 32 ? small : large, size))];
+            byte[][] pictures = [.. Sizes.Select(size => Png(of(size), size))];
             var file = new MemoryStream();
             using (var write = new BinaryWriter(file, System.Text.Encoding.UTF8, leaveOpen: true))
             {

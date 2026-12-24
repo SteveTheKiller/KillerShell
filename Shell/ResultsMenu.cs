@@ -308,7 +308,7 @@ namespace KillerShell.Shell
             var header = new DockPanel { Margin = new Thickness(4, 2, 4, 6) };
             if (icon != null)
             {
-                var image = new Image { Source = icon, Width = 32, Height = 32, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
+                var image = new Controls.PixelImage { Source = icon, Width = 32, Height = 32, Margin = new Thickness(0, 0, 10, 0), VerticalAlignment = VerticalAlignment.Center };
                 DockPanel.SetDock(image, Dock.Left);
                 header.Children.Add(image);
             }

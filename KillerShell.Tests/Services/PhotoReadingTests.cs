@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using KillerShell.Controls;
 using KillerShell.Services;
 using KillerShell.Shell;
 using KillerShell.Tests.Terminal;
@@ -28,18 +29,13 @@ namespace KillerShell.Tests.Terminal
                 var small = IconCache.For(@"C:\a\b", 16, isDirectory: true);
                 Assert.NotSame(small, IconCache.For(@"C:\a\b", 32, isDirectory: true));
                 var row = new Image();
-                VisualTreeHelper.SetRootDpi(row, new DpiScale(2, 2));
-                TileArt.SetIsDirectory(row, true);
-                TileArt.SetSize(row, 16);
-                TileArt.SetPath(row, @"C:\a\b");
-                Assert.Same(small, row.Source);
-
-                var tree = new Image { Source = small };
-                RenderOptions.SetBitmapScalingMode(tree, BitmapScalingMode.NearestNeighbor);   // MainWindow.xaml, SidebarIconScaling
                 foreach (double scale in new[] { 1, 1.25, 1.5, 2, 3 })
                 {
                     row = Row(scale);
                     Fill(row, @"C:\a\b", folder: true);
+                    Assert.Same(small, row.Source);
+                    var tree = new PixelImage { Source = small };   // MainWindow.xaml
+                    VisualTreeHelper.SetRootDpi(tree, new DpiScale(scale, scale));
                     Assert.True(Drawn(tree, scale).SequenceEqual(Drawn(row, scale)), $"at {scale:P0} a folder in a row isn't drawn as the tree draws it");
                 }
 
@@ -50,7 +46,7 @@ namespace KillerShell.Tests.Terminal
                 // A file KillerShell opens gets a page from the same pack, and a tile gets the large one. Here the
                 // program is PowerShell, which opens .psc1 files.
                 Assert.Equal(16, ((BitmapSource)IconCache.For("page.psc1", 16)!).PixelWidth);
-                Assert.Equal(160, ((BitmapSource)IconCache.For("page.psc1", 96)!).PixelWidth);
+                Assert.Equal(96, ((BitmapSource)IconCache.For("page.psc1", 96)!).PixelWidth);
             }
             finally { app.Shutdown(); }
         }
@@ -58,7 +54,7 @@ namespace KillerShell.Tests.Terminal
         /// <summary>A row's icon as the list makes it (FilePane.xaml), on a monitor at this scale.</summary>
         private static Image Row(double scale)
         {
-            var icon = new FrameworkElementFactory(typeof(Image));
+            var icon = new FrameworkElementFactory(typeof(PixelImage));
             icon.SetValue(RenderOptions.BitmapScalingModeProperty, BitmapScalingMode.HighQuality);
             var template = new DataTemplate { VisualTree = icon };
             template.Seal();

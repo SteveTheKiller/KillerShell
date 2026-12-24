@@ -61,21 +61,15 @@ namespace KillerShell.Services
             new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
-        /// The icon pack the active theme draws from: the period Chicago95 art under
-        /// Resources\icons\98 on a flat theme, the brand pack at Resources\icons everywhere else.
-        /// Read off the palette through MainWindow.FlatChrome (Chrome.cs) rather than the theme
-        /// name, the same way the rounded-corner suppression does, so any future flat theme gets
-        /// it for free.
-        ///
-        /// The two packs carry the same filenames at the same 160px canvas, so this is a
-        /// prefix and nothing else - no per-name table to keep in sync, and a name that only the
-        /// brand pack has still resolves, because a miss under 98\ falls back below. Only the kinds
-        /// of file have pictures there that 98\ doesn't: it has one page for all (DocumentIcons.cs).
+        /// Whether the active theme draws from the pixel pack under Resources\icons\98 (PixelArt.cs)
+        /// and not from the brand pack at Resources\icons. Read off the palette through
+        /// MainWindow.FlatChrome (Chrome.cs) rather than the theme name, the same way the
+        /// rounded-corner suppression does, so any future flat theme gets it for free.
         /// </summary>
-        private static string Pack => MainWindow.FlatChrome ? "98/" : string.Empty;
+        private static bool IsPixels => MainWindow.FlatChrome;
 
         /// <summary>Changes whenever the art does: the period pack, or the brand pack in a color.</summary>
-        internal static string Look => MainWindow.FlatChrome ? "98" : FolderColors.Current;
+        internal static string Look => IsPixels ? "98" : FolderColors.Current;
 
         // A 98 pack that is missing one of the names falls back to the brand art rather
         // than drawing blank. This is so adding a brand icon cannot silently break the
@@ -86,20 +80,14 @@ namespace KillerShell.Services
         /// The picture that the active pack has under this name, in the color picked, or null when it has none. For a picture
         /// that only some packs have, where another pack's would look foreign and the caller knows something better.
         /// </summary>
+        /// <param name="pixels">The size before scaling. The pixel pack has a drawing for each.</param>
         internal static ImageSource? Own(string name, int pixels = 16)
-        {
-            string pack = Pack;
-            // Native small artwork retains details lost by shrinking dithered 32px art.
-            if (pack.Length > 0 && pixels < 32 && Loaded(pack + "small_" + name) is { } small) return small;
             // An icon in a color is a file of its own (FolderColors.cs).
-            return Loaded(pack.Length > 0 ? pack + name : FolderColors.FileOf(name, FolderColors.Current));
-        }
+            => IsPixels ? Controls.PixelArt.Picture(name, pixels) : Loaded(FolderColors.FileOf(name, FolderColors.Current));
 
-        // Cached by PACK AND name, not name alone. The tab strip asks per tab per repaint, and
-        // without this every repaint would decode the PNG again; a null is cached too, so a
-        // missing resource costs one failed load rather than one per frame. Keying the pack in
-        // lets both sets sit in the cache at once, so switching theme and back does not redecode
-        // and cannot hand back the other theme's art.
+        // The tab strip asks per tab per repaint, and without the cache every repaint would
+        // decode the PNG again; a null is cached too, so a missing resource costs one failed
+        // load rather than one per frame.
         private static ImageSource? Loaded(string file)
         {
             lock (ArtCache)
@@ -110,11 +98,7 @@ namespace KillerShell.Services
         }
 
         /// <summary>98SE's own small picture, or null on the other themes, which have a glyph in its place.</summary>
-        internal static ImageSource? PeriodArt(string name) => Pack.Length > 0 ? Art(name) : null;
-
-        /// <summary>True for 98SE's 16px pictures, which <see cref="Art"/> hands out below 32.</summary>
-        internal static bool IsSmallArt(ImageSource? picture)
-            => picture is BitmapImage { UriSource: { } from } && from.OriginalString.Contains("/98/small_");
+        internal static ImageSource? PeriodArt(string name) => IsPixels ? Art(name) : null;
 
         /// <summary>Reads one picture of the app. Tests put pictures here that aren't drawn yet.</summary>
         internal static Func<string, ImageSource?> Load { get; set; } = FromApp;
@@ -327,11 +311,11 @@ namespace KillerShell.Services
             // picture format, a real thumbnail still beats a generic document.
             if (!isDirectory && Opens(ext))
             {
-                var doc = Art(Pack.Length > 0 ? DocumentIcons.Text : DocumentIcons.NameOf(ext), size);   // 98SE has one page for all
+                var doc = Art(DocumentIcons.NameOf(ext), size);
                 if (doc != null) return doc;
             }
-            // KillerPDF's own icon for a PDF is this picture in black, and Windows can't give it a color. 98SE has no such page.
-            else if (!isDirectory && Pack.Length == 0 && ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) && DocumentIcons.IsKillerPdf(PdfEntry()))
+            // KillerPDF's own icon for a PDF is this picture in black, and Windows can't give it a color.
+            else if (!isDirectory && ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) && DocumentIcons.IsKillerPdf(PdfEntry()))
             {
                 var pdf = Art(DocumentIcons.NameOf(ext), size);
                 if (pdf != null) return pdf;

@@ -499,19 +499,17 @@ namespace KillerShell.Shell
         private static void ShowIcon(Image img, string path, int size)
         {
             int px = Pixels(img, size);
-            Draw(img, Services.IconCache.For(path, px, GetIsDirectory(img), size), px, size);
+            Draw(img, Services.IconCache.For(path, px, GetIsDirectory(img), size));
             if (!GetOnlineOnly(img) && Services.IconCache.IsPhoto(path, GetIsDirectory(img)))
                 img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
             else
                 img.ClearValue(UIElement.EffectProperty);
         }
 
-        private static void Draw(Image img, ImageSource? picture, int px, int size)
+        private static void Draw(Image img, ImageSource? picture)
         {
             img.Source = picture;
-            // Smoothing smears 98SE's 16px art, so a row draws it as the folder tree does, and a larger row where the pixels fit.
-            bool pixels = Services.IconCache.IsSmallArt(picture) && (size == 16 || px % 16 == 0);
-            RenderOptions.SetBitmapScalingMode(img, pixels ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality);
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
         }
 
         /// <summary>A photo being read for a tile.</summary>
@@ -529,7 +527,7 @@ namespace KillerShell.Shell
             if (!Services.IconCache.NeedsReading(path, px, GetIsDirectory(img), out long written)) { ShowIcon(img, path, size); return; }
             if (!sameFile || img.Source == null)
             {
-                Draw(img, Services.IconCache.StandIn(path, px, size, written), px, size);
+                Draw(img, Services.IconCache.StandIn(path, px, size, written));
                 img.ClearValue(UIElement.EffectProperty);
             }
             var reading = new Reading();

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -27,7 +26,7 @@ public static class OpenFolderScenario
         // The made-up PC of the demo mode: code has folders in it, traefik has none.
         var plain = new FolderNode(@"C:\Users\Demo\code", "code", mayHaveChildren: true);
         var closed = plain.Icon;
-        Assert.Equal("folder_icon.png", OpenFolders.FileOf(closed));
+        Assert.Equal("folder_icon", PictureName.Of(closed));
         var heard = new List<string?>();
         plain.PropertyChanged += (_, e) => heard.Add(e.PropertyName);
 
@@ -66,11 +65,17 @@ public static class OpenFolderScenario
         Assert.Contains(nameof(FolderNode.Icon), heard);
 
         // Places with a picture of their own keep it.
-        foreach (var (path, picture) in new[] { (@"C:\Users\Demo\Documents", "documents_folder_icon.png"), (@"C:\Users\Demo", "home_folder_icon.png"), (@"C:\", "drive_icon.png") })
+        foreach (var (path, picture) in new[] { (@"C:\Users\Demo\Documents", "documents_folder_icon"), (@"C:\Users\Demo", "home_folder_icon"), (@"C:\", "drive_icon") })
         {
             var place = new FolderNode(path, path, mayHaveChildren: true) { IsExpanded = true };
-            Assert.Equal(picture, OpenFolders.FileOf(place.Icon));
+            Assert.Equal(picture, PictureName.Of(place.Icon));
         }
+
+        // 98SE has a drawing of its own.
+        ThemeManager.LoadDict(Theme.SE98, Accent.Blue);
+        Assert.Equal("98/open_folder_icon", PictureName.Of(plain.Icon));
+        plain.IsExpanded = false;
+        Assert.Equal("98/folder_icon", PictureName.Of(plain.Icon));
     });
 }
 
@@ -79,7 +84,7 @@ public static class NoOpenFolderScenario
     public static void Run() => OpenFolders.With(false, _ =>
     {
         var plain = new FolderNode(@"C:\Users\Demo\code", "code", mayHaveChildren: true) { IsExpanded = true };
-        Assert.Equal("folder_icon.png", OpenFolders.FileOf(plain.Icon));
+        Assert.Equal("folder_icon", PictureName.Of(plain.Icon));
     });
 }
 
@@ -106,6 +111,4 @@ internal static class OpenFolders
             app.Shutdown();
         }
     }
-
-    internal static string FileOf(ImageSource? picture) => Path.GetFileName(BinPictureScenario.FileOf(picture));
 }

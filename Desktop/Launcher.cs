@@ -426,7 +426,7 @@ namespace KillerShell.Desktop
         internal ContextMenu CardOf(InstalledApp app)
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
-            var picture = new Image { Width = 24, Height = 24 };
+            var picture = new Controls.PixelImage { Width = 24, Height = 24 };
             FindIcon(app, TileIcon, icon => picture.Source = icon);
             card.Items.Add(CardBuilder.Header(app.Name, null, picture));
             CardTile Act(int glyph, string key, bool enabled, Action run, string? keys = null) => new(char.ConvertFromUtf32(glyph), Text(key), keys, run) { Enabled = enabled };

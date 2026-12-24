@@ -62,11 +62,10 @@
          (*_document_icon, text_editor_icon) in their nine colors come from the drawing script file_icons.py, which
          is kept with the icon masters outside this repository. -->
     <Resource Include="Resources\icons\*.png" />
-    <!-- The period icon pack the 98SE theme draws from, same 24 filenames as the brand pack above
-         so IconCache only has to swap a path prefix. Chicago95 art (GPL-3.0+/MIT), upscaled 5x
-         nearest-neighbor from its 32px originals to the same 160px canvas - integer scaling with
-         no interpolation, or the pixels stop being pixels. See Resources\icons\98\ATTRIBUTION.md
-         for the per-icon source map and the license. NOT covered by the glob above: MSBuild's
+    <!-- The period icon pack the 98SE theme draws from, with the same names as the brand pack above
+         and one picture for each size (Icons\PixelArt.cs), because scaling would smear them. Mostly
+         Chicago95 art (GPL-3.0+/MIT). See Resources\icons\98\ATTRIBUTION.md for the per-icon source
+         map, what was changed, and the license. NOT covered by the glob above: MSBuild's
          Include is not recursive, so this needs its own line. -->
     <Resource Include="Resources\icons\98\*.png" />
     <!-- The icons Explorer shows for the types KillerShell associates, one for each kind of file.

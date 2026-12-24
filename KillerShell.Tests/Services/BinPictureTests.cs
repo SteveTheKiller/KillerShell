@@ -389,16 +389,14 @@ public static class BinPictureScenario
                 foreach (var picture in new[] { TabFolderIconConverter.PictureOf(tab, 16, onDisk: false), TabFolderIconConverter.PictureOf(tab, 20, onDisk: false), bookmark.Icon, icon.PlaceArt })
                 {
                     Assert.NotNull(picture);
-                    Assert.DoesNotContain("dead_shell", FileOf(picture));
+                    Assert.DoesNotContain("dead_shell", PictureName.Of(picture));
                 }
                 // A shell that ended is what the crash picture is for.
                 var ended = new SearchTab("pwsh") { Term = new TerminalControl(TerminalSkin.Default), TabGlyph = "\uE711" };
-                Assert.Contains("dead_shell", FileOf(TabFolderIconConverter.PictureOf(ended, 16, onDisk: false)));
+                Assert.Contains("dead_shell", PictureName.Of(TabFolderIconConverter.PictureOf(ended, 16, onDisk: false)));
             }
+            Assert.Equal("98/bin_empty_icon", PictureName.Of(bookmark.Icon));          // the pack has its own
         }
         finally { app.Shutdown(); }
     }
-
-    /// <summary>The file a picture came from, or nothing for one from Windows.</summary>
-    internal static string FileOf(ImageSource? picture) => (picture as BitmapImage)?.UriSource?.OriginalString ?? "";
 }

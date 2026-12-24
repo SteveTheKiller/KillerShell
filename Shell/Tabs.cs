@@ -720,7 +720,7 @@ namespace KillerShell.Shell
                     dispatcher.BeginInvoke(new Action(() =>
                     {
                         foreach (var (item, path, isDirectory, size) in swaps)
-                            item.Icon = new Image
+                            item.Icon = new Controls.PixelImage
                             {
                                 Width = size, Height = size,
                                 Source = Services.IconCache.For(path, size, isDirectory: isDirectory),
@@ -749,7 +749,7 @@ namespace KillerShell.Shell
                 ? Services.IconCache.Art("folder_icon")
                 : StripIcon.Convert(tab, typeof(ImageSource), null!, System.Globalization.CultureInfo.InvariantCulture) as ImageSource;
             if (source == null) return NeutralTabIcon(tab, 16);
-            var image = new Image { Width = 16, Height = 16, Source = source, Stretch = Stretch.Uniform };
+            var image = new Controls.PixelImage { Width = 16, Height = 16, Source = source, Stretch = Stretch.Uniform };
             RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.HighQuality);
             return image;
         }
@@ -792,7 +792,7 @@ namespace KillerShell.Shell
                     new[] { path }, candidate => TabIconPathExists(candidate, isDirectory),
                     TimeSpan.FromMilliseconds(40), isDirectory).Count > 0;
                 if (reachable)
-                    return new Image
+                    return new Controls.PixelImage
                     {
                         Width = size, Height = size,
                         Source = Services.IconCache.For(path, size, isDirectory: isDirectory),
@@ -831,7 +831,7 @@ namespace KillerShell.Shell
             // overflow row uses the same theme-aware drive artwork rather than a status dot.
             if (tab.IsStorageAnalyzer)
             {
-                return new Image
+                return new Controls.PixelImage
                 {
                     Width = size, Height = size,
                     Source = Services.IconCache.Art("drive_icon", size),
@@ -843,7 +843,7 @@ namespace KillerShell.Shell
             // wears the bundled text document art, not a dot: it is still a document, and the dot's
             // centered box pushed the card title a dot-width right of where an icon puts it.
             if (tab.Editor != null && Services.IconCache.Art("text_document_icon", size) is { } doc)
-                return new Image { Width = size, Height = size, Source = doc };
+                return new Controls.PixelImage { Width = size, Height = size, Source = doc };
 
             // A Processes tab, an Event Viewer tab, a Performance tab, or a document/shell with no
             // real file to ask Explorer about (untitled, demo mode, a folder that has since been

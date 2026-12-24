@@ -25,7 +25,7 @@ namespace KillerShell.Desktop
             string[] files = DeskCommands.Files(icons);
             bool one = icons.Count == 1, file = one && DeskCommands.OneFile(icons) != null, any = files.Length > 0;
 
-            var picture = new Image { Width = 32, Height = 32, Source = icon.IsFile || icon.PlaceArt == null ? IconCache.For(icon.Item.Path, 32, icon.IsDirectory) : icon.PlaceArt };
+            var picture = new Controls.PixelImage { Width = 32, Height = 32, Source = icon.IsFile || icon.PlaceArt == null ? IconCache.For(icon.Item.Path, 32, icon.IsDirectory) : icon.PlaceArt };
             string title = one ? icon.Name : string.Format(Text("Str_Status_Selected"), icons.Count.ToString("N0"));
             var header = CardMenus.Header(picture, title, one && icon.IsFile ? VisibleName.Escape(System.IO.Path.GetDirectoryName(icon.Item.Path)) : "");
             card.Items.Add(any ? CardMenus.HeaderSlot(card, header, Text("Str_Btn_Delete"), "Delete", After(desk, () => DeskCommands.Delete(desk, files, forever: false)))

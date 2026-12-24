@@ -93,14 +93,15 @@ public static class DocumentIconScenario
             Assert.Equal("", Of("book.epub"));
             Assert.Equal("", Of("songs.knote"));
 
-            // 98SE has one page for all of them, and takes no color. It has none for a PDF.
+            // 98SE has pixel pages of its own for all of them, each in the size asked for, and takes no color.
             ThemeManager.LoadDict(Theme.SE98, Accent.Blue);
-            Assert.Equal("", Of("report.pdf"));
-            Assert.Equal("98/small_text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
-            foreach (string file in new[] { "setlist.txt", "README.md", "backup.ps1", "sales.csv" })
+            Assert.Equal("98/text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
+            foreach (int size in new[] { 16, 20, 32, 96 })
             {
-                Assert.Equal("98/small_text_document_icon", Of(file));
-                Assert.Equal("98/text_document_icon", Of(file, 32));
+                foreach (var (file, page) in new[] { ("setlist.txt", "text"), ("README.md", "markdown"), ("backup.ps1", "script"), ("sales.csv", "table"), ("report.pdf", "pdf") })
+                    Assert.Equal("98/" + page + "_document_icon", Of(file, size));
+                Assert.Equal("98/folder_icon", Name(IconCache.For(@"C:\a\b", size, isDirectory: true)));
+                Assert.Equal(size, ((BitmapSource)IconCache.For(@"C:\Music\setlist.txt", size)!).PixelWidth);
             }
         }
         finally { app.Shutdown(); }
@@ -108,14 +109,7 @@ public static class DocumentIconScenario
 
     private static string Of(string file, int size = 16) => Name(IconCache.For(@"C:\Music\" + file, size));
 
-    /// <summary>The file a picture came from, below Resources/icons, or nothing for one from Windows.</summary>
-    private static string Name(ImageSource? picture)
-    {
-        string from = (picture as BitmapImage)?.UriSource?.OriginalString ?? "";
-        const string Folder = "Resources/icons/";
-        int at = from.IndexOf(Folder, StringComparison.Ordinal);
-        return at < 0 ? "" : from.Substring(at + Folder.Length).Replace(".png", "");
-    }
+    private static string Name(ImageSource? picture) => PictureName.Of(picture);
 }
 
 public static class DocumentIconPictureScenario

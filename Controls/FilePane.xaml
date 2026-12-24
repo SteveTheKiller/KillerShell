@@ -503,11 +503,11 @@
                                                  -1 top and bottom so it fills the tab without making it
                                                  taller. HighQuality: the brand art is 160px, and the
                                                  default bilinear scaling blurred it at tab size. -->
-                                            <Image x:Name="tabFolderIcon" DockPanel.Dock="Left"
+                                            <kc:PixelImage x:Name="tabFolderIcon" DockPanel.Dock="Left"
                                                    Width="{DynamicResource TabIconSize}" Height="{DynamicResource TabIconSize}" Stretch="Uniform"
                                                    Margin="{DynamicResource TabIconMargin}" VerticalAlignment="Center"
                                                    RenderOptions.BitmapScalingMode="HighQuality">
-                                                <Image.Source>
+                                                <kc:PixelImage.Source>
                                                     <MultiBinding Converter="{StaticResource TabFolderIcon}">
                                                         <Binding/>
                                                         <Binding Path="CurrentFolder"/>
@@ -516,8 +516,8 @@
                                                         <Binding Path="IsSearching"/>
                                                         <Binding Path="HasSearch"/>
                                                     </MultiBinding>
-                                                </Image.Source>
-                                            </Image>
+                                                </kc:PixelImage.Source>
+                                            </kc:PixelImage>
                                             <!-- Shell tabs carry a glyph so a terminal is not
                                                  mistaken for a folder at a glance. Collapsed
                                                  for every other kind of tab, so nothing about
@@ -1156,7 +1156,7 @@
                                     ToolTip="{DynamicResource Str_TT_Recents}"
                                     Click="Recents_Click">
                                 <Button.Content>
-                                    <Image Width="18" Height="18" Stretch="Uniform"
+                                    <kc:PixelImage Width="18" Height="18" Stretch="Uniform"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            Source="{x:Static svc:IconCache.RecentsArt}"/>
                                 </Button.Content>
@@ -1685,7 +1685,7 @@
                             <Image x:Name="DetailsPreviewImage" Stretch="Uniform"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Visibility="Collapsed" SnapsToDevicePixels="True"/>
-                            <Image x:Name="DetailsPreviewIcon" Stretch="Uniform"
+                            <kc:PixelImage x:Name="DetailsPreviewIcon" Stretch="Uniform"
                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                    Visibility="Collapsed" SnapsToDevicePixels="True"/>
                             <!-- A PDF, Word, Excel or text file to scroll through, in place of either picture. -->
@@ -2363,7 +2363,7 @@
                                 <Grid>
                                 <Border Style="{StaticResource RowHoverGrain}" CornerRadius="3"/>
                                 <StackPanel Margin="{Binding Tag.TilePad, RelativeSource={RelativeSource AncestorType=ListBox}}">
-                                    <Image HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    <kc:PixelImage HorizontalAlignment="Center" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            MaxWidth="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.TileSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
@@ -2430,7 +2430,7 @@
                                         <ColumnDefinition Width="40"/>
                                         <ColumnDefinition Width="*"/>
                                     </Grid.ColumnDefinitions>
-                                    <Image Width="36" Height="36" VerticalAlignment="Center"
+                                    <kc:PixelImage Width="36" Height="36" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            shellns:TileArt.Path="{Binding ArtPath}"
                                            shellns:TileArt.IsDirectory="True"
@@ -2518,7 +2518,7 @@
                                 <Border Style="{StaticResource RowHoverGrain}"/>
                                 <!-- As wide as its content, and no wider than the column, so a long name ends in "..." with the cloud mark beside it. -->
                                 <DockPanel HorizontalAlignment="Left" Margin="4,2">
-                                    <Image DockPanel.Dock="Left" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                    <kc:PixelImage DockPanel.Dock="Left" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
                                            shellns:TileArt.Path="{Binding ArtPath}"
@@ -2581,7 +2581,7 @@
                                          one would be upsampled. Same attached properties the
                                          tile grid uses, so the shell hands back the right image
                                          at each step instead of a resized copy of one. -->
-                                    <Image Grid.Column="0"
+                                    <kc:PixelImage Grid.Column="0"
                                            Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            Height="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                            shellns:TileArt.Path="{Binding ArtPath}"
@@ -2743,7 +2743,7 @@
                                                  Ctrl+wheel (ResultsView.cs). TileArt, not
                                                  {Binding Icon}: that one is a fixed 32px bitmap
                                                  and this climbs past it. -->
-                                            <Image Grid.Column="0" VerticalAlignment="Center"
+                                            <kc:PixelImage Grid.Column="0" VerticalAlignment="Center"
                                                    Width="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    Height="{Binding Tag.CardIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                                    shellns:TileArt.Path="{Binding ArtPath}"

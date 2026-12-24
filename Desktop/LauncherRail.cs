@@ -157,7 +157,7 @@ namespace KillerShell.Desktop
                 {
                     // A menu's icon column is as wide as a picture, so the space between the two is the name's.
                     Header = new TextBlock { Text = BidiText.Isolate(place.NameLabel), Margin = new Thickness(6, 0, 0, 0) },
-                    Icon = new Image { Width = 16, Height = 16, Source = place.Icon },
+                    Icon = new Controls.PixelImage { Width = 16, Height = 16, Source = place.Icon },
                     ToolTip = place.Tip,
                 };
                 AutomationProperties.SetName(row, place.NameLabel);

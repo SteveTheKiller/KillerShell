@@ -134,7 +134,7 @@ namespace KillerShell.Shell
                     // layout clip sheared 4px off the icon's edge (2026-08-09). The spill
                     // lands in the row's own 8px left padding and the header's 6px gap, so
                     // nothing else moves.
-                    var icon = new Image
+                    var icon = new Controls.PixelImage
                     {
                         Width = 20, Height = 20,
                         Margin = new Thickness(-2, 0, -2, 0),

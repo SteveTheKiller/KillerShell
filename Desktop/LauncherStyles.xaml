@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:theme="clr-namespace:KillerFamily.Theming">
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as the family cards do: the menu's hover
          fill, its grain over that, and the words and glyphs on top. -->
@@ -88,7 +89,7 @@
                                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <DockPanel Margin="8,0">
                                 <Grid DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,10,0">
-                                    <Image Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                    <kc:PixelImage Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
                                     <TextBlock Text="{Binding Glyph}" FontSize="16" Style="{StaticResource LauncherGlyph}"/>
                                 </Grid>
                                 <TextBlock x:Name="detail" DockPanel.Dock="Right" Text="{Binding Detail}" MaxWidth="280" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"

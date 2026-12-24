@@ -2,6 +2,7 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
                     xmlns:shell="clr-namespace:KillerShell.Shell"
+                    xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:svc="clr-namespace:KillerShell.Services">
     <!-- An icon on the desktop. Its name is white on any wallpaper because of the dark shadow behind it. A selected one has the
          theme's own colors under it, so its name takes the matching one and drops the shadow. -->
@@ -38,14 +39,14 @@
                                 Background="{DynamicResource SelectionBg}"/>
                         <StackPanel Margin="4,8,4,4">
                             <Grid HorizontalAlignment="Center">
-                                <Image Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"
+                                <kc:PixelImage Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"
                                        MaxWidth="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"
                                        RenderOptions.BitmapScalingMode="HighQuality"
                                        shell:TileArt.Path="{Binding ArtPath}"
                                        shell:TileArt.IsDirectory="{Binding IsDirectory}"
                                        shell:TileArt.OnlineOnly="{Binding IsOnlineOnly, Mode=OneWay}"
                                        shell:TileArt.Size="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"/>
-                                <Image Source="{Binding PlaceArt, Mode=OneWay}" RenderOptions.BitmapScalingMode="HighQuality"
+                                <kc:PixelImage Source="{Binding PlaceArt, Mode=OneWay}" RenderOptions.BitmapScalingMode="HighQuality"
                                        Height="{Binding IconSize, RelativeSource={RelativeSource AncestorType=Window}}"/>
                                 <Border x:Name="cloud" Width="18" Height="18" CornerRadius="9" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-4,0,0,-2"
                                         Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">

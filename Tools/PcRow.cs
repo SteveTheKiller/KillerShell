@@ -135,7 +135,7 @@ namespace KillerShell.Tools
             if (_picture == null && picture == null) return;
             if (_picture == null)
             {
-                _picture = new Image { Width = 16, Height = 16, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
+                _picture = new Controls.PixelImage { Width = 16, Height = 16, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
                 RenderOptions.SetBitmapScalingMode(_picture, BitmapScalingMode.HighQuality);
                 Children.Add(_picture);
             }

@@ -311,7 +311,7 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// Redraw every surface that gets its art from IconCache, after a theme change has moved
-        /// the app between the brand pack and the period 98 pack (IconCache.Pack), or the folders
+        /// the app between the brand pack and the period 98 pack (IconCache.Look), or the folders
         /// have another color (FolderColorPicker.cs).
         ///
         /// Needed because IconCache is asked through value converters and one-way bindings on the
@@ -321,9 +321,8 @@ namespace KillerShell.Shell
         /// the cheap forced re-run: the bitmaps themselves are already decoded and cached per pack,
         /// so this is a repaint and not a reload.
         ///
-        /// A NO-OP unless the pack really moved. IconCache has exactly one theme input -
-        /// IconCache.Pack, which is "98/" on a flat theme and "" on every other, read straight off
-        /// MainWindow.FlatChrome - so only a switch INTO or OUT OF 98SE can change a single pixel
+        /// A NO-OP unless the pack really moved. IconCache has exactly one theme input, read straight
+        /// off MainWindow.FlatChrome - so only a switch INTO or OUT OF 98SE can change a single pixel
         /// of this art. Every accent dot and eleven of the twelve remaining themes leave the pack
         /// identical, and this used to run for all of them: four Items.Refresh calls that tore
         /// down and regenerated every realized container in the file listing, both tab strips, the

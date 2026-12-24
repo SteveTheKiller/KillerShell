@@ -395,7 +395,7 @@ namespace KillerShell.Desktop
 
         private static Image Picture(double size = 16)
         {
-            var icon = new Image { Width = size, Height = size, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
+            var icon = new Controls.PixelImage { Width = size, Height = size, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
             return icon;
         }

@@ -509,7 +509,7 @@ namespace KillerShell.Shell
             // The card names the folder it acts on, so a right-click two rows off the one you
             // meant shows up before anything runs. The tree draws its icons at 16; the header
             // asks the cache for a real 32 rather than stretching that one.
-            var icon = new Image { Source = Services.IconCache.For(path, 32, isDirectory: true), Width = 32, Height = 32 };
+            var icon = new Controls.PixelImage { Source = Services.IconCache.For(path, 32, isDirectory: true), Width = 32, Height = 32 };
             bool device = Services.DevicePath.Is(path);
             var header = Controls.CardMenus.Header(icon.Source == null ? null : icon, _treeMenuNode.NameLabel, device ? string.Empty : path);
             if (CardFavoriteStar(path) is { } star) Controls.CardMenus.AddTrailing(header, star);

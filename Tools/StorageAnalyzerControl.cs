@@ -1464,7 +1464,7 @@ namespace KillerShell.Tools
                 // The card names the item with its icon and size; the full path is the dim line,
                 // and Delete (to the Recycle Bin) sits at the header's right end.
                 var source = Services.IconCache.For(path!, 32, isDirectory: n.IsDir);
-                var icon = source == null ? null : new Image { Source = source, Width = 32, Height = 32 };
+                var icon = source == null ? null : new Controls.PixelImage { Source = source, Width = 32, Height = 32 };
                 var header = KillerShell.Controls.CardMenus.Header(icon, n.Name + "  " + FormatSize(n.Size), path!);
                 System.Windows.Automation.AutomationProperties.SetName(header, n.Name);
                 menu.Items.Add(KillerShell.Controls.CardMenus.HeaderSlot(menu, header,

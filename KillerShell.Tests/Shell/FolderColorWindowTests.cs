@@ -127,13 +127,7 @@ public static class FolderColorScenario
 
     private static string Text(DependencyObject? part) => part == null ? "none" : string.Join(",", Drawn(part).Distinct());
 
-    /// <summary>The file an icon came from, below Resources/icons, or nothing for a picture from elsewhere.</summary>
-    private static string Name(ImageSource? source)
-    {
-        string uri = (source as System.Windows.Media.Imaging.BitmapImage)?.UriSource?.ToString() ?? "";
-        int at = uri.IndexOf("Resources/icons/", StringComparison.OrdinalIgnoreCase);
-        return at < 0 ? "" : Path.ChangeExtension(uri.Substring(at + "Resources/icons/".Length), null);
-    }
+    private static string Name(ImageSource? source) => PictureName.Of(source);
 
     private static ScrollViewer? Scroller(DependencyObject at)
         => at as ScrollViewer ?? Enumerable.Range(0, VisualTreeHelper.GetChildrenCount(at)).Select(i => Scroller(VisualTreeHelper.GetChild(at, i))).FirstOrDefault(found => found != null);
