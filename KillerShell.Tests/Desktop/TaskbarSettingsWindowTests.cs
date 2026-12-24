@@ -280,7 +280,7 @@ public static class TaskbarSettingsScenario
             Open(fixture.Window, dialog => CheckJoins(dialog, "join-" + theme.ToString().ToLowerInvariant()));
         }
 
-        // Every tab is in view beside the pane in every language, in the family's font and in 98SE's.
+        // The tabs leave the pane its room in every language, in the family's font and in 98SE's, and none gets lower than 24.
         LocaleManager.Apply(Locale.EnUS);
         foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
         {
@@ -294,8 +294,7 @@ public static class TaskbarSettingsScenario
                     // The tabs stand down the left and widen for long names; the page beside them keeps room for its rows.
                     Assert.True(dialog.SettingsPane.ActualWidth >= 400,
                         $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide, leaving a page of {dialog.SettingsPane.ActualWidth:0}.");
-                    Assert.True(dialog.TabsScroll.ScrollableHeight < 1,
-                        $"{locale}, {theme}: {dialog.TabsScroll.ScrollableHeight:0} of the tabs are out of view.");
+                    Assert.All(dialog.SettingsTabs.Children.OfType<RadioButton>(), tab => Assert.InRange(tab.ActualHeight, AppSettingsDialog.LowTabHeight, AppSettingsDialog.TabHeight));
                 }
             });
         }
@@ -327,8 +326,12 @@ public static class TaskbarSettingsScenario
                 var picture = Picture(dialog, scale);
                 if (scale > 1) Write(picture, $"{name}-{at}-{scale * 100:0}");
                 int line = (int)Math.Round((Left(dialog.SettingsPane, root) + offset.X) * scale), face = line + (int)(5 * scale);
+                double above = dialog.TabsScroll.VerticalOffset, below = dialog.TabsScroll.ScrollableHeight - above;
                 foreach (var tab in tabs)
                 {
+                    // One that is scrolled away or fading has no edge to look at. The open one never is.
+                    double from = Top(tab, dialog.TabsScroll);
+                    if (tab != open && (from < (above > 0.5 ? SidebarEdgeFade.Reach : 0) || from + tab.ActualHeight > dialog.TabsScroll.ViewportHeight - (below > 0.5 ? SidebarEdgeFade.Reach : 0))) continue;
                     Rect box = tab.TransformToAncestor(root).TransformBounds(new Rect(tab.RenderSize));
                     // Rows clear of the tab's own top and bottom outline.
                     int middle = (int)((offset.Y + box.Top + box.Height / 2) * scale);

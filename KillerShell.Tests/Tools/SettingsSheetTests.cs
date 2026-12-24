@@ -14,7 +14,7 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>A picture of every page of Settings over a made-up PC, without a window. KILLERSHELL_UI_LOOK says which look, as in
-/// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and whether a page that scrolls is drawn whole.</summary>
+/// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and "usual", "whole" for a page that scrolls drawn whole, or the window's height.</summary>
 public sealed class SettingsSheetTests
 {
     [EvidenceFact]
@@ -57,6 +57,7 @@ public static class SettingsSheetScenario
                     look.Dialog.TaskbarWhich.Visibility = Visibility.Visible;
                     look.Settle(250);
                 }
+                if (double.TryParse(wanted[3], NumberStyles.None, CultureInfo.InvariantCulture, out double high)) look.Dialog.Height = high;
                 if (wanted[3] == "whole") look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
                 look.Settle(150);
                 Views.Save((FrameworkElement)look.Dialog.Content, $"{entry.Parts[0]}{(other ? "-other" : "")}-{string.Join("-", wanted.Take(3))}".ToLowerInvariant(), scale);

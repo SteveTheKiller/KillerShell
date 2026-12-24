@@ -263,7 +263,7 @@
                         </Border>
                         <DockPanel>
                         <!-- The search, over the tabs. What it finds takes their place until the box is empty again. -->
-                        <Border x:Name="FindBox" DockPanel.Dock="Top" Height="26" Margin="0,0,8,4" Background="{DynamicResource TextFieldBrush}"
+                        <Border x:Name="FindBox" DockPanel.Dock="Top" Height="26" Margin="0,0,8,0" Background="{DynamicResource TextFieldBrush}"
                                 BorderThickness="1" CornerRadius="{DynamicResource SmallCornerRadius}">
                             <Border.Style>
                                 <Style TargetType="Border">
@@ -299,12 +299,13 @@
                         </Border>
                         <Grid>
                         <!-- Filled from Tools/SettingsMap.cs by AppSettingsDialog.Sidebar.cs. Each tab's Tag is what is above it: a tab
-                             drops this one's divider while it is open, and a heading keeps it. The tabs get a little lower in a low
-                             window, and scroll, with no bar, on a screen too short even for that. -->
+                             drops this one's divider while it is open, and a heading keeps it. The tabs get two pixels lower in a low
+                             window, and from there they scroll and fade, with no bar. The room over the first tab and under the last
+                             is for the open one's curves. -->
                         <ScrollViewer x:Name="TabsScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                            <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180"/>
+                            <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180" Margin="0,8"/>
                         </ScrollViewer>
-                        <ScrollViewer x:Name="FoundScroll" Visibility="Collapsed" Margin="0,0,8,0" HorizontalAlignment="Left"
+                        <ScrollViewer x:Name="FoundScroll" Visibility="Collapsed" Margin="0,4,8,0" HorizontalAlignment="Left"
                                       VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                             <StackPanel x:Name="FoundList"/>
                         </ScrollViewer>

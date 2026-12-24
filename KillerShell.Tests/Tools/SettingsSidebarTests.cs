@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using KillerShell.Controls;
 using KillerShell.Services;
 using KillerShell.Tools;
@@ -17,21 +18,42 @@ public sealed class SettingsSidebarTests
 {
     [Fact]
     public Task EveryNameOpensItsPlaceAndTheSearchFindsIt() => RuntimeComponentProcess.Run(nameof(SettingsSidebarScenario), 240000);
+
+    [Fact]
+    public Task TheTabsGiveUpTwoPixelsThenScrollAndFade() => RuntimeComponentProcess.Run(nameof(SettingsTabsScrollScenario), 240000);
+
+    [Fact]
+    public Task TheTabsNamesAreReadableAndLevelWithTheirGlyphs() => RuntimeComponentProcess.Run(nameof(SettingsTabTitlesScenario), 240000);
+}
+
+public static class SettingsTabsScrollScenario
+{
+    public static void Run() => SettingsSidebarScenario.With(SettingsSidebarScenario.Scrolls);
+}
+
+public static class SettingsTabTitlesScenario
+{
+    public static void Run() => SettingsSidebarScenario.With(SettingsSidebarScenario.Titles);
 }
 
 public static class SettingsSidebarScenario
 {
-    public static void Run()
+    public static void Run() => With(() =>
+    {
+        Names();
+        Wifi();
+        LatePage();
+        Search();
+        Pictures();
+    });
+
+    internal static void With(Action test)
     {
         var app = RuntimeComponentProcess.StartApplication();
         try
         {
             ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
-            Names();
-            Wifi();
-            LatePage();
-            Search();
-            Fits();
+            test();
         }
         finally { app.Shutdown(); }
     }
@@ -163,44 +185,149 @@ public static class SettingsSidebarScenario
         static string Text(string key) => (string)Application.Current.FindResource(key);
     }
 
-    // With its usual size the window shows every tab, in every language and in 98SE's font too.
-    private static void Fits()
+    private const double Fade = 28;   // Controls/SidebarEdgeFade.cs
+
+    // A row gives up two pixels in a low window and no more, in every language and in 98SE's font too. From there the tabs scroll,
+    // and fade where more of them follow. Whatever page opens, its tab is in view and clear of the fade.
+    internal static void Scrolls()
     {
         foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
         {
-            ThemeManager.Apply(theme);   // a new language loads the current theme again
+            ThemeManager.Apply(theme);
             var dialog = Dialog(out var look);
+            var tabs = dialog.SettingsTabs.Children.OfType<RadioButton>().ToArray();
+            string Heights() => string.Join(", ", tabs.Select(tab => tab.ActualHeight).Distinct());
             foreach (Locale locale in Enum.GetValues(typeof(Locale)))
             {
                 LocaleManager.Apply(locale);
                 look.Lay();
                 look.Lay();
-                Assert.True(dialog.TabsScroll.ScrollableHeight < 1, $"{theme}, {locale}: {dialog.TabsScroll.ScrollableHeight:0} of the tabs are out of view, in {dialog.TabsScroll.ViewportHeight:0} with headings of "
-                    + string.Join(", ", dialog.SettingsTabs.Children.OfType<FrameworkElement>().Select(one => one.ActualHeight).Distinct()));
+                Assert.True(Heights() == "24", $"{theme}, {locale}: rows of {Heights()} in a window of {dialog.Height:0}.");
             }
             LocaleManager.Apply(Locale.EnUS);
-            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE")))
+            foreach (double height in new[] { dialog.MinHeight, dialog.Height })
             {
-                foreach (string page in new[] { "general", "network", "background", "taskbar", "time", "apps" })
+                dialog.Height = height;
+                look.Lay();
+                Assert.True(dialog.TabsScroll.ScrollableHeight > 1, $"{theme}, {height:0}: nothing to scroll.");
+                foreach (var entry in SettingsMap.Entries.Concat(SettingsMap.Entries.Reverse()))
                 {
-                    dialog.Open(page);
-                    dialog.Settings.Refresh();
-                    look.Settle(600);
-                    look.Save($"sidebar-{page}-{theme}".ToLowerInvariant());
+                    dialog.Open(entry.Parts[0]);
+                    look.Settle(10);
+                    InView(dialog, $"{theme}, {height:0}: {entry.Parts[0]}");
                 }
-                using var windows = new UpdatesStandIn();
-                UpdatePage.Store = () => windows;
-                dialog.Open("update");
+            }
+            // Opened straight on a page, and made lower under it.
+            foreach (string page in new[] { "startup", "about" })
+            {
+                var straight = new SettingsLook(page);
+                straight.Settle(50);
+                InView(straight.Dialog, $"{theme}: straight to {page}");
+                straight.Close();
+            }
+            dialog.Height = 900;
+            dialog.Open("about");
+            look.Settle(50);
+            dialog.Height = dialog.MinHeight;
+            look.Lay();
+            look.Settle(50);
+            InView(dialog, $"{theme}: made lower");
+            // With room for all of them they are as high as the main window's tabs, and nothing scrolls or fades.
+            dialog.Height = 900;
+            look.Lay();
+            look.Lay();
+            Assert.Equal((theme, "26", true, null), (theme, Heights(), dialog.TabsScroll.ScrollableHeight < 1, Mask(dialog)));
+            look.Close();
+        }
+    }
+
+    /// <summary>The open page's tab is whole, and the tabs fade at an edge exactly when there are more past it.</summary>
+    private static void InView(AppSettingsDialog dialog, string state)
+    {
+        double above = dialog.TabsScroll.VerticalOffset, below = dialog.TabsScroll.ScrollableHeight - above, room = dialog.TabsScroll.ViewportHeight;
+        var tab = dialog.SettingsTabs.Children.OfType<RadioButton>().Single(one => one.IsChecked == true);
+        double top = tab.TransformToAncestor(dialog.TabsScroll).Transform(new Point()).Y, bottom = top + tab.ActualHeight;
+        Assert.True(top >= (above > 0.5 ? Fade : 0) - 0.5 && bottom <= room - (below > 0.5 ? Fade : 0) + 0.5,
+            $"{state} is at {top:0} to {bottom:0} of {room:0}, with {above:0} above and {below:0} below.");
+        Assert.Equal((state, above > 0.5, below > 0.5), (state, Fades(dialog, 0), Fades(dialog, 3)));
+    }
+
+    private static LinearGradientBrush? Mask(AppSettingsDialog dialog) =>
+        (LinearGradientBrush?)((UIElement)dialog.TabsScroll.Template.FindName("PART_ScrollContentPresenter", dialog.TabsScroll)).OpacityMask;
+
+    /// <summary>Whether the tabs are gone at an edge: 0 for the top, 3 for the foot.</summary>
+    private static bool Fades(AppSettingsDialog dialog, int stop) => Mask(dialog)?.GradientStops[stop].Color.A == 0;
+
+    // On 98SE's gray a closed tab's name is as readable as Windows 98's own, and in every theme its glyph stands level with it.
+    internal static void Titles()
+    {
+        foreach (var theme in new[] { Theme.SE98, Theme.Dark, Theme.Light })
+        {
+            ThemeManager.Apply(theme);
+            var dialog = Dialog(out var look);
+            dialog.Height = 900;
+            look.Settle(50);
+            dialog.Resources["GrainOpacity"] = 0.0;
+            look.Lay();
+            var closed = dialog.SettingsTabs.Children.OfType<RadioButton>().Where(tab => tab.IsChecked != true).ToArray();
+            if (theme == Theme.SE98)
+            {
+                var face = ((SolidColorBrush)dialog.FindResource("TabInactiveBrush")).Color;
+                Assert.All(closed, tab => Assert.True(ColorContrast.Contrast(((SolidColorBrush)tab.Foreground).Color, face) >= 4.5, $"{tab.Content} is {tab.Foreground} on {face}."));
+            }
+            var root = (FrameworkElement)dialog.Content;
+            var picture = Views.Picture(root);
+            double off = closed.Average(tab =>
+            {
+                var words = MenuBarTabBlendScenario.Descendants<TextBlock>(tab).ToArray();
+                return Middle(words[1], 8) - Middle(words[0], words[0].ActualWidth);   // the name's capital, and the glyph
+            });
+            Assert.True(Math.Abs(off) <= 0.75, $"{theme}: the names stand {off:0.0} lower than their glyphs.");
+            look.Close();
+
+            // The middle of what is drawn in a text's first pixels.
+            double Middle(TextBlock text, double width)
+            {
+                Point at = text.TransformToAncestor(root).Transform(new Point());
+                int left = (int)Math.Round(at.X), top = (int)Math.Round(at.Y), across = (int)width, down = (int)text.ActualHeight;
+                var pixels = new byte[across * down * 4];
+                picture.CopyPixels(new Int32Rect(left, top, across, down), pixels, across * 4, 0);
+                int Gray(int x, int y) => pixels[(y * across + x) * 4 + 1];
+                int paper = Gray(0, 0);
+                var rows = Enumerable.Range(0, down).Where(y => Enumerable.Range(0, across).Any(x => Math.Abs(Gray(x, y) - paper) > 40)).ToArray();
+                Assert.True(rows.Length > 0, $"{theme}: nothing is drawn for {text.Text}.");
+                return top + (rows.First() + rows.Last() + 1) / 2.0;
+            }
+        }
+    }
+
+    // Pictures only, when they are asked for.
+    private static void Pictures()
+    {
+        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE"))) return;
+        foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
+        {
+            ThemeManager.Apply(theme);
+            var dialog = Dialog(out var look);
+            foreach (string page in new[] { "general", "network", "background", "taskbar", "time", "apps" })
+            {
+                dialog.Open(page);
                 dialog.Settings.Refresh();
                 look.Settle(600);
-                dialog.Open("network");
-                dialog.FindInput.Text = "hours";
-                look.Settle(100);
-                look.Save($"sidebar-find-{theme}".ToLowerInvariant());
-                Assert.True(dialog.FindKey(Key.Enter));
-                look.Settle(100);
-                look.Save($"sidebar-found-{theme}".ToLowerInvariant());
+                look.Save($"sidebar-{page}-{theme}".ToLowerInvariant());
             }
+            using var windows = new UpdatesStandIn();
+            UpdatePage.Store = () => windows;
+            dialog.Open("update");
+            dialog.Settings.Refresh();
+            look.Settle(600);
+            dialog.Open("network");
+            dialog.FindInput.Text = "hours";
+            look.Settle(100);
+            look.Save($"sidebar-find-{theme}".ToLowerInvariant());
+            Assert.True(dialog.FindKey(Key.Enter));
+            look.Settle(100);
+            look.Save($"sidebar-found-{theme}".ToLowerInvariant());
             look.Close();
         }
     }

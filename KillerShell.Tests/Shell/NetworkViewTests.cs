@@ -298,6 +298,16 @@ internal static class Views
         string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (string.IsNullOrEmpty(directory)) return;
         Pump(300);
+        var bitmap = Picture(part, scale);
+        var encoder = new PngBitmapEncoder();
+        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+        Directory.CreateDirectory(directory);
+        using var file = File.Create(Path.Combine(directory, name + ".png"));
+        encoder.Save(file);
+    }
+
+    internal static BitmapSource Picture(FrameworkElement part, double scale = 1)
+    {
         part.UpdateLayout();
         var size = part.RenderSize;
         var drawing = new DrawingVisual();
@@ -310,10 +320,6 @@ internal static class Views
         }
         var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
         bitmap.Render(drawing);
-        var encoder = new PngBitmapEncoder();
-        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-        Directory.CreateDirectory(directory);
-        using var file = File.Create(Path.Combine(directory, name + ".png"));
-        encoder.Save(file);
+        return bitmap;
     }
 }

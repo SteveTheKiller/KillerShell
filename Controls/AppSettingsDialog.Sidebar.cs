@@ -6,6 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 using KillerShell.Services;
 using KillerShell.Shell;
 using KillerShell.Tools;
@@ -20,8 +21,8 @@ namespace KillerShell.Controls
         /// <summary>What the status line says about the last change to Windows.</summary>
         internal string Message => Status.Text;
 
-        /// <summary>A tab's height, which is the main window's tab's. In a low window the tabs give a little of it up, so that all of them show.</summary>
-        internal const double TabHeight = 26, LowTabHeight = 19;
+        /// <summary>A tab's height, which is the main window's tab's. In a low window the tabs give up two pixels of it, and from there they scroll.</summary>
+        internal const double TabHeight = 26, LowTabHeight = 24;
 
         private readonly Dictionary<SettingsEntry, RadioButton> _tabs = [];
         private readonly List<(Button Row, SettingsHit Hit)> _found = [];
@@ -61,8 +62,24 @@ namespace KillerShell.Controls
                     above = tab;
                 }
             }
-            TabsScroll.SizeChanged += (_, _) => FitTabs();
+            // The open tab stays in view, which also puts it there when the window opens straight on its page.
+            TabsScroll.SizeChanged += (_, _) =>
+            {
+                FitTabs();
+                if (Settings.Entry is { } open) Dispatcher.BeginInvoke(new Action(_tabs[open].BringIntoView), DispatcherPriority.Loaded);
+            };
             SettingsTabs.SizeChanged += (_, _) => FitTabs();
+            // The scroll bar would stand between the tabs and their page, so the fade alone says that there is more, in 98SE too,
+            // whose other lists end at a hard edge beside their bar.
+            TabsScroll.Resources["EdgeFadeOpacity"] = 1.0;
+            SidebarEdgeFade.Attach(TabsScroll);
+            // A tab comes into view clear of the fade, opened or reached with the keyboard.
+            SettingsTabs.RequestBringIntoView += (_, e) =>
+            {
+                if (e.TargetObject is not RadioButton tab || !e.TargetRect.IsEmpty) return;
+                e.Handled = true;
+                tab.BringIntoView(new Rect(0, -SidebarEdgeFade.Reach, tab.ActualWidth, tab.ActualHeight + 2 * SidebarEdgeFade.Reach));
+            };
 
             Settings.PageChanged += ShowOpen;
             Settings.ReportStatus = key => Status.SetResourceReference(TextBlock.TextProperty, key);
@@ -74,7 +91,8 @@ namespace KillerShell.Controls
         private void FitTabs()
         {
             double headings = SettingsTabs.Children.OfType<TextBlock>().Sum(heading => heading.DesiredSize.Height);
-            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - headings) / _tabs.Count)));
+            double around = SettingsTabs.Margin.Top + SettingsTabs.Margin.Bottom;
+            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - headings - around) / _tabs.Count)));
             foreach (var tab in _tabs.Values) tab.Height = each;
         }
 

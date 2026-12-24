@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
 ### Changed
-- Settings is one list of 21 pages in place of two lists and their tabs. What belongs together is on one page, such as Wi-Fi with Network and the taskbar's clock with Date and time. A search box over the list (Ctrl+F) finds pages and single settings by their words, opens the page there and marks the spot.
+- Settings is one list of 21 pages in place of two lists and their tabs. What belongs together is on one page, such as Wi-Fi with Network and the taskbar's clock with Date and time. A search box over the list (Ctrl+F) finds pages and single settings by their words, opens the page there and marks the spot. In a low window the list scrolls, and in 98SE its names are black and easy to read.
 - Every Settings page shows at a glance what is on it and how things stand, with an icon for each setting, less empty space and what belongs together in one box. An update says what it is for, and how far it is while it goes in, and a paired Bluetooth device is listed once.
 - In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
