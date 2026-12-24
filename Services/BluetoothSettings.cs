@@ -9,7 +9,48 @@ namespace KillerShell.Services
     internal sealed record BluetoothState(bool? On, IReadOnlyList<BluetoothDevice> Devices);
 
     /// <param name="Container">The thing itself, which Windows also gives to its sound devices. Empty when it has none.</param>
-    internal sealed record BluetoothDevice(string Id, string Name, bool Paired, bool Connected, Guid Container = default);
+    internal sealed record BluetoothDevice(string Id, string Name, bool Paired, bool Connected, Guid Container = default, BluetoothKind Kind = BluetoothKind.Other)
+    {
+        /// <summary>Every pairing Windows has for it.</summary>
+        internal IReadOnlyList<string> Ids { get; init; } = [Id];
+
+        /// <summary>What tells it apart from another one of the same name, or nothing when no other has it.</summary>
+        internal string Mark { get; init; } = "";
+
+        /// <summary>The device's own address, from an id such as Bluetooth#Bluetooth(adapter)-(device), or nothing.</summary>
+        private static string Address(string id)
+        {
+            string last = id.Substring(id.LastIndexOf('-') + 1);
+            return last.Length == 17 && last.Split(':').Length == 6 ? last.ToUpperInvariant() : "";
+        }
+
+        /// <summary>One for each device. Windows has an entry for every Bluetooth adapter it was ever paired through.</summary>
+        internal static IReadOnlyList<BluetoothDevice> Each(IEnumerable<BluetoothDevice> entries)
+        {
+            var each = entries.GroupBy(one => (one.Paired, Address(one.Id) is { Length: > 0 } address ? address : one.Id)).Select(same =>
+            {
+                var first = same.OrderByDescending(one => one.Connected).ThenBy(one => one.Kind == BluetoothKind.Other).First();
+                return first with { Ids = [.. same.Select(one => one.Id)] };
+            }).ToList();
+            return [.. each.Select(one => each.Count(other => other.Name == one.Name) > 1 ? one with { Mark = Address(one.Id) } : one)];
+        }
+
+        /// <param name="major">The class a classic device gives, with <paramref name="minor"/> under it.</param>
+        /// <param name="look">The appearance a low energy device gives, with <paramref name="kindOfLook"/> under it.</param>
+        internal static BluetoothKind KindOf(int major, int minor, int look, int kindOfLook) => (major, look) switch
+        {
+            (1, _) or (_, 2) => BluetoothKind.Computer,
+            (2, _) or (_, 1) => BluetoothKind.Phone,
+            (4, _) => minor switch { 1 or 2 or 6 => BluetoothKind.Headphones, 4 => BluetoothKind.Microphone, 5 or 7 or 8 => BluetoothKind.Speaker, _ => BluetoothKind.Other },
+            (5, _) => (minor & 16) != 0 ? BluetoothKind.Keyboard : (minor & 32) != 0 ? BluetoothKind.Mouse : minor is 1 or 2 ? BluetoothKind.Gamepad : BluetoothKind.Other,
+            (6, _) => (minor & 32) != 0 ? BluetoothKind.Printer : BluetoothKind.Other,
+            (_, 15) => kindOfLook switch { 1 => BluetoothKind.Keyboard, 2 => BluetoothKind.Mouse, 3 or 4 => BluetoothKind.Gamepad, _ => BluetoothKind.Other },
+            _ => BluetoothKind.Other,
+        };
+    }
+
+    /// <summary>What a device is, from what it tells about itself.</summary>
+    internal enum BluetoothKind { Other, Headphones, Speaker, Microphone, Keyboard, Mouse, Gamepad, Phone, Computer, Printer }
 
     internal interface IBluetoothStore
     {

@@ -8,7 +8,13 @@ using Microsoft.Win32;
 namespace KillerShell.Services
 {
     /// <summary>An update Windows has for this PC. An optional one, such as a driver, waits to be asked for.</summary>
-    internal sealed record PcUpdate(string Id, string Title, bool Optional);
+    internal sealed record PcUpdate(string Id, string Title, bool Optional, PcUpdateKind Kind = PcUpdateKind.Other);
+
+    /// <summary>What an update is for. Other is another Microsoft product, such as Visual Studio.</summary>
+    internal enum PcUpdateKind { Security, Driver, Windows, Other }
+
+    /// <summary>How far one update is, in Windows' own percent. It is being downloaded first, and then installed.</summary>
+    internal sealed record UpdateStep(string Id, bool Installing, int Percent);
 
     /// <summary>An update that was installed, or that failed to. <paramref name="Source"/> is the service it came from.</summary>
     internal sealed record PastUpdate(string Title, DateTime When, bool Worked, string Source);
@@ -110,6 +116,24 @@ namespace KillerShell.Services
                 yield return one;
             }
         }
+
+        // Microsoft's numbers for these categories, which are the same on every PC and in every language.
+        private static readonly HashSet<string> SecurityOnes = new(["0fa1201d-4330-4fa8-8ae9-b877473b6441", "e0789628-ce08-4437-be74-2495b842f43b"], StringComparer.OrdinalIgnoreCase);
+        private const string Drivers = "ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0", WindowsFamily = "6964aab4-c5b5-43bd-a17d-ffb4346a8e1d";
+
+        /// <summary>What an update is for, by its categories and the ones those are part of. Its title says it only in one language.</summary>
+        /// <param name="type">Windows' UpdateType: 2 is a driver.</param>
+        internal static PcUpdateKind KindOf(int type, IEnumerable<string> categories)
+        {
+            var all = new HashSet<string>(categories, StringComparer.OrdinalIgnoreCase);
+            return type == 2 || all.Contains(Drivers) ? PcUpdateKind.Driver : all.Overlaps(SecurityOnes) ? PcUpdateKind.Security
+                : all.Contains(WindowsFamily) ? PcUpdateKind.Windows : PcUpdateKind.Other;
+        }
+
+        /// <summary>A line from the install script: the update's id, d or i for downloading or installing, and Windows' percent.</summary>
+        internal static UpdateStep? Step(string line)
+            => line.Split(' ') is [var id, "d" or "i", var percent] && Guid.TryParseExact(id, "D", out _)
+                && int.TryParse(percent, NumberStyles.None, CultureInfo.InvariantCulture, out int done) && done <= 100 ? new(id, line[id.Length + 1] == 'i', done) : null;
 
         private static DateTime Local(DateTime utc) => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime();
 
