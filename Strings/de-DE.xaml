@@ -1338,6 +1338,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Diese Verbindung enthält ein Zeichen, das nicht erlaubt ist. Bitte ändern und erneut speichern.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Der OpenSSH-Client von Windows ist nicht installiert. Er lässt sich in den Windows-Einstellungen unter Optionale Features hinzufügen.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Die Remotedesktopverbindung von Windows ist auf diesem PC nicht installiert.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Remotedesktop öffnet ein eigenes Fenster.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH öffnet sich in einem Tab.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell speichert nie Kennwörter.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows konnte die Verbindung nicht starten.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell-Profil neu geladen.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell-Speicherbericht</sys:String>

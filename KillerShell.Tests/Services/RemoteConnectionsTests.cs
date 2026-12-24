@@ -354,6 +354,13 @@ public sealed class RemoteConnectionsTests
         Assert.Equal(["Y", "z", "c", "a", "b"], RemoteConnections.Sorted(List().Load()).Select(entry => entry.Name));
     }
 
+    [Fact]
+    public void NumbersInNamesCount()
+    {
+        foreach (string name in new[] { "Station 10", "Station 2", "station 1" }) List().Put(Pc() with { Name = name });
+        Assert.Equal(["station 1", "Station 2", "Station 10"], RemoteConnections.Sorted(List().Load()).Select(entry => entry.Name));
+    }
+
     [Theory]
     [InlineData("", true)]
     [InlineData("  ", true)]

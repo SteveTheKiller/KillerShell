@@ -1264,6 +1264,9 @@
     <sys:String x:Key="Str_Remote_Unusable">اس کنکشن میں ایسا حرف ہے جس کی اجازت نہیں۔ اسے بدلیں اور دوبارہ محفوظ کریں۔</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows کا OpenSSH کلائنٹ انسٹال نہیں ہے۔ آپ اسے Windows کی ترتیبات میں اختیاری خصوصیات کے تحت شامل کر سکتے ہیں۔</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">اس PC پر Windows کا ریموٹ ڈیسک ٹاپ کنکشن انسٹال نہیں ہے۔</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">ریموٹ ڈیسک ٹاپ اپنی ونڈو میں کھلتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH ایک ٹیب میں کھلتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell کبھی پاس ورڈ محفوظ نہیں کرتا۔</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows کنکشن شروع نہیں کر سکا۔</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell پروفائل دوبارہ لوڈ ہو گیا۔</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell اسٹوریج رپورٹ</sys:String>

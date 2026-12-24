@@ -1267,6 +1267,9 @@
     <sys:String x:Key="Str_Remote_NoSsh">Windows' OpenSSH Client isn't installed. You can add it in Windows Settings under Optional features.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows' Remote Desktop Connection isn't installed on this PC.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows couldn't start the connection.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Remote Desktop opens its own window.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH opens in a tab.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell never saves passwords.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell profile reloaded.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell Storage Report</sys:String>
     <sys:String x:Key="Str_StRpt_Generated">Generated {0}</sys:String>

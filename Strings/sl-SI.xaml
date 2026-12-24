@@ -1146,6 +1146,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Ta povezava vsebuje znak, ki ni dovoljen. Spremenite jo in jo znova shranite.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Odjemalec OpenSSH sistema Windows ni nameščen. Dodate ga lahko v nastavitvah sistema Windows pod Izbirne funkcije.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Povezava z oddaljenim namizjem sistema Windows ni nameščena v tem računalniku.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Oddaljeno namizje se odpre v svojem oknu.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH se odpre na zavihku.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell nikoli ne shranjuje gesel.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Sistem Windows ni mogel začeti povezave.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Profil PowerShell je znova naložen.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Poročilo o shrambi KillerShell</sys:String>

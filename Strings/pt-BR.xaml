@@ -1263,6 +1263,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Esta conexão tem um caractere que não é permitido. Altere-a e salve novamente.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">O Cliente OpenSSH do Windows não está instalado. Você pode adicioná-lo nas Configurações do Windows, em Recursos opcionais.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">A Conexão de Área de Trabalho Remota do Windows não está instalada neste PC.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">A Área de Trabalho Remota abre em uma janela própria.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">O SSH abre em uma guia.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">O KillerShell nunca salva senhas.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">O Windows não conseguiu iniciar a conexão.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Perfil do PowerShell recarregado.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Relatório de armazenamento do KillerShell</sys:String>

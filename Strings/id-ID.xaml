@@ -1264,6 +1264,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Koneksi ini berisi karakter yang tidak diizinkan. Ubah lalu simpan lagi.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Klien OpenSSH Windows tidak terinstal. Anda dapat menambahkannya di Pengaturan Windows pada Fitur opsional.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Koneksi Desktop Jarak Jauh Windows tidak terinstal di PC ini.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Desktop Jarak Jauh dibuka di jendelanya sendiri.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH dibuka di tab.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">Kata sandi tidak pernah disimpan.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows tidak dapat memulai koneksi.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Profil PowerShell dimuat ulang.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Laporan Penyimpanan KillerShell</sys:String>

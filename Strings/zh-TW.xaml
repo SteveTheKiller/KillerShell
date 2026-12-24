@@ -1335,6 +1335,9 @@
     <sys:String x:Key="Str_Remote_Unusable">此連線包含不允許的字元。請修改後重新儲存。</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">未安裝 Windows 的 OpenSSH 用戶端。您可以在 Windows 設定的「選用功能」中新增。</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">這台電腦未安裝 Windows 的遠端桌面連線。</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">遠端桌面會在獨立的視窗中開啟。</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH 會在分頁中開啟。</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell 絕不儲存密碼。</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows 無法啟動連線。</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">已重新載入 PowerShell 設定檔。</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell 儲存空間報告</sys:String>

@@ -1264,6 +1264,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Anslutningen innehåller ett tecken som inte är tillåtet. Ändra den och spara igen.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">OpenSSH-klienten i Windows är inte installerad. Du kan lägga till den i Windows-inställningar under Valfria funktioner.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Anslutning till fjärrskrivbord i Windows är inte installerat på den här datorn.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Fjärrskrivbord öppnas i ett eget fönster.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH öppnas i en flik.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell sparar aldrig lösenord.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows kunde inte starta anslutningen.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell-profilen lästes in igen.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell-lagringsrapport</sys:String>

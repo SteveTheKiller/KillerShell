@@ -1264,6 +1264,9 @@
     <sys:String x:Key="Str_Remote_Unusable">בחיבור הזה יש תו שאינו מותר. יש לשנות אותו ולשמור שוב.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">לקוח OpenSSH של Windows אינו מותקן. אפשר להוסיף אותו בהגדרות Windows תחת תכונות אופציונליות.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">חיבור לשולחן עבודה מרוחק של Windows אינו מותקן במחשב הזה.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">שולחן עבודה מרוחק נפתח בחלון משלו.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH נפתח בלשונית.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell לעולם לא שומר סיסמאות.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows לא הצליח להתחיל את החיבור.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">פרופיל PowerShell נטען מחדש.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">דוח אחסון של KillerShell</sys:String>

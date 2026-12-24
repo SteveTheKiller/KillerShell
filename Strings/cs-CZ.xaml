@@ -1336,6 +1336,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Toto připojení obsahuje nepovolený znak. Změňte ho a znovu uložte.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Klient OpenSSH systému Windows není nainstalovaný. Můžete ho přidat v nastavení Windows v části Volitelné funkce.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Připojení ke vzdálené ploše systému Windows není na tomto počítači nainstalované.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Vzdálená plocha se otevře ve vlastním okně.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH se otevře na kartě.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell nikdy neukládá hesla.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Systém Windows nemohl připojení spustit.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Profil PowerShellu byl znovu načten.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Zpráva o úložišti KillerShell</sys:String>

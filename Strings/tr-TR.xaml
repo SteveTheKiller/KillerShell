@@ -1338,6 +1338,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Bu bağlantıda izin verilmeyen bir karakter var. Değiştirip yeniden kaydedin.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows'un OpenSSH İstemcisi yüklü değil. Windows Ayarlarında İsteğe bağlı özellikler altından ekleyebilirsiniz.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows'un Uzak Masaüstü Bağlantısı bu bilgisayarda yüklü değil.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Uzak Masaüstü kendi penceresinde açılır.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH bir sekmede açılır.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell parolaları asla kaydetmez.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows bağlantıyı başlatamadı.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell profili yeniden yüklendi.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell Depolama Raporu</sys:String>

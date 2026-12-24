@@ -1263,6 +1263,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Denne tilkoblingen har et tegn som ikke er tillatt. Endre den og lagre på nytt.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">OpenSSH-klienten i Windows er ikke installert. Du kan legge den til i Windows-innstillinger under Valgfrie funksjoner.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Tilkobling til eksternt skrivebord i Windows er ikke installert på denne PC-en.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Eksternt skrivebord åpnes i et eget vindu.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH åpnes i en fane.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell lagrer aldri passord.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows kunne ikke starte tilkoblingen.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell-profilen er lastet inn på nytt.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell lagringsrapport</sys:String>

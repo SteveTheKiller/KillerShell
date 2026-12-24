@@ -1264,6 +1264,9 @@
     <sys:String x:Key="Str_Remote_Unusable">این اتصال نویسه‌ای دارد که مجاز نیست. آن را تغییر دهید و دوباره ذخیره کنید.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">کلاینت OpenSSH در Windows نصب نیست. می‌توانید آن را در تنظیمات Windows، بخش ویژگی‌های اختیاری اضافه کنید.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">اتصال دسکتاپ راه دور Windows روی این رایانه نصب نیست.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">دسکتاپ راه دور پنجره خودش را باز می‌کند.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH در یک زبانه باز می‌شود.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell هرگز گذرواژه‌ها را ذخیره نمی‌کند.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows نتوانست اتصال را آغاز کند.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">نمایه PowerShell دوباره بارگذاری شد.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">گزارش فضای ذخیره‌سازی KillerShell</sys:String>

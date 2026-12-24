@@ -1334,6 +1334,9 @@
     <sys:String x:Key="Str_Remote_Unusable">この接続には使用できない文字が含まれています。変更して保存し直してください。</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows の OpenSSH クライアントがインストールされていません。Windows の設定の [オプション機能] から追加できます。</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows のリモート デスクトップ接続がこの PC にインストールされていません。</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">リモート デスクトップは専用のウィンドウで開きます。</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH はタブで開きます。</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">パスワードは保存されません。</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows は接続を開始できませんでした。</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell プロファイルを再読み込みしました。</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell ストレージ レポート</sys:String>

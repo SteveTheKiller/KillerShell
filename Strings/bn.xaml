@@ -1335,6 +1335,9 @@
     <sys:String x:Key="Str_Remote_Unusable">এই সংযোগে এমন একটি অক্ষর আছে যা অনুমোদিত নয়। এটি বদলে আবার সংরক্ষণ করুন।</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows-এর OpenSSH ক্লায়েন্ট ইনস্টল করা নেই। Windows সেটিংসে ঐচ্ছিক বৈশিষ্ট্যের অধীনে এটি যোগ করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">এই PC-তে Windows-এর রিমোট ডেস্কটপ সংযোগ ইনস্টল করা নেই।</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">রিমোট ডেস্কটপ নিজের উইন্ডোতে খোলে।</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH একটি ট্যাবে খোলে।</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell কখনো পাসওয়ার্ড সংরক্ষণ করে না।</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows সংযোগটি শুরু করতে পারেনি।</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell প্রোফাইল পুনরায় লোড হয়েছে।</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell স্টোরেজ রিপোর্ট</sys:String>

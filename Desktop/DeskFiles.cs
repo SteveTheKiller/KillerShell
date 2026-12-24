@@ -62,6 +62,9 @@ namespace KillerShell.Desktop
 
         internal static bool SameFolder(string a, string b) => string.Equals(a.TrimEnd('\\'), b.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 
+        /// <summary>Names in the order Windows lists them, with 2 before 10.</summary>
+        internal static readonly IComparer<string> ByName = Comparer<string>.Create(StrCmpLogicalW);
+
         /// <summary>The order icons are put down in: places, then folders, then files.</summary>
         internal static IReadOnlyList<DeskItem> Sort(IEnumerable<DeskItem> items, DeskSort by)
         {
@@ -73,7 +76,7 @@ namespace KillerShell.Desktop
                 DeskSort.Date => ordered.ThenByDescending(item => item.Modified),
                 _ => ordered,
             };
-            return [.. ordered.ThenBy(item => item.Name, Comparer<string>.Create(StrCmpLogicalW)).ThenBy(item => item.Key, StringComparer.Ordinal)];
+            return [.. ordered.ThenBy(item => item.Name, ByName).ThenBy(item => item.Key, StringComparer.Ordinal)];
         }
 
         // The icons that are not files. Windows keeps which are shown here, and Desktop icon settings is where that is chosen.

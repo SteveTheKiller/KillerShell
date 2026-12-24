@@ -52,7 +52,9 @@ public static class ConnectionsPageScenario
                 EntriesStandUnderTheirGroups, TheSearchFindsNamesAddressesAndGroups, AnEmptyListSaysSo, AddingSavesWhatWasTyped,
                 SshHasAUserAndRemoteDesktopAView, WhatCannotBeUsedIsNamedAndNothingIsSaved, ChangingKeepsTheNumber, AGroupIsCompletedAndSpelledOneWay,
                 EnterSavesAndEscapeCancels, RemovingAsksFirst, ConnectGoesByNumberAndSaysWhatIsWrong, MissingProgramsAreNamedWhereTheyMatter,
-                AnotherWindowsChangeShowsAndTheOpenCardStays, EverythingToPressHasAName, AWideTabUsesItsWidth,
+                AnotherWindowsChangeShowsAndTheOpenCardStays, EverythingToPressHasAName, TheTilesFillTheirRowsAtEveryWidth, TheFormStandsUnderTheList,
+                ALongListTakesMoreColumns, AGroupsNameIsRepeatedOnlyWhereItIsNeeded, AddKeepsWhatWasTypedForANewOne,
+                WhatTellsHowItWorksIsAsHighAsATileInEveryLanguage,
             ];
             foreach (var one in cases)
             {
@@ -78,6 +80,9 @@ public static class ConnectionsPageScenario
         Open(Web, Backup, Files, Desk);
         Assert.Equal(["Front desk", "Fairview", "File server", "Web server", "Lab", "backup.lab.example"], Names());
         Assert.Contains("10.20.4.12:3390", Shown());
+        var kinds = Parts<PcRow>().Where(row => MenuBarTabBlendScenario.Descendants<Button>(row).Any(button => AutomationProperties.GetAutomationId(button).StartsWith("Connect:")))
+            .Select(row => MenuBarTabBlendScenario.Descendants<TextBlock>(row).Count(text => text.Text == "SSH" || text.Text == Words("Str_Remote_Desktop")));
+        Assert.Equal([1, 1, 1, 1], kinds);
         Assert.Contains("deploy@10.20.4.10", Shown());
         Assert.Single(Shown(), text => text == "backup.lab.example");   // one without a name isn't named twice
     }
@@ -164,7 +169,6 @@ public static class ConnectionsPageScenario
             Type("ConnectionUser", user);
             Press("ConnectionSave");
             Assert.Null(_saved);
-            Assert.True(Editing());
             string[] problems = [.. new[] { "Str_Remote_BadAddress", "Str_Remote_BadPort", "Str_Remote_BadUser" }.Where(key => Shown().Contains(Words(key)))];
             Assert.Equal([text], problems);
             Assert.True(Part<TextBox>("ConnectionGroup").TranslatePoint(new Point(), Part<TextBox>("ConnectionUser")).Y < 45, "What is wrong with one field pushes the others apart.");
@@ -223,8 +227,15 @@ public static class ConnectionsPageScenario
         Press("ConnectionAdd");
         Type("ConnectionAddress", "web02");
         Press(Part<TextBox>("ConnectionAddress"), Key.Escape);
+        Assert.Equal("", Part<TextBox>("ConnectionAddress").Text);
+        var saved = Assert.Single(_list.Load());
+
+        Press("Change:" + saved.Id);
+        Assert.True(Editing());
+        Type("ConnectionAddress", "web02");
+        Press(Part<TextBox>("ConnectionAddress"), Key.Escape);
         Assert.False(Editing());
-        Assert.Single(_list.Load());
+        Assert.Equal(("", saved), (Part<TextBox>("ConnectionAddress").Text, Assert.Single(_list.Load())));
     }
 
     private static void RemovingAsksFirst()
@@ -297,23 +308,119 @@ public static class ConnectionsPageScenario
             Assert.Equal("Web server", AutomationProperties.GetHelpText(Part<Button>(kind + Web.Id)));
     }
 
-    private static void AWideTabUsesItsWidth()
+    // Every row from edge to edge, every tile as wide as the others, and what to press in the same place on each.
+    private static void TheTilesFillTheirRowsAtEveryWidth()
     {
-        Open(Web, Files, Backup, Desk);
-        foreach (var (wide, across) in new[] { (460, 1), (900, 2), (1400, 3) })
+        string[] groups = ["", "Fairview", "Fairview", "Fairview", "Lab", "Lab", "", "Office", "Home"];
+        foreach (int count in Enumerable.Range(1, groups.Length))
         {
-            Settle(wide);
-            double one = Place(Files), two = Place(Web);
-            Assert.Equal(across > 1, two > one + 100);
-            foreach (var button in Parts<Button>().Where(button => button.IsVisible || button.ActualWidth > 0))
+            _saved = null;
+            Open([.. groups.Take(count).Select((group, at) => new RemoteConnection { Name = "PC " + at, Address = "fairview-pc" + at, Group = group })]);
+            foreach (var (wide, high) in new[] { (560, 400), (900, 590), (1100, 590), (1880, 920) })
             {
-                double right = button.TranslatePoint(new Point(button.ActualWidth, 0), _page).X;
-                Assert.True(right <= wide + 0.5, AutomationProperties.GetAutomationId(button) + " ends at " + right.ToString(CultureInfo.InvariantCulture) + " of " + wide);
+                Settle(wide, high);
+                string where = count + " at " + wide + ": ";
+                var view = Parts<ScrollViewer>().Single(view => view.Content is StackPanel);
+                double edge = view.ViewportWidth - 8;   // beside a scroll bar, when there is one
+                Assert.True(view.ScrollableHeight > 0 || Math.Abs(view.ViewportWidth - wide) < 0.5, where + "room for a scroll bar that isn't there");
+                var tiles = Places("Connection:");
+                Assert.Equal(count, tiles.Count);
+                foreach (var tile in tiles.Concat(Places("ConnectionsHow").Where(how => tiles.Any(tile => Math.Abs(tile.Top - how.Top) < 1))))
+                    Assert.True(Math.Abs(tile.Height - tiles[0].Height) < 1.5, where + "one tile is " + tile.Height + " high, another " + tiles[0].Height);
+                foreach (var tile in tiles) Assert.True(Math.Abs(tile.Width - tiles[0].Width) < 1.5, where + "one tile is " + tile.Width + " wide, another " + tiles[0].Width);
+                Assert.True(tiles[0].Width >= 240, where + "a tile is only " + tiles[0].Width + " wide.");
+                foreach (var row in tiles.Concat(Places("ConnectionsHow")).GroupBy(tile => Math.Round(tile.Top)))
+                {
+                    var across = row.OrderBy(tile => tile.Left).ToList();
+                    Assert.True(Math.Abs(across[0].Left - 8) < 1.5, where + "a row begins at " + across[0].Left);
+                    Assert.True(Math.Abs(across[across.Count - 1].Right - edge) < 1.5, where + "a row ends at " + across[across.Count - 1].Right);
+                    for (int i = 1; i < across.Count; i++) Assert.True(across[i].Left - across[i - 1].Right is > 3 and < 5, where + "a gap of " + (across[i].Left - across[i - 1].Right));
+                }
+                foreach (string kind in new[] { "Connect:", "Change:", "Remove:" })
+                    Assert.True(Parts<Button>().Where(button => AutomationProperties.GetAutomationId(button).StartsWith(kind)).Select(button =>
+                    {
+                        var at = button.TranslatePoint(new Point(), TileAround(button));
+                        return (Math.Round(at.X), Math.Round(at.Y));
+                    }).Distinct().Count() == 1, where + kind + " isn't in the same place on every tile.");
             }
         }
 
-        static double Place(RemoteConnection entry) => Part<Button>("Connect:" + entry.Id).TranslatePoint(new Point(), _page).X;
+        static Border TileAround(DependencyObject part)
+        {
+            while (part is not Border border || !AutomationProperties.GetAutomationId(border).StartsWith("Connection:")) part = VisualTreeHelper.GetParent(part);
+            return (Border)part;
+        }
     }
+
+    private static void WhatTellsHowItWorksIsAsHighAsATileInEveryLanguage()
+    {
+        var high = new List<string>();
+        try
+        {
+            foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+            {
+                LocaleManager.Apply(locale);
+                _saved = null;
+                Open(Desk);
+                Settle(560, 400);
+                double tile = Inside("Connection:").OfType<PcRow>().Single().ActualHeight, how = Inside("ConnectionsHow").OfType<EvenColumns>().Single().ActualHeight;
+                if (how > tile) high.Add(locale + ": " + how + " beside " + tile);
+            }
+        }
+        finally { LocaleManager.Apply(Locale.EnUS); }
+        Assert.True(high.Count == 0, string.Join(", ", high));
+
+        static IEnumerable<FrameworkElement> Inside(string id) => MenuBarTabBlendScenario.Descendants<FrameworkElement>(Parts<Border>().Single(part => AutomationProperties.GetAutomationId(part).StartsWith(id)));
+    }
+
+    private static void TheFormStandsUnderTheList()
+    {
+        foreach (var entries in new RemoteConnection[][] { [], [Desk], [Web, Files, Backup, Desk] })
+        {
+            _saved = null;
+            Open(entries);
+            double foot = Assert.Single(Places("ConnectionsHow")).Bottom, name = Part<TextBox>("ConnectionName").TranslatePoint(new Point(), _page).Y;
+            Assert.InRange(name - foot, 0, 60);
+            Assert.False(Editing());
+        }
+    }
+
+    // A short list uses the height there is, and a long one the width, so there is less to scroll.
+    private static void ALongListTakesMoreColumns()
+    {
+        foreach (var (count, across) in new[] { (5, 3), (40, 4) })
+        {
+            _saved = null;
+            Open([.. Enumerable.Range(10, count).Select(at => new RemoteConnection { Address = "pc" + at })]);
+            Settle(1100, 590);
+            Assert.Equal(across, Places("Connection:").Select(tile => Math.Round(tile.Left)).Distinct().Count());
+        }
+    }
+
+    // Over its first tile, and again only where a row that goes on with it has another group too.
+    private static void AGroupsNameIsRepeatedOnlyWhereItIsNeeded()
+    {
+        var entries = Enumerable.Range(10, 9).Select(at => new RemoteConnection { Address = "pc" + at, Group = at < 18 ? "Fairview" : "Lab" });
+        Open([.. entries]);
+        Settle(900, 400);
+        Assert.Equal(3, Places("Connection:").Select(tile => Math.Round(tile.Left)).Distinct().Count());
+        Assert.Equal(["Fairview", "Fairview", "Lab"], Parts<TextBlock>().Where(text => Visible(text) && text.FontSize == 14 && Plain(text.Text) is "Fairview" or "Lab").Select(text => Plain(text.Text)));
+    }
+
+    private static void AddKeepsWhatWasTypedForANewOne()
+    {
+        Open(Web);
+        Type("ConnectionAddress", "web02");
+        Press("ConnectionAdd");
+        Assert.Equal("web02", Part<TextBox>("ConnectionAddress").Text);
+        Press("Change:" + Web.Id);
+        Press("ConnectionAdd");
+        Assert.Equal(("", false), (Part<TextBox>("ConnectionAddress").Text, Editing()));
+    }
+
+    /// <summary>Where the boxes whose name begins so are on the page.</summary>
+    private static List<Rect> Places(string id) => [.. Parts<Border>().Where(part => AutomationProperties.GetAutomationId(part).StartsWith(id) && Visible(part))
+        .Select(part => new Rect(part.TranslatePoint(new Point(), _page), part.RenderSize))];
 
     // ───────────────────────────── Helpers ─────────────────────────────
 
@@ -321,17 +428,21 @@ public static class ConnectionsPageScenario
     {
         foreach (var entry in entries) Assert.Equal(RemoteField.None, _list.Put(entry));
         _page = new ConnectionsControl(_list) { Connect = id => { Connected.Add(id); return _answer; } };
+        _page.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "UiFont");   // the window's, whose words are wide
         _page.Refresh();
         Settle();
     }
 
-    private static void Settle(double wide = 900)
+    private static void Settle(double wide = 900, double high = 700)
     {
-        Views.Pump(30);
-        var size = new Size(wide, 700);
-        _page.Measure(size);
-        _page.Arrange(new Rect(size));
-        _page.UpdateLayout();
+        var size = new Size(wide, high);
+        for (int i = 0; i < 2; i++)
+        {
+            Views.Pump(15);
+            _page.Measure(size);
+            _page.Arrange(new Rect(size));
+            _page.UpdateLayout();
+        }
     }
 
     private static string Words(string key) => MainWindow.LocStatic(key);
@@ -342,7 +453,8 @@ public static class ConnectionsPageScenario
 
     private static bool Is(string id) => Parts<FrameworkElement>().Any(part => AutomationProperties.GetAutomationId(part) == id && Visible(part));
 
-    private static bool Editing() => Is("ConnectionSave");
+    // The form is always there. It is empty and adds one, until an entry is changed in it, which can be called off.
+    private static bool Editing() => Is("ConnectionCancel");
 
     // IsVisible needs a window.
     private static bool Visible(DependencyObject? part)
@@ -353,13 +465,15 @@ public static class ConnectionsPageScenario
 
     private static List<string> Shown() => [.. Parts<TextBlock>().Where(Visible).Select(text => Plain(text.Text)).Where(text => text.Length > 0)];
 
-    /// <summary>The headings and the names of the rows, from top to bottom.</summary>
+    /// <summary>The headings and the names of the tiles, in reading order. A group that goes on in the next row has its name there too,
+    /// which counts once here.</summary>
     private static List<string> Names()
     {
         var names = new List<string>();
+        string? under = null;
         foreach (var part in Parts<FrameworkElement>().Where(Visible))
             if (part is PcRow row && MenuBarTabBlendScenario.Descendants<Button>(row).Any(button => AutomationProperties.GetAutomationId(button).StartsWith("Connect:"))) names.Add(Plain(row.Title.Text));
-            else if (part is TextBlock { FontSize: 14 } heading && heading.FontWeight == FontWeights.SemiBold) names.Add(Plain(heading.Text));
+            else if (part is TextBlock { FontSize: 14 } heading && heading.FontWeight == FontWeights.SemiBold && heading.Text != under) names.Add(Plain(under = heading.Text));
         return names;
     }
 
@@ -425,23 +539,28 @@ public static class ConnectionsPictureScenario
                 ThemeManager.LoadDict(theme, Accent.Blue);
                 LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
                 ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
-                foreach (string state in new[] { "list", "add", "desktop" })
+                double high = wanted.Length > 4 ? double.Parse(wanted[4], CultureInfo.InvariantCulture) : 590;
+                foreach (string state in new[] { "list", "one", "none", "many", "wrong", "change" })
                 {
-                    var page = new ConnectionsControl(RemoteConnections.Demo()) { FlowDirection = LayoutDirection.Current };
+                    var made = RemoteConnections.Demo();
+                    var entries = RemoteConnections.Sorted(made.Load()).ToList();
+                    if (state is "one" or "none") foreach (var entry in entries.Skip(state == "one" ? 1 : 0)) made.Remove(entry.Id);
+                    if (state == "many") for (int i = 0; i < 30; i++) made.Put(new RemoteConnection { Name = "Station " + (i + 1), Address = "fairview-pc" + (i + 10), Group = i < 14 ? "Fairview" : "Harbor clinic" });
+                    var page = new ConnectionsControl(made) { FlowDirection = LayoutDirection.Current };
                     // What a pane has under every tool page.
-                    var room = new Grid { Width = wide, Height = 620, Children = { page } };
+                    var room = new Grid { Width = wide, Height = high, Children = { page } };
                     room.SetResourceReference(Panel.BackgroundProperty, "MenuBackgroundBrush");
                     TextOptions.SetTextFormattingMode(room, TextFormattingMode.Display);
                     room.SetResourceReference(System.Windows.Documents.TextElement.FontFamilyProperty, "UiFont");
                     if (scale != 1) VisualTreeHelper.SetRootDpi(room, new DpiScale(scale, scale));
                     page.Refresh();
                     Lay();
-                    if (state != "list")
+                    if (state == "change")
                     {
-                        Views.Click(MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => AutomationProperties.GetAutomationId(button) == "ConnectionAdd"));
+                        Views.Click(MenuBarTabBlendScenario.Descendants<Button>(page).First(button => AutomationProperties.GetAutomationId(button).StartsWith("Change:")));
                         Lay();
                     }
-                    if (state == "add")
+                    if (state == "wrong")
                     {
                         var kind = MenuBarTabBlendScenario.Descendants<ComboBox>(page).Single(box => AutomationProperties.GetAutomationId(box) == "ConnectionKind");
                         kind.SelectedIndex = 1;
@@ -454,8 +573,8 @@ public static class ConnectionsPictureScenario
                     void Lay()
                     {
                         Views.Pump(150);
-                        room.Measure(new Size(wide, 620));
-                        room.Arrange(new Rect(0, 0, wide, 620));
+                        room.Measure(new Size(wide, high));
+                        room.Arrange(new Rect(0, 0, wide, high));
                         room.UpdateLayout();
                     }
                 }

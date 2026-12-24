@@ -1232,6 +1232,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Бұл қосылымда рұқсат етілмеген таңба бар. Оны өзгертіп, қайта сақтаңыз.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Windows жүйесінің OpenSSH клиенті орнатылмаған. Оны Windows параметрлеріндегі «Қосымша мүмкіндіктер» бөлімінен қосуға болады.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Windows жүйесінің қашықтағы жұмыс үстеліне қосылу бағдарламасы бұл компьютерде орнатылмаған.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Қашықтағы жұмыс үстелі өз терезесінде ашылады.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH қойындыда ашылады.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell құпиясөздерді ешқашан сақтамайды.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows қосылымды іске қоса алмады.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">PowerShell профилі қайта жүктелді.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell жинақтауыш есебі</sys:String>

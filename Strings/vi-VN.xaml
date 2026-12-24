@@ -1220,6 +1220,9 @@
   <sys:String x:Key="Str_Remote_Unusable">Kết nối này có một ký tự không được phép. Hãy sửa rồi lưu lại.</sys:String>
   <sys:String x:Key="Str_Remote_NoSsh">Máy khách OpenSSH của Windows chưa được cài đặt. Bạn có thể thêm trong Cài đặt Windows, mục Tính năng tùy chọn.</sys:String>
   <sys:String x:Key="Str_Remote_NoDesktop">Kết nối Máy tính từ xa của Windows chưa được cài đặt trên máy tính này.</sys:String>
+  <sys:String x:Key="Str_Remote_HowDesktop">Máy tính từ xa mở trong cửa sổ riêng.</sys:String>
+  <sys:String x:Key="Str_Remote_HowSsh">SSH mở trong một tab.</sys:String>
+  <sys:String x:Key="Str_Remote_HowPassword">KillerShell không bao giờ lưu mật khẩu.</sys:String>
   <sys:String x:Key="Str_Remote_Failed">Windows không thể bắt đầu kết nối.</sys:String>
   <sys:String x:Key="Str_Term_ProfileReloaded">Đã tải lại hồ sơ PowerShell.</sys:String>
   <sys:String x:Key="Str_StRpt_Title">Báo cáo lưu trữ KillerShell</sys:String>

@@ -1263,6 +1263,9 @@
     <sys:String x:Key="Str_Remote_Unusable">Ebben a kapcsolatban nem megengedett karakter van. Módosítsa, és mentse újra.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">A Windows OpenSSH-ügyfele nincs telepítve. A Windows beállításaiban, a Választható funkciók alatt adhatja hozzá.</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">A Windows Távoli asztali kapcsolata nincs telepítve ezen a gépen.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">A Távoli asztal saját ablakban nyílik meg.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">Az SSH egy lapon nyílik meg.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">A KillerShell soha nem ment jelszavakat.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">A Windows nem tudta elindítani a kapcsolatot.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">A PowerShell-profil újratöltve.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">KillerShell tárhelyjelentés</sys:String>

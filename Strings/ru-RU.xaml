@@ -1232,6 +1232,9 @@
     <sys:String x:Key="Str_Remote_Unusable">В этом подключении есть недопустимый символ. Измените его и сохраните снова.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Клиент OpenSSH для Windows не установлен. Его можно добавить в параметрах Windows в разделе «Дополнительные компоненты».</sys:String>
     <sys:String x:Key="Str_Remote_NoDesktop">Подключение к удалённому рабочему столу Windows не установлено на этом компьютере.</sys:String>
+    <sys:String x:Key="Str_Remote_HowDesktop">Удалённый рабочий стол открывается в своём окне.</sys:String>
+    <sys:String x:Key="Str_Remote_HowSsh">SSH открывается во вкладке.</sys:String>
+    <sys:String x:Key="Str_Remote_HowPassword">KillerShell никогда не сохраняет пароли.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows не удалось запустить подключение.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Профиль PowerShell перезагружен.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Отчет KillerShell о хранилище</sys:String>

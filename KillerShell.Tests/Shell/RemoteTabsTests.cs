@@ -62,7 +62,7 @@ public static class RemoteWindowPictureScenario
             // The window fades in and gets its reading direction as it opens, which this one never does.
             window.RootGrid.Opacity = 1;
             window.FlowDirection = LayoutDirection.Current;
-            var size = new Size(double.Parse(look[3]), 700);
+            var size = new Size(double.Parse(look[3]), look.Length > 4 ? double.Parse(look[4]) : 700);
             Take("window");
 
             // The demo connects to nothing, so a saved entry and a stand-in for ssh make the tab.
@@ -373,6 +373,7 @@ public static class RemoteTabsScenario
         {
             list.Connections!.Measure(new Size(900, 700));
             list.Connections.Arrange(new Rect(0, 0, 900, 700));
+            list.Connections.UpdateLayout();
             Views.Click(MenuBarTabBlendScenario.Descendants<Button>(list.Connections).Single(button => System.Windows.Automation.AutomationProperties.GetAutomationId(button) == id));
         }
     }

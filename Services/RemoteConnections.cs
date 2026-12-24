@@ -99,8 +99,8 @@ namespace KillerShell.Services
         /// <summary>The ones without a group first, then group by group, by name.</summary>
         internal static IEnumerable<RemoteConnection> Sorted(IEnumerable<RemoteConnection> entries)
             => entries.OrderBy(entry => entry.Group.Length > 0)
-                      .ThenBy(entry => entry.Group, StringComparer.CurrentCultureIgnoreCase)
-                      .ThenBy(entry => entry.Title, StringComparer.CurrentCultureIgnoreCase);
+                      .ThenBy(entry => entry.Group, Desktop.DeskFiles.ByName)
+                      .ThenBy(entry => entry.Title, Desktop.DeskFiles.ByName);
 
         /// <summary>Whether every word is somewhere in the entry.</summary>
         internal static bool Matches(RemoteConnection entry, string words)
