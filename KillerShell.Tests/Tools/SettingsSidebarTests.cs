@@ -188,9 +188,18 @@ public static class SettingsSidebarScenario
                     look.Settle(600);
                     look.Save($"sidebar-{page}-{theme}".ToLowerInvariant());
                 }
-                dialog.FindInput.Text = "clock";
+                using var windows = new UpdatesStandIn();
+                UpdatePage.Store = () => windows;
+                dialog.Open("update");
+                dialog.Settings.Refresh();
+                look.Settle(600);
+                dialog.Open("network");
+                dialog.FindInput.Text = "hours";
                 look.Settle(100);
                 look.Save($"sidebar-find-{theme}".ToLowerInvariant());
+                Assert.True(dialog.FindKey(Key.Enter));
+                look.Settle(100);
+                look.Save($"sidebar-found-{theme}".ToLowerInvariant());
             }
             look.Close();
         }

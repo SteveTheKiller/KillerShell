@@ -152,11 +152,14 @@ namespace KillerShell.Tools
                 if (row != _at) row.Under = kind;
             }
             foreach (var button in new[] { _check, _all }) Busy(button, button == _pressed && _at == null);
-            // The one that was pressed keeps its color and the keyboard.
-            _check.IsEnabled = !_blocked && (idle || _pressed == _check);
-            _all.IsEnabled = !_blocked && (idle || _pressed == _all);
-            foreach (var (row, _) in _rows.Values)
-                if (row.Tag is Button install) install.IsEnabled = !_blocked && (idle || _pressed == install);
+            foreach (var button in _rows.Values.Select(one => (Button)one.Row.Tag).Concat([_check, _all]))
+            {
+                bool pressed = button == _pressed;
+                button.IsEnabled = !_blocked && (idle || pressed);
+                // The one that was pressed keeps the keyboard, so it only looks like the others once the ring is somewhere else.
+                if (pressed && _at != null) button.Opacity = 0.5; else button.ClearValue(OpacityProperty);
+                button.IsHitTestVisible = !pressed;
+            }
         }
 
         private void Show(WindowsUpdateState state)

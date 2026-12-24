@@ -146,19 +146,19 @@ namespace KillerShell.Services
                 searcher.Online = online;
                 var found = new List<PcUpdate>();
                 foreach (dynamic update in searcher.Search(Waiting).Updates)
-                    found.Add(new((string)update.Identity.UpdateID, (string)update.Title, (bool)update.BrowseOnly, Answer(() => KindOf((int)update.Type, Categories(update)), PcUpdateKind.Other)));
+                    found.Add(new((string)update.Identity.UpdateID, (string)update.Title, (bool)update.BrowseOnly, Answer(() => Kind(update), PcUpdateKind.Other)));
                 return found;
             }
             catch (COMException) { return null; }   // no connection, or the service is off
         }
 
-        /// <summary>An update's categories, each with the ones it is part of.</summary>
-        private static List<string> Categories(dynamic update)
+        /// <summary>What one of Windows' updates is for, by its categories, each with the ones it is part of.</summary>
+        internal static PcUpdateKind Kind(dynamic update)
         {
             var all = new List<string>();
             foreach (dynamic category in update.Categories)
                 for (dynamic? one = category; one != null; one = one.Parent) all.Add((string)one.CategoryID);
-            return all;
+            return KindOf((int)update.Type, all);
         }
 
         public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)

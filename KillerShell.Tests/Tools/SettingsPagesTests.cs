@@ -92,6 +92,7 @@ public static class UpdatePageScenario
             windows.Tell(new("b", false, 43));
             look.Until(() => Row(look, "Install:b").Under == "Downloading, 43%");
             Assert.Equal(["row Install:b"], Turning(look));
+            Assert.Equal(look.Part<Button>("CheckUpdates").Opacity, look.Part<Button>("InstallAll").Opacity);   // none looks as if it could be pressed
             windows.Tell(new("c", true, 7));
             look.Until(() => Row(look, "Install:c").Under == "Installing, 7%");
             Assert.Equal(["row Install:c"], Turning(look));

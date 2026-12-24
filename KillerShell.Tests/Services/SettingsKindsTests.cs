@@ -9,8 +9,25 @@ using Xunit;
 namespace KillerShell.Tests.Services;
 
 /// <summary>What the Windows Update and Bluetooth pages work out about each thing they list.</summary>
-public sealed class SettingsKindsTests
+public sealed class SettingsKindsTests(Xunit.Abstractions.ITestOutputHelper output)
 {
+    /// <summary>Reads what this PC already knows, with no connection, and changes nothing. No names go into the output.</summary>
+    [Fact]
+    public void ThisPcsUpdatesAndDevicesTellWhatTheyAre()
+    {
+        dynamic searcher = ((dynamic)Activator.CreateInstance(Type.GetTypeFromProgID("Microsoft.Update.Session", true))!).CreateUpdateSearcher();
+        searcher.Online = false;
+        var kinds = new System.Collections.Generic.List<PcUpdateKind>();
+        foreach (dynamic update in searcher.Search("IsInstalled=1").Updates) kinds.Add(WindowsUpdates.Kind(update));
+        output.WriteLine("installed updates: " + string.Join(", ", kinds.GroupBy(kind => kind).Select(same => $"{same.Key} {same.Count()}")));
+        if (kinds.Count > 0) Assert.Contains(kinds, kind => kind != PcUpdateKind.Other);
+
+        var time = System.Diagnostics.Stopwatch.StartNew();
+        var bluetooth = new WindowsBluetooth().Read(look: false);
+        output.WriteLine($"Bluetooth in {time.ElapsedMilliseconds} ms, on:{bluetooth.On}, paired: " + string.Join(", ", bluetooth.Devices.GroupBy(one => one.Kind).Select(same => $"{same.Key} {same.Count()}"))
+            + $", with a mark {bluetooth.Devices.Count(one => one.Mark.Length > 0)}, pairings {bluetooth.Devices.Sum(one => one.Ids.Count)}");
+    }
+
     // Microsoft's own numbers, the same in every language.
     private const string Security = "0fa1201d-4330-4fa8-8ae9-b877473b6441", Definitions = "E0789628-CE08-4437-BE74-2495B842F43B", Plain = "cd5ffd1e-e932-4e3a-bf74-18bf0b1bbd83",
         Drivers = "ebfc1fc5-71a4-4f7b-9aca-3b9a503104a0", Windows11 = "72e7624a-5b00-45d2-b92f-e561c0a6a160", WindowsFamily = "6964aab4-c5b5-43bd-a17d-ffb4346a8e1d",
