@@ -61,6 +61,7 @@ public static class MenuConnectionsScenario
                 ATabGoesToTheWindowInFrontOrToANewOne, TheMenuShowsTheOnesUsedLast, BesideTheBarTheyAreOneRow, ATileOpensItsConnection,
                 TheyShareARowWithTheKillerAppsWhereBothFit, TheMenuFindsThem, ThePageOpensFromTheMenu, TheCardSaysWhyAndLeadsToThePage,
                 ItsCardPinsItToTheMenuAndTheTaskbar, PinsHaveTheNamesOfToday, ARemovedOneStaysPinnedAndSaysSo, WhatAPinSaysIsNeverStarted, ThePinnedButtonsCardConnects,
+                TheIconsFollowTheTheme,
             ];
             foreach (var one in cases)
             {
@@ -288,13 +289,40 @@ public static class MenuConnectionsScenario
         Assert.DoesNotContain(menu.Find("web server"), line => line.Row.App?.Connection != null);   // only the pin is left of it
 
         Assert.Equal("Str_Remote_Gone", Open(BarConnections.NumberIn(pin.Id)!));
-        bool unpinned = false;
-        var card = Lay(BarConnections.Refused("Web server", "Str_Remote_Gone", () => { }, BarConnections.Unpin("Str_Launcher_Unpin", () => unpinned = true)));
+        var gone = BarConnections.OfPin(pin, [])!;
+        var card = Lay(menu.RefusedCard(gone, "Str_Remote_Gone"));
         Assert.Equal(["Remote connections", "Unpin from launcher"], Names(card));
         Press(card, "Unpin from launcher");
-        Assert.True(unpinned);
+        Assert.Equal("", Saved(LauncherList.PinsSetting));
+        Assert.Empty(menu.Tiles("LauncherPin"));
+        // One that wasn't pinned, removed while the menu was open: nothing to unpin, and pressing must not pin it.
+        Assert.Equal(["Remote connections"], Names(Lay(menu.RefusedCard(gone, "Str_Remote_Gone"))));
         Assert.Empty(Tabs);
         menu.Leave();
+    }
+
+    // 98SE has a terminal of its own time, and the menu lives as long as the taskbar.
+    private static void TheIconsFollowTheTheme()
+    {
+        Used(Web);
+        var menu = new Menu(center: true);
+        try
+        {
+            var dark = Icon();
+            Assert.Same(IconCache.Art("term_icon", 32), dark);
+            ThemeManager.LoadDict(Theme.SE98, null);
+            menu.Fill();
+            Assert.Same(IconCache.Art("term_icon", 32), Icon());
+            Assert.NotSame(dark, Icon());
+        }
+        finally { ThemeManager.LoadDict(Theme.Dark, Accent.Blue); }
+        menu.Leave();
+
+        System.Windows.Media.ImageSource? Icon()
+        {
+            Views.Pump(400);
+            return MenuBarTabBlendScenario.Descendants<Image>(menu.Tiles("LauncherConnection").Single()).Single().Source;
+        }
     }
 
     // Any program of this account can write a pin.
@@ -384,6 +412,7 @@ public static class MenuConnectionsScenario
         }
 
         internal ContextMenu CardOf(InstalledApp app) => _launcher.CardOf(app);
+        internal ContextMenu RefusedCard(InstalledApp app, string why) => _launcher.RefusedCard(app, why);
 
         internal void Leave() => _launcher.Leave();
     }

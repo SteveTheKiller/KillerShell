@@ -490,9 +490,9 @@ namespace KillerShell.Desktop
 
         private void FindIcon(InstalledApp app, int size, Action<ImageSource?> show)
         {
-            // A connection has the icon of what it opens in.
+            // A connection has the icon of what it opens in, and the terminal has another one in 98SE.
             string target = app.Connection is { } to ? RemoteConnections.Program(to.Kind) : app.Target;
-            var key = (app.Connection == null ? app.Id : target, (int)Math.Round(size * _scale));
+            var key = (app.Connection == null ? app.Id : target + "|" + IconCache.Look, (int)Math.Round(size * _scale));
             if (_found.TryGetValue(key, out var known)) { show(known); return; }
             _icons.Ask(IntPtr.Zero, new TaskApp(app.Id, app.Name, target), key.Item2, icon => Dispatcher.BeginInvoke(new Action(() => show(_found[key] = icon))));
         }
@@ -718,10 +718,16 @@ namespace KillerShell.Desktop
         /// <summary>The menu stays, and a card on what was pressed says why it didn't open.</summary>
         private void Refuse(InstalledApp app, string why)
         {
-            var unpin = BarConnections.Unpin("Str_Launcher_Unpin", () => { _save(LauncherList.PinsSetting, TaskPins.Toggle(_saved(LauncherList.PinsSetting), app.InMenu)); ShowTiles(); });
             var over = Keyboard.FocusedElement is Button tile && _right.IsAncestorOf(tile) ? tile
                 : _list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement ?? _box;
-            CardBuilder.Open(BarConnections.Refused(app.Name, why, () => OpenTool("connections"), unpin), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
+            CardBuilder.Open(RefusedCard(app, why), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
+        }
+
+        internal ContextMenu RefusedCard(InstalledApp app, string why)
+        {
+            bool pinned = TaskPins.Load(_saved(LauncherList.PinsSetting)).Any(pin => pin.Id == app.Id);
+            var unpin = BarConnections.Unpin("Str_Launcher_Unpin", () => { _save(LauncherList.PinsSetting, TaskPins.Toggle(_saved(LauncherList.PinsSetting), app.InMenu)); ShowTiles(); });
+            return BarConnections.Refused(app.Name, why, () => OpenTool("connections"), pinned ? unpin : null);
         }
 
         private RunDialog? _run;

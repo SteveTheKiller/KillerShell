@@ -46,10 +46,13 @@ namespace KillerShell.Desktop
         {
             var next = _next;
             _next = null;
-            next?.Invoke();
+            _first = _before;
+            try { next?.Invoke(); }
+            finally { _first = IntPtr.Zero; }
         }
 
         private Action? _next;
+        private static IntPtr _first;   // had the focus before the card that opens another one, which gives it back there
 
         /// <param name="build">Makes the card. It is given this, for its tiles.</param>
         /// <param name="atEnd">For a button at the far end of the bar: the card ends where the button does.</param>
@@ -58,7 +61,7 @@ namespace KillerShell.Desktop
         {
             if (_open != null) return;
             IntPtr bar = ((HwndSource)PresentationSource.FromVisual(button)).Handle;
-            var opened = _open = new BarCard(DesktopNative.GetForegroundWindow());
+            var opened = _open = new BarCard(_first != IntPtr.Zero ? _first : DesktopNative.GetForegroundWindow());
             var card = build(opened);
             card.PlacementTarget = button;
             Place(card, button, shape, atEnd, along);

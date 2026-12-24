@@ -285,6 +285,8 @@ namespace KillerShell.Desktop
             Place();
         }
 
+        internal void RefreshIcons() => _tasks.RefreshIcons();
+
         private void Take(BarShape shape)
         {
             _shape = shape;

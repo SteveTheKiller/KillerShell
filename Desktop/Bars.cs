@@ -119,6 +119,7 @@ namespace KillerShell.Desktop
                 ThemeManager.Initialize();
                 FilmGrain.Initialize();
                 ThemeManager.Apply(ThemeManager.Current);   // tells what draws itself that the theme changed
+                foreach (var bar in Open) bar.RefreshIcons();   // a pinned server's is another one in 98SE
                 Desks.Redraw();
             }
             ShowBars();
