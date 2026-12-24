@@ -37,7 +37,7 @@
     <sys:String x:Key="Str_Theme_Sepulchre">무덤</sys:String>
     <sys:String x:Key="Str_Theme_Delirium">섬망</sys:String>
     <sys:String x:Key="Str_Theme_Malaise">권태</sys:String>
-    <sys:String x:Key="Str_Theme_TrashPolka">Trash Polka</sys:String>
+    <sys:String x:Key="Str_Theme_TrashPolka">트래시 폴카</sys:String>
 
     <!-- Scope bar -->
     <sys:String x:Key="Str_Lbl_In">위치:</sys:String>
