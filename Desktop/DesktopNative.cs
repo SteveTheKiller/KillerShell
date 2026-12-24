@@ -96,6 +96,9 @@ namespace KillerShell.Desktop
         /// <summary>A key no program knows, so the Windows key held around it counts as part of a shortcut.</summary>
         internal static void PressNothing() => Send((NoKey, true), (NoKey, false));
 
+        /// <summary>Ctrl+V, for the window in front.</summary>
+        internal static void PressPaste() => Send((0x11, true), (0x56, true), (0x56, false), (0x11, false));
+
         /// <summary>Marks the keys sent from here, which KeyHook.cs leaves alone.</summary>
         internal static readonly IntPtr OwnKeys = new(0x4B53);
         private const ushort NoKey = 0xE8;

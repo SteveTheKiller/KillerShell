@@ -336,7 +336,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Fjern alle data</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">Dette sletter alle lagrede innstillinger (tema, språk, skrifttyper, lagrede steder, nylige og økten) og de midlertidige filene som er pakket ut fra arkiver. Dine egne filer berøres ikke. Fortsette?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">Dette sletter alle lagrede innstillinger (tema, språk, skrifttyper, lagrede steder, nylige og økten), utklippsloggen med det som er festet, og de midlertidige filene som er pakket ut fra arkiver. Dine egne filer berøres ikke. Fortsette?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Data fjernet - start KillerShell på nytt for å fullføre fjerningen av alt som fortsatt er i bruk</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  laget av en felttekniker</sys:String>
 
@@ -725,6 +725,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">Midt på skjermen</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fest til appstarteren</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Løsne fra appstarteren</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Utklippslogg</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Søk i det du har kopiert</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell tar vare på det du kopierer. Hvor lenge: {0}. Du kan slå dette av i Innstillinger.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">Vinduet du kom fra, kjører som administrator. Velg en oppføring her, og trykk deretter Ctrl+V der.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Ingenting er kopiert ennå</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Ingen kopier passer</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Tøm alt unntatt det som er festet</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Lim inn som ren tekst</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Kopier som ren tekst</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Fest</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Løsne</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Det er ikke plass til å feste mer. Løsne noe først.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Ta vare på det jeg kopierer</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">Det et program merker som privat, kommer aldri inn. Ikke alle programmer merker passord.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Hvor lenge kopier beholdes</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Til omstart</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 dag</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 dager</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 dager</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Til den tømmes</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Behold også kopier fra Eksternt skrivebord</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">En kopi kan miste det private merket underveis.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Tøm alt, også det som er festet</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Slette alt i utklippsloggen, også det som er festet?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Når du slår dette av, slettes alt i utklippsloggen, også det som er festet. Slå av?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V åpner den.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Et annet program bruker allerede Win+Alt+V. Åpne loggen fra KillerShell-menyen.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Den virker bare mens oppgavelinjen i KillerShell er på.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Organisasjonen din har slått av utklippsloggen.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Klokkestil</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Klokkestørrelse</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Liten</sys:String>

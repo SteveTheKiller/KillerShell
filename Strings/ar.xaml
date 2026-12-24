@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">مسح جميع البيانات</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">يؤدي هذا إلى حذف كل إعداد محفوظ (السمة واللغة والخطوط والأماكن المحفوظة والعناصر الأخيرة والجلسة) والملفات المؤقتة المستخرجة من الأرشيفات. لا تتأثر ملفاتك الخاصة. هل تريد المتابعة؟</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">يؤدي هذا إلى حذف كل إعداد محفوظ (السمة واللغة والخطوط والأماكن المحفوظة والعناصر الأخيرة والجلسة) وسجل الحافظة مع عناصره المثبتة والملفات المؤقتة المستخرجة من الأرشيفات. لا تتأثر ملفاتك الخاصة. هل تريد المتابعة؟</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">تم مسح البيانات، أعد تشغيل KillerShell لإكمال مسح أي شيء ما زال قيد الاستخدام</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  صُنع بواسطة فنّي ميداني</sys:String>
 
@@ -726,6 +726,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">وسط الشاشة</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">تثبيت في المشغّل</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">إزالة التثبيت من المشغّل</sys:String>
+    <sys:String x:Key="Str_Clip_Title">سجل الحافظة</sys:String>
+    <sys:String x:Key="Str_Clip_Search">ابحث في ما نسخته</sys:String>
+    <sys:String x:Key="Str_Clip_First">يحتفظ KillerShell بما تنسخه. المدة: {0}. يمكنك إيقاف ذلك من الإعدادات.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">النافذة التي جئت منها تعمل كمسؤول. اختر عنصرًا هنا، ثم اضغط Ctrl+V هناك.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">لم يُنسخ شيء بعد</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">لا توجد نُسخ مطابقة</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">مسح كل شيء ما عدا المثبت</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">لصق كنص عادي</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">نسخ كنص عادي</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">تثبيت</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">إزالة التثبيت</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">لا مكان لتثبيت عنصر آخر. أزل تثبيت عنصر أولاً.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">الاحتفاظ بما أنسخه</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">ما يضع عليه البرنامج علامة الخصوصية لا يدخل السجل أبدًا. لا تضع كل البرامج هذه العلامة على كلمات المرور.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">مدة الاحتفاظ بالنُسخ</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">حتى إعادة التشغيل</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">يوم واحد</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 أيام</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 يومًا</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">حتى المسح</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">الاحتفاظ بما يُنسخ من سطح المكتب البعيد أيضًا</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">قد تفقد النسخة علامة الخصوصية في الطريق.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">مسح كل شيء بما فيه المثبت</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">هل تريد حذف كل ما في سجل الحافظة، بما فيه العناصر المثبتة؟</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">إيقاف هذا يحذف كل ما في سجل الحافظة، بما فيه العناصر المثبتة. هل تريد إيقافه؟</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">يفتحه Win+Alt+V.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">يستخدم برنامج آخر Win+Alt+V بالفعل. افتح السجل من قائمة KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">يعمل فقط عندما يكون شريط مهام KillerShell ظاهرًا.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">أوقفت مؤسستك سجل الحافظة.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">نمط الساعة</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">حجم الساعة</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">صغير</sys:String>

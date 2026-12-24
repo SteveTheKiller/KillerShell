@@ -336,7 +336,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Limpar todos os dados</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">Isso exclui todas as configurações salvas (tema, idioma, fontes, locais salvos, recentes e a sessão) e os arquivos temporários extraídos de arquivos compactados. Seus próprios arquivos não são afetados. Continuar?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">Isso exclui todas as configurações salvas (tema, idioma, fontes, locais salvos, recentes e a sessão), o histórico da área de transferência com os itens fixados e os arquivos temporários extraídos de arquivos compactados. Seus próprios arquivos não são afetados. Continuar?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Dados limpos - reinicie o KillerShell para concluir a limpeza de qualquer item ainda em uso</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  criado por um técnico de campo</sys:String>
 
@@ -725,6 +725,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">No centro da tela</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Fixar no inicializador</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Desafixar do inicializador</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Histórico da área de transferência</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Pesquisar no que você copiou</sys:String>
+    <sys:String x:Key="Str_Clip_First">O KillerShell guarda o que você copia. Por quanto tempo: {0}. Você pode desativar isso nas Configurações.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">A janela de onde você veio está sendo executada como administrador. Escolha um item aqui e depois pressione Ctrl+V lá.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Nada copiado ainda</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Nenhuma cópia correspondente</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Limpar tudo, menos os fixados</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Colar como texto sem formatação</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Copiar como texto sem formatação</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Fixar</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Desafixar</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Não há espaço para fixar mais um item. Desafixe algo primeiro.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Guardar o que eu copio</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">O que um programa marca como privado nunca entra. Nem todo programa marca as senhas.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Por quanto tempo guardar as cópias</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Até reiniciar</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 dia</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 dias</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 dias</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Até limpar</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Guardar também as cópias da Área de Trabalho Remota</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">Uma cópia pode perder a marca de privada no caminho.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Limpar tudo, inclusive os fixados</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Excluir todo o histórico da área de transferência, inclusive os itens fixados?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Desativar exclui todo o histórico da área de transferência, inclusive os itens fixados. Desativar?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V abre o histórico.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Outro programa já usa Win+Alt+V. Abra o histórico pelo menu do KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Ele só funciona enquanto a barra de tarefas do KillerShell está ativada.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Sua organização desativou o histórico da área de transferência.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Estilo do relógio</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Tamanho do relógio</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Pequeno</sys:String>

@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Hapus semua Data</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">Ini menghapus setiap pengaturan tersimpan (tema, bahasa, font, lokasi tersimpan, item terbaru, dan sesi) serta file sementara hasil ekstraksi arsip. File Anda sendiri tidak disentuh. Lanjutkan?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">Ini menghapus setiap pengaturan tersimpan (tema, bahasa, font, lokasi tersimpan, item terbaru, dan sesi), riwayat papan klip beserta sematannya, serta file sementara hasil ekstraksi arsip. File Anda sendiri tidak disentuh. Lanjutkan?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Data dihapus. Mulai ulang KillerShell untuk menuntaskan penghapusan apa pun yang masih dipakai</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  dibuat oleh seorang teknisi lapangan</sys:String>
 
@@ -726,6 +726,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">Di tengah layar</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Sematkan ke peluncur</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Lepas sematan dari peluncur</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Riwayat papan klip</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Cari yang pernah Anda salin</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell menyimpan yang Anda salin. Berapa lama: {0}. Anda dapat mematikannya di Pengaturan.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">Jendela asal Anda berjalan sebagai administrator. Pilih entri di sini, lalu tekan Ctrl+V di sana.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Belum ada yang disalin</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Tidak ada salinan yang cocok</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Hapus semua kecuali yang disematkan</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Tempel sebagai teks biasa</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Salin sebagai teks biasa</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Sematkan</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Lepas sematan</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Tidak ada tempat untuk sematan lain. Lepas salah satu sematan dahulu.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Simpan yang saya salin</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">Yang ditandai pribadi oleh program tidak pernah masuk. Tidak semua program menandai kata sandi.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Berapa lama salinan disimpan</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Sampai dimulai ulang</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 hari</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 hari</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 hari</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Sampai dihapus</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Simpan juga salinan dari Desktop Jarak Jauh</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">Salinan bisa kehilangan tanda pribadinya di perjalanan.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Hapus semua, termasuk yang disematkan</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Hapus semua isi riwayat papan klip, termasuk yang disematkan?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Mematikannya akan menghapus semua isi riwayat papan klip, termasuk yang disematkan. Matikan?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V membukanya.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Program lain sudah memakai Win+Alt+V. Buka riwayat dari menu KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Ini hanya berfungsi saat bilah tugas KillerShell aktif.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Organisasi Anda telah mematikan riwayat papan klip.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Gaya jam</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Ukuran jam</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Kecil</sys:String>

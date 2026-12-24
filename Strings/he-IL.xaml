@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">ניקוי כל הנתונים</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">הפעולה מוחקת כל הגדרה שמורה (ערכת נושא, שפה, גופנים, מיקומים שמורים, פריטים אחרונים וההפעלה השמורה) ואת הקבצים הזמניים שחולצו מארכיונים. הקבצים שלך לא ייפגעו. להמשיך?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">הפעולה מוחקת כל הגדרה שמורה (ערכת נושא, שפה, גופנים, מיקומים שמורים, פריטים אחרונים וההפעלה השמורה), את היסטוריית הלוח עם הפריטים המוצמדים ואת הקבצים הזמניים שחולצו מארכיונים. הקבצים שלך לא ייפגעו. להמשיך?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">הנתונים נוקו. יש להפעיל מחדש את KillerShell כדי להשלים ניקוי של מה שעדיין בשימוש</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  נבנה על ידי טכנאי שטח</sys:String>
 
@@ -726,6 +726,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">במרכז המסך</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">הצמדה למשגר</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">ביטול ההצמדה למשגר</sys:String>
+    <sys:String x:Key="Str_Clip_Title">היסטוריית הלוח</sys:String>
+    <sys:String x:Key="Str_Clip_Search">חיפוש במה שהעתקת</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell שומר את מה שמעתיקים. לכמה זמן: {0}. אפשר לכבות את זה בהגדרות.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">החלון שממנו הגעת פועל כמנהל. יש לבחור כאן פריט ואז ללחוץ שם על Ctrl+V.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">עדיין לא הועתק דבר</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">אין העתקות מתאימות</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">ניקוי הכול חוץ מהמוצמדים</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">הדבקה כטקסט רגיל</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">העתקה כטקסט רגיל</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">הצמדה</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">ביטול ההצמדה</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">אין מקום להצמדה נוספת. יש לבטל קודם הצמדה של פריט אחר.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">לשמור את מה שאני מעתיק</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">מה שתוכנה מסמנת כפרטי לעולם לא נכנס. לא כל תוכנה מסמנת סיסמאות.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">לכמה זמן לשמור העתקות</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">עד להפעלה מחדש</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">יום אחד</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 ימים</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 ימים</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">עד לניקוי</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">לשמור גם העתקות משולחן עבודה מרוחק</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">העתקה עלולה לאבד בדרך את הסימון הפרטי שלה.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">ניקוי הכול, כולל המוצמדים</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">למחוק את כל היסטוריית הלוח, כולל הפריטים המוצמדים?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">כיבוי מוחק את כל היסטוריית הלוח, כולל הפריטים המוצמדים. לכבות?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V פותח אותה.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">תוכנה אחרת כבר משתמשת ב-Win+Alt+V. אפשר לפתוח את ההיסטוריה מהתפריט של KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">היא פועלת רק כששורת המשימות של KillerShell מופעלת.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">הארגון שלך כיבה את היסטוריית הלוח.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">סגנון השעון</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">גודל השעון</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">קטן</sys:String>

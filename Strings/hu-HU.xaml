@@ -336,7 +336,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Minden adat törlése</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">Ezzel törli az összes mentett beállítást (a témát, a nyelvet, a betűtípusokat, a mentett helyeket, a legutóbbi bejegyzéseket és a munkamenetet), valamint az archívumokból kivont ideiglenes fájlokat. A saját fájljait nem érinti meg. Folytatja?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">Ezzel törli az összes mentett beállítást (a témát, a nyelvet, a betűtípusokat, a mentett helyeket, a legutóbbi bejegyzéseket és a munkamenetet), a vágólapelőzményeket a rögzítettekkel együtt, valamint az archívumokból kivont ideiglenes fájlokat. A saját fájljait nem érinti meg. Folytatja?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Adatok törölve - indítsa újra a KillerShell-t a még használatban lévő elemek törlésének befejezéséhez</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3 |  tereptechnikus építette</sys:String>
 
@@ -725,6 +725,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">A képernyő közepén</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Rögzítés az indítóba</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Rögzítés feloldása az indítóból</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Vágólapelőzmények</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Keresés a másolatok között</sys:String>
+    <sys:String x:Key="Str_Clip_First">A KillerShell megőrzi, amit másol. Meddig: {0}. A Beállításokban kikapcsolhatja.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">Az ablak, ahonnan jött, rendszergazdaként fut. Válasszon itt egy elemet, majd ott nyomja meg a Ctrl+V billentyűket.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Még nincs másolat</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Nincs egyező másolat</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Minden törlése a rögzítettek kivételével</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Beillesztés egyszerű szövegként</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Másolás egyszerű szövegként</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Rögzítés</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Rögzítés feloldása</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Nincs hely több rögzített elemnek. Előbb oldja fel egy másik rögzítését.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Őrizze meg, amit másolok</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">Amit egy program privátnak jelöl, az sosem kerül be. Nem minden program jelöli meg a jelszavakat.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Meddig maradjanak meg a másolatok</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Újraindításig</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 nap</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 nap</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 nap</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Törlésig</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">A Távoli asztalról származó másolatok megőrzése is</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">A másolat útközben elveszítheti a privát jelölését.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Minden törlése, a rögzítettek is</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Törli az összes vágólapelőzményt, a rögzítetteket is?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">A kikapcsolás törli az összes vágólapelőzményt, a rögzítetteket is. Kikapcsolja?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">A Win+Alt+V nyitja meg.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">A Win+Alt+V billentyűket már egy másik program használja. Az előzményeket a KillerShell menüjéből nyithatja meg.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Csak akkor működik, ha a KillerShell tálcája be van kapcsolva.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">A szervezete kikapcsolta a vágólapelőzményeket.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Óra stílusa</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Óra mérete</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Kicsi</sys:String>

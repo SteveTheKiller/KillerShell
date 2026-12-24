@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">تمام ڈیٹا صاف کریں</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">یہ ہر محفوظ شدہ ترتیب (تھیم، زبان، فونٹس، محفوظ مقامات، حالیہ فہرستیں اور سیشن) اور آرکائیوز سے نکالی گئی عارضی فائلیں حذف کر دیتا ہے۔ آپ کی اپنی فائلوں کو ہاتھ نہیں لگایا جاتا۔ جاری رکھیں؟</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">یہ ہر محفوظ شدہ ترتیب (تھیم، زبان، فونٹس، محفوظ مقامات، حالیہ فہرستیں اور سیشن)، پن کردہ سمیت کلپ بورڈ کی سرگزشت اور آرکائیوز سے نکالی گئی عارضی فائلیں حذف کر دیتا ہے۔ آپ کی اپنی فائلوں کو ہاتھ نہیں لگایا جاتا۔ جاری رکھیں؟</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">ڈیٹا صاف ہو گیا، جو کچھ ابھی استعمال میں ہے اسے صاف کرنے کے لیے KillerShell دوبارہ شروع کریں</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  ایک فیلڈ ٹیک کا بنایا ہوا</sys:String>
 
@@ -726,6 +726,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">اسکرین کے بیچ میں</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">لانچر پر پن کریں</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">لانچر سے ان پن کریں</sys:String>
+    <sys:String x:Key="Str_Clip_Title">کلپ بورڈ کی سرگزشت</sys:String>
+    <sys:String x:Key="Str_Clip_Search">جو کچھ کاپی کیا اس میں تلاش کریں</sys:String>
+    <sys:String x:Key="Str_Clip_First">آپ جو کاپی کرتے ہیں KillerShell اسے رکھتا ہے۔ کب تک: {0}۔ اسے ترتیبات میں بند کیا جا سکتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">جس ونڈو سے آپ آئے ہیں وہ ایڈمنسٹریٹر کے طور پر چل رہی ہے۔ یہاں ایک اندراج چنیں، پھر وہاں Ctrl+V دبائیں۔</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">ابھی تک کچھ کاپی نہیں ہوا</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">کوئی ملتی جلتی کاپی نہیں</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">پن کردہ کے سوا سب صاف کریں</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">سادہ متن کے طور پر چسپاں کریں</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">سادہ متن کے طور پر کاپی کریں</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">پن کریں</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">ان پن کریں</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">مزید پن کی جگہ نہیں ہے۔ پہلے کسی چیز کو ان پن کریں۔</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">میں جو کاپی کروں اسے رکھیں</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">جسے کوئی پروگرام نجی نشان زد کرے وہ کبھی اندر نہیں آتا۔ ہر پروگرام پاس ورڈ کو نشان زد نہیں کرتا۔</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">کاپیاں کب تک رکھی جائیں</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">دوبارہ شروع ہونے تک</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 دن</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 دن</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 دن</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">صاف کرنے تک</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">ریموٹ ڈیسک ٹاپ کی کاپیاں بھی رکھیں</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">راستے میں کاپی کا نجی نشان ضائع ہو سکتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">پن کردہ سمیت سب صاف کریں</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">پن کردہ سمیت کلپ بورڈ کی پوری سرگزشت حذف کریں؟</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">اسے بند کرنے سے پن کردہ سمیت کلپ بورڈ کی پوری سرگزشت حذف ہو جاتی ہے۔ بند کریں؟</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V اسے کھولتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">کوئی اور پروگرام پہلے سے Win+Alt+V استعمال کر رہا ہے۔ سرگزشت KillerShell مینو سے کھولیں۔</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">یہ تبھی کام کرتا ہے جب KillerShell ٹاسک بار آن ہو۔</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">آپ کے ادارے نے کلپ بورڈ کی سرگزشت بند کر دی ہے۔</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">گھڑی کا انداز</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">گھڑی کا سائز</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">چھوٹا</sys:String>

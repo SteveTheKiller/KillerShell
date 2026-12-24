@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Clear all Data</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">This deletes every saved setting (theme, language, fonts, saved places, recents and the session) and the temporary files extracted from archives. Your own files are not touched. Continue?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">This deletes every saved setting (theme, language, fonts, saved places, recents and the session), the clipboard history with its pins, and the temporary files extracted from archives. Your own files are not touched. Continue?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Data cleared - restart KillerShell to finish clearing anything still in use</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  built by a field tech</sys:String>
 
@@ -724,6 +724,36 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">Center of the screen</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Pin to launcher</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Unpin from launcher</sys:String>
+    <!-- The clipboard history: its card (Desktop/ClipboardCard.cs) and its part of the Taskbar page (Tools/ClipboardPage.cs) -->
+    <sys:String x:Key="Str_Clip_Title">Clipboard history</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Search what you copied</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell keeps what you copy. How long: {0}. You can turn this off in Settings.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">The window you came from runs as administrator. Choose an entry here, then press Ctrl+V there.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Nothing copied yet</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">No matching copies</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Clear everything except pins</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Paste as plain text</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Copy as plain text</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Pin</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Unpin</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">There's no room for another pin. Unpin something first.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Keep what I copy</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">What a program marks as private never gets in. Not every program marks passwords.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">How long to keep copies</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Until restart</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 day</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 days</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 days</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Until cleared</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Keep copies from Remote Desktop too</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">A copy can lose its private mark on the way.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Clear everything, pins included</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Delete everything in the clipboard history, pins included?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Turning this off deletes everything in the clipboard history, pins included. Turn it off?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V opens it.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Another program already uses Win+Alt+V. Open the history from the KillerShell menu.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">It only works while the KillerShell taskbar is on.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Your organization has turned off clipboard history.</sys:String>
     <!-- The taskbar clock's faces (Desktop/ClockFace.cs) -->
     <sys:String x:Key="Str_Taskbar_ClockStyle">Clock style</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Clock size</sys:String>

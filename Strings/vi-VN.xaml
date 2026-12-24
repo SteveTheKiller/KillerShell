@@ -322,7 +322,7 @@
   <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
   <sys:String x:Key="Str_About_ClearData">Xóa toàn bộ dữ liệu</sys:String>
-  <sys:String x:Key="Str_Dlg_ClearDataMsg">Thao tác này sẽ xóa mọi cài đặt đã lưu, bao gồm giao diện, ngôn ngữ, phông chữ, vị trí đã lưu, mục gần đây và phiên làm việc, cùng các tệp tạm được giải nén từ tệp lưu trữ. Các tệp của bạn sẽ không bị ảnh hưởng. Bạn có muốn tiếp tục không?</sys:String>
+  <sys:String x:Key="Str_Dlg_ClearDataMsg">Thao tác này sẽ xóa mọi cài đặt đã lưu, bao gồm giao diện, ngôn ngữ, phông chữ, vị trí đã lưu, mục gần đây và phiên làm việc, cùng lịch sử bảng tạm với các mục đã ghim và các tệp tạm được giải nén từ tệp lưu trữ. Các tệp của bạn sẽ không bị ảnh hưởng. Bạn có muốn tiếp tục không?</sys:String>
   <sys:String x:Key="Str_Status_DataCleared">Đã xóa dữ liệu. Hãy khởi động lại KillerShell để hoàn tất việc xóa mọi nội dung vẫn đang được sử dụng</sys:String>
   <sys:String x:Key="Str_About_Footer">GPLv3  |  do một kỹ thuật viên hiện trường xây dựng</sys:String>
   <!-- HTML report (exported in the app's current language) -->
@@ -706,6 +706,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">Giữa màn hình</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Ghim vào trình khởi chạy</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Bỏ ghim khỏi trình khởi chạy</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Lịch sử bảng tạm</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Tìm trong những gì bạn đã sao chép</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell giữ lại những gì bạn sao chép. Trong bao lâu: {0}. Bạn có thể tắt trong Cài đặt.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">Cửa sổ trước đó đang chạy với quyền quản trị viên. Hãy chọn một mục ở đây, rồi nhấn Ctrl+V ở đó.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Chưa sao chép gì</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Không có bản sao nào khớp</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Xóa tất cả trừ mục đã ghim</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Dán dạng văn bản thuần</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Sao chép dạng văn bản thuần</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Ghim</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Bỏ ghim</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Không còn chỗ để ghim thêm. Hãy bỏ ghim một mục trước.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Giữ lại những gì tôi sao chép</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">Những gì chương trình đánh dấu riêng tư sẽ không bao giờ được giữ. Không phải chương trình nào cũng đánh dấu mật khẩu.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Giữ bản sao trong bao lâu</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">Đến khi khởi động lại</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 ngày</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 ngày</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 ngày</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">Đến khi xóa</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Giữ cả bản sao từ Máy tính từ xa</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">Bản sao có thể mất dấu riêng tư trên đường truyền.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Xóa tất cả, kể cả mục đã ghim</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Xóa toàn bộ lịch sử bảng tạm, kể cả mục đã ghim?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Tắt tính năng này sẽ xóa toàn bộ lịch sử bảng tạm, kể cả mục đã ghim. Tắt chứ?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Nhấn Win+Alt+V để mở.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Một chương trình khác đã dùng Win+Alt+V. Hãy mở lịch sử từ menu KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Tính năng này chỉ hoạt động khi thanh tác vụ KillerShell đang bật.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Tổ chức của bạn đã tắt lịch sử bảng tạm.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Kiểu đồng hồ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Cỡ đồng hồ</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Nhỏ</sys:String>

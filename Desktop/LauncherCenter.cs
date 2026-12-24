@@ -61,13 +61,7 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The place in the middle of the screen that just holds the tiles.</summary>
-        internal DesktopNative.Rect AroundTiles()
-        {
-            _root.Margin = new Thickness(0);
-            _root.Measure(new Size(KillerSearch.Place(_screen, _scale, 0, _most).Width / _scale, double.PositiveInfinity));
-            (VisualTreeHelper.GetParent(_root) as UIElement)?.InvalidateMeasure();   // so it is measured again for the height it gets
-            return KillerSearch.Place(_screen, _scale, (int)Math.Ceiling(_root.DesiredSize.Height * _scale), _most);
-        }
+        internal DesktopNative.Rect AroundTiles() => KillerSearch.Place(_screen, Scale, HeightAt(KillerSearch.Place(_screen, Scale, 0, _most).Width), _most);
 
         /// <summary>Keeps the open menu the size of what it shows. A list is no use at the height of a row of tiles, so it
         /// grows down from there, and the box being typed in stays where it is.</summary>
@@ -78,7 +72,7 @@ namespace KillerShell.Desktop
             var place = _home;
             if (!AtHome)
             {
-                int high = KillerSearch.Place(_screen, _scale, Math.Max(_home.Height, (int)Math.Round(Lowest * _scale))).Height;
+                int high = KillerSearch.Place(_screen, Scale, Math.Max(_home.Height, (int)Math.Round(Lowest * Scale))).Height;
                 place.Top = Math.Min(_home.Top, _screen.Bottom - high);
                 place.Bottom = place.Top + high;
             }
@@ -88,7 +82,7 @@ namespace KillerShell.Desktop
         /// <summary>Beside the bar the list and the tiles share the menu. In the middle of the screen one of them has it all.</summary>
         private void ShowPanes()
         {
-            bool list = !_center || _allApps || !string.IsNullOrWhiteSpace(_box.Text);
+            bool list = !_center || _allApps || !string.IsNullOrWhiteSpace(Box.Text);
             _listPane.Visibility = list ? Visibility.Visible : Visibility.Collapsed;
             _tilePane.Visibility = !_center || !list ? Visibility.Visible : Visibility.Collapsed;
             _listPane.Width = _center ? double.NaN : ListWidth + 10;   // the margin and edges around the list
@@ -100,17 +94,17 @@ namespace KillerShell.Desktop
         private void ShowAllApps(bool shown)
         {
             _allApps = shown;
-            if (_box.Text.Length > 0) _box.Text = "";   // which shows them
+            if (Box.Text.Length > 0) Box.Text = "";   // which shows them
             else ShowRows();
-            _box.Focus();
+            Box.Focus();
         }
 
         private void ShowCenterRows(string typed, IReadOnlyList<string> recent, bool searching)
         {
             _rows = searching ? [.. KillerSearch.Find(typed, Findable, [.. _tools, .. KillerSearch.Pages(Text, Shell.MainWindow.EnglishText)], Commands(), recent, Text("Str_Run_Tile"), CultureInfo.CurrentCulture).Select(Explained)]
                 : _allApps ? LauncherList.All(_apps.Now, recent, Text("Str_Launcher_Recent")) : [];
-            _list.ItemsSource = _rows.Select(row => new Line(this, row)).ToList();
-            if (_rows.Count > 0) _list.ScrollIntoView(_list.Items[0]);
+            List.ItemsSource = _rows.Select(row => new Line(this, row)).ToList();
+            if (_rows.Count > 0) List.ScrollIntoView(List.Items[0]);
             if (!searching) return;
             Select(0);
             if (_sources.Files != null) _seek.Start();
@@ -144,7 +138,7 @@ namespace KillerShell.Desktop
         private void SeekFiles()
         {
             _seek.Stop();
-            string typed = _box.Text;
+            string typed = Box.Text;
             int asked = _asked;
             Task.Run(() => _sources.Files!(typed)).ContinueWith(found => Dispatcher.BeginInvoke(new Action(() =>
             {
@@ -155,17 +149,17 @@ namespace KillerShell.Desktop
         private void AddFiles(IReadOnlyList<string> files)
         {
             // The rows already there keep their icons and the one that is chosen, unless all there was is the Run box.
-            var known = _list.Items.Cast<Line>().ToList();
-            var chosen = _list.SelectedItem;
+            var known = List.Items.Cast<Line>().ToList();
+            var chosen = List.SelectedItem;
             bool nothing = _rows.Count == 1 && _rows[0].Tool?.Id == "run";
             _rows = KillerSearch.WithFiles(_rows, files, Text("Str_FD_Files"));
-            _list.ItemsSource = _rows.Select(row => known.FirstOrDefault(line => ReferenceEquals(line.Row, row)) ?? new Line(this, row)).ToList();
+            List.ItemsSource = _rows.Select(row => known.FirstOrDefault(line => ReferenceEquals(line.Row, row)) ?? new Line(this, row)).ToList();
             if (nothing) Select(0);
-            else _list.SelectedItem = chosen;
+            else List.SelectedItem = chosen;
         }
 
         private void FindFileIcon(string file, int size, Action<ImageSource?> show)
-            => _icons.AskFile(file, (int)Math.Round(size * _scale), icon => Dispatcher.BeginInvoke(new Action(() => show(icon))));
+            => _icons.AskFile(file, (int)Math.Round(size * Scale), icon => Dispatcher.BeginInvoke(new Action(() => show(icon))));
 
         /// <summary>Looked for ahead of time, so the menu opens with them in it.</summary>
         private void LookForRecentFiles()
@@ -192,7 +186,7 @@ namespace KillerShell.Desktop
                 ("Str_Launcher_RecentFiles", _recentFiles.Count, 1),
             ];
             groups = [.. groups.Where(group => group.Tiles > 0)];
-            double room = KillerSearch.Place(_screen, _scale, 0).Width / _scale - TileEdges;
+            double room = KillerSearch.Place(_screen, Scale, 0).Width / Scale - TileEdges;
             _shares = KillerSearch.Share([.. groups.Select(group => group.Tiles)], [.. groups.Select(group => Math.Max(group.Least, HeadingTiles(group.Heading)))], (int)(room / TileWidth));
             _most = Math.Max(_shares.Sum() * WidestTile, family * TileWidth) + TileEdges;
             _groups = new Grid();
@@ -201,7 +195,7 @@ namespace KillerShell.Desktop
             if (windows.Count == 0) return;
             var group = Group("Str_Launcher_Windows");
             group.Children.Add(Grid(windows.Select(window => PictureTile("LauncherWindow", window.Title,
-                picture => _icons.Ask(window.Handle, window.App, (int)Math.Round(TileIcon * _scale), icon => Dispatcher.BeginInvoke(new Action(() => picture.Source = icon))),
+                picture => _icons.Ask(window.Handle, window.App, (int)Math.Round(TileIcon * Scale), icon => Dispatcher.BeginInvoke(new Action(() => picture.Source = icon))),
                 () => { Dismiss(giveBack: false); WindowControl.Show(window.Handle); }))));
         }
 
@@ -252,10 +246,10 @@ namespace KillerShell.Desktop
         /// <summary>Down goes from the search box to the tiles, and Up from the first row of them back.</summary>
         private bool MoveToTiles(Key key)
         {
-            if (_box.IsKeyboardFocused) return key == Key.Down && _right.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+            if (Box.IsKeyboardFocused) return key == Key.Down && _right.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
             if (key != Key.Up || Keyboard.FocusedElement is not FrameworkElement tile || !_right.IsAncestorOf(tile)) return false;
             if (tile.PredictFocus(FocusNavigationDirection.Up) is { } above && above != tile) return false;
-            return _box.Focus();
+            return Box.Focus();
         }
 
         /// <summary>Enter on a sum copies what it makes and goes back to the window before, to paste it there.</summary>

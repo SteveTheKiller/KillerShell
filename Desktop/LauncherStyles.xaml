@@ -60,6 +60,10 @@
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
                             <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                         </Trigger>
+                        <!-- One that stays on until it is pressed again. -->
+                        <Trigger Property="Tag" Value="on">
+                            <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
+                        </Trigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                         </Trigger>
@@ -123,6 +127,49 @@
         </Style.Triggers>
     </Style>
 
+    <!-- An entry of the clipboard history (ClipboardCard.cs): up to three lines, with its pin and its time beside the first. -->
+    <Style x:Key="ClipRow" TargetType="ListBoxItem" BasedOn="{StaticResource LauncherRow}">
+        <Setter Property="Height" Value="Auto"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Border x:Name="face" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
+                        <Grid>
+                            <Border x:Name="grain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                            <DockPanel Margin="8,8">
+                                <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" Width="20" Margin="0,0,10,0" FontSize="16" LineHeight="16" LineStackingStrategy="BlockLineHeight"
+                                           TextAlignment="Center" Style="{StaticResource LauncherGlyph}" VerticalAlignment="Top"/>
+                                <TextBlock x:Name="when" DockPanel.Dock="Right" Text="{Binding When}" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"
+                                           LineHeight="16" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Top"/>
+                                <!-- Beside its glyph, also when it reads the other way than the program. -->
+                                <TextBlock Text="{Binding Lines}" TextWrapping="{Binding Wrapping}" FlowDirection="{Binding Reads}" MaxHeight="48" FontFamily="{DynamicResource UiFont}" FontSize="12"
+                                           LineHeight="16" LineStackingStrategy="BlockLineHeight" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
+                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="when" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- What a popup is about, beside the wordmark, as Settings has its name (AppSettingsDialog.xaml). -->
+    <Style x:Key="LauncherCaption" TargetType="TextBlock">
+        <Setter Property="Margin" Value="10,0,0,0"/>
+        <Setter Property="FontFamily" Value="{DynamicResource BrandSansFont}"/>
+        <Setter Property="FontSize" Value="18"/>
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
+    </Style>
+
     <Style x:Key="LauncherList" TargetType="ListBox">
         <Setter Property="Focusable" Value="False"/>
         <Setter Property="IsTabStop" Value="False"/>
@@ -139,5 +186,9 @@
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+    </Style>
+
+    <Style x:Key="ClipList" TargetType="ListBox" BasedOn="{StaticResource LauncherList}">
+        <Setter Property="ItemContainerStyle" Value="{StaticResource ClipRow}"/>
     </Style>
 </ResourceDictionary>

@@ -337,7 +337,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">پاک کردن همه داده‌ها</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">این کار همه تنظیمات ذخیره‌شده (زمینه، زبان، قلم‌ها، مکان‌های ذخیره‌شده، موارد اخیر و نشست) و فایل‌های موقتی استخراج‌شده از بایگانی‌ها را حذف می‌کند. فایل‌های خودتان دست نمی‌خورند. ادامه می‌دهید؟</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">این کار همه تنظیمات ذخیره‌شده (زمینه، زبان، قلم‌ها، مکان‌های ذخیره‌شده، موارد اخیر و نشست)، تاریخچه کلیپ‌بورد با سنجاق‌شده‌هایش و فایل‌های موقتی استخراج‌شده از بایگانی‌ها را حذف می‌کند. فایل‌های خودتان دست نمی‌خورند. ادامه می‌دهید؟</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">داده‌ها پاک شد، برای تکمیل پاک‌سازی مواردی که هنوز در حال استفاده‌اند، KillerShell را دوباره راه‌اندازی کنید</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  ساخته‌شده توسط یک تکنسین میدانی</sys:String>
 
@@ -726,6 +726,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">وسط صفحه</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">سنجاق کردن به لانچر</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">برداشتن سنجاق از لانچر</sys:String>
+    <sys:String x:Key="Str_Clip_Title">تاریخچه کلیپ‌بورد</sys:String>
+    <sys:String x:Key="Str_Clip_Search">جستجو در آنچه کپی کرده‌اید</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell آنچه را کپی می‌کنید نگه می‌دارد. مدت: {0}. می‌توانید آن را در تنظیمات خاموش کنید.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">پنجره‌ای که از آن آمده‌اید با دسترسی مدیر اجرا می‌شود. اینجا یک مورد را انتخاب کنید، سپس آنجا Ctrl+V را بزنید.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">هنوز چیزی کپی نشده است</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">کپی مطابقی پیدا نشد</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">پاک کردن همه به‌جز سنجاق‌شده‌ها</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">چسباندن به‌صورت متن ساده</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">کپی به‌صورت متن ساده</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">سنجاق کردن</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">برداشتن سنجاق</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">جایی برای سنجاق دیگری نیست. ابتدا سنجاق موردی را بردارید.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">نگه داشتن آنچه کپی می‌کنم</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">آنچه برنامه‌ای خصوصی علامت بزند هرگز وارد نمی‌شود. همه برنامه‌ها گذرواژه‌ها را علامت نمی‌زنند.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">مدت نگه داشتن کپی‌ها</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">تا راه‌اندازی دوباره</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">۱ روز</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">۷ روز</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">۳۰ روز</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">تا وقتی پاک شود</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">نگه داشتن کپی‌های دسکتاپ راه دور هم</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">ممکن است کپی در راه علامت خصوصی خود را از دست بدهد.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">پاک کردن همه، حتی سنجاق‌شده‌ها</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">همه تاریخچه کلیپ‌بورد، حتی سنجاق‌شده‌ها، حذف شود؟</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">با خاموش کردن آن، همه تاریخچه کلیپ‌بورد، حتی سنجاق‌شده‌ها، حذف می‌شود. خاموش شود؟</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Win+Alt+V آن را باز می‌کند.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">برنامه دیگری از Win+Alt+V استفاده می‌کند. تاریخچه را از منوی KillerShell باز کنید.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">فقط وقتی کار می‌کند که نوار وظیفه KillerShell روشن باشد.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">سازمان شما تاریخچه کلیپ‌بورد را خاموش کرده است.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">سبک ساعت</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">اندازه ساعت</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">کوچک</sys:String>

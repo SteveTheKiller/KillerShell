@@ -336,7 +336,7 @@
     <!-- Clear all Data: the link, its confirm and its result. Kept with the About keys rather than
          split across three sections - one feature, and a translator needs to see them together. -->
     <sys:String x:Key="Str_About_ClearData">Очистити всі дані</sys:String>
-    <sys:String x:Key="Str_Dlg_ClearDataMsg">Це видалить усі збережені налаштування (тему, мову, шрифти, збережені місця, нещодавні елементи та сеанс), а також тимчасові файли, видобуті з архівів. Ваші власні файли не буде зачеплено. Продовжити?</sys:String>
+    <sys:String x:Key="Str_Dlg_ClearDataMsg">Це видалить усі збережені налаштування (тему, мову, шрифти, збережені місця, нещодавні елементи та сеанс), журнал буфера обміну разом із закріпленим, а також тимчасові файли, видобуті з архівів. Ваші власні файли не буде зачеплено. Продовжити?</sys:String>
     <sys:String x:Key="Str_Status_DataCleared">Дані очищено - перезапустіть KillerShell, щоб завершити очищення того, що ще використовується</sys:String>
     <sys:String x:Key="Str_About_Footer">GPLv3  |  створено польовим техніком</sys:String>
 
@@ -725,6 +725,35 @@
     <sys:String x:Key="Str_Taskbar_MenuCenter">У центрі екрана</sys:String>
     <sys:String x:Key="Str_Launcher_Pin">Закріпити в лаунчері</sys:String>
     <sys:String x:Key="Str_Launcher_Unpin">Відкріпити від лаунчера</sys:String>
+    <sys:String x:Key="Str_Clip_Title">Журнал буфера обміну</sys:String>
+    <sys:String x:Key="Str_Clip_Search">Пошук у скопійованому</sys:String>
+    <sys:String x:Key="Str_Clip_First">KillerShell зберігає те, що ви копіюєте. Як довго: {0}. Це можна вимкнути в Параметрах.</sys:String>
+    <sys:String x:Key="Str_Clip_Admin">Вікно, з якого ви прийшли, запущено від імені адміністратора. Виберіть запис тут, а потім натисніть там Ctrl+V.</sys:String>
+    <sys:String x:Key="Str_Clip_Empty">Поки що нічого не скопійовано</sys:String>
+    <sys:String x:Key="Str_Clip_NoMatch">Немає відповідних копій</sys:String>
+    <sys:String x:Key="Str_Clip_Clear">Очистити все, крім закріпленого</sys:String>
+    <sys:String x:Key="Str_Clip_Plain">Вставити як звичайний текст</sys:String>
+    <sys:String x:Key="Str_Clip_CopyPlain">Копіювати як звичайний текст</sys:String>
+    <sys:String x:Key="Str_Clip_Pin">Закріпити</sys:String>
+    <sys:String x:Key="Str_Clip_Unpin">Відкріпити</sys:String>
+    <sys:String x:Key="Str_Clip_NoRoom">Немає місця, щоб закріпити ще один запис. Спершу відкріпіть інший.</sys:String>
+    <sys:String x:Key="Str_Clip_Keep">Зберігати те, що я копіюю</sys:String>
+    <sys:String x:Key="Str_Clip_KeepNote">Те, що програма позначає як приватне, сюди не потрапляє. Не кожна програма позначає паролі.</sys:String>
+    <sys:String x:Key="Str_Clip_HowLong">Як довго зберігати копії</sys:String>
+    <sys:String x:Key="Str_Clip_KeepRestart">До перезапуску</sys:String>
+    <sys:String x:Key="Str_Clip_KeepDay">1 день</sys:String>
+    <sys:String x:Key="Str_Clip_KeepWeek">7 днів</sys:String>
+    <sys:String x:Key="Str_Clip_KeepMonth">30 днів</sys:String>
+    <sys:String x:Key="Str_Clip_KeepCleared">До очищення</sys:String>
+    <sys:String x:Key="Str_Clip_Remote">Зберігати й копії з віддаленого робочого стола</sys:String>
+    <sys:String x:Key="Str_Clip_RemoteNote">Дорогою копія може втратити позначку приватності.</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAll">Очистити все, разом із закріпленим</sys:String>
+    <sys:String x:Key="Str_Clip_ClearAsk">Видалити весь журнал буфера обміну разом із закріпленим?</sys:String>
+    <sys:String x:Key="Str_Clip_OffAsk">Після вимкнення весь журнал буфера обміну буде видалено разом із закріпленим. Вимкнути?</sys:String>
+    <sys:String x:Key="Str_Clip_Keys">Його відкриває Win+Alt+V.</sys:String>
+    <sys:String x:Key="Str_Clip_KeysTaken">Win+Alt+V уже використовує інша програма. Відкрийте журнал із меню KillerShell.</sys:String>
+    <sys:String x:Key="Str_Clip_NeedsBar">Він працює, лише коли панель завдань KillerShell увімкнена.</sys:String>
+    <sys:String x:Key="Str_Clip_Policy">Ваша організація вимкнула журнал буфера обміну.</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockStyle">Стиль годинника</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSize">Розмір годинника</sys:String>
     <sys:String x:Key="Str_Taskbar_ClockSmall">Малий</sys:String>
