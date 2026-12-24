@@ -201,6 +201,8 @@
          these are framework references, NOT packages, so the app keeps its zero-dependency
          single-exe build. ZipFile/ZipArchive live in the .FileSystem assembly; the streams
          live in the other. -->
+    <!-- Windows' own encryption for an account, for the clipboard history (Services/ClipFiles.cs). -->
+    <Reference Include="System.Security" />
     <Reference Include="System.IO.Compression" />
     <Reference Include="System.IO.Compression.FileSystem" />
   </ItemGroup>
