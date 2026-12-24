@@ -140,6 +140,15 @@ namespace KillerShell.Tests.Terminal
                     Assert.Equal("clipboard", menu.Find("clipboard").First().Row.Tool?.Id);
                     Assert.Equal("clipboard", menu.Find("copied").First().Row.Tool?.Id);
                     opened.Clear();
+
+                    // Its tooltip says which keys open it too: the ones Windows gave, or Win+V once that was asked for.
+                    foreach (var (given, winV, keys) in new[] { ("1", "0", " (Win+Alt+V)"), ("0", "0", ""), ("0", "1", " (Win+V)"), ("1", "1", " (Win+V)") })
+                    {
+                        MenuConnectionsScenario.Set(BarShortcut.Clipboard.Setting, given);
+                        MenuConnectionsScenario.Set(ClipSettings.WinVSetting, winV);
+                        menu.Fill();
+                        Assert.Equal(("Clipboard history" + keys, "Clipboard history"), (button.ToolTip, AutomationProperties.GetName(button)));
+                    }
                     menu.Leave();
                 }
 

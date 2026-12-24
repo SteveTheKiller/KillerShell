@@ -748,6 +748,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Até limpar</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Guardar também as cópias da Área de Trabalho Remota</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Uma cópia pode perder a marca de privada no caminho.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Abrir o histórico da área de transferência com Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Com isto desativado, e em janelas executadas como administrador, Win+V abre o histórico do próprio Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Limpar tudo, inclusive os fixados</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Excluir todo o histórico da área de transferência, inclusive os itens fixados?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Desativar exclui todo o histórico da área de transferência, inclusive os itens fixados. Desativar?</sys:String>

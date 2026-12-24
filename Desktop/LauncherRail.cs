@@ -65,7 +65,10 @@ namespace KillerShell.Desktop
                 AutomationProperties.SetName(button, (string)button.ToolTip);
             }
             _rail.Children[0].Visibility = Places().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (_clipboard != null) _clipboard.Visibility = _tools.Any(tool => tool.Id == ClipboardTool) ? Visibility.Visible : Visibility.Collapsed;
+            if (_clipboard == null) return;
+            _clipboard.Visibility = _tools.Any(tool => tool.Id == ClipboardTool) ? Visibility.Visible : Visibility.Collapsed;
+            if (_saved(ClipSettings.WinVSetting) == "1") _clipboard.ToolTip += " (Win+V)";
+            else if (_saved(BarShortcut.Clipboard.Setting) != "0") _clipboard.ToolTip += " (Win+Alt+V)";
         }
 
         /// <summary>The windows' tooltips end with a shortcut in parentheses that does nothing in this menu.</summary>

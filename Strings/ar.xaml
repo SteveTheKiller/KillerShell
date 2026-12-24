@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">حتى المسح</sys:String>
     <sys:String x:Key="Str_Clip_Remote">الاحتفاظ بما يُنسخ من سطح المكتب البعيد أيضًا</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">قد تفقد النسخة علامة الخصوصية في الطريق.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">فتح سجل الحافظة باستخدام Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">عند إيقاف هذا، وفي النوافذ التي تعمل كمسؤول، يفتح Win+V سجل Windows نفسه.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">مسح كل شيء بما فيه المثبت</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">هل تريد حذف كل ما في سجل الحافظة، بما فيه العناصر المثبتة؟</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">إيقاف هذا يحذف كل ما في سجل الحافظة، بما فيه العناصر المثبتة. هل تريد إيقافه؟</sys:String>

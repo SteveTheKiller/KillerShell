@@ -748,6 +748,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Til den tømmes</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Behold også kopier fra Eksternt skrivebord</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">En kopi kan miste det private merket underveis.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Åpne utklippsloggen med Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Når dette er av, og i vinduer som kjører som administrator, åpner Win+V loggen til Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Tøm alt, også det som er festet</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Slette alt i utklippsloggen, også det som er festet?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Når du slår dette av, slettes alt i utklippsloggen, også det som er festet. Slå av?</sys:String>

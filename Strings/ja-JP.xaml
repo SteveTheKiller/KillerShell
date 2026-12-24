@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">消去するまで</sys:String>
     <sys:String x:Key="Str_Clip_Remote">リモート デスクトップからのコピーも保存する</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">途中で非公開の印が失われることがあります。</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Win+V でクリップボードの履歴を開く</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">オフのときと、管理者として実行されているウィンドウでは、Win+V で Windows 自体の履歴が開きます。</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">ピン留めも含めてすべて消去</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">ピン留めも含めて、クリップボードの履歴をすべて削除しますか?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">オフにすると、ピン留めも含めてクリップボードの履歴がすべて削除されます。オフにしますか?</sys:String>

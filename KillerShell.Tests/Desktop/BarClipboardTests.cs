@@ -43,13 +43,14 @@ public sealed class BarClipboardTests : IDisposable
     private Func<IClipboardHeld, Action?>? _look;   // while it is listened to
     private int _listened;
     private DateTime _now = new(2026, 12, 24, 9, 0, 0, DateTimeKind.Utc);
+    private bool _allowed = true;
 
     public void Dispose()
     {
         if (Directory.Exists(_folder)) Directory.Delete(_folder, recursive: true);
     }
 
-    private ClipSettings Settings => new(name => _settings.TryGetValue(name, out var value) ? value : null, () => true);
+    private ClipSettings Settings => new(name => _settings.TryGetValue(name, out var value) ? value : null, () => _allowed);
 
     private BarClipboard Start()
     {
@@ -140,6 +141,21 @@ public sealed class BarClipboardTests : IDisposable
         Assert.NotNull(clipboard.Opener);
         Copy("two");
         Assert.Equal(["two"], Texts(clipboard));
+    }
+
+    [Theory]
+    [InlineData(null, null, true, false)]   // as it comes: Win+V is Windows'
+    [InlineData("0", null, true, false)]
+    [InlineData("1", null, true, true)]
+    [InlineData("1", "0", true, false)]   // nothing here would open, so Windows' own does
+    [InlineData("1", null, false, false)]
+    public void WinAndVAreTakenOnlyForAHistoryThatOpens(string? winV, string? history, bool allowed, bool taken)
+    {
+        if (winV != null) _settings[ClipSettings.WinVSetting] = winV;
+        if (history != null) _settings[ClipSettings.Setting] = history;
+        _allowed = allowed;
+        using var clipboard = Start();
+        Assert.Equal(taken, clipboard.TakesWinV);
     }
 
     // Turned off and on again within a moment, or cleared in Settings: no setting says so.

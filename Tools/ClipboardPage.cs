@@ -16,7 +16,7 @@ namespace KillerShell.Tools
 
         private const double Grayed = 0.4;   // as the buttons gray
 
-        private readonly CheckBox _on, _remote;
+        private readonly CheckBox _on, _winV, _remote;
         private readonly ComboBox _keep;
         private readonly PcRow _policy = Named(new PcRow(0xE72E, "MutedTextBrush"), "Str_Clip_Policy"), _needsBar = Named(new PcRow(0xE946, "PrimaryBrush"), "Str_Clip_NeedsBar"), _keys = new(0xE765);
         private readonly StackPanel _more;
@@ -30,10 +30,11 @@ namespace KillerShell.Tools
                 if (on || Agreed(Loc("Str_Clip_OffAsk"), "Str_Btn_Yes")) Change(store => store.Turn(on));            });
             _keep = Box<ClipKeep>("ClipboardKeep", keep => Change(store => store.KeepFor(keep)));
             _remote = SwitchRow("ClipboardRemote", "Str_Clip_Remote", on => Change(store => store.TakeRemote(on)));
+            _winV = SwitchRow("ClipboardWinV", "Str_Clip_WinV", on => Change(store => store.TakeWinV(on)));
             var howLong = Set(0xE81C, "Str_Clip_HowLong", _keep);
-            var remoteNote = Under("Str_Clip_RemoteNote");
-            _gray = [howLong.Glyph, howLong.Title, _remote, remoteNote];
-            _more = Stack(_keys, howLong, _remote, remoteNote, Buttons(Action("ClipboardClearAll", "Str_Clip_ClearAll", 0xE74D, () =>
+            TextBlock remoteNote = Under("Str_Clip_RemoteNote"), winVNote = Under("Str_Clip_WinVNote");
+            _gray = [_winV, winVNote, howLong.Glyph, howLong.Title, _remote, remoteNote];
+            _more = Stack(_keys, _winV, winVNote, howLong, _remote, remoteNote, Buttons(Action("ClipboardClearAll", "Str_Clip_ClearAll", 0xE74D, () =>
             {
                 if (Agreed(Loc("Str_Clip_ClearAsk"), "Str_Btn_Delete")) Change(store => store.Clear());
             })));
@@ -63,6 +64,7 @@ namespace KillerShell.Tools
             _keys.Title.SetResourceReference(TextBlock.TextProperty, state.ShortcutWorks ? "Str_Clip_Keys" : "Str_Clip_KeysTaken");
             _keys.Glyph.Show(state.ShortcutWorks ? 0xE765 : 0xE7BA, state.ShortcutWorks ? "TextBrush" : "WarnBrush");
             Fill(_keep, Enum.GetValues(typeof(ClipKeep)).Cast<ClipKeep>().Select(keep => (Loc(ClipboardCard.KeyOf(keep)), (object)keep)), state.Keep);
+            Put(_winV, state.WinV);
             Put(_remote, state.Remote);
         }
 

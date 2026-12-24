@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">지울 때까지</sys:String>
     <sys:String x:Key="Str_Clip_Remote">원격 데스크톱에서 복사한 내용도 보관</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">전달되는 도중에 비공개 표시가 사라질 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Win+V로 클립보드 기록 열기</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">꺼져 있을 때와 관리자 권한으로 실행 중인 창에서는 Win+V가 Windows 자체 기록을 엽니다.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">고정된 항목까지 모두 지우기</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">고정된 항목을 포함해 클립보드 기록을 모두 삭제하시겠습니까?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">끄면 고정된 항목을 포함해 클립보드 기록이 모두 삭제됩니다. 끄시겠습니까?</sys:String>

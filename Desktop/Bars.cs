@@ -50,6 +50,7 @@ namespace KillerShell.Desktop
                 else if (answer == KeyAnswer.Menu) ToggleMenu();
                 else if (answer == KeyAnswer.Files) Launcher.StartTool("newwindow");
                 else if (answer == KeyAnswer.Terminal) Launcher.StartTool("terminal");
+                else if (answer == KeyAnswer.Clipboard) _clipboard.Opener?.Invoke(Here(), default);
                 else _switcher?.Press(answer);
             })));
 
@@ -92,7 +93,7 @@ namespace KillerShell.Desktop
         {
             BarOrder.Stop();
             Desks.StopListening();
-            _keys.Listen(false, false, false, false, false);
+            _keys.Listen(false, false, false, false, false, false);
             _windows.Dispose();
             _clipboard.Dispose();   // last, because it waits for what is still to be written
         }
@@ -176,7 +177,7 @@ namespace KillerShell.Desktop
             foreach (var bar in Open) bar.ShowKeys(menuKey);
             bool altTab = Switcher.LookOf(App.GetSetting(SwitchKeys.AltTabSetting)) != null, winTab = Switcher.LookOf(App.GetSetting(SwitchKeys.WinTabSetting)) != null;
             if (altTab || winTab) _switcher ??= new Switcher(_windows, _icons, App.GetSetting);   // made ahead of the first press
-            _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1", App.GetSetting(WinKeys.AppsSetting) == "1", altTab, winTab);
+            _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1", App.GetSetting(WinKeys.AppsSetting) == "1", _clipboard.TakesWinV, altTab, winTab);
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
             _pins = BarConnections.Today(TaskPins.Load(App.GetSetting(TaskPins.Setting)), App.GetSetting);

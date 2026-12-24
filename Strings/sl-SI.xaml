@@ -691,6 +691,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Do čiščenja</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Hrani tudi kopije iz oddaljenega namizja</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Kopija lahko na poti izgubi oznako zasebnosti.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Odpri zgodovino odložišča s tipkama Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Ko je to izklopljeno, in v oknih, ki se izvajajo kot skrbnik, Win+V odpre zgodovino sistema Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Počisti vse, tudi pripeto</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Izbrišem vso zgodovino odložišča, tudi pripete vnose?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Izklop izbriše vso zgodovino odložišča, tudi pripete vnose. Izklopim?</sys:String>

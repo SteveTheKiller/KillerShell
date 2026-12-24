@@ -10,7 +10,7 @@ public sealed class WinKeysTests
 {
     private static readonly Dictionary<string, int> Keys = new()
     {
-        ["LWin"] = 0x5B, ["RWin"] = 0x5C, ["R"] = 0x52, ["L"] = 0x4C, ["Ctrl"] = 0xA2, ["Shift"] = 0xA0, ["Alt"] = 0xA4, ["E"] = 0x45, ["Enter"] = 0x0D,
+        ["LWin"] = 0x5B, ["RWin"] = 0x5C, ["R"] = 0x52, ["L"] = 0x4C, ["Ctrl"] = 0xA2, ["Shift"] = 0xA0, ["Alt"] = 0xA4, ["E"] = 0x45, ["Enter"] = 0x0D, ["V"] = 0x56,
     };
 
     private readonly HashSet<int> _down = [];
@@ -68,6 +68,24 @@ public sealed class WinKeysTests
 
     [Fact]
     public void WinAndEStayWithWindowsUntilAskedFor() => Assert.Equal("Pass Pass Pass Pass", Type("+LWin +E -E -LWin"));
+
+    [Theory]
+    [InlineData("+LWin +V -V -LWin", "Pass Clipboard Swallow Pass")]
+    [InlineData("+RWin +V +V +V -V -RWin", "Pass Clipboard Swallow Swallow Swallow Pass")]   // held down, it opens once
+    [InlineData("+LWin +V -LWin +V -V", "Pass Clipboard Pass Swallow Swallow")]   // and types no v into the search box
+    [InlineData("+LWin +V -V +V -V -LWin", "Pass Clipboard Swallow Clipboard Swallow Pass")]
+    [InlineData("+LWin +Alt +V -V -Alt -LWin", "Pass Pass Pass Pass Pass Pass")]   // the shortcut it always has
+    [InlineData("+Ctrl +LWin +V -V -LWin -Ctrl", "Pass Pass Pass Pass Pass Pass")]
+    [InlineData("+LWin +Shift +V -V -Shift -LWin", "Pass Pass Pass Pass Pass Pass")]
+    [InlineData("+Ctrl +V -V -Ctrl +V -V", "Pass Pass Pass Pass Pass Pass")]
+    public void WinAndVOpenTheClipboardHistory(string moves, string answers)
+    {
+        _keys.Clipboard = true;
+        Assert.Equal(answers, Type(moves));
+    }
+
+    [Fact]
+    public void WinAndVStayWithWindowsUntilAskedFor() => Assert.Equal("Pass Pass Pass Pass", Type("+LWin +V -V -LWin"));
 
     [Fact]
     public void WhatHappenedOnTheLockScreenIsForgotten()

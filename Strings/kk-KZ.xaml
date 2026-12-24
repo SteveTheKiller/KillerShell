@@ -732,6 +732,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Тазалағанға дейін</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Қашықтағы жұмыс үстелінен көшірілгенді де сақтау</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Көшірме жолда жеке белгісін жоғалтуы мүмкін.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Алмасу буферінің журналын Win+V арқылы ашу</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Бұл өшірулі кезде және әкімші ретінде жұмыс істейтін терезелерде Win+V Windows жүйесінің өз журналын ашады.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Бекітілгендерімен бірге бәрін тазалау</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Алмасу буферінің журналын бекітілгендерімен бірге түгел жою керек пе?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Өшірсеңіз, алмасу буферінің журналы бекітілгендерімен бірге түгел жойылады. Өшіру керек пе?</sys:String>

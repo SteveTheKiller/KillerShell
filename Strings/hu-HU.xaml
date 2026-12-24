@@ -748,6 +748,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Törlésig</sys:String>
     <sys:String x:Key="Str_Clip_Remote">A Távoli asztalról származó másolatok megőrzése is</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">A másolat útközben elveszítheti a privát jelölését.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">A vágólapelőzmények megnyitása a Win+V billentyűkkel</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Ha ez ki van kapcsolva, valamint a rendszergazdaként futó ablakokban, a Win+V a Windows saját előzményeit nyitja meg.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Minden törlése, a rögzítettek is</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Törli az összes vágólapelőzményt, a rögzítetteket is?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">A kikapcsolás törli az összes vágólapelőzményt, a rögzítetteket is. Kikapcsolja?</sys:String>

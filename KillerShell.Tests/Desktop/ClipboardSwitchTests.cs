@@ -95,7 +95,7 @@ public sealed class ClipboardSwitchTests : IDisposable
     [Fact]
     public void ItSaysHowThingsStand()
     {
-        Assert.Equal(new ClipboardState(Allowed: true, On: true, ClipKeep.Week, Remote: false, BarIsOn: false, ShortcutWorks: false), Made.Read());
+        Assert.Equal(new ClipboardState(Allowed: true, On: true, ClipKeep.Week, Remote: false, WinV: false, BarIsOn: false, ShortcutWorks: false), Made.Read());
         _barRuns = true;
         Assert.True(Made.Read() is { BarIsOn: true, ShortcutWorks: true });
         Made.TakeRemote(true);
@@ -103,6 +103,10 @@ public sealed class ClipboardSwitchTests : IDisposable
         Assert.True(Made.Read() is { Remote: true, Keep: ClipKeep.Cleared });
         Made.TakeRemote(false);
         Assert.False(Made.Read().Remote);
+        Made.TakeWinV(true);
+        Assert.True(Settings.WinV && Made.Read() is { WinV: true, ShortcutWorks: true });
+        Made.TakeWinV(false);
+        Assert.False(Made.Read().WinV);
         _allowed = false;
         Assert.True(Made.Read() is { Allowed: false, On: false, ShortcutWorks: false });
     }
@@ -112,6 +116,6 @@ public sealed class ClipboardSwitchTests : IDisposable
     public void ClearAllDataLeavesItOff()
     {
         Assert.True(App.SurvivesClearAllData(ClipSettings.Setting));
-        foreach (string other in new[] { ClipSettings.KeepSetting, ClipSettings.RemoteSetting, ClipboardCard.SeenSetting }) Assert.False(App.SurvivesClearAllData(other));
+        foreach (string other in new[] { ClipSettings.KeepSetting, ClipSettings.RemoteSetting, ClipSettings.WinVSetting, ClipboardCard.SeenSetting }) Assert.False(App.SurvivesClearAllData(other));
     }
 }

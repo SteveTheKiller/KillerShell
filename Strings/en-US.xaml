@@ -748,6 +748,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Until cleared</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Keep copies from Remote Desktop too</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">A copy can lose its private mark on the way.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Open clipboard history with Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">When this is off, and in windows that run as administrator, Win+V opens Windows' own history.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Clear everything, pins included</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Delete everything in the clipboard history, pins included?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Turning this off deletes everything in the clipboard history, pins included. Turn it off?</sys:String>

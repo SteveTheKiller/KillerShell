@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">صاف کرنے تک</sys:String>
     <sys:String x:Key="Str_Clip_Remote">ریموٹ ڈیسک ٹاپ کی کاپیاں بھی رکھیں</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">راستے میں کاپی کا نجی نشان ضائع ہو سکتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Win+V سے کلپ بورڈ کی سرگزشت کھولیں</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">جب یہ بند ہو، اور ایڈمنسٹریٹر کے طور پر چلنے والی ونڈو میں، Win+V خود Windows کی سرگزشت کھولتا ہے۔</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">پن کردہ سمیت سب صاف کریں</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">پن کردہ سمیت کلپ بورڈ کی پوری سرگزشت حذف کریں؟</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">اسے بند کرنے سے پن کردہ سمیت کلپ بورڈ کی پوری سرگزشت حذف ہو جاتی ہے۔ بند کریں؟</sys:String>

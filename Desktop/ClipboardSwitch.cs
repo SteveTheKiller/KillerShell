@@ -5,9 +5,10 @@ namespace KillerShell.Desktop
 {
     /// <summary>How the clipboard history stands, as Settings shows it.</summary>
     /// <param name="Allowed">False when a company's policy has turned it off.</param>
+    /// <param name="WinV">Win+V is to open it, in place of Windows' own.</param>
     /// <param name="BarIsOn">It only takes copies in while the KillerShell taskbar is on.</param>
     /// <param name="ShortcutWorks">Win+Alt+V opens it, and isn't another program's.</param>
-    internal sealed record ClipboardState(bool Allowed, bool On, ClipKeep Keep, bool Remote, bool BarIsOn, bool ShortcutWorks);
+    internal sealed record ClipboardState(bool Allowed, bool On, ClipKeep Keep, bool Remote, bool WinV, bool BarIsOn, bool ShortcutWorks);
 
     /// <summary>What Settings can do about the clipboard history.</summary>
     internal interface IClipboardStore
@@ -16,6 +17,7 @@ namespace KillerShell.Desktop
         void Turn(bool on);
         void KeepFor(ClipKeep keep);
         void TakeRemote(bool on);
+        void TakeWinV(bool on);
         void Clear();
     }
 
@@ -37,7 +39,7 @@ namespace KillerShell.Desktop
         public ClipboardState Read()
         {
             bool on = settings.On, isOn = bar.IsOn();
-            return new(settings.Allowed, on, settings.Keep, settings.Remote, isOn, on && bar.ShortcutWorks(bar.Runs()));
+            return new(settings.Allowed, on, settings.Keep, settings.Remote, settings.WinV, isOn, on && bar.ShortcutWorks(bar.Runs()));
         }
 
         public void Turn(bool on)
@@ -53,6 +55,9 @@ namespace KillerShell.Desktop
         }
 
         public void TakeRemote(bool on) => save(ClipSettings.RemoteSetting, on ? "1" : "0");
+
+        /// <summary>The taskbar follows it, as it does every setting.</summary>
+        public void TakeWinV(bool on) => save(ClipSettings.WinVSetting, on ? "1" : "0");
 
         /// <summary>Deletes everything, pins included. The taskbar comes last, or it could write again what was just deleted.</summary>
         public void Clear()

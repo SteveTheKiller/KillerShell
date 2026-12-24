@@ -18,11 +18,15 @@ namespace KillerShell.Services
         /// <summary>"1" lets in what comes over Remote Desktop.</summary>
         internal const string RemoteSetting = "ClipboardRemote";
 
+        /// <summary>"1" takes Win+V, which opens Windows' own history otherwise.</summary>
+        internal const string WinVSetting = "ClipboardWinV";
+
         internal static ClipSettings Account { get; } = new(App.GetSetting, PolicyAllows);
 
         internal bool Allowed => allowed();
         internal bool On => saved(Setting) != "0" && allowed();
         internal bool Remote => saved(RemoteSetting) == "1";
+        internal bool WinV => saved(WinVSetting) == "1";
         internal ClipKeep Keep => KeepOf(saved(KeepSetting));
 
         internal static ClipKeep KeepOf(string? value) => value switch

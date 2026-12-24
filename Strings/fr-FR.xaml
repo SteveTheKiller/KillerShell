@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Jusqu'à l'effacement</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Garder aussi les copies venant de Bureau à distance</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Une copie peut perdre sa marque privée en chemin.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Ouvrir l'historique du presse-papiers avec Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Si cette option est désactivée, et dans les fenêtres exécutées en tant qu'administrateur, Win+V ouvre l'historique de Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Tout effacer, éléments épinglés compris</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Supprimer tout l'historique du presse-papiers, éléments épinglés compris ?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">La désactivation supprime tout l'historique du presse-papiers, éléments épinglés compris. Désactiver ?</sys:String>

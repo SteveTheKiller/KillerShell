@@ -730,6 +730,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Fino alla cancellazione</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Conserva anche le copie da Desktop remoto</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Una copia può perdere per strada il contrassegno di privata.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Apri la cronologia degli appunti con Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Quando è disattivato, e nelle finestre in esecuzione come amministratore, Win+V apre la cronologia di Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Cancella tutto, voci fissate comprese</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Eliminare tutta la cronologia degli appunti, voci fissate comprese?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Disattivandola si elimina tutta la cronologia degli appunti, voci fissate comprese. Disattivarla?</sys:String>

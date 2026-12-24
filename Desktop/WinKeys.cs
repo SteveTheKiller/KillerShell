@@ -16,6 +16,8 @@ namespace KillerShell.Desktop
         Run,
         /// <summary>Win+E and Win+Enter.</summary>
         Files, Terminal,
+        /// <summary>Win+V.</summary>
+        Clipboard,
         /// <summary>Win+Tab.</summary>
         Tasks,
         /// <summary>Alt+Tab, and Shift+Alt+Tab.</summary>
@@ -33,7 +35,7 @@ namespace KillerShell.Desktop
     internal sealed class WinKeys(Func<int, bool> isDown)
     {
         internal const string MenuSetting = "TaskbarWinKey", RunSetting = "TaskbarWinR", AppsSetting = "TaskbarWinApps";
-        private const int LeftWin = 0x5B, RightWin = 0x5C, R = 0x52, E = 0x45, Enter = 0x0D;
+        private const int LeftWin = 0x5B, RightWin = 0x5C, R = 0x52, E = 0x45, Enter = 0x0D, V = 0x56;
         private static readonly int[] Modifiers = [0xA0, 0xA1, 0xA2, 0xA3, 0xA4, 0xA5];   // Shift, Ctrl and Alt, left and right
 
         private bool _alone;
@@ -42,6 +44,7 @@ namespace KillerShell.Desktop
         internal bool Menu { get; set; }
         internal bool Run { get; set; }
         internal bool Apps { get; set; }
+        internal bool Clipboard { get; set; }
 
         private bool WinIsDown => isDown(LeftWin) || isDown(RightWin);
         private bool OthersAreDown => Modifiers.Any(isDown);
@@ -59,7 +62,7 @@ namespace KillerShell.Desktop
             if (_taken.Contains(key)) return KeyAnswer.Swallow;   // still held, whether or not the Windows key is
             var answer = key switch
             {
-                R when Run => KeyAnswer.Run, E when Apps => KeyAnswer.Files, Enter when Apps => KeyAnswer.Terminal, _ => KeyAnswer.Pass,
+                R when Run => KeyAnswer.Run, E when Apps => KeyAnswer.Files, Enter when Apps => KeyAnswer.Terminal, V when Clipboard => KeyAnswer.Clipboard, _ => KeyAnswer.Pass,
             };
             if (answer == KeyAnswer.Pass || !WinIsDown || OthersAreDown) return KeyAnswer.Pass;
             _taken.Add(key);

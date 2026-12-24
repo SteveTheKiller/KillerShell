@@ -28,14 +28,15 @@ namespace KillerShell.Desktop
             _callback = Hear;
         }
 
-        internal void Listen(bool menu, bool run, bool apps, bool altTab, bool winTab)
+        internal void Listen(bool menu, bool run, bool apps, bool clipboard, bool altTab, bool winTab)
         {
             _keys.Menu = menu;
             _keys.Run = run;
             _keys.Apps = apps;
+            _keys.Clipboard = clipboard;
             _switch.AltTab = altTab;
             _switch.WinTab = winTab;
-            if (menu || run || apps || altTab || winTab) Start();
+            if (menu || run || apps || clipboard || altTab || winTab) Start();
             else Stop();
         }
 
@@ -76,7 +77,7 @@ namespace KillerShell.Desktop
             // Windows opens Start for a Windows key that had no other key in between, and a program its menu bar for such
             // an Alt, so they get one that means nothing.
             if (answer == KeyAnswer.Menu) DesktopNative.ReleaseWindowsKeyQuietly((ushort)move.Key);
-            else if (answer is KeyAnswer.Run or KeyAnswer.Files or KeyAnswer.Terminal or KeyAnswer.Tasks or KeyAnswer.Next or KeyAnswer.Back) DesktopNative.PressNothing();
+            else if (answer is KeyAnswer.Run or KeyAnswer.Files or KeyAnswer.Terminal or KeyAnswer.Clipboard or KeyAnswer.Tasks or KeyAnswer.Next or KeyAnswer.Back) DesktopNative.PressNothing();
             if (answer != KeyAnswer.Swallow) _pressed(answer);
             return new IntPtr(1);
         }

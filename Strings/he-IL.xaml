@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">עד לניקוי</sys:String>
     <sys:String x:Key="Str_Clip_Remote">לשמור גם העתקות משולחן עבודה מרוחק</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">העתקה עלולה לאבד בדרך את הסימון הפרטי שלה.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">פתיחת היסטוריית הלוח באמצעות Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">כשזה כבוי, ובחלונות שפועלים כמנהל, Win+V פותח את ההיסטוריה של Windows עצמו.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">ניקוי הכול, כולל המוצמדים</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">למחוק את כל היסטוריית הלוח, כולל הפריטים המוצמדים?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">כיבוי מוחק את כל היסטוריית הלוח, כולל הפריטים המוצמדים. לכבות?</sys:String>

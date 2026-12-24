@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">না মোছা পর্যন্ত</sys:String>
     <sys:String x:Key="Str_Clip_Remote">রিমোট ডেস্কটপের কপিও রাখুন</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">পথে কোনো কপি তার ব্যক্তিগত চিহ্ন হারাতে পারে।</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Win+V দিয়ে ক্লিপবোর্ডের ইতিহাস খুলুন</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">এটি বন্ধ থাকলে, এবং অ্যাডমিনিস্ট্রেটর হিসেবে চলা উইন্ডোতে, Win+V Windows-এর নিজের ইতিহাস খোলে।</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">পিন করাগুলোসহ সব মুছুন</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">পিন করাগুলোসহ ক্লিপবোর্ডের ইতিহাসের সবকিছু মুছবেন?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">এটি বন্ধ করলে পিন করাগুলোসহ ক্লিপবোর্ডের ইতিহাসের সবকিছু মুছে যায়। বন্ধ করবেন?</sys:String>

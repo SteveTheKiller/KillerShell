@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">تا وقتی پاک شود</sys:String>
     <sys:String x:Key="Str_Clip_Remote">نگه داشتن کپی‌های دسکتاپ راه دور هم</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">ممکن است کپی در راه علامت خصوصی خود را از دست بدهد.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">باز کردن تاریخچه کلیپ‌بورد با Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">وقتی این خاموش است، و در پنجره‌هایی که با دسترسی مدیر اجرا می‌شوند، Win+V تاریخچه خود Windows را باز می‌کند.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">پاک کردن همه، حتی سنجاق‌شده‌ها</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">همه تاریخچه کلیپ‌بورد، حتی سنجاق‌شده‌ها، حذف شود؟</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">با خاموش کردن آن، همه تاریخچه کلیپ‌بورد، حتی سنجاق‌شده‌ها، حذف می‌شود. خاموش شود؟</sys:String>

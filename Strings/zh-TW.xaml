@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">直到清除</sys:String>
     <sys:String x:Key="Str_Clip_Remote">也保留來自遠端桌面的內容</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">內容在傳輸途中可能會遺失私人標記。</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">用 Win+V 開啟剪貼簿歷程記錄</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">關閉時，以及在以系統管理員身分執行的視窗中，Win+V 開啟的是 Windows 內建的歷程記錄。</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">清除所有內容，包括釘選項目</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">要刪除剪貼簿歷程記錄中的所有內容（包括釘選項目）嗎？</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">關閉後會刪除剪貼簿歷程記錄中的所有內容，包括釘選項目。要關閉嗎？</sys:String>

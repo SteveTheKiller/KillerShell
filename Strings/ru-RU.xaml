@@ -732,6 +732,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">До очистки</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Хранить и копии с удалённого рабочего стола</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">По пути копия может потерять пометку личного.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Открывать журнал буфера обмена клавишами Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Когда это выключено, а также в окнах, запущенных от имени администратора, Win+V открывает журнал самой Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Очистить всё, включая закреплённое</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Удалить весь журнал буфера обмена, включая закреплённое?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">При отключении весь журнал буфера обмена удаляется, включая закреплённое. Отключить?</sys:String>

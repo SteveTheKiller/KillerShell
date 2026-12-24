@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Temizlenene kadar</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Uzak Masaüstü'nden gelen kopyaları da sakla</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Bir kopya yolda özel işaretini kaybedebilir.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Pano geçmişini Win+V ile aç</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Bu kapalıyken ve yönetici olarak çalışan pencerelerde Win+V, Windows'un kendi geçmişini açar.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Sabitlenenler dahil her şeyi temizle</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Sabitlenenler dahil pano geçmişindeki her şey silinsin mi?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Kapatmak, sabitlenenler dahil pano geçmişindeki her şeyi siler. Kapatılsın mı?</sys:String>

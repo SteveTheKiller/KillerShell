@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">直到清除</sys:String>
     <sys:String x:Key="Str_Clip_Remote">也保留来自远程桌面的内容</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">内容在传输途中可能会丢失私密标记。</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">用 Win+V 打开剪贴板历史记录</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">关闭时，以及在以管理员身份运行的窗口中，Win+V 打开的是 Windows 自带的历史记录。</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">清除所有内容，包括固定项</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">要删除剪贴板历史记录中的所有内容（包括固定项）吗？</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">关闭后会删除剪贴板历史记录中的所有内容，包括固定项。要关闭吗？</sys:String>

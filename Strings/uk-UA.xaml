@@ -748,6 +748,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">До очищення</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Зберігати й копії з віддаленого робочого стола</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Дорогою копія може втратити позначку приватності.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Відкривати журнал буфера обміну клавішами Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Коли це вимкнено, а також у вікнах, запущених від імені адміністратора, Win+V відкриває журнал самої Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Очистити все, разом із закріпленим</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Видалити весь журнал буфера обміну разом із закріпленим?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Після вимкнення весь журнал буфера обміну буде видалено разом із закріпленим. Вимкнути?</sys:String>

@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Sampai dihapus</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Simpan juga salinan dari Desktop Jarak Jauh</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Salinan bisa kehilangan tanda pribadinya di perjalanan.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Buka riwayat papan klip dengan Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Jika ini dimatikan, dan di jendela yang berjalan sebagai administrator, Win+V membuka riwayat milik Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Hapus semua, termasuk yang disematkan</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Hapus semua isi riwayat papan klip, termasuk yang disematkan?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Mematikannya akan menghapus semua isi riwayat papan klip, termasuk yang disematkan. Matikan?</sys:String>

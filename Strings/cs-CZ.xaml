@@ -657,6 +657,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Do vymazání</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Uchovávat i kopie ze Vzdálené plochy</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Kopie může cestou ztratit označení jako soukromá.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Otevírat historii schránky klávesami Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Když je to vypnuté, a v oknech spuštěných jako správce, otevře Win+V vlastní historii Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Vymazat vše včetně připnutých</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Smazat celou historii schránky včetně připnutých položek?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Vypnutím se smaže celá historie schránky včetně připnutých položek. Vypnout?</sys:String>

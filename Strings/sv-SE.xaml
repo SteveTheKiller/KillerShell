@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Tills den rensas</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Spara även kopior från Fjärrskrivbord</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">En kopia kan tappa sin privata märkning på vägen.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Öppna urklippshistoriken med Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">När detta är av, och i fönster som körs som administratör, öppnar Win+V Windows egen historik.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Rensa allt, även det som är fäst</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Ta bort allt i urklippshistoriken, även det som är fäst?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">När du stänger av den tas allt i urklippshistoriken bort, även det som är fäst. Stänga av?</sys:String>

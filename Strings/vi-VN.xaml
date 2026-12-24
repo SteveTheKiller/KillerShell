@@ -729,6 +729,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Đến khi xóa</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Giữ cả bản sao từ Máy tính từ xa</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Bản sao có thể mất dấu riêng tư trên đường truyền.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Mở lịch sử bảng tạm bằng Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Khi tắt tùy chọn này, và trong cửa sổ chạy với quyền quản trị viên, Win+V mở lịch sử của chính Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Xóa tất cả, kể cả mục đã ghim</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Xóa toàn bộ lịch sử bảng tạm, kể cả mục đã ghim?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Tắt tính năng này sẽ xóa toàn bộ lịch sử bảng tạm, kể cả mục đã ghim. Tắt chứ?</sys:String>

@@ -50,6 +50,9 @@ namespace KillerShell.Desktop
         /// <summary>What opens the card, or null while the history is off.</summary>
         internal Action<DesktopNative.Rect, IntPtr>? Opener => _settings.On ? Open : null;
 
+        /// <summary>Win+V opens it. Windows keeps the key while there is nothing here to open.</summary>
+        internal bool TakesWinV => _settings.On && _settings.WinV;
+
         /// <summary>Does what the settings say now. For the start, and after every change of a setting.</summary>
         internal void Follow()
         {

@@ -749,6 +749,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">साफ़ करने तक</sys:String>
     <sys:String x:Key="Str_Clip_Remote">रिमोट डेस्कटॉप की कॉपी भी रखें</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">रास्ते में कॉपी का निजी चिह्न खो सकता है।</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Win+V से क्लिपबोर्ड इतिहास खोलें</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">इसके बंद होने पर, और एडमिनिस्ट्रेटर के रूप में चल रही विंडो में, Win+V से Windows का अपना इतिहास खुलता है।</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">पिन किए गए सहित सब साफ़ करें</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">पिन किए गए सहित क्लिपबोर्ड इतिहास का सब कुछ हटाएँ?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">इसे बंद करने से पिन किए गए सहित क्लिपबोर्ड इतिहास का सब कुछ हट जाता है। बंद करें?</sys:String>

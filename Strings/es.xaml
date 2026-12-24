@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Hasta borrarlas</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Guardar también las copias de Escritorio remoto</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Una copia puede perder por el camino su marca de privada.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Abrir el historial del portapapeles con Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Si está desactivado, y en las ventanas que se ejecutan como administrador, Win+V abre el historial propio de Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Borrar todo, también lo anclado</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">¿Eliminar todo el historial del portapapeles, también lo anclado?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Al desactivarlo se elimina todo el historial del portapapeles, también lo anclado. ¿Desactivarlo?</sys:String>

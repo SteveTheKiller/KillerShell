@@ -31,7 +31,7 @@ namespace KillerShell.Tools
             new("animations", "Str_Settings_Animations", 0xE768, "motion fade slide speed effects", Own: true),
             new("taskbar", "Str_Settings_Taskbar", 0xE90E, "bar monitor start menu windows key alt tab desktop", Own: true),
             new("taskbarlook", "Str_Settings_TaskbarLook", 0xE771, "bar edge size dock color theme names group hide tray", Own: true),
-            new("clipboard", "Str_Clip_Title", 0xF0E3, "copy paste copies pins win+alt+v taskbar"),
+            new("clipboard", "Str_Clip_Title", 0xF0E3, "copy paste copies pins win+alt+v win+v taskbar"),
             new("notifications", "Str_Tray_Notifications", 0xEA8F, "alerts do not disturb focus"),
             new("time", "Str_Pc_Time", 0xE823, "clock date zone"),
             new("clock", "Str_Taskbar_PartClock", 0xE823, "taskbar time date led analog flip font seconds", Own: true),

@@ -26,13 +26,14 @@ public sealed class ClipboardPageTests
 /// <summary>A clipboard history with settings and nothing in it.</summary>
 internal sealed class ClipboardStandIn : IClipboardStore
 {
-    internal ClipboardState State = new(Allowed: true, On: true, ClipKeep.Week, Remote: false, BarIsOn: true, ShortcutWorks: true);
+    internal ClipboardState State = new(Allowed: true, On: true, ClipKeep.Week, Remote: false, WinV: false, BarIsOn: true, ShortcutWorks: true);
     internal readonly List<string> Done = [];
 
     public ClipboardState Read() { lock (Done) return State; }
     public void Turn(bool on) => Do("turn " + on, state => state with { On = on });
     public void KeepFor(ClipKeep keep) => Do("keep " + keep, state => state with { Keep = keep });
     public void TakeRemote(bool on) => Do("remote " + on, state => state with { Remote = on });
+    public void TakeWinV(bool on) => Do("win+v " + on, state => state with { WinV = on });
     public void Clear() => Do("clear", state => state);
 
     private void Do(string what, Func<ClipboardState, ClipboardState> change) { lock (Done) { Done.Add(what); State = change(State); } }
@@ -60,10 +61,11 @@ public static class ClipboardPageScenario
             var on = look.Part<CheckBox>("ClipboardOn");
             var keep = look.Part<ComboBox>("ClipboardKeep");
             var remote = look.Part<CheckBox>("ClipboardRemote");
+            var winV = look.Part<CheckBox>("ClipboardWinV");
             var clear = look.Part<Button>("ClipboardClearAll");
             void Show() { look.Page.Refresh(); look.Settle(150); }
             Show();
-            Assert.Equal((true, false, "7 days"), (on.IsChecked, remote.IsChecked, ((ComboBoxItem)keep.SelectedItem).Content));
+            Assert.Equal((true, false, false, "7 days"), (on.IsChecked, remote.IsChecked, winV.IsChecked, ((ComboBoxItem)keep.SelectedItem).Content));
             Assert.Equal(["Until restart", "1 day", "7 days", "30 days", "Until cleared"], keep.Items.Cast<ComboBoxItem>().Select(item => item.Content));
             Assert.Contains("Win+Alt+V opens it.", Words(look));
 
@@ -82,10 +84,14 @@ public static class ClipboardPageScenario
             keep.SelectedIndex = 0;
             Press(remote);
             look.Settle(150);
+            Press(winV);
+            look.Settle(150);
+            Assert.True(winV.IsChecked);
+            Assert.Contains("Win+Alt+V opens it.", Words(look));   // which it still does, in an administrator's window too
             Press(on);
             look.Settle(150);
-            Assert.Equal(["clear", "keep Restart", "remote True", "turn False"], clipboard.Done);
-            Assert.False(keep.IsEnabled || remote.IsEnabled || clear.IsEnabled);
+            Assert.Equal(["clear", "keep Restart", "remote True", "win+v True", "turn False"], clipboard.Done);
+            Assert.False(keep.IsEnabled || remote.IsEnabled || winV.IsEnabled || clear.IsEnabled);
             Assert.DoesNotContain("Win+Alt+V opens it.", Words(look));
 
             asked.Clear();
@@ -142,7 +148,7 @@ public static class ClipboardPagePictures
             {
                 ThemeManager.LoadDict(theme, Accent.Blue);
                 LocaleManager.Apply(locale);
-                foreach (var (state, change) in new (string, Func<ClipboardState, ClipboardState>)[] { ("on", state => state), ("taken", state => state with { ShortcutWorks = false }),
+                foreach (var (state, change) in new (string, Func<ClipboardState, ClipboardState>)[] { ("on", state => state with { WinV = true }), ("taken", state => state with { ShortcutWorks = false }),
                     ("off", state => state with { On = false, ShortcutWorks = false }), ("nobar", state => state with { BarIsOn = false }), ("policy", state => state with { Allowed = false, On = false }) })
                 {
                     if (state != "on" && theme != Theme.Dark) continue;

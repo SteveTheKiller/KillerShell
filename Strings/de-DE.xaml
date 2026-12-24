@@ -602,6 +602,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Bis zum Löschen</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Auch Kopien aus Remotedesktop behalten</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Eine Kopie kann unterwegs ihre Markierung als privat verlieren.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Zwischenablageverlauf mit Win+V öffnen</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Ist das aus, und in Fenstern, die als Administrator laufen, öffnet Win+V den Verlauf von Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Alles löschen, auch Angeheftetes</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Den ganzen Zwischenablageverlauf löschen, auch Angeheftetes?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Beim Ausschalten wird der ganze Zwischenablageverlauf gelöscht, auch Angeheftetes. Ausschalten?</sys:String>

@@ -796,6 +796,8 @@
     <sys:String x:Key="Str_Clip_KeepCleared">Do wyczyszczenia</sys:String>
     <sys:String x:Key="Str_Clip_Remote">Przechowuj też kopie z Pulpitu zdalnego</sys:String>
     <sys:String x:Key="Str_Clip_RemoteNote">Kopia może po drodze stracić oznaczenie prywatności.</sys:String>
+    <sys:String x:Key="Str_Clip_WinV">Otwieraj historię schowka klawiszami Win+V</sys:String>
+    <sys:String x:Key="Str_Clip_WinVNote">Gdy to jest wyłączone, a także w oknach działających jako administrator, Win+V otwiera historię systemu Windows.</sys:String>
     <sys:String x:Key="Str_Clip_ClearAll">Wyczyść wszystko, także przypięte</sys:String>
     <sys:String x:Key="Str_Clip_ClearAsk">Usunąć całą historię schowka, także przypięte wpisy?</sys:String>
     <sys:String x:Key="Str_Clip_OffAsk">Wyłączenie usunie całą historię schowka, także przypięte wpisy. Wyłączyć?</sys:String>
