@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShell.Services;
@@ -70,7 +71,10 @@ public static class TerminalOwnLinesPictureScenario
 
 public static class TerminalOwnLinesScenario
 {
-    private static readonly string[] Keys = ["Str_Term_Again", "Str_Term_Exited", "Str_Term_StartFailed", "Str_Term_InputBusy"];
+    // In Urdu two of them start with a word in Latin letters, one of them with the server's name.
+    private static readonly string[] Keys = ["Str_Term_Again", "Str_Term_Exited", "Str_Term_StartFailed", "Str_Term_InputBusy", "Str_Remote_Enter", "Str_Remote_NoSsh"];
+
+    private static string Line(string key) => string.Format(MainWindow.LocStatic(key), key == "Str_Remote_Enter" ? "web01" : 255);
     private static readonly Locale[] RightToLeft = [Locale.Ar, Locale.FaIR, Locale.HeIL, Locale.UrPK];
     private static string? _copied;
 
@@ -84,6 +88,7 @@ public static class TerminalOwnLinesScenario
             {
                 TheirLettersStandInReadingOrder, TheTextOnTheGridStaysAsItWasWritten, WhatAProgramWritesStaysOnTheGrid, EnglishIsDrawnAsBefore,
                 ARowThatStartsWithALatinWordReadsLikeTheRest, AMinusStandsBeforeItsNumber, AnErrorInAnotherLanguageReadsItsOwnWay, HindiAndBengaliAreNotSqueezedIntoCells,
+                ItFitsWhenTheWindowGetsNarrowerLater,
             })
                 try { one(); }
                 catch (Exception error) { failures.Add(one.Method.Name + ": " + error); }
@@ -99,7 +104,7 @@ public static class TerminalOwnLinesScenario
             LocaleManager.Apply(locale);
             foreach (string key in Keys)
             {
-                string line = string.Format(MainWindow.LocStatic(key), 255);
+                string line = Line(key);
                 var terminal = Terminal(900);
                 terminal.Wait(line);
                 var pieces = Drawn(terminal);
@@ -126,7 +131,37 @@ public static class TerminalOwnLinesScenario
             Assert.True(terminal.CopySelection());
             Assert.Equal(Again, _copied?.Trim());
             terminal.Close();
+
+            // Nothing hidden comes along with the number either.
+            terminal = Terminal(900);
+            var server = new RemoteTabsScenario.Server();
+            terminal.Attach(server);
+            server.Ends();
+            Views.Pump(200);
+            terminal.SelectAll();
+            Assert.True(terminal.CopySelection());
+            Assert.Equal(Line("Str_Term_Exited"), _copied?.Trim());
+            terminal.Close();
         }
+    }
+
+    // A line above the screen keeps its length when the window gets narrower. One that reads from the right would lose its start.
+    private static void ItFitsWhenTheWindowGetsNarrowerLater()
+    {
+        LocaleManager.Apply(Locale.FaIR);
+        var terminal = Terminal(900);
+        string line = Line("Str_Term_InputBusy");
+        terminal.Wait(line);
+        Lay(terminal);
+        terminal.Wait(string.Concat(Enumerable.Repeat("\r\n", terminal.Buffer.Rows)));
+        terminal.Tag = 300.0;
+        Lay(terminal);
+        for (int notch = 0; notch < terminal.Buffer.ScrollbackCount; notch++)   // all the way up
+            terminal.RaiseEvent(new MouseWheelEventArgs(Mouse.PrimaryDevice, 0, 120) { RoutedEvent = UIElement.MouseWheelEvent });
+        var pieces = Drawn(terminal);
+        Assert.True(Letters(line) == FromTheRight(pieces), Places(pieces));
+        Assert.InRange(pieces.Max(piece => piece.Box.Right), 0, 300);
+        terminal.Close();
     }
 
     // A program that knows these languages puts the letters where they belong itself, and one that doesn't moves the cursor by cells.
@@ -217,19 +252,34 @@ public static class TerminalOwnLinesScenario
     private static void AnErrorInAnotherLanguageReadsItsOwnWay()
     {
         LocaleManager.Apply(Locale.HeIL);
-        var open = TerminalControl.Open;
-        var terminal = Terminal(900);
-        try
-        {
-            TerminalControl.Open = (_, _, _, _) => throw new InvalidOperationException("The file is missing.");
-            terminal.Start("nothing", string.Empty);
-        }
-        finally { TerminalControl.Open = open; }
-        var pieces = Drawn(terminal);
+        var pieces = Failing("The file is missing.");
         Assert.Equal("Thefileismissing.", string.Concat(pieces.Where(piece => !piece.Text.Any(IsRightToLeft)).OrderBy(piece => piece.Box.X)
             .Select(piece => Letters(piece.Text)).Where(text => text.Any(char.IsLetter))));
         Assert.Contains(pieces, piece => piece.RightToLeft);
-        terminal.Close();
+
+        LocaleManager.Apply(Locale.EnUS);
+        pieces = Failing("ssh.exe: \u05D4\u05E7\u05D5\u05D1\u05E5 \u05D7\u05E1\u05E8");   // the file is missing
+        var words = pieces.Where(piece => piece.Text.Any(IsRightToLeft)).ToList();
+        Assert.All(words, piece => Assert.True(piece.RightToLeft, Places(pieces)));
+        Assert.Equal("\u05D4\u05E7\u05D5\u05D1\u05E5\u05D7\u05E1\u05E8", FromTheRight(words));
+        Assert.True(pieces.Single(piece => piece.Text.Contains("exe")).Box.Right < words.Min(piece => piece.Box.Left), Places(pieces));
+
+        static List<Piece> Failing(string why)
+        {
+            var open = TerminalControl.Open;
+            var terminal = Terminal(900);
+            try
+            {
+                TerminalControl.Open = (_, _, _, _) => throw new InvalidOperationException(why);
+                terminal.Start("nothing", string.Empty);
+                return Drawn(terminal);
+            }
+            finally
+            {
+                TerminalControl.Open = open;
+                terminal.Close();
+            }
+        }
     }
 
     // Their letters join into syllables of very different widths.
@@ -240,7 +290,7 @@ public static class TerminalOwnLinesScenario
             LocaleManager.Apply(locale);
             foreach (string key in Keys)
             {
-                string line = string.Format(MainWindow.LocStatic(key), 255);
+                string line = Line(key);
                 var terminal = Terminal(900);
                 terminal.Wait(line);
                 var pieces = Drawn(terminal);

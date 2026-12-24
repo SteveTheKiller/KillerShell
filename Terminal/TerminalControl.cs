@@ -407,7 +407,8 @@ namespace KillerShell.Terminal
             {
                 // Printed INTO the buffer rather than thrown: the tab is already open, and a
                 // message where the shell would have been is more use than a dialog.
-                WriteLocal("\r\n  " + MainWindow.LocStatic("Str_Term_StartFailed") + "\r\n  " + ex.Message + "\r\n");
+                WriteLocal("\r\n  " + MainWindow.LocStatic("Str_Term_StartFailed") + "\r\n");
+                WriteLocal("  " + ex.Message + "\r\n", BidiText.ReadsRightToLeft(ex.Message) == true);   // may be in Windows' language
                 if (Again != null) Wait(MainWindow.LocStatic("Str_Term_Again"));
                 return;
             }
@@ -453,9 +454,10 @@ namespace KillerShell.Terminal
 
         private static string HowItEnded(int code)
         {
-            string line = MainWindow.LocStatic("Str_Term_Exited"), number = code.ToString(CultureInfo.InvariantCulture);
-            // Between right-to-left words the minus of a code such as -1073741510 would stand behind it.
-            return string.Format(line, BidiText.ReadsRightToLeft(line) == true ? BidiText.LeftToRight(number) : number);
+            // Between right-to-left words the minus of a code such as -1073741510 would stand behind it without a mark. It goes
+            // into the cell of the space before it, so the number itself copies without it.
+            string mark = code < 0 && LayoutDirection.Current == FlowDirection.RightToLeft ? "\u200E" : string.Empty;
+            return string.Format(MainWindow.LocStatic("Str_Term_Exited"), mark + code.ToString(CultureInfo.InvariantCulture));
         }
 
         /// <summary>Says that the program ended and what Enter does. Windows tells of the end before the program's last words
@@ -630,9 +632,11 @@ namespace KillerShell.Terminal
         }
 
         /// <summary>Writes lines of KillerShell's own, without sending them to the shell.</summary>
-        private void WriteLocal(string s)
+        // The language decides which way they read, not their first word: that can be a server's name.
+        private void WriteLocal(string s) => WriteLocal(s, LayoutDirection.Current == FlowDirection.RightToLeft);
+
+        private void WriteLocal(string s, bool rightToLeft)
         {
-            // Each line on its own: what Windows says about an error may be in another language than the line over it.
             try
             {
                 for (int at = 0, end; at < s.Length; at = end)
@@ -640,7 +644,7 @@ namespace KillerShell.Terminal
                     end = s.IndexOf('\n', at) + 1;
                     if (end == 0) end = s.Length;
                     string line = s.Substring(at, end - at);
-                    _buf.Way = WayOf(line);
+                    _buf.Way = WayOf(line, rightToLeft);
                     Show(line);
                 }
             }
@@ -649,11 +653,10 @@ namespace KillerShell.Terminal
 
         // Letters that join or change beside each other can't be drawn one by one: Arabic and Hebrew, and from Hindi and Bengali
         // to Burmese.
-        private static LineWay WayOf(string line)
+        private static LineWay WayOf(string line, bool rightToLeft)
         {
-            if (BidiText.ReadsRightToLeft(line) == true) return LineWay.RightToLeft;
             foreach (char c in line)
-                if (c is >= '\u0900' and <= '\u109F') return LineWay.LeftToRight;
+                if (c is >= '\u0590' and <= '\u109F') return rightToLeft ? LineWay.RightToLeft : LineWay.LeftToRight;
             return LineWay.Cells;
         }
 
@@ -1072,6 +1075,7 @@ namespace KillerShell.Terminal
             int room = next;
             while (room < line.Length && line[room].Ch == 0) room++;
             if (room < line.Length) room = end;
+            room = Math.Max(start + 1, Math.Min(room, _buf.Cols));   // a row above the screen is as long as the window was wide then
 
             var text = new StringBuilder();
             for (int c = start; c < end; c++) text.Append(line[c].Text);
