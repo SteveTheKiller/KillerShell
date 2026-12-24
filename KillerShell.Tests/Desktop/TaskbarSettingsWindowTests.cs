@@ -110,14 +110,15 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarClockStyle.SelectedIndex = 2;
                 dialog.TaskbarClockColor.SelectedIndex = 4;
                 Assert.Equal((ClockFace.Led, "Yellow"), (App.GetSetting(BarShape.ClockStyleSetting), App.GetSetting(BarShape.ClockColorSetting)));
-                Assert.IsType<LedDigits>(dialog.TaskbarClockPreview.Child);
+                LedDigits Digits() => Assert.IsType<LedDigits>(((Viewbox)dialog.TaskbarClockPreview.Child).Child);
+                Digits();
                 Assert.False(dialog.TaskbarClockFont.IsEnabled);   // LED draws its own digits
                 // Medium is chosen until another size is, and the preview grows with the clock.
                 Assert.Equal("", ((ComboBoxItem)dialog.TaskbarClockSize.SelectedItem).Tag);
-                double medium = ((LedDigits)dialog.TaskbarClockPreview.Child).DigitHeight;
+                double medium = Digits().DigitHeight;
                 dialog.TaskbarClockSize.SelectedIndex = 2;
                 Assert.Equal("Large", App.GetSetting(BarShape.ClockSizeSetting));
-                Assert.True(((LedDigits)dialog.TaskbarClockPreview.Child).DigitHeight > medium, "The preview didn't grow with the clock.");
+                Assert.True(Digits().DigitHeight > medium, "The preview didn't grow with the clock.");
                 dialog.TaskbarClockSize.SelectedIndex = 1;
                 Assert.Equal("", App.GetSetting(BarShape.ClockSizeSetting));
                 dialog.TaskbarClockStyle.SelectedIndex = 0;

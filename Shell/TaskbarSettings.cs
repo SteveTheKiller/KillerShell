@@ -376,10 +376,14 @@ namespace KillerShell.Shell
 
         /// <summary>The clock as the bar has it now, on a strip of the bar's own color. The font only matters to
         /// the faces that draw text with it, so it grays for the others.</summary>
-        private static void ShowClockPreview(Controls.AppSettingsDialog dlg)
+        private static void ShowClockPreview(Controls.AppSettingsDialog dlg) => ShowClockPreview(dlg, BarShape.Read(App.GetSetting), DateTime.Now);
+
+        internal static void ShowClockPreview(Controls.AppSettingsDialog dlg, BarShape shape, DateTime now)
         {
-            var shape = BarShape.Read(App.GetSetting) with { Edge = BarEdge.Bottom, Size = 48 };
-            dlg.TaskbarClockPreview.Child = ClockFace.Build(shape, DateTime.Now, 38);
+            var strip = dlg.TaskbarClockPreview;
+            (strip.Width, strip.Height) = shape.Upright ? ((double)shape.Size, double.NaN) : (double.NaN, shape.Size);
+            (strip.MinWidth, strip.Padding) = shape.Upright ? (0, new Thickness(0, 12, 0, 12)) : (160, new Thickness(12, 0, 12, 0));
+            strip.Child = new Viewbox { Child = ClockFace.Build(shape, now), StretchDirection = StretchDirection.DownOnly };
             bool fonts = shape.ClockStyle is ClockFace.Text or ClockFace.Flip;
             dlg.TaskbarClockFont.IsEnabled = fonts;
             dlg.TaskbarClockFont.Opacity = fonts ? 1 : 0.4;

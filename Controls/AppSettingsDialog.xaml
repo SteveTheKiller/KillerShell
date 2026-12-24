@@ -637,7 +637,7 @@
                                 <TextBlock Text="{DynamicResource Str_Taskbar_ClockSeconds}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>
-                        <Border x:Name="TaskbarClockPreview" Grid.Row="1" Height="64" Margin="4,12,4,4" VerticalAlignment="Top" HorizontalAlignment="Left" MinWidth="160" Padding="12,0"
+                        <Border x:Name="TaskbarClockPreview" Grid.Row="1" TextOptions.TextFormattingMode="Ideal" Margin="4,12,4,4" VerticalAlignment="Top" HorizontalAlignment="Left"
                                 Background="{DynamicResource FooterBackgroundBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                 AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockPreview}"/>
                     </Grid>

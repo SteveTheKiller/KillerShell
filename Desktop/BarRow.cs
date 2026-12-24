@@ -40,13 +40,14 @@ namespace KillerShell.Desktop
         protected override Size MeasureOverride(Size available)
         {
             double used = 0, have = Along(available);
+            bool dock = !double.IsNaN(Most);
             foreach (UIElement part in InternalChildren)
             {
                 if (part == tasks) continue;
-                part.Measure(Sized(double.PositiveInfinity, available));
+                // A clock takes at most a third of a level bar, which keeps the room for the apps and the tray. It shrinks to fit.
+                part.Measure(Sized(part is BarClock && !_upright ? (dock ? Most : have) / 3 : double.PositiveInfinity, available));
                 used += Along(part.DesiredSize);
             }
-            bool dock = !double.IsNaN(Most);
             tasks.Room = Math.Max(0, (dock ? Most : have) - used);
             tasks.Measure(Sized(Math.Max(0, have - used), available));
             Wanted = dock ? Math.Min(Most, used + tasks.Natural) : have;

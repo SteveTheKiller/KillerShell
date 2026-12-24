@@ -14,6 +14,9 @@ namespace KillerShell.Desktop
         private readonly DispatcherTimer _timer = new();
         private BarShape _shape = null!;
 
+        /// <summary>What time it is, which a test decides for itself.</summary>
+        internal Func<DateTime> Now { private get; set; } = () => DateTime.Now;
+
         /// <summary>The date and time the clock shows, whatever face it has.</summary>
         internal string Text { get; private set; } = "";
 
@@ -59,15 +62,15 @@ namespace KillerShell.Desktop
                 Margin = value.Upright ? new Thickness(2, first, 2, last) : new Thickness(first, 2, last, 2);
                 Padding = value.Upright ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
                 if (changed && IsLoaded) Tick();
-                else Show(DateTime.Now);
+                else Show(Now());
             }
         }
 
         private void Show(DateTime now)
         {
             string whole = ClockFormats.Minutes(now, _shape.ClockDate, _shape.ClockTime), marked = BidiText.Date(whole)!;
-            double room = (_shape.Upright ? _shape.Size - 4 : _shape.Size) - 10;
-            Content = ClockFace.Build(_shape, now, room);
+            // On a short bar the clock gets less than it wants (BarRow), and shrinks.
+            Content = new Viewbox { Child = ClockFace.Build(_shape, now), StretchDirection = StretchDirection.DownOnly };
             // A face that leaves out the date, or a narrow bar, has it all under the pointer.
             ToolTip = _shape.Upright || _shape.ClockStyle is ClockFace.Led or ClockFace.Flip ? marked : null;
             Text = _shape.Upright ? ClockFormats.Narrow(now, _shape.ClockDate, _shape.ClockTime) : marked;
@@ -79,7 +82,7 @@ namespace KillerShell.Desktop
 
         private void Tick()
         {
-            var now = DateTime.Now;
+            var now = Now();
             Show(now);
             _timer.Interval = EverySecond ? TimeSpan.FromMilliseconds(1000 - now.Millisecond + 20) : UntilNextMinute(now);
             _timer.Start();

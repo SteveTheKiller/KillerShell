@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -37,16 +39,21 @@ namespace KillerShell.Desktop
             ("Teal", "#1FB8B0"), ("Blue", "#3D8BFF"), ("Purple", "#9B5CE0"), ("Magenta", "#E83CC8"), ("White", "#FFFFFF"), ("Gray", "#A0A0A0"),
         ];
 
-        /// <summary>Size choices by setting value, and how much each scales the face. Empty is medium.</summary>
-        internal static readonly (string Value, double Scale)[] Sizes = [("Small", 0.8), ("", 1), ("Large", 1.4)];
+        /// <summary>Size choices by setting value, and how much each scales the text beside the clock. Empty is medium.</summary>
+        internal static readonly (string Value, double Scale)[] Sizes = [("Small", 0.8), ("", 1), (Large, 1.4)];
 
-        /// <summary>A measure <paramref name="normal"/> at medium, scaled by the clock's size. Bigger stops at
-        /// <paramref name="most"/>, the room across the bar, but never below medium.</summary>
-        private static double Sized(BarShape shape, double normal, double most)
-        {
-            double scale = Sizes.FirstOrDefault(s => s.Value == shape.ClockSize).Scale is > 0 and var found ? found : 1;
-            return scale <= 1 ? normal * scale : Math.Max(normal, Math.Min(normal * scale, most));
-        }
+        private const string Large = "Large";
+
+        /// <summary>What stays free on either side of the bar, the same as around its buttons.</summary>
+        private const double Edge = 2;
+
+        /// <summary>The room a clock has across the bar.</summary>
+        private static double Room(BarShape shape) => shape.Size - 2 * Edge;
+
+        /// <summary>How much of that room a dial, LED digits and flip cards take. A large one takes it all.</summary>
+        private static double Filled(BarShape shape) => Room(shape) * (shape.ClockSize == Large ? 1 : shape.ClockSize.Length == 0 ? 0.78 : 0.62);
+
+        private static double Scale(BarShape shape) => Sizes.First(s => s.Value == shape.ClockSize).Scale;
 
         internal static FontFamily? FamilyOf(string font)
             => Fonts.FirstOrDefault(f => f.Value == font) is { Family.Length: > 0 } found
@@ -77,31 +84,43 @@ namespace KillerShell.Desktop
             return now.ToString(time, culture);
         }
 
-        /// <summary>The face for this shape, showing <paramref name="now"/>. <paramref name="height"/> is the room
-        /// across the bar.</summary>
-        internal static FrameworkElement Build(BarShape shape, DateTime now, double height)
+        /// <summary>The face for this shape, showing <paramref name="now"/>.</summary>
+        internal static FrameworkElement Build(BarShape shape, DateTime now)
         {
             switch (shape.ClockStyle)
             {
                 case Analog:
-                    double across = Sized(shape, height, height);   // the dial fills the bar already
+                    double across = Filled(shape);
                     var dial = new AnalogDial { Time = now, Seconds = shape.ClockSeconds, Width = across, Height = across };
                     Paint(dial, AnalogDial.InkProperty, shape.ClockColor);
                     if (shape.Upright) return dial;
                     // Beside a level bar's dial there is room for the date.
-                    var date = new TextBlock { Text = BidiText.Date(now.ToString(shape.ClockDate.Length > 0 ? shape.ClockDate : CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture)), FontSize = Sized(shape, shape.TextSize, height * 0.75), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
+                    var date = new TextBlock { Text = BidiText.Date(now.ToString(shape.ClockDate.Length > 0 ? shape.ClockDate : CultureInfo.CurrentCulture.DateTimeFormat.ShortDatePattern, CultureInfo.CurrentCulture)), FontSize = shape.TextSize * Scale(shape), VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(6, 0, 0, 0) };
                     Paint(date, TextBlock.ForegroundProperty, shape.ClockColor);
                     var both = new StackPanel { Orientation = Orientation.Horizontal };
                     both.Children.Add(dial);
                     both.Children.Add(date);
                     return both;
                 case Led:
-                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = Math.Max(10, Sized(shape, height * (shape.Upright ? 0.3 : 0.6), height * (shape.Upright ? 0.36 : 0.85))) };
+                    var led = new LedDigits { Text = Lines(TimeOnly(now, shape), shape.Upright), DigitHeight = shape.Upright ? Filled(shape) / LedDigits.TwoWide : Filled(shape) };
                     Paint(led, LedDigits.InkProperty, shape.ClockColor);
                     return led;
                 case Flip:
-                    return FlipCards(Lines(TimeOnly(now, shape), shape.Upright), shape, height);
+                    return FlipCards(Lines(TimeOnly(now, shape), shape.Upright), shape);
                 default:
+                    if (shape.ClockSize == Large && !shape.Upright)
+                    {
+                        var culture = CultureInfo.CurrentCulture;
+                        var tall = new TallText
+                        {
+                            Time = BidiText.Date(TimeOnly(now, shape)) ?? "",
+                            Date = BidiText.Date(now.ToString(shape.ClockDate.Length > 0 ? shape.ClockDate : culture.DateTimeFormat.ShortDatePattern, culture)) ?? "",
+                            Height = Room(shape),
+                        };
+                        if (FamilyOf(shape.ClockFont) is { } own) TextBlock.SetFontFamily(tall, own);
+                        Paint(tall, TallText.InkProperty, shape.ClockColor);
+                        return tall;
+                    }
                     string whole = shape.ClockSeconds && !shape.Upright
                         ? ClockFormats.Minutes(now, shape.ClockDate, ClockFormats.WithSeconds(shape.ClockTime.Length > 0 ? shape.ClockTime : CultureInfo.CurrentCulture.DateTimeFormat.ShortTimePattern))
                         : ClockFormats.Minutes(now, shape.ClockDate, shape.ClockTime);
@@ -109,13 +128,15 @@ namespace KillerShell.Desktop
                     {
                         TextAlignment = TextAlignment.Center,
                         VerticalAlignment = VerticalAlignment.Center,
-                        FontSize = Math.Max(9, Sized(shape, shape.Upright && shape.Size < 40 ? 11 : shape.TextSize, height * (shape.Upright ? 0.36 : 0.75))),
+                        FontSize = Math.Max(9, (shape.Upright && shape.Size < 40 ? 11 : shape.TextSize) * Scale(shape)),
                         Text = shape.Upright ? ClockFormats.Narrow(now, shape.ClockDate, shape.ClockTime) : BidiText.Date(whole),
                     };
                     if (FamilyOf(shape.ClockFont) is { } family) text.FontFamily = family;
                     Paint(text, TextBlock.ForegroundProperty, shape.ClockColor);
-                    // A thin upright bar is narrower than the date: the text shrinks to fit across it.
-                    return shape.Upright ? new Viewbox { Child = text, StretchDirection = StretchDirection.DownOnly, MaxWidth = Math.Max(1, shape.Size - 4) } : text;
+                    if (!shape.Upright) return text;
+                    // A thin upright bar is narrower than the date: the text shrinks to fit across it. A large one grows to.
+                    return shape.ClockSize == Large ? new Viewbox { Child = text, Width = Room(shape) }
+                        : new Viewbox { Child = text, StretchDirection = StretchDirection.DownOnly, MaxWidth = Room(shape) };
             }
         }
 
@@ -123,22 +144,30 @@ namespace KillerShell.Desktop
         private static string Lines(string time, bool upright)
             => !upright ? time : string.Join("\n", time.Split([':', ' ', ' ', ' '], StringSplitOptions.RemoveEmptyEntries));
 
-        private static FrameworkElement FlipCards(string time, BarShape shape, double height)
+        /// <summary>What LED digits and flip cards draw one after the other: each character, but a word that reads from right
+        /// to left, such as the Persian AM, in one piece, because its letters go the other way.</summary>
+        internal static IEnumerable<string> Pieces(string line)
+            => Regex.Matches(line, "[\u0590-\u08FF](?:.*[\u0590-\u08FF])?|.").Cast<Match>().Select(piece => piece.Value);
+
+        private static FrameworkElement FlipCards(string time, BarShape shape)
         {
-            var rows = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-            var lines = time.Split('\n');
-            double size = Math.Max(9, Sized(shape, height * (shape.Upright ? 0.36 : 0.6), height * (shape.Upright ? 0.42 : 0.7)));
-            foreach (string line in lines)
+            // The digits read from left to right in every language.
+            var rows = new StackPanel { VerticalAlignment = VerticalAlignment.Center, FlowDirection = FlowDirection.LeftToRight };
+            const double between = 1, wide = 0.62;   // around each card, and its width against its height
+            double tall = shape.Upright ? (Filled(shape) - 4 * between) / (2 * wide) : Filled(shape), size = tall * 0.86;
+            foreach (string line in time.Split('\n'))
             {
-                var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, 1, 0, 1) };
-                foreach (char c in line)
+                var row = new StackPanel { Orientation = Orientation.Horizontal, HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0, shape.Upright ? between : 0, 0, shape.Upright ? between : 0) };
+                if (line.Any(char.IsDigit)) row.Height = tall;   // the colon's font would make it taller
+                foreach (string piece in Pieces(line))
                 {
+                    char c = piece[0];
                     if (char.IsDigit(c))
                     {
                         var digit = new TextBlock { Text = c.ToString(), FontSize = size, FontWeight = FontWeights.Bold, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
                         digit.FontFamily = FamilyOf(shape.ClockFont) ?? new FontFamily("Bahnschrift, Segoe UI");
                         Paint(digit, TextBlock.ForegroundProperty, shape.ClockColor.Length == 0 ? "White" : shape.ClockColor);
-                        var card = new Grid { Width = size * 0.78, Height = size * 1.3, Margin = new Thickness(1, 0, 1, 0) };
+                        var card = new Grid { Width = tall * wide, Height = tall, Margin = new Thickness(between, 0, between, 0) };
                         card.Children.Add(new Border
                         {
                             CornerRadius = new CornerRadius(3),
@@ -153,7 +182,7 @@ namespace KillerShell.Desktop
                     }
                     else
                     {
-                        var mark = new TextBlock { Text = c == ' ' || c == ' ' || c == ' ' ? " " : c.ToString(), FontSize = c == ':' ? size : size * 0.6, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 1, 0) };
+                        var mark = new TextBlock { Text = c == ' ' || c == ' ' || c == ' ' ? " " : piece, FontSize = c == ':' ? size : size * 0.6, FontWeight = FontWeights.Bold, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 1, 0) };
                         Paint(mark, TextBlock.ForegroundProperty, shape.ClockColor);
                         row.Children.Add(mark);
                     }
@@ -161,6 +190,55 @@ namespace KillerShell.Desktop
                 rows.Children.Add(row);
             }
             return rows;
+        }
+    }
+
+    /// <summary>The time over the date, as tall as it is told to be. A font keeps room above and below its digits, which
+    /// would leave a third of the bar empty, so this goes by what is drawn.</summary>
+    internal sealed class TallText : FrameworkElement
+    {
+        internal static readonly DependencyProperty InkProperty = DependencyProperty.Register(nameof(Ink), typeof(Brush), typeof(TallText),
+            new FrameworkPropertyMetadata(Brushes.White, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        internal Brush Ink { get => (Brush)GetValue(InkProperty); set => SetValue(InkProperty, value); }
+        internal string Time { get; set; } = "";
+        internal string Date { get; set; } = "";
+
+        // The time's share of the height, and the date's. What is left is between them.
+        private const double TimeShare = 0.56, DateShare = 0.31;
+
+        /// <summary>The lines turn around by themselves in a right-to-left language, so WPF must not turn them once more.</summary>
+        internal TallText() => FlowDirection = FlowDirection.LeftToRight;
+
+        /// <summary>With the digits and the reading direction the text clock's other sizes have.</summary>
+        private FormattedText Line(string text, double size) => new(text, CultureInfo.CurrentCulture, LayoutDirection.For(CultureInfo.CurrentCulture),
+            new Typeface(TextBlock.GetFontFamily(this), FontStyles.Normal, FontWeights.Normal, FontStretches.Normal), size, Ink,
+            new NumberSubstitution(NumberCultureSource.User, null, NumberSubstitutionMethod.AsCulture), VisualTreeHelper.GetDpi(this).PixelsPerDip);
+
+        /// <summary>A line in the middle. One that reads from right to left is drawn from its right end.</summary>
+        private void Draw(DrawingContext dc, FormattedText line, double top)
+            => dc.DrawText(line, new Point((ActualWidth + (line.FlowDirection == FlowDirection.RightToLeft ? line.Width : -line.Width)) / 2, top));
+
+        /// <summary>A line whose drawn part is <paramref name="tall"/>, and how far that part is below its top. Every digit
+        /// counts, so the text keeps its size from one minute to the next.</summary>
+        private (FormattedText Text, double Above) Fit(string text, double tall)
+        {
+            const double sample = 100;
+            var drawn = Line(text + "0123456789", sample).BuildGeometry(new Point()).Bounds;
+            if (drawn.IsEmpty || tall <= 0) return (Line(text, 1), 0);
+            double size = sample * tall / drawn.Height;
+            return (Line(text, size), drawn.Top * size / sample);
+        }
+
+        protected override Size MeasureOverride(Size available)
+            => new(Math.Max(Fit(Time, Height * TimeShare).Text.Width, Fit(Date, Height * DateShare).Text.Width), Height);
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            var (time, aboveTime) = Fit(Time, ActualHeight * TimeShare);
+            var (date, aboveDate) = Fit(Date, ActualHeight * DateShare);
+            Draw(dc, time, -aboveTime);
+            Draw(dc, date, ActualHeight * (1 - DateShare) - aboveDate);
         }
     }
 
@@ -173,6 +251,9 @@ namespace KillerShell.Desktop
         internal Brush Ink { get => (Brush)GetValue(InkProperty); set => SetValue(InkProperty, value); }
         internal DateTime Time { get; set; }
         internal bool Seconds { get; set; }
+
+        /// <summary>It turns the same way in every language.</summary>
+        internal AnalogDial() => FlowDirection = FlowDirection.LeftToRight;
 
         protected override void OnRender(DrawingContext dc)
         {
@@ -215,8 +296,16 @@ namespace KillerShell.Desktop
         // Segments a to g, clockwise from the top, then the middle.
         private static readonly int[] Lit = [0b0111111, 0b0000110, 0b1011011, 0b1001111, 0b1100110, 0b1101101, 0b1111101, 0b0000111, 0b1111111, 0b1101111];
 
-        private double DigitWidth => DigitHeight * 0.56;
-        private double Gap => DigitHeight * 0.16;
+        private const double DigitShare = 0.56, GapShare = 0.16, LeanShare = 0.06;
+
+        /// <summary>How wide two digits are for each unit of their height.</summary>
+        internal const double TwoWide = 2 * DigitShare + GapShare + LeanShare;
+
+        private double DigitWidth => DigitHeight * DigitShare;
+        private double Gap => DigitHeight * GapShare;
+
+        /// <summary>The digits read from left to right in every language.</summary>
+        internal LedDigits() => FlowDirection = FlowDirection.LeftToRight;
 
         private void Glow()
         {
@@ -224,14 +313,24 @@ namespace KillerShell.Desktop
             Effect = new DropShadowEffect { Color = color, ShadowDepth = 0, BlurRadius = Math.Max(4, DigitHeight * 0.45), Opacity = 0.85 };
         }
 
+        /// <summary>Nothing is free after the last digit, but the digits lean out over their feet.</summary>
         private double WidthOf(string line)
-            => line.Sum(c => char.IsDigit(c) ? DigitWidth + Gap : c == ':' ? DigitHeight * 0.4 : c == ' ' || c == ' ' || c == ' ' ? Gap * 2 : DigitHeight * 0.42);
+            => DigitHeight * LeanShare - (line.Length > 0 && char.IsDigit(line[line.Length - 1]) ? Gap : 0) + ClockFace.Pieces(line).Sum(WidthOfPiece);
+
+        private double WidthOfPiece(string piece)
+            => piece[0] is var c && char.IsDigit(c) ? DigitWidth + Gap : c == ':' ? DigitHeight * 0.4 : c == ' ' || c == ' ' || c == ' ' ? Gap * 2 : WidthOf(Letters(piece));
+
+        private FormattedText Letters(string piece)
+            => new(piece, CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Consolas"), DigitHeight * 0.5, Ink, VisualTreeHelper.GetDpi(this).PixelsPerDip);
+
+        /// <summary>The same for each letter of AM and PM, and for a word or a wider letter what it needs.</summary>
+        private double WidthOf(FormattedText letters) => Math.Max(DigitHeight * 0.42, letters.Width + DigitHeight * 0.06);
 
         protected override Size MeasureOverride(Size available)
         {
             if (Effect == null) Glow();
             var lines = Text.Split('\n');
-            return new Size(lines.Max(WidthOf) + 2, lines.Length * (DigitHeight + Gap) - Gap + 2);
+            return new Size(lines.Max(WidthOf), lines.Length * (DigitHeight + Gap) - Gap);
         }
 
         protected override void OnRender(DrawingContext dc)
@@ -243,8 +342,9 @@ namespace KillerShell.Desktop
             foreach (string line in lines)
             {
                 double x = (ActualWidth - WidthOf(line)) / 2;
-                foreach (char c in line)
+                foreach (string piece in ClockFace.Pieces(line))
                 {
+                    char c = piece[0];
                     if (char.IsDigit(c) && c - '0' is var n and >= 0 and <= 9)
                     {
                         for (int s = 0; s < 7; s++) dc.DrawGeometry((Lit[n] >> s & 1) == 1 ? Ink : faint, null, Segment(s, x, y));
@@ -260,9 +360,9 @@ namespace KillerShell.Desktop
                     else if (c == ' ' || c == ' ' || c == ' ') x += Gap * 2;
                     else
                     {
-                        var letter = new FormattedText(c.ToString(), CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Consolas"), DigitHeight * 0.5, Ink, VisualTreeHelper.GetDpi(this).PixelsPerDip);
-                        dc.DrawText(letter, new Point(x, y + DigitHeight - letter.Height));
-                        x += DigitHeight * 0.42;
+                        var letters = Letters(piece);
+                        dc.DrawText(letters, new Point(x, y + DigitHeight - letters.Height));
+                        x += WidthOf(letters);
                     }
                 }
                 y += DigitHeight + Gap;
@@ -272,7 +372,7 @@ namespace KillerShell.Desktop
         /// <summary>One segment as a slanted bar with pointed ends.</summary>
         private Geometry Segment(int s, double x, double y)
         {
-            double w = DigitWidth, h = DigitHeight, t = h * 0.13, half = h / 2, lean = h * 0.06;
+            double w = DigitWidth, h = DigitHeight, t = h * 0.13, half = h / 2, lean = h * LeanShare;
             // Horizontal: a at the top, g in the middle, d at the bottom. Vertical: f and b on top, e and c below.
             (double x1, double y1, double x2, double y2) = s switch
             {

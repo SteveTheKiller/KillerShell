@@ -112,18 +112,7 @@ public static class BarClockSizeScenario
                             Assert.True(new Rect(content.RenderSize).Contains(drawn), $"{name}: the face is at {drawn} in {content.RenderSize}.");
                             if (thickness == BarShape.FirstSize && edge == BarEdge.Bottom) BarTrayScenario.Save(clock, name);
                         });
-
-        // At the size a bar starts at, a large face is bigger than a medium one, and a small one smaller.
-        foreach (string style in new[] { ClockFace.Text, ClockFace.Led, ClockFace.Flip })
-        {
-            double Tall(string size)
-            {
-                var face = ClockFace.Build(new BarShape(BarEdge.Bottom, BarShape.FirstSize) { ClockStyle = style, ClockSize = size }, new DateTime(2026, 12, 17, 11, 35, 0), BarShape.FirstSize - 10);
-                face.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-                return face.DesiredSize.Height;
-            }
-            Assert.True(Tall("Small") < Tall("") && Tall("") < Tall("Large"), $"{style}: small {Tall("Small")}, medium {Tall("")}, large {Tall("Large")}.");
-        }
+        // How big each size is, is in ClockFaceTests.
     }
 }
 
