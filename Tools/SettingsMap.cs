@@ -22,7 +22,7 @@ namespace KillerShell.Tools
     {
         internal static readonly IReadOnlyList<SettingsPart> Parts =
         [
-            new("general", "Str_Settings_General", 0xE713, "start with windows update terminal folders recycle bin shortcuts clear data", Own: true),
+            new("general", "Str_Settings_General", 0xE713, "start with windows update terminal folders recycle bin shortcuts clear data icon folder color", Own: true),
             new("wifi", "Str_Pc_Wifi", 0xE701, "wireless network internet"),
             new("network", "Str_Pc_Addresses", 0xE968, "ip address dns ethernet adapter internet"),
             new("bluetooth", "Str_Pc_Bluetooth", 0xE702, "wireless pair headphones devices"),

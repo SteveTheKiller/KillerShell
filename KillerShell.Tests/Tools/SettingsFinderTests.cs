@@ -29,6 +29,7 @@ public sealed class SettingsFinderTests
     [InlineData("night light", "night", "Nachtmodus")]    // in English
     [InlineData("wifi", "wifi", "WLAN")]                  // by the name it opens with
     [InlineData("wallpaper", "background", "")]           // by a word nobody sees
+    [InlineData("folder color", "general", "")]           // as Icon color was called before
     [InlineData("darstellung", "background", "Darstellung")]   // a page of several parts, at its top
     [InlineData("wiederhol", "display", "Bildwiederholrate")]  // a single setting
     [InlineData("bildwiederhohlrate", "display", "Bildwiederholrate")]
