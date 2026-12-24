@@ -306,9 +306,20 @@ namespace KillerShell.Desktop
                 return;   // the tools are along the top, and typing finds them
             }
             _right.Children.Add(Heading("KillerShell"));
-            _right.Children.Add(Grid(_tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))
-                .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
+            LauncherTool[] shown = [.. _tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))];
+            var tools = Grid(shown.Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool)))));
+            double longest = shown.Max(tool => LongestWord(tool.Name));
+            tools.SizeChanged += (_, _) => tools.Columns = tools.ActualWidth / 3 < longest + 10 ? 2 : 3;   // with the tile's own edge
+            _right.Children.Add(tools);
         }
+
+        /// <summary>How wide the longest word on a tile is. On a tile that is narrower it would break anywhere.</summary>
+        private double LongestWord(string name) => name.Split(' ', '-').Max(word =>
+        {
+            var alone = new TextBlock { Text = word, FontSize = 11, FontFamily = (FontFamily)FindResource("UiFont") };
+            alone.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            return alone.DesiredSize.Width;
+        });
 
         /// <summary>The connections used last and the other Killer apps, each in one row under the rest. In the middle of the screen
         /// they stand side by side where both fit into it, under the columns above them.</summary>

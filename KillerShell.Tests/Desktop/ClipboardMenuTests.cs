@@ -147,6 +147,27 @@ namespace KillerShell.Tests.Terminal
                 var without = new MenuConnectionsScenario.Menu(center: false);
                 Assert.Equal(Visibility.Collapsed, without.Tiles("LauncherRailClipboard").Single().Visibility);
                 without.Leave();
+
+                // Beside the bar the tools stand three across, or two where a word is too long for that, as in German.
+                on = true;
+                foreach (var (theme, locale, across) in new[] { (Theme.Dark, Locale.EnUS, 3), (Theme.SE98, Locale.EnUS, 3), (Theme.Dark, Locale.De, 2), (Theme.SE98, Locale.De, 2), (Theme.SE98, Locale.HuHU, 2) })
+                {
+                    ThemeManager.LoadDict(theme, Accent.Blue);
+                    LocaleManager.Apply(locale);
+                    var menu = new MenuConnectionsScenario.Menu(center: false, sources: sources);
+                    menu.Lay();
+                    var clipboard = menu.Tiles("Launcher_clipboard").Single();
+                    var tools = (UniformGrid)clipboard.Parent;
+                    Assert.True(across == tools.Columns, $"{theme}, {locale}: {tools.Columns} across");
+                    foreach (var tile in tools.Children.OfType<Button>())
+                        foreach (string word in AutomationProperties.GetName(tile).Split(' '))
+                        {
+                            var alone = new TextBlock { Text = word, FontFamily = tile.FontFamily, FontSize = tile.FontSize };
+                            alone.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                            Assert.True(alone.DesiredSize.Width <= tile.ActualWidth - 10 || word.Contains("-"), $"{theme}, {locale}: {word} is {alone.DesiredSize.Width:0} wide on a tile of {tile.ActualWidth:0}");
+                        }
+                    menu.Leave();
+                }
             }
             finally { app.Shutdown(); }
         }
