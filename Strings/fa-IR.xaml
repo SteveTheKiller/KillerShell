@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">پنجره‌ای که از آن آمده‌اید با دسترسی مدیر اجرا می‌شود. اینجا یک مورد را انتخاب کنید، سپس آنجا Ctrl+V را بزنید.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">هنوز چیزی کپی نشده است</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">کپی مطابقی پیدا نشد</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">پیدا نشد: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">پاک کردن همه به‌جز سنجاق‌شده‌ها</sys:String>
     <sys:String x:Key="Str_Clip_Plain">چسباندن به‌صورت متن ساده</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">کپی به‌صورت متن ساده</sys:String>

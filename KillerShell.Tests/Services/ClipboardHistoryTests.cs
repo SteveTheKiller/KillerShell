@@ -128,6 +128,107 @@ public sealed class ClipboardHistoryTests : IDisposable
         Assert.Equal(_now, Open().Entries[0].Time);
     }
 
+    // ── Pictures and files ──────────────────────────────────────────────────────────────────────
+
+    private static byte[] Picture(uint color = 0xFF336699, int width = 40, int height = 20) => ClipPictureTests.Png(width, height, (_, _) => color);
+    private static ClipContent OfPicture(byte[] png, string file = "") => new(file, Kind: ClipKind.Picture, Picture: png);
+    private static ClipContent OfFiles(params string[] paths) => new(string.Join("\n", paths), Kind: ClipKind.Files);
+
+    [Fact]
+    public void PicturesAndFilesAreThereAgainAfterARestart()
+    {
+        byte[] png = Picture(width: 1920, height: 1080);
+        var before = Open();
+        Assert.NotNull(before.Add(OfFiles(@"C:\a.txt", @"\\srv\share\b")));
+        _now += TimeSpan.FromMinutes(1);
+        Assert.NotNull(before.Add(OfPicture(Picture())));
+        _now += TimeSpan.FromMinutes(1);
+        Assert.NotNull(before.Add(OfPicture(png, @"C:\Shots\one.png")));
+
+        var after = Open();
+        Assert.Equal([ClipKind.Picture, ClipKind.Picture, ClipKind.Files], after.Entries.Select(entry => entry.Kind));
+        var shot = after.Entries[0];
+        Assert.Equal((1920, 1080, @"C:\Shots\one.png"), (shot.Look!.Width, shot.Look.Height, shot.Start));
+        Assert.NotNull(ClipPicture.Open(shot.Look.Preview));
+        var content = after.Read(shot.Id)!;
+        Assert.Equal(png, content.Picture);
+        Assert.Equal((ClipKind.Picture, @"C:\Shots\one.png"), (content.Kind, content.Text));
+        Assert.Equal("", after.Entries[1].Start);
+
+        var files = after.Entries[2];
+        Assert.Null(files.Look);
+        Assert.Equal([@"C:\a.txt", @"\\srv\share\b"], after.Read(files.Id)!.Files);
+        Assert.Equal(ClipKind.Files, after.Read(files.Id)!.Kind);
+        Assert.Null(after.Read(files.Id)!.Picture);
+    }
+
+    [Fact]
+    public void ThePartInMemoryNeverEndsInTheMiddleOfAPath()
+    {
+        string[] paths = [.. Enumerable.Range(0, 200).Select(number => @"C:\Reports\Report " + number + ".txt")];
+        var history = Open();
+        history.Add(OfFiles(paths));
+        var entry = history.Entries[0];
+        Assert.False(entry.Whole);
+        Assert.InRange(entry.Files.Count, 50, 199);
+        Assert.Equal(paths.Take(entry.Files.Count), entry.Files);
+        Assert.Equal(paths, history.Read(entry.Id)!.Files);
+        // Half a path would look like a file that is gone.
+        string longest = @"C:\" + new string('x', 3000);
+        history.Add(OfFiles(longest, @"C:\b.txt"));
+        Assert.Equal([longest], history.Entries[0].Files);
+        Assert.False(history.Entries[0].Whole);
+    }
+
+    [Fact]
+    public void TheSamePictureTwiceIsOneEntryAndAPathIsNotItsText()
+    {
+        var history = Open();
+        history.Add(OfPicture(Picture()));
+        history.Add(OfFiles(@"C:\a.txt"));
+        Copy(history, @"C:\a.txt");
+        history.Add(OfPicture(Picture(0xFF000000)));
+        history.Add(OfPicture(Picture()));
+        Assert.Equal([ClipKind.Picture, ClipKind.Picture, ClipKind.Text, ClipKind.Files], history.Entries.Select(entry => entry.Kind));
+        Assert.Equal(4, Files.Length);
+        history.Add(OfFiles(@"C:\a.txt"));
+        Assert.Equal(ClipKind.Files, history.Entries[0].Kind);
+        Assert.Equal(4, history.Entries.Count);
+    }
+
+    [Fact]
+    public void APictureThatIsTooBigOrDamagedStaysOutButItsFileDoesNot()
+    {
+        byte[] png = Picture();
+        var history = Open(new ClipLimits(100, 100000, png.Length - 1, 100000));
+        Assert.Null(history.Add(OfPicture(png)));
+        Assert.Null(history.Add(OfPicture([1, 2, 3])));
+        Assert.Null(history.Add(new ClipContent("", Kind: ClipKind.Picture)));
+        Assert.Null(history.Add(new ClipContent("", Kind: ClipKind.Files)));
+        Assert.Empty(history.Entries);
+        Assert.NotNull(history.Add(OfPicture(png, @"C:\one.png")));
+        var entry = Assert.Single(history.Entries);
+        Assert.Equal((ClipKind.Files, @"C:\one.png"), (entry.Kind, entry.Start));
+        Assert.Null(entry.Look);
+        Assert.Null(history.Read(entry.Id)!.Picture);
+    }
+
+    [Fact]
+    public void PicturesCountWithAllTheirBytes()
+    {
+        byte[] one = Picture(), two = Picture(0xFF000000);
+        var history = Open();
+        history.Add(OfPicture(one));
+        long bytes = history.Entries[0].Bytes;
+        Assert.Equal(one.Length + history.Entries[0].Look!.Preview.Length, bytes);
+        history.Clear(pins: true);
+        history = Open(new ClipLimits(100, bytes + 50, 10000, 10000));
+        history.Add(OfPicture(one));
+        history.Add(OfPicture(two));
+        Assert.Equal(two, history.Read(Assert.Single(history.Entries).Id)!.Picture);
+        Assert.Single(Files);
+    }
+
     // ── For how long ────────────────────────────────────────────────────────────────────────────
 
     [Theory]

@@ -640,6 +640,7 @@
     <sys:String x:Key="Str_Clip_Admin">Okno, ze kterého přicházíte, běží jako správce. Vyberte tady položku a pak tam stiskněte Ctrl+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Zatím nic zkopírováno</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Žádné odpovídající kopie</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Nenalezeno: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Vymazat vše kromě připnutých</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Vložit jako prostý text</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Kopírovat jako prostý text</sys:String>

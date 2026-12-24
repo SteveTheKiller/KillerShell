@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -17,10 +18,12 @@ namespace KillerShell.Desktop
     /// <param name="IsOutOfReach">Whether Windows keeps keys from a window, as it does from an administrator's.</param>
     /// <param name="Put">Puts an entry on the clipboard.</param>
     /// <param name="PasteInto">Presses Ctrl+V in a window once it is in front again.</param>
+    /// <param name="IsThere">Whether there is a file, a folder, a drive or a share. One in the network can take many seconds to answer.</param>
     internal sealed record ClipWays(Func<IntPtr, bool> IsOutOfReach, Func<IntPtr, IReadOnlyList<(string Format, byte[] Data)>, bool> Put, Func<IntPtr, Task<bool>> PasteInto,
-        Action OpenSettings, Func<DateTime> Now)
+        Action OpenSettings, Func<DateTime> Now, Func<string, bool> IsThere)
     {
-        internal static ClipWays Windows { get; } = new(ClipPaste.IsOutOfReach, WindowsClipboard.Put, ClipPaste.Into, () => BarMenu.OpenPcSettings("clipboard"), () => DateTime.Now);
+        internal static ClipWays Windows { get; } = new(ClipPaste.IsOutOfReach, WindowsClipboard.Put, ClipPaste.Into, () => BarMenu.OpenPcSettings("clipboard"), () => DateTime.Now,
+            path => File.Exists(path) || Directory.Exists(path));
     }
 
     /// <summary>
@@ -51,6 +54,8 @@ namespace KillerShell.Desktop
         private FrameworkElement? _said;   // what went wrong last, until the next key
         private int _asked;
         private HashSet<string> _further = [];
+        private volatile int _opened;      // counts up when it opens and closes, and stops a look at the files that nobody waits for
+        private HashSet<string> _gone = new(StringComparer.OrdinalIgnoreCase);   // files that aren't there any more, as far as is known
 
         internal ClipboardCard(ClipboardHistory history, ClipSettings settings, Func<string, string?> saved, Action<string, string> save, ClipWays? ways = null) : base("Clipboard")
         {
@@ -139,6 +144,7 @@ namespace KillerShell.Desktop
             List.ItemsSource = null;
             if (Box.Text.Length > 0) Box.Text = "";   // which shows the rows
             else Search();
+            LookForFiles();
         }
 
         /// <summary>The words for a time to keep things.</summary>
@@ -163,6 +169,7 @@ namespace KillerShell.Desktop
             _open = false;
             _seek.Stop();
             _asked++;   // an answer still on its way is for something else now
+            _opened++;
             Seen();
         }
 
@@ -192,7 +199,7 @@ namespace KillerShell.Desktop
             string? chosen = (List.SelectedItem as ClipRow)?.Entry?.Id;
             int at = List.SelectedIndex;
             var entries = _history.Entries;
-            var rows = ClipList.Rows(entries, _ways.Now(), CultureInfo.CurrentCulture, Text, Box.Text, _pinsOnly, _further);
+            var rows = ClipList.Rows(entries, _ways.Now(), CultureInfo.CurrentCulture, Text, Box.Text, _pinsOnly, _further, _gone);
             List.ItemsSource = rows;
             _empty.Text = rows.Count > 0 ? "" : Text(entries.Count == 0 ? "Str_Clip_Empty" : "Str_Clip_NoMatch");
             _empty.Visibility = rows.Count > 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -222,6 +229,33 @@ namespace KillerShell.Desktop
                         ShowRows();
                     }));
                 }
+            });
+        }
+
+        /// <summary>Looks which of the files are gone. The rows are there in the meantime, because a share can take many seconds to answer.</summary>
+        private void LookForFiles()
+        {
+            int opened = ++_opened;
+            var files = _history.Entries.SelectMany(entry => entry.Files).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            if (files.Count == 0) return;
+            Task.Run(() =>
+            {
+                var gone = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                var roots = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);
+                foreach (string file in files)
+                {
+                    if (opened != _opened) return;
+                    // What a drive or a share that isn't there would say about each of its files, it says once.
+                    string root = ClipList.RootOf(file);
+                    if (!roots.TryGetValue(root, out bool there)) roots[root] = there = root.Length == 0 || _ways.IsThere(root);
+                    if (!there || !_ways.IsThere(file)) gone.Add(file);
+                }
+                Dispatcher.BeginInvoke(new Action(() =>
+                {
+                    if (opened != _opened || gone.SetEquals(_gone)) return;
+                    _gone = gone;
+                    ShowRows();
+                }));
             });
         }
 
@@ -275,16 +309,22 @@ namespace KillerShell.Desktop
             }
         }
 
+        /// <summary>Whether an entry can be pasted as text. A picture that came without a file has none.</summary>
+        private static bool HasWords(ClipEntry entry) => entry.Kind != ClipKind.Picture || entry.Files.Count > 0;
+
         private async Task Paste(ClipEntry entry, bool plain)
         {
-            if (_pasting) return;
+            if (_pasting || plain && !HasWords(entry)) return;
+            var gone = _gone;   // which is never changed, only replaced
+            if (!plain && entry.Kind == ClipKind.Files && entry.Whole && entry.Files.All(gone.Contains)) { Say(ClipList.Gone(entry, gone, Text)); return; }
             _pasting = true;
             try
             {
                 int asked = _asked;
-                var content = await Task.Run(() => _history.Read(entry.Id));   // a long one takes a second to decrypt
-                if (content == null || !_open || asked != _asked) return;
-                if (!_ways.Put(Handle, ClipIntake.ToWrite(entry.Id, content, plain))) { Say("Str_Status_ClipboardBusy"); return; }
+                // A long text takes a second to decrypt, and a big picture as long to convert.
+                var parts = await Task.Run(() => _history.Read(entry.Id) is { } content ? ClipIntake.ToWrite(entry.Id, content, plain, gone.Contains) : null);
+                if (parts == null || !_open || asked != _asked) return;
+                if (!_ways.Put(Handle, parts)) { Say(Text("Str_Status_ClipboardBusy")); return; }
                 var (target, reach) = (_target, !_outOfReach);
                 Dismiss(giveBack: true);
                 if (reach) await _ways.PasteInto(target);
@@ -294,7 +334,7 @@ namespace KillerShell.Desktop
 
         private void TogglePin(ClipEntry entry)
         {
-            if (!_history.Pin(entry.Id, !entry.Pinned)) Say("Str_Clip_NoRoom");
+            if (!_history.Pin(entry.Id, !entry.Pinned)) Say(Text("Str_Clip_NoRoom"));
             else ShowRows();
         }
 
@@ -302,17 +342,13 @@ namespace KillerShell.Desktop
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             CardTile Act(int glyph, string key, string keys, Action run) => new(char.ConvertFromUtf32(glyph), Text(key), keys, run);
-            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Clipboard",
-            [
-                [
-                    Act(_outOfReach ? 0xE8C8 : 0xE77F, _outOfReach ? "Str_Ctx_Copy" : "Str_Menu_Paste", "Enter", () => _ = Paste(entry, plain: false)),
-                    Act(0xE8E4, _outOfReach ? "Str_Clip_CopyPlain" : "Str_Clip_Plain", "Shift+Enter", () => _ = Paste(entry, plain: true)),
-                ],
-                [
-                    Act(entry.Pinned ? 0xE77A : 0xE718, entry.Pinned ? "Str_Clip_Unpin" : "Str_Clip_Pin", "Ctrl+P", () => TogglePin(entry)),
-                    Act(0xE74D, "Str_Btn_Delete", "Del", () => { _history.Remove(entry.Id); ShowRows(); }),
-                ],
-            ]), new Thickness(0)));
+            var paste = Act(_outOfReach ? 0xE8C8 : 0xE77F, _outOfReach ? "Str_Ctx_Copy" : "Str_Menu_Paste", "Enter", () => _ = Paste(entry, plain: false));
+            var plain = Act(0xE8E4, _outOfReach ? "Str_Clip_CopyPlain" : "Str_Clip_Plain", "Shift+Enter", () => _ = Paste(entry, plain: true));
+            var pin = Act(entry.Pinned ? 0xE77A : 0xE718, entry.Pinned ? "Str_Clip_Unpin" : "Str_Clip_Pin", "Ctrl+P", () => TogglePin(entry));
+            var delete = Act(0xE74D, "Str_Btn_Delete", "Del", () => { _history.Remove(entry.Id); ShowRows(); });
+            // Three of them are one row.
+            CardTile[][] groups = HasWords(entry) ? [[paste, plain], [pin, delete]] : [[paste, pin, delete]];
+            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Clipboard", groups), new Thickness(0)));
             return card;
         }
 
@@ -320,11 +356,11 @@ namespace KillerShell.Desktop
 
         internal IReadOnlyList<string> Notes => [.. _notes.Children.OfType<DockPanel>().Select(note => ((TextBlock)note.Children[1]).Text)];
 
-        private void Say(string key)
+        private void Say(string text)
         {
             if (_said != null) _notes.Children.Remove(_said);
-            _said = Note(0xE7BA, Text(key));
-            Announce(Text(key));
+            _said = Note(0xE7BA, text);
+            Announce(text);
         }
 
         private DockPanel Note(int glyph, string text)

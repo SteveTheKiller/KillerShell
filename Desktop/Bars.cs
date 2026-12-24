@@ -100,7 +100,7 @@ namespace KillerShell.Desktop
         private static void OpenClipboard(DesktopNative.Rect screen, IntPtr before)
         {
             var card = DemoBar.IsOn
-                ? _demoCard ??= new ClipboardCard(DemoBar.Clipboard(), DemoBar.ClipboardSettings, _ => "1", (_, _) => { })
+                ? _demoCard ??= DemoBar.Card()
                 : _clipboardCard ??= new ClipboardCard(_clipboard.History, ClipSettings.Account, App.GetSetting, App.SetSetting);
             card.Toggle(screen, before);
         }

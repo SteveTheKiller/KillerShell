@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Clip_Admin">Vinduet du kom fra, kjører som administrator. Velg en oppføring her, og trykk deretter Ctrl+V der.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Ingenting er kopiert ennå</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Ingen kopier passer</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Ikke funnet: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Tøm alt unntatt det som er festet</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Lim inn som ren tekst</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Kopier som ren tekst</sys:String>

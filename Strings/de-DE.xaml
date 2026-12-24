@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">Das Fenster, aus dem Sie kommen, läuft als Administrator. Wählen Sie hier einen Eintrag und drücken Sie dann dort Strg+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Noch nichts kopiert</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Nichts Passendes kopiert</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Nicht gefunden: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Alles außer Angeheftetem löschen</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Als reinen Text einfügen</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Als reinen Text kopieren</sys:String>

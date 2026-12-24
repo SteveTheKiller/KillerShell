@@ -16,8 +16,11 @@ namespace KillerShell.Services
     /// </summary>
     internal sealed class WindowsClipboard : IDisposable
     {
-        private const int Update = 0x31D, Unicode = 13, FileDrop = 15, Registered = 0xC000;
+        private const int Update = 0x31D, Registered = 0xC000;
         private const int Pause = 80, Tries = 30;
+
+        /// <summary>The formats that are a number for Windows, among those that are memory to copy. The others of them can be handles.</summary>
+        private static readonly (string Name, uint Number)[] Numbered = [(ClipFormats.Dib, 8), (ClipFormats.Text, 13), (ClipFormats.Files, 15)];
 
         private readonly Func<IClipboardHeld, Action?> _look;
         private readonly Thread _thread;
@@ -120,10 +123,23 @@ namespace KillerShell.Services
             {
                 if (!EmptyClipboard()) return false;
                 foreach (var (format, data) in parts)
-                    if (!Set(format == ClipFormats.Text ? Unicode : RegisterClipboardFormat(format), data)) return false;
+                    if (!Set(NumberOf(format), data)) return false;
                 return true;
             }
             finally { CloseClipboard(); }
+        }
+
+        internal static uint NumberOf(string format)
+        {
+            foreach (var (name, number) in Numbered) if (name == format) return number;
+            return RegisterClipboardFormat(format);
+        }
+
+        internal static string NameOf(uint format)
+        {
+            foreach (var (known, number) in Numbered) if (number == format) return known;
+            var name = new StringBuilder(256);
+            return format >= Registered && GetClipboardFormatName(format, name, name.Capacity) > 0 ? name.ToString() : "#" + format.ToString(System.Globalization.CultureInfo.InvariantCulture);
         }
 
         private static bool Set(uint format, byte[] data)
@@ -157,8 +173,7 @@ namespace KillerShell.Services
 
             public byte[]? Read(string format, long most)
             {
-                // The other numbers can be pictures and handles, which aren't memory to copy.
-                if (!_formats.TryGetValue(format, out uint number) || number < Registered && number != Unicode && number != FileDrop) return null;
+                if (!_formats.TryGetValue(format, out uint number) || number < Registered && Array.TrueForAll(Numbered, one => one.Number != number)) return null;
                 IntPtr memory = GetClipboardData(number);
                 if (memory == IntPtr.Zero) return null;
                 ulong size = GlobalSize(memory).ToUInt64();
@@ -172,14 +187,6 @@ namespace KillerShell.Services
                     return data;
                 }
                 finally { GlobalUnlock(memory); }
-            }
-
-            private static string NameOf(uint format)
-            {
-                if (format == Unicode) return ClipFormats.Text;
-                if (format == FileDrop) return ClipFormats.Files;
-                var name = new StringBuilder(256);
-                return format >= Registered && GetClipboardFormatName(format, name, name.Capacity) > 0 ? name.ToString() : "#" + format.ToString(System.Globalization.CultureInfo.InvariantCulture);
             }
 
             private static string ProgramOf(IntPtr window)

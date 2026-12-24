@@ -779,6 +779,7 @@
     <sys:String x:Key="Str_Clip_Admin">Okno, z którego przychodzisz, działa jako administrator. Wybierz tutaj wpis, a potem naciśnij tam Ctrl+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Nic jeszcze nie skopiowano</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Brak pasujących kopii</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Nie znaleziono: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Wyczyść wszystko oprócz przypiętych</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Wklej jako zwykły tekst</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Kopiuj jako zwykły tekst</sys:String>

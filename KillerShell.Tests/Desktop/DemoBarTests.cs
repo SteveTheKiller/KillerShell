@@ -68,6 +68,8 @@ public sealed class DemoBarTests
         Assert.Contains(entries, entry => entry.Pinned);
         Assert.Contains(entries, entry => entry.Formatted);
         Assert.Contains(entries, entry => entry.Start.Contains("\n"));
+        Assert.Contains(entries, entry => entry.Kind == ClipKind.Files);
+        Assert.Contains(entries, entry => entry.Look is { Width: > 300, Preview.Length: > 500 });
         Assert.Equal(entries.OrderByDescending(entry => entry.Time), entries);
         Assert.All(entries, entry => Assert.Equal(entry.Start, history.Read(entry.Id)!.Text));
 

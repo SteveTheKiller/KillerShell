@@ -713,6 +713,7 @@
     <sys:String x:Key="Str_Clip_Admin">La finestra da cui vieni è in esecuzione come amministratore. Scegli qui una voce, poi premi Ctrl+V lì.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Ancora niente di copiato</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Nessuna copia corrispondente</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Non trovato: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Cancella tutto tranne le voci fissate</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Incolla come testo normale</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Copia come testo normale</sys:String>

@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">Fönstret du kom från körs som administratör. Välj en post här och tryck sedan på Ctrl+V där.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Inget har kopierats ännu</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Inga kopior matchar</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Hittades inte: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Rensa allt utom det som är fäst</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Klistra in som oformaterad text</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Kopiera som oformaterad text</sys:String>

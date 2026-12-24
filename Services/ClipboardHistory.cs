@@ -6,22 +6,33 @@ using System.Security.Cryptography;
 
 namespace KillerShell.Services
 {
-    /// <summary>What one copy put on the clipboard: its text, and the same text in the formats a program gave with it.</summary>
-    /// <param name="Rich">As "Rich Text Format" has it.</param>
-    /// <param name="Html">As "HTML Format" has it.</param>
-    internal sealed record ClipContent(string Text, byte[]? Rich = null, byte[]? Html = null)
+    internal enum ClipKind : byte { Text, Files, Picture }
+
+    /// <summary>What one copy put on the clipboard.</summary>
+    /// <param name="Text">Its text. For files their paths, one on each line, and for a picture that came with its file the path of that.</param>
+    /// <param name="Rich">The same text as "Rich Text Format" has it.</param>
+    /// <param name="Html">The same text as "HTML Format" has it.</param>
+    /// <param name="Picture">As PNG.</param>
+    internal sealed record ClipContent(string Text, byte[]? Rich = null, byte[]? Html = null, ClipKind Kind = ClipKind.Text, byte[]? Picture = null)
     {
-        internal long Bytes => 2L * Text.Length + (Rich?.Length ?? 0) + (Html?.Length ?? 0);
+        internal long Bytes => 2L * Text.Length + (Rich?.Length ?? 0) + (Html?.Length ?? 0) + (Picture?.Length ?? 0);
+        internal IReadOnlyList<string> Files => FilesIn(Kind, Text);
+
+        internal static IReadOnlyList<string> FilesIn(ClipKind kind, string text) => kind == ClipKind.Text || text.Length == 0 ? [] : text.Split('\n');
     }
 
     /// <summary>One entry of the history as a list shows it. Its content is read when it is needed.</summary>
     /// <param name="Time">When it was copied last, in UTC.</param>
-    /// <param name="Start">Its first letters, which are all of them for most entries.</param>
+    /// <param name="Start">Its first letters, which are all of them for most entries. Paths are never cut.</param>
     /// <param name="Length">How many letters all of it has.</param>
-    internal sealed record ClipEntry(string Id, DateTime Time, bool Pinned, string Start, int Length, long Bytes, bool Formatted)
+    /// <param name="Look">For a picture.</param>
+    internal sealed record ClipEntry(string Id, DateTime Time, bool Pinned, string Start, int Length, long Bytes, bool Formatted, ClipKind Kind = ClipKind.Text, ClipLook? Look = null)
     {
         internal const int StartLength = 2000;
         internal bool Whole => Start.Length == Length;
+
+        /// <summary>The first of its files, which are all of them unless there are very many.</summary>
+        internal IReadOnlyList<string> Files => ClipContent.FilesIn(Kind, Start);
     }
 
     /// <summary>How much is kept: entries, bytes of all of them, of one, and of those that are only in memory.</summary>
@@ -79,21 +90,25 @@ namespace KillerShell.Services
 
         private Held? Find(string id) => _held.Find(held => held.Entry.Id == id);
 
-        /// <summary>Takes in a copy. The same text again is the same entry, which goes to the top as it was copied last.</summary>
+        /// <summary>Takes in a copy. The same text, files or picture again is the same entry, which goes to the top as it was copied last.</summary>
         /// <returns>The entry's number, or null when it stays out.</returns>
         internal string? Add(ClipContent content)
         {
-            if (content.Text.Length == 0 || !settings.On) return null;
-            if (content.Bytes > _limits.MostOne) content = new ClipContent(content.Text);
-            if (content.Bytes > _limits.MostOne) return null;
-            byte[] print = PrintOf(content.Text);
+            if (!settings.On) return null;
+            var look = content.Bytes <= _limits.MostOne && content.Picture is { } picture ? ClipPicture.Look(picture) : null;
+            // Without what doesn't fit or can't be read there may still be the words, or the file of a picture.
+            if (content.Bytes > _limits.MostOne || content.Kind == ClipKind.Picture && look == null)
+                content = new ClipContent(content.Text, Kind: content.Kind == ClipKind.Text ? ClipKind.Text : ClipKind.Files);
+            if (content.Bytes > _limits.MostOne || content.Kind != ClipKind.Picture && content.Text.Length == 0) return null;
+            byte[] print = PrintOf(content);
             string id;
             lock (_gate)
             {
                 var known = _held.Find(held => held.Print.SequenceEqual(print));
                 if (known != null) _held.Remove(known);
                 id = known?.Entry.Id ?? Guid.NewGuid().ToString("N");
-                var entry = new ClipEntry(id, now(), known?.Entry.Pinned == true, StartOf(content.Text), content.Text.Length, content.Bytes, content.Rich != null || content.Html != null);
+                var entry = new ClipEntry(id, now(), known?.Entry.Pinned == true, StartOf(content), content.Text.Length, content.Bytes + (look?.Preview.Length ?? 0),
+                    content.Rich != null || content.Html != null, content.Kind, look);
                 _held.Insert(0, new Held(entry, print) { Content = content });
             }
             Tidy([id]);
@@ -340,16 +355,25 @@ namespace KillerShell.Services
             lock (_gate) _unwanted.UnionWith(left);
         }
 
-        private static byte[] PrintOf(string text)
+        /// <summary>What tells two entries apart. A path copied as text isn't the file.</summary>
+        private static byte[] PrintOf(ClipContent content)
         {
             using var sha = SHA256.Create();
-            return sha.ComputeHash(ClipFiles.Raw(text));
+            return [(byte)content.Kind, .. sha.ComputeHash(content.Picture ?? ClipFiles.Raw(content.Text))];
         }
 
-        private static string StartOf(string text)
+        private static string StartOf(ClipContent content)
         {
+            string text = content.Text;
             if (text.Length <= ClipEntry.StartLength) return text;
             int end = ClipEntry.StartLength;
+            if (content.Kind != ClipKind.Text)
+            {
+                // Whole paths, and the first one however long it is.
+                int line = text.LastIndexOf('\n', end);
+                if (line < 0) line = text.IndexOf('\n');
+                return line < 0 ? text : text.Substring(0, line);
+            }
             return text.Substring(0, char.IsHighSurrogate(text[end - 1]) ? end - 1 : end);
         }
     }

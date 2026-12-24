@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">जिस विंडो से आप आए हैं वह एडमिनिस्ट्रेटर के रूप में चल रही है। यहाँ एक प्रविष्टि चुनें, फिर वहाँ Ctrl+V दबाएँ।</sys:String>
     <sys:String x:Key="Str_Clip_Empty">अभी तक कुछ कॉपी नहीं किया गया</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">कोई मेल खाती कॉपी नहीं</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">नहीं मिला: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">पिन किए गए छोड़कर सब साफ़ करें</sys:String>
     <sys:String x:Key="Str_Clip_Plain">सादे टेक्स्ट के रूप में पेस्ट करें</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">सादे टेक्स्ट के रूप में कॉपी करें</sys:String>

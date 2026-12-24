@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Clip_Admin">A janela de onde você veio está sendo executada como administrador. Escolha um item aqui e depois pressione Ctrl+V lá.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Nada copiado ainda</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Nenhuma cópia correspondente</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Não encontrado: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Limpar tudo, menos os fixados</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Colar como texto sem formatação</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Copiar como texto sem formatação</sys:String>

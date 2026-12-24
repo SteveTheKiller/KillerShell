@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">النافذة التي جئت منها تعمل كمسؤول. اختر عنصرًا هنا، ثم اضغط Ctrl+V هناك.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">لم يُنسخ شيء بعد</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">لا توجد نُسخ مطابقة</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">غير موجود: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">مسح كل شيء ما عدا المثبت</sys:String>
     <sys:String x:Key="Str_Clip_Plain">لصق كنص عادي</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">نسخ كنص عادي</sys:String>

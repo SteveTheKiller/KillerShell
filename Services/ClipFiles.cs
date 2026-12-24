@@ -212,6 +212,10 @@ namespace KillerShell.Services
             writer.Write(head.Entry.Length);
             writer.Write(head.Entry.Bytes);
             writer.Write(head.Entry.Formatted);
+            writer.Write((byte)head.Entry.Kind);
+            writer.Write(head.Entry.Look?.Width ?? 0);
+            writer.Write(head.Entry.Look?.Height ?? 0);
+            Write(writer, head.Entry.Look?.Preview);
             Write(writer, head.Print);
             Write(writer, Raw(head.Entry.Start));
             writer.Flush();
@@ -228,8 +232,11 @@ namespace KillerShell.Services
                 int length = reader.ReadInt32();
                 long bytes = reader.ReadInt64();
                 bool formatted = reader.ReadBoolean();
+                var kind = Kind(reader);
+                var (width, height) = (reader.ReadInt32(), reader.ReadInt32());
+                var look = Bytes(reader) is { } preview ? new ClipLook(width, height, preview) : null;
                 byte[] print = Bytes(reader) ?? throw new InvalidDataException();
-                return new Head(new ClipEntry(id, time, pinned, Text(Bytes(reader)), length, bytes, formatted), print);
+                return new Head(new ClipEntry(id, time, pinned, Text(Bytes(reader)), length, bytes, formatted, kind, look), print);
             }
             catch (Exception error) when (error is EndOfStreamException or ArgumentOutOfRangeException) { throw new InvalidDataException(error.Message, error); }
         }
@@ -238,9 +245,11 @@ namespace KillerShell.Services
         {
             using var memory = new MemoryStream();
             using var writer = new BinaryWriter(memory);
+            writer.Write((byte)content.Kind);
             Write(writer, Raw(content.Text));
             Write(writer, content.Rich);
             Write(writer, content.Html);
+            Write(writer, content.Picture);
             writer.Flush();
             return memory.ToArray();
         }
@@ -248,9 +257,15 @@ namespace KillerShell.Services
         private static ClipContent UnpackContent(byte[] plain)
         {
             using var reader = new BinaryReader(new MemoryStream(plain));
-            try { return new ClipContent(Text(Bytes(reader)), Bytes(reader), Bytes(reader)); }
+            try
+            {
+                var kind = Kind(reader);
+                return new ClipContent(Text(Bytes(reader)), Bytes(reader), Bytes(reader), kind, Bytes(reader));
+            }
             catch (EndOfStreamException error) { throw new InvalidDataException(error.Message, error); }
         }
+
+        private static ClipKind Kind(BinaryReader reader) => reader.ReadByte() is var kind and <= (byte)ClipKind.Picture ? (ClipKind)kind : throw new InvalidDataException();
 
         private static void Write(BinaryWriter writer, byte[]? bytes)
         {

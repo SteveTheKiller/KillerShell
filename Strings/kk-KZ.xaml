@@ -715,6 +715,7 @@
     <sys:String x:Key="Str_Clip_Admin">Сіз келген терезе әкімші ретінде жұмыс істеп тұр. Осы жерден жазбаны таңдап, сонда Ctrl+V басыңыз.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Әлі ештеңе көшірілмеген</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Сәйкес көшірме жоқ</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Табылмады: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Бекітілгендерден басқасын тазалау</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Жай мәтін ретінде қою</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Жай мәтін ретінде көшіру</sys:String>

@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Clip_Admin">The window you came from runs as administrator. Choose an entry here, then press Ctrl+V there.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Nothing copied yet</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">No matching copies</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Not found: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Clear everything except pins</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Paste as plain text</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Copy as plain text</sys:String>

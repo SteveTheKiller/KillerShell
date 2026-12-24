@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">جس ونڈو سے آپ آئے ہیں وہ ایڈمنسٹریٹر کے طور پر چل رہی ہے۔ یہاں ایک اندراج چنیں، پھر وہاں Ctrl+V دبائیں۔</sys:String>
     <sys:String x:Key="Str_Clip_Empty">ابھی تک کچھ کاپی نہیں ہوا</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">کوئی ملتی جلتی کاپی نہیں</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">نہیں ملا: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">پن کردہ کے سوا سب صاف کریں</sys:String>
     <sys:String x:Key="Str_Clip_Plain">سادہ متن کے طور پر چسپاں کریں</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">سادہ متن کے طور پر کاپی کریں</sys:String>

@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">যে উইন্ডো থেকে এসেছেন সেটি অ্যাডমিনিস্ট্রেটর হিসেবে চলছে। এখানে একটি এন্ট্রি বেছে নিন, তারপর সেখানে Ctrl+V চাপুন।</sys:String>
     <sys:String x:Key="Str_Clip_Empty">এখনও কিছু কপি করা হয়নি</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">মিলে যাওয়া কোনো কপি নেই</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">পাওয়া যায়নি: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">পিন করাগুলো বাদে সব মুছুন</sys:String>
     <sys:String x:Key="Str_Clip_Plain">সাধারণ টেক্সট হিসেবে পেস্ট</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">সাধারণ টেক্সট হিসেবে কপি</sys:String>

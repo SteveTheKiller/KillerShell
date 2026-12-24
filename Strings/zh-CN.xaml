@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">你之前的窗口以管理员身份运行。请在这里选择一项，然后在那个窗口中按 Ctrl+V。</sys:String>
     <sys:String x:Key="Str_Clip_Empty">还没有复制任何内容</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">没有匹配的内容</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">找不到：{0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">清除固定项以外的所有内容</sys:String>
     <sys:String x:Key="Str_Clip_Plain">粘贴为纯文本</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">复制为纯文本</sys:String>

@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">החלון שממנו הגעת פועל כמנהל. יש לבחור כאן פריט ואז ללחוץ שם על Ctrl+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">עדיין לא הועתק דבר</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">אין העתקות מתאימות</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">לא נמצא: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">ניקוי הכול חוץ מהמוצמדים</sys:String>
     <sys:String x:Key="Str_Clip_Plain">הדבקה כטקסט רגיל</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">העתקה כטקסט רגיל</sys:String>

@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Clip_Admin">Az ablak, ahonnan jött, rendszergazdaként fut. Válasszon itt egy elemet, majd ott nyomja meg a Ctrl+V billentyűket.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Még nincs másolat</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Nincs egyező másolat</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Nem található: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Minden törlése a rögzítettek kivételével</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Beillesztés egyszerű szövegként</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Másolás egyszerű szövegként</sys:String>

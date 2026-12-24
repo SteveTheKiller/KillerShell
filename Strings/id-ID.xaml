@@ -732,6 +732,7 @@
     <sys:String x:Key="Str_Clip_Admin">Jendela asal Anda berjalan sebagai administrator. Pilih entri di sini, lalu tekan Ctrl+V di sana.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Belum ada yang disalin</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Tidak ada salinan yang cocok</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Tidak ditemukan: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Hapus semua kecuali yang disematkan</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Tempel sebagai teks biasa</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Salin sebagai teks biasa</sys:String>

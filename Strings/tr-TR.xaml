@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">Geldiğiniz pencere yönetici olarak çalışıyor. Burada bir girdi seçin, sonra orada Ctrl+V tuşlarına basın.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Henüz bir şey kopyalanmadı</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Eşleşen kopya yok</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Bulunamadı: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Sabitlenenler dışında her şeyi temizle</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Düz metin olarak yapıştır</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Düz metin olarak kopyala</sys:String>

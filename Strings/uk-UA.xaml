@@ -731,6 +731,7 @@
     <sys:String x:Key="Str_Clip_Admin">Вікно, з якого ви прийшли, запущено від імені адміністратора. Виберіть запис тут, а потім натисніть там Ctrl+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Поки що нічого не скопійовано</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Немає відповідних копій</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Не знайдено: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Очистити все, крім закріпленого</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Вставити як звичайний текст</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Копіювати як звичайний текст</sys:String>

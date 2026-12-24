@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">La fenêtre d'où vous venez s'exécute en tant qu'administrateur. Choisissez une entrée ici, puis appuyez sur Ctrl+V là-bas.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Rien de copié pour l'instant</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Aucune copie correspondante</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Introuvable : {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Tout effacer sauf les éléments épinglés</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Coller en texte brut</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Copier en texte brut</sys:String>

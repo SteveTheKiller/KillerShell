@@ -10,7 +10,7 @@ namespace KillerShell.Services
     /// <summary>Files on the clipboard, the way Explorer puts them there, so a cut in one program pastes in the other.</summary>
     internal static class FileClipboard
     {
-        private const string Effect = "Preferred DropEffect";
+        internal const string Effect = "Preferred DropEffect";
 
         /// <summary>A cut is a copy that asks to be moved. Nothing happens to the files until they are pasted, which is why a
         /// cut that is never pasted does no harm. False while another program has the clipboard.</summary>

@@ -49,6 +49,8 @@ public static class ClipboardCardScenario
                 TheirButtonShowsOnlyPins, DeleteRemovesTheEntryButNotInsideTheWords, ClearKeepsThePins, TheFirstTimeItSaysThatItIsOn,
                 NothingToShowSaysSo, TheRightClickCardHasTheSameActions, ACopyWhileItIsOpenKeepsTheChoice, EscapeEmptiesTheBoxFirst,
                 ItIsAsHighAsItsEntries, ALanguageChangeReachesIt,
+                APictureShowsAndPastes, APictureWithItsFileHasWordsToo, FilesPasteAsFilesAndTheirPathsAsText, FilesThatAreGoneSaySo,
+                AShareThatDoesNotAnswerHoldsNothingUp, AnOddPathStopsNothing,
             ];
             foreach (var one in cases)
             {
@@ -328,6 +330,129 @@ public static class ClipboardCardScenario
         finally { LocaleManager.Apply(Locale.EnUS); }
     }
 
+    // ── Pictures and files ──────────────────────────────────────────────────────────────────────
+
+    private static byte[] Png(int width, int height) => Services.ClipPictureTests.Png(width, height, (x, y) => 0xFF000000u | (uint)(x * 255 / width << 16 | y * 255 / height));
+
+    private static void APictureShowsAndPastes()
+    {
+        It.History.Add(new ClipContent("", Kind: ClipKind.Picture, Picture: Png(1600, 800)));
+        It.Copy("one");
+        It.Open();
+        Assert.Equal(["Today", "one", "Picture, 1600 \u00D7 800"], It.Names);
+        var shown = It.Picture("Picture, 1600 \u00D7 800");
+        Assert.InRange(shown.Width, 126, 130);
+        Assert.InRange(shown.Height, 63, 65);
+        Assert.Equal(new Size(0, 0), It.Picture("one"));
+        It.Press(Key.Down);
+        Assert.Equal([("Paste", "Enter"), ("Pin", "Ctrl+P"), ("Delete", "Del")], It.Actions());
+        It.Press(Key.Enter, ModifierKeys.Shift);   // it has no words
+        Assert.Empty(It.Written);
+        It.Press(Key.Enter);
+        Views.Pump(400);
+        Assert.Equal([ClipFormats.Png, ClipFormats.Dib, ClipFormats.Own], It.Written.Select(part => part.Format));
+        Assert.Single(It.Pasted);
+    }
+
+    private static void APictureWithItsFileHasWordsToo()
+    {
+        It.History.Add(new ClipContent(@"C:\Shots\one.png", Kind: ClipKind.Picture, Picture: Png(40, 20)));
+        It.Open();
+        Assert.InRange(It.Picture(It.Names[1]).Width, 39, 41);   // a small one keeps its size
+        Assert.Contains(("Paste as plain text", "Shift+Enter"), It.Actions());
+        It.Press(Key.Enter);
+        Views.Pump(400);
+        Assert.Contains(It.Written, part => part.Format == ClipFormats.Files);
+        // Once its file is gone, there is still the picture.
+        It.Gone.Add(@"C:\Shots\one.png");
+        It.Open();
+        Views.Pump(300);
+        Assert.Empty(It.Notes);
+        It.Press(Key.Enter);
+        Views.Pump(400);
+        Assert.Equal([ClipFormats.Png, ClipFormats.Dib, ClipFormats.Own], It.Written.Select(part => part.Format));
+    }
+
+    private static void FilesPasteAsFilesAndTheirPathsAsText()
+    {
+        It.History.Add(new ClipContent("C:\\R\\a.txt\nC:\\R\\b.txt", Kind: ClipKind.Files));
+        It.Open();
+        It.Press(Key.Enter);
+        Assert.Equal([@"C:\R\a.txt", @"C:\R\b.txt"], ClipDrop.Paths(It.Written.Single(part => part.Format == ClipFormats.Files).Data));
+        It.Open();
+        It.Press(Key.Enter, ModifierKeys.Shift);
+        Assert.Equal("C:\\R\\a.txt\r\nC:\\R\\b.txt\0", Encoding.Unicode.GetString(It.Written[0].Data));
+        Assert.Equal(2, It.Pasted.Count);
+    }
+
+    private static void FilesThatAreGoneSaySo()
+    {
+        It.History.Add(new ClipContent("C:\\R\\a.txt\nC:\\R\\b.txt", Kind: ClipKind.Files));
+        It.Gone.Add(@"C:\R\a.txt");
+        It.Open();
+        Views.Pump(300);
+        Assert.EndsWith("Not found: a.txt", It.Bare(It.Chosen));
+        It.Press(Key.Enter);
+        Assert.Equal([@"C:\R\b.txt"], ClipDrop.Paths(It.Written.Single(part => part.Format == ClipFormats.Files).Data));
+
+        It.Gone.Add(@"C:\R\b.txt");
+        It.Written = [];
+        It.Open();
+        Views.Pump(300);
+        It.Press(Key.Enter);
+        Assert.Empty(It.Written);
+        Assert.Equal("Not found: a.txt, b.txt", It.Bare(It.Notes.Last()));
+        It.Press(Key.Enter, ModifierKeys.Shift);   // their paths are still something to paste
+        Assert.Equal(ClipFormats.Text, It.Written[0].Format);
+
+        // They can come back, as with a drive that was unplugged.
+        It.Gone.Clear();
+        It.Open();
+        Views.Pump(300);
+        Assert.DoesNotContain("Not found", It.Chosen);
+    }
+
+    /// <summary>Any program can put anything on the clipboard as a path.</summary>
+    private static void AnOddPathStopsNothing()
+    {
+        It.History.Add(new ClipContent("C:\\R\\a.txt", Kind: ClipKind.Files));
+        It.Time = It.Time.AddSeconds(1);
+        It.History.Add(new ClipContent("\\\\\n\\\\server\n\\\\?\\C:\\a.txt\nC:\\a:b:c\n \nC:\\" + new string('x', 400), Kind: ClipKind.Files));
+        It.Gone.Add(@"C:\R\a.txt");
+        It.Open();
+        Views.Pump(300);
+        Assert.Equal(3, It.Names.Count);
+        Assert.EndsWith(@"Not found: C:\R\a.txt", It.Bare(It.Names[2]));
+        // Only a drive and a share are asked for on their own.
+        Assert.Equal(["C:\\"], It.Asked.Where(path => !It.History.Entries.Any(entry => entry.Files.Contains(path))));
+        It.Press(Key.Enter);
+        Assert.Single(It.Pasted);
+    }
+
+    private static void AShareThatDoesNotAnswerHoldsNothingUp()
+    {
+        using var answer = new System.Threading.ManualResetEventSlim();
+        It.Ask = path =>
+        {
+            if (!path.StartsWith(@"\\far\")) return true;
+            Assert.True(answer.Wait(20000));
+            return false;
+        };
+        It.History.Add(new ClipContent("\\\\far\\share\\a.txt\n\\\\far\\share\\b.txt\nC:\\c.txt", Kind: ClipKind.Files));
+        It.Copy("one");
+        It.Open();
+        Views.Pump(100);
+        It.Press(Key.Enter);
+        Assert.Equal("one\0", Encoding.Unicode.GetString(It.Written[0].Data));
+        It.Open();
+        answer.Set();
+        Views.Pump(400);
+        Assert.Contains("Not found: a.txt, b.txt", It.Bare(It.Names[2]));
+        // The share is asked for once each time, and none of the files on it.
+        Assert.InRange(It.Asked.Count(path => path == @"\\far\share"), 1, 2);
+        Assert.DoesNotContain(@"\\far\share\a.txt", It.Asked);
+    }
+
     /// <summary>A card with a history of its own.</summary>
     internal sealed class Made : IDisposable
     {
@@ -350,6 +475,7 @@ public static class ClipboardCardScenario
         internal Made()
         {
             _now = this;
+            Ask = path => !Gone.Contains(path);
             string? Saved(string key) => Settings.TryGetValue(key, out string value) ? value : null;
             var settings = new ClipSettings(Saved, () => true);
             _history = new(() => new ClipboardHistory(_folder, settings, () => Time.ToUniversalTime(), Limits));
@@ -358,8 +484,25 @@ public static class ClipboardCardScenario
                 (_, parts) => { if (!Busy) Written = parts; return !Busy; },
                 window => { Pasted.Add(window); return Task.FromResult(true); },
                 () => SettingsOpened = true,
-                () => Time)));
+                () => Time,
+                path => { lock (Asked) Asked.Add(path); return Ask(path); })));
         }
+
+        /// <summary>The files that aren't there, what says so, and what was asked for.</summary>
+        internal readonly HashSet<string> Gone = [];
+        internal Func<string, bool> Ask;
+        internal readonly List<string> Asked = [];
+
+        /// <summary>How big the picture in a row shows. A row without one has it at no size.</summary>
+        internal Size Picture(string name)
+        {
+            var row = List.Items.Cast<ClipRow>().Single(row => row.Name == name);
+            var image = MenuBarTabBlendScenario.Descendants<Image>((FrameworkElement)List.ItemContainerGenerator.ContainerFromItem(row)).Single();
+            return new Size(image.ActualWidth, image.ActualHeight);
+        }
+
+        /// <summary>Without the marks that keep each name in its own direction.</summary>
+        internal string Bare(string text) => text.Replace("\u200E", "").Replace("\u200F", "");
 
         internal ClipboardHistory History => _history.Value;
         internal ClipboardCard Card => _card.Value;
@@ -486,7 +629,7 @@ public static class ClipboardCardPictureScenario
             Views.Save(card, "clip-card" + ending);
 
             // What the taskbar opens while a KillerShell in demo mode runs.
-            var demo = new ClipboardCard(DemoBar.Clipboard(), DemoBar.ClipboardSettings, _ => "1", (_, _) => { });
+            var demo = DemoBar.Card();
             demo.Fill(new() { Right = 1920, Bottom = 1080 }, IntPtr.Zero);
             var place = demo.AroundRows();
             var content = (FrameworkElement)demo.Content;
@@ -498,6 +641,38 @@ public static class ClipboardCardPictureScenario
             demo.ChooseFirst();
             Views.Save(content, "clip-demo" + ending);
             demo.Leave();
+
+            // Pictures of every shape, and files that are there and that aren't.
+            using var kinds = new ClipboardCardScenario.Made();
+            var madeUp = DemoBar.Clipboard();
+            byte[]? hills = madeUp.Read(madeUp.Entries.First(entry => entry.Kind == ClipKind.Picture).Id)?.Picture;
+            using var icon = new MemoryStream();
+            Application.GetResourceStream(new Uri("pack://application:,,,/Resources/app-icon-master.png")).Stream.CopyTo(icon);
+            void Add(ClipKind kind, string text, byte[]? picture = null)
+            {
+                kinds.Time = kinds.Time.AddMinutes(7);
+                Assert.NotNull(kinds.History.Add(new ClipContent(text, Kind: kind, Picture: picture)));
+            }
+            Add(ClipKind.Files, @"D:\Archive\2024");
+            Add(ClipKind.Picture, "", Services.ClipPictureTests.Png(3000, 400, (x, y) => 0xFF204060u + (uint)(x / 12 << 16 | y / 4)));
+            Add(ClipKind.Files, "C:\\Reports\\Budget 2027.xlsx\nC:\\Reports\\Site plan.pdf\nC:\\Reports\\Switches.csv\nC:\\Reports\\Notes.md\nC:\\Reports\\Photo.jpg");
+            Add(ClipKind.Picture, "", Services.ClipPictureTests.Png(24, 24, (x, y) => (x - 12) * (x - 12) + (y - 12) * (y - 12) < 130 ? 0xFFE05030u : 0u));
+            Add(ClipKind.Files, "C:\\Reports\\Quote for the access points on the second floor and the cabling in the server room, final version 3.docx\nD:\\Old\\\u06AF\u0632\u0627\u0631\u0634.pdf");
+            Add(ClipKind.Picture, "", icon.ToArray());
+            Add(ClipKind.Files, @"\\fileserver\projects\2026\Fairview\Floor plan.pdf");
+            Add(ClipKind.Picture, @"C:\Users\Demo\Pictures\Evening.png", hills);
+            kinds.Gone.UnionWith([@"D:\Archive\2024", "D:\\Old\\\u06AF\u0632\u0627\u0631\u0634.pdf"]);
+            ((FrameworkElement)kinds.Card.Content).FlowDirection = LayoutDirection.Current;
+            kinds.Open();
+            Views.Pump(400);
+            kinds.Lay();
+            Views.Save((FrameworkElement)kinds.Card.Content, "clip-kinds" + ending);
+            kinds.List.SelectedIndex = 3;
+            var three = kinds.Menu();
+            three.FlowDirection = LayoutDirection.Current;
+            MenuConnectionsScenario.Lay(three);
+            foreach (var root in MenuBarTabBlendScenario.Descendants<Grid>(three).Where(part => part.Name == "MenuRoot")) { root.BeginAnimation(UIElement.OpacityProperty, null); root.Opacity = 1; }
+            Views.Save(three, "clip-three" + ending);
 
             void Take(string name)
             {

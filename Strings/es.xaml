@@ -585,6 +585,7 @@
     <sys:String x:Key="Str_Clip_Admin">La ventana de la que vienes se ejecuta como administrador. Elige aquí una entrada y luego pulsa Ctrl+V allí.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Aún no has copiado nada</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">No hay copias que coincidan</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">No se encontró: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Borrar todo menos lo anclado</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Pegar como texto sin formato</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Copiar como texto sin formato</sys:String>

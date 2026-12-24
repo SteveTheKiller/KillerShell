@@ -94,7 +94,91 @@ public sealed class ClipListTests
         => Assert.Equal(ClipList.LongestLine, ClipList.Preview(new string('x', 2000)).Length);
 
     [Fact]
-    public void AScreenReaderHearsOneLine() => Assert.Equal("if (a) { b();", new ClipRow(Entry("if (a)\n{\n  b();\n}"), "", "").Name);
+    public void AScreenReaderHearsOneLine() => Assert.Equal("if (a) { b();", new ClipRow(Entry("if (a)\n{\n  b();\n}"), "", key => key).Name);
+
+    // ── Files and pictures ──────────────────────────────────────────────────────────────────────
+
+    private static string Words(string key) => key switch { "Str_Clip_Gone" => "Not found: {0}", "Str_Pc_Picture" => "Picture", "Str_Launcher_Pinned" => "Pinned", _ => key };
+
+    private static ClipEntry Files(params string[] paths) => Entry(string.Join("\n", paths)) with { Kind = ClipKind.Files };
+    private static ClipEntry Picture(string file = "") => Entry(file) with { Kind = ClipKind.Picture, Look = new ClipLook(1920, 1080, []) };
+
+    private static ClipRow Row(ClipEntry entry, params string[] gone) => new(entry, "", Words, new HashSet<string>(gone, StringComparer.OrdinalIgnoreCase));
+
+    /// <summary>Without the marks that keep each name in its own direction.</summary>
+    private static string Bare(string text) => text.Replace("\u200E", "").Replace("\u200F", "");
+
+    [Fact]
+    public void FilesShowTheirNamesAndTheFolderTheyShare()
+    {
+        var one = Row(Files(@"C:\Reports\Plan.docx"));
+        Assert.Equal(("Plan.docx", @"C:\Reports"), (Bare(one.Lines), Bare(one.Detail)));
+        Assert.Equal(@"Plan.docx, C:\Reports", Bare(one.Name));
+        var three = Row(Files(@"C:\R\a", @"C:\R\b", @"c:\r\c"));
+        Assert.Equal(("a\nb\nc", @"C:\R"), (Bare(three.Lines), Bare(three.Detail)));
+        Assert.Equal("a\nb\n+3", Bare(Row(Files(@"C:\R\a", @"C:\R\b", @"C:\R\c", @"C:\R\d", @"C:\R\e")).Lines));
+        // There can be more of them than are in memory, and then nobody knows how many.
+        var many = Files(@"C:\R\a", @"C:\R\b", @"C:\R\c", @"C:\R\d");
+        Assert.Equal("a\nb\n\u2026", Bare(Row(many with { Length = many.Length + 5000 }).Lines));
+        Assert.Equal("", Row(Files(@"C:\R\a", @"D:\R\a")).Detail);
+        Assert.Equal((@"D:\", ""), (Bare(Row(Files(@"D:\")).Lines), Row(Files(@"D:\")).Detail));
+    }
+
+    /// <summary>Any program can put anything on the clipboard as a path.</summary>
+    [Theory]
+    [InlineData(@"\\")]
+    [InlineData(@"\\server")]
+    [InlineData(@"\\server\")]
+    [InlineData(@"\\server\share")]
+    [InlineData(@"\\?\C:\a.txt")]
+    [InlineData(@"\\?\")]
+    [InlineData(@"\\.\pipe\a")]
+    [InlineData("C:")]
+    [InlineData(@"C:\a:b:c")]
+    [InlineData("a.txt")]
+    [InlineData(" ")]
+    [InlineData(@"\")]
+    [InlineData("http://example.com/a?b=*")]
+    [InlineData("C:\\a\\..\\..\\..\\b")]
+    public void AnOddPathIsShownAsItIs(string path)
+    {
+        foreach (string odd in new[] { path, path + new string('x', 400) })
+            foreach (var entry in new[] { Files(odd), Files(odd, @"C:\b"), Picture(odd) })
+            {
+                Assert.NotEqual("", Row(entry).Lines);
+                Assert.NotEqual("", Row(entry, odd).Name);
+            }
+    }
+
+    [Fact]
+    public void ARowSaysWhichFilesAreGone()
+    {
+        Assert.Equal(@"Not found: C:\R\a", Bare(Row(Files(@"C:\R\a"), @"c:\r\A").Detail));
+        var some = Row(Files(@"C:\R\a", @"C:\R\b", @"C:\R\c"), @"C:\R\c", @"C:\R\a", @"C:\other");
+        Assert.Equal("Not found: a, c", Bare(some.Detail));
+        Assert.Contains("Not found: a, c", Bare(some.Name));
+        Assert.NotEqual(Row(Files(@"C:\R\a")).Glyph, some.Glyph);
+        // A picture is all there without its file.
+        Assert.DoesNotContain("Not found", Row(Picture(@"C:\one.png"), @"C:\one.png").Name);
+    }
+
+    [Fact]
+    public void APictureSaysHowBigItIs()
+    {
+        Assert.Equal(("Picture", "1920 \u00D7 1080", "Picture, 1920 \u00D7 1080"), (Row(Picture()).Lines, Row(Picture()).Detail, Row(Picture()).Name));
+        var shot = Row(Picture(@"C:\Shots\one.png") with { Pinned = true });
+        Assert.Equal(("one.png", "1920 \u00D7 1080", "Picture, one.png, 1920 \u00D7 1080, Pinned"), (Bare(shot.Lines), shot.Detail, Bare(shot.Name)));
+        Assert.Equal(4, new[] { Entry("a"), Files(@"C:\a"), Picture(), Entry("a", pinned: true) }.Select(entry => Row(entry).Glyph).Distinct().Count());
+        Assert.Null(Row(Picture()).Look);   // nothing that can be shown is no reason to fail
+        Assert.Null(Row(Entry("a")).Look);
+    }
+
+    [Theory]
+    [InlineData("picture", "Picture, 1920 \u00D7 1080", "Picture, one.png, 1920 \u00D7 1080")]
+    [InlineData("1080 shots", "Picture, one.png, 1920 \u00D7 1080")]
+    [InlineData("plan reports", "Plan.docx, C:\\Reports")]
+    public void TheyAreFoundByWhatTheyAreAndByTheirPath(string typed, params string[] found)
+        => Assert.Equal(found, ClipList.Rows([Picture(), Files(@"C:\Reports\Plan.docx"), Picture(@"C:\Shots\one.png"), Entry("words")], Now, American, Words, typed, false).Skip(1).Select(row => Bare(row.Name)));
 
     // ── Pressing Ctrl+V ─────────────────────────────────────────────────────────────────────────
 

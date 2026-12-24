@@ -127,7 +127,8 @@
         </Style.Triggers>
     </Style>
 
-    <!-- An entry of the clipboard history (ClipboardCard.cs): up to three lines, with its pin and its time beside the first. -->
+    <!-- An entry of the clipboard history (ClipboardCard.cs): up to three lines, with its pin and its time beside the first.
+         A picture stands before them, and what else there is to say about a picture or files under them. -->
     <Style x:Key="ClipRow" TargetType="ListBoxItem" BasedOn="{StaticResource LauncherRow}">
         <Setter Property="Height" Value="Auto"/>
         <Setter Property="Template">
@@ -142,9 +143,16 @@
                                            TextAlignment="Center" Style="{StaticResource LauncherGlyph}" VerticalAlignment="Top"/>
                                 <TextBlock x:Name="when" DockPanel.Dock="Right" Text="{Binding When}" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"
                                            LineHeight="16" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Top"/>
+                                <Border x:Name="picture" DockPanel.Dock="Left" Margin="0,0,12,0" BorderThickness="1" BorderBrush="{DynamicResource MenuBorderBrush}" VerticalAlignment="Top">
+                                    <Image Source="{Binding Look, Mode=OneWay}" MaxWidth="160" MaxHeight="64" StretchDirection="DownOnly" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                </Border>
                                 <!-- Beside its glyph, also when it reads the other way than the program. -->
-                                <TextBlock Text="{Binding Lines}" TextWrapping="{Binding Wrapping}" FlowDirection="{Binding Reads}" MaxHeight="48" FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                           LineHeight="16" LineStackingStrategy="BlockLineHeight" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Lines}" TextWrapping="{Binding Wrapping}" FlowDirection="{Binding Reads}" MaxHeight="48" FontFamily="{DynamicResource UiFont}" FontSize="12"
+                                               LineHeight="16" LineStackingStrategy="BlockLineHeight" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
+                                    <TextBlock x:Name="detail" Text="{Binding Detail}" FlowDirection="{Binding DetailReads}" FontFamily="{DynamicResource UiFont}" FontSize="11" LineHeight="16"
+                                               LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource DimTextBrush}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Left"/>
+                                </StackPanel>
                             </DockPanel>
                         </Grid>
                     </Border>
@@ -153,8 +161,15 @@
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="when" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
                         </Trigger>
+                        <DataTrigger Binding="{Binding Detail}" Value="">
+                            <Setter TargetName="detail" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                        <DataTrigger Binding="{Binding Look, Mode=OneWay}" Value="{x:Null}">
+                            <Setter TargetName="picture" Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

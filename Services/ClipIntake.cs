@@ -8,7 +8,10 @@ namespace KillerShell.Services
     /// <summary>What the formats on the clipboard are called here. The ones Windows only has a number for get a name.</summary>
     internal static class ClipFormats
     {
-        internal const string Text = "UnicodeText", Files = "FileDrop", Rich = "Rich Text Format", Html = "HTML Format";
+        internal const string Text = "UnicodeText", Files = "FileDrop", Rich = "Rich Text Format", Html = "HTML Format", Png = "PNG";
+
+        /// <summary>A plain bitmap. Windows makes one itself from the other kinds of bitmap that a program can put there.</summary>
+        internal const string Dib = "DeviceIndependentBitmap";
 
         /// <summary>The number of the entry that KillerShell put there itself.</summary>
         internal const string Own = "KillerShell Clipboard History";
@@ -61,23 +64,56 @@ namespace KillerShell.Services
             if (IsPrivate(clip, formats)) return null;
             if (!settings.Remote && Remote.Contains(clip.Owner, StringComparer.OrdinalIgnoreCase)) return null;
 
-            string text = "", owner = clip.Owner;
-            if (formats.Count > 0)
+            string owner = clip.Owner;
+            Action Keep(Func<ClipContent?> content) => () => { if (content() is { } copy && history.Add(copy) is { } id) _last = (id, owner, now()); };
+
+            var files = formats.Contains(ClipFormats.Files) && clip.Read(ClipFormats.Files, history.MostOne) is { } drop ? ClipDrop.Paths(drop) : [];
+            if (files.Count > 0)
             {
-                if (formats.Contains(ClipFormats.Files) || !formats.Contains(ClipFormats.Text)) return null;
+                string paths = string.Join("\n", files);
+                // One picture in several forms, of which its file is one.
+                return files.Count == 1 && PictureIn(clip, formats) is { } picture ? Keep(() => OfPicture(picture, paths) ?? OfFiles(paths)) : Keep(() => OfFiles(paths));
+            }
+
+            string text = "";
+            if (formats.Contains(ClipFormats.Text))
+            {
                 if (clip.Read(ClipFormats.Text, history.MostOne + 2) is not { } letters) return null;
                 text = TextOf(letters);
             }
-            if (text.Length == 0)
-            {
-                if (last is not { } copy || now() - copy.Time > CleanUp) return null;
-                if (copy.Owner.Length > 0 && owner.Length > 0 && !copy.Owner.Equals(owner, StringComparison.OrdinalIgnoreCase)) return null;
-                return () => history.Remove(copy.Id, unlessPinned: true);
-            }
             byte[]? Format(string name) => formats.Contains(name) ? Trimmed(clip.Read(name, history.MostOne)) : null;
-            var content = new ClipContent(text, Format(ClipFormats.Rich), Format(ClipFormats.Html));
-            return () => { if (history.Add(content) is { } id) _last = (id, owner, now()); };
+            ClipContent OfText() => new(text, Format(ClipFormats.Rich), Format(ClipFormats.Html));
+
+            // Words win over a picture, because Excel and Word give a picture of the words too.
+            bool hasPicture = formats.Contains(ClipFormats.Png) || formats.Contains(ClipFormats.Dib);
+            if (hasPicture && string.IsNullOrWhiteSpace(text))
+            {
+                var spaces = text.Length > 0 ? OfText() : null;
+                return PictureIn(clip, formats) is { } picture ? Keep(() => OfPicture(picture, "") ?? spaces) : spaces != null ? Keep(() => spaces) : null;
+            }
+            if (text.Length > 0)
+            {
+                var content = OfText();
+                return Keep(() => content);
+            }
+            if (formats.Count > 0 && !formats.Contains(ClipFormats.Text)) return null;
+            if (last is not { } copied || now() - copied.Time > CleanUp) return null;
+            if (copied.Owner.Length > 0 && owner.Length > 0 && !copied.Owner.Equals(owner, StringComparison.OrdinalIgnoreCase)) return null;
+            return () => history.Remove(copied.Id, unlessPinned: true);
         }
+
+        private static ClipContent OfFiles(string paths) => new(paths, Kind: ClipKind.Files);
+
+        /// <summary>The picture in the first form that can be read. A program can take a while to make each of them.</summary>
+        private (byte[]? Png, byte[]? Dib)? PictureIn(IClipboardHeld clip, IReadOnlyList<string> formats)
+        {
+            if (formats.Contains(ClipFormats.Png) && clip.Read(ClipFormats.Png, history.MostOne) is { } png && ClipPicture.Whole(png) is { } whole) return (whole, null);
+            // Its size says nothing about the entry's: a whole screen is ten times smaller as PNG.
+            return formats.Contains(ClipFormats.Dib) && clip.Read(ClipFormats.Dib, ClipPicture.MostRaw) is { } dib ? (null, dib) : null;
+        }
+
+        private static ClipContent? OfPicture((byte[]? Png, byte[]? Dib) picture, string file)
+            => (picture.Png ?? (picture.Dib is { } dib ? ClipPicture.FromDib(dib) : null)) is { } png ? new ClipContent(file, Kind: ClipKind.Picture, Picture: png) : null;
 
         private static bool IsPrivate(IClipboardHeld clip, IReadOnlyList<string> formats)
         {
@@ -87,10 +123,25 @@ namespace KillerShell.Services
             return clip.Read(mark, 64) is not { Length: >= 4 } value || BitConverter.ToInt32(value, 0) == 0;
         }
 
-        /// <summary>What goes on the clipboard for an entry, with a note that it came from here.</summary>
-        internal static IReadOnlyList<(string Format, byte[] Data)> ToWrite(string id, ClipContent content, bool plain)
+        /// <summary>What goes on the clipboard for an entry, with a note that it came from here. Making it out of a big picture takes a while.</summary>
+        /// <param name="plain">Only as text, which for files is their paths.</param>
+        /// <param name="isGone">Whether a file is known to be gone. One of those would keep Windows from pasting the others.</param>
+        internal static IReadOnlyList<(string Format, byte[] Data)> ToWrite(string id, ClipContent content, bool plain, Func<string, bool>? isGone = null)
         {
-            var parts = new List<(string, byte[])> { (ClipFormats.Text, ClipFiles.Raw(content.Text + "\0")) };
+            var parts = new List<(string, byte[])>();
+            string[] files = plain ? [] : [.. content.Files.Where(file => isGone?.Invoke(file) != true)];
+            if (!plain && content.Picture is { } picture)
+            {
+                parts.Add((ClipFormats.Png, picture));
+                if (ClipPicture.ToDib(picture) is { } dib) parts.Add((ClipFormats.Dib, dib));
+            }
+            if (plain || content.Kind == ClipKind.Text || content.Kind == ClipKind.Picture && files.Length > 0)
+                parts.Add((ClipFormats.Text, ClipFiles.Raw((content.Kind == ClipKind.Text ? content.Text : string.Join("\r\n", content.Files)) + "\0")));
+            if (files.Length > 0)
+            {
+                parts.Add((ClipFormats.Files, ClipDrop.Of(files)));
+                parts.Add((FileClipboard.Effect, BitConverter.GetBytes((int)System.Windows.DragDropEffects.Copy)));   // also when they were cut, or they would move days later
+            }
             if (!plain && content.Rich != null) parts.Add((ClipFormats.Rich, [.. content.Rich, 0]));
             if (!plain && content.Html != null) parts.Add((ClipFormats.Html, [.. content.Html, 0]));
             parts.Add((ClipFormats.Own, Encoding.ASCII.GetBytes(id)));

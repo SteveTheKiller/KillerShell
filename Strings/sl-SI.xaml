@@ -674,6 +674,7 @@
     <sys:String x:Key="Str_Clip_Admin">Okno, iz katerega prihajate, se izvaja kot skrbnik. Tukaj izberite vnos, nato tam pritisnite Ctrl+V.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Nič še ni kopirano</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Ni ustreznih kopij</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Ni najdeno: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Počisti vse razen pripetega</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Prilepi kot navadno besedilo</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Kopiraj kot navadno besedilo</sys:String>

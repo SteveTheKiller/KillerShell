@@ -712,6 +712,7 @@
     <sys:String x:Key="Str_Clip_Admin">Cửa sổ trước đó đang chạy với quyền quản trị viên. Hãy chọn một mục ở đây, rồi nhấn Ctrl+V ở đó.</sys:String>
     <sys:String x:Key="Str_Clip_Empty">Chưa sao chép gì</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">Không có bản sao nào khớp</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">Không tìm thấy: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">Xóa tất cả trừ mục đã ghim</sys:String>
     <sys:String x:Key="Str_Clip_Plain">Dán dạng văn bản thuần</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">Sao chép dạng văn bản thuần</sys:String>

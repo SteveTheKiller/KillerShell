@@ -640,6 +640,7 @@
     <sys:String x:Key="Str_Clip_Admin">元のウィンドウは管理者として実行されています。ここで項目を選び、元のウィンドウで Ctrl+V を押してください。</sys:String>
     <sys:String x:Key="Str_Clip_Empty">まだ何もコピーされていません</sys:String>
     <sys:String x:Key="Str_Clip_NoMatch">一致するコピーはありません</sys:String>
+    <sys:String x:Key="Str_Clip_Gone">見つかりません: {0}</sys:String>
     <sys:String x:Key="Str_Clip_Clear">ピン留め以外をすべて消去</sys:String>
     <sys:String x:Key="Str_Clip_Plain">書式なしで貼り付け</sys:String>
     <sys:String x:Key="Str_Clip_CopyPlain">書式なしでコピー</sys:String>
