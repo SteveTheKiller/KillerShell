@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -20,6 +21,12 @@ public sealed class SettingsSidebarTests
     public Task EveryNameOpensItsPlaceAndTheSearchFindsIt() => RuntimeComponentProcess.Run(nameof(SettingsSidebarScenario), 240000);
 
     [Fact]
+    public Task TheSearchFitsInTheTitleBar() => RuntimeComponentProcess.Run(nameof(SettingsTitleBarScenario), 240000);
+
+    [Fact]
+    public Task TheOpenFirstTabRunsStraightIntoThePagesTopEdge() => RuntimeComponentProcess.Run(nameof(SettingsFirstTabScenario), 240000);
+
+    [Fact]
     public Task TheTabsGiveUpTwoPixelsThenScrollAndFade() => RuntimeComponentProcess.Run(nameof(SettingsTabsScrollScenario), 240000);
 
     [Fact]
@@ -27,6 +34,10 @@ public sealed class SettingsSidebarTests
 
     [Fact]
     public Task TheWindowOpensTallEnoughForEveryTab() => RuntimeComponentProcess.Run(nameof(SettingsTallScenario), 240000);
+
+    /// <summary>The search in the title bar, for a look such as "Dark EnUS 100 760 640" with the window's size at the end.</summary>
+    [EvidenceFact]
+    public Task PicturesOfTheSearch() => RuntimeComponentProcess.Run(nameof(SettingsFindPictureScenario), 120000);
 
     // 760 shows every tab, and 718 does with two pixels less for each. The usual height is 640.
     [Theory]
@@ -41,6 +52,16 @@ public sealed class SettingsSidebarTests
     [InlineData(double.NaN, 640, false)]
     public void ItsHeightFollowsTheRoomOnTheScreen(double room, double height, bool tight)
         => Assert.Equal((height, tight), AppSettingsDialog.OpeningHeight(760, 718, room, 640));
+}
+
+public static class SettingsTitleBarScenario
+{
+    public static void Run() => SettingsSidebarScenario.With(SettingsSidebarScenario.TitleBar);
+}
+
+public static class SettingsFirstTabScenario
+{
+    public static void Run() => SettingsSidebarScenario.With(SettingsSidebarScenario.FirstTab);
 }
 
 public static class SettingsTallScenario
@@ -158,15 +179,29 @@ public static class SettingsSidebarScenario
         var dialog = Dialog(out var look);
         string[] Found() => [.. dialog.FoundList.Children.OfType<Button>().Select(row => System.Windows.Automation.AutomationProperties.GetName(row))];
 
+        // A magnifier in the title bar, until it is pressed. Then the box has its place, and the list comes once something is typed.
+        (Visibility, Visibility, bool) State() => (dialog.FindButton.Visibility, dialog.FindBox.Visibility, dialog.IsListing);
+        Assert.Equal((Visibility.Visible, Visibility.Collapsed, false), State());
+        Views.Click(dialog.FindButton);
+        look.Lay();
+        Assert.Equal((Visibility.Collapsed, Visibility.Visible, false), State());
+        Assert.Equal(280, dialog.FindBox.ActualWidth);
+        double hint = dialog.FindHint.TranslatePoint(new Point(), dialog.FindBox).X;
         dialog.FindInput.Text = "clock";
         look.Lay();
-        Assert.Equal((Visibility.Hidden, Visibility.Visible), (dialog.TabsScroll.Visibility, dialog.FoundScroll.Visibility));
+        double word = dialog.FindInput.TranslatePoint(dialog.FindInput.GetRectFromCharacterIndex(0).TopLeft, dialog.FindBox).X;
+        Assert.True(Math.Abs(word - hint) <= 1, $"The hint starts at {hint:0.0}, and what is typed over it at {word:0.0}.");
+        Assert.Equal((Visibility.Collapsed, Visibility.Visible, true), State());
+        Assert.Equal(Visibility.Visible, dialog.TabsScroll.Visibility);
         Assert.Equal("Clock, Date and time", Found()[0]);
         Assert.True(dialog.FindKey(Key.Enter));
         look.Settle(100);
         Assert.Equal(("Date and time", "clock"), (Open(dialog), dialog.Settings.Part));
+        Assert.Equal((Visibility.Visible, Visibility.Collapsed, false), State());
 
         // A single setting, by a word on it. It is brought into view and framed for a moment.
+        dialog.OpenFind();
+        Assert.Equal("", dialog.FindInput.Text);
         dialog.FindInput.Text = "repeat speed";
         look.Lay();
         Assert.Equal("Repeat speed, Keyboard", Found()[0]);
@@ -179,16 +214,39 @@ public static class SettingsSidebarScenario
         double at = Under(dialog, dialog.TaskbarAutoHide);
         Assert.True(at >= 0 && at + dialog.TaskbarAutoHide.ActualHeight <= dialog.Settings.View.ViewportHeight + 1, $"The setting is {at:0} under the top.");
 
-        // Escape empties the box and brings the tabs back. After that it is the window's.
-        Assert.True(dialog.FindKey(Key.Escape));
-        look.Lay();
-        Assert.Equal(("", Visibility.Visible, Visibility.Collapsed), (dialog.FindInput.Text, dialog.TabsScroll.Visibility, dialog.FoundScroll.Visibility));
-        Assert.False(dialog.FindKey(Key.Escape));
-        Assert.False(dialog.FindKey(Key.Enter));
+        // Escape and Tab put the box away, with whatever is in it. After that the keys are the window's.
+        foreach (var key in new[] { Key.Escape, Key.Tab })
+        {
+            dialog.OpenFind();
+            dialog.FindInput.Text = "clock";
+            Assert.True(dialog.FindKey(key));
+            look.Lay();
+            Assert.Equal((Visibility.Visible, Visibility.Collapsed, false), State());
+            Assert.False(dialog.FindKey(key));
+            Assert.False(dialog.FindKey(Key.Enter));
+        }
+
+        // The arrows and the page keys go through what was found, and stop at both ends.
+        dialog.OpenFind();
+        Assert.True(dialog.FindKey(Key.Enter));   // with nothing typed it doesn't close the window
+        Assert.Equal(Visibility.Visible, dialog.FindBox.Visibility);
+        dialog.FindInput.Text = "a";
+        int Chosen() => dialog.FoundList.Children.OfType<Button>().ToList().FindIndex(row => true.Equals(row.Tag));
+        Assert.True(Found().Length > 6, "Too little is found for this.");
+        foreach (var (key, row) in new[] { (Key.Up, 0), (Key.Down, 1), (Key.PageDown, 6), (Key.Up, 5), (Key.PageUp, 0) })
+        {
+            Assert.True(dialog.FindKey(key));
+            Assert.Equal((key, row), (key, Chosen()));
+            // The page under a result is fainter than its name, but not in the chosen row, whose color is only just readable on it.
+            Assert.All(dialog.FoundList.Children.OfType<Button>(), one =>
+                Assert.All(MenuBarTabBlendScenario.Descendants<TextBlock>((DependencyObject)one.Content).Where(text => text.FontSize == 11), page => Assert.Equal(true.Equals(one.Tag), page.Opacity == 1)));
+        }
+        dialog.FindInput.Text = "";
+        Assert.False(dialog.IsListing);
 
         dialog.FindInput.Text = "qqqqq";
         Assert.Empty(Found());
-        Assert.Equal("No matching settings", dialog.FoundList.Children.OfType<TextBlock>().Single().Text);
+        Assert.Equal((true, "No matching settings"), (dialog.IsListing, dialog.FoundList.Children.OfType<TextBlock>().Single().Text));
         Assert.True(dialog.FindKey(Key.Enter));   // and doesn't close the window
 
         // In another language, which its own words are found in and the English page names too.
@@ -205,6 +263,89 @@ public static class SettingsSidebarScenario
         LocaleManager.Apply(Locale.EnUS);
         look.Close();
         static string Text(string key) => (string)Application.Current.FindResource(key);
+    }
+
+    // The box stands in the title bar between the window's name and its Close button, in every language at the least width too,
+    // and the list under it ends inside the window. The tabs start where their page does, with nothing left over them.
+    internal static void TitleBar()
+    {
+        foreach (var theme in new[] { Theme.Dark, Theme.SE98, Theme.TrashPolka })
+        {
+            ThemeManager.Apply(theme);
+            var dialog = Dialog(out var look);
+            foreach (double width in new[] { 640.0, 760 })
+                foreach (Locale locale in Enum.GetValues(typeof(Locale)))
+                {
+                    LocaleManager.Apply(locale);
+                    dialog.Width = width;
+                    look.Lay();
+                    string where = $"{theme}, {locale}, {width:0}";
+                    Rect button = Place(dialog.FindButton), close = Place(dialog.FindClose), bar = Place(dialog.TitleBand);
+                    Assert.True(button.Right <= close.Left && button.Top >= bar.Top && button.Bottom <= bar.Bottom, $"{where}: the magnifier is at {button}, the X at {close}, the bar {bar}.");
+                    Assert.True(Math.Abs(Middle(button) - Middle(close)) <= 0.5, $"{where}: the magnifier isn't level with the X.");
+                    dialog.OpenFind();
+                    dialog.FindInput.Text = "a";
+                    look.Lay();
+                    Rect box = Place(dialog.FindBox), name = Place(dialog.TitleParts);
+                    Assert.True(box.Left >= name.Right + 8 && box.Right <= Place(dialog.FindClose).Left - 6, $"{where}: the box is at {box}, the name ends at {name.Right:0}, the X starts at {close.Left:0}.");
+                    Assert.True(box.Width is >= 150 and <= 280 && box.Top >= bar.Top && box.Bottom <= bar.Bottom, $"{where}: the box is at {box} in {bar}.");
+                    // The list is as wide as the box it hangs from, and a name too long for it goes on in a second line.
+                    look.LayList();
+                    Assert.Equal((where, box.Width), (where, dialog.FindCard.ActualWidth));
+                    Assert.All(MenuBarTabBlendScenario.Descendants<TextBlock>(dialog.FoundList).Where(text => text.FontFamily.Source.IndexOf("MDL2", StringComparison.Ordinal) < 0), text =>
+                        Assert.True(text.TextTrimming == TextTrimming.None && text.TextWrapping == TextWrapping.Wrap, $"{where}: {text.Text} may be cut off."));
+                    dialog.CloseFind(goBack: false);
+                    look.Lay();
+                    Assert.Equal((where, close), (where, Place(dialog.FindClose)));
+                    Assert.Equal((where, Place(dialog.SettingsPane).Top), (where, Place(dialog.TabsScroll).Top));
+                }
+            LocaleManager.Apply(Locale.EnUS);
+            look.Close();
+
+            Rect Place(FrameworkElement part) => part.TransformToAncestor((Visual)dialog.Content).TransformBounds(new Rect(part.RenderSize));
+            static double Middle(Rect place) => (place.Top + place.Bottom) / 2;
+        }
+    }
+
+    // While the first tab is open, one straight line is the top edge of the tab and of its page, with no step and no corner
+    // between them. Otherwise, and once the tabs are scrolled, the page has its corner.
+    internal static void FirstTab()
+    {
+        foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
+        {
+            ThemeManager.Apply(theme);
+            var dialog = Dialog(out var look);
+            dialog.Resources["GrainOpacity"] = 0.0;
+            var root = (FrameworkElement)dialog.Content;
+            var tab = dialog.SettingsTabs.Children.OfType<RadioButton>().First();
+            look.Settle(50);
+            look.Settle(50);   // the first layout asks for the open tab to come into view
+            Point at = tab.TransformToAncestor(root).Transform(new Point()), page = dialog.SettingsPane.TransformToAncestor(root).Transform(new Point());
+            Assert.Equal((theme, page.Y), (theme, at.Y));
+
+            const int Across = 60;   // from the middle of the tab to well inside the page
+            var pixels = new byte[Across * 3 * 4];
+            Views.Picture(root).CopyPixels(new Int32Rect((int)page.X - Across / 2, (int)page.Y, Across, 3), pixels, Across * 4, 0);
+            foreach (int row in new[] { 0, 1, 2 })
+                Assert.True(Enumerable.Range(0, Across).All(x => Enumerable.Range(0, 3).All(part => Math.Abs(pixels[(row * Across + x) * 4 + part] - pixels[row * Across * 4 + part]) <= 2)),
+                    $"{theme}: row {row} of the top edge is {string.Join(" ", Enumerable.Range(0, Across).Select(x => pixels[(row * Across + x) * 4 + 1]))}.");
+
+            double corner = theme == Theme.SE98 ? 0 : 8;
+            Assert.Equal((theme, 0.0), (theme, dialog.SettingsPane.CornerRadius.TopLeft));
+            // The corner is read while it scrolls. Once it has changed, WPF lays out the window too, and one that was never shown
+            // gives the tabs all the room they want, so there is nothing left to scroll.
+            double? scrolled = null;
+            dialog.TabsScroll.ScrollChanged += (_, e) => { if (e.VerticalOffset == 20) scrolled = dialog.SettingsPane.CornerRadius.TopLeft; };
+            dialog.TabsScroll.ScrollToVerticalOffset(20);
+            dialog.TabsScroll.UpdateLayout();
+            Assert.Equal((theme, corner), (theme, scrolled));
+            look.Settle(50);
+            Assert.Equal((theme, 0.0, 0.0), (theme, dialog.TabsScroll.VerticalOffset, dialog.SettingsPane.CornerRadius.TopLeft));
+            dialog.Open("network");
+            look.Settle(50);
+            Assert.Equal((theme, "network", corner), (theme, dialog.Settings.Part, dialog.SettingsPane.CornerRadius.TopLeft));
+            look.Close();
+        }
     }
 
     private const double Fade = 28;   // Controls/SidebarEdgeFade.cs
@@ -403,13 +544,49 @@ public static class SettingsSidebarScenario
             dialog.Settings.Refresh();
             look.Settle(600);
             dialog.Open("network");
+            dialog.OpenFind();
             dialog.FindInput.Text = "hours";
             look.Settle(100);
-            look.Save($"sidebar-find-{theme}".ToLowerInvariant());
+            look.SaveWithList($"sidebar-find-{theme}".ToLowerInvariant());
             Assert.True(dialog.FindKey(Key.Enter));
             look.Settle(100);
             look.Save($"sidebar-found-{theme}".ToLowerInvariant());
             look.Close();
         }
+    }
+}
+
+public static class SettingsFindPictureScenario
+{
+    public static void Run()
+    {
+        string[] wanted = (Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark EnUS 100 760 640").Split(' ');
+        var theme = (Theme)Enum.Parse(typeof(Theme), wanted[0]);
+        double Number(int at) => double.Parse(wanted[at], CultureInfo.InvariantCulture);
+        double scale = Number(2) / 100;
+        SettingsSidebarScenario.With(() =>
+        {
+            LayoutDirection.Install();
+            LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
+            ThemeManager.LoadDict(theme, Accent.Blue);
+            using var pc = new PretendPc();
+            var look = new SettingsLook("general");
+            var dialog = look.Dialog;
+            dialog.FlowDirection = LayoutDirection.Current;   // a window takes it as it opens, and this one never does
+            PretendPc.FillOwn(dialog);
+            if (scale != 1) VisualTreeHelper.SetRootDpi((FrameworkElement)dialog.Content, new DpiScale(scale, scale));
+            (dialog.Width, dialog.Height) = (Number(3), Number(4));
+            dialog.Settings.Refresh();
+            look.Settle(350);
+            foreach (string? typed in new[] { null, "", "a", (string)Application.Current.FindResource("Str_Taskbar_PartClock"), "qqqq" })
+            {
+                if (typed != null) dialog.OpenFind();
+                dialog.FindInput.Text = typed ?? "";
+                look.Settle(100);
+                string state = typed switch { null => "closed", "" => "open", "a" => "many", "qqqq" => "none", _ => "few" };
+                look.SaveWithList($"{state}-{string.Join("-", wanted)}".ToLowerInvariant(), scale);
+            }
+            look.Close();
+        });
     }
 }

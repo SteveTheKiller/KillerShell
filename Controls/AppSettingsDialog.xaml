@@ -12,8 +12,8 @@
         TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
         UseLayoutRounding="True" SnapsToDevicePixels="True">
     <!-- Settings (Ctrl+, or the gear under Theme on the rail): KillerShell's own choices and the Windows settings
-         people change most, sorted by subject in Tools/SettingsMap.cs, with a side tab for each subject and a search over
-         them. The window's name sits in the title bar beside the wordmark, and the body 8px in from the window's sides.
+         people change most, sorted by subject in Tools/SettingsMap.cs, with a side tab for each subject. The window's name
+         sits in the title bar beside the wordmark, with a search at its other end, and the body 8px in from the window's sides.
          Shell/AppSettings.cs fills KillerShell's own parts, which are below, and acts on every click; the Windows ones
          are the pages in Tools. It resizes, since a Windows page can be a long table. -->
     <Window.Resources>
@@ -196,10 +196,10 @@
                 <Grid.RowDefinitions><RowDefinition Height="{DynamicResource DialogTitleBarRowHeight}"/><RowDefinition Height="*"/></Grid.RowDefinitions>
                 <!-- The caption is the Terminal profiles dialog's, with this window's name beside the
                      wordmark as in KillerScan's App Settings. -->
-                <Border Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
+                <Border x:Name="TitleBand" Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+                        <StackPanel x:Name="TitleParts" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Top"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                Margin="{DynamicResource TitleIconMargin}"
@@ -224,11 +224,61 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"><Run Text="KillerShell"/><Run Text=" - "/><Run Text="{DynamicResource Str_Sys_Settings}"/></TextBlock>
                         </StackPanel>
-                            <Button Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click"
-                                    ToolTip="{DynamicResource Str_Btn_Close}"
-                                    HorizontalAlignment="Right" VerticalAlignment="Center"
-                                    Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"
-                                    Style="{StaticResource OverlayCloseButton}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <!-- The search (AppSettingsDialog.Search.cs), as the main window's title bar has its tool search: the
+                                     magnifier opens a box that takes its place, and what it finds is listed under the box. -->
+                                <Border x:Name="FindBox" Visibility="Collapsed" Width="0" Margin="0,0,8,0" VerticalAlignment="Center"
+                                        Background="{DynamicResource TextFieldBrush}" BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"
+                                        CornerRadius="{DynamicResource SmallCornerRadius}">
+                                    <Grid>
+                                        <TextBlock x:Name="FindHint" Text="{DynamicResource Str_Set_Find}" Margin="8,0,28,0" VerticalAlignment="Center"
+                                                   FontFamily="{DynamicResource UiFont}" FontSize="12" FontStyle="Italic" Foreground="{DynamicResource DimTextBrush}"
+                                                   TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
+                                        <TextBox x:Name="FindInput" Margin="6,0,26,0" Padding="0" FontFamily="{DynamicResource UiFont}" FontSize="12"
+                                                 AutomationProperties.Name="{DynamicResource Str_Set_Find}" AutomationProperties.AcceleratorKey="Ctrl+F">
+                                            <TextBox.Template>
+                                                <ControlTemplate TargetType="TextBox">
+                                                    <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"
+                                                                  HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                                                </ControlTemplate>
+                                            </TextBox.Template>
+                                        </TextBox>
+                                        <!-- Reads the highlighted row out; the keyboard itself never leaves the box. -->
+                                        <TextBlock x:Name="FindSaid" Width="0" Height="0" Opacity="0" IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite"/>
+                                        <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
+                                                    Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                        <!-- The sunken Win98 field edge, the same four lines every text field draws. Nothing on any other theme. -->
+                                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource InputBevelLightThickness}"/>
+                                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
+                                    </Grid>
+                                </Border>
+                                <!-- Joined to the box like a dropdown's list (the ComboBox template in Controls.xaml): the edges
+                                     overlap by 1px and the margin is the shadow's room on the free sides. -->
+                                <Popup x:Name="FindPopup" PlacementTarget="{Binding ElementName=FindBox}" Placement="Bottom" VerticalOffset="-1"
+                                       AllowsTransparency="True" StaysOpen="True" Focusable="False">
+                                    <Border x:Name="FindCard" Background="{DynamicResource ComboPopupBrush}"
+                                            icons:ThemeMotif.Part="Popup" icons:ThemeMotif.BaseBrush="ComboPopupBrush"
+                                            BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                            Margin="22,0,22,26" UseLayoutRounding="True" Effect="{DynamicResource ComboPopupShadow}">
+                                        <Grid>
+                                            <Border IsHitTestVisible="False" CornerRadius="{Binding CornerRadius, ElementName=FindCard}"
+                                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                                            <ScrollViewer x:Name="FoundScroll" Margin="4" Focusable="False"
+                                                          VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                                                <StackPanel x:Name="FoundList"/>
+                                            </ScrollViewer>
+                                        </Grid>
+                                    </Border>
+                                </Popup>
+                                <Button x:Name="FindButton" Style="{StaticResource ChromeButton}" Content="&#xE721;"
+                                        FontSize="{DynamicResource CaptionSearchGlyphSize}" Margin="{DynamicResource CaptionSearchMargin}" VerticalAlignment="Center"
+                                        Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"
+                                        AutomationProperties.Name="{DynamicResource Str_Set_Find}" AutomationProperties.AcceleratorKey="Ctrl+F"/>
+                                <Button x:Name="FindClose" Content="{DynamicResource AboutCloseGlyph}" Click="Close_Click"
+                                        ToolTip="{DynamicResource Str_Btn_Close}" VerticalAlignment="Center"
+                                        Width="{DynamicResource DialogCloseWidth}" Height="{DynamicResource DialogCloseHeight}"
+                                        Style="{StaticResource OverlayCloseButton}"/>
+                            </StackPanel>
                         </Grid>
                     </Grid>
                 </Border>
@@ -261,56 +311,13 @@
                                 </LinearGradientBrush>
                             </Border.OpacityMask>
                         </Border>
-                        <DockPanel>
-                        <!-- The search, over the tabs. What it finds takes their place until the box is empty again. -->
-                        <Border x:Name="FindBox" DockPanel.Dock="Top" Height="26" Margin="0,0,8,0" Background="{DynamicResource TextFieldBrush}"
-                                BorderThickness="1" CornerRadius="{DynamicResource SmallCornerRadius}">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
-                                    <Style.Triggers>
-                                        <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                        </Trigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <Grid>
-                                <TextBlock x:Name="FindHint" Text="{DynamicResource Str_Set_Find}" Margin="8,0,26,0" VerticalAlignment="Center"
-                                           FontFamily="{DynamicResource UiFont}" FontSize="12" FontStyle="Italic" Foreground="{DynamicResource DimTextBrush}"
-                                           TextTrimming="CharacterEllipsis" IsHitTestVisible="False"/>
-                                <TextBox x:Name="FindInput" Margin="6,0,24,0" FontFamily="{DynamicResource UiFont}" FontSize="12"
-                                         AutomationProperties.Name="{DynamicResource Str_Set_Find}" AutomationProperties.AcceleratorKey="Ctrl+F">
-                                    <TextBox.Template>
-                                        <ControlTemplate TargetType="TextBox">
-                                            <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" Focusable="False"
-                                                          HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
-                                        </ControlTemplate>
-                                    </TextBox.Template>
-                                </TextBox>
-                                <!-- Reads the highlighted row out; the keyboard itself never leaves the box. -->
-                                <TextBlock x:Name="FindSaid" Width="0" Height="0" Opacity="0" IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite"/>
-                                <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
-                                            Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
-                                <!-- The sunken Win98 field edge, the same four lines every text field draws. Nothing on any other theme. -->
-                                <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource InputBevelLightThickness}"/>
-                                <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
-                            </Grid>
-                        </Border>
-                        <Grid>
                         <!-- Filled from Tools/SettingsMap.cs by AppSettingsDialog.Sidebar.cs. Each tab's Tag is what is above it: a tab
                              drops this one's divider while it is open, and a heading keeps it. The tabs get two pixels lower in a low
-                             window, and from there they scroll and fade, with no bar. The room over the first tab and under the last
-                             is for the open one's curves. -->
+                             window, and from there they scroll and fade, with no bar. The first tab starts at the page's top edge.
+                             The room under the last is for its curve when it is open. -->
                         <ScrollViewer x:Name="TabsScroll" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                            <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180" Margin="0,8"/>
+                            <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180" Margin="0,0,0,8"/>
                         </ScrollViewer>
-                        <ScrollViewer x:Name="FoundScroll" Visibility="Collapsed" Margin="0,4,8,0" HorizontalAlignment="Left"
-                                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
-                            <StackPanel x:Name="FoundList"/>
-                        </ScrollViewer>
-                        </Grid>
-                        </DockPanel>
                     </Grid>
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
                     <Border x:Name="RetroPane" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
@@ -323,6 +330,10 @@
                             <Setter Property="BorderThickness" Value="1"/>
                             <Setter Property="CornerRadius" Value="8,8,6,6"/>
                             <Style.Triggers>
+                                <!-- The open first tab runs straight into the page along its top edge (AppSettingsDialog.Sidebar.cs). -->
+                                <Trigger Property="Tag" Value="joined">
+                                    <Setter Property="CornerRadius" Value="0,8,6,6"/>
+                                </Trigger>
                                 <DataTrigger Binding="{Binding Visibility, ElementName=RetroPane}" Value="Visible">
                                     <Setter Property="Margin" Value="-2,0,0,0"/>
                                     <Setter Property="BorderThickness" Value="0"/>

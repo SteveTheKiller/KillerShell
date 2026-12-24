@@ -138,7 +138,8 @@
              above and below carrying its outline into that line, as the top tab's foot does. Its title has the top tab's
              fading line under it. Closed tabs are see-through with a divider above, fading out to the left. Drawn upright,
              not turned, so the open tab's ink is the page's ink with no seam. The dialog gives each tab the one ABOVE it
-             as its Tag; the first tab, with none, stands under the search box and has no divider above. -->
+             as its Tag. The first tab, with none, stands at the page's top edge: it has no divider above, and open, no curve
+             there either, because its top line goes straight on as the page's. -->
         <Style x:Key="SettingsSideTab" TargetType="RadioButton">
             <!-- The main window's tab, on its side: its height and its 12 px title. -->
             <Setter Property="Height" Value="26"/>
@@ -262,6 +263,9 @@
                                 </MultiTrigger.Conditions>
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                             </MultiTrigger>
+                            <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
+                            </Trigger>
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
                                 <Setter TargetName="Win98Tab" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
@@ -281,6 +285,15 @@
                                 <Setter TargetName="Win98Inner" Property="Margin" Value="2,0,1,1"/>
                                 <Setter TargetName="Win98Outer" Property="Margin" Value="2,0,2,0"/>
                                 <Setter TargetName="Win98Foot" Property="Visibility" Value="Visible"/>
+                            </MultiTrigger>
+                            <!-- The first one has nothing above to spread over: its two light lines are the page's. -->
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition SourceName="Retro" Property="Visibility" Value="Visible"/>
+                                    <Condition Property="IsChecked" Value="True"/>
+                                    <Condition Property="Tag" Value="{x:Null}"/>
+                                </MultiTrigger.Conditions>
+                                <Setter TargetName="Win98Tab" Property="Margin" Value="1,0,0,-1"/>
                             </MultiTrigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>

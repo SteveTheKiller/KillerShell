@@ -10,7 +10,7 @@ namespace KillerShell.Controls
     /// <summary>
     /// Settings, opened by Ctrl+, or the gear under Theme on the rail. For KillerShell's own settings the window holds
     /// the controls and nothing else: Shell/AppSettings.cs fills them and acts on every click, because those
-    /// settings belong to the main window. The tabs and the search are in AppSettingsDialog.Sidebar.cs.
+    /// settings belong to the main window. The tabs are in AppSettingsDialog.Sidebar.cs, the search in AppSettingsDialog.Search.cs.
     /// </summary>
     public partial class AppSettingsDialog : Window
     {

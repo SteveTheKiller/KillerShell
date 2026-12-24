@@ -6,6 +6,8 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 using KillerShell.Controls;
 using KillerShell.Services;
 using KillerShell.Shell;
@@ -135,6 +137,45 @@ internal sealed class SettingsLook
     {
         Lay();
         Views.Save(_content, name);
+    }
+
+    /// <summary>Lays out the list that hangs from the search box. On the screen it has a window of its own, which isn't there in a test.</summary>
+    internal void LayList(double scale = 1)
+    {
+        var card = Dialog.FindCard;
+        VisualTreeHelper.SetRootDpi(card, new DpiScale(scale, scale));
+        card.InvalidateMeasure();
+        card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        card.Arrange(new Rect(card.DesiredSize));
+        card.UpdateLayout();
+    }
+
+    /// <summary>A picture of the window with the list in its place under the search box.</summary>
+    internal void SaveWithList(string name, double scale = 1)
+    {
+        Lay();
+        var window = Views.Picture(_content, scale);
+        var drawing = new DrawingVisual();
+        using (var context = drawing.RenderOpen())
+        {
+            context.DrawImage(window, new Rect(_content.RenderSize));
+            if (Dialog.IsListing)
+            {
+                // The box's place first: laying out the list lays out the window too, and one that was never shown has no size then.
+                Rect box = Dialog.FindBox.TransformToAncestor(_content).TransformBounds(new Rect(Dialog.FindBox.RenderSize));
+                double width = _content.ActualWidth;
+                LayList(scale);
+                var card = Dialog.FindCard;
+                var list = new RenderTargetBitmap((int)Math.Ceiling(card.DesiredSize.Width * scale), (int)Math.Ceiling(card.DesiredSize.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+                list.Render(card);
+                double left = box.Left - card.Margin.Left;
+                if (Dialog.FlowDirection == FlowDirection.RightToLeft) left = width - left - card.DesiredSize.Width;
+                context.DrawImage(list, new Rect(left, box.Bottom - 1, list.Width, list.Height));
+            }
+        }
+        var bitmap = new RenderTargetBitmap(window.PixelWidth, window.PixelHeight, 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        bitmap.Render(drawing);
+        Views.Write(bitmap, name);
     }
 
     internal void Close() => Dialog.Settings.Shutdown();

@@ -295,10 +295,15 @@ internal static class Views
     /// <param name="scale">Windows' scaling, for a part whose root was told the same with SetRootDpi.</param>
     internal static void Save(FrameworkElement part, string name, double scale = 1)
     {
+        if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE"))) return;
+        Pump(300);
+        Write(Picture(part, scale), name);
+    }
+
+    internal static void Write(BitmapSource bitmap, string name)
+    {
         string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (string.IsNullOrEmpty(directory)) return;
-        Pump(300);
-        var bitmap = Picture(part, scale);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));
         Directory.CreateDirectory(directory);
