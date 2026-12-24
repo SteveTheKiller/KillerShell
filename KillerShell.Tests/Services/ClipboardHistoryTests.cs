@@ -500,6 +500,65 @@ public sealed class ClipboardHistoryTests : IDisposable
         Assert.Equal(["one"], Texts(Open()));
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void WhatWasOpenElsewhereWhileEverythingWasDeletedDoesNotComeBack(bool cleared)
+    {
+        var history = Open();
+        Copy(history, "one", "two");
+        using (new FileStream(Files[0], FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            if (cleared) history.Clear(pins: true);
+            else
+            {
+                _settings[ClipSettings.Setting] = "0";
+                history.Sweep();
+                _settings[ClipSettings.Setting] = "1";
+            }
+            Assert.Single(Files);
+            history.Sweep();
+            Assert.Empty(history.Entries);
+        }
+        history.Sweep();
+        Assert.Empty(history.Entries);
+        Assert.Empty(Files);
+    }
+
+    // Its file was open elsewhere when it should have gone, and by the time it was pinned the file could be written.
+    [Fact]
+    public void APinIsNotDeletedForWhatItWasBefore()
+    {
+        var history = Open();
+        Copy(history, "one");
+        string id = history.Entries[0].Id;
+        using (new FileStream(Files[0], FileMode.Open, FileAccess.Read, FileShare.Read))
+        {
+            _settings[ClipSettings.KeepSetting] = "restart";
+            history.Sweep();
+        }
+        Assert.True(history.Pin(id, true));
+        history.Sweep();
+        Assert.Equal(["one"], Texts(history));
+        Assert.Equal(["one"], Texts(Open()));
+    }
+
+    // Deleting waits for its turn, and until then a look at the folder must not bring anything back.
+    [Fact]
+    public void WhatWaitsToBeDeletedIsGoneFromTheListAtOnce()
+    {
+        var waiting = new Queue<Action>();
+        Copy(Open(), "one", "two");
+        var history = Open(later: waiting.Enqueue);
+        history.Remove(history.Entries[0].Id);
+        Assert.Equal((1, 2), (history.Entries.Count, Files.Length));
+        history.Sweep();
+        Assert.Equal(["one"], Texts(history));
+        while (waiting.Count > 0) waiting.Dequeue()();
+        Assert.Equal(["one"], Texts(history));
+        Assert.Single(Files);
+    }
+
     [Fact]
     public void AFileDeletedByAnotherProcessIsGoneHereToo()
     {

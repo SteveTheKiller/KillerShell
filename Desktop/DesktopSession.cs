@@ -43,6 +43,26 @@ namespace KillerShell.Desktop
         internal static EventWaitHandle Busy() => new(false, EventResetMode.ManualReset, Prefix + "Busy");
         internal static EventWaitHandle Beat() => new(false, EventResetMode.AutoReset, Prefix + "Beat");
 
+        /// <summary>Has the taskbar let go of the clipboard history. Only the taskbar makes it: made by an administrator's
+        /// window first, it would keep the taskbar out.</summary>
+        internal static EventWaitHandle ClipboardDrop() => new(false, EventResetMode.AutoReset, Prefix + "ClipboardDrop");
+
+        /// <summary>True while a taskbar runs that takes care of the clipboard history.</summary>
+        internal static bool KeepsClipboard() => WithClipboardDrop(_ => true);
+
+        /// <summary>Tells the taskbar to forget all of the clipboard history, pins included. False when none runs.</summary>
+        internal static bool DropClipboard() => WithClipboardDrop(drop => drop.Set());
+
+        private static bool WithClipboardDrop(Func<EventWaitHandle, bool> use)
+        {
+            try
+            {
+                if (!EventWaitHandle.TryOpenExisting(Prefix + "ClipboardDrop", out var drop)) return false;
+                using (drop) return use(drop);
+            }
+            catch (UnauthorizedAccessException) { return false; }
+        }
+
         /// <summary>Marks this process as a keeper or bar for as long as the handle is open.</summary>
         internal static EventWaitHandle Join()
         {

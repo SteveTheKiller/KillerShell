@@ -97,7 +97,12 @@ namespace KillerShell.Services
             foreach (string file in files.Where(IsOurs))
             {
                 string id = Path.GetFileNameWithoutExtension(file);
-                if (file.EndsWith(Half, StringComparison.OrdinalIgnoreCase) || unwanted.Contains(id)) { Delete(file); continue; }
+                bool half = file.EndsWith(Half, StringComparison.OrdinalIgnoreCase);
+                if (half || unwanted.Contains(id))
+                {
+                    if (!Delete(file) && !half) there.Add(id);
+                    continue;
+                }
                 there.Add(id);
                 if (known.Contains(id)) continue;
                 try { found.Add(ReadHead(file, id)); }
@@ -116,16 +121,19 @@ namespace KillerShell.Services
             => ids.Count == 0 ? [] : InTurn(() => (IReadOnlyList<string>)[.. ids.Where(id => !Delete(PathOf(id)))]);
 
         /// <summary>Deletes all of it, and the folder unless something else is in there.</summary>
-        internal void Erase() => InTurn(() =>
+        /// <returns>The ones that are still there, because something has them open.</returns>
+        internal IReadOnlyList<string> Erase() => InTurn(() =>
         {
+            var left = new List<string>();
             try
             {
-                if (!Directory.Exists(folder)) return false;
-                foreach (string file in Directory.GetFiles(folder).Where(IsOurs)) Delete(file);
+                if (!Directory.Exists(folder)) return left;
+                foreach (string file in Directory.GetFiles(folder).Where(IsOurs))
+                    if (!Delete(file)) left.Add(Path.GetFileNameWithoutExtension(file));
                 if (Directory.GetFileSystemEntries(folder).Length == 0) Directory.Delete(folder);
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }
-            return true;
+            return left;
         });
 
         private static bool IsOurs(string file)

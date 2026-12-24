@@ -38,7 +38,7 @@ namespace KillerShell.Services
     /// What was copied lately. The taskbar has the only one that takes copies in. The other processes open one to delete what is
     /// too old, and only for that.
     /// </summary>
-    /// <param name="later">Runs what writes to the disk, one after the other. Encrypting a long text takes a second.</param>
+    /// <param name="later">Runs what writes and deletes on the disk, one after the other. Encrypting a long text takes a second.</param>
     internal sealed class ClipboardHistory(string folder, ClipSettings settings, Func<DateTime> now, ClipLimits? limits = null, Action<Action>? later = null)
     {
         private sealed class Held(ClipEntry entry, byte[] print)
@@ -53,7 +53,7 @@ namespace KillerShell.Services
         private readonly ClipLimits _limits = limits ?? ClipLimits.Usual;
         private readonly Action<Action> _later = later ?? (work => work());
         private readonly ClipFiles _files = new(folder);
-        private readonly HashSet<string> _unwanted = [];   // couldn't be deleted yet
+        private readonly HashSet<string> _unwanted = [];   // to be deleted, and still on the disk
         private List<Held> _held = [];                     // the newest first
 
         internal static string AccountFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), AppInfo.DisplayName, "clipboard");
@@ -157,7 +157,7 @@ namespace KillerShell.Services
             if (pins)
             {
                 lock (_gate) _held.Clear();
-                _files.Erase();
+                Erase();
             }
             else
             {
@@ -203,7 +203,7 @@ namespace KillerShell.Services
             {
                 bool any;
                 lock (_gate) { any = _held.Count > 0; _held.Clear(); }
-                _files.Erase();
+                Erase();
                 if (any) Changed?.Invoke();
                 return;
             }
@@ -312,14 +312,27 @@ namespace KillerShell.Services
             {
                 if (Find(id) is not { } held || held.Entry != head.Entry || !Stays(held.Entry)) return;
                 held.Refused = !taken && content != null;
-                if (taken) held.Content = null;
+                if (!taken) return;
+                held.Content = null;
+                _unwanted.Remove(id);   // it was to be deleted once, and is wanted again
             }
         }
 
         private void Delete(IReadOnlyCollection<string> ids)
         {
-            var left = _files.Delete(ids);
-            if (left.Count > 0) lock (_gate) _unwanted.UnionWith(left);
+            if (ids.Count == 0) return;
+            lock (_gate) _unwanted.UnionWith(ids);
+            _later(() =>
+            {
+                var left = _files.Delete(ids);
+                lock (_gate) _unwanted.ExceptWith(ids.Except(left));
+            });
+        }
+
+        private void Erase()
+        {
+            var left = _files.Erase();
+            lock (_gate) _unwanted.UnionWith(left);
         }
 
         private static byte[] PrintOf(string text)

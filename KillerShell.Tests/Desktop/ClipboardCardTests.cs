@@ -333,7 +333,8 @@ public static class ClipboardCardScenario
     {
         private static readonly DesktopNative.Rect Screen = new() { Left = 0, Top = 0, Right = 1920, Bottom = 1080 };
 
-        internal static Made Now { get; private set; } = null!;
+        private static Made? _now;
+        internal static Made Now => _now ?? throw new InvalidOperationException("There is no card yet.");
 
         private readonly string _folder = Path.Combine(Path.GetTempPath(), "KillerShell.Tests", "clip-" + Guid.NewGuid().ToString("N"));
         private readonly Lazy<ClipboardHistory> _history;
@@ -348,7 +349,7 @@ public static class ClipboardCardScenario
 
         internal Made()
         {
-            Now = this;
+            _now = this;
             string? Saved(string key) => Settings.TryGetValue(key, out string value) ? value : null;
             var settings = new ClipSettings(Saved, () => true);
             _history = new(() => new ClipboardHistory(_folder, settings, () => Time.ToUniversalTime(), Limits));
