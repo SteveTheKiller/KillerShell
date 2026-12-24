@@ -446,11 +446,26 @@ namespace KillerShell.Tools
                 DockPanel.SetDock(all, Dock.Right);
                 title.Children.Add(all);
             }
-            var words = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 12, 0) };
+            var words = TitleWords();
             words.SetResourceReference(TextBlock.TextProperty, key);
-            words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             title.Children.Add(words);
             return title;
+        }
+
+        /// <summary>The same for a name someone gave, such as a group's.</summary>
+        protected static TextBlock TitleFor(string name)
+        {
+            var words = TitleWords();
+            words.Text = BidiText.Isolate(name);
+            words.Margin = new Thickness(1, 8, 12, 4);
+            return words;
+        }
+
+        private static TextBlock TitleWords()
+        {
+            var words = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 12, 0) };
+            words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            return words;
         }
 
         /// <summary>The first row of a card whose other rows belong to one thing, with that thing's name.</summary>

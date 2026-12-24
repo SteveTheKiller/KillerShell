@@ -461,6 +461,40 @@ namespace KillerShell.Terminal
             ResetTabs();
         }
 
+        /// <summary>
+        /// The program that drew here is gone, maybe in the middle of an editor, so what it had switched on ends with it.
+        /// What it drew stays, and the next line is written below it.
+        /// </summary>
+        internal void EndProgram()
+        {
+            _top = 0; _bottom = Rows - 1;
+            _autoWrap = true; _originMode = false; _insertMode = false; _pendingWrap = false;
+            _curFg = _curBg = DefaultColor;
+            _curFlags = CellFlags.None;
+            CursorVisible = CursorBlink = true;
+            CursorShape = 0;
+            AppCursorKeys = false; BracketedPaste = false;
+            ResetTabs();
+            CursorRow = Math.Max(CursorRow, UsedRows - 1);
+            Version++;
+        }
+
+        private int UsedRows => Array.FindLastIndex(_screen, line => Array.Exists(line, cell => cell.Ch != 0 && cell.Ch != ' ')) + 1;
+
+        /// <summary>
+        /// Makes room for another program. Windows' pseudoconsole takes a new one's screen to be empty with the cursor at the
+        /// top, clears it and counts its lines from there, so what is on the screen moves up into the scrollback.
+        /// </summary>
+        internal void StartOver()
+        {
+            if (_altScreen != null) { _screen = _altScreen; _altScreen = null; }
+            EndProgram();
+            ScrollUp(UsedRows);
+            CursorRow = CursorCol = 0;
+            SaveCursor();
+            Version++;
+        }
+
         // ═══════════════════════════════════════════════════════════
         //  CSI
         // ═══════════════════════════════════════════════════════════

@@ -20,6 +20,11 @@ namespace KillerShell.Services
             return escalated == null ? name : string.Format(escalated, name);
         }
 
+        /// <summary>The title of an SSH tab: what the server calls it, and the connection's name until it does. Windows itself
+        /// names a new console after its program, which is no title.</summary>
+        internal static string OfServer(string? told, string name, string program)
+            => told == null || told.IndexOf(program, System.StringComparison.OrdinalIgnoreCase) >= 0 || OneLine(told) is not { Length: > 0 } title ? name : title;
+
         private static string OneLine(string? text)
         {
             var line = new StringBuilder();

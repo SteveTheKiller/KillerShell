@@ -30,9 +30,17 @@ namespace KillerShell.Shell
             var pane = LivePanes().FirstOrDefault(p => ReferenceEquals(p.TerminalSlot.Content, t.Term));
             if (pane == null) return;
 
-            pane.TermCwdText.Text = string.IsNullOrEmpty(t.CurrentFolder)
-                ? Loc("Str_Scope_Empty")
+            // An SSH tab names its server here. That is no folder to change or to open, and the pane's strip is shared by all
+            // of its shells, so each of them sets it both ways.
+            bool server = t.LaunchProfile?.ConnectionId != null;
+            pane.TermCwdText.Text = server ? t.LaunchProfile!.Server
+                : string.IsNullOrEmpty(t.CurrentFolder) ? Loc("Str_Scope_Empty")
                 : t.CurrentFolder;
+            pane.TermPrefixText.Visibility = server ? Visibility.Collapsed : Visibility.Visible;
+            pane.TermFolderBtn.IsEnabled = !server;
+            pane.TermCwdText.Cursor = server ? Cursors.Arrow : Cursors.IBeam;
+            if (server) pane.TermCwdText.ToolTip = t.LaunchProfile!.Server;
+            else pane.TermCwdText.SetResourceReference(FrameworkElement.ToolTipProperty, "Str_TT_TermCwd");
         }
 
         /// <summary>
@@ -53,7 +61,7 @@ namespace KillerShell.Shell
         internal void TermCwd_Click(object sender, MouseButtonEventArgs e)
         {
             var t = _active;
-            if (t.Term == null) return;
+            if (t.Term == null || t.LaunchProfile?.ConnectionId != null) return;
             var pane = LivePanes().FirstOrDefault(p => ReferenceEquals(p.TerminalSlot.Content, t.Term));
             if (pane == null) return;
 

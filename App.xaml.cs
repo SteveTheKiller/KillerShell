@@ -211,7 +211,9 @@ namespace KillerShell
                  string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase)))
             {
                 TaskbarIdentity.UseUninstall();
-                Shutdown(Uninstall(string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase), e.Args));
+                int uninstalled = Uninstall(string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase), e.Args);
+                if (Services.RemoteConnections.GoWith(uninstalled, e.Args)) ForgetConnections();
+                Shutdown(uninstalled);
                 return;
             }
 
@@ -993,6 +995,17 @@ namespace KillerShell
         }
 
         private static bool WaitForever(Process child) { child.WaitForExit(); return true; }
+
+        // KillerShell is gone by now, so a registry that refuses doesn't make the uninstall a failed one.
+        private static void ForgetConnections()
+        {
+            try
+            {
+                using var settings = Registry.CurrentUser.OpenSubKey(RegKey, writable: true);
+                Services.RemoteConnections.Forget(settings);
+            }
+            catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException) { WriteCrashLog("uninstall", ex); }
+        }
 
         private static int Uninstall(bool silent, string[] arguments)
         {

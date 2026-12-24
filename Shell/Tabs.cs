@@ -742,7 +742,7 @@ namespace KillerShell.Shell
         private FrameworkElement OverflowArt(SearchTab tab, out bool folder)
         {
             bool tool = tab.IsTerminal || tab.IsEditor || tab.IsProcessList || tab.IsEventViewer
-                || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer;
+                || tab.IsPerformanceMonitor || tab.IsRegistryEditor || tab.IsStorageAnalyzer || tab.IsConnections;
             folder = !tool && tab.IsBrowsing && !tab.IsSearching && !string.IsNullOrEmpty(tab.CurrentFolder)
                 && !IsPlaceSentinel(tab.CurrentFolder);
             var source = folder
@@ -967,6 +967,7 @@ namespace KillerShell.Shell
             ApplyPerformanceMonitorView(t);// PerformanceTabs.cs  - and a Performance tab shows the gauges
             ApplyRegistryEditorView(t);    // RegistryEditorTabs.cs - and a Registry Editor tab shows the tree
             ApplyStorageAnalyzerView(t);   // StorageTabs.cs      - and a Storage tab shows the treemap
+            ApplyConnectionsView(t);       // ConnectionsTabs.cs  - and Remote connections shows its list
             ApplyPaneBars(t);              // PaneBars.cs         - each kind wears its own bar
 
             // The shared pane border/fades follow the incoming tab's real large ScrollViewer.
@@ -1189,7 +1190,7 @@ namespace KillerShell.Shell
         // LivePanes() (Panes.cs) is every pane on screen, and a pane that is not on screen holds no tabs.
         private void UpdateToolRailLights()
         {
-            bool procs = false, events = false, perf = false, registry = false, storage = false, settings = false;
+            bool procs = false, events = false, perf = false, registry = false, storage = false, settings = false, connections = false;
 
             foreach (var pane in LivePanes())
                 foreach (var t in pane.Tabs)
@@ -1201,11 +1202,12 @@ namespace KillerShell.Shell
                     perf     |= t.IsPerformanceMonitor;
                     registry |= t.IsRegistryEditor;
                     storage  |= t.IsStorageAnalyzer;
+                    connections |= t.IsConnections;
                 }
 
             // null, not "off": the trigger fires on the literal string "on" and treats everything
             // else as the unlit default, and null is what the other rail toggles clear to.
-            SystemToolsRailBtn.Tag = procs || events || perf || registry || storage || settings ? "on" : null;
+            SystemToolsRailBtn.Tag = procs || events || perf || registry || storage || settings || connections ? "on" : null;
         }
 
         private void SwitchToTab(SearchTab t)
@@ -1358,6 +1360,7 @@ namespace KillerShell.Shell
             ClosePerformanceMonitor(t);// PerformanceTabs.cs - a Performance tab has a refresh timer and counters to stop
             CloseRegistryEditor(t);    // RegistryEditorTabs.cs - a Registry Editor tab has a status-clear timer to stop
             CloseStorageAnalyzer(t);   // StorageTabs.cs     - a Storage tab may have a scan mid-walk to cancel
+            CloseConnections(t);       // ConnectionsTabs.cs - Remote connections stops watching the window
 
             // Only closing the ACTIVE tab changes what the pane shows - fade that.
             var snap = t == _active ? SnapshotPane() : null;

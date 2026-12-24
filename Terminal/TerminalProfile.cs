@@ -105,6 +105,17 @@ namespace KillerShell.Terminal
                 { Id = "wsl:" + distro, Kind = TerminalShellKind.Wsl, Distribution = distro };
         }
 
+        /// <summary>The saved connection of an SSH tab (Shell/RemoteTabs.cs), whose folder is one of the server's.</summary>
+        internal string? ConnectionId { get; private set; }
+
+        /// <summary>The server and the user name, which an SSH tab shows where a shell shows its folder.</summary>
+        internal string Server { get; private set; } = string.Empty;
+
+        /// <summary>The look of an SSH tab. It has no command: that is put together from the saved entry each time it connects.</summary>
+        internal static TerminalProfile Ssh(Services.RemoteConnection entry)
+            => new(entry.Title, string.Empty, Services.RemoteConnections.Program(entry.Kind), TerminalSkin.Default, GlyphShell, false)
+                { Id = "ssh", Kind = TerminalShellKind.Custom, ConnectionId = entry.Id, Server = entry.Place };
+
         internal static TerminalProfile FromEntry(TerminalProfileEntry entry)
         {
             TerminalProfile builtin = entry.Kind switch

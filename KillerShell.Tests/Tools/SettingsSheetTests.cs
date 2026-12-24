@@ -59,7 +59,7 @@ public static class SettingsSheetScenario
                 }
                 if (double.TryParse(wanted[3], NumberStyles.None, CultureInfo.InvariantCulture, out double high)) look.Dialog.Height = high;
                 if (wanted[3] == "usual") look.Dialog.OpenTall(1032);   // as on a screen of 1920x1080
-                if (wanted[3] == "whole")look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
+                if (wanted[3] == "whole") look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
                 look.Settle(150);
                 Views.Save((FrameworkElement)look.Dialog.Content, $"{entry.Parts[0]}{(other ? "-other" : "")}-{string.Join("-", wanted.Take(3))}".ToLowerInvariant(), scale);
                 look.Close();

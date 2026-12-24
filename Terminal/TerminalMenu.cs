@@ -112,6 +112,7 @@ namespace KillerShell.Terminal
             // Copy is the one button whose availability changes: with no selection there is
             // nothing to copy, and a lit button that does nothing is worse than a dim one.
             KillerShell.Controls.CardMenus.SetTile(menu, "copy", _hasSelection);
+            KillerShell.Controls.CardMenus.SetTile(menu, "folder", LocalFolder);
             // cmd.exe has no PowerShell $PROFILE. The same card belongs to both terminal skins,
             // so the tiles stay in place for discovery, dimmed where they do not apply.
             bool prompt = ShellKind is TerminalShellKind.PowerShell or TerminalShellKind.Wsl;

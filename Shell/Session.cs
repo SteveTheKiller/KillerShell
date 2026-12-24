@@ -348,7 +348,7 @@ namespace KillerShell.Shell
                 // the two ever colliding - Uri.EscapeDataString never emits a raw \x01 byte, so no
                 // real Title can produce one by accident.
                 if (t.IsTerminal || t.IsEditor || t.IsProcessList || t.IsEventViewer || t.IsPerformanceMonitor
-                    || t.IsRegistryEditor || t.IsStorageAnalyzer)
+                    || t.IsRegistryEditor || t.IsStorageAnalyzer || t.IsConnections)
                 {
                     string? flags = BuildRelaunchArgs(t, out _);   // TabTearOut.cs
                     if (flags != null) lines.Add("\x01" + flags);

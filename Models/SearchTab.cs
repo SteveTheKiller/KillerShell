@@ -153,6 +153,16 @@ namespace KillerShell.Models
         /// <summary>True when this tab is the Storage Analyzer rather than any other kind.</summary>
         public bool IsStorageAnalyzer => Storage != null;
 
+        // ── Remote connections (Tools/ConnectionsControl.cs) ────────────
+        internal KillerShell.Tools.ConnectionsControl? Connections
+        {
+            get => _connections;
+            set { _connections = value; Notify(nameof(IsConnections)); }
+        }
+        private KillerShell.Tools.ConnectionsControl? _connections;
+
+        /// <summary>True when this tab is the list of saved connections. What one of them opens is a tab of its own.</summary>
+        public bool IsConnections => Connections != null;
 
         // ── Browsing (Browse.cs) ─────────────────────────────────
         // A tab is either showing a folder's contents or a search's results, in the same

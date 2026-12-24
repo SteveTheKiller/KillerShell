@@ -66,7 +66,7 @@ namespace KillerShell.Shell
                 dlg.OpenTall(SavedWindowBounds.RoomAt(IsVisible ? new Rect(over.Left, over.Top, over.Width, over.Height) : new Rect(pointer.X, pointer.Y, 0, 0),
                     SavedWindowBounds.ReadScreens(out _)));
             }
-            dlg.SizedByHand =() => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
+            dlg.SizedByHand = () => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
         }
 
         /// <summary>Brings the Settings window up, or forward when it is open already, on the page <paramref name="go"/> picks.</summary>

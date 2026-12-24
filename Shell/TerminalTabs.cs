@@ -185,9 +185,11 @@ namespace KillerShell.Shell
         /// shows it instead of starting <paramref name="profile"/>'s shell.
         /// </param>
         /// <param name="title">The tab title when it should not be the folder, as for a handoff.</param>
+        /// <param name="wait">For an SSH tab (RemoteTabs.cs): connects on Enter, not right away.</param>
         private SearchTab? CreateTerminalTabIn(FilePane pane, TerminalProfile profile, string folder,
-                                               HandoffConnection? handoff = null, string? title = null)
+                                               HandoffConnection? handoff = null, string? title = null, bool wait = false)
         {
+            bool server = profile.ConnectionId != null;
             var keep = Pane;
             FocusPaneQuiet(pane);                 // Panes.cs
 
@@ -248,12 +250,13 @@ namespace KillerShell.Shell
             // menu-build time because the menu is not built until the first right-click.
             term.ProfileSubmenuOpening += BuildProfileMenu;
             // The card's header: the shell's own icon and name, and the folder it is in now.
-            term.CardHeaderSource = () => (OverflowRowIcon(tab, 32), profile.Name, tab.CurrentFolder);   // Tabs.cs
-            term.LaunchSubmenuOpening += menu => BuildTerminalProfiles(menu, profile.BrowsePath(tab.CurrentFolder));
+            term.CardHeaderSource = () => (OverflowRowIcon(tab, 32), tab.LaunchProfile!.Name, server ? tab.LaunchProfile.Server : tab.CurrentFolder);   // Tabs.cs
+            term.LaunchSubmenuOpening +=menu => BuildTerminalProfiles(menu, profile.BrowsePath(tab.CurrentFolder));
 
             // And the folder follows a cd, so the OTHER pane can be pointed at it later - and so
             // the tab title does too, now that the title IS the location (see the remark above).
-            term.Buffer.DirectoryChanged += dir => Dispatcher.BeginInvoke(new Action(() =>
+            // Not on a server, whose folders are none of this PC's.
+            if (!server) term.Buffer.DirectoryChanged += dir => Dispatcher.BeginInvoke(new Action(() =>
             {
                 tab.CurrentFolder = dir;
                 tab.RootPath = dir;
@@ -270,6 +273,7 @@ namespace KillerShell.Shell
             }));
 
             if (handoff != null) term.Attach(handoff);
+            else if (server) SetUpServerTab(tab, term, wait);   // RemoteTabs.cs
             else term.Start(profile.LaunchCommand(folder), profile.Kind == TerminalShellKind.Wsl ? HomeFolder : folder);
             return tab;
         }

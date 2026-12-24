@@ -114,6 +114,15 @@ namespace KillerShell.Tools
             }
         }
 
+        /// <summary>Says under the name what is wrong here, with a warning in the glyph's place, or takes both away.</summary>
+        internal void Warn(string words)
+        {
+            Under = words;
+            bool wrong = words.Length > 0;
+            Glyph.Show(wrong ? 0xE7BA : _glyph, wrong ? "WarnBrush" : _brush);
+            _under.SetResourceReference(TextBlock.ForegroundProperty, wrong ? "TextBrush" : "MutedTextBrush");
+        }
+
         /// <summary>Something only to read, right after the name.</summary>
         internal string Read { set => Put(_read, value); }
 

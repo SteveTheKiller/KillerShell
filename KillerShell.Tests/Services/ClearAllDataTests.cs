@@ -34,6 +34,7 @@ public sealed class ClearAllDataTests
     [InlineData("Theme")]
     [InlineData("DefaultTerminalProfile")]
     [InlineData("HandoffLog")]
+    [InlineData(RemoteConnections.Setting)]
     public void PreferencesAreCleared(string name)
         => Assert.False(App.SurvivesClearAllData(name));
 }

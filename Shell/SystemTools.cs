@@ -15,8 +15,8 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// The System Tools cards. The click card is the three everyday tools over the two that need
-        /// elevation; the right-click card is the elevated launches, with the same two below. E7EF is the
+        /// The System Tools cards. The click card is the everyday tools, with the two that need elevation in a
+        /// row below them; the right-click card is the elevated launches and the same two. E7EF is the
         /// admin shield, as the rows it replaces used it.
         /// </summary>
         internal void FillSystemToolsCard(ContextMenu menu, bool admin)
@@ -41,9 +41,10 @@ namespace KillerShell.Shell
                     CardMenus.Tile("processes", 0xE8FD, "Str_Rail_ProcessesOpen", null, "F9", () => RailProcessesOpen_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("performance", 0xE9D9, "Str_TabTitle_Performance", null, "Shift+F11", () => PerformanceRail_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("storage", 0xEDA2, "Str_Rail_StorageOpen", null, "Shift+F4", () => RailStorageOpen_Click(this, new RoutedEventArgs())),
+                    CardMenus.Tile("connections", 0xE8AF, "Str_TabTitle_Connections", null, null, OpenConnections),   // ConnectionsTabs.cs
                     CardMenus.Tile("pcsettings", 0xE7F4, "Str_TabTitle_PcSettings", null, null, () => OpenPcSettings()),
                 };
-            card.Items.Add(CardMenus.Tiles(card, tools, elevated));
+            card.Items.Add(admin ? CardMenus.Tiles(card, tools, elevated) : CardMenus.TileRows(card, tools, elevated));
         }
 
         private void RailMenu_Opening(object sender, ContextMenuEventArgs e)

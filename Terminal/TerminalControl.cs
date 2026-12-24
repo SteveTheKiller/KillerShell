@@ -42,8 +42,10 @@ namespace KillerShell.Terminal
         private static readonly string Nul = ((char)0x00).ToString();
 
         private readonly TerminalBuffer _buf;
-        private readonly VtParser _parser;
+        private VtParser _parser;
         private ITerminalConnection? _pty;
+        private object? _reading;            // the output being shown; a reader of an older one only drains it
+        private bool _waiting;               // Enter calls Again
         private TerminalInput? _input;
         private StagedInput? _staged;
         private TerminalPalette _palette;
@@ -82,6 +84,16 @@ namespace KillerShell.Terminal
 
         /// <summary>Raised when the child exits, so the tab can close or show a notice.</summary>
         public event Action<int>? Exited;
+
+        /// <summary>Starts the program again, for a tab that offers it on Enter once it ended (Shell/RemoteTabs.cs). A tab without
+        /// one stays on its last line.</summary>
+        internal Action? Again { get; set; }
+
+        /// <summary>Whether the folder this shell is in is one of this PC's. On a server it isn't, so nothing here opens it.</summary>
+        internal bool LocalFolder { get; set; } = true;
+
+        /// <summary>Starts a command in a new console: the command, its folder, and the size. The tests put a stand-in here.</summary>
+        internal static Func<string, string, short, short, ITerminalConnection> Open { get; set; } = ConPtySession.Start;
 
         public TerminalBuffer Buffer => _buf;
 
@@ -385,16 +397,17 @@ namespace KillerShell.Terminal
             ApplySize();
             GlyphSelfTest();
 
-            ConPtySession pty;
+            ITerminalConnection pty;
             try
             {
-                pty = ConPtySession.Start(commandLine, workingDir, (short)_buf.Cols, (short)_buf.Rows);
+                pty = Open(commandLine, workingDir, (short)_buf.Cols, (short)_buf.Rows);
             }
             catch (Exception ex)
             {
                 // Printed INTO the buffer rather than thrown: the tab is already open, and a
                 // message where the shell would have been is more use than a dialog.
                 WriteLocal("\r\n  " + MainWindow.LocStatic("Str_Term_StartFailed") + "\r\n  " + ex.Message + "\r\n");
+                if (Again != null) Wait(MainWindow.LocStatic("Str_Term_Again"));
                 return;
             }
 
@@ -415,13 +428,21 @@ namespace KillerShell.Terminal
 
         private void Connect(ITerminalConnection connection)
         {
+            LetGo();
+            _waiting = false;
+            if (Again != null)
+            {
+                _parser = new VtParser(_buf);
+                _buf.StartOver();
+            }
             _pty = connection;
             _input = new TerminalInput(_pty.Input);
             _pty.Exited += code => Dispatcher.BeginInvoke(new Action(() =>
             {
-                if (_closing) return;
+                if (_closing || !ReferenceEquals(_pty, connection)) return;
                 _staged?.Dispose();
                 _input?.Stop();
+                if (Again != null) { OfferAgain(connection, code); return; }
                 WriteLocal("\r\n" + string.Format(MainWindow.LocStatic("Str_Term_Exited"), code) + "\r\n");
                 Exited?.Invoke(code);
             }));
@@ -429,8 +450,67 @@ namespace KillerShell.Terminal
             ReadOutput(_pty.Output);
         }
 
+        /// <summary>Says that the program ended and what Enter does. Windows tells of the end before the program's last words
+        /// arrive, and for a connection those say why it failed, so they get a moment to come first.</summary>
+        private void OfferAgain(ITerminalConnection connection, int code)
+        {
+            var last = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(150) };
+            last.Tick += (_, _) =>
+            {
+                last.Stop();
+                if (_closing || !ReferenceEquals(_pty, connection)) return;
+                while (ProcessOutput() > 0) { }
+                _parser = new VtParser(_buf);    // the last one may be stuck in half a sequence
+                _buf.EndProgram();
+                Wait(string.Format(MainWindow.LocStatic("Str_Term_Exited"), code) + "\r\n" + MainWindow.LocStatic("Str_Term_Again"));
+                Exited?.Invoke(code);
+            };
+            last.Start();
+        }
+
+        /// <summary>Shows a line and starts nothing until Enter.</summary>
+        internal void Wait(string notice)
+        {
+            _waiting = true;
+            WriteLocal("\r\n" + notice + "\r\n");
+        }
+
+        /// <summary>Whether a key was the Enter that starts the program again. Held down it was meant for the program that just
+        /// ended, so it does nothing.</summary>
+        internal bool EnterAgain(Key key, ModifierKeys modifiers, bool repeat)
+        {
+            if (!_waiting || Again == null || key != Key.Enter || modifiers != ModifierKeys.None) return false;
+            if (repeat) return true;
+            _waiting = false;
+            _scroll = 0;
+            ClearSelection();
+            Again();
+            return true;
+        }
+
+        /// <summary>Lets go of the program that ran here, off this thread, because Windows holds it up until its output is read.</summary>
+        private void LetGo()
+        {
+            _pump?.Stop();
+            _blink?.Stop();
+            _input?.Stop();
+            _input = null;
+            var pty = _pty;
+            _pty = null;
+            if (pty != null)
+                new Thread(pty.Dispose) { IsBackground = true, Name = "ConPTY cleanup" }.Start();
+        }
+
         internal void ReadOutput(Stream stream)
         {
+            var reading = new object();
+            lock (_gate)
+            {
+                _reading = reading;
+                _incoming.Clear();
+                _pendingOutputBytes = 0;
+                Monitor.PulseAll(_gate);
+            }
             var reader = new Thread(() =>
             {
                 var buf = new byte[OutputReadSize];
@@ -445,10 +525,10 @@ namespace KillerShell.Terminal
                         {
                             // Reserve the reader buffer and its copied chunk. Count the parser's
                             // current chunk until parsing completes, so it stays in this budget.
-                            while (!_closing && (_pendingOutputBytes + n > PendingOutputLimit - 2 * OutputReadSize ||
-                                                  _incoming.Count >= 128))
+                            while (!_closing && _reading == reading &&
+                                   (_pendingOutputBytes + n > PendingOutputLimit - 2 * OutputReadSize || _incoming.Count >= 128))
                                 Monitor.Wait(_gate);
-                            if (_closing) continue; // Disposal still needs the pipe drained.
+                            if (_closing || _reading != reading) continue; // Disposal still needs the pipe drained.
                             _incoming.Enqueue(chunk);
                             _pendingOutputBytes += n;
                         }
@@ -572,9 +652,8 @@ namespace KillerShell.Terminal
         public void Close()
         {
             _staged?.Dispose();
-            _pump?.Stop();
-            _blink?.Stop();
             _automationEvents?.Stop();
+            _waiting = false;
             lock (_gate)
             {
                 _closing = true;
@@ -582,12 +661,7 @@ namespace KillerShell.Terminal
                 _pendingOutputBytes = 0;
                 Monitor.PulseAll(_gate);
             }
-            _input?.Stop();
-            _input = null;
-            var pty = _pty;
-            _pty = null;
-            if (pty != null)
-                new Thread(pty.Dispose) { IsBackground = true, Name = "ConPTY cleanup" }.Start();
+            LetGo();
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -1175,6 +1249,8 @@ namespace KillerShell.Terminal
                 e.Handled = true;
                 return;
             }
+
+            if (EnterAgain(key, mods, e.IsRepeat)) { e.Handled = true; return; }
 
             string? seq = Encode(key, ctrl, shift, alt);
             if (seq == null) return;

@@ -117,7 +117,7 @@ namespace KillerShell.Shell
 
             // Piping takes the rows the tab lists, so a shell, document or tool tab has none.
             bool lists = tab.Term == null && tab.Editor == null && tab.Procs == null && tab.Events == null
-                && tab.Registry == null && tab.Perf == null && tab.Storage == null;
+                && tab.Registry == null && tab.Perf == null && tab.Storage == null && tab.Connections == null;
             return
             [
                 Controls.CardMenus.Tile("newtab", 0xE710, "Str_Card_NewTab", null, "Ctrl+T", () =>
@@ -302,7 +302,7 @@ namespace KillerShell.Shell
                 Tools.ToolTabChrome.PlaceBars(host, bottom);
             }
             if (pane.Active is { } t
-                && ((Grid?)t.Procs ?? (Grid?)t.Events ?? (Grid?)t.Registry ?? (Grid?)t.Storage) is { } tool)
+                && ((Grid?)t.Procs ?? (Grid?)t.Events ?? (Grid?)t.Registry ?? (Grid?)t.Storage ?? t.Connections) is { } tool)
                 Tools.ToolTabChrome.PlaceBars(tool, bottom);
             UpdateDetailsTabJoin(pane);   // Tabs.cs: the panel's foot rule depends on the bar below it
         }

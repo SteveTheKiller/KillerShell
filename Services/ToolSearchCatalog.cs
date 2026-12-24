@@ -51,6 +51,7 @@ namespace KillerShell.Services
             new("processes", Tools, "Str_Rail_ProcessesOpen", "Str_Ks_TaskManager", "task manager taskmgr services.msc kill end task startup running apps"),
             new("performance", Tools, "Str_TabTitle_Performance", "Str_Ks_Performance", "performance monitor perfmon resource monitor resmon cpu memory ram gpu network hardware"),
             new("storage", Tools, "Str_Rail_StorageOpen", "Str_Ks_Storage", "disk space usage free space treemap folder sizes large files drive"),
+            new("connections", Tools, "Str_TabTitle_Connections", "", "remote desktop rdp mstsc ssh putty server connect"),
             new("registry", Tools, "Str_TabTitle_RegistryEditor", "Str_Ks_RegistryEditor", "regedit registry keys hkey hklm hkcu"),
             new("eventviewer", Tools, "Str_TabTitle_EventViewer", "Str_Ks_EventViewer", "eventvwr event logs errors warnings windows log"),
             new("processesadmin", Tools, "Str_Rail_ProcessesAdmin", "Str_Ks_TaskManagerAdmin", "admin elevated task manager taskmgr"),

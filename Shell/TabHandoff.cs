@@ -300,6 +300,10 @@ namespace KillerShell.Shell
             {
                 OpenStorageAnalyzer();   // StorageTabs.cs - singleton; fine even as an extra tab
             }
+            else if (tok.Exists(a => string.Equals(a, "--connections", StringComparison.OrdinalIgnoreCase)))
+            {
+                OpenConnections();   // ConnectionsTabs.cs
+            }
             else if (PcSettingsPage(tok) is { } page)
             {
                 OpenPcSettings(page);   // PcSettingsTabs.cs
@@ -308,6 +312,11 @@ namespace KillerShell.Shell
             {
                 // Same integrity-level reasoning as --eventviewer above.
                 OpenRegistryEditor();   // RegistryEditorTabs.cs - singleton; fine even as an extra tab
+            }
+            else if (ConnectionIn(tok) is { } connection)
+            {
+                // A tab that comes back with its window doesn't go online by itself.
+                OpenConnectionTab(connection, wait: restoringSession);   // RemoteTabs.cs
             }
             else
             {

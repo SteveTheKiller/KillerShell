@@ -109,6 +109,7 @@ namespace KillerShell.Shell
             if (t.IsEventViewer) return "--eventviewer";
             if (t.IsPerformanceMonitor) return "--performance";
             if (t.IsStorageAnalyzer) return "--storage";
+            if (t.IsConnections) return "--connections";
             // Only ever arrives here from an already-elevated window - RegistryEditorTabs.cs has
             // no unelevated entry point at all, so a torn-out or restored Registry tab can only
             // ever have existed inside a process that was already admin, the same reasoning
@@ -124,6 +125,9 @@ namespace KillerShell.Shell
                     SetTabStatusKey(t, "Str_Status_TearOutHandoff");
                     return null;
                 }
+
+                // An SSH tab goes by the number of its saved entry, never by a command (RemoteTabs.cs).
+                if (t.LaunchProfile?.ConnectionId is { } server) return "--connection " + server;
 
                 // The running shell cannot follow across a process boundary - a torn-out or
                 // merged terminal tab reopens as a FRESH shell in the same folder, not the same
@@ -236,6 +240,11 @@ namespace KillerShell.Shell
                 OpenStorageAnalyzer();   // StorageTabs.cs - singleton; fine even as the window's first tab
                 acted = true;
             }
+            else if (Array.Exists(args, a => string.Equals(a, "--connections", StringComparison.OrdinalIgnoreCase)))
+            {
+                OpenConnections();   // ConnectionsTabs.cs
+                acted = true;
+            }
             else if (PcSettingsPage(args) is { } page)
             {
                 OpenPcSettings(page);   // PcSettingsTabs.cs
@@ -252,6 +261,10 @@ namespace KillerShell.Shell
             {
                 NewDocument();   // EditorTabs.cs - from the KillerShell menu (Desktop/LauncherRail.cs)
                 acted = true;
+            }
+            else if (ConnectionIn(args) is { } connection)
+            {
+                acted = OpenConnectionTab(connection, wait: false);   // RemoteTabs.cs
             }
             else
             {

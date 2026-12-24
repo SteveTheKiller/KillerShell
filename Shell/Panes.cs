@@ -67,6 +67,7 @@ namespace KillerShell.Shell
                 else if (tab.Registry != null) tab.Registry.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First));
                 else if (tab.Perf != null) tab.Perf.MoveFocus(new System.Windows.Input.TraversalRequest(System.Windows.Input.FocusNavigationDirection.First));
                 else if (tab.Storage != null) tab.Storage.Focus();
+                else if (tab.Connections != null) tab.Connections.FocusSearch();
                 else target.ResultsList.Focus();
             });
         }

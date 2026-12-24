@@ -2176,6 +2176,11 @@
                          bar read as recessed chrome (2026-08-09). The sunken tier is the
                          TREEMAP only, and its bevels live inside StorageAnalyzerControl. -->
                 </Grid>
+                <!-- The Remote connections tab (Shell/ConnectionsTabs.cs). Its control paints its own face and grain, as the
+                     Event Viewer's does. -->
+                <Grid x:Name="ConnectionsHost" Visibility="Collapsed">
+                    <ContentControl x:Name="ConnectionsSlot" Focusable="False"/>
+                </Grid>
                 <!-- SurfaceBrush, not the pane's own PaneBrush: a list with
                      nothing painted behind it let the pane's own PaneBrush show through behind
                      every row, so the folder listing - list, icons and details views alike, all

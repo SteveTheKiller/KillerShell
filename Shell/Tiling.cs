@@ -269,6 +269,7 @@ namespace KillerShell.Shell
             pane.EventViewerSlot.Content    = null;
             pane.RegistryEditorSlot.Content = null;
             pane.StorageSlot.Content        = null;
+            pane.ConnectionsSlot.Content    = null;
         }
 
         private void ChangeTiles(Action<PaneTree<FilePane>> change)

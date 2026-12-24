@@ -59,7 +59,7 @@ namespace KillerShell.Shell
         {
             if (tab.IsEditor) SetEditorTitle(tab);   // EditorTabs.cs: "Untitled"
             else if (tab.IsPerformanceMonitor) tab.Title = Loc("Str_TabTitle_Performance");
-            else if (tab.IsProcessList || tab.IsEventViewer || tab.IsRegistryEditor || tab.IsStorageAnalyzer) tab.Title = TabKindTitle(tab);
+            else if (tab.IsProcessList || tab.IsEventViewer || tab.IsRegistryEditor || tab.IsStorageAnalyzer || tab.IsConnections) tab.Title = TabKindTitle(tab);
             else if (tab.IsBrowsing && PlaceTitle(tab.CurrentFolder) is { } place) tab.Title = tab.RootPath = place;   // RootPath is what the location row says
         }
 
@@ -82,6 +82,7 @@ namespace KillerShell.Shell
 
         internal static string TabKindTitle(SearchTab tab)
         {
+            if (tab.LaunchProfile?.ConnectionId != null) return "SSH";   // RemoteTabs.cs
             if (tab.Term != null)
                 return Loc(tab.Term.ShellKind switch
                 {
@@ -96,6 +97,7 @@ namespace KillerShell.Shell
             if (tab.Perf != null) return Loc("Str_TitleKind_Performance");
             if (tab.Registry != null) return Loc("Str_TabTitle_RegistryEditor");
             if (tab.Storage != null) return Loc("Str_TabTitle_Storage");
+            if (tab.Connections != null) return Loc("Str_TabTitle_Connections");
             return Loc(tab.IsBrowsing ? "Str_TitleKind_FileBrowser" : "Str_TitleKind_Search");
         }
 
