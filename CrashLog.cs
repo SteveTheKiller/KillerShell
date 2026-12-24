@@ -27,8 +27,8 @@ namespace KillerShell
     public partial class App : Application
     {
         /// <summary>Under %LOCALAPPDATA%\KillerShell beside the app's other per-machine state: a
-        /// crash log belongs on the machine that crashed.</summary>
-        private static string CrashLogPath => Path.Combine(
+        /// crash log belongs on the machine that crashed. The tests write to one of their own.</summary>
+        internal static string CrashLogPath { get; set; } = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             AppName, "crash.log");
 
