@@ -439,10 +439,10 @@ public static class RemoteTabsScenario
             _said.Write(bytes, 0, bytes.Length);
         }
 
-        internal void Ends()
+        internal void Ends(int code = 255)
         {
             HasExited = true;
-            Exited?.Invoke(255);
+            Exited?.Invoke(code);
         }
     }
 }

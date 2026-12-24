@@ -23,6 +23,7 @@ using System.Windows.Threading;
 // dispatcher timer drains that queue and does the parsing on the UI thread, so the buffer
 // needs no lock. The timer also coalesces: dumping a large file arrives as hundreds of reads
 // and repaints at most once per tick rather than once per read.
+using KillerShell.Services;
 using KillerShell.Shell;
 
 namespace KillerShell.Terminal
@@ -443,11 +444,18 @@ namespace KillerShell.Terminal
                 _staged?.Dispose();
                 _input?.Stop();
                 if (Again != null) { OfferAgain(connection, code); return; }
-                WriteLocal("\r\n" + string.Format(MainWindow.LocStatic("Str_Term_Exited"), code) + "\r\n");
+                WriteLocal("\r\n" + HowItEnded(code) + "\r\n");
                 Exited?.Invoke(code);
             }));
 
             ReadOutput(_pty.Output);
+        }
+
+        private static string HowItEnded(int code)
+        {
+            string line = MainWindow.LocStatic("Str_Term_Exited"), number = code.ToString(CultureInfo.InvariantCulture);
+            // Between right-to-left words the minus of a code such as -1073741510 would stand behind it.
+            return string.Format(line, BidiText.ReadsRightToLeft(line) == true ? BidiText.LeftToRight(number) : number);
         }
 
         /// <summary>Says that the program ended and what Enter does. Windows tells of the end before the program's last words
@@ -462,7 +470,7 @@ namespace KillerShell.Terminal
                 while (ProcessOutput() > 0) { }
                 _parser = new VtParser(_buf);    // the last one may be stuck in half a sequence
                 _buf.EndProgram();
-                Wait(string.Format(MainWindow.LocStatic("Str_Term_Exited"), code) + "\r\n" + MainWindow.LocStatic("Str_Term_Again"));
+                Wait(HowItEnded(code) + "\r\n" + MainWindow.LocStatic("Str_Term_Again"));
                 Exited?.Invoke(code);
             };
             last.Start();
@@ -621,8 +629,36 @@ namespace KillerShell.Terminal
             return consumed;
         }
 
-        /// <summary>Feed text to our own parser without sending it to the shell.</summary>
+        /// <summary>Writes lines of KillerShell's own, without sending them to the shell.</summary>
         private void WriteLocal(string s)
+        {
+            // Each line on its own: what Windows says about an error may be in another language than the line over it.
+            try
+            {
+                for (int at = 0, end; at < s.Length; at = end)
+                {
+                    end = s.IndexOf('\n', at) + 1;
+                    if (end == 0) end = s.Length;
+                    string line = s.Substring(at, end - at);
+                    _buf.Way = WayOf(line);
+                    Show(line);
+                }
+            }
+            finally { _buf.Way = LineWay.Cells; }
+        }
+
+        // Letters that join or change beside each other can't be drawn one by one: Arabic and Hebrew, and from Hindi and Bengali
+        // to Burmese.
+        private static LineWay WayOf(string line)
+        {
+            if (BidiText.ReadsRightToLeft(line) == true) return LineWay.RightToLeft;
+            foreach (char c in line)
+                if (c is >= '\u0900' and <= '\u109F') return LineWay.LeftToRight;
+            return LineWay.Cells;
+        }
+
+        /// <summary>Feed text to our own parser as if a program had written it.</summary>
+        private void Show(string s)
         {
             var b = Encoding.UTF8.GetBytes(s);
             _parser.Feed(b, b.Length);
@@ -737,8 +773,8 @@ namespace KillerShell.Terminal
             if (_demoPending == null || cols < 20 || rows < 5) return;
 
             string canned = _demoPending;
-            _demoPending = null;      // cleared first: WriteLocal can re-enter through layout
-            WriteLocal(canned);
+            _demoPending = null;      // cleared first: Show can re-enter through layout
+            Show(canned);
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -899,6 +935,7 @@ namespace KillerShell.Terminal
             int c = 0;
             while (c < line.Length)
             {
+                if (line[c].Way != LineWay.Cells) { c = DrawAsText(dc, line, c, y); continue; }
                 if (line[c].Ch == 0 || (line[c].Ch == ' ' && line[c].Combining == null)) { c++; continue; }
 
                 var fg = CellFg(line[c]);
@@ -1012,15 +1049,57 @@ namespace KillerShell.Terminal
 
         private void DrawCombined(DrawingContext dc, Cell cell, double x, double y, Brush ink)
         {
-            if (_typeface == null) return;
-            var text = new FormattedText(cell.Text, CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
-                _typeface, _fontSize, ink, _pixelsPerDip);
             double width = Math.Max(1, (int)cell.Width) * _cellW;
-            double scale = text.WidthIncludingTrailingWhitespace > width ? width / text.WidthIncludingTrailingWhitespace : 1;
             dc.PushClip(new RectangleGeometry(new Rect(x, y, width, _cellH)));
-            dc.PushTransform(new ScaleTransform(scale, 1, x, 0));
-            dc.DrawText(text, new Point(x, y + _baseline - text.Baseline));
+            DrawText(dc, cell.Text, FlowDirection.LeftToRight, x, y, width, ink);
             dc.Pop();
+        }
+
+        /// <summary>Draws the part of a line of KillerShell's own that is in this row as one text (LineWay), so its letters join and
+        /// stand in reading order. It begins where its first cell does, like any line.</summary>
+        /// <returns>The cell after it.</returns>
+        private int DrawAsText(DrawingContext dc, Cell[] line, int start, double y)
+        {
+            var way = line[start].Way;
+            int next = start;
+            while (next < line.Length && line[next].Way == way) next++;
+            int end = next;
+            while (start < end && line[start].Ch == ' ') start++;
+            while (end > start && line[end - 1].Ch == ' ') end--;
+            if (start == end) return next;
+
+            // It may need more room than its cells, and has the rest of the row when nothing else is there.
+            int room = next;
+            while (room < line.Length && line[room].Ch == 0) room++;
+            if (room < line.Length) room = end;
+
+            var text = new StringBuilder();
+            for (int c = start; c < end; c++) text.Append(line[c].Text);
+            // The whole line is written in one go, so its first cell has the looks of all of them.
+            var fg = CellFg(line[start]);
+            byte strength = (line[start].Flags & CellFlags.Faint) != 0 ? FaintAlpha : (byte)0xFF;
+            double x = start * _cellW, width = (room - start) * _cellW;
+            if (_palette.Glow > 0) Draw(y + 0.7, (byte)(70 * _palette.Glow * strength / 255));
+            Draw(y, strength);
+            return next;
+
+            void Draw(double top, byte alpha)
+            {
+                var ink = new SolidColorBrush(Color.FromArgb(alpha, fg.R, fg.G, fg.B));
+                ink.Freeze();
+                DrawText(dc, text.ToString(), way == LineWay.RightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight, x, top, width, ink);
+            }
+        }
+
+        /// <summary>Draws a text from this left edge, narrowed when it's wider than its room.</summary>
+        private void DrawText(DrawingContext dc, string words, FlowDirection way, double x, double y, double width, Brush ink)
+        {
+            if (_typeface == null) return;
+            var text = new FormattedText(words, CultureInfo.InvariantCulture, way, _typeface, _fontSize, ink, _pixelsPerDip);
+            double own = text.WidthIncludingTrailingWhitespace;
+            dc.PushTransform(new ScaleTransform(own > width ? width / own : 1, 1, x, 0));
+            // A text that reads right to left is placed by its right edge.
+            dc.DrawText(text, new Point(way == FlowDirection.RightToLeft ? x + own : x, y + _baseline - text.Baseline));
             dc.Pop();
         }
 
@@ -1129,7 +1208,8 @@ namespace KillerShell.Terminal
                     // does not hide the character it is sitting on. Through FaceFor, so a
                     // fallback-drawn glyph (a prompt icon, exactly where the cursor usually
                     // sits) gets the same treatment as one from the chosen face.
-                    if (cell.Ch != 0 && (cell.Ch != ' ' || cell.Combining != null) && _glyphs != null)
+                    // In a line drawn as a text another letter may stand there.
+                    if (cell.Ch != 0 && (cell.Ch != ' ' || cell.Combining != null) && cell.Way == LineWay.Cells && _glyphs != null)
                     {
                         var hole = new SolidColorBrush(_palette.Background);
                         hole.Freeze();

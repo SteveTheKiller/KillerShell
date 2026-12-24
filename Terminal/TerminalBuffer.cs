@@ -18,6 +18,10 @@ namespace KillerShell.Terminal
         Blink = 16, Inverse = 32, Hidden = 64, Strike = 128,
     }
 
+    /// <summary>How a line is drawn: letter by letter in its cells, or as one text that reads this way. The cells hold it in
+    /// reading order either way. A program counts on its cells, so only lines of KillerShell's own are ever drawn as a text.</summary>
+    internal enum LineWay : byte { Cells, LeftToRight, RightToLeft }
+
     internal struct Cell
     {
         public int Ch;          // codepoint; 0 is an empty cell
@@ -25,6 +29,7 @@ namespace KillerShell.Terminal
         public CellFlags Flags;
         public byte Width;
         public bool IsContinuation;
+        public LineWay Way;
         public string? Combining;
         public string Text => IsContinuation ? string.Empty : (Ch == 0 ? " " : char.ConvertFromUtf32(Ch)) + Combining;
     }
@@ -88,6 +93,9 @@ namespace KillerShell.Terminal
 
         /// <summary>Paste is wrapped in brackets so the shell can tell it from typing.</summary>
         public bool BracketedPaste { get; private set; }
+
+        /// <summary>How the line that is written now is drawn.</summary>
+        internal LineWay Way { get; set; }
 
         public bool AltScreen => _altScreen != null;
 
@@ -315,6 +323,7 @@ namespace KillerShell.Terminal
             line[CursorCol].Flags = _curFlags;
             line[CursorCol].Width = (byte)width;
             line[CursorCol].IsContinuation = false;
+            line[CursorCol].Way = Way;
             line[CursorCol].Combining = null;
             if (width == 2)
             {
