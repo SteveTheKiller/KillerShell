@@ -30,24 +30,24 @@ namespace KillerShell.Tools
         private sealed record State(IReadOnlyList<DriveSpace> Drives, int Items, long Size);
 
         private readonly StackPanel _drives = new();
-        private readonly TextBlock _binSize = new() { FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
+        private readonly PcRow _bin;
         private readonly Button _empty;
         private int _items;
 
         internal StoragePage()
         {
-            _binSize.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _empty = Action("EmptyBin", "Str_Menu_EmptyBin", () =>
+            _empty = Slow("EmptyBin", "Str_Menu_EmptyBin", 0xE74D, () =>
             {
-                if (Agreed(string.Format(Loc("Str_Dlg_BinEmptyMsg"), _items.ToString("N0")), "Str_Btn_Delete")) Run(Bin.Empty, Read, Show);
+                if (!Agreed(string.Format(Loc("Str_Dlg_BinEmptyMsg"), _items.ToString("N0")), "Str_Btn_Delete")) return false;
+                Run(Bin.Empty, Read, Show);
+                return true;
             });
             _empty.IsEnabled = false;   // until the bin has been read
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _drives,
-                Buttons(Action("StorageAnalyzer", "Str_Rail_StorageOpen", () => Analyze()), Action("DiskCleanup", "Str_Pc_DiskCleanup", () => CleanUp()),
-                    WindowsButton("StorageSense", "Str_Pc_StorageSense", "storagepolicies"))));
-            all.Children.Add(Section("Str_Nav_RecycleBin", Row("Str_StRpt_Size", _binSize), Buttons(_empty)));
-            Children.Add(all);
+            _bin = Named(new PcRow(0xE74D, "TextBrush", _empty), "Str_Nav_RecycleBin");
+            Children.Add(Stack(
+                Card(_drives, Buttons(Action("StorageAnalyzer", "Str_Rail_StorageOpen", 0xEB05, () => Analyze()), Action("DiskCleanup", "Str_Pc_DiskCleanup", 0xEA99, () => CleanUp()),
+                    WindowsButton("StorageSense", "Str_Pc_StorageSense", 0xE9F5, "storagepolicies"))),
+                Card(_bin)));
         }
 
         internal override string Id => "storage";
@@ -84,19 +84,13 @@ namespace KillerShell.Tools
             _drives.Children.Clear();
             foreach (var drive in state.Drives)
             {
-                var room = new StackPanel { VerticalAlignment = VerticalAlignment.Center };
-                var free = new TextBlock
-                {
-                    FontSize = 12, Margin = new Thickness(0, 0, 0, 4),
-                    Text = string.Format(Loc("Str_Drive_FreeOf"), BidiText.Isolate(StorageAnalysisLogic.FormatSize(drive.Free)), BidiText.Isolate(StorageAnalysisLogic.FormatSize(drive.Total))),
-                };
-                free.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-                room.Children.Add(free);
-                room.Children.Add(Bar(1 - (double)drive.Free / drive.Total));
-                _drives.Children.Add(NamedRow(drive.Name, room));
+                var row = Called(new PcRow(0xEDA2).Below(Bar(1 - (double)drive.Free / drive.Total)), drive.Name);
+                row.Under = string.Format(Loc("Str_Drive_FreeOf"), BidiText.Isolate(StorageAnalysisLogic.FormatSize(drive.Free)), BidiText.Isolate(StorageAnalysisLogic.FormatSize(drive.Total)));
+                row.Picture(IconCache.PeriodArt("drive_icon"));
+                _drives.Children.Add(row);
             }
             _items = state.Items;
-            _binSize.Text = StorageAnalysisLogic.FormatSize(state.Size);
+            _bin.Under = string.Concat(BidiText.Isolate(StorageAnalysisLogic.FormatSize(state.Size)));
             _empty.IsEnabled = state.Items > 0;
         }
 

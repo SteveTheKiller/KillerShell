@@ -13,7 +13,8 @@ namespace KillerShell.Tools
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
-        private const double PageInset = 16;
+        /// <summary>What is around the cards of a page: 8, with what the window already has on top.</summary>
+        internal static readonly Thickness Around = new(8, 4, 8, 4);
 
         private readonly PcPage[] _pages =
         [
@@ -51,8 +52,7 @@ namespace KillerShell.Tools
             Children.Add(_whole);
             foreach (var page in _pages)
             {
-                if (page.Rows) page.Margin = new Thickness(8, 4, 8, 4);   // 8 with what is around every page
-                else if (!page.Fills) page.Margin = new Thickness(PageInset, 4, PageInset, 16);
+                if (!page.Fills) page.Margin = Around;
                 page.Moved += () => Arrange(SettingsMap.EntryOf(page.Id));
             }
 
@@ -232,7 +232,7 @@ namespace KillerShell.Tools
             var name = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
             name.SetResourceReference(TextBlock.TextProperty, part.NameKey);
             name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            var title = new DockPanel { Margin = new Thickness(PageInset + 1, 8, PageInset, 0) };
+            var title = new DockPanel { Margin = new Thickness(17, 8, 16, 0) };   // over the glyphs and words of the cards
             title.Children.Add(PcPage.Icon(part.Glyph, brush: "PrimaryBrush"));
             title.Children.Add(name);
             return title;

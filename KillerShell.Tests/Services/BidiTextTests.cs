@@ -22,6 +22,11 @@ public sealed class BidiTextTests
     public void ALeftToRightNameIsWrappedInLeftToRightMarks(string name)
         => Assert.Equal(Lrm + name + Lrm, BidiText.Isolate(name));
 
+    // Beside Settings' sliders: "px 48" and "×1" in a window that reads right to left.
+    [Fact]
+    public void ASlidersNumberKeepsItsUnitBehindIt()
+        => Assert.Equal((Lrm + "48 px" + Lrm, Lrm + "1\u00D7" + Lrm), (KillerShell.Shell.MainWindow.PixelText(48), KillerShell.Shell.MainWindow.SpeedText(1)));
+
     // A 24-hour date has no letter to go by, so its order comes from the Windows format that wrote it.
     [Theory]
     [InlineData("de-DE", false)]

@@ -292,7 +292,8 @@ internal static class Views
         timer.Stop();
     }
 
-    internal static void Save(FrameworkElement part, string name)
+    /// <param name="scale">Windows' scaling, for a part whose root was told the same with SetRootDpi.</param>
+    internal static void Save(FrameworkElement part, string name, double scale = 1)
     {
         string? directory = Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE");
         if (string.IsNullOrEmpty(directory)) return;
@@ -302,11 +303,12 @@ internal static class Views
         var drawing = new DrawingVisual();
         using (var context = drawing.RenderOpen())
         {
-            // WPF turns a right-to-left window round above its content, so the content alone has to be turned back.
-            if (part.Parent is Window { FlowDirection: FlowDirection.RightToLeft }) context.PushTransform(new ScaleTransform(-1, 1, size.Width / 2, 0));
+            // WPF turns a right-to-left window round above its content, so the content alone has to be turned back. In a
+            // window that was never shown nothing is above the content yet, and it has turned itself.
+            if (part.Parent is Window { FlowDirection: FlowDirection.RightToLeft } && VisualTreeHelper.GetParent(part) is not null) context.PushTransform(new ScaleTransform(-1, 1, size.Width / 2, 0));
             context.DrawRectangle(new VisualBrush(part) { Stretch = Stretch.Fill, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = new Rect((Point)VisualTreeHelper.GetOffset(part), size) }, null, new Rect(size));
         }
-        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width), (int)Math.Ceiling(size.Height), 96, 96, PixelFormats.Pbgra32);
+        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(size.Width * scale), (int)Math.Ceiling(size.Height * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
         bitmap.Render(drawing);
         var encoder = new PngBitmapEncoder();
         encoder.Frames.Add(BitmapFrame.Create(bitmap));

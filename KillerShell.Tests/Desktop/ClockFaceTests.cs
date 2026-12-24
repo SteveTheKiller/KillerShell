@@ -189,6 +189,7 @@ public static class ClockPreviewScenario
         try
         {
             var dialog = new AppSettingsDialog();
+            dialog.Open("clock");   // a part is outside the window until its page is open, and is not laid out there
             foreach (string style in ClockFace.Styles)
                 foreach (int thickness in new[] { BarShape.FirstSize, 48 })
                     foreach (var edge in new[] { BarEdge.Bottom, BarEdge.Left })

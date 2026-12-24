@@ -23,7 +23,7 @@ namespace KillerShell.Tools
         internal static Func<IReadOnlyList<StartupApp>> Source { get; set; } = StartupApps.Read;
         internal static Func<StartupApp, bool, bool> Switch { get; set; } = StartupApps.Set;
 
-        private readonly TextBlock _none = Note("Str_About_None");
+        private readonly PcRow _none = Line(0xE768, "Str_About_None");
         private readonly DataGrid _table;
         private IReadOnlyList<Row> _rows = [];
         private double _userWide;
@@ -39,8 +39,8 @@ namespace KillerShell.Tools
             _none.VerticalAlignment = VerticalAlignment.Top;
             _none.Visibility = Visibility.Collapsed;
             Children.Add(_none);
-            var note = Note("Str_Pc_StartupNote");
-            note.Margin = new Thickness(16, 8, 16, 10);
+            var note = Line(0xE946, "Str_Pc_StartupNote");
+            note.Margin = new Thickness(16, 4, 16, 4);
             SetRow(note, 1);
             Children.Add(note);
         }
@@ -185,7 +185,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>One program in the table.</summary>
-        internal new sealed class Row(StartupApp app) : INotifyPropertyChanged
+        internal sealed class Row(StartupApp app) : INotifyPropertyChanged
         {
             public StartupApp App { get; private set; } = app;
             public bool On => App.On;

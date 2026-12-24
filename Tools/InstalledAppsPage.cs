@@ -37,11 +37,14 @@ namespace KillerShell.Tools
             _find.SetResourceReference(AutomationProperties.NameProperty, "Str_Card_Search");
             _find.Width = 220;
             _find.TextChanged += (_, _) => Filter();
-            _uninstall = Action("UninstallProgram", "Str_Btn_Uninstall", Uninstall);
+            _uninstall = Slow("UninstallProgram", "Str_Btn_Uninstall", 0xE74D, Uninstall);
             _uninstall.IsEnabled = false;
-            var bar = new DockPanel { Margin = new Thickness(16, 8, 16, 10), LastChildFill = false };
+            var bar = new DockPanel { Margin = new Thickness(16, 8, 16, 8), LastChildFill = false };
             DockPanel.SetDock(_uninstall, Dock.Right);
             bar.Children.Add(_uninstall);
+            var glass = Icon(0xE721);
+            glass.Margin = new Thickness(0, 0, 8, 0);
+            bar.Children.Add(glass);
             bar.Children.Add(label);
             bar.Children.Add(_find);
             SetRow(bar, 1);
@@ -78,10 +81,12 @@ namespace KillerShell.Tools
             bool Has(string text) => text.IndexOf(wanted, StringComparison.CurrentCultureIgnoreCase) >= 0;
         }
 
-        private void Uninstall()
+        private bool Uninstall()
         {
-            if (_table.SelectedItem is not Row { Program: var program }) return;
-            if (Agreed(string.Format(Loc("Str_Pc_UninstallAsk"), BidiText.Isolate(program.Name)), "Str_Btn_Uninstall")) Run(() => Remove(program), () => Source(), Show);
+            if (_table.SelectedItem is not Row { Program: var program }) return false;
+            if (!Agreed(string.Format(Loc("Str_Pc_UninstallAsk"), BidiText.Isolate(program.Name)), "Str_Btn_Uninstall")) return false;
+            Run(() => Remove(program), () => Source(), Show);
+            return true;
         }
 
         private DataGrid BuildTable()
@@ -102,13 +107,13 @@ namespace KillerShell.Tools
             {
                 if (e.Key != Key.Delete || table.SelectedItem is not Row) return;
                 e.Handled = true;
-                Uninstall();
+                _uninstall.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             };
             return table;
         }
 
         /// <summary>One program in the table.</summary>
-        internal new sealed class Row(InstalledProgram program)
+        internal sealed class Row(InstalledProgram program)
         {
             public InstalledProgram Program { get; } = program;
             public string Name => Program.Name;

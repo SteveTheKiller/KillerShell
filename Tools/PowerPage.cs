@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using KillerShell.Services;
 
@@ -14,21 +15,18 @@ namespace KillerShell.Tools
         internal static Func<IPowerStore> Store { get; set; } = () => new WindowsPower();
 
         private readonly ComboBox _plans;
-        private readonly StackPanel _planCard, _rows = new();
-        private readonly TextBlock _policy = Note("Str_Pc_Policy");
-        private readonly Dictionary<(PowerTime, bool), ComboBox> _boxes = [];
+        private readonly Border _planCard;
+        private readonly StackPanel _rows = new();
+        private readonly PcRow _policy = PolicyLine();
+        private readonly Dictionary<(PowerTime, bool), (PcRow Row, ComboBox Box)> _boxes = [];
         private PowerSettings? _settings;
 
         internal PowerPage()
         {
             _plans = Box<Guid>("PowerPlan", plan => Change(settings => settings.Use(plan)));
-            _planCard = Section(null, Row("Str_Pc_PowerPlan", _plans));
+            _planCard = Card(Set(0xEC49, "Str_Pc_PowerPlan", _plans));
             _policy.Visibility = Visibility.Collapsed;
-            var all = new StackPanel();
-            all.Children.Add(_planCard);
-            all.Children.Add(_rows);
-            all.Children.Add(_policy);
-            Children.Add(all);
+            Children.Add(Stack(_policy, _planCard, _rows));
         }
 
         internal override string Id => "power";
@@ -50,7 +48,8 @@ namespace KillerShell.Tools
             if (!state.Rows.Select(row => (row.Time, row.OnBattery)).SequenceEqual(_boxes.Keys)) Build(state.Rows);
             foreach (var row in state.Rows)
             {
-                var box = _boxes[(row.Time, row.OnBattery)];
+                var (line, box) = _boxes[(row.Time, row.OnBattery)];
+                line.Lock(!row.Allowed);
                 Fill(box, PowerSettings.IsButton(row.Time)
                     ? PowerSettings.ActionsFor(row.Time, state.Actions, row.Seconds).Select(action => (Loc(PowerSettings.Actions[action]), (object)action))
                     : PowerSettings.Choices(row.Seconds).Select(seconds => (PowerSettings.Words(seconds, Loc), (object)seconds)), row.Seconds);
@@ -63,23 +62,33 @@ namespace KillerShell.Tools
         {
             _boxes.Clear();
             _rows.Children.Clear();
-            // With a battery each setting is there twice, under its own heading. Without one the times share a card, and so do the buttons.
+            // With a battery each setting is there twice, on a card of its own. Without one the times share a card, and so do the buttons.
             foreach (var group in rows.GroupBy(row => rows.Any(one => one.OnBattery) ? (int)row.Time : PowerSettings.IsButton(row.Time) ? -1 : -2))
-                _rows.Children.Add(Section(group.Key < 0 ? null : NameOf(group.First().Time),
-                    [.. group.Select(row => Row(group.Key < 0 ? NameOf(row.Time) : row.OnBattery ? "Str_Pc_OnBattery" : "Str_Tray_PluggedIn", BoxFor(row)))]));
+            {
+                var (glyph, name) = Look(group.First().Time);
+                _rows.Children.Add(group.Key < 0 ? Card([.. group.Select(row => RowFor(row, Look(row.Time).Glyph, Look(row.Time).Name))])
+                    : Card([Head(glyph, name), .. group.Select(row => RowFor(row, row.OnBattery ? 0xE83F : 0xE945, row.OnBattery ? "Str_Pc_OnBattery" : "Str_Tray_PluggedIn"))]));
+            }
         }
 
-        private static string NameOf(PowerTime time) => time switch
+        private static (int Glyph, string Name) Look(PowerTime time) => time switch
         {
-            PowerTime.Screen => "Str_Pc_ScreenOff",
-            PowerTime.Sleep => "Str_Pc_SleepAfter",
-            PowerTime.Hibernate => "Str_Pc_HibernateAfter",
-            PowerTime.PowerButton => "Str_Pc_PowerButton",
-            PowerTime.SleepButton => "Str_Pc_SleepButton",
-            _ => "Str_Pc_Lid",
+            PowerTime.Screen => (0xE7F4, "Str_Pc_ScreenOff"),
+            PowerTime.Sleep => (0xE708, "Str_Pc_SleepAfter"),
+            PowerTime.Hibernate => (0xE74E, "Str_Pc_HibernateAfter"),
+            PowerTime.PowerButton => (0xE7E8, "Str_Pc_PowerButton"),
+            PowerTime.SleepButton => (0xE708, "Str_Pc_SleepButton"),
+            _ => (0xE7F8, "Str_Pc_Lid"),
         };
 
-        private ComboBox BoxFor(PowerRow row)
-            => _boxes[(row.Time, row.OnBattery)] = Box<uint>(row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"), value => Change(settings => settings.Set(row.Time, row.OnBattery, value)));
+        private PcRow RowFor(PowerRow row, int glyph, string name)
+        {
+            var box = Box<uint>(row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"), value => Change(settings => settings.Set(row.Time, row.OnBattery, value)));
+            var line = Set(glyph, name, box);
+            // With a battery many rows have the same name, so the card's is read out too.
+            if (name != Look(row.Time).Name) box.SetResourceReference(AutomationProperties.HelpTextProperty, Look(row.Time).Name);
+            _boxes[(row.Time, row.OnBattery)] = (line, box);
+            return line;
+        }
     }
 }

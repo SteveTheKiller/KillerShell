@@ -77,39 +77,36 @@ namespace KillerShell.Tools
         private static readonly int[] Turns = [1, 10, 30, 60, 360, 1440];
 
         private readonly ComboBox _screens, _fits;
-        private readonly Grid _screenRow;
-        private readonly Border _frame = new() { HorizontalAlignment = HorizontalAlignment.Left, BorderThickness = new Thickness(1), Margin = new Thickness(0, 4, 0, 8) };
+        private readonly PcRow _screenRow, _pictureRow, _folderRow;
+        private readonly Border _frame = new() { HorizontalAlignment = HorizontalAlignment.Left, BorderThickness = new Thickness(1) };
         private readonly WallpaperView _preview = new();
-        private readonly TextBlock _name = new() { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         private readonly Button _clear, _use;
         private readonly SwatchRow _colors;
         private readonly TextBox _code = Field("BackgroundCode");
         private Color? _color;
         private string _chosen = Every;
-        private readonly TextBlock _folder = new() { FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center };
         private readonly ComboBox _turns;
         private readonly CheckBox _shuffle;
         private readonly Button _stop;
         private Slideshow? _slides;
         private string _picture = "";
+        private bool _differ;   // the monitors show different pictures
 
         internal BackgroundPage()
         {
             _screens = Box<string>("BackgroundScreen", screen => { _chosen = screen; Refresh(); });
             _fits = Box<WallpaperFit>("BackgroundFit", fit => Change(() => Store.SetFit(fit)));
-            _screenRow = Row("Str_Taskbar_WhichMonitor", _screens);
+            _screenRow = Set(0xE7F4, "Str_Taskbar_WhichMonitor", _screens);
 
             _frame.SetResourceReference(Border.BorderBrushProperty, "ChipEdgeBrush");
             _frame.Child = _preview;
-            _name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _clear = Action("BackgroundClear", "Str_Pc_NoPicture", () => Change(Store.ClearPicture));
+            _clear = Action("BackgroundClear", "Str_Pc_NoPicture", 0xE711, () => Change(Store.ClearPicture));
+            _pictureRow = Named(new PcRow(0xEB9F, "TextBrush", Action("BackgroundBrowse", "Str_Run_Browse", 0xE838, Browse), _clear).Below(_frame), "Str_Pc_Picture");
 
             // Any color can be typed in as a web page writes it.
             _code.FlowDirection = FlowDirection.LeftToRight;
             _code.MaxLength = 7;
-            _code.Width = 90;
-            _use = Action("BackgroundUseColor", "Str_Card_Save", UseCode);
-            _use.Margin = new Thickness(8, 0, 0, 0);
+            _use = Action("BackgroundUseColor", "Str_Card_Save", 0xE74E, UseCode);
             _code.TextChanged += (_, _) => _use.IsEnabled = ColorOf(_code.Text) is { } typed && typed != _color;
             _code.KeyDown += (_, e) =>
             {
@@ -117,26 +114,18 @@ namespace KillerShell.Tools
                 e.Handled = true;
                 UseCode();
             };
-            var code = new StackPanel { Orientation = Orientation.Horizontal };
-            code.Children.Add(_code);
-            code.Children.Add(_use);
-            var codeRow = Row("Str_Pc_ColorCode", code);
-            _code.SetBinding(AutomationProperties.NameProperty, new System.Windows.Data.Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = code });
 
-            _folder.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             _turns = Box<int>("BackgroundTurns", minutes => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Minutes = minutes })); });
-            _shuffle = Check("BackgroundShuffle", "Str_Pc_SlideShuffle", on => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Shuffle = on })); });
+            _shuffle = SwitchRow("BackgroundShuffle", "Str_Pc_SlideShuffle", on => { if (_slides is { } now) Change(() => Store.SetSlides(now with { Shuffle = on })); });
             // A picture of its own is what ends a slideshow in Windows.
             // The picture on the chosen monitor stays, even when the monitors show different ones.
-            _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", () => { string now = _picture; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
+            _stop = Action("BackgroundSlidesOff", "Str_Pc_SlideOff", 0xE71A, () => { string now = _picture; if (now.Length > 0) Change(() => Store.SetPicture(null, now)); });
 
             _colors = new SwatchRow(Swatches, color => Change(() => Store.SetBackground(color)));
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _screenRow, _frame, Row("Str_Pc_Picture", _name), Buttons(Action("BackgroundBrowse", "Str_Run_Browse", Browse), _clear), Row("Str_Pc_Fit", _fits)));
-            all.Children.Add(Section("Str_Pc_Slideshow", Row("Str_Pc_SlideFolder", _folder), Buttons(Action("BackgroundSlidesBrowse", "Str_Run_Browse", BrowseFolder), _stop),
-                Row("Str_Pc_SlideEvery", _turns), _shuffle));
-            all.Children.Add(Section(null, Row("Str_Pc_BackColor", _colors), codeRow));
-            Children.Add(all);
+            _folderRow = Named(new PcRow(0xE838, "TextBrush", Action("BackgroundSlidesBrowse", "Str_Run_Browse", 0xE838, BrowseFolder), _stop), "Str_Pc_SlideFolder");
+            Children.Add(Stack(Card(_screenRow, _pictureRow, Set(0xE9A6, "Str_Pc_Fit", _fits)),
+                Title("Str_Pc_Slideshow"), Card(_folderRow, Set(0xE916, "Str_Pc_SlideEvery", _turns), _shuffle),
+                Card(Set(0xE790, "Str_Pc_BackColor", _colors), Set(0xE70F, "Str_Pc_ColorCode", With(_code, _use)))));
         }
 
         private void UseCode()
@@ -189,13 +178,14 @@ namespace KillerShell.Tools
             _preview.Show(state.Paper, state.Picture, here, state.Screens.Select(Pixels).Aggregate(Rect.Union));
 
             string picture = _picture = state.Paper.Picture;
-            _name.Text = state.Differ ? Loc("Str_Pc_PicturesDiffer") : picture.Length == 0 ? Loc("Str_Pc_NoPicture") : Services.BidiText.Isolate(Path.GetFileName(picture));
-            _name.ToolTip = state.Differ || picture.Length == 0 ? null : picture;
+            _differ = state.Differ;
+            _pictureRow.Under = _differ ? Loc("Str_Pc_PicturesDiffer") : picture.Length == 0 ? Loc("Str_Pc_NoPicture") : Services.BidiText.Isolate(Path.GetFileName(picture))!;
+            _pictureRow.Tip = _differ || picture.Length == 0 ? null : picture;
             _clear.IsEnabled = state.Differ || picture.Length > 0;
             Fill(_fits, Fits.Select(fit => (Loc(fit.Key), (object)fit.Fit)), state.Paper.Fit);
             _slides = state.Slides;
-            _folder.Text = _slides == null ? Loc("Str_Pc_SlideNone") : Services.BidiText.Isolate(_slides.Folder);
-            _folder.ToolTip = _slides?.Folder;
+            _folderRow.Under = _slides == null ? Loc("Str_Pc_SlideNone") : Services.BidiText.Isolate(_slides.Folder) ?? "";
+            _folderRow.Picture(IconCache.PeriodArt("folder_icon"));
             int minutes = _slides?.Minutes ?? FirstMinutes;
             // Windows' own settings can leave a time that isn't one of these, which is then listed too.
             Fill(_turns, Turns.Append(minutes).Distinct().OrderBy(turn => turn).Select(turn => (Span(turn), (object)turn)), minutes);
@@ -213,7 +203,7 @@ namespace KillerShell.Tools
 
         private void Browse()
         {
-            string current = _name.ToolTip as string ?? "";
+            string current = _differ ? "" : _picture;
             var picker = new FileDialog(FileDialogMode.Open)
             {
                 Title = Loc("Str_Pc_PictureTitle"),

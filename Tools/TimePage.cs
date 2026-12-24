@@ -25,13 +25,10 @@ namespace KillerShell.Tools
 
         private sealed record State(IReadOnlyList<TimeZoneChoice> All, string Current, string Date, string Time, TimeSyncState Sync);
 
-        private readonly TextBlock _clock = new() { FontSize = 20, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 4) };
-        private readonly TextBlock _policy = Note("Str_Pc_Policy");
+        private readonly PcRow _now, _setRow, _policy = Named(new PcRow(0xE72E, "MutedTextBrush"), "Str_Pc_Policy");
         private readonly CheckBox _automatic;
-        private readonly Button _set;
-        private readonly WrapPanel _syncRow;
+        private readonly Button _set, _syncNow;
         private readonly TextBox _date = Field("ClockDate"), _time = Field("ClockTime");
-        private readonly Grid _setRow;
         private readonly ComboBox _zones, _dates, _times;
         private readonly DispatcherTimer _tick = new() { Interval = TimeSpan.FromSeconds(1) };
         private ITimeZones? _windows;
@@ -41,10 +38,15 @@ namespace KillerShell.Tools
 
         internal TimePage()
         {
-            _clock.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _automatic = Check("TimeAutomatic", "Str_Pc_TimeAuto", on => Change((_, _, sync) => sync.SetAutomatic(on)));
-            _syncRow = Buttons(Action("TimeSyncNow", "Str_Pc_SyncNow", () => Change((_, _, sync) => sync.SyncNow())));
-            _set = Action("ClockSet", "Str_Card_Save", () =>
+            _automatic = SwitchRow("TimeAutomatic", "Str_Pc_TimeAuto", on => Change((_, _, sync) => sync.SetAutomatic(on)));
+            _syncNow = Slow("TimeSyncNow", "Str_Pc_SyncNow", 0xE895, () =>
+            {
+                Change((_, _, sync) => sync.SyncNow());
+                return true;
+            });
+            _now = new PcRow(0xE823, "PrimaryBrush", _syncNow);
+            _now.Title.FontSize = 20;
+            _set = Action("ClockSet", "Str_Card_Save", 0xE74E, () =>
             {
                 if (Typed() is not { } time) return;
                 if (_time.Text == _followed) time = time.Date + DateTime.Now.TimeOfDay;   // only the date was changed
@@ -59,7 +61,7 @@ namespace KillerShell.Tools
                 typed.ColumnDefinitions.Add(new ColumnDefinition { Width = width });
                 typed.Children.Add(part);
             }
-            _setRow = Row("Str_Pc_SetClock", typed);
+            _setRow = Named(new PcRow(0xE70F).Below(typed), "Str_Pc_SetClock");
             foreach (var field in new[] { _date, _time })
             {
                 field.FlowDirection = FlowDirection.LeftToRight;
@@ -70,10 +72,8 @@ namespace KillerShell.Tools
             _zones = Box<string>("TimeZone", id => Change((zones, _, _) => zones.Set(id)));
             _dates = Box<string>("DateFormat", pattern => Change((_, formats, _) => formats.SetDate(pattern)));
             _times = Box<string>("TimeFormat", pattern => Change((_, formats, _) => formats.SetTime(pattern)));
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _clock, _automatic, _syncRow, _setRow, _policy));
-            all.Children.Add(Section(null, Stacked("Str_Pc_TimeZone", _zones), Row("Str_Pc_DateFormat", _dates), Row("Str_Pc_TimeFormat", _times)));
-            Children.Add(all);
+            Children.Add(Stack(Card(_now, _automatic, _policy, _setRow),
+                Card(Wide(0xE774, "Str_Pc_TimeZone", _zones), Set(0xE787, "Str_Pc_DateFormat", _dates), Set(0xE823, "Str_Pc_TimeFormat", _times))));
 
             _tick.Tick += (_, _) => Tick();
             IsVisibleChanged += (_, _) => Watch(IsVisible && !Closed);
@@ -109,7 +109,7 @@ namespace KillerShell.Tools
         private void Tick()
         {
             var now = DateTime.Now;
-            _clock.Text = BidiText.Date(ClockFormats.Seconds(now));
+            _now.Title.Text = BidiText.Date(ClockFormats.Seconds(now));
             // The boxes follow the clock until someone types in them.
             if (_state == null || _setRow.IsKeyboardFocusWithin || !_untouched) return;
             _followed = now.ToString(_state.Time, CultureInfo.CurrentCulture);
@@ -147,7 +147,7 @@ namespace KillerShell.Tools
             _automatic.IsChecked = state.Sync != TimeSyncState.Off;
             _automatic.IsEnabled = state.Sync != TimeSyncState.Managed;
             _policy.Visibility = Shown(state.Sync == TimeSyncState.Managed);
-            _syncRow.Visibility = Shown(state.Sync == TimeSyncState.On);
+            _syncNow.Visibility = Shown(state.Sync == TimeSyncState.On);
             _setRow.Visibility = Shown(state.Sync == TimeSyncState.Off);
             if (!_setRow.IsKeyboardFocusWithin) _untouched = true;
 

@@ -1,8 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
-using System.Windows.Automation;
-using System.Windows.Controls;
 using KillerShell.Services;
 
 namespace KillerShell.Tools
@@ -14,27 +13,20 @@ namespace KillerShell.Tools
         /// <summary>Where the answers come from. Tests put their own here.</summary>
         internal static IPrivacyStore Store { get; set; } = new WindowsPrivacy();
 
-        private static readonly (PrivatePart Part, string Key, string Page)[] Parts =
+        private static readonly (PrivatePart Part, int Glyph, string Key, string Page)[] Parts =
         [
-            (PrivatePart.Camera, "Str_Pc_Camera", "privacy-webcam"), (PrivatePart.Microphone, "Str_Pc_Microphone", "privacy-microphone"), (PrivatePart.Location, "Str_Pc_Location", "privacy-location"),
+            (PrivatePart.Camera, 0xE722, "Str_Pc_Camera", "privacy-webcam"), (PrivatePart.Microphone, 0xE720, "Str_Pc_Microphone", "privacy-microphone"),
+            (PrivatePart.Location, 0xE819, "Str_Pc_Location", "privacy-location"),
         ];
 
-        private readonly Dictionary<PrivatePart, TextBlock[]> _answers = [];
-        private readonly TextBlock _policy = Note("Str_Pc_Policy");
+        private readonly Dictionary<PrivatePart, PcRow> _rows = [];
+        private readonly PcRow _policy = PolicyLine();
 
         internal PrivacyPage()
         {
-            var all = new StackPanel();
-            _policy.Margin = new Thickness(1, 0, 0, 8);
             _policy.Visibility = Visibility.Collapsed;
-            all.Children.Add(_policy);
-            foreach (var (part, key, page) in Parts)
-            {
-                var answers = _answers[part] = [Answer(part + ":Pc"), Answer(part + ":Apps"), Answer(part + ":DesktopApps")];
-                all.Children.Add(Section(key, Row("Str_Pc_PrivacyPc", answers[0]), Row("Str_Pc_PrivacyApps", answers[1]), Row("Str_Pc_PrivacyDesktop", answers[2]),
-                    Buttons(WindowsButton("Change:" + part, "Str_Pc_OpenWindows", page))));
-            }
-            Children.Add(all);
+            foreach (var (part, glyph, key, page) in Parts) _rows[part] = Named(new PcRow(glyph, "PrimaryBrush", WindowsButton("Change:" + part, key, 0xE8A7, page)), key);
+            Children.Add(Stack(_policy, Card([.. _rows.Values])));
         }
 
         internal override string Id => "privacy";
@@ -49,23 +41,14 @@ namespace KillerShell.Tools
             _policy.Visibility = Shown(states.Values.Any(state => state.Locked));
             foreach (var pair in states)
             {
-                var (state, answers) = (pair.Value, _answers[pair.Key]);
+                var (state, row) = (pair.Value, _rows[pair.Key]);
                 // Off for the whole PC is off for every app, whatever the app's own answer is.
                 bool apps = state.Pc && state.Apps;
-                Say(answers[0], state.Pc);
-                Say(answers[1], apps);
-                Say(answers[2], apps && state.DesktopApps);
+                row.Lock(state.Locked);
+                row.Under = string.Join(Environment.NewLine, Says("Str_Pc_PrivacyPc", state.Pc), Says("Str_Pc_PrivacyApps", apps), Says("Str_Pc_PrivacyDesktop", apps && state.DesktopApps));
             }
         }
 
-        private static void Say(TextBlock answer, bool on) => answer.Text = Loc(on ? "Str_Pc_On" : "Str_Motion_Off");
-
-        private static TextBlock Answer(string id)
-        {
-            var answer = new TextBlock { FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
-            answer.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            AutomationProperties.SetAutomationId(answer, "Privacy:" + id);
-            return answer;
-        }
+        private static string Says(string key, bool on) => Loc(key) + ": " + Loc(on ? "Str_Pc_On" : "Str_Motion_Off");
     }
 }

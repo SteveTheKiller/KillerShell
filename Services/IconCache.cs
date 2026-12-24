@@ -108,6 +108,9 @@ namespace KillerShell.Services
             }
         }
 
+        /// <summary>98SE's own small picture, or null on the other themes, which have a glyph in its place.</summary>
+        internal static ImageSource? PeriodArt(string name) => Pack.Length > 0 ? Art(name) : null;
+
         /// <summary>True for 98SE's 16px pictures, which <see cref="Art"/> hands out below 32.</summary>
         internal static bool IsSmallArt(ImageSource? picture)
             => picture is BitmapImage { UriSource: { } from } && from.OriginalString.Contains("/98/small_");

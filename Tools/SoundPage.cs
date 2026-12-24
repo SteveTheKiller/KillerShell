@@ -22,7 +22,7 @@ namespace KillerShell.Tools
 
         private readonly ComboBox _outputs, _inputs;
         private readonly VolumeRow _volume, _inputVolume;
-        private readonly TextBlock _noDevice = Note("Str_Tray_NoDevice");
+        private readonly PcRow _noDevice = Line(0xE74F, "Str_Tray_NoDevice");
         private readonly StackPanel _output, _input, _programCard, _programs = new();
         // Windows tells of a change to the device's volume. A program that starts, stops or changes its own is seen by looking.
         private readonly DispatcherTimer _look = new() { Interval = TimeSpan.FromSeconds(1) };
@@ -35,13 +35,11 @@ namespace KillerShell.Tools
             _inputs = Box<string>("InputDevice", Use);
             _volume = new VolumeRow("Volume", percent => _sound?.Set(percent), muted => _sound?.Mute(muted));
             _inputVolume = new VolumeRow("InputVolume", percent => _sound?.SetInput(percent), muted => _sound?.MuteInput(muted));
-            _output = Section("Str_Pc_Output", Row("Str_Pc_Device", _outputs), Row("Str_Pc_Volume", _volume));
-            _programCard = Section("Str_Pc_Programs", _programs);
-            _input = Section("Str_Pc_Input", Row("Str_Pc_Device", _inputs), Row("Str_Pc_Volume", _inputVolume));
+            _output = Stack(Title("Str_Pc_Output"), Card(Set(0xE7F5, "Str_Pc_Device", _outputs), Set(0xE767, "Str_Pc_Volume", _volume)));
+            _programCard = Stack(Title("Str_Pc_Programs"), Card(_programs));
+            _input = Stack(Title("Str_Pc_Input"), Card(Set(0xE720, "Str_Pc_Device", _inputs), Set(0xE767, "Str_Pc_Volume", _inputVolume)));
             _output.Visibility = _programCard.Visibility = _input.Visibility = _noDevice.Visibility = Visibility.Collapsed;
-            var all = new StackPanel();
-            foreach (var part in new UIElement[] { _noDevice, _output, _input, _programCard }) all.Children.Add(part);
-            Children.Add(all);
+            Children.Add(Stack(_noDevice, _output, _input, _programCard));
 
             _look.Tick += (_, _) => Look();
             IsVisibleChanged += (_, _) => _look.IsEnabled = IsVisible && !Closed;
@@ -107,7 +105,7 @@ namespace KillerShell.Tools
         private void Show(IReadOnlyList<ProgramSound> programs)
         {
             _programCard.Visibility = Shown(programs.Count > 0);
-            var rows = _programs.Children.OfType<Grid>().ToDictionary(row => (string)row.Tag);
+            var rows = _programs.Children.OfType<PcRow>().ToDictionary(row => (string)row.Tag);
             foreach (var gone in rows.Where(row => programs.All(program => program.Id != row.Key)).ToList())
             {
                 _programs.Children.Remove(gone.Value);
@@ -120,7 +118,7 @@ namespace KillerShell.Tools
                 if (!rows.TryGetValue(program.Id, out var row))
                 {
                     var control = new VolumeRow(program.Id, percent => _sound?.Set(program.Id, percent), muted => _sound?.Mute(program.Id, muted));
-                    row = program.Name.Length == 0 ? Row("Str_Pc_SystemSounds", control) : NamedRow(program.Name, control);
+                    row = program.Name.Length == 0 ? Set(0xE770, "Str_Pc_SystemSounds", control) : SetFor(0xE74C, program.Name, control);
                     row.Tag = program.Id;
                     _programs.Children.Insert(i, row);
                 }

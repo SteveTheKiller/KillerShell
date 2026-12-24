@@ -153,7 +153,7 @@ namespace KillerShell.Tools
                 ToolTip = name;
                 AutomationProperties.SetName(this, name);
                 SetResourceReference(BackgroundProperty, chosen ? "SelectionBg" : "SurfaceBrush");
-                SetResourceReference(BorderBrushProperty, "ChipEdgeBrush");
+                SetResourceReference(BorderBrushProperty, "PaneBorderBrush");   // the cards' edge, which 98SE has too
                 _number.SetResourceReference(TextBlock.ForegroundProperty, chosen ? "SelectionFg" : "TextBrush");
             }
 

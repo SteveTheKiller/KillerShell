@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.NetworkInformation;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using KillerShell.Services;
 
@@ -15,7 +16,7 @@ namespace KillerShell.Tools
         internal static Func<IReadOnlyList<Connection>> Source { get; set; } = Connections.Read;
         internal static Func<Ipv4Setup, Ipv4Setup, bool> Save { get; set; } = Ipv4Setup.Save;
 
-        private readonly TextBlock _none = Note("Str_Tray_Offline");
+        private readonly PcRow _none = Line(0xE774, "Str_Tray_Offline");
         private readonly StackPanel _all = new();
         private IReadOnlyList<Connection> _shown = [];
         private bool _watching, _editing;
@@ -23,13 +24,11 @@ namespace KillerShell.Tools
         internal NetworkPage()
         {
             _none.Visibility = Visibility.Collapsed;
-            var page = new StackPanel();
-            page.Children.Add(_all);
-            page.Children.Add(_none);
-            var vpn = WindowsButton("Vpn", "Str_Pc_OpenWindows", "network-vpn");
-            vpn.Content = "VPN";
-            page.Children.Add(Buttons(vpn));
-            Children.Add(page);
+            var vpn = WindowsButton("Vpn", "Str_Pc_OpenWindows", 0xE705, "network-vpn");
+            var word = (TextBlock)((Panel)vpn.Content).Children[1];
+            word.Text = "VPN";
+            AutomationProperties.SetName(vpn, word.Text);
+            Children.Add(Stack(_all, _none, Buttons(vpn)));
             IsVisibleChanged += (_, _) =>
             {
                 Watch(IsVisible && !Closed);
@@ -71,19 +70,21 @@ namespace KillerShell.Tools
             _all.Children.Clear();
             foreach (var one in connections)
             {
-                var rows = new List<UIElement>();
-                if (one.Speed > 0) rows.Add(Row("Str_Perf_Speed", Value(PerformanceMetricFormatter.LinkSpeed((ulong)one.Speed))));
+                int glyph = one.Virtual ? 0xE8CE : 0xE839;
+                // A connection with a gateway leads somewhere, so it is one the PC uses.
+                var rows = new List<UIElement> { Called(one.Gateway.Length > 0 ? new PcRow(glyph, "TextBrush", Standing(0xE73E, "OkBrush", "Str_Pc_Connected")) : new PcRow(glyph), one.Name) };
+                if (one.Speed > 0) rows.Add(Fact(0, "Str_Perf_Speed", Value(PerformanceMetricFormatter.LinkSpeed((ulong)one.Speed))));
                 Add("IPv4", one.V4);
                 Add("IPv6", one.V6);
-                if (one.Gateway.Length > 0) rows.Add(Row("Str_Pc_Gateway", Value(one.Gateway)));
+                if (one.Gateway.Length > 0) rows.Add(Fact(0, "Str_Pc_Gateway", Value(one.Gateway)));
                 Add("DNS", one.Dns);
                 Add("MAC", one.Mac);
                 if (one.Setup is { } setup) rows.Add(Editor(setup));
-                _all.Children.Add(NamedSection(one.Name, [.. rows]));
+                _all.Children.Add(Card([.. rows]));
 
                 void Add(string name, string value)
                 {
-                    if (value.Length > 0) rows.Add(NamedRow(name, Value(value)));
+                    if (value.Length > 0) rows.Add(FactFor(0, name, Value(value)));
                 }
             }
         }
@@ -93,7 +94,7 @@ namespace KillerShell.Tools
         {
             TextBox address = Address("Address", now.Address), mask = Address("Mask", now.Mask), gateway = Address("Gateway", now.Gateway),
                 first = Address("Dns1", now.Dns1), second = Address("Dns2", now.Dns2);
-            UIElement[] own = [Row("Str_Pc_IpAddress", address), Row("Str_Pc_SubnetMask", mask), Row("Str_Pc_Gateway", gateway)], ownDns = [NamedRow("DNS 1", first), NamedRow("DNS 2", second)];
+            UIElement[] own = [Set(0, "Str_Pc_IpAddress", address), Set(0, "Str_Pc_SubnetMask", mask), Set(0, "Str_Pc_Gateway", gateway)], ownDns = [SetFor(0, "DNS 1", first), SetFor(0, "DNS 2", second)];
             ComboBox ip = null!, dns = null!;
             Button save = null!;
             ip = Box<bool>("IpAssignment:" + now.Index, _ =>
@@ -105,7 +106,7 @@ namespace KillerShell.Tools
             foreach (var (box, automatic) in new[] { (ip, now.Automatic), (dns, now.AutomaticDns) })
                 Quietly(() => Fill(box, [(Loc("Str_Pc_Automatic"), true), (Loc("Str_Pc_Manual"), false)], automatic));
 
-            save = Action("SaveNetwork:" + now.Index, "Str_Card_Save", () =>
+            save = Slow("SaveNetwork:" + now.Index, "Str_Card_Save", 0xE74E, () =>
             {
                 var setup = Typed();
                 bool done = false;
@@ -117,13 +118,9 @@ namespace KillerShell.Tools
                     _shown = [];
                     Show(connections);
                 });
+                return true;
             });
-            var rows = new StackPanel();
-            rows.Children.Add(Row("Str_Pc_IpAssignment", ip));
-            foreach (var row in own) rows.Children.Add(row);
-            rows.Children.Add(Row("Str_Pc_DnsAssignment", dns));
-            foreach (var row in ownDns) rows.Children.Add(row);
-            rows.Children.Add(Buttons(save));
+            var rows = Stack([Set(0xE70F, "Str_Pc_IpAssignment", ip), .. own, Set(0xE70F, "Str_Pc_DnsAssignment", dns), .. ownDns, Buttons(save)]);
             foreach (var field in new[] { address, mask, gateway, first, second }) field.TextChanged += (_, _) => Edited();
             Arrange();
             return rows;

@@ -40,6 +40,8 @@ namespace KillerShell.Shell
             // One button that says what it will do: Register, or Unregister once either scope holds it.
             dlg.AssocRegisterBtn.SetResourceReference(System.Windows.Controls.ContentControl.ContentProperty,
                 user || machine ? "Str_Assoc_Remove" : "Str_Assoc_Register");
+            Controls.AppSettingsDialog.SetTabGlyph(dlg.AssocRegisterBtn, user || machine ? "\uE711" : "\uE710");
+            MarkAssoc(dlg, user || machine ? "\uE73E" : "\uE946", user || machine ? "OkBrush" : "MutedTextBrush");
 
             dlg.AssocStatus.Text =
                 machine ? Loc("Str_Assoc_StateMachine")
@@ -50,6 +52,13 @@ namespace KillerShell.Shell
             // may well delete or move tomorrow. Not blocked - a portable copy on a stick is a
             // legitimate thing to want associations for - but it is worth saying out loud.
             if (App.IsPortable()) dlg.AssocStatus.Text += "\n" + Loc("Str_Assoc_Portable");
+        }
+
+        /// <summary>The mark before the status line, which says the same in words.</summary>
+        internal static void MarkAssoc(Controls.AppSettingsDialog dlg, string glyph, string brush)
+        {
+            dlg.AssocMark.Text = glyph;
+            dlg.AssocMark.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, brush);
         }
 
         /// <summary>Whether KillerShell is registered for this user, and for the whole PC.</summary>
@@ -68,7 +77,11 @@ namespace KillerShell.Shell
             bool ok = App.RegisterAssociations(machine);
 
             SyncAssocCard();
-            if (!ok && _appSettings is { } dlg) dlg.AssocStatus.Text = Loc("Str_Assoc_Failed");
+            if (!ok && _appSettings is { } dlg)
+            {
+                dlg.AssocStatus.Text = Loc("Str_Assoc_Failed");
+                MarkAssoc(dlg, "\uE7BA", "MenuDangerBrush");
+            }
             SetStatus(ok ? Loc("Str_Assoc_Registered") : Loc("Str_Assoc_Failed"));
         }
 

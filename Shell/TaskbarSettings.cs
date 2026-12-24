@@ -17,6 +17,9 @@ namespace KillerShell.Shell
     {
         private bool _showingTaskbarRows;   // filling the rows in, which is not a choice
 
+        /// <summary>"48 px", which says what the number is: the bar's thickness.</summary>
+        internal static string PixelText(int size) => string.Concat(BidiText.LeftToRight(size.ToString(CultureInfo.InvariantCulture) + " px"));
+
         private void WireTaskbarRows(Controls.AppSettingsDialog dlg)
         {
             // Checked and Unchecked, not Click: Narrator ticks a box without one.
@@ -29,7 +32,7 @@ namespace KillerShell.Shell
             dlg.TaskbarSize.ValueChanged += (_, _) =>
             {
                 string size = ((int)dlg.TaskbarSize.Value).ToString(CultureInfo.InvariantCulture);
-                dlg.TaskbarSizeValue.Text = size + " px";   // says what the number is: the bar's thickness
+                dlg.TaskbarSizeValue.Text = PixelText((int)dlg.TaskbarSize.Value);
                 if (!_showingTaskbarRows) SaveShape(dlg, BarShape.SizeSetting, size);
             };
 
@@ -279,7 +282,7 @@ namespace KillerShell.Shell
 
             var shape = TaskbarMonitor(dlg) is { } monitor ? BarShape.Read(App.GetSetting, monitor) : BarShape.Read(App.GetSetting);
             dlg.TaskbarSize.Value = shape.Size;
-            dlg.TaskbarSizeValue.Text = shape.Size.ToString(CultureInfo.InvariantCulture) + " px";
+            dlg.TaskbarSizeValue.Text = PixelText(shape.Size);
             dlg.TaskbarEdge.SelectedItem = dlg.TaskbarEdge.Items.Cast<ComboBoxItem>().First(item => item.Tag is BarEdge edge && edge == shape.Edge);
 
             dlg.TaskbarDock.SelectedIndex = shape.Dock ? 1 : 0;

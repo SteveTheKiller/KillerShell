@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using KillerShell.Services;
 
@@ -11,19 +13,16 @@ namespace KillerShell.Tools
         /// <summary>Where the printers come from. Tests put their own here.</summary>
         internal static Func<IPrinterStore> Store { get; set; } = () => new WindowsPrinters();
 
-        private readonly TextBlock _none = Note("Str_About_None");
+        private readonly PcRow _none = Named(new PcRow(0xE749, "MutedTextBrush"), "Str_About_None");
         private readonly StackPanel _list = new();
         private readonly CheckBox _managed;
         private IPrinterStore? _store;
 
         internal PrintersPage()
         {
-            _managed = Check("ManagedPrinter", "Str_Pc_ManagedPrinter", on => Change(store => store.SetManaged(on)));
+            _managed = SwitchRow("ManagedPrinter", "Str_Pc_ManagedPrinter", on => Change(store => store.SetManaged(on)));
             _none.Visibility = Visibility.Collapsed;
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _none, _list, Buttons(Action("AddPrinter", "Str_Pc_AddPrinter", () => (_store ??= Store()).Add()))));
-            all.Children.Add(Section(null, _managed));
-            Children.Add(all);
+            Children.Add(Card(_managed, _none, _list, Buttons(Action("AddPrinter", "Str_Pc_AddPrinter", 0xE710, () => (_store ??= Store()).Add()))));
         }
 
         internal override string Id => "printers";
@@ -43,20 +42,18 @@ namespace KillerShell.Tools
             foreach (var printer in state.Printers)
             {
                 string name = printer.Name;
-                var row = new StackPanel();
-                var title = new TextBlock { Text = BidiText.Isolate(name), FontSize = 13, TextWrapping = TextWrapping.Wrap };
-                title.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-                row.Children.Add(title);
-                var queue = Action("Queue:" + name, "Str_Pc_PrintQueue", () => (_store ??= Store()).OpenQueue(name));
-                var remove = Action("RemovePrinter:" + name, "Str_Pc_Remove", () =>
+                var buttons = new List<Button>();
+                if (!printer.IsDefault) buttons.Add(Action("DefaultPrinter:" + name, "Str_Pc_MakeDefault", 0xE73E, () => Change(store => store.SetDefault(name))));
+                buttons.Add(Action("Queue:" + name, "Str_Pc_PrintQueue", 0xE8FD, () => (_store ??= Store()).OpenQueue(name)));
+                buttons.Add(Slow("RemovePrinter:" + name, "Str_Pc_Remove", 0xE74D, () =>
                 {
-                    if (Agreed(string.Format(Loc("Str_Pc_RemoveAsk"), BidiText.Isolate(name)), "Str_Pc_Remove")) Change(store => store.Remove(name));
-                });
-                var main = Action("DefaultPrinter:" + name, printer.IsDefault ? "Str_Fonts_Default" : "Str_Pc_MakeDefault", () => Change(store => store.SetDefault(name)));
-                main.IsEnabled = !printer.IsDefault;
-                row.Children.Add(Buttons(main, queue, remove));
-                row.Margin = new Thickness(0, 4, 0, 4);
-                _list.Children.Add(row);
+                    if (!Agreed(string.Format(Loc("Str_Pc_RemoveAsk"), BidiText.Isolate(name)), "Str_Pc_Remove")) return false;
+                    Change(store => store.Remove(name));
+                    return true;
+                }));
+                foreach (var button in buttons) AutomationProperties.SetHelpText(button, name);   // every row has the same ones
+                UIElement[] end = printer.IsDefault ? [Standing(0xE73E, "OkBrush", "Str_Fonts_Default")] : [];
+                _list.Children.Add(Called(new PcRow(0xE749, "TextBrush", end).Below(Buttons([.. buttons])), name));
             }
         }
     }

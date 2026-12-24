@@ -33,7 +33,8 @@ namespace KillerShell.Controls
                 ("animations", MotionPage), ("associations", AssociationsPage) })
             {
                 SettingsPages.Children.Remove(page);
-                page.Margin = new Thickness(12, 4, 16, 12);
+                page.Margin = PcSettingsControl.Around;
+                System.Windows.Documents.TextElement.SetFontSize(page, 13);   // the Windows pages' size
                 Settings.Take(id, page);
             }
 

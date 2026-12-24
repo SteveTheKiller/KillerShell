@@ -74,7 +74,6 @@ namespace KillerShell.Tools
         internal override string NameKey => "Str_Pc_Update";
         internal override int Glyph => 0xE895;
         internal override string WindowsPage => "windowsupdate";
-        internal override bool Rows => true;
 
         internal override void Refresh() => Change(_ => true);
 

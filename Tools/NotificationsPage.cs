@@ -11,20 +11,17 @@ namespace KillerShell.Tools
         internal static Func<INotificationStore> Store { get; set; } = () => new WindowsNotifications();
 
         private readonly CheckBox _on, _sound, _lock;
-        private readonly StackPanel _more = new();
+        private readonly StackPanel _more;
         private INotificationStore? _store;
 
         internal NotificationsPage()
         {
-            _on = Check("NotifyOn", "Str_Pc_NotifyOn", on => Change(store => store.SetOn(on)));
-            _sound = Check("NotifySound", "Str_Pc_NotifySound", on => Change(store => store.SetSound(on)));
-            _lock = Check("NotifyLock", "Str_Pc_NotifyLock", on => Change(store => store.SetLockScreen(on)));
-            _more.Children.Add(_sound);
-            _more.Children.Add(_lock);
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _on, _more,
-                Buttons(WindowsButton("NotifyApps", "Str_Pc_ChooseApps", "notifications"), WindowsButton("DoNotDisturb", "Str_Pc_Dnd", "notifications"))));
-            Children.Add(all);
+            _on = SwitchRow("NotifyOn", "Str_Pc_NotifyOn", on => Change(store => store.SetOn(on)));
+            _sound = SwitchRow("NotifySound", "Str_Pc_NotifySound", on => Change(store => store.SetSound(on)));
+            _lock = SwitchRow("NotifyLock", "Str_Pc_NotifyLock", on => Change(store => store.SetLockScreen(on)));
+            _more = Stack(_sound, _lock);
+            Children.Add(Card(_on, _more,
+                Buttons(WindowsButton("NotifyApps", "Str_Pc_ChooseApps", 0xE71D, "notifications"), WindowsButton("DoNotDisturb", "Str_Pc_Dnd", 0xE7ED, "notifications"))));
         }
 
         internal override string Id => "notifications";

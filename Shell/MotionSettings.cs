@@ -45,7 +45,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>"1.5×": how many times the usual speed.</summary>
-        internal static string SpeedText(double speed) => speed.ToString("0.##", CultureInfo.CurrentCulture) + "\u00D7";
+        internal static string SpeedText(double speed) => string.Concat(BidiText.LeftToRight(speed.ToString("0.##", CultureInfo.CurrentCulture) + "\u00D7"));
 
         private void ShowMotionRows(Controls.AppSettingsDialog dlg)
         {

@@ -61,7 +61,7 @@ namespace KillerShell.Tests.Shell
                 null, "TaskbarMenuRow", "TaskbarWinKey", "TaskbarWinR", "TaskbarWinApps", null, "TaskbarSwitchRows" });
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.
             Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarSameAccent", "TaskbarAccents",
-                null, "TaskbarSameEverywhere", "TaskbarWhich", "TaskbarLook", "TaskbarAutoHide" });
+                null, "TaskbarSameEverywhere", "TaskbarWhichRow", "TaskbarLook", "TaskbarAutoHide" });
             // The clock has a tab of its own (Steve 2026-12-16): the choices, then the clock as the bar will show it.
             Stack(dialog, new[] { "ClockRows", "TaskbarClockSeconds" });
             Assert.Equal("ClockPage", (string?)Named(dialog, "TaskbarClockPreview").Parent!.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml")));

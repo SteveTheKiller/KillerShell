@@ -1,0 +1,68 @@
+using System;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Media;
+using KillerShell.Services;
+using KillerShell.Shell;
+using KillerShell.Tools;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+/// <summary>A picture of every page of Settings over a made-up PC, without a window. KILLERSHELL_UI_LOOK says which look, as in
+/// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and whether a page that scrolls is drawn whole.</summary>
+public sealed class SettingsSheetTests
+{
+    [EvidenceFact]
+    public Task EveryPageOfSettings() => RuntimeComponentProcess.Run(nameof(SettingsSheetScenario), 240000);
+}
+
+public static class SettingsSheetScenario
+{
+    public static void Run()
+    {
+        string[] wanted = (Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark EnUS 100 usual").Split(' ');
+        var theme = (Theme)Enum.Parse(typeof(Theme), wanted[0]);
+        double scale = double.Parse(wanted[2], CultureInfo.InvariantCulture) / 100;
+        string[] only = [.. wanted.Skip(4)];
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            LayoutDirection.Install();
+            ThemeManager.LoadDict(theme, Accent.Blue);
+            LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
+            ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
+            using var pc = new PretendPc();
+            foreach (var entry in SettingsMap.Entries)
+            {
+                bool other = only.Contains(entry.Parts[0] + ":other");   // the page as it is less often
+                if (only.Length > 0 && !other && !only.Contains(entry.Parts[0])) continue;
+                pc.Clock = other ? TimeSyncState.Off : TimeSyncState.On;
+                pc.NextName = other ? "NEW-PC" : "OFFICE-PC";
+                pc.HasBattery = !other;
+                pc.Locked = other ? PowerTime.Screen : null;
+                var look = new SettingsLook(entry.Parts[0]);
+                look.Dialog.FlowDirection = LayoutDirection.Current;   // a window takes it as it opens, and this one never does
+                PretendPc.FillOwn(look.Dialog);
+                if (scale != 1) VisualTreeHelper.SetRootDpi((FrameworkElement)look.Dialog.Content, new DpiScale(scale, scale));
+                look.Dialog.Settings.Refresh();
+                look.Settle(350);
+                if (other)
+                {
+                    foreach (var join in MenuBarTabBlendScenario.Descendants<Button>(look.Dialog.Settings).Where(one => AutomationProperties.GetAutomationId(one) == "Join:Example Cafe").ToList()) Views.Click(join);
+                    look.Dialog.TaskbarWhich.Visibility = Visibility.Visible;
+                    look.Settle(250);
+                }
+                if (wanted[3] == "whole") look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
+                look.Settle(150);
+                Views.Save((FrameworkElement)look.Dialog.Content, $"{entry.Parts[0]}{(other ? "-other" : "")}-{string.Join("-", wanted.Take(3))}".ToLowerInvariant(), scale);
+                look.Close();
+            }
+        }
+        finally { app.Shutdown(); }
+    }
+}

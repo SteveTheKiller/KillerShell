@@ -20,11 +20,7 @@ namespace KillerShell.Tools
             _sticky = Switch(AccessSwitch.Sticky, "Str_Pc_StickyKeys");
             _sonar = Switch(AccessSwitch.Sonar, "Str_Pc_FindPointer");
             _vanish = Switch(AccessSwitch.Vanish, "Str_Pc_HidePointer");
-            var all = new StackPanel();
-            all.Children.Add(Section("Str_Pc_Seeing", _contrast, _still));
-            all.Children.Add(Section("Str_Pc_Typing", _sticky));
-            all.Children.Add(Section("Str_Pc_Pointing", _sonar, _vanish));
-            Children.Add(all);
+            Children.Add(Stack(Card(Head(0xE7B3, "Str_Pc_Seeing"), _contrast, _still), Card(Head(0xE765, "Str_Pc_Typing"), _sticky), Card(Head(0xE8B0, "Str_Pc_Pointing"), _sonar, _vanish)));
         }
 
         internal override string Id => "access";
@@ -34,7 +30,7 @@ namespace KillerShell.Tools
 
         internal override void Refresh() => Change(_ => true);
 
-        private CheckBox Switch(AccessSwitch which, string key) => Check("Access" + which, key, on => Change(store => store.Set(which, on)));
+        private CheckBox Switch(AccessSwitch which, string key) => SwitchRow("Access" + which, key, on => Change(store => store.Set(which, on)));
 
         private void Change(Func<IAccessStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
 

@@ -20,11 +20,7 @@ namespace KillerShell.Tools
 
         internal DefaultAppsPage()
         {
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _links));
-            all.Children.Add(Section(null, _files));
-            all.Children.Add(Note("Str_Pc_DefaultNote"));
-            Children.Add(all);
+            Children.Add(Stack(Card(_links), Card(_files), Line(0xE946, "Str_Pc_DefaultNote")));
         }
 
         internal override string Id => "apps";
@@ -40,7 +36,7 @@ namespace KillerShell.Tools
             {
                 var group = app.Type[0] == '.' ? _files : _links;
                 // The boxes stay, so the one in use keeps the keyboard.
-                var row = group.Children.OfType<Grid>().FirstOrDefault(found => (string)found.Tag == app.Type);
+                var row = group.Children.OfType<PcRow>().FirstOrDefault(found => (string)found.Tag == app.Type);
                 if (row == null) group.Children.Add(row = Build(app.Type));
 
                 var box = row.Children.OfType<ComboBox>().Single();
@@ -52,7 +48,7 @@ namespace KillerShell.Tools
             }
         }
 
-        private Grid Build(string type)
+        private PcRow Build(string type)
         {
             ComboBox? box = null;
             box = Box<string>("Default" + type, page =>
@@ -62,23 +58,24 @@ namespace KillerShell.Tools
                 Quietly(() => box!.SelectedIndex = 0);
                 OpenPage(page);
             });
-            string? key = type switch
+            var (glyph, key) = type switch
             {
-                "http" => "Str_Pc_WebLinks",
-                "mailto" => "Str_Pc_EmailLinks",
-                ".jpg" => "Str_QA_Pictures",
-                ".mp3" => "Str_Pc_Music",
-                ".mp4" => "Str_Pc_Videos",
-                ".txt" => "Str_Pc_TextFiles",
-                _ => null,
+                "http" => (0xE774, "Str_Pc_WebLinks"),
+                "mailto" => (0xE715, "Str_Pc_EmailLinks"),
+                ".jpg" => (0xE8B9, "Str_QA_Pictures"),
+                ".mp3" => (0xE8D6, "Str_Pc_Music"),
+                ".mp4" => (0xE8B2, "Str_Pc_Videos"),
+                ".txt" => (0xE8E3, "Str_Pc_TextFiles"),
+                ".zip" => (0xE7B8, null),
+                _ => (0xE8A5, (string?)null),
             };
-            var row = key == null ? NamedRow(type.TrimStart('.').ToUpperInvariant(), box) : Row(key, box);
+            var row = key == null ? SetFor(glyph, type.TrimStart('.').ToUpperInvariant(), box) : Set(glyph, key, box);
             row.Tag = type;
-            row.ColumnDefinitions.Insert(1, new ColumnDefinition { Width = new GridLength(28) });
-            SetColumn(box, 2);
+            row.ColumnDefinitions.Insert(2, new ColumnDefinition { Width = new GridLength(28) });
+            SetColumn(box, 3);
             var icon = new Image { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Left };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
-            SetColumn(icon, 1);
+            SetColumn(icon, 2);
             row.Children.Add(icon);
             return row;
         }

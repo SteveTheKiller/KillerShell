@@ -30,12 +30,12 @@ namespace KillerShell.Tools
         ];
 
         private readonly ComboBox _layouts, _screens, _sizes, _rates, _turns;
-        private readonly Grid _layoutRow, _screenRow, _rateRow;
+        private readonly PcRow _layoutRow, _screenRow, _rateRow, _question = new(0xE9CE, "PrimaryBrush");
         private readonly DisplayMap _map;
         private readonly TextBlock _mapHint = Note("Str_Pc_ArrangeHint");
         private readonly WrapPanel _mainRow;
-        private readonly StackPanel _together, _one, _keep, _settingRows = new();
-        private readonly TextBlock _question = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap };
+        private readonly Border _together, _keep;
+        private readonly StackPanel _settingRows;
         private readonly Button _goBack;
         private readonly DispatcherTimer _countdown = new() { Interval = TimeSpan.FromSeconds(1) };
         private readonly object _gate = new();
@@ -61,31 +61,25 @@ namespace KillerShell.Tools
                 _chosen = screen;
                 Change(settings => settings.Move(screen, x, y));
             });
-            _layoutRow = Row("Str_Pc_Layout", _layouts);
-            _screenRow = Row("Str_Taskbar_WhichMonitor", _screens);
-            _rateRow = Row("Str_Pc_RefreshRate", _rates);
-            _mainRow = Buttons(Action("MakeMain", "Str_Pc_MakeMain", () =>
+            _layoutRow = Set(0xE7C4, "Str_Pc_Layout", _layouts);
+            _screenRow = Set(0xE7F4, "Str_Taskbar_WhichMonitor", _screens);
+            _rateRow = Set(0xE72C, "Str_Pc_RefreshRate", _rates);
+            _mainRow = Buttons(Action("MakeMain", "Str_Pc_MakeMain", 0xE734, () =>
             {
                 if (_state?.Screen is not { } screen) return;
                 _chosen = screen.Id;
                 Change(settings => settings.MakeMain(screen.Id));
             }));
 
-            _mapHint.Margin = new Thickness(1, 0, 0, 6);
-            _together = Section(null, _map, _mapHint, _layoutRow);
-            _one = Section(null, _screenRow, Row("Str_Pc_Resolution", _sizes), _rateRow, Row("Str_Pc_Orientation", _turns), _mainRow);
-            _settingRows.Children.Add(_together);
-            _settingRows.Children.Add(_one);
+            _mapHint.Margin = new Thickness(1, 0, 0, 4);
+            _together = Card(_map, _mapHint, _layoutRow);
+            _settingRows = Stack(_together, Card(_screenRow, Set(0xE740, "Str_Pc_Resolution", _sizes), _rateRow, Set(0xE7AD, "Str_Pc_Orientation", _turns), _mainRow));
 
-            _question.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            AutomationProperties.SetLiveSetting(_question, AutomationLiveSetting.Polite);
-            _goBack = Action("UndoDisplay", "Str_Pc_GoBack", () => Finish(keep: false));
-            _keep = Section(null, _question, Buttons(Action("KeepDisplay", "Str_Pc_Keep", () => Finish(keep: true)), _goBack));
+            AutomationProperties.SetLiveSetting(_question.Title, AutomationLiveSetting.Polite);
+            _goBack = Action("UndoDisplay", "Str_Pc_GoBack", 0xE7A7, () => Finish(keep: false));
+            _keep = Card(_question, Buttons(Action("KeepDisplay", "Str_Pc_Keep", 0xE73E, () => Finish(keep: true)), _goBack));
             _keep.Visibility = Visibility.Collapsed;
-            var all = new StackPanel();
-            all.Children.Add(_keep);   // on top, where the question is in view however short the window is
-            all.Children.Add(_settingRows);
-            Children.Add(all);
+            Children.Add(Stack(_keep, _settingRows));   // the question on top, where it is in view however short the window is
 
             _countdown.Tick += (_, _) => { if (--_left > 0) Ask(); else Finish(keep: false); };
         }
@@ -189,7 +183,7 @@ namespace KillerShell.Tools
             _goBack.Focus();   // a stray Enter undoes the change and can't keep it
         }
 
-        private void Ask() => _question.Text = string.Format(Loc("Str_Pc_KeepAsk"), _left);
+        private void Ask() => _question.Title.Text =string.Format(Loc("Str_Pc_KeepAsk"), _left);
 
         private static string NameOf(DisplayScreen screen)
             => string.Format(Loc(screen.IsMain ? "Str_Taskbar_MainMonitor" : "Str_Taskbar_Monitor"),

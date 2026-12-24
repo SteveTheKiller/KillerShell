@@ -72,6 +72,9 @@ namespace KillerShell.Tests
         // The Run box also reads Ctrl+Shift+Enter there, which IsDefault would swallow.
         private static readonly string[] EnterInTheBox = { "RegistryInputDialog.xaml:OkBtn", "RenameDialog.xaml:OkButton", "RunDialog.xaml:OkButton" };
 
+        // Buttons on Settings' pages, not answers at a window's foot. They look like the Windows pages' own beside them (PcPage.Action).
+        private static readonly string[] OnASettingsPage = new[] { "AssocRegisterBtn", "AssocSettingsBtn", "TaskbarPartBack", "TaskbarPartOn" }.Select(name => "AppSettingsDialog.xaml:" + name).ToArray();
+
         // Every accent (OutlineButton) button in a dialog is either the one Enter presses or a destructive action
         // painted red; anything else is the secondary SurfaceButton. The X-chip DangerButton is for tab and filter
         // chips, never a dialog answer.
@@ -90,7 +93,7 @@ namespace KillerShell.Tests
                     string label = $"{file}:{name}";
                     string content = (string?)button.Attribute("Content") ?? "";
                     if (style == "{StaticResource DangerButton}") wrong.Add($"{label} {content} uses the X-chip DangerButton");
-                    if (style != "{StaticResource OutlineButton}") continue;
+                    if (style is not ("{StaticResource OutlineButton}" or "{StaticResource SettingsButton}") || OnASettingsPage.Contains(label)) continue;
                     bool isDefault = (string?)button.Attribute("IsDefault") == "True";
                     // DangerPaint.Apply paints a button red for good. ConfirmDialog's PaintDanger runs only when DefaultToCancel
                     // moves Enter off that button, which ReplacePromptPutsTheAccentOnCancel covers.

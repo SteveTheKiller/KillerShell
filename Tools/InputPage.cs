@@ -32,18 +32,15 @@ namespace KillerShell.Tools
         {
             _speed = Scale("PointerSpeed", 1, 20, value => Change(store => store.SetPointerSpeed(value)));
             _lines = Scale("ScrollLines", 1, 20, value => Change(store => store.SetScrollLines(value)));
-            _swap = Check("SwapButtons", "Str_Pc_SwapButtons", on => Change(store => store.SetSwapped(on)));
+            _swap = SwitchRow("SwapButtons", "Str_Pc_SwapButtons", on => Change(store => store.SetSwapped(on)));
             _padSpeed = Scale("TouchpadSpeed", 1, 20, value => Pad(pad => pad with { Speed = value }));
-            _tap = Check("TapToClick", "Str_Pc_TapToClick", on => Pad(pad => pad with { Tap = on }));
-            _twoFinger = Check("TwoFingerTap", "Str_Pc_TwoFingerTap", on => Pad(pad => pad with { TwoFingerTap = on }));
-            _natural = Check("NaturalScrolling", "Str_Pc_NaturalScroll", on => Pad(pad => pad with { Natural = on }));
-            _withMouse = Check("TouchpadWithMouse", "Str_Pc_PadWithMouse", on => Pad(pad => pad with { WithMouse = on }));
+            _tap = SwitchRow("TapToClick", "Str_Pc_TapToClick", on => Pad(pad => pad with { Tap = on }));
+            _twoFinger = SwitchRow("TwoFingerTap", "Str_Pc_TwoFingerTap", on => Pad(pad => pad with { TwoFingerTap = on }));
+            _natural = SwitchRow("NaturalScrolling", "Str_Pc_NaturalScroll", on => Pad(pad => pad with { Natural = on }));
+            _withMouse = SwitchRow("TouchpadWithMouse", "Str_Pc_PadWithMouse", on => Pad(pad => pad with { WithMouse = on }));
 
-            _padCard = Section("Str_Pc_Touchpad", Row("Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse);
-            var all = new StackPanel();
-            all.Children.Add(Section("Str_Pc_Mouse", Row("Str_Pc_PointerSpeed", _speed), Row("Str_Pc_ScrollLines", _lines), _swap));
-            all.Children.Add(_padCard);
-            Children.Add(all);
+            _padCard = Stack(Title("Str_Pc_Touchpad"), Card(Set(0xE815, "Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse));
+            Children.Add(Stack(Title("Str_Pc_Mouse"), Card(Set(0xE8B0, "Str_Pc_PointerSpeed", _speed), Set(0xE8CB, "Str_Pc_ScrollLines", _lines), _swap), _padCard));
         }
 
         internal override string Id => "mouse";
@@ -77,18 +74,16 @@ namespace KillerShell.Tools
     {
         private readonly Slider _delay, _rate;
         private readonly ComboBox _layout;
-        private readonly Grid _layoutRow;
+        private readonly PcRow _layoutRow;
 
         internal KeyboardPage()
         {
             _delay = Scale("RepeatDelay", 0, 3, value => Change(store => store.SetRepeatDelay(value)));
             _rate = Scale("RepeatRate", 0, 31, value => Change(store => store.SetRepeatRate(value)));
             _layout = Box<string>("KeyboardLayout", id => Change(store => store.SetDefaultLayout(id)));
-            _layoutRow = Row("Str_Pc_KeyboardLayout", _layout);
-            var all = new StackPanel();
-            all.Children.Add(Section(null, Row("Str_Pc_RepeatDelay", _delay), Row("Str_Pc_RepeatRate", _rate)));
-            all.Children.Add(Section(null, _layoutRow, Buttons(WindowsButton("LanguageSettings", "Str_Pc_Languages", "regionlanguage"))));
-            Children.Add(all);
+            _layoutRow = Set(0xE765, "Str_Pc_KeyboardLayout", _layout);
+            Children.Add(Card(Set(0xE916, "Str_Pc_RepeatDelay", _delay), Set(0xEC4A, "Str_Pc_RepeatRate", _rate), _layoutRow,
+                Buttons(WindowsButton("LanguageSettings", "Str_Pc_Languages", 0xE774, "regionlanguage"))));
         }
 
         internal override string Id => "keyboard";

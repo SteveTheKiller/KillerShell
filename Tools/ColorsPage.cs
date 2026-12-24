@@ -30,12 +30,9 @@ namespace KillerShell.Tools
         {
             _mode = Box<int>("ColorMode", mode => { if (mode != Mixed) Change(() => Modes.Set(new ColorModes(mode == Dark, mode == Dark))); });
             _accent = new SwatchRow(Swatches, color => Change(() => Accents.SetAccent(color)));
-            _bars = Check("AccentBars", "Str_Pc_AccentBars", on => Change(() => Accents.SetOnTitleBars(on)));
-            _transparent = Check("Transparency", "Str_Pc_Transparency", on => Change(() => Accents.SetTransparent(on)));
-            var all = new StackPanel();
-            all.Children.Add(Section(null, Row("Str_Pc_ColorMode", _mode), _transparent));
-            all.Children.Add(Section(null, Row("Str_Taskbar_ClockAccent", _accent), _bars));
-            Children.Add(all);
+            _bars = SwitchRow("AccentBars", "Str_Pc_AccentBars", on => Change(() => Accents.SetOnTitleBars(on)));
+            _transparent = SwitchRow("Transparency", "Str_Pc_Transparency", on => Change(() => Accents.SetTransparent(on)));
+            Children.Add(Card(Set(0xE793, "Str_Pc_ColorMode", _mode), _transparent, Set(0xE790, "Str_Taskbar_ClockAccent", _accent), _bars));
         }
 
         internal override string Id => "colors";

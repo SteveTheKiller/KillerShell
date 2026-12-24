@@ -126,11 +126,11 @@ public static class TaskbarSettingsScenario
 
                 // Animations: full motion at the usual speed until something else is picked, and a pick takes hold here
                 // at once, without waiting for the saved setting to come back around.
-                Assert.Equal((Motion.Full, 1d, "1\u00D7"), (((ComboBoxItem)dialog.MotionLevel.SelectedItem).Tag, dialog.MotionSpeed.Value, dialog.MotionSpeedValue.Text));
+                Assert.Equal((Motion.Full, 1d, MainWindow.SpeedText(1)), (((ComboBoxItem)dialog.MotionLevel.SelectedItem).Tag, dialog.MotionSpeed.Value, dialog.MotionSpeedValue.Text));
                 dialog.MotionLevel.SelectedIndex = 1;
                 Assert.Equal((Motion.Subtle, 0d), (App.GetSetting(Motion.LevelSetting), Anim.Travel));
                 dialog.MotionSpeed.Value = 1.5;
-                Assert.Equal(("1.5", 1.5, "1.5\u00D7"), (App.GetSetting(Motion.SpeedSetting), Anim.Speed, dialog.MotionSpeedValue.Text));
+                Assert.Equal(("1.5", 1.5, MainWindow.SpeedText(1.5)), (App.GetSetting(Motion.SpeedSetting), Anim.Speed, dialog.MotionSpeedValue.Text));
                 dialog.MotionLevel.SelectedIndex = 2;
                 Assert.Equal((Motion.Off, false, false), (App.GetSetting(Motion.LevelSetting), Anim.Enabled, dialog.MotionSpeed.IsEnabled));
                 dialog.MotionLevel.SelectedIndex = 0;

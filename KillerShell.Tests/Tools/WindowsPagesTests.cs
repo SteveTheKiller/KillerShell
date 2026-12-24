@@ -117,9 +117,9 @@ public static class WindowsPagesScenario
 
         // Printers.
         Open("printers", () => Find<Button>(page, "DefaultPrinter:Laser") != null);
-        Assert.False(Find<Button>(page, "DefaultPrinter:Photo")!.IsEnabled);
+        Assert.Null(Find<Button>(page, "DefaultPrinter:Photo"));   // it is the default, and says so
         Click(Find<Button>(page, "DefaultPrinter:Laser")!);
-        ShellWindowFixture.PumpUntil(() => Find<Button>(page, "DefaultPrinter:Laser")!.IsEnabled == false);
+        ShellWindowFixture.PumpUntil(() => Find<Button>(page, "DefaultPrinter:Laser") == null && Find<Button>(page, "DefaultPrinter:Photo") != null);
         Assert.False(Find<CheckBox>(page, "ManagedPrinter")!.IsChecked);
         Click(Find<Button>(page, "RemovePrinter:Photo")!);
         ShellWindowFixture.PumpUntil(() => Find<Button>(page, "RemovePrinter:Photo") == null);
@@ -154,8 +154,8 @@ public static class WindowsPagesScenario
         Assert.Equal(3, Table().Items.Count);
 
         // Privacy: what is off for the whole PC is off for every app, and each part opens its own page of Windows Settings.
-        Open("privacy", () => Find<TextBlock>(page, "Privacy:Camera:Pc")?.Text == "On");
-        Assert.Equal(["On", "Off", "Off", "Off"], new[] { "Microphone:Apps", "Microphone:DesktopApps", "Location:Pc", "Location:Apps" }.Select(id => Find<TextBlock>(page, "Privacy:" + id)!.Text));
+        Open("privacy", () => State("Camera").StartsWith("On"));
+        Assert.Equal(["On On Off", "Off Off Off"], new[] { State("Microphone"), State("Location") });
         Assert.True(Says(MainWindow.LocStatic("Str_Pc_Policy")));
         Click(Find<Button>(page, "Change:Microphone")!);
         Assert.Equal("privacy-microphone", opened.Last());
@@ -199,7 +199,10 @@ public static class WindowsPagesScenario
             page = dialog.Settings.Page;
             ShellWindowFixture.PumpUntil(ready);
         }
-        DataGrid Table() => MenuBarTabBlendScenario.Descendants<DataGrid>(page).Single();
+        // How the three lines under a part's name end: for this PC, for apps, for desktop apps.
+        string State(string part) => Find<Button>(page, "Change:" + part) is not { } button ? "" : string.Join(" ", MenuBarTabBlendScenario.Descendants<PcRow>(page)
+            .Single(row => MenuBarTabBlendScenario.Descendants<Button>(row).Contains(button)).Under.Split('\n').Select(line => line.Trim().Split(' ').Last()));
+        DataGrid Table() =>MenuBarTabBlendScenario.Descendants<DataGrid>(page).Single();
         string Names() => string.Join(", ", Table().Items.Cast<InstalledAppsPage.Row>().Select(row => row.Name));
         void Sort(int column) => typeof(System.Windows.Controls.Primitives.ButtonBase).GetMethod("OnClick", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
             .Invoke(MenuBarTabBlendScenario.Descendants<System.Windows.Controls.Primitives.DataGridColumnHeader>(page).Single(header => header.Column == Table().Columns[column]), null);

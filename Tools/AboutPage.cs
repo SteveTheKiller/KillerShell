@@ -17,27 +17,22 @@ namespace KillerShell.Tools
 
         private readonly TextBox _name = Field("PcName"), _windows = Value(""), _processor = Value(""), _memory = Value(""), _graphics = Value("");
         private readonly Button _rename;
-        private readonly TextBlock _waiting = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 4, 0, 0) };
-        private readonly StackPanel _waitingRow = new();
+        private readonly PcRow _nameRow, _waiting;
         private PcInfo? _shown;
 
         internal AboutPage()
         {
             _name.MaxLength = 15;
             _name.FlowDirection = FlowDirection.LeftToRight;
-            _rename = Action("RenamePc", "Str_Btn_Rename", () => { string name = _name.Text.Trim(); Run(() => Rename(name), () => Source(), Show); });
+            _rename = Action("RenamePc", "Str_Btn_Rename", 0xE8AC, () => { string name = _name.Text.Trim(); Run(() => Rename(name), () => Source(), Show); });
             _rename.IsEnabled = false;
             _name.TextChanged += (_, _) => _rename.IsEnabled = PcInfo.IsName(_name.Text.Trim()) && !string.Equals(_name.Text.Trim(), _shown?.NextName, StringComparison.OrdinalIgnoreCase);
-            _waiting.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _waitingRow.Children.Add(_waiting);
-            _waitingRow.Children.Add(Buttons(Action("RestartPc", "Str_Launcher_Restart", () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })));
-            _waitingRow.Visibility = Visibility.Collapsed;
+            _waiting = new PcRow(0xE777, "PrimaryBrush", Action("RestartPc", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })) { Visibility = Visibility.Collapsed };
+            _nameRow = Set(0xE977, "Str_Pc_PcName", With(_name, _rename));
 
-            var all = new StackPanel();
-            all.Children.Add(Section(null, Row("Str_Pc_PcName", _name), Buttons(_rename), _waitingRow));
-            all.Children.Add(Section(null, NamedRow("Windows", _windows), Row("Str_Pc_Processor", _processor), Row("Str_Col_ProcMemory", _memory), Row("Str_Pc_Graphics", _graphics),
-                Buttons(Action("CopyPcInfo", "Str_Card_Copy", Copy), WindowsButton("Accounts", "Str_Pc_Accounts", "yourinfo"))));
-            Children.Add(all);
+            Children.Add(Stack(Card(_nameRow, _waiting),
+                Card(FactFor(0xE8A9, "Windows", _windows), Fact(0xE950, "Str_Pc_Processor", _processor), Fact(0xE964, "Str_Col_ProcMemory", _memory), Fact(0xE7F4, "Str_Pc_Graphics", _graphics),
+                    Buttons(Action("CopyPcInfo", "Str_Card_Copy", 0xE8C8, Copy), WindowsButton("Accounts", "Str_Pc_Accounts", 0xE77B, "yourinfo")))));
         }
 
         internal override string Id => "about";
@@ -54,8 +49,9 @@ namespace KillerShell.Tools
             if (!typing) _name.Text = info.NextName;
             (_windows.Text, _processor.Text, _memory.Text, _graphics.Text) = (info.Windows, info.Processor, info.Memory, info.Graphics);
             bool waiting = !string.Equals(info.Name, info.NextName, StringComparison.OrdinalIgnoreCase);
-            _waitingRow.Visibility = Shown(waiting);
-            _waiting.Text = waiting ? string.Format(Loc("Str_Pc_NameWaiting"), BidiText.Isolate(info.NextName)) : "";
+            _waiting.Visibility = Shown(waiting);
+            _waiting.Title.Text = waiting ? string.Format(Loc("Str_Pc_NameWaiting"), BidiText.Isolate(info.NextName)) : "";
+            _nameRow.Picture(IconCache.PeriodArt("my_pc_icon"));
         }
 
         private void Copy()

@@ -25,9 +25,6 @@ namespace KillerShell.Tools
         /// <summary>True for a page that takes the whole room and scrolls by itself, as a table does.</summary>
         internal virtual bool Fills => false;
 
-        /// <summary>True for a page made of <see cref="Card"/> and <see cref="PcRow"/>, which has 8 around it.</summary>
-        internal virtual bool Rows => false;
-
         /// <summary>What Windows last said, or null before the first answer: false when the PC has no hardware for this page, which
         /// then isn't shown among an entry's others.</summary>
         internal bool? Present { get; private set; }
@@ -86,7 +83,7 @@ namespace KillerShell.Tools
                     Dispatcher.BeginInvoke(new Action(() =>
                     {
                         if (Closed) return;
-                        if (turn == _latest) Rest();
+                        if (turn == _latest) Rest(false);
                         Told(false);
                     }));
                     return;
@@ -94,9 +91,9 @@ namespace KillerShell.Tools
                 Dispatcher.BeginInvoke(new Action(() =>
                 {
                     if (Closed) return;
+                    if (turn == _latest) Rest(done);
                     Told(done);
                     if (turn != _latest) return;   // a later change is still on its way
-                    Rest();
                     _filling = true;
                     try { show(state); }
                     finally { _filling = false; }
@@ -146,10 +143,10 @@ namespace KillerShell.Tools
         /// nothing: in a row, the control column grows past its usual width for it; on its own, the box takes that width.</summary>
         private static void Fit(ComboBox box)
         {
-            if (!box.IsLoaded)
+            if (box.ActualWidth <= 0)
             {
-                box.Loaded -= FitWhenLoaded;
-                box.Loaded += FitWhenLoaded;
+                box.SizeChanged -= FitWhenLaidOut;
+                box.SizeChanged += FitWhenLaidOut;
                 return;
             }
             // What the box keeps for its padding, border and arrow, read off the laid-out box: the arrow's size is the theme's.
@@ -176,13 +173,13 @@ namespace KillerShell.Tools
             if (box.Parent is Grid row && row.ColumnDefinitions.Count > GetColumn(box))
             {
                 var column = row.ColumnDefinitions[GetColumn(box)];
-                column.MaxWidth = Math.Max(ControlMaxWidth, need);
+                column.MaxWidth = Math.Max(PcRow.ControlMost, need);
                 // Room for the longest choice when the row has it, but never so much that the setting's name is pushed out.
-                column.MinWidth = Math.Max(ControlMinWidth, Math.Min(need, ControlMaxWidth));
+                column.MinWidth = Math.Max(PcRow.ControlLeast, Math.Min(need, PcRow.ControlMost));
             }
             else
             {
-                box.Width = Math.Max(ControlMaxWidth, need);
+                box.Width = Math.Max(PcRow.ControlMost, need);
                 // A choice wider than the page still stops at the page's edge, where the box trims it.
                 if (box.Parent is FrameworkElement holder)
                     box.SetBinding(MaxWidthProperty, new System.Windows.Data.Binding(nameof(ActualWidth)) { Source = holder });
@@ -191,6 +188,7 @@ namespace KillerShell.Tools
 
         protected PcPage()
         {
+            SetIsSharedSizeScope(this, true);   // the names beside what is only to read (PcRow.Fact)
             // A theme's drop button has its own width, so a theme chosen while the page is open fits the boxes again.
             Loaded += (_, _) => { ThemeManager.ThemeChanged -= FitAgain; ThemeManager.ThemeChanged += FitAgain; };
             Unloaded += (_, _) => ThemeManager.ThemeChanged -= FitAgain;
@@ -201,11 +199,11 @@ namespace KillerShell.Tools
             foreach (var box in Descendants(this).OfType<ComboBox>()) Fit(box);
         }), System.Windows.Threading.DispatcherPriority.Loaded);
 
-        private static void FitWhenLoaded(object sender, RoutedEventArgs e)
+        private static void FitWhenLaidOut(object sender, SizeChangedEventArgs e)
         {
             var box = (ComboBox)sender;
-            box.Loaded -= FitWhenLoaded;
-            Fit(box);
+            box.SizeChanged -= FitWhenLaidOut;
+            box.Dispatcher.BeginInvoke(new Action(() => Fit(box)), System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
         private static IEnumerable<DependencyObject> Descendants(DependencyObject parent)
@@ -221,24 +219,6 @@ namespace KillerShell.Tools
         protected static Visibility Shown(bool shown) => shown ? Visibility.Visible : Visibility.Collapsed;
 
         protected static string Loc(string key) => Shell.MainWindow.LocStatic(key);
-
-        /// <summary>Related settings on one card, under a heading when they need one.</summary>
-        protected static StackPanel Section(string? key, params UIElement[] rows) => Section(key == null ? null : Heading(key), rows);
-
-        /// <summary>The same, for something that has a name of its own, such as a connection.</summary>
-        protected static StackPanel NamedSection(string name, params UIElement[] rows) => Section(NamedHeading(name), rows);
-
-        private static StackPanel Section(TextBlock? heading, UIElement[] rows)
-        {
-            var body = new StackPanel();
-            foreach (var row in rows) body.Children.Add(row);
-            var section = new StackPanel { Margin = new Thickness(0, 0, 0, 12) };
-            if (heading != null) section.Children.Add(heading);
-            var card = ToolTabChrome.Card(body, new Thickness(14, 8, 14, 8));
-            ReadableOn98(card);
-            section.Children.Add(card);
-            return section;
-        }
 
         /// <summary>98SE's cell color is the Performance graphs' black, which its black labels disappear into,
         /// so there a settings card takes the pane's face.</summary>
@@ -265,20 +245,6 @@ namespace KillerShell.Tools
             };
             if (brush != null) icon.SetResourceReference(TextBlock.ForegroundProperty, brush);
             return icon;
-        }
-
-        protected static TextBlock Heading(string key)
-        {
-            var heading = NamedHeading("");
-            heading.SetResourceReference(TextBlock.TextProperty, key);
-            return heading;
-        }
-
-        private static TextBlock NamedHeading(string name)
-        {
-            var heading = new TextBlock { Text = BidiText.Isolate(name), FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 4, 0, 6) };
-            heading.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            return heading;
         }
 
         /// <summary>Something to read that can be selected and copied, such as an address.</summary>
@@ -363,27 +329,42 @@ namespace KillerShell.Tools
             return note;
         }
 
-        protected static Button Action(string id, string key, Action click)
-        {
-            var button = new Button { Style = (Style)Application.Current.FindResource("OutlineButton"), MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Left };
-            button.SetResourceReference(ContentControl.ContentProperty, key);
-            AutomationProperties.SetAutomationId(button, id);
-            button.Click += (_, _) => click();
-            return button;
-        }
-
-        /// <summary>The same with a glyph before the word, which a ring takes the place of while what was pressed is going on
+        /// <summary>A button with a glyph before its word, which a ring takes the place of while what was pressed is going on
         /// (<see cref="Busy"/>). A press in that time does nothing.</summary>
         protected static Button Action(string id, string key, int glyph, Action click)
         {
             var mark = new BusyGlyph(glyph, 12, null) { Margin = new Thickness(0, 0, 6, 0) };
             var word = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             word.SetResourceReference(TextBlock.TextProperty, key);
-            var button = Action(id, key, () => { if (mark.Tag == null) click(); });
-            button.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { mark, word } };
+            var button = new Button
+            {
+                Style = (Style)Application.Current.FindResource("OutlineButton"), MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Left,
+                Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { mark, word } },
+            };
+            AutomationProperties.SetAutomationId(button, id);
             button.SetResourceReference(AutomationProperties.NameProperty, key);
+            button.Click += (_, _) => { if (mark.Tag == null) click(); };
             return button;
         }
+
+        /// <summary>One for something that takes a moment: its ring turns, and the status line says to wait, until Windows is done.</summary>
+        /// <param name="start">Starts it with <see cref="Run"/>, or returns false when it isn't wanted after all.</param>
+        protected Button Slow(string id, string key, int glyph, Func<bool> start)
+        {
+            Button button = null!;
+            button = Action(id, key, glyph, () =>
+            {
+                if (!start()) return;
+                BusyUntilDone(button);
+                Report(Wait);
+                Say(Loc(Wait));
+                _waiting = true;
+            });
+            return button;
+        }
+
+        private const string Wait = "Str_Tray_Connecting";   // "Just a moment..."
+        private bool _waiting;
 
         /// <summary>Shows on a button that what it does is going on, or no longer is.</summary>
         protected static void Busy(Button pressed, bool busy)
@@ -403,10 +384,14 @@ namespace KillerShell.Tools
             _busy.Add(pressed);
         }
 
-        private void Rest()
+        private void Rest(bool done)
         {
             foreach (var button in _busy) Busy(button, false);
             _busy.Clear();
+            if (!_waiting) return;
+            _waiting = false;
+            if (done) Report("Str_Status_Ready");   // Told has the word for a refusal
+            Say(Loc(done ? "Str_Status_Ready" : "Str_Assoc_Failed"));
         }
 
         private readonly TextBlock _said = new() { Width = 0, Height = 0, Opacity = 0, IsHitTestVisible = false };
@@ -423,11 +408,20 @@ namespace KillerShell.Tools
             (UIElementAutomationPeer.FromElement(_said) ?? UIElementAutomationPeer.CreatePeerForElement(_said))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
         }
 
-        /// <summary>A card of rows that stand right under each other (<see cref="PcRow"/>).</summary>
-        protected static Border Card(params UIElement[] rows)
+        /// <summary>What is on a page or a part of one, from top to bottom.</summary>
+        protected static StackPanel Stack(params UIElement[] parts)
         {
-            var body = new StackPanel();
-            foreach (var row in rows) body.Children.Add(row);
+            var stack = new StackPanel();
+            foreach (var part in parts) stack.Children.Add(part);
+            return stack;
+        }
+
+        /// <summary>A card of rows that stand right under each other (<see cref="PcRow"/>).</summary>
+        protected static Border Card(params UIElement[] rows) => Around(Stack(rows));
+
+        /// <summary>The card around something.</summary>
+        internal static Border Around(FrameworkElement body)
+        {
             var card = ToolTabChrome.Card(body, new Thickness(8));
             card.Margin = new Thickness(0, 0, 0, 4);
             ReadableOn98(card);
@@ -452,11 +446,63 @@ namespace KillerShell.Tools
                 DockPanel.SetDock(all, Dock.Right);
                 title.Children.Add(all);
             }
-            var words = Heading(key);
-            words.Margin = new Thickness(1, 0, 12, 0);
-            words.VerticalAlignment = VerticalAlignment.Center;
+            var words = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 12, 0) };
+            words.SetResourceReference(TextBlock.TextProperty, key);
+            words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             title.Children.Add(words);
             return title;
+        }
+
+        /// <summary>The first row of a card whose other rows belong to one thing, with that thing's name.</summary>
+        protected static PcRow Head(int glyph, string key, params UIElement[] end)
+        {
+            var head = Named(new PcRow(glyph, "PrimaryBrush", end), key);
+            head.Title.FontWeight = FontWeights.SemiBold;
+            return head;
+        }
+
+        /// <summary>One line that says there is nothing here, or why, where a card would be.</summary>
+        protected static PcRow Line(int glyph, string key)
+        {
+            var line = Named(new PcRow(glyph, "MutedTextBrush"), key);
+            line.Title.FontSize = 12;
+            line.Title.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+            line.Margin = new Thickness(9, 0, 9, 0);   // under the glyphs and words of the cards
+            return line;
+        }
+
+        /// <summary>Says that a policy has some of the page's settings. The rows it has show a lock.</summary>
+        protected static PcRow PolicyLine() => Line(0xE72E, "Str_Pc_Policy");
+
+        /// <summary>A setting's name with its control at the far end.</summary>
+        protected static PcRow Set(int glyph, string key, FrameworkElement control) => Named(PcRow.For(glyph, control), key);
+
+        /// <summary>The same for something that has a name of its own, such as a program.</summary>
+        protected static PcRow SetFor(int glyph, string name, FrameworkElement control) => Called(PcRow.For(glyph, control), name);
+
+        /// <summary>Something to read and copy, with its name.</summary>
+        protected static PcRow Fact(int glyph, string key, TextBox value) => Named(PcRow.Fact(glyph, value), key);
+
+        /// <summary>The same for a name that is the same in every language, such as DNS.</summary>
+        protected static PcRow FactFor(int glyph, string name, TextBox value) => Called(PcRow.Fact(glyph, value), name);
+
+        /// <summary>A setting's name over its control, for choices too wide to stand beside it.</summary>
+        protected static PcRow Wide(int glyph, string key, FrameworkElement control)
+        {
+            control.HorizontalAlignment = HorizontalAlignment.Left;
+            return Named(new PcRow(glyph).Below(control), key);
+        }
+
+        protected static PcRow Named(PcRow row, string key)
+        {
+            row.Title.SetResourceReference(TextBlock.TextProperty, key);
+            return row;
+        }
+
+        protected static PcRow Called(PcRow row, string name)
+        {
+            row.Title.Text = BidiText.Isolate(name);
+            return row;
         }
 
         /// <summary>A switch as a row of its own, its box where the others have their glyph.</summary>
@@ -472,7 +518,7 @@ namespace KillerShell.Tools
         /// <summary>How something stands, as a small mark with its word.</summary>
         protected static StackPanel Standing(int glyph, string brush, string key)
         {
-            var word = new TextBlock { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+            var word = new TextBlock { FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
             word.SetResourceReference(TextBlock.TextProperty, key);
             word.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             var mark = Icon(glyph, 12, brush);
@@ -484,9 +530,14 @@ namespace KillerShell.Tools
         internal static Action<string> OpenWindows { get; set; } = page => ShellOpen.Open("ms-settings:" + page);
 
         /// <summary>A button to a page of Windows Settings.</summary>
-        protected static Button WindowsButton(string id, string key, string page) => Action(id, key, () => OpenWindows(page));
-
-        protected static Button WindowsButton(string id, string key, int glyph, string page) => Action(id, key, glyph, () => OpenWindows(page));
+        protected static Button WindowsButton(string id, string key, int glyph, string page)
+        {
+            var button = Action(id, key, glyph, () => OpenWindows(page));
+            // The word on it is what it opens, and this is where.
+            button.SetResourceReference(ToolTipProperty, "Str_Pc_OpenWindows");
+            button.SetResourceReference(AutomationProperties.HelpTextProperty, "Str_Pc_OpenWindows");
+            return button;
+        }
 
         /// <summary>Asks before something that can't be taken back. Tests put their own here.</summary>
         internal static Func<Window?, string, string, bool> Confirm { get; set; } = (owner, question, button) =>
@@ -502,60 +553,25 @@ namespace KillerShell.Tools
         /// <summary>Buttons side by side. Ones that don't fit, as in a language with longer words, go on a line of their own.</summary>
         protected static WrapPanel Buttons(params Button[] buttons)
         {
-            var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 2) };
+            var row = new WrapPanel { Margin = new Thickness(0, 4, 0, 0) };
             foreach (var button in buttons)
             {
-                button.Margin = new Thickness(0, 2, 8, 2);
+                button.Margin = new Thickness(0, 0, 8, 4);
                 row.Children.Add(button);
             }
             return row;
         }
 
-        /// <summary>A setting's name with its control beside it, the controls lined up down the page.</summary>
-        protected static Grid Row(string key, FrameworkElement control)
+        /// <summary>Something to type in, with the button that takes what was typed. The field has the name of its row.</summary>
+        protected static DockPanel With(FrameworkElement field, Button button)
         {
-            var row = NamedRow("", control);
-            var label = (TextBlock)row.Children[0];
-            label.SetResourceReference(TextBlock.TextProperty, key);
-            // LabeledBy gives no name until something has asked about the label, so a control reached first would have none.
-            control.SetBinding(AutomationProperties.NameProperty, new Binding(nameof(TextBlock.Text)) { Source = label });
-            return row;
-        }
-
-        /// <summary>The widest a control in a row gets (Steve 2026-12-16: a dropdown holding "1:05 PM" ran 460 wide), unless a
-        /// dropdown's longest choice needs more (<see cref="Fit"/>).</summary>
-        internal const double ControlMaxWidth = 300;
-        private const double ControlMinWidth = 200;
-
-        /// <summary>A setting's name over its control, for choices too long to sit beside it.</summary>
-        protected static Grid Stacked(string key, FrameworkElement control)
-        {
-            var row = Row(key, control);
-            row.ColumnDefinitions.Clear();
-            row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            row.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            ((TextBlock)row.Children[0]).Margin = new Thickness(0, 0, 0, 4);
-            SetColumn(control, 0);
-            SetRow(control, 1);
-            // A long choice such as a time zone gets the room it needs (Fit), not the whole page.
-            control.HorizontalAlignment = HorizontalAlignment.Left;
-            return row;
-        }
-
-        /// <summary>A row for something that has a name of its own, such as a program.</summary>
-        protected static Grid NamedRow(string name, FrameworkElement control)
-        {
-            var row = new Grid { Margin = new Thickness(0, 4, 0, 4), MinHeight = 26 };
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            // The control is as wide as a control needs and no wider, at the row's right end; the name takes the rest.
-            row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = ControlMinWidth, MaxWidth = ControlMaxWidth });
-            var label = new TextBlock { Text = BidiText.Isolate(name), FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
-            label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            AutomationProperties.SetName(control, name);
-            SetColumn(control, 1);
-            row.Children.Add(label);
-            row.Children.Add(control);
-            return row;
+            var both = new DockPanel();
+            button.Margin = new Thickness(8, 0, 0, 0);
+            DockPanel.SetDock(button, Dock.Right);
+            both.Children.Add(button);
+            both.Children.Add(field);
+            field.SetBinding(AutomationProperties.NameProperty, new Binding { Path = new PropertyPath(AutomationProperties.NameProperty), Source = both });
+            return both;
         }
     }
 }

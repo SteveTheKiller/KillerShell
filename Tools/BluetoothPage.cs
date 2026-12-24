@@ -42,7 +42,6 @@ namespace KillerShell.Tools
         internal override string NameKey => "Str_Pc_Bluetooth";
         internal override int Glyph => 0xE702;
         internal override string WindowsPage => "bluetooth";
-        internal override bool Rows => true;
 
         internal override void Refresh() => Change(_ => true);
 
