@@ -6,7 +6,8 @@ namespace KillerShell.Services
 {
     /// <summary>
     /// The picture of a file that KillerShell itself opens, one for each kind of file. They take the color picked for the
-    /// folders (FolderColors.cs). A file that another program opens keeps the picture Windows has for it.
+    /// folders (FolderColors.cs). A file that another program opens keeps the picture Windows has for it, except for the
+    /// PDFs of KillerPDF, which look the same and take the color too.
     /// </summary>
     internal static class DocumentIcons
     {
@@ -36,5 +37,11 @@ namespace KillerShell.Services
         internal static IEnumerable<string> All => Kinds.Select(kind => kind.Kind + "_document_icon").Prepend(Text);
 
         internal static string NameOf(string extension) => ByType.TryGetValue(extension, out string icon) ? icon : Text;
+
+        /// <summary>Whether a type's registry entry is KillerPDF's own, or the one Windows makes for a program picked by hand.
+        /// By that and not by the program's file, which has had more than one name.</summary>
+        internal static bool IsKillerPdf(string entry)
+            => entry.Equals("KillerPDF.pdf", StringComparison.OrdinalIgnoreCase)
+                || (entry.StartsWith(@"Applications\KillerPDF", StringComparison.OrdinalIgnoreCase) && entry.EndsWith(".exe", StringComparison.OrdinalIgnoreCase));
     }
 }

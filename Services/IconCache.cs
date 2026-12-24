@@ -320,6 +320,12 @@ namespace KillerShell.Services
                 var doc = Art(Pack.Length > 0 ? DocumentIcons.Text : DocumentIcons.NameOf(ext), size);   // 98SE has one page for all
                 if (doc != null) return doc;
             }
+            // KillerPDF's own icon for a PDF is this picture in black, and Windows can't give it a color. 98SE has no such page.
+            else if (!isDirectory && Pack.Length == 0 && ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) && DocumentIcons.IsKillerPdf(PdfEntry()))
+            {
+                var pdf = Art(DocumentIcons.NameOf(ext), size);
+                if (pdf != null) return pdf;
+            }
 
             // A tile up to 48 on a scaled monitor, where a type with only small art keeps the margins it has at 100%.
             bool small = shil == SHIL_JUMBO && size <= 48;
@@ -536,6 +542,12 @@ namespace KillerShell.Services
 
         /// <summary>Whether KillerShell opens a type. Tests put their own here.</summary>
         internal static Func<string, bool> Opens { get; set; } = HandledByThisApp;
+
+        // Asked once as well, for the same reason.
+        private static readonly Lazy<string> PdfDefault = new(() => DefaultApps.EntryFor(".pdf"));
+
+        /// <summary>What Windows opens a PDF with, as its entry in the registry. Tests put their own here.</summary>
+        internal static Func<string> PdfEntry { get; set; } = () => PdfDefault.Value;
 
         private const int ASSOCF_NONE       = 0x0000;
         private const int ASSOCSTR_EXECUTABLE = 2;

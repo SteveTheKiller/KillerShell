@@ -26,6 +26,7 @@ namespace KillerShell.Services
             "folder_icon", "home_folder_icon", "desktop_folder_icon", "documents_folder_icon", "downloads_folder_icon",
             "pictures_folder_icon", "music_folder_icon", "videos_folder_icon", "favorites_folder_icon",
             "program_files_icon", "windows_folder_icon", "recents_icon", "search_results_icon",
+            "text_editor_icon",
         };
 
         private static volatile string? _current;

@@ -6,6 +6,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using KillerShell.Editing;
+using KillerShell.Models;
 using KillerShell.Services;
 using KillerShell.Shell;
 using Xunit;
@@ -31,6 +33,20 @@ public sealed class DocumentIconsTests
     public void EachKindOfFileHasItsPicture(string types, string icon)
         => Assert.All(types.Split(' '), type => Assert.Equal((type, icon), (type, DocumentIcons.NameOf(type))));
 
+    // What Windows has stored for PDFs. The second kind is a program that somebody picked by hand.
+    [Theory]
+    [InlineData("KillerPDF.pdf", true)]
+    [InlineData("killerpdf.PDF", true)]
+    [InlineData(@"Applications\KillerPDF.App.exe", true)]
+    [InlineData(@"Applications\KillerPDF.exe", true)]
+    [InlineData(@"Applications\KillerPDF-2.0.1.exe", true)]
+    [InlineData("MSEdgePDF", false)]
+    [InlineData(@"Applications\Acrobat.exe", false)]
+    [InlineData("KillerPDF.pdf.old", false)]
+    [InlineData("", false)]
+    public void KillerPdfIsKnownByItsEntry(string entry, bool its)
+        => Assert.Equal(its, DocumentIcons.IsKillerPdf(entry));
+
     [Fact]
     public Task TheListShowsThemInTheColorPicked() => RuntimeComponentProcess.Run(nameof(DocumentIconScenario), 60000);
 
@@ -50,6 +66,7 @@ public static class DocumentIconScenario
             FolderColors.Saved = _ => color;
             IconCache.Opens = type => type is ".txt" or ".md" or ".ps1" or ".csv";
             ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
+            var editor = new SearchTab("setlist.txt") { Editor = new EditorControl("") };
             foreach (string? picked in new[] { null, "Blue", "Yellow", "Black" })
             {
                 color = picked;
@@ -60,14 +77,26 @@ public static class DocumentIconScenario
                 Assert.Equal(start + "script_document_icon", Of("backup.ps1"));
                 Assert.Equal(start + "table_document_icon", Of("sales.csv"));
                 Assert.Equal(start + "folder_icon", Name(IconCache.For(@"C:\a\b", 16, isDirectory: true)));
+                Assert.Equal(start + "text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
             }
             // What another program opens keeps that program's picture.
             color = "Red";
             FolderColors.Refresh();
+            string opensPdf = "MSEdgePDF";
+            IconCache.PdfEntry = () => opensPdf;
             Assert.Equal("", Of("report.pdf"));
 
-            // 98SE has one page for all of them, and takes no color.
+            // KillerPDF's look like KillerShell's own, and what else it opens stays as it is.
+            opensPdf = "KillerPDF.pdf";
+            Assert.Equal("red_pdf_document_icon", Of("report.pdf"));
+            Assert.Equal("red_pdf_document_icon", Of("REPORT.PDF", 48));
+            Assert.Equal("", Of("book.epub"));
+            Assert.Equal("", Of("songs.knote"));
+
+            // 98SE has one page for all of them, and takes no color. It has none for a PDF.
             ThemeManager.LoadDict(Theme.SE98, Accent.Blue);
+            Assert.Equal("", Of("report.pdf"));
+            Assert.Equal("98/small_text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
             foreach (string file in new[] { "setlist.txt", "README.md", "backup.ps1", "sales.csv" })
             {
                 Assert.Equal("98/small_text_document_icon", Of(file));
@@ -92,7 +121,7 @@ public static class DocumentIconScenario
 public static class DocumentIconPictureScenario
 {
     private static readonly string[] Files =
-        ["Setlist.txt", "Install.log", "README.md", "settings.ini", "playlist.yml", "Sales 2026.csv", "Backup.ps1", "Tools.psm1"];
+        ["Setlist.txt", "Install.log", "README.md", "settings.ini", "playlist.yml", "Sales 2026.csv", "Backup.ps1", "Tools.psm1", "Stage rider.pdf"];
 
     public static void Run()
     {
@@ -116,6 +145,7 @@ public static class DocumentIconPictureScenario
             FolderColors.Saved = _ => look[1];
             FolderColors.Refresh();
             IconCache.Opens = type => App.TextExtensions.Contains(type);
+            IconCache.PdfEntry = () => "KillerPDF.pdf";
             ThemeManager.Initialize();
             LocaleManager.Apply(Locale.EnUS);
             ThemeManager.LoadDict((Theme)Enum.Parse(typeof(Theme), look[0]), Accent.Blue);
@@ -129,6 +159,11 @@ public static class DocumentIconPictureScenario
             var size = new Size(1000, 620);
             for (int i = 0; i < 100 && list.Items.Count < Files.Length + 3; i++) Views.Pump(200);   // the folder is read in the background
 
+            window.Pane.Tabs.Add(new SearchTab("Setlist.txt") { Editor = new EditorControl("") });
+            window.NewTab_Click(window, new RoutedEventArgs());
+            window.GoToFolder(home);
+            for (int i = 0; i < 100 && list.Items.Count < Files.Length + 3; i++) Views.Pump(200);
+
             var settings = new KillerShell.Controls.AppSettingsDialog();
             settings.Open("general");
             window.ShowFolderColors(settings);
@@ -136,7 +171,7 @@ public static class DocumentIconPictureScenario
             page.Measure(new Size(760, 798));
             page.Arrange(new Rect(0, 0, 760, 798));
             page.UpdateLayout();
-            Save(settings.FolderColorRows, 1, $"setting-{look[0]}-{look[1]}-100".ToLowerInvariant());
+            if (look[0] != "SE98") Save(settings.FolderColorRows, 1,$"setting-{look[0]}-{look[1]}-100".ToLowerInvariant());
             settings.Close();
             foreach (double scale in new[] { 1.0, 1.25 })
             {
@@ -155,6 +190,7 @@ public static class DocumentIconPictureScenario
                     Assert.Equal(Files.Length + 3, list.Items.Count);
                     Save(list, scale, $"{name}-{look[0]}-{look[1]}-{scale * 100:0}".ToLowerInvariant());
                 }
+                Save(content, scale, $"window-{look[0]}-{look[1]}-{scale * 100:0}".ToLowerInvariant());
             }
         }
         finally

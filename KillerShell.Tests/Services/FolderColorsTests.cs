@@ -27,7 +27,7 @@ public sealed class FolderColorsTests
     [InlineData("script_document_icon", "Purple", "purple_script_document_icon")]
     [InlineData("drive_icon", "Red", "drive_icon")]
     [InlineData("my_pc_icon", "Red", "my_pc_icon")]
-    [InlineData("text_editor_icon", "Red", "text_editor_icon")]
+    [InlineData("text_editor_icon", "Red", "red_text_editor_icon")]
     public void OnlyFoldersAndFilesTakeAColor(string icon, string color, string file)
         => Assert.Equal(file, FolderColors.FileOf(icon, color));
 
@@ -36,7 +36,7 @@ public sealed class FolderColorsTests
     public void EveryColorHasEveryFolderAndFileInTheColorItsDotShows()
     {
         string icons = Path.Combine(Root(), "Resources", "icons");
-        Assert.Equal((9, 25), (FolderColors.All.Length, FolderColors.Icons.Count));
+        Assert.Equal((9, 26), (FolderColors.All.Length, FolderColors.Icons.Count));
         foreach (var (color, top, bottom) in FolderColors.All)
             foreach (string icon in FolderColors.Icons)
             {
