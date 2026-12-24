@@ -724,7 +724,10 @@ namespace KillerShell.Editing
             Color accent = Res("PrimaryBrush", Color.FromRgb(0x50, 0xAE, 0xE8));
 
             // Trash Polka: grain only, no fill, so the pane ink behind the page (FilePane.xaml EditorInk) shows through.
-            Background            = Controls.MotifSurface.ShowsInk(this) ? GrainOnly() : SurfaceWithGrain(bg);
+            // 98SE: the white page's brush already has the grain on it (Controls/GrainTexture.cs, GrainFields).
+            Background            = Controls.MotifSurface.ShowsInk(this) ? GrainOnly()
+                                  : Application.Current?.TryFindResource("EditorBackgroundBrush") is ImageBrush page ? page
+                                  : SurfaceWithGrain(bg);
             Foreground            = new SolidColorBrush(fg);
             LineNumbersForeground = new SolidColorBrush(dim);
 
@@ -763,11 +766,8 @@ namespace KillerShell.Editing
             TextArea.TextView.CurrentLineBorder = ClearPen;
         }
 
-        private static Color Res(string key, Color fallback)
-        {
-            if (Application.Current?.TryFindResource(key) is SolidColorBrush b) return b.Color;
-            return fallback;
-        }
+        private static Color Res(string key, Color fallback) =>
+            Controls.GrainTexture.PlainColor(Application.Current?.TryFindResource(key)) ?? fallback;
 
         /// <summary>
         /// A solid fill with the grain tile washed over it at the theme's GrainOpacity, so the

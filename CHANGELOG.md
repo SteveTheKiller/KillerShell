@@ -31,6 +31,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Settings window opens a quarter narrower, and tall enough for its whole list when the screen has room. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too, and the preview in Settings is the same size as the clock on your bar.
 - The files KillerShell opens have an icon for their kind: text, Markdown, settings, tables and scripts. In KillerShell they take the color you pick for the folders, and so do the text editor's tab and the PDFs that open in KillerPDF. That setting is called Icon color now. In Windows they are black, and a type you gave to KillerShell before keeps the text icon until you pick KillerShell for it again. 98SE keeps its own page.
+- Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 
