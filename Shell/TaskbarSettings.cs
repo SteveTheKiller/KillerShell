@@ -251,6 +251,7 @@ namespace KillerShell.Shell
             try { await System.Threading.Tasks.Task.Run(() => TaskbarSwitch.Set(on)); }
             finally { _switchingTaskbar = false; }
             SyncTaskbarRows();
+            dlg.Settings.Refresh();   // the clipboard history further down says whether the taskbar it needs is on
         }
 
         private bool _switchingTaskbar;   // the taskbar is on its way in or out, so its box holds still

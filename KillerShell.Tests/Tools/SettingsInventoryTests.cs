@@ -104,6 +104,7 @@ public static class SettingsInventoryScenario
         "animations: ComboBox/MotionLevel Slider/MotionSpeed",
         "taskbar: ComboBox/TaskbarAltTab ComboBox/TaskbarMenuPlace ComboBox/TaskbarWinTab check/DesktopBox check/TaskbarAllWindows check/TaskbarBox check/TaskbarHideWindows check/TaskbarWinApps check/TaskbarWinKey check/TaskbarWinR",
         "taskbarlook: BarPartsList/TaskbarParts ComboBox/TaskbarDock ComboBox/TaskbarEdge ComboBox/TaskbarTheme ComboBox/TaskbarWhich Slider/TaskbarSize button/TaskbarPartBack button/TaskbarPartOn check/TaskbarAutoHide check/TaskbarGroup check/TaskbarNames check/TaskbarSameAccent check/TaskbarSameEverywhere check/TaskbarTray",
+        "clipboard: ComboBox/ClipboardKeep button/ClipboardClearAll check/ClipboardOn check/ClipboardRemote",
         "notifications: button/DoNotDisturb button/NotifyApps check/NotifyLock check/NotifyOn check/NotifySound",
         "time: ComboBox/DateFormat ComboBox/TimeFormat ComboBox/TimeZone TextBox/ClockDate TextBox/ClockTime button/ClockSet button/TimeSyncNow check/TimeAutomatic",
         "clock: ComboBox/TaskbarClockColor ComboBox/TaskbarClockFont ComboBox/TaskbarClockSize ComboBox/TaskbarClockStyle ComboBox/TaskbarDate ComboBox/TaskbarTime check/TaskbarClockSeconds",

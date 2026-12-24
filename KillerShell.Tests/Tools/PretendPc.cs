@@ -35,6 +35,7 @@ internal sealed class PretendPc : IDisplayStore, IPowerStore, IPrinterStore, IIn
         PrintersPage.Store = () => this;
         InputPage.Store = () => this;
         NotificationsPage.Store = () => this;
+        ClipboardPage.Store = () => new ClipboardStandIn();
         AccessPage.Store = () => this;
         BackgroundPage.Store = this;
         ColorsPage.Modes = this;

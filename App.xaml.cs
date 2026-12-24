@@ -212,7 +212,11 @@ namespace KillerShell
             {
                 TaskbarIdentity.UseUninstall();
                 int uninstalled = Uninstall(string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase), e.Args);
-                if (Services.RemoteConnections.GoWith(uninstalled, e.Args)) ForgetConnections();
+                if (Services.RemoteConnections.GoWith(uninstalled, e.Args))
+                {
+                    ForgetConnections();
+                    Desktop.ClipboardSwitch.Account.Clear();   // the taskbar has been closed, and wrote its last before that
+                }
                 Shutdown(uninstalled);
                 return;
             }
@@ -370,6 +374,8 @@ namespace KillerShell
             KillerFamily.Deployment.StartupRegistration.Refresh(Desktop.DesktopSession.RunEntry, Desktop.DesktopSession.KeeperArgument);
 
             Services.NightLight.Start(this);   // every long-lived KillerShell process keeps the screens warm at night
+            // What was copied too long ago goes, also when the taskbar that kept it hasn't run since.
+            if (!AppMainWindow.DemoMode) System.Threading.Tasks.Task.Run(Desktop.ClipboardSwitch.Account.Sweep);
 
             // Asked for from the taskbar, the desktop or the menu: Settings comes up with no window behind it.
             string? page = AppMainWindow.PcSettingsPage(e.Args);
@@ -441,13 +447,15 @@ namespace KillerShell
         /// What Clear all Data leaves, by value or subkey name: the install markers, and what the
         /// default terminal, folder and Windows taskbar settings replaced (DefaultTerminal.cs,
         /// Desktop/WindowsTaskbar.cs). Those are not preferences but what turning the settings off,
-        /// or uninstalling, puts back.
+        /// or uninstalling, puts back. The clipboard history's switch stays too: it is on until it is
+        /// turned off, so without it the history would start again for someone who doesn't want it.
         /// </summary>
         internal static bool SurvivesClearAllData(string valueName)
             => Array.IndexOf(InstallMarkers, valueName) >= 0 ||
                string.Equals(valueName, Desktop.WindowsTaskbar.Record, StringComparison.OrdinalIgnoreCase) ||
                string.Equals(valueName, Desktop.WindowsTaskbar.Gone, StringComparison.OrdinalIgnoreCase) ||
                string.Equals(valueName, Services.DefaultTerminalSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase) ||
+               string.Equals(valueName, Services.ClipSettings.Setting, StringComparison.OrdinalIgnoreCase) ||
                valueName.StartsWith(Services.FolderOpenerSetting.PreviousSetting, StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
@@ -458,8 +466,8 @@ namespace KillerShell
             => string.Equals(subKeyName, "Capabilities", StringComparison.OrdinalIgnoreCase);
 
         /// <summary>
-        /// Clear all Data: every saved preference, plus the temp files KillerShell extracted while
-        /// browsing archives. The user's own files are never touched, and neither is the install.
+        /// Clear all Data: every saved preference, the clipboard history, and the temp files KillerShell extracted
+        /// while browsing archives. The user's own files are never touched, and neither is the install.
         /// </summary>
         /// <remarks>
         /// Deletes VALUES one at a time rather than the key. KillerPDF's equivalent can afford a
@@ -491,6 +499,8 @@ namespace KillerShell
                 }
             }
             catch { }
+
+            Desktop.ClipboardSwitch.Account.Clear();
 
             // Archive entries extracted for opening or dragging out (ArchiveProvider.cs).
             TryDeleteDir(Path.Combine(Path.GetTempPath(), AppName));

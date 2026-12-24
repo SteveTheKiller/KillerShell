@@ -26,6 +26,7 @@ namespace KillerShell.Tools
             new TimePage(), new AccessPage(),
             new PrivacyPage(),
             new UpdatePage(),
+            new ClipboardPage(),
         ];
         private readonly Dictionary<string, FrameworkElement> _parts;
         private readonly Dictionary<string, StackPanel> _sections = [];
@@ -83,7 +84,7 @@ namespace KillerShell.Tools
         internal string Part { get; private set; } = "";
 
         /// <summary>The Windows page the open entry has the most to do with, or null when all of it is KillerShell's own.</summary>
-        internal PcPage? WindowsPart => Entry == null ? null : _parts[Part] as PcPage ?? Entry.Parts.Select(part => _parts[part]).OfType<PcPage>().FirstOrDefault();
+        internal PcPage? WindowsPart => Entry?.Parts.OrderBy(part => part != Part).Select(part => _parts[part]).OfType<PcPage>().FirstOrDefault(page => page.WindowsPage.Length > 0);
 
         /// <summary>Another part was asked for, on this page or another.</summary>
         internal event Action? PageChanged;

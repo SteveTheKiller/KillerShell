@@ -19,7 +19,7 @@ namespace KillerShell.Tools
         internal abstract string Id { get; }
         internal abstract string NameKey { get; }
         internal abstract int Glyph { get; }
-        /// <summary>The ms-settings: page that has what this one leaves to Windows.</summary>
+        /// <summary>The ms-settings: page that has what this one leaves to Windows. Empty for a page about KillerShell alone.</summary>
         internal abstract string WindowsPage { get; }
 
         /// <summary>True for a page that takes the whole room and scrolls by itself, as a table does.</summary>

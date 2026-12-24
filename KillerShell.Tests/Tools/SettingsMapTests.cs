@@ -17,6 +17,7 @@ public sealed class SettingsMapTests
     [InlineData("animations", "Str_Set_Appearance")]
     [InlineData("taskbar", "Str_Settings_Taskbar")]
     [InlineData("taskbarlook", "Str_Settings_Taskbar")]
+    [InlineData("clipboard", "Str_Settings_Taskbar")]
     [InlineData("notifications", "Str_Tray_Notifications")]
     [InlineData("time", "Str_Pc_Time")]
     [InlineData("clock", "Str_Pc_Time")]
