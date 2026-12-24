@@ -404,6 +404,13 @@ public static class ConnectionsPageScenario
             Assert.Equal(3, new[] { "Str_Remote_HowDesktop", "Str_Remote_HowSsh", "Str_Remote_HowPassword" }.Count(key => Shown().Contains(Words(key))));
         }
 
+        // Beside a line that wraps, one that doesn't stays level with its glyph.
+        Settle(900, 1200);
+        var lines = new[] { "Str_Remote_HowDesktop", "Str_Remote_HowSsh", "Str_Remote_HowPassword" }.Select(key => Parts<TextBlock>().Single(text => text.Text == Words(key))).ToArray();
+        Assert.NotEqual(lines[0].ActualHeight, lines[1].ActualHeight);
+        Assert.All(lines, line => Assert.Equal(Middle((FrameworkElement)((DockPanel)line.Parent).Children[0]), Middle(line), 1.0));
+
+        static double Middle(FrameworkElement part) => part.TranslatePoint(new Point(0, part.ActualHeight / 2), _page).Y;
         static double At<T>(string id) where T : FrameworkElement => Part<T>(id).TranslatePoint(new Point(), _page).Y;
     }
 
@@ -464,12 +471,19 @@ public static class ConnectionsPageScenario
         Assert.True(Part<Button>("ImportAdd").IsEnabled);
         Tick("Import:one");
         Assert.True(Part<CheckBox>("ImportAll").IsChecked);
+
+        // The keyboard goes back to what opened the list, which is gone with everything in it.
+        var room = FocusManager.GetFocusScope(_page);
+        FocusManager.SetFocusedElement(room, null);
         Press("ImportCancel");
         Assert.False(Is("ImportAdd"));
         Assert.Empty(_list.Load());
-        Press("ImportSsh");
+        Assert.Same(Part<Button>("ImportSsh"), FocusManager.GetFocusedElement(room));
+        Press("ImportDesktop");
+        FocusManager.SetFocusedElement(room, null);
         Press(Part<CheckBox>("ImportAll"), Key.Escape);
         Assert.False(Is("ImportAdd"));
+        Assert.Same(Part<Button>("ImportDesktop"), FocusManager.GetFocusedElement(room));
     }
 
     private static void WhatCannotBeImportedIsSaid()
@@ -480,6 +494,8 @@ public static class ConnectionsPageScenario
         Assert.Contains(Words("Str_Remote_NothingNew"), Shown());
         Assert.Contains(string.Format(Words("Str_Remote_LeftOut"), 3), Shown());
         Assert.False(Is("ImportAdd"));
+        Press("Remove:" + Desk.Id);   // and not after that, when it may not be true anymore
+        Assert.DoesNotContain(Words("Str_Remote_NothingNew"), Shown());
 
         OpenWith(Pcs(2, "one"));
         Press("ImportDesktop");

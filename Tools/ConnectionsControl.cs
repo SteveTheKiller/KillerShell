@@ -25,7 +25,7 @@ namespace KillerShell.Tools
     {
         // How narrow and how wide a tile gets, and how narrow a field of the form and a source of the import.
         private const double TileLeast = 250, TileMost = 470, FieldLeast = 420, SourceLeast = 350;
-        private const double Side = 8, Half = 2;   // beside the page, and half of what is between two tiles
+        private const double Side = 8, Foot = 4, Half = 2;   // around the page, under it, and half of what is between two tiles
         private const int DesktopGlyph = 0xE8AF, SshGlyph = 0xE756, FileGlyph = 0xE8A5, ImportGlyph = 0xE8B5;
 
         private readonly RemoteConnections _connections;
@@ -33,7 +33,7 @@ namespace KillerShell.Tools
         private readonly Button _add;
         private readonly ScrollViewer _view;
         private readonly Grid _list = new() { Margin = new Thickness(-Half, 0, -Half, 0) };
-        private readonly List<(string Name, List<Border> Tiles, Border Add)> _groups = [];
+        private readonly List<(TextBlock? Name, List<Border> Tiles, Border Add)> _groups = [];
         private int _across;
         private double _below;
         private readonly PcRow _none = Line(DesktopGlyph, "Str_Remote_None"), _noMatch = Line(0xE721, "Str_Remote_NoMatch");
@@ -67,6 +67,8 @@ namespace KillerShell.Tools
         private readonly StackPanel _found;
         private readonly WrapPanel _choose;
         private readonly List<(CheckBox Box, RemoteConnection Entry)> _offered = [];
+        private readonly Dictionary<string, Button> _asking = [];
+        private string _asked = string.Empty;
 
         internal ConnectionsControl(RemoteConnections connections)
         {
@@ -117,16 +119,16 @@ namespace KillerShell.Tools
             }) _fieldRows.Children.Add(row);
             _group.PreviewTextInput += CompleteGroup;
             foreach (var (glyph, key) in new[] { (DesktopGlyph, "Str_Remote_HowDesktop"), (SshGlyph, "Str_Remote_HowSsh"), (0xE72E, "Str_Remote_HowPassword") })
-                _how.Children.Add(new DockPanel { Children = { Icon(glyph, 14, "MutedTextBrush"), Note(key) } });
+                _how.Children.Add(new DockPanel { VerticalAlignment = VerticalAlignment.Center, Children = { Icon(glyph, 14, "MutedTextBrush"), Note(key) } });
             _cancel = Action("ConnectionCancel", "Str_Btn_Cancel", 0xE711, Cancel);
             var press = Buttons(Action("ConnectionSave", "Str_Btn_Save", 0xE74E, Save), _cancel);
             DockPanel.SetDock(press, Dock.Left);
             _form = Card(_adding, _changing, _fieldRows, new DockPanel { Children = { press, _how } });
             _form.PreviewKeyDown += OnFormKey;
 
-            _fromDesktop = Named(new PcRow(DesktopGlyph, "TextBrush", Action("ImportDesktop", "Str_Remote_Import", ImportGlyph, () => Offer(Sources.Desktop()))), "Str_Remote_Desktop");
-            _fromFiles = new PcRow(FileGlyph, "TextBrush", Action("ImportFiles", "Str_Run_Browse", 0xE838, PickFiles));
-            _fromSsh = Called(new PcRow(SshGlyph, "TextBrush", Action("ImportSsh", "Str_Remote_Import", ImportGlyph, () => Offer(Sources.Ssh()))), @".ssh\config");
+            _fromDesktop = Named(Source(DesktopGlyph, "ImportDesktop", "Str_Remote_Import", ImportGlyph, () => Sources.Desktop()), "Str_Remote_Desktop");
+            _fromFiles = Source(FileGlyph, "ImportFiles", "Str_Run_Browse", 0xE838, PickFiles);
+            _fromSsh = Called(Source(SshGlyph, "ImportSsh", "Str_Remote_Import", ImportGlyph, () => Sources.Ssh()), @".ssh\config");
             foreach (var source in new[] { _fromDesktop, _fromFiles, _fromSsh }) _sources.Children.Add(source);
             _all.SetResourceReference(ContentControl.ContentProperty, "Str_Card_SelectAll");
             AutomationProperties.SetAutomationId(_all, "ImportAll");
@@ -136,7 +138,7 @@ namespace KillerShell.Tools
                 Chosen();
             };
             _take = Action("ImportAdd", "Str_Btn_ArchiveAdd", 0xE710, Take);
-            _choose = Buttons(_take, Action("ImportCancel", "Str_Btn_Cancel", 0xE711, CloseOffer));
+            _choose = Buttons(_take, Action("ImportCancel", "Str_Btn_Cancel", 0xE711, CallOff));
             _nothingNew.Margin = new Thickness(0);
             _found = Stack(_nothingNew, _leftOut, _all, _offers, _choose);
             _found.Visibility = Visibility.Collapsed;
@@ -144,7 +146,7 @@ namespace KillerShell.Tools
             _import.PreviewKeyDown += (_, e) =>
             {
                 if (e.Key != Key.Escape || !Offering) return;
-                CloseOffer();
+                CallOff();
                 e.Handled = true;
             };
 
@@ -154,10 +156,10 @@ namespace KillerShell.Tools
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Disabled,
                 Content = Stack(_missing, _none, _noMatch, _list, _form, _import),
             };
-            ((StackPanel)_view.Content).Margin = new Thickness(Side, Side, Side, 4);
+            ((StackPanel)_view.Content).Margin = new Thickness(Side, Side, Side, Foot);
             SetRow(_view, 1);
             Children.Add(_view);
-            // None of them depends on how many columns there are, so this comes to rest.
+            // The cards also change when a scroll bar comes or goes, which comes to rest because Spread knows the height exactly.
             foreach (var part in new FrameworkElement[] { _view, _form, _import }) part.SizeChanged += (_, _) => Spread();
             Blank();
 
@@ -234,7 +236,12 @@ namespace KillerShell.Tools
             _none.Visibility = Shown(entries.Count == 0);
             _noMatch.Visibility = Shown(entries.Count > 0 && found.Count == 0);
             foreach (var group in found.GroupBy(entry => entry.Group, StringComparer.CurrentCultureIgnoreCase))
-                _groups.Add((group.Key, [.. group.Select(TileFor)], AddTo(group.Key)));
+            {
+                var name = group.Key.Length > 0 ? TitleFor(group.Key) : null;
+                if (name != null) name.Margin = new Thickness(Half + 1, 4, 12, 4);
+                _groups.Add((name, [.. group.Select(TileFor)], AddTo(group.Key)));
+            }
+            if (_offered.Count == 0) CloseOffer();   // that there was nothing new is old news now
             _across = 0;
             Spread();
             if (focused != null) FocusOn(focused);
@@ -333,7 +340,7 @@ namespace KillerShell.Tools
         /// <summary>The fewest columns with which everything can be seen without scrolling, or else with which there is the least of it.</summary>
         private void Spread()
         {
-            double wide = _view.ActualWidth - 2 * Side, high = _view.ActualHeight - Side;
+            double wide = _view.ActualWidth - 2 * Side, high = _view.ActualHeight - Side - Foot;
             if (wide <= 0) return;
             // Its scroll bar was decided on before these columns, and it doesn't look again by itself when they make the page lower.
             _view.InvalidateMeasure();
@@ -346,7 +353,8 @@ namespace KillerShell.Tools
 
             int least = Math.Max(1, (int)Math.Ceiling(wide / TileMost)), most = Math.Max(least, (int)(wide / TileLeast));
             double tile = _groups.SelectMany(group => group.Tiles).Select(one => one.DesiredSize.Height).DefaultIfEmpty(0).Max();
-            if (tile <= 0) tile = 98;   // before the first layout
+            double names = _groups.Sum(group => group.Name?.DesiredSize.Height ?? 0);
+            if (tile <= 0) (tile, names) = (98, 27 * _groups.Count(group => group.Name != null));   // before the first layout
             int across = Enumerable.Range(least, most - least + 1).OrderBy(columns => High(columns) is var all && all > high ? all : 0).First();
             if (across == _across) return;
             _across = across;
@@ -354,8 +362,7 @@ namespace KillerShell.Tools
             Place();
             if (focused != null) FocusOn(focused);
 
-            double High(int columns) => _missing.DesiredSize.Height + _below
-                + _groups.Sum(group => (group.Tiles.Count + columns - 1) / columns * tile + (group.Name.Length > 0 ? 28 : 0));
+            double High(int columns) => _missing.DesiredSize.Height + _below + names + _groups.Sum(group => (group.Tiles.Count + columns - 1) / columns * tile);
         }
 
         /// <summary>Puts each group into rows of its own under its name.</summary>
@@ -367,12 +374,7 @@ namespace KillerShell.Tools
             for (int i = 0; i < _across; i++) _list.ColumnDefinitions.Add(new ColumnDefinition());
             foreach (var (name, tiles, add) in _groups)
             {
-                if (name.Length > 0)
-                {
-                    var title = TitleFor(name);
-                    title.Margin = new Thickness(Half + 1, 4, 12, 4);
-                    Put(title, 0, _across);
-                }
+                if (name != null) Put(name, 0, _across);
                 for (int i = 0; i < tiles.Count; i++) Put(tiles[i], i % _across, 1);
                 int used = tiles.Count % _across;
                 if (used > 0) Put(add, used, _across - used);
@@ -528,16 +530,25 @@ namespace KillerShell.Tools
             HorizontalAlignment = HorizontalAlignment.Left, VerticalContentAlignment = VerticalAlignment.Top,
         };
 
-        private void PickFiles()
+        /// <summary>One place to import from.</summary>
+        /// <param name="look">Null when nothing was picked.</param>
+        private PcRow Source(int glyph, string id, string key, int sign, Func<RemoteFound?> look)
+        {
+            var ask = _asking[id] = Action(id, key, sign, () => { if (look() is { } found) Offer(id, found); });
+            return new PcRow(glyph, "TextBrush", ask);
+        }
+
+        private RemoteFound? PickFiles()
         {
             var files = Sources.Pick(Window.GetWindow(this));
-            if (files.Count > 0) Offer(RemoteImport.FromFiles(files));
+            return files.Count > 0 ? RemoteImport.FromFiles(files) : null;
         }
 
         /// <summary>Shows what was found and isn't in the list, with a tick box each. Nothing is added yet.</summary>
-        private void Offer(RemoteFound found)
+        private void Offer(string asked, RemoteFound found)
         {
             CloseOffer();
+            _asked = asked;
             foreach (var entry in RemoteConnections.New(found.Entries, _connections.Load()))
             {
                 // In lines of their own, because a tick box takes the underscore in a plain name for a shortcut. A file has its name
@@ -584,6 +595,12 @@ namespace KillerShell.Tools
             CloseOffer();
             Refresh();
             if (chosen.Count > 0) FocusOn("Connect:" + chosen[0].Id);
+        }
+
+        private void CallOff()
+        {
+            CloseOffer();
+            if (_asking.TryGetValue(_asked, out var button)) button.Focus();
         }
 
         private void CloseOffer()
