@@ -162,7 +162,7 @@ namespace KillerShell.Desktop
             _screen = screen;
             _center = center;
             _allApps = false;
-            _tools = Tools();
+            _tools = ToolsNow();
             ShowPanes();
             Fill();
         }
@@ -475,6 +475,7 @@ namespace KillerShell.Desktop
                 else TaskCard.Start(new TaskApp(app.Id, app.Name, app.Target));
             }
             else if (row.Tool?.Id == "run") ShowRun(row.Tool.Arguments);
+            else if (row.Tool?.Id == ClipboardTool) _sources.Clipboard?.Invoke()?.Invoke(_screen, Before);
             else if (row.Tool?.Id == "start") DesktopNative.PressWindowsKey();
             else if (row.Tool is { } tool) BarMenu.Start("--new-window " + tool.Arguments);
         }
@@ -511,6 +512,18 @@ namespace KillerShell.Desktop
 
         /// <summary>The tools that open in a window of their own, under the names and other names the title bar's
         /// search has for them, and every terminal.</summary>
+        private const string ClipboardTool = "clipboard";
+
+        /// <summary>KillerShell's tools, with the clipboard history while it is on. That one opens in this process.</summary>
+        private IReadOnlyList<LauncherTool> ToolsNow()
+        {
+            var tools = Tools();
+            if (_sources.Clipboard?.Invoke() == null) return tools;
+            const string name = "Str_Clip_Title";
+            var clipboard = new LauncherTool(ClipboardTool, Text(name), Shell.MainWindow.EnglishText(name), "copy copied paste", 0xF0E3, "");
+            return [.. tools.TakeWhile(tool => tool.Id != "pcsettings"), clipboard, .. tools.SkipWhile(tool => tool.Id != "pcsettings")];
+        }
+
         private static IReadOnlyList<LauncherTool> Tools()
         {
             static LauncherTool Tool(string id, int glyph, string arguments, string? key = null)

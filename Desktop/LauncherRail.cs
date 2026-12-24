@@ -26,6 +26,7 @@ namespace KillerShell.Desktop
 
         private readonly StackPanel _rail = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         private readonly List<(Button Button, string Key)> _railNames = [];
+        private Button? _clipboard;   // only shown while the clipboard history is on
         private ContextMenu? _railCard;
         private Locale _locale = LocaleManager.Current;
         private FlowDirection _reads = LayoutDirection.Current;
@@ -36,6 +37,7 @@ namespace KillerShell.Desktop
             Rail("NewDocument", 0xE70F, "Str_Rail_NewDoc", _ => OpenWindow("--new-document"));
             BarCard.OnRightClick(Rail("Terminal", 0xE756, "Str_Ks_ScopeTerminal", _ => OpenTool("terminal")), OpenTerminals);
             Rail("SystemTools", 0xE90F, "Str_TT_SystemTools", OpenSystemTools);
+            _clipboard = Rail("Clipboard", 0xF0E3, "Str_Clip_Title", _ => OpenTool(ClipboardTool));
             var keys = Rail("Shortcuts", '?', "Str_Help_Shortcuts", _ => OpenWindow("--shortcuts"));
             ((TextBlock)keys.Content).FontFamily = new FontFamily("Consolas");
             ((TextBlock)keys.Content).FontSize = 20;
@@ -63,6 +65,7 @@ namespace KillerShell.Desktop
                 AutomationProperties.SetName(button, (string)button.ToolTip);
             }
             _rail.Children[0].Visibility = Places().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (_clipboard != null) _clipboard.Visibility = _tools.Any(tool => tool.Id == ClipboardTool) ? Visibility.Visible : Visibility.Collapsed;
         }
 
         /// <summary>The windows' tooltips end with a shortcut in parentheses that does nothing in this menu.</summary>
@@ -87,7 +90,7 @@ namespace KillerShell.Desktop
                 Dismiss(giveBack: true);
                 return;
             }
-            _tools = Tools();
+            _tools = ToolsNow();
             Fill();
         }));
 

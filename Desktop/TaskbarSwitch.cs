@@ -47,7 +47,8 @@ namespace KillerShell.Desktop
             if (!StartupRegistration.Set(DesktopSession.RunEntry, on, DesktopSession.KeeperArgument)) return;
             if (!on) { DesktopSession.Stop(); return; }
             App.SetSetting(DesktopSession.FailuresSetting, "");   // asked for again, so it gets all its tries back
-            App.SetSetting(BarShortcut.Setting, BarShortcut.Works(false) ? "1" : "0");   // until the bar says for itself
+            BarShortcut.Taskbar.Foretell();
+            BarShortcut.Clipboard.Foretell();
             using var current = Process.GetCurrentProcess();
             DesktopSession.Start(current.MainModule!.FileName);
         }

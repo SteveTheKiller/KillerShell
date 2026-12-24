@@ -268,7 +268,7 @@ namespace KillerShell.Shell
             bool on = TaskbarSwitch.IsOn, allowed = on || TaskbarSwitch.CanTurnOn;
             if (!_switchingTaskbar) dlg.TaskbarBox.IsChecked = on;
             dlg.TaskbarBox.IsEnabled = allowed && !_switchingTaskbar;
-            dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
+            dlg.TaskbarNote.Text = !allowed ? Loc("Str_Taskbar_NotAdmin") : BarShortcut.Taskbar.Works(on) ? Loc("Str_Taskbar_Keyboard") : "";
             dlg.TaskbarNote.Visibility = Shown(dlg.TaskbarNote.Text.Length > 0);
             AutomationProperties.SetHelpText(dlg.TaskbarBox, dlg.TaskbarNote.Text);
             foreach (FrameworkElement part in new FrameworkElement[] { dlg.TaskbarOptions, dlg.BarLookPage, dlg.ClockPage })   // the clock is the KillerShell taskbar's

@@ -16,8 +16,9 @@ namespace KillerShell.Desktop
 {
     /// <summary>Where the menu gets what only the middle of the screen shows. Each is left out where it isn't given.
     /// The files are asked for on a thread of their own.</summary>
+    /// <param name="Clipboard">What opens the clipboard history on a screen, to paste into a window, or null while it is off.</param>
     internal sealed record LauncherSources(Func<IReadOnlyList<OpenWindow>>? Windows = null, Func<IReadOnlyList<string>>? RecentFiles = null,
-        Func<string, IReadOnlyList<string>>? Files = null);
+        Func<string, IReadOnlyList<string>>? Files = null, Func<Action<DesktopNative.Rect, IntPtr>?>? Clipboard = null);
 
     /// <summary>The same menu in the middle of the screen: open windows, pins and recent files until something is typed,
     /// and then one list of everything that matches (KillerSearch.cs).</summary>

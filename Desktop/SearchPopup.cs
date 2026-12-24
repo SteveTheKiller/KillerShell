@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Automation.Peers;
@@ -203,11 +205,21 @@ namespace KillerShell.Desktop
         /// <param name="before">The window to go back to, when it isn't the one in front.</param>
         protected void Bring(DesktopNative.Rect screen, IntPtr before = default)
         {
-            Before = before != IntPtr.Zero ? before : DesktopNative.GetForegroundWindow();
+            Before = Behind(before != IntPtr.Zero ? before : DesktopNative.GetForegroundWindow(),
+                [.. Application.Current.Windows.OfType<SearchPopup>().Where(popup => popup != this).Select(popup => (popup.Handle, popup.Before))]);
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(Handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
             Scale = DesktopNative.ScaleOf(Handle);
             DwmChrome.SetRoundedCorners(this, Radius > 0);
+        }
+
+        /// <summary>The window to go back to when another popup is in front, which is about to go away: the one behind that.</summary>
+        internal static IntPtr Behind(IntPtr front, IReadOnlyList<(IntPtr Popup, IntPtr Before)> popups)
+        {
+            for (int looks = 0; looks < popups.Count; looks++)
+                foreach (var (popup, before) in popups)
+                    if (popup == front) { front = before; break; }
+            return front;
         }
 
         /// <summary>Shows it in its place with the keyboard in the search box, sliding in from an edge.</summary>

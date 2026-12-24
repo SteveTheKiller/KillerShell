@@ -49,7 +49,7 @@ public static class TaskbarSettingsScenario
     {
         // The taskbar counts as on, in a scratch Run key, and no taskbar starts.
         StartupRegistration.RunKeyPath = Scratch;
-        string[] changed = [Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
+        string[] changed = [Desks.Setting, TrayLook.Setting, WindowsTaskbar.Setting, BarScreens.Setting, BarShortcut.Taskbar.Setting, BarShape.SizeSetting, BarShape.EdgeSetting, BarAccent.Setting, TaskGroups.Setting, BarShape.HidesSetting,
                 BarShape.EachSetting, BarScreens.AllWindowsSetting, BarShape.NameOn(BarShape.EdgeSetting, "one"), BarShape.NameOn(BarShape.SizeSetting, "one"), BarShape.NameOn(BarShape.HidesSetting, "one"), BarShape.NameOn(BarShape.NamesSetting, "one"),
                 BarShape.DateSetting, BarShape.TimeSetting, BarShape.ClockStyleSetting, BarShape.ClockFontSetting, BarShape.ClockColorSetting, BarShape.ClockSecondsSetting, BarShape.ClockSizeSetting,
                 Motion.LevelSetting, Motion.SpeedSetting, BarShape.NamesSetting, .. UntilAsked,
@@ -66,7 +66,7 @@ public static class TaskbarSettingsScenario
             App.SetSetting(Desks.Setting, "0");
             App.SetSetting(TrayLook.Setting, "0");
             App.SetSetting(BarScreens.Setting, "two|three");
-            App.SetSetting(BarShortcut.Setting, "1");
+            App.SetSetting(BarShortcut.Taskbar.Setting, "1");
             App.SetSetting(BarShape.SizeSetting, "48");
             App.SetSetting(BarShape.EdgeSetting, "Left");
             App.SetSetting(BarAccent.Setting, "Teal");
@@ -243,7 +243,7 @@ public static class TaskbarSettingsScenario
             finally { (ThemeManager.GetSetting, ThemeManager.SetSetting) = (get, set); }
 
             // Another program has the shortcut, so nothing names it.
-            App.SetSetting(BarShortcut.Setting, "0");
+            App.SetSetting(BarShortcut.Taskbar.Setting, "0");
             Open(fixture.Window, dialog =>
             {
                 Assert.Equal(Visibility.Collapsed, dialog.TaskbarNote.Visibility);

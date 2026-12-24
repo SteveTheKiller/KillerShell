@@ -65,10 +65,10 @@ namespace KillerShell.Desktop
             app.Exit += (_, _) => StopListening();
 
             // Pressed again, the shortcut moves to the next bar.
-            BarShortcut.Claim();
+            BarShortcut.Taskbar.Claim();
             ComponentDispatcher.ThreadPreprocessMessage += (ref MSG message, ref bool handled) =>
             {
-                if (message.message != BarShortcut.Message || Open.Count == 0) return;
+                if (!BarShortcut.Taskbar.IsPressed(message) || Open.Count == 0) return;
                 int current = Open.FindIndex(bar => bar.IsActive);
                 Open[(current + 1) % Open.Count].TakeKeyboard();
                 handled = true;
