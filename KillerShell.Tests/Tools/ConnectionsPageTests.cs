@@ -425,7 +425,7 @@ public static class ConnectionsPictureScenario
                 ThemeManager.LoadDict(theme, Accent.Blue);
                 LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
                 ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
-                foreach (string state in new[] { "list", "add" })
+                foreach (string state in new[] { "list", "add", "desktop" })
                 {
                     var page = new ConnectionsControl(RemoteConnections.Demo()) { FlowDirection = LayoutDirection.Current };
                     // What a pane has under every tool page.
@@ -436,10 +436,13 @@ public static class ConnectionsPictureScenario
                     if (scale != 1) VisualTreeHelper.SetRootDpi(room, new DpiScale(scale, scale));
                     page.Refresh();
                     Lay();
-                    if (state == "add")
+                    if (state != "list")
                     {
                         Views.Click(MenuBarTabBlendScenario.Descendants<Button>(page).Single(button => AutomationProperties.GetAutomationId(button) == "ConnectionAdd"));
                         Lay();
+                    }
+                    if (state == "add")
+                    {
                         var kind = MenuBarTabBlendScenario.Descendants<ComboBox>(page).Single(box => AutomationProperties.GetAutomationId(box) == "ConnectionKind");
                         kind.SelectedIndex = 1;
                         Lay();

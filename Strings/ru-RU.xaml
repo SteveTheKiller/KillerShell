@@ -1213,10 +1213,10 @@
     <sys:String x:Key="Str_Term_InputBusy">Ввод занят. Новый текст не отправлен. Подождите и попробуйте снова.</sys:String>
     <sys:String x:Key="Str_Term_Exited">[процесс завершился с кодом {0}]</sys:String>
     <sys:String x:Key="Str_Term_Again">Нажмите Enter, чтобы подключиться снова.</sys:String>
-    <sys:String x:Key="Str_TabTitle_Connections">Удаленные подключения</sys:String>
+    <sys:String x:Key="Str_TabTitle_Connections">Удалённые подключения</sys:String>
     <sys:String x:Key="Str_Remote_None">Подключений пока нет</sys:String>
     <sys:String x:Key="Str_Remote_NoMatch">Нет подходящих подключений</sys:String>
-    <sys:String x:Key="Str_Remote_Desktop">Удаленный рабочий стол</sys:String>
+    <sys:String x:Key="Str_Remote_Desktop">Удалённый рабочий стол</sys:String>
     <sys:String x:Key="Str_Remote_Address">Адрес</sys:String>
     <sys:String x:Key="Str_Remote_Port">Порт</sys:String>
     <sys:String x:Key="Str_Remote_User">Имя пользователя</sys:String>
@@ -1231,7 +1231,7 @@
     <sys:String x:Key="Str_Remote_Gone">Этого подключения больше нет в списке.</sys:String>
     <sys:String x:Key="Str_Remote_Unusable">В этом подключении есть недопустимый символ. Измените его и сохраните снова.</sys:String>
     <sys:String x:Key="Str_Remote_NoSsh">Клиент OpenSSH для Windows не установлен. Его можно добавить в параметрах Windows в разделе «Дополнительные компоненты».</sys:String>
-    <sys:String x:Key="Str_Remote_NoDesktop">Подключение к удаленному рабочему столу Windows не установлено на этом компьютере.</sys:String>
+    <sys:String x:Key="Str_Remote_NoDesktop">Подключение к удалённому рабочему столу Windows не установлено на этом компьютере.</sys:String>
     <sys:String x:Key="Str_Remote_Failed">Windows не удалось запустить подключение.</sys:String>
     <sys:String x:Key="Str_Term_ProfileReloaded">Профиль PowerShell перезагружен.</sys:String>
     <sys:String x:Key="Str_StRpt_Title">Отчет KillerShell о хранилище</sys:String>

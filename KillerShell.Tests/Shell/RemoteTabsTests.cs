@@ -40,14 +40,16 @@ public static class RemoteWindowPictureScenario
         MainWindow? window = null;
         try
         {
+            string? saved = null;
             ThemeManager.GetSetting = key => key switch
             {
+                RemoteConnections.Setting => saved,
                 "Theme" => look[0],
                 "HomeFolder" => Path.GetTempPath(),
                 "RememberTabs" or "CheckForUpdatesOnStartup" or "CloseToTray" => "0",
                 _ => null,
             };
-            ThemeManager.SetSetting = (_, _) => { };
+            ThemeManager.SetSetting = (key, value) => { if (key == RemoteConnections.Setting) saved = value; };
             MainWindow.DemoMode = true;
             RemoteConnections.Installed = _ => true;
             ThemeManager.Initialize();
@@ -61,14 +63,34 @@ public static class RemoteWindowPictureScenario
             window.RootGrid.Opacity = 1;
             window.FlowDirection = LayoutDirection.Current;
             var size = new Size(double.Parse(look[3]), 700);
-            for (int i = 0; i < 3; i++)
+            Take("window");
+
+            // The demo connects to nothing, so a saved entry and a stand-in for ssh make the tab.
+            MainWindow.DemoMode = false;
+            var server = new RemoteTabsScenario.Server();
+            TerminalControl.Open = (_, _, _, _) => server;
+            var web = new RemoteConnection { Name = "Web server", Kind = RemoteKind.Ssh, Address = "10.20.4.10", User = "deploy" };
+            Assert.Equal(RemoteField.None, RemoteConnections.Shared.Put(web));
+            Assert.Null(window.OpenConnection(web.Id));
+            server.Says("Welcome to web01\r\n\r\ndeploy@web01:~$ uptime\r\n 14:02:11 up 41 days,  3:17,  1 user,  load average: 0.08, 0.03, 0.01\r\ndeploy@web01:~$ ");
+            Take("ssh");
+            server.Says("exit\r\nlogout\r\nConnection to 10.20.4.10 closed.\r\n");
+            Views.Pump(200);
+            server.Ends();
+            Take("ssh-ended");
+            MainWindow.DemoMode = true;
+
+            void Take(string name)
             {
-                Views.Pump(150);
-                content.Measure(size);
-                content.Arrange(new Rect(size));
-                content.UpdateLayout();
+                for (int i = 0; i < 3; i++)
+                {
+                    Views.Pump(150);
+                    content.Measure(size);
+                    content.Arrange(new Rect(size));
+                    content.UpdateLayout();
+                }
+                Views.Save(content, name + "-" + string.Join("-", look).ToLowerInvariant());
             }
-            Views.Save(content, "window-" + string.Join("-", look).ToLowerInvariant());
 
             var card = (ContextMenu)window.SystemToolsRailBtn.Resources["SystemToolsMenu"];
             window.FillSystemToolsCard(card, admin: false);
@@ -396,7 +418,7 @@ public static class RemoteTabsScenario
         Dispatcher.PushFrame(frame);
     }
 
-    private sealed class Server : ITerminalConnection
+    internal sealed class Server : ITerminalConnection
     {
         private readonly AnonymousPipeServerStream _said = new(PipeDirection.Out);
         private readonly AnonymousPipeClientStream _shown;
