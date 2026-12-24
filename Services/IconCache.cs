@@ -116,7 +116,10 @@ namespace KillerShell.Services
         internal static bool IsSmallArt(ImageSource? picture)
             => picture is BitmapImage { UriSource: { } from } && from.OriginalString.Contains("/98/small_");
 
-        private static BitmapImage? Load(string relative)
+        /// <summary>Reads one picture of the app. Tests put pictures here that aren't drawn yet.</summary>
+        internal static Func<string, ImageSource?> Load { get; set; } = FromApp;
+
+        private static ImageSource? FromApp(string relative)
         {
             try
             {
@@ -217,6 +220,13 @@ namespace KillerShell.Services
             return FolderArt.TryGetValue(path.TrimEnd('\\'), out var name)
                  ? Art(name, pixels) ?? generic
                  : generic;
+        }
+
+        /// <summary>A folder that is open in the tree. Only a plain one looks different, and only when the pack has a picture for it.</summary>
+        internal static ImageSource? ForOpenFolder(string path, int px)
+        {
+            var closed = For(path, px, isDirectory: true);
+            return ReferenceEquals(closed, Art("folder_icon", px)) ? Own("open_folder_icon", px) ?? closed : closed;
         }
 
         /// <summary>The 32px icon. Kept as the default so existing callers are unaffected.</summary>

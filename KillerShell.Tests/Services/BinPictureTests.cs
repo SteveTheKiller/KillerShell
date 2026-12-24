@@ -69,9 +69,9 @@ public static class BinWindowPictureScenario
             // The window fades in as it opens, which this one never does.
             window.RootGrid.Opacity = 1;
             Settle();
-            window.GoToFolder(@"C:\Users\Demo\code\homelab\traefik");
-            Settle();
             window.GoToFolder(MainWindow.RecycleBin);
+            Settle();
+            window.Dispatcher.BeginInvoke(new Action(() => _ = window.RevealInTree(@"C:\Users\Demo\code\homelab\traefik")));
             var bin = new MadeUpBin { Full = false };
             BinState.Follow(() => bin, TimeSpan.FromMilliseconds(30));
             Take("empty");

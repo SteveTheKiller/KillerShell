@@ -96,13 +96,13 @@ namespace KillerShell.Shell
 
         public bool IsLoaded { get; private set; }
 
-        public ImageSource? Icon => Services.IconCache.For(Path, 16, isDirectory: true);
+        public ImageSource? Icon => IsExpanded && Children.Count > 0 ? Services.IconCache.ForOpenFolder(Path, 16) : Services.IconCache.For(Path, 16, isDirectory: true);
 
         private bool _isExpanded;
         public bool IsExpanded
         {
             get => _isExpanded;
-            set { if (_isExpanded != value) { _isExpanded = value; Raise(); } }
+            set { if (_isExpanded != value) { _isExpanded = value; Raise(); Raise(nameof(Icon)); } }
         }
 
         private bool _isSelected;
@@ -131,6 +131,7 @@ namespace KillerShell.Shell
 
             Children.Clear();
             foreach (var k in kids) Children.Add(k);
+            if (IsExpanded) Raise(nameof(Icon));   // with nothing in it the folder isn't open after all
         }
 
         /// <summary>
@@ -171,6 +172,7 @@ namespace KillerShell.Shell
             var byName = new Dictionary<string, FolderNode>(comparer);
             foreach (var n in fresh) byName[n.Name] = n;
 
+            bool had = Children.Count > 0;
             for (int i = Children.Count - 1; i >= 0; i--)
                 if (!byName.ContainsKey(Children[i].Name)) Children.RemoveAt(i);
 
@@ -196,6 +198,7 @@ namespace KillerShell.Shell
                 }
                 else Children.Insert(i, fresh[i]);
             }
+            if (IsExpanded && had != Children.Count > 0) Raise(nameof(Icon));
         }
 
         private static List<FolderNode> EnumerateChildren(string path)
