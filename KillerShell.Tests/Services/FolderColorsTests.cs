@@ -23,27 +23,37 @@ public sealed class FolderColorsTests
     [InlineData("folder_icon", "Black", "folder_icon")]
     [InlineData("folder_icon", "Red", "red_folder_icon")]
     [InlineData("recents_icon", "Teal", "teal_recents_icon")]
+    [InlineData("text_document_icon", "Black", "text_document_icon")]
+    [InlineData("script_document_icon", "Purple", "purple_script_document_icon")]
     [InlineData("drive_icon", "Red", "drive_icon")]
     [InlineData("my_pc_icon", "Red", "my_pc_icon")]
-    public void OnlyFoldersTakeAColor(string icon, string color, string file)
+    [InlineData("text_editor_icon", "Red", "text_editor_icon")]
+    public void OnlyFoldersAndFilesTakeAColor(string icon, string color, string file)
         => Assert.Equal(file, FolderColors.FileOf(icon, color));
 
     /// <summary>A missing file would quietly show black, so every one is looked for, and its front is compared with the dot that picks it.</summary>
     [Fact]
-    public void EveryColorHasEveryFolderInTheColorItsDotShows()
+    public void EveryColorHasEveryFolderAndFileInTheColorItsDotShows()
     {
         string icons = Path.Combine(Root(), "Resources", "icons");
-        Assert.Equal((9, 13), (FolderColors.All.Length, FolderColors.Icons.Count));
+        Assert.Equal((9, 25), (FolderColors.All.Length, FolderColors.Icons.Count));
         foreach (var (color, top, bottom) in FolderColors.All)
             foreach (string icon in FolderColors.Icons)
             {
                 string file = FolderColors.FileOf(icon, color);
                 var picture = new FormatConvertedBitmap(new BitmapImage(new Uri(Path.Combine(icons, file + ".png"))), PixelFormats.Bgra32, null, 0);
                 Assert.Equal((file, 160, 160), (file, picture.PixelWidth, picture.PixelHeight));
-                if (icon != "folder_icon") continue;
-                // High on the back of the folder and low on its front, clear of the drips and the outline.
-                Near(top, picture, 50, 34, file);
-                Near(bottom, picture, 100, 124, file);
+                // High and low on it, clear of the drips, the outline and what is drawn on it.
+                if (icon == "folder_icon")
+                {
+                    Near(top, picture, 50, 34, file);
+                    Near(bottom, picture, 100, 124, file);
+                }
+                else if (icon.EndsWith("_document_icon", StringComparison.Ordinal))
+                {
+                    Near(top, picture, 48, 28, file);
+                    Near(bottom, picture, 107, 138, file);
+                }
             }
     }
 

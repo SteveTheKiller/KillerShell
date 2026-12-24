@@ -8,13 +8,13 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the folder color row of Settings. Every window shows the color that is saved, so a change goes to
+    // APP-OWNED: the icon color row of Settings, for folders and files. Every window shows the color that is saved, so a change goes to
     // the others by message, as a theme does (SharedTheme.cs). The KillerShell desktop watches the settings itself.
     public partial class MainWindow
     {
         private static readonly uint WM_KS_FOLDERCOLOR = RegisterWindowMessage("KillerShell_FolderColorChanged");
 
-        private void ShowFolderColors(Controls.AppSettingsDialog dlg)
+        internal void ShowFolderColors(Controls.AppSettingsDialog dlg)
         {
             dlg.FolderColorRows.Visibility = Shown(!FlatChrome);   // 98SE has its own folders
             dlg.FolderColorDots.Children.Clear();
@@ -43,11 +43,11 @@ namespace KillerShell.Shell
             ShowFolderSamples(dlg);
         }
 
-        /// <summary>A few folders in the color picked, so it can be judged without leaving the window.</summary>
+        /// <summary>A few folders and files in the color picked, so it can be judged without leaving the window.</summary>
         private static void ShowFolderSamples(Controls.AppSettingsDialog dlg)
         {
             dlg.FolderColorSamples.Children.Clear();
-            foreach (string name in new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "music_folder_icon", "downloads_folder_icon" })
+            foreach (string name in new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "text_document_icon", "script_document_icon" })
             {
                 var sample = new Image { Source = IconCache.Art(name, 32), Width = 32, Height = 32, Margin = new Thickness(0, 0, 8, 0) };
                 RenderOptions.SetBitmapScalingMode(sample, BitmapScalingMode.HighQuality);

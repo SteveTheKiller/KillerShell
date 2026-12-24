@@ -17,7 +17,7 @@ namespace KillerShell.Services
     {
         private static readonly int[] Sizes = [16, 20, 24, 28, 32, 40, 48, 56, 64, 80, 96];
 
-        // By the picture itself, so a theme or a folder color with other art gets another icon.
+        // By the picture itself, so a theme or an icon color with other art gets another icon.
         private static readonly ConditionalWeakTable<ImageSource, BitmapFrame> Made = new();
 
         /// <summary>The icon, or nothing for a tab without a picture of its own.</summary>

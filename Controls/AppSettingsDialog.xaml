@@ -378,7 +378,7 @@
                                 <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
                             <WrapPanel x:Name="FolderColorDots" Margin="26,0,0,0"/>
-                            <!-- The folders in the color picked above. -->
+                            <!-- Folders and files in the color picked above. -->
                             <StackPanel x:Name="FolderColorSamples" Orientation="Horizontal" Margin="26,4,0,4"/>
                         </StackPanel>
                         </StackPanel>

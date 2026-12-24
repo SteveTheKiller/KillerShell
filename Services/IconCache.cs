@@ -67,13 +67,14 @@ namespace KillerShell.Services
         /// name, the same way the rounded-corner suppression does, so any future flat theme gets
         /// it for free.
         ///
-        /// The two packs carry the SAME 24 filenames at the same 160px canvas, so this is a
+        /// The two packs carry the same filenames at the same 160px canvas, so this is a
         /// prefix and nothing else - no per-name table to keep in sync, and a name that only the
-        /// brand pack has still resolves, because a miss under 98\ falls back below.
+        /// brand pack has still resolves, because a miss under 98\ falls back below. Only the kinds
+        /// of file have pictures there that 98\ doesn't: it has one page for all (DocumentIcons.cs).
         /// </summary>
         private static string Pack => MainWindow.FlatChrome ? "98/" : string.Empty;
 
-        /// <summary>Changes whenever the art does: the period pack, or the brand pack in a folder color.</summary>
+        /// <summary>Changes whenever the art does: the period pack, or the brand pack in a color.</summary>
         internal static string Look => MainWindow.FlatChrome ? "98" : FolderColors.Current;
 
         public static ImageSource? Art(string name, int pixels = 16)
@@ -86,7 +87,7 @@ namespace KillerShell.Services
             // missing resource costs one failed load rather than one per frame. Keying the pack in
             // lets both sets sit in the cache at once, so switching theme and back does not redecode
             // and cannot hand back the other theme's art.
-            // A folder in a color is a file of its own (FolderColors.cs), so it has a key of its own too.
+            // An icon in a color is a file of its own (FolderColors.cs), so it has a key of its own too.
             string file = pack.Length > 0 ? pack + name : FolderColors.FileOf(name, FolderColors.Current);
             string key = small ? pack + "small_" + name : file;
 
@@ -314,9 +315,9 @@ namespace KillerShell.Services
             //
             // Deliberately AFTER the thumbnail branch: if this app is ever made the default for a
             // picture format, a real thumbnail still beats a generic document.
-            if (!isDirectory && HandledByThisApp(ext))
+            if (!isDirectory && Opens(ext))
             {
-                var doc = Art("text_document_icon", size);
+                var doc = Art(Pack.Length > 0 ? DocumentIcons.Text : DocumentIcons.NameOf(ext), size);   // 98SE has one page for all
                 if (doc != null) return doc;
             }
 
@@ -532,6 +533,9 @@ namespace KillerShell.Services
 
         private static readonly Dictionary<string, bool> HandledCache =
             new(StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Whether KillerShell opens a type. Tests put their own here.</summary>
+        internal static Func<string, bool> Opens { get; set; } = HandledByThisApp;
 
         private const int ASSOCF_NONE       = 0x0000;
         private const int ASSOCSTR_EXECUTABLE = 2;

@@ -5,9 +5,9 @@ using System.Linq;
 namespace KillerShell.Services
 {
     /// <summary>
-    /// The color of the folder icons. Black is the art as it was drawn, and every other color has its own copy of each
-    /// folder-shaped icon beside it, named color_icon.png and made by scripts/make-folder-colors.py. The 98SE theme
-    /// keeps its own folders.
+    /// The color of the folder and file icons. Black is the art as it was drawn, and every other color has its own copy of
+    /// each one beside it, named color_icon.png. scripts/make-folder-colors.py makes the folders, and the files were drawn
+    /// in their colors (DocumentIcons.cs). The 98SE theme keeps its own.
     /// </summary>
     internal static class FolderColors
     {
@@ -21,7 +21,7 @@ namespace KillerShell.Services
             ("Blue", "#5B96EF", "#3570C9"), ("Purple", "#CF98F9", "#A972D3"), ("Magenta", "#FF68DF", "#EF42B9"),
         ];
 
-        internal static readonly HashSet<string> Icons = new(StringComparer.OrdinalIgnoreCase)
+        internal static readonly HashSet<string> Icons = new(DocumentIcons.All, StringComparer.OrdinalIgnoreCase)
         {
             "folder_icon", "home_folder_icon", "desktop_folder_icon", "documents_folder_icon", "downloads_folder_icon",
             "pictures_folder_icon", "music_folder_icon", "videos_folder_icon", "favorites_folder_icon",
@@ -30,13 +30,16 @@ namespace KillerShell.Services
 
         private static volatile string? _current;
 
-        /// <summary>The color in use. Kept, because every folder row asks.</summary>
-        internal static string Current => _current ??= Read(App.GetSetting(Setting));
+        /// <summary>Where the saved color is read. Tests put their own here.</summary>
+        internal static Func<string, string?> Saved { get; set; } = App.GetSetting;
+
+        /// <summary>The color in use. Kept, because every row asks.</summary>
+        internal static string Current => _current ??= Read(Saved(Setting));
 
         /// <summary>Reads the saved color again, and says whether it changed.</summary>
         internal static bool Refresh()
         {
-            string before = Current, now = Read(App.GetSetting(Setting));
+            string before = Current, now = Read(Saved(Setting));
             _current = now;
             return now != before;
         }
