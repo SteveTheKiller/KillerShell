@@ -112,6 +112,7 @@ namespace KillerShell.Shell
             // Ask before recycling a folder. This is the only way back after the delete prompt's
             // don't-ask-again box has been ticked.
             OnChoice(dlg.ConfirmFolderDeleteBox, on => ConfirmFolderDelete = on);   // FileCommands.cs
+            WireIconRow(dlg);                                    // FolderColorPicker.cs
             WireTaskbarRows(dlg);                                // TaskbarSettings.cs
             WireMotionRows(dlg);                                 // MotionSettings.cs
             dlg.AssocRegisterBtn.Click += AssocToggle_Click;     // AssociationsCard.cs

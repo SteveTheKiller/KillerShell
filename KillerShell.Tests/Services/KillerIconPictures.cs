@@ -17,7 +17,8 @@ namespace KillerShell.Tests.Terminal;
 /// <summary>Draws the file list, the tiles, the tree with an open branch and the file picker. Opens no window.</summary>
 public sealed class KillerIconPictures
 {
-    /// <summary>For a look such as "SE98 125": the theme and the monitor's scale, then a folder color if one is wanted.</summary>
+    /// <summary>For a look such as "SE98 125": the theme and the monitor's scale, then a folder color if one is wanted, or "Off"
+    /// for Windows' own icons.</summary>
     [EvidenceFact]
     public Task OfTheWindowAndThePicker() => RuntimeComponentProcess.Run(nameof(KillerIconPictureScenario), 180000);
 }
@@ -58,7 +59,9 @@ public static class KillerIconPictureScenario
             foreach (string folder in Folders) Assert.True(DemoFs.TryAddSessionEntry(Path.Combine(Home, folder), true, 0, Day));
             foreach (string file in Files) Assert.True(DemoFs.TryAddSessionEntry(Path.Combine(Home, file), false, file.Length * 1500, Day));
             IconCache.Opens = type => App.TextExtensions.Contains(type);
-            IconCache.PdfEntry = () => "KillerPDF.pdf";
+            // As App does it at the start.
+            KillerIcons.FileOf = name => FolderColors.FileOf(name, FolderColors.Current);
+            KillerIcons.Set(!look.Contains("Off"));
             ThemeManager.Initialize();
             LocaleManager.Apply(Locale.EnUS);
             ThemeManager.LoadDict((Theme)Enum.Parse(typeof(Theme), look[0]), Accent.Blue);
@@ -68,6 +71,9 @@ public static class KillerIconPictureScenario
             // As in a click's own turn, so what follows a wait comes back to this thread.
             System.Threading.SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext());
             var list = window.Pane.ResultsList;
+            window.GoToFolder(MainWindow.ThisPc);
+            window.Pane.Tabs.Add(new SearchTab("Setlist.txt") { Editor = new KillerShell.Editing.EditorControl("") });
+            window.NewTab_Click(window, new RoutedEventArgs());
             window.GoToFolder(Home);
             for (int i = 0; i < 100 && list.Items.Count < Files.Length + Folders.Length; i++) Views.Pump(100);
             window.Pane.ViewState.DateGroups = false;
@@ -82,6 +88,17 @@ public static class KillerIconPictureScenario
                 Assert.Equal(Files.Length + Folders.Length, list.Items.Count);
                 Views.Save(content, name + end, scale);
             }
+            var settings = new SettingsLook("general");
+            PretendPc.FillOwn(settings.Dialog);
+            settings.Dialog.Height = 764;
+            window.ShowFolderColors(settings.Dialog);
+            for (int i = 0; i < 3; i++)
+            {
+                VisualTreeHelper.SetRootDpi((Visual)settings.Dialog.Content, new DpiScale(scale, scale));
+                Repaint((DependencyObject)settings.Dialog.Content);
+                settings.Settle();
+            }
+            Views.Save((FrameworkElement)settings.Dialog.Content, "settings" + end, scale);
             DrawPicker(scale, end);          // last, because closing it ends the app
         }
         finally

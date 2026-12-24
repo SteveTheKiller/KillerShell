@@ -14,39 +14,9 @@ using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
-/// <summary>The pictures of the files KillerShell opens itself: one for each kind, in the color picked for the folders. Opens no window.</summary>
+/// <summary>The pictures of files: one for each kind, whatever program opens it, in the color picked for the folders. Opens no window.</summary>
 public sealed class DocumentIconsTests
 {
-    [Theory]
-    [InlineData(".txt .log .err .out .trace .json .anything .", "text_document_icon")]
-    [InlineData(".md .MD .markdown", "markdown_document_icon")]
-    [InlineData(".ini .conf .cfg .inf .properties .env .yml .yaml .reg", "settings_document_icon")]
-    [InlineData(".csv .tsv", "table_document_icon")]
-    [InlineData(".ps1 .psm1 .psd1 .bat .cmd", "script_document_icon")]
-    [InlineData(".htm .html", "html_document_icon")]
-    [InlineData(".pdf", "pdf_document_icon")]
-    [InlineData(".epub", "book_document_icon")]
-    [InlineData(".djvu .djv", "scan_document_icon")]
-    [InlineData(".knote", "note_document_icon")]
-    [InlineData(".kndb", "database_document_icon")]
-    [InlineData(".kcal .ics", "calendar_document_icon")]
-    public void EachKindOfFileHasItsPicture(string types, string icon)
-        => Assert.All(types.Split(' '), type => Assert.Equal((type, icon), (type, DocumentIcons.NameOf(type))));
-
-    // What Windows has stored for PDFs. The second kind is a program that somebody picked by hand.
-    [Theory]
-    [InlineData("KillerPDF.pdf", true)]
-    [InlineData("killerpdf.PDF", true)]
-    [InlineData(@"Applications\KillerPDF.App.exe", true)]
-    [InlineData(@"Applications\KillerPDF.exe", true)]
-    [InlineData(@"Applications\KillerPDF-2.0.1.exe", true)]
-    [InlineData("MSEdgePDF", false)]
-    [InlineData(@"Applications\Acrobat.exe", false)]
-    [InlineData("KillerPDF.pdf.old", false)]
-    [InlineData("", false)]
-    public void KillerPdfIsKnownByItsEntry(string entry, bool its)
-        => Assert.Equal(its, DocumentIcons.IsKillerPdf(entry));
-
     [Fact]
     public Task TheListShowsThemInTheColorPicked() => RuntimeComponentProcess.Run(nameof(DocumentIconScenario), 60000);
 
@@ -64,7 +34,7 @@ public static class DocumentIconScenario
         {
             string? color = null;
             FolderColors.Saved = _ => color;
-            IconCache.Opens = type => type is ".txt" or ".md" or ".ps1" or ".csv";
+            IconCache.Opens = type => type is ".txt" or ".md" or ".chords";
             ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
             var editor = new SearchTab("setlist.txt") { Editor = new EditorControl("") };
             foreach (string? picked in new[] { null, "Blue", "Yellow", "Black" })
@@ -79,26 +49,26 @@ public static class DocumentIconScenario
                 Assert.Equal(start + "folder_icon", Name(IconCache.For(@"C:\a\b", 16, isDirectory: true)));
                 Assert.Equal(start + "text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
             }
-            // What another program opens keeps that program's picture.
+            // Another program opens all of these.
             color = "Red";
             FolderColors.Refresh();
-            string opensPdf = "MSEdgePDF";
-            IconCache.PdfEntry = () => opensPdf;
-            Assert.Equal("", Of("report.pdf"));
-
-            // KillerPDF's look like KillerShell's own, and what else it opens stays as it is.
-            opensPdf = "KillerPDF.pdf";
-            Assert.Equal("red_pdf_document_icon", Of("report.pdf"));
+            foreach (var (file, page) in new[] { ("rider.pdf", "pdf"), ("diary.epub", "book"), ("contract.djvu", "scan"), ("songs.knote", "note"), ("songs.kndb", "database"), ("gigs.kcal", "calendar"), ("merch.html", "html"), ("keys.reg", "settings") })
+                Assert.Equal("red_" + page + "_document_icon", Of(file));
             Assert.Equal("red_pdf_document_icon", Of("REPORT.PDF", 48));
-            Assert.Equal("", Of("book.epub"));
-            Assert.Equal("", Of("songs.knote"));
+
+            // A type without a picture has Windows', and the text page when KillerShell opens it, whose own icon Windows would show.
+            Assert.Equal("", Of("notes.xyz"));
+            Assert.Equal("red_text_document_icon", Of("song.chords"));
+            // Only 98SE has a picture of an archive so far, and one of a log. The page in its place is a text's.
+            Assert.Equal("", Of("stems.zip"));
+            Assert.Equal("red_text_document_icon", Of("install.log"));
 
             // 98SE has pixel pages of its own for all of them, each in the size asked for, and takes no color.
             ThemeManager.LoadDict(Theme.SE98, Accent.Blue);
             Assert.Equal("98/text_editor_icon", Name(TabFolderIconConverter.PictureOf(editor, 16, onDisk: false)));
             foreach (int size in new[] { 16, 20, 32, 96 })
             {
-                foreach (var (file, page) in new[] { ("setlist.txt", "text"), ("README.md", "markdown"), ("backup.ps1", "script"), ("sales.csv", "table"), ("report.pdf", "pdf") })
+                foreach (var (file, page) in new[] { ("setlist.txt", "text"), ("README.md", "markdown"), ("backup.ps1", "script"), ("sales.csv", "table"), ("report.pdf", "pdf"), ("stems.zip", "archive"), ("install.log", "log") })
                     Assert.Equal("98/" + page + "_document_icon", Of(file, size));
                 Assert.Equal("98/folder_icon", Name(IconCache.For(@"C:\a\b", size, isDirectory: true)));
                 Assert.Equal(size, ((BitmapSource)IconCache.For(@"C:\Music\setlist.txt", size)!).PixelWidth);
@@ -139,7 +109,6 @@ public static class DocumentIconPictureScenario
             FolderColors.Saved = _ => look[1];
             FolderColors.Refresh();
             IconCache.Opens = type => App.TextExtensions.Contains(type);
-            IconCache.PdfEntry = () => "KillerPDF.pdf";
             ThemeManager.Initialize();
             LocaleManager.Apply(Locale.EnUS);
             ThemeManager.LoadDict((Theme)Enum.Parse(typeof(Theme), look[0]), Accent.Blue);

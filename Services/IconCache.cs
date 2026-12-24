@@ -44,7 +44,8 @@ namespace KillerShell.Services
         // ── Brand icon pack (brand\icons, normalized into Resources\icons) ───────────────
         //
         // Every directory in the app is drawn from here rather than from the shell, so the tree,
-        // the bookmarks, the listing, the tab strip, recents and the overflow list all agree.
+        // the bookmarks, the listing, the tab strip, recents and the overflow list all agree -
+        // unless the Killer icons are turned off, and then they all have Windows' own.
         // Loaded once and FROZEN: one bitmap is shared by every row, and a frozen ImageSource is
         // safe to hand to the background threads the listing decodes on.
         //
@@ -68,8 +69,9 @@ namespace KillerShell.Services
         /// </summary>
         private static bool IsPixels => MainWindow.FlatChrome;
 
-        /// <summary>Changes whenever the art does: the period pack, or the brand pack in a color.</summary>
-        internal static string Look => IsPixels ? "98" : FolderColors.Current;
+        /// <summary>Changes whenever the art does: the period pack, or the brand pack in a color, each with Windows' own icons
+        /// for files, folders and drives once the Killer icons are turned off (KillerIcons.cs).</summary>
+        internal static string Look => (KillerIcons.Enabled ? "" : "Windows ") + (IsPixels ? "98" : FolderColors.Current);
 
         // A 98 pack that is missing one of the names falls back to the brand art rather
         // than drawing blank. This is so adding a brand icon cannot silently break the
@@ -97,8 +99,13 @@ namespace KillerShell.Services
             }
         }
 
-        /// <summary>98SE's own small picture, or null on the other themes, which have a glyph in its place.</summary>
-        internal static ImageSource? PeriodArt(string name) => IsPixels ? Art(name) : null;
+        /// <summary>The picture of a file, folder or drive by its name (IconNames.cs), or a plainer one where the pack has none.</summary>
+        private static ImageSource? Named(string? name, int pixels)
+            => name == null ? null : Own(name, pixels) ?? Named(IconNames.Plainer(name), pixels);
+
+        /// <summary>98SE's own small picture, or null on the other themes, which have a glyph in its place, as it has too
+        /// once the Killer icons are turned off.</summary>
+        internal static ImageSource? PeriodArt(string name) => IsPixels && KillerIcons.Enabled ? Art(name) : null;
 
         /// <summary>Reads one picture of the app. Tests put pictures here that aren't drawn yet.</summary>
         internal static Func<string, ImageSource?> Load { get; set; } = FromApp;
@@ -121,97 +128,68 @@ namespace KillerShell.Services
         /// <summary>The recents button's art, read once by FilePane.xaml and again by MainWindow.RepaintIcons.</summary>
         public static ImageSource? RecentsArt => Art("recents_icon");
 
-        // Properties, NOT static readonly fields. A field would resolve the pack once at type
-        // initialization and pin every folder in the app to whichever theme happened to be active
-        // at startup; Art() is cached, so asking per call costs a dictionary hit.
-        private static ImageSource? GenericFolder => Art("folder_icon");
-        private static ImageSource? DriveArt      => Art("drive_icon");
-        private static ImageSource? ThisPcArt     => Art("my_pc_icon");
+        private const string ThisPc = "my_pc_icon", Phone = "phone_icon";
 
         /// <summary>
-        /// Special folders mapped to their art's NAME, by real path. Built once - each
-        /// GetFolderPath is a registry read and this is asked per row.
-        ///
-        /// It holds names rather than resolved ImageSources on purpose: a map of bitmaps is built
-        /// at type initialization and would pin every special folder to the icon pack that was
-        /// active at startup, so switching to or from the flat theme would leave Documents,
-        /// Downloads and the rest drawing the other theme's art. The name is resolved through the
-        /// cached Art() at draw time instead.
+        /// The name of a directory's picture: its own if it is a special folder, the one for a drive, a phone or This PC, and
+        /// the generic folder for everything else (IconNames.cs).
         /// </summary>
-        private static readonly Dictionary<string, string> FolderArt = BuildFolderArt();
-
-        private static Dictionary<string, string> BuildFolderArt()
+        private static string FolderNameOf(string path)
         {
-            var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            void Add(Environment.SpecialFolder f, string art)
-            {
-                try
-                {
-                    string p = Environment.GetFolderPath(f);
-                    if (!string.IsNullOrEmpty(p)) map[p.TrimEnd('\\')] = art;
-                }
-                catch { }
-            }
-            Add(Environment.SpecialFolder.UserProfile,  "home_folder_icon");
-            Add(Environment.SpecialFolder.Desktop,      "desktop_folder_icon");
-            Add(Environment.SpecialFolder.MyDocuments,  "documents_folder_icon");
-            Add(Environment.SpecialFolder.MyPictures,   "pictures_folder_icon");
-            Add(Environment.SpecialFolder.MyMusic,      "music_folder_icon");
-            Add(Environment.SpecialFolder.MyVideos,     "videos_folder_icon");
-            Add(Environment.SpecialFolder.Favorites,    "favorites_folder_icon");
-            Add(Environment.SpecialFolder.ProgramFiles, "program_files_icon");
-            Add(Environment.SpecialFolder.Windows,      "windows_folder_icon");
-
-            // Downloads has no SpecialFolder member on net48 - it is a KNOWNFOLDERID only - and
-            // it is the folder people pick out by its icon more than any other.
-            try
-            {
-                string home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
-                if (!string.IsNullOrEmpty(home))
-                    map[Path.Combine(home, "Downloads").TrimEnd('\\')] = "downloads_folder_icon";
-            }
-            catch { }
-
-            // NOTE: SpecialFolder.Recent has no art yet, so it is deliberately absent and falls
-            // through to the generic folder. Add "recent_folder_icon" here when it exists.
-            return map;
-        }
-
-        /// <summary>
-        /// The brand art for a directory: its own if it is a special folder, the drive or This PC
-        /// art for those, and the generic folder for everything else. Null only when the resource
-        /// failed to load, which sends the caller back to the shell icon.
-        /// </summary>
-        private static ImageSource? FolderArtFor(string path, int pixels)
-        {
-            if (string.IsNullOrEmpty(path)) return null;
-            if (MainWindow.IsThisPc(path) || WindowsNetwork.ComputerOf(path) != null) return Art("my_pc_icon", pixels);
-            if (path.Length <= 3 || (DevicePath.Is(path) && !DevicePath.CanHold(path))) return Art("drive_icon", pixels);   // a drive, or a phone
-            var generic = Art("folder_icon", pixels);
+            if (MainWindow.IsThisPc(path) || WindowsNetwork.ComputerOf(path) != null) return ThisPc;
+            if (DevicePath.Is(path)) return DevicePath.CanHold(path) ? IconNames.Folder : Phone;
 
             // --demo answers from the fabricated machine's own table instead (DemoFileSystem.cs
-            // ArtFor). FolderArt below was built from Environment.GetFolderPath, which describes
-            // the machine the capture is being taken ON - so on any profile not named the same as
-            // the fabricated one, every fabricated special folder would miss and draw the plain
-            // folder glyph. A demo path that is not one of the fabricated special folders falls
-            // through to the generic folder below, exactly as an ordinary folder does.
-            if (MainWindow.DemoMode)
-            {
-                string? demoName = DemoFs.ArtFor(path);
-                return demoName != null ? Art(demoName, pixels) ?? generic : generic;
-            }
-
-            return FolderArt.TryGetValue(path.TrimEnd('\\'), out var name)
-                 ? Art(name, pixels) ?? generic
-                 : generic;
+            // ArtFor). IconNames asks about the machine the capture is being taken ON - so on any
+            // profile not named the same as the fabricated one, every fabricated special folder
+            // would miss and draw the plain folder. A demo path that is not one of the fabricated
+            // special folders falls through to the generic folder, exactly as an ordinary folder does.
+            if (MainWindow.DemoMode) return path.Length <= 3 ? IconNames.Drive : DemoFs.ArtFor(path) ?? IconNames.Folder;
+            return IconNames.OfFolder(path) ?? IconNames.Folder;
         }
 
-        /// <summary>A folder that is open in the tree. Only a plain one looks different, and only when the pack has a picture for it.</summary>
+        /// <summary>The Killer icon of a directory. Null only when the resource failed to load, which sends the caller to
+        /// Windows' own.</summary>
+        private static ImageSource? FolderArtFor(string path, int pixels)
+        {
+            string name = FolderNameOf(path);
+            return name == Phone ? Art(IconNames.Drive, pixels) : Named(name, pixels) ?? Art(IconNames.Folder, pixels);
+        }
+
+        /// <summary>
+        /// Windows' own icon for a directory, or null for one to be asked about by its path: a drive of this PC, such as the one
+        /// with Windows on it, and a special folder there. Any other gets the same for its kind. Its own could be named by a
+        /// desktop.ini, which can point to another computer, and a server may not answer for a long time.
+        /// </summary>
+        private static ImageSource? StockFolderFor(string path, int px)
+        {
+            switch (FolderNameOf(path))
+            {
+                case ThisPc: return Stock(SIID_DESKTOPPC, px);
+                case Phone: return Stock(SIID_DEVICECELLPHONE, px);
+                case IconNames.Folder: return Stock(SIID_FOLDER, px);
+                case IconNames.UsbDrive: return Stock(SIID_DRIVEREMOVE, px);
+                case IconNames.NetworkDrive: return Stock(SIID_DRIVENET, px);
+                case IconNames.OpticalDrive: return Stock(SIID_DRIVECD, px);
+                case IconNames.Drive: return MainWindow.DemoMode ? Stock(SIID_DRIVEFIXED, px) : null;
+                default: return MainWindow.DemoMode || !OnDriveOfThisPc(path) ? Stock(SIID_FOLDER, px) : null;
+            }
+        }
+
+        private static bool OnDriveOfThisPc(string path)
+            => path.Length > 1 && path[1] == ':' && new DriveInfo(path.Substring(0, 2)).DriveType == DriveType.Fixed;
+
+        /// <summary>A folder that is open in the tree. Only a plain one looks different, and only when the pack has a picture for it.
+        /// Windows shows a closed one there.</summary>
         internal static ImageSource? ForOpenFolder(string path, int px)
         {
             var closed = For(path, px, isDirectory: true);
-            return ReferenceEquals(closed, Art("folder_icon", px)) ? Own("open_folder_icon", px) ?? closed : closed;
+            return KillerIcons.Enabled && FolderNameOf(path) == IconNames.Folder ? Own("open_folder_icon", px) ?? closed : closed;
         }
+
+        /// <summary>A plain folder, for a list that asks nothing about the real one.</summary>
+        internal static ImageSource? ForAnyFolder(int px)
+            => (KillerIcons.Enabled ? Art(IconNames.Folder, px) : null) ?? Stock(SIID_FOLDER, px);
 
         /// <summary>The 32px icon. Kept as the default so existing callers are unaffected.</summary>
         public static ImageSource? For(string filePath) => For(filePath, 32);
@@ -238,11 +216,9 @@ namespace KillerShell.Services
         public static ImageSource? For(string filePath, int px, bool isDirectory = false, int size = 0)
         {
             if (size <= 0) size = px;
-            // Directories are drawn from the brand pack, never the shell: its own art for a
-            // special folder, drive or This PC art for those, the generic folder for the rest.
-            if (isDirectory)
+            if (isDirectory && !string.IsNullOrEmpty(filePath))
             {
-                var art = FolderArtFor(filePath, size);
+                var art = (KillerIcons.Enabled ? FolderArtFor(filePath, size) : null) ?? StockFolderFor(filePath, px);
                 if (art != null) return art;
             }
 
@@ -292,10 +268,15 @@ namespace KillerShell.Services
                 // blank tile.
             }
 
+            // Each kind of file has its picture, whatever program opens it. A program or a shortcut keeps the
+            // icon it brings along.
+            if (KillerIcons.Enabled && !isDirectory && !(perFile && (!MainWindow.DemoMode || OnDisk(filePath, false)))
+                && Named(IconNames.OfFile(filePath), size) is { } page) return page;
+
             // A document is never drawn with THIS app's own logo. When KillerShell is the handler
             // for a type, the shell answers a request for that type's icon with the handler's exe
-            // icon, so every .ps1 in a listing came back as the KillerShell shell - one icon
-            // repeated down the whole window, telling you nothing about any of the files.
+            // icon, so every file of a type without a picture came back as the KillerShell shell - one
+            // icon repeated down the whole window, telling you nothing about any of the files.
             //
             // This is NOT fixed by unregistering. The association the shell reads can also be a
             // UserChoice the user set in Windows Settings, which Associations.cs deliberately never
@@ -304,22 +285,11 @@ namespace KillerShell.Services
             //
             // Asking the shell WHICH EXE handles the type catches every route into that state (our
             // ProgID, an Open With default, a UserChoice) and no type we do not handle. The brand
-            // pack's document art stands in, the same rule directories already follow: our own art
-            // wherever the shell would otherwise show us our own reflection.
+            // pack's plain page stands in.
             //
             // Deliberately AFTER the thumbnail branch: if this app is ever made the default for a
             // picture format, a real thumbnail still beats a generic document.
-            if (!isDirectory && Opens(ext))
-            {
-                var doc = Art(DocumentIcons.NameOf(ext), size);
-                if (doc != null) return doc;
-            }
-            // KillerPDF's own icon for a PDF is this picture in black, and Windows can't give it a color.
-            else if (!isDirectory && ext.Equals(".pdf", StringComparison.OrdinalIgnoreCase) && DocumentIcons.IsKillerPdf(PdfEntry()))
-            {
-                var pdf = Art(DocumentIcons.NameOf(ext), size);
-                if (pdf != null) return pdf;
-            }
+            if (KillerIcons.Enabled && !isDirectory && Opens(ext) && Art(IconNames.Text, size) is { } text) return text;
 
             // A tile up to 48 on a scaled monitor, where a type with only small art keeps the margins it has at 100%.
             bool small = shil == SHIL_JUMBO && size <= 48;
@@ -437,59 +407,25 @@ namespace KillerShell.Services
 
         // ── 32px path (SHGetFileInfo) ────────────────────────────
         /// <summary>
-        /// The "This PC" icon: the brand pack's my_pc art, falling back to imageres.dll (where
-        /// Explorer's own copy lives, index 104) only if that resource failed to load. This PC
-        /// has no path for the shell to resolve, which is why it needs its own entry point at
-        /// all - Bookmarks.cs calls straight into here rather than through For().
+        /// The "This PC" icon: the brand pack's my_pc art, or Windows' own. This PC has no path for the
+        /// shell to resolve, which is why it needs its own entry point at all - Bookmarks.cs calls
+        /// straight into here rather than through For().
         /// </summary>
-        public static ImageSource? ForComputer(int px)
-        {
-            if (ThisPcArt != null) return ThisPcArt;
-
-            string key = ":computer:|" + px;
-            lock (Cache)
-                if (Cache.TryGetValue(key, out var hit)) return hit;
-
-            ImageSource? img = null;
-            IntPtr large = IntPtr.Zero, small = IntPtr.Zero;
-            try
-            {
-                string res = System.IO.Path.Combine(
-                    Environment.GetFolderPath(Environment.SpecialFolder.System), "imageres.dll");
-
-                if (ExtractIconEx(res, 104, out large, out small, 1) > 0)
-                {
-                    IntPtr use = px <= 16 && small != IntPtr.Zero ? small : large;
-                    if (use != IntPtr.Zero) img = FromHIcon(use, crop: false);
-                }
-            }
-            catch { /* an unusual or locked-down shell: no icon rather than a wrong one */ }
-            finally
-            {
-                if (large != IntPtr.Zero) DestroyIcon(large);
-                if (small != IntPtr.Zero) DestroyIcon(small);
-            }
-
-            lock (Cache) Cache[key] = img;
-            return img;
-        }
-
-        [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
-        private static extern int ExtractIconEx(string file, int index,
-                                                out IntPtr large, out IntPtr small, int count);
+        public static ImageSource? ForComputer(int px) => (KillerIcons.Enabled ? Art(ThisPc, px) : null) ?? Stock(SIID_DESKTOPPC, px);
 
         /// <summary>The Recycle Bin, empty or with something in it (BinState.cs): the pack's own picture, or Windows' where the
         /// pack has none.</summary>
         public static ImageSource? ForRecycleBin(int px)
         {
             bool full = BinState.IsFull;
-            return Own(full ? "bin_full_icon" : "bin_empty_icon", px) ?? StockBin(full, px);
+            return (KillerIcons.Enabled ? Own(full ? "bin_full_icon" : "bin_empty_icon", px) : null) ?? Stock(full ? SIID_RECYCLERFULL : SIID_RECYCLER, px);
         }
 
-        private static ImageSource? StockBin(bool full, int px)
+        /// <summary>One of the icons that Windows has for a kind of thing. No disk and no server is asked for it.</summary>
+        private static ImageSource? Stock(uint id, int px)
         {
             int shil = px <= 16 ? SHIL_SMALL : ShilFor(px);
-            string key = (full ? ":fullbin:|" : ":emptybin:|") + shil;
+            string key = ":stock:" + id + "|" + shil;
             lock (Cache)
                 if (Cache.TryGetValue(key, out var hit)) return hit;
 
@@ -497,7 +433,7 @@ namespace KillerShell.Services
             var info = new SHSTOCKICONINFO { cbSize = (uint)Marshal.SizeOf(typeof(SHSTOCKICONINFO)) };
             try
             {
-                if (SHGetStockIconInfo(full ? SIID_RECYCLERFULL : SIID_RECYCLER, SHGSI_SYSICONINDEX, ref info) == 0)
+                if (SHGetStockIconInfo(id, SHGSI_SYSICONINDEX, ref info) == 0)
                     img = FromImageList(info.iSysImageIndex, shil);
             }
             catch { /* an unusual or locked-down shell: no icon rather than a wrong one */ }
@@ -506,9 +442,16 @@ namespace KillerShell.Services
             return img;
         }
 
-        private const uint SIID_RECYCLER      = 31;
-        private const uint SIID_RECYCLERFULL  = 32;
-        private const uint SHGSI_SYSICONINDEX = 0x000004000;
+        private const uint SIID_FOLDER          = 3;
+        private const uint SIID_DRIVEREMOVE     = 7;
+        private const uint SIID_DRIVEFIXED      = 8;
+        private const uint SIID_DRIVENET        = 9;
+        private const uint SIID_DRIVECD         = 11;
+        private const uint SIID_RECYCLER        = 31;
+        private const uint SIID_RECYCLERFULL    = 32;
+        private const uint SIID_DESKTOPPC       = 94;
+        private const uint SIID_DEVICECELLPHONE = 99;
+        private const uint SHGSI_SYSICONINDEX   = 0x000004000;
 
         [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
         private struct SHSTOCKICONINFO
@@ -535,12 +478,6 @@ namespace KillerShell.Services
 
         /// <summary>Whether KillerShell opens a type. Tests put their own here.</summary>
         internal static Func<string, bool> Opens { get; set; } = HandledByThisApp;
-
-        // Asked once as well, for the same reason.
-        private static readonly Lazy<string> PdfDefault = new(() => DefaultApps.EntryFor(".pdf"));
-
-        /// <summary>What Windows opens a PDF with, as its entry in the registry. Tests put their own here.</summary>
-        internal static Func<string> PdfEntry { get; set; } = () => PdfDefault.Value;
 
         private const int ASSOCF_NONE       = 0x0000;
         private const int ASSOCSTR_EXECUTABLE = 2;

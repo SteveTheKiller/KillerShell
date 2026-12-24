@@ -50,18 +50,20 @@ namespace KillerShell
         /// (UninstallRemoval.cs), so a new one goes in here and nowhere else.</summary>
         internal static readonly (string Picture, string ProgId, string Name, string IconFile)[] FileKinds =
         [
-            (Services.DocumentIcons.Text, AssocProgId, "Text document", "text-file.ico"),
+            (Services.IconNames.Text, AssocProgId, "Text document", "text-file.ico"),
             ("markdown_document_icon", "KillerShell.Markdown", "Markdown document", "markdown-file.ico"),
             ("settings_document_icon", "KillerShell.Settings", "Settings file", "settings-file.ico"),
             ("table_document_icon", "KillerShell.Table", "Table", "table-file.ico"),
             ("script_document_icon", "KillerShell.Script", "Script", "script-file.ico"),
         ];
 
-        /// <summary>The entry for a type, the same kind of file that it is in KillerShell's own lists.</summary>
+        /// <summary>The entry for a type, the same kind of file that it is in KillerShell's own lists. A kind without an entry
+        /// of its own, such as a log, is text.</summary>
         internal static string ProgIdOf(string extension)
         {
-            string picture = Services.DocumentIcons.NameOf(extension);
-            return Array.Find(FileKinds, kind => kind.Picture == picture).ProgId;
+            string? picture = Services.IconNames.OfFile(extension);
+            int at = Array.FindIndex(FileKinds, kind => kind.Picture == picture);
+            return at < 0 ? AssocProgId : FileKinds[at].ProgId;
         }
 
         // Types whose default action runs or merges. We only ever ADD a verb to these, hung

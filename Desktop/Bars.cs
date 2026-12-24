@@ -139,8 +139,8 @@ namespace KillerShell.Desktop
         private static void CatchUp()
         {
             string saved = Saved();
-            bool folders = FolderColors.Refresh();
-            if (saved == _look) { if (folders) Desks.Redraw(); }
+            bool icons = FolderColors.Refresh() | KillerIcons.Refresh();   // both are read, whatever the first one says
+            if (saved == _look) { if (icons) Desks.Redraw(); }
             else
             {
                 _look = saved;

@@ -746,7 +746,7 @@ namespace KillerShell.Shell
             folder = !tool && tab.IsBrowsing && !tab.IsSearching && !string.IsNullOrEmpty(tab.CurrentFolder)
                 && !IsPlaceSentinel(tab.CurrentFolder);
             var source = folder
-                ? Services.IconCache.Art("folder_icon")
+                ? Services.IconCache.ForAnyFolder(16)
                 : StripIcon.Convert(tab, typeof(ImageSource), null!, System.Globalization.CultureInfo.InvariantCulture) as ImageSource;
             if (source == null) return NeutralTabIcon(tab, 16);
             var image = new Controls.PixelImage { Width = 16, Height = 16, Source = source, Stretch = Stretch.Uniform };

@@ -88,6 +88,7 @@ namespace KillerShell.Shell
             // InitializeComponent and this has to read the palette App already loaded
             // (App.xaml.cs calls ThemeManager.Initialize before the window is constructed).
             _iconLook = Services.IconCache.Look;
+            FitSidebarIcons();
             Services.ThemeManager.ThemeChanged += () =>
             {
                 RebuildFlyoutCards();                            // ThemeFlyout.cs
@@ -311,8 +312,8 @@ namespace KillerShell.Shell
 
         /// <summary>
         /// Redraw every surface that gets its art from IconCache, after a theme change has moved
-        /// the app between the brand pack and the period 98 pack (IconCache.Look), or the folders
-        /// have another color (FolderColorPicker.cs).
+        /// the app between the brand pack and the period 98 pack (IconCache.Look), or the icons
+        /// have another color or are Windows' own now (FolderColorPicker.cs).
         ///
         /// Needed because IconCache is asked through value converters and one-way bindings on the
         /// row objects. Nothing about a row CHANGES when the theme does - the same folder is still
@@ -340,6 +341,7 @@ namespace KillerShell.Shell
             string look = Services.IconCache.Look;
             if (look == _iconLook) return;   // same art either side of the switch
             _iconLook = look;
+            FitSidebarIcons();
 
             // Per pane: the listing and the tab strip both live on FilePane. The ones put away are
             // included - refreshing them costs nothing and means the icons are already right the
@@ -359,6 +361,15 @@ namespace KillerShell.Shell
             try { FolderTree?.Items.Refresh();    } catch { }
             try { BookmarksList?.Items.Refresh(); } catch { }
             System.Windows.Data.BindingOperations.GetMultiBindingExpression(this, IconProperty)?.UpdateTarget();   // TitleContext.cs
+        }
+
+        /// <summary>Windows' icons reach the edges of their picture, where the Killer ones have air around them. At the size
+        /// ThemeManager gives those, the folders in the tree would touch each other.</summary>
+        private void FitSidebarIcons()
+        {
+            const string Size = "SidebarIconSize", Margin = "SidebarIconMargin";
+            if (Services.KillerIcons.Enabled) { Resources.Remove(Size); Resources.Remove(Margin); }
+            else (Resources[Size], Resources[Margin]) = (16.0, new Thickness(0, 0, 4, 0));
         }
 
         private void Wordmark_Click(object sender, System.Windows.Input.MouseButtonEventArgs e)

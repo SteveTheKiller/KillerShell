@@ -43,9 +43,6 @@ namespace KillerShell.Services
             // With none chosen Windows answers with the program that asks which to use.
             => Path.GetFileName(Ask(type, Executable)).Equals("OpenWith.exe", StringComparison.OrdinalIgnoreCase) ? "" : Ask(type, FriendlyName);
 
-        /// <summary>The registry entry Windows opens a type with, or nothing when none was chosen.</summary>
-        internal static string EntryFor(string type) => Ask(type, ClassName);
-
         /// <summary>The page in Windows Settings for one app, by the name it registered or by its app ID.</summary>
         internal static string PageFor(string name, string appId, bool everyone)
             => "ms-settings:defaultapps?" + (appId.Length > 0 ? "registeredAUMID=" + Uri.EscapeDataString(appId)

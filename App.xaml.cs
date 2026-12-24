@@ -202,6 +202,8 @@ namespace KillerShell
             // The kit's LocaleManager persists through the ThemeManager hooks.
             Services.ThemeManager.GetSetting = GetSetting;
             Services.ThemeManager.SetSetting = SetSetting;
+            // The file window shows the Killer icons in the color picked in Settings, as the lists do.
+            Services.KillerIcons.FileOf = name => Services.FolderColors.FileOf(name, Services.FolderColors.Current);
             // The kit keeps the Windows region format for dates and numbers, as KillerShell always
             // has, and maps the old saved "Cs" and "It" names itself.
             // The confirm dialog's title icon, the same multi-size .ico the main title bar uses.

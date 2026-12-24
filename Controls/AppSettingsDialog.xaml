@@ -381,6 +381,11 @@
                                       IsChecked="{Binding Source={x:Static kl:ShortcutHints.Current}, Path=Enabled, Mode=TwoWay}">
                                 <TextBlock Text="{DynamicResource Str_About_ShowShortcutsInMenus}" TextWrapping="Wrap"/>
                             </CheckBox>
+                            <!-- Shell/FolderColorPicker.cs, as the colors below, which only the Killer icons have. -->
+                            <CheckBox x:Name="KillerIconsBox" icons:AppSettingsDialog.TabGlyph="&#xE8B7;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}"
+                                      ToolTip="{DynamicResource Str_Theme_KillerIconsWindows}">
+                                <TextBlock Text="{DynamicResource Str_Theme_KillerIcons}" TextWrapping="Wrap"/>
+                            </CheckBox>
                         </StackPanel>
                         <!-- Filled by Shell/FolderColorPicker.cs. -->
                         <StackPanel x:Name="FolderColorRows" Margin="24,0,0,0">

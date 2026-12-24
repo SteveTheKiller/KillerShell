@@ -95,7 +95,7 @@ public static class SettingsInventoryScenario
     /// the default printer is left out.</summary>
     private static readonly string[] Expected =
     [
-        "general: button/unnamed check/ConfirmFolderDeleteBox check/DefaultTerminalBox check/OpenFoldersBox check/ShowShortcutsBox check/StartWithWindowsBox check/StartupUpdateCheckBox check/WhatsNewBox",
+        "general: button/unnamed check/ConfirmFolderDeleteBox check/DefaultTerminalBox check/KillerIconsBox check/OpenFoldersBox check/ShowShortcutsBox check/StartWithWindowsBox check/StartupUpdateCheckBox check/WhatsNewBox",
         "wifi: PasswordBox/WifiPassword button/Forget:Example_Home button/Join:Example_Cafe button/Join:Example_Library button/Leave:Example_Home button/WifiJoin check/WifiOn",
         "network: ComboBox/DnsAssignment:7 ComboBox/IpAssignment:7 TextBox/Address:7 TextBox/Dns1:7 TextBox/Dns2:7 TextBox/Gateway:7 TextBox/Mask:7 TextBox/unnamed button/SaveNetwork:7 button/Vpn",
         "bluetooth: button/BluetoothLook button/Forget:Desk_Speaker button/Forget:Example_Headset button/Forget:Example_Keyboard button/Forget:Example_Mouse button/Forget:Example_Phone button/Forget:HX-20 check/BluetoothOn",

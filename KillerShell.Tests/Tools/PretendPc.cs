@@ -226,6 +226,7 @@ internal sealed class PretendPc : IDisplayStore, IPowerStore, IPrinterStore, IIn
         });
         dialog.TaskbarParts.Order = BarShape.Read(_ => null).Order;
         MainWindow.ShowClockPreview(dialog, BarShape.Read(name => name == BarShape.ClockStyleSetting ? ClockFace.Flip : name == BarShape.ClockSizeSetting ? "Large" : null), new DateTime(2026, 12, 23, 12, 38, 0));
+        dialog.KillerIconsBox.IsChecked = true;
         dialog.FolderColorDots.Children.Clear();
         foreach (var (name, top, _) in FolderColors.All)
             dialog.FolderColorDots.Children.Add(new MainWindow.AccentDot

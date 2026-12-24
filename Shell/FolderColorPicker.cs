@@ -8,14 +8,32 @@ using KillerShell.Services;
 
 namespace KillerShell.Shell
 {
-    // APP-OWNED: the icon color row of Settings, for folders and files. Every window shows the color that is saved, so a change goes to
-    // the others by message, as a theme does (SharedTheme.cs). The KillerShell desktop watches the settings itself.
+    // APP-OWNED: the icon rows of Settings: Killer icons or Windows' own for files and folders, and the color of the Killer ones. Every
+    // window shows what is saved, so a change goes to the others by message, as a theme does (SharedTheme.cs). The KillerShell desktop
+    // watches the settings itself.
     public partial class MainWindow
     {
         private static readonly uint WM_KS_FOLDERCOLOR = RegisterWindowMessage("KillerShell_FolderColorChanged");
 
+        internal void WireIconRow(Controls.AppSettingsDialog dlg) => OnChoice(dlg.KillerIconsBox, on =>
+        {
+            if (on == KillerIcons.Enabled) return;
+            KillerIcons.Set(on);
+            ShowIconChoice(dlg);
+            ShowNewIcons();
+        });
+
+        /// <summary>Which icons are chosen. Windows' own have no color to pick.</summary>
+        private static void ShowIconChoice(Controls.AppSettingsDialog dlg)
+        {
+            dlg.KillerIconsBox.IsChecked = KillerIcons.Enabled;
+            dlg.FolderColorRows.IsEnabled = KillerIcons.Enabled;
+            dlg.FolderColorRows.Opacity = KillerIcons.Enabled ? 1 : 0.4;   // as the family's buttons gray
+        }
+
         internal void ShowFolderColors(Controls.AppSettingsDialog dlg)
         {
+            ShowIconChoice(dlg);
             dlg.FolderColorRows.Visibility = Shown(!FlatChrome);   // 98SE has its own folders
             dlg.FolderColorDots.Children.Clear();
             foreach (var (name, top, bottom) in FolderColors.All)
@@ -55,17 +73,25 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>Repaints this window and tells the others.</summary>
         private void FolderColorChanged()
         {
-            if (!FolderColors.Refresh()) return;
+            if (IconsRefreshed()) ShowNewIcons();
+        }
+
+        /// <summary>Reads the choice and the color again. Both are read, whatever the first one says.</summary>
+        private static bool IconsRefreshed() => FolderColors.Refresh() | KillerIcons.Refresh();
+
+        /// <summary>Repaints this window and tells the others.</summary>
+        private void ShowNewIcons()
+        {
             RepaintIcons();
             PostMessage(AllTopLevelWindows, WM_KS_FOLDERCOLOR, new IntPtr(Process.GetCurrentProcess().Id), IntPtr.Zero);
         }
 
-        private void FolderColorArrived()
+        /// <summary>Another window changed the choice or the color.</summary>
+        internal void FolderColorArrived()
         {
-            if (!FolderColors.Refresh()) return;
+            if (!IconsRefreshed()) return;
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Background, new Action(RepaintIcons));
             if (_appSettings is { } dlg) ShowFolderColors(dlg);
         }

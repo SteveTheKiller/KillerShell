@@ -52,7 +52,7 @@ namespace KillerShell.Tests.Shell
             Assert.All(dialog.Descendants().Where(e => e.Name.LocalName == "CheckBox"),
                 box => Assert.Equal("{StaticResource SettingsCheck}", (string?)box.Attribute("Style")));
             Stack(dialog, new[] { "DefaultTerminalBox", "DefaultTerminalNote", "OpenFoldersBox", "OpenFoldersNote",
-                "ConfirmFolderDeleteBox", "ShowShortcutsBox" });
+                "ConfirmFolderDeleteBox", "ShowShortcutsBox", "KillerIconsBox" });
             Assert.Same(Named(dialog, "BehaviorRows").ElementsAfterSelf().First(), Named(dialog, "FolderColorRows"));
             Stack(dialog, new[] { "StartWithWindowsBox", "StartupUpdateCheckBox", "WhatsNewBox" });
             Stack(dialog, new[] { "TaskbarBox", "TaskbarNote", "TaskbarOptions" });

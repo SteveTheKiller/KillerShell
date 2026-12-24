@@ -7,7 +7,7 @@ namespace KillerShell.Services
     /// <summary>
     /// The color of the folder and file icons. Black is the art as it was drawn, and every other color has its own copy of
     /// each one beside it, named color_icon.png. scripts/make-folder-colors.py makes the folders, and the files were drawn
-    /// in their colors (DocumentIcons.cs). The 98SE theme keeps its own.
+    /// in their colors. The 98SE theme keeps its own, and Windows' icons have none (KillerIcons.cs).
     /// </summary>
     internal static class FolderColors
     {
@@ -21,8 +21,11 @@ namespace KillerShell.Services
             ("Blue", "#5B96EF", "#3570C9"), ("Purple", "#CF98F9", "#A972D3"), ("Magenta", "#FF68DF", "#EF42B9"),
         ];
 
-        internal static readonly HashSet<string> Icons = new(DocumentIcons.All, StringComparer.OrdinalIgnoreCase)
+        internal static readonly HashSet<string> Icons = new(StringComparer.OrdinalIgnoreCase)
         {
+            "text_document_icon", "markdown_document_icon", "settings_document_icon", "table_document_icon", "script_document_icon",
+            "html_document_icon", "pdf_document_icon", "book_document_icon", "scan_document_icon", "note_document_icon",
+            "database_document_icon", "calendar_document_icon",
             "folder_icon", "home_folder_icon", "desktop_folder_icon", "documents_folder_icon", "downloads_folder_icon",
             "pictures_folder_icon", "music_folder_icon", "videos_folder_icon", "favorites_folder_icon",
             "program_files_icon", "windows_folder_icon", "recents_icon", "search_results_icon",
