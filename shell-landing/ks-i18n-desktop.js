@@ -66,6 +66,41 @@
     I18N[l].index_title = t[l][0];
     I18N[l].tagline = t[l][1];
   });
+  // What the About page says about KillerPDF and KillerNotes, now that both run on three systems.
+  var a = {
+    "sl": ["Odprtokodni urejevalnik PDF za Windows, Linux in Android", "Odprtokodna šifrirana beležnica za Windows, Linux in Android"],
+    "vi": ["Trình chỉnh sửa PDF mã nguồn mở dành cho Windows, Linux và Android", "Sổ ghi chú mã nguồn mở có mã hóa dành cho Windows, Linux và Android"],
+    "hu": ["Nyílt forráskódú PDF-szerkesztő Windowshoz, Linuxhoz és Androidhoz", "Nyílt forráskódú, titkosított jegyzettömb Windowshoz, Linuxhoz és Androidhoz"],
+    "pl": ["Otwartoźródłowy edytor PDF dla Windows, Linuksa i Androida", "Otwartoźródłowy szyfrowany notatnik dla Windows, Linuksa i Androida"],
+    "es": ["Editor de PDF de código abierto para Windows, Linux y Android", "Bloc de notas cifrado de código abierto para Windows, Linux y Android"],
+    "de": ["Open-Source-PDF-Editor für Windows, Linux und Android", "Open-Source-Notizblock mit Verschlüsselung für Windows, Linux und Android"],
+    "fr": ["Éditeur PDF open source pour Windows, Linux et Android", "Bloc-notes chiffré open source pour Windows, Linux et Android"],
+    "tr": ["Windows, Linux ve Android için açık kaynaklı PDF düzenleyici", "Windows, Linux ve Android için açık kaynaklı şifreli not defteri"],
+    "zh-cn": ["Windows、Linux 和 Android 上的开源 PDF 编辑器", "Windows、Linux 和 Android 上的开源加密记事本"],
+    "zh": ["Windows、Linux 和 Android 上的開源 PDF 編輯器", "Windows、Linux 和 Android 上的開源加密記事本"],
+    "cs": ["Open-source PDF editor pro Windows, Linux a Android", "Open-source šifrovaný poznámkový blok pro Windows, Linux a Android"],
+    "ja": ["Windows、Linux、Android 向けオープンソース PDF エディター", "Windows、Linux、Android 向けオープンソース暗号化メモ帳"],
+    "bn": ["Windows, Linux ও Android-এর জন্য ওপেন সোর্স PDF সম্পাদক", "Windows, Linux ও Android-এর জন্য ওপেন সোর্স এনক্রিপ্টেড নোটপ্যাড"],
+    "it": ["Editor PDF open source per Windows, Linux e Android", "Blocco note cifrato open source per Windows, Linux e Android"],
+    "ru": ["Редактор PDF с открытым исходным кодом для Windows, Linux и Android", "Зашифрованный блокнот с открытым исходным кодом для Windows, Linux и Android"],
+    "kk": ["Windows, Linux және Android үшін ашық бастапқы кодты PDF өңдегіші", "Windows, Linux және Android үшін ашық бастапқы кодты шифрланған блокнот"],
+    "uk": ["PDF-редактор із відкритим кодом для Windows, Linux і Android", "Зашифрований блокнот із відкритим кодом для Windows, Linux і Android"],
+    "nb": ["PDF-redigerer med åpen kildekode for Windows, Linux og Android", "Kryptert notisblokk med åpen kildekode for Windows, Linux og Android"],
+    "pt": ["Editor de PDF de código aberto para Windows, Linux e Android", "Bloco de notas criptografado de código aberto para Windows, Linux e Android"],
+    "sv": ["PDF-redigerare med öppen källkod för Windows, Linux och Android", "Krypterat anteckningsblock med öppen källkod för Windows, Linux och Android"],
+    "ko": ["Windows, Linux 및 Android용 오픈 소스 PDF 편집기", "Windows, Linux 및 Android용 오픈 소스 암호화 메모장"],
+    "ar": ["محرر PDF مفتوح المصدر لأنظمة Windows وLinux وAndroid", "دفتر ملاحظات مشفّر ومفتوح المصدر لأنظمة Windows وLinux وAndroid"],
+    "he": ["עורך PDF בקוד פתוח עבור Windows, Linux ו-Android", "פנקס מוצפן בקוד פתוח עבור Windows, Linux ו-Android"],
+    "fa": ["ویرایشگر PDF متن‌باز برای Windows، Linux و Android", "دفترچه یادداشت رمزگذاری‌شده و متن‌باز برای Windows، Linux و Android"],
+    "ur": ["Windows، Linux اور Android کے لیے اوپن سورس PDF ایڈیٹر", "Windows، Linux اور Android کے لیے اوپن سورس خفیہ کردہ نوٹ پیڈ"],
+    "hi": ["Windows, Linux और Android के लिए ओपन-सोर्स PDF एडिटर", "Windows, Linux और Android के लिए ओपन-सोर्स एन्क्रिप्टेड नोटपैड"],
+    "id": ["Editor PDF sumber terbuka untuk Windows, Linux, dan Android", "Buku catatan terenkripsi sumber terbuka untuk Windows, Linux, dan Android"]
+  };
+  Object.keys(a).forEach(function (l) {
+    if (!I18N[l]) return;
+    I18N[l].ak_3 = a[l][0];
+    I18N[l].ak_kn = a[l][1];
+  });
   Object.keys(u).forEach(function (l) {
     if (!I18N[l]) return;
     Object.keys(u[l]).forEach(function (k) { I18N[l][k] = u[l][k]; });
