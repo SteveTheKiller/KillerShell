@@ -38,12 +38,14 @@ namespace KillerShell.Services
         internal static string Handoff(string folder) => "--cwd " + Shell.MainWindow.QuoteToken(folder);
 
         /// <summary>True when an open KillerShell window took the folder, and this launch should end.</summary>
-        internal static bool TryHandOver(string folder)
+        internal static bool TryHandOver(string folder) => TryHandOverTab(Handoff(folder));
+
+        /// <summary>The same for any tab, named by its arguments. Waits for the windows' answers.</summary>
+        internal static bool TryHandOverTab(string args)
         {
             try
             {
                 using var me = Process.GetCurrentProcess();
-                string args = Handoff(folder);
                 // From the front of the screen back, so the window last used gets it. The taskbar and the desktop are
                 // KillerShell too, and turn it down.
                 foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id))

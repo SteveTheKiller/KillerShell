@@ -11,6 +11,9 @@ namespace KillerShell.Desktop
     /// A Store app has none.</summary>
     internal sealed record InstalledApp(string Id, string Name, string Target)
     {
+        /// <summary>For a saved PC or server, which the menu treats like an app (BarConnections.cs).</summary>
+        internal RemoteConnection? Connection { get; init; }
+
         private string Extension
         {
             get
@@ -86,8 +89,10 @@ namespace KillerShell.Desktop
                 .Concat(apps.Select(app =>
                 {
                     int used = recent.ToList().IndexOf(app.Id), full = app.IsProgram ? 100 : 60;
-                    return (Row: Row(app), Used: used < 0 ? -1 : MostRecent + 1 - used,
-                        Score: CommandSearch.Score(query, (app.Name, full), (app.IsProgramFile ? Path.GetFileNameWithoutExtension(app.Target) : "", 70)));
+                    return (Row: Row(app), Used: used < 0 ? -1 : recent.Count - used,
+                        // All of a connection together too, because each field has to have every word, as in "web fairview".
+                        Score: app.Connection is { } to ? CommandSearch.Score(query, (app.Name, full), (to.Place, 85), (to.Group, 70), (app.Name + " " + to.Group + " " + to.Place, 60))
+                            : CommandSearch.Score(query, (app.Name, full), (app.IsProgramFile ? Path.GetFileNameWithoutExtension(app.Target) : "", 70)));
                 }))
                 .Where(match => match.Score > 0)
                 .OrderByDescending(match => match.Used > 0 ? match.Score * 5 / 4 : match.Score).ThenByDescending(match => match.Used)   // what someone uses is likelier what they mean

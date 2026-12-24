@@ -370,6 +370,7 @@ public sealed class RemoteConnectionsTests
         {
             using var settings = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(root);
             settings.SetValue(RemoteConnections.Setting, "<connections/>");
+            settings.SetValue(RemoteConnections.RecentSetting, Guid.NewGuid().ToString("N"));
             settings.SetValue("Theme", "Dark");
             RemoteConnections.Forget(settings);
             Assert.Equal(["Theme"], settings.GetValueNames());

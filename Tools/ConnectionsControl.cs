@@ -273,8 +273,7 @@ namespace KillerShell.Tools
             var row = Called(new PcRow(entry.Kind == RemoteKind.Ssh ? SshGlyph : DesktopGlyph).Below(press), entry.Title);
             row.RowDefinitions[0].MinHeight = PcRow.High;   // also without a second line, so the buttons are level across a row
             row.Read = entry.Kind == RemoteKind.Ssh ? "SSH" : Loc("Str_Remote_Desktop");
-            // Of a file only its name, since a whole path would need more lines than the other tiles have.
-            string under = entry.File.Length > 0 ? entry.File.Substring(entry.File.LastIndexOf('\\') + 1) : entry.Place;
+            string under = entry.ShortPlace;
             if (_trouble?.Id == entry.Id) row.Warn(Loc(_trouble.Value.Key));
             else if (under != entry.Title) row.Under = BidiText.Isolate(under) ?? under;
             if (entry.File.Length > 0) row.Tip = entry.File;

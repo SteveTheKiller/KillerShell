@@ -125,7 +125,7 @@ namespace KillerShell.Desktop
 
         private void OpenSystemTools(Button button)
         {
-            string[] ids = ["processes", "performance", "storage", "pcsettings", "registry", "eventviewer"];
+            string[] ids = ["processes", "performance", "storage", "connections", "pcsettings", "registry", "eventviewer"];
             OpenTiles(button, "Str_TT_SystemTools", ids.Select(id => _tools.First(tool => tool.Id == id)));
         }
 

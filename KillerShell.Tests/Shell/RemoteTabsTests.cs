@@ -115,7 +115,7 @@ public static class RemoteTabsScenario
     private static readonly string Ssh = Path.Combine(Environment.SystemDirectory, "OpenSSH", "ssh.exe");
     private static readonly string Desktop = Path.Combine(Environment.SystemDirectory, "mstsc.exe");
 
-    private static string? _saved;
+    private static string? _saved, _recent;
     private static readonly List<(string Command, string Folder, Server Server)> Shells = [];
     private static readonly List<RemoteStart> Programs = [];
     private static MainWindow _window = null!;
@@ -131,11 +131,16 @@ public static class RemoteTabsScenario
             ThemeManager.GetSetting = key => key switch
             {
                 RemoteConnections.Setting => _saved,
+                RemoteConnections.RecentSetting => _recent,
                 "HomeFolder" => Path.GetTempPath(),
                 "RememberTabs" or "CheckForUpdatesOnStartup" or "CloseToTray" => "0",
                 _ => null,
             };
-            ThemeManager.SetSetting = (key, value) => { if (key == RemoteConnections.Setting) _saved = value; };
+            ThemeManager.SetSetting = (key, value) =>
+            {
+                if (key == RemoteConnections.Setting) _saved = value;
+                else if (key == RemoteConnections.RecentSetting) _recent = value;
+            };
             ThemeManager.Initialize();
             TerminalControl.Open = (command, folder, _, _) =>
             {
@@ -152,11 +157,11 @@ public static class RemoteTabsScenario
                 SshOpensInATabWithExactlyItsCommand, TheTabHasTheConnectionsNameUntilTheServerSetsATitle, TheServersFolderIsNotTakenForOneOfThisPc,
                 TheBarNamesTheServerAndLeavesFoldersAlone, EnterConnectsToWhatTheEntrySaysNow, ARemovedEntryIsNotConnectedAgain,
                 ARestoredTabWaitsAndAMovedOneConnects, OnlySavedSshEntriesOpenFromOutside, RemoteDesktopIsStartedOnItsOwn,
-                WhatCannotStartSaysWhy, ThePicturesStartNothing, TheListIsOneTabThatComesBack, TheListConnects,
+                WhatCannotStartSaysWhy, ThePicturesStartNothing, TheListIsOneTabThatComesBack, TheListConnects, WhatWasConnectedToIsRemembered,
             ];
             foreach (var one in cases)
             {
-                _saved = null;
+                _saved = _recent = null;
                 Shells.Clear();
                 Programs.Clear();
                 try { one(); }
@@ -330,6 +335,24 @@ public static class RemoteTabsScenario
         finally { MainWindow.StartProgram = Programs.Add; }
     }
 
+    // For the KillerShell menu. A tab that came back with its window counts once Enter connects it.
+    private static void WhatWasConnectedToIsRemembered()
+    {
+        string ssh = Save(Web), desktop = Save(new() { Address = "fairview-dc01" }), other = Save(new() { Address = "fairview-dc02" });
+        Handoff("--connection " + ssh, restoring: true);
+        Assert.Null(_recent);
+        Enter(Pane.Active!);
+        Assert.Null(_window.OpenConnection(desktop));
+        Assert.Equal([desktop, ssh], KillerShell.Desktop.LauncherList.Recent(_recent));
+
+        MainWindow.StartProgram = _ => throw new System.ComponentModel.Win32Exception(5);
+        try { Assert.Equal("Str_Remote_Failed", _window.OpenConnection(other)); }
+        finally { MainWindow.StartProgram = Programs.Add; }
+        Assert.Equal([desktop, ssh], KillerShell.Desktop.LauncherList.Recent(_recent));
+        Assert.Null(_window.OpenConnection(ssh));
+        Assert.Equal([ssh, desktop], KillerShell.Desktop.LauncherList.Recent(_recent));
+    }
+
     private static void ThePicturesStartNothing()
     {
         int tabs = Pane.Tabs.Count;
@@ -338,6 +361,7 @@ public static class RemoteTabsScenario
         {
             foreach (var entry in RemoteConnections.Shared.Load()) Assert.Null(_window.OpenConnection(entry.Id));
             Assert.Equal((tabs, 0, 0), (Pane.Tabs.Count, Shells.Count, Programs.Count));
+            Assert.Null(_recent);
         }
         finally { MainWindow.DemoMode = false; }
     }

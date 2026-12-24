@@ -45,6 +45,7 @@ namespace KillerShell.Desktop
         private readonly StackPanel _right = new();
         private readonly StackPanel _buttons = new() { Orientation = Orientation.Horizontal };
         private IReadOnlyList<LauncherTool> _tools = [];
+        private IReadOnlyList<InstalledApp> _connections = [];
         private IntPtr _before;
         private double _scale = 1;
 
@@ -100,7 +101,7 @@ namespace KillerShell.Desktop
             };
             _list.PreviewMouseRightButtonUp += (_, e) =>
             {
-                if (RowUnder(e.OriginalSource) is not { Row.App: { } app }) return;
+                if (RowUnder(e.OriginalSource) is not { Row.App: { Connection: null } app }) return;
                 OpenCard(app, _list, keyboard: false, default);
                 e.Handled = true;
             };
@@ -291,14 +292,21 @@ namespace KillerShell.Desktop
         private void Prepare(DesktopNative.Rect screen, bool center)
         {
             _before = DesktopNative.GetForegroundWindow();
-            _center = center;
-            _allApps = false;
             _apps.Refresh();
-            _tools = Tools();
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
             _scale = DesktopNative.ScaleOf(_handle);
             DwmChrome.SetRoundedCorners(this, Radius > 0);
+            Fill(screen, center);
+        }
+
+        /// <summary>Fills the menu for a screen, for its middle or beside its bar.</summary>
+        internal void Fill(DesktopNative.Rect screen, bool center)
+        {
+            _screen = screen;
+            _center = center;
+            _allApps = false;
+            _tools = Tools();
             ShowPanes();
             Fill();
         }
@@ -364,6 +372,7 @@ namespace KillerShell.Desktop
             if (_saved(WinKeys.RunSetting) == "1") run.ToolTip += " (Win+R)";
             _buttons.Children.Add(run);
             _buttons.Children.Add(TopButton("LauncherPower", 0xE7E8, "Str_Launcher_Power", OpenPower));
+            _connections = BarConnections.All(_saved);
             FillRail();
             ShowTiles();
             if (_box.Text.Length == 0) ShowRows();
@@ -375,7 +384,7 @@ namespace KillerShell.Desktop
         private void ShowRows()
         {
             string query = _box.Text;
-            var recent = LauncherList.Recent(_saved(LauncherList.RecentSetting));
+            IReadOnlyList<string> recent = [.. LauncherList.Recent(_saved(LauncherList.RecentSetting)), .. BarConnections.Recent(_saved)];
             bool searching = !string.IsNullOrWhiteSpace(query);
             StopSeeking();
             if (_center)
@@ -385,7 +394,7 @@ namespace KillerShell.Desktop
                 Refit();
                 return;
             }
-            var rows = searching ? LauncherList.Find(query, _apps.Now, _tools, recent).ToList()
+            var rows = searching ? LauncherList.Find(query, Findable, _tools, recent).ToList()
                 : LauncherList.All(_apps.Now, recent, Text("Str_Launcher_Recent")).ToList();
             // Anything else may be a file, a folder or an address, which is what the Run box is for.
             if (searching && rows.Count == 0) rows.Add(KillerSearch.RunRow(Text("Str_Run_Tile"), query));
@@ -393,6 +402,9 @@ namespace KillerShell.Desktop
             if (rows.Count > 0) _list.ScrollIntoView(_list.Items[0]);
             if (searching) Select(0);
         }
+
+        /// <summary>What typing finds besides the tools. The list of all apps leaves the connections out.</summary>
+        private IReadOnlyList<InstalledApp> Findable => [.. _apps.Now, .. _connections];
 
         /// <summary>The next row that isn't a heading, counted from here in the way the step goes.</summary>
         private void Select(int index, int step = 1)
@@ -429,7 +441,7 @@ namespace KillerShell.Desktop
                 case Key.Enter:
                     if (_list.SelectedItem is Line line) Open(line.Row, Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift));
                     return true;
-                case Key.Apps when _list.SelectedItem is Line { Row.App: { } app }:
+                case Key.Apps when _list.SelectedItem is Line { Row.App: { Connection: null } app }:
                     var place = (_list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement)?.TranslatePoint(new Point(40, 24), _list) ?? new Point();
                     OpenCard(app, _list, keyboard: true, new Rect(place, new Size(0, 0)));
                     return true;
@@ -478,9 +490,11 @@ namespace KillerShell.Desktop
 
         private void FindIcon(InstalledApp app, int size, Action<ImageSource?> show)
         {
-            var key = (app.Id, (int)Math.Round(size * _scale));
+            // A connection has the icon of what it opens in.
+            string target = app.Connection is { } to ? RemoteConnections.Program(to.Kind) : app.Target;
+            var key = (app.Connection == null ? app.Id : target, (int)Math.Round(size * _scale));
             if (_found.TryGetValue(key, out var known)) { show(known); return; }
-            _icons.Ask(IntPtr.Zero, new TaskApp(app.Id, app.Name, app.Target), key.Item2, icon => Dispatcher.BeginInvoke(new Action(() => show(_found[key] = icon))));
+            _icons.Ask(IntPtr.Zero, new TaskApp(app.Id, app.Name, target), key.Item2, icon => Dispatcher.BeginInvoke(new Action(() => show(_found[key] = icon))));
         }
 
         // ── The tiles ───────────────────────────────────────────────────────────────────────────
@@ -503,13 +517,8 @@ namespace KillerShell.Desktop
             else
                 pinned.Children.Add(Grid(pins.Select(app => AppTile("LauncherPin", app))));
             if (_center) ShowFileTiles();
-            if (family.Count > 0)
-            {
-                _right.Children.Add(Heading("Killer Tools"));
-                var others = Grid(family.Select(app => AppTile("LauncherKiller", app)));
-                if (_center) others.Columns = Math.Max(family.Count, _shares.Sum());   // one row, under the columns above it
-                _right.Children.Add(others);
-            }
+            var connections = BarConnections.Recent(_saved).Select(id => _connections.FirstOrDefault(app => app.Id == id)).OfType<InstalledApp>();
+            ShowGroupsBelow([.. _center ? connections : connections.Take(3)], family);   // beside the bar the pane holds three across
             if (_center)
             {
                 Refit();
@@ -520,9 +529,46 @@ namespace KillerShell.Desktop
                 .Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))))));
         }
 
+        /// <summary>The connections used last and the other Killer apps, each in one row under the rest. In the middle of the screen
+        /// they stand side by side where both fit into it, under the columns above them.</summary>
+        private void ShowGroupsBelow(IReadOnlyList<InstalledApp> connections, IReadOnlyList<InstalledApp> family)
+        {
+            (string Heading, IReadOnlyList<Button> Tiles)[] groups =
+                [("Str_TabTitle_Connections", [.. connections.Select(app => AppTile("LauncherConnection", app))]), ("Killer Tools", [.. family.Select(app => AppTile("LauncherKiller", app))])];
+            groups = [.. groups.Where(group => group.Tiles.Count > 0)];
+            if (!_center)
+            {
+                foreach (var (heading, tiles) in groups) { _right.Children.Add(Heading(heading)); _right.Children.Add(Grid(tiles)); }
+                return;
+            }
+            int above = _shares.Sum();
+            int[] needed = [.. groups.Select(group => Math.Max(group.Tiles.Count, HeadingTiles(group.Heading)))];
+            bool together = needed.Sum() <= Math.Max(above, KillerSearch.Narrowest);
+            var rows = new Grid();
+            for (int i = 0; i < groups.Length; i++)
+            {
+                bool last = i == groups.Length - 1;
+                int wide = !together ? Math.Max(needed[i], above) : last ? Math.Max(needed.Sum(), above) - needed.Take(i).Sum() : needed[i];
+                var tiles = Grid(groups[i].Tiles);
+                tiles.Columns = wide;
+                var group = new StackPanel { Children = { Heading(groups[i].Heading), tiles } };
+                if (together) rows.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(wide, GridUnitType.Star) });
+                else rows.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                System.Windows.Controls.Grid.SetColumn(group, together ? i : 0);
+                System.Windows.Controls.Grid.SetRow(group, together ? 0 : i);
+                rows.Children.Add(group);
+            }
+            _right.Children.Add(rows);
+        }
+
         private Button AppTile(string id, InstalledApp app)
         {
             var tile = PictureTile(id, app.Name, picture => FindIcon(app, TileIcon, icon => picture.Source = icon), () => Open(new LauncherRow(app.Name, app)));
+            if (app.Connection is { } to)
+            {
+                tile.ToolTip = to.Place;
+                return tile;
+            }
             tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
             tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
             tile.PreviewMouseMove += (_, e) => DragOut(e);
@@ -545,7 +591,7 @@ namespace KillerShell.Desktop
         /// file into anything else that takes one.</summary>
         private void DragOut(MouseEventArgs e)
         {
-            if (_pressedApp is not { } app || e.LeftButton != MouseButtonState.Pressed || _dragged) return;
+            if (_pressedApp is not { Connection: null } app || e.LeftButton != MouseButtonState.Pressed || _dragged) return;
             var at = e.GetPosition(this);
             if (Math.Abs(at.X - _pressedAt.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(at.Y - _pressedAt.Y) < SystemParameters.MinimumVerticalDragDistance) return;
             _dragged = true;
@@ -653,7 +699,9 @@ namespace KillerShell.Desktop
         private void Open(LauncherRow row, bool asAdministrator = false)
         {
             if (row.Tool?.Id == KillerSearch.Sum) { CopyAnswer(row.Tool.Arguments); return; }
+            if (row.App?.Connection is { } to && BarConnections.Open(_saved, _save, to.Id, _handle) is { } why) { Refuse(row.Name, why); return; }
             Dismiss(giveBack: false);
+            if (row.App?.Connection != null) return;
             if (row.File.Length > 0) TaskCard.OpenFile(row.File);
             else if (row.Tool?.Id.StartsWith(KillerSearch.Power, StringComparison.Ordinal) == true)
                 Power.Do((PowerAction)Enum.Parse(typeof(PowerAction), row.Tool.Id.Substring(KillerSearch.Power.Length)));
@@ -666,6 +714,14 @@ namespace KillerShell.Desktop
             else if (row.Tool?.Id == "run") ShowRun(row.Tool.Arguments);
             else if (row.Tool?.Id == "start") DesktopNative.PressWindowsKey();
             else if (row.Tool is { } tool) BarMenu.Start("--new-window " + tool.Arguments);
+        }
+
+        /// <summary>The menu stays, and a card on what was pressed says why it didn't open.</summary>
+        private void Refuse(string name, string why)
+        {
+            var over = Keyboard.FocusedElement is Button tile && _right.IsAncestorOf(tile) ? tile
+                : _list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement ?? _box;
+            CardBuilder.Open(BarConnections.Refused(name, why, () => OpenTool("connections")), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
         }
 
         private RunDialog? _run;
@@ -703,6 +759,7 @@ namespace KillerShell.Desktop
                 Tool("processes", 0xE8FD, "--processes", "Str_TabTitle_Processes"),
                 Tool("performance", 0xE9D9, "--performance"),
                 Tool("storage", 0xEDA2, "--storage"),
+                Tool("connections", 0xE8AF, "--connections"),
                 Tool("pcsettings", 0xE7F4, Shell.MainWindow.PcSettingsFlag),
                 Tool("registry", 0xE74C, "--registry"),
                 Tool("eventviewer", 0xE81C, "--eventviewer"),

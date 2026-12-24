@@ -45,11 +45,25 @@ namespace KillerShell.Shell
                 return null;
             }
 
-            var room = Screen.FromHandle(new WindowInteropHelper(this).Handle).WorkingArea;
+            string? failed = StartDesktop(connections, id, new WindowInteropHelper(this).Handle);
+            if (failed == null) RememberConnection(id, ThemeManager.GetSetting, ThemeManager.SetSetting);
+            return failed;
+        }
+
+        /// <summary>Starts Remote Desktop for a saved entry. The taskbar's process does it with this too (Desktop/BarConnections.cs).</summary>
+        /// <param name="window">Its screen is the one that a Remote Desktop in a window has to fit on.</param>
+        /// <returns>The key of the text that says why it couldn't, or null.</returns>
+        internal static string? StartDesktop(RemoteConnections connections, string id, IntPtr window)
+        {
+            var room = Screen.FromHandle(window).WorkingArea;
             if (connections.Command(id, room.Width, room.Height) is not { } start) return "Str_Remote_Unusable";
             try { StartProgram(start); return null; }
             catch (Win32Exception) { return "Str_Remote_Failed"; }
         }
+
+        /// <summary>Puts a connection first among the ones used last, which the KillerShell menu shows.</summary>
+        internal static void RememberConnection(string id, Func<string, string?> saved, Action<string, string> save)
+            => save(RemoteConnections.RecentSetting, Desktop.LauncherList.Remember(saved(RemoteConnections.RecentSetting), id));
 
         /// <summary>What follows "--connection" in a command line, or null when it isn't there.</summary>
         private static string? ConnectionIn(IReadOnlyList<string> args)
@@ -87,6 +101,7 @@ namespace KillerShell.Shell
             tab.TabGlyph = tab.LaunchProfile.Glyph;
             tab.Title = entry!.Title;
             SyncTerminalBar(tab);   // TerminalBar.cs
+            RememberConnection(id, ThemeManager.GetSetting, ThemeManager.SetSetting);
             term.Start("\"" + start.Program + "\" " + start.Arguments, HomeFolder);
         }
 

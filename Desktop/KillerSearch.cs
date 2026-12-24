@@ -16,6 +16,9 @@ namespace KillerShell.Desktop
 
         internal const string Sum = "sum", Power = "power:", PagePrefix = "pc:";
 
+        /// <summary>How many tiles across the narrowest menu holds.</summary>
+        internal const int Narrowest = 6;
+
         /// <summary>The Windows settings as tools, each opening Settings on its page. KillerShell's own are left to its Settings tool.</summary>
         internal static IEnumerable<LauncherTool> Pages(Func<string, string> name, Func<string, string>? english = null)
             => Tools.SettingsMap.Parts.Where(part => !part.Own).Select(part => new LauncherTool(PagePrefix + part.Id, name(part.NameKey), (english ?? name)(part.NameKey), part.Words, part.Glyph,
@@ -61,7 +64,6 @@ namespace KillerShell.Desktop
         /// so one with little in it leaves its room to the others. None is narrower than its heading needs (least).</summary>
         internal static int[] Share(IReadOnlyList<int> tiles, IReadOnlyList<int> least, int across)
         {
-            const int oneRow = 6;   // as many as the narrowest menu holds; more make a long strip of a single row
             static int Rows(int many, int wide) => (many + wide - 1) / wide;
             int equal = Math.Max(1, across / tiles.Count);
             int[] shares = [.. tiles.Select(_ => equal)];
@@ -69,7 +71,7 @@ namespace KillerShell.Desktop
             for (int rows = 1; rows <= tiles.Max(); rows++)
             {
                 int[] needed = [.. tiles.Zip(least, (many, fewest) => Math.Max(fewest, Rows(many, rows)))];
-                if (needed.Sum() <= (rows == 1 ? Math.Min(across, oneRow) : across)) return needed;
+                if (needed.Sum() <= (rows == 1 ? Math.Min(across, Narrowest) : across)) return needed;   // more make a long strip of a single row
             }
             return shares;
         }

@@ -55,14 +55,13 @@ namespace KillerShell.Desktop
 
         private void OpenCenter(DesktopNative.Rect screen)
         {
-            _screen = screen;
             Prepare(screen, center: true);
             Appear(_home = AroundTiles(), screen, BarEdge.Bottom);
             LookForRecentFiles();
         }
 
         /// <summary>The place in the middle of the screen that just holds the tiles.</summary>
-        private DesktopNative.Rect AroundTiles()
+        internal DesktopNative.Rect AroundTiles()
         {
             _root.Margin = new Thickness(0);
             _root.Measure(new Size(KillerSearch.Place(_screen, _scale, 0, _most).Width / _scale, double.PositiveInfinity));
@@ -108,7 +107,7 @@ namespace KillerShell.Desktop
 
         private void ShowCenterRows(string typed, IReadOnlyList<string> recent, bool searching)
         {
-            _rows = searching ? [.. KillerSearch.Find(typed, _apps.Now, [.. _tools, .. KillerSearch.Pages(Text, Shell.MainWindow.EnglishText)], Commands(), recent, Text("Str_Run_Tile"), CultureInfo.CurrentCulture).Select(Explained)]
+            _rows = searching ? [.. KillerSearch.Find(typed, Findable, [.. _tools, .. KillerSearch.Pages(Text, Shell.MainWindow.EnglishText)], Commands(), recent, Text("Str_Run_Tile"), CultureInfo.CurrentCulture).Select(Explained)]
                 : _allApps ? LauncherList.All(_apps.Now, recent, Text("Str_Launcher_Recent")) : [];
             _list.ItemsSource = _rows.Select(row => new Line(this, row)).ToList();
             if (_rows.Count > 0) _list.ScrollIntoView(_list.Items[0]);
@@ -117,9 +116,10 @@ namespace KillerShell.Desktop
             if (_sources.Files != null) _seek.Start();
         }
 
-        /// <summary>A sum's row says what Enter does with it, and a settings page where it is.</summary>
+        /// <summary>A sum's row says what Enter does with it, a settings page where it is, and a connection where it goes.</summary>
         private static LauncherRow Explained(LauncherRow row)
-            => row.Tool?.Id == KillerSearch.Sum ? row with { Detail = Text("Str_Ctx_Copy") }
+            => row.App?.Connection is { } to ? to.ShortPlace == row.Name ? row : row with { Detail = to.ShortPlace }
+                : row.Tool?.Id == KillerSearch.Sum ? row with { Detail = Text("Str_Ctx_Copy") }
                 : row.Tool?.Id.StartsWith(KillerSearch.PagePrefix, StringComparison.Ordinal) == true ? row with { Detail = Text("Str_Sys_Settings") } : row;
 
         private static LauncherTool[] Commands()

@@ -61,6 +61,9 @@ namespace KillerShell.Services
         /// <summary>Where it goes, for the eye: its file, or user@address:port with the parts that were filled in.</summary>
         public string Place => File.Length > 0 ? File : (Kind == RemoteKind.Ssh && User.Length > 0 ? User + "@" : string.Empty)
             + (Port <= 0 ? Address : (Address.IndexOf(':') >= 0 ? "[" + Address + "]" : Address) + ":" + Port.ToString(CultureInfo.InvariantCulture));
+
+        /// <summary>The same in few words: of a file only its name, since a whole path is too long for a tile or a row.</summary>
+        public string ShortPlace => File.Substring(File.LastIndexOf('\\') + 1) is { Length: > 0 } file ? file : Place;
     }
 
     /// <summary>A program by its full path, and all of its arguments.</summary>
@@ -69,7 +72,8 @@ namespace KillerShell.Services
     /// <remarks>Every KillerShell window is a process of its own, so nothing is kept here: each call reads the list again.</remarks>
     internal sealed class RemoteConnections(Func<string?> read, Action<string> write, bool madeUp = false)
     {
-        internal const string Setting = "RemoteConnections";
+        /// <summary>The numbers of the ones connected to last are saved apart from the list, so connecting never writes the list.</summary>
+        internal const string Setting = "RemoteConnections", RecentSetting = "RemoteRecent";
         internal const string Ending = ".rdp";
         internal const int LongestText = 100, LongestAddress = 253, LongestUser = 104, LongestFile = 259;
 
@@ -321,7 +325,11 @@ namespace KillerShell.Services
 
         /// <summary>Removes the list of this account. Uninstalling a copy for all users leaves its other settings, and what other
         /// accounts have.</summary>
-        internal static void Forget(RegistryKey? settings) => settings?.DeleteValue(Setting, throwOnMissingValue: false);
+        internal static void Forget(RegistryKey? settings)
+        {
+            settings?.DeleteValue(Setting, throwOnMissingValue: false);
+            settings?.DeleteValue(RecentSetting, throwOnMissingValue: false);
+        }
 
         // ═══════════════════════════════════════════════════════════
         //  DEMO
