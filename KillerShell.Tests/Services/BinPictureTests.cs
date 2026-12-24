@@ -134,30 +134,56 @@ public static class BinNewsScenario
         var began = DateTime.UtcNow;
         try
         {
-            using var news = new WindowsBin();
-            int heard = 0;
-            news.Heard += () => heard++;
+            CountedBin counted = null!;
+            BinState.Follow(() => counted = new CountedBin(new WindowsBin()));
             Views.Pump(3000);
-            int atRest = heard;
+
+            // Asking Windows must not be news itself, or KillerShell would go on asking forever.
+            int before = counted.Asked;
+            Views.Pump(6000);
+            int atRest = counted.Asked - before;
 
             System.IO.File.WriteAllText(file, "made up");
+            before = counted.Asked;
             Assert.Empty(FileOps.Recycle([file], silent: true).Failed);
             Views.Pump(3000);
-            int filled = heard;
-            Assert.True(news.IsFull());
+            int filled = counted.Asked - before;
+            bool full = BinState.IsFull;
 
             var bin = new RecycleBin();
+            before = counted.Asked;
             Assert.Empty(bin.Delete([Assert.IsType<BinItem>(RecycleBin.Find(bin.List(), file, began))]).Failed);
             Views.Pump(3000);
-            string counts = $"at rest {atRest}, after a file went in {filled - atRest}, after it was deleted for good {heard - filled}";
-            Console.WriteLine(counts);
-            Assert.True(filled > atRest && heard > filled, counts);
+            int emptied = counted.Asked - before;
+            Assert.True(atRest == 0 && filled > 0 && full && emptied > 0,
+                $"Looks at rest {atRest}, after a file went in {filled} (full: {full}), after it was deleted for good {emptied}. Notices: {counted.Told}.");
+            Assert.Equal(bin.List().Count > 0, BinState.IsFull);
         }
         finally
         {
+            BinState.Stop();
             System.IO.File.Delete(file);
             app.Shutdown();
         }
+    }
+
+    /// <summary>Windows' own bin, with a count of the notices and of the looks.</summary>
+    private sealed class CountedBin : IBinNews
+    {
+        private readonly IBinNews _bin;
+        private int _asked;
+
+        internal CountedBin(IBinNews bin)
+        {
+            _bin = bin;
+            bin.Heard += () => { Told++; Heard?.Invoke(); };
+        }
+
+        internal int Asked => _asked;
+        internal int Told { get; private set; }
+        public event Action? Heard;
+        public bool? IsFull() { System.Threading.Interlocked.Increment(ref _asked); return _bin.IsFull(); }
+        public void Dispose() => _bin.Dispose();
     }
 }
 
