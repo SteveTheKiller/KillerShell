@@ -482,6 +482,8 @@ html[data-theme="light"] .tech-sec h3 { text-shadow: none; }
 .tech-sec a { color: var(--accent); font-weight: 600; }
 .codeblock { background: var(--panel); border: 1px solid var(--pane-border); border-left: 2px solid var(--accent); border-radius: 7px; padding: 13px 16px; margin: 10px 0 14px; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.7; color: var(--text); white-space: pre-wrap; overflow-x: auto; }
 .codeblock .cm { color: var(--muted); }
+/* A long command scrolls in its own box, or it makes the whole page wider than a phone. */
+.acc-body-inner pre { overflow-x: auto; }
 .diagram { margin: 20px 0 6px; padding: 14px 16px; border: 1px solid var(--pane-border); border-radius: 10px; background: var(--modal); }
 /* Technical cards match the app's textured context-menu surface. */
 .codeblock, .cli-demo, .diagram { background: var(--modal) var(--grain-img) repeat; background-size: 256px 256px; }
