@@ -113,7 +113,7 @@ public static class ListNamesScenario
         {
             if (LocaleManager.Current != locale) { LocaleManager.Apply(locale); fixture.Window.RelocalizeDynamicUi(); }
             if (ThemeManager.Current != theme) ThemeManager.Apply(theme);
-            dialog.OpenWindowsPage(page);
+            dialog.Open(page);
             Views.Pump(250);   // it is read in the background
             foreach (var text in MenuBarTabBlendScenario.Descendants<TextBlock>(dialog.Settings.Page)) text.InvalidateMeasure();   // or words keep the width of the last scaling
             dialog.UpdateLayout();

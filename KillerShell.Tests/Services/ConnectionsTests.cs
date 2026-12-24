@@ -31,6 +31,16 @@ public sealed class ConnectionsTests
         Assert.Equal(["Home", "Between PCs"], Connections.Sorted([inside, home]).Select(one => one.Name));
     }
 
+    /// <summary>A switch for virtual machines isn't what someone looks for, except when the PC itself goes online through it.</summary>
+    [Fact]
+    public void AVirtualConnectionComesAfterTheRealOnes()
+    {
+        Connection machines = new("a", "vEthernet", 0, "172.20.0.1", "", "", "", "", Virtual: true), inside = new("b", "Between PCs", 0, "10.0.0.1", "", "", "", ""),
+            home = new("c", "Home", 0, "192.168.1.20", "", "192.168.1.1", "", ""), vpn = new("d", "VPN", 0, "10.8.0.2", "", "10.8.0.1", "", "", Virtual: true);
+        Assert.Equal(["Home", "VPN", "Between PCs", "vEthernet"], Connections.Sorted([machines, vpn, inside, home]).Select(one => one.Name));
+        Assert.Equal(["VPN", "Between PCs"], Connections.Sorted([inside, vpn]).Select(one => one.Name));
+    }
+
     private static readonly Ipv4Setup Automatic = new(7, true, "192.168.1.20", "255.255.255.0", "192.168.1.1", true, "192.168.1.1", "");
 
     [Theory]

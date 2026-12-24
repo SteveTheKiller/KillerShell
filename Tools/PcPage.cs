@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Media;
@@ -23,6 +24,32 @@ namespace KillerShell.Tools
 
         /// <summary>True for a page that takes the whole room and scrolls by itself, as a table does.</summary>
         internal virtual bool Fills => false;
+
+        /// <summary>True for a page made of <see cref="Card"/> and <see cref="PcRow"/>, which has 8 around it.</summary>
+        internal virtual bool Rows => false;
+
+        /// <summary>What Windows last said, or null before the first answer: false when the PC has no hardware for this page, which
+        /// then isn't shown among an entry's others.</summary>
+        internal bool? Present { get; private set; }
+
+        /// <summary>This page has what the PC uses right now, so it goes above the others of its entry.</summary>
+        internal bool InUse { get; private set; }
+
+        /// <summary><see cref="Present"/> or <see cref="InUse"/> changed.</summary>
+        internal event Action? Moved;
+
+        protected void Stands(bool present, bool inUse)
+        {
+            if (Present == present && InUse == inUse) return;
+            (Present, InUse) = (present, inUse);
+            Moved?.Invoke();
+        }
+
+        /// <summary>False for a page that has to ask Windows before it knows whether the PC has any of it.</summary>
+        internal virtual bool AlwaysThere => true;
+
+        /// <summary>Windows has answered at least once, so what is hidden now is hidden for good reason.</summary>
+        internal bool Answered { get; private set; }
 
         /// <summary>Puts a message on the status line, by its resource key.</summary>
         internal Action<string> Report { get; set; } = _ => { };
@@ -56,7 +83,12 @@ namespace KillerShell.Tools
                     // A service that throws is a refusal, not a reason to take the shell down with it.
                     // The crash log still gets the details.
                     App.WriteCrashLog("pc settings", ex);
-                    Dispatcher.BeginInvoke(new Action(() => { if (!Closed) Told(false); }));
+                    Dispatcher.BeginInvoke(new Action(() =>
+                    {
+                        if (Closed) return;
+                        if (turn == _latest) Rest();
+                        Told(false);
+                    }));
                     return;
                 }
                 Dispatcher.BeginInvoke(new Action(() =>
@@ -64,9 +96,11 @@ namespace KillerShell.Tools
                     if (Closed) return;
                     Told(done);
                     if (turn != _latest) return;   // a later change is still on its way
+                    Rest();
                     _filling = true;
                     try { show(state); }
                     finally { _filling = false; }
+                    Answered = true;
                 }));
             }, TaskScheduler.Default);
         }
@@ -220,6 +254,19 @@ namespace KillerShell.Tools
             card.Style = style;
         }
 
+        /// <summary>A picture from the icon font. What it says is always there in words too, so a screen reader passes it by.</summary>
+        /// <param name="brush">Null for the color of the text it stands in, as in a button.</param>
+        internal static TextBlock Icon(int glyph, double size = 16, string? brush = "TextBrush")
+        {
+            var icon = new KillerFamily.Accessibility.Glyph
+            {
+                Text = ((char)glyph).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = size, Width = size + 2,
+                TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0),
+            };
+            if (brush != null) icon.SetResourceReference(TextBlock.ForegroundProperty, brush);
+            return icon;
+        }
+
         protected static TextBlock Heading(string key)
         {
             var heading = NamedHeading("");
@@ -325,11 +372,121 @@ namespace KillerShell.Tools
             return button;
         }
 
+        /// <summary>The same with a glyph before the word, which a ring takes the place of while what was pressed is going on
+        /// (<see cref="Busy"/>). A press in that time does nothing.</summary>
+        protected static Button Action(string id, string key, int glyph, Action click)
+        {
+            var mark = new BusyGlyph(glyph, 12, null) { Margin = new Thickness(0, 0, 6, 0) };
+            var word = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
+            word.SetResourceReference(TextBlock.TextProperty, key);
+            var button = Action(id, key, () => { if (mark.Tag == null) click(); });
+            button.Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { mark, word } };
+            button.SetResourceReference(AutomationProperties.NameProperty, key);
+            return button;
+        }
+
+        /// <summary>Shows on a button that what it does is going on, or no longer is.</summary>
+        protected static void Busy(Button pressed, bool busy)
+        {
+            var mark = (BusyGlyph)((Panel)pressed.Content).Children[0];
+            mark.Tag = busy ? pressed : null;
+            mark.Busy(busy);
+        }
+
+        // What was pressed and waits for Windows, until it answers.
+        private readonly List<Button> _busy = [];
+
+        /// <summary>The same until the work this starts is done, however that ends.</summary>
+        protected void BusyUntilDone(Button pressed)
+        {
+            Busy(pressed, true);
+            _busy.Add(pressed);
+        }
+
+        private void Rest()
+        {
+            foreach (var button in _busy) Busy(button, false);
+            _busy.Clear();
+        }
+
+        private readonly TextBlock _said = new() { Width = 0, Height = 0, Opacity = 0, IsHitTestVisible = false };
+
+        /// <summary>Reads something out for a screen reader: that work starts, and how it ended.</summary>
+        protected void Say(string words)
+        {
+            if (_said.Parent == null)
+            {
+                AutomationProperties.SetLiveSetting(_said, AutomationLiveSetting.Polite);
+                Children.Add(_said);
+            }
+            AutomationProperties.SetName(_said, words);
+            (UIElementAutomationPeer.FromElement(_said) ?? UIElementAutomationPeer.CreatePeerForElement(_said))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+
+        /// <summary>A card of rows that stand right under each other (<see cref="PcRow"/>).</summary>
+        protected static Border Card(params UIElement[] rows)
+        {
+            var body = new StackPanel();
+            foreach (var row in rows) body.Children.Add(row);
+            var card = ToolTabChrome.Card(body, new Thickness(8));
+            card.Margin = new Thickness(0, 0, 0, 4);
+            ReadableOn98(card);
+            return card;
+        }
+
+        /// <summary>Takes a card's frame away while only its switch is left on it, which then stays where it is.</summary>
+        protected static void Bare(Border card, bool bare)
+        {
+            ((Grid)card.Child).Children[0].Visibility = Shown(!bare);
+            if (bare) { card.Background = card.BorderBrush = Brushes.Transparent; return; }
+            card.ClearValue(Border.BackgroundProperty);
+            card.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+        }
+
+        /// <summary>The title over a card, with the button for all that is on it at the far end.</summary>
+        protected static DockPanel Title(string key, Button? all = null)
+        {
+            var title = new DockPanel { Margin = new Thickness(0, 8, 0, 4) };
+            if (all != null)
+            {
+                DockPanel.SetDock(all, Dock.Right);
+                title.Children.Add(all);
+            }
+            var words = Heading(key);
+            words.Margin = new Thickness(1, 0, 12, 0);
+            words.VerticalAlignment = VerticalAlignment.Center;
+            title.Children.Add(words);
+            return title;
+        }
+
+        /// <summary>A switch as a row of its own, its box where the others have their glyph.</summary>
+        protected static CheckBox SwitchRow(string id, string key, Action<bool> chosen)
+        {
+            var check = Check(id, key, chosen);
+            check.MinHeight = PcRow.Low;
+            check.VerticalContentAlignment = VerticalAlignment.Center;
+            check.Margin = new Thickness(4, 0, 0, 0);   // its words line up with the other rows'
+            return check;
+        }
+
+        /// <summary>How something stands, as a small mark with its word.</summary>
+        protected static StackPanel Standing(int glyph, string brush, string key)
+        {
+            var word = new TextBlock { FontSize = 12, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
+            word.SetResourceReference(TextBlock.TextProperty, key);
+            word.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            var mark = Icon(glyph, 12, brush);
+            mark.Margin = new Thickness(0, 0, 4, 0);
+            return new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Children = { mark, word } };
+        }
+
         /// <summary>Opens a page of Windows Settings, for what KillerShell leaves to it. Tests put their own here.</summary>
         internal static Action<string> OpenWindows { get; set; } = page => ShellOpen.Open("ms-settings:" + page);
 
         /// <summary>A button to a page of Windows Settings.</summary>
         protected static Button WindowsButton(string id, string key, string page) => Action(id, key, () => OpenWindows(page));
+
+        protected static Button WindowsButton(string id, string key, int glyph, string page) => Action(id, key, glyph, () => OpenWindows(page));
 
         /// <summary>Asks before something that can't be taken back. Tests put their own here.</summary>
         internal static Func<Window?, string, string, bool> Confirm { get; set; } = (owner, question, button) =>

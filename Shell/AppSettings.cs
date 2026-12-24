@@ -10,10 +10,10 @@ using KillerShell.Features.About;
 using KillerShell.Services;
 
 // APP-OWNED: the Settings window (Controls/AppSettingsDialog.xaml), opened by Ctrl+, or the
-// gear under Theme on the rail. Its KillerShell tabs, filled here, hold every app-wide choice the
-// About card used to carry (Start with Windows, the startup update check, What's new, the default
-// terminal, open folders, the Recycle Bin question, shortcuts in menus, Clear all Data) and the file
-// associations card that used to hang off the theme menu. PcSettingsTabs.cs opens its Windows tabs.
+// gear under Theme on the rail. KillerShell's own parts of its pages, filled here, hold every app-wide
+// choice the About card used to carry (Start with Windows, the startup update check, What's new, the
+// default terminal, open folders, the Recycle Bin question, shortcuts in menus, Clear all Data) and the
+// file associations card that used to hang off the theme menu.
 namespace KillerShell.Shell
 {
     public partial class MainWindow : IAboutStartup, IAboutShell
@@ -30,10 +30,10 @@ namespace KillerShell.Shell
 
         private void SettingsButton_Click(object sender, RoutedEventArgs e) => ShowAppSettings();
 
-        /// <summary>Opens Settings on KillerShell's own tabs. With ":taskbar" after it, on that one.</summary>
+        /// <summary>Opens Settings. With a page's name after a colon, as in --settings:taskbar, on that page.</summary>
         internal const string AppSettingsFlag = "--settings", TaskbarSettingsTab = "taskbar";
 
-        /// <summary>The tab a command line asks for, "" for the first one, or null when it doesn't ask for KillerShell's settings.</summary>
+        /// <summary>The page a command line asks for, "" for the first one, or null when it doesn't ask for KillerShell's settings.</summary>
         internal static string? AppSettingsTab(string[] args)
             => args.Where(arg => string.Equals(arg, AppSettingsFlag, StringComparison.OrdinalIgnoreCase)
                     || arg.StartsWith(AppSettingsFlag + ":", StringComparison.OrdinalIgnoreCase))
@@ -44,9 +44,9 @@ namespace KillerShell.Shell
 
         internal void ShowAppSettings() => ShowAppSettings("");
 
-        /// <summary>Opens Settings on one of KillerShell's own tabs, or on the one last open in it.</summary>
-        internal void ShowAppSettings(string tab) => OpenSettings(dlg => dlg.OpenKillerShellTab(
-            string.Equals(tab, TaskbarSettingsTab, StringComparison.OrdinalIgnoreCase) ? dlg.TaskbarTab : null));
+        /// <summary>Opens Settings on the page a name stands for (Tools/SettingsMap.cs). Without one it stays where it is while it is
+        /// open, and starts on General otherwise.</summary>
+        internal void ShowAppSettings(string tab) => OpenSettings(dlg => dlg.Open(tab));
 
         /// <summary>The size someone gave the window by its edges. Without one it opens as big as its pages need.</summary>
         internal const string SettingsSizeSetting = "SettingsWindowSize";
@@ -60,7 +60,7 @@ namespace KillerShell.Shell
             dlg.SizedByHand = () => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
         }
 
-        /// <summary>Brings the Settings window up, or forward when it is open already, on the tab <paramref name="go"/> picks.</summary>
+        /// <summary>Brings the Settings window up, or forward when it is open already, on the page <paramref name="go"/> picks.</summary>
         private void OpenSettings(Action<AppSettingsDialog> go)
         {
             ThemeFlyout.IsOpen = false;

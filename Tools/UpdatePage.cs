@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
+using System.Windows.Automation.Peers;
 using System.Windows.Controls;
 using KillerShell.Desktop;
 using KillerShell.Services;
@@ -16,78 +17,90 @@ namespace KillerShell.Tools
         internal static Func<IUpdateStore> Store { get; set; } = () => new WindowsUpdates();
         internal static Action Restart { get; set; } = () => Power.Do(PowerAction.Restart);
 
-        private readonly TextBlock _status = new() { FontSize = 13, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 2, 0, 0) };
-        private readonly TextBlock _checked = new() { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 4, 0, 0) };
-        private readonly TextBlock _policy = Note("Str_Pc_Policy"), _hours = new() { FontSize = 13, VerticalAlignment = VerticalAlignment.Center };
+        private readonly PcRow _status, _policy, _hours;
         private readonly Button _check, _all;
-        private readonly StackPanel _wanted = new(), _optional = new(), _past = new(), _restartCard, _wantedCard, _optionalCard, _pastCard;
-        private readonly Grid _hoursRow;
+        private readonly StackPanel _wanted = new(), _optional = new(), _past = new(), _wantedPart, _optionalPart, _pastPart;
+        private readonly Border _restartCard;
         private readonly CheckBox _products;
+        private readonly Dictionary<string, (PcRow Row, string Kind)> _rows = new(StringComparer.OrdinalIgnoreCase);
         private IUpdateStore? _store;
 
         // Written by the work in the background and read when it shows.
         private volatile IReadOnlyList<PcUpdate>? _found;
         private volatile string? _doing;   // the key of what is going on, or null
         private volatile bool _failed;
-        private bool _looked, _blocked;
+        private bool _looked, _blocked, _restart;
+        private Button? _pressed;   // what is going on was started here, and its ring turns
+        private PcRow? _at;         // or in the row of the update that Windows is at
 
         internal UpdatePage()
         {
-            _status.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            _checked.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-            _hours.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            AutomationProperties.SetAutomationId(_status, "UpdateStatus");
-            AutomationProperties.SetLiveSetting(_status, AutomationLiveSetting.Polite);
-            _check = Action("CheckUpdates", "Str_Pc_CheckUpdates", () => Look(online: true));
-            _all = Action("InstallAll", "Str_Pc_InstallAll", () => Install([.. (_found ?? []).Where(update => !update.Optional).Select(update => update.Id)]));
-            _products = Check("OtherProducts", "Str_Pc_OtherProducts", on => Change(store => store.SetOtherProducts(on)));
-            _hoursRow = Row("Str_Pc_ActiveHours", _hours);
-            _policy.Margin = new Thickness(1, 4, 0, 0);
+            _check = Action("CheckUpdates", "Str_Pc_CheckUpdates", 0xE72C, () => Look(online: true));
+            _status = new PcRow(0xE895, "MutedTextBrush", _check);
+            AutomationProperties.SetAutomationId(_status.Title, "UpdateStatus");
+            AutomationProperties.SetLiveSetting(_status.Title, AutomationLiveSetting.Polite);
+            _policy = Named(new PcRow(0xE72E, "MutedTextBrush"), "Str_Pc_Policy");
+            _restartCard = Card(Named(new PcRow(0xE777, "PrimaryBrush",
+                Action("RestartForUpdates", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })), "Str_Pc_RestartNeeded"));
 
-            _restartCard = Section(null, Note("Str_Pc_RestartNeeded"),
-                Buttons(Action("RestartForUpdates", "Str_Launcher_Restart", () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })));
-            _wantedCard = Section(null, _wanted, Buttons(_all));   // the status line above already says what these are
-            _optionalCard = Section("Str_Pc_OptionalUpdates", _optional);
-            _pastCard = Section("Str_Pc_UpdateHistory", _past);
-            foreach (var card in new[] { _restartCard, _wantedCard, _optionalCard, _pastCard }) card.Visibility = Visibility.Collapsed;
-            var all = new StackPanel();
-            all.Children.Add(Section(null, _status, _checked, _policy, Buttons(_check)));
-            all.Children.Add(_restartCard);
-            all.Children.Add(_wantedCard);
-            all.Children.Add(_optionalCard);
-            all.Children.Add(Section(null, _hoursRow, _products,
-                Buttons(WindowsButton("ActiveHours", "Str_Pc_ActiveHoursChange", "windowsupdate-activehours"), WindowsButton("PauseUpdates", "Str_Pc_PauseUpdates", "windowsupdate"))));
-            all.Children.Add(_pastCard);
-            Children.Add(all);
+            _all = Action("InstallAll", "Str_Pc_InstallAll", 0xE896, () => Install([.. (_found ?? []).Where(update => !update.Optional).Select(update => update.Id)], _all!));
+            _wantedPart = Part(Title("Str_Pc_Available", _all), Card(_wanted));
+            _optionalPart = Part(Title("Str_Pc_OptionalUpdates"), Card(_optional));
+            _pastPart = Part(Title("Str_Pc_UpdateHistory"), Card(_past));
+
+            _hours = Named(new PcRow(0xE823), "Str_Pc_ActiveHours");
+            _products = SwitchRow("OtherProducts", "Str_Pc_OtherProducts", on => Change(store => store.SetOtherProducts(on)));
+            foreach (var hidden in new UIElement[] { _policy, _restartCard, _wantedPart, _optionalPart, _pastPart, _hours }) hidden.Visibility = Visibility.Collapsed;
+
+            Children.Add(Part(Card(_status, _policy), _restartCard, _wantedPart, _optionalPart,
+                Card(_hours, _products, Buttons(WindowsButton("ActiveHours", "Str_Pc_ActiveHoursChange", 0xE70F, "windowsupdate-activehours"), WindowsButton("PauseUpdates", "Str_Pc_PauseUpdates", 0xE769, "windowsupdate"))),
+                _pastPart));
+
+            static StackPanel Part(params UIElement[] parts)
+            {
+                var part = new StackPanel();
+                foreach (var one in parts) part.Children.Add(one);
+                return part;
+            }
+
+            static PcRow Named(PcRow row, string key)
+            {
+                row.Title.SetResourceReference(TextBlock.TextProperty, key);
+                return row;
+            }
         }
 
         internal override string Id => "update";
         internal override string NameKey => "Str_Pc_Update";
         internal override int Glyph => 0xE895;
         internal override string WindowsPage => "windowsupdate";
+        internal override bool Rows => true;
 
         internal override void Refresh() => Change(_ => true);
 
         private void Change(Func<IUpdateStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
 
         /// <summary>Looks for updates. The first visit only asks this PC what it already knows, which takes a moment and no connection.</summary>
-        private void Look(bool online) => Work("Str_Pc_Checking", store =>
+        private void Look(bool online) => Work("Str_Pc_Checking", _check, null, store =>
         {
             var found = store.Find(online);
             _failed = found == null && online;
             if (found != null) _found = found;
         });
 
-        private void Install(IReadOnlyList<string> ids) => Work("Str_Pc_Installing", store =>
-        {
-            _failed = !store.Install(ids);
-            _found = store.Find(online: false) ?? _found;
-        });
+        private void Install(IReadOnlyList<string> ids, Button pressed)
+            => Work("Str_Pc_Installing", pressed, ids.Count == 1 && _rows.TryGetValue(ids[0], out var only) ? only.Row : null, store =>
+            {
+                _failed = !store.Install(ids, step => Dispatcher.BeginInvoke(new Action(() => ShowStep(step))));
+                _found = store.Find(online: false) ?? _found;
+            });
 
-        private void Work(string doing, Action<IUpdateStore> work)
+        private void Work(string doing, Button pressed, PcRow? at, Action<IUpdateStore> work)
         {
+            if (_doing != null) return;
             _doing = doing;
             _failed = false;
+            (_pressed, _at) = (pressed, at);
             ShowDoing();
             Change(store =>
             {
@@ -103,74 +116,109 @@ namespace KillerShell.Tools
             });
         }
 
+        /// <summary>The update Windows is at, and how far it is. A screen reader isn't told, since that would never stop.</summary>
+        private void ShowStep(UpdateStep step)
+        {
+            if (Closed || _doing == null || !_rows.TryGetValue(step.Id, out var at)) return;
+            _at = at.Row;
+            ShowDoing();
+            _at.Under = string.Format(Loc(step.Installing ? "Str_Pc_InstallingAt" : "Str_Pc_DownloadingAt"), step.Percent);
+        }
+
         private void ShowDoing()
         {
+            if (Closed) return;
             string? doing = _doing;
-            // What there is to say with nothing going on: a failure, or whether there is anything to install.
-            string? say = doing ?? (_failed ? "Str_Pc_UpdateFailed" : _found is not { } found ? null : found.All(update => update.Optional) ? "Str_Pc_UpToDate" : "Str_Pc_Available");
-            _status.Text = say == null ? "" : Loc(say);
-            _check.IsEnabled = _wantedCard.IsEnabled = _optionalCard.IsEnabled = doing == null && !_blocked;
+            bool idle = doing == null;
+            if (idle) (_pressed, _at) = (null, null);
+
+            int waiting = (_found ?? []).Count(update => !update.Optional);
+            // With nothing going on: a failure first, then what there is to do, and then that there is nothing.
+            var (glyph, brush, say) = doing != null ? (doing == "Str_Pc_Checking" ? 0xE895 : 0xE896, "PrimaryBrush", Loc(doing))
+                : _failed ? (0xE7BA, "MenuDangerBrush", Loc("Str_Pc_UpdateFailed"))
+                : waiting > 0 ? (0xE896, "PrimaryBrush", string.Format(Loc("Str_Pc_ReadyToInstall"), waiting))
+                : _restart ? (0xE777, "PrimaryBrush", Loc("Str_Pc_RestartWaits"))
+                : _found != null ? (0xE73E, "OkBrush", Loc("Str_Pc_UpToDate")) : (0xE895, "MutedTextBrush", "");
+            _status.Glyph.Show(glyph, brush);
+            if (_status.Title.Text != say)
+            {
+                _status.Title.Text = say;
+                (UIElementAutomationPeer.FromElement(_status.Title) ?? UIElementAutomationPeer.CreatePeerForElement(_status.Title))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+            }
+
+            foreach (var (row, kind) in _rows.Values)
+            {
+                row.Glyph.Busy(row == _at);
+                if (row != _at) row.Under = kind;
+            }
+            foreach (var button in new[] { _check, _all }) Busy(button, button == _pressed && _at == null);
+            // The one that was pressed keeps its color and the keyboard.
+            _check.IsEnabled = !_blocked && (idle || _pressed == _check);
+            _all.IsEnabled = !_blocked && (idle || _pressed == _all);
+            foreach (var (row, _) in _rows.Values)
+                if (row.Tag is Button install) install.IsEnabled = !_blocked && (idle || _pressed == install);
         }
 
         private void Show(WindowsUpdateState state)
         {
-            _blocked = state.Blocked;
-            ShowDoing();
-            _checked.Text = state.PausedUntil is { } end ? string.Format(Loc("Str_Pc_PausedUntil"), BidiText.Isolate(end.ToString("g")))
+            (_blocked, _restart) = (state.Blocked, state.Restart);
+            _status.Under = state.PausedUntil is { } end ? string.Format(Loc("Str_Pc_PausedUntil"), BidiText.Isolate(end.ToString("g")))
                 : state.Checked is { } when ? string.Format(Loc("Str_Pc_LastCheck"), BidiText.Isolate(when.ToString("g"))) : "";
-            _checked.Visibility = Shown(_checked.Text.Length > 0);
             _policy.Visibility = Shown(state.Managed);
             _restartCard.Visibility = Shown(state.Restart);
             Put(_products, state.OtherProducts);
             _products.IsEnabled = !_blocked;
-            _hoursRow.Visibility = Shown(state.ActiveHours != null);
-            if (state.ActiveHours is { } hours) _hours.Text = BidiText.Isolate($"{Hour(hours.From)} - {Hour(hours.To)}");
+            _hours.Visibility = Shown(state.ActiveHours != null);
+            if (state.ActiveHours is { } hours) _hours.Read = BidiText.Isolate($"{Hour(hours.From)} - {Hour(hours.To)}")!;
 
-            List(_wanted, _wantedCard, update => !update.Optional);
-            List(_optional, _optionalCard, update => update.Optional);
+            _rows.Clear();
+            List(_wanted, _wantedPart, update => !update.Optional);
+            List(_optional, _optionalPart, update => update.Optional);
+            ShowDoing();
             _past.Children.Clear();
-            foreach (var one in state.History)
-            {
-                string day = BidiText.Isolate(one.When.ToString("d"))!;
-                _past.Children.Add(Line(one.Title, Dim(one.Worked ? day : day + "  " + Loc("Str_Pc_Failed"))));
-            }
-            _pastCard.Visibility = Shown(state.History.Count > 0);
+            foreach (var one in state.History) _past.Children.Add(Past(one));
+            _pastPart.Visibility = Shown(state.History.Count > 0);
 
             if (_looked) return;
             _looked = true;
             Look(online: false);
         }
 
-        private void List(StackPanel list, StackPanel card, Func<PcUpdate, bool> which)
+        private void List(StackPanel list, StackPanel part, Func<PcUpdate, bool> which)
         {
             list.Children.Clear();
             foreach (var update in (_found ?? []).Where(which))
-                list.Children.Add(Line(update.Title, Action("Install:" + update.Id, "Str_Btn_DoInstall", () => Install([update.Id]))));
-            card.Visibility = Shown(list.Children.Count > 0);
+            {
+                Button install = null!;
+                install = Action("Install:" + update.Id, "Str_Btn_DoInstall", 0xE896, () => Install([update.Id], install));
+                AutomationProperties.SetHelpText(install, update.Title);   // each row has the same button
+                var (glyph, kind) = update.Kind switch
+                {
+                    PcUpdateKind.Security => (0xEA18, Loc("Str_Pc_KindSecurity")),
+                    PcUpdateKind.Driver => (0xE950, Loc("Str_Pc_KindDriver")),
+                    PcUpdateKind.Windows => (0xE770, "Windows"),
+                    _ => (0xECAA, Loc("Str_Pc_KindOther")),
+                };
+                var row = new PcRow(glyph, "TextBrush", install) { Under = kind, Tag = install };
+                row.Title.Text = BidiText.Isolate(update.Title);
+                _rows[update.Id] = (row, kind);
+                list.Children.Add(row);
+            }
+            part.Visibility = Shown(list.Children.Count > 0);
+        }
+
+        private static PcRow Past(PastUpdate one)
+        {
+            string date = BidiText.Isolate(one.When.ToString("d"))!;
+            var day = new TextBlock { Text = one.Worked ? date : Loc("Str_Pc_Failed") + "  " + date, FontSize = 12, VerticalAlignment = VerticalAlignment.Center };
+            day.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+            // On the screen the mark says that it is in, so it is read out as well.
+            AutomationProperties.SetName(day, Loc(one.Worked ? "Str_Pc_InstalledOn" : "Str_Pc_Failed") + ", " + one.When.ToString("d"));
+            var row = one.Worked ? new PcRow(0xE73E, "OkBrush", day) : new PcRow(0xE711, "MenuDangerBrush", day);
+            row.Title.Text = BidiText.Isolate(one.Title);
+            return row;
         }
 
         private static string Hour(int hour) => DateTime.Today.AddHours(hour % 24).ToString("t");
-
-        private static TextBlock Dim(string text)
-        {
-            var dim = new TextBlock { Text = text, FontSize = 12 };
-            dim.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-            return dim;
-        }
-
-        /// <summary>An update's name, which is long, with what goes with it at the end of the line.</summary>
-        private static Grid Line(string title, FrameworkElement end)
-        {
-            var line = new Grid { Margin = new Thickness(0, 4, 0, 4) };
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            line.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            var name = new TextBlock { Text = BidiText.Isolate(title), FontSize = 13, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 12, 0) };
-            name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            end.VerticalAlignment = VerticalAlignment.Center;
-            SetColumn(end, 1);
-            line.Children.Add(name);
-            line.Children.Add(end);
-            return line;
-        }
     }
 }

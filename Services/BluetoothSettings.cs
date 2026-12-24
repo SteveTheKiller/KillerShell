@@ -64,7 +64,9 @@ namespace KillerShell.Services
     /// <summary>Windows' radio and pairing classes. Pairing asks for nothing, so a device that wants a PIN is left to Windows.</summary>
     internal sealed class WindowsBluetooth : IBluetoothStore
     {
-        private const string Connected = "System.Devices.Aep.IsConnected", Container = "System.Devices.Aep.ContainerId";
+        private const string Connected = "System.Devices.Aep.IsConnected", Container = "System.Devices.Aep.ContainerId",
+            Major = "System.Devices.Aep.Bluetooth.Cod.Major", Minor = "System.Devices.Aep.Bluetooth.Cod.Minor",
+            Look = "System.Devices.Aep.Bluetooth.Le.Appearance.Category", KindOfLook = "System.Devices.Aep.Bluetooth.Le.Appearance.Subcategory";
         private static readonly Type Radios = WinRt.Class("Windows.Devices.Radios.Radio");
         private static readonly Type Infos = WinRt.Class("Windows.Devices.Enumeration.DeviceInformation");
         private static readonly Type Classic = WinRt.Class("Windows.Devices.Bluetooth.BluetoothDevice");
@@ -85,9 +87,12 @@ namespace KillerShell.Services
                             if (name.Length == 0 || devices.Any(device => device.Id == id)) continue;
                             var properties = (IReadOnlyDictionary<string, object>)WinRt.Get(info, "Properties")!;   // a read-only map in Windows
                             devices.Add(new(id, name, paired, properties.TryGetValue(Connected, out var yes) && yes is true,
-                                properties.TryGetValue(Container, out var container) && container is Guid its ? its : Guid.Empty));
+                                properties.TryGetValue(Container, out var container) && container is Guid its ? its : Guid.Empty,
+                                BluetoothDevice.KindOf(Number(Major), Number(Minor), Number(Look), Number(KindOfLook))));
+
+                            int Number(string property) => properties.TryGetValue(property, out var number) && number is IConvertible ? Convert.ToInt32(number) : 0;
                         }
-            return new(on, [.. devices.OrderByDescending(device => device.Paired).ThenBy(device => device.Name, StringComparer.CurrentCultureIgnoreCase)]);
+            return new(on, [.. BluetoothDevice.Each(devices).OrderByDescending(device => device.Paired).ThenBy(device => device.Name, StringComparer.CurrentCultureIgnoreCase)]);
         }
 
         public bool SetOn(bool on)
@@ -112,6 +117,6 @@ namespace KillerShell.Services
                 .FirstOrDefault(radio => (int)WinRt.Get(radio, "Kind")! == 3);   // RadioKind.Bluetooth
 
         private static IEnumerable<object> Find(string selector)
-            => ((IEnumerable)WinRt.Wait(WinRt.Static(Infos, "FindAllAsync", selector, new List<string> { Connected, Container })!)!).Cast<object>();
+            => ((IEnumerable)WinRt.Wait(WinRt.Static(Infos, "FindAllAsync", selector, new List<string> { Connected, Container, Major, Minor, Look, KindOfLook })!)!).Cast<object>();
     }
 }

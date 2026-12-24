@@ -22,6 +22,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
 ### Changed
+- Settings is one list of 21 pages in place of two lists and their tabs. What belongs together is on one page, such as Wi-Fi with Network and the taskbar's clock with Date and time. A search box over the list (Ctrl+F) finds pages and single settings by their words, opens the page there and marks the spot.
+- The Windows Update and Bluetooth pages show at a glance how things stand. An update says what it is for, and how far it is while it goes in, and a paired device is listed once, with an icon for its kind.
 - In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
 - The Settings window opens a quarter narrower. Once you resize it, it opens at your size. While it is narrow, Installed apps and Startup apps show the publisher and version, or the folder, under the program's name, so long names have room.

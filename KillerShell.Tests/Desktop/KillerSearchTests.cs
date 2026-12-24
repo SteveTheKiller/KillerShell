@@ -46,7 +46,7 @@ public sealed class KillerSearchTests
 
     [Fact]
     public void EverySettingsPageCanBeFound()
-        => Assert.Equal(PcCategories.All.SelectMany(category => category.Pages).OrderBy(id => id),
+        => Assert.Equal(SettingsMap.Parts.Where(part => !part.Own).Select(part => part.Id).OrderBy(id => id),
             KillerSearch.Pages(key => key).Select(page => page.Id.Substring("pc:".Length)).OrderBy(id => id));
 
     [Theory]

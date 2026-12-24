@@ -4,12 +4,14 @@ using System.Linq;
 using System.Net;
 using System.Net.NetworkInformation;
 using System.Net.Sockets;
+using System.Runtime.InteropServices;
 
 namespace KillerShell.Services
 {
     /// <summary>A network connection that is up. A speed of zero is one Windows doesn't know, and where there are several
     /// addresses each has its own line.</summary>
-    internal sealed record Connection(string Id, string Name, long Speed, string V4, string V6, string Gateway, string Dns, string Mac, Ipv4Setup? Setup = null);
+    /// <param name="Virtual">No card or cable of this PC, as with a VPN or a switch for virtual machines.</param>
+    internal sealed record Connection(string Id, string Name, long Speed, string V4, string V6, string Gateway, string Dns, string Mac, Ipv4Setup? Setup = null, bool Virtual = false);
 
     /// <summary>How a connection gets its IPv4 addresses. Index is the number Windows knows the connection by.</summary>
     internal sealed record Ipv4Setup(int Index, bool Automatic, string Address, string Mask, string Gateway, bool AutomaticDns, string Dns1, string Dns2)
@@ -86,7 +88,7 @@ namespace KillerShell.Services
                 var addresses = about.UnicastAddresses.Select(one => one.Address).ToArray();
                 var connection = new Connection(card.Id, card.Name, Math.Max(0, card.Speed), Of(addresses, six: false), Of(addresses, six: true),
                     Lines(about.GatewayAddresses.Select(one => one.Address)), Lines(about.DnsAddresses), Pairs(card.GetPhysicalAddress().GetAddressBytes()),
-                    card.NetworkInterfaceType is NetworkInterfaceType.Ethernet or NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.Wireless80211 ? SetupOf(card.Id, about) : null);
+                    card.NetworkInterfaceType is NetworkInterfaceType.Ethernet or NetworkInterfaceType.GigabitEthernet or NetworkInterfaceType.Wireless80211 ? SetupOf(card.Id, about) : null, IsVirtual(card.Id));
                 return addresses.Length == 0 ? null : connection;   // part of another connection, or not in use
             }
             catch (NetworkInformationException) { return null; }   // unplugged while it was being read
@@ -122,8 +124,24 @@ namespace KillerShell.Services
             catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException or System.IO.IOException) { return false; }
         }
 
-        /// <summary>The ones that lead off this network first, as they are the ones the internet comes through.</summary>
-        internal static IReadOnlyList<Connection> Sorted(IEnumerable<Connection> all) => [.. all.OrderBy(one => one.Gateway.Length == 0)];
+        /// <summary>The ones that lead off this network first, as they are the ones the internet comes through, and the PC's own
+        /// cards before virtual ones.</summary>
+        internal static IReadOnlyList<Connection> Sorted(IEnumerable<Connection> all) => [.. all.OrderBy(one => one.Gateway.Length == 0).ThenBy(one => one.Virtual)];
+
+        /// <summary>Windows knows which connections have hardware of their own: HardwareInterface, the first bit of the flags in MIB_IF_ROW2.</summary>
+        private static bool IsVirtual(string id)
+        {
+            var row = new byte[1352];
+            if (!Guid.TryParse(id, out var card) || ConvertInterfaceGuidToLuid(ref card, out ulong luid) != 0) return false;
+            BitConverter.GetBytes(luid).CopyTo(row, 0);
+            return GetIfEntry2(row) == 0 && (row[1152] & 1) == 0;
+        }
+
+        [DllImport("iphlpapi.dll")]
+        private static extern int ConvertInterfaceGuidToLuid(ref Guid card, out ulong luid);
+
+        [DllImport("iphlpapi.dll")]
+        private static extern int GetIfEntry2([In, Out] byte[] row);
 
         internal static string Of(IEnumerable<IPAddress> all, bool six)
             => Lines(all.Where(one => one.AddressFamily == (six ? AddressFamily.InterNetworkV6 : AddressFamily.InterNetwork)));

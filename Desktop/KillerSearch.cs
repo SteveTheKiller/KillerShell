@@ -16,37 +16,10 @@ namespace KillerShell.Desktop
 
         internal const string Sum = "sum", Power = "power:", PagePrefix = "pc:";
 
-        // The pages of Tools/PcCategories.cs by name. Building the pages themselves asks Windows for all they show.
-        private static readonly (string Id, string NameKey, int Glyph, string Keywords)[] SettingsPages =
-        [
-            ("display", "Str_Pc_DisplayPage", 0xE7F4, "monitor screen resolution scale refresh rate brightness hdr"),
-            ("night", "Str_Pc_NightLight", 0xE708, "blue light warm"),
-            ("sound", "Str_Pc_Sound", 0xE767, "audio volume speaker headphones microphone"),
-            ("power", "Str_Pc_Power", 0xE945, "battery sleep lid energy"),
-            ("notifications", "Str_Tray_Notifications", 0xEA8F, "alerts do not disturb focus"),
-            ("storage", "Str_Pc_Storage", 0xEDA2, "disk space drive cleanup"),
-            ("about", "Str_Pc_About", 0xE946, "computer name rename specs processor memory version"),
-            ("bluetooth", "Str_Pc_Bluetooth", 0xE702, "wireless pair headphones devices"),
-            ("mouse", "Str_Pc_MouseTouchpad", 0xE962, "pointer speed scroll cursor"),
-            ("keyboard", "Str_Pc_Keyboard", 0xE765, "repeat typing"),
-            ("printers", "Str_Pc_Printers", 0xE749, "print queue scanner"),
-            ("wifi", "Str_Pc_Wifi", 0xE701, "wireless network internet"),
-            ("network", "Str_Pc_Addresses", 0xE968, "ip address dns ethernet adapter internet"),
-            ("background", "Str_Pc_Background", 0xEB9F, "wallpaper picture desktop"),
-            ("colors", "Str_Pc_Colors", 0xE790, "accent dark light mode transparency"),
-            ("installed", "Str_Pc_Installed", 0xE71D, "uninstall remove programs add"),
-            ("apps", "Str_Pc_DefaultApps", 0xECAA, "open with file types browser"),
-            ("startup", "Str_Pc_StartupApps", 0xE768, "autostart boot sign in"),
-            ("time", "Str_Pc_Time", 0xE823, "clock date zone"),
-            ("access", "Str_Pc_Access", 0xE776, "accessibility ease of access contrast sticky keys"),
-            ("privacy", "Str_Pc_Privacy", 0xE72E, "camera microphone location permissions"),
-            ("update", "Str_Pc_Update", 0xE895, "windows update patches restart"),
-        ];
-
-        /// <summary>The Windows settings as tools, each opening Settings on its page.</summary>
+        /// <summary>The Windows settings as tools, each opening Settings on its page. KillerShell's own are left to its Settings tool.</summary>
         internal static IEnumerable<LauncherTool> Pages(Func<string, string> name, Func<string, string>? english = null)
-            => SettingsPages.Select(page => new LauncherTool(PagePrefix + page.Id, name(page.NameKey), (english ?? name)(page.NameKey), page.Keywords, page.Glyph,
-                Shell.MainWindow.PcSettingsFlag + ":" + page.Id));
+            => Tools.SettingsMap.Parts.Where(part => !part.Own).Select(part => new LauncherTool(PagePrefix + part.Id, name(part.NameKey), (english ?? name)(part.NameKey), part.Words, part.Glyph,
+                Shell.MainWindow.PcSettingsFlag + ":" + part.Id));
 
         /// <summary>Everything but the files, which take longer. What nothing matches goes to the Run box.</summary>
         internal static IReadOnlyList<LauncherRow> Find(string typed, IReadOnlyList<InstalledApp> apps, IReadOnlyList<LauncherTool> tools,

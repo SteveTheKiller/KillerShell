@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using KillerShell.Controls;
 
-// The Windows tabs of the Settings window (Controls/AppSettingsDialog.Windows.cs). Partial of MainWindow.
+// The way into the Settings window by a page's name. Partial of MainWindow.
 namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
-        /// <summary>The flag that opens them, with the page after a colon: --pcsettings:power.</summary>
+        /// <summary>The flag that opens it, with the page after a colon: --pcsettings:power.</summary>
         internal const string PcSettingsFlag = "--pcsettings";
 
         /// <summary>The page a command line asks for, empty for whichever is first, or nothing when it doesn't ask.</summary>
@@ -20,7 +20,8 @@ namespace KillerShell.Shell
         /// <summary>The Settings window while it is open.</summary>
         internal static AppSettingsDialog? PcSettingsWindow => _appSettings;
 
-        /// <summary>Opens Settings on a Windows page, or on the one last open in it.</summary>
-        internal void OpenPcSettings(string page = "") => OpenSettings(dlg => dlg.OpenWindowsPage(page));   // AppSettings.cs
+        /// <summary>Opens Settings on the page a name stands for (Tools/SettingsMap.cs). Without one it stays where it is while it is
+        /// open, and starts on Display otherwise.</summary>
+        internal void OpenPcSettings(string page = "") => OpenSettings(dlg => dlg.Open(page, first: "display"));   // AppSettings.cs
     }
 }

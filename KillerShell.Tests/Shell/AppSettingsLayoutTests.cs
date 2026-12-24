@@ -94,38 +94,20 @@ namespace KillerShell.Tests.Shell
                 && e.Attributes().Any(a => a.Name.LocalName == "Key" && a.Value == "SettingsBox"));
         }
 
-        // The tabs beside a content pane, with the window's background around both, one page each. A page that is not open
-        // is collapsed, so the open one scrolls only for its own height.
+        // KillerShell's own parts of the pages. SettingsSidebarTests checks which page each one goes on.
         [Theory]
-        [InlineData("GeneralTab", "GeneralPage", "Str_Settings_General", "BehaviorRows StartupRows")]
-        [InlineData("TaskbarTab", "TaskbarPage", "Str_Settings_Taskbar", "TaskbarBox TaskbarOptions")]
-        [InlineData("BarLookTab", "BarLookPage", "Str_Settings_TaskbarLook", "TaskbarTray TaskbarStyle TaskbarLook TaskbarAutoHide")]
-        [InlineData("ClockTab", "ClockPage", "Str_Taskbar_PartClock", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
-        [InlineData("MotionTab", "MotionPage", "Str_Settings_Animations", "MotionRows MotionNote")]
-        [InlineData("AssociationsTab", "AssociationsPage", "Str_Settings_Associations", "AssocExtList AssocStatus AssocRegisterBtn")]
-        public void EachTabOpensItsOwnPage(string tabName, string pageName, string label, string holds)
+        [InlineData("GeneralPage", "BehaviorRows StartupRows")]
+        [InlineData("TaskbarPage", "TaskbarBox TaskbarOptions")]
+        [InlineData("BarLookPage", "TaskbarTray TaskbarStyle TaskbarLook TaskbarAutoHide")]
+        [InlineData("ClockPage", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
+        [InlineData("MotionPage", "MotionRows MotionNote")]
+        [InlineData("AssociationsPage", "AssocExtList AssocStatus AssocRegisterBtn")]
+        public void EachPartHoldsItsOwnSettings(string pageName, string holds)
         {
             XDocument dialog = Load(Path.Combine("Controls", "AppSettingsDialog.xaml"));
-            XElement tab = Named(dialog, tabName);
-            Assert.Equal("{StaticResource SettingsSideTab}", (string?)tab.Attribute("Style"));
-            Assert.Equal("1", (string?)Named(dialog, "SettingsPane").Attribute("Grid.Column"));
-            Assert.Same(Named(dialog, "SettingsTabs"), tab.Parent);
-            Assert.Equal("SettingsTabs", (string?)tab.Attribute("GroupName"));
-            Assert.Equal("{DynamicResource " + label + "}", (string?)tab.Attribute("Content"));
-            Assert.Equal(tabName == "GeneralTab" ? "True" : null, (string?)tab.Attribute("IsChecked"));
-            Assert.Equal(6, dialog.Descendants().Count(e => (string?)e.Attribute("GroupName") == "SettingsTabs"));
-
             XElement page = Named(dialog, pageName);
-            XElement pane = Named(dialog, "SettingsPane");
-            Assert.Same(Named(dialog, "SettingsBody"), pane.Parent);
-            Assert.Equal("1", (string?)pane.Attribute("Grid.Row"));
-            Assert.Equal("{DynamicResource ContentPaneBrush}", (string?)pane.Attribute("Background"));
             Assert.Same(Named(dialog, "SettingsPages"), page.Parent);
-            Assert.Contains(pane, page.Ancestors());
-            var setters = page.Descendants().Where(e => e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "Visibility");
-            Assert.Equal(new[] { "Collapsed", "Visible" }, setters.Select(s => (string?)s.Attribute("Value")));
-            Assert.Equal("{Binding IsChecked, ElementName=" + tabName + "}",
-                (string?)page.Descendants().Single(e => e.Name.LocalName == "DataTrigger").Attribute("Binding"));
+            Assert.Equal(6, Named(dialog, "SettingsPages").Elements().Count());
             Assert.All(holds.Split(' '), name => Assert.Contains(page, Named(dialog, name).Ancestors()));
         }
 

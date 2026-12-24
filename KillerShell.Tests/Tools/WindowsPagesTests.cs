@@ -183,9 +183,8 @@ public static class WindowsPagesScenario
         // A look that ends is over, even when the rest of the page can't be read again.
         (windows.Fails, windows.Unreadable) = (false, true);
         Click(Find<Button>(page, "CheckUpdates")!);
-        Assert.False(Find<Button>(page, "CheckUpdates")!.IsEnabled);
-        ShellWindowFixture.PumpUntil(() => Find<Button>(page, "CheckUpdates")!.IsEnabled);
-        Assert.Equal("Available updates", Find<TextBlock>(page, "UpdateStatus")!.Text);
+        Assert.Equal("Checking for updates...", Find<TextBlock>(page, "UpdateStatus")!.Text);
+        ShellWindowFixture.PumpUntil(() => Find<TextBlock>(page, "UpdateStatus")!.Text == "Ready to install: 1");
         windows.Unreadable = false;
 
         // An organization that runs the updates itself leaves them to be read.
@@ -222,7 +221,7 @@ public static class WindowsPagesScenario
             ThemeManager.Apply(Theme.Dark);
             window.RelocalizeDynamicUi();
             dialog.Settings.Open("update");
-            ShellWindowFixture.PumpUntil(() => Find<Button>(page, "InstallAll")?.IsEnabled == true && Find<TextBlock>(page, "UpdateStatus")!.Text == "Available updates");
+            ShellWindowFixture.PumpUntil(() => Find<Button>(page, "InstallAll")?.IsEnabled == true && Find<TextBlock>(page, "UpdateStatus")!.Text == "Ready to install: 1");
 
             void Picture(string id, Locale locale, Theme theme, string more = "")
             {
@@ -307,7 +306,7 @@ public static class WindowsPagesScenario
             if (online) _updates = [new("monthly", "2026-12 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000003)", false), new("driver", "Example - Display - 31.0.15", true)];
             return _updates;
         }
-        public bool Install(IReadOnlyList<string> ids)
+        public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
         {
             if (Fails) return false;
             Installed.AddRange(ids);

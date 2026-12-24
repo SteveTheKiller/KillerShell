@@ -8,9 +8,9 @@ using System.Windows.Interop;
 namespace KillerShell.Controls
 {
     /// <summary>
-    /// Settings, opened by Ctrl+, or the gear under Theme on the rail. For KillerShell's own tabs the window holds
+    /// Settings, opened by Ctrl+, or the gear under Theme on the rail. For KillerShell's own settings the window holds
     /// the controls and nothing else: Shell/AppSettings.cs fills them and acts on every click, because those
-    /// settings belong to the main window. The Windows tabs are in AppSettingsDialog.Windows.cs.
+    /// settings belong to the main window. The tabs and the search are in AppSettingsDialog.Sidebar.cs.
     /// </summary>
     public partial class AppSettingsDialog : Window
     {
@@ -18,7 +18,7 @@ namespace KillerShell.Controls
         {
             InitializeComponent();
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
-            BuildWindowsTabs();
+            BuildSidebar();
             SourceInitialized += (_, _) =>
             {
                 Shell.MainWindow.ApplyThemeBorder(this);

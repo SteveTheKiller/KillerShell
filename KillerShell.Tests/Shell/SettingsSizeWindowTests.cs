@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using KillerShell.Tools;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
@@ -28,10 +29,7 @@ public sealed class SettingsSizeWindowTests
 /// 125 percent. With KILLERSHELL_UI_EVIDENCE set, the height each page needs is written down and a few pages are saved.</summary>
 public static class SettingsSizeScenario
 {
-    private const double Roomy = 1000, Slack = 40;
-
-    /// <summary>Windows pages with lists that are as long as the PC makes them. They scroll in any window.</summary>
-    private static readonly string[] Lists = ["installed", "startup", "network", "background", "privacy", "update", "printers", "bluetooth"];
+    private const double Roomy = 1000;
 
     /// <summary>The languages that need the most room at 100 percent. The other scalings try only these.</summary>
     private static readonly Locale[] Longest = [Locale.RuRU, Locale.KkKZ, Locale.UkUA, Locale.SvSE, Locale.HuHU];
@@ -50,7 +48,7 @@ public static class SettingsSizeScenario
         ShellWindowFixture.PumpUntil(() => dialog.IsLoaded);
         double wide = dialog.Width, high = dialog.Height;
         var content = (FrameworkElement)dialog.Content;
-        foreach (var page in dialog.Settings.Pages) { dialog.OpenWindowsPage(page.Id); Views.Pump(150); }   // each reads what it shows
+        foreach (var page in dialog.Settings.Pages) { dialog.Open(page.Id); Views.Pump(150); }   // each reads what it shows
 
         var faults = new List<string>();
         var heights = new List<(double Height, string Page)>();
@@ -62,16 +60,12 @@ public static class SettingsSizeScenario
                 LocaleManager.Apply(locale);
                 window.RelocalizeDynamicUi();
                 Views.Pump(50);
-                foreach (var tab in dialog.SettingsTabs.Children.OfType<RadioButton>().Take(6))
+                foreach (var entry in SettingsMap.Entries)
                 {
-                    dialog.OpenKillerShellTab(tab);
-                    Check(tab.Name);
-                }
-                foreach (var page in dialog.Settings.Pages)
-                {
-                    dialog.OpenWindowsPage(page.Id);
-                    Views.Pump(page.Id is "installed" or "startup" ? 150 : 50);   // what it shows is read in the background, and its boxes fit themselves after that
-                    Check(page.Id);
+                    string page = entry.Parts[0];
+                    dialog.Open(page);
+                    Views.Pump(page is "installed" or "startup" ? 150 : 50);   // what it shows is read in the background, and its boxes fit themselves after that
+                    Check(page);
                 }
 
                 void Check(string page)
@@ -96,9 +90,8 @@ public static class SettingsSizeScenario
         if (!string.IsNullOrEmpty(evidence))
             File.WriteAllLines(Path.Combine(evidence, "settings-needs.txt"), heights.OrderByDescending(need => need.Height).Select(need => $"{need.Height:0}  {need.Page}").Concat(faults));
         Assert.True(faults.Count == 0, $"It opens {wide:0} wide. " + string.Join("\n", faults.Take(12)));
-        Assert.Equal(760, wide);   // the width that was settled on, a quarter less than the 1000 before
-        var tall = heights.Where(need => !Lists.Contains(need.Page.Split(' ')[0])).OrderByDescending(need => need.Height).First();
-        Assert.True(high >= tall.Height && high < tall.Height + Slack, $"It opens {high:0} high, and {tall.Page} needs {tall.Height:0}.");
+        // The width that was settled on, a quarter less than the 1000 before, and the height that shows every tab. Longer pages scroll.
+        Assert.Equal((760, 640), (wide, high));
 
         // A size set by hand is the one it opens with from then on, and just looking at it doesn't count as one.
         window.ShowAppSettings();
@@ -150,8 +143,7 @@ public static class SettingsSizeScenario
             {
                 LocaleManager.Apply(locale);
                 window.RelocalizeDynamicUi();
-                if (page == "general") dialog.OpenKillerShellTab(dialog.GeneralTab);
-                else dialog.OpenWindowsPage(page);
+                dialog.Open(page);
                 Save($"size-{page}-{scale * 100:0}");
                 if (scale > 1) continue;
                 (dialog.Width, dialog.Height) = (Roomy, 640);

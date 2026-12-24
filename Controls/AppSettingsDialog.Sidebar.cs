@@ -1,0 +1,198 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Automation.Peers;
+using System.Windows.Controls;
+using System.Windows.Input;
+using KillerShell.Services;
+using KillerShell.Shell;
+using KillerShell.Tools;
+
+namespace KillerShell.Controls
+{
+    // The Settings window's side: a search, and under it a tab for each entry of Tools/SettingsMap.cs.
+    public partial class AppSettingsDialog
+    {
+        internal PcSettingsControl Settings { get; } = new();
+
+        /// <summary>What the status line says about the last change to Windows.</summary>
+        internal string Message => Status.Text;
+
+        /// <summary>A tab's height, which is the main window's tab's. In a low window the tabs give a little of it up, so that all of them show.</summary>
+        internal const double TabHeight = 26, LowTabHeight = 19;
+
+        private readonly Dictionary<SettingsEntry, RadioButton> _tabs = [];
+        private readonly List<(Button Row, SettingsHit Hit)> _found = [];
+        private int _chosen = -1;
+
+        private void BuildSidebar()
+        {
+            foreach (var (id, page) in new (string, FrameworkElement)[] { ("general", GeneralPage), ("taskbar", TaskbarPage), ("taskbarlook", BarLookPage), ("clock", ClockPage),
+                ("animations", MotionPage), ("associations", AssociationsPage) })
+            {
+                SettingsPages.Children.Remove(page);
+                page.Margin = new Thickness(12, 4, 16, 12);
+                Settings.Take(id, page);
+            }
+
+            FrameworkElement? above = null;
+            foreach (var group in SettingsMap.Groups)
+            {
+                if (group.NameKey != null)
+                {
+                    var heading = new TextBlock { Style = (Style)FindResource("SettingsGroup") };
+                    heading.SetResourceReference(TextBlock.TextProperty, group.NameKey);
+                    SettingsTabs.Children.Add(heading);
+                    above = heading;
+                }
+                foreach (var entry in group.Entries)
+                {
+                    var tab = new RadioButton { GroupName = "SettingsTabs", Style = (Style)FindResource("SettingsSideTab"), Tag = above };
+                    tab.SetResourceReference(ContentControl.ContentProperty, entry.NameKey);
+                    tab.SetResourceReference(AutomationProperties.NameProperty, entry.NameKey);
+                    AutomationProperties.SetAutomationId(tab, "Settings:" + entry.Parts[0]);
+                    SetTabGlyph(tab, ((char)entry.Glyph).ToString());
+                    tab.Checked += (_, _) => { if (Settings.Entry != entry) Settings.Open(entry.Parts[0]); };
+                    SettingsTabs.Children.Add(tab);
+                    _tabs[entry] = tab;
+                    above = tab;
+                }
+            }
+            TabsScroll.SizeChanged += (_, _) => FitTabs();
+            SettingsTabs.SizeChanged += (_, _) => FitTabs();
+
+            Settings.PageChanged += ShowOpen;
+            Settings.ReportStatus = key => Status.SetResourceReference(TextBlock.TextProperty, key);
+            Closed += (_, _) => Settings.Shutdown();
+            Body.Child = Settings;
+            BuildSearch();
+        }
+
+        private void FitTabs()
+        {
+            double headings = SettingsTabs.Children.OfType<TextBlock>().Sum(heading => heading.DesiredSize.Height);
+            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - headings) / _tabs.Count)));
+            foreach (var tab in _tabs.Values) tab.Height = each;
+        }
+
+        /// <summary>Goes to a page by the name of one of its parts, such as "power" or "clock" (SettingsMap.cs). Without a name
+        /// it stays where it is, or opens on <paramref name="first"/>.</summary>
+        internal void Open(string id, string first = "general")
+        {
+            Settings.Open(id);
+            if (Settings.Entry == null) Settings.Open(first);
+        }
+
+        private void ShowOpen()
+        {
+            var tab = _tabs[Settings.Entry!];
+            tab.IsChecked = true;
+            tab.BringIntoView();
+            bool windows = Settings.WindowsPart != null;
+            WindowsButton.Visibility = Status.Visibility = windows ? Visibility.Visible : Visibility.Collapsed;
+            ClearDataButton.Visibility = Settings.Part == "general" ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private void Windows_Click(object sender, RoutedEventArgs e) { if (Settings.WindowsPart is { } page) PcPage.OpenWindows(page.WindowsPage); }
+
+        private void BuildSearch()
+        {
+            FindBox.ToolTipOpening += (_, _) => FindBox.ToolTip = MainWindow.LocStatic("Str_Set_Find") + " (Ctrl+F)";
+            FindBox.ToolTip = "";
+            FindInput.TextChanged += (_, _) => Find();
+            FindInput.PreviewKeyDown += (_, e) => e.Handled = FindKey(e.Key);
+            PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key != Key.F || Keyboard.Modifiers != ModifierKeys.Control) return;
+                FindInput.Focus();
+                FindInput.SelectAll();
+                e.Handled = true;
+            };
+        }
+
+        /// <summary>What a key does in the search box, or false to leave it to the box and the window. Enter and Escape belong to
+        /// the box while there is something in it, and to the window's Close button otherwise.</summary>
+        internal bool FindKey(Key key)
+        {
+            bool typed = FindInput.Text.Length > 0;
+            if (key == Key.Down) Choose(_chosen + 1, say: true);
+            else if (key == Key.Up) Choose(_chosen - 1, say: true);
+            else if (key == Key.Enter && typed) { if (_chosen >= 0) GoTo(_found[_chosen].Hit, focus: true); }
+            else if (key == Key.Escape && typed) FindInput.Clear();
+            else return false;
+            return true;
+        }
+
+        private void Find()
+        {
+            string typed = FindInput.Text;
+            FindHint.Visibility = typed.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+            bool finding = CommandSearch.Normalize(typed).Length > 0;
+            if (finding) FoundScroll.Width = Math.Max(0, TabsScroll.ActualWidth > 0 ? TabsScroll.ActualWidth - 8 : FoundScroll.Width);
+            FoundList.Children.Clear();
+            _found.Clear();
+            _chosen = -1;
+            // Hidden and not collapsed, so the column stays as wide as the tabs' names need.
+            TabsScroll.Visibility = finding ? Visibility.Hidden : Visibility.Visible;
+            FoundScroll.Visibility = finding ? Visibility.Visible : Visibility.Collapsed;
+            if (!finding) return;
+            foreach (var hit in SettingsFinder.Find(typed, Settings.Spots(MainWindow.LocStatic, MainWindow.EnglishText), MainWindow.LocStatic, MainWindow.EnglishText))
+            {
+                int index = _found.Count;
+                var row = Row(hit);
+                row.Click += (_, _) => { Choose(index, say: false); GoTo(hit, focus: false); };
+                _found.Add((row, hit));
+                FoundList.Children.Add(row);
+            }
+            if (_found.Count > 0) { Choose(0, say: true); return; }
+            var none = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(8, 4, 8, 4) };
+            none.SetResourceReference(TextBlock.TextProperty, "Str_Set_FindNone");
+            none.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
+            FoundList.Children.Add(none);
+            Say(none.Text);
+        }
+
+        /// <summary>A result: what it is, and in smaller words the page it is on.</summary>
+        private Button Row(SettingsHit hit)
+        {
+            var name = new TextBlock { Text = hit.Name, FontSize = 12, TextTrimming = TextTrimming.CharacterEllipsis };
+            var words = new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { name } };
+            if (hit.Under.Length > 0) words.Children.Add(new TextBlock { Text = hit.Under, FontSize = 11, Opacity = 0.75, TextTrimming = TextTrimming.CharacterEllipsis });
+            var line = new DockPanel { Margin = new Thickness(8, 3, 8, 3), Children = { PcPage.Icon(hit.Part.Glyph, 14, null), words } };
+            var row = new Button { Content = line, Style = (Style)FindResource("FoundRow"), ToolTip = hit.Under.Length > 0 ? hit.Name + "\n" + hit.Under : null, Focusable = false };
+            AutomationProperties.SetName(row, Spoken(hit));
+            return row;
+        }
+
+        private static string Spoken(SettingsHit hit) => hit.Under.Length > 0 ? hit.Name + ", " + hit.Under : hit.Name;
+
+        private void Choose(int index, bool say)
+        {
+            if (_found.Count == 0) return;
+            _chosen = Math.Max(0, Math.Min(index, _found.Count - 1));
+            for (int i = 0; i < _found.Count; i++) _found[i].Row.Tag = i == _chosen;
+            _found[_chosen].Row.BringIntoView();
+            if (say) Say(Spoken(_found[_chosen].Hit));
+        }
+
+        // The keyboard stays in the box, so what it chose is read out from here.
+        private void Say(string words)
+        {
+            AutomationProperties.SetName(FindSaid, words);
+            (UIElementAutomationPeer.FromElement(FindSaid) ?? UIElementAutomationPeer.CreatePeerForElement(FindSaid))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+
+        /// <summary>Opens what was found, marks it for a moment and, from the keyboard, goes on to its control.</summary>
+        private void GoTo(SettingsHit hit, bool focus)
+        {
+            Settings.Open(hit.Part.Id);
+            var spot = hit.Spot is { } setting ? SpotMark.RowOf(setting) : Settings.TitleOf(hit.Part.Id);
+            if (hit.Spot != null) Settings.KeepUp(spot);
+            if (spot != null) SpotMark.Show(spot);
+            if (!focus || (hit.Spot != null ? spot : Settings) is not { } to || (to.Focusable && to.Focus())) return;
+            to.MoveFocus(new TraversalRequest(FocusNavigationDirection.First));
+        }
+    }
+}

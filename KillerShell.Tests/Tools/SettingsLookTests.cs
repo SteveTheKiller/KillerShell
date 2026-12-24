@@ -42,13 +42,22 @@ public static class SettingsPicturesScenario
             foreach (var (name, theme, accent) in Looks)
             {
                 ThemeManager.LoadDict(theme, accent);
-                foreach (string state in new[] { "checking", "waiting", "installing", "uptodate", "failed" })
+                foreach (string state in new[] { "checking", "waiting", "installing", "uptodate", "restart", "failed" })
                 {
                     using var windows = new UpdatesStandIn();
                     UpdatePage.Store = () => windows;
                     var look = new SettingsLook("update");
                     windows.Bring(look, state);
                     look.Save($"update-{state}-{name}");
+                    look.Close();
+                }
+                foreach (string state in new[] { "devices", "looking", "nearby", "off" })
+                {
+                    using var bluetooth = new BluetoothDevicesStandIn();
+                    BluetoothPage.Store = () => bluetooth;
+                    var look = new SettingsLook("bluetooth");
+                    bluetooth.Bring(look, state);
+                    look.Save($"bluetooth-{state}-{name}");
                     look.Close();
                 }
                 PrivacyPage.Store = new PrivacyStandIn();
@@ -71,6 +80,10 @@ public static class SettingsPicturesScenario
                     look.Close();
                 }
             }
+            var measured = new SettingsLook("bluetooth");
+            System.IO.File.WriteAllText(System.IO.Path.Combine(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE")!, "tabs.txt"),
+                $"room {measured.Dialog.TabsScroll.ActualHeight}, tabs {measured.Dialog.SettingsTabs.ActualHeight}, foot {measured.Dialog.SettingsFoot.ActualHeight}");
+            measured.Close();
         }
         finally { app.Shutdown(); }
     }
@@ -82,7 +95,7 @@ internal sealed class SettingsLook
     /// <summary>A PC on a cable whose Wi-Fi isn't connected, and with a virtual switch.</summary>
     internal static readonly IReadOnlyList<Connection> Cable =
     [
-        new("switch", "vEthernet (Default Switch)", 10_000_000_000, "172.20.0.1", "", "", "", "00-15-5D-00-00-01"),
+        new("switch", "vEthernet (Default Switch)", 10_000_000_000, "172.20.0.1", "", "", "", "00-15-5D-00-00-01", Virtual: true),
         new("cable", "Ethernet", 1_000_000_000, "192.0.2.20", "", "192.0.2.1", "192.0.2.1", "00-1A-2B-3C-4D-5E"),
     ];
 
@@ -92,7 +105,7 @@ internal sealed class SettingsLook
     internal SettingsLook(string? page)
     {
         _content = (FrameworkElement)Dialog.Content;
-        if (page != null) Dialog.OpenWindowsPage(page);
+        Dialog.Open(page ?? "");
         Lay();
     }
 
@@ -131,18 +144,27 @@ internal sealed class SettingsLook
 internal sealed class UpdatesStandIn : IUpdateStore, IDisposable
 {
     private readonly ManualResetEventSlim _go = new(true);
-    private bool _fails;
+    private Action<UpdateStep> _told = _ => { };
 
     internal static readonly PcUpdate[] Waiting =
     [
-        new("a", "2026-12 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000003)", false),
-        new("b", "Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.467.0.0)", false),
-        new("c", "Example - Net - 2.1.0.4", false),
-        new("d", "Example Studio 2026 (18.13.1)", false),
+        new("a", "2026-12 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000003)", false, PcUpdateKind.Security),
+        new("b", "Security Intelligence Update for Microsoft Defender Antivirus - KB2267602 (Version 1.467.0.0)", false, PcUpdateKind.Security),
+        new("c", "Example - Net - 2.1.0.4", false, PcUpdateKind.Driver),
+        new("d", "Example Studio 2026 (18.13.1)", false, PcUpdateKind.Other),
     ];
     internal IReadOnlyList<PcUpdate> Updates = [];
+    internal bool Fails, Restarts;
+    internal int OnlineLooks;
 
-    public WindowsUpdateState Read() => new(new DateTime(2026, 12, 23, 12, 38, 0), false, true, false, false, null, (17, 22),
+    /// <summary>What Windows is asked to do from now on goes on until <see cref="LetGo"/>.</summary>
+    internal void Hold() => _go.Reset();
+    internal void LetGo() => _go.Set();
+
+    /// <summary>Windows says how far it is.</summary>
+    internal void Tell(UpdateStep step) => _told(step);
+
+    public WindowsUpdateState Read() => new(new DateTime(2026, 12, 23, 12, 38, 0), Restarts, true, false, false, null, (17, 22),
     [
         new("2026-12 Security Update (KB5000002)", new DateTime(2026, 12, 11), true, ""),
         new("Example Studio 2026 Security Update (18.13.0)", new DateTime(2026, 12, 9), false, ""),
@@ -150,21 +172,85 @@ internal sealed class UpdatesStandIn : IUpdateStore, IDisposable
     ]);
     public IReadOnlyList<PcUpdate>? Find(bool online)
     {
-        if (online) _go.Wait();
-        return online && _fails ? null : Updates;
+        if (online)
+        {
+            OnlineLooks++;
+            _go.Wait();
+        }
+        return online && Fails ? null : Updates;
     }
-    public bool Install(IReadOnlyList<string> ids) { _go.Wait(); return true; }
+    public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+    {
+        _told = told;
+        _go.Wait();
+        return !Fails;
+    }
     public bool SetOtherProducts(bool on) => true;
 
     internal void Bring(SettingsLook look, string state)
     {
         if (state is "waiting" or "installing") Updates = Waiting;
+        Restarts = state == "restart";
         look.Page.Refresh();
         look.Settle(500);
-        if (state is "waiting" or "uptodate") return;
-        _fails = state == "failed";
-        if (!_fails) _go.Reset();
+        if (state is "waiting" or "uptodate" or "restart") return;
+        Fails = state == "failed";
+        if (!Fails) Hold();
         Views.Click(look.Part<Button>(state == "installing" ? "InstallAll" : "CheckUpdates"));
+        look.Settle(500);
+        if (state != "installing") return;
+        Tell(new("b", false, 43));
+        look.Settle();
+    }
+
+    public void Dispose() => _go.Set();
+}
+
+/// <summary>Bluetooth devices as Windows lists them: one entry for every adapter the PC ever paired a device through.</summary>
+internal sealed class BluetoothDevicesStandIn : IBluetoothStore, IDisposable
+{
+    private readonly ManualResetEventSlim _go = new(true);
+
+    internal bool? On = true;
+    internal bool Throws;
+    internal readonly List<string> Forgotten = [];
+
+    /// <summary>Looking for devices goes on until <see cref="LetGo"/>.</summary>
+    internal void Hold() => _go.Reset();
+    internal void LetGo() => _go.Set();
+
+    private static BluetoothDevice Entry(int adapter, int device, string name, BluetoothKind kind, bool connected = false, bool paired = true)
+        => new($"Bluetooth#Bluetoothaa:00:00:00:00:0{adapter}-02:00:00:00:00:{device}", name, paired, connected, default, kind);
+
+    internal static readonly BluetoothDevice[] Entries =
+    [
+        Entry(1, 11, "Desk Speaker", BluetoothKind.Speaker), Entry(2, 11, "Desk Speaker", BluetoothKind.Speaker),
+        Entry(1, 12, "Example Headset", BluetoothKind.Headphones), Entry(2, 12, "Example Headset", BluetoothKind.Headphones, connected: true), Entry(2, 13, "Example Headset", BluetoothKind.Headphones),
+        Entry(2, 14, "Example Keyboard", BluetoothKind.Keyboard, connected: true),
+        Entry(2, 15, "Example Mouse", BluetoothKind.Mouse),
+        Entry(2, 16, "Example Phone", BluetoothKind.Phone),
+        Entry(2, 17, "HX-20", BluetoothKind.Other),
+    ];
+
+    public BluetoothState Read(bool look)
+    {
+        if (Throws) throw new System.Runtime.InteropServices.COMException();
+        if (look) _go.Wait();
+        return new(On, On != true ? [] : [.. BluetoothDevice.Each(Entries.Where(entry => !Forgotten.Contains(entry.Id))).OrderBy(device => device.Name), .. look ? new[] { Entry(2, 21, "Example Gamepad", BluetoothKind.Gamepad, paired: false), Entry(2, 22, "TV 55", BluetoothKind.Other, paired: false) } : []]);
+    }
+
+    public bool SetOn(bool on) { On = on; return true; }
+    public bool Pair(string id) => true;
+    public bool Forget(string id) { Forgotten.Add(id); return true; }
+
+    internal void Bring(SettingsLook look, string state)
+    {
+        if (state == "off") On = false;
+        look.Page.Refresh();
+        look.Settle(500);
+        if (state is not ("looking" or "nearby")) return;
+        if (state == "looking") _go.Reset();
+        Views.Click(look.Part<Button>("BluetoothLook"));
         look.Settle(500);
     }
 
@@ -200,9 +286,9 @@ internal sealed class SyncStandIn : ITimeSync
 }
 
 /// <param name="on">Null for a PC without a Wi-Fi adapter.</param>
-internal sealed class WifiStandIn(bool? on) : IWifiStore
+internal sealed class WifiStandIn(bool? on, params WifiNetwork[] networks) : IWifiStore
 {
-    public WifiState Read() => new(on, []);
+    public WifiState Read() => new(on, networks);
     public bool SetOn(bool on) => true;
     public bool Join(WifiNetwork network, string? password) => true;
     public bool Leave() => true;

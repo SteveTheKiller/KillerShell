@@ -29,7 +29,8 @@ namespace KillerShell.Services
         WindowsUpdateState Read();
         /// <summary>The updates there are, from Windows Update itself or from what this PC already knows. Null when Windows couldn't look.</summary>
         IReadOnlyList<PcUpdate>? Find(bool online);
-        bool Install(IReadOnlyList<string> ids);
+        /// <param name="told">Hears how far it is, on a thread of its own, if Windows says so.</param>
+        bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told);
         bool SetOtherProducts(bool on);
     }
 
@@ -144,25 +145,47 @@ namespace KillerShell.Services
                 dynamic searcher = Searcher();
                 searcher.Online = online;
                 var found = new List<PcUpdate>();
-                foreach (dynamic update in searcher.Search(Waiting).Updates) found.Add(new((string)update.Identity.UpdateID, (string)update.Title, (bool)update.BrowseOnly));
+                foreach (dynamic update in searcher.Search(Waiting).Updates)
+                    found.Add(new((string)update.Identity.UpdateID, (string)update.Title, (bool)update.BrowseOnly, Answer(() => KindOf((int)update.Type, Categories(update)), PcUpdateKind.Other)));
                 return found;
             }
             catch (COMException) { return null; }   // no connection, or the service is off
         }
 
-        public bool Install(IReadOnlyList<string> ids) => AdminTask.Run(InstallScript(ids), minutes: 240);
+        /// <summary>An update's categories, each with the ones it is part of.</summary>
+        private static List<string> Categories(dynamic update)
+        {
+            var all = new List<string>();
+            foreach (dynamic category in update.Categories)
+                for (dynamic? one = category; one != null; one = one.Parent) all.Add((string)one.CategoryID);
+            return all;
+        }
 
-        /// <summary>Looks for the same updates again, since nothing found here may be handed to an administrator, and installs the ones whose ids were chosen.</summary>
-        internal static string InstallScript(IReadOnlyList<string> ids)
-            => "$s=New-Object -ComObject Microsoft.Update.Session;$s.ClientApplicationID='" + Ours + "';"
+        public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+        {
+            using var pipe = new ProgressPipe(line => { if (Step(line) is { } step) told(step); });
+            return AdminTask.Run(InstallScript(ids, pipe.Name), minutes: 240);
+        }
+
+        /// <summary>Looks for the same updates again, since nothing found here may be handed to an administrator, and installs the ones whose ids were chosen.
+        /// It says how far it is twice a second at most, and a Windows that won't have it asked installs without that.</summary>
+        /// <param name="pipe">The name of the <see cref="ProgressPipe"/> that hears it (<see cref="Step"/> reads the lines).</param>
+        internal static string InstallScript(IReadOnlyList<string> ids, string pipe)
+            => ProgressPipe.Open(pipe)
+                + "function Tell($job,$what,$list){$last='';while(-not $job.IsCompleted){try{$p=$job.GetProgress();$n=$p.CurrentUpdateIndex;if($n -ge 0 -and $n -lt $list.Count){"
+                + "$line=$list.Item($n).Identity.UpdateID+' '+$what+' '+$p.CurrentUpdatePercentComplete;if($line -ne $last){$last=$line;Say $line}}}catch{};Start-Sleep -Milliseconds 500}};"
+                + "$s=New-Object -ComObject Microsoft.Update.Session;$s.ClientApplicationID='" + Ours + "';"
                 + "$want=@(" + string.Join(",", ids.Select(id => "'" + Guid.Parse(id).ToString("D") + "'")) + ");"
                 + "$pick=New-Object -ComObject Microsoft.Update.UpdateColl;"
                 + "foreach($u in $s.CreateUpdateSearcher().Search('" + Waiting + "').Updates){if($want -contains $u.Identity.UpdateID){if(-not $u.EulaAccepted){$u.AcceptEula()};[void]$pick.Add($u)}};"
                 + "if($pick.Count -eq 0){throw 'none'};"
-                + "$d=$s.CreateUpdateDownloader();$d.Updates=$pick;[void]$d.Download();"
+                + "$none=New-Object object;"   // who Windows would call back, which it wants to have
+                + "$d=$s.CreateUpdateDownloader();$d.Updates=$pick;$job=$null;try{$job=$d.BeginDownload($none,$none,$null)}catch{};"
+                + "if($job){Tell $job 'd' $pick;[void]$d.EndDownload($job)}else{[void]$d.Download()};"
                 + "$ready=New-Object -ComObject Microsoft.Update.UpdateColl;foreach($u in $pick){if($u.IsDownloaded){[void]$ready.Add($u)}};"
                 + "if($ready.Count -eq 0){throw 'download'};"
-                + "$i=$s.CreateUpdateInstaller();$i.Updates=$ready;$r=$i.Install();"
+                + "$i=$s.CreateUpdateInstaller();$i.Updates=$ready;$job=$null;try{$job=$i.BeginInstall($none,$none,$null)}catch{};"
+                + "if($job){Tell $job 'i' $ready;$r=$i.EndInstall($job)}else{$r=$i.Install()};"
                 + "if($r.ResultCode -ne 2 -or $ready.Count -ne $pick.Count){throw 'install'}";
 
         public bool SetOtherProducts(bool on)

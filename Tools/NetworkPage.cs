@@ -44,7 +44,7 @@ namespace KillerShell.Tools
         internal override int Glyph => 0xE968;
         internal override string WindowsPage => "network-status";
 
-        internal override void Refresh() => Run(() => true, () => Source(), Show);
+        internal override void Refresh() => Run(() => true, () => Connections.Sorted(Source()), Show);
 
         internal override void Shutdown()
         {

@@ -55,6 +55,7 @@ namespace KillerShell.Tools
         internal override string NameKey => "Str_Pc_Wifi";
         internal override int Glyph => 0xE701;
         internal override string WindowsPage => "network-wifi";
+        internal override bool AlwaysThere => false;
 
         internal override void Refresh() => Change(_ => true);
 
@@ -68,6 +69,7 @@ namespace KillerShell.Tools
 
         private void Show(WifiState state)
         {
+            Stands(present: state.On != null, inUse: state.Networks.Any(network => network.Connected));
             _noAdapter.Visibility = Shown(state.On == null);
             _onCard.Visibility = Shown(state.On != null);
             Put(_on, state.On == true);

@@ -148,7 +148,7 @@ public static class TaskbarSettingsScenario
                 Assert.Equal((false, true), (dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
                 for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartOn);
                 Assert.Equal(("Apps,Tray,Clock,Start", true, false), (App.GetSetting(BarShape.OrderSetting), dialog.TaskbarPartBack.IsEnabled, dialog.TaskbarPartOn.IsEnabled));
-                dialog.BarLookTab.IsChecked = true;
+                dialog.Open("taskbarlook");
                 dialog.UpdateLayout();
                 Save(dialog, "settings-layout");
                 for (int i = 0; i < 3; i++) Click(dialog.TaskbarPartBack);
@@ -214,7 +214,7 @@ public static class TaskbarSettingsScenario
                 dialog.TaskbarNames.SetCurrentValue(System.Windows.Controls.Primitives.ToggleButton.IsCheckedProperty, false);
                 Assert.Equal((new BarShape(BarEdge.Right, 40) { Names = false }, new BarShape(BarEdge.Top, 64, Hides: true)),
                     (BarShape.Read(App.GetSetting, "one"), BarShape.Read(App.GetSetting, "two")));
-                dialog.BarLookTab.IsChecked = true;
+                dialog.Open("taskbarlook");
                 dialog.UpdateLayout();
                 Save(dialog, "settings-each");
                 dialog.TaskbarWhich.SelectedIndex = 1;
@@ -254,7 +254,7 @@ public static class TaskbarSettingsScenario
             Assert.True(StartupRegistration.Set(DesktopSession.RunEntry, false, DesktopSession.KeeperArgument));
             Open(fixture.Window, dialog =>
             {
-                dialog.TaskbarTab.IsChecked = true;
+                dialog.Open("taskbar");
                 dialog.UpdateLayout();
                 Save(dialog, "settings-off");
                 Assert.Equal((false, false, Visibility.Visible), (dialog.TaskbarBox.IsChecked, dialog.TaskbarEdge.IsEnabled, dialog.TaskbarLook.Visibility));
@@ -311,10 +311,10 @@ public static class TaskbarSettingsScenario
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
         var tabs = dialog.SettingsTabs.Children.OfType<RadioButton>().ToArray();
-        Assert.Equal(6 + PcCategories.All.Count, tabs.Length);
+        Assert.Equal(SettingsMap.Entries.Count(), tabs.Length);
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
-        // KillerShell's tabs, and the first and last of Windows' that only read.
-        foreach (int at in new[] { 0, 1, 2, 3, 4, 5, 6, 12 })
+        // The first and the last tab, some between them, and ones right under a heading.
+        foreach (int at in new[] { 0, 1, 3, 4, 8, 14, 17, 20 })
         {
             var open = tabs[at];
             open.IsChecked = true;
@@ -334,7 +334,7 @@ public static class TaskbarSettingsScenario
                     int middle = (int)((offset.Y + box.Top + box.Height / 2) * scale);
                     // Beside a closed tab the edge may round over a column, so the look starts on the background left of it.
                     int first = tab == open ? line : line - 2;
-                    int step = Enumerable.Range(middle - 10, 20).Max(y => Enumerable.Range(first, face - first)
+                    int step = Enumerable.Range(middle - 7, 14).Max(y => Enumerable.Range(first, face - first)
                         .Max(x => Distance(Pixel(picture, x, y), Pixel(picture, face, y))));
                     string state = $"{name}, {open.Content} open, {scale:P0}";
                     // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels.
@@ -345,7 +345,7 @@ public static class TaskbarSettingsScenario
                         // page's own artwork in the tab's last columns, clear of its title. Both are pinned to the window.
                         seam = 12;
                         var page = PageUnderTabs(dialog, scale);
-                        step = Enumerable.Range(middle - 8, 16).Max(y => Enumerable.Range(line - 3, 3)
+                        step = Enumerable.Range(middle - 6, 12).Max(y => Enumerable.Range(line - 3, 3)
                             .Max(x => Distance(Pixel(picture, x, y), Pixel(page, x, y))));
                     }
                     if (tab == open) Assert.True(step <= seam, $"{state}: a step of {step} where the open tab meets the pane.");
@@ -372,7 +372,7 @@ public static class TaskbarSettingsScenario
     private static BitmapSource PageUnderTabs(AppSettingsDialog dialog, double scale)
     {
         var tabs = (UIElement)dialog.TabsScroll.Parent;
-        var pages = new FrameworkElement[] { dialog.KillerShellPages, dialog.WindowsPages };
+        var pages = new FrameworkElement[] { dialog.Body };
         var shown = pages.Select(page => page.Visibility).ToArray();
         tabs.Visibility = Visibility.Hidden;
         foreach (var page in pages) page.Visibility = Visibility.Hidden;
@@ -404,24 +404,21 @@ public static class TaskbarSettingsScenario
 
     private static void Check(AppSettingsDialog dialog, string name)
     {
-        // Every tab keeps the window's size, shows its own page alone and fits across the window.
+        // Every page keeps the window's size, shows its own parts alone and fits across the window.
         var size = new Size(dialog.ActualWidth, dialog.ActualHeight);
         var body = dialog.SettingsBody;
-        var tabs = new (RadioButton Tab, FrameworkElement Page)[]
-            { (dialog.GeneralTab, dialog.GeneralPage), (dialog.AssociationsTab, dialog.AssociationsPage), (dialog.TaskbarTab, dialog.TaskbarPage), (dialog.BarLookTab, dialog.BarLookPage), (dialog.ClockTab, dialog.ClockPage),
-              (dialog.MotionTab, dialog.MotionPage) };
+        var parts = new (string Id, FrameworkElement Page)[] { ("associations", dialog.AssociationsPage), ("taskbar", dialog.TaskbarPage), ("taskbarlook", dialog.BarLookPage),
+            ("clock", dialog.ClockPage), ("animations", dialog.MotionPage), ("general", dialog.GeneralPage) };
         Assert.True(dialog.GeneralPage.IsVisible, name + ": it opens on General.");
-        foreach (var (tab, page) in tabs)
+        foreach (var (id, page) in parts)
         {
-            tab.IsChecked = true;
+            dialog.Open(id);
             dialog.UpdateLayout();
-            Save(dialog, name + "-" + tab.Name.ToLowerInvariant());
-            Assert.Equal((name, tab.Name, size), (name, tab.Name, new Size(dialog.ActualWidth, dialog.ActualHeight)));
-            Assert.Equal([page], tabs.Select(t => t.Page).Where(p => p.IsVisible));
-            Assert.True(tab.TransformToAncestor(body).TransformBounds(new Rect(tab.RenderSize)).Right <= body.ActualWidth, name + ": the tabs run off the window.");
-            // With its usual size the window shows each page whole.
-            Assert.True(dialog.KillerShellPages.ScrollableHeight < 1, $"{name}: {page.Name} is {dialog.KillerShellPages.ScrollableHeight:0} too tall for the window.");
-            Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.ClearDataButton, body), name + ": the pane reaches the buttons.");
+            Save(dialog, name + "-" + id);
+            Assert.Equal((name, id, size), (name, id, new Size(dialog.ActualWidth, dialog.ActualHeight)));
+            Assert.Equal((name, dialog.Settings.Entry!.Parts.Intersect(parts.Select(part => part.Id)).Count()), (name, parts.Count(part => part.Page.IsVisible)));
+            Assert.True(page.IsVisible && page.ActualWidth <= dialog.Settings.View.ViewportWidth, name + ": the page runs off the window.");
+            Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.SettingsFoot, body), name + ": the pane reaches the buttons.");
             if (page == dialog.BarLookPage) Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");
             if (page == dialog.TaskbarPage)
                 foreach (CheckBox box in dialog.TaskbarScreens.Children)

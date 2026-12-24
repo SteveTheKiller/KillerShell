@@ -50,8 +50,8 @@ public sealed class PcSettingsServicesTests
     public void AnInstallScriptTakesOnlyUpdateIds()
     {
         string id = "f6ce46c1-971c-43f9-a2aa-783df125f003";
-        Assert.Contains("'" + id + "'", WindowsUpdates.InstallScript([id]));
-        Assert.Throws<FormatException>(() => WindowsUpdates.InstallScript(["x';Remove-Item C:\\"]));
+        Assert.Contains("'" + id + "'", WindowsUpdates.InstallScript([id], "pipe"));
+        Assert.Throws<FormatException>(() => WindowsUpdates.InstallScript(["x';Remove-Item C:\\"], "pipe"));
     }
 
     [Theory]

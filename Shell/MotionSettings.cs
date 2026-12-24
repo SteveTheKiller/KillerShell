@@ -32,7 +32,7 @@ namespace KillerShell.Shell
                 App.SetSetting(Motion.SpeedSetting, dlg.MotionSpeed.Value.ToString(CultureInfo.InvariantCulture));
                 Motion.Apply();
             };
-            dlg.MotionTab.Checked += (_, _) => ShowMotionRows(dlg);   // Windows' switch may have moved since it opened
+            dlg.Settings.OwnShown += part => { if (part == "animations") ShowMotionRows(dlg); };   // Windows' switch may have moved since it opened
             ShowMotionRows(dlg);
         }
 

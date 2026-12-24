@@ -82,7 +82,7 @@ namespace KillerShell.Services
             new("exportcsv", "File", "Str_Ks_ExportCsv", "Str_Ks_ExportCsv", "save spreadsheet excel"),
             new("invert", "File", "Str_Menu_InvertSelection", "", "select the other files opposite reverse selection"),
             new("settings", "File", "Str_Sys_Settings", "Str_Sys_Settings", "app options preferences config"),
-            // The same window on its Windows tabs. After KillerShell's own, so "settings" finds those first. An empty box
+            // The same window, by the words for Windows' settings. After "settings", so that name finds the first. An empty box
             // still lists it with the tools.
             new("pcsettings", Tools, "Str_TabTitle_PcSettings", "", "windows settings control panel power plan sleep screen timeout powercfg windows update printers uninstall programs notifications privacy camera microphone accent rename computer"),
             new("shortcuts", "Help", "Str_Help_Shortcuts", "Str_Ks_Help", "keyboard keys hotkeys help"),
