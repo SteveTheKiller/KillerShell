@@ -84,7 +84,8 @@ namespace KillerShell.Services
             // is actually talking about rather than on an arbitrary slice of a merged view.
             Key("HKEY_CLASSES_ROOT",
                 ".386", ".log", ".md", ".ps1", ".reg", ".txt", ".yml", ".zip",
-                "KillerShell.Document", "Microsoft.PowerShellScript.1", "regfile", "txtfile");
+                "KillerShell.Document", "KillerShell.Markdown", "KillerShell.Settings",
+                "Microsoft.PowerShellScript.1", "regfile", "txtfile");
 
             // The exact key that used to crash the tab (1.1.1's fix) - kept here on purpose so a
             // screenshot of this fix can be taken against the SAME entry the bug report was about.
@@ -93,11 +94,11 @@ namespace KillerShell.Services
                 S("PerceivedType", "text"));
 
             Val(@"HKEY_CLASSES_ROOT\.log", S("", "KillerShell.Document"), S("PerceivedType", "text"));
-            Val(@"HKEY_CLASSES_ROOT\.md",  S("", "KillerShell.Document"), S("PerceivedType", "text"));
+            Val(@"HKEY_CLASSES_ROOT\.md",  S("", "KillerShell.Markdown"), S("PerceivedType", "text"));
             Val(@"HKEY_CLASSES_ROOT\.ps1", S("", "Microsoft.PowerShellScript.1"));
             Val(@"HKEY_CLASSES_ROOT\.reg", S("", "regfile"));
             Val(@"HKEY_CLASSES_ROOT\.txt", S("", "txtfile"), S("Content Type", "text/plain"), S("PerceivedType", "text"));
-            Val(@"HKEY_CLASSES_ROOT\.yml", S("", "KillerShell.Document"), S("PerceivedType", "text"));
+            Val(@"HKEY_CLASSES_ROOT\.yml", S("", "KillerShell.Settings"), S("PerceivedType", "text"));
             Val(@"HKEY_CLASSES_ROOT\.zip",
                 S("", "CompressedFolder"),
                 S("Content Type", "application/x-zip-compressed"),
@@ -126,6 +127,18 @@ namespace KillerShell.Services
             Key(@"HKEY_CLASSES_ROOT\KillerShell.Document\shell\edit", "command");
             Val(@"HKEY_CLASSES_ROOT\KillerShell.Document\shell\edit\command",
                 S("", @"""C:\Program Files\KillerShell\KillerShell.exe"" /edit ""%1"""));
+
+            foreach (var kind in App.FileKinds)
+            {
+                if (kind.ProgId is not ("KillerShell.Markdown" or "KillerShell.Settings")) continue;
+                string entry = @"HKEY_CLASSES_ROOT\" + kind.ProgId;
+                Key(entry, "DefaultIcon", "shell");
+                Val(entry, S("", kind.Name), S("FriendlyTypeName", kind.Name));
+                Val(entry + @"\DefaultIcon", S("", @"""C:\Program Files\KillerShell\" + kind.IconFile + @""",0"));
+                Key(entry + @"\shell", "open");
+                Key(entry + @"\shell\open", "command");
+                Val(entry + @"\shell\open\command", S("", @"""C:\Program Files\KillerShell\KillerShell.exe"" ""%1"""));
+            }
 
             Key(@"HKEY_CLASSES_ROOT\txtfile", "shell");
             Val(@"HKEY_CLASSES_ROOT\txtfile", S("", "Text Document"), S("EditFlags", "0x00000000"));

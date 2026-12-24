@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Security.AccessControl;
 using System.Security.Principal;
 using Microsoft.Win32;
@@ -26,7 +27,7 @@ public sealed class AssociationCleanupTests
         return key != null;
     }
 
-    // Only the copy the file associations point at keeps text-file.ico fresh. A portable copy
+    // Only the copy the file associations point at keeps its icon files fresh. A portable copy
     // started from a USB stick, with an installed copy owning the associations, writes nothing
     // beside itself.
     [Theory]
@@ -37,6 +38,91 @@ public sealed class AssociationCleanupTests
     [InlineData("", @"E:\Tools\KillerShell.exe", false)]
     public void OnlyTheRegisteredCopyRefreshesTheFileIcon(string? registeredCommand, string exe, bool expected)
         => Assert.Equal(expected, App.ShouldRefreshFileIcon(registeredCommand, exe));
+
+    [Theory]
+    [InlineData(".txt .log .err .out .trace", "KillerShell.Document", "text-file.ico")]
+    [InlineData(".md", "KillerShell.Markdown", "markdown-file.ico")]
+    [InlineData(".ini .conf .cfg .inf .properties .env .yml .yaml", "KillerShell.Settings", "settings-file.ico")]
+    [InlineData(".csv .tsv", "KillerShell.Table", "table-file.ico")]
+    [InlineData(".ps1 .psm1 .psd1", "KillerShell.Script", "script-file.ico")]
+    public void EachKindOfFileHasAnEntryWithItsOwnIcon(string types, string progId, string icon)
+    {
+        string folder = Path.Combine(Path.GetTempPath(), "KillerShell.Tests", Guid.NewGuid().ToString("N"));
+        string exe = Path.Combine(folder, "KillerShell.exe");
+        Directory.CreateDirectory(folder);
+        using var root = NewRoot(out string path);
+        try
+        {
+            App.EnsureFileIcons(exe);
+            App.WriteAssociationKeys(root, exe);
+            foreach (string type in types.Split(' '))
+            {
+                Assert.Equal([progId], Names(root, Classes + type + @"\OpenWithProgids"));
+                Assert.Equal(progId, Value(root, @"Software\KillerShell\Capabilities\FileAssociations", type));
+            }
+            Assert.Equal("\"" + Path.Combine(folder, icon) + "\",0", Value(root, Classes + progId + @"\DefaultIcon", ""));
+            Assert.Equal("\"" + exe + "\" \"%1\"", Value(root, Classes + progId + @"\shell\open\command", ""));
+        }
+        finally
+        {
+            Registry.CurrentUser.DeleteSubKeyTree(path, false);
+            Directory.Delete(folder, true);
+        }
+    }
+
+    // Up to 1.8.2 every type had the one entry for text, and Windows has it stored wherever KillerShell was made the default.
+    [Fact]
+    public void AnUpdateBringsTheNewKindsAndTheOldEntryStillOpensFiles()
+    {
+        using var root = NewRoot(out string path);
+        const string Exe = @"C:\Test\KillerShell.exe", Command = "\"" + Exe + "\" \"%1\"";
+        try
+        {
+            using (var command = root.CreateSubKey(Classes + @"KillerShell.Document\shell\open\command")) command.SetValue("", Command);
+            foreach (string type in App.TextExtensions)
+                using (var hint = root.CreateSubKey(Classes + type + @"\OpenWithProgids"))
+                    hint.SetValue("KillerShell.Document", Array.Empty<byte>(), RegistryValueKind.None);
+
+            Assert.True(App.AddFileKinds(root, Exe));
+            Assert.Equal(["KillerShell.Markdown"], Names(root, Classes + @".md\OpenWithProgids"));
+            Assert.Equal(["KillerShell.Document"], Names(root, Classes + @".txt\OpenWithProgids"));
+            Assert.Equal(Command, Value(root, Classes + @"KillerShell.Document\shell\open\command", ""));
+            // Only the file types. A menu entry that somebody took out doesn't come back with an update.
+            Assert.False(Exists(root, Classes + "Directory"));
+            Assert.False(Exists(root, Classes + "batfile"));
+            Assert.False(App.AddFileKinds(root, Exe));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(path, false); }
+    }
+
+    [Fact]
+    public void RemovalTakesWhatOlderVersionsPutOnEveryType()
+    {
+        using var root = NewRoot(out string path);
+        try
+        {
+            App.WriteAssociationKeys(root, @"C:\Test\KillerShell.exe");
+            foreach (string type in App.TextExtensions)
+                using (var hint = root.CreateSubKey(Classes + type + @"\OpenWithProgids"))
+                    hint.SetValue("KillerShell.Document", Array.Empty<byte>(), RegistryValueKind.None);
+            Assert.True(App.RemoveAssociationKeys(root));
+            Assert.All(App.TextExtensions, type => Assert.False(Exists(root, Classes + type), type));
+            Assert.All(App.FileKinds, kind => Assert.False(Exists(root, Classes + kind.ProgId), kind.ProgId));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(path, false); }
+    }
+
+    private static string[] Names(RegistryKey root, string sub)
+    {
+        using var key = root.OpenSubKey(sub);
+        return key?.GetValueNames() ?? [];
+    }
+
+    private static string? Value(RegistryKey root, string sub, string name)
+    {
+        using var key = root.OpenSubKey(sub);
+        return key?.GetValue(name) as string;
+    }
 
     [Fact]
     public void RemovalLeavesNoEmptyKeysWhereNothingWasThereBefore()

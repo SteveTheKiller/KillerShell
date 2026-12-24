@@ -69,10 +69,14 @@
          for the per-icon source map and the license. NOT covered by the glob above: MSBuild's
          Include is not recursive, so this needs its own line. -->
     <Resource Include="Resources\icons\98\*.png" />
-    <!-- The icon Explorer shows for the text types KillerShell associates. EmbeddedResource,
-         not Resource: Associations.cs points DefaultIcon at a real path on disk, so App.xaml.cs
-         has to extract it beside the exe. Same arrangement as KillerPDF's pdf-file.ico. -->
+    <!-- The icons Explorer shows for the types KillerShell associates, one for each kind of file.
+         EmbeddedResource, not Resource: Associations.cs points DefaultIcon at a real path on disk,
+         so it has to extract them beside the exe. Same arrangement as KillerPDF's pdf-file.ico. -->
     <EmbeddedResource Include="Resources\text-file.ico" />
+    <EmbeddedResource Include="Resources\markdown-file.ico" />
+    <EmbeddedResource Include="Resources\settings-file.ico" />
+    <EmbeddedResource Include="Resources\table-file.ico" />
+    <EmbeddedResource Include="Resources\script-file.ico" />
     <!-- The signed package that gives KillerShell its identity (Package\AppxManifest.xml). release.ps1
          packs and signs it into obj\identity before the build; a build without it simply has no
          identity to register (Services/PackageIdentity.cs). -->

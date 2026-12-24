@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Security.AccessControl;
 using System.Security.Principal;
 
 namespace KillerShell.Services
 {
-    /// <summary>Removes the fixed image, generated icon and verified publication recovery files.</summary>
+    /// <summary>Removes the fixed image, the generated icons and verified publication recovery files.</summary>
     internal static class UninstallRemoval
     {
         // Raw inherited ACLs can retain generic rights instead of mapped file rights.
@@ -70,7 +71,7 @@ namespace KillerShell.Services
                 : Path.Combine(environment.Folder(Environment.SpecialFolder.LocalApplicationData), "Programs");
             string directory = Path.Combine(parent, "KillerShell");
             string image = Path.Combine(directory, "KillerShell.exe");
-            string icon = Path.Combine(directory, "text-file.ico");
+            string[] icons = Array.ConvertAll(App.FileKinds, kind => Path.Combine(directory, kind.IconFile));
             RejectLinks(directory);
             if (machine) ValidateMachineSecurity(directory, parent, environment, validateRecoveryOwner: true);
             // The exe is often the program running this, and Windows moves a running exe but won't delete it.
@@ -86,7 +87,7 @@ namespace KillerShell.Services
                     if (machine) environment.DeleteAtRestart(path);
                 }
             });
-            var transaction = new Transaction(directory, image, icon, parent, imageParent, cleanup, environment.WhenRemoved);
+            var transaction = new Transaction(directory, image, parent, imageParent, cleanup, environment.WhenRemoved);
             if (!Directory.Exists(directory)) return transaction;
             var recoveries = RecoveryImages.Read(image);
             var ownedRecovery = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -100,7 +101,7 @@ namespace KillerShell.Services
             foreach (string name in leftovers) ownedRecovery.Add(Path.Combine(directory, name));
             foreach (string entry in Directory.EnumerateFileSystemEntries(directory))
                 if (!string.Equals(entry, image, StringComparison.OrdinalIgnoreCase)
-                    && !string.Equals(entry, icon, StringComparison.OrdinalIgnoreCase)
+                    && !Array.Exists(icons, icon => string.Equals(entry, icon, StringComparison.OrdinalIgnoreCase))
                     && !ownedRecovery.Contains(entry))
                     throw new IOException("The installation contains unrelated files. They were preserved.");
             // The keeper and the taskbar run all the time and restart each other, so they are asked to
@@ -144,13 +145,14 @@ namespace KillerShell.Services
                     RejectLinks(path);
                     File.Delete(path);
                 }
-                RejectLinks(icon);
+                foreach (string icon in icons) RejectLinks(icon);
                 if (File.Exists(image))
                 {
                     RejectLinks(image);
                     transaction.StageImage();
                 }
-                if (File.Exists(icon)) transaction.StageIcon();
+                foreach (string icon in icons)
+                    if (File.Exists(icon)) transaction.StageIcon(icon);
                 Directory.Delete(directory, recursive: false);
                 if (Directory.Exists(directory) || File.Exists(image))
                     throw new IOException("The installation could not be removed.");
@@ -254,7 +256,7 @@ namespace KillerShell.Services
                     if (rule.AccessControlType != AccessControlType.Allow || Trusted(rule.IdentityReference)) continue;
                     uint rights = unchecked((uint)rule.FileSystemRights);
                     bool effective = (rule.PropagationFlags & PropagationFlags.InheritOnly) == 0;
-                    // Rollback creates a directory and may recreate its icon. Moved files
+                    // Rollback creates a directory and may recreate its icons. Moved files
                     // retain their ACLs; only the immediate parent's inheritance applies.
                     bool reachesDirectory = (rule.InheritanceFlags & InheritanceFlags.ContainerInherit) != 0;
                     bool reachesIcon = (rule.InheritanceFlags & InheritanceFlags.ObjectInherit) != 0
@@ -282,17 +284,24 @@ namespace KillerShell.Services
 
         internal sealed class Transaction : IDisposable
         {
-            private readonly string _directory, _image, _icon, _parent, _imageParent;
+            /// <summary>An icon that was moved out of the way, and its bytes once that file is deleted too.</summary>
+            private sealed class DetachedIcon(string path, string detached)
+            {
+                internal readonly string Path = path, Detached = detached;
+                internal byte[]? RecoveryBytes;
+            }
+
+            private readonly string _directory, _image, _parent, _imageParent;
             private readonly Action<string> _cleanup;
             private readonly Action _whenRemoved;
-            private string? _detachedImage, _detachedIcon;
-            private byte[]? _iconRecoveryBytes;
+            private readonly List<DetachedIcon> _icons = [];
+            private string? _detachedImage;
             private bool _finished;
             /// <summary>Set when the taskbar was stopped for this: a removal that backs out starts it again.</summary>
             internal Action<string>? RestartDesktop;
             internal string? RecoveryImagePath => _detachedImage != null && File.Exists(_detachedImage) ? _detachedImage : null;
-            internal Transaction(string directory, string image, string icon, string parent, string imageParent, Action<string> cleanup, Action whenRemoved)
-            { _directory=directory; _image=image; _icon=icon; _parent=parent; _imageParent=imageParent; _cleanup=cleanup; _whenRemoved=whenRemoved; }
+            internal Transaction(string directory, string image, string parent, string imageParent, Action<string> cleanup, Action whenRemoved)
+            { _directory=directory; _image=image; _parent=parent; _imageParent=imageParent; _cleanup=cleanup; _whenRemoved=whenRemoved; }
             internal void StageImage()
             {
                 Directory.CreateDirectory(_imageParent);
@@ -301,11 +310,11 @@ namespace KillerShell.Services
                 if (!MoveFileEx(_image, destination, 0)) throw LastError();
                 _detachedImage = destination;
             }
-            internal void StageIcon()
+            internal void StageIcon(string icon)
             {
                 string destination = Path.Combine(_parent, ".KillerShell-uninstall-" + Guid.NewGuid().ToString("N") + ".ico");
-                File.Move(_icon, destination);
-                _detachedIcon = destination;
+                File.Move(icon, destination);
+                _icons.Add(new DetachedIcon(icon, destination));
             }
             internal void Commit()
             {
@@ -313,10 +322,10 @@ namespace KillerShell.Services
                 try
                 {
                     if (Directory.Exists(_directory) || File.Exists(_directory) || File.Exists(_image)) throw new IOException("A replacement installation appeared. It was preserved.");
-                    if (_detachedIcon != null)
+                    foreach (var icon in _icons)
                     {
-                        _iconRecoveryBytes = File.ReadAllBytes(_detachedIcon);
-                        File.Delete(_detachedIcon);
+                        icon.RecoveryBytes = File.ReadAllBytes(icon.Detached);
+                        File.Delete(icon.Detached);
                     }
                     if (_detachedImage != null) _cleanup(_detachedImage);
                     _finished = true;
@@ -332,29 +341,33 @@ namespace KillerShell.Services
                 try
                 {
                     RejectLinks(_directory);
-                    if (_detachedImage != null || _detachedIcon != null) Directory.CreateDirectory(_directory);
+                    if (_detachedImage != null || _icons.Count > 0) Directory.CreateDirectory(_directory);
                     if (_detachedImage != null && File.Exists(_detachedImage)) File.Move(_detachedImage, _image);
                 }
                 catch (Exception error) { recoveryError = error; }
-                try
-                {
-                    RejectLinks(_directory);
-                    if (_detachedIcon != null && File.Exists(_detachedIcon)) File.Move(_detachedIcon, _icon);
-                    else if (_iconRecoveryBytes != null)
+                // Each on its own, so one that can't go back doesn't keep the others away.
+                foreach (var icon in _icons)
+                    try
                     {
-                        using var restored = new FileStream(_icon, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-                        restored.Write(_iconRecoveryBytes, 0, _iconRecoveryBytes.Length);
-                        restored.Flush(true);
+                        RejectLinks(_directory);
+                        if (File.Exists(icon.Detached)) File.Move(icon.Detached, icon.Path);
+                        else if (icon.RecoveryBytes != null)
+                        {
+                            using var restored = new FileStream(icon.Path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+                            restored.Write(icon.RecoveryBytes, 0, icon.RecoveryBytes.Length);
+                            restored.Flush(true);
+                        }
                     }
-                }
-                catch (Exception error) { recoveryError = recoveryError == null ? error : new AggregateException(recoveryError, error); }
+                    catch (Exception error) { recoveryError = recoveryError == null ? error : new AggregateException(recoveryError, error); }
                 if (File.Exists(_image)) RestartDesktop?.Invoke(_image);
                 if (recoveryError != null)
                     throw new IOException("Uninstall recovery is incomplete. Image recovery location: "
                         + (RecoveryImagePath ?? (File.Exists(_image) ? _image : "none"))
-                        + ". Icon recovery location: " + (_detachedIcon != null && File.Exists(_detachedIcon) ? _detachedIcon : File.Exists(_icon) ? _icon : "none") + ". " + original?.Message,
+                        + ". Icon recovery location: " + (IconLocations() is { Length: > 0 } places ? places : "none") + ". " + original?.Message,
                         original == null ? recoveryError : new AggregateException(original, recoveryError));
             }
+            private string IconLocations() => string.Join(", ", _icons
+                .Select(icon => File.Exists(icon.Detached) ? icon.Detached : icon.Path).Where(File.Exists));
             public void Dispose() => Rollback();
         }
 

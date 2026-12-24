@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using Microsoft.Win32;
+using AppMainWindow = KillerShell.Shell.MainWindow;
 
 // ═══════════════════════════════════════════════════════════════════
 //  WINDOWS SHELL INTEGRATION  -  associations, Open With, folder verbs
@@ -44,6 +45,25 @@ namespace KillerShell
             ".ps1", ".psm1", ".psd1",
         ];
 
+        /// <summary>The kinds of file those types are. Each has an entry of its own in the registry, because an entry has one
+        /// icon, and that icon in a file beside the exe. The uninstaller takes these files with it and stops at any other
+        /// (UninstallRemoval.cs), so a new one goes in here and nowhere else.</summary>
+        internal static readonly (string Picture, string ProgId, string Name, string IconFile)[] FileKinds =
+        [
+            (Services.DocumentIcons.Text, AssocProgId, "Text document", "text-file.ico"),
+            ("markdown_document_icon", "KillerShell.Markdown", "Markdown document", "markdown-file.ico"),
+            ("settings_document_icon", "KillerShell.Settings", "Settings file", "settings-file.ico"),
+            ("table_document_icon", "KillerShell.Table", "Table", "table-file.ico"),
+            ("script_document_icon", "KillerShell.Script", "Script", "script-file.ico"),
+        ];
+
+        /// <summary>The entry for a type, the same kind of file that it is in KillerShell's own lists.</summary>
+        internal static string ProgIdOf(string extension)
+        {
+            string picture = Services.DocumentIcons.NameOf(extension);
+            return Array.Find(FileKinds, kind => kind.Picture == picture).ProgId;
+        }
+
         // Types whose default action runs or merges. We only ever ADD a verb to these, hung
         // off the shell's own ProgID for the extension rather than off one of ours.
         internal static readonly (string Ext, string ShellProgId)[] EditOnlyExtensions =
@@ -61,30 +81,33 @@ namespace KillerShell
         private static string ExePath =>
             System.Diagnostics.Process.GetCurrentProcess().MainModule!.FileName;
 
-        // The icon Explorer draws for our text types. It has to be a real file on disk:
+        // The icons Explorer draws for our types. They have to be real files on disk:
         // DefaultIcon can only address a resource inside an exe BY INDEX, and index 0 is the
         // app icon, so a distinct file icon cannot be served from the exe itself. Written
         // beside the exe rather than into LocalAppData so an all-users install points every
         // account at one copy. Same arrangement as KillerPDF's pdf-file.ico.
-        private static string FileIconPathFor(string exe) =>
-            Path.Combine(Path.GetDirectoryName(exe)!, "text-file.ico");
+        private static string FileIconPathFor(string exe, string iconFile) =>
+            Path.Combine(Path.GetDirectoryName(exe)!, iconFile);
 
         /// <summary>
-        /// Drops text-file.ico beside the exe. Called only from RegisterAssociations, i.e. only
-        /// once the user has explicitly opted in - a portable copy writes nothing until then.
-        /// Failure is not fatal: WriteProgId falls back to the app icon if the file is absent,
-        /// which is what happens on a dev build with no embedded resource, or if the exe sits
-        /// somewhere unwritable.
+        /// Drops the icons of all kinds beside the exe. Called only from RegisterAssociations and for
+        /// a copy that is registered, i.e. only once the user has explicitly opted in - a portable
+        /// copy writes nothing until then. Failure is not fatal: WriteProgIds falls back to the app
+        /// icon if a file is absent, which is what happens if the exe sits somewhere unwritable.
         /// </summary>
-        private static void EnsureFileIcon(string exe)
+        internal static void EnsureFileIcons(string exe)
+        {
+            foreach (var kind in FileKinds) EnsureFileIcon(exe, kind.IconFile);
+        }
+
+        private static void EnsureFileIcon(string exe, string iconFile)
         {
             try
             {
-                string fileIconPath = FileIconPathFor(exe);
+                string fileIconPath = FileIconPathFor(exe, iconFile);
                 var asm = System.Reflection.Assembly.GetExecutingAssembly();
                 var rn = Array.Find(asm.GetManifestResourceNames(),
-                    n => n.IndexOf("text-file", StringComparison.OrdinalIgnoreCase) >= 0
-                         && n.EndsWith(".ico", StringComparison.OrdinalIgnoreCase));
+                    n => n.EndsWith("." + iconFile, StringComparison.OrdinalIgnoreCase));
                 if (rn == null) return;
 
                 using var rs = asm.GetManifestResourceStream(rn)!;
@@ -123,7 +146,7 @@ namespace KillerShell
 
         /// <summary>
         /// Whether this exe is the one the associations open files with, read from the ProgID's
-        /// open command. Only that copy keeps text-file.ico beside itself current.
+        /// open command. Only that copy keeps the icons beside itself current.
         /// </summary>
         internal static bool ShouldRefreshFileIcon(string? registeredCommand, string exe)
             => !string.IsNullOrEmpty(registeredCommand)
@@ -168,7 +191,7 @@ namespace KillerShell
             {
                 var root = RootFor(machine);
 
-                EnsureFileIcon(exe);   // must land before WriteProgId, which tests for the file
+                EnsureFileIcons(exe);   // must land before WriteProgIds, which tests for the files
                 WriteAssociationKeys(root, exe);
 
                 SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, IntPtr.Zero, IntPtr.Zero);
@@ -180,27 +203,75 @@ namespace KillerShell
         /// <summary>Every key registration writes, under <paramref name="root"/> (a hive, or a test fixture).</summary>
         internal static void WriteAssociationKeys(RegistryKey root, string exe)
         {
-            WriteProgId(root, exe);
+            WriteProgIds(root, exe);
             WriteOpenWithHints(root);
             WriteEditVerbs(root, exe);
             WriteFolderVerbs(root, exe);
             WriteCapabilities(root, exe);
         }
 
-        // One ProgID for every text type rather than one per extension. Windows 11 lists
+        /// <summary>
+        /// Brings a registered copy up to this build: the icons, and the kinds of file that an older version registered as
+        /// one. An update only replaces the exe and never registers again. Nothing is written for a copy that isn't
+        /// registered, and an all-users one needs an administrator.
+        /// </summary>
+        internal static void RefreshFileTypes(bool machine, string exe)
+        {
+            if (!ShouldRefreshFileIcon(RegisteredOpenCommand(machine), exe) || (machine && !AppMainWindow.IsElevated)) return;
+            EnsureFileIcons(exe);
+            try
+            {
+                if (!AddFileKinds(RootFor(machine), exe)) return;
+                SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, IntPtr.Zero, IntPtr.Zero);
+            }
+            catch (Exception error) when (error is UnauthorizedAccessException or System.Security.SecurityException or IOException) { }
+        }
+
+        /// <summary>Whether two copies are the same version. An older one's uninstaller stops at the files a newer one writes.</summary>
+        private static bool SameVersion(string exe, string other)
+        {
+            try
+            {
+                return System.Diagnostics.FileVersionInfo.GetVersionInfo(exe).FileVersion is { Length: > 0 } version
+                    && version == System.Diagnostics.FileVersionInfo.GetVersionInfo(other).FileVersion;
+            }
+            catch (IOException) { return false; }   // no such copy
+        }
+
+        /// <summary>Registers the kinds that are missing, and says whether there were any. The verbs stay as they are.</summary>
+        internal static bool AddFileKinds(RegistryKey root, string exe)
+        {
+            bool all = Array.TrueForAll(FileKinds, kind =>
+            {
+                using var key = root.OpenSubKey(@"Software\Classes\" + kind.ProgId);
+                return key != null;
+            });
+            if (all) return false;
+            WriteProgIds(root, exe);
+            WriteOpenWithHints(root);
+            WriteCapabilities(root, exe);
+            return true;
+        }
+
+        // One ProgID for each kind of file rather than one per extension. Windows 11 lists
         // defaults per extension anyway, so a ProgID each would buy nothing but 19 near
         // identical keys to keep in step.
-        private static void WriteProgId(RegistryKey root, string exe)
+        // KillerShell.Document was the entry for every type before 1.8.3, and Windows has it stored
+        // wherever someone made KillerShell the default since. So it goes on opening them all.
+        private static void WriteProgIds(RegistryKey root, string exe)
         {
-            string fileIconPath = FileIconPathFor(exe);
-            using var p = root.CreateSubKey(@"Software\Classes\" + AssocProgId);
-            p.SetValue("", "Text document");
-            p.SetValue("FriendlyTypeName", "Text document");
-            // Prefer the dedicated text-file icon; fall back to the app icon if it is not there.
-            using (var i = p.CreateSubKey("DefaultIcon"))
-                i.SetValue("", File.Exists(fileIconPath) ? "\"" + fileIconPath + "\",0" : exe + ",0");
-            using (var c = p.CreateSubKey(@"shell\open\command")) c.SetValue("", "\"" + exe + "\" \"%1\"");
-            using var s = p.CreateSubKey(@"shell\open"); s.SetValue("FriendlyAppName", AssocAppName);
+            foreach (var kind in FileKinds)
+            {
+                string fileIconPath = FileIconPathFor(exe, kind.IconFile);
+                using var p = root.CreateSubKey(@"Software\Classes\" + kind.ProgId);
+                p.SetValue("", kind.Name);
+                p.SetValue("FriendlyTypeName", kind.Name);
+                // Prefer the icon of its kind; fall back to the app icon if it is not there.
+                using (var i = p.CreateSubKey("DefaultIcon"))
+                    i.SetValue("", File.Exists(fileIconPath) ? "\"" + fileIconPath + "\",0" : exe + ",0");
+                using (var c = p.CreateSubKey(@"shell\open\command")) c.SetValue("", "\"" + exe + "\" \"%1\"");
+                using var s = p.CreateSubKey(@"shell\open"); s.SetValue("FriendlyAppName", AssocAppName);
+            }
         }
 
         // OpenWithProgids is the non-destructive half of this: it puts KillerShell in the
@@ -210,8 +281,11 @@ namespace KillerShell
         {
             foreach (string ext in TextExtensions)
             {
+                string progId = ProgIdOf(ext);
                 using var k = root.CreateSubKey(@"Software\Classes\" + ext + @"\OpenWithProgids");
-                k.SetValue(AssocProgId, Array.Empty<byte>(), RegistryValueKind.None);
+                k.SetValue(progId, Array.Empty<byte>(), RegistryValueKind.None);
+                // From before the kinds had entries of their own. With both, KillerShell would be on the list twice.
+                if (progId != AssocProgId) k.DeleteValue(AssocProgId, throwOnMissingValue: false);
             }
         }
 
@@ -279,7 +353,7 @@ namespace KillerShell
                 cap.SetValue("ApplicationIcon", exe + ",0");
 
                 using var fa = cap.CreateSubKey("FileAssociations");
-                foreach (string ext in TextExtensions) fa.SetValue(ext, AssocProgId);
+                foreach (string ext in TextExtensions) fa.SetValue(ext, ProgIdOf(ext));
             }
 
             using var reg = root.CreateSubKey(@"Software\RegisteredApplications");
@@ -322,14 +396,15 @@ namespace KillerShell
         {
             bool ok = true;
 
-            ok &= Kill(root, @"Software\Classes\" + AssocProgId);
+            foreach (var kind in FileKinds) ok &= Kill(root, @"Software\Classes\" + kind.ProgId);
 
             foreach (string ext in TextExtensions)
             {
                 try
                 {
+                    // All of them, because older versions put the one for text on every type.
                     using (var k = root.OpenSubKey(@"Software\Classes\" + ext + @"\OpenWithProgids", writable: true))
-                        k?.DeleteValue(AssocProgId, throwOnMissingValue: false);
+                        foreach (var kind in FileKinds) k?.DeleteValue(kind.ProgId, throwOnMissingValue: false);
                     PruneIfEmpty(root, @"Software\Classes\" + ext + @"\OpenWithProgids");
                     PruneIfEmpty(root, @"Software\Classes\" + ext);
                 }

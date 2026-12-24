@@ -138,6 +138,8 @@ namespace KillerShell
             // The new version's copy, finishing an update without a window (Services/FinishUpdate.cs).
             if (Services.FinishUpdate.Run(e.Args, new Services.UpdateComputer()) is int updated)
             {
+                // An all-users copy usually starts without the rights to bring its file types up to date. This one has them.
+                if (updated == KillerFamily.Deployment.InstallerExitCodes.Success && SameVersion(MachineInstallExe, ExePath)) RefreshFileTypes(machine: true, MachineInstallExe);
                 Shutdown(updated);
                 return;
             }
@@ -346,21 +348,19 @@ namespace KillerShell
                 return;
             }
 
-            // Keep text-file.ico in sync with whatever THIS build embeds. EnsureFileIcon
+            // Keep the file type icons in sync with whatever THIS build embeds. EnsureFileIcons
             // otherwise only ever runs from RegisterAssociations (Associations.cs), so anyone who
             // registered under an older build and never opens the Associations card again would
             // keep serving a stale, rebranded-away icon for every text file defaulted to
-            // KillerShell forever (2026-08-03 - exactly this bug). Cheap: EnsureFileIcon
-            // already no-ops once the on-disk file matches the embedded one, so this is one file
-            // read most launches. Gated on AssociationsRegistered so a portable copy nobody has
-            // opted into associations for still gets no write here - "never registers anything on
-            // its own" (Associations.cs file header) covers refreshing the icon too, not just
-            // creating the association in the first place.
+            // KillerShell forever (2026-08-03 - exactly this bug). Cheap: a file that matches the
+            // embedded one is only read. A portable copy nobody has opted into associations for
+            // still gets no write here - "never registers anything on its own" (Associations.cs
+            // file header) covers refreshing the icons too, not just creating the association in
+            // the first place.
             // And only for the copy the associations actually open files with: a portable copy run
-            // beside an installed one has no business rewriting an icon file next to itself.
-            if (ShouldRefreshFileIcon(RegisteredOpenCommand(machine: false), ExePath)
-                || ShouldRefreshFileIcon(RegisteredOpenCommand(machine: true), ExePath))
-                EnsureFileIcon(ExePath);
+            // beside an installed one has no business rewriting icon files next to itself.
+            RefreshFileTypes(machine: false, ExePath);
+            RefreshFileTypes(machine: true, ExePath);
             RefreshTerminalClass();   // DefaultTerminal.cs - installs from before the class existed
 
             // Started by COM for one console program, with KillerShell the default terminal

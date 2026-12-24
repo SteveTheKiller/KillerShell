@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using KillerShell.Services;
 using Xunit;
@@ -60,8 +61,7 @@ public sealed class UninstallTransactionTests
         string image = Path.Combine(directory, "KillerShell.exe");
         Directory.CreateDirectory(directory);
         File.WriteAllText(image, "original executable bytes");
-        string icon = Path.Combine(directory, "text-file.ico");
-        File.WriteAllBytes(icon, new byte[] {1,2,3,4});
+        WriteIcons(directory);
         var environment = new UninstallRemoval.EnvironmentBoundary
         {
             Folder = _ => root,
@@ -75,12 +75,67 @@ public sealed class UninstallTransactionTests
                 // Required integration cleanup fails, so the transaction is not committed.
             }
             Assert.True(File.Exists(image), "A failed uninstall must retain its executable for retry.");
-            Assert.Equal(new byte[] {1,2,3,4}, File.ReadAllBytes(icon));
+            AssertIcons(directory);
         }
         finally
         {
             DeleteOwnedRoot(root);
         }
+    }
+
+    // One of them is open somewhere, as when Explorer is just drawing it.
+    [Fact]
+    public void AnIconThatIsInUseLeavesTheWholeInstallationInPlace()
+    {
+        string root = NewRoot();
+        string directory = Path.Combine(root, "Programs", "KillerShell");
+        string image = Path.Combine(directory, "KillerShell.exe");
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(image, "original executable bytes");
+        WriteIcons(directory);
+        var environment = new UninstallRemoval.EnvironmentBoundary { Folder = _ => root, Cleanup = File.Delete };
+        try
+        {
+            using (File.Open(Path.Combine(directory, "script-file.ico"), FileMode.Open, FileAccess.Read, FileShare.Read))
+                Assert.Throws<IOException>(() => UninstallRemoval.Begin(false, environment));
+            Assert.Equal("original executable bytes", File.ReadAllText(image));
+            AssertIcons(directory);
+            Assert.Empty(Directory.GetFiles(root, ".KillerShell-uninstall-*", SearchOption.AllDirectories));
+        }
+        finally { DeleteOwnedRoot(root); }
+    }
+
+    // What registering the file types puts beside the program, taken away again.
+    [Fact]
+    public void EveryIconTheFileTypesHaveIsRemoved()
+    {
+        string root = NewRoot();
+        string directory = Path.Combine(root, "Programs", "KillerShell");
+        string image = Path.Combine(directory, "KillerShell.exe");
+        Directory.CreateDirectory(directory);
+        File.WriteAllText(image, "original executable bytes");
+        try
+        {
+            App.EnsureFileIcons(image);
+            Assert.Equal(IconFiles, Directory.GetFiles(directory, "*.ico").Select(Path.GetFileName));
+            using (var removal = UninstallRemoval.Begin(false, new UninstallRemoval.EnvironmentBoundary { Folder = _ => root, Cleanup = File.Delete }))
+                removal.Commit();
+            Assert.False(Directory.Exists(directory));
+            Assert.Empty(Directory.GetFiles(root, "*", SearchOption.AllDirectories));
+        }
+        finally { DeleteOwnedRoot(root); }
+    }
+
+    private static readonly string[] IconFiles = ["markdown-file.ico", "script-file.ico", "settings-file.ico", "table-file.ico", "text-file.ico"];
+
+    private static void WriteIcons(string directory)
+    {
+        for (byte i = 0; i < IconFiles.Length; i++) File.WriteAllBytes(Path.Combine(directory, IconFiles[i]), new byte[] {1,2,3,i});
+    }
+
+    private static void AssertIcons(string directory)
+    {
+        for (byte i = 0; i < IconFiles.Length; i++) Assert.Equal(new byte[] {1,2,3,i}, File.ReadAllBytes(Path.Combine(directory, IconFiles[i])));
     }
 
     [Theory]
@@ -95,10 +150,9 @@ public sealed class UninstallTransactionTests
         string parent = scenario == "untrusted-machine" ? root : Path.Combine(root, "Programs");
         string directory = Path.Combine(parent, "KillerShell");
         string image = Path.Combine(directory, "KillerShell.exe");
-        string icon = Path.Combine(directory, "text-file.ico");
         Directory.CreateDirectory(directory);
         File.WriteAllText(image, "original executable bytes");
-        File.WriteAllBytes(icon, new byte[] {1,2,3,4});
+        WriteIcons(directory);
         string sibling = Path.Combine(parent, "unrelated.txt");
         File.WriteAllText(sibling, "preserve sibling");
         bool cleanupStarted = false;
@@ -153,7 +207,7 @@ public sealed class UninstallTransactionTests
             {
                 Assert.Throws<InvalidOperationException>(() => removal.Commit());
                 Assert.Equal("original executable bytes", File.ReadAllText(image));
-                Assert.Equal(new byte[] {1,2,3,4}, File.ReadAllBytes(icon));
+                AssertIcons(directory);
             }
             else
             {
