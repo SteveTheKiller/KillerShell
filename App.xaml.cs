@@ -60,6 +60,8 @@ namespace KillerShell
         // Paths (install system ported from KillerScan)
         // ============================================================
 
+        private static IDisposable? _demo;   // has the taskbar show made up things too, until this process ends
+
         private static readonly string AppName    = "KillerShell";
 
         /// <summary>Names the app for the kit's dialog chrome. The Trash Polka ink cache keys its folder on this
@@ -286,6 +288,7 @@ namespace KillerShell
             AppMainWindow.DemoMode = Array.Exists(e.Args, a =>
                 string.Equals(a, "--demo", StringComparison.OrdinalIgnoreCase) ||
                 string.Equals(a, "/demo",  StringComparison.OrdinalIgnoreCase));
+            if (AppMainWindow.DemoMode) _demo = Desktop.DesktopSession.Demo();
 
             // A bare path on the command line. Explorer's "Open in KillerShell" verbs and the
             // file associations (Associations.cs) both launch us as `KillerShell.exe "<path>"`,

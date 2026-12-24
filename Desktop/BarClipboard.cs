@@ -16,6 +16,7 @@ namespace KillerShell.Desktop
         private readonly ClipSettings _settings;
         private readonly BarShortcut _shortcut;
         private readonly Func<Func<IClipboardHeld, Action?>, IDisposable> _listen;
+        private readonly WaitHandle _drop;
         private readonly ClipIntake _intake;
         private readonly SerialWork _work;
         private readonly Timer _hourly;
@@ -24,7 +25,8 @@ namespace KillerShell.Desktop
         private (bool On, ClipKeep Keep)? _followed;
 
         /// <param name="now">In UTC.</param>
-        /// <param name="drop">Set by another part of KillerShell that has deleted everything (<see cref="DesktopSession.DropClipboard"/>).</param>
+        /// <param name="drop">Set by another part of KillerShell that has deleted everything (<see cref="DesktopSession.DropClipboard"/>).
+        /// It is closed with this, so nobody takes a taskbar that is gone for one that still keeps the history.</param>
         /// <param name="listen">Hears each copy until it is disposed (<see cref="WindowsClipboard"/>).</param>
         internal BarClipboard(string folder, ClipSettings settings, Func<DateTime> now, BarShortcut shortcut, WaitHandle drop,
             Func<Func<IClipboardHeld, Action?>, IDisposable> listen, Action<Exception> failed)
@@ -32,6 +34,7 @@ namespace KillerShell.Desktop
             _settings = settings;
             _shortcut = shortcut;
             _listen = listen;
+            _drop = drop;
             _work = new SerialWork(failed);
             History = new ClipboardHistory(folder, settings, now, later: _work.Do);
             _intake = new ClipIntake(History, settings, now);
@@ -83,6 +86,7 @@ namespace KillerShell.Desktop
             StopListening(wait: true);
             _told.Unregister(null);
             _work.Dispose();
+            _drop.Dispose();
         }
     }
 }

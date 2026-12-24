@@ -485,6 +485,20 @@ public static class ClipboardCardPictureScenario
             foreach (var root in MenuBarTabBlendScenario.Descendants<Grid>(card).Where(part => part.Name == "MenuRoot")) { root.BeginAnimation(UIElement.OpacityProperty, null); root.Opacity = 1; }
             Views.Save(card, "clip-card" + ending);
 
+            // What the taskbar opens while a KillerShell in demo mode runs.
+            var demo = new ClipboardCard(DemoBar.Clipboard(), DemoBar.ClipboardSettings, _ => "1", (_, _) => { });
+            demo.Fill(new() { Right = 1920, Bottom = 1080 }, IntPtr.Zero);
+            var place = demo.AroundRows();
+            var content = (FrameworkElement)demo.Content;
+            content.FlowDirection = LayoutDirection.Current;
+            Views.Pump(300);
+            content.Measure(new Size(place.Width, place.Height));
+            content.Arrange(new Rect(0, 0, place.Width, place.Height));
+            content.UpdateLayout();
+            demo.ChooseFirst();
+            Views.Save(content, "clip-demo" + ending);
+            demo.Leave();
+
             void Take(string name)
             {
                 ((FrameworkElement)made.Card.Content).FlowDirection = LayoutDirection.Current;   // which its window has from Windows' side

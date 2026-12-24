@@ -338,15 +338,18 @@ namespace KillerShell.Services
         /// <summary>Made up connections for pictures. They live in memory, and none of them starts anything.</summary>
         internal static RemoteConnections Demo()
         {
-            string saved = Serialize(
-            [
-                new() { Name = "Front desk", Address = "fairview-pc07" },
-                new() { Name = "Domain controller", Address = "fairview-dc01", Group = "Fairview" },
-                new() { Name = "File server", Address = "10.20.4.12", Port = 3390, Group = "Fairview", View = RemoteView.Window },
-                new() { Name = "Web server", Kind = RemoteKind.Ssh, Address = "10.20.4.10", User = "deploy", Group = "Fairview" },
-                new() { Name = "Backup", Kind = RemoteKind.Ssh, Address = "backup.lab.example", Port = 2222, User = "demo", Group = "Lab" },
-            ]);
+            string saved = MadeUpList();
             return new(() => saved, value => saved = value, madeUp: true);
         }
+
+        /// <summary>The same as they would be saved.</summary>
+        internal static string MadeUpList() => Serialize(
+        [
+            new() { Name = "Front desk", Address = "fairview-pc07" },
+            new() { Name = "Domain controller", Address = "fairview-dc01", Group = "Fairview" },
+            new() { Name = "File server", Address = "10.20.4.12", Port = 3390, Group = "Fairview", View = RemoteView.Window },
+            new() { Name = "Web server", Kind = RemoteKind.Ssh, Address = "10.20.4.10", User = "deploy", Group = "Fairview" },
+            new() { Name = "Backup", Kind = RemoteKind.Ssh, Address = "backup.lab.example", Port = 2222, User = "demo", Group = "Lab" },
+        ]);
     }
 }

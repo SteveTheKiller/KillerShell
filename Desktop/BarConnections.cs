@@ -47,17 +47,21 @@ namespace KillerShell.Desktop
             foreach (string name in new[] { TaskPins.Setting, LauncherList.PinsSetting, TaskOrder.Setting })
             {
                 if (settings?.GetValue(name) is not string saved) continue;
-                string kept = string.Join("\n", saved.Split('\n').Where(line => !line.StartsWith(Prefix, StringComparison.Ordinal) && !line.StartsWith("app " + Prefix, StringComparison.Ordinal)));
+                string kept = Without(saved);
                 if (kept != saved) settings.SetValue(name, kept);
             }
         }
+
+        /// <summary>Saved pins, or their order, without the connections among them.</summary>
+        internal static string Without(string saved)
+            => string.Join("\n", saved.Split('\n').Where(line => !line.StartsWith(Prefix, StringComparison.Ordinal) && !line.StartsWith("app " + Prefix, StringComparison.Ordinal)));
 
         /// <summary>Connects to a saved entry: Remote Desktop from here, and SSH in a tab of a KillerShell window.</summary>
         /// <param name="window">Its screen is the one that a Remote Desktop in a window has to fit on.</param>
         /// <returns>The key of the text that says why it couldn't, or null.</returns>
         internal static string? Open(Func<string, string?> saved, Action<string, string> save, string number, IntPtr window)
         {
-            var connections = new RemoteConnections(() => saved(RemoteConnections.Setting), _ => { });
+            var connections = new RemoteConnections(() => saved(RemoteConnections.Setting), _ => { }, madeUp: DemoBar.IsOn);
             var entry = connections.Find(number);
             if (RemoteConnections.Trouble(entry) is { } trouble) return trouble;
             if (entry!.Kind == RemoteKind.Ssh)

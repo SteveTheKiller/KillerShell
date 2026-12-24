@@ -8,7 +8,7 @@ namespace KillerShell.Services
     /// <param name="failed">Hears what went wrong. The rest is done all the same.</param>
     internal sealed class SerialWork(Action<Exception> failed) : IDisposable
     {
-        private const int Patience = 5000;
+        private const int Patience = 2000;   // a taskbar that takes 5 seconds to leave is ended (Desktop/DesktopStart.cs)
 
         private readonly object _gate = new();
         private Task _last = Task.CompletedTask;

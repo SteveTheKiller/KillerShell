@@ -48,17 +48,22 @@ namespace KillerShell.Desktop
         internal static EventWaitHandle ClipboardDrop() => new(false, EventResetMode.AutoReset, Prefix + "ClipboardDrop");
 
         /// <summary>True while a taskbar runs that takes care of the clipboard history.</summary>
-        internal static bool KeepsClipboard() => WithClipboardDrop(_ => true);
+        internal static bool KeepsClipboard() => With("ClipboardDrop", _ => true);
 
         /// <summary>Tells the taskbar to forget all of the clipboard history, pins included. False when none runs.</summary>
-        internal static bool DropClipboard() => WithClipboardDrop(drop => drop.Set());
+        internal static bool DropClipboard() => With("ClipboardDrop", drop => drop.Set());
 
-        private static bool WithClipboardDrop(Func<EventWaitHandle, bool> use)
+        /// <summary>Kept by a KillerShell window in demo mode for as long as it runs (DemoBar.cs).</summary>
+        internal static EventWaitHandle Demo() => new(false, EventResetMode.ManualReset, Prefix + "Demo");
+        internal static bool IsDemo() => With("Demo", _ => true);
+
+        /// <summary>Uses what another process made. False when it isn't there.</summary>
+        private static bool With(string name, Func<EventWaitHandle, bool> use)
         {
             try
             {
-                if (!EventWaitHandle.TryOpenExisting(Prefix + "ClipboardDrop", out var drop)) return false;
-                using (drop) return use(drop);
+                if (!EventWaitHandle.TryOpenExisting(Prefix + name, out var made)) return false;
+                using (made) return use(made);
             }
             catch (UnauthorizedAccessException) { return false; }
         }

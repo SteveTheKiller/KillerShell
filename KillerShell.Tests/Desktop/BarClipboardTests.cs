@@ -37,7 +37,7 @@ public sealed class BarClipboardTests : IDisposable
 
     private readonly string _folder = Path.Combine(Path.GetTempPath(), "KillerShell.Tests", "bar-clip-" + Guid.NewGuid().ToString("N"));
     private readonly ConcurrentDictionary<string, string> _settings = new();
-    private readonly EventWaitHandle _drop = new(false, EventResetMode.AutoReset);
+    private EventWaitHandle? _drop;   // the running one's, which it closes
     private readonly Keys _keys = new();
     private readonly ConcurrentQueue<Exception> _failures = new();
     private Func<IClipboardHeld, Action?>? _look;   // while it is listened to
@@ -46,7 +46,6 @@ public sealed class BarClipboardTests : IDisposable
 
     public void Dispose()
     {
-        _drop.Dispose();
         if (Directory.Exists(_folder)) Directory.Delete(_folder, recursive: true);
     }
 
@@ -54,7 +53,7 @@ public sealed class BarClipboardTests : IDisposable
 
     private BarClipboard Start()
     {
-        var clipboard = new BarClipboard(_folder, Settings, () => _now, new BarShortcut('V', 3, "ClipboardShortcut", _keys), _drop,
+        var clipboard = new BarClipboard(_folder, Settings, () => _now, new BarShortcut('V', 3, "ClipboardShortcut", _keys), _drop = new(false, EventResetMode.AutoReset),
             look => { _listened++; _look = look; return new Listening(() => _look = null); }, _failures.Enqueue);
         clipboard.Follow();
         return clipboard;
@@ -153,7 +152,7 @@ public sealed class BarClipboardTests : IDisposable
         Copy("two");
         Assert.True(clipboard.History.Pin(clipboard.History.Entries[0].Id, true));
         Until(() => Files.Length == 1, "The pin wasn't written.");
-        _drop.Set();
+        _drop?.Set();
         Until(() => Texts(clipboard).Length == 0 && Files.Length == 0, "It kept something.");
         Copy("three");
         Assert.Equal(["three"], Texts(clipboard));

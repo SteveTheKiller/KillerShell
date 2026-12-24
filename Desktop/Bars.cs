@@ -20,6 +20,8 @@ namespace KillerShell.Desktop
         private static WindowIcons _icons = null!;
         private static TrayStatus _status = null!;
         private static Launcher _launcher = null!;
+        private static BarClipboard _clipboard = null!;
+        private static ClipboardCard? _clipboardCard, _demoCard;   // made when they are asked for
         private static KeyHook _keys = null!;
         private static Switcher? _switcher;
         private static DispatcherTimer _settle = null!;
@@ -37,7 +39,10 @@ namespace KillerShell.Desktop
             _status = new TrayStatus();
             var apps = new InstalledApps();
             apps.Refresh();
-            _launcher = new Launcher(apps, App.GetSetting, App.SetSetting, new LauncherSources(() => _windows.Windows, RecentFiles.Now, FileIndex.Find));
+            _clipboard = new BarClipboard(ClipboardHistory.AccountFolder, ClipSettings.Account, () => DateTime.UtcNow, BarShortcut.Clipboard, DesktopSession.ClipboardDrop(),
+                look => new WindowsClipboard(look), error => App.WriteCrashLog("clipboard history", error)) { Open = OpenClipboard };
+            _launcher = new Launcher(apps, name => DemoBar.IsOn ? DemoBar.Saved(name, App.GetSetting) : App.GetSetting(name),
+                (name, value) => { if (!DemoBar.IsOn) App.SetSetting(name, value); }, new LauncherSources(() => _windows.Windows, RecentFiles.Now, FileIndex.Find, () => _clipboard.Opener));
             _windows.Changed += ShowWindows;
             _keys = new KeyHook(answer => app.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
             {
@@ -66,8 +71,15 @@ namespace KillerShell.Desktop
 
             // Pressed again, the shortcut moves to the next bar.
             BarShortcut.Taskbar.Claim();
+            FollowClipboard();
             ComponentDispatcher.ThreadPreprocessMessage += (ref MSG message, ref bool handled) =>
             {
+                if (BarShortcut.Clipboard.IsPressed(message))
+                {
+                    _clipboard.Opener?.Invoke(Here(), default);
+                    handled = true;
+                    return;
+                }
                 if (!BarShortcut.Taskbar.IsPressed(message) || Open.Count == 0) return;
                 int current = Open.FindIndex(bar => bar.IsActive);
                 Open[(current + 1) % Open.Count].TakeKeyboard();
@@ -82,6 +94,21 @@ namespace KillerShell.Desktop
             Desks.StopListening();
             _keys.Listen(false, false, false, false, false);
             _windows.Dispose();
+            _clipboard.Dispose();   // last, because it waits for what is still to be written
+        }
+
+        private static void OpenClipboard(DesktopNative.Rect screen, IntPtr before)
+        {
+            var card = DemoBar.IsOn
+                ? _demoCard ??= new ClipboardCard(DemoBar.Clipboard(), DemoBar.ClipboardSettings, _ => "1", (_, _) => { })
+                : _clipboardCard ??= new ClipboardCard(_clipboard.History, ClipSettings.Account, App.GetSetting, App.SetSetting);
+            card.Toggle(screen, before);
+        }
+
+        private static void FollowClipboard()
+        {
+            _clipboard.Follow();
+            if (_clipboard.Opener == null) _clipboardCard?.Dismiss(giveBack: true);
         }
 
         private static string? Read(string name) => BarAccent.Read(name, App.GetSetting);
@@ -122,6 +149,7 @@ namespace KillerShell.Desktop
                 foreach (var bar in Open) bar.RefreshIcons();   // a pinned server's is another one in 98SE
                 Desks.Redraw();
             }
+            FollowClipboard();
             ShowBars();
         }
 
@@ -160,10 +188,13 @@ namespace KillerShell.Desktop
             FollowWindowsTaskbar();
         }
 
+        /// <summary>The screen of the window in front.</summary>
+        private static DesktopNative.Rect Here() => DesktopNative.ScreenOf(DesktopNative.BoundsOf(DesktopNative.GetForegroundWindow()));
+
         private static void ToggleMenu()
         {
             if (Open.Count == 0) return;
-            var here = DesktopNative.ScreenOf(DesktopNative.BoundsOf(DesktopNative.GetForegroundWindow()));
+            var here = Here();
             if (_launcher.ToggleCenter(here)) return;
             string chosen = BarScreens.ForMenu([.. Open.Select(bar => bar.ScreenId)],
                 main: DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id,

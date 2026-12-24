@@ -452,7 +452,7 @@ public static class MenuConnectionsPictureScenario
             var windows = apps.Skip(4).Select(one => new OpenWindow(IntPtr.Zero, one.Name, IntPtr.Zero, false, new TaskApp(one.Id, one.Name, one.Target))).ToList();
             foreach (var (name, center, killers, open) in new[] { ("center-few", true, 3, 1), ("center-many", true, 7, 4), ("center-alone", true, 0, 1), ("bar", false, 3, 0) })
             {
-                var menu = new MenuConnectionsScenario.Menu(center, killers, new LauncherSources(() => [.. windows.Take(open)]), apps);
+                var menu = new MenuConnectionsScenario.Menu(center, killers, new LauncherSources(() => [.. windows.Take(open)], Clipboard: () => (_, _) => { }), apps);
                 Take(menu, name);
                 if (name is "center-few" or "bar")
                 {
@@ -469,7 +469,7 @@ public static class MenuConnectionsPictureScenario
             MenuConnectionsScenario.Set(LauncherList.PinsSetting, TaskPins.Save([.. apps.Take(3).Select(one => one.InMenu), .. connections.Take(2).Select(one => one.InMenu)]));
             foreach (var (name, center) in new[] { ("pinned-center", true), ("pinned-bar", false) })
             {
-                var menu = new MenuConnectionsScenario.Menu(center, 3, new LauncherSources(() => [.. windows.Take(1)]), apps);
+                var menu = new MenuConnectionsScenario.Menu(center, 3, new LauncherSources(() => [.. windows.Take(1)], Clipboard: () => (_, _) => { }), apps);
                 Take(menu, name);
                 if (center) { var of = menu.CardOf(connections[0]); Views.Pump(400); Card("menu", of); }
                 menu.Leave();
