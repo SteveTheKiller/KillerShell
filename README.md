@@ -13,6 +13,8 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Browse folders in list, icon, or details view with tabs, bookmarks, a folder tree, and live filesystem updates
 - Drag a tab to a pane's edge to tile the window into halves, quarters, or three over one, with the layout restored at the next start
 - Turn on a KillerShell taskbar or floating dock and a KillerShell desktop, with a menu of every app on the PC, live window previews, the system tray, and Alt+Tab as a carousel or a grid
+- Search, pin, and paste what you copied from a clipboard history that is encrypted for your account, skips what programs mark as private, and runs only while the KillerShell taskbar is on
+- Keep your PCs and servers in one list and open Remote Desktop in its own window or SSH in a tab; passwords are never asked for or saved
 - Open the Recycle Bin, network computers, phones, and cameras in a tab, and read PDF, Word, Excel, and text files without opening them
 - Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches, and HTML, CSV, or plain-text export
 - Use saved terminal profiles for PowerShell, CMD, WSL, or custom commands, choose a default shell, and track its working folder live; edit the themed PowerShell or Bash prompt, or your PowerShell profile
@@ -23,7 +25,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Inspect and manage processes and services, including live CPU and memory sorting, filtering, ownership, restart, and elevation where needed
 - Monitor CPU, RAM, disks, networks, and GPUs with live graphs and per-core CPU history
 - Use the built-in Event Viewer, Registry Editor, and Storage Analyzer without leaving the tab strip
-- Change Windows' settings, Windows Update included, and KillerShell's own in one Settings window
+- Change Windows' settings, Windows Update included, and KillerShell's own in one Settings window with a search
 - Keyboard-first operation using familiar Explorer keys plus Ctrl+K tool search, F7 edit, F8 shell, F9 processes, F11 compact mode, Shift+F4 storage, Shift+F11 performance, and F1 for the complete shortcut overlay
 - Read-only JSON CLI queries for files, processes, services, event logs, registry keys, drives, and folder sizes; run `KillerShell --cli --help` for commands
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
