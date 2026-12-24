@@ -40,7 +40,7 @@ public static class MenuConnectionsScenario
     private static readonly List<RemoteStart> Programs = [];
     private static readonly List<string> Tabs = [];
 
-    private static string? Saved(string key) => Settings.TryGetValue(key, out string value) ? value : null;
+    internal static string? Saved(string key) => Settings.TryGetValue(key, out string value) ? value : null;
     private static string? Open(string number) => BarConnections.Open(Saved, (key, value) => Settings[key] = value, number, IntPtr.Zero);
     private static IReadOnlyList<string> Recent => LauncherList.Recent(Saved(RemoteConnections.RecentSetting));
 
@@ -60,6 +60,7 @@ public static class MenuConnectionsScenario
                 RemoteDesktopStartsAndIsRemembered, SshGoesToATab, OnlyTheNumberOfASavedEntryOpensAnything, WhatCannotOpenSaysWhy,
                 ATabGoesToTheWindowInFrontOrToANewOne, TheMenuShowsTheOnesUsedLast, BesideTheBarTheyAreOneRow, ATileOpensItsConnection,
                 TheyShareARowWithTheKillerAppsWhereBothFit, TheMenuFindsThem, ThePageOpensFromTheMenu, TheCardSaysWhyAndLeadsToThePage,
+                ItsCardPinsItToTheMenuAndTheTaskbar, PinsHaveTheNamesOfToday, ARemovedOneStaysPinnedAndSaysSo, WhatAPinSaysIsNeverStarted, ThePinnedButtonsCardConnects,
             ];
             foreach (var one in cases)
             {
@@ -227,17 +228,112 @@ public static class MenuConnectionsScenario
     private static void TheCardSaysWhyAndLeadsToThePage()
     {
         bool page = false;
-        var card = BarConnections.Refused("Front desk", "Str_Remote_NoDesktop", () => page = true);
-        card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-        card.Arrange(new Rect(card.DesiredSize));
-        card.UpdateLayout();
+        var card = Lay(BarConnections.Refused("Front desk", "Str_Remote_NoDesktop", () => page = true));
         var texts = MenuBarTabBlendScenario.Descendants<TextBlock>(card).Select(text => text.Text).ToList();
         Assert.Contains("Front desk", texts);
         Assert.True(card.ActualWidth > 276, "The card is too narrow to read: " + card.ActualWidth);
         Assert.Contains("Windows' Remote Desktop Connection isn't installed on this PC.", texts);
-        MenuBarTabBlendScenario.Descendants<ButtonBase>(card).Single(tile => AutomationProperties.GetName(tile) == "Remote connections").RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
-        Views.Pump(100);
+        Press(card, "Remote connections");
         Assert.True(page);
+    }
+
+    private static void ItsCardPinsItToTheMenuAndTheTaskbar()
+    {
+        Settings[TaskPins.Setting] = @"notes|C:\Apps\Notes.exe|Notes";   // as the versions before this one saved them
+        Settings[LauncherList.PinsSetting] = "Notepad||Notepad";
+        Used(Desk, Web);
+        var menu = new Menu(center: true);
+        var web = menu.Find("web server").First().Row.App!;
+        var card = Lay(menu.CardOf(web));
+        Assert.Equal(["Connect", "Remote connections", "Pin to launcher", "Pin to taskbar"], Names(card));
+        Press(card, "Pin to launcher");
+        Press(Lay(menu.CardOf(web)), "Pin to taskbar");
+
+        var pin = new TaskApp("connection:" + Web.Id, "Web server", RemoteConnections.Program(RemoteKind.Ssh));
+        Assert.Equal([new TaskApp("notes", "Notes", @"C:\Apps\Notes.exe"), pin], TaskPins.Load(Saved(TaskPins.Setting)));
+        Assert.Equal([new TaskApp("Notepad", "Notepad", ""), pin], TaskPins.Load(Saved(LauncherList.PinsSetting)));
+        menu.Find("");
+        menu.Fill();
+        // Once is enough: a pinned one isn't among the ones used last too.
+        Assert.Equal(["Notepad", "Web server"], menu.Tiles("LauncherPin").Select(AutomationProperties.GetName));
+        Assert.Equal(["Front desk"], menu.Tiles("LauncherConnection").Select(AutomationProperties.GetName));
+        menu.Tiles("LauncherPin")[1].RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Assert.Equal([Web.Id], Tabs);
+
+        Press(Lay(menu.CardOf(web)), "Unpin from launcher");
+        Press(Lay(menu.CardOf(web)), "Unpin from taskbar");
+        Assert.Equal(("Notepad||Notepad", @"notes|C:\Apps\Notes.exe|Notes"), (Saved(LauncherList.PinsSetting), Saved(TaskPins.Setting)));
+        menu.Leave();
+    }
+
+    private static void PinsHaveTheNamesOfToday()
+    {
+        TaskApp notes = new("notes", "Notes", @"C:\Apps\Notes.exe"), pin = new("connection:" + Web.Id, "Web server", RemoteConnections.Program(RemoteKind.Ssh));
+        Save(Web with { Name = "New name", Kind = RemoteKind.Desktop, User = "" });
+        Assert.Equal([notes, new TaskApp(pin.Id, "New name", Mstsc)], BarConnections.Today([notes, pin], Saved));
+        Settings[LauncherList.PinsSetting] = TaskPins.Save([pin]);
+        var menu = new Menu(center: false);
+        Assert.Equal("New name", AutomationProperties.GetName(menu.Tiles("LauncherPin").Single()));
+        menu.Leave();
+    }
+
+    private static void ARemovedOneStaysPinnedAndSaysSo()
+    {
+        var pin = new TaskApp("connection:" + Web.Id, "Web server", RemoteConnections.Program(RemoteKind.Ssh));
+        Settings[LauncherList.PinsSetting] = TaskPins.Save([pin]);
+        Save(Desk);
+        Assert.Equal([pin], BarConnections.Today([pin], Saved));
+        var menu = new Menu(center: true);
+        Assert.Equal("Web server", AutomationProperties.GetName(menu.Tiles("LauncherPin").Single()));
+        Assert.DoesNotContain(menu.Find("web server"), line => line.Row.App?.Connection != null);   // only the pin is left of it
+
+        Assert.Equal("Str_Remote_Gone", Open(BarConnections.NumberIn(pin.Id)!));
+        bool unpinned = false;
+        var card = Lay(BarConnections.Refused("Web server", "Str_Remote_Gone", () => { }, BarConnections.Unpin("Str_Launcher_Unpin", () => unpinned = true)));
+        Assert.Equal(["Remote connections", "Unpin from launcher"], Names(card));
+        Press(card, "Unpin from launcher");
+        Assert.True(unpinned);
+        Assert.Empty(Tabs);
+        menu.Leave();
+    }
+
+    // Any program of this account can write a pin.
+    private static void WhatAPinSaysIsNeverStarted()
+    {
+        foreach (string id in new[] { "connection:" + Web.Id, "connection:", "connection:x --edit y" })
+            Assert.Empty(TaskCard.WaysToStart(new TaskApp(id, "Web server", @"C:\Windows\System32\calc.exe")));
+        Assert.Equal([@"shell:AppsFolder\notes", @"C:\Apps\Notes.exe"], TaskCard.WaysToStart(new TaskApp("notes", "Notes", @"C:\Apps\Notes.exe")));
+        Assert.Equal([@"shell:AppsFolder\notes"], TaskCard.WaysToStart(new TaskApp("notes", "Notes", "")));
+    }
+
+    private static void ThePinnedButtonsCardConnects()
+    {
+        int starts = 0;
+        var opened = (BarCard)Activator.CreateInstance(typeof(BarCard), System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, [IntPtr.Zero], null)!;
+        var pin = new TaskApp("connection:" + Web.Id, "Web server", RemoteConnections.Program(RemoteKind.Ssh));
+        var card = Lay(TaskCard.Build(opened, new TaskGroup(TaskGroups.KeyOf(pin), pin, []), null, () => starts++));
+        Assert.Equal(["Connect", "Remote connections", "Unpin from taskbar"], Names(card));
+        Press(card, "Connect");
+        Assert.Equal(0, starts);   // only once the card is gone, because it may have to open another
+        opened.RunNext();
+        opened.RunNext();
+        Assert.Equal(1, starts);
+    }
+
+    internal static ContextMenu Lay(ContextMenu card)
+    {
+        card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        card.Arrange(new Rect(card.DesiredSize));
+        card.UpdateLayout();
+        return card;
+    }
+
+    private static IEnumerable<string> Names(ContextMenu card) => MenuBarTabBlendScenario.Descendants<ButtonBase>(card).Select(AutomationProperties.GetName).Where(name => name.Length > 0);
+
+    private static void Press(ContextMenu card, string name)
+    {
+        MenuBarTabBlendScenario.Descendants<ButtonBase>(card).Single(tile => AutomationProperties.GetName(tile) == name).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Views.Pump(100);
     }
 
     /// <summary>The menu as it fills itself for a screen of 1920x1080, laid out without its window.</summary>
@@ -287,6 +383,8 @@ public static class MenuConnectionsScenario
             return [.. MenuBarTabBlendScenario.Descendants<ListBox>(Content).Single().Items.Cast<Launcher.Line>()];
         }
 
+        internal ContextMenu CardOf(InstalledApp app) => _launcher.CardOf(app);
+
         internal void Leave() => _launcher.Leave();
     }
 
@@ -335,15 +433,52 @@ public static class MenuConnectionsPictureScenario
                 }
                 menu.Leave();
             }
-            var card = BarConnections.Refused("Web server", "Str_Remote_NoSsh", () => { });
-            card.FlowDirection = LayoutDirection.Current;   // which it has from the tile it opens on
-            card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
-            card.Arrange(new Rect(card.DesiredSize));
-            card.UpdateLayout();
-            foreach (var root in MenuBarTabBlendScenario.Descendants<Grid>(card).Where(part => part.Name == "MenuRoot")) { root.BeginAnimation(UIElement.OpacityProperty, null); root.Opacity = 1; }
-            Views.Save(card, "card-" + string.Join("-", look).ToLowerInvariant());
+            Card("no-ssh", BarConnections.Refused("Web server", "Str_Remote_NoSsh", () => { }));
+            Card("gone", BarConnections.Refused("Web server", "Str_Remote_Gone", () => { }, BarConnections.Unpin("Str_Taskbar_Unpin", () => { })));
+
+            var connections = BarConnections.All(MenuConnectionsScenario.Saved).Where(one => one.Name is "Web server" or "Front desk" or "Backup").ToList();
+            MenuConnectionsScenario.Set(LauncherList.PinsSetting, TaskPins.Save([.. apps.Take(3).Select(one => one.InMenu), .. connections.Take(2).Select(one => one.InMenu)]));
+            foreach (var (name, center) in new[] { ("pinned-center", true), ("pinned-bar", false) })
+            {
+                var menu = new MenuConnectionsScenario.Menu(center, 3, new LauncherSources(() => [.. windows.Take(1)]), apps);
+                Take(menu, name);
+                if (center) { var of = menu.CardOf(connections[0]); Views.Pump(400); Card("menu", of); }
+                menu.Leave();
+            }
+
+            var icons = new WindowIcons();
+            var bar = new StackPanel { Orientation = Orientation.Horizontal, Height = 48, FlowDirection = LayoutDirection.Current };
+            bar.SetResourceReference(Panel.BackgroundProperty, "FooterBackgroundBrush");
+            var shape = new BarShape(BarEdge.Bottom, 48);
+            foreach (var pin in new[] { apps[0].OnBar, apps[2].OnBar }.Concat(connections.Select(one => one.OnBar)))
+            {
+                var button = new TaskButton { Width = 48, Height = 44, Margin = new Thickness(1, 2, 1, 2) };
+                button.Fit(shape);
+                button.Take(new TaskGroup(TaskGroups.KeyOf(pin), pin, []), IntPtr.Zero);
+                icons.Ask(IntPtr.Zero, pin, shape.IconSize, found => button.Dispatcher.BeginInvoke(new Action(() => button.Icon = found)));
+                bar.Children.Add(button);
+            }
+            for (int i = 0; i < 3; i++)
+            {
+                Views.Pump(300);
+                bar.Measure(new Size(400, 48));
+                bar.Arrange(new Rect(0, 0, 400, 48));
+                bar.UpdateLayout();
+            }
+            Views.Save(bar, "taskbar-" + string.Join("-", look).ToLowerInvariant());
+            var opened = (BarCard)Activator.CreateInstance(typeof(BarCard), System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, [IntPtr.Zero], null)!;
+            var last = (TaskButton)bar.Children[bar.Children.Count - 1];
+            Card("taskbar", TaskCard.Build(opened, last.Group, last.Icon, () => { }));
         }
         finally { app.Shutdown(); }
+
+        void Card(string name, ContextMenu card)
+        {
+            card.FlowDirection = LayoutDirection.Current;   // which it has from what it opens on
+            MenuConnectionsScenario.Lay(card);
+            foreach (var root in MenuBarTabBlendScenario.Descendants<Grid>(card).Where(part => part.Name == "MenuRoot")) { root.BeginAnimation(UIElement.OpacityProperty, null); root.Opacity = 1; }
+            Views.Save(card, "card-" + name + "-" + string.Join("-", look).ToLowerInvariant());
+        }
 
         void Take(MenuConnectionsScenario.Menu menu, string name)
         {

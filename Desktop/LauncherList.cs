@@ -31,7 +31,10 @@ namespace KillerShell.Desktop
         internal bool IsProgram => !Target.StartsWith("http", StringComparison.OrdinalIgnoreCase) && (Extension.Length == 0 || IsProgramFile);
 
         /// <summary>The app as the bar knows its windows. One without an id of its own goes by its file.</summary>
-        internal TaskApp OnBar => new(Id.Contains(@"\") && Target.Length > 0 ? TaskApp.IdFrom("", "", Target) : Id, Name, Target);
+        internal TaskApp OnBar => Connection != null ? InMenu : new(Id.Contains(@"\") && Target.Length > 0 ? TaskApp.IdFrom("", "", Target) : Id, Name, Target);
+
+        /// <summary>The app as it is pinned to the menu. A connection's pin has the program that opens it, but only for its icon.</summary>
+        internal TaskApp InMenu => new(Id, Name, Connection is { } to ? RemoteConnections.Program(to.Kind) : Target);
     }
 
     /// <summary>One of KillerShell's own tools, and what opens a window with it.</summary>

@@ -372,8 +372,14 @@ public sealed class RemoteConnectionsTests
             settings.SetValue(RemoteConnections.Setting, "<connections/>");
             settings.SetValue(RemoteConnections.RecentSetting, Guid.NewGuid().ToString("N"));
             settings.SetValue("Theme", "Dark");
+            // A pinned one has its name in the pin. The apps beside it stay as they are, in their order.
+            string pin = "connection:" + Guid.NewGuid().ToString("N"), notes = @"notes|C:\Apps\Notes.exe|Notes", mail = @"mail|C:\Apps\Mail.exe|Mail";
+            settings.SetValue("TaskbarPins", notes + "\n" + pin + "|x|Web server\n" + mail);
+            settings.SetValue("LauncherPins", pin + "|x|Web server");
+            settings.SetValue("TaskbarOrder", "app " + pin + "\napp mail\napp notes");
             RemoteConnections.Forget(settings);
-            Assert.Equal(["Theme"], settings.GetValueNames());
+            Assert.Equal(["LauncherPins", "TaskbarOrder", "TaskbarPins", "Theme"], settings.GetValueNames().OrderBy(name => name, StringComparer.Ordinal));
+            Assert.Equal((notes + "\n" + mail, "", "app mail\napp notes"), (settings.GetValue("TaskbarPins"), settings.GetValue("LauncherPins"), settings.GetValue("TaskbarOrder")));
             RemoteConnections.Forget(settings);
             RemoteConnections.Forget(null);
         }

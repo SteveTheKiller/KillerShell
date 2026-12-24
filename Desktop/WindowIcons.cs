@@ -58,7 +58,7 @@ namespace KillerShell.Desktop
 
         /// <summary>The icon the Start menu has for the program, or the one in its file.</summary>
         private static ImageSource? OfApp(TaskApp app, int pixels)
-            => app.Path == RemoteConnections.Program(RemoteKind.Ssh) ? IconCache.Art("term_icon", pixels)   // a saved server's tab has this one
+            => BarConnections.NumberIn(app.Id) != null && app.Path == RemoteConnections.Program(RemoteKind.Ssh) ? IconCache.Art("term_icon", pixels)   // which its tab has too
                 : OfId(app.Id, pixels) ?? IconCache.ForProgram(app.Path, Math.Max(pixels, 32));
 
         /// <summary>The icon the Start menu has for an app ID, which is the only one a Store app may have.</summary>

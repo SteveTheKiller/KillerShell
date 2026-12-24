@@ -329,6 +329,7 @@ namespace KillerShell.Services
         {
             settings?.DeleteValue(Setting, throwOnMissingValue: false);
             settings?.DeleteValue(RecentSetting, throwOnMissingValue: false);
+            Desktop.BarConnections.Forget(settings);
         }
 
         // ═══════════════════════════════════════════════════════════

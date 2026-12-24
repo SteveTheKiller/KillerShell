@@ -6,6 +6,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShell.Services;
@@ -141,7 +142,7 @@ namespace KillerShell.Desktop
                 var group = button.Group;
                 if (group.Windows.Count > 1) { Previews().Toggle(button, group, _shape, keyboard: button.IsKeyboardFocused); return; }
                 _previews?.Dismiss();
-                if (group.Windows.Count == 0) TaskCard.Start(group.App);
+                if (group.Windows.Count == 0) Start(button);
                 else WindowControl.Click(group.Windows[0].Handle, _inFront);
             };
             button.MouseUp += (_, e) =>
@@ -217,7 +218,17 @@ namespace KillerShell.Desktop
         private void OpenCard(TaskButton button)
         {
             _previews?.Dismiss();
-            BarCard.Open(button, _shape, opened => TaskCard.Build(opened, button.Group, button.Icon));
+            BarCard.Open(button, _shape, opened => TaskCard.Build(opened, button.Group, button.Icon, () => Start(button)));
+        }
+
+        /// <summary>Opens what is pinned here. When that is a connection that can't open, a card on its button says why.</summary>
+        private void Start(TaskButton button)
+        {
+            var app = button.Group.App;
+            if (BarConnections.NumberIn(app.Id) is not { } number) { TaskCard.Start(app); return; }
+            if (PresentationSource.FromVisual(button) is not HwndSource bar || BarConnections.Open(App.GetSetting, App.SetSetting, number, bar.Handle) is not { } why) return;
+            BarCard.Open(button, _shape, opened => BarConnections.Refused(app.Name, why, () => { opened.HandOn(); BarMenu.Start("--new-window --connections"); },
+                BarConnections.Unpin("Str_Taskbar_Unpin", () => App.SetSetting(TaskPins.Setting, TaskPins.Toggle(App.GetSetting(TaskPins.Setting), app)))));
         }
 
         private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);
@@ -353,7 +364,8 @@ namespace KillerShell.Desktop
                 AutomationProperties.SetName(this, count.Length > 0 ? group.Title + " (" + count + ")" : group.Title);
                 Arrange();
             }
-            return before == null || before.App.Id != group.App.Id || before.Windows.Count > 1 != group.Windows.Count > 1
+            // A pinned connection has the icon of the program that opens it, which can be another one since.
+            return before == null || before.App.Id != group.App.Id || group.Windows.Count == 0 && before.App.Path != group.App.Path || before.Windows.Count > 1 != group.Windows.Count > 1
                 || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
         }
 

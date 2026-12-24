@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -11,7 +13,8 @@ namespace KillerShell.Desktop
     /// <summary>The card a right-click on a window's button opens, and starting the program behind a button.</summary>
     internal static class TaskCard
     {
-        internal static ContextMenu Build(BarCard opened, TaskGroup group, ImageSource? icon)
+        /// <param name="connect">Opens the connection that is pinned here.</param>
+        internal static ContextMenu Build(BarCard opened, TaskGroup group, ImageSource? icon, Action connect)
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             var picture = new Image { Source = icon, Width = 24, Height = 24 };
@@ -21,13 +24,15 @@ namespace KillerShell.Desktop
             CardTile Tile(int glyph, string key, bool enabled, Action run)
                 => new(char.ConvertFromUtf32(glyph), Shell.MainWindow.LocStatic(key), null, run) { Enabled = enabled };
             var open = Tile(0xE78B, group.Windows.Count == 0 ? "Str_Btn_Open" : "Str_Sys_NewWindow", group.App.Known, () => { opened.HandOn(); Start(group.App); });
-            string? pins = App.GetSetting(TaskPins.Setting);
-            bool pinned = System.Linq.Enumerable.Any(TaskPins.Load(pins), pin => pin.Id == group.App.Id);
+            // Only a pin has a button without a window.
+            bool pinned = group.Windows.Count == 0 || TaskPins.Load(App.GetSetting(TaskPins.Setting)).Any(pin => pin.Id == group.App.Id);
             var pin = Tile(pinned ? 0xE77A : 0xE718, pinned ? "Str_Taskbar_Unpin" : "Str_Taskbar_Pin", group.App.Known,
                 () => App.SetSetting(TaskPins.Setting, TaskPins.Toggle(App.GetSetting(TaskPins.Setting), group.App)));
 
             CardTile[] tiles;
-            if (group.Windows.Count == 0) tiles = [open, pin];
+            if (BarConnections.NumberIn(group.App.Id) != null)
+                tiles = [Tile(0xE71B, "Str_Pc_Connect", true, () => opened.Then(connect)), BarConnections.Page(() => { opened.HandOn(); BarMenu.Start("--new-window --connections"); }), pin];
+            else if (group.Windows.Count == 0) tiles = [open, pin];
             else if (group.Windows.Count > 1)
                 tiles = [open, pin, Tile(0xE8BB, "Str_Taskbar_CloseAll", true, () =>
                 {
@@ -57,13 +62,12 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>Starts a program the way the Start menu does, or from its file when it isn't there.</summary>
-        internal static void Start(TaskApp app)
-        {
-            DeskCommands.OffTheBeat(() =>
-            {
-                if (!TryStart(@"shell:AppsFolder\" + app.Id) && app.Path.Length > 0) TryStart(app.Path);
-            });
-        }
+        internal static void Start(TaskApp app) => DeskCommands.OffTheBeat(() => WaysToStart(app).Any(way => TryStart(way)));
+
+        /// <summary>What to start for a pin, the first one that works. Nothing for a connection's, which BarConnections opens by its
+        /// number: its path is only there for the icon.</summary>
+        internal static IReadOnlyList<string> WaysToStart(TaskApp app)
+            => BarConnections.NumberIn(app.Id) != null ? [] : app.Path.Length > 0 ? [@"shell:AppsFolder\" + app.Id, app.Path] : [@"shell:AppsFolder\" + app.Id];
 
         /// <summary>Opens a file in the program Windows has for it.</summary>
         internal static void OpenFile(string file) => DeskCommands.OffTheBeat(() => TryStart(file));

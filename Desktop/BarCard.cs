@@ -35,6 +35,22 @@ namespace KillerShell.Desktop
             DesktopNative.SetForegroundWindow(_before);
         }
 
+        /// <summary>For a tile that may have to open another card, which waits until this one is gone.</summary>
+        internal void Then(Action next)
+        {
+            _handedOn = true;
+            _next = next;
+        }
+
+        internal void RunNext()
+        {
+            var next = _next;
+            _next = null;
+            next?.Invoke();
+        }
+
+        private Action? _next;
+
         /// <param name="build">Makes the card. It is given this, for its tiles.</param>
         /// <param name="atEnd">For a button at the far end of the bar: the card ends where the button does.</param>
         /// <param name="along">For a card about the whole bar: how far along it the card starts.</param>
@@ -52,6 +68,7 @@ namespace KillerShell.Desktop
                 button.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>   // after the tile has run
                 {
                     if (!opened._handedOn && DesktopNative.GetForegroundWindow() == bar) DesktopNative.SetForegroundWindow(opened._before);
+                    opened.RunNext();
                 }));
             };
             DesktopNative.SetForegroundWindow(bar);

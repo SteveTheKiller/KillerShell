@@ -101,7 +101,7 @@ namespace KillerShell.Desktop
             };
             _list.PreviewMouseRightButtonUp += (_, e) =>
             {
-                if (RowUnder(e.OriginalSource) is not { Row.App: { Connection: null } app }) return;
+                if (RowUnder(e.OriginalSource) is not { Row.App: { } app }) return;
                 OpenCard(app, _list, keyboard: false, default);
                 e.Handled = true;
             };
@@ -441,7 +441,7 @@ namespace KillerShell.Desktop
                 case Key.Enter:
                     if (_list.SelectedItem is Line line) Open(line.Row, Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift));
                     return true;
-                case Key.Apps when _list.SelectedItem is Line { Row.App: { Connection: null } app }:
+                case Key.Apps when _list.SelectedItem is Line { Row.App: { } app }:
                     var place = (_list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement)?.TranslatePoint(new Point(40, 24), _list) ?? new Point();
                     OpenCard(app, _list, keyboard: true, new Rect(place, new Size(0, 0)));
                     return true;
@@ -503,7 +503,7 @@ namespace KillerShell.Desktop
         {
             _right.Children.Clear();
             var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
-                .Select(pin => _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
+                .Select(pin => BarConnections.OfPin(pin, _connections) ?? _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
             var family = LauncherList.Family(_apps.Now);
             if (_center) ShowWindowTiles(pins.Count, family.Count);
             var pinned = Group("Str_Launcher_Pinned");
@@ -517,7 +517,7 @@ namespace KillerShell.Desktop
             else
                 pinned.Children.Add(Grid(pins.Select(app => AppTile("LauncherPin", app))));
             if (_center) ShowFileTiles();
-            var connections = BarConnections.Recent(_saved).Select(id => _connections.FirstOrDefault(app => app.Id == id)).OfType<InstalledApp>();
+            var connections = BarConnections.Recent(_saved).Where(id => pins.All(pin => pin.Id != id)).Select(id => _connections.FirstOrDefault(app => app.Id == id)).OfType<InstalledApp>();
             ShowGroupsBelow([.. _center ? connections : connections.Take(3)], family);   // beside the bar the pane holds three across
             if (_center)
             {
@@ -564,11 +564,7 @@ namespace KillerShell.Desktop
         private Button AppTile(string id, InstalledApp app)
         {
             var tile = PictureTile(id, app.Name, picture => FindIcon(app, TileIcon, icon => picture.Source = icon), () => Open(new LauncherRow(app.Name, app)));
-            if (app.Connection is { } to)
-            {
-                tile.ToolTip = to.Place;
-                return tile;
-            }
+            if (app.Connection is { Place.Length: > 0 } to) tile.ToolTip = to.Place;   // a removed one has none
             tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
             tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
             tile.PreviewMouseMove += (_, e) => DragOut(e);
@@ -591,7 +587,7 @@ namespace KillerShell.Desktop
         /// file into anything else that takes one.</summary>
         private void DragOut(MouseEventArgs e)
         {
-            if (_pressedApp is not { Connection: null } app || e.LeftButton != MouseButtonState.Pressed || _dragged) return;
+            if (_pressedApp is not { } app || e.LeftButton != MouseButtonState.Pressed || _dragged) return;
             var at = e.GetPosition(this);
             if (Math.Abs(at.X - _pressedAt.X) < SystemParameters.MinimumHorizontalDragDistance && Math.Abs(at.Y - _pressedAt.Y) < SystemParameters.MinimumVerticalDragDistance) return;
             _dragged = true;
@@ -650,7 +646,9 @@ namespace KillerShell.Desktop
 
         // ── Cards ───────────────────────────────────────────────────────────────────────────────
 
-        private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place)
+        private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place) => CardBuilder.Open(CardOf(app), over, keyboard, place);
+
+        internal ContextMenu CardOf(InstalledApp app)
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             var picture = new Image { Width = 24, Height = 24 };
@@ -659,8 +657,8 @@ namespace KillerShell.Desktop
             CardTile Act(int glyph, string key, bool enabled, Action run, string? keys = null) => new(char.ConvertFromUtf32(glyph), Text(key), keys, run) { Enabled = enabled };
             CardTile Pin(string setting, TaskApp pinned, string pin, string unpin)
             {
-                bool on = TaskPins.Load(_saved(setting)).Any(other => other.Id == pinned.Id);
-                return Act(on ? 0xE77A : 0xE718, on ? unpin : pin, true, () =>
+                bool on = TaskPins.Load(_saved(setting)).Any(other => other.Id == pinned.Id), gone = app.Connection != null && _connections.All(one => one.Id != app.Id);
+                return Act(on ? 0xE77A : 0xE718, on ? unpin : pin, on || !gone, () =>
                 {
                     _save(setting, TaskPins.Toggle(_saved(setting), pinned));
                     ShowTiles();
@@ -668,17 +666,18 @@ namespace KillerShell.Desktop
             }
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Launcher",
             [
+                app.Connection != null ? [Act(0xE71B, "Str_Pc_Connect", true, () => Open(new LauncherRow(app.Name, app)), "Enter"), BarConnections.Page(() => OpenTool("connections"))] :
                 [
                     Act(0xE8A7, "Str_Btn_Open", true, () => Open(new LauncherRow(app.Name, app)), "Enter"),
                     Act(0xE7EF, "Str_Menu_OpenAdmin", app.IsProgramFile, () => Open(new LauncherRow(app.Name, app), asAdministrator: true), "Ctrl+Shift+Enter"),
                     Act(0xE838, "Str_Menu_ProcOpenLocation", File.Exists(app.Target), () => OpenFolder(Path.GetDirectoryName(app.Target)!)),
                 ],
                 [
-                    Pin(LauncherList.PinsSetting, new TaskApp(app.Id, app.Name, app.Target), "Str_Launcher_Pin", "Str_Launcher_Unpin"),
+                    Pin(LauncherList.PinsSetting, app.InMenu, "Str_Launcher_Pin", "Str_Launcher_Unpin"),
                     Pin(TaskPins.Setting, app.OnBar, "Str_Taskbar_Pin", "Str_Taskbar_Unpin"),
                 ],
             ]), new Thickness(0)));
-            CardBuilder.Open(card, over, keyboard, place);
+            return card;
         }
 
         private void OpenPower(Button button)
@@ -699,7 +698,7 @@ namespace KillerShell.Desktop
         private void Open(LauncherRow row, bool asAdministrator = false)
         {
             if (row.Tool?.Id == KillerSearch.Sum) { CopyAnswer(row.Tool.Arguments); return; }
-            if (row.App?.Connection is { } to && BarConnections.Open(_saved, _save, to.Id, _handle) is { } why) { Refuse(row.Name, why); return; }
+            if (row.App?.Connection is { } to && BarConnections.Open(_saved, _save, to.Id, _handle) is { } why) { Refuse(row.App, why); return; }
             Dismiss(giveBack: false);
             if (row.App?.Connection != null) return;
             if (row.File.Length > 0) TaskCard.OpenFile(row.File);
@@ -717,11 +716,12 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The menu stays, and a card on what was pressed says why it didn't open.</summary>
-        private void Refuse(string name, string why)
+        private void Refuse(InstalledApp app, string why)
         {
+            var unpin = BarConnections.Unpin("Str_Launcher_Unpin", () => { _save(LauncherList.PinsSetting, TaskPins.Toggle(_saved(LauncherList.PinsSetting), app.InMenu)); ShowTiles(); });
             var over = Keyboard.FocusedElement is Button tile && _right.IsAncestorOf(tile) ? tile
                 : _list.ItemContainerGenerator.ContainerFromItem(_list.SelectedItem) as FrameworkElement ?? _box;
-            CardBuilder.Open(BarConnections.Refused(name, why, () => OpenTool("connections")), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
+            CardBuilder.Open(BarConnections.Refused(app.Name, why, () => OpenTool("connections"), unpin), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
         }
 
         private RunDialog? _run;

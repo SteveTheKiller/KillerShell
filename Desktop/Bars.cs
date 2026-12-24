@@ -150,7 +150,7 @@ namespace KillerShell.Desktop
             _keys.Listen(menuKey && Open.Count > 0, App.GetSetting(WinKeys.RunSetting) == "1", App.GetSetting(WinKeys.AppsSetting) == "1", altTab, winTab);
             _everywhere = App.GetSetting(BarScreens.AllWindowsSetting) == "1";
             _grouped = App.GetSetting(TaskGroups.Setting) == "1";
-            _pins = TaskPins.Load(App.GetSetting(TaskPins.Setting));
+            _pins = BarConnections.Today(TaskPins.Load(App.GetSetting(TaskPins.Setting)), App.GetSetting);
             // The windows' own places stay; the programs' come from what was saved, which only a drag changes.
             var saved = TaskOrder.Load(App.GetSetting(TaskOrder.Setting));
             if (!saved.SequenceEqual(_order.Where(key => key.StartsWith("app ", StringComparison.Ordinal)))) _order = saved;
