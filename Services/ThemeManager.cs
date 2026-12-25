@@ -610,7 +610,7 @@ namespace KillerShell.Services
             //
             // That is exactly what happened: ConfirmDialog.xaml bound its caption row to
             // DialogTitleBarHeight, so clicking Install (or any other confirm) killed the app on
-            // every theme, and it read as "the installer just closes the app" (2026-08-10).
+            // every theme, which looked like the installer closing it (2026-08-10).
             // Derived here rather than declared per theme so 98SE's own 20 is picked up too, and
             // so no palette file has to carry the same number twice in two types.
             combined["DialogTitleBarRowHeight"] = new GridLength(
