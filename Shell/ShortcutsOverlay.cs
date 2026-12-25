@@ -2,6 +2,8 @@ using System;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Documents;
+using System.Windows.Media;
 using KillerShell.Tools;
 
 namespace KillerShell.Shell
@@ -490,21 +492,33 @@ namespace KillerShell.Shell
             }
         }
 
-        private bool _ksListBuilt;
+        private FontFamily? _ksListFont;   // the font the list was built in, whose keys its key column fits
+        private double _ksKeyWidth;
+
+        private static TextBlock KsKeyText(string keys) => new()
+        {
+            Text         = keys,
+            FontSize     = 12,
+            Margin       = new Thickness(0, 0, 10, 7),
+            VerticalAlignment = VerticalAlignment.Top,
+            TextWrapping = TextWrapping.Wrap,
+        };
 
         /// <summary>
         /// Fills the card's list from <see cref="KsAll"/>: a full-width heading per SCOPE, and
         /// under it the two-column, color-headed CATEGORY groups. Built once, lazily - the card
         /// is not open at startup and most sessions never open it. Every brush and label is
         /// wired with SetResourceReference so a theme or language switch repaints it live rather
-        /// than needing a rebuild.
+        /// than needing a rebuild. Only a theme with a font of its own (98SE) builds it anew.
         /// </summary>
         private void BuildShortcutsList()
         {
-            if (_ksListBuilt) return;
-            _ksListBuilt = true;
+            FontFamily font = TextElement.GetFontFamily(ShortcutListHost);
+            if (Equals(_ksListFont, font)) return;
+            _ksListFont = font;
 
             ShortcutListHost.Children.Clear();
+            _ksKeyWidth = KeyColumn.Width(ShortcutListHost, KsKeyText(""), KsAll.Select(b => b.Keys), least: 128);
 
             bool firstScope = true;
             foreach (var scope in KsScopeOrder)
@@ -596,7 +610,7 @@ namespace KillerShell.Shell
                 column.Children.Add(heading);
 
                 var grid = new Grid();
-                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(128) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(_ksKeyWidth) });
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
                 int row = 0;
@@ -604,13 +618,7 @@ namespace KillerShell.Shell
                 {
                     grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-                    var keys = new TextBlock
-                    {
-                        Text       = r.Keys,
-                        FontSize   = 12,
-                        Margin     = new Thickness(0, 0, 10, 7),
-                        VerticalAlignment = VerticalAlignment.Top,
-                    };
+                    var keys = KsKeyText(r.Keys);
                     keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
                     Grid.SetRow(keys, row);
                     Grid.SetColumn(keys, 0);
