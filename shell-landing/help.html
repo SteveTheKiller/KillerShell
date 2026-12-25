@@ -55,9 +55,20 @@ html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { tex
 .kbd-row .k { font-family: Consolas, monospace; font-size: 12px; color: var(--text2); }
 .kbd-row .d { font-size: 13px; color: var(--text); }
 @media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { overflow-wrap: anywhere; } }
-/* Category colors are the app's own KsCat* theme brushes (Themes/Dark.xaml), copied verbatim so
-   a category means the same color on the site as it does in the in-app F1 overlay. */
-:root { --kc-search:#00b3ff; --kc-nav:#8c1eff; --kc-tabs:#ffd319; --kc-view:#f222ff; --kc-file:#00fff9; --kc-edit:#ff2975; --kc-help:#39ff14; }
+/* Category colors are the app's own KsCat* theme brushes (Themes/*.xaml), copied verbatim so a
+   category means the same color on the site as it does in the in-app F1 overlay. The first line is
+   Dark's and Trash Polka's. The other dark themes differ only in the violet, and Light has its own set. */
+:root { --kc-search:#00b3ff; --kc-nav:#c38aff; --kc-tabs:#ffd319; --kc-view:#f222ff; --kc-file:#00fff9; --kc-edit:#ff2975; --kc-help:#39ff14; }
+html[data-theme="light"] { --kc-search:#0077b3; --kc-nav:#6a11cc; --kc-tabs:#a67c00; --kc-view:#a316b5; --kc-file:#009e99; --kc-edit:#d1105a; --kc-help:#128c07; }
+html[data-theme="hc"] { --kc-nav:#a64dff; }
+html[data-theme="blood"] { --kc-nav:#ba78ff; }
+html[data-theme="greed"] { --kc-nav:#c68eff; }
+html[data-theme="cyanotic"], html[data-theme="delirium"] { --kc-nav:#c083ff; }
+html[data-theme="ectoplasm"] { --kc-nav:#c288ff; }
+html[data-theme="decay"] { --kc-nav:#dbb9ff; }
+html[data-theme="malaise"] { --kc-nav:#dcbcff; }
+html[data-theme="sepulchre"] { --kc-nav:#d6aeff; }
+html[data-theme="mourning"] { --kc-nav:#d8b2ff; }
 .ks-viewtoggle { display: flex; gap: 18px; margin: 22px 2px 16px; font-family: Consolas, monospace; font-size: 13px; letter-spacing: .5px; }
 .ks-viewtoggle button { background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; border-bottom: 2px solid transparent; }
 .ks-viewtoggle button.on { color: var(--accent); border-bottom-color: var(--accent); }
@@ -785,7 +796,7 @@ killershell /version</code></pre>
    table both of the app's own views read. The board draws one SCOPE at a time, the way the app
    draws the scope of the tab you are on, and resolves it the same way KbLit does: the scope's own
    bindings take their keycaps first and Everywhere fills whatever is left. Category colors are the
-   KsCat* hex values from Themes/Dark.xaml (see the --kc-* variables above), not re-picked. */
+   KsCat* hex values from Themes/*.xaml (see the --kc-* variables above), not re-picked. */
 (function(){
   var U = 42; // px per key unit (KeyboardMapOverlay.cs uses 46 in-app; 42 fits the page width)
 
