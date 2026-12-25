@@ -67,7 +67,7 @@ window.I18N["id"] = {
  "ak_3": "Editor PDF sumber terbuka untuk Windows",
  "ak_4": "Pemindai jaringan sumber terbuka untuk Windows dan Linux",
  "ak_kb": "Meja kerja diagnosis dan perbaikan sumber terbuka untuk Windows",
- "ak_kst": "Album tangkapan layar terenkripsi sumber terbuka untuk Windows dan Linux",
+ "ak_kst": "Album tangkapan layar terenkripsi dan kamera virtual sumber terbuka untuk Windows dan Linux",
  "ak_kn": "Buku catatan terenkripsi sumber terbuka untuk Windows",
  "ak_kd": "Kalender terenkripsi sumber terbuka untuk Windows, Linux, dan Android",
  "t_nav_stack": "Tumpukan teknologi",

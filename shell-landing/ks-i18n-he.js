@@ -67,7 +67,7 @@ window.I18N["he"] = {
  "ak_3": "עורך PDF בקוד פתוח ל-Windows",
  "ak_4": "סורק רשת בקוד פתוח עבור Windows ו-Linux",
  "ak_kb": "ערכת אבחון ותיקון בקוד פתוח ל-Windows",
- "ak_kst": "אלבום צילומי מסך מוצפן בקוד פתוח עבור Windows ו-Linux",
+ "ak_kst": "אלבום צילומי מסך מוצפן ומצלמה וירטואלית בקוד פתוח עבור Windows ו-Linux",
  "ak_kn": "פנקס מוצפן בקוד פתוח ל-Windows",
  "ak_kd": "לוח שנה מוצפן בקוד פתוח עבור Windows, Linux ו-Android",
  "t_nav_stack": "מחסנית טכנולוגית",
