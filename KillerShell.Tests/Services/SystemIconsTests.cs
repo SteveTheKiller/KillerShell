@@ -67,6 +67,9 @@ public static class IconSwitchScenario
             var program = new DataTemplate { VisualTree = PcTable.Program("Icon", "Name", "Name") };
             program.Seal();
             Assert.IsType<PixelImage>(Assert.Single(MenuBarTabBlendScenario.Descendants<Image>(program.LoadContent())));
+            // The app's own icon, which has a picture for each size too, in the Run box.
+            var shell = new RunDialog(null).RunIcon;
+            Assert.Equal((typeof(AppIcon), Visibility.Visible), (shell.GetType(), shell.Visibility));
 
             dialog.KillerIconsBox.IsChecked = false;
             Assert.Equal(("0", false), (saved["KillerIcons"], dialog.FolderColorRows.IsEnabled));          // Windows' icons have no color to pick

@@ -96,8 +96,7 @@
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    <Image x:Name="RunIcon" Width="32" Height="32" Margin="0,0,12,12" VerticalAlignment="Top"
-                           RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                    <icons:AppIcon x:Name="RunIcon" Width="32" Height="32" Margin="0,0,12,12" VerticalAlignment="Top"/>
                     <TextBlock x:Name="PromptText" Grid.Column="1" Text="{DynamicResource Str_Run_Prompt}" TextWrapping="Wrap"
                                Foreground="{DynamicResource TextBrush}" FontSize="13" Margin="0,0,0,12" VerticalAlignment="Center"/>
                     <Label x:Name="OpenLabel" Grid.Row="1" Content="{DynamicResource Str_Run_Open}" Target="{Binding ElementName=CommandBox}"

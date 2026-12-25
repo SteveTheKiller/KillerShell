@@ -47,11 +47,9 @@ namespace KillerShell
                     new Uri("pack://application:,,,/Resources/ksh-icon.ico"),
                     System.Windows.Media.Imaging.BitmapCreateOptions.None,
                     System.Windows.Media.Imaging.BitmapCacheOption.OnLoad);
-                TitleIcon.Source = decoder.Frames[0];
-                // Beside the prompt, where Windows' Run box has its own icon: the app's 32px frame, or the
-                // nearest larger one scaled down when the file has no 32.
-                RunIcon.Source = decoder.Frames.Where(frame => frame.PixelWidth >= 32)
-                    .OrderBy(frame => frame.PixelWidth).FirstOrDefault() ?? decoder.Frames[0];
+                // The second one is beside the prompt, where Windows' Run box has its own icon. Each finds the picture in the
+                // file for the pixels it covers.
+                TitleIcon.Source = RunIcon.Source = decoder.Frames[0];
             }
             catch
             {

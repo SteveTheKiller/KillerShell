@@ -88,6 +88,10 @@ public static class KillerIconPictureScenario
                 Assert.Equal(Files.Length + Folders.Length, list.Items.Count);
                 Views.Save(content, name + end, scale);
             }
+            var run = (FrameworkElement)new RunDialog(null).Content;
+            run.Opacity = 1;
+            Settle(run, new Size(460, 220), scale);
+            Views.Save(run, "run" + end, scale);
             var settings = new SettingsLook("general");
             PretendPc.FillOwn(settings.Dialog);
             settings.Dialog.Height = 764;
