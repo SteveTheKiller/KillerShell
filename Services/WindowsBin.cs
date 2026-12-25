@@ -88,7 +88,8 @@ namespace KillerShell.Services
 
         // Items and folders that come, go or change, and a picture that Windows has changed, which is how it announces the
         // bin's own. Never the free space on a drive: that changes all the time.
-        private const int ItemsAndPictures = 0x2381F | 0x8000;
+        // Windows 11 announces a file that went into the bin only with an extended event, 0x4000000.
+        private const int ItemsAndPictures = 0x2381F | 0x8000 | 0x4000000;
 
         [StructLayout(LayoutKind.Sequential)]
         private struct Entry { internal IntPtr Place; internal int Recursive; }
