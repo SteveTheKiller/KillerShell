@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. Each group takes only the width it needs, and the menu is smaller when there is less in it.
 - Performance no longer lists virtual displays, such as Remote Desktop's, as extra graphics cards under the real card's name.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
+- In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.
 - In Startup apps, the tick box of the selected program shows in the Light theme, where it had the same color as the row. In Blood, Greed, Cyanotic and Ectoplasm, an empty one is no longer faint.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.

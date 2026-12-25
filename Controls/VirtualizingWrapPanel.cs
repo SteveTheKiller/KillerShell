@@ -65,6 +65,11 @@ namespace KillerShell
 
         private bool IsVertical => Orientation == Orientation.Vertical;
 
+        // Which way the list moves, for Home, End, Page Up and Page Down. Without an answer WPF takes every list for
+        // one that moves up and down, and then those keys can't leave the files in view in the compact list.
+        protected override bool HasLogicalOrientation => IsVertical;
+        protected override Orientation LogicalOrientation => Orientation.Horizontal;
+
         // ── Layout arithmetic ────────────────────────────────────
         // A "line" is a row in horizontal orientation and a column in vertical orientation;
         // _perLine is how many items fit across one before it wraps.

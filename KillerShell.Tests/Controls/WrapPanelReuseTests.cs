@@ -6,6 +6,8 @@ using System.Runtime.ExceptionServices;
 using System.Threading;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Interop;
 using System.Windows.Media;
 using Xunit;
 
@@ -142,6 +144,25 @@ public sealed class WrapPanelReuseTests
         Assert.Equal(100 * Tile - 400, list.Panel.VerticalOffset);
     });
 
+    // The compact list moves sideways and the icon view up and down. WPF asks the panel which of the two it is before it
+    // scrolls for these keys, and without an answer it takes every list for one that moves up and down.
+    [Theory]
+    // 200 rows of 5 with 4 in view, and 250 columns of 4 with 5 in view. The first Page Down goes to the last row or column in view.
+    [InlineData(Orientation.Horizontal, "End 999 at 19600, Home 0 at 0, PageDown 15 at 0, PageDown 35 at 400, PageUp 20 at 400, PageUp 0 at 0, Down 5 at 0, Right 6 at 0, Up 1 at 0, Left 0 at 0")]
+    [InlineData(Orientation.Vertical, "End 999 at 24500, Home 0 at 0, PageDown 16 at 0, PageDown 36 at 500, PageUp 20 at 500, PageUp 0 at 0, Down 1 at 0, Right 5 at 0, Up 4 at 0, Left 0 at 0")]
+    public void HomeEndAndPageKeys_MoveThroughTheWholeList(Orientation orientation, string way) => OnUiThread(() =>
+    {
+        var list = new CountingList(orientation, 1000);
+        using var keyboard = list.TakeKeyboard();
+        foreach (string step in way.Split([", "], StringSplitOptions.None))
+        {
+            string[] said = step.Split(' ');
+            list.Press((Key)Enum.Parse(typeof(Key), said[0]));
+            Assert.Equal(step, $"{said[0]} {list.At} at {list.Offset}".Replace("file ", ""));
+            AssertEveryTileIsInItsPlace(list);
+        }
+    });
+
     private static void AssertEveryTileKnowsItsList(CountingList list)
     {
         Assert.Equal(list.Tiles().Count, list.Pictures().Count);
@@ -198,6 +219,7 @@ public sealed class WrapPanelReuseTests
             ItemsPanel = new ItemsPanelTemplate(panel);
             Template = new System.Windows.Controls.ControlTemplate(typeof(ListBox)) { VisualTree = MakeScroller(bar) };
             VirtualizingPanel.SetVirtualizationMode(this, VirtualizationMode.Recycling);
+            VirtualizingPanel.SetScrollUnit(this, ScrollUnit.Pixel);   // as the app's list says too
             ScrollViewer.SetCanContentScroll(this, true);
             Width = 500; Height = 400;
             Measure(new Size(500, 400));
@@ -224,7 +246,28 @@ public sealed class WrapPanelReuseTests
         /// <summary>What the item template puts in each tile: the only border whose size comes from the list.</summary>
         internal List<Border> Pictures() => [.. Below<ListBoxItem>(this).SelectMany(Below<ContentPresenter>).SelectMany(Below<Border>)];
 
-        internal void ScrollBy(double pixels) => ScrollTo(pixels + (Panel.Orientation == Orientation.Vertical ? Panel.HorizontalOffset : Panel.VerticalOffset));
+        internal double Offset => Panel.Orientation == Orientation.Vertical ? Panel.HorizontalOffset : Panel.VerticalOffset;
+
+        /// <summary>Gives the list the keyboard, through a window that only takes messages: Windows never shows one.</summary>
+        internal HwndSource TakeKeyboard()
+        {
+            var source = new HwndSource(new HwndSourceParameters("WrapPanelReuseTests") { ParentWindow = new IntPtr(-3), WindowStyle = 0, Width = 500, Height = 400 }) { RootVisual = this };
+            UpdateLayout();
+            Assert.True(Tiles()[0].Focus());
+            return source;
+        }
+
+        /// <summary>The file that has the keyboard.</summary>
+        internal object? At => (Keyboard.FocusedElement as ListBoxItem)?.Content;
+
+        internal void Press(Key key)
+        {
+            var on = (UIElement)Keyboard.FocusedElement;
+            on.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(this), 0, key) { RoutedEvent = Keyboard.KeyDownEvent });
+            UpdateLayout();
+        }
+
+        internal void ScrollBy(double pixels) => ScrollTo(pixels + Offset);
 
         internal void ScrollTo(double offset)
         {
