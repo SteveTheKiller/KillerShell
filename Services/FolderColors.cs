@@ -5,9 +5,9 @@ using System.Linq;
 namespace KillerShell.Services
 {
     /// <summary>
-    /// The color of the folder, bin and file icons. Black is the art as it was drawn, and every other color has its own copy
-    /// of each one beside it, named color_icon.png, with its own small drawings (PixelArt.cs). Drives, This PC and the tools
-    /// have none. The 98SE theme keeps its own, and Windows' icons have no color either (KillerIcons.cs).
+    /// The color of the folder, bin and file icons. Black is the art as it was drawn, and IconColors puts every other color on
+    /// it, for the name color_icon. Drives, This PC and the tools have none. The 98SE theme keeps its own, and Windows' icons
+    /// have no color either (KillerIcons.cs).
     /// </summary>
     internal static class FolderColors
     {
@@ -55,7 +55,7 @@ namespace KillerShell.Services
         internal static string Read(string? saved)
             => All.Select(color => color.Name).FirstOrDefault(name => string.Equals(name, saved, StringComparison.OrdinalIgnoreCase)) ?? Black;
 
-        /// <summary>The file an icon is drawn from in a color.</summary>
+        /// <summary>The name an icon has in a color.</summary>
         internal static string FileOf(string icon, string color)
             => color == Black || !Icons.Contains(icon) ? icon : color.ToLowerInvariant() + "_" + icon;
     }

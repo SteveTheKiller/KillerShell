@@ -71,7 +71,6 @@ namespace KillerShell.Services
         /// </summary>
         /// <param name="pixels">The size before scaling. A PixelImage finds the drawing for the pixels it covers.</param>
         public static ImageSource? Art(string name, int pixels = 16)
-            // An icon in a color is a file of its own (FolderColors.cs).
             => Controls.PixelArt.Picture(IsPixels ? Controls.PixelArt.For98SE + name : FolderColors.FileOf(name, FolderColors.Current), pixels);
 
         /// <summary>The picture of a file, folder or drive by its name (IconNames.cs), or a plainer one where the pack has none.</summary>

@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerShell.Controls;
+using KillerShell.Services;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
@@ -31,7 +32,8 @@ public sealed class PixelArtTests
     public void EachSizeIsADrawingTimesAWholeNumber(int pixels, int drawn, int times)
         => Assert.Equal((drawn, times), PixelArt.Fit(pixels));
 
-    /// <summary>Every icon has a drawing in each size, in every color and for 98SE, or a list would quietly show the large one, shrunk.</summary>
+    /// <summary>Every icon has a drawing in each size, the usual one and 98SE's, or a list would quietly show the large one, shrunk.
+    /// The colors have no pictures of their own, only what puts them on, and without that an icon would quietly stay black.</summary>
     [Fact]
     public void EveryIconIsDrawnInEverySize()
     {
@@ -40,12 +42,12 @@ public sealed class PixelArtTests
         var files = new HashSet<string>();
         for (var each = reader.GetEnumerator(); each.MoveNext();) files.Add((string)each.Key);
         const string Folder = "resources/icons/";
-        string[] colors = ["blue_", "green_", "magenta_", "orange_", "purple_", "red_", "teal_", "yellow_"];
         string[] all = [.. files.Where(file => file.StartsWith(Folder, StringComparison.Ordinal) && file.IndexOf('/', Folder.Length) < 0).Select(file => file.Substring(Folder.Length).Replace(".png", ""))];
-        string[] plain = [.. all.Where(name => !colors.Any(color => name.StartsWith(color, StringComparison.Ordinal)))];
-        Assert.Equal((65, 65 + 52 * 8), (plain.Length, all.Length));
-        var wanted = plain.Select(name => "98/" + name).Concat(all.Select(name => "small/" + name)).SelectMany(name => PixelArt.Drawn.Select(size => $"{Folder}{name}_{size}.png"));
+        Assert.Equal(65, all.Length);
+        var wanted = all.SelectMany(name => new[] { "98/" + name, "small/" + name }).Concat(FolderColors.Icons.Select(name => "color/" + name)).SelectMany(name => PixelArt.Drawn.Select(size => $"{Folder}{name}_{size}.png"))
+            .Concat(FolderColors.Icons.Select(name => $"{Folder}color/{name}.png")).ToArray();
         Assert.Equal("", string.Join(" ", wanted.Where(file => !files.Contains(file))));
+        Assert.Equal(65 + wanted.Length, files.Count(file => file.StartsWith(Folder, StringComparison.Ordinal) && file.EndsWith(".png", StringComparison.Ordinal)));
         // The pictures from before were one size for all.
         Assert.DoesNotContain(files, file => file.StartsWith(Folder + "98/small_", StringComparison.Ordinal) || file == Folder + "98/folder_icon.png");
     }

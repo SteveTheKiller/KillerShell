@@ -70,9 +70,29 @@ namespace KillerShell.Controls
             return best;
         }
 
-        /// <summary>A picture of the app, frozen, so a list's background thread can ask for one. It is shrunk to the widest
-        /// that is needed, or left as it is.</summary>
+        /// <summary>Makes the pictures an app keeps in another form, such as its icons in a color. It gets the name of the file
+        /// without its ending, such as small/blue_folder_icon_16, and returns the whole picture, or null for one it doesn't make.
+        /// Each is asked for once and kept, and any thread may ask.</summary>
+        internal static Func<string, BitmapSource?>? Maker { get; set; }
+
         private static BitmapSource? Load(string file, int widest = int.MaxValue)
+        {
+            if (Maker?.Invoke(file) is not { } made) return Read(file, widest);
+            if (made.PixelWidth > widest)
+            {
+                double part = (double)widest / made.PixelWidth;
+                var shrunk = new TransformedBitmap(new FormatConvertedBitmap(made, PixelFormats.Pbgra32, null, 0), new ScaleTransform(part, part));
+                var pixels = new byte[widest * widest * 4];          // copied, because the shrunk one holds on to the large one
+                shrunk.CopyPixels(pixels, widest * 4, 0);
+                made = BitmapSource.Create(widest, widest, 96, 96, PixelFormats.Pbgra32, null, pixels, widest * 4);
+            }
+            made.Freeze();
+            return made;
+        }
+
+        /// <summary>A picture file of the app, frozen, so a list's background thread can ask for one. It is shrunk to the widest
+        /// that is needed, or left as it is.</summary>
+        internal static BitmapSource? Read(string file, int widest = int.MaxValue)
         {
             System.IO.Stream? stream;
             try { stream = Application.GetResourceStream(new Uri($"/Resources/icons/{file}.png", UriKind.Relative))?.Stream; }

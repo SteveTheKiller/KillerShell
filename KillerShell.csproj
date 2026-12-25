@@ -55,11 +55,13 @@
     <Resource Include="Resources\app-icon-master.png" />
     <!-- The brand icon pack (IconCache.cs), drawn for every folder, kind of file, drive and tab: a
          large picture of each, and in small its own drawing for each size up to 48 pixels
-         (Icons\PixelArt.cs), because scaling would smear one that small. The black ones are
-         KillerUI's, and those in a color (FolderColors.cs) are KillerShell's alone. The scripts that
-         draw them are kept outside this repository, so nothing in Resources\icons is edited by hand. -->
+         (Icons\PixelArt.cs), because scaling would smear one that small. They are KillerUI's, and the
+         scripts that draw them are kept outside this repository. In color is what turns one into the
+         color picked (Services\IconColors.cs), made by scripts\make-icon-colors.py and described in
+         Resources\icons\color\LAYERS.md. Nothing in Resources\icons is edited by hand. -->
     <Resource Include="Resources\icons\*.png" />
     <Resource Include="Resources\icons\small\*.png" />
+    <Resource Include="Resources\icons\color\*.png" />
     <!-- The period icon pack the 98SE theme draws from, with the same names and one picture for each
          size. Mostly Chicago95 art (GPL-3.0+/MIT). See Resources\icons\98\ATTRIBUTION.md for the
          per-icon source map, what was changed, and the license. -->

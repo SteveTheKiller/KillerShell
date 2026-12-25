@@ -66,6 +66,7 @@ internal static class RuntimeComponentProcess
         ThemeManager.SetSetting = (_, _) => { };
         App.CrashLogPath = Path.Combine(Path.GetTempPath(), "KillerShell.Tests", "crash-" + Guid.NewGuid().ToString("N") + ".log");
         Application.ResourceAssembly = typeof(TerminalControl).Assembly;
+        KillerShell.Controls.PixelArt.Maker = IconColors.Make;          // as App does it
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
         foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
             app.Resources.MergedDictionaries.Add(new ResourceDictionary
