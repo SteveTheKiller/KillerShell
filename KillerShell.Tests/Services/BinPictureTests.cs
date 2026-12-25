@@ -387,15 +387,11 @@ public static class BinPictureScenario
             {
                 ThemeManager.LoadDict(theme, Accent.Blue);
                 foreach (var picture in new[] { TabFolderIconConverter.PictureOf(tab, 16, onDisk: false), TabFolderIconConverter.PictureOf(tab, 20, onDisk: false), bookmark.Icon, icon.PlaceArt })
-                {
-                    Assert.NotNull(picture);
-                    Assert.DoesNotContain("dead_shell", PictureName.Of(picture));
-                }
+                    Assert.Equal(theme == Theme.SE98 ? "98/bin_empty_icon" : "bin_empty_icon", PictureName.Of(picture));
                 // A shell that ended is what the crash picture is for.
                 var ended = new SearchTab("pwsh") { Term = new TerminalControl(TerminalSkin.Default), TabGlyph = "\uE711" };
                 Assert.Contains("dead_shell", PictureName.Of(TabFolderIconConverter.PictureOf(ended, 16, onDisk: false)));
             }
-            Assert.Equal("98/bin_empty_icon", PictureName.Of(bookmark.Icon));          // the pack has its own
         }
         finally { app.Shutdown(); }
     }

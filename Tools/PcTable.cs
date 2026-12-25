@@ -75,7 +75,7 @@ namespace KillerShell.Tools
         /// <summary>A program's icon and name, with <paramref name="under"/> on a second line.</summary>
         internal static FrameworkElementFactory Program(string iconPath, string namePath, string tipPath, FrameworkElementFactory? under = null)
         {
-            var icon = new FrameworkElementFactory(typeof(Image));
+            var icon = new FrameworkElementFactory(typeof(Controls.PixelImage));
             icon.SetBinding(Image.SourceProperty, new Binding(iconPath));
             icon.SetValue(FrameworkElement.WidthProperty, 20.0);
             icon.SetValue(FrameworkElement.HeightProperty, 20.0);

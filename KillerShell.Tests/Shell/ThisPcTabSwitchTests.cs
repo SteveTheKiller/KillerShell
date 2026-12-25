@@ -53,7 +53,7 @@ public static class ThisPcTabSwitchScenario
 
         var icon = new TabFolderIconConverter().Convert(restored, typeof(ImageSource), null!, CultureInfo.InvariantCulture);
         Assert.NotNull(icon);
-        Assert.Same(IconCache.Art("my_pc_icon"), icon);
+        Assert.Equal("my_pc_icon", PictureName.Of((ImageSource?)icon));
     }
 
     private static int Browse_DriveCount() => MainWindow.ListDrives().Count;

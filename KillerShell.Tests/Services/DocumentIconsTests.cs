@@ -52,16 +52,16 @@ public static class DocumentIconScenario
             // Another program opens all of these.
             color = "Red";
             FolderColors.Refresh();
-            foreach (var (file, page) in new[] { ("rider.pdf", "pdf"), ("diary.epub", "book"), ("contract.djvu", "scan"), ("songs.knote", "note"), ("songs.kndb", "database"), ("gigs.kcal", "calendar"), ("merch.html", "html"), ("keys.reg", "settings") })
+            foreach (var (file, page) in new[] { ("rider.pdf", "pdf"), ("diary.epub", "book"), ("contract.djvu", "scan"), ("songs.knote", "note"), ("songs.kndb", "database"), ("gigs.kcal", "calendar"), ("merch.html", "html"), ("keys.reg", "settings"),
+                ("stems.zip", "archive"), ("install.log", "log"), ("invoice.docx", "office"), ("demo take.mp3", "sound"), ("live clip.mp4", "video"), ("mixer.json", "data"), ("letter.eml", "mail"), ("crash.evtx", "event_log") })
                 Assert.Equal("red_" + page + "_document_icon", Of(file));
             Assert.Equal("red_pdf_document_icon", Of("REPORT.PDF", 48));
+            // Each in the size asked for as long as one is drawn for it, then a larger one.
+            foreach (int size in new[] { 16, 20, 32, 48, 96 }) Assert.Equal(size > 48 ? 160 : size, ((BitmapSource)IconCache.For(@"C:\Music\stems.zip", size)!).PixelWidth);
 
             // A type without a picture has Windows', and the text page when KillerShell opens it, whose own icon Windows would show.
             Assert.Equal("", Of("notes.xyz"));
             Assert.Equal("red_text_document_icon", Of("song.chords"));
-            // Only 98SE has a picture of an archive so far, and one of a log. The page in its place is a text's.
-            Assert.Equal("", Of("stems.zip"));
-            Assert.Equal("red_text_document_icon", Of("install.log"));
 
             // 98SE has pixel pages of its own for all of them, each in the size asked for, and takes no color.
             ThemeManager.LoadDict(Theme.SE98, Accent.Blue);

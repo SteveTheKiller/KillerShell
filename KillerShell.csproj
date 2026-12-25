@@ -53,20 +53,16 @@
   <ItemGroup>
     <Resource Include="Resources\ksh-icon.ico" />
     <Resource Include="Resources\app-icon-master.png" />
-    <!-- The brand icon pack (IconCache.cs), drawn for every directory and every tab kind.
-         Generated from brand\icons: each is cropped to its ink, squared and written at 128px,
-         which covers the 20px draw size up to the 250% app-scale ceiling and gives folders the
-         same optical weight as the tool icons (the source folder art carries 70px of padding the
-         others do not). Regenerate rather than hand-editing anything in Resources\icons. The
-         folders in other colors are in here too, made by scripts\make-folder-colors.py. The files
-         (*_document_icon, text_editor_icon) in their nine colors come from the drawing script file_icons.py, which
-         is kept with the icon masters outside this repository. -->
+    <!-- The brand icon pack (IconCache.cs), drawn for every folder, kind of file, drive and tab: a
+         large picture of each, and in small its own drawing for each size up to 48 pixels
+         (Icons\PixelArt.cs), because scaling would smear one that small. The black ones are
+         KillerUI's, and those in a color (FolderColors.cs) are KillerShell's alone. The scripts that
+         draw them are kept outside this repository, so nothing in Resources\icons is edited by hand. -->
     <Resource Include="Resources\icons\*.png" />
-    <!-- The period icon pack the 98SE theme draws from, with the same names as the brand pack above
-         and one picture for each size (Icons\PixelArt.cs), because scaling would smear them. Mostly
-         Chicago95 art (GPL-3.0+/MIT). See Resources\icons\98\ATTRIBUTION.md for the per-icon source
-         map, what was changed, and the license. NOT covered by the glob above: MSBuild's
-         Include is not recursive, so this needs its own line. -->
+    <Resource Include="Resources\icons\small\*.png" />
+    <!-- The period icon pack the 98SE theme draws from, with the same names and one picture for each
+         size. Mostly Chicago95 art (GPL-3.0+/MIT). See Resources\icons\98\ATTRIBUTION.md for the
+         per-icon source map, what was changed, and the license. -->
     <Resource Include="Resources\icons\98\*.png" />
     <!-- The icons Explorer shows for the types KillerShell associates, one for each kind of file.
          EmbeddedResource, not Resource: Associations.cs points DefaultIcon at a real path on disk,

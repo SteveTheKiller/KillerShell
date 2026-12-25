@@ -28,6 +28,9 @@ public sealed class FolderColorsTests
     [InlineData("drive_icon", "Red", "drive_icon")]
     [InlineData("my_pc_icon", "Red", "my_pc_icon")]
     [InlineData("text_editor_icon", "Red", "red_text_editor_icon")]
+    [InlineData("open_folder_icon", "Blue", "blue_open_folder_icon")]
+    [InlineData("bin_full_icon", "Green", "green_bin_full_icon")]
+    [InlineData("archive_document_icon", "Yellow", "yellow_archive_document_icon")]
     public void OnlyFoldersAndFilesTakeAColor(string icon, string color, string file)
         => Assert.Equal(file, FolderColors.FileOf(icon, color));
 
@@ -36,25 +39,36 @@ public sealed class FolderColorsTests
     public void EveryColorHasEveryFolderAndFileInTheColorItsDotShows()
     {
         string icons = Path.Combine(Root(), "Resources", "icons");
-        Assert.Equal((9, 26), (FolderColors.All.Length, FolderColors.Icons.Count));
+        Assert.Equal((9, 52), (FolderColors.All.Length, FolderColors.Icons.Count));
         foreach (var (color, top, bottom) in FolderColors.All)
             foreach (string icon in FolderColors.Icons)
             {
                 string file = FolderColors.FileOf(icon, color);
-                var picture = new FormatConvertedBitmap(new BitmapImage(new Uri(Path.Combine(icons, file + ".png"))), PixelFormats.Bgra32, null, 0);
-                Assert.Equal((file, 160, 160), (file, picture.PixelWidth, picture.PixelHeight));
+                var picture = Read(icons, file, 512);
+                foreach (int size in new[] { 16, 20, 24, 30, 32, 36, 40, 48 }) Read(icons, "small/" + file + "_" + size, size);
                 // High and low on it, clear of the drips, the outline and what is drawn on it.
                 if (icon == "folder_icon")
                 {
-                    Near(top, picture, 50, 34, file);
-                    Near(bottom, picture, 100, 124, file);
+                    Near(top, picture, 160, 109, file);
+                    Near(bottom, picture, 320, 397, file);
                 }
                 else if (icon.EndsWith("_document_icon", StringComparison.Ordinal))
                 {
-                    Near(top, picture, 48, 28, file);
-                    Near(bottom, picture, 107, 138, file);
+                    Near(top, picture, 154, 90, file);
+                    Near(bottom, picture, 342, 442, file);
                 }
             }
+        // And nothing lies there that no color asks for.
+        var asked = FolderColors.All.SelectMany(color => FolderColors.Icons.Select(icon => FolderColors.FileOf(icon, color.Name)));
+        string[] names = [.. FolderColors.All.Select(color => color.Name.ToLowerInvariant() + "_")];
+        Assert.Empty(Directory.GetFiles(icons, "*.png").Select(Path.GetFileNameWithoutExtension).Where(file => names.Any(name => file.StartsWith(name, StringComparison.Ordinal))).Except(asked));
+    }
+
+    private static BitmapSource Read(string icons, string file, int size)
+    {
+        var picture = new FormatConvertedBitmap(new BitmapImage(new Uri(Path.Combine(icons, file + ".png"))), PixelFormats.Bgra32, null, 0);
+        Assert.Equal((file, size, size), (file, picture.PixelWidth, picture.PixelHeight));
+        return picture;
     }
 
     private static void Near(string wanted, BitmapSource picture, int x, int y, string file)

@@ -73,7 +73,7 @@ namespace KillerShell.Tools
             row.Tag = type;
             row.ColumnDefinitions.Insert(2, new ColumnDefinition { Width = new GridLength(28) });
             SetColumn(box, 3);
-            var icon = new Image { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Left };
+            var icon = new Controls.PixelImage { Width = 20, Height = 20, HorizontalAlignment = HorizontalAlignment.Left };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
             SetColumn(icon, 2);
             row.Children.Add(icon);

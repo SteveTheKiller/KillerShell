@@ -65,11 +65,11 @@ public static class WindowArtScenario
                 }
                 // Each kind has a picture of its own.
                 Assert.Equal(tabs.Count - 1, tabs.Keys.Select(name => Convert.ToBase64String(Pixels(At(last[name], 32)))).Distinct().Count());   // a folder that is gone looks like one
-            }
 
-            // 98SE's pictures are drawn dot by dot, one for each size. Those come through untouched.
-            foreach (int size in Needed)
-                Assert.True(Pixels((BitmapSource)IconCache.Art("folder_icon", size)!).SequenceEqual(Pixels(At(last["folder"], size))), $"The folder at {size} isn't its drawing.");
+                // They are drawn dot by dot, one for each size, in 98SE for the larger ones too. Those come through untouched.
+                foreach (int size in Needed.Where(size => size <= 48 || theme == Theme.SE98))
+                    Assert.True(Pixels((BitmapSource)IconCache.Art("folder_icon", size)!).SequenceEqual(Pixels(At(last["folder"], size))), $"The folder at {size} in {theme} isn't its drawing.");
+            }
 
             // A tab with nothing in it yet has no picture, and its window keeps the shell.
             Assert.Null(WindowArt.Of(new SearchTab("New tab")));

@@ -31,7 +31,7 @@ namespace KillerShell
             => value is SearchTab t ? PictureOf(t, 20, onDisk: true) : null;
 
         /// <summary>A tab's picture, for the strip and for its window's icon (Services/WindowArt.cs).</summary>
-        /// <param name="pixels">Below 32, 98SE has pictures of its own.</param>
+        /// <param name="pixels">The size before scaling. The Killer icons have a drawing for each small one.</param>
         /// <param name="onDisk">Leaves out the picture of a folder that is gone. That asks the disk, or a network that may not answer.</param>
         internal static ImageSource? PictureOf(SearchTab t, int pixels, bool onDisk)
         {
@@ -77,7 +77,7 @@ namespace KillerShell
             if (onDisk && !Shell.MainWindow.IsListingOnly(t.CurrentFolder) && !Directory.Exists(t.CurrentFolder)
                 && !(Shell.MainWindow.DemoMode && DemoFs.Has(t.CurrentFolder))) return null;
 
-            // The brand art is one size and is scaled by whoever draws it, which is why the fix for a
+            // The strip's PixelImage finds the drawing for the size it covers, which is why the fix for a
             // crushed tab icon is the Width/Height in FilePane.xaml, not this number.
             return IconCache.For(t.CurrentFolder, pixels, isDirectory: true);
         }

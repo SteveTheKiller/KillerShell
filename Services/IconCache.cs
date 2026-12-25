@@ -46,20 +46,11 @@ namespace KillerShell.Services
         // Every directory in the app is drawn from here rather than from the shell, so the tree,
         // the bookmarks, the listing, the tab strip, recents and the overflow list all agree -
         // unless the Killer icons are turned off, and then they all have Windows' own.
-        // Loaded once and FROZEN: one bitmap is shared by every row, and a frozen ImageSource is
-        // safe to hand to the background threads the listing decodes on.
+        // PixelArt.cs loads each one once and FROZEN: one bitmap is shared by every row, and a
+        // frozen ImageSource is safe to hand to the background threads the listing decodes on.
         //
         // A missing or unloadable resource yields null, and the caller falls through to the real
         // shell icon rather than drawing a blank row.
-
-        /// <summary>
-        /// A named icon from the brand pack (Resources\icons), loaded once and frozen. Public so
-        /// the tab strip can ask for a specific one by name - TabFolderIconConverter maps a tab's
-        /// kind to its art. Null if the resource is missing, so callers fall back rather than
-        /// drawing blank.
-        /// </summary>
-        private static readonly Dictionary<string, ImageSource?> ArtCache =
-            new(StringComparer.OrdinalIgnoreCase);
 
         /// <summary>
         /// Whether the active theme draws from the pixel pack under Resources\icons\98 (PixelArt.cs)
@@ -73,57 +64,23 @@ namespace KillerShell.Services
         /// for files, folders and drives once the Killer icons are turned off (KillerIcons.cs).</summary>
         internal static string Look => (KillerIcons.Enabled ? "" : "Windows ") + (IsPixels ? "98" : FolderColors.Current);
 
-        // A 98 pack that is missing one of the names falls back to the brand art rather
-        // than drawing blank. This is so adding a brand icon cannot silently break the
-        // flat theme before its period version is drawn.
-        public static ImageSource? Art(string name, int pixels = 16) => Own(name, pixels) ?? Loaded(name);
-
         /// <summary>
-        /// The picture that the active pack has under this name, in the color picked, or null when it has none. For a picture
-        /// that only some packs have, where another pack's would look foreign and the caller knows something better.
+        /// A named icon in the active pack, in the color picked. Public so the tab strip can ask for a specific one by
+        /// name - TabFolderIconConverter maps a tab's kind to its art. Null if the resource is missing, so callers fall
+        /// back rather than drawing blank.
         /// </summary>
-        /// <param name="pixels">The size before scaling. The pixel pack has a drawing for each.</param>
-        internal static ImageSource? Own(string name, int pixels = 16)
+        /// <param name="pixels">The size before scaling. A PixelImage finds the drawing for the pixels it covers.</param>
+        public static ImageSource? Art(string name, int pixels = 16)
             // An icon in a color is a file of its own (FolderColors.cs).
-            => IsPixels ? Controls.PixelArt.Picture(name, pixels) : Loaded(FolderColors.FileOf(name, FolderColors.Current));
-
-        // The tab strip asks per tab per repaint, and without the cache every repaint would
-        // decode the PNG again; a null is cached too, so a missing resource costs one failed
-        // load rather than one per frame.
-        private static ImageSource? Loaded(string file)
-        {
-            lock (ArtCache)
-            {
-                if (!ArtCache.TryGetValue(file, out var picture)) ArtCache[file] = picture = Load(file);
-                return picture;
-            }
-        }
+            => Controls.PixelArt.Picture(IsPixels ? Controls.PixelArt.For98SE + name : FolderColors.FileOf(name, FolderColors.Current), pixels);
 
         /// <summary>The picture of a file, folder or drive by its name (IconNames.cs), or a plainer one where the pack has none.</summary>
         private static ImageSource? Named(string? name, int pixels)
-            => name == null ? null : Own(name, pixels) ?? Named(IconNames.Plainer(name), pixels);
+            => name == null ? null : Art(name, pixels) ?? Named(IconNames.Plainer(name), pixels);
 
         /// <summary>98SE's own small picture, or null on the other themes, which have a glyph in its place, as it has too
         /// once the Killer icons are turned off.</summary>
         internal static ImageSource? PeriodArt(string name) => IsPixels && KillerIcons.Enabled ? Art(name) : null;
-
-        /// <summary>Reads one picture of the app. Tests put pictures here that aren't drawn yet.</summary>
-        internal static Func<string, ImageSource?> Load { get; set; } = FromApp;
-
-        private static ImageSource? FromApp(string relative)
-        {
-            try
-            {
-                var bmp = new BitmapImage();
-                bmp.BeginInit();
-                bmp.UriSource = new Uri($"pack://application:,,,/Resources/icons/{relative}.png");
-                bmp.CacheOption = BitmapCacheOption.OnLoad;
-                bmp.EndInit();
-                bmp.Freeze();          // frozen, so the listing's background threads can use it
-                return bmp;
-            }
-            catch { return null; }     // missing or unreadable - the caller caches the null
-        }
 
         /// <summary>The recents button's art, read once by FilePane.xaml and again by MainWindow.RepaintIcons.</summary>
         public static ImageSource? RecentsArt => Art("recents_icon");
@@ -179,13 +136,9 @@ namespace KillerShell.Services
         private static bool OnDriveOfThisPc(string path)
             => path.Length > 1 && path[1] == ':' && new DriveInfo(path.Substring(0, 2)).DriveType == DriveType.Fixed;
 
-        /// <summary>A folder that is open in the tree. Only a plain one looks different, and only when the pack has a picture for it.
-        /// Windows shows a closed one there.</summary>
+        /// <summary>A folder that is open in the tree. Only a plain one looks different. Windows shows a closed one there.</summary>
         internal static ImageSource? ForOpenFolder(string path, int px)
-        {
-            var closed = For(path, px, isDirectory: true);
-            return KillerIcons.Enabled && FolderNameOf(path) == IconNames.Folder ? Own("open_folder_icon", px) ?? closed : closed;
-        }
+            => (KillerIcons.Enabled && FolderNameOf(path) == IconNames.Folder ? Art("open_folder_icon", px) : null) ?? For(path, px, isDirectory: true);
 
         /// <summary>A plain folder, for a list that asks nothing about the real one.</summary>
         internal static ImageSource? ForAnyFolder(int px)
@@ -413,12 +366,11 @@ namespace KillerShell.Services
         /// </summary>
         public static ImageSource? ForComputer(int px) => (KillerIcons.Enabled ? Art(ThisPc, px) : null) ?? Stock(SIID_DESKTOPPC, px);
 
-        /// <summary>The Recycle Bin, empty or with something in it (BinState.cs): the pack's own picture, or Windows' where the
-        /// pack has none.</summary>
+        /// <summary>The Recycle Bin, empty or with something in it (BinState.cs): the pack's own picture, or Windows'.</summary>
         public static ImageSource? ForRecycleBin(int px)
         {
             bool full = BinState.IsFull;
-            return (KillerIcons.Enabled ? Own(full ? "bin_full_icon" : "bin_empty_icon", px) : null) ?? Stock(full ? SIID_RECYCLERFULL : SIID_RECYCLER, px);
+            return (KillerIcons.Enabled ? Art(full ? "bin_full_icon" : "bin_empty_icon", px) : null) ?? Stock(full ? SIID_RECYCLERFULL : SIID_RECYCLER, px);
         }
 
         /// <summary>One of the icons that Windows has for a kind of thing. No disk and no server is asked for it.</summary>

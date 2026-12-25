@@ -66,11 +66,7 @@ namespace KillerShell.Shell
         {
             dlg.FolderColorSamples.Children.Clear();
             foreach (string name in new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "text_document_icon", "script_document_icon" })
-            {
-                var sample = new Image { Source = IconCache.Art(name, 32), Width = 32, Height = 32, Margin = new Thickness(0, 0, 8, 0) };
-                RenderOptions.SetBitmapScalingMode(sample, BitmapScalingMode.HighQuality);
-                dlg.FolderColorSamples.Children.Add(sample);
-            }
+                dlg.FolderColorSamples.Children.Add(new Controls.PixelImage { Source = IconCache.Art(name, 32), Width = 32, Height = 32, Margin = new Thickness(0, 0, 8, 0) });
         }
 
         private void FolderColorChanged()

@@ -9,9 +9,8 @@ using KillerShell.Models;
 namespace KillerShell.Services
 {
     /// <summary>
-    /// A tab's picture as an icon for its window. The strip's art is 160 pixels wide, and Windows asks a window for
-    /// icons of 16 to 96 depending on the scaling, so the icon carries every one of those sizes and nothing has to be
-    /// stretched afterwards.
+    /// A tab's picture as an icon for its window. Windows asks a window for icons of 16 to 96 depending on the scaling, so
+    /// the icon carries every one of those sizes and nothing has to be stretched afterwards.
     /// </summary>
     internal static class WindowArt
     {
@@ -24,7 +23,7 @@ namespace KillerShell.Services
         internal static BitmapFrame? Of(SearchTab tab)
         {
             if (TabFolderIconConverter.PictureOf(tab, 32, onDisk: false) is not BitmapSource picture) return null;
-            // 98SE has another picture for each size.
+            // A small one has another drawing for each size.
             return Made.GetValue(picture, _ => Make(size => TabFolderIconConverter.PictureOf(tab, size, onDisk: false) as BitmapSource ?? picture));
         }
 
@@ -57,11 +56,10 @@ namespace KillerShell.Services
 
         private static byte[] Png(BitmapSource picture, int size)
         {
-            // Scaled with the color weighted by how solid it is, or clear pixels would bleed into the edge.
-            BitmapSource scaled = new FormatConvertedBitmap(picture, PixelFormats.Pbgra32, null, 0);
             double by = size / (double)Math.Max(picture.PixelWidth, picture.PixelHeight);
-            if (by != 1) scaled = new TransformedBitmap(scaled, new ScaleTransform(by, by));
-            var png = new PngBitmapEncoder { Frames = { BitmapFrame.Create(new FormatConvertedBitmap(scaled, PixelFormats.Bgra32, null, 0)) } };
+            // Scaled with the color weighted by how solid it is, or clear pixels would bleed into the edge.
+            if (by != 1) picture = new TransformedBitmap(new FormatConvertedBitmap(picture, PixelFormats.Pbgra32, null, 0), new ScaleTransform(by, by));
+            var png = new PngBitmapEncoder { Frames = { BitmapFrame.Create(new FormatConvertedBitmap(picture, PixelFormats.Bgra32, null, 0)) } };
             using var file = new MemoryStream();
             png.Save(file);
             return file.ToArray();

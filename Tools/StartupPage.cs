@@ -166,7 +166,7 @@ namespace KillerShell.Tools
             card.PlacementTarget = _table;
             var head = CardMenus.Slot();
             head.Tag = "cardhead";
-            CardMenus.SetHeader(head, row.Icon == null ? null : new Image { Source = row.Icon, Width = 32, Height = 32 }, row.Name, row.User);
+            CardMenus.SetHeader(head, row.Icon == null ? null : new PixelImage { Source = row.Icon, Width = 32, Height = 32 }, row.Name, row.User);
             card.Items.Add(head);
             CardMenus.WatchKeyboardStart(card);
             card.Items.Add(CardMenus.Tiles(card,

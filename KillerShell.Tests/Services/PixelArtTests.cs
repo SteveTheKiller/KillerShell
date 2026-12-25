@@ -12,7 +12,7 @@ using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
-/// <summary>98SE's icons are drawn pixel for pixel at every size and scale. Opens no window.</summary>
+/// <summary>The Killer icons are drawn pixel for pixel at every size and scale. Opens no window.</summary>
 public sealed class PixelArtTests
 {
     [Fact]
@@ -31,7 +31,7 @@ public sealed class PixelArtTests
     public void EachSizeIsADrawingTimesAWholeNumber(int pixels, int drawn, int times)
         => Assert.Equal((drawn, times), PixelArt.Fit(pixels));
 
-    /// <summary>Every icon has a drawing in each size, or 98SE would quietly show the smooth one.</summary>
+    /// <summary>Every icon has a drawing in each size, in every color and for 98SE, or a list would quietly show the large one, shrunk.</summary>
     [Fact]
     public void EveryIconIsDrawnInEverySize()
     {
@@ -41,10 +41,11 @@ public sealed class PixelArtTests
         for (var each = reader.GetEnumerator(); each.MoveNext();) files.Add((string)each.Key);
         const string Folder = "resources/icons/";
         string[] colors = ["blue_", "green_", "magenta_", "orange_", "purple_", "red_", "teal_", "yellow_"];
-        string[] names = [.. files.Where(file => file.StartsWith(Folder, StringComparison.Ordinal) && file.IndexOf('/', Folder.Length) < 0 && file.EndsWith("_icon.png", StringComparison.Ordinal))
-            .Select(file => file.Substring(Folder.Length).Replace(".png", "")).Where(name => !colors.Any(color => name.StartsWith(color, StringComparison.Ordinal)))];
-        Assert.True(names.Length >= 30, $"only {names.Length} icons found");
-        Assert.Equal("", string.Join(" ", names.SelectMany(name => PixelArt.Drawn.Select(size => $"{Folder}98/{name}_{size}.png")).Where(file => !files.Contains(file))));
+        string[] all = [.. files.Where(file => file.StartsWith(Folder, StringComparison.Ordinal) && file.IndexOf('/', Folder.Length) < 0).Select(file => file.Substring(Folder.Length).Replace(".png", ""))];
+        string[] plain = [.. all.Where(name => !colors.Any(color => name.StartsWith(color, StringComparison.Ordinal)))];
+        Assert.Equal((65, 65 + 52 * 8), (plain.Length, all.Length));
+        var wanted = plain.Select(name => "98/" + name).Concat(all.Select(name => "small/" + name)).SelectMany(name => PixelArt.Drawn.Select(size => $"{Folder}{name}_{size}.png"));
+        Assert.Equal("", string.Join(" ", wanted.Where(file => !files.Contains(file))));
         // The pictures from before were one size for all.
         Assert.DoesNotContain(files, file => file.StartsWith(Folder + "98/small_", StringComparison.Ordinal) || file == Folder + "98/folder_icon.png");
     }
@@ -58,10 +59,11 @@ public static class PixelArtScenario
         try
         {
             // It starts on a whole pixel wherever it lies: between two, in a scaled app, from right to left, and after it moved.
+            foreach (string icon in new[] { "98/folder_icon", "blue_folder_icon" })
             foreach (var (scale, zoom, way) in new[] { (1.0, 1.0, FlowDirection.LeftToRight), (1.25, 1.0, FlowDirection.LeftToRight), (1.5, 1.0, FlowDirection.LeftToRight), (2.0, 1.0, FlowDirection.LeftToRight),
                 (1.0, 1.1, FlowDirection.LeftToRight), (1.25, 1.1, FlowDirection.LeftToRight), (1.25, 1.0, FlowDirection.RightToLeft), (1.5, 1.25, FlowDirection.RightToLeft) })
             {
-                var part = new PixelImage { Source = PixelArt.Picture("folder_icon", 16), Width = 16, Height = 16, SnapsToDevicePixels = true };
+                var part = new PixelImage { Source = PixelArt.Picture(icon, 16), Width = 16, Height = 16, SnapsToDevicePixels = true };
                 var page = new Canvas { Width = 40, Height = 30, SnapsToDevicePixels = true, FlowDirection = way, LayoutTransform = new ScaleTransform(zoom, zoom) };
                 page.Children.Add(part);
                 var all = new Border { Child = page };
@@ -70,8 +72,8 @@ public static class PixelArtScenario
                 {
                     Canvas.SetLeft(part, x);
                     Canvas.SetTop(part, y);
-                    int found = Times((BitmapSource)PixelArt.Picture("folder_icon", (int)Math.Round(16 * scale * zoom))!, Shoot(all, scale));
-                    Assert.True(found == 1, $"{found} times at {scale} x {zoom}, {way}, {x} and {y}");
+                    int found = Times((BitmapSource)PixelArt.Picture(icon, (int)Math.Round(16 * scale * zoom))!, Shoot(all, scale));
+                    Assert.True(found == 1, $"{icon}: {found} times at {scale} x {zoom}, {way}, {x} and {y}");
                 }
             }
         }

@@ -79,7 +79,7 @@ public static class TabOverflowSameTitleScenario
             Assert.Equal("Documents  " + Short(Path.Combine(root, "one")), rows[0]);
             Assert.Equal("Documents  " + Short(Path.Combine(root, "two")), rows[1]);
             Assert.Equal("Pictures", rows[2]);
-            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.IsType<Image>(item.Icon));
+            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.IsType<KillerShell.Controls.PixelImage>(item.Icon));
         }
         finally
         {
@@ -136,7 +136,7 @@ public static class TabOverflowBlockedProbeScenario
             // Each row starts on the folder art the strip uses, never a status dot, and keeps it
             // while its probe is still out.
             var folderArt = IconCache.Art("folder_icon");
-            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.Same(folderArt, Assert.IsType<Image>(item.Icon).Source));
+            Assert.All(menu.Items.OfType<MenuItem>(), item => Assert.Same(folderArt, Assert.IsType<KillerShell.Controls.PixelImage>(item.Icon).Source));
         }
         finally
         {

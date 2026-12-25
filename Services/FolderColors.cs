@@ -5,9 +5,9 @@ using System.Linq;
 namespace KillerShell.Services
 {
     /// <summary>
-    /// The color of the folder and file icons. Black is the art as it was drawn, and every other color has its own copy of
-    /// each one beside it, named color_icon.png. scripts/make-folder-colors.py makes the folders, and the files were drawn
-    /// in their colors. The 98SE theme keeps its own, and Windows' icons have none (KillerIcons.cs).
+    /// The color of the folder, bin and file icons. Black is the art as it was drawn, and every other color has its own copy
+    /// of each one beside it, named color_icon.png, with its own small drawings (PixelArt.cs). Drives, This PC and the tools
+    /// have none. The 98SE theme keeps its own, and Windows' icons have no color either (KillerIcons.cs).
     /// </summary>
     internal static class FolderColors
     {
@@ -23,13 +23,17 @@ namespace KillerShell.Services
 
         internal static readonly HashSet<string> Icons = new(StringComparer.OrdinalIgnoreCase)
         {
-            "text_document_icon", "markdown_document_icon", "settings_document_icon", "table_document_icon", "script_document_icon",
-            "html_document_icon", "pdf_document_icon", "book_document_icon", "scan_document_icon", "note_document_icon",
-            "database_document_icon", "calendar_document_icon",
-            "folder_icon", "home_folder_icon", "desktop_folder_icon", "documents_folder_icon", "downloads_folder_icon",
-            "pictures_folder_icon", "music_folder_icon", "videos_folder_icon", "favorites_folder_icon",
-            "program_files_icon", "windows_folder_icon", "recents_icon", "search_results_icon",
-            "text_editor_icon",
+            "plain_document_icon", "text_document_icon", "log_document_icon", "markdown_document_icon", "html_document_icon",
+            "markup_document_icon", "data_document_icon", "settings_document_icon", "table_document_icon", "script_document_icon",
+            "program_document_icon", "pdf_document_icon", "book_document_icon", "scan_document_icon", "form_data_document_icon",
+            "office_document_icon", "rich_text_document_icon", "picture_document_icon", "sound_document_icon", "video_document_icon",
+            "archive_document_icon", "mail_document_icon", "certificate_document_icon", "certificate_key_document_icon",
+            "color_profile_document_icon", "event_log_document_icon", "note_document_icon", "database_document_icon",
+            "calendar_document_icon", "kbench_document_icon", "kshot_document_icon", "ksloc_document_icon",
+            "folder_icon", "open_folder_icon", "home_folder_icon", "desktop_folder_icon", "documents_folder_icon",
+            "downloads_folder_icon", "pictures_folder_icon", "music_folder_icon", "videos_folder_icon", "favorites_folder_icon",
+            "cloud_folder_icon", "templates_folder_icon", "public_folder_icon", "program_files_icon", "windows_folder_icon",
+            "recents_icon", "search_results_icon", "bin_empty_icon", "bin_full_icon", "text_editor_icon",
         };
 
         private static volatile string? _current;

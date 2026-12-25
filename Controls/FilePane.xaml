@@ -501,8 +501,9 @@
                                                  room - the collapse trigger below. -->
                                             <!-- TabIconSize / TabIconMargin (ThemeManager): 22 with a
                                                  -1 top and bottom so it fills the tab without making it
-                                                 taller. HighQuality: the brand art is 160px, and the
-                                                 default bilinear scaling blurred it at tab size. -->
+                                                 taller. PixelImage draws a Killer icon in the size
+                                                 it covers. HighQuality is for Windows' own icons,
+                                                 which the default bilinear scaling blurs. -->
                                             <kc:PixelImage x:Name="tabFolderIcon" DockPanel.Dock="Left"
                                                    Width="{DynamicResource TabIconSize}" Height="{DynamicResource TabIconSize}" Stretch="Uniform"
                                                    Margin="{DynamicResource TabIconMargin}" VerticalAlignment="Center"

@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerShell.Controls;
@@ -11,6 +12,7 @@ using KillerShell.Editing;
 using KillerShell.Models;
 using KillerShell.Services;
 using KillerShell.Shell;
+using KillerShell.Tools;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
@@ -42,8 +44,6 @@ public static class IconSwitchScenario
             ThemeManager.SetSetting = (key, value) => saved[key] = value;
             FolderColors.Saved = _ => "Red";
             FolderColors.Refresh();
-            var load = IconCache.Load;
-            IconCache.Load = file => load(file.Contains("bin_") ? "drive_icon" : file);          // the bin has only its pixel pictures so far
             MainWindow.DemoMode = true;
             // Made up, and every type in it has a picture in this theme.
             const string Home = @"C:\Users\Demo\Music\Switch";
@@ -63,6 +63,10 @@ public static class IconSwitchScenario
             window.ShowFolderColors(dialog);
             Assert.Equal((true, true), (dialog.KillerIconsBox.IsChecked == true, dialog.FolderColorRows.IsEnabled));
             All(killer: true);
+            // The tables of programs show one for a made-up program of the demo.
+            var program = new DataTemplate { VisualTree = PcTable.Program("Icon", "Name", "Name") };
+            program.Seal();
+            Assert.IsType<PixelImage>(Assert.Single(MenuBarTabBlendScenario.Descendants<Image>(program.LoadContent())));
 
             dialog.KillerIconsBox.IsChecked = false;
             Assert.Equal(("0", false), (saved["KillerIcons"], dialog.FolderColorRows.IsEnabled));          // Windows' icons have no color to pick
@@ -99,6 +103,9 @@ public static class IconSwitchScenario
                     var wrong = pictures.Select(PictureName.Of).Where(name => name.Length > 0 != killer);
                     Assert.True(!wrong.Any(), $"{what}, Killer icons {(killer ? "on" : "off")}: {string.Join(", ", wrong.Select(name => name.Length > 0 ? name : "Windows'"))}");
                 }
+                // Only a PixelImage shows the drawing for the pixels it covers. Any other one stretches the picture it was given.
+                var stretched = MenuBarTabBlendScenario.Descendants<Image>(content).Concat(dialog.FolderColorSamples.Children.OfType<Image>()).Where(image => image is not PixelImage && PictureName.Of(image.Source).Length > 0);
+                Assert.Equal("", string.Join(", ", stretched.Select(image => $"{image.Name} {PictureName.Of(image.Source)}")));
             }
         }
         finally
@@ -160,7 +167,7 @@ public static class SystemIconScenario
                 ("a text file", IconCache.For(@"C:\a\setlist.txt", 16)), ("a large text file", IconCache.For(@"C:\a\setlist.txt", 48)), ("a PDF", IconCache.For(@"C:\a\rider.pdf", 16)),
                 ("a folder", IconCache.For(@"C:\a\b", 16, isDirectory: true)), ("a large folder", IconCache.For(@"C:\a\b", 96, isDirectory: true)), ("Documents", Folder(documents)),
                 ("a drive", Folder(system)), ("This PC", Folder(MainWindow.ThisPc)), ("This PC in the sidebar", IconCache.ForComputer(16)),
-                ("the tab of This PC", Tab(Browsing(MainWindow.ThisPc))), ("the tab of a folder", Tab(Browsing(@"C:\a\b"))), ("a folder in the overflow list", IconCache.ForAnyFolder(16)),
+                ("the tab of This PC", Tab(Browsing(MainWindow.ThisPc))), ("the tab of a folder", Tab(Browsing(@"C:\a\b"))), ("a folder in the overflow list", IconCache.ForAnyFolder(16)), ("the bin", IconCache.ForRecycleBin(16)),
             ];
         }
         finally { app.Shutdown(); }

@@ -441,7 +441,7 @@ namespace KillerShell.Tools
 
             var row = new FrameworkElementFactory(typeof(StackPanel));
             row.SetValue(StackPanel.OrientationProperty, Orientation.Horizontal);
-            var icon = new FrameworkElementFactory(typeof(Image));
+            var icon = new FrameworkElementFactory(typeof(PixelImage));
             icon.SetBinding(Image.SourceProperty, new Binding(nameof(ProcessInfo.Icon)));
             icon.SetValue(WidthProperty, 16.0);
             icon.SetValue(HeightProperty, 16.0);
@@ -1223,7 +1223,7 @@ namespace KillerShell.Tools
             var head = KillerShell.Controls.CardMenus.Slot();
             head.Tag = "cardhead";
             var source = path.Length > 0 ? Services.IconCache.For(path, 32, isDirectory: false) : null;
-            var icon = source == null ? null : new Image { Source = source, Width = 32, Height = 32 };
+            var icon = source == null ? null : new PixelImage { Source = source, Width = 32, Height = 32 };
             KillerShell.Controls.CardMenus.SetHeader(head, icon, title, meta);
             card.Items.Add(head);
             return head;

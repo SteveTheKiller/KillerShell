@@ -223,7 +223,7 @@ namespace KillerShell.Desktop
 
         private Button Cell(OpenWindow window, double width, double scale)
         {
-            var icon = new Image { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
+            var icon = new PixelImage { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
             _icons.Ask(window.Handle, window.App, (int)Math.Round(16 * scale), found => Dispatcher.BeginInvoke(new Action(() => icon.Source = found)));
             var title = new TextBlock
