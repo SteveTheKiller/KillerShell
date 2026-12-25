@@ -380,7 +380,7 @@
     <sys:String x:Key="Str_Ks_NextTab">következő lap (Shift: előző)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">ugrás az 1-9. lapra (9 = utolsó)</sys:String>
     <sys:String x:Key="Str_Ks_AddTerm">adjon hozzá egy keresett kifejezést</sys:String>
-    <sys:String x:Key="Str_Ks_AddFilter">adjunk hozzá egy szűrőt</sys:String>
+    <sys:String x:Key="Str_Ks_AddFilter">szűrő hozzáadása</sys:String>
     <sys:String x:Key="Str_Ks_Folder">válassza ki a mappát</sys:String>
     <sys:String x:Key="Str_Ks_Help">mutasd meg ezt a kártyát</sys:String>
     <sys:String x:Key="Str_Ks_CaseSensitive">kapcsolja be a kis- és nagybetűk közötti egyeztetést</sys:String>

@@ -861,7 +861,7 @@
     <!-- PowerShell $PROFILE (ProfileMenu.cs, Terminal/ShellProfiles.cs) -->
     <sys:String x:Key="Str_Prof_Reload">Перезавантажити профіль PowerShell</sys:String>
     <sys:String x:Key="Str_Prof_Edit">Редагувати профіль PowerShell</sys:String>
-    <sys:String x:Key="Str_Prof_Asking">Запитуємо в {0}, де його профіль...</sys:String>
+    <sys:String x:Key="Str_Prof_Asking">Запит до {0}, де його профіль...</sys:String>
     <sys:String x:Key="Str_Prof_Failed">{0} не відповів - не вдалося знайти його профіль.</sys:String>
     <sys:String x:Key="Str_Prof_None">PowerShell не знайдено</sys:String>
 
