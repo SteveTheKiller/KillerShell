@@ -8,10 +8,10 @@ using System.Runtime.InteropServices;
 namespace KillerShell.Services
 {
     /// <summary>
-    /// A folder opened from Explorer ("Open folders in KillerShell", FolderOpenerSetting.cs) goes to the KillerShell
-    /// window in front as a new tab, the same way a tab dragged onto that window arrives (TabHandoff.cs). Only when no
-    /// window takes it, because none is open, it is hung, or it is elevated where this launch is not, does the folder
-    /// get a window of its own as before.
+    /// A folder or file opened from Windows ("Open folders in KillerShell", FolderOpenerSetting.cs, and the file types and
+    /// verbs of Associations.cs) goes to the KillerShell window in front as a new tab, the same way a tab dragged onto that
+    /// window arrives (TabHandoff.cs). Only when no window takes it, because none is open, it is hung, or it is elevated
+    /// where this launch is not, does it get a window of its own.
     /// </summary>
     internal static class FolderToTab
     {
@@ -37,8 +37,45 @@ namespace KillerShell.Services
 
         internal static string Handoff(string folder) => "--cwd " + Shell.MainWindow.QuoteToken(folder);
 
-        /// <summary>True when an open KillerShell window took the folder, and this launch should end.</summary>
-        internal static bool TryHandOver(string folder) => TryHandOverTab(Handoff(folder));
+        /// <summary>True when an open KillerShell window took all this launch was asked to open, so the launch should end.</summary>
+        internal static bool TryHandOver(string[] args)
+            => TryHandOver(args, Shell.MainWindow.IsElevated, TryHandOverTab, TrayWake.TryWakeHiddenInstance);
+
+        /// <param name="send">Offers a tab to the open windows.</param>
+        /// <param name="wake">Brings back a window that is hidden in the notification area.</param>
+        internal static bool TryHandOver(string[] args, bool elevated, Func<string, bool> send, Func<bool> wake)
+        {
+            if (FolderOf(args) is { } folder) return send(Handoff(folder));
+            // Anything else starts the window that restores the session, so a second one would come up with every tab of the
+            // first. An administrator launch keeps its own window: the open one doesn't have its rights.
+            var tabs = elevated ? [] : TabsOf(args);
+            if (tabs.Count == 0) return false;
+            if (!send(tabs[0]) && !(wake() && send(tabs[0]))) return false;
+            for (int i = 1; i < tabs.Count; i++) send(tabs[i]);
+            return true;
+        }
+
+        /// <summary>The tabs of the other launches Windows makes (Associations.cs): bare files and folders, or the terminal
+        /// verb. Empty for anything else, and when something named isn't there.</summary>
+        private static List<string> TabsOf(string[] args)
+        {
+            var tabs = new List<string>();
+            try
+            {
+                if (args is ["--shell", var shell, "--cwd", var place] && Directory.Exists(place))
+                    return ["--shell " + Shell.MainWindow.QuoteToken(shell) + " " + Handoff(Path.GetFullPath(place))];
+                foreach (string arg in args)
+                {
+                    if (arg.Length == 0 || arg[0] is '-' or '/') return [];
+                    string full = Path.GetFullPath(arg);
+                    if (File.Exists(full)) tabs.Add("--edit " + Shell.MainWindow.QuoteToken(full));
+                    else if (Directory.Exists(full)) tabs.Add(Handoff(full));
+                    else return [];
+                }
+            }
+            catch (Exception error) when (error is ArgumentException or NotSupportedException or IOException or System.Security.SecurityException) { return []; }
+            return tabs;
+        }
 
         /// <summary>The same for any tab, named by its arguments. Waits for the windows' answers.</summary>
         internal static bool TryHandOverTab(string args)

@@ -312,8 +312,8 @@ namespace KillerShell
                 Shutdown();
                 return;
             }
-            // A folder from Explorer opens as a tab in the KillerShell window already open (Services/FolderToTab.cs).
-            if (Services.FolderToTab.FolderOf(e.Args) is { } folder && Services.FolderToTab.TryHandOver(folder))
+            // A file or folder from Explorer opens as a tab in the KillerShell window already open (Services/FolderToTab.cs).
+            if (Services.FolderToTab.TryHandOver(e.Args))
             {
                 Shutdown();
                 return;
