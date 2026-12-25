@@ -217,10 +217,10 @@ public static class LauncherScenario
     private static void CheckRail(Launcher launcher, DesktopNative.Screen screen, string name)
     {
         var rail = Inside<Button>(launcher).Where(button => AutomationProperties.GetAutomationId(button).StartsWith("LauncherRail", StringComparison.Ordinal)).ToList();
-        Assert.Equal(["Bookmarks", "NewDocument", "Terminal", "SystemTools", "Shortcuts", "Language", "Theme", "Settings"],
+        Assert.Equal(["Bookmarks", "NewDocument", "Terminal", "SystemTools", "Clipboard", "Shortcuts", "Language", "Theme", "Settings"],
             rail.Select(button => AutomationProperties.GetAutomationId(button).Substring("LauncherRail".Length)));
         if (LocaleManager.Current == Locale.EnUS)
-            Assert.Equal(["Bookmarks", "New document", "Terminal", "System tools", "Shortcuts", "Language", "Theme", "Settings"], rail.Select(AutomationProperties.GetName));
+            Assert.Equal(["Bookmarks", "New document", "Terminal", "System tools", "Clipboard history", "Shortcuts", "Language", "Theme", "Settings"], rail.Select(AutomationProperties.GetName));
 
         foreach (string id in new[] { "Bookmarks", "Terminal", "SystemTools", "Language", "Theme" })
         {

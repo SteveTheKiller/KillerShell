@@ -419,7 +419,8 @@ public static class TaskbarSettingsScenario
             dialog.UpdateLayout();
             Save(dialog, name + "-" + id);
             Assert.Equal((name, id, size), (name, id, new Size(dialog.ActualWidth, dialog.ActualHeight)));
-            Assert.Equal((name, dialog.Settings.Entry!.Parts.Intersect(parts.Select(part => part.Id)).Count()), (name, parts.Count(part => part.Page.IsVisible)));
+            // A folded part isn't visible, and the one asked for never is folded.
+            Assert.All(parts.Where(part => part.Page.IsVisible), part => Assert.Contains(part.Id, dialog.Settings.Entry!.Parts));
             Assert.True(page.IsVisible && page.ActualWidth <= dialog.Settings.View.ViewportWidth, name + ": the page runs off the window.");
             Assert.True(Bottom(dialog.SettingsPane, body) <= Top(dialog.SettingsFoot, body), name + ": the pane reaches the buttons.");
             if (page == dialog.BarLookPage) Assert.True(dialog.TaskbarSize.ActualWidth >= 60, name + ": no room left to drag the size.");

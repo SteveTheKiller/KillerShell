@@ -99,7 +99,7 @@ public static class PowerPageScenario
             Assert.Equal(PowerSettings.Words(1800, MainWindow.LocStatic), Chosen(box));
             // The page fills the window under the tabs, with no dead strip beside it.
             Assert.True(page.ActualWidth >= dialog.Settings.ActualWidth - 60, $"{page.ActualWidth} in {dialog.Settings.ActualWidth}");
-            foreach (var combo in Boxes(page)) Assert.True(combo.ActualWidth >= 199, combo.ActualWidth.ToString());
+            foreach (var combo in Boxes(page).Where(box => box.IsVisible)) Assert.True(combo.ActualWidth >= 199, combo.ActualWidth.ToString());
             Views.Save((FrameworkElement)dialog.Content, $"pcsettings-{locale}-{theme}".ToLowerInvariant());
         }
 

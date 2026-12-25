@@ -78,7 +78,8 @@ public static class DialogCaptionScenario
                     dialog.UpdateLayout();
                     try
                     {
-                        var icon = Assert.Single(Descendants(dialog).OfType<AppIcon>());
+                        // The Run dialog has a second one beside its text.
+                        var icon = Assert.Single(Descendants(dialog).OfType<AppIcon>(), icon => icon.Name != "RunIcon");
                         Assert.NotNull(icon.Source);
                         Assert.True(icon.IsVisible && icon.ActualWidth > 0 && icon.ActualHeight > 0,
                             dialog.GetType().Name + " must show its app icon.");

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
@@ -65,9 +66,12 @@ namespace KillerShell.Tools
             View.PreviewKeyDown += (_, _) => _anchor = null;
 
             IsVisibleChanged += (_, _) => { if (IsVisible) Refresh(); };
-            Loaded += (_, _) => Watch(Window.GetWindow(this));
-            Unloaded += (_, _) => Watch(null);
+            Loaded += (_, _) => { Watch(Window.GetWindow(this)); ThemeManager.ThemeChanged -= FitWhole; ThemeManager.ThemeChanged += FitWhole; };
+            Unloaded += (_, _) => { Watch(null); ThemeManager.ThemeChanged -= FitWhole; };
         }
+
+        // The lists of 98SE are white and the open tab is gray, so the gray goes around the list, or the tab would end at it.
+        private void FitWhole() => _whole.Margin = ThemeManager.Current == Theme.SE98 ? new Thickness(8, 8, 8, 0) : default;
 
         /// <summary>Adds one of KillerShell's own parts, which come from the window's XAML.</summary>
         internal void Take(string id, FrameworkElement page) => _parts.Add(id, page);
@@ -195,6 +199,7 @@ namespace KillerShell.Tools
         {
             _room.Children.Clear();
             _whole.Children.Clear();
+            FitWhole();
             bool fills = _parts[entry.Parts[0]] is PcPage { Fills: true };
             if (fills) _whole.Children.Add(_parts[entry.Parts[0]]);
             else _room.Children.Add(Built(entry));
