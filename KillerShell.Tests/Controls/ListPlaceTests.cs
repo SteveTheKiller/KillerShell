@@ -100,6 +100,45 @@ public sealed class ListPlaceTests
         }
     });
 
+    // Every tab of a pane shows its files in the same list.
+    [Fact]
+    public void EachTab_KeepsItsOwnPlace() => OnUiThread(() =>
+    {
+        foreach (int view in new[] { Details, Icons, List })
+        {
+            var folder = new FolderList(view, Files(4800));
+            var first = folder.Tab;
+            folder.ScrollTo(12000);
+            var left = folder.Top();
+
+            var second = folder.OpenTab(Files(4800, "new"));
+            Assert.Equal((view, "new 0000"), (view, folder.Top().Name));
+            folder.ScrollTo(3000);
+            var leftSecond = folder.Top();
+
+            folder.Switch(first);
+            Same(left, folder.Top(), view);
+            folder.Switch(second);
+            Same(leftSecond, folder.Top(), view);
+        }
+    });
+
+    // The other pane can show the same tab in another view.
+    [Fact]
+    public void ATabThatMovesToAnotherView_StillShowsItsFile() => OnUiThread(() =>
+    {
+        foreach (var (from, to) in new[] { (Details, List), (List, Details), (List, Icons), (Icons, List) })
+        {
+            var folder = new FolderList(from, Files(4800));
+            folder.ScrollTo(12000);
+            string file = folder.Top().Name;
+            var other = new FolderList(to, Files(300, "new"));
+            folder.Leave();
+            other.Switch(folder.Tab);
+            Assert.Contains(file, other.Shown().Select(f => f.Name));
+        }
+    });
+
     private static void Same((string Name, double At) before, (string Name, double At) after, int view)
     {
         Assert.Equal((view, before.Name), (view, after.Name));
@@ -120,7 +159,8 @@ public sealed class ListPlaceTests
 
     private sealed class FolderList
     {
-        private readonly ResultRows _rows = [];
+        internal SearchTab Tab { get; private set; } = new("made up");
+        private ResultRows _rows => Tab.Results;
         private readonly ListBox _list;
         private readonly int _view;
 
@@ -184,6 +224,28 @@ public sealed class ListPlaceTests
             var place = ListPlace.Of(_list);
             Fill(files);
             place?.PutBack(_list);
+            Settle();
+        }
+
+        internal void Leave() => ListPlace.Leave(_list, Tab);
+
+        internal SearchTab OpenTab(List<SearchResult> files)
+        {
+            var tab = new SearchTab("another");
+            var before = Tab;
+            Tab = tab;
+            Fill(files);
+            Tab = before;
+            Switch(tab);
+            return tab;
+        }
+
+        internal void Switch(SearchTab to)
+        {
+            Leave();
+            Tab = to;
+            _list.ItemsSource = _rows;
+            ListPlace.Return(_list, to);
             Settle();
         }
 

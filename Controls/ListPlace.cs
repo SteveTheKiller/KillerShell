@@ -15,22 +15,40 @@ namespace KillerShell.Controls
     internal sealed class ListPlace
     {
         private readonly double _x, _y;
+        private readonly bool _sideways;
         private readonly List<(string Path, double At)> _files;
 
-        private ListPlace(double x, double y, List<(string, double)> files) => (_x, _y, _files) = (x, y, files);
+        private ListPlace(double x, double y, bool sideways, List<(string, double)> files) => (_x, _y, _sideways, _files) = (x, y, sideways, files);
+
+        // List view scrolls sideways and the others down, and none does both (ResultsView.cs).
+        private static bool Sideways(ListBox list) => ScrollViewer.GetHorizontalScrollBarVisibility(list) != ScrollBarVisibility.Disabled;
 
         /// <summary>The list's place, or null at its top, where new files are meant to show.</summary>
         internal static ListPlace? Of(ListBox list)
         {
             if (Below<ScrollViewer>(list) is not { } view || (view.HorizontalOffset <= 0 && view.VerticalOffset <= 0)) return null;
-            bool sideways = view.ScrollableWidth > 0 && view.HorizontalOffset > 0;
+            bool sideways = Sideways(list);
             var files = Rows(list)
                 .Select(row => (File: (SearchResult)row.DataContext, Box: Box(row, view)))
                 .Where(r => sideways ? r.Box.Right > 0.5 && r.Box.Left < view.ViewportWidth - 0.5
                                      : r.Box.Bottom > 0.5 && r.Box.Top < view.ViewportHeight - 0.5)
                 .OrderBy(r => sideways ? r.Box.Left : r.Box.Top).ThenBy(r => sideways ? r.Box.Top : r.Box.Left)
                 .Select(r => (r.File.FilePath, sideways ? r.Box.Left : r.Box.Top));
-            return new ListPlace(view.HorizontalOffset, view.VerticalOffset, [.. files]);
+            return new ListPlace(view.HorizontalOffset, view.VerticalOffset, sideways, [.. files]);
+        }
+
+        /// <summary>Remembers where a tab's list stands, as another tab takes the list over.</summary>
+        internal static void Leave(ListBox list, SearchTab tab)
+        {
+            if (ReferenceEquals(list.ItemsSource, tab.Results)) tab.Place = Of(list);
+        }
+
+        /// <summary>Takes a tab that has its rows back in the list to where it was left. One that is new there starts at the
+        /// top: the list itself would stay as far down as the tab before it.</summary>
+        internal static void Return(ListBox list, SearchTab tab)
+        {
+            if (tab.Place is { } place) place.PutBack(list);
+            else ToTop(list);
         }
 
         internal static void ToTop(ListBox list)
@@ -47,9 +65,11 @@ namespace KillerShell.Controls
         {
             if (Below<ScrollViewer>(list) is not { } view) return;
             list.UpdateLayout();
-            // Close already, and in the icon view and the compact list exact as long as no file came or went.
-            view.ScrollToHorizontalOffset(_x);
-            view.ScrollToVerticalOffset(_y);
+            // Close already, and in the icon view and the compact list exact as long as no file came or went. In a view
+            // that scrolls the other way it means nothing, and the file goes to the edge.
+            bool sameWay = Sideways(list) == _sideways;
+            view.ScrollToHorizontalOffset(sameWay ? _x : 0);
+            view.ScrollToVerticalOffset(sameWay ? _y : 0);
             list.UpdateLayout();
 
             var wanted = new HashSet<string>(_files.Select(f => f.Path), StringComparer.OrdinalIgnoreCase);
@@ -57,12 +77,12 @@ namespace KillerShell.Controls
             for (int i = 0; i < list.Items.Count && there.Count < wanted.Count; i++)
                 if (list.Items[i] is SearchResult r && wanted.Contains(r.FilePath) && !there.ContainsKey(r.FilePath)) there.Add(r.FilePath, i);
             foreach (var (path, at) in _files)
-                if (there.TryGetValue(path, out int index)) { Bring(list, view, index, at); return; }
+                if (there.TryGetValue(path, out int index)) { Bring(list, view, index, sameWay ? at : 0); return; }
         }
 
-        private void Bring(ListBox list, ScrollViewer view, int index, double at)
+        private static void Bring(ListBox list, ScrollViewer view, int index, double at)
         {
-            bool sideways = _x > 0;
+            bool sideways = Sideways(list);
             object file = list.Items[index];
             // Each round draws the rows it lands on, so WPF's guess gets better. A list that can't go further stops it.
             for (int round = 0; round < 30; round++)

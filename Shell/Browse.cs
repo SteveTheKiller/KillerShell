@@ -385,7 +385,11 @@ namespace KillerShell.Shell
                 if (keptPaths != null && keptPaths.Count > 0) ApplySelectionByPath(pane, tab, keptPaths);
                 // Done before anyone scrolls to a row of the new folder, which it would undo.
                 if (relisting) place?.PutBack(pane.ResultsList);
-                else if (place != null) Controls.ListPlace.ToTop(pane.ResultsList);
+                else
+                {
+                    tab.Place = null;
+                    if (place != null) Controls.ListPlace.ToTop(pane.ResultsList);
+                }
 
                 pane.ResultsHeader.Text = string.Format(Loc("Str_Lbl_ResultsCount"), tab.Results.Count);
                 UpdateLocationColumn();  // ViewOptions.cs - browsing needs no per-row folder

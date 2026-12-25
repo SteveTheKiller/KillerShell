@@ -239,6 +239,9 @@ namespace KillerShell.Models
         // A path still identifies the same file across both rebuilds.
         public List<string> SelectedPaths = [];
 
+        // Where its list was scrolled to at that moment, null at the top (Controls/ListPlace.cs).
+        internal Controls.ListPlace? Place;
+
         // Piped scope: when set, this tab searches THIS file list (a snapshot of another
         // tab's results) instead of walking RootPath. Picking a folder clears it.
         public List<string>? PipeFiles;

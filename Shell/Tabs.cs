@@ -892,6 +892,7 @@ namespace KillerShell.Shell
             if (ReferenceEquals(pane.ResultsList.ItemsSource, t.Results))
                 t.SelectedPaths = [.. pane.ResultsList.SelectedItems
                     .OfType<SearchResult>().Select(r => r.FilePath)];
+            Controls.ListPlace.Leave(pane.ResultsList, t);   // and how far down it was
         }
 
         // Point the whole UI at a tab: collections, config boxes, status, counters, button label.
@@ -1006,6 +1007,9 @@ namespace KillerShell.Shell
                 ? string.Format(Loc("Str_Lbl_ResultsCount"), t.Results.Count)
                 : Loc("Str_Lbl_Results");
             UpdateNavButtons();   // Browse.cs - back/forward/up belong to the incoming tab
+
+            // Before the refresh below, which keeps the list wherever it finds it.
+            if (rebound && Pane.ResultsList.Visibility == Visibility.Visible) Controls.ListPlace.Return(Pane.ResultsList, t);
 
             // Only the active tab is watched (BrowseWatcher.cs), so the watch moves with it and
             // the incoming tab gets a silent refresh to catch anything that changed on disk while
