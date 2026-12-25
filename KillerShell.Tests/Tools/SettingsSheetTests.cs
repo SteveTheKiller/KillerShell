@@ -15,7 +15,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>A picture of every page of Settings over a made-up PC, without a window. KILLERSHELL_UI_LOOK says which look, as in
 /// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and "usual", "whole" for a page that scrolls drawn whole, or the window's height.
-/// KILLERSHELL_UI_FOLD has the keys of folded headings with commas between, and KILLERSHELL_UI_SCROLL how far the page is scrolled.</summary>
+/// KILLERSHELL_UI_FOLD has the keys of headings with commas between, those to open after a + and those to fold after a -, and KILLERSHELL_UI_SCROLL how far the page is scrolled.</summary>
 public sealed class SettingsSheetTests
 {
     [EvidenceFact]
@@ -28,16 +28,17 @@ public static class SettingsSheetScenario
     {
         string[] wanted = (Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark EnUS 100 usual").Split(' ');
         var theme = (Theme)Enum.Parse(typeof(Theme), wanted[0]);
+        if (!Enum.TryParse(Environment.GetEnvironmentVariable("KILLERSHELL_UI_ACCENT"), out Accent accent)) accent = Accent.Blue;
         double scale = double.Parse(wanted[2], CultureInfo.InvariantCulture) / 100;
         string[] only = [.. wanted.Skip(4)];
         var app = RuntimeComponentProcess.StartApplication();
         try
         {
             LayoutDirection.Install();
-            ThemeManager.GetSetting = name => name == "SettingsFolded" ? Environment.GetEnvironmentVariable("KILLERSHELL_UI_FOLD") : null;
-            ThemeManager.LoadDict(theme, Accent.Blue);
+            ThemeManager.GetSetting = name => name == KillerShell.Controls.FoldSection.Setting ? Environment.GetEnvironmentVariable("KILLERSHELL_UI_FOLD") : null;
+            ThemeManager.LoadDict(theme, accent);
             LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
-            ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
+            ThemeManager.LoadDict(theme, accent);   // a new language loads the current theme again
             using var pc = new PretendPc();
             foreach (var entry in SettingsMap.Entries)
             {
@@ -47,7 +48,8 @@ public static class SettingsSheetScenario
                 pc.NextName = other ? "NEW-PC" : "OFFICE-PC";
                 pc.HasBattery = !other;
                 pc.Locked = other ? PowerTime.Screen : null;
-                var look = new SettingsLook(entry.Parts[0]);
+                var look = new SettingsLook(null);
+                look.Dialog.Settings.Open(entry.Parts[0], unfold: false);   // as its tab does
                 look.Dialog.FlowDirection = LayoutDirection.Current;   // a window takes it as it opens, and this one never does
                 PretendPc.FillOwn(look.Dialog);
                 if (scale != 1) VisualTreeHelper.SetRootDpi((FrameworkElement)look.Dialog.Content, new DpiScale(scale, scale));

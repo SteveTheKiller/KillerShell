@@ -49,7 +49,7 @@ namespace KillerShell.Tools
         private void Look()
         {
             _looked = true;
-            _around.IsOpen = true;   // what it finds shows there
+            _around.Reveal();   // what it finds shows there
             BusyUntilDone(_look);
             Tell("Str_Pc_LookingForDevices");
             Say(_note.Text);

@@ -17,14 +17,16 @@ namespace KillerShell.Controls
 {
     /// <summary>
     /// A heading in Settings that folds what is under it, as the sections of KillerPDF's Print and Transform windows do
-    /// (SectionHeader in its PageWindowLayout.cs). Every section starts open, and one that was folded stays so.
+    /// (SectionHeader in its PageWindowLayout.cs). SettingsMap.cs has the ones that start folded. A section someone folded
+    /// or opened stays so.
     /// </summary>
     [ContentProperty(nameof(Body))]
     public sealed class FoldSection : StackPanel
     {
-        /// <summary>The names of the folded ones.</summary>
-        private const string Setting = "SettingsFolded";
+        /// <summary>The names of those someone opened, each after a +, and folded, after a -.</summary>
+        internal const string Setting = "SettingsFolds";
 
+        private bool _revealed;
         private readonly DockPanel _head = new() { Margin = new Thickness(9, 0, 9, 4) };
         private readonly FoldBody _room = new();
         private readonly FoldHeading _heading = new();
@@ -35,8 +37,9 @@ namespace KillerShell.Controls
             _head.Children.Add(_heading);
             Children.Add(_head);
             Children.Add(_room);
-            _heading.Checked += (_, _) => Fold(false);
-            _heading.Unchecked += (_, _) => Fold(true);
+            _heading.Checked += (_, _) => _room.Visibility = Visibility.Visible;
+            _heading.Unchecked += (_, _) => _room.Visibility = Visibility.Collapsed;
+            _heading.Chosen += Remember;
         }
 
         /// <param name="end">The button for all that is in it, at the far end of the heading.</param>
@@ -61,13 +64,24 @@ namespace KillerShell.Controls
                 _heading.Words.SetResourceReference(TextBlock.TextProperty, value);
                 _heading.SetResourceReference(AutomationProperties.NameProperty, value);
                 AutomationProperties.SetAutomationId(_heading, "Fold:" + value);
-                _heading.IsChecked = !Folded().Contains(value);
+                StartOpen(!SettingsMap.StartFolded.Contains(value));
             }
         }
 
         public UIElement? Body { get => _room.Child; set => _room.Child = value; }
 
-        internal bool IsOpen { get => _heading.IsChecked == true; set => _heading.IsChecked = value; }
+        /// <summary>How it is until someone folds or opens it, or something in it was gone to.</summary>
+        internal void StartOpen(bool open)
+        {
+            if (!_revealed) _heading.IsChecked = Chosen().Contains("+" + _name) || (open && !Chosen().Contains("-" + _name));
+        }
+
+        /// <summary>Opens it for now, because something in it was asked for. It isn't remembered.</summary>
+        internal void Reveal()
+        {
+            _revealed = true;
+            _heading.IsChecked = true;
+        }
 
         /// <summary>The heading over a whole part of a page, which is larger and has room over it.</summary>
         internal FoldSection Large()
@@ -80,18 +94,17 @@ namespace KillerShell.Controls
         /// <summary>Opens the sections something is in, so that it can be gone to.</summary>
         internal static void Reveal(DependencyObject? spot)
         {
-            for (; spot != null; spot = LogicalTreeHelper.GetParent(spot)) if (spot is FoldSection section) section.IsOpen = true;
+            for (; spot != null; spot = LogicalTreeHelper.GetParent(spot)) if (spot is FoldSection section) section.Reveal();
         }
 
-        private static List<string> Folded() => [.. (ThemeManager.GetSetting(Setting) ?? "").Split([','], StringSplitOptions.RemoveEmptyEntries)];
+        private static List<string> Chosen() => [.. (ThemeManager.GetSetting(Setting) ?? "").Split([','], StringSplitOptions.RemoveEmptyEntries)];
 
-        private void Fold(bool folded)
+        private void Remember()
         {
-            _room.Visibility = folded ? Visibility.Collapsed : Visibility.Visible;
-            var names = Folded();
-            if (names.Contains(_name) == folded) return;
-            if (folded) names.Add(_name); else names.Remove(_name);
-            ThemeManager.SetSetting(Setting, string.Join(",", names));
+            var chosen = Chosen();
+            chosen.RemoveAll(one => one.Substring(1) == _name);
+            chosen.Add((_heading.IsChecked == true ? "+" : "-") + _name);
+            ThemeManager.SetSetting(Setting, string.Join(",", chosen));
         }
     }
 
@@ -130,6 +143,18 @@ namespace KillerShell.Controls
             Turn();
         }
 
+        /// <summary>Someone folded or opened it.</summary>
+        internal event Action? Chosen;
+
+        // The mouse, the keyboard and a screen reader's Toggle all come through here.
+        protected override void OnToggle() => Choose(IsChecked != true);
+
+        private void Choose(bool open)
+        {
+            IsChecked = open;
+            Chosen?.Invoke();
+        }
+
         internal void Show(int glyph) => _row.Children.Insert(1, PcPage.Icon(glyph, brush: "PrimaryBrush"));
 
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
@@ -154,9 +179,9 @@ namespace KillerShell.Controls
 
             public ExpandCollapseState ExpandCollapseState => Of(owner.IsChecked == true);
 
-            public void Expand() => owner.IsChecked = true;
+            public void Expand() => owner.Choose(true);
 
-            public void Collapse() => owner.IsChecked = false;
+            public void Collapse() => owner.Choose(false);
 
             internal void Tell(bool open) => RaisePropertyChangedEvent(ExpandCollapsePatternIdentifiers.ExpandCollapseStateProperty, Of(!open), Of(open));
 

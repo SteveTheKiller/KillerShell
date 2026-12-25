@@ -83,6 +83,18 @@ namespace KillerShell.Tools
                 new("Str_Pc_About", 0xE946, "about")),
         ];
 
+        /// <summary>The headings that start folded, so that a page opens with what someone most likely came for and fits in the
+        /// window. The first part of a page is open even so. A page that fits as it is has none here.</summary>
+        internal static readonly HashSet<string> StartFolded =
+        [
+            "Str_Pc_Wifi", "Str_Pc_Addresses",
+            "Str_Pc_Slideshow", "Str_Settings_Animations",
+            "Str_Settings_TaskbarLook", "Str_Clip_Title",
+            "Str_Pc_PowerButton", "Str_Pc_SleepButton", "Str_Pc_Lid",
+            "Str_Settings_Associations",
+            "Str_Pc_UpdateHistory",   // up to 20 of them
+        ];
+
         internal static IEnumerable<SettingsEntry> Entries => Groups.SelectMany(group => group.Entries);
 
         /// <summary>The part a name stands for, or null. The mouse and the keyboard were one page called input, which shortcuts may still ask for.</summary>

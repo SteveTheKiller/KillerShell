@@ -118,7 +118,7 @@ namespace KillerShell.Tools
             }
             View.ScrollToTop();
             _sections.TryGetValue(part.Id, out var section);
-            if (unfold && section != null) section.IsOpen = true;
+            if (unfold) section?.Reveal();
             KeepUp(section);
             PageChanged?.Invoke();
         }
@@ -229,5 +229,8 @@ namespace KillerShell.Tools
             }
             foreach (string part in entry.Parts)
                 _sections[part].Visibility = _parts[part] is PcPage page && !(page.Present ?? page.AlwaysThere) ? Visibility.Collapsed : Visibility.Visible;
+            // Whichever comes first is open, such as Wi-Fi on a PC that uses it and the addresses on one that doesn't.
+            var first = order.FirstOrDefault(section => section.Visibility == Visibility.Visible);
+            foreach (var section in order) section.StartOpen(section == first || !SettingsMap.StartFolded.Contains(section.Heading));
         }    }
 }

@@ -124,8 +124,8 @@ namespace KillerShell.Tools
             _colors = new SwatchRow(Swatches, color => Change(() => Store.SetBackground(color)));
             _folderRow = Named(new PcRow(0xE838, "TextBrush", Action("BackgroundSlidesBrowse", "Str_Run_Browse", 0xE838, BrowseFolder), _stop), "Str_Pc_SlideFolder");
             Children.Add(Stack(Card(_screenRow, _pictureRow, Set(0xE9A6, "Str_Pc_Fit", _fits)),
-                Section("Str_Pc_Slideshow", _folderRow, Set(0xE916, "Str_Pc_SlideEvery", _turns), _shuffle),
-                Card(Set(0xE790, "Str_Pc_BackColor", _colors), Set(0xE70F, "Str_Pc_ColorCode", With(_code, _use)))));
+                Card(Set(0xE790, "Str_Pc_BackColor", _colors), Set(0xE70F, "Str_Pc_ColorCode", With(_code, _use))),
+                Section("Str_Pc_Slideshow", _folderRow, Set(0xE916, "Str_Pc_SlideEvery", _turns), _shuffle)));
         }
 
         private void UseCode()

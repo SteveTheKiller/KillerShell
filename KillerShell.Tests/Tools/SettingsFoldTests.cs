@@ -23,6 +23,45 @@ public sealed class SettingsFoldTests
     public Task AHeadingFoldsItsSectionAndTheWindowRemembersIt() => RuntimeComponentProcess.Run(nameof(SettingsFoldScenario), 240000);
 }
 
+// The first time, a page opens with what someone most likely came for, and as much more as its window has room for.
+public sealed class SettingsFirstLookTests
+{
+    [Fact]
+    public Task APageOpensWithinItsWindow() => RuntimeComponentProcess.Run(nameof(SettingsFirstLookScenario), 240000);
+}
+
+public static class SettingsFirstLookScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
+            using var pc = new PretendPc();
+            var wrong = new List<string>();
+            foreach (var entry in SettingsMap.Entries)
+            {
+                var look = new SettingsLook("about");
+                look.Dialog.SettingsTabs.Children.OfType<RadioButton>().Single(tab => AutomationProperties.GetAutomationId(tab) == "Settings:" + entry.Parts[0]).IsChecked = true;
+                PretendPc.FillOwn(look.Dialog);
+                look.Dialog.OpenTall(1032);   // on a screen of 1920x1080
+                look.Dialog.Settings.Refresh();
+                look.Settle(350);
+                var view = look.Dialog.Settings.View;
+                var sections = look.Parts<ToggleButton>().Where(one => AutomationProperties.GetAutomationId(one).StartsWith("Fold:", StringComparison.Ordinal)).ToList();
+                string says = string.Join(", ", sections.Select(one => AutomationProperties.GetAutomationId(one).Substring(5) + (one.IsChecked == true ? " open " : " folded ") + ((FrameworkElement)((FrameworkElement)one.Parent).Parent).ActualHeight));
+                if (sections.Count > 0 && sections[0].IsChecked != true) wrong.Add($"{entry.Parts[0]} starts with a folded section: {says}");
+                if (view.IsVisible || view.Visibility == Visibility.Visible)
+                    if (view.ScrollableHeight > 0) wrong.Add($"{entry.Parts[0]} is {view.ExtentHeight:0} high in a room of {view.ViewportHeight:0}: {says}");
+                look.Close();
+            }
+            Assert.True(wrong.Count == 0, string.Join(" | ", wrong));
+        }
+        finally { app.Shutdown(); }
+    }
+}
+
 public static class SettingsFoldScenario
 {
     public static void Run()
@@ -37,7 +76,7 @@ public static class SettingsFoldScenario
             ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
             using var pc = new PretendPc();
 
-            // Every heading is there, and starts open.
+            // Every heading is there with its name.
             foreach (var (page, names) in new[]
             {
                 ("general", "Str_Settings_Behavior Str_Settings_Startup"),
@@ -60,7 +99,6 @@ public static class SettingsFoldScenario
                 {
                     var heading = Heading(look, name);
                     Assert.True(heading != null, $"{page} has no heading that folds for {name}");
-                    Assert.Equal(ExpandCollapseState.Expanded, State(heading!).ExpandCollapseState);
                     Assert.Equal((string)app.FindResource(name), AutomationProperties.GetName(heading!));
                 }
                 look.Close();
@@ -71,10 +109,12 @@ public static class SettingsFoldScenario
             double full = taskbar.Dialog.Settings.View.ExtentHeight;
             State(Heading(taskbar, "Str_Settings_Taskbar")!).Collapse();
             taskbar.Lay();
+            Assert.Equal(ExpandCollapseState.Collapsed, State(Heading(taskbar, "Str_Settings_TaskbarLook")!).ExpandCollapseState);   // as it starts
             Assert.True(taskbar.Dialog.Settings.View.ExtentHeight < full - 200, "the page is as long as before");
             Assert.True(Heading(taskbar, "Str_Settings_Taskbar")!.ActualHeight > 0);
 
             // The tab in the sidebar opens the page as it was left, and so does the next window.
+            State(Heading(taskbar, "Str_Settings_TaskbarLook")!).Expand();
             Tab(taskbar, "Settings:about").IsChecked = true;
             Tab(taskbar, "Settings:taskbar").IsChecked = true;
             Assert.Equal(ExpandCollapseState.Collapsed, State(Heading(taskbar, "Str_Settings_Taskbar")!).ExpandCollapseState);
@@ -85,11 +125,14 @@ public static class SettingsFoldScenario
             Assert.Equal(ExpandCollapseState.Collapsed, State(Heading(again, "Str_Settings_Taskbar")!).ExpandCollapseState);
             Assert.Equal(ExpandCollapseState.Expanded, State(Heading(again, "Str_Settings_TaskbarLook")!).ExpandCollapseState);
 
-            // The search still finds a setting in there, and going to it opens the section.
+            // The search still finds a setting in there, and going to it opens the section, without changing what is remembered.
+            string before = kept[FoldSection.Setting];
             var hit = again.Dialog.Settings.Spots(key => app.TryFindResource(key) as string ?? "", _ => "").First(one => one.Part.Id == "taskbar" && one.Spot != null && one.Name != (string)app.FindResource("Str_Settings_Taskbar"));
             again.Dialog.Settings.KeepUp(hit.Spot);
             again.Lay();
             Assert.Equal(ExpandCollapseState.Expanded, State(Heading(again, "Str_Settings_Taskbar")!).ExpandCollapseState);
+
+            Assert.Equal(before, kept[FoldSection.Setting]);
 
             // Asking for a part by its name opens it too.
             State(Heading(again, "Str_Settings_TaskbarLook")!).Collapse();
