@@ -1442,6 +1442,7 @@
     <sys:String x:Key="Str_Sidebar">BARRA LATERAL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Izquierda</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Derecha</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ocultar iconos automáticamente</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">mover el árbol de carpetas a la izquierda o a la derecha</sys:String>
     <sys:String x:Key="Str_Ks_Theme">abrir el selector de tema y color de acento</sys:String>
     <sys:String x:Key="Str_Ks_Language">abrir el selector de idioma</sys:String>

@@ -380,11 +380,13 @@ namespace KillerShell.Shell
         // The window-edge inset comes from PaneOuterMargin's right: 4 by default, the family gutter, and 0 on 98SE,
         // where a client area fills its frame. Between two panes the gap is PaneTiles' own, the same on every theme.
         // With the tree on the right (TreeDock.cs) the window edge is on the panes' left and the rail gap on their
-        // right, so the two outer slots trade places.
+        // right, so the two outer slots trade places. While an autohide rail is away (TreeAutohide.cs), both sides are
+        // window edges.
         private (double Left, double Right) PaneEdgeInsets()
         {
             var om = Application.Current?.TryFindResource("PaneOuterMargin") as Thickness?
                      ?? new Thickness(0, -1, 4, 0);
+            if (RailAway) return (om.Right, om.Right);
             return _treeRight ? (om.Right, om.Left) : (om.Left, om.Right);
         }
 

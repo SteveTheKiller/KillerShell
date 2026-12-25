@@ -1368,6 +1368,7 @@
     <sys:String x:Key="Str_Sidebar">SIDEPANEL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Venstre</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Høyre</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Skjul ikonene automatisk</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">flytt mappetreet til venstre eller høyre</sys:String>
     <sys:String x:Key="Str_Ks_Theme">åpne valg av tema og aksentfarge</sys:String>
     <sys:String x:Key="Str_Ks_Language">åpne språkvalget</sys:String>

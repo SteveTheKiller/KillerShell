@@ -1372,6 +1372,7 @@
     <sys:String x:Key="Str_Sidebar">SIDEBAR</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Left</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Right</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Autohide rail</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">move the folder tree left or right</sys:String>
     <sys:String x:Key="Str_Ks_Theme">open the theme and accent picker</sys:String>
     <sys:String x:Key="Str_Ks_Language">open the language picker</sys:String>

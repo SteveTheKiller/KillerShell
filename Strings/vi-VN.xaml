@@ -1330,6 +1330,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Sidebar">THANH BÊN</sys:String>
   <sys:String x:Key="Str_Sidebar_Left">Trái</sys:String>
   <sys:String x:Key="Str_Sidebar_Right">Phải</sys:String>
+  <sys:String x:Key="Str_Sidebar_AutohideRail">Tự động ẩn biểu tượng</sys:String>
   <sys:String x:Key="Str_Ks_TreeSide">di chuyển cây thư mục sang trái hoặc phải</sys:String>
   <sys:String x:Key="Str_Ks_Theme">mở bộ chọn giao diện và màu nhấn</sys:String>
   <sys:String x:Key="Str_Ks_Language">mở bộ chọn ngôn ngữ</sys:String>

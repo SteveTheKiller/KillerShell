@@ -1439,6 +1439,7 @@
     <sys:String x:Key="Str_Sidebar">側邊欄</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">左側</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右側</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">自動隱藏圖示</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">將資料夾樹狀結構移到左側或右側</sys:String>
     <sys:String x:Key="Str_Ks_Theme">開啟佈景主題與強調色選擇器</sys:String>
     <sys:String x:Key="Str_Ks_Language">開啟語言選擇器</sys:String>

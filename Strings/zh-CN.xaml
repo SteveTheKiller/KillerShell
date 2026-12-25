@@ -1439,6 +1439,7 @@
     <sys:String x:Key="Str_Sidebar">侧边栏</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">左侧</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">右侧</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">自动隐藏图标</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">将文件夹树移到左侧或右侧</sys:String>
     <sys:String x:Key="Str_Ks_Theme">打开主题和强调色选择器</sys:String>
     <sys:String x:Key="Str_Ks_Language">打开语言选择器</sys:String>

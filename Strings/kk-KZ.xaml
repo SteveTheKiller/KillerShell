@@ -1336,6 +1336,7 @@
     <sys:String x:Key="Str_Sidebar">БҮЙІРЛІК ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Сол</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Оң</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Белгішелерді автоматты жасыру</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">қалталар ағашын солға немесе оңға жылжыту</sys:String>
     <sys:String x:Key="Str_Ks_Theme">тақырып пен екпін түсін таңдауды ашу</sys:String>
     <sys:String x:Key="Str_Ks_Language">тіл таңдауды ашу</sys:String>

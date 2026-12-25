@@ -43,6 +43,8 @@ namespace KillerShell.Shell
         internal void SetCompactMode(bool compact, bool animate)
         {
             Compact = compact;
+            if (compact) ShowRail();   // TreeAutohide.cs: the rail stands in for the title bar, so it always stays
+            else if (!RailAway) HideRail(shown: animate);
             SyncCompactBars(animate);
             ApplyCompactSlide();
         }

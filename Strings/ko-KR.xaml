@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">사이드바</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">왼쪽</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">오른쪽</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">아이콘 자동 숨기기</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">폴더 트리를 왼쪽 또는 오른쪽으로 이동</sys:String>
     <sys:String x:Key="Str_Ks_Theme">테마 및 강조색 선택기 열기</sys:String>
     <sys:String x:Key="Str_Ks_Language">언어 선택기 열기</sys:String>

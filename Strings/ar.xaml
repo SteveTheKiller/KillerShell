@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">الشريط الجانبي</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">اليمين</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">اليسار</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">إخفاء الأيقونات تلقائيًا</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">نقل شجرة المجلدات إلى اليمين أو اليسار</sys:String>
     <sys:String x:Key="Str_Ks_Theme">فتح منتقي السمة ولون التمييز</sys:String>
     <sys:String x:Key="Str_Ks_Language">فتح منتقي اللغة</sys:String>

@@ -1368,6 +1368,7 @@
     <sys:String x:Key="Str_Sidebar">OLDALSÁV</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Bal</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Jobb</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Ikonok automatikus elrejtése</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">a mappafa áthelyezése balra vagy jobbra</sys:String>
     <sys:String x:Key="Str_Ks_Theme">a téma- és kiemelőszín-választó megnyitása</sys:String>
     <sys:String x:Key="Str_Ks_Language">a nyelvválasztó megnyitása</sys:String>

@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">نوار کناری</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">راست</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">چپ</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">پنهان کردن خودکار نمادها</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">انتقال درخت پوشه‌ها به چپ یا راست</sys:String>
     <sys:String x:Key="Str_Ks_Theme">باز کردن انتخابگر زمینه و رنگ تأکید</sys:String>
     <sys:String x:Key="Str_Ks_Language">باز کردن انتخابگر زبان</sys:String>

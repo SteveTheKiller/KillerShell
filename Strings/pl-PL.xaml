@@ -1249,6 +1249,7 @@
   <sys:String x:Key="Str_Sidebar">PASEK BOCZNY</sys:String>
   <sys:String x:Key="Str_Sidebar_Left">Lewa</sys:String>
   <sys:String x:Key="Str_Sidebar_Right">Prawa</sys:String>
+  <sys:String x:Key="Str_Sidebar_AutohideRail">Automatycznie ukrywaj ikony</sys:String>
   <sys:String x:Key="Str_Ks_TreeSide">przenieś drzewo folderów w lewo lub w prawo</sys:String>
   <sys:String x:Key="Str_Ks_Theme">otwórz wybór motywu i koloru akcentu</sys:String>
   <sys:String x:Key="Str_Ks_Language">otwórz wybór języka</sys:String>

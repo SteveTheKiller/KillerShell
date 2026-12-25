@@ -93,6 +93,7 @@ namespace KillerShell.Shell
             {
                 RebuildFlyoutCards();                            // ThemeFlyout.cs
                 UpdateThemeSwatchSelection(); UpdateAccentStrip(animate: false); SyncTitleBarMetrics();
+                if (RailAway) HideRail(Autohide.IsOut);          // TreeAutohide.cs: 98SE's rail is narrower
                 UpdateTabBar();
                 foreach (var pane in AllPanes) pane.RefreshPaneClip();
                 SyncTreeFade();

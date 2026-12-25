@@ -168,6 +168,8 @@ namespace KillerShell.Shell
 
             UpdateTreeChevron();
 
+            if (_treeOpen) ShowRail();   // TreeAutohide.cs: an open tree has its rail beside it
+
             // Nothing to grab while the panel is a zero-width column, and a live grip there
             // would sit on top of the rail.
             TreeResizeGrip.Visibility = _treeOpen ? Visibility.Visible : Visibility.Collapsed;
@@ -192,7 +194,8 @@ namespace KillerShell.Shell
             SlideColumn(TreeCol, TreePanel, _treeOpen,
                         _treeWidth, minOpen: TreeWidthMin, maxOpen: TreeWidthMax,
                         freezeAlign: _treeRight ? HorizontalAlignment.Left : HorizontalAlignment.Right,
-                        animate: animate);
+                        animate: animate,
+                        landed: () => { if (!RailAway) HideRail(shown: IsLoaded); });   // at startup the rail is simply away
         }
 
         /// <summary>The chevron points where the tree is going: toward the window edge to tuck

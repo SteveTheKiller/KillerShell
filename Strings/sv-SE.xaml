@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">SIDOFÄLT</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Vänster</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Höger</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Dölj ikonerna automatiskt</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">flytta mappträdet åt vänster eller höger</sys:String>
     <sys:String x:Key="Str_Ks_Theme">öppna väljaren för tema och accent</sys:String>
     <sys:String x:Key="Str_Ks_Language">öppna språkväljaren</sys:String>

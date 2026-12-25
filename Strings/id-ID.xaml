@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">BILAH SISI</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Kiri</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Kanan</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Sembunyikan ikon otomatis</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">pindahkan pohon folder ke kiri atau kanan</sys:String>
     <sys:String x:Key="Str_Ks_Theme">buka pemilih tema dan aksen</sys:String>
     <sys:String x:Key="Str_Ks_Language">buka pemilih bahasa</sys:String>

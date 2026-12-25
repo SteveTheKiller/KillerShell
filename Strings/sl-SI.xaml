@@ -1254,6 +1254,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Sidebar">STRANSKA VRSTICA</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Levo</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Desno</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Samodejno skrij ikone</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">premakni drevo map levo ali desno</sys:String>
     <sys:String x:Key="Str_Ks_Theme">odpri izbirnik teme in poudarka</sys:String>
     <sys:String x:Key="Str_Ks_Language">odpri izbirnik jezika</sys:String>

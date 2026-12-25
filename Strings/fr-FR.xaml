@@ -1442,6 +1442,7 @@
     <sys:String x:Key="Str_Sidebar">PANNEAU LATÉRAL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Gauche</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Droite</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Masquer automatiquement les icônes</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">déplacer l'arborescence des dossiers à gauche ou à droite</sys:String>
     <sys:String x:Key="Str_Ks_Theme">ouvrir le choix du thème et de la couleur d'accent</sys:String>
     <sys:String x:Key="Str_Ks_Language">ouvrir le choix de la langue</sys:String>

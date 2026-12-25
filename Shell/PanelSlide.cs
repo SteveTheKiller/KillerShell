@@ -30,9 +30,10 @@ namespace KillerShell.Shell
         /// The tree is a left-hand panel and freezes Right, its inner edge, so it slides out to
         /// the left (TreePanel.cs). Read the note at each call site before changing one.
         /// </param>
+        /// <param name="landed">Runs once the column has its final width.</param>
         private static void SlideColumn(ColumnDefinition col, FrameworkElement panel, bool open,
                                  double width, double minOpen, double maxOpen,
-                                 HorizontalAlignment freezeAlign, bool animate)
+                                 HorizontalAlignment freezeAlign, bool animate, Action? landed = null)
         {
             // Reveal before the expand slide, or there is nothing to see sliding.
             if (open) panel.Visibility = Visibility.Visible;
@@ -47,6 +48,7 @@ namespace KillerShell.Shell
                 col.MinWidth = open ? minOpen : 0;
                 col.Width    = new GridLength(target);
                 if (!open) panel.Visibility = Visibility.Collapsed;
+                landed?.Invoke();
                 return;
             }
 
@@ -90,6 +92,7 @@ namespace KillerShell.Shell
                 col.MaxWidth = maxOpen;
                 col.Width    = new GridLength(target);
                 if (!open) panel.Visibility = Visibility.Collapsed;
+                landed?.Invoke();
             };
 
             col.BeginAnimation(ColumnDefinition.WidthProperty, anim);

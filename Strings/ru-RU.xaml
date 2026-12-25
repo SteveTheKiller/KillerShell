@@ -1336,6 +1336,7 @@
     <sys:String x:Key="Str_Sidebar">БОКОВАЯ ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Слева</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Справа</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматически скрывать значки</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">переместить дерево папок влево или вправо</sys:String>
     <sys:String x:Key="Str_Ks_Theme">открыть выбор темы и акцентного цвета</sys:String>
     <sys:String x:Key="Str_Ks_Language">открыть выбор языка</sys:String>

@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">साइडबार</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">बाएँ</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">दाएँ</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">आइकन अपने आप छिपाएँ</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">फ़ोल्डर ट्री को बाएँ या दाएँ ले जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_Theme">थीम और एक्सेंट चुनने वाला खोलें</sys:String>
     <sys:String x:Key="Str_Ks_Language">भाषा चुनने वाला खोलें</sys:String>

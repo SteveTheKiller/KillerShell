@@ -1368,6 +1368,7 @@
     <sys:String x:Key="Str_Sidebar">БІЧНА ПАНЕЛЬ</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Ліворуч</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Праворуч</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Автоматично ховати піктограми</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">перемістити дерево папок ліворуч або праворуч</sys:String>
     <sys:String x:Key="Str_Ks_Theme">відкрити вибір теми та акцентного кольору</sys:String>
     <sys:String x:Key="Str_Ks_Language">відкрити вибір мови</sys:String>

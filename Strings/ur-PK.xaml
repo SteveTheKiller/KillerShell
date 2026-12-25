@@ -1369,6 +1369,7 @@
     <sys:String x:Key="Str_Sidebar">سائیڈ بار</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">دائیں</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">بائیں</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">آئیکنز خودکار طور پر چھپائیں</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">فولڈر ٹری کو بائیں یا دائیں منتقل کریں</sys:String>
     <sys:String x:Key="Str_Ks_Theme">تھیم اور نمایاں رنگ کا انتخاب کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_Language">زبان کا انتخاب کھولیں</sys:String>

@@ -1442,6 +1442,7 @@
     <sys:String x:Key="Str_Sidebar">KENAR ÇUBUĞU</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Sol</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Sağ</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Simgeleri otomatik gizle</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">klasör ağacını sola veya sağa taşı</sys:String>
     <sys:String x:Key="Str_Ks_Theme">tema ve vurgu rengi seçicisini aç</sys:String>
     <sys:String x:Key="Str_Ks_Language">dil seçicisini aç</sys:String>

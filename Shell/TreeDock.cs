@@ -55,6 +55,9 @@ namespace KillerShell.Shell
         private void ApplyTreeSide()
         {
             foreach (var pane in AllPanes) pane.QueueSnap();    // the panes move to the other side at the same width
+            // An autohide rail goes back into its column first, and leaves again from the new side (TreeAutohide.cs).
+            bool railOut = _railAutohide?.IsOut == true;
+            ShowRail();
             if (_treeMirrored != _treeRight)
             {
                 MirrorColumns(ScaleHost);
@@ -62,6 +65,7 @@ namespace KillerShell.Shell
             }
             ApplyTreeGripSide();
             FlyoutPlacement.UsePane(PaneHost, _treeRight ? SidebarSide.Right : SidebarSide.Left);
+            HideRail(shown: railOut);
             UpdateTreeChevron();
         }
 
@@ -101,18 +105,26 @@ namespace KillerShell.Shell
                 return;
             }
 
-            // A small strip card: one checked tile per side, the one in use lit, with the kit's side glyphs
-            // (SidebarSide.TileGlyph: MDL2 DockLeft and DockRight).
+            var menu = RailCard();
+            Autohide.KeepFor(menu);   // TreeAutohide.cs
+            menu.PlacementTarget = (UIElement)sender;
+            menu.IsOpen = true;
+            e.Handled = true;
+        }
+
+        /// <summary>A small strip card: one checked tile per side, the one in use lit, with the kit's side glyphs
+        /// (SidebarSide.TileGlyph: MDL2 DockLeft and DockRight), and the autohide rail's.</summary>
+        internal ContextMenu RailCard()
+        {
             var menu = Controls.CardMenus.TileCard();
             Controls.CardMenus.WatchKeyboardStart(menu);
             menu.Items.Add(Controls.CardMenus.Tiles(menu, new[]
             {
                 Controls.CardMenus.Tile("treeleft", 0xE90C, "Str_Sidebar_Left", null, "Alt+Shift+Left", () => SelectTreeSide(false), on: !_treeRight),
                 Controls.CardMenus.Tile("treeright", 0xE90D, "Str_Sidebar_Right", null, "Alt+Shift+Right", () => SelectTreeSide(true), on: _treeRight),
+                Controls.CardMenus.Tile("railautohide", 0xE77A, "Str_Sidebar_AutohideRail", null, null, ToggleRailAutohide, on: RailAutohides),
             }));
-            menu.PlacementTarget = (UIElement)sender;
-            menu.IsOpen = true;
-            e.Handled = true;
+            return menu;
         }
     }
 }

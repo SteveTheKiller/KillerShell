@@ -1440,6 +1440,7 @@
     <sys:String x:Key="Str_Sidebar">POSTRANNÍ PANEL</sys:String>
     <sys:String x:Key="Str_Sidebar_Left">Vlevo</sys:String>
     <sys:String x:Key="Str_Sidebar_Right">Vpravo</sys:String>
+    <sys:String x:Key="Str_Sidebar_AutohideRail">Automaticky skrývat ikony</sys:String>
     <sys:String x:Key="Str_Ks_TreeSide">přesunout strom složek doleva nebo doprava</sys:String>
     <sys:String x:Key="Str_Ks_Theme">otevřít výběr motivu a barvy zvýraznění</sys:String>
     <sys:String x:Key="Str_Ks_Language">otevřít výběr jazyka</sys:String>
