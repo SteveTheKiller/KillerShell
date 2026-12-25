@@ -21,13 +21,6 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="SettingsTabStyle.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-        <Style x:Key="SettingsHeading" TargetType="TextBlock">
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="9,0,9,4"/>
-        </Style>
         <!-- A row's name, and the column of what changes it, as the Windows pages have them (Tools/PcRow.cs). -->
         <Style x:Key="SettingsName" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
@@ -358,8 +351,7 @@
                     <Grid x:Name="SettingsPages" Visibility="Collapsed">
                     <Grid x:Name="GeneralPage">
                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                        <StackPanel>
-                        <TextBlock Text="{DynamicResource Str_Settings_Behavior}" Style="{StaticResource SettingsHeading}"/>
+                        <icons:FoldSection Heading="Str_Settings_Behavior">
                         <icons:SettingsCard>
                         <StackPanel>
                         <!-- Tooltip and enabled state come from AboutController: a disabled box still has to
@@ -399,10 +391,9 @@
                         </StackPanel>
                         </StackPanel>
                         </icons:SettingsCard>
-                        </StackPanel>
+                        </icons:FoldSection>
 
-                        <StackPanel Grid.Row="1">
-                        <TextBlock Text="{DynamicResource Str_Settings_Startup}" Style="{StaticResource SettingsHeading}"/>
+                        <icons:FoldSection Grid.Row="1" Heading="Str_Settings_Startup">
                         <icons:SettingsCard>
                         <StackPanel x:Name="StartupRows">
                             <CheckBox x:Name="StartWithWindowsBox" icons:AppSettingsDialog.TabGlyph="&#xE7E8;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
@@ -416,7 +407,7 @@
                             </CheckBox>
                         </StackPanel>
                         </icons:SettingsCard>
-                        </StackPanel>
+                        </icons:FoldSection>
                     </Grid>
 
                     <!-- File associations. Registering and DEFAULTING are two different things and this

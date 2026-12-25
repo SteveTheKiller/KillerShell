@@ -23,7 +23,8 @@ namespace KillerShell.Tools
         private readonly ComboBox _outputs, _inputs;
         private readonly VolumeRow _volume, _inputVolume;
         private readonly PcRow _noDevice = Line(0xE74F, "Str_Tray_NoDevice");
-        private readonly StackPanel _output, _input, _programCard, _programs = new();
+        private readonly Controls.FoldSection _output, _input, _programCard;
+        private readonly StackPanel _programs = new();
         // Windows tells of a change to the device's volume. A program that starts, stops or changes its own is seen by looking.
         private readonly DispatcherTimer _look = new() { Interval = TimeSpan.FromSeconds(1) };
         private ISound? _sound;
@@ -35,9 +36,9 @@ namespace KillerShell.Tools
             _inputs = Box<string>("InputDevice", Use);
             _volume = new VolumeRow("Volume", percent => _sound?.Set(percent), muted => _sound?.Mute(muted));
             _inputVolume = new VolumeRow("InputVolume", percent => _sound?.SetInput(percent), muted => _sound?.MuteInput(muted));
-            _output = Stack(Title("Str_Pc_Output"), Card(Set(0xE7F5, "Str_Pc_Device", _outputs), Set(0xE767, "Str_Pc_Volume", _volume)));
-            _programCard = Stack(Title("Str_Pc_Programs"), Card(_programs));
-            _input = Stack(Title("Str_Pc_Input"), Card(Set(0xE720, "Str_Pc_Device", _inputs), Set(0xE767, "Str_Pc_Volume", _inputVolume)));
+            _output = Section("Str_Pc_Output", Set(0xE7F5, "Str_Pc_Device", _outputs), Set(0xE767, "Str_Pc_Volume", _volume));
+            _programCard = Section("Str_Pc_Programs", _programs);
+            _input = Section("Str_Pc_Input", Set(0xE720, "Str_Pc_Device", _inputs), Set(0xE767, "Str_Pc_Volume", _inputVolume));
             _output.Visibility = _programCard.Visibility = _input.Visibility = _noDevice.Visibility = Visibility.Collapsed;
             Children.Add(Stack(_noDevice, _output, _input, _programCard));
 

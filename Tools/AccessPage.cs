@@ -20,7 +20,7 @@ namespace KillerShell.Tools
             _sticky = Switch(AccessSwitch.Sticky, "Str_Pc_StickyKeys");
             _sonar = Switch(AccessSwitch.Sonar, "Str_Pc_FindPointer");
             _vanish = Switch(AccessSwitch.Vanish, "Str_Pc_HidePointer");
-            Children.Add(Stack(Card(Head(0xE7B3, "Str_Pc_Seeing"), _contrast, _still), Card(Head(0xE765, "Str_Pc_Typing"), _sticky), Card(Head(0xE8B0, "Str_Pc_Pointing"), _sonar, _vanish)));
+            Children.Add(Stack(Section(0xE7B3, "Str_Pc_Seeing", _contrast, _still), Section(0xE765, "Str_Pc_Typing", _sticky), Section(0xE8B0, "Str_Pc_Pointing", _sonar, _vanish)));
         }
 
         internal override string Id => "access";

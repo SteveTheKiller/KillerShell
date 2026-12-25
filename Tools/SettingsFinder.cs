@@ -60,7 +60,7 @@ namespace KillerShell.Tools
         {
             foreach (object child in LogicalTreeHelper.GetChildren(part))
             {
-                if (child is not FrameworkElement element || (!hidden && element.Visibility != Visibility.Visible)) continue;
+                if (child is not FrameworkElement element || (!hidden && element is not Controls.FoldBody && element.Visibility != Visibility.Visible)) continue;
                 if (KeyOf(element, element is TextBlock ? TextBlock.TextProperty : ContentControl.ContentProperty) is { } key) yield return (key, element);
                 if (element is ItemsControl or TextBlock) continue;   // a box's choices are its own
                 foreach (var below in On(element, hidden)) yield return below;

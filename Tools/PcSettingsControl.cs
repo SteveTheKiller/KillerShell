@@ -13,7 +13,7 @@ namespace KillerShell.Tools
     /// </summary>
     internal sealed class PcSettingsControl : Grid
     {
-        /// <summary>What is around the cards of a page: 8, with what the window already has on top.</summary>
+        /// <summary>What is around the groups of a page: 8, with what the window already has on top.</summary>
         internal static readonly Thickness Around = new(8, 4, 8, 4);
 
         private readonly PcPage[] _pages =
@@ -29,7 +29,7 @@ namespace KillerShell.Tools
             new ClipboardPage(),
         ];
         private readonly Dictionary<string, FrameworkElement> _parts;
-        private readonly Dictionary<string, StackPanel> _sections = [];
+        private readonly Dictionary<string, Controls.FoldSection> _sections = [];
         private readonly Dictionary<SettingsEntry, StackPanel> _built = [];
         private readonly Grid _room = new(), _whole = new();
         private Window? _window;
@@ -104,7 +104,8 @@ namespace KillerShell.Tools
         }
 
         /// <summary>Goes to a part by its id. One that doesn't exist leaves the window where it is.</summary>
-        internal void Open(string id)
+        /// <param name="unfold">Whether the part itself was asked for, and not only its page, which opens as it was left.</param>
+        internal void Open(string id, bool unfold = true)
         {
             if (SettingsMap.Part(id) is not { } part) return;
             var entry = SettingsMap.EntryOf(part.Id);
@@ -116,7 +117,9 @@ namespace KillerShell.Tools
                 Show(entry);
             }
             View.ScrollToTop();
-            KeepUp(_sections.TryGetValue(part.Id, out var section) ? section : null);
+            _sections.TryGetValue(part.Id, out var section);
+            if (unfold && section != null) section.IsOpen = true;
+            KeepUp(section);
             PageChanged?.Invoke();
         }
 
@@ -124,6 +127,7 @@ namespace KillerShell.Tools
         internal void KeepUp(FrameworkElement? spot)
         {
             _anchor = spot;
+            if (spot is not Controls.FoldSection) Controls.FoldSection.Reveal(spot);
             UpdateLayout();
             ToAnchor();
             Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(ToAnchor));
@@ -135,7 +139,7 @@ namespace KillerShell.Tools
         private void ToAnchor()
         {
             if (_anchor == null || !_room.IsAncestorOf(_anchor)) return;
-            if (_anchor is StackPanel section && _sections.ContainsValue(section))
+            if (_anchor is Controls.FoldSection section && _sections.ContainsValue(section))
             {
                 bool first = ((Panel)section.Parent).Children.OfType<StackPanel>().First(one => one == section || one.Visibility == Visibility.Visible) == section;
                 if (first || section.Visibility == Visibility.Visible) View.ScrollToVerticalOffset(first ? 0 : Top(section));
@@ -207,8 +211,8 @@ namespace KillerShell.Tools
                 built.Children.Add(_parts[entry.Parts[0]]);
                 return built;
             }
-            foreach (string part in entry.Parts)
-                _sections[part] = new StackPanel { Children = { Title(SettingsMap.Part(part)!), _parts[part] } };
+            foreach (var part in entry.Parts.Select(id => SettingsMap.Part(id)!))
+                _sections[part.Id] = new Controls.FoldSection(part.NameKey, _parts[part.Id], part.Glyph).Large();
             Arrange(entry);
             return built;
         }
@@ -225,18 +229,5 @@ namespace KillerShell.Tools
             }
             foreach (string part in entry.Parts)
                 _sections[part].Visibility = _parts[part] is PcPage page && !(page.Present ?? page.AlwaysThere) ? Visibility.Collapsed : Visibility.Visible;
-        }
-
-        /// <summary>The name over each part of a page that has several.</summary>
-        private static FrameworkElement Title(SettingsPart part)
-        {
-            var name = new TextBlock { FontSize = 16, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap };
-            name.SetResourceReference(TextBlock.TextProperty, part.NameKey);
-            name.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-            var title = new DockPanel { Margin = new Thickness(17, 8, 16, 0) };   // over the glyphs and words of the cards
-            title.Children.Add(PcPage.Icon(part.Glyph, brush: "PrimaryBrush"));
-            title.Children.Add(name);
-            return title;
-        }
-    }
+        }    }
 }

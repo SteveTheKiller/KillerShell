@@ -62,12 +62,12 @@ namespace KillerShell.Tools
         {
             _boxes.Clear();
             _rows.Children.Clear();
-            // With a battery each setting is there twice, on a card of its own. Without one the times share a card, and so do the buttons.
+            // With a battery each setting is there twice, under a heading of its own. Without one the times stand together, and so do the buttons.
             foreach (var group in rows.GroupBy(row => rows.Any(one => one.OnBattery) ? (int)row.Time : PowerSettings.IsButton(row.Time) ? -1 : -2))
             {
                 var (glyph, name) = Look(group.First().Time);
                 _rows.Children.Add(group.Key < 0 ? Card([.. group.Select(row => RowFor(row, Look(row.Time).Glyph, Look(row.Time).Name))])
-                    : Card([Head(glyph, name), .. group.Select(row => RowFor(row, row.OnBattery ? 0xE83F : 0xE945, row.OnBattery ? "Str_Pc_OnBattery" : "Str_Tray_PluggedIn"))]));
+                    : Section(glyph, name, [.. group.Select(row => RowFor(row, row.OnBattery ? 0xE83F : 0xE945, row.OnBattery ? "Str_Pc_OnBattery" : "Str_Tray_PluggedIn"))]));
             }
         }
 
@@ -85,7 +85,7 @@ namespace KillerShell.Tools
         {
             var box = Box<uint>(row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"), value => Change(settings => settings.Set(row.Time, row.OnBattery, value)));
             var line = Set(glyph, name, box);
-            // With a battery many rows have the same name, so the card's is read out too.
+            // With a battery many rows have the same name, so the heading is read out too.
             if (name != Look(row.Time).Name) box.SetResourceReference(AutomationProperties.HelpTextProperty, Look(row.Time).Name);
             _boxes[(row.Time, row.OnBattery)] = (line, box);
             return line;

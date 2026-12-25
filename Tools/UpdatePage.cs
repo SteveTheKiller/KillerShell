@@ -19,7 +19,8 @@ namespace KillerShell.Tools
 
         private readonly PcRow _status, _policy, _hours;
         private readonly Button _check, _all;
-        private readonly StackPanel _wanted = new(), _optional = new(), _past = new(), _wantedPart, _optionalPart, _pastPart;
+        private readonly StackPanel _wanted = new(), _optional = new(), _past = new();
+        private readonly Controls.FoldSection _wantedPart, _optionalPart, _pastPart;
         private readonly Border _restartCard;
         private readonly CheckBox _products;
         private readonly Dictionary<string, (PcRow Row, string Kind)> _rows = new(StringComparer.OrdinalIgnoreCase);
@@ -44,9 +45,9 @@ namespace KillerShell.Tools
                 Action("RestartForUpdates", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })), "Str_Pc_RestartNeeded"));
 
             _all = Action("InstallAll", "Str_Pc_InstallAll", 0xE896, () => Install([.. (_found ?? []).Where(update => !update.Optional).Select(update => update.Id)], _all!));
-            _wantedPart = Part(Title("Str_Pc_Available", _all), Card(_wanted));
-            _optionalPart = Part(Title("Str_Pc_OptionalUpdates"), Card(_optional));
-            _pastPart = Part(Title("Str_Pc_UpdateHistory"), Card(_past));
+            _wantedPart = Section("Str_Pc_Available", _all, _wanted);
+            _optionalPart = Section("Str_Pc_OptionalUpdates", _optional);
+            _pastPart = Section("Str_Pc_UpdateHistory", _past);
 
             _hours = Named(new PcRow(0xE823), "Str_Pc_ActiveHours");
             _products = SwitchRow("OtherProducts", "Str_Pc_OtherProducts", on => Change(store => store.SetOtherProducts(on)));

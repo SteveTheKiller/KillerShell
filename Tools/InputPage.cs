@@ -25,7 +25,7 @@ namespace KillerShell.Tools
     {
         private readonly Slider _speed, _lines, _padSpeed;
         private readonly CheckBox _swap, _tap, _twoFinger, _natural, _withMouse;
-        private readonly StackPanel _padCard;
+        private readonly Controls.FoldSection _padCard;
         private readonly TouchpadDraft _pad = new();
 
         internal MousePage()
@@ -39,8 +39,8 @@ namespace KillerShell.Tools
             _natural = SwitchRow("NaturalScrolling", "Str_Pc_NaturalScroll", on => Pad(pad => pad with { Natural = on }));
             _withMouse = SwitchRow("TouchpadWithMouse", "Str_Pc_PadWithMouse", on => Pad(pad => pad with { WithMouse = on }));
 
-            _padCard = Stack(Title("Str_Pc_Touchpad"), Card(Set(0xE815, "Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse));
-            Children.Add(Stack(Title("Str_Pc_Mouse"), Card(Set(0xE8B0, "Str_Pc_PointerSpeed", _speed), Set(0xE8CB, "Str_Pc_ScrollLines", _lines), _swap), _padCard));
+            _padCard = Section("Str_Pc_Touchpad", Set(0xE815, "Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse);
+            Children.Add(Stack(Section("Str_Pc_Mouse", Set(0xE8B0, "Str_Pc_PointerSpeed", _speed), Set(0xE8CB, "Str_Pc_ScrollLines", _lines), _swap), _padCard));
         }
 
         internal override string Id => "mouse";

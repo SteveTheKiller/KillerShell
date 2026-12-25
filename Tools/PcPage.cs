@@ -409,33 +409,22 @@ namespace KillerShell.Tools
         /// room under it.</summary>
         internal static Border Around(FrameworkElement body) => new() { Margin = new Thickness(9, 0, 9, 12), Child = body };
 
-        /// <summary>The title over a group, with the button for all that is in it at the far end.</summary>
-        protected static DockPanel Title(string key, Button? all = null)
-        {
-            var title = new DockPanel { Margin = new Thickness(8, 0, 9, 4) };
-            if (all != null)
-            {
-                DockPanel.SetDock(all, Dock.Right);
-                title.Children.Add(all);
-            }
-            var words = TitleWords();
-            words.SetResourceReference(TextBlock.TextProperty, key);
-            title.Children.Add(words);
-            return title;
-        }
+        /// <summary>A group under a heading that folds it, with the button for all that is in it at the far end.</summary>
+        protected static Controls.FoldSection Section(string key, Button? all, params UIElement[] rows) => new(key, Card(rows), end: all);
 
-        /// <summary>The same for a name someone gave, such as a group's.</summary>
+        protected static Controls.FoldSection Section(string key, params UIElement[] rows) => new(key, Card(rows));
+
+        /// <summary>The same for rows that belong to one thing, with that thing's glyph.</summary>
+        protected static Controls.FoldSection Section(int glyph, string key, params UIElement[] rows) => new(key, Card(rows), glyph);
+
+        /// <summary>The title over a group, by a name someone gave it.</summary>
         protected static TextBlock TitleFor(string name)
         {
-            var words = TitleWords();
-            words.Text = BidiText.Isolate(name);
-            words.Margin = new Thickness(1, 8, 12, 4);
-            return words;
-        }
-
-        private static TextBlock TitleWords()
-        {
-            var words = new TextBlock { FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 0, 12, 0) };
+            var words = new TextBlock
+            {
+                Text = BidiText.Isolate(name), FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap,
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 8, 12, 4),
+            };
             words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             return words;
         }

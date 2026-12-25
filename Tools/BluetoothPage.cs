@@ -15,7 +15,8 @@ namespace KillerShell.Tools
         internal static Func<IBluetoothStore> Store { get; set; } = () => new WindowsBluetooth();
 
         private readonly CheckBox _on;
-        private readonly StackPanel _paired = new(), _nearby = new(), _around = new();
+        private readonly StackPanel _paired = new(), _nearby = new();
+        private readonly Controls.FoldSection _around;
         private readonly Border _card, _nearbyCard;
         private readonly PcRow _noRadio;
         private readonly TextBlock _note = Note("Str_Pc_LookingForDevices");
@@ -34,7 +35,7 @@ namespace KillerShell.Tools
             _note.Margin = new Thickness(1, 0, 0, 0);
             AutomationProperties.SetAutomationId(_note, "BluetoothNearby");
             foreach (var hidden in new UIElement[] { _noRadio, _note, _nearbyCard }) hidden.Visibility = Visibility.Collapsed;
-            foreach (var part in new UIElement[] { Title("Str_Pc_Nearby", _look), _note, _nearbyCard }) _around.Children.Add(part);
+            _around = new Controls.FoldSection("Str_Pc_Nearby", Stack(_note, _nearbyCard), end: _look);
             Children.Add(new StackPanel { Children = { _card, _noRadio, _around } });
         }
 
@@ -48,6 +49,7 @@ namespace KillerShell.Tools
         private void Look()
         {
             _looked = true;
+            _around.IsOpen = true;   // what it finds shows there
             BusyUntilDone(_look);
             Tell("Str_Pc_LookingForDevices");
             Say(_note.Text);

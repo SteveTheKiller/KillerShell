@@ -14,7 +14,8 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>A picture of every page of Settings over a made-up PC, without a window. KILLERSHELL_UI_LOOK says which look, as in
-/// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and "usual", "whole" for a page that scrolls drawn whole, or the window's height.</summary>
+/// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and "usual", "whole" for a page that scrolls drawn whole, or the window's height.
+/// KILLERSHELL_UI_FOLD has the keys of folded headings with commas between, and KILLERSHELL_UI_SCROLL how far the page is scrolled.</summary>
 public sealed class SettingsSheetTests
 {
     [EvidenceFact]
@@ -33,6 +34,7 @@ public static class SettingsSheetScenario
         try
         {
             LayoutDirection.Install();
+            ThemeManager.GetSetting = name => name == "SettingsFolded" ? Environment.GetEnvironmentVariable("KILLERSHELL_UI_FOLD") : null;
             ThemeManager.LoadDict(theme, Accent.Blue);
             LocaleManager.Apply((Locale)Enum.Parse(typeof(Locale), wanted[1]));
             ThemeManager.LoadDict(theme, Accent.Blue);   // a new language loads the current theme again
@@ -61,6 +63,11 @@ public static class SettingsSheetScenario
                 if (wanted[3] == "usual") look.Dialog.OpenTall(1032);   // as on a screen of 1920x1080
                 if (wanted[3] == "whole") look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
                 look.Settle(150);
+                if (double.TryParse(Environment.GetEnvironmentVariable("KILLERSHELL_UI_SCROLL"), NumberStyles.None, CultureInfo.InvariantCulture, out double down))
+                {
+                    look.Dialog.Settings.View.ScrollToVerticalOffset(down);
+                    look.Settle(150);
+                }
                 Views.Save((FrameworkElement)look.Dialog.Content, $"{entry.Parts[0]}{(other ? "-other" : "")}-{string.Join("-", wanted.Take(3))}".ToLowerInvariant(), scale);
                 look.Close();
             }

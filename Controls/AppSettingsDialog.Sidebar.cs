@@ -56,7 +56,7 @@ namespace KillerShell.Controls
                     tab.SetResourceReference(AutomationProperties.NameProperty, entry.NameKey);
                     AutomationProperties.SetAutomationId(tab, "Settings:" + entry.Parts[0]);
                     SetTabGlyph(tab, ((char)entry.Glyph).ToString());
-                    tab.Checked += (_, _) => { if (Settings.Entry != entry) Settings.Open(entry.Parts[0]); };
+                    tab.Checked += (_, _) => { if (Settings.Entry != entry) Settings.Open(entry.Parts[0], unfold: false); };
                     SettingsTabs.Children.Add(tab);
                     _tabs[entry] = tab;
                     above = tab;
@@ -131,7 +131,7 @@ namespace KillerShell.Controls
         internal void Open(string id, string first = "general")
         {
             Settings.Open(id);
-            if (Settings.Entry == null) Settings.Open(first);
+            if (Settings.Entry == null) Settings.Open(first, unfold: false);
         }
 
         // The first tab stands at the page's top edge. While it is open there, the page has no corner beside it.
