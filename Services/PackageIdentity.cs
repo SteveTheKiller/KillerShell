@@ -5,6 +5,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Win32;
 
 namespace KillerShell.Services
 {
@@ -110,8 +111,20 @@ namespace KillerShell.Services
         internal static void RemoveAfterExit(Process? other = null)
         {
             int own = Process.GetCurrentProcess().Id;
-            Start(AfterExit("Get-AppxPackage -Name " + Quote(PackageName) + " | Remove-AppxPackage -ErrorAction SilentlyContinue",
-                other == null ? [own] : [own, other.Id]));
+            // Opened, never created: an uninstall for one user has deleted them by now.
+            RegistryKey? settings = null;
+            try { settings = Registry.CurrentUser.OpenSubKey(App.RegKey, writable: true); }
+            catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException or IOException) { }
+            using (settings) Remove(other == null ? [own] : [own, other.Id], settings, script => Start(script)?.Dispose());
+        }
+
+        /// <summary>The removal itself, once <paramref name="processes"/> have closed. An uninstall for all users keeps this
+        /// user's settings, and the note in them has to go, or the same version installed again would not register.</summary>
+        internal static void Remove(int[] processes, RegistryKey? settings, Action<string> run)
+        {
+            try { settings?.DeleteValue(RegisteredSetting, throwOnMissingValue: false); }
+            catch (Exception error) when (error is System.Security.SecurityException or UnauthorizedAccessException or IOException) { }
+            run(AfterExit("Get-AppxPackage -Name " + Quote(PackageName) + " | Remove-AppxPackage -ErrorAction SilentlyContinue", processes));
         }
 
         /// <summary>A script that runs <paramref name="step"/> once all of these processes have closed.</summary>
