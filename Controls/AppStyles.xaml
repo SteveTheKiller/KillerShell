@@ -57,7 +57,7 @@
     <!-- Toolbar button, KillerPDF's toolbar look: no face and no outline at rest, so a bar reads as its icons. Hover
          fills it and brings the chip's edge back, and a button that is on (Tag="on") keeps the selection face with the
          edge. Every tab's bar takes it: the folder bar's right side, the terminal and editor bars and the tool tabs'
-         bars (Steve, 2026-11-28). SurfaceButton stays the outlined chip for dialogs and cards. 98SE keeps its flat-
+         bars. SurfaceButton stays the outlined chip for dialogs and cards. 98SE keeps its flat-
          then-raised Win98 bevel through the same ToolBevel tokens SurfaceButton uses. -->
     <Style x:Key="BarButton" TargetType="Button">
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>

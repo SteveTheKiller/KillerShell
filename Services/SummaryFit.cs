@@ -4,7 +4,7 @@ namespace KillerShell.Services
 {
     /// <summary>
     /// How a Performance summary box's top line gives way when the box gets narrow. The icon keeps
-    /// its full size, so every box's icon matches (Steve, 2026-11-28: Network's came out smaller).
+    /// its full size, so every box's icon matches. Network's came out smaller before.
     /// The number shrinks beside it instead, down to ValueBesideIcon, and past that the icon goes
     /// and the number takes the room back. The number is what the box is for, so it is never cut
     /// off while there is any size left to give.
@@ -13,7 +13,7 @@ namespace KillerShell.Services
     {
         internal const double IconLargest = 28;
         internal const double IconGap = 8;
-        internal const double ValueLargest = 26;   // was 20, before the name moved to the box's corner (Steve, 2026-11-28)
+        internal const double ValueLargest = 26;   // was 20, before the name moved to the box's corner
         internal const double ValueBesideIcon = 16; // the smallest the number goes to keep the icon
         internal const double ValueSmallest = 11;
         /// <summary>The unit ("%", "KB/s") beside the number, as a share of the number's size.</summary>

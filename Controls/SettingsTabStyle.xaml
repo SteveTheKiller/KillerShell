@@ -133,7 +133,7 @@
             </Setter>
         </Style>
 
-        <!-- The same tab down the left side of the page (Steve 2026-12-16). The open tab is the page's own face and ink,
+        <!-- The same tab down the left side of the page. The open tab is the page's own face and ink,
              rounded on the left and open on the right where it runs into the page over the page's left line, with a curve
              above and below carrying its outline into that line, as the top tab's foot does. Its title has the top tab's
              fading line under it. Closed tabs are see-through with a divider above, fading out to the left. Drawn upright,

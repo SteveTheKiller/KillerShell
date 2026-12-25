@@ -299,7 +299,7 @@ public static class PerformanceScrollShadowScenario
 }
 
 /// <summary>
-/// Steve 2026-11-22: the Performance page never scrolls sideways. It first held a minimum width;
+/// The Performance page never scrolls sideways. It first held a minimum width;
 /// since 8699069 it wraps to whatever room the pane gives it instead, so it always fits its slot.
 /// </summary>
 public static class PerformanceMinimumWidthScenario

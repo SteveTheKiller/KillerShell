@@ -104,8 +104,8 @@
                    band is a sibling of the pane, not a child. It sits ABOVE the band (ZIndex 30
                    over the band's 20) so the tab's icon and title darken with the rows above them,
                    and the list's own 28px cue steps aside while it shows so the two never stack.
-                   Taking it out left bottom-tab lists with no shadow at all, which Steve wants
-                   kept. Hidden when the list is scrolled to its end, when the status bar or a
+                   Without it a list over bottom tabs has no shadow at all.
+                   Hidden when the list is scrolled to its end, when the status bar or a
                    details panel sits between the list and the band, and whenever the tabs are on
                    top, where the list's own cue draws it. -->
               <Border x:Name="TabScrollShadow" Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="30"
@@ -440,7 +440,7 @@
                                                 BorderThickness="{DynamicResource TabActiveInnerBevelThickness}"
                                                 SnapsToDevicePixels="True" Visibility="Collapsed"/>
                                         <!-- The Win98 tab edge, drawn line by line as Windows 98 draws it
-                                             (Steve's Win98 SE screenshot): white over #dfdfdf along the top,
+                                             (from a Win98 SE screenshot): white over #dfdfdf along the top,
                                              white then #dfdfdf down the left, #808080 then black down the
                                              right. The top corners are cut: both top rows stop two columns in
                                              from each side, a white pixel joins the left side to them and a
@@ -985,7 +985,7 @@
                       Margin="{DynamicResource BarPadding}">
                     <Grid.RowDefinitions>
                         <!-- 33: the 24px buttons sit 4px from the top, 4px from the 1px underline and 4px from each
-                             side (Steve, 2026-11-27). The shell and editor bars below match it, so content starts at one
+                             side. The shell and editor bars below match it, so content starts at one
                              height on every tab. -->
                         <RowDefinition Height="Auto" MinHeight="33"/>
                         <RowDefinition Height="Auto"/>
@@ -1843,7 +1843,7 @@
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_TermNew}" Click="TermNew_Click"/>
                                     <!-- 2px off New, as Undo and Redo sit apart in the editor bar: the pair reads as one
-                                         control without the two faces touching (Steve, 2026-11-27). -->
+                                         control without the two faces touching. -->
                                     <Button Content="&#xE70D;" Width="18" Height="24" Padding="0" Margin="2,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="10" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_Term_Profiles}" Click="TermProfiles_Click"/>

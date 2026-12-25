@@ -133,7 +133,7 @@ public static class WhatsNewCardScenario
             Rect mr = Bounds(mine, window), tr = Bounds(theirs, window);
             Vector d = (mr.TopLeft - h.TopLeft) - (tr.TopLeft - t.TopLeft);
             Log.AppendLine($"  {name}: card {mr.Left - h.Left:0.##},{mr.Top - h.Top:0.##} {mr.Width:0.##}x{mr.Height:0.##}; title bar {tr.Left - t.Left:0.##},{tr.Top - t.Top:0.##} {tr.Width:0.##}x{tr.Height:0.##}");
-            // The wordmark drops below the title bar's height, so only its X is the title bar's (Steve, 2026-11-28).
+            // The wordmark drops below the title bar's height, so only its X is the title bar's.
             if (Math.Abs(d.X) > 0.5 || (name == "icon" && Math.Abs(d.Y) > 0.5)) Failures.Add($"{when}: the card's {name} sits {d.X:0.#},{d.Y:0.#} off the title bar's.");
             if (Math.Abs(mr.Width - tr.Width) > 0.5 || Math.Abs(mr.Height - tr.Height) > 0.5)
                 Failures.Add($"{when}: the card's {name} is {mr.Width:0.#}x{mr.Height:0.#}, the title bar's {tr.Width:0.#}x{tr.Height:0.#}.");

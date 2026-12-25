@@ -114,7 +114,7 @@ namespace KillerShell.Editing
             double scale = new double[] { 1.1, 1, 0.95, 0.9, 0.85 }[DensityLevel];
             FontSize = Math.Max(EditorOptions.FontMin, EditorOptions.FontSize * scale);
             double inset = new double[] { 8, 4, 3, 2, 1 }[DensityLevel];
-            // Left only: the text runs to the pane's right edge (Steve, 2026-11-29).
+            // Left only: the text runs to the pane's right edge.
             Padding = new Thickness(inset, 0, 0, 0);
         }
 
@@ -692,11 +692,11 @@ namespace KillerShell.Editing
                 viewer.SetResourceReference(StyleProperty, "ShadowScrollViewer");
                 viewer.Resources["ScrollLeftCueBrush"] = Brushes.Transparent;
                 // The thumb sits 2px off the pane edge, the edge its 2,2 hover already reaches, instead of
-                // the shared 4 (Steve, 2026-11-29: "too far from the edge"). Still 4 wide at rest.
+                // the shared 4, which is too far in here. Still 4 wide at rest.
                 if (TryFindResource("ScrollThumbMargin") is Thickness thumb && thumb.Right > 2)
                     viewer.Resources["ScrollThumbMargin"] = new Thickness(thumb.Left + thumb.Right - 2, thumb.Top, 2, thumb.Bottom);
                 // The vertical bar floats over the text too, the way the horizontal one already does, so the
-                // text runs to the pane's right edge instead of stopping at a strip kept for the bar (Steve, 2026-11-29).
+                // text runs to the pane's right edge instead of stopping at a strip kept for the bar.
                 viewer.ApplyTemplate();
                 if (viewer.Template?.FindName("ViewportFadeHost", viewer) is FrameworkElement host)
                     System.Windows.Controls.Grid.SetColumnSpan(host, 2);

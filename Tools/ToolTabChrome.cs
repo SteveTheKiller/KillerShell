@@ -41,7 +41,7 @@ namespace KillerShell.Tools
             var face = new Border();
             face.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
             // The face is the folder LocationRow's: the menu tier (ToolBarBrush), with its window-pinned stretch of the
-            // ink on Trash Polka, so the bar is never the one flat gray strip on an inked tab (Steve, 2026-11-28).
+            // ink on Trash Polka, so the bar is never the one flat gray strip on an inked tab.
             Controls.ThemeMotif.SetBaseBrush(face, "ToolBarBrush");
             Controls.ThemeMotif.SetMotifBrush(face, "MenuBackgroundBrush");
             Controls.ThemeMotif.SetPart(face, Controls.MotifPart.Window);
@@ -65,8 +65,8 @@ namespace KillerShell.Tools
 
         /// <summary>
         /// The bar keeps 4px on three sides, as the folder LocationRow does, and drops it on the side facing the
-        /// table: the header band is the same face, so that gap read as padding above the header (Steve, 2026-11-28).
-        /// Bottom bars flip it. Every toolbar is 4 (Steve, 2026-11-29).
+        /// table: the header band is the same face, so that gap read as padding above the header.
+        /// Bottom bars flip it. Every toolbar is 4.
         /// </summary>
         private static void FitBarMargin(DependencyObject host, bool bottom)
         {
@@ -80,7 +80,7 @@ namespace KillerShell.Tools
 
         /// <summary>
         /// A bar that sits over a side list as well as a table keeps its face below the box on the side facing the
-        /// content too, so the list starts that far under the box (Registry, Steve 2026-11-29).
+        /// content too, so the list starts that far under the box (Registry).
         /// </summary>
         internal static void SetBarFoot(Grid barHost, double foot)
         {
@@ -92,8 +92,8 @@ namespace KillerShell.Tools
             "HeaderFillet", typeof(System.Action), typeof(ToolTabChrome), new PropertyMetadata(null));
 
         /// <summary>
-        /// The curve where a table's header band leaves the bar above it, the way a tab's foot curves into its page
-        /// (Steve, 2026-11-29). Same face as the bar: solid backing, the window-pinned ink and grain, clipped to a
+        /// The curve where a table's header band leaves the bar above it, the way a tab's foot curves into its page.
+        /// Same face as the bar: solid backing, the window-pinned ink and grain, clipped to a
         /// quarter round cut out of a square at the tab's corner radius. It sits just left of the table host's top
         /// edge, so add it to that host. Shown only while the bar is on top; a flat theme's radius of 0 draws nothing.
         /// </summary>
@@ -148,8 +148,8 @@ namespace KillerShell.Tools
         }
 
         /// <summary>
-        /// Tabs along the bottom take the tool's bars down with them, so the active tab still joins its bar (Steve,
-        /// 2026-11-27). The bar rows go last in reverse order, the main bar against the tabs and the find bar above it,
+        /// Tabs along the bottom take the tool's bars down with them, so the active tab still joins its bar.
+        /// The bar rows go last in reverse order, the main bar against the tabs and the find bar above it,
         /// and every other row moves up by as many. A layer spanning every row, the grain, stays where it is.
         /// </summary>
         internal static void PlaceBars(Grid root, bool bottom)
@@ -179,7 +179,7 @@ namespace KillerShell.Tools
 
         /// <summary>Trash Polka: the tool tab's PaneBrush root shows its window-pinned stretch of the ink at the
         /// screen strength (ThemeMotif.Screen), under the tables' translucent rows. Other themes keep the plain
-        /// pane. Processes, Services, Events, Registry and Storage all take it (Steve 2026-11-21).</summary>
+        /// pane. Processes, Services, Events, Registry and Storage all take it.</summary>
         internal static void Ink(FrameworkElement root)
         {
             Controls.ThemeMotif.SetBaseBrush(root, "PaneBrush");
@@ -258,7 +258,7 @@ namespace KillerShell.Tools
             // their stripes never sit on the edge where a bottom tab row joins the page; the inked page meets it.
             table.SetResourceReference(FrameworkElement.MarginProperty, "ToolTableInset");
             // The kit's table template: the horizontal bar floats over the rows instead of reserving a strip along
-            // the foot, and edge shadows mark more rows or columns past each side (Steve, 2026-11-28).
+            // the foot, and edge shadows mark more rows or columns past each side.
             table.SetResourceReference(Control.TemplateProperty, "ShadowDataGridTemplate");
             // The column headers are clear, so the band below paints the whole header row, grain included.
             var headerStyle = new Style(typeof(DataGridColumnHeader), table.ColumnHeaderStyle);
@@ -279,7 +279,7 @@ namespace KillerShell.Tools
             band.SetBinding(FrameworkElement.HeightProperty,
                 new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });
             // The header row is the bar's own face: PaneBrush, and the menu tier's window-pinned ink on Trash Polka,
-            // so the bar, the active tab and the column header read as one band (Steve, 2026-11-27). It was
+            // so the bar, the active tab and the column header read as one band. It was
             // TableHeaderBrush, a second shade that sat between the bar and the rows like a stray strip.
             band.SetResourceReference(Border.BackgroundProperty, "ToolBarBrush");
             Controls.ThemeMotif.SetBaseBrush(band, "ToolBarBrush");
@@ -287,7 +287,7 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetPart(band, Controls.MotifPart.Window);
             band.SetResourceReference(Border.BorderBrushProperty, "HeaderLineBrush");
             // The bar's solid backing goes under the band too. Without it the ink sat over the well, so the page's
-            // artwork showed through the header and it read as a different face from the bar (Steve, 2026-11-29).
+            // artwork showed through the header and it read as a different face from the bar.
             var backing = new ToolFaceBacking { VerticalAlignment = VerticalAlignment.Top };
             backing.SetBinding(FrameworkElement.HeightProperty,
                 new Binding(nameof(DataGrid.ColumnHeaderHeight)) { Source = table });

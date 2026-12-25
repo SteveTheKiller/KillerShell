@@ -219,7 +219,7 @@ namespace KillerShell.Controls
             var lists = rowPerGroup ? groups.Select(g => g.ToList()).Where(g => g.Count > 0).ToList()
                 : tiles.Count > 0 ? [tiles] : new List<List<CardTile>>();
             var strip = CardBuilder.TileGroups(card, Loc("Str_Card_Actions"), lists, edit, TileColumns);
-            // A rule between the card's title and its tiles (Steve, 2026-11-28), drawn only when something sits above
+            // A rule between the card's title and its tiles, drawn only when something sits above
             // the tiles: a card that is all tiles gets no line along its top edge, and a separator already is one.
             var ruled = new RuledStrip { Child = strip };
             ruled.SetResourceReference(Border.BorderBrushProperty, "MenuBorderBrush");
@@ -258,7 +258,7 @@ namespace KillerShell.Controls
 
         // The tile block's border, which settles whether it draws the title rule just before it measures itself.
         // The rule is a 1px line in the border brush across the top of the padding, faded at both ends through
-        // the kit's DividerFade like every other card divider (Steve 2026-11-28).
+        // the kit's DividerFade like every other card divider.
         private sealed class RuledStrip : Border
         {
             private bool _ruled;

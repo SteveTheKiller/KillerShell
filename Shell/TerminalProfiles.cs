@@ -27,7 +27,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// The rail terminal button's right-click card, a tile card like the app's others (Steve, 2026-11-28): a tile
+        /// The rail terminal button's right-click card, a tile card like the app's others: a tile
         /// per shown profile, the two elevated shells, the PowerShell profile list and the profile manager.
         /// </summary>
         internal void FillTerminalRailCard(ContextMenu menu)

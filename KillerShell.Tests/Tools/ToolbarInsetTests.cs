@@ -17,7 +17,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>
 /// Every tab's toolbar holds its controls 4px from the bar's top, left and right edges, as the folder bar
-/// does (Steve, 2026-11-29). Measured on the laid-out controls, not read from the source's numbers.
+/// does. Measured on the laid-out controls, not read from the source's numbers.
 /// </summary>
 [Collection(NativeAccessibilityCollection.Name)]
 [Trait("Category", "Window")]

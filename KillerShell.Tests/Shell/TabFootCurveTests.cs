@@ -16,7 +16,7 @@ public sealed class TabFootCurveTests
     [Fact]
     public void TheSideStopsWhereTheFootsCurveStartsAtEveryAppSize() => OnSta(() =>
     {
-        // Steve 2026-11-27: off 100% the outline's straight side ran on down past the row where the foot's curve
+        // Off 100% the outline's straight side ran on down past the row where the foot's curve
         // leaves it, a straight line beside the curve. The side ends where the curve starts, which carries it on.
         var bitmap = Render(new Thickness(0));
         Color At(int x, int y)
@@ -42,7 +42,7 @@ public sealed class TabFootCurveTests
     [Fact]
     public void BelowTheCurvesStartTheSideIsTheFaceWithNoSeamOffAWholePixel() => OnSta(() =>
     {
-        // Steve 2026-11-27: the side column and the stretch beside it were filled apart. Where they met mid-pixel the
+        // The side column and the stretch beside it were filled apart. Where they met mid-pixel the
         // strip showed through, a dark line straight down beside the curve. Nudged half a device pixel at 125%, the
         // right side column ends on device 250.5, so that pixel is half side column and half beside it.
         var bitmap = Render(new Thickness(0.4, 0, 0, 0));

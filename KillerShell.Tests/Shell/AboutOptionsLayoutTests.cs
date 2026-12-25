@@ -6,8 +6,8 @@ using Xunit;
 
 namespace KillerShell.Tests.Shell
 {
-    // The About card used to carry the app's settings and Clear all Data. They moved to the App Settings window
-    // (Steve 2026-11-27), so the card keeps the version, publisher and update check, and the theme menu no longer
+    // The About card used to carry the app's settings and Clear all Data. They moved to the App Settings window,
+    // so the card keeps the version, publisher and update check, and the theme menu no longer
     // has an Associations row. AppSettingsLayoutTests covers where they went.
     public sealed class AboutOptionsLayoutTests
     {

@@ -53,10 +53,10 @@ namespace KillerShell.Tools
         /// <summary>
         /// The summary icons show together or not at all. SummaryFit keeps each icon at full size and
         /// shrinks the number beside it, so a box only drops its icon in a very narrow strip, and then
-        /// every box drops it rather than one box standing out (Steve, 2026-11-28).
+        /// every box drops it rather than one box standing out.
         /// A box's own size never depends on the shared one, so the smallest settles in one pass.
         /// The numbers share the same way: every box shows the smallest size any box needs, so the
-        /// strip's numbers are one size (Steve, 2026-11-29: Network's came out smaller than the rest).
+        /// strip's numbers are one size. Network's came out smaller than the rest before.
         /// </summary>
         private sealed class SummaryIconGroup
         {
@@ -100,7 +100,7 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         //  SHELLS  -  built with the control, filled once the hardware is known
         // ═══════════════════════════════════════════════════════════
-        // The cards' gaps, the same on every theme 98SE included (Steve 2026-11-28): 2 around each card, so
+        // The cards' gaps, the same on every theme 98SE included: 2 around each card, so
         // 4 between neighbors, and 6 more inside the page so 8 at its edges. They are this page's own, so
         // they live here instead of in the shared theme files, whose 98SE cells elsewhere stay flush.
         internal static readonly Thickness CardMargin = new(2);
@@ -254,7 +254,7 @@ namespace KillerShell.Tools
             trace.Host.Margin = new Thickness(0, 4, 0, 0);
 
             // The trace runs to the box's left, right and bottom edges, and the name sits 4px from the top-left
-            // corner, which gives the number room to be larger (Steve, 2026-11-28). The icon keeps its old spot
+            // corner, which gives the number room to be larger. The icon keeps its old spot
             // (SummaryHeader.IconInset).
             header.Margin = new Thickness(4, 4, 4, 0);
             // The strip's boxes share the tallest one's height, so the trace is docked to the box's
@@ -319,7 +319,7 @@ namespace KillerShell.Tools
         private sealed class SummaryHeader : Panel
         {
             private readonly TextBlock _label, _value;
-            // The number at the box's size and its unit smaller beside it (Steve, 2026-11-29).
+            // The number at the box's size and its unit smaller beside it.
             private readonly System.Windows.Documents.Run _number = new("-"), _unit = new();
             private readonly StackPanel _reading = new();
             private readonly FrameworkElement _icon;

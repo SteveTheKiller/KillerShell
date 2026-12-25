@@ -153,7 +153,7 @@
                       Margin="0,-18,0,-22" Visibility="{DynamicResource WordmarkVisibility}"
                       Cursor="Hand" ToolTip="{DynamicResource Str_TT_AppSize}" Background="Transparent"
                       MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown">
-                    <!-- 2px above KillerPDF's -5: KillerShell's wordmark read low in its bar (Steve, 2026-11-27). -->
+                    <!-- 2px above KillerPDF's -5: KillerShell's wordmark read low in its bar. -->
                     <Grid.RenderTransform><TranslateTransform Y="-7"/></Grid.RenderTransform>
                     <!-- Sizes come from the shared theme resources, with smaller text
                          on a flat theme whose caption bar is far shorter. WordmarkEmbossOpacity is
@@ -526,8 +526,8 @@
                 <!-- FAVORITES SLIDE-UP (Bookmarks.cs). Height animates 0 -> open so it rises
                      out of the sidebar's bottom edge, the way KillerNotes' Killculator does.
                      No header and no close button by design: the rail star is the handle and
-                     the rows are the whole content. No separator line either: Steve had the
-                     top hairline removed (2026-11-22), so the drawer flows straight out of the
+                     the rows are the whole content. No separator line at the top either, so
+                     the drawer flows straight out of the
                      tree. Bookmarks.cs reads BorderThickness live, so its height math follows. -->
                 <Border x:Name="BookmarksPanel" Grid.Row="1" Height="0" Visibility="Collapsed"
                         ClipToBounds="True" AllowDrop="True"
@@ -707,7 +707,7 @@
                             <!-- Transparent, not empty: a Border with no Background is not
                                  hit-testable, so the grip would be invisible AND unusable. -->
                             <Border x:Name="grip" Background="Transparent">
-                                <!-- Its ends fade out the way KillerPDF's sidebar grip does (Steve, 2026-11-27),
+                                <!-- Its ends fade out the way KillerPDF's sidebar grip does,
                                      so the line tapers off instead of stopping square at the pane's edges. -->
                                 <Rectangle x:Name="hint" Width="1" HorizontalAlignment="Right"
                                            Fill="{DynamicResource TreeLineBrush}" Opacity="0">
@@ -973,8 +973,8 @@
                                                  Style="{StaticResource ThemeRadio}"
                                                  Checked="ThemeMourningRadio_Checked"/>
 
-                                    <!-- The theme list ends at the divider, then Film Grain, then Fonts
-                                         (Steve 2026-11-28: always in that order). -->
+                                    <!-- The theme list ends at the divider, then Film Grain, then Fonts,
+                                         always in that order. -->
                                     <Border x:Name="ThemeListDivider" Height="1" Margin="0,4,9,4" Opacity="0.18" IsHitTestVisible="False"
                                             Background="{DynamicResource TextBrush}">
                                         <Border.OpacityMask>
@@ -1639,7 +1639,7 @@
                              98SE states extra TOP inset so the wordmark gets breathing room under
                              the caption band. -->
                         <StackPanel Margin="{DynamicResource AboutContentMargin}">
-                        <!-- 8 in from the card's sides with an 18px chin, as KillerPDF's About (Steve 2026-11-29). -->
+                        <!-- 8 in from the card's sides with an 18px chin, as KillerPDF's About. -->
                         <StackPanel Margin="8,10,8,18">
                             <!-- Header: icon left, wordmark (links to the site) + tagline right.
                                  Width is pinned to the info panel below so the tagline wraps
@@ -1847,7 +1847,7 @@
                                                FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="11"
                                                Foreground="{DynamicResource ChromeTextBrush}"
                                                Margin="{DynamicResource TitleTextMargin}"/>
-                                    <!-- 3px under the title bar's -7, so the foot of Killer sits on the box label's line (Steve, 2026-11-28). -->
+                                    <!-- 3px under the title bar's -7, so the foot of Killer sits on the box label's line. -->
                                     <Grid VerticalAlignment="Center" Margin="0,-18,0,-22" Visibility="{DynamicResource WordmarkVisibility}">
                                         <Grid.RenderTransform><TranslateTransform Y="-4"/></Grid.RenderTransform>
                                         <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}"

@@ -33,7 +33,7 @@ namespace KillerShell.Shell
         }
 
         // Plain text in aligned columns (TxtExport.cs), the card's third tile so the two-tile card no longer
-        // sat three tiles wide with an empty slot (Steve, 2026-11-28).
+        // sat three tiles wide with an empty slot.
         private void ExportTxt()
         {
             var tab = _active;

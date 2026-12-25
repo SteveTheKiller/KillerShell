@@ -133,7 +133,7 @@ namespace KillerShell.Tests
                     string[] m = ((string?)row.Attribute("Margin") ?? "").Split(',');
                     if (m.Length == 4 && m[0] == m[2] && double.TryParse(m[0], out double side) && side > 8)
                         wrong.Add($"{file}: a row sits {side} px from the sides");
-                    // The body sits 8 px under the title bar and 8 px above the buttons (Steve 2026-11-28).
+                    // The body sits 8 px under the title bar and 8 px above the buttons.
                     bool body = m.Length == 4 && (string?)row.Attribute("Grid.Row") == "1" && m[0] == m[2];
                     if (body && ((double.TryParse(m[1], out double top) && top > 8) || (double.TryParse(m[3], out double bottom) && bottom > 8)))
                         wrong.Add($"{file}: the body sits {m[1]} px under the title bar and {m[3]} px above the buttons");

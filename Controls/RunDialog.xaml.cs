@@ -12,7 +12,7 @@ using KillerShell.Shell;
 namespace KillerShell
 {
     /// <summary>
-    /// The title bar and menu bar cards' Run tile (Steve, 2026-11-28): Windows' Win+R box in the app's own chrome.
+    /// The title bar and menu bar cards' Run tile: Windows' Win+R box in the app's own chrome.
     /// A program, folder, document or address goes to ShellExecute the same way Run hands it over, so "notepad",
     /// "%temp%", "C:\Windows", "https://killershell.net" and "control printers" all do what they do in Windows.
     /// Enter runs it, Ctrl+Shift+Enter runs it as administrator (Windows' own chord), and Up and Down step through

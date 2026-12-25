@@ -106,7 +106,7 @@ public static class TrashPolkaToolSurfaceScenario
 
         // Past the pane's line (where the pane tucks under the strip) the active tab's face runs on, covering the strip's
         // shadow there. Beside the tab, under its right foot's curve, it has to run on the same way: the shadow showed
-        // there as a dark stub sticking out of the pane's line over the curve (Steve, 2026-11-27, bottom tabs at 125%).
+        // there as a dark stub sticking out of the pane's line over the curve (bottom tabs at 125%).
         string? FootStub(string label, byte[] pixels, int stride, int width, int height, Visual root, double scale)
         {
             var tab = Descendants(pane).OfType<TabSurfaceBorder>()

@@ -547,8 +547,8 @@ namespace KillerShell
             if (_paneFadeMask == null) return;
 
             // Inside a window every kit viewer says "more this way" twice: its template draws the
-            // edge shadow, and the content dissolves into it here, on all four sides (Steve,
-            // 2026-11-28). The bottom stays solid while the list runs on into a bottom tab, whose
+            // edge shadow, and the content dissolves into it here, on all four sides.
+            // The bottom stays solid while the list runs on into a bottom tab, whose
             // face carries the cut-off row and the shadow on through the join.
             if (_paneUsesShadow)
             {
@@ -1078,7 +1078,7 @@ namespace KillerShell
         // THIS pane, not the focused one: the right-click can land on the unfocused pane's bar,
         // and hiding the other pane's bar in response would be exactly the cross-pane bug class
         // the zoom box already had.
-        // The bars' card (Steve, 2026-11-28: it held only Hide menu bar): the bar itself, with F10 (the only way
+        // The bars' card: the bar itself, with F10 (the only way
         // back) under it; the window's layout and settings; and Run, the same prompt as the title bar card's.
         private void BarMenu_Opened(object s, RoutedEventArgs e)
         {

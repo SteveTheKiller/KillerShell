@@ -162,7 +162,7 @@ public static class TrashPolkaSwitchAwayScenario
         window.Opacity = 1;
         window.Topmost = true;
 
-        // As in Steve's shot: Screenshots is the first tab and the one switched away from, the branding folder beside
+        // As in the screenshot of the bug: Screenshots is the first tab and the one switched away from, the branding folder beside
         // it the one switched to, and KillerMCP an inactive tab to compare the outgoing face with.
         var tabs = new Dictionary<string, SearchTab>();
         SearchTab OpenFolder(string name)
@@ -418,7 +418,7 @@ public static class TrashPolkaHiddenBarSeamScenario
         window.SetTabPlacement(bottom, persist: false);
         window.FocusPane(pane);
 
-        // PowerShell on the default skin, as in Steve's shot; the LCD skin's scanlines are the page's own pattern.
+        // PowerShell on the default skin, as in the screenshot of the bug; the LCD skin's scanlines are the page's own pattern.
         window.OpenShell(TerminalProfile.PowerShell(), fixture.Root);
         ShellWindowFixture.PumpUntil(() => pane.Active?.Term != null);
         var terminal = pane.Active!;
@@ -588,7 +588,7 @@ public static class TrashPolkaTabSeamScenario
                 window.FocusPane(otherPane);
             }
 
-            // The pane as people end up with it (Steve's 1.6.2 screenshot): Processes follows Performance over, the
+            // The pane as people end up with it (from a 1.6.2 screenshot): Processes follows Performance over, the
             // folder tab goes back, so the active Performance tab is the FIRST tab, with an inactive one beside it,
             // under a terminal in the first pane.
             var processes = pages.Single(p => p.Name == "processes").Tab;

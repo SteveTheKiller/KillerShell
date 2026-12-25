@@ -14,7 +14,7 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>
-/// The Fonts card follows the dialog rule (Steve, 2026-11-29): content 8px in from the card's sides, top and bottom,
+/// The Fonts card follows the dialog rule: content 8px in from the card's sides, top and bottom,
 /// 8px between groups, 4px between pieces that sit side by side. Measured on the laid-out card.
 /// </summary>
 [Collection(NativeAccessibilityCollection.Name)]

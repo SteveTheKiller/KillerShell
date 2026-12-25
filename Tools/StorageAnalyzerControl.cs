@@ -337,7 +337,7 @@ namespace KillerShell.Tools
 
             // ── Row 3: the storage-info footer ───────────────────
             // The app footer's height and type (MainWindow.xaml FooterRow, StatusText): FooterHeight, Killer Sans at 16
-            // in the footer's text color, so the tab's own status strip reads as the same kind of line (Steve, 2026-11-28).
+            // in the footer's text color, so the tab's own status strip reads as the same kind of line.
             var footer = new Grid { Margin = new Thickness(10, 0, 10, 0) };
             footer.SetResourceReference(HeightProperty, "FooterHeight");
             footer.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
@@ -380,8 +380,8 @@ namespace KillerShell.Tools
         /// <summary>
         /// The map is the file browser's lighter listing surface, and the bar and footer around it take the darker menu
         /// surface the folder bar uses (ToolBarBrush, as the admin tools' bars), so the map reads as the list it
-        /// stands for. Trash Polka had it first (Steve, 2026-11-22); every theme takes it since Steve, 2026-11-28,
-        /// which retired the light PaneBrush frame around a dark MonitorCellBrush map.
+        /// stands for. Every theme takes it, Trash Polka too, in place of the light PaneBrush frame there used to be
+        /// around a dark MonitorCellBrush map.
         /// </summary>
         private void ApplySurfaces()
         {
@@ -1043,7 +1043,7 @@ namespace KillerShell.Tools
                 private readonly StorageAnalyzerControl _o;
                 // Cached as a bitmap: a hover or selection repaints the overlay above, and without the
                 // cache every such repaint made the render thread rasterize the map's 200k+ rectangles
-                // under it again, which showed as a long lag on a click (Steve, 2026-11-28). The cache
+                // under it again, which showed as a long lag on a click. The cache
                 // is rebuilt only when the map itself is invalidated (a zoom, a filter, a resize).
                 // A cache is drawn at the element's own resolution, and the display scale is a transform
                 // above it, so at 110% or 125% a 1x cache would be stretched soft. It renders at the
@@ -1159,7 +1159,7 @@ namespace KillerShell.Tools
                     // color showing instead of a dark hole, then its children fill the whole rect, and
                     // its edge goes on LAST, over the color. The old near-clear fill, 1px inset and
                     // first-drawn outline stacked into dark strips at every nesting level, which read
-                    // as gaps between the tiles (Steve, 2026-11-28).
+                    // as gaps between the tiles.
                     dc.DrawRectangle(FolderSummaryBrush(child), null, r);
                     LayoutAndDraw(dc, child, r, depth + 1);
                     dc.DrawRectangle(null, BorderPen(), r);

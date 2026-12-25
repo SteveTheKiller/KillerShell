@@ -82,9 +82,9 @@
                     </Grid>
                 </Border>
 
-                <!-- Laid out like Windows' own Run box (Steve 2026-11-28): the icon beside the prompt, an
+                <!-- Laid out like Windows' own Run box: the icon beside the prompt, an
                      "Open:" line with the command box and its drop-down of past commands, then OK and
-                     Cancel at the right. Browse... stays at the left (Steve 2026-11-28). -->
+                     Cancel at the right. Browse... stays at the left. -->
                 <Grid Grid.Row="1" Margin="8,8,8,8">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"/>

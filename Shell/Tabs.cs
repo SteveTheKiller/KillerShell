@@ -382,7 +382,7 @@ namespace KillerShell.Shell
 
         /// <summary>The active tab's own corner (TabActiveCornerRadius, FilePane.xaml's IsActive trigger): KillerPDF's
         /// 8 on the rounded themes, 0 on 98SE. It was a literal 3 from before the tabs took the 8, which left the bar's
-        /// top corners nearly square beside the tabs' curves (Steve, 2026-11-28).</summary>
+        /// top corners nearly square beside the tabs' curves.</summary>
         private static double TabRadius => Application.Current?.TryFindResource("TabActiveCornerRadius") is CornerRadius c ? c.TopLeft : 8.0;
 
         /// <summary>

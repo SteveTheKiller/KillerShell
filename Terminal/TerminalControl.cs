@@ -31,7 +31,7 @@ namespace KillerShell.Terminal
     internal sealed partial class TerminalControl : FrameworkElement
     {
         private const double LeftInset = 4;
-        // The first row sat right on the pane's top edge (Steve, 2026-11-27); it gets the same 4px as the left side.
+        // The first row sat right on the pane's top edge; it gets the same 4px as the left side.
         private const double TopInset = 4;
         // Control characters are built from CODEPOINTS, the same convention the MDL2 glyphs
         // elsewhere in this project use. A literal escape byte in a string is invisible in an

@@ -7,7 +7,7 @@ using Xunit;
 namespace KillerShell.Tests.Shell
 {
     // The app's settings live in a normal Settings window, above the Windows ones, opened from the gear under Theme on the rail and with
-    // Ctrl+, (Steve 2026-11-27). AboutOptionsLayoutTests checks that About and the theme menu let them go.
+    // Ctrl+comma. AboutOptionsLayoutTests checks that About and the theme menu let them go.
     public sealed class AppSettingsLayoutTests
     {
         private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
@@ -62,7 +62,7 @@ namespace KillerShell.Tests.Shell
             // What each monitor can have of its own sits together, under the monitor it is for. The rows above it are every bar's.
             Stack(dialog, new[] { "TaskbarTray", "TaskbarGroup", "TaskbarNames", "TaskbarStyle", "TaskbarSameAccent", "TaskbarAccents",
                 null, "TaskbarSameEverywhere", "TaskbarWhichRow", "TaskbarLook", "TaskbarAutoHide" });
-            // The clock has a tab of its own (Steve 2026-12-16): the choices, then the clock as the bar will show it.
+            // The clock has a tab of its own: the choices, then the clock as the bar will show it.
             Stack(dialog, new[] { "ClockRows", "TaskbarClockSeconds" });
             Assert.Equal("ClockPage", (string?)Named(dialog, "TaskbarClockPreview").Parent!.Attribute(XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml")));
             foreach (string clock in new[] { "TaskbarDate", "TaskbarTime", "TaskbarClockStyle", "TaskbarClockFont", "TaskbarClockColor" })
@@ -75,7 +75,7 @@ namespace KillerShell.Tests.Shell
 
             XElement body = Named(dialog, "SettingsBody");
             Assert.Equal("8,6,8,8", (string?)body.Attribute("Margin"));
-            // One column of settings per page beside the tabs down the left (Steve 2026-12-16), never two side by side.
+            // One column of settings per page beside the tabs down the left, never two side by side.
             foreach (string page in new[] { "GeneralPage", "TaskbarPage", "BarLookPage", "ClockPage" })
                 Assert.DoesNotContain(Named(dialog, page).Elements(), e => e.Name.LocalName == "Grid.ColumnDefinitions");
 

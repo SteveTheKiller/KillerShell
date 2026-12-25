@@ -266,7 +266,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// With the tab row along the bottom, every bar moves down with it (Steve, 2026-11-27): the folder location
+        /// With the tab row along the bottom, every bar moves down with it: the folder location
         /// row, the shell and editor bars and the tool tabs' own bars, so the active tab still joins its bar the way
         /// it does on top. The status row and a bottom details panel stay above the bar. The 1px rule under each bar
         /// becomes a rule over it, and the button rows trade their top and bottom gaps to stay 4px off the edges.

@@ -744,15 +744,15 @@ namespace KillerShell.Services
             SetIfAbsent("OverflowCornerRadius", new CornerRadius(4));
             SetIfAbsent("OverflowShadowOpacity", 0.5);
             SetIfAbsent("MonitorTileListMargin", new Thickness(8, 0, 4, 8));
-            // The Performance cards sit 4 apart, tighter than the 8 they keep from the pane's edges
-            // (Steve 2026-11-28): 2 around each card, and 6 more inside the pane's edges
+            // The Performance cards sit 4 apart, tighter than the 8 they keep from the pane's edges:
+            // 2 around each card, and 6 more inside the pane's edges
             // (MonitorStripMargin above the panels, MonitorPanelsPadding around them), so 8 there.
             // 98SE states its own tile margin and a 0 grid, and both performance insets follow its
             // grid so its cells still run to the pane edge.
             bool gridStated = combined.Contains("MonitorGridMargin");
             SetIfAbsent("MonitorTileMargin",     new Thickness(2));
             // The Storage Analyzer map's outer margin. No bottom: the status line under the map is the app
-            // footer's height on its own, and 5px more stood it 29px tall beside a 24px footer (Steve, 2026-11-28).
+            // footer's height on its own, and 5px more stood it 29px tall beside a 24px footer.
             SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 0));
             SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 6, 6, 0));
             SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 0, 6, 6));
@@ -880,7 +880,7 @@ namespace KillerShell.Services
             SetIfAbsent("InputBevel2DarkThickness", combined["PaneBevel2DarkThickness"]);
             SetIfAbsent("ToolTableInset", new Thickness(0));
             // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
-            // tier (Steve, 2026-11-28). 98SE keeps its window-face bars, as its folder bars do (Tiling.cs focus ring).
+            // tier. 98SE keeps its window-face bars, as its folder bars do (Tiling.cs focus ring).
             Mirror("ToolBarBrush", theme == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush");
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);
@@ -946,7 +946,7 @@ namespace KillerShell.Services
             // The tab's outer margin. Default is the literal it replaced; a flat theme opens a 2px
             // gap on the right so both chamfered corners are visible against the band. No top gap: the
             // 3px it had read as dead room between the title bar and the tabs and pushed the page down
-            // with them (Steve, 2026-11-27). 98SE sets its own.
+            // with them. 98SE sets its own.
             SetIfAbsent("TabMargin", new Thickness(0, 0, 0, 1));
             SetIfAbsent("TabActiveMargin", new Thickness(0, 0, 0, 0));
             SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 0, 0, 1));
@@ -1124,7 +1124,7 @@ namespace KillerShell.Services
             SetIfAbsent("DialogCloseHeight", pickerCaption ? bar - 4 : 26.0);
             // Without a caption the bare X sits as far in from the card's right edge as its centre
             // sits below the card's top, the same corner as the overlay cards' X (AboutCloseMargin).
-            // Flush right it sat 2px closer to the side than to the top (Steve 2026-11-26).
+            // Flush right it sat 2px closer to the side than to the top.
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
                 !pickerCaption ? 2 : combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
             // The search panel's rows (MainWindow.xaml SearchPanel). 98SE stands its fields, dropdowns and square
@@ -1256,7 +1256,7 @@ namespace KillerShell.Services
                 combined["AboutCloseHeight"] = flat ? 14.0 : 26.0;
                 // The card X's centre sits 17px below the card's top and 17px in from its right,
                 // where the file picker's and the confirm dialog's X sit on their title rows, so
-                // every window's close lands in the same corner (Steve 2026-11-26: at 6,6 it sat
+                // every window's close lands in the same corner (at 6,6 it sat
                 // 20 and 21 in, and read as randomly placed against the dialogs).
                 combined["AboutCloseMargin"] = flat ? new Thickness(0, 5, 5, 0) : new Thickness(0, 3, 2, 0);
 

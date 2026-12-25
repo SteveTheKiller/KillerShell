@@ -198,7 +198,7 @@ namespace KillerShell.Shell
         internal void NewDocAdmin_Click(object sender, RoutedEventArgs e) => NewDocumentAdmin();
 
         /// <summary>
-        /// The rail pencil's right-click card (Steve, 2026-11-28): a blank document, the admin-save one, and a new
+        /// The rail pencil's right-click card: a blank document, the admin-save one, and a new
         /// text file made in the folder the focused pane is showing and opened straight into the editor.
         /// </summary>
         internal void FillEditorRailCard(System.Windows.Controls.ContextMenu menu)

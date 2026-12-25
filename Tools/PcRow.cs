@@ -13,7 +13,7 @@ namespace KillerShell.Tools
         /// <summary>A row's height with one line and with two, and the room of the glyph or tick box before the words.</summary>
         internal const double Low = 32, High = 44, GlyphRoom = 24;
 
-        /// <summary>The widest a control in a row gets (Steve 2026-12-16: a dropdown holding "1:05 PM" ran 460 wide), unless a
+        /// <summary>The widest a control in a row gets (a dropdown holding "1:05 PM" ran 460 wide before), unless a
         /// dropdown's longest choice needs more, and the narrowest.</summary>
         internal const double ControlMost = 300, ControlLeast = 200;
 

@@ -114,7 +114,7 @@ namespace KillerShell.Tools
 
         /// <summary>From here up the panels go three across. Twice the two-column width, so a
         /// card in three columns is never narrower than it is in two on a 600px page, and a wide
-        /// window stops stretching every graph out to half the screen (Steve, 2026-11-23).</summary>
+        /// window stops stretching every graph out to half the screen.</summary>
         internal const double ThreeColumnWidth = 1200;
 
         /// <summary>How many columns the panels flow down at a page width: one when narrow,
@@ -279,7 +279,7 @@ namespace KillerShell.Tools
                 ? app.TryFindResource("ListPaneBrush") ?? configured : configured;
             // The page itself carries that surface, plain ListPaneBrush under its ink, the way the file
             // list does. A see-through page left the dark window showing whenever its ink had not
-            // painted yet, so the page and the tiles came up the same dark (Steve, 2026-11-22).
+            // painted yet, so the page and the tiles came up the same dark.
             // Part goes first: dropping it hands back the motif's brush before the face is set.
             Controls.ThemeMotif.SetBaseBrush(this, "ListPaneBrush");
             Controls.ThemeMotif.SetPart(this, inked ? Controls.MotifPart.Window : Controls.MotifPart.None);
