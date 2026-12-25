@@ -22,6 +22,26 @@ public sealed class TrayWakeTests
         Assert.False(TrayWake.IsPlainLaunch(["--minimized"]));
     }
 
+    // The icon brings the open window forward. It used to open a second one with a copy of every tab.
+    [Theory]
+    [InlineData(false, false, true, true, "wake show")]     // a window is open
+    [InlineData(false, true, false, true, "wake")]          // it is hidden in the notification area
+    [InlineData(false, false, false, false, "wake show")]   // there is none, so this one starts
+    [InlineData(true, false, true, false, "wake")]          // an administrator launch keeps its own window
+    public void APlainLaunchComesForward(bool elevated, bool hidden, bool open, bool ends, string asked)
+    {
+        var order = new List<string>();
+        Assert.Equal(ends, TrayWake.ComesForward([], elevated, () => { order.Add("wake"); return hidden; }, () => { order.Add("show"); return open; }));
+        Assert.Equal(asked, string.Join(" ", order));
+    }
+
+    [Theory]
+    [InlineData("--new-window")]      // Ctrl+N and New window
+    [InlineData("--no-tray-wake")]    // after an update
+    [InlineData("--minimized")]
+    public void ALaunchWithAJobOfItsOwnOpensItsWindow(string argument)
+        => Assert.False(TrayWake.ComesForward([argument], elevated: false, () => true, () => true));
+
     [Fact]
     public void PicksTheInstanceWhoseWindowsAreAllHidden()
     {

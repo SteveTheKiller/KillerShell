@@ -10,7 +10,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes. On some PCs Windows left it behind the desktop until you clicked where it should be. When anything else hides, moves or covers the taskbar, it puts itself right within a few seconds, and `taskbar.log` in `%LOCALAPPDATA%\KillerShell` says what happened.
-- A file opened from Windows, by a double-click or Open with, opens as a tab in the KillerShell window you already have. It came up in a second window with a copy of all your tabs. So did the folder and terminal entries in Explorer's right-click menu.
+- A file opened from Windows, by a double-click or Open with, opens as a tab in the KillerShell window you already have. It came up in a second window with a copy of all your tabs. So did the folder and terminal entries in Explorer's right-click menu, and the KillerShell icon, which now brings the open window forward.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
 - The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.

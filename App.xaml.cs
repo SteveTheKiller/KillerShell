@@ -302,12 +302,11 @@ namespace KillerShell
             // the tree built before it can be navigated, and a file needs an editor tab.
             AppMainWindow.StartupPaths.AddRange(AppMainWindow.PathsIn(e.Args));
 
-            // The taskbar or Start icon while a KillerShell is hidden in the notification area
-            // (Close to system tray, About card): bring that one back instead of starting a
-            // second copy. Only a launch with no arguments does this; a folder, --new-window,
-            // --cwd, --edit and the Run value's --minimized still open their own window
-            // (Services/TrayWake.cs).
-            if (Services.TrayWake.IsPlainLaunch(e.Args) && Services.TrayWake.TryWakeHiddenInstance())
+            // The taskbar or Start icon while a KillerShell is open, or hidden in the notification
+            // area (Close to system tray, About card): bring that one forward instead of starting a
+            // second copy. Only a launch with no arguments does this; --new-window, --cwd, --edit
+            // and the Run value's --minimized still open their own window (Services/TrayWake.cs).
+            if (Services.TrayWake.ComesForward(e.Args))
             {
                 Shutdown();
                 return;

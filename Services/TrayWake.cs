@@ -15,8 +15,8 @@ namespace KillerShell.Services
     ///
     /// KillerShell has no single-instance channel: Ctrl+N, torn-out documents and elevated windows
     /// are all processes of their own and stay that way, and Explorer's folder verb hands its folder
-    /// to an open window as a tab (FolderToTab.cs). Only a
-    /// launch with no arguments at all looks for a hidden instance. It finds the tray's own
+    /// to an open window as a tab (FolderToTab.cs). Only a launch with no arguments at all looks for a
+    /// hidden instance, and then for an open window to bring forward. It finds the tray's own
     /// message window (CloseToTray names it "&lt;App&gt;TrayIcon"), checks that its process has no
     /// window showing, and delivers the icon's click, which that process answers with
     /// CloseToTray.ShowWindow. An instance that is hung, or elevated where this process is not, does
@@ -41,6 +41,13 @@ namespace KillerShell.Services
         /// <summary>A launch with no arguments: the taskbar or Start icon, or the exe double-clicked.
         /// Anything else is a job of its own and opens its own window.</summary>
         internal static bool IsPlainLaunch(string[] args) => args.Length == 0;
+
+        /// <summary>True when a plain launch brought a KillerShell that is already running to the front, so it should end.</summary>
+        internal static bool ComesForward(string[] args)
+            => ComesForward(args, Shell.MainWindow.IsElevated, TryWakeHiddenInstance, FolderToTab.TryShowOpenWindow);
+
+        internal static bool ComesForward(string[] args, bool elevated, Func<bool> wake, Func<bool> show)
+            => IsPlainLaunch(args) && (wake() || (!elevated && show()));   // the open one doesn't have an administrator's rights
 
         /// <summary>The tray window of the first other process that has no visible window, or Zero.
         /// This process is skipped: it has no main window yet, so it would look hidden itself.</summary>

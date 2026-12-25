@@ -77,15 +77,24 @@ namespace KillerShell.Services
             return tabs;
         }
 
+        /// <summary>What asks an open window only to come to the front.</summary>
+        internal const string ShowArgument = "--show";
+
+        /// <summary>Brings the window used last to the front. Only one of this same exe: a newer KillerShell that was just
+        /// downloaded has to start, to offer its installation.</summary>
+        internal static bool TryShowOpenWindow() => TryHandOverTab(ShowArgument, sameExe: true);
+
         /// <summary>The same for any tab, named by its arguments. Waits for the windows' answers.</summary>
-        internal static bool TryHandOverTab(string args)
+        internal static bool TryHandOverTab(string args) => TryHandOverTab(args, sameExe: false);
+
+        private static bool TryHandOverTab(string args, bool sameExe)
         {
             try
             {
                 using var me = Process.GetCurrentProcess();
                 // From the front of the screen back, so the window last used gets it. The taskbar and the desktop are
                 // KillerShell too, and turn it down.
-                foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id))
+                foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id, sameExe ? me.MainModule!.FileName : null))
                 {
                     AllowSetForegroundWindow((uint)pid);
                     if (Shell.MainWindow.SendHandoffArgs(args, window)) return true;
@@ -95,7 +104,7 @@ namespace KillerShell.Services
             return false;
         }
 
-        private static List<(IntPtr Window, int Pid)> WindowsInFront(string processName, int ownPid)
+        private static List<(IntPtr Window, int Pid)> WindowsInFront(string processName, int ownPid, string? exe)
         {
             var found = new List<(IntPtr, int)>();
             var names = new Dictionary<int, bool>();
@@ -107,8 +116,14 @@ namespace KillerShell.Services
                 if (pid == 0 || pid == ownPid) return true;
                 if (!names.TryGetValue(pid, out bool ours))
                 {
-                    try { using var process = Process.GetProcessById(pid); ours = string.Equals(process.ProcessName, processName, StringComparison.OrdinalIgnoreCase); }
-                    catch (ArgumentException) { ours = false; }
+                    try
+                    {
+                        using var process = Process.GetProcessById(pid);
+                        ours = string.Equals(process.ProcessName, processName, StringComparison.OrdinalIgnoreCase)
+                            && (exe == null || string.Equals(process.MainModule!.FileName, exe, StringComparison.OrdinalIgnoreCase));
+                    }
+                    // It has ended, or it is elevated and wouldn't answer anyway.
+                    catch (Exception error) when (error is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception) { ours = false; }
                     names[pid] = ours;
                 }
                 if (ours) found.Add((window, pid));
