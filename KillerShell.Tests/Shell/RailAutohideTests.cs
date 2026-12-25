@@ -23,6 +23,57 @@ public sealed class RailAutohideTests
     public Task PicturesOfTheRail() => RuntimeComponentProcess.Run(nameof(RailAutohidePictureScenario), 120000);
 }
 
+/// <summary>The same with a real window and the real mouse, which is on the window's resize border at the very edge.</summary>
+[Trait("Category", "Window")]
+public sealed class RailAutohideMouseTests
+{
+    [Fact]
+    public Task TheRealMouseBringsTheRailFromTheWindowsBorderToo() => RuntimeComponentProcess.Run(nameof(RailAutohideMouseScenario), 120000);
+}
+
+public static class RailAutohideMouseScenario
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll")] private static extern bool SetCursorPos(int x, int y);
+
+    public static void Run()
+    {
+        var missed = new List<string>();
+        foreach (string side in new[] { "Left", "Right" })
+        {
+            using var it = new RailWindow(new() { ["TreePanelOpen"] = "0", ["TreePanelSide"] = side, [MainWindow.RailAutohideSetting] = "1" }) { Last = side == "Right" };
+            it.Window.Autohide.Pointer = it.RealPointer;
+            (it.Window.WindowStartupLocation, it.Window.Topmost) = (WindowStartupLocation.Manual, true);
+            (it.Window.Left, it.Window.Top, it.Window.Width, it.Window.Height) = (200, 100, 1000, 700);
+            it.Window.Show();
+            Views.Pump(1500);
+            void Sweep(double from, double to)
+            {
+                for (int step = 0; step <= 20; step++)
+                {
+                    var at = it.Window.RootGrid.PointToScreen(new Point(from + (to - from) * step / 20, 350));
+                    SetCursorPos((int)Math.Round(at.X), (int)Math.Round(at.Y));
+                    Views.Pump(15);
+                }
+            }
+            // On the right is the content's scroll bar, where only the outermost pixels call it.
+            foreach (int off in side == "Left" ? new[] { 0, 1, 3, 5, 7 } : [0, 1, 2])
+            {
+                double edge = side == "Left" ? off : it.Width - 1 - off;
+                Sweep(500, edge); Views.Pump(900);
+                if (!it.Shown) missed.Add($"{side}: resting {off} from the edge didn't bring the rail");
+                Sweep(edge, 500); Views.Pump(1300);
+                if (it.Shown) missed.Add($"{side}: the rail stayed after the mouse left from {off}");
+            }
+            // It fades out before it is closed.
+            bool closed = false;
+            it.Window.Closed += (_, _) => closed = true;
+            it.Window.Close();
+            for (int waited = 0; !closed && waited < 5000; waited += 100) Views.Pump(100);
+        }
+        Assert.True(missed.Count == 0, string.Join(Environment.NewLine, missed));
+    }
+}
+
 public static class RailAutohideScenario
 {
     public static void Run()
@@ -142,6 +193,7 @@ internal sealed class RailWindow : IDisposable
     internal MainWindow Window { get; }
     internal FrameworkElement Content => (FrameworkElement)Window.Content;
     internal Point? Mouse;
+    internal Func<(Point At, bool Pressed)?> RealPointer { get; }
     internal bool Last;
     internal double Width => Window.RootGrid.ActualWidth;   // inside the window's own edge line
 
@@ -166,6 +218,7 @@ internal sealed class RailWindow : IDisposable
         // The window fades in and gets its reading direction as it opens, which this one never does.
         Window.RootGrid.Opacity = 1;
         Window.FlowDirection = LayoutDirection.Current;
+        RealPointer = Window.Autohide.Pointer;
         Window.Autohide.Pointer = () => Mouse is { } at ? (Window.RootGrid.TranslatePoint(at, Window.ScaleHost), false) : null;
         Window.Autohide.KeyboardInside = () => false;
         Settle(600);
