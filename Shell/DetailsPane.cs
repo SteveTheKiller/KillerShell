@@ -19,8 +19,8 @@ namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
-        // BitmapImage.DecodePixelWidth cap for the real image preview - a downscaled decode, not
-        // a full-resolution load, so scrolling through a folder of large photos never hitches. At 100%.
+        // The least the preview is read at, on its longer side and at 100%. It is a downscaled decode, not
+        // a full-resolution load, so scrolling through a folder of large photos never hitches.
         private const int DetailsPreviewPx = 220;
 
         // The preview column's WIDTH is no longer independently draggable (the old
@@ -93,10 +93,21 @@ namespace KillerShell.Shell
             p.ResultsPane.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsFieldsGrid.SizeChanged += (_, _) => CorrectDetailsPaneHeight(p);
             p.DetailsScroll.ScrollChanged += (_, e) => { if (e.ViewportHeightChange != 0) CorrectDetailsPaneHeight(p); };
-            // A monitor with a higher scale needs a larger picture. One being read as a document is drawn by WPF.
-            p.DetailsPreviewImage.DpiChanged += (_, _) => { if (!p.DetailsDocument.IsShowing) p.DetailsPicture?.Refresh(); };
+            // A monitor with a higher scale needs a larger picture, and so does a strip that was dragged larger.
+            p.DetailsPreviewImage.DpiChanged += (_, _) => RefreshDetailsPicture(p);
+            p.DetailsPreviewHost.SizeChanged += (_, _) => RefreshDetailsPicture(p);
             ApplyDetailsPane(p, animate: false);   // no slide-open flash at launch
         }
+
+        /// <summary>Reads the preview again when it is drawn at another size by now. A document is drawn by WPF.</summary>
+        private static void RefreshDetailsPicture(FilePane pane)
+        {
+            if (!pane.DetailsDocument.IsShowing) pane.DetailsPicture?.Refresh();
+        }
+
+        /// <summary>The pixels the preview covers on a monitor of this scale, with the app's own zoom.</summary>
+        private static int DetailsPicturePixels(FilePane pane, double scale)
+            => Services.ScaledPicture.PixelsFor(pane.DetailsPreviewHost.RenderSize, DetailsPreviewPx, scale * TileArt.GetZoom(pane.DetailsPreviewHost));
 
         internal void DetailsPaneToggle_Click(FilePane pane)
         {
@@ -640,7 +651,7 @@ namespace KillerShell.Shell
             // pictures, and the strip then keeps the generic icon it already painted above.
             if (!isDir && IsDetailsImageFile(path)) ReadPhoto(path);
             else if (Services.FileThumbnails.Wanted(path, isDir, DetailsPreviewPx))
-                ReadPicture(scale => Services.FileThumbnails.Bucket(DetailsPreviewPx, scale), (px, answer) =>
+                ReadPicture(scale => Services.FileThumbnails.Bucket(DetailsPicturePixels(pane, scale), 1), (px, answer) =>
                 {
                     pane.DetailsThumbnail?.Cancel();
                     pane.DetailsThumbnail = Services.FileThumbnails.Shared.Load(path, px, answer);
@@ -665,7 +676,7 @@ namespace KillerShell.Shell
                 CorrectDetailsPaneHeight(pane);
             }
 
-            void ReadPhoto(string file) => ReadPicture(scale => (int)Math.Ceiling(DetailsPreviewPx * scale), (px, answer) =>
+            void ReadPhoto(string file) => ReadPicture(scale => DetailsPicturePixels(pane, scale), (px, answer) =>
                 Task.Run(() => answer(DemoMode ? Services.DemoImages.Render(file, px) : DecodeDetailsPreview(file, px))));
 
             void ReadPicture(Func<double, int> pixels, Action<int, Action<BitmapSource?>> read)

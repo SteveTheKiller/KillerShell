@@ -185,6 +185,56 @@ public sealed class FileThumbnailTests : IDisposable
         PumpUntil(() => Wide(tile) == 300);
     });
 
+    // The app's own zoom draws a tile larger too, and the window hands it down to every picture in it. It moves in steps
+    // of 2%, so a photo is read again only at every quarter. An icon has a drawing for its own size and keeps that.
+    [Fact]
+    public void APhotoIsReadLargerWhenTheAppIsZoomed() => OnAWindowThread(() =>
+    {
+        string file = Photo("photo.png");
+        Image photo = new(), icon = new();
+        var window = new Grid { Children = { photo, icon } };
+        VisualTreeHelper.SetRootDpi(window, new DpiScale(1, 1));
+        TileArt.SetZoom(window, 1.5);
+        TileArt.SetSize(photo, 100);
+        TileArt.SetPath(photo, file);
+        TileArt.SetSize(icon, 32);
+        TileArt.SetPath(icon, @"C:\a\file.txt");
+        var drawing = icon.Source;
+        PumpUntil(() => Wide(photo) == 150);
+
+        TileArt.SetZoom(window, 1.98);
+        Assert.Equal(150, Wide(photo));   // stays until the next is ready
+        PumpUntil(() => Wide(photo) == 200);
+        var shown = photo.Source;
+        TileArt.SetZoom(window, 2);
+        TileArt.SetZoom(window, 1.8);
+        Assert.Same(shown, photo.Source);
+        Assert.Same(drawing, icon.Source);
+
+        // Smaller than 100% there is nothing to gain, and the photo stays as sharp as it was.
+        TileArt.SetZoom(window, 0.7);
+        PumpUntil(() => Wide(photo) == 100);
+    });
+
+    // A list that shows another folder lets its tiles go, and out of the window they have no zoom.
+    [Fact]
+    public void ATileThatLeavesAZoomedWindowReadsNothing() => OnAWindowThread(() =>
+    {
+        string file = Photo("photo.png");
+        var tile = new Image();
+        var window = new Grid { Children = { tile } };
+        VisualTreeHelper.SetRootDpi(window, new DpiScale(1, 1));
+        TileArt.SetZoom(window, 2);
+        TileArt.SetSize(tile, 100);
+        TileArt.SetPath(tile, file);
+        PumpUntil(() => Wide(tile) == 200);
+        var shown = tile.Source;
+        File.Delete(file);   // read again, it could only be its type's icon
+
+        window.Children.Clear();
+        Assert.Same(shown, tile.Source);
+    });
+
     [Fact]
     public void ATileHandedAnotherFileDropsThePhotoItWasWaitingFor() => OnAWindowThread(() =>
     {

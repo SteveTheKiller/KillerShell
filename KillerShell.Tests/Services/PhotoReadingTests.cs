@@ -204,6 +204,17 @@ public sealed class PhotoReadingTests
         return file;
     }
 
+    // The details strip can be dragged much larger than it opens, and its picture grows with it.
+    [Theory]
+    [InlineData(0, 0, 1, 220)]          // before the first layout
+    [InlineData(200, 140, 1, 220)]
+    [InlineData(200, 140, 1.5, 330)]
+    [InlineData(221, 158, 1, 330)]      // in steps, so a drag doesn't read it at every pixel
+    [InlineData(330, 236, 1, 330)]
+    [InlineData(300, 700, 1.25, 963)]   // the strip at the side is higher than wide
+    public void ADetailsPictureIsReadAtTheSizeItIsDrawn(double width, double height, double scale, int pixels)
+        => Assert.Equal(pixels, ScaledPicture.PixelsFor(new Size(width, height), 220, scale));
+
     [Fact]
     public void ThePictureIsReadOncePerScaleAndALateAnswerIsDropped()
     {

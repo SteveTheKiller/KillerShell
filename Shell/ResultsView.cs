@@ -458,6 +458,16 @@ namespace KillerShell.Shell
         public static bool GetOnlineOnly(DependencyObject d) => (bool)d.GetValue(OnlineOnlyProperty);
         public static void SetOnlineOnly(DependencyObject d, bool v) => d.SetValue(OnlineOnlyProperty, v);
 
+        /// <summary>The app's own zoom (AppScale.Extras.cs). The window's content has it and hands it down to every
+        /// picture inside. Up to the next quarter, because it moves in small steps, and never below 100%.</summary>
+        public static readonly DependencyProperty ZoomProperty =
+            DependencyProperty.RegisterAttached("Zoom", typeof(double), typeof(TileArt),
+                new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.Inherits, OnZoomChanged,
+                    (_, zoom) => Math.Max(1, Math.Ceiling((double)zoom * 4) / 4)));
+
+        public static double GetZoom(DependencyObject d) => (double)d.GetValue(ZoomProperty);
+        public static void   SetZoom(DependencyObject d, double v) => d.SetValue(ZoomProperty, v);
+
         public static string? GetPath(DependencyObject d) => (string?)d.GetValue(PathProperty);
         public static void   SetPath(DependencyObject d, string? v) => d.SetValue(PathProperty, v);
 
@@ -472,7 +482,7 @@ namespace KillerShell.Shell
         /// it has none. A tile that has been handed another file by then drops the answer.</summary>
         private static void ShowThumbnail(Image img, string path, int size)
         {
-            int px = Services.FileThumbnails.Bucket(size, VisualTreeHelper.GetDpi(img).DpiScaleX);
+            int px = Services.FileThumbnails.Bucket(size, VisualTreeHelper.GetDpi(img).DpiScaleX * GetZoom(img));
             if (Services.FileThumbnails.Shared.Cached(path, px) is { } known) Show(known);
             Services.HelperTicket<BitmapSource>? ticket = null;
             ticket = Services.FileThumbnails.Shared.Load(path, px, picture => img.Dispatcher.BeginInvoke(new Action(() =>
@@ -490,15 +500,17 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>The screen pixels a tile of this size covers on its monitor.</summary>
-        private static int Pixels(Image img, int size) => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX);
+        /// <summary>The screen pixels a tile of this size covers on its monitor. A photo counts the app's zoom too. An icon has a
+        /// drawing for its size, and one for another size would be another picture.</summary>
+        private static int Pixels(Image img, string path, int size)
+            => (int)Math.Ceiling(size * VisualTreeHelper.GetDpi(img).DpiScaleX * (Services.IconCache.IsPhoto(path, GetIsDirectory(img)) ? GetZoom(img) : 1));
 
         // Picture thumbnails cast a small drop shadow (prints on the surface); file-type
         // icons stay flat. ThumbShadowEffect is built per theme (null on 98SE), so this
         // follows a theme switch on its own - a hard-coded effect here would not.
         private static void ShowIcon(Image img, string path, int size)
         {
-            int px = Pixels(img, size);
+            int px = Pixels(img, path, size);
             Draw(img, Services.IconCache.For(path, px, GetIsDirectory(img), size));
             if (!GetOnlineOnly(img) && Services.IconCache.IsPhoto(path, GetIsDirectory(img)))
                 img.SetResourceReference(UIElement.EffectProperty, "ThumbShadowEffect");
@@ -523,7 +535,7 @@ namespace KillerShell.Shell
         /// icon. A tile that has been handed another file by then drops it.</summary>
         private static void ShowPicture(Image img, string path, int size, bool sameFile)
         {
-            int px = Pixels(img, size);
+            int px = Pixels(img, path, size);
             if (!Services.IconCache.NeedsReading(path, px, GetIsDirectory(img), out long written)) { ShowIcon(img, path, size); return; }
             if (!sameFile || img.Source == null)
             {
@@ -549,8 +561,19 @@ namespace KillerShell.Shell
         private static void OnScaleChanged(object sender, DpiChangedEventArgs e)
         {
             // WPF raises this on a picture's first measure too, with the scale it already had.
-            if (e.OldDpi.DpiScaleX == e.NewDpi.DpiScaleX) return;
-            var img = (Image)sender;
+            if (e.OldDpi.DpiScaleX != e.NewDpi.DpiScaleX) ReadAgain((Image)sender);
+        }
+
+        private static void OnZoomChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            if (d is not Image img || GetPath(img) is not { Length: > 0 } path) return;
+            // A tile that a list lets go has no window above it, and nothing to be read for.
+            if (DependencyPropertyHelper.GetValueSource(img, ZoomProperty).BaseValueSource == BaseValueSource.Default) return;
+            if (Services.IconCache.IsPhoto(path, GetIsDirectory(img)) || Services.FileThumbnails.Wanted(path, GetIsDirectory(img), GetSize(img))) ReadAgain(img);
+        }
+
+        private static void ReadAgain(Image img)
+        {
             string? path = GetPath(img);
             int size = GetSize(img);
             if (string.IsNullOrEmpty(path) || size <= 0) return;

@@ -15,6 +15,14 @@ namespace KillerShell.Services
     {
         private int _asked;
 
+        /// <summary>The pixels for a picture whose longer side fills a space of this size: never fewer than for
+        /// <paramref name="least"/>, and in steps of half of that.</summary>
+        internal static int PixelsFor(System.Windows.Size space, double least, double scale)
+        {
+            double step = least / 2, side = Math.Max(least, Math.Max(space.Width, space.Height));
+            return (int)Math.Ceiling(Math.Ceiling(side / step) * step * scale);
+        }
+
         /// <summary>Reads the picture, unless it has been asked for at this size already.</summary>
         internal void Refresh()
         {
