@@ -570,7 +570,7 @@ public sealed class ClipboardHistoryTests : IDisposable
         string[] others = [.. Files.Where(file => file != good)];
         File.WriteAllBytes(others[0], [1, 2, 3]);
         byte[] bytes = File.ReadAllBytes(others[1]);
-        bytes[40] ^= 0xFF;
+        bytes[8 + BitConverter.ToInt32(bytes, 4) - 5] ^= 0xFF;   // near the end of its first part
         File.WriteAllBytes(others[1], bytes);
         File.WriteAllText(Path.Combine(_folder, Guid.NewGuid().ToString("N") + ".new"), "half written");
         Assert.Equal(["one"], Texts(Open()));
@@ -589,6 +589,39 @@ public sealed class ClipboardHistoryTests : IDisposable
         history = Open();
         Assert.Null(history.Read(Assert.Single(history.Entries).Id));
         Assert.Empty(history.Entries);
+        Assert.Empty(Files);
+    }
+
+    // After a password reset Windows can be without the account's key until it reaches the company's network again. The other
+    // name for the key, in the first or the second part of the file, stands for that here.
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void AnEntryStaysWhileWindowsHasNoKeyForIt(bool content)
+    {
+        Copy(Open(), "one");
+        string file = Files.Single();
+        byte[] bytes = File.ReadAllBytes(file);
+        int name = 8 + 32 + (content ? BitConverter.ToInt32(bytes, 4) : 0);
+        bytes[name] ^= 0xFF;
+        File.WriteAllBytes(file, bytes);
+        var history = Open();
+        history.Sweep();
+        if (content) Assert.Null(history.Read(Assert.Single(history.Entries).Id));
+        else Assert.Empty(history.Entries);
+        Assert.Equal([file], Files);
+
+        bytes[name] ^= 0xFF;
+        File.WriteAllBytes(file, bytes);
+        history = Open();
+        Assert.Equal(["one"], Texts(history));
+        Assert.NotNull(history.Read(history.Entries[0].Id));
+
+        // Turning the history off still deletes what can't be read.
+        bytes[name] ^= 0xFF;
+        File.WriteAllBytes(file, bytes);
+        _settings[ClipSettings.Setting] = "0";
+        Open().Sweep();
         Assert.Empty(Files);
     }
 

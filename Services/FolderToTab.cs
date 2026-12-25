@@ -39,19 +39,19 @@ namespace KillerShell.Services
 
         /// <summary>True when an open KillerShell window took all this launch was asked to open, so the launch should end.</summary>
         internal static bool TryHandOver(string[] args)
-            => TryHandOver(args, Shell.MainWindow.IsElevated, TryHandOverTab, TrayWake.TryWakeHiddenInstance);
+            => TryHandOver(args, Shell.MainWindow.IsElevated, (tab, patient) => TryHandOverTab(tab, sameExe: false, patient), TrayWake.TryWakeHiddenInstance);
 
-        /// <param name="send">Offers a tab to the open windows.</param>
+        /// <param name="send">Offers a tab to the open windows, and waits for a busy one when asked to.</param>
         /// <param name="wake">Brings back a window that is hidden in the notification area.</param>
-        internal static bool TryHandOver(string[] args, bool elevated, Func<string, bool> send, Func<bool> wake)
+        internal static bool TryHandOver(string[] args, bool elevated, Func<string, bool, bool> send, Func<bool> wake)
         {
-            if (FolderOf(args) is { } folder) return send(Handoff(folder));
+            if (FolderOf(args) is { } folder) return send(Handoff(folder), false);
             // Anything else starts the window that restores the session, so a second one would come up with every tab of the
             // first. An administrator launch keeps its own window: the open one doesn't have its rights.
             var tabs = elevated ? [] : TabsOf(args);
             if (tabs.Count == 0) return false;
-            if (!send(tabs[0]) && !(wake() && send(tabs[0]))) return false;
-            for (int i = 1; i < tabs.Count; i++) send(tabs[i]);
+            if (!send(tabs[0], false) && !(wake() && send(tabs[0], false))) return false;
+            for (int i = 1; i < tabs.Count; i++) send(tabs[i], true);   // it may still be opening the one before
             return true;
         }
 
@@ -87,7 +87,7 @@ namespace KillerShell.Services
         /// <summary>The same for any tab, named by its arguments. Waits for the windows' answers.</summary>
         internal static bool TryHandOverTab(string args) => TryHandOverTab(args, sameExe: false);
 
-        private static bool TryHandOverTab(string args, bool sameExe)
+        private static bool TryHandOverTab(string args, bool sameExe, bool patient = false)
         {
             try
             {
@@ -97,7 +97,7 @@ namespace KillerShell.Services
                 foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id, sameExe ? me.MainModule!.FileName : null))
                 {
                     AllowSetForegroundWindow((uint)pid);
-                    if (Shell.MainWindow.SendHandoffArgs(args, window)) return true;
+                    if (Shell.MainWindow.SendHandoffArgs(args, window, patient)) return true;
                 }
             }
             catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { }

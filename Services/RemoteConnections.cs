@@ -218,9 +218,17 @@ namespace KillerShell.Services
         /// <summary>A name or a group is only ever shown, so any alphabet will do.</summary>
         private static bool IsText(string text) => text.Length <= LongestText && IsLine(text);
 
-        /// <summary>Has nothing that breaks the line or turns the text around it.</summary>
+        /// <summary>Whether XML, which the list is saved as, can hold it. Half a character and the two that aren't any can't be.</summary>
+        private static bool IsWhole(string text)
+        {
+            for (int at = 0; at < text.Length; at++)
+                if (!XmlConvert.IsXmlChar(text[at]) && (at + 1 == text.Length || !XmlConvert.IsXmlSurrogatePair(text[at + 1], text[at++]))) return false;
+            return true;
+        }
+
+        /// <summary>Has nothing that breaks the line, turns the text around it or can't be saved.</summary>
         private static bool IsLine(string text)
-            => !text.Any(c => char.IsControl(c)
+            => IsWhole(text) && !text.Any(c => char.IsControl(c)
                 || c is '\u2028' or '\u2029' or '\u061C' or '\u200E' or '\u200F' or (>= '\u202A' and <= '\u202E') or (>= '\u2066' and <= '\u2069'));
 
         // ═══════════════════════════════════════════════════════════

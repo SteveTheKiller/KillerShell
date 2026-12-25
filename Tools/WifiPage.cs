@@ -50,6 +50,10 @@ namespace KillerShell.Tools
         internal static (bool Refresh, string? Asking) OnTick(string? asking, bool typing)
             => asking != null && typing ? (false, asking) : (true, null);
 
+        /// <summary>Whether the page may take another place among its sections. Not while it asks for a password, because the
+        /// box closes when the page is moved.</summary>
+        internal static bool MayMove(string? asking, bool? on) => asking == null || on != true;
+
         internal override string Id => "wifi";
         internal override string NameKey => "Str_Pc_Wifi";
         internal override int Glyph => 0xE701;
@@ -74,7 +78,7 @@ namespace KillerShell.Tools
 
         private void Show(WifiState state)
         {
-            Stands(present: state.On != null, inUse: state.Networks.Any(network => network.Connected));
+            if (MayMove(_asking, state.On)) Stands(present: state.On != null, inUse: state.Networks.Any(network => network.Connected));
             _noAdapter.Visibility = Shown(state.On == null);
             _card.Visibility = Shown(state.On != null);
             Put(_on, state.On == true);

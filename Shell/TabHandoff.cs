@@ -221,7 +221,8 @@ namespace KillerShell.Shell
         /// receiving end in the exact same place, ApplyHandoff below, so a window on the other
         /// side of either call cannot tell which one sent it.
         /// </summary>
-        internal static bool SendHandoffArgs(string args, IntPtr targetHwnd)
+        /// <param name="patient">Waits up to half a minute, for a window that is still opening what it was sent before.</param>
+        internal static bool SendHandoffArgs(string args, IntPtr targetHwnd, bool patient = false)
         {
             if (targetHwnd == IntPtr.Zero || targetHwnd == new IntPtr(0xffff) || !IsWindow(targetHwnd)
                 || args.Length > 32766 || args.IndexOf('\0') >= 0) return false;
@@ -239,7 +240,7 @@ namespace KillerShell.Shell
                 // Keep UIPI intact. A refused, rejected or stalled handoff is not delivery;
                 // elevated callers can then use their normal consent-based launch path.
                 if (SendMessageTimeout(targetHwnd, WM_COPYDATA, IntPtr.Zero, ref cds,
-                    0x0001 | 0x0002 | 0x0020, 1500, out IntPtr accepted) == IntPtr.Zero
+                    patient ? 0x0001u | 0x0020 : 0x0001 | 0x0002 | 0x0020, patient ? 30000u : 1500, out IntPtr accepted) == IntPtr.Zero
                     || accepted != new IntPtr(1)) return false;
             }
             finally { Marshal.FreeHGlobal(buf); }

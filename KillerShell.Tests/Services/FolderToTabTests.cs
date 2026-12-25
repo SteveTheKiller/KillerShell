@@ -30,7 +30,7 @@ public class FolderToTabTests
     public void ABareFolderAndSeveralPathsGoThereToo()
     {
         Assert.Equal((true, "--cwd \"C:\\Windows\"", 0), Start([@"C:\Windows\."], open: true));
-        Assert.Equal((true, "--edit \"C:\\Windows\\win.ini\"|--cwd \"C:\\Users\"", 0), Start([@"C:\Windows\win.ini", @"C:\Users"], open: true));
+        Assert.Equal((true, "--edit \"C:\\Windows\\win.ini\"|waits --cwd \"C:\\Users\"", 0), Start([@"C:\Windows\win.ini", @"C:\Users"], open: true));
     }
 
     // A window hidden in the notification area holds the tabs as well, so it is brought back and takes the file.
@@ -57,14 +57,14 @@ public class FolderToTabTests
 
     [Fact]
     public void AnAdministratorLaunchKeepsItsOwnWindow()
-        => Assert.False(FolderToTab.TryHandOver([@"C:\Windows\win.ini"], elevated: true, _ => true, () => true));
+        => Assert.False(FolderToTab.TryHandOver([@"C:\Windows\win.ini"], elevated: true, (_, _) => true, () => true));
 
     private static (bool Taken, string Sent, int Woken) Start(string[] args, bool open, bool hidden = false)
     {
         var sent = new System.Collections.Generic.List<string>();
         int woken = 0;
         bool taken = FolderToTab.TryHandOver(args, elevated: false,
-            tab => { if (open) sent.Add(tab); return open; },
+            (tab, patient) => { if (open) sent.Add(patient ? "waits " + tab : tab); return open; },
             () => { woken++; return open = hidden; });
         return (taken, string.Join("|", sent), woken);
     }

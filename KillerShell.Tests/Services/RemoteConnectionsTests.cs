@@ -200,7 +200,19 @@ public sealed class RemoteConnectionsTests
     [InlineData("name\nwith a break")]
     [InlineData("bell\a")]
     [InlineData("turned\u202Earound")]
-    public void ANameOrGroupHasNoHiddenCharacters(string text)
+    public void ANameOrGroupHasNoHiddenCharacters(string text) => NoNameOrGroup(text);
+
+    // The list is saved as XML, which can't hold these, and saving one ended KillerShell. InlineData can't hold half a character.
+    [Fact]
+    public void ANameOrGroupHasNoBrokenCharacters()
+    {
+        foreach (string text in new[] { "none\uFFFE", "none\uFFFF", "half \uD83D", "\uDE00 half", "\uDE00\uD83D" }) NoNameOrGroup(text);
+        Assert.Equal(RemoteField.File, List().Put(new() { File = "C:\\office\uD83D.rdp" }));
+        Assert.Equal(RemoteField.None, List().Put(Pc() with { Name = "Whole \uD83D\uDE00" }));
+        Assert.Equal("Whole \uD83D\uDE00", Assert.Single(List().Load()).Name);
+    }
+
+    private void NoNameOrGroup(string text)
     {
         Assert.Equal(RemoteField.Name, List().Put(Pc() with { Name = text }));
         Assert.Equal(RemoteField.Group, List().Put(Pc() with { Group = text }));

@@ -56,7 +56,7 @@ public static class ConnectionsPageScenario
                 TheRoomInAGroupAddsToIt, TheFormStandsUnderTheListAndTheImportUnderIt, ALongListTakesMoreColumns, AddKeepsWhatWasTypedForANewOne,
                 NoRoomIsKeptForAScrollBarThatIsNotNeeded, TheTilesStayWhereTheyAreWhateverTheFormShows, TheTilesStayWhereTheyAreWhileAnImportIsOpen,
                 NothingIsReadUntilItIsAskedForAndNothingAddedUntilItIsChosen, AllCanBeChosenAtOnceAndAnImportCalledOff, WhatCannotBeImportedIsSaid,
-                AFileStaysLinked, AFileThatCannotBeUsedIsSaidWhenItIsSaved,
+                AFileStaysLinked, AFileThatCannotBeUsedIsSaidWhenItIsSaved, AWarningGoesOnceItsReasonIsGone,
             ];
             foreach (var one in cases)
             {
@@ -266,6 +266,37 @@ public static class ConnectionsPageScenario
         _answer = null;
         Press("Connect:" + Web.Id);
         Assert.DoesNotContain(Words("Str_Remote_Failed"), Shown());
+    }
+
+    private static void AWarningGoesOnceItsReasonIsGone()
+    {
+        string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".rdp");
+        var office = new RemoteConnection { Name = "Office", File = file };
+        Open(office, Desk);
+        _answer = "Str_Remote_FileGone";
+        Press("Connect:" + office.Id);
+        _page.Refresh();
+        Settle();
+        Assert.Contains(Words(_answer), Shown());   // still gone
+        System.IO.File.WriteAllText(file, "");
+        try
+        {
+            _page.Refresh();
+            Settle();
+            Assert.DoesNotContain(Words(_answer), Shown());
+        }
+        finally { System.IO.File.Delete(file); }
+
+        // Windows said no, which nothing on this page can check again. It stays until the entry is changed.
+        _answer = "Str_Remote_Failed";
+        Press("Connect:" + Desk.Id);
+        _page.Refresh();
+        Settle();
+        Assert.Contains(Words(_answer), Shown());
+        Press("Change:" + Desk.Id);
+        Type("ConnectionAddress", "fairview-pc08");
+        Press("ConnectionSave");
+        Assert.DoesNotContain(Words(_answer), Shown());
     }
 
     private static void MissingProgramsAreNamedWhereTheyMatter()

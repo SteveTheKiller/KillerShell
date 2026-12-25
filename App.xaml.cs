@@ -625,6 +625,10 @@ namespace KillerShell
                 { Owner = owner }.ShowDialog();
         }
 
+        /// <summary>How a copy that was just installed is started. It opens its own window: an older one may still be open
+        /// at the same place, and would only come forward.</summary>
+        internal static ProcessStartInfo InstalledCopy(string exe) => new(exe, Services.TrayWake.NoWakeArgument);
+
         /// <summary>Installs KillerShell, then relaunches from the installed location.
         /// For an all-users install the app re-runs itself elevated with /silent - the same
         /// machine-wide path winget and choco already use - so UAC only appears when the user
@@ -646,14 +650,14 @@ namespace KillerShell
                 catch (Exception ex) { ShowInstallConflictFailure(ex); return false; }
                 SetDesktopShortcut(wantDesktop, MachineInstallExe);
 
-                Process.Start(new ProcessStartInfo(MachineInstallExe));
+                Process.Start(InstalledCopy(MachineInstallExe));
                 Application.Current.Shutdown();
                 return true;
             }
 
             if (!DoInstall(wantDesktop)) return false;
             if (!File.Exists(InstallExe)) return false;
-            Process.Start(new ProcessStartInfo(InstallExe));
+            Process.Start(InstalledCopy(InstallExe));
             Application.Current.Shutdown();
             return true;
         }

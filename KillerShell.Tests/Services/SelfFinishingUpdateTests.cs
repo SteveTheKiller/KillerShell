@@ -34,6 +34,19 @@ public sealed class SelfFinishingUpdateTests
         Assert.Equal([@"C:\Folder"], KillerShell.Shell.MainWindow.PathsIn(["--update-failed", id, @"C:\Folder"]));
     }
 
+    // An SSH window from the taskbar counted as a window for a folder, so Esc closed it and its session.
+    [Fact]
+    public void AConnectionsNumberIsNotOpenedAsAPath()
+        => Assert.Empty(KillerShell.Shell.MainWindow.PathsIn(["--new-window", "--connection", "0123456789abcdef0123456789abcdef"]));
+
+    // Installed by hand over an open KillerShell, the new one brought the old window forward and ended.
+    [Fact]
+    public void AnInstalledCopyOpensItsOwnWindow()
+    {
+        var start = KillerShell.App.InstalledCopy(@"C:\Apps\KillerShell.exe");
+        Assert.Equal((@"C:\Apps\KillerShell.exe", "--no-tray-wake"), (start.FileName, start.Arguments));
+    }
+
     [Fact]
     public void ValuesOfOtherSwitchesAreStillSkippedAndPathsKept()
         => Assert.Equal([@"C:\One", @"C:\Two.txt"], KillerShell.Shell.MainWindow.PathsIn(

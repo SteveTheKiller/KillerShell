@@ -28,6 +28,14 @@ public sealed class HandoffDeliveryTests
         Assert.True(elapsed.Elapsed < TimeSpan.FromMilliseconds(2500), elapsed.Elapsed.ToString());
     }
 
+    // The file before this one is still opening, from a slow share for example.
+    [Fact]
+    public void AWindowThatIsBusyWithTheFileBeforeIsWaitedFor()
+    {
+        using var receiver = new Receiver(true, 3000);
+        Assert.True(MainWindow.SendHandoffArgs("--edit x", receiver.Handle, patient: true));
+    }
+
     [Fact]
     public void MissingReceiverIsNotSuccessfulDelivery() =>
         Assert.False(MainWindow.SendHandoffArgs("--registry", IntPtr.Zero));

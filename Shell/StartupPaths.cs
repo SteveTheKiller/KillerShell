@@ -28,7 +28,7 @@ namespace KillerShell.Shell
                 string a = args[i];
                 if (a.Length == 0) continue;
                 if (a[0] != '-' && a[0] != '/') yield return a;
-                else if (a.ToLowerInvariant() is "--shell" or "--terminal-profile" or "--cwd" or KillerShell.Services.FinishUpdate.FailedArgument) i++;
+                else if (a.ToLowerInvariant() is "--shell" or "--terminal-profile" or "--cwd" or "--connection" or KillerShell.Services.FinishUpdate.FailedArgument) i++;
             }
         }
 

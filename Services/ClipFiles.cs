@@ -70,7 +70,7 @@ namespace KillerShell.Services
         }
 
         /// <summary>What an entry holds. Null when its file is gone or can't be read right now.</summary>
-        /// <exception cref="CryptographicException">The file is damaged, or was encrypted for another account.</exception>
+        /// <exception cref="CryptographicException">The file is damaged (<see cref="IsDamage"/>), or Windows has no key for it.</exception>
         /// <exception cref="InvalidDataException">The file is damaged.</exception>
         internal ClipContent? Read(string id)
         {
@@ -83,10 +83,15 @@ namespace KillerShell.Services
             return UnpackContent(Open(sealedContent, id, 1));
         }
 
+        /// <summary>Whether a file that couldn't be read never can be. Any other answer of Windows is about the account's key, which
+        /// can come back: after a password reset, for example, once the company's network can be reached.</summary>
+        internal static bool IsDamage(Exception error)
+            => error is InvalidDataException || error is CryptographicException { HResult: unchecked((int)0x8007000D) or unchecked((int)0x80070057) };   // invalid data, invalid parameter
+
         internal bool Exists(string id) => File.Exists(PathOf(id));
 
-        /// <summary>Everything in the folder that isn't known yet, and the names of all that is there. What can't be decrypted is
-        /// deleted, and so are files that were never finished.</summary>
+        /// <summary>Everything in the folder that isn't known yet, and the names of all that is there. What is damaged is deleted, and
+        /// so are files that were never finished.</summary>
         internal (IReadOnlyList<Head> Found, HashSet<string> There) Look(HashSet<string> known, IReadOnlyCollection<string> unwanted) => InTurn(() =>
         {
             var found = new List<Head>();
@@ -106,12 +111,12 @@ namespace KillerShell.Services
                 there.Add(id);
                 if (known.Contains(id)) continue;
                 try { found.Add(ReadHead(file, id)); }
-                catch (Exception error) when (error is CryptographicException or InvalidDataException)
+                catch (Exception error) when (IsDamage(error))
                 {
                     there.Remove(id);
                     Delete(file);
                 }
-                catch (Exception error) when (error is IOException or UnauthorizedAccessException) { }   // in use right now, which is no damage
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException or CryptographicException) { }   // in use, or without its key right now
             }
             return (found, there);
         });

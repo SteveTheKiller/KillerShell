@@ -42,7 +42,7 @@ namespace KillerShell.Tools
         private readonly Border _missing;
         private readonly Dictionary<string, Button> _buttons = [];
         private string? _shown;
-        private (string Id, string Key)? _trouble;
+        private (string Id, string Key, bool Checked)? _trouble;
         private Window? _window;
 
         // The form.
@@ -218,6 +218,8 @@ namespace KillerShell.Tools
             (_fromFiles.Title.Text, _fromFiles.Under) = (string.Format(Loc("Str_FD_FilesOfType"), BidiText.Isolate(RemoteConnections.Ending)), Loc("Str_Remote_FromFiles"));
             _fromSsh.Under = Loc("Str_Remote_FromSsh");
             var entries = _connections.Load();
+            // A warning goes once its reason is gone, such as a file that is back. What Windows said stays, since only connecting tells.
+            if (_trouble is { Checked: true } told && RemoteConnections.Trouble(entries.Find(entry => entry.Id == told.Id)) == null) _trouble = null;
             string words = _search.Text;
             bool desktop = Installed(RemoteKind.Desktop), ssh = Installed(RemoteKind.Ssh);
             _noDesktop.Visibility = Shown(!desktop && Uses(RemoteKind.Desktop));
@@ -337,7 +339,7 @@ namespace KillerShell.Tools
 
         private void Open(RemoteConnection entry)
         {
-            _trouble = Connect(entry.Id) is { } trouble ? (entry.Id, trouble) : null;
+            _trouble = Connect(entry.Id) is { } trouble ? (entry.Id, trouble, RemoteConnections.Trouble(_connections.Find(entry.Id)) == trouble) : null;
             Refresh();
             if (_trouble is { } told) Say(Loc(told.Key));
         }
@@ -524,6 +526,7 @@ namespace KillerShell.Tools
                 Say(Loc(wrong));
                 return;
             }
+            if (_trouble?.Id == entry.Id) _trouble = null;
             Blank();
             Refresh();
             FocusOn("Connect:" + entry.Id);

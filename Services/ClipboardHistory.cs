@@ -203,7 +203,8 @@ namespace KillerShell.Services
                 if (_files.Read(id) is { } content) return content;
                 if (_files.Exists(id)) return null;   // in use right now
             }
-            catch (Exception error) when (error is CryptographicException or InvalidDataException) { }
+            catch (Exception error) when (ClipFiles.IsDamage(error)) { }
+            catch (CryptographicException) { return null; }   // without its key right now
             Remove(id);
             return null;
         }
