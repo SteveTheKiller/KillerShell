@@ -68,6 +68,7 @@ internal static class RuntimeComponentProcess
         Application.ResourceAssembly = typeof(TerminalControl).Assembly;
         KillerShell.Controls.PixelArt.Maker = IconColors.Make;          // as App does it
         var app = new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
+        KillerShell.Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/KillerShell;component/Resources/ksh-icon.ico");   // as App does it
         foreach (string resource in new[] { "Themes/Dark.xaml", "Controls/Controls.xaml", "Controls/AppStyles.xaml", "Strings/en-US.xaml" })
             app.Resources.MergedDictionaries.Add(new ResourceDictionary
             { Source = new Uri("pack://application:,,,/KillerShell;component/" + resource) });
