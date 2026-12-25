@@ -364,11 +364,10 @@ namespace KillerShell.Shell
                 // Only while a selection is being carried. Every other navigation goes through
                 // untouched, selection changes and all - a move to a new folder SHOULD blank the strip.
                 bool keeping = keptPaths != null;
-                // Read the offset before the refill and put it back after, or the refill ends up at the
+                // Read the place before the refill and put it back after, or the refill ends up at the
                 // top or wherever the restored selection pulls it. Another folder starts at the top,
                 // which the list doesn't do by itself: it stays as far down as the last folder was.
-                var scroller = FindDescendant<System.Windows.Controls.ScrollViewer>(pane.ResultsList);
-                double keptX = scroller?.HorizontalOffset ?? 0, keptY = scroller?.VerticalOffset ?? 0;
+                var place = Controls.ListPlace.Of(pane.ResultsList);
                 if (keeping) _restoringSelection = true;
                 try
                 {
@@ -384,14 +383,9 @@ namespace KillerShell.Shell
                 // the filter, never between them and the refill: both re-shape the collection view the
                 // list is bound to, and a selection applied first would be re-evaluated underneath it.
                 if (keptPaths != null && keptPaths.Count > 0) ApplySelectionByPath(pane, tab, keptPaths);
-                if (scroller != null && (keptX > 0 || keptY > 0))
-                {
-                    pane.ResultsList.UpdateLayout();
-                    scroller.ScrollToHorizontalOffset(relisting ? keptX : 0);
-                    scroller.ScrollToVerticalOffset(relisting ? keptY : 0);
-                    // Done before anyone scrolls to a row of the new folder, which it would undo.
-                    if (!relisting) pane.ResultsList.UpdateLayout();
-                }
+                // Done before anyone scrolls to a row of the new folder, which it would undo.
+                if (relisting) place?.PutBack(pane.ResultsList);
+                else if (place != null) Controls.ListPlace.ToTop(pane.ResultsList);
 
                 pane.ResultsHeader.Text = string.Format(Loc("Str_Lbl_ResultsCount"), tab.Results.Count);
                 UpdateLocationColumn();  // ViewOptions.cs - browsing needs no per-row folder
