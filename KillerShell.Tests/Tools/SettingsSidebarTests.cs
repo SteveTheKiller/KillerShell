@@ -205,6 +205,8 @@ public static class SettingsSidebarScenario
         dialog.FindInput.Text = "repeat speed";
         look.Lay();
         Assert.Equal("Repeat speed, Keyboard", Found()[0]);
+        dialog.FindInput.Text = "killer icons";
+        Assert.Equal("Killer icons, General", Found()[0]);
         dialog.FindInput.Text = "until the pointer";
         look.Lay();
         Assert.True(dialog.FindKey(Key.Enter));
