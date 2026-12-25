@@ -66,6 +66,19 @@ namespace KillerShell
             return at < 0 ? AssocProgId : FileKinds[at].ProgId;
         }
 
+        /// <summary>The entry to register a type with. One from before the kinds had entries of their own stays where the
+        /// account has picked a default app for the type, whichever that is. To Windows a new entry is a newly installed app,
+        /// and it asks again what opens the type.</summary>
+        private static string EntryFor(RegistryKey root, string extension)
+        {
+            using var hints = root.OpenSubKey(@"Software\Classes\" + extension + @"\OpenWithProgids");
+            if (hints == null || Array.IndexOf(hints.GetValueNames(), AssocProgId) < 0) return ProgIdOf(extension);
+            // The account has the choice, for an all-users install too.
+            var account = root.Name == Registry.LocalMachine.Name ? Registry.CurrentUser : root;
+            using var choice = account.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\" + extension + @"\UserChoice");
+            return choice?.GetValue("ProgId") is string ? AssocProgId : ProgIdOf(extension);
+        }
+
         // Types whose default action runs or merges. We only ever ADD a verb to these, hung
         // off the shell's own ProgID for the extension rather than off one of ours.
         internal static readonly (string Ext, string ShellProgId)[] EditOnlyExtensions =
@@ -283,7 +296,7 @@ namespace KillerShell
         {
             foreach (string ext in TextExtensions)
             {
-                string progId = ProgIdOf(ext);
+                string progId = EntryFor(root, ext);
                 using var k = root.CreateSubKey(@"Software\Classes\" + ext + @"\OpenWithProgids");
                 k.SetValue(progId, Array.Empty<byte>(), RegistryValueKind.None);
                 // From before the kinds had entries of their own. With both, KillerShell would be on the list twice.
@@ -355,7 +368,7 @@ namespace KillerShell
                 cap.SetValue("ApplicationIcon", exe + ",0");
 
                 using var fa = cap.CreateSubKey("FileAssociations");
-                foreach (string ext in TextExtensions) fa.SetValue(ext, ProgIdOf(ext));
+                foreach (string ext in TextExtensions) fa.SetValue(ext, EntryFor(root, ext));
             }
 
             using var reg = root.CreateSubKey(@"Software\RegisteredApplications");

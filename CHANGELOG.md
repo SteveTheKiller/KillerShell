@@ -38,7 +38,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too.
 - 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
-- In Explorer, the files that KillerShell opens have these icons in black. A type you gave to KillerShell before keeps the text icon until you pick KillerShell for it again.
+- In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.

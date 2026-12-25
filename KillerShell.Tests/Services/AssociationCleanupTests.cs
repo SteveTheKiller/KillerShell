@@ -95,6 +95,33 @@ public sealed class AssociationCleanupTests
         finally { Registry.CurrentUser.DeleteSubKeyTree(path, false); }
     }
 
+    // To Windows a new entry is a newly installed app, and it asks again what opens a type whose default was already picked.
+    [Theory]
+    [InlineData("KillerShell.Document")]
+    [InlineData("Another.Editor")]
+    public void AnUpdateDoesNotMakeWindowsAskAboutAPickedDefaultAgain(string picked)
+    {
+        using var root = NewRoot(out string path);
+        const string Exe = @"C:\Test\KillerShell.exe";
+        try
+        {
+            using (var command = root.CreateSubKey(Classes + @"KillerShell.Document\shell\open\command")) command.SetValue("", "\"" + Exe + "\" \"%1\"");
+            foreach (string type in App.TextExtensions)
+                using (var hint = root.CreateSubKey(Classes + type + @"\OpenWithProgids"))
+                    hint.SetValue("KillerShell.Document", Array.Empty<byte>(), RegistryValueKind.None);
+            using (var choice = root.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\FileExts\.md\UserChoice"))
+                choice.SetValue("ProgId", picked);
+
+            Assert.True(App.AddFileKinds(root, Exe));
+            App.WriteAssociationKeys(root, Exe);   // and an update that somebody installs by hand
+
+            Assert.Equal(["KillerShell.Document"], Names(root, Classes + @".md\OpenWithProgids"));
+            Assert.Equal("KillerShell.Document", Value(root, @"Software\KillerShell\Capabilities\FileAssociations", ".md"));
+            Assert.Equal(["KillerShell.Script"], Names(root, Classes + @".ps1\OpenWithProgids"));
+        }
+        finally { Registry.CurrentUser.DeleteSubKeyTree(path, false); }
+    }
+
     [Fact]
     public void RemovalTakesWhatOlderVersionsPutOnEveryType()
     {
