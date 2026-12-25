@@ -62,7 +62,7 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 <table>
 <tr>
 <td width="50%"><img src="shell-landing/screenshots/01.png" alt="KillerShell filling the desktop above its own taskbar: three panes holding search results, a folder and a PowerShell terminal"><br><sub>Run it as your desktop, with its own taskbar, and tile panes any way you like.</sub></td>
-<td width="50%"><img src="shell-landing/screenshots/11.png" alt="The Settings window open on the Mouse and touchpad tab of Devices, over search results"><br><sub>Change your display, sound, network and other Windows settings without leaving KillerShell.</sub></td>
+<td width="50%"><img src="shell-landing/screenshots/03.png" alt="The Settings window open on Appearance, with the desktop background and the colors, over search results"><br><sub>Change your display, sound, network and other Windows settings without leaving KillerShell.</sub></td>
 </tr>
 </table>
 
