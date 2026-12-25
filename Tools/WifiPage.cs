@@ -83,7 +83,6 @@ namespace KillerShell.Tools
             _list.Children.Clear();
             if (state.On == true)
                 foreach (var network in state.Networks) _list.Children.Add(RowFor(network));
-            Bare(_card, _list.Children.Count == 0);
             _noNetworks.Visibility = Shown(state.On == true && state.Networks.Count == 0);
         }
 

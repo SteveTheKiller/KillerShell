@@ -28,7 +28,7 @@ namespace KillerShell.Tools
             var word = (TextBlock)((Panel)vpn.Content).Children[1];
             word.Text = "VPN";
             AutomationProperties.SetName(vpn, word.Text);
-            Children.Add(Stack(_all, _none, Buttons(vpn)));
+            Children.Add(Stack(_all, _none, Card(Buttons(vpn))));
             IsVisibleChanged += (_, _) =>
             {
                 Watch(IsVisible && !Closed);

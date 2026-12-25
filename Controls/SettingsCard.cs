@@ -5,7 +5,7 @@ using KillerShell.Tools;
 
 namespace KillerShell.Controls
 {
-    /// <summary>The Windows pages' card (Tools/PcPage.cs) for the parts of Settings that are written in XAML.</summary>
+    /// <summary>The Windows pages' group of rows (Tools/PcPage.cs) for the parts of Settings that are written in XAML.</summary>
     [ContentProperty(nameof(Body))]
     public sealed class SettingsCard : Decorator
     {

@@ -26,7 +26,7 @@
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
-            <Setter Property="Margin" Value="1,8,0,4"/>
+            <Setter Property="Margin" Value="9,0,9,4"/>
         </Style>
         <!-- A row's name, and the column of what changes it, as the Windows pages have them (Tools/PcRow.cs). -->
         <Style x:Key="SettingsName" TargetType="TextBlock">
@@ -662,7 +662,7 @@
                             </CheckBox>
                         </StackPanel>
                         </icons:SettingsCard>
-                        <Border x:Name="TaskbarClockPreview" Grid.Row="1" TextOptions.TextFormattingMode="Ideal" Margin="0,4,0,4" VerticalAlignment="Top" HorizontalAlignment="Left"
+                        <Border x:Name="TaskbarClockPreview" Grid.Row="1" TextOptions.TextFormattingMode="Ideal" Margin="9,4,9,4" VerticalAlignment="Top" HorizontalAlignment="Left"
                                 Background="{DynamicResource FooterBackgroundBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                 AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockPreview}"/>
                     </Grid>

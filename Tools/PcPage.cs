@@ -12,7 +12,7 @@ using KillerShell.Services;
 
 namespace KillerShell.Tools
 {
-    /// <summary>One page of the PC Settings tab: cards of labeled settings down a single column, or one table.</summary>
+    /// <summary>One page of the PC Settings tab: groups of labeled settings down a single column, or one table.</summary>
     internal abstract class PcPage : Grid
     {
         /// <summary>Names the page on the command line, as in --pcsettings:power.</summary>
@@ -220,20 +220,6 @@ namespace KillerShell.Tools
 
         protected static string Loc(string key) => Shell.MainWindow.LocStatic(key);
 
-        /// <summary>98SE's cell color is the Performance graphs' black, which its black labels disappear into,
-        /// so there a settings card takes the pane's face.</summary>
-        private static void ReadableOn98(Border card)
-        {
-            var style = new Style(typeof(Border));
-            style.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("MonitorCellBrush")));
-            var retro = new Trigger { Property = TagProperty, Value = Visibility.Visible };
-            retro.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("ContentPaneBrush")));
-            style.Triggers.Add(retro);
-            card.ClearValue(Border.BackgroundProperty);
-            card.SetResourceReference(TagProperty, "RetroTabJoinVisibility");   // visible on 98SE alone
-            card.Style = style;
-        }
-
         /// <summary>A picture from the icon font. What it says is always there in words too, so a screen reader passes it by.</summary>
         /// <param name="brush">Null for the color of the text it stands in, as in a button.</param>
         internal static TextBlock Icon(int glyph, double size = 16, string? brush = "TextBrush")
@@ -416,31 +402,17 @@ namespace KillerShell.Tools
             return stack;
         }
 
-        /// <summary>A card of rows that stand right under each other (<see cref="PcRow"/>).</summary>
+        /// <summary>A group of rows that stand right under each other (<see cref="PcRow"/>).</summary>
         protected static Border Card(params UIElement[] rows) => Around(Stack(rows));
 
-        /// <summary>The card around something.</summary>
-        internal static Border Around(FrameworkElement body)
-        {
-            var card = ToolTabChrome.Card(body, new Thickness(8));
-            card.Margin = new Thickness(0, 0, 0, 4);
-            ReadableOn98(card);
-            return card;
-        }
+        /// <summary>The place of a group: straight on the pane with no box, as in the family's other Settings windows, and with
+        /// room under it.</summary>
+        internal static Border Around(FrameworkElement body) => new() { Margin = new Thickness(9, 0, 9, 12), Child = body };
 
-        /// <summary>Takes a card's frame away while only its switch is left on it, which then stays where it is.</summary>
-        protected static void Bare(Border card, bool bare)
-        {
-            ((Grid)card.Child).Children[0].Visibility = Shown(!bare);
-            if (bare) { card.Background = card.BorderBrush = Brushes.Transparent; return; }
-            card.ClearValue(Border.BackgroundProperty);
-            card.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
-        }
-
-        /// <summary>The title over a card, with the button for all that is on it at the far end.</summary>
+        /// <summary>The title over a group, with the button for all that is in it at the far end.</summary>
         protected static DockPanel Title(string key, Button? all = null)
         {
-            var title = new DockPanel { Margin = new Thickness(0, 8, 0, 4) };
+            var title = new DockPanel { Margin = new Thickness(8, 0, 9, 4) };
             if (all != null)
             {
                 DockPanel.SetDock(all, Dock.Right);
@@ -468,7 +440,7 @@ namespace KillerShell.Tools
             return words;
         }
 
-        /// <summary>The first row of a card whose other rows belong to one thing, with that thing's name.</summary>
+        /// <summary>The first row of a group whose other rows belong to one thing, with that thing's name.</summary>
         protected static PcRow Head(int glyph, string key, params UIElement[] end)
         {
             var head = Named(new PcRow(glyph, "PrimaryBrush", end), key);
@@ -476,13 +448,13 @@ namespace KillerShell.Tools
             return head;
         }
 
-        /// <summary>One line that says there is nothing here, or why, where a card would be.</summary>
+        /// <summary>One line that says there is nothing here, or why, where a group would be.</summary>
         protected static PcRow Line(int glyph, string key)
         {
             var line = Named(new PcRow(glyph, "MutedTextBrush"), key);
             line.Title.FontSize = 12;
             line.Title.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-            line.Margin = new Thickness(9, 0, 9, 0);   // under the glyphs and words of the cards
+            line.Margin = new Thickness(9, 0, 9, 0);   // under the glyphs and words of the groups
             return line;
         }
 
@@ -527,6 +499,7 @@ namespace KillerShell.Tools
             check.MinHeight = PcRow.Low;
             check.VerticalContentAlignment = VerticalAlignment.Center;
             check.Margin = new Thickness(4, 0, 0, 0);   // its words line up with the other rows'
+            check.SetResourceReference(Control.ForegroundProperty, "TextBrush");   // ticked too: the accent is lost on Trash Polka's ink
             return check;
         }
 

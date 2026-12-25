@@ -18,7 +18,6 @@ namespace KillerShell.Tools
         private readonly ComboBox _from, _to;
         private readonly Slider _warmth;
         private readonly StackPanel _rows;
-        private readonly Border _card;
 
         internal NightPage()
         {
@@ -35,8 +34,7 @@ namespace KillerShell.Tools
             _warmth = Scale("NightWarmth", 0, (NightLightPlan.Daylight - NightLightPlan.Warmest) / 100,
                 step => Change(NightLightPlan.WarmthSetting, NightLightPlan.Daylight - step * 100));
             _rows = Stack(Set(0xE708, "Str_Pc_NightFrom", _from), Set(0xE706, "Str_Pc_NightTo", _to), Set(0xE9CA, "Str_Pc_Warmth", _warmth));
-            _card = Card(_on, _rows);
-            Children.Add(_card);
+            Children.Add(Card(_on, _rows));
         }
 
         internal override string Id => "night";
@@ -49,7 +47,6 @@ namespace KillerShell.Tools
             var plan = NightLightPlan.Read(Saved);
             Put(_on, plan.On);
             _rows.Visibility = Shown(plan.On);
-            Bare(_card, !plan.On);
             var hours = Enumerable.Range(0, 24).Select(hour => (BidiText.Isolate(DateTime.Today.AddHours(hour).ToString("t"))!, (object)hour)).ToList();
             Quietly(() =>
             {

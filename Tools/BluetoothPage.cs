@@ -77,7 +77,6 @@ namespace KillerShell.Tools
             _paired.Children.Clear();
             _nearby.Children.Clear();
             foreach (var device in state.Devices.OrderByDescending(device => device.Connected)) (device.Paired ? _paired : _nearby).Children.Add(Row(device));
-            Bare(_card, _paired.Children.Count == 0);
             _nearbyCard.Visibility = Shown(_nearby.Children.Count > 0);
             _note.Visibility = Visibility.Collapsed;
             if (_looked && _nearby.Children.Count == 0) Tell("Str_Pc_NothingNearby");

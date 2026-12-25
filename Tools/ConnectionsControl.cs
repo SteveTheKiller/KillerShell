@@ -294,7 +294,27 @@ namespace KillerShell.Tools
             add.SetResourceReference(AutomationProperties.NameProperty, "Str_Btn_ArchiveAdd");
             AutomationProperties.SetHelpText(add, group);
             add.Click += (_, _) => AddOne(group);
-            return Tile(Around(add), "GroupAdd:" + group);
+            return Tile(Boxed(add),"GroupAdd:" + group);
+        }
+
+        /// <summary>A box around rows. Each connection is a thing of its own here, so it has one, unlike a group of settings.</summary>
+        private static new Border Card(params UIElement[] rows) => Boxed(Stack(rows));
+
+        private static Border Boxed(FrameworkElement body)
+        {
+            var card = ToolTabChrome.Card(body, new Thickness(8));
+            card.Margin = new Thickness(0, 0, 0, 4);
+            // 98SE's cell color is the Performance graphs' black, which its black labels disappear into, so there the box takes
+            // the pane's face.
+            var style = new Style(typeof(Border));
+            style.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("MonitorCellBrush")));
+            var retro = new Trigger { Property = TagProperty, Value = Visibility.Visible };
+            retro.Setters.Add(new Setter(Border.BackgroundProperty, new DynamicResourceExtension("ContentPaneBrush")));
+            style.Triggers.Add(retro);
+            card.ClearValue(Border.BackgroundProperty);
+            card.SetResourceReference(TagProperty, "RetroTabJoinVisibility");   // visible on 98SE alone
+            card.Style = style;
+            return card;
         }
 
         private static Border Tile(Border card, string id)
