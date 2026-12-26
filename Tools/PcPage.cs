@@ -246,7 +246,7 @@ namespace KillerShell.Tools
                 FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
             };
             value.SetResourceReference(Control.ForegroundProperty, "TextBrush");
-            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "PrimaryBrush");
+            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "AccentFillBrush");
             return value;
         }
 

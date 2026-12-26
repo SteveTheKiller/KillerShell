@@ -32,10 +32,10 @@ public static class LightElevatedTagContrastScenario
         {
             var primaryColors = new Dictionary<Accent, string>
             {
-                [Accent.Green] = "#1B5E20", [Accent.Red] = "#931A1A",
-                [Accent.Blue] = "#18608E", [Accent.Purple] = "#5A1690",
-                [Accent.Orange] = "#E8962C", [Accent.Teal] = "#0B6C69",
-                [Accent.Yellow] = "#F2C500", [Accent.Magenta] = "#A60070"
+                [Accent.Green] = "#24231C", [Accent.Red] = "#24231C",
+                [Accent.Blue] = "#24231C", [Accent.Purple] = "#24231C",
+                [Accent.Orange] = "#24231C", [Accent.Teal] = "#24231C",
+                [Accent.Yellow] = "#24231C", [Accent.Magenta] = "#24231C"
             };
             var accents = (Accent[])Enum.GetValues(typeof(Accent));
             Assert.Equal(primaryColors.Count, accents.Length);

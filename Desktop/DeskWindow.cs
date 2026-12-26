@@ -70,7 +70,7 @@ namespace KillerShell.Desktop
                 // One selection, whichever screens it is on.
                 if (e.AddedItems.Count > 0 && (Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) == 0) Desks.Unpick(except: this);
             };
-            _band.SetResourceReference(Shape.FillProperty, "PrimaryBrush");
+            _band.SetResourceReference(Shape.FillProperty, "AccentFillBrush");
             _band.SetResourceReference(Shape.StrokeProperty, "PrimaryBrush");
             _room.Child = _list;
             var above = new Canvas { IsHitTestVisible = false };

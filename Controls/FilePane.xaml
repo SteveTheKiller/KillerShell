@@ -531,6 +531,9 @@
                                                  end while the pointer is on the tab (KillerPDF #528). The kit's
                                                  TabTitleScroll sets the fade and runs the scroll; the StackPanel lays
                                                  the title out at full length so the scroll never runs out of letters. -->
+                                            <Grid>
+                                            <!-- The active tab's name stands on a marker stroke where the theme has ink. -->
+                                            <theme:MarkerBack x:Name="tabMark" Words="{Binding Title}" Margin="-7,-3,-4,-3" Visibility="Collapsed"/>
                                             <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
                                                     kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
                                                 <StackPanel Orientation="Horizontal">
@@ -541,13 +544,14 @@
                                                     </TextBlock>
                                                 </StackPanel>
                                             </Border>
+                                            </Grid>
                                         </DockPanel>
                                         <!-- KillerPDF's accent line on the active tab's foot, fading out at both ends (#528).
                                              The margins reach past the padding to sit about 10px in from each side, on the
                                              two rows just above the pane's edge row. -->
                                         <Border x:Name="tabAccentLine" IsHitTestVisible="False" Panel.ZIndex="8"
                                                 Height="2" VerticalAlignment="Bottom" Margin="8,0,5,-2"
-                                                Background="{DynamicResource TabActiveRingBrush}"
+                                                Background="{DynamicResource TabFootLineBrush}"
                                                 SnapsToDevicePixels="True" Visibility="Collapsed">
                                             <Border.OpacityMask>
                                                 <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
@@ -665,6 +669,7 @@
                                              so it hides the band's layer and needs to replace it. -->
                                         <Setter TargetName="tabGrain" Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
                                         <Setter TargetName="tabInk" Property="Visibility" Value="Visible"/>
+                                        <Setter TargetName="tabMark" Property="Visibility" Value="Visible"/>
                                         <!-- The accent stripe is theme-driven now: 3px on top by
                                              default, 0 on a flat theme. A Win98 tab is identified
                                              by its bevel and by being joined to the pane, not by
@@ -1627,7 +1632,7 @@
                         <StackPanel x:Name="DetailsFieldsGrid" Grid.Column="0" VerticalAlignment="Center">
                             <!-- The filename uses the bundled Lacquer heading face and accent color. -->
                             <Grid Margin="0,0,0,9">
-                                <TextBlock x:Name="DetailsNameText" FontFamily="{DynamicResource WordmarkAccentFont}" FontSize="20"
+                                <TextBlock x:Name="DetailsNameText" theme:Marker.Enabled="True" FontFamily="{DynamicResource WordmarkAccentFont}" FontSize="20"
                                            FontWeight="Normal" Foreground="{DynamicResource PrimaryBrush}"
                                            TextWrapping="Wrap" theme:Bevel.Enabled="True"
                                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
@@ -2817,7 +2822,7 @@
                      conversion. Never hit-testable, or it would eat the drag it is drawing. -->
                 <Canvas x:Name="MarqueeLayer" IsHitTestVisible="False" Panel.ZIndex="10">
                     <Rectangle x:Name="MarqueeRect" Visibility="Collapsed"
-                               Fill="{DynamicResource PrimaryBrush}" Opacity="0.22"
+                               Fill="{DynamicResource AccentFillBrush}" Opacity="0.22"
                                Stroke="{DynamicResource PrimaryBrush}" StrokeThickness="1"/>
                 </Canvas>
                 </Grid>

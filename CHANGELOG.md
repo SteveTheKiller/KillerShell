@@ -24,7 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept that list empty for several seconds and then left most of it out. A second click on the sort button closes its menu instead of opening it again.
 - A second right-click on the icons beside the folder tree closes the card it opened. The card closed and came straight back.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
-- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. The yellow and orange links in About have their gray outline in Light.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
 - In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal, such as that the process ended, reads from right to left with its letters joined. It came out backward. In Hindi and Bengali those lines are no longer squeezed.
@@ -43,6 +43,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
 - Gray buttons, such as Cancel, are lighter than whatever they sit on in every theme. On a pane they had the pane's own color. 98SE and Trash Polka keep their button edges instead. Every button, on a toolbar too, now shows clearly when the pointer is over it.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
+- The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 

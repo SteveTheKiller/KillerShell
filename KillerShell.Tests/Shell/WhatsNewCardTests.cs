@@ -154,8 +154,8 @@ public static class WhatsNewCardScenario
         Rect killerBox = word.TransformToAncestor(root).TransformBounds(new Rect(k0.Left, k0.Top, k1.Right - k0.Left, k1.Bottom - k0.Top));
         var label = (TextBlock)((ContentControl)check).Content;
         Rect labelBox = Bounds(label, root);
-        // "Show" has no descender; its first 24px are the word.
-        double killerFoot = InkFoot(bitmap, killerBox.Left, killerBox.Right, h.Top, h.Bottom + 12, ((SolidColorBrush)killer.Foreground).Color);
+        // "Show" has no descender; its first 24px are the word. On Light the next word's marker stroke reaches under "er".
+        double killerFoot = InkFoot(bitmap, killerBox.Left, killerBox.Left + killerBox.Width / 2, h.Top, h.Bottom + 12, ((SolidColorBrush)killer.Foreground).Color);
         double labelFoot = InkFoot(bitmap, labelBox.Left, labelBox.Left + 24, labelBox.Top, labelBox.Bottom, ((SolidColorBrush)label.Foreground).Color);
         Log.AppendLine($"  ink foot: Killer {killerFoot - h.Top:0}, box label {labelFoot - h.Top:0} (from the header top)");
         if (Math.Abs(killerFoot - labelFoot) > 1) Failures.Add($"{when}: the foot of Killer is {killerFoot - labelFoot:0} px off the box label's.");

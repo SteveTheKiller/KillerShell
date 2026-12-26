@@ -10,15 +10,15 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>
-/// Accent text already on screen gets its gray outline when the theme changes to Light with Yellow or Orange
-/// (Controls/AccentShadow.cs), and loses it when the theme changes away. The text sits in a real window, because
+/// Accent text already on screen turns dark, without an outline, when the theme changes to Light, and a heading gets its
+/// marker stroke (Controls/Marker.cs) and loses it when the theme changes away. The text sits in a real window, because
 /// a theme change only reaches the elements of the application's windows.
 /// </summary>
 [Trait("Category", "Window")]
 public sealed class AccentOutlineSwitchTests
 {
     [Fact]
-    public Task TextAlreadyOnScreenIsOutlinedAfterTheSwitch() => RuntimeComponentProcess.Run(nameof(AccentOutlineSwitchScenario));
+    public Task AHeadingAlreadyOnScreenGetsItsStrokeAfterTheSwitch() => RuntimeComponentProcess.Run(nameof(AccentOutlineSwitchScenario));
 }
 
 public static class AccentOutlineSwitchScenario
@@ -35,17 +35,18 @@ public static class AccentOutlineSwitchScenario
             var before = Add(panel);
             window.Show();
             Settle(app);
-            Assert.Null(before.Effect);
+            Assert.Null(before.Background);
 
             Switch(app, Theme.Light, accent);
-            Assert.Equal(((SolidColorBrush)app.FindResource("PrimaryBrush")).Color, ((SolidColorBrush)before.Foreground).Color);
+            Assert.Equal(Color.FromRgb(0x24, 0x23, 0x1C), ((SolidColorBrush)before.Foreground).Color);
             var after = Add(panel);
             Settle(app);
-            Assert.True(after.Effect != null, $"Light {accent}: text created after the switch has no outline");
-            Assert.True(before.Effect != null, $"Light {accent}: text already on screen has no outline");
+            Assert.Null(before.Effect);
+            Assert.True(after.Background != null, $"Light {accent}: a heading created after the switch has no stroke");
+            Assert.True(before.Background != null, $"Light {accent}: a heading already on screen has no stroke");
 
             Switch(app, Theme.Dark, Accent.Green);
-            Assert.True(before.Effect == null, $"Light {accent}: the outline stayed after switching back to Dark");
+            Assert.True(before.Background == null, $"Light {accent}: the stroke stayed after switching back to Dark");
             window.Close();
         }
     }
@@ -60,7 +61,8 @@ public static class AccentOutlineSwitchScenario
 
     private static TextBlock Add(Panel panel)
     {
-        var text = new TextBlock { Text = "Accent" };
+        var text = new TextBlock { Text = "Accent", FontSize = 18 };
+        Marker.SetEnabled(text, true);
         text.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
         panel.Children.Add(text);
         return text;

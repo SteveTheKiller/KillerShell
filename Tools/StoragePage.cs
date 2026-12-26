@@ -100,7 +100,7 @@ namespace KillerShell.Tools
         {
             used = Math.Max(0, Math.Min(1, used));
             var fill = new Border { CornerRadius = new CornerRadius(2) };
-            fill.SetResourceReference(Border.BackgroundProperty, "PrimaryBrush");
+            fill.SetResourceReference(Border.BackgroundProperty, "AccentFillBrush");
             var parts = new Grid();
             parts.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(used, GridUnitType.Star) });
             parts.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - used, GridUnitType.Star) });

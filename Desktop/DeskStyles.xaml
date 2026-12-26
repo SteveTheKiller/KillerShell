@@ -32,7 +32,7 @@
                 <ControlTemplate TargetType="ListBoxItem">
                     <Grid Background="Transparent">
                         <Border x:Name="wash" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
-                                Background="{DynamicResource PrimaryBrush}" Opacity="0.22"/>
+                                Background="{DynamicResource AccentFillBrush}" Opacity="0.22"/>
                         <Border x:Name="edge" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
                                 BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"/>
                         <Border x:Name="picked" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"

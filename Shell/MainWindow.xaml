@@ -232,7 +232,7 @@
                                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
                                         <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                         <StackPanel x:Name="TitleSearchForm">
-                                            <TextBlock x:Name="SearchHeading" Text="KillerSearch" FontFamily="{DynamicResource SearchTitleFont}"
+                                            <TextBlock x:Name="SearchHeading" theme:Marker.Enabled="True" Text="KillerSearch" FontFamily="{DynamicResource SearchTitleFont}"
                                                        FontSize="20" Foreground="{DynamicResource PrimaryBrush}" theme:Bevel.Enabled="True"
                                                        Margin="16,12,16,10"/>
                                             <Button x:Name="SearchScopeButton" Style="{StaticResource SurfaceButton}" Margin="16,0,16,8"
@@ -1670,7 +1670,7 @@
                                         <TextBlock theme:Bevel.Enabled="True" FontFamily="{DynamicResource WordmarkFont}"><Run Text="Killer" FontSize="17.21" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="25.85" Foreground="{DynamicResource AccentLogo}"/></TextBlock>
                                     </Grid>
                                     <!-- Keep the family name linked within each translated description. -->
-                                    <TextBlock FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="None">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
+                                    <TextBlock FontSize="12" Foreground="{DynamicResource MutedTextBrush}" TextWrapping="Wrap"><Run Text="{DynamicResource Str_About_DescA}"/><Hyperlink NavigateUri="https://killertools.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}">Killer Tools</Hyperlink><Run Text="{DynamicResource Str_About_DescB}"/></TextBlock>
                                 </StackPanel>
                             </Grid>
 
@@ -1728,7 +1728,7 @@
                                                  the eye lands on the name (same plain-text + accent-link split as
                                                  the tagline above). -->
                                             <TextBlock x:Name="AboutAkaBlock" Visibility="Collapsed" Foreground="{DynamicResource MutedTextBrush}"
-                                                       FontSize="11" Margin="0,3,0,0"><Run Text="AKA "/><Hyperlink NavigateUri="https://thekiller.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="None" ToolTip="thekiller.net"><Run x:Name="AboutAkaRun"/></Hyperlink></TextBlock>
+                                                       FontSize="11" Margin="0,3,0,0"><Run Text="AKA "/><Hyperlink NavigateUri="https://thekiller.net" RequestNavigate="AboutLink_Navigate" Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkLine}" ToolTip="thekiller.net"><Run x:Name="AboutAkaRun"/></Hyperlink></TextBlock>
                                         </StackPanel>
                                         <StackPanel Margin="0,0,0,10">
                                             <TextBlock Text="{DynamicResource Str_About_Thumbprint}" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
@@ -1950,7 +1950,7 @@
                         Margin="{DynamicResource AboutCloseMargin}"/>
                 <Grid Margin="{DynamicResource OverlayCardContentMargin}">
                     <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
-                    <TextBlock Text="{DynamicResource Str_Fonts_Title}" Margin="8,0,40,8"
+                    <TextBlock Text="{DynamicResource Str_Fonts_Title}" theme:Marker.Enabled="True" Margin="8,0,40,8"
                                FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                Foreground="{DynamicResource PrimaryBrush}" theme:Bevel.Enabled="True"
                                TextWrapping="Wrap" Visibility="{DynamicResource WordmarkVisibility}"/>
@@ -2042,7 +2042,7 @@
                     </StackPanel.Resources>
                     <Grid Margin="0,0,0,10">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                        <TextBlock Text="{DynamicResource Str_Help_Title}" FontFamily="{DynamicResource HeadingFont}" FontSize="18"
+                        <TextBlock Text="{DynamicResource Str_Help_Title}" theme:Marker.Enabled="True" FontFamily="{DynamicResource HeadingFont}" FontSize="18"
                                    Foreground="{DynamicResource PrimaryBrush}" theme:Bevel.Enabled="True"
                                    TextWrapping="Wrap" VerticalAlignment="Center" Margin="0,0,4,0"/>
                         <Button Grid.Column="1" Content="&#xE8BB;" Click="PatternHelpClose_Click"
@@ -2130,13 +2130,13 @@
                         </Grid.ColumnDefinitions>
                         <!-- Hidden on a flat theme - the caption band above carries the title
                              there, and this in-card copy would duplicate it. -->
-                        <TextBlock Text="{DynamicResource Str_Help_Shortcuts}" Style="{StaticResource SectionHeader}" FontSize="13" Margin="0" VerticalAlignment="Center"
+                        <TextBlock Text="{DynamicResource Str_Help_Shortcuts}" theme:Marker.Enabled="True" Style="{StaticResource SectionHeader}" FontSize="13" Margin="0" VerticalAlignment="Center"
                                    Visibility="{DynamicResource WordmarkVisibility}"/>
                         <TextBlock Grid.Column="2" FontSize="11" Margin="12,0,24,0" MaxWidth="210"
                                    HorizontalAlignment="Right" VerticalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap">
                             <Hyperlink NavigateUri="https://killershell.net/help.html#shortcuts"
                                        RequestNavigate="Hyperlink_RequestNavigate" Focusable="True"
-                                       Foreground="{DynamicResource PrimaryBrush}"
+                                       Foreground="{DynamicResource PrimaryBrush}" TextDecorations="{DynamicResource LinkUnderline}"
                                        ToolTip="https://killershell.net/help.html#shortcuts">
                                 <Run Text="{DynamicResource Str_KS_OnlineHelp}"/>
                             </Hyperlink>
@@ -2208,7 +2208,7 @@
                 <Grid>
                     <!-- The tab's own page, live, in the place it would take (PaneDrag.cs ShowDrop). -->
                     <Border x:Name="TabDropLive" CornerRadius="{DynamicResource PanelCornerRadius}"/>
-                    <Border Background="{DynamicResource PrimaryBrush}" Opacity="0.2" x:Name="TabDropTint"
+                    <Border Background="{DynamicResource AccentFillBrush}" Opacity="0.2" x:Name="TabDropTint"
                             CornerRadius="{DynamicResource PanelCornerRadius}"/>
                 </Grid>
             </Border>

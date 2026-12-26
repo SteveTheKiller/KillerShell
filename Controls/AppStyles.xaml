@@ -167,7 +167,7 @@
                     </Grid>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="b" Property="Background" Value="{DynamicResource OutlineBtnBrush}"/>
+                            <Setter TargetName="b" Property="Background" Value="{DynamicResource OutlineFillBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource OnPrimaryBrush}"/>
                             <Setter TargetName="label" Property="Effect" Value="{x:Null}"/>
                         </Trigger>
