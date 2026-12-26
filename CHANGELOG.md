@@ -21,7 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Photos stay sharp when you make the whole app larger or drag the details pane larger.
 - In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.
 - In Startup apps, the tick box of the selected program shows in the Light theme, where it had the same color as the row. In Blood, Greed, Cyanotic and Ectoplasm, an empty one is no longer faint.
-- In the file picker, a second click on the sort button closes its menu instead of opening it again.
+- The file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept that list empty for several seconds and then left most of it out. A second click on the sort button closes its menu instead of opening it again.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE. The yellow and orange links in About have their gray outline in Light.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
@@ -40,7 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too.
 - 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
-- Gray buttons, such as Cancel, are lighter than whatever they sit on in every theme. On a pane they had the pane's own color. 98SE and Trash Polka keep their button edges instead.
+- Gray buttons, such as Cancel, are lighter than whatever they sit on in every theme. On a pane they had the pane's own color. 98SE and Trash Polka keep their button edges instead. Every button, on a toolbar too, now shows clearly when the pointer is over it.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
@@ -51,6 +51,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The clipboard history is on from the start, encrypted for your Windows account, and deletes what is older than 7 days. What a program marks as private never gets in, and turning it off deletes all of it.
 - The sidebar's right-click card has Autohide rail: while the folder tree is closed, the icons beside it slide out of the window and come back over the panes when the mouse rests at that edge. In compact mode they always stay.
 - Settings has a switch between the Killer icons and Windows' own for files, folders, drives and the Recycle Bin, in the lists, the folder tree, the tabs and the file picker.
+- When you pick a picture for the desktop background, the file picker shows the selected one beside the list.
 - The 98SE theme has pixel icons of its own for folders, drives, the Recycle Bin and the same 31 kinds of files.
 - The KillerShell menu lists the other Killer apps you have installed, in a section of their own.
 
