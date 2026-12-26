@@ -66,6 +66,9 @@ public static class ButtonHoverScenario
                 foreach (string key in new[] { "ChipHoverFaceBrush", "ToolHoverFaceBrush" })
                     if (ColorContrast.Contrast(Solid("TextBrush"), Solid(key)) is var words && words < 4.5)
                         faults.Add($"{name}: the words on {key} have a contrast of {words:0.0}");
+                // An accent icon on a gray button. Under the pointer it takes the words' color, which is held to more above.
+                double icon = app.TryFindResource("ChipAccentBrush") is SolidColorBrush own ? ColorContrast.Contrast(own.Color, Solid("ChipFaceBrush")) : 0;
+                if (icon < 3) faults.Add($"{name}: an accent icon on a gray button has a contrast of {icon:0.0}");
                 foreach (var (kind, style, make) in kinds)
                 {
                     if (style() is not Style look) { faults.Add($"{name}: there is no {kind}"); continue; }
