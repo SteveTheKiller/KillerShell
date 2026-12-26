@@ -40,6 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too.
 - 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
+- Gray buttons, such as Cancel, are lighter than whatever they sit on in every theme. On a pane they had the pane's own color. 98SE and Trash Polka keep their button edges instead.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
