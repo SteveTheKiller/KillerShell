@@ -532,7 +532,9 @@ namespace KillerShell.Services
             // A gray button is lighter than anything it can stand on, so it shows on a pane, a card, a
             // dialog or a flyout alike. GrayButtonFaceTests holds every theme to that.
             if (!combined.Contains("ChipFaceBrush")) combined["ChipFaceBrush"] = ColorContrast.ButtonFace(combined);
-            if (!combined.Contains("ChipHoverBrush")) combined["ChipHoverBrush"] = ColorContrast.ButtonHover(combined, "RowHoverBrush");
+            // One hover for it, whether it is built in code or in XAML (ChipHoverFaceBrush below).
+            if (!combined.Contains("ChipHoverBrush"))
+                combined["ChipHoverBrush"] = ColorContrast.ButtonHover(combined, combined.Contains("SurfaceHoverBrush") ? "SurfaceHoverBrush" : "RowHoverBrush");
             // #490: a theme that names one face (98SE's Microsoft Sans Serif) has no CJK glyphs,
             // so Chinese and Japanese file names fell to the system default face. The face keeps
             // its look for Latin text and hands CJK to the language's own face at full size, like the
@@ -1086,12 +1088,16 @@ namespace KillerShell.Services
             // A dialog list well's tint, drawn at half opacity. Trash Polka states black so its motif
             // darkens behind the rows the way the app's panels do, instead of washing gray.
             Mirror("WellFillBrush", "PaneBrush");
-            // The toolbar buttons' hovered face (Controls.xaml ViewToggleBtn). Mirrors the wash
-            // above so it reads its source AFTER it exists; 98SE states the flat button face.
-            Mirror("ToolHoverFaceBrush", "SurfaceHoverBrush");
+            // The hovered face of every toolbar button (Controls.xaml ToolbarButton, ViewToggleBtn and
+            // AnnotationBarButton), never the list rows' RowHoverBrush, which can't be told from the pane in
+            // some themes. 98SE states the flat button face and raises the button's edge instead.
+            if (!combined.Contains("ToolHoverFaceBrush")) combined["ToolHoverFaceBrush"] = ColorContrast.ToolHover(combined);
             // SurfaceButton's hovered face. A toolbar button has no face at rest, so its wash can be darker
             // than this one, which has to be lighter than the gray button it replaces.
-            if (!combined.Contains("ChipHoverFaceBrush")) combined["ChipHoverFaceBrush"] = ColorContrast.ButtonHover(combined, "ToolHoverFaceBrush");
+            if (!combined.Contains("ChipHoverFaceBrush")) combined["ChipHoverFaceBrush"] = ColorContrast.ButtonHover(combined, "SurfaceHoverBrush");
+            // Its hovered edge lights up too, because in some themes the words leave little room for a
+            // lighter fill. A gray, never the accent, which is OutlineButton's.
+            Mirror("ChipHoverEdgeBrush", "DimTextBrush");
             // An icon-only SurfaceButton's faces (Controls.xaml): the chip face, hover and pressed fills
             // every SurfaceButton already had. 98SE states them transparent, a Win98 toolbar button.
             Mirror("IconButtonFaceBrush", "ChipFaceBrush");
@@ -1601,6 +1607,12 @@ namespace KillerShell.Services
                 combined["PrimaryButtonFaceBrush"] = combined["PrimaryFillBrush"];
             if (!combined.Contains("PrimaryButtonTextBrush"))
                 combined["PrimaryButtonTextBrush"] = combined["OnPrimaryBrush"];
+            // What lies over that face under the pointer, picked for each accent so it shows on all of them.
+            if (!combined.Contains("PrimaryButtonHoverTintBrush"))
+                combined["PrimaryButtonHoverTintBrush"] = ColorContrast.AccentHoverTint(combined, "PrimaryButtonFaceBrush", "PrimaryButtonTextBrush");
+            // The same for a SurfaceToggle that is on, which is filled with the accent in every theme.
+            combined["ToggleOnTextBrush"] = ColorContrast.ToggleOnText(combined);
+            combined["ToggleOnHoverTintBrush"] = ColorContrast.AccentHoverTint(combined, "PrimaryFillBrush", "ToggleOnTextBrush");
 
             // Highlighted ComboBox item text - same shape: the PrimaryBrush the trigger always
             // set, white on 98SE where the highlight bar is the solid navy MenuHoverBrush.
