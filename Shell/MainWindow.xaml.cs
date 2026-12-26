@@ -61,6 +61,7 @@ namespace KillerShell.Shell
             // KillerUI / Grunge shell wiring.
             SourceInitialized += MainWindow_SourceInitialized;   // Chrome.cs
             InitChromeExtras();                                  // Chrome.Extras.cs
+            Controls.FlyoutPlacement.CloseOnSecondRightClick(IconRail);   // the rail's cards: TreeDock.cs and each icon's own
             ApplyGrainTexture();                                // Chrome.cs
             Loaded += (_, _) => FadeInContent();                 // Chrome.cs
             // The tab tuck follows the monitor's scaling, known once the window is on screen and again when it
