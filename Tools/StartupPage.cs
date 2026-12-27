@@ -23,7 +23,7 @@ namespace KillerShell.Tools
         internal static Func<IReadOnlyList<StartupApp>> Source { get; set; } = StartupApps.Read;
         internal static Func<StartupApp, bool, bool> Switch { get; set; } = StartupApps.Set;
 
-        private readonly PcRow _none = Line(0xE768, "Str_About_None");
+        private readonly PcRow _none = Line(0xF103, "Str_About_None");
         private readonly DataGrid _table;
         private IReadOnlyList<Row> _rows = [];
         private double _userWide;
@@ -47,7 +47,7 @@ namespace KillerShell.Tools
 
         internal override string Id => "startup";
         internal override string NameKey => "Str_Pc_StartupApps";
-        internal override int Glyph => 0xE768;
+        internal override int Glyph => 0xF103;
         internal override string WindowsPage => "startupapps";
         internal override bool Fills => true;
 

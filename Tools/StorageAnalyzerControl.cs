@@ -1451,7 +1451,7 @@ namespace KillerShell.Tools
             ShowMapMenu(n, keyboard: false);
         }
 
-        private void ShowMapMenu(FsNode? n, bool keyboard)
+        private ContextMenu MapMenu(FsNode? n)
         {
             var menu = KillerShell.Controls.CardMenus.TileCard();
             string? path = n == null ? null : FullPath(n);
@@ -1469,12 +1469,12 @@ namespace KillerShell.Tools
             }
             else KillerShell.Controls.CardMenus.WatchKeyboardStart(menu);
 
-            // E8DA open, E838 the family's "show me where this lives" folder, E8C8 Copy. The two
+            // E710 a new tab, as in the folder tree, E838 the family's "show me where this lives" folder, E8C8 Copy. The two
             // color modes are on/off tiles, so the current one shows at a glance; C flips between
             // them, so both carry it. Tiles for an item stay in place, dimmed, on empty space.
             menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu,
             [
-                KillerShell.Controls.CardMenus.Tile("opentab", 0xE8DA, "Str_Storage_OpenInTab", "Str_Card_OpenFolder", "Shift+Enter",
+                KillerShell.Controls.CardMenus.Tile("opentab", 0xE710, "Str_Storage_OpenInTab", "Str_Card_OpenFolder", "Shift+Enter",
                     () => { if (n != null) OpenNodeInTab(n); }, n != null),
                 KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", null, "Ctrl+F6",
                     () => { if (n != null) RevealNode(n); }, n != null),
@@ -1488,6 +1488,12 @@ namespace KillerShell.Tools
                     () => { if (!_scanning) StartScan(); }, _root != null),
             ]));
 
+            return menu;
+        }
+
+        private void ShowMapMenu(FsNode? n, bool keyboard)
+        {
+            var menu = MapMenu(n);
             menu.PlacementTarget = _map;
             menu.Placement = keyboard
                 ? System.Windows.Controls.Primitives.PlacementMode.Bottom

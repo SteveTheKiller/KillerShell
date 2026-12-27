@@ -1248,7 +1248,7 @@
                         <!-- Export: ONE icon, the format picked from a card. Two text buttons
                              (CSV + HTML) took enough of this row to crush the location path
                              beside them; a 26px icon sits with the rest of the toolbar. -->
-                        <Button x:Name="ExportBtn" Content="&#xE72D;" Width="26" Height="24" Padding="0"
+                        <Button x:Name="ExportBtn" Content="&#xEDE1;" Width="26" Height="24" Padding="0"
                                 FontFamily="Segoe MDL2 Assets" FontSize="15" Style="{StaticResource BarButton}"
                                 ToolTip="{DynamicResource Str_Btn_Export}" Click="ExportButton_Click"/>
                         <!-- The format card (CSV and HTML tiles with their shortcuts) is built in
@@ -1827,7 +1827,7 @@
                                     <Button x:Name="TermFolderBtn" Content="&#xE8B7;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_TermFolder}" Click="TermFolder_Click"/>
-                                    <Button x:Name="TermClearBtn" Content="&#xE894;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermClearBtn" Content="&#xE75C;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_TermClear}" Click="TermClear_Click"/>
                                     <Button x:Name="TermFontsBtn" Content="&#xE8D2;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"

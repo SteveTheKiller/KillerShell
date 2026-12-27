@@ -554,7 +554,7 @@ namespace KillerShell.Desktop
                 Tool("performance", 0xE9D9, "--performance"),
                 Tool("storage", 0xEDA2, "--storage"),
                 Tool("connections", 0xE8AF, "--connections"),
-                Tool("pcsettings", 0xE7F4, Shell.MainWindow.PcSettingsFlag),
+                Tool("pcsettings", 0xF259, Shell.MainWindow.PcSettingsFlag),
                 Tool("registry", 0xE74C, "--registry"),
                 Tool("eventviewer", 0xE81C, "--eventviewer"),
                 Tool("settings", 0xE713, "--settings", "Str_Sys_Settings"),

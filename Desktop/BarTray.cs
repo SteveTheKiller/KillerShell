@@ -123,7 +123,7 @@ namespace KillerShell.Desktop
         {
             if (_status.Battery is not { } battery) return Card(Text("Str_Tray_PowerSettings"), null, [QuickSettings(opened)]);
             return Card(TrayLook.Words(battery, Text), TrayLook.Detail(battery, Text),
-                [QuickSettings(opened), OurSettings(opened, 0xE7E8, "Str_Tray_PowerSettings", "power")]);
+                [QuickSettings(opened), OurSettings(opened, 0xE83F, "Str_Tray_PowerSettings", "power")]);
         }
 
         private ContextMenu BluetoothCard(BarCard opened)

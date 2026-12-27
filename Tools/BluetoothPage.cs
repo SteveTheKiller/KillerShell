@@ -89,7 +89,7 @@ namespace KillerShell.Tools
         {
             Button button = null!;
             button = device.Paired
-                ? Action("Forget:" + device.Name, "Str_Pc_Forget", 0xE711, () => Do(store => Forget(store, device)))
+                ? Action("Forget:" + device.Name, "Str_Pc_Forget", 0xE74D, () => Do(store => Forget(store, device)))
                 : Action("Pair:" + device.Name, "Str_Pc_Pair", 0xE71B, () => Do(store => store.Pair(device.Id)));
             // Many rows have the same button, so it is read out with the name of what it is for.
             AutomationProperties.SetHelpText(button, device.Name);

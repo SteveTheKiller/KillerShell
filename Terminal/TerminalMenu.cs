@@ -177,7 +177,7 @@ namespace KillerShell.Terminal
                 KillerShell.Controls.CardMenus.Tile("resetprompt", 0xE777, "Str_Term_ResetPrompt", null, "Ctrl+Shift+R", () => RunMenuCommand(Key.R)),
                 // Run inside THIS shell rather than starting a helper process, so each PowerShell
                 // resolves its own $PROFILE and the output stays where the user asked.
-                KillerShell.Controls.CardMenus.Tile("reloadprofile", 0xE895, "Str_Prof_Reload", null, "Ctrl+Shift+Q", () => RunMenuCommand(Key.Q)),
+                KillerShell.Controls.CardMenus.Tile("reloadprofile", 0xE72C, "Str_Prof_Reload", null, "Ctrl+Shift+Q", () => RunMenuCommand(Key.Q)),
                 // The user's $PROFILE, a different file from the prompt. A list, because the two
                 // PowerShell hosts do not share one (ProfileMenu.cs fills it).
                 KillerShell.Controls.CardMenus.LiveFlyout(m, "profile", Glyph(0xE70F), KillerShell.Controls.CardMenus.Loc("Str_Prof_Edit"), "Ctrl+Alt+,",

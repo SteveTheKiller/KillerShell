@@ -50,6 +50,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - One soft shadow runs around the open tab and its page, in the Settings window too, and it is lighter in the Light theme. 98SE stays flat.
 - Animations follow KillerShell's own setting alone, so they also run on a PC where Windows' animation effects are off. Menus fade in without sliding, dialogs fade out as they close, Settings and new tabs fade in, and the headings in Settings slide open. Everything moves at the same speed as in the other Killer apps.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
+- Some buttons have an icon that fits what they do better, such as an eraser for clearing a terminal, two halves for Split pane and a window with a gear for PC Settings.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 

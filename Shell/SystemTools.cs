@@ -42,7 +42,7 @@ namespace KillerShell.Shell
                     CardMenus.Tile("performance", 0xE9D9, "Str_TabTitle_Performance", null, "Shift+F11", () => PerformanceRail_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("storage", 0xEDA2, "Str_Rail_StorageOpen", null, "Shift+F4", () => RailStorageOpen_Click(this, new RoutedEventArgs())),
                     CardMenus.Tile("connections", 0xE8AF, "Str_TabTitle_Connections", null, null, OpenConnections),   // ConnectionsTabs.cs
-                    CardMenus.Tile("pcsettings", 0xE7F4, "Str_TabTitle_PcSettings", null, null, () => OpenPcSettings()),
+                    CardMenus.Tile("pcsettings", 0xF259, "Str_TabTitle_PcSettings", null, null, () => OpenPcSettings()),
                 };
             card.Items.Add(admin ? CardMenus.Tiles(card, tools, elevated) : CardMenus.TileRows(card, tools, elevated));
         }

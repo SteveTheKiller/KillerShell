@@ -1,0 +1,158 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation;
+using System.Windows.Controls;
+using System.Windows.Media;
+using KillerFamily.Controls;
+using KillerShell.Controls;
+using KillerShell.Desktop;
+using KillerShell.Services;
+using KillerShell.Shell;
+using KillerShell.Terminal;
+using KillerShell.Tests.Shell;
+using KillerShell.Tools;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+/// <summary>Buttons whose icon says what the button does. Nothing is shown: the cards and pages are built and laid out.</summary>
+[Collection(NativeAccessibilityCollection.Name)]
+public sealed class MenuIconTests
+{
+    [Fact]
+    public Task EveryButtonWearsTheIconOfWhatItDoes() => RuntimeComponentProcess.Run(nameof(MenuIconScenario), 180000);
+}
+
+public static class MenuIconScenario
+{
+    private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+
+    public static void Run()
+    {
+        System.Threading.SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext());
+        string theme = Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark";
+        using var it = new RailWindow(new() { ["Theme"] = theme }) { Last = true };
+        var found = new List<string>();
+        void Is(string place, string? glyph) => found.Add(place + " " + (string.IsNullOrEmpty(glyph) ? "none" : ((int)glyph![0]).ToString("X4")));
+        void Card(string place, ContextMenu card, params string[] ids)
+        {
+            card.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+            card.Arrange(new Rect(card.DesiredSize));
+            card.UpdateLayout();
+            foreach (var button in CardMenus.Buttons(card)) button.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+            card.UpdateLayout();
+            foreach (var root in MenuBarTabBlendScenario.Descendants<Grid>(card).Where(part => part.Name == "MenuRoot"))
+            {
+                root.BeginAnimation(UIElement.OpacityProperty, null);
+                root.Opacity = 1;   // a card fades in as it opens, which this one never does
+            }
+            foreach (string id in ids) Is(place + " " + id, CardMenus.TileButton(card, id)?.Content as string);
+            Views.Save(card, place);
+        }
+        ContextMenu Hide(object owner, string method, params object?[] with) => (ContextMenu)owner.GetType().GetMethod(method, Hidden)!.Invoke(owner, with)!;
+
+        var pane = it.Window.Pane;
+        Is("results export", pane.ExportBtn.Content as string);
+        Is("terminal clear", pane.TermClearBtn.Content as string);
+        foreach (var button in new[] { pane.ExportBtn, pane.TermClearBtn })
+        {
+            // The two bars are hidden in a tab with neither results nor a shell, so the picture has the button alone.
+            ((Panel)button.Parent).Children.Remove(button);
+            var ground = new Border { Child = button, Width = 40, Height = 34 };
+            ground.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
+            ground.Resources.MergedDictionaries.Add(pane.Resources);
+            button.Visibility = Visibility.Visible;
+            ground.Measure(new Size(40, 34));
+            ground.Arrange(new Rect(0, 0, 40, 34));
+            Views.Save(ground, button.Name);
+        }
+
+        var bar = (ContextMenu)pane.ScopeBar.FindResource("BarMenu");
+        bar.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
+        Card("menubar", bar, "hidemenubar", "dualpane");
+        var tools = new ContextMenu();
+        it.Window.FillSystemToolsCard(tools, admin: false);
+        Card("systemtools", tools, "pcsettings");
+        Card("editor", it.Window.EditorGearCard(), "linenumbers");
+        Card("shell", Hide(new TerminalControl(TerminalSkin.Default) { ShellKind = TerminalShellKind.PowerShell }, "BuildMenu"), "reloadprofile");
+        var storage = new StorageAnalyzerControl(Path.GetTempPath());
+        Card("storage", Hide(storage, "MapMenu", [null]), "opentab");
+        storage.Shutdown();
+
+        var numbers = CardMenus.TileButton(it.Window.EditorGearCard(), "linenumbers");
+        found.Add("editor drawing " + Drawn(numbers));
+
+        var status = new TrayStatus(SoundState.None, new NetworkState(NetworkKind.Wired, true, ""), new BatteryState(64, false, false, 8100));
+        var left = Hide(new BarTray(status), "BatteryCard", [null]);
+        Card("battery-left", left);
+        Is("battery left-click", Tile(left, "Power settings"));
+        var right = TrayMenus.Battery(null!, status);
+        Card("battery-right", right);
+        Is("battery right-click", Tile(right, "Power settings"));
+
+        var start = (IReadOnlyList<LauncherTool>)typeof(Launcher).GetMethod("Tools", Hidden)!.Invoke(null, null)!;
+        Is("start pcsettings", ((char)start.Single(tool => tool.Id == "pcsettings").Glyph).ToString());
+        var menu = new MenuConnectionsScenario.Menu(center: false);
+        menu.Find("pc settings");
+        menu.Lay();
+        Views.Save(menu.Content, "start");
+        menu.Leave();
+
+        using (var bluetooth = new BluetoothDevicesStandIn())
+        {
+            BluetoothPage.Store = () => bluetooth;
+            var look = new SettingsLook("bluetooth");
+            bluetooth.Bring(look, "devices");
+            Is("bluetooth forget", Symbol(look.Parts<Button>().First(button => AutomationProperties.GetAutomationId(button).StartsWith("Forget:"))));
+            look.Save("bluetooth");
+            look.Close();
+        }
+        StartupPage.Source = () => [];   // never this PC's own; the page says None, with its icon
+        var startup = new SettingsLook("startup");
+        startup.Page.Refresh();
+        startup.Settle(600);
+        Is("startup none", MenuBarTabBlendScenario.Descendants<TextBlock>(startup.Parts<PcRow>().First(row => row.Title.Text == MainWindow.LocStatic("Str_About_None")).Glyph).First().Text);
+        found.Add("startup page " + startup.Page.Glyph.ToString("X4"));
+        found.Add("startup sidebar " + SettingsMap.Groups.SelectMany(group => group.Entries).Single(entry => entry.Parts.Contains("startup")).Glyph.ToString("X4"));
+        found.Add("startup search " + SettingsMap.Parts.Single(part => part.Id == "startup").Glyph.ToString("X4"));
+        startup.Save("startup");
+        startup.Close();
+
+        Assert.Equal(
+        [
+            "results export EDE1", "terminal clear E75C",
+            "menubar hidemenubar E92F", "menubar dualpane F57B",
+            "systemtools pcsettings F259",
+            "editor linenumbers E8FD",   // names the tile; the drawing is what shows
+            "shell reloadprofile E72C",
+            "storage opentab E710",
+            "editor drawing NumberedLines",
+            "battery left-click E83F", "battery right-click E83F",
+            "start pcsettings F259",
+            "bluetooth forget E74D",
+            "startup none F103", "startup page F103", "startup sidebar F103", "startup search F103",
+        ], found);   // one list, so a failure names every place that is off
+    }
+
+    private static string? Tile(ContextMenu card, string caption)
+        => CardMenus.Buttons(card).Single(button => AutomationProperties.GetName(button) == caption).Content as string;
+
+    /// <summary>The icon of a button that has words beside it.</summary>
+    private static string? Symbol(Button button)
+        => button.Content is string text ? text : MenuBarTabBlendScenario.Descendants<TextBlock>(button).Select(part => part.Text).FirstOrDefault(part => part.Length == 1 && part[0] >= 0xE000);
+
+    private static string Drawn(Button? button)
+    {
+        if (button == null) return "none";
+        button.ApplyTemplate();
+        button.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+        if (button.Template?.FindName("Glyph", button) is not TextBlock glyph) return "none";
+        var icon = ((Panel)VisualTreeHelper.GetParent(glyph)).Children.OfType<DrawnIcon>().SingleOrDefault();
+        return icon == null ? "none" : typeof(DrawnIcon).GetField("_drawing", Hidden)!.GetValue(icon)!.ToString()!;
+    }
+}

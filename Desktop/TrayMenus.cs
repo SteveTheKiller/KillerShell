@@ -48,7 +48,7 @@ namespace KillerShell.Desktop
 
         internal static ContextMenu Battery(BarCard opened, TrayStatus status)
             => Card(status.Battery is { } battery ? TrayLook.Words(battery, Text) : Text("Str_Pc_Power"), status.Battery is { } now ? TrayLook.Detail(now, Text) : null,
-                Ours(opened, 0xE7E8, "Str_Tray_PowerSettings", "power"),
+                Ours(opened, 0xE83F, "Str_Tray_PowerSettings", "power"),
                 Windows(opened, 0xE945, "Str_Tray_PowerOptions", "control.exe", "powercfg.cpl"));
 
         internal static ContextMenu Notifications(BarCard opened) => Card(Text("Str_Tray_Notifications"), null, NotificationSettings(opened));
