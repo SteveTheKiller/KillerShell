@@ -59,7 +59,7 @@ namespace KillerShell
             DialogFade.Follow(this, RootBorder);
             SourceInitialized += (_, _) => MainWindow.ApplyThemeBorder(this);
             // Replace overwrites the file already there: the danger red, and never what Enter presses.
-            DangerPaint.Apply(ReplaceButton);
+            KillerFamily.Theming.DangerButton.Paint(ReplaceButton);
             // Esc is Cancel, during the copy and at a conflict alike.
             PreviewKeyDown += (_, e) =>
             {

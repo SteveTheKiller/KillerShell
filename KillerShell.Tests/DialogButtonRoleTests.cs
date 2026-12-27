@@ -13,15 +13,16 @@ namespace KillerShell.Tests
     {
         private static readonly XNamespace X = "http://schemas.microsoft.com/winfx/2006/xaml";
 
-        // The Replace prompt moved Enter onto Cancel but left the accent on Replace; the accent follows Enter, and
-        // the destructive answer takes the danger red.
+        // Where Enter answers Cancel, Cancel stays gray with the frame its style gives a default button, and the destructive
+        // answer takes the danger red.
         [Fact]
-        public void ReplacePromptPutsTheAccentOnCancel()
+        public void ReplacePromptKeepsCancelGrayAndReplaceRed()
         {
             string source = Read("Controls", "ConfirmDialog.xaml.cs");
             Match method = Regex.Match(source, @"public void DefaultToCancel\(\)\s*\{.*?\n        \}", RegexOptions.Singleline);
             Assert.True(method.Success, "DefaultToCancel was not found.");
-            Assert.Contains("CancelButton.Style = (Style)FindResource(\"PrimaryButton\");", method.Value);
+            Assert.Contains("CancelButton.IsDefault = true;", method.Value);
+            Assert.DoesNotContain("CancelButton.Style", method.Value);
             Assert.Contains("DangerButton.Paint(OkButton);", method.Value);
         }
 
@@ -60,7 +61,7 @@ namespace KillerShell.Tests
             Assert.DoesNotContain(dialog.Descendants(), e => e.Name.LocalName == "Hyperlink");
 
             string code = Read("Controls", "AppSettingsDialog.xaml.cs");
-            Assert.Contains("DangerPaint.Apply(ClearDataButton);", code);
+            Assert.Contains("DangerButton.Paint(ClearDataButton);", code);
             Assert.Contains("dlg.ClearDataButton.Click += ClearData_Click;", Read("Shell", "AppSettings.cs"));
         }
 
@@ -123,7 +124,7 @@ namespace KillerShell.Tests
             Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
         }
 
-        // The accent fills one button of a dialog, the one Enter presses. A destructive action beside it is an outline in red,
+        // The accent fills one button of a dialog, the one Enter presses. A destructive action beside it is filled with red,
         // and anything else is the gray SurfaceButton. The X-chip DangerButton is for tab and filter chips, never a dialog answer.
         [Fact]
         public void EveryDialogAccentIsTheEnterButtonOrRed()
@@ -146,10 +147,9 @@ namespace KillerShell.Tests
                         if (isDefault && !style.StartsWith("{StaticResource Picker", StringComparison.Ordinal)) wrong.Add($"{label} {content} is what Enter presses and isn't filled");
                         continue;
                     }
-                    // DangerPaint.Apply paints a button red for good. ConfirmDialog's PaintDanger runs only when DefaultToCancel
-                    // moves Enter off that button, which ReplacePromptPutsTheAccentOnCancel covers.
-                    bool painted = name.Length > 0 && code.Contains($"DangerPaint.Apply({name});");
-                    bool red = painted || (name.Length > 0 && code.Contains($"PaintDanger({name});"));
+                    // ConfirmDialog paints its OK red only when it is asked to, which ReplacePromptKeepsCancelGrayAndReplaceRed covers.
+                    bool red = name.Length > 0 && code.Contains($"DangerButton.Paint({name});");
+                    bool painted = red && file != "ConfirmDialog.xaml";
                     bool enterInBox = EnterInTheBox.Contains(label);
                     if (!isDefault && !red && !enterInBox) wrong.Add($"{label} {content} has the accent but Enter does not press it");
                     if (isDefault && painted) wrong.Add($"{label} {content} is red and also the Enter button");

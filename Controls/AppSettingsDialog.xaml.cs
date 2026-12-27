@@ -25,7 +25,7 @@ namespace KillerShell.Controls
                 Shell.MainWindow.ApplyThemeBorder(this);
                 KillerFamily.Windowing.WorkAreaFit.Fit(this, keepMargin: !HasOwnSize && !_tight);
             };
-            DangerPaint.Apply(ClearDataButton);
+            KillerFamily.Theming.DangerButton.Paint(ClearDataButton);
             // Ctrl+, closes the window it opened. Esc is the Close button's, so an open list can take it first.
             PreviewKeyDown += (_, e) =>
             {
@@ -33,12 +33,8 @@ namespace KillerShell.Controls
                 Close();
                 e.Handled = true;
             };
-            Action themed = () => Dispatcher.BeginInvoke(new Action(() =>
-            {
-                // The red is copied out of the theme, so it is taken again from the new one.
-                ClearDataButton.Resources.Clear();
-                DangerPaint.Apply(ClearDataButton);
-            }));
+            // The red is copied out of the theme, so it is taken again from the new one.
+            Action themed = () => Dispatcher.BeginInvoke(new Action(() => KillerFamily.Theming.DangerButton.Paint(ClearDataButton)));
             Services.ThemeManager.ThemeChanged += themed;
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= themed;
         }

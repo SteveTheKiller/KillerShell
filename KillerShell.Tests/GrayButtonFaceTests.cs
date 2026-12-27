@@ -76,11 +76,11 @@ public static class GrayButtonFaceScenario
                 foreach (string surface in Surfaces)
                     AtLeast(Distance(face, surface), Apart, $"{name}: {face} on {surface}");
 
-                // A delete button's red words, on the face that DangerPaint gives it.
+                // A delete button is filled with red and its words read on that. 98SE's keeps its gray, and its words are red.
                 var delete = new Button();
-                DangerPaint.Apply(delete);
-                if (delete.Resources["OutlineFaceBrush"] is SolidColorBrush { Color.A: 255 } red)
-                    AtLeast(Words("DangerRed", Pixels(red)), RedWords, $"{name}: the red words of a delete button");
+                KillerFamily.Theming.DangerButton.Paint(delete);
+                if (theme == Theme.SE98) AtLeast(Words("DangerRed", Pixels(Of("SurfaceBrush"))), RedWords, $"{name}: the red words of a delete button");
+                else AtLeast(Pixels((Brush)delete.FindResource("PrimaryButtonFaceBrush")).Min(b => ColorContrast.Contrast(Pixels((Brush)delete.FindResource("PrimaryButtonTextBrush"))[0], b)), 4.5, $"{name}: the words of a delete button");
                 // The gray button with words. None stands on the file picker's list pane.
                 if (theme is not (Theme.SE98 or Theme.TrashPolka))
                     foreach (string surface in Surfaces.Where(surface => surface != "FileDialogPaneBrush"))
@@ -125,9 +125,22 @@ public static class GrayButtonFaceScenario
             made.Margin = new Thickness(0, 0, 0, 12);
             rows.Children.Add(made);
         }
+        var answers = new StackPanel { Orientation = Orientation.Horizontal };
+        foreach (var (words, style) in new[] { ("OK", "PrimaryButton"), ("Cancel", "SurfaceButton"), ("Delete", "") })
+        {
+            var button = new Button { Content = words, MinWidth = 80, Margin = new Thickness(0, 0, 8, 0), IsDefault = words == "Cancel" };
+            if (style.Length > 0) button.Style = (Style)Application.Current.FindResource(style);
+            else KillerFamily.Theming.DangerButton.Paint(button);
+            answers.Children.Add(button);
+        }
+        rows.Children.Add(answers);
         var panel = new Border { Child = rows, Background = Of("BgFlyout") };
         panel.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
         panel.Arrange(new Rect(panel.DesiredSize));
+        panel.UpdateLayout();
+        // The frame of a default button picks its color when it is loaded, which nothing is without a window.
+        foreach (var frame in answers.Children.OfType<Button>().Select(b => b.Template.FindName("defaultFrame", b)).OfType<KillerFamily.Accessibility.FocusRing>())
+            frame.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
         panel.UpdateLayout();
         var picture = new RenderTargetBitmap((int)panel.ActualWidth * 2, (int)panel.ActualHeight * 2, 192, 192, PixelFormats.Pbgra32);
         picture.Render(panel);
