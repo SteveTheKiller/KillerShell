@@ -14,7 +14,8 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>The open tab of the Settings window has a soft shadow above and below it, and its page and the file pane have one
 /// along their whole side, in every theme with soft shadows. None lies on the page or where the tab runs into it, and 98SE
-/// has none at all. Trash Polka has it around the page alone. The windows are built and never shown.</summary>
+/// has none at all. Trash Polka has it around the page alone. Nothing is shown, but each makes a native window.</summary>
+[Trait("Category", "Window")]
 public sealed class TabAndPaneShadowTests
 {
     [Fact]
@@ -27,7 +28,7 @@ public sealed class TabAndPaneShadowTests
     public Task Pictures() => RuntimeComponentProcess.Run(nameof(ShadowPicturesScenario), 240000);
 }
 
-/// <summary>A surface behind a window that is never shown. The page's shadow looks for its open tab only among parts that are
+/// <summary>A native window without the visible style, behind a window that is never shown. The page's shadow looks for its open tab only among parts that are
 /// loaded and visible, and without a surface none is.</summary>
 internal static class Hidden
 {

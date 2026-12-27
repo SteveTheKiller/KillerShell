@@ -15,6 +15,7 @@ namespace KillerShell.Tests.Controls;
 /// Tabs glide to their new places (Controls/TabGlide.cs). The strip lives in a never-shown HwndSource: it is laid
 /// out and counts as visible to WPF, and nothing appears on screen.
 /// </summary>
+[Trait("Category", "Window")]
 public sealed class TabGlideTests
 {
     [Fact]

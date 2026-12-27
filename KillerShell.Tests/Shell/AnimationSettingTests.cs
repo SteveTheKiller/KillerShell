@@ -22,7 +22,7 @@ namespace KillerShell.Tests.Terminal;
 [Collection(NativeAccessibilityCollection.Name)]
 public sealed class AnimationSettingTests
 {
-    [Fact]
+    [Fact, Trait("Category", "Window")]   // it has a native window behind it
     public Task HeadingsTabsAndTheFontsCardFollowTheSetting() => RuntimeComponentProcess.Run(nameof(AnimationSettingScenario), 240000);
 
     [Fact]

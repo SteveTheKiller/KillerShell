@@ -18,7 +18,8 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>With the tabs below the page, the folder's bar stands between its files and the open tab. The shadow that says there
 /// is more to scroll lies on the files, and the open tab is as bright as it is in a folder that fits. The window is built and
-/// never shown.</summary>
+/// never shown, but there is a native window behind it.</summary>
+[Trait("Category", "Window")]
 [Collection(NativeAccessibilityCollection.Name)]
 public sealed class BottomTabShadeTests
 {
