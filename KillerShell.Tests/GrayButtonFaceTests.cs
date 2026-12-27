@@ -1,7 +1,10 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Xml;
+using System.Xml.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -17,7 +20,24 @@ namespace KillerShell.Tests.Terminal;
 public sealed class GrayButtonFaceTests
 {
     [Fact]
-    public Task AGrayButtonIsLighterThanWhateverItStandsOn() => RuntimeComponentProcess.Run(nameof(GrayButtonFaceScenario), 120000);
+    public Task AGrayButtonCanBeToldFromWhateverItStandsOn() => RuntimeComponentProcess.Run(nameof(GrayButtonFaceScenario), 120000);
+
+    // Its words are dark in the dark themes too, so without its gray they can't be read there.
+    [Fact]
+    public void NoGrayButtonGivesUpItsGray()
+    {
+        string? root = AppContext.BaseDirectory;
+        while (root != null && !File.Exists(Path.Combine(root, "KillerShell.csproj"))) root = Path.GetDirectoryName(root);
+        if (root == null) throw new InvalidOperationException("KillerShell.csproj was not found above the test output.");
+        var gray = (from folder in new[] { "Controls", "Desktop", "Shell", "Tools" }
+                    from file in Directory.GetFiles(Path.Combine(root, folder), "*.xaml", SearchOption.AllDirectories)
+                    from button in XDocument.Load(file, LoadOptions.SetLineInfo).Descendants()
+                    where (string?)button.Attribute("Style") == "{StaticResource SurfaceButton}"
+                    select (file, button)).ToArray();
+        Assert.NotEmpty(gray);
+        Assert.Empty(gray.Where(at => at.button.Attribute("Background") != null || at.button.Attribute("Foreground") != null)
+            .Select(at => $"{Path.GetFileName(at.file)}:{((IXmlLineInfo)at.button).LineNumber}"));
+    }
 }
 
 public static class GrayButtonFaceScenario
@@ -61,6 +81,14 @@ public static class GrayButtonFaceScenario
                 DangerPaint.Apply(delete);
                 if (delete.Resources["OutlineFaceBrush"] is SolidColorBrush { Color.A: 255 } red)
                     AtLeast(Words("DangerRed", Pixels(red)), RedWords, $"{name}: the red words of a delete button");
+                // The gray button with words. None stands on the file picker's list pane.
+                if (theme is not (Theme.SE98 or Theme.TrashPolka))
+                    foreach (string surface in Surfaces.Where(surface => surface != "FileDialogPaneBrush"))
+                        AtLeast(Distance("SecondaryFaceBrush", surface), Apart, $"{name}: SecondaryFaceBrush on {surface}");
+                foreach (string gray in new[] { "SecondaryFaceBrush", "SecondaryHoverFaceBrush" })
+                    AtLeast(Words("SecondaryTextBrush", Pixels(Of(gray))), 4.5, $"{name}: the words on {gray}");
+                if (Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE") is { Length: > 0 } folder && accent is null or Accent.Blue or Accent.Yellow)
+                    Picture(Path.Combine(folder, $"search-{name.Trim().Replace(' ', '-')}.png"));
                 if (theme == Theme.SE98) continue;
 
                 AtLeast(Words("TextBrush", Pixels(Of("ChipFaceBrush"))), 4.5, $"{name}: the words on it");
@@ -78,6 +106,36 @@ public static class GrayButtonFaceScenario
         {
             if (is_ < least) faults.Add($"{what}: {is_:0.00}, and {least} is the least");
         }
+    }
+
+    // The search panel's own buttons, cut out of the window and drawn at twice their size, for someone to look at. This runs
+    // in another program from a copy of the tests, so only this file's own path leads to the window's.
+    private static void Picture(string file, [System.Runtime.CompilerServices.CallerFilePath] string here = "")
+    {
+        XName named = XName.Get("Name", "http://schemas.microsoft.com/winfx/2006/xaml");
+        var window = XDocument.Load(Path.GetFullPath(Path.Combine(here, "..", "..", "Shell", "MainWindow.xaml")));
+        var parts = window.Descendants().Where(e => (string?)e.Attribute(named) is "SearchActions" or "SearchAddFilterButton" || (string?)e.Attribute("Content") == "{DynamicResource Str_Btn_AddTerm}");
+        var rows = new StackPanel { Width = 330, Margin = new Thickness(16) };
+        foreach (var part in parts)
+        {
+            var copy = new XElement(part);
+            foreach (var inside in copy.DescendantsAndSelf()) { inside.Attribute(named)?.Remove(); inside.Attribute("Click")?.Remove(); }
+            var made = (FrameworkElement)System.Windows.Markup.XamlReader.Parse(copy.ToString());
+            made.HorizontalAlignment = HorizontalAlignment.Left;
+            made.Margin = new Thickness(0, 0, 0, 12);
+            rows.Children.Add(made);
+        }
+        var panel = new Border { Child = rows, Background = Of("BgFlyout") };
+        panel.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+        panel.Arrange(new Rect(panel.DesiredSize));
+        panel.UpdateLayout();
+        var picture = new RenderTargetBitmap((int)panel.ActualWidth * 2, (int)panel.ActualHeight * 2, 192, 192, PixelFormats.Pbgra32);
+        picture.Render(panel);
+        var png = new PngBitmapEncoder();
+        png.Frames.Add(BitmapFrame.Create(picture));
+        Directory.CreateDirectory(Path.GetDirectoryName(file)!);
+        using var stream = File.Create(file);
+        png.Save(stream);
     }
 
     private static Brush Of(string key) => (Brush)Application.Current.FindResource(key);

@@ -1061,7 +1061,7 @@
                              Search beside them. The bevel borders are zero-thickness on other themes. -->
                         <Grid x:Name="SearchClearAction" Grid.Column="1" Margin="0,0,8,0">
                             <Button Content="{DynamicResource Str_Btn_Clear}" Style="{StaticResource SurfaceButton}"
-                                    Background="Transparent" Height="{DynamicResource SearchActionHeight}" Padding="12,2" Click="Clear_Click"
+                                    Height="{DynamicResource SearchActionHeight}" Padding="12,2" Click="Clear_Click"
                                     AutomationProperties.Name="{DynamicResource Str_Ks_Clear}"
                                     AutomationProperties.HelpText="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Ctrl+Shift+L)'}"
                                     ToolTip="{Binding Path=(AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}"/>
