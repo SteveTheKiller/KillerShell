@@ -30,6 +30,14 @@ namespace KillerShell.Controls
         private static readonly DependencyProperty StripProperty = DependencyProperty.Register(
             "Strip", typeof(Brush), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
 
+        // A Windows contrast theme sets this to 0 and leaves the effect in place.
+        private static readonly DependencyProperty StrengthProperty = DependencyProperty.Register(
+            "Strength", typeof(double), typeof(PaneShade), new PropertyMetadata(0.0, OnChanged));
+
+        // Trash Polka. Its window is black, so a shadow shows only on the red ink, and it stays as the theme has it, on the whole pane.
+        private static readonly DependencyProperty MotifProperty = DependencyProperty.Register(
+            "Motif", typeof(object), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
+
         private readonly Grid _upper = new(), _lower = new();
         private readonly Border _even = Caster(), _falling = Caster();
 
@@ -40,29 +48,40 @@ namespace KillerShell.Controls
             _lower.Children.Add(_falling);
             Children.Add(_upper);
             Children.Add(_lower);
-            SizeChanged += (_, e) =>
-            {
-                double width = e.NewSize.Width + 2 * Beyond, middle = System.Math.Round(e.NewSize.Height / 2);
-                _upper.Clip = new RectangleGeometry(new Rect(-Beyond, -Beyond, width, middle + Beyond));
-                _lower.Clip = new RectangleGeometry(new Rect(-Beyond, middle, width, e.NewSize.Height - middle + Beyond));
-            };
+            SizeChanged += (_, e) => { _size = e.NewSize; Divide(); };
             SetResourceReference(ShadowProperty, "PaneShadowEffect");
             SetResourceReference(StripProperty, "BackgroundBrush");
+            SetResourceReference(StrengthProperty, "PaneShadowOpacity");
+            SetResourceReference(MotifProperty, "ThemeMotif");
             Refresh();
         }
 
         private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as PaneShade)?.Refresh();
 
+        private bool Motif => GetValue(MotifProperty) is true;
+
+        private Size _size;
+
+        private void Divide()
+        {
+            double width = _size.Width + 2 * Beyond, middle = System.Math.Round(_size.Height / 2);
+            _upper.Clip = new RectangleGeometry(new Rect(-Beyond, -Beyond, width, middle + Beyond));
+            _lower.Clip = Motif ? null : new RectangleGeometry(new Rect(-Beyond, middle, width, _size.Height - middle + Beyond));
+        }
+
         private void Refresh()
         {
             if (_falling is null) return;   // a value arrived while the parts were still being built
             _even.CornerRadius = _falling.CornerRadius = Corners;
-            var shadow = GetValue(ShadowProperty) as DropShadowEffect;
+            var shadow = GetValue(StrengthProperty) is double strength && strength > 0 ? GetValue(ShadowProperty) as DropShadowEffect : null;
             // On a nearly black window it is stronger, as the open tab's is, or it couldn't be seen.
-            double opacity = shadow is null ? 0 : System.Math.Min(1, shadow.Opacity * TabShade.OnStrip(GetValue(StripProperty) as Brush));
+            double more = Motif ? 1 : TabShade.OnStrip(GetValue(StripProperty) as Brush);
+            double opacity = shadow is null ? 0 : System.Math.Min(1, shadow.Opacity * more);
             _falling.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = shadow.ShadowDepth, Direction = shadow.Direction, Opacity = opacity };
             _even.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = 0, Opacity = opacity };
-            _upper.Visibility = _lower.Visibility = shadow is null ? Visibility.Collapsed : Visibility.Visible;
+            _lower.Visibility = shadow is null ? Visibility.Collapsed : Visibility.Visible;
+            _upper.Visibility = shadow is null || Motif ? Visibility.Collapsed : Visibility.Visible;
+            Divide();
         }
 
         private static Border Caster()
