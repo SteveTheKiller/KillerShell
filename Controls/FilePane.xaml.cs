@@ -222,9 +222,9 @@ namespace KillerShell
             new PropertyMetadata(false, (d, _) => ((FilePane)d).ApplyBottomTabPeek()));
         public bool HasBottomTabPeek => (bool)GetValue(HasBottomTabPeekProperty);
 
-        // The list's own bottom cue steps aside while TabScrollShadow draws the shadow on through the active tab,
-        // so the two never stack and the shade never stops dead at the join. Set on the scroller, not the pane,
-        // so the details panel keeps its cue.
+        // The list has no bottom cue where it meets its tab: the two are one surface, and a shade that ended at the join
+        // or ran on through the tab would give them two colors. The cut-off row in the tab says there is more. Set on the
+        // scroller, not the pane, so the details panel keeps its cue.
         private ScrollViewer? _cueHiddenOn;
 
         private void ApplyBottomTabPeek()
@@ -240,7 +240,6 @@ namespace KillerShell
                 _paneScroller.Resources["ScrollBottomCueBrush"] = Brushes.Transparent;
                 _cueHiddenOn = _paneScroller;
             }
-            TabScrollShadow.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
             if (!on) return;
             UpdateBottomTabPeek();
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,
@@ -253,60 +252,10 @@ namespace KillerShell
         /// </summary>
         internal void UpdateBottomTabPeek()
         {
-            if (!HasBottomTabPeek) return;
-            UpdateTabScrollShadow();
-            if (Active == null) return;
+            if (!HasBottomTabPeek || Active == null) return;
             if (TabStrip.ItemContainerGenerator.ContainerFromItem(Active) is FrameworkElement container
                 && FindNamedBorder(container, "tabListPeek") is Border peek)
                 UpdateTabListPeek(peek);
-        }
-
-        /// <summary>The list's bottom cue height, which the overlay's fade starts above the band.</summary>
-        private const double ScrollShadowReach = 28;
-
-        /// <summary>
-        /// Lays out TabScrollShadow (FilePane.xaml): one gradient from 28px above the pane's
-        /// foot to the active tab's foot, clipped to the list's foot and the tab's face. Both
-        /// pieces are measured in the pane stack's own coordinates, so they line up with the
-        /// pane border and the tab wherever the frame, the zoom or the margins put them. The
-        /// active tab is upside down at the bottom (TabPlacement.cs), so its TopLeft and
-        /// TopRight radii are the ones that show at its foot. Until the tab's container exists
-        /// the list's foot alone is shaded, and the Loaded pass that follows adds the tab.
-        /// </summary>
-        private void UpdateTabScrollShadow()
-        {
-            if (!HasBottomTabPeek || ResultsPane.ActualHeight <= 0 || !ResultsPane.IsDescendantOf(PaneStack)) return;
-
-            Rect pane = ResultsPane.TransformToAncestor(PaneStack).TransformBounds(new Rect(ResultsPane.RenderSize));
-            double top = pane.Bottom - ScrollShadowReach;
-            Thickness stroke = ResultsPane.BorderThickness;
-            CornerRadius paneRadius = ResultsPane.CornerRadius;
-            Geometry clip = PickerBorder.RoundedGeometry(
-                new Rect(pane.X + stroke.Left, 0, Math.Max(0, pane.Width - stroke.Left - stroke.Right), ScrollShadowReach),
-                new Size(0, 0), new Size(0, 0),
-                new Size(Math.Max(0, paneRadius.BottomRight - stroke.Right / 2), paneRadius.BottomRight),
-                new Size(Math.Max(0, paneRadius.BottomLeft - stroke.Left / 2), paneRadius.BottomLeft));
-            double bottom = pane.Bottom;
-
-            if (Active != null
-                && TabStrip.ItemContainerGenerator.ContainerFromItem(Active) is FrameworkElement container
-                && FindNamedBorder(container, "tabBd") is Border face && face.ActualHeight > 0 && face.IsDescendantOf(PaneStack))
-            {
-                Rect tab = face.TransformToAncestor(PaneStack).TransformBounds(new Rect(face.RenderSize));
-                tab.Offset(0, -top);
-                CornerRadius tabRadius = face.CornerRadius;
-                Geometry tabFace = PickerBorder.RoundedGeometry(tab, new Size(0, 0), new Size(0, 0),
-                    new Size(tabRadius.TopRight, tabRadius.TopRight), new Size(tabRadius.TopLeft, tabRadius.TopLeft));
-                clip = new CombinedGeometry(GeometryCombineMode.Union, clip, tabFace);
-                bottom = Math.Max(bottom, tab.Bottom + top);
-            }
-
-            clip.Freeze();
-            var margin = new Thickness(0, top, 0, 0);
-            if (TabScrollShadow.Margin != margin) TabScrollShadow.Margin = margin;
-            double height = Math.Max(0, bottom - top);
-            if (TabScrollShadow.Height != height) TabScrollShadow.Height = height;
-            TabScrollShadow.Clip = clip;
         }
 
         /// <summary>
@@ -399,6 +348,12 @@ namespace KillerShell
                 (DetailsPane.Visibility == Visibility.Visible && !DetailsPaneOnRight));
             // A tool's bar between its page and the tabs ends the page there, so the page keeps its own shadow.
             covered |= Tools.ToolTabChrome.HasBarBelow(_paneScroller);
+            // Performance's tab joins the bare page under the cards, so the cards keep their own shadow too.
+            if (Active?.Perf is { } monitor)
+            {
+                monitor.TabBelow = Grid.GetRow(TabBar) == 2 && TabBar.Visibility == Visibility.Visible && Services.ThemeManager.Current != Services.Theme.SE98;
+                covered = true;
+            }
             SetValue(HasBottomTabPeekProperty, Grid.GetRow(TabBar) == 2 && !covered &&
                 _paneUsesShadow && _paneScroller?.IsVisible == true &&
                 _paneScroller.ScrollableHeight - _paneScroller.VerticalOffset > 0.5);
@@ -551,7 +506,7 @@ namespace KillerShell
             // Inside a window every kit viewer says "more this way" twice: its template draws the
             // edge shadow, and the content dissolves into it here, on all four sides.
             // The bottom stays solid while the list runs on into a bottom tab, whose
-            // face carries the cut-off row and the shadow on through the join.
+            // face carries the cut-off row on through the join.
             if (_paneUsesShadow)
             {
                 if (_paneFadeViewport is not FrameworkElement viewport || _paneSideFadeMask == null

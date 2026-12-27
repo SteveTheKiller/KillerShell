@@ -138,6 +138,14 @@ namespace KillerShell.Tools
             return scroller;
         }
 
+        /// <summary>True while the page's tab is below it. The tab is the page's color and the cards have another one, so the page
+        /// then shows under the last cards as it does over the first ones, 8 high, and the tab joins that.</summary>
+        internal bool TabBelow
+        {
+            get => _panelsScroller.Margin.Bottom > 0;
+            set { if (value != TabBelow) _panelsScroller.Margin = new Thickness(0, 0, 0, value ? PanelsInset.Bottom + CardMargin.Bottom : 0); }
+        }
+
         /// <summary>The theme's MonitorScrollGutter: the panels' scrollbar lies over the cards' 8px right gutter.</summary>
         private static readonly DependencyProperty ScrollGutterProperty = DependencyProperty.Register(
             "ScrollGutter", typeof(bool), typeof(PerformanceMonitorControl),

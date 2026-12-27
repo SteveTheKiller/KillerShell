@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
@@ -10,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using KillerShell.Services;
 using KillerShell.Shell;
+using KillerShell.Tools;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
@@ -74,13 +76,54 @@ public static class BottomTabShadeScenario
         // The files keep their own shadow at their foot.
         Assert.False(list.Resources.Contains("ScrollBottomCueBrush"), theme + ": the files have no shadow of their own.");
 
-        // With the bar hidden the files run on into their tab, and so does the shadow.
+        // With the bar hidden the files meet their tab, and the two are one surface.
         it.Window.SetMenuBar(pane, hidden: true, animate: false);
         it.Settle(400);
         Assert.True(pane.HasBottomTabPeek, theme + ": the files don't run on into their tab.");
+        list.ScrollToVerticalOffset(43);   // the room between two rows of icons is at the foot
+        it.Settle(200);
+        OneSurface(theme + ", files", pane, bottom: true);
         it.Window.SetMenuBar(pane, hidden: false, animate: false);
         it.Settle(400);
-        Assert.False(pane.HasBottomTabPeek, theme + ": the tab is still shaded when the bar comes back.");
+        Assert.False(pane.HasBottomTabPeek, theme + ": the files still run on into the tab when the bar comes back.");
+
+        // Performance has no bar in between. Its tab is as gray below the page as it is on top of it.
+        it.Window.OpenPerformanceMonitor();
+        for (int tries = 0; tries < 60 && pane.Active?.Perf == null; tries++) it.Settle(100);
+        typeof(PerformanceMonitorControl).GetMethod("BuildTiles", BindingFlags.NonPublic | BindingFlags.Instance)!
+            .Invoke(pane.Active!.Perf, new object[] { new PerformanceHardwareInfo("CPU", "RAM", "GPU", "Network", 8, 1, 1, 1000, [], ["Adapter"], []) });
+        it.Window.SetTabPlacement(bottom: false, persist: false);
+        it.Settle(900);
+        int page = OneSurface(theme + ", Performance with its tab on top", pane, bottom: false);
+        it.Window.SetTabPlacement(bottom: true, persist: false);
+        it.Settle(900);
+        Assert.InRange(OneSurface(theme + ", Performance with its tab below", pane, bottom: true), page - 2, page + 2);
+    }
+
+    private static int OneSurface(string what, FilePane pane, bool bottom)
+    {
+        var (join, middle, far) = Grays(pane, bottom);
+        Assert.True(Math.Abs(join - middle) <= 2 && Math.Abs(join - far) <= 2, $"{what}: the page is {join} where it meets its tab, the tab {middle} in the middle and {far} at its end.");
+        return join;
+    }
+
+    /// <summary>The bare surface, without letters, icons and the accent: the page where it meets the open tab, and the tab in its
+    /// middle and at its far end.</summary>
+    private static (int Join, int Middle, int Far) Grays(FilePane pane, bool bottom)
+    {
+        var tab = (FrameworkElement)pane.TabStrip.ItemContainerGenerator.ContainerFromItem(pane.Active);
+        Rect at = tab.TransformToAncestor(pane).TransformBounds(new Rect(tab.RenderSize));
+        Rect page = pane.ResultsPane.TransformToAncestor(pane).TransformBounds(new Rect(pane.ResultsPane.RenderSize));
+        int wide = (int)Math.Ceiling(pane.ActualWidth), high = (int)Math.Ceiling(pane.ActualHeight);
+        var bitmap = new RenderTargetBitmap(wide, high, 96, 96, PixelFormats.Pbgra32);
+        bitmap.Render(pane);
+        var pixels = new byte[wide * high * 4];
+        bitmap.CopyPixels(pixels, wide * 4, 0);
+        // Between the title and the X, where the tab is bare.
+        int Row(double y) => Enumerable.Range((int)at.Right - 26, 7).Select(x => ((int)y * wide + x) * 4)
+            .Where(i => Math.Abs(pixels[i] - pixels[i + 1]) < 4 && Math.Abs(pixels[i + 1] - pixels[i + 2]) < 4)
+            .GroupBy(i => (int)pixels[i + 1]).OrderByDescending(gray => gray.Count()).First().Key;
+        return bottom ? (Row(page.Bottom - 3), Row(at.Top + at.Height / 2), Row(at.Bottom - 4)) : (Row(page.Top + 3), Row(at.Top + at.Height / 2), Row(at.Top + 4));
     }
 
     /// <summary>The brightness of the open tab's inside, a pixel for each unit.</summary>

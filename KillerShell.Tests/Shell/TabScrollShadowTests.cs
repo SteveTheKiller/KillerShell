@@ -17,7 +17,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class TabScrollShadowTests
 {
     [Fact]
-    public Task BottomTabsCarryTheListShadowAsOneFade()
+    public Task TheListRunsOnIntoItsBottomTab()
         => RuntimeComponentProcess.Run(nameof(TabScrollShadowScenario));
 
     [Fact]
@@ -214,14 +214,13 @@ public static class TabScrollShadowScenario
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => scroller.VerticalOffset > 60);
 
-        // The list's own cue steps aside so the overlay is the only shade, never two stacked.
+        // The list has no cue where it meets its tab.
         Assert.Same(Brushes.Transparent, scroller.Resources["ScrollBottomCueBrush"]);
 
         var tabFace = MenuBarTabBlendScenario.TabBorder(pane, pane.Active);
         var peek = PaneRender.FindNamedBorder(tabFace, "tabListPeek")!;
         ShellWindowFixture.PumpUntil(() => peek.Visibility == Visibility.Visible && peek.Background is VisualBrush);
-        byte[] seen = BottomShadow.AssertOneShade(window, pane, "shadow", out Rect face, out int seam, out int stride);
-
+        byte[] seen = BottomShadow.Join(window, pane, "shadow", out Rect face, out int seam, out int stride);
 
         // The folder carries on into its tab: the row cut off at the list's foot shows through
         // the active tab's face (tabListPeek) and that layer fades out before the tab's foot.
@@ -235,19 +234,18 @@ public static class TabScrollShadowScenario
                 brightest = Math.Max(brightest, PaneRender.Luma(seen, stride, px, py));
         Assert.True(brightest > 120, "The cut-off icons must show through the tab's face: brightest " + brightest.ToString("0"));
 
-        // Scrolled to the end there is nothing below, so the shadow and the peek go and the
+        // Scrolled to the end there is nothing below, so the peek goes and the
         // list's cue comes back for the next time there is.
         scroller.ScrollToEnd();
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => !pane.HasBottomTabPeek);
-        Assert.Equal(Visibility.Collapsed, pane.TabScrollShadow.Visibility);
         Assert.False(scroller.Resources.Contains("ScrollBottomCueBrush"));
     }
 }
 
 /// <summary>
-/// The Performance page scrolls its tiles under the same bottom shadow as the file list, with
-/// the tabs on top (the scroller's own cue) and below (one shade on through the active tab).
+/// The Performance page scrolls its tiles under the same bottom shadow as the file list with the tabs on top
+/// and below. Below, a strip of bare page is left between the tiles and the tab.
 /// </summary>
 public static class PerformanceScrollShadowScenario
 {
@@ -283,13 +281,15 @@ public static class PerformanceScrollShadowScenario
         double ratio = BottomShadow.RowLuma(shaded, stride, page, foot) / Math.Max(1, BottomShadow.RowLuma(plain, stride, page, foot));
         Assert.True(ratio < 0.85, "Tabs on top: the Performance page's foot must carry the scroll shadow: " + ratio.ToString("0.00"));
 
-        // Tabs below: one shade from the page's foot on through the active tab.
+        // Tabs below: the cards keep their shadow and stop short of the tab, which joins the bare page.
         window.SetTabPlacement(bottom: true, persist: false);
         window.UpdateLayout();
-        ShellWindowFixture.PumpUntil(() => pane.HasBottomTabPeek);
-        BottomShadow.AssertOneShade(window, pane, "perf-shadow-bottom", out _, out _, out _);
+        ShellWindowFixture.PumpUntil(() => pane.Active!.Perf!.TabBelow);
+        Assert.False(pane.HasBottomTabPeek);
+        Assert.False(scroller.Resources.Contains("ScrollBottomCueBrush"));
+        BottomShadow.Join(window, pane, "perf-shadow-bottom", out _, out _, out _);
 
-        // The cards scroll right to the page's foot: no strip of bare page is held under them.
+        // The cards scroll right to the foot of the room they have: the scroller holds no strip of its own under them.
         // The panels' 4px inset is the stack's margin, which scrolls, never the scroller's
         // padding, which the template turns into a fixed frame.
         Assert.Equal(new Thickness(0), scroller.Padding);
@@ -555,46 +555,19 @@ internal static class BottomShadow
     }
 
     /// <summary>
-    /// Renders with and without TabScrollShadow and checks it is one shade: clear 28px above the
-    /// band, already dark at the list's foot, the same on both sides of the seam, darkest at the
-    /// tab's foot. Returns the shaded pixels.
+    /// The window's pixels, with the open tab's face and the row where the page meets it. The page has no shade there:
+    /// it and its tab are one surface (BottomTabShadeTests compares their grays).
     /// </summary>
-    internal static byte[] AssertOneShade(Window window, FilePane pane, string name, out Rect face, out int seam, out int stride)
+    internal static byte[] Join(Window window, FilePane pane, string name, out Rect face, out int seam, out int stride)
     {
-        ShellWindowFixture.PumpUntil(() => pane.TabScrollShadow.Visibility == Visibility.Visible
-            && pane.TabScrollShadow.Clip != null && pane.TabScrollShadow.ActualHeight > 28);
-        var tabFace = MenuBarTabBlendScenario.TabBorder(pane, pane.Active);
         double scale = PaneRender.DeviceScale(window);
         var root = PaneRender.Screen(window);
-        face = PaneRender.Device(PaneRender.BoundsIn(tabFace, root), scale);
-        Rect list = PaneRender.Device(PaneRender.BoundsIn(pane.ResultsPane, root), scale);
-        Rect overlay = PaneRender.Device(PaneRender.BoundsIn(pane.TabScrollShadow, root), scale);
-        Assert.InRange(overlay.Top, list.Bottom - 29 * scale - 2, list.Bottom - 27 * scale + 2);
-        Assert.InRange(overlay.Bottom, face.Bottom - 2, face.Bottom + 2);
-
-        byte[] shaded = PaneRender.Pixels(window, name + "-window", out _, out int height, out stride);
-        pane.TabScrollShadow.Visibility = Visibility.Collapsed;
-        byte[] plain = PaneRender.Pixels(window, name + "-window-plain", out _, out _, out _);
-        pane.TabScrollShadow.Visibility = Visibility.Visible;
-
-        int s = stride;
-        Rect f = face;
-        double Shade(int py) => RowLuma(shaded, s, f, py) / Math.Max(1, RowLuma(plain, s, f, py));
-
-        int top = (int)Math.Ceiling(overlay.Top);
-        seam = (int)Math.Round(list.Bottom);
-        int foot = (int)Math.Floor(face.Bottom) - 1;
-        PaneRender.SaveMagnified(shaded, stride, height,
-            new Int32Rect((int)face.Left - 12, top - 6, (int)face.Width + 24, foot - top + 12), 4, name + "-join");
-
-        double above = Shade(top + 2), atSeamList = Shade(seam - 2), atSeamTab = Shade(seam + 2), atFoot = Shade(foot);
-        Assert.True(above > 0.95, name + ": the fade must start clear 28px above the band: " + above.ToString("0.00"));
-        Assert.True(atSeamList < 0.9, name + ": the list's foot must be shaded before the tab: " + atSeamList.ToString("0.00"));
-        Assert.True(Math.Abs(atSeamList - atSeamTab) < 0.08,
-            name + ": a line at the seam: list " + atSeamList.ToString("0.00") + " vs tab " + atSeamTab.ToString("0.00"));
-        Assert.True(atFoot < atSeamTab - 0.05,
-            name + ": the tab's foot must be darker than its join: " + atFoot.ToString("0.00") + " vs " + atSeamTab.ToString("0.00"));
-        return shaded;
+        face = PaneRender.Device(PaneRender.BoundsIn(MenuBarTabBlendScenario.TabBorder(pane, pane.Active), root), scale);
+        seam = (int)Math.Round(PaneRender.Device(PaneRender.BoundsIn(pane.ResultsPane, root), scale).Bottom);
+        byte[] pixels = PaneRender.Pixels(window, name + "-window", out _, out int height, out stride);
+        PaneRender.SaveMagnified(pixels, stride, height,
+            new Int32Rect((int)face.Left - 12, seam - 34, (int)face.Width + 24, (int)face.Bottom - seam + 40), 4, name + "-join");
+        return pixels;
     }
 }
 

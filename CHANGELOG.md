@@ -30,7 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. In every theme, the last tab keeps its right edge whatever the window's width.
-- With the tabs below, the open tab and the bar over it stay bright in a folder with more files than fit. The files' shadow lay over both and now ends with the files.
+- With the tabs below, the open tab keeps the color of what it belongs to, in a folder with more files than fit and in Performance. A shadow lay over it and the bar above it.
 - In compact mode the panes and their tabs keep the same gap to the top of the window as to its side and foot. They touched the top edge.
 
 ### Changed
