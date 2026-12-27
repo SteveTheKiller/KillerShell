@@ -703,9 +703,8 @@ namespace KillerShell.Shell
             {
                 From = BookmarksPanel.ActualHeight,
                 To   = target,
-                Duration = Controls.Anim.Length(160),
-                EasingFunction = new QuadraticEase
-                    { EasingMode = _bookmarksOpen ? EasingMode.EaseOut : EasingMode.EaseIn },
+                Duration = Controls.Anim.Length(Controls.Anim.FoldMs),
+                EasingFunction = Controls.Anim.FoldEase,
             };
             anim.Completed += (_, _) => Settle();
             BookmarksPanel.BeginAnimation(FrameworkElement.HeightProperty, anim);

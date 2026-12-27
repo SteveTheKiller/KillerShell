@@ -47,7 +47,7 @@ namespace KillerShell.Desktop
         private double _length;
 
         // Hiding. The bar shrinks to a sliver instead of sliding off the edge, where the next screen would show it.
-        private const double Sliver = 2, GlideTime = 160;
+        private const double Sliver = 2;
         private readonly Border _face = new();
         private readonly DispatcherTimer _watch = new() { Interval = TimeSpan.FromMilliseconds(200) };
         private readonly Stopwatch _glide = new();
@@ -444,7 +444,7 @@ namespace KillerShell.Desktop
 
         private void Glide(object? sender, EventArgs e)
         {
-            double done = Services.Motion.Slides ? Math.Min(1, _glide.Elapsed.TotalMilliseconds * Controls.Anim.Speed / GlideTime) : 1;
+            double done = Services.Motion.Slides ? Math.Min(1, _glide.Elapsed.TotalMilliseconds * Controls.Anim.Speed / Controls.Anim.SlideMs) : 1;
             double target = _wantOut ? 1 : 0;
             _out = _from + (target - _from) * (1 - Math.Pow(1 - done, 3));
             if (done >= 1) { _out = target; CompositionTarget.Rendering -= Glide; }

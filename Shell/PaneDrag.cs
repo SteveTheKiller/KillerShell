@@ -191,7 +191,7 @@ namespace KillerShell.Shell
             {
                 if (!target.Tabs[i].IsStripVisible || target.TabStrip.ItemContainerGenerator.ContainerFromItem(target.Tabs[i]) is not FrameworkElement c) continue;
                 if (c.RenderTransform is not TranslateTransform move) c.RenderTransform = move = new TranslateTransform();
-                Glide(move, TranslateTransform.XProperty, i >= slot ? room : 0, 120);
+                Glide(move, TranslateTransform.XProperty, i >= slot ? room : 0, Anim.RoomMs);
             }
         }
 
@@ -200,7 +200,7 @@ namespace KillerShell.Shell
         {
             if (slide && Motion.Slides)
             {
-                what.BeginAnimation(property, new DoubleAnimation(to, Anim.Length(ms)) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+                what.BeginAnimation(property, new DoubleAnimation(to, Anim.Length(ms)) { EasingFunction = Anim.SlideEase });
                 return;
             }
             what.BeginAnimation(property, null);
@@ -239,7 +239,7 @@ namespace KillerShell.Shell
                 (Canvas.LeftProperty, at.X), (Canvas.TopProperty, at.Y),
                 (WidthProperty, at.Width), (HeightProperty, at.Height),
             })
-                Glide(TabDropPreview, property, value, 90, slide);   // from one place to the next, so the eye can follow which one is meant
+                Glide(TabDropPreview, property, value, Anim.HoverMs, slide);   // from one place to the next, so the eye can follow which one is meant
         }
 
         /// <summary>

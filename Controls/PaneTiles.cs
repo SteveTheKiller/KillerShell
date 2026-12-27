@@ -26,7 +26,6 @@ namespace KillerShell.Controls
         internal static readonly Size LeastPane = new(300, 120);
         internal static Size Least(FilePane pane) => LeastPane;
 
-        private const int SlideMs = 160;
         private const double KeyStep = 10;
 
         /// <summary>How close a divider comes to the next one along before it goes level with it. Less than a key's
@@ -96,8 +95,7 @@ namespace KillerShell.Controls
             // Replacing the clock drops the old slide, whose Completed then never comes; everything it would have
             // settled was set again above.
             if (!animate) { Land(); return; }
-            var slide = new DoubleAnimation(0, 1, Anim.Length(SlideMs))
-                { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
+            var slide = new DoubleAnimation(0, 1, Anim.Length(Anim.SlideMs)) { EasingFunction = Anim.SlideEase };
             slide.Completed += (_, _) => { if (ReferenceEquals(_from, from)) Land(); };
             BeginAnimation(ProgressProperty, slide);
         }

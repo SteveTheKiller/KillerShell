@@ -12,8 +12,7 @@ namespace KillerShell.Shell
     // the window. The folder tree needs exactly the same motion mirrored to the other edge, and
     // two copies of a hand-tuned animation drift apart, so it lives here once.
     //
-    // The motion is KillerNotes': a 160ms width tween on the grid column, easing OUT on the way
-    // open and IN on the way closed, so a panel accelerates away and settles gently on arrival.
+    // The motion is a width tween on the grid column, at the time and with the ease every panel folds with (Anim.cs).
     public partial class MainWindow
     {
         /// <summary>
@@ -77,9 +76,8 @@ namespace KillerShell.Shell
             {
                 From = from,
                 To   = target,
-                Duration = Anim.Length(160),
-                EasingFunction = new QuadraticEase
-                    { EasingMode = open ? EasingMode.EaseOut : EasingMode.EaseIn },
+                Duration = Anim.Length(Anim.FoldMs),
+                EasingFunction = Anim.FoldEase,
             };
 
             anim.Completed += (_, _) =>

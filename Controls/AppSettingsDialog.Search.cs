@@ -90,7 +90,7 @@ namespace KillerShell.Controls
 
             if (IsVisible && Motion.Slides)
             {
-                var grow = new DoubleAnimation(button, width, Anim.Length(140)) { EasingFunction = new CubicEase { EasingMode = EasingMode.EaseOut } };
+                var grow = new DoubleAnimation(button, width, Anim.Length(Anim.GrowMs)) { EasingFunction = Anim.SlideEase };
                 grow.Completed += (_, _) =>
                 {
                     if (!_finding) return;

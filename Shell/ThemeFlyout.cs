@@ -149,7 +149,7 @@ namespace KillerShell.Shell
                 frame?.Invoke();
                 return;
             }
-            var fade = new DoubleAnimation(1, 0, Anim.Length(180))
+            var fade = new DoubleAnimation(1, 0, Anim.Length(Anim.ThemeMs))
             { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
             var g = ghost;
             fade.Completed += (_, _) => RootGrid.Children.Remove(g);
@@ -180,7 +180,7 @@ namespace KillerShell.Shell
                             {
                                 // Its own animation instance, same parameters: an Animation
                                 // already started on one target cannot be reused on another.
-                                var mfade = new DoubleAnimation(1, 0, Anim.Length(180))
+                                var mfade = new DoubleAnimation(1, 0, Anim.Length(Anim.ThemeMs))
                                 { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
                                 mfade.Completed += (_, _) => (mg.Parent as System.Windows.Controls.Panel)?.Children.Remove(mg);
                                 mg.BeginAnimation(OpacityProperty, mfade);
@@ -398,7 +398,6 @@ namespace KillerShell.Shell
         // 7 gap from the divider, the 26px pill and its 2px right margin, with no slack, so the
         // pill's right edge lands 8px inside the card.
         private const double AccentStripWidth = 35;
-        private const double AccentStripSlideMs = 180;
         private Border[] StripDots =>
             [AccentStripDot0, AccentStripDot1, AccentStripDot2, AccentStripDot3, AccentStripDot4, AccentStripDot5, AccentStripDot6, AccentStripDot7];
 
@@ -473,9 +472,9 @@ namespace KillerShell.Shell
                 if (dot.RenderTransform is ScaleTransform scale)
                 {
                     scale.BeginAnimation(ScaleTransform.ScaleXProperty,
-                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(100)));
+                        new DoubleAnimation(pop ? 1.06 : 1, Anim.Length(Anim.HoverMs)));
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
-                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(100)));
+                        new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(Anim.HoverMs)));
                 }
                 dot.Effect = pop
                     ? new System.Windows.Media.Effects.DropShadowEffect
@@ -493,12 +492,12 @@ namespace KillerShell.Shell
                 if (animate && _stripOpen && _stripFamily != current)
                 {
                     var target = current;
-                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(90));
+                    var fadeOut = new DoubleAnimation(1, 0, Anim.Length(Anim.FadeMs / 2));
                     fadeOut.Completed += (_, _) =>
                     {
                         PopulateAccentStrip(target);
                         AccentStrip.BeginAnimation(OpacityProperty,
-                            new DoubleAnimation(0, 1, Anim.Length(90)));
+                            new DoubleAnimation(0, 1, Anim.Length(Anim.FadeMs / 2)));
                     };
                     AccentStrip.BeginAnimation(OpacityProperty, fadeOut);
                 }
@@ -519,9 +518,9 @@ namespace KillerShell.Shell
             }
             double from = double.IsNaN(AccentStripHost.Width) ? AccentStripHost.ActualWidth : AccentStripHost.Width;
             var animation = new DoubleAnimation(from, show ? AccentStripWidth : 0,
-                Anim.Length(AccentStripSlideMs))
+                Anim.Length(Anim.TileMs))
             {
-                EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
+                EasingFunction = Anim.SlideEase
             };
             animation.Completed += (_, _) =>
             {

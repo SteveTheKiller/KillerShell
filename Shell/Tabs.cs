@@ -1255,7 +1255,7 @@ namespace KillerShell.Shell
             ghost.Source     = snap;
             ghost.Opacity    = 1;
             ghost.Visibility = Visibility.Visible;
-            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, Controls.Anim.Length(140))
+            var fade = new System.Windows.Media.Animation.DoubleAnimation(1, 0, Controls.Anim.Length())
             {
                 EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                     { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
@@ -1328,7 +1328,7 @@ namespace KillerShell.Shell
             if (cont != null && owner.Tabs.Count > 1)
             {
                 cont.IsHitTestVisible = false;   // no clicks on a dying tab
-                var chipFade = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(110))
+                var chipFade = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length())
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
@@ -1465,10 +1465,9 @@ namespace KillerShell.Shell
             SetTabOffsetX(tab, 0);
             if (!Services.Motion.Slides) return;
             var tt = (System.Windows.Media.TranslateTransform)tab.RenderTransform;
-            var anim = new System.Windows.Media.Animation.DoubleAnimation(fromX, 0, Controls.Anim.Length(140))
+            var anim = new System.Windows.Media.Animation.DoubleAnimation(fromX, 0, Controls.Anim.Length(Controls.Anim.RoomMs))
             {
-                EasingFunction = new System.Windows.Media.Animation.CubicEase
-                    { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
+                EasingFunction = Controls.Anim.SlideEase,
             };
             tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
         }
@@ -1625,10 +1624,9 @@ namespace KillerShell.Shell
             var cont = t != null ? TabContainer(t) : null;
             if (Services.Motion.Slides && cont?.RenderTransform is System.Windows.Media.TranslateTransform tt && Math.Abs(tt.X) > 0.5)
             {
-                var settle = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(120))
+                var settle = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.SettleMs))
                 {
-                    EasingFunction = new System.Windows.Media.Animation.CubicEase
-                        { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
+                    EasingFunction = Controls.Anim.SlideEase,
                 };
                 settle.Completed += (_, _) => CleanupTabTransforms();
                 tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, settle);

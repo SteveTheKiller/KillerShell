@@ -194,7 +194,7 @@ namespace KillerShell.Shell
         // quit prompt (close tabs? remember?) runs for them too. A remembered choice
         // skips the dialog - and note "stay" only suppresses the ESC path; the close
         // button is already an explicit quit, so it always closes. The final close
-        // fades the window out first (same 140ms language as the content fade-in).
+        // fades the window out first (at the time everything fades, Anim.cs).
         private bool _fadeOutDone;
 
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
@@ -244,7 +244,7 @@ namespace KillerShell.Shell
                 ShutdownAllPerformanceMonitors();// PerformanceTabs.cs
                 ShutdownAllRegistryEditors();    // RegistryEditorTabs.cs
                 ShutdownAllStorageAnalyzers();   // StorageTabs.cs
-                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, Anim.Length(140))
+                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, Anim.Length())
                 {
                     EasingFunction = new System.Windows.Media.Animation.QuadraticEase
                         { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },

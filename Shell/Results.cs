@@ -269,9 +269,9 @@ namespace KillerShell.Shell
                 { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut };
             if (Services.Motion.Slides)
                 tt.BeginAnimation(System.Windows.Media.TranslateTransform.YProperty,
-                    new System.Windows.Media.Animation.DoubleAnimation(-14, 0, Controls.Anim.Length(140)) { EasingFunction = ease });
+                    new System.Windows.Media.Animation.DoubleAnimation(-14, 0, Controls.Anim.Length()) { EasingFunction = ease });
             Pane.ResultFilterBar.BeginAnimation(OpacityProperty,
-                new System.Windows.Media.Animation.DoubleAnimation(0, 1, Controls.Anim.Length(140)));
+                new System.Windows.Media.Animation.DoubleAnimation(0, 1, Controls.Anim.Length()));
             Pane.ResultFilterBox.Focus();
             Pane.ResultFilterBox.SelectAll();
         }

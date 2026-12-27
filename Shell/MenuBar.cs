@@ -24,11 +24,6 @@ namespace KillerShell.Shell
 {
     public partial class MainWindow
     {
-        // The same glide as KillerPDF's sidebar and toolbar: 280 ms on a cubic ease-in-out.
-        private const int MenuSlideMs = 280;
-
-        private static IEasingFunction MenuSlideEase() => new CubicEase { EasingMode = EasingMode.EaseInOut };
-
         /// <summary>
         /// True for F10, however it arrived.
         /// </summary>
@@ -103,9 +98,9 @@ namespace KillerShell.Shell
             pane.MenuBarBlend = animate ? start : target;
             if (animate)
             {
-                var blend = new DoubleAnimation(start, target, Controls.Anim.Length(MenuSlideMs))
+                var blend = new DoubleAnimation(start, target, Controls.Anim.Length(Controls.Anim.FoldMs))
                 {
-                    EasingFunction = MenuSlideEase()
+                    EasingFunction = Controls.Anim.FoldEase
                 };
                 blend.Completed += (_, _) =>
                 {
@@ -174,8 +169,8 @@ namespace KillerShell.Shell
             double open = double.IsNaN(openHeight) ? measured : openHeight;
             FreezeBarContent(row);
             row.Height = start;
-            var ease = MenuSlideEase();
-            var dur  = Controls.Anim.Length(MenuSlideMs);
+            var ease = Controls.Anim.FoldEase;
+            var dur  = Controls.Anim.Length(Controls.Anim.FoldMs);
 
             if (hidden)
             {

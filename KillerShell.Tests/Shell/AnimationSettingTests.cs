@@ -33,6 +33,18 @@ public sealed class AnimationSettingTests
         Assert.Empty(asks);
     }
 
+    // The kit names how long each kind of motion takes, so the apps move alike. A mark on a found place is no motion of its kind.
+    [Fact]
+    public void NothingMovesAtATimeOfItsOwn()
+    {
+        var own = from file in Sources()
+                  where Path.GetFileName(file) is not ("Anim.cs" or "SpotMark.cs")
+                  from line in File.ReadLines(file)
+                  where Regex.IsMatch(line, @"Anim\.Length\(\s*\d|\bGlide\(.*,\s*\d+(, \w+)?\);|\b(\w*(Slide|Fade|Glide)(Ms|Time))\s*=\s*\d")
+                  select Path.GetFileName(file) + ": " + line.Trim();
+        Assert.Empty(own);
+    }
+
     [Fact]
     public void EveryDialogFadesInAndOut()
     {

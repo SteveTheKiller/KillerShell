@@ -404,8 +404,8 @@ namespace KillerShell.Shell
             {
                 From = pane.DetailsPaneOnRight ? el.ActualWidth : el.ActualHeight,
                 To = target,
-                Duration = Controls.Anim.Length(160),
-                EasingFunction = new QuadraticEase { EasingMode = collapseWhenDone ? EasingMode.EaseIn : EasingMode.EaseOut },
+                Duration = Controls.Anim.Length(Controls.Anim.FoldMs),
+                EasingFunction = Controls.Anim.FoldEase,
             };
             anim.Completed += (_, _) => Settle();
             el.BeginAnimation(dimension, anim);
