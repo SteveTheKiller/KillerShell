@@ -93,7 +93,7 @@ namespace KillerShell
             var dlg = new FileOpDialog("Str_Fo_Deleting") { Owner = owner };
 
             dlg.Start(() => FileOps.Delete(list, dlg.ReportProgress, dlg._cts.Token,
-                                           removed: _ => dlg._gate.WaitWhilePaused(dlg._cts.Token)));
+                                           removed: _ => dlg.WaitWhilePaused()));
             return dlg.Result;
         }
 
@@ -143,7 +143,7 @@ namespace KillerShell
             Task.Run(() =>
             {
                 FileOpResult r;
-                try { r = work(); }
+                try { using (FileJob.Begin()) r = work(); }
                 catch (OperationCanceledException) { r = new FileOpResult { Canceled = true }; }
                 catch (Exception ex)
                 {
@@ -220,7 +220,13 @@ namespace KillerShell
                 CountLabel.Text = string.Format(fmt, done.ToString("N0"), total.ToString("N0"))
                                 + (bTotal > 0 ? "   " + Services.BidiText.LeftToRight(Human(bDone) + " / " + Human(bTotal)) : string.Empty);
             }));
-            _gate.WaitWhilePaused(_cts.Token);
+            WaitWhilePaused();
+        }
+
+        private void WaitWhilePaused()
+        {
+            if (!_gate.IsPaused) return;
+            using (FileJob.Wait()) _gate.WaitWhilePaused(_cts.Token);
         }
 
         private void Pause_Click(object sender, RoutedEventArgs e)
@@ -251,6 +257,7 @@ namespace KillerShell
             if (_applyAll.HasValue) return _applyAll.Value;
             if (_cts.IsCancellationRequested) return ConflictChoice.Cancel;
 
+            using var waiting = FileJob.Wait();     // nothing is copied while the question is open
             _answered.Reset();
             Dispatcher.Invoke(() => ShowConflict(info));
 

@@ -103,6 +103,123 @@ public sealed class KeeperTests
     }
 
     [Fact]
+    public void ABarThatIsSlowButWorkingIsLeftAlone()
+    {
+        using var rig = new Rig();
+        rig.OnStart = _ => rig.Beat.Set();
+        rig.OnPoll = bar =>
+        {
+            bar.Sign = bar.Polls % 2 == 0 ? BarSign.Working : BarSign.Paging;
+            if (bar.Polls == 40) rig.Beat.Set();      // 80 seconds later it is there again
+            if (bar.Polls == 60) rig.Exit.Set();
+        };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Single(rig.Bars);
+    }
+
+    [Fact]
+    public void ABarThatWorksForeverAndNeverAnswersIsReplacedToo()
+    {
+        using var rig = new Rig();
+        rig.OnStart = _ => { if (rig.Bars.Count == 1) rig.Beat.Set(); else rig.Exit.Set(); };
+        rig.OnPoll = bar => bar.Sign = BarSign.Working;
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(2, rig.Bars.Count);
+        Assert.True(rig.Bars[0].Killed);
+        Assert.Equal(1 + 60, rig.Bars[0].Polls);      // two minutes
+    }
+
+    [Fact]
+    public void AFrozenBarThatMovesFilesIsReplacedOnceTheyAreThere()
+    {
+        using var rig = new Rig { Moving = true };
+        rig.OnStart = _ => { if (rig.Bars.Count == 1) rig.Beat.Set(); else rig.Exit.Set(); };
+        rig.OnPoll = bar =>
+        {
+            if (rig.Bars.Count == 1 && bar.Polls == 200) { Assert.False(bar.Killed); rig.Moving = false; }
+        };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(2, rig.Bars.Count);
+        Assert.InRange(rig.Bars[0].Polls, 200, 210);
+    }
+
+    [Fact]
+    public void FailuresWhileMemoryIsTightNeverTurnTheBarOff()
+    {
+        using var rig = new Rig { MemoryIsTight = true };
+        rig.OnStart = bar => { if (rig.Bars.Count < 10) bar.Crash(); else rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(10, rig.Bars.Count);
+
+        // They are not held against it later either.
+        rig.Exit.Reset();
+        rig.MemoryIsTight = false;
+        int before = rig.Bars.Count;
+        rig.OnStart = bar => bar.Crash();
+        Assert.Equal(KeeperResult.GaveUp, rig.Run());
+        Assert.Equal(3, rig.Bars.Count - before);
+    }
+
+    [Fact]
+    public void ABarReplacedWhileItsMemoryCameFromTheDiskDoesNotCountAsBroken()
+    {
+        using var rig = new Rig();                    // enough memory again by the time anyone asks
+        rig.OnStart = _ => { if (rig.Bars.Count < 5) rig.Beat.Set(); else rig.Exit.Set(); };
+        rig.OnPoll = bar => bar.Sign = bar.Polls == 3 ? BarSign.Paging : BarSign.Nothing;
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(5, rig.Bars.Count);
+    }
+
+    /// <summary>Starting over and over would only take more memory, so it pauses. Being asked to leave ends the pause.</summary>
+    [Fact]
+    public void WhileMemoryIsTightItPausesAfterTheThirdFailure()
+    {
+        using var rig = new Rig { MemoryIsTight = true, TightWait = 60000 };
+        rig.OnStart = bar =>
+        {
+            bar.Crash();
+            if (rig.Bars.Count == 3) Task.Delay(300).ContinueWith(_ => rig.Exit.Set());
+        };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(3, rig.Bars.Count);
+    }
+
+    [Fact]
+    public void EveryRestartIsWrittenDownWithItsReason()
+    {
+        using var rig = new Rig();
+        rig.OnStart = bar =>
+        {
+            if (rig.Bars.Count == 1) { bar.ExitCode = -5; bar.Crash(); }
+            else rig.Beat.Set();
+            if (rig.Bars.Count == 4) rig.Exit.Set();
+        };
+        rig.OnPoll = bar =>
+        {
+            rig.MemoryIsTight = rig.Bars.Count > 1;
+            bar.Sign = rig.Bars.Count == 3 ? BarSign.Working : BarSign.Nothing;
+        };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal(
+        [
+            "the taskbar ended by itself with code -5, so it is started again",
+            "the taskbar stood still for 10 seconds, so it is started again. Memory is tight, so it doesn't count as broken",
+            "the taskbar was working but didn't answer for 120 seconds, so it is started again. Memory is tight, so it doesn't count as broken",
+        ], rig.Notes);
+    }
+
+    [Fact]
+    public void TurningTheBarOffIsWrittenDown()
+    {
+        using var rig = new Rig();
+        rig.OnStart = _ => throw new System.ComponentModel.Win32Exception(5);
+        Assert.Equal(KeeperResult.GaveUp, rig.Run());
+        Assert.Equal(3, rig.Notes.Count);
+        Assert.Equal("the taskbar couldn't be started (error 5), so it is started again", rig.Notes[0]);
+        Assert.Equal("the taskbar couldn't be started (error 5). That is the third failure in five minutes, so it is turned off", rig.Notes[2]);
+    }
+
+    [Fact]
     public void ABeatingBarIsLeftAlone()
     {
         using var rig = new Rig();
@@ -177,7 +294,9 @@ public sealed class KeeperTests
         internal Action<FakeBar> OnStart = _ => { };
         internal Action<FakeBar> OnPoll = _ => { };
         internal bool Replaced;
-        internal int BusyFor;
+        internal int BusyFor, TightWait = 1;
+        internal volatile bool Moving, MemoryIsTight;
+        internal readonly List<string> Notes = [];
         private string? _failures;
 
         internal KeeperResult Run()
@@ -186,7 +305,8 @@ public sealed class KeeperTests
                 () => { var bar = new FakeBar(); Bars.Add(bar); OnStart(bar); return bar; },
                 Exit, Beat, new FailureLog(() => _failures, v => _failures = v, () => Noon),
                 () => { var bar = Bars[Bars.Count - 1]; bar.Polls++; OnPoll(bar); return Replaced; },
-                pollMilliseconds: 1, exitMilliseconds: 20, busy: () => BusyFor-- > 0);
+                pollMilliseconds: 1, exitMilliseconds: 20, busy: () => BusyFor-- > 0,
+                moving: () => Moving, memoryIsTight: () => MemoryIsTight, note: Notes.Add, tightMilliseconds: TightWait);
             // A thread of its own: the shared pool can be busy with other tests for longer than the wait.
             var run = Task.Factory.StartNew(keeper.Run, System.Threading.CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             Assert.True(run.Wait(10000), "The keeper never finished.");
@@ -201,7 +321,10 @@ public sealed class KeeperTests
         private readonly ManualResetEvent _exited = new(false);
         internal bool Killed, ExitsOnRequest = true;
         internal int Polls;
+        internal BarSign Sign;
         internal void Crash() => _exited.Set();
+        public int? ExitCode { get; internal set; }
+        public BarSign Look() => Sign;
         public WaitHandle Exited => _exited;
         public void Kill() { Killed = true; _exited.Set(); }
         public bool WaitForExit(int milliseconds) => ExitsOnRequest || _exited.WaitOne(milliseconds);

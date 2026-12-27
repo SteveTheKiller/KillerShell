@@ -78,8 +78,15 @@ namespace KillerShell.Desktop
                 // quite gone. Starting the keeper is what says the bar is wanted.
                 exit.Reset();
                 using var busy = DesktopSession.Busy();
-                result = new Keeper(() => new BarProcess(image), exit, beat, DesktopSession.Failures(),
-                    new ImageWatch(image).Replaced, busy: () => busy.WaitOne(0)).Run();
+                using var moving = DesktopSession.Moving();
+                BarProcess Start()
+                {
+                    moving.Reset();   // left set by a bar that crashed in the middle of a copy
+                    return new BarProcess(image);
+                }
+                result = new Keeper(Start, exit, beat, DesktopSession.Failures(),
+                    new ImageWatch(image).Replaced, busy: () => busy.WaitOne(0), moving: () => moving.WaitOne(0),
+                    memoryIsTight: PcMemory.IsTight, note: BarLog.Note).Run();
             }
             // The bar is gone by now, so nothing hides the Windows taskbar again after this.
             if (result == KeeperResult.GaveUp) DesktopSession.GiveUp(image);
@@ -113,6 +120,7 @@ namespace KillerShell.Desktop
         private static readonly List<IDisposable> Held = [];
 
         private readonly Process _process;
+        private readonly ProcessLook _look;
 
         internal BarProcess(string image)
         {
@@ -121,16 +129,26 @@ namespace KillerShell.Desktop
                 DesktopSession.BarArgument + " " + current.Id.ToString(CultureInfo.InvariantCulture)) { UseShellExecute = false })
                 ?? throw new InvalidOperationException("The taskbar did not start.");
             Exited = new ProcessHandle(_process);
+            _look = new ProcessLook(_process);
         }
 
         public WaitHandle Exited { get; }
+        public int? ExitCode
+        {
+            get
+            {
+                try { return _process.HasExited ? _process.ExitCode : null; }
+                catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { return null; }
+            }
+        }
+        public BarSign Look() => _look.Take();
         public bool WaitForExit(int milliseconds) => _process.WaitForExit(milliseconds);
         public void Kill()
         {
             try { _process.Kill(); _process.WaitForExit(5000); }
             catch (Exception error) when (error is InvalidOperationException or System.ComponentModel.Win32Exception) { /* already gone */ }
         }
-        public void Dispose() { Exited.Dispose(); _process.Dispose(); }
+        public void Dispose() { _look.Dispose(); Exited.Dispose(); _process.Dispose(); }
 
         /// <summary>Runs this process as the bar. False when the keeper that started it is already gone
         /// or another bar will not leave.</summary>
@@ -165,7 +183,9 @@ namespace KillerShell.Desktop
                 if (WaitHandle.WaitAny(new WaitHandle[] { exit, gone }) == 1 && !exit.WaitOne(0))
                 {
                     // The keeper crashed. Its replacement starts a bar of its own, so this one leaves.
-                    if (DesktopSession.Failures().Record())
+                    bool carryOn = PcMemory.IsTight() || DesktopSession.Failures().Record();   // too little memory isn't its fault
+                    BarLog.Note("the program that watches the taskbar ended by itself, so " + (carryOn ? "both are started again" : "the taskbar is turned off"));
+                    if (carryOn)
                     {
                         if (!DesktopSession.Start(image, takeOver: true)) WindowsTaskbar.PutBack();
                     }
@@ -179,6 +199,9 @@ namespace KillerShell.Desktop
                 self.Kill();
             }) { IsBackground = true, Name = "Desktop bar watch" }.Start();
             using (var busy = DesktopSession.Busy()) busy.Reset();   // left set by a bar that crashed mid-copy
+            var moving = DesktopSession.Moving();
+            Held.Add(moving);
+            Services.FileJob.Moving = now => { if (now) moving.Set(); else moving.Reset(); };
             Bars.Start(app);
             BarIcon.Start(image);
             return true;

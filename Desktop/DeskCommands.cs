@@ -225,7 +225,7 @@ namespace KillerShell.Desktop
             }
             var since = DateTime.UtcNow;
             FileOpResult result;
-            using (Working()) result = await Task.Run(() => ShellOperation.OnShellThread(() => FileOps.Recycle(files)));
+            using (Working()) result = await Task.Run(() => { using (FileJob.Begin()) return ShellOperation.OnShellThread(() => FileOps.Recycle(files)); });
             MainWindow.Undoable.Push(UndoKind.Delete, [.. files.Where(p => !File.Exists(p) && !Directory.Exists(p)).Select(p => FileChange.Recycled(p.TrimEnd('\\'), since))]);
             Desks.Ask();
             if (!result.AccessDenied) { Report(desk, result); return; }
@@ -247,7 +247,8 @@ namespace KillerShell.Desktop
             IReadOnlyList<string>? names = null;
             Ask(() => names = RenameDialog.ForSeveral(desk, items, path => File.Exists(path) || Directory.Exists(path)));
             if (names == null) return;
-            var result = BatchRename.Run(items, names, FileOps.Rename);
+            FileOpResult result;
+            using (Working()) using (FileJob.Begin()) result = BatchRename.Run(items, names, FileOps.Rename);
             foreach (var change in result.Changes) { Nicknames.Move(change.From, change.To); Desks.Renamed(change.From, change.To); }
             MainWindow.Undoable.Push(UndoKind.Rename, result.Changes);
             Desks.Ask();
@@ -309,7 +310,8 @@ namespace KillerShell.Desktop
         internal static void Undo(DeskWindow desk, bool redo = false)
         {
             if (MainWindow.Undoable.Take(redo) is not { } step) return;
-            var result = FileOpDialog.Undo(desk, step, MainWindow.Bin, redo);
+            FileOpResult result;
+            using (Working()) result = FileOpDialog.Undo(desk, step, MainWindow.Bin, redo);
             MainWindow.Undoable.Settle(step, result, redo);
             if (step.Kind == UndoKind.Rename)
                 foreach (var change in FileUndo.WentBack(step, result)) {Nicknames.Move(change.To, change.From); Desks.Renamed(change.To, change.From); }
