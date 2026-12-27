@@ -38,6 +38,17 @@ public static class RailSecondRightClickScenario
             Check(!Released(other, card), $"after {what}, a right click on another place opened nothing");
             Opened().RaiseEvent(new RoutedEventArgs(ContextMenu.ClosedEvent));
         }
+        // In compact mode the window's card opens with its corner under the pointer, so the second click can land on the card.
+        foreach (var (moved, closes) in new[] { (new Vector(0, 0), true), (new Vector(3, 3), true), (new Vector(40, 0), false), (new Vector(0, 40), false) })
+        {
+            var card = new ContextMenu();
+            var pointer = new Point(20, 300);
+            MainWindow.CloseWhereItOpened(card, () => pointer);
+            pointer += moved;
+            var up = Press(Mouse.PreviewMouseUpEvent);
+            card.RaiseEvent(up);
+            Check(up.Handled == closes, $"a right click on the card, {moved} from where it opened, {(closes ? "left it open" : "closed it")}");
+        }
         Assert.True(faults.Count == 0, string.Join("\n", faults));
 
         void Check(bool right, string fault) { if (!right) faults.Add(fault); }

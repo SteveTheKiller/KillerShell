@@ -102,6 +102,7 @@ namespace KillerShell.Shell
             {
                 e.Handled = true;
                 ShowSystemMenu(PointToScreen(e.GetPosition(this)));   // SystemMenu.cs
+                if (_sysMenu is { } card) CloseWhereItOpened(card, () => Mouse.GetPosition(this));
                 return;
             }
 
@@ -110,6 +111,22 @@ namespace KillerShell.Shell
             menu.PlacementTarget = (UIElement)sender;
             menu.IsOpen = true;
             e.Handled = true;
+        }
+
+        /// <summary>Closes a card on a second right click at the place that opened it. The window's card has its corner under the
+        /// pointer, and without rounded corners or a shadow around it, as in 98SE, the click lands on the card and not on the
+        /// rail (FlyoutPlacement.CloseOnSecondRightClick has the rail's side). It waits for the release, which the rail would
+        /// take for a new click.</summary>
+        internal static void CloseWhereItOpened(ContextMenu card, Func<Point> pointer)
+        {
+            const double Near = 6;   // a hand doesn't hold the mouse quite still between two clicks
+            Point opened = pointer();
+            card.PreviewMouseRightButtonUp += (_, e) =>
+            {
+                if ((pointer() - opened).Length > Near) return;
+                e.Handled = true;
+                card.IsOpen = false;
+            };
         }
 
         /// <summary>A small strip card: one checked tile per side, the one in use lit, with the kit's side glyphs
