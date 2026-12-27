@@ -48,7 +48,7 @@ namespace KillerShell.Desktop
 
         internal static ContextMenu Battery(BarCard opened, TrayStatus status)
             => Card(status.Battery is { } battery ? TrayLook.Words(battery, Text) : Text("Str_Pc_Power"), status.Battery is { } now ? TrayLook.Detail(now, Text) : null,
-                Ours(opened, 0xE83F, "Str_Tray_PowerSettings", "power") with { Drawing = KillerFamily.Controls.IconDrawing.Plug },
+                Ours(opened, 0xE83F, "Str_Tray_PowerSettings", "power") with { Drawing = IconDrawing.Plug },
                 Windows(opened, 0xE945, "Str_Tray_PowerOptions", "control.exe", "powercfg.cpl"));
 
         internal static ContextMenu Notifications(BarCard opened) => Card(Text("Str_Tray_Notifications"), null, NotificationSettings(opened));
@@ -97,7 +97,7 @@ namespace KillerShell.Desktop
             [
                 [
                     new CardTile(Symbol(0xE8D2), Text("Str_Taskbar_NamesShort"), null, () => save(BarShape.NamesSetting, shape.Names ? "0" : "1")) { Checked = shape.Names },
-                    new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides },
+                    new CardTile(Symbol(0xED1A), Text("Str_Taskbar_AutoHideShort"), null, () => save(BarShape.HidesSetting, shape.Hides ? "0" : "1")) { Checked = shape.Hides, Drawing = IconDrawing.EyeOff },
                     new CardTile(Symbol(0xE90E), Text("Str_Taskbar_Edge"), null, null) { FlyoutTiles = [edges] },
                 ],
                 [

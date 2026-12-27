@@ -11,6 +11,7 @@ using System.Windows.Media;
 using KillerFamily.Controls;
 using KillerShell.Controls;
 using KillerShell.Desktop;
+using KillerShell.Models;
 using KillerShell.Services;
 using KillerShell.Shell;
 using KillerShell.Terminal;
@@ -76,7 +77,8 @@ public static class MenuIconScenario
 
         var bar = (ContextMenu)pane.ScopeBar.FindResource("BarMenu");
         bar.RaiseEvent(new RoutedEventArgs(ContextMenu.OpenedEvent));
-        Card("menubar", bar, "hidemenubar", "dualpane");
+        Card("menubar", bar, "dualpane");
+        found.Add("menubar hidemenubar drawing " + Drawn(CardMenus.TileButton(bar, "hidemenubar")));
         var tools = new ContextMenu();
         it.Window.FillSystemToolsCard(tools, admin: false);
         Card("systemtools", tools, "pcsettings");
@@ -132,6 +134,48 @@ public static class MenuIconScenario
         Card("battery-right", right);
         found.Add("battery right-click drawing " + Drawn(Tile(right, "Power settings")));
 
+        // Icons that nothing proves for the font of Windows 10, where a missing one is an empty box.
+        var opened = (BarCard)Activator.CreateInstance(typeof(BarCard), Hidden, null, [IntPtr.Zero], null)!;
+        var taskbar = TrayMenus.Taskbar(opened, new BarShape(BarEdge.Bottom, 1), (_, _) => { });
+        Card("taskbar-card", taskbar);
+        found.Add("taskbar auto-hide drawing " + Drawn(Tile(taskbar, MainWindow.LocStatic("Str_Taskbar_AutoHideShort"))));
+        var app = new TaskApp("notes", "Notes", @"C:\Apps\Notes.exe");
+        var task = TaskCard.Build(opened, new TaskGroup("notes", app, [new OpenWindow(IntPtr.Zero, "Shopping list", IntPtr.Zero, false, app)]), null, () => { });
+        Card("task-card", task);
+        found.Add("window move drawing " + Drawn(Tile(task, MainWindow.LocStatic("Str_Sys_Move"))));
+
+        const string folder = @"C:\Users\Demo\Documents";
+        Assert.NotNull(DemoFs.Find(folder));
+        it.Window.GetType().GetField("_menuSeed", Hidden)!.SetValue(it.Window, new SearchResult { FileName = "Documents", FilePath = folder, IsDirectory = true });
+        var item = new ContextMenu();
+        it.Settings["Card.Results.Hidden"] = "v2:open|copy|exclude|archive/";   // the last two start among the hidden tiles
+        Fill("FillResultCard", item, true);
+        Card("file-card", item);
+        found.Add("file exclude drawing " + Drawn(CardMenus.TileButton(item, "exclude")));
+        found.Add("file archive drawing " + Drawn(CardMenus.TileButton(item, "archive")));
+        object?[] kept = [item, null];
+        object tiles = it.Window.GetType().GetField("_resultTiles", Hidden)!.GetValue(it.Window)!;
+        Assert.True((bool)tiles.GetType().GetMethod("TryGetValue")!.Invoke(tiles, kept)!);
+        var lines = (List<MenuItem>)kept[1]!.GetType().GetProperty("ArchiveRows", Hidden | BindingFlags.Public)!.GetValue(kept[1])!;
+        found.Add("file archive rows " + string.Join(" ", lines.Select(line => line.Icon is DrawnIcon mark ? Drawing(mark) : "glyph")));
+
+        var flyout = new ContextMenu();
+        foreach (var line in lines) flyout.Items.Add(line);
+        flyout.Items.Add(CardMenus.FlyoutRow("Extract here", "Alt+X", "\uE8B7", (_, _) => { }));   // a glyph under them, to compare
+        Card("archive-rows", flyout);
+
+        var bars = new SettingsLook("taskbar");
+        bars.Settle(600);
+        found.Add("settings hide taskbar " + Beside(bars.Dialog.TaskbarHideWindows, bars.Dialog.TaskbarHideWindows));
+        bars.Save("settings-taskbar");
+        FoldSection.Reveal(bars.Dialog.TaskbarEdge);
+        bars.Settle(200);
+        bars.Dialog.TaskbarEdge.BringIntoView(new Rect(0, 0, 10, 160));
+        bars.Settle(400);
+        found.Add("settings taskbar edge " + Beside(bars.Dialog.TaskbarEdge, (FrameworkElement)bars.Dialog.TaskbarEdge.Parent));
+        bars.Save("settings-taskbar-look");
+        bars.Close();
+
         var start = (IReadOnlyList<LauncherTool>)typeof(Launcher).GetMethod("Tools", Hidden)!.Invoke(null, null)!;
         Is("start pcsettings", ((char)start.Single(tool => tool.Id == "pcsettings").Glyph).ToString());
         var menu = new MenuConnectionsScenario.Menu(center: false);
@@ -163,7 +207,7 @@ public static class MenuIconScenario
         Assert.Equal(
         [
             "results export EDE1", "terminal clear E75C",
-            "menubar hidemenubar E92F", "menubar dualpane F57B",
+            "menubar dualpane F57B", "menubar hidemenubar drawing HideBar",
             "systemtools pcsettings F259",
             "tree newtab E710", "tree newtab says " + NewTab, "device newtab E710", "device newtab says " + NewTab, "place newtab E710", "place newtab says " + NewTab,
             "editor linenumbers E8FD",   // names the tile; the drawing is what shows
@@ -172,11 +216,21 @@ public static class MenuIconScenario
             "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
             "editor drawing NumberedLines",
             "battery left-click drawing Plug", "battery right-click drawing Plug",
+            "taskbar auto-hide drawing EyeOff", "window move drawing MoveArrows",
+            "file exclude drawing EyeOff", "file archive drawing ZippedFolder", "file archive rows ZippedFolder ZippedFolder ZippedFolder",
+            "settings hide taskbar EyeOff", "settings taskbar edge MoveArrows",
             "start pcsettings F259",
             "bluetooth forget E74D",
             "startup none F103", "startup page F103", "startup sidebar F103", "startup search F103",
         ], found);   // one list, so a failure names every place that is off
     }
+
+    /// <summary>The drawn icon in the same line as a setting, and whether it has the color of the setting's words.</summary>
+    private static string Beside(FrameworkElement part, FrameworkElement within)
+        => string.Join(" ", MenuBarTabBlendScenario.Descendants<DrawnIcon>(within).Where(mark => Math.Abs(Middle(mark, within) - Middle(part, within)) < 6)
+            .Select(mark => Drawing(mark) + (ReferenceEquals(mark.BorderBrush, mark.FindResource("TextBrush")) ? "" : " in another color")).DefaultIfEmpty("none"));
+
+    private static double Middle(FrameworkElement part, FrameworkElement within) => part.TransformToAncestor(within).Transform(new Point(0, part.ActualHeight / 2)).Y;
 
     private static Button Tile(ContextMenu card, string caption)
         => CardMenus.Buttons(card).Single(button => AutomationProperties.GetName(button) == caption);

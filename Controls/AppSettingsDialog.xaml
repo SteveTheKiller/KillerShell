@@ -85,7 +85,10 @@
                 <Setter.Value>
                     <DataTemplate>
                         <DockPanel>
-                            <TextBlock Style="{StaticResource SettingsIcon}" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                            <Grid>
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                <icons:SettingsDrawing Drawing="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                            </Grid>
                             <ContentPresenter Content="{Binding}" VerticalAlignment="Center"/>
                         </DockPanel>
                     </DataTemplate>
@@ -444,7 +447,7 @@
                             <StackPanel x:Name="TaskbarOptions">
                             <StackPanel x:Name="TaskbarScreens"/>
                             <!-- Works only with a KillerShell taskbar on the main monitor (Desktop/WindowsTaskbar.cs). -->
-                            <CheckBox x:Name="TaskbarHideWindows" icons:AppSettingsDialog.TabGlyph="&#xED1A;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarHideWindows" icons:AppSettingsDialog.TabDrawing="EyeOff" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_HideWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <TextBlock x:Name="TaskbarHideNote" Style="{StaticResource SettingsNote}"/>
@@ -562,7 +565,7 @@
                                     <Slider x:Name="TaskbarSize" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                                             AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
                                 </DockPanel>
-                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE7C2;"/>
+                                <icons:SettingsDrawing Grid.Row="2" Drawing="MoveArrows"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Edge}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>

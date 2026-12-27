@@ -1028,7 +1028,7 @@ namespace KillerShell
             CardMenus.WatchKeyboardStart(menu);
             menu.Items.Add(CardMenus.Tiles(menu, new[]
             {
-                CardMenus.Tile("hidemenubar", 0xE92F, "Str_Menu_HideMenuBar", null, "F10", () => Owner.HideMenuBarFor(this)),
+                CardMenus.Tile("hidemenubar", 0xE92F, "Str_Menu_HideMenuBar", null, "F10", () => Owner.HideMenuBarFor(this)) with { Drawing = KillerFamily.Controls.IconDrawing.HideBar },
                 CardMenus.Tile("dualpane", 0xF57B, "Str_Menu_SplitPane", null, "Ctrl+Shift+P", Owner.SplitPane),
                 CardMenus.Tile("newwindow", 0xE78B, "Str_Sys_NewWindow", null, "Ctrl+N", Owner.OpenNewWindow),
             }, new[]

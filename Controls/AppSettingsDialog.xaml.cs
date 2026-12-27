@@ -45,6 +45,12 @@ namespace KillerShell.Controls
         public static string GetTabGlyph(DependencyObject tab) => (string)tab.GetValue(TabGlyphProperty);
         public static void SetTabGlyph(DependencyObject tab, string value) => tab.SetValue(TabGlyphProperty, value);
 
+        /// <summary>The kit's drawn icon in front of a box's name, where the icon font may have none. Such a box has no TabGlyph.</summary>
+        public static readonly DependencyProperty TabDrawingProperty = DependencyProperty.RegisterAttached(
+            "TabDrawing", typeof(KillerFamily.Controls.IconDrawing), typeof(AppSettingsDialog), new PropertyMetadata(KillerFamily.Controls.IconDrawing.None));
+        public static KillerFamily.Controls.IconDrawing GetTabDrawing(DependencyObject box) => (KillerFamily.Controls.IconDrawing)box.GetValue(TabDrawingProperty);
+        public static void SetTabDrawing(DependencyObject box, KillerFamily.Controls.IconDrawing value) => box.SetValue(TabDrawingProperty, value);
+
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
         private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

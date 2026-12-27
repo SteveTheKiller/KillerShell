@@ -132,7 +132,8 @@ namespace KillerShell.Shell
             {
                 Tile("terminaladmin", "\uE7EF", "Str_Menu_OpenTerminalAdmin", null, "Ctrl+F8", MenuTerminalAdmin_Click, folder != null),
                 Tile("analyze", "\uEDA2", "Str_Menu_AnalyzeStorage", null, "Shift+F4", MenuAnalyze_Click, folder != null),
-                Tile("exclude", "\uED1A", "Str_Menu_ExcludeFolder", null, "Ctrl+Shift+E", MenuExcludeFolder_Click, folder != null),
+                Tile("exclude", "\uED1A", "Str_Menu_ExcludeFolder", null, "Ctrl+Shift+E", MenuExcludeFolder_Click, folder != null)
+                    with { Drawing = KillerFamily.Controls.IconDrawing.EyeOff },
                 Tile("fav", favorite ? "\uE735" : "\uE734", favorite ? "Str_Menu_RemoveFavorite" : "Str_Menu_AddFavorite", null, "Ctrl+D",
                     MenuFavorite_Click, folder != null),
             };
@@ -188,8 +189,12 @@ namespace KillerShell.Shell
             var diskItems = MenuDiskItems();
             if (diskItems.Count > 0)
                 foreach (var (tag, extension, keys) in new[] { ("zip", ".zip", "Alt+Z"), ("tar", ".tar", (string?)null), ("targz", ".tar.gz", null) })
-                    archiveRows.Add(Controls.CardMenus.FlyoutRow(string.Format(Loc("Str_Menu_AddToArchive"), ArchiveOutputName(diskItems[0], extension)),
-                        keys, "\uF012", MenuCompress_Click, tag));
+                {
+                    var row = Controls.CardMenus.FlyoutRow(string.Format(Loc("Str_Menu_AddToArchive"), ArchiveOutputName(diskItems[0], extension)),
+                        keys, null, MenuCompress_Click, tag);
+                    row.Icon = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.ZippedFolder, 12);   // as large as the glyphs of the other rows
+                    archiveRows.Add(row);
+                }
             if (archives.Count > 0 && archives.Count == MenuFiles().Count)
             {
                 archiveRows.Add(Controls.CardMenus.FlyoutRow(Loc("Str_Menu_ExtractHere"), "Alt+X", "\uE8B7", MenuExtractHere_Click, "unziphere"));
@@ -248,7 +253,8 @@ namespace KillerShell.Shell
                     Tile("nick", "\uE8EC", nicknamed ? "Str_Menu_ChangeNickname" : "Str_Menu_AddNickname", null, "Alt+N",
                         MenuNickname_Click, !string.IsNullOrEmpty(seedPath)),
                     Tile("nickdel", "\uE738", "Str_Menu_RemoveNickname", null, "Alt+Shift+N", MenuNicknameRemove_Click, nicknamed),
-                    Controls.CardMenus.Flyout("archive", "\uF012", Loc("Str_Menu_ArchiveOptions"), null, archiveRows),
+                    Controls.CardMenus.Flyout("archive", "\uF012", Loc("Str_Menu_ArchiveOptions"), null, archiveRows)
+                        with { Drawing = KillerFamily.Controls.IconDrawing.ZippedFolder },
                 ],
                 [
                     Tile("properties", "\uE946", "Str_Menu_Properties", null, "Alt+Enter", MenuProperties_Click),

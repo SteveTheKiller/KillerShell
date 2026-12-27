@@ -52,7 +52,7 @@ namespace KillerShell.Desktop
                             Tile(0xE921, "Str_Sys_Minimize", WindowControl.CanMinimize(window), () => { opened.GiveBack(); WindowControl.Minimize(window); }),
                             Tile(0xE922, "Str_Sys_Maximize", WindowControl.CanMaximize(window), () => { opened.HandOn(); WindowControl.Maximize(window); }),
                         ],
-                        [Tile(0xE7C2, "Str_Sys_Move", WindowControl.CanMove(window), () => { opened.HandOn(); WindowControl.Move(window); })],
+                        [Tile(0xE7C2, "Str_Sys_Move", WindowControl.CanMove(window), () => { opened.HandOn(); WindowControl.Move(window); }) with { Drawing = IconDrawing.MoveArrows }],
                         [open, pin, Tile(0xE8BB, "Str_Sys_Close", true, () => { opened.GiveBack(); WindowControl.Close(window); })],
                     ]),
                 ];
