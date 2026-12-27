@@ -38,10 +38,13 @@ namespace KillerShell.Services
             Anim.Speed = Speed;
         }
 
+        /// <summary>Menus fade in where they are, at the chosen speed, and are there at once with motion off.</summary>
+        internal static void FollowMenus() => Anim.FollowMenus(rise: 0);
+
         internal static void Start(Application app)
         {
             Apply();
-            Anim.FollowMenus();
+            FollowMenus();
             Desktop.SettingsWatch.Start(App.RegKey, () => app.Dispatcher.BeginInvoke(new Action(Apply)));
         }
     }

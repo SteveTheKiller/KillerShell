@@ -68,6 +68,7 @@ public static class AnimationSettingScenario
         screen.RootVisual = it.Content;
         it.Window.NewTab_Click(it.Window, new RoutedEventArgs());
         it.Settle(400);
+        Motion.FollowMenus();
 
         foreach (string level in new[] { Motion.Full, Motion.Subtle, Motion.Off })
         {
@@ -76,6 +77,7 @@ public static class AnimationSettingScenario
             Anim.Travel = level == Motion.Subtle ? 0 : 1;
             Anim.Speed = Motion.SlowestSpeed;
             it.Settings.Remove(FoldSection.Setting);
+            Menus(level);
             NewTab(it, level);
             Headings(level);
             FontsCard(it, level);
@@ -92,6 +94,27 @@ public static class AnimationSettingScenario
         CompositionTarget.Rendering -= Frame;
         seen.Add(value());
         return seen;
+    }
+
+    // A menu that is told it has opened, without a popup on the screen. It fades where it is and never glides.
+    private static void Menus(string level)
+    {
+        var menu = new ContextMenu { ItemsSource = new[] { "Open", "Copy", "Rename" }, Style = (Style)Application.Current.FindResource(typeof(ContextMenu)) };
+        menu.ApplyTemplate();
+        var root = (UIElement)menu.Template.FindName("MenuRoot", menu);
+        double away = 0;
+        menu.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
+        var seen = Frames(() =>
+        {
+            var at = root.RenderTransform?.Value ?? Matrix.Identity;
+            away = Math.Max(away, Math.Abs(at.OffsetX) + Math.Abs(at.OffsetY));
+            return root.Opacity;
+        });
+        Assert.True(away < 0.01, level + ": a menu glides " + away + " units.");
+        Assert.Equal(1, seen[seen.Count - 1]);
+        // The template's own fade is there until the app's takes over, before the first frame.
+        bool between = seen.Skip(1).Any(opacity => opacity is > 0.05 and < 0.95);
+        Assert.True(between == (level != Motion.Off), level + ": a menu " + (between ? "fades in." : "is there at once."));
     }
 
     private static void Headings(string level)

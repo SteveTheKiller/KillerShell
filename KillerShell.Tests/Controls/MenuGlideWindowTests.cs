@@ -8,31 +8,30 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Threading;
 using KillerShell.Controls;
+using KillerShell.Services;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>
-/// A menu fades in once, from nothing, and is never seen at its resting place before it glides there
-/// (Controls/Anim.cs, FollowMenus). The template's own fade starts first, so a frame drawn between the two
-/// showed the menu faintly in place and then jumped it back to the start of the glide. Every composed frame
-/// of several opens is read here.
+/// A menu fades in once, from nothing, in the place where it stays (Services/Motion.cs, FollowMenus). The template's own
+/// fade starts first, and the app's takes over before a frame is drawn. Every composed frame of several opens is read here.
 /// </summary>
 [Trait("Category", "Window")]
 public sealed class MenuGlideWindowTests
 {
     [Fact]
-    public Task AMenuNeverShowsBeforeItsGlideStarts() => RuntimeComponentProcess.Run(nameof(MenuGlideScenario));
+    public Task AMenuFadesInOnceAndNeverGlides() => RuntimeComponentProcess.Run(nameof(MenuGlideScenario));
 }
 
 public static class MenuGlideScenario
 {
-    private struct Frame { internal double Ms, Opacity, Y; internal bool Glides; }
+    private struct Frame { internal double Ms, Opacity, Away; }
 
     public static void Run()
     {
         var app = RuntimeComponentProcess.StartApplication();
-        Anim.FollowMenus();
+        Motion.FollowMenus();
         var failures = new List<string>();
         foreach (var (enabled, travel) in new[] { (true, 1.0), (true, 0.0), (false, 1.0) })
         {
@@ -42,16 +41,13 @@ public static class MenuGlideScenario
             {
                 var frames = Open(app.Dispatcher);
                 string trace = $"motion {enabled}, travel {travel}, open {open}: "
-                    + string.Join(" | ", frames.Take(8).Select(f => $"{f.Ms:0}ms {f.Opacity:0.00} {(f.Glides ? f.Y.ToString("0.0") + "px" : "rest")}"));
+                    + string.Join(" | ", frames.Take(8).Select(f => $"{f.Ms:0}ms {f.Opacity:0.00} {f.Away:0.0}px"));
                 Console.WriteLine(trace);
                 if (frames.Count == 0 || frames[frames.Count - 1].Opacity < 1) failures.Add("never fully shown, " + trace);
                 // Opacity only grows: a drop means a second fade started over the first.
                 for (int i = 1; i < frames.Count; i++)
                     if (frames[i].Opacity < frames[i - 1].Opacity - 0.001) { failures.Add("the fade started again, " + trace); break; }
-                int start = frames.FindIndex(f => f.Glides);
-                if (enabled && travel > 0 && start < 0) failures.Add("no glide, " + trace);
-                if (start > 0 && frames.Take(start).Any(f => f.Opacity > 0.001)) failures.Add("seen at rest before the glide, " + trace);
-                if (!(enabled && travel > 0) && start >= 0) failures.Add("glided with gliding off, " + trace);
+                if (frames.Any(f => f.Away > 0.01)) failures.Add("it glided, " + trace);
                 if (!enabled && frames.Any(f => f.Opacity > 0.001 && f.Opacity < 0.999)) failures.Add("faded with motion off, " + trace);
             }
         }
@@ -68,11 +64,10 @@ public static class MenuGlideScenario
         void Read(object? sender, EventArgs e)
         {
             if (menu.IsLoaded && menu.Template?.FindName("MenuRoot", menu) is UIElement root)
-                frames.Add(new Frame
-                {
-                    Ms = clock.Elapsed.TotalMilliseconds, Opacity = root.Opacity,
-                    Glides = root.RenderTransform is TranslateTransform, Y = (root.RenderTransform as TranslateTransform)?.Y ?? 0
-                });
+            {
+                var at = root.RenderTransform?.Value ?? Matrix.Identity;
+                frames.Add(new Frame { Ms = clock.Elapsed.TotalMilliseconds, Opacity = root.Opacity, Away = Math.Abs(at.OffsetX) + Math.Abs(at.OffsetY) });
+            }
             if (clock.ElapsedMilliseconds > 700) loop.Continue = false;
         }
         CompositionTarget.Rendering += Read;
