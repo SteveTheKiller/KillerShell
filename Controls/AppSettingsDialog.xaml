@@ -4,6 +4,7 @@
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:kl="clr-namespace:KillerFamily.Layout"
         xmlns:icons="clr-namespace:KillerShell.Controls"
+        xmlns:kit="clr-namespace:KillerFamily.Controls"
         xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
         xmlns:picker="clr-namespace:KillerShell.Controls"
         Title="{DynamicResource Str_Sys_Settings}" Width="760" Height="640" MinWidth="640" MinHeight="560" WindowStartupLocation="CenterOwner"
@@ -59,6 +60,13 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
+        <!-- A drawn icon where such a glyph would be. A glyph has 18 px and 8 px beside it, and a drawing is 16 px wide. -->
+        <Style x:Key="SettingsDrawing" TargetType="kit:DrawnIconHolder">
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}"/>
+        </Style>
         <!-- A note under a box starts where the box's label starts. -->
         <Style x:Key="SettingsNote" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
@@ -87,7 +95,7 @@
                         <DockPanel>
                             <Grid>
                                 <TextBlock Style="{StaticResource SettingsIcon}" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
-                                <icons:SettingsDrawing Drawing="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Drawing="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
                             </Grid>
                             <ContentPresenter Content="{Binding}" VerticalAlignment="Center"/>
                         </DockPanel>
@@ -565,7 +573,7 @@
                                     <Slider x:Name="TaskbarSize" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                                             AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
                                 </DockPanel>
-                                <icons:SettingsDrawing Grid.Row="2" Drawing="MoveArrows"/>
+                                <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Grid.Row="2" Drawing="MoveArrows"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Edge}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
