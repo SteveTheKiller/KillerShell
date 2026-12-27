@@ -81,7 +81,27 @@ public static class MenuIconScenario
         Card("editor", it.Window.EditorGearCard(), "linenumbers");
         Card("shell", Hide(new TerminalControl(TerminalSkin.Default) { ShellKind = TerminalShellKind.PowerShell }, "BuildMenu"), "reloadprofile");
         var storage = new StorageAnalyzerControl(Path.GetTempPath());
-        Card("storage", Hide(storage, "MapMenu", [null]), "opentab");
+        var map = Hide(storage, "MapMenu", [null]);
+        Card("storage", map, "opentab");
+        found.Add("storage bytype drawing " + Drawn(CardMenus.TileButton(map, "bytype")));
+
+        var toggle = (Border)storage.GetType().GetField("_colorTypeBtn", Hidden)!.GetValue(storage)!;
+        found.Add("storage color button " + (toggle.Child is DrawnIcon icon ? Drawing(icon) : "a glyph"));
+        var strip = new Border { Child = storage, Width = 760, Height = 300 };
+        strip.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
+        foreach (bool byFolder in new[] { false, true })
+        {
+            storage.GetType().GetMethod("SetColorMode", Hidden)!.Invoke(storage, [byFolder]);
+            strip.Measure(new Size(760, 300));
+            strip.Arrange(new Rect(0, 0, 760, 300));
+            strip.UpdateLayout();
+            var color = toggle.Child is DrawnIcon drawn ? drawn.BorderBrush : ((TextBlock)toggle.Child).Foreground;
+            found.Add($"storage color button, {(byFolder ? "off" : "on")}: " + (ReferenceEquals(color, storage.FindResource(byFolder ? "TextBrush" : "SelectionFg")) ? "its color" : "another color"));
+            Views.Save(strip, "storage-bar-" + (byFolder ? "folder" : "type"));
+        }
+        toggle.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0) { RoutedEvent = System.Windows.Input.Mouse.MouseEnterEvent });
+        var under = toggle.Child is DrawnIcon pointed ? pointed.BorderBrush : ((TextBlock)toggle.Child).Foreground;
+        found.Add("storage color button, pointer: " + (ReferenceEquals(under, storage.FindResource("PrimaryBrush")) ? "its color" : "another color"));
         storage.Shutdown();
 
         var numbers = CardMenus.TileButton(it.Window.EditorGearCard(), "linenumbers");
@@ -130,7 +150,8 @@ public static class MenuIconScenario
             "systemtools pcsettings F259",
             "editor linenumbers E8FD",   // names the tile; the drawing is what shows
             "shell reloadprofile E72C",
-            "storage opentab E710",
+            "storage opentab E710", "storage bytype drawing MapBlocks", "storage color button MapBlocks",
+            "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
             "editor drawing NumberedLines",
             "battery left-click E83F", "battery right-click E83F",
             "start pcsettings F259",
@@ -153,6 +174,8 @@ public static class MenuIconScenario
         button.RaiseEvent(new RoutedEventArgs(FrameworkElement.LoadedEvent));
         if (button.Template?.FindName("Glyph", button) is not TextBlock glyph) return "none";
         var icon = ((Panel)VisualTreeHelper.GetParent(glyph)).Children.OfType<DrawnIcon>().SingleOrDefault();
-        return icon == null ? "none" : typeof(DrawnIcon).GetField("_drawing", Hidden)!.GetValue(icon)!.ToString()!;
+        return icon == null ? "none" : Drawing(icon);
     }
+
+    private static string Drawing(DrawnIcon icon) => typeof(DrawnIcon).GetField("_drawing", Hidden)!.GetValue(icon)!.ToString()!;
 }

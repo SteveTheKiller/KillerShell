@@ -256,10 +256,18 @@ namespace KillerShell.Tools
             viewGroup.Children.Add(_minSizeBtn);
 
             // The color pair: two glyph toggles wearing ViewToggleBtn, so the active one lights
-            // with Tag="on" exactly like the pane's own view-mode strip. E790 (paint roller) for
+            // with Tag="on" exactly like the pane's own view-mode strip. The blocks of the map for
             // by-type, E8B7 (folder) for by-folder.
-            _colorTypeBtn   = MakeColorToggle(0xE790, "Str_Storage_ColorByType",   byFolder: false);
-            _colorFolderBtn = MakeColorToggle(0xE8B7, "Str_Storage_ColorByFolder", byFolder: true);
+            _colorTypeBtn = MakeColorToggle(new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.MapBlocks, 15)
+                { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }, "Str_Storage_ColorByType", byFolder: false);
+            _colorFolderBtn = MakeColorToggle(new Glyph
+            {
+                FontFamily = new FontFamily("Segoe MDL2 Assets"),
+                FontSize = 15,
+                Text = ((char)0xE8B7).ToString(),
+                HorizontalAlignment = HorizontalAlignment.Center,
+                VerticalAlignment = VerticalAlignment.Center,
+            }, "Str_Storage_ColorByFolder", byFolder: true);
             viewGroup.Children.Add(_colorTypeBtn);
             viewGroup.Children.Add(_colorFolderBtn);
 
@@ -651,26 +659,18 @@ namespace KillerShell.Tools
         /// reason the perfmon width toggle is: a Button with a transparent background keeps
         /// WPF's default template and its system-blue hover. Tag="on" marks the active mode,
         /// the family's own selected-toggle convention.</summary>
-        private Border MakeColorToggle(int glyph, string tipKey, bool byFolder)
+        private Border MakeColorToggle(FrameworkElement icon, string tipKey, bool byFolder)
         {
-            var text = new Glyph
-            {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 15,
-                Text = ((char)glyph).ToString(),
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            };
             var b = new Border
             {
                 Width = 26, Height = 24, Margin = new Thickness(0, 0, 4, 0),
                 Cursor = Cursors.Hand, Background = Brushes.Transparent,
                 CornerRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("SmallCornerRadius", 3)),
-                Child = text,
+                Child = icon,
             };
             b.SetResourceReference(ToolTipProperty, tipKey);
-            b.MouseEnter += (_, _) => { if (b.Tag as string != "on") text.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush"); };
-            b.MouseLeave += (_, _) => { if (b.Tag as string != "on") text.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush"); };
+            b.MouseEnter += (_, _) => { if (b.Tag as string != "on") icon.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush"); };
+            b.MouseLeave += (_, _) => { if (b.Tag as string != "on") icon.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush"); };
             b.MouseLeftButtonUp += (_, e) => { e.Handled = true; SetColorMode(byFolder); };
             return b;
         }
@@ -710,8 +710,8 @@ namespace KillerShell.Tools
             b.Tag = on ? "on" : null;
             if (on) b.SetResourceReference(Border.BackgroundProperty, "SelectionBg");
             else b.Background = Brushes.Transparent;
-            if (b.Child is TextBlock t)
-                t.SetResourceReference(TextBlock.ForegroundProperty, on ? "SelectionFg" : "TextBrush");
+            // A glyph has this color itself, and a drawn icon takes it from here.
+            ((FrameworkElement)b.Child).SetResourceReference(TextBlock.ForegroundProperty, on ? "SelectionFg" : "TextBrush");
         }
 
         /// <summary>Badge-sized size label - "10M" rather than "10.0 MB", because it rides a
@@ -1481,7 +1481,7 @@ namespace KillerShell.Tools
                 KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Storage_CopyPath", null, "Ctrl+Shift+C",
                     () => { if (n != null) CopyNodePath(n); }, n != null),
                 KillerShell.Controls.CardMenus.Tile("bytype", 0xE8FD, "Str_Storage_ColorByType", null, "C",
-                    () => SetColorMode(byFolder: false), on: !_colorByFolder),
+                    () => SetColorMode(byFolder: false), on: !_colorByFolder) with { Drawing = KillerFamily.Controls.IconDrawing.MapBlocks },
                 KillerShell.Controls.CardMenus.Tile("byfolder", 0xE8B7, "Str_Storage_ColorByFolder", null, "C",
                     () => SetColorMode(byFolder: true), on: _colorByFolder),
                 KillerShell.Controls.CardMenus.Tile("rescan", 0xE72C, "Str_Storage_Rescan", null, "F5",
