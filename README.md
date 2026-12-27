@@ -76,7 +76,7 @@ The app itself also takes these switches: `--new-window` (a window of its own), 
 WinGet:
 
 ```powershell
-winget install SteveTheKiller.KillerShell
+winget install killershell
 ```
 
 Chocolatey:
