@@ -209,11 +209,12 @@ namespace KillerShell.Shell
             SidebarToggleBtn.Content = ((char)(pointRight ? 0xE76C : 0xE76B)).ToString();
         }
 
-        /// <summary>A language switch turned the window, so the chevron turns with it.</summary>
+        /// <summary>A language switch turned the window, so the chevron turns with it. WindowBounds.cs keeps the last state.</summary>
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
             if (e.Property == FlowDirectionProperty) UpdateTreeChevron();
+            if (e.Property == WindowStateProperty) NoteWindowState();
         }
     }
 }

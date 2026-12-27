@@ -37,6 +37,17 @@ namespace KillerShell.Shell
             if (maximized && WindowState == WindowState.Normal) WindowState = WindowState.Maximized;
         }
 
+        private bool _lastSeenMaximized;   // before it was minimized
+
+        /// <summary>TreePanel.cs OnPropertyChanged calls it for every new state, also before the window is shown.</summary>
+        private void NoteWindowState()
+        {
+            if (WindowState != WindowState.Minimized) _lastSeenMaximized = WindowState == WindowState.Maximized;
+        }
+
+        /// <summary>Whether the next window opens maximized: this one is, or would be again once it isn't minimized anymore.</summary>
+        internal bool ReopensMaximized => _lastSeenMaximized;
+
         /// <summary>
         /// On close: where this window is in screen pixels, snapped size included (RestoreBounds is the size
         /// before the snap), or its ordinary size when maximized.
@@ -60,7 +71,7 @@ namespace KillerShell.Shell
                 }
                 if (pixels.Width <= 0 || pixels.Height <= 0) return;
                 Services.ThemeManager.SetSetting(SavedWindowBounds.Setting,
-                    SavedWindowBounds.Format(pixels, SavedWindowBounds.ReadScreens(out _), WindowState == WindowState.Maximized));
+                    SavedWindowBounds.Format(pixels, SavedWindowBounds.ReadScreens(out _), ReopensMaximized));
             }
             catch { /* a window size is never worth a failed close */ }
         }
