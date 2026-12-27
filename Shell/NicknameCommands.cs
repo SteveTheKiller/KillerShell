@@ -106,7 +106,7 @@ namespace KillerShell.Shell
                 locked: ["newtab", "remove"],
                 spares: ["terminaladmin", "analyze"],
             [
-                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", () => OpenFolderInNewTab(path), folder),
+                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", null, () => OpenFolderInNewTab(path), folder),
                 Tile("explorer", 0xE838, "Str_Menu_ShowExplorer", "Str_Storage_RevealExplorer", () => ShowFolderInExplorer(path), folder),
                 Tile("search", 0xE721, "Str_Menu_SearchHere", "Str_Card_Search", () => SearchInFolder(path), folder),
                 Tile("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal",

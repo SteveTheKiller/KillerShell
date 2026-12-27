@@ -1474,7 +1474,7 @@ namespace KillerShell.Tools
             // them, so both carry it. Tiles for an item stay in place, dimmed, on empty space.
             menu.Items.Add(KillerShell.Controls.CardMenus.Tiles(menu,
             [
-                KillerShell.Controls.CardMenus.Tile("opentab", 0xE710, "Str_Storage_OpenInTab", "Str_Card_OpenFolder", "Shift+Enter",
+                KillerShell.Controls.CardMenus.Tile("opentab", 0xE710, "Str_Storage_OpenInTab", null, "Shift+Enter",
                     () => { if (n != null) OpenNodeInTab(n); }, n != null),
                 KillerShell.Controls.CardMenus.Tile("explorer", 0xE838, "Str_Storage_RevealExplorer", null, "Ctrl+F6",
                     () => { if (n != null) RevealNode(n); }, n != null),

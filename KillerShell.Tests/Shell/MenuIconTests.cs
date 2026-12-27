@@ -31,12 +31,14 @@ public sealed class MenuIconTests
 public static class MenuIconScenario
 {
     private const BindingFlags Hidden = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic;
+    private const string NewTab = "Open in new tab";
 
     public static void Run()
     {
         System.Threading.SynchronizationContext.SetSynchronizationContext(new System.Windows.Threading.DispatcherSynchronizationContext());
-        string theme = Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark";
-        using var it = new RailWindow(new() { ["Theme"] = theme }) { Last = true };
+        // For pictures, a look such as "Dark De". The names below are looked up in English, so another language stops there.
+        string[] wanted = (Environment.GetEnvironmentVariable("KILLERSHELL_UI_LOOK") ?? "Dark").Split(' ');
+        using var it = new RailWindow(new() { ["Theme"] = wanted[0] }, wanted.ElementAtOrDefault(1) ?? "EnUS") { Last = true };
         var found = new List<string>();
         void Is(string place, string? glyph) => found.Add(place + " " + (string.IsNullOrEmpty(glyph) ? "none" : ((int)glyph![0]).ToString("X4")));
         void Card(string place, ContextMenu card, params string[] ids)
@@ -78,11 +80,26 @@ public static class MenuIconScenario
         var tools = new ContextMenu();
         it.Window.FillSystemToolsCard(tools, admin: false);
         Card("systemtools", tools, "pcsettings");
+
+        // A plus over words that say Open folder reads as a new folder, so these say what they do: a new tab.
+        void Fill(string method, params object?[] with) => it.Window.GetType().GetMethod(method, Hidden)!.Invoke(it.Window, with);
+        var tree = CardMenus.TileCard();
+        tree.Items.Add(it.Window.GetType().GetMethod("TreeCardTiles", Hidden)!.Invoke(it.Window, [tree, Path.GetTempPath()]));
+        var device = CardMenus.TileCard();
+        Fill("FillDeviceTreeCard", device, "Phone");
+        var row = new Border { DataContext = new Bookmark { Path = @"C:\Windows" }, ContextMenu = new ContextMenu() };
+        Fill("BookmarkRow_ContextMenuOpening", row, null);
+        foreach (var (place, card) in new[] { ("tree", tree), ("device", device), ("place", row.ContextMenu) })
+        {
+            Card(place, card, "newtab");
+            found.Add(place + " newtab says " + CardMenus.TileButton(card, "newtab")!.Tag);
+        }
         Card("editor", it.Window.EditorGearCard(), "linenumbers");
         Card("shell", Hide(new TerminalControl(TerminalSkin.Default) { ShellKind = TerminalShellKind.PowerShell }, "BuildMenu"), "reloadprofile");
         var storage = new StorageAnalyzerControl(Path.GetTempPath());
         var map = Hide(storage, "MapMenu", [null]);
         Card("storage", map, "opentab");
+        found.Add("storage opentab says " + CardMenus.TileButton(map, "opentab")!.Tag);
         found.Add("storage bytype drawing " + Drawn(CardMenus.TileButton(map, "bytype")));
 
         var toggle = (Border)storage.GetType().GetField("_colorTypeBtn", Hidden)!.GetValue(storage)!;
@@ -148,9 +165,10 @@ public static class MenuIconScenario
             "results export EDE1", "terminal clear E75C",
             "menubar hidemenubar E92F", "menubar dualpane F57B",
             "systemtools pcsettings F259",
+            "tree newtab E710", "tree newtab says " + NewTab, "device newtab E710", "device newtab says " + NewTab, "place newtab E710", "place newtab says " + NewTab,
             "editor linenumbers E8FD",   // names the tile; the drawing is what shows
             "shell reloadprofile E72C",
-            "storage opentab E710", "storage bytype drawing MapBlocks", "storage color button MapBlocks",
+            "storage opentab E710", "storage opentab says " + NewTab, "storage bytype drawing MapBlocks", "storage color button MapBlocks",
             "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
             "editor drawing NumberedLines",
             "battery left-click E83F", "battery right-click E83F",

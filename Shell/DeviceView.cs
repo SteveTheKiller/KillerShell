@@ -176,11 +176,11 @@ namespace KillerShell.Shell
         /// <summary>The sidebar's card for a device. A terminal or a storage scan has nowhere to point.</summary>
         private void FillDeviceTreeCard(ContextMenu card, string path)
         {
-            KillerFamily.Controls.CardTile Tile(string id, int glyph, string captionKey, string shownKey, string keys, Action run)
+            KillerFamily.Controls.CardTile Tile(string id, int glyph, string captionKey, string? shownKey, string keys, Action run)
                 => CardMenus.Tile(id, glyph, captionKey, shownKey, keys, () => AfterMenuCloses(run));
             card.Items.Add(CardMenus.Tiles(card,
             [
-                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", "Str_Card_OpenFolder", "Ctrl+Enter", () => OpenFolderInNewTab(path)),
+                Tile("newtab", 0xE710, "Str_Menu_OpenInNewTab", null, "Ctrl+Enter", () => OpenFolderInNewTab(path)),
                 Tile("copypath", 0xE8C8, "Str_Menu_CopyPath", "Str_Storage_CopyPath", "Ctrl+Shift+C", () => PutOnClipboard(DevicePath.Shown(path), "Str_Status_Copied", "1")),
             ]));
         }
