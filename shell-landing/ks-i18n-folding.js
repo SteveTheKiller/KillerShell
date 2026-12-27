@@ -221,6 +221,37 @@
       hx_184: "File, folder, atau terminal yang Anda buka dari Explorer muncul sebagai tab baru di jendela KillerShell yang sudah terbuka. Ikon KillerShell membawa jendela itu ke depan."
     }
   };
+  // Uninstalling one of two installed copies (t_install_p10).
+  var copies = {
+    "sl": "Če je ena kopija nameščena za vas in druga za vse, odstranitev ene pusti, kar uporablja druga: vaše nastavitve, zgodovino odložišča, oddaljene povezave in to, ali se zažene z Windows.",
+    "vi": "Khi một bản được cài cho bạn và một bản cho mọi người, gỡ một bản sẽ giữ lại những gì bản kia dùng: tùy chọn của bạn, lịch sử bảng tạm, các kết nối từ xa và việc có khởi động cùng Windows hay không.",
+    "hu": "Ha egy példány az Ön számára, egy másik pedig mindenkinek telepítve van, az egyik eltávolítása meghagyja, amit a másik használ: a beállításait, a vágólapelőzményeket, a távoli kapcsolatokat és azt, hogy a Windowszal indul-e.",
+    "pl": "Gdy jedna kopia jest zainstalowana dla Ciebie, a druga dla wszystkich, odinstalowanie jednej zostawia to, czego używa druga: Twoje preferencje, historię schowka, połączenia zdalne oraz to, czy uruchamia się z systemem Windows.",
+    "es": "Si hay una copia instalada para usted y otra para todos, desinstalar una conserva lo que usa la otra: sus preferencias, el historial del portapapeles, las conexiones remotas y si se inicia con Windows.",
+    "de": "Ist eine Kopie nur für Sie und eine weitere für alle installiert, bleibt beim Deinstallieren der einen erhalten, was die andere verwendet: Ihre Einstellungen, der Zwischenablageverlauf, die Remoteverbindungen und ob sie mit Windows startet.",
+    "fr": "Si une copie est installée pour vous et une autre pour tous, désinstaller l'une conserve ce que l'autre utilise : vos préférences, l'historique du presse-papiers, les connexions à distance et le démarrage avec Windows.",
+    "tr": "Bir kopya sizin için, bir başkası herkes için kuruluysa, birini kaldırmak diğerinin kullandıklarını korur: tercihleriniz, pano geçmişi, uzak bağlantılar ve Windows ile başlayıp başlamadığı.",
+    "zh-cn": "如果一份安装给您自己，另一份安装给所有用户，卸载其中一份会保留另一份使用的内容：您的首选项、剪贴板历史记录、远程连接，以及是否随 Windows 启动。",
+    "zh": "如果一份安裝給您自己，另一份安裝給所有使用者，解除安裝其中一份會保留另一份使用的內容：您的偏好設定、剪貼簿歷程記錄、遠端連線，以及是否隨 Windows 啟動。",
+    "cs": "Je-li jedna kopie nainstalovaná pro vás a druhá pro všechny, odinstalace jedné ponechá to, co používá druhá: vaše předvolby, historii schránky, vzdálená připojení i to, zda se spouští s Windows.",
+    "ja": "自分用とすべてのユーザー用の両方がインストールされている場合、一方をアンインストールしても、もう一方が使うものは残ります。設定、クリップボードの履歴、リモート接続、Windows と同時に起動するかどうかです。",
+    "bn": "একটি কপি আপনার জন্য আর অন্যটি সবার জন্য ইনস্টল করা থাকলে, একটি আনইনস্টল করলে অন্যটি যা ব্যবহার করে তা থেকে যায়: আপনার পছন্দ, ক্লিপবোর্ডের ইতিহাস, রিমোট সংযোগ এবং এটি Windows-এর সঙ্গে চালু হয় কি না।",
+    "it": "Se una copia è installata per te e un'altra per tutti, disinstallarne una conserva ciò che usa l'altra: le tue preferenze, la cronologia degli appunti, le connessioni remote e l'avvio con Windows.",
+    "ru": "Если одна копия установлена для вас, а другая для всех, удаление одной сохраняет то, чем пользуется другая: ваши настройки, журнал буфера обмена, удалённые подключения и запуск вместе с Windows.",
+    "kk": "Бір көшірме сіз үшін, екіншісі барлығы үшін орнатылған болса, біреуін жойғанда екіншісі пайдаланатын нәрселер қалады: параметрлеріңіз, алмасу буферінің журналы, қашықтағы қосылымдар және Windows жүйесімен бірге іске қосылу.",
+    "uk": "Якщо одну копію встановлено для вас, а іншу для всіх, видалення однієї зберігає те, чим користується інша: ваші налаштування, журнал буфера обміну, віддалені підключення й запуск разом із Windows.",
+    "nb": "Når én kopi er installert for deg og en annen for alle, beholder avinstallering av den ene det den andre bruker: innstillingene dine, utklippsloggen, de eksterne tilkoblingene og om den starter med Windows.",
+    "pt": "Com uma cópia instalada para você e outra para todos, desinstalar uma mantém o que a outra usa: suas preferências, o histórico da área de transferência, as conexões remotas e a inicialização com o Windows.",
+    "sv": "Om en kopia är installerad för dig och en annan för alla behåller avinstallationen av den ena det som den andra använder: dina inställningar, urklippshistoriken, fjärranslutningarna och om den startar med Windows.",
+    "ko": "한 사본은 나만 쓰도록, 다른 사본은 모든 사용자용으로 설치되어 있으면, 하나를 제거해도 다른 사본이 쓰는 것은 남습니다. 기본 설정, 클립보드 기록, 원격 연결, Windows와 함께 시작할지 여부입니다.",
+    "ar": "إذا كانت نسخة مثبّتة لك وأخرى للجميع، فإن إزالة إحداهما تُبقي ما تستخدمه الأخرى: تفضيلاتك وسجل الحافظة والاتصالات البعيدة وما إذا كانت تبدأ مع Windows.",
+    "he": "כשעותק אחד מותקן עבורך ועותק אחר עבור כולם, הסרה של אחד מהם משאירה את מה שהאחר משתמש בו: ההעדפות שלך, היסטוריית הלוח, החיבורים המרוחקים והאם הוא מופעל עם Windows.",
+    "fa": "اگر یک نسخه برای شما و نسخه‌ای دیگر برای همه نصب باشد، حذف یکی از آن‌ها آنچه را دیگری به کار می‌برد نگه می‌دارد: تنظیمات شما، تاریخچه کلیپ‌بورد، اتصال‌های راه دور و اینکه همراه Windows آغاز شود یا نه.",
+    "ur": "اگر ایک کاپی آپ کے لیے اور دوسری سب کے لیے انسٹال ہو تو ایک کو ہٹانے پر وہ سب باقی رہتا ہے جو دوسری استعمال کرتی ہے: آپ کی ترجیحات، کلپ بورڈ کی سرگزشت، ریموٹ کنکشنز اور یہ کہ وہ Windows کے ساتھ شروع ہو یا نہیں۔",
+    "hi": "एक कॉपी आपके लिए और दूसरी सभी के लिए इंस्टॉल हो, तो एक को अनइंस्टॉल करने पर वह सब बना रहता है जिसका दूसरी उपयोग करती है: आपकी प्राथमिकताएँ, क्लिपबोर्ड इतिहास, रिमोट कनेक्शन और वह Windows के साथ शुरू होती है या नहीं।",
+    "id": "Jika satu salinan terinstal untuk Anda dan satu lagi untuk semua orang, mencopot salah satunya mempertahankan yang dipakai salinan lain: preferensi Anda, riwayat papan klip, koneksi jarak jauh, dan apakah dimulai bersama Windows."
+  };
+  Object.keys(copies).forEach(function (lang) { if (I18N[lang]) I18N[lang].t_install_p10 = copies[lang]; });
   Object.keys(words).forEach(function (lang) {
     var dict = I18N[lang], w = words[lang];
     if (!dict) return;
