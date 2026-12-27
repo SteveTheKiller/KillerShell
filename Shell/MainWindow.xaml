@@ -1071,7 +1071,7 @@
                         </Grid>
                         <Grid x:Name="SearchNewTabAction" Grid.Column="2">
                             <Button Content="+" Width="{DynamicResource SearchActionHeight}" Height="{DynamicResource SearchActionHeight}" Padding="0" FontSize="15"
-                                    Style="{StaticResource SurfaceButton}" Background="Transparent"
+                                    Style="{StaticResource SurfaceButton}"
                                     ToolTip="{DynamicResource Str_TT_NewTab}" Click="NewTab_Click"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource BevelLightThickness}"/>
                             <Border IsHitTestVisible="False" Margin="{DynamicResource BevelInnerMargin}" BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
@@ -1094,7 +1094,7 @@
                             <TextBlock x:Name="SearchFiltersHeading" Text="{DynamicResource Str_Lbl_Filters}" FontFamily="{DynamicResource UiFont}"
                                        FontSize="12" Foreground="{DynamicResource PrimaryBrush}" VerticalAlignment="Center"/>
                             <Button x:Name="SearchAddFilterButton" Grid.Column="1" Content="{DynamicResource Str_Btn_AddFilter}" Style="{StaticResource SurfaceButton}"
-                                    Background="Transparent" MinHeight="28" Padding="8,3" Click="AddFilter_Click"
+                                    MinHeight="28" Padding="8,3" Click="AddFilter_Click"
                                     AutomationProperties.Name="{DynamicResource Str_Ks_AddFilter}"
                                     AutomationProperties.HelpText="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Shift+F7)'}"
                                     ToolTip="{Binding Path=(AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}"/>
@@ -1345,7 +1345,6 @@
                                                     </ItemsControl.ItemTemplate>
                                                 </ItemsControl>
                                                 <Button HorizontalAlignment="Left" Content="{DynamicResource Str_Btn_AddTerm}" Style="{StaticResource SurfaceButton}"
-                                                        Background="Transparent"
                                                         MinHeight="28" Padding="8,3" Margin="0,0,0,0" ToolTip="{DynamicResource Str_Ks_AddTerm}" Tag="{Binding}" Click="AddTerm_Click"/>
                                             </StackPanel>
                                             </Grid>
