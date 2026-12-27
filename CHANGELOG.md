@@ -16,34 +16,33 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
 - The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. It is smaller when there is less in it.
-- Performance no longer lists virtual displays, such as Remote Desktop's, as extra graphics cards under the real card's name.
+- In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal reads from right to left with its letters joined, where it came out backward. In Hindi and Bengali those lines are no longer squeezed.
+- Performance leaves out graphics adapters that Windows marks as virtual displays.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
-- Photos stay sharp when you make the whole app larger or drag the details pane larger.
 - In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.
+- The file picker lists your pinned folders and drives as soon as it opens, where one slow network drive kept that list empty for several seconds and then cut it short. A second click on the sort button closes its menu.
+- Photos stay sharp when you make the whole app larger or drag the details pane larger.
 - In Startup apps, the tick box of the selected program shows in the Light theme, where it had the same color as the row. In Blood, Greed, Cyanotic and Ectoplasm, an empty one is no longer faint.
-- The file picker lists your pinned folders and drives as soon as it opens. One slow network drive kept that list empty for several seconds and then left most of it out. A second click on the sort button closes its menu instead of opening it again.
 - A second right-click on the icons beside the folder tree closes the card it opened. The card closed and came straight back.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
-- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
-- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
-- In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal, such as that the process ended, reads from right to left with its letters joined. It came out backward. In Hindi and Bengali those lines are no longer squeezed.
-- The Trash Polka theme has its name in every language, and the saved storage report names the themes in yours.
+- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
+- In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
+- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
 - In compact mode the panes and their tabs keep the same gap to the top of the window as to its side and foot. They touched the top edge.
-- In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black.
 
 ### Changed
 - Settings is one list of 21 pages in place of two lists and their tabs. The search in its title bar (Ctrl+F) finds pages and single settings by their words, opens the page there and marks the spot.
 - Every Settings page has an icon for each setting and headings that fold what is under them, and a long page starts with its less used parts folded. An update says what it is for and how far it is, and a paired Bluetooth device is listed once.
 - The Settings window opens narrower, and tall enough for its whole list when the screen has room. Once you resize it, it opens at your size.
-- In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file. They all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
+- In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file, where they all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
 - An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
 - The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too.
 - 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
-- Gray buttons, such as Cancel, are lighter than whatever they sit on in every theme. On a pane they had the pane's own color. 98SE and Trash Polka keep their button edges instead. Every button, on a toolbar too, now shows clearly when the pointer is over it.
+- The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read.
+- Gray buttons, such as Cancel, are lighter than whatever they sit on, except in 98SE and Trash Polka, which keep their button edges. Every button, on a toolbar too, now shows clearly when the pointer is over it.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
-- The Light theme's accent colors are highlighter inks. Buttons, switches and selected rows are filled with the ink, headings, the open tab's name and the app's name stand on a marker stroke, and links, icons and small text are dark, so every accent is easy to read.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
 
@@ -52,9 +51,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Clipboard history keeps the text, pictures and files you copy while the KillerShell taskbar is on, and Win+Alt+V opens it, or Win+V with a switch in Settings. Search it, pin what you need again, and paste with or without the formatting.
 - The clipboard history is on from the start, encrypted for your Windows account, and deletes what is older than 7 days. What a program marks as private never gets in, and turning it off deletes all of it.
 - The sidebar's right-click card has Autohide rail: while the folder tree is closed, the icons beside it slide out of the window and come back over the panes when the mouse rests at that edge. In compact mode they always stay.
-- Settings has a switch between the Killer icons and Windows' own for files, folders, drives and the Recycle Bin, in the lists, the folder tree, the tabs and the file picker.
+- Settings has a switch between the Killer icons and Windows' own for files, folders, drives and the Recycle Bin, in the lists, the folder tree, the tabs and the file picker. In 98SE the Killer icons are pixel drawings of their own.
 - When you pick a picture for the desktop background, the file picker shows the selected one beside the list.
-- The 98SE theme has pixel icons of its own for folders, drives, the Recycle Bin and the same 31 kinds of files.
 - The KillerShell menu lists the other Killer apps you have installed, in a section of their own.
 
 ## [1.8.2] - 2026-12-23
