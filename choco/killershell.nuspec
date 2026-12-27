@@ -21,6 +21,8 @@
 
 - Browse folders in list, icon or details view with tabs, bookmarks, a folder tree, live filesystem updates and panes you tile by dragging tabs
 - Turn on a KillerShell taskbar and desktop, with a menu of every app on the PC, live window previews and the system tray
+- Search, pin and paste what you copied from a clipboard history that is encrypted for your account, skips what programs mark as private, and runs only while the KillerShell taskbar is on
+- Keep your PCs and servers in one list and open Remote Desktop in its own window or SSH in a tab; passwords are never asked for or saved
 - Open the Recycle Bin, network computers, phones and cameras in a tab, and read PDF, Word, Excel and text files without opening them
 - Search names with wildcards or stream file contents with 2 to 16 workers, with multiple ANY/ALL terms, filters, chained searches and HTML or CSV export
 - Open PowerShell, Windows PowerShell, CMD, WSL or a custom terminal profile in the current folder, track its working directory live, and edit the themed PowerShell or Bash prompt, or your real PowerShell profile
@@ -35,7 +37,7 @@
 - Fourteen themes including a full 98SE recreation; Dark, Light, Black, 98SE and Trash Polka each carry eight accent colors for 49 looks in all
 - Localized in twenty-eight languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, switchable live, with English fallback for incomplete translations
 - One self-contained Windows EXE, no runtime install; runs portable, self-installs per-user without UAC, or machine-wide with UAC, and /silent supports scripted deployment
-- GPLv3, local-only: no indexing service, no cloud account, no advertisements, no telemetry
+- GPLv3. It runs on your PC and goes online only to check for updates, or when you use something that needs the network, such as a remote connection. No indexing service, no cloud account, no advertisements, no telemetry
     </description>
     <releaseNotes>https://github.com/SteveTheKiller/KillerShell/releases/tag/vREPLACE_VERSION</releaseNotes>
   </metadata>
