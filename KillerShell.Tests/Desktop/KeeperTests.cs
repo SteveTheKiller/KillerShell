@@ -184,6 +184,18 @@ public sealed class KeeperTests
         Assert.Equal(3, rig.Bars.Count);
     }
 
+    /// <summary>Without a bar and with Windows' own taskbar hidden there would be nothing to click for that time.</summary>
+    [Fact]
+    public void WindowsOwnTaskbarIsBackDuringThePause()
+    {
+        using var rig = new Rig { MemoryIsTight = true };
+        rig.OnStart = bar => { if (rig.Bars.Count < 5) bar.Crash(); else rig.Exit.Set(); };
+        Assert.Equal(KeeperResult.AskedToExit, rig.Run());
+        Assert.Equal([3], rig.PutBackAfter);
+        Assert.EndsWith("Windows' own taskbar and desktop are back for 30 seconds, until the next try", rig.Notes[2]);
+        Assert.DoesNotContain("30 seconds", rig.Notes[1]);
+    }
+
     [Fact]
     public void EveryRestartIsWrittenDownWithItsReason()
     {
@@ -297,6 +309,7 @@ public sealed class KeeperTests
         internal int BusyFor, TightWait = 1;
         internal volatile bool Moving, MemoryIsTight;
         internal readonly List<string> Notes = [];
+        internal readonly List<int> PutBackAfter = [];   // how many bars had been started by then
         private string? _failures;
 
         internal KeeperResult Run()
@@ -306,7 +319,8 @@ public sealed class KeeperTests
                 Exit, Beat, new FailureLog(() => _failures, v => _failures = v, () => Noon),
                 () => { var bar = Bars[Bars.Count - 1]; bar.Polls++; OnPoll(bar); return Replaced; },
                 pollMilliseconds: 1, exitMilliseconds: 20, busy: () => BusyFor-- > 0,
-                moving: () => Moving, memoryIsTight: () => MemoryIsTight, note: Notes.Add, tightMilliseconds: TightWait);
+                moving: () => Moving, memoryIsTight: () => MemoryIsTight, note: Notes.Add, tightMilliseconds: TightWait,
+                putBackWindows: () => PutBackAfter.Add(Bars.Count));
             // A thread of its own: the shared pool can be busy with other tests for longer than the wait.
             var run = Task.Factory.StartNew(keeper.Run, System.Threading.CancellationToken.None, TaskCreationOptions.LongRunning, TaskScheduler.Default);
             Assert.True(run.Wait(10000), "The keeper never finished.");

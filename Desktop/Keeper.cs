@@ -56,6 +56,7 @@ namespace KillerShell.Desktop
 
         private readonly Func<bool> _busy, _moving, _memoryIsTight;
         private readonly Action<string> _note;
+        private readonly Action _putBackWindows;
         private readonly int _tightWait;
 
         // Why the last bar failed, and whether too little memory can be to blame.
@@ -67,8 +68,10 @@ namespace KillerShell.Desktop
         /// <param name="note">Writes a line into the taskbar's log.</param>
         internal Keeper(Func<IBar> start, EventWaitHandle exit, WaitHandle beat, FailureLog failures,
             Func<bool> imageReplaced, int pollMilliseconds = PollMilliseconds, int exitMilliseconds = 5000, Func<bool>? busy = null,
-            Func<bool>? moving = null, Func<bool>? memoryIsTight = null, Action<string>? note = null, int tightMilliseconds = 30000)
+            Func<bool>? moving = null, Func<bool>? memoryIsTight = null, Action<string>? note = null, int tightMilliseconds = 30000,
+            Action? putBackWindows = null)
         {
+            _putBackWindows = putBackWindows ?? (() => { });
             _busy = busy ?? (() => false);
             _moving = moving ?? (() => false);
             _memoryIsTight = memoryIsTight ?? (() => false);
@@ -110,9 +113,14 @@ namespace KillerShell.Desktop
                 if (_exit.WaitOne(0)) return KeeperResult.AskedToExit;
                 if (_tight)
                 {
-                    _note(_reason + ", so it is started again. Memory is tight, so it doesn't count as broken");
-                    // Starting over and over takes memory too. After the third in a few minutes it waits for some to come free.
-                    if (!whileTight.Record() && _exit.WaitOne(_tightWait)) return KeeperResult.AskedToExit;
+                    // Starting over and over takes memory too. After the third in a few minutes it waits for some to come free,
+                    // and until then Windows' own taskbar and desktop are there. The next bar hides them again.
+                    bool wait = !whileTight.Record();
+                    _note(_reason + ", so it is started again. Memory is tight, so it doesn't count as broken"
+                        + (wait ? ". Windows' own taskbar and desktop are back for 30 seconds, until the next try" : ""));
+                    if (!wait) continue;
+                    _putBackWindows();
+                    if (_exit.WaitOne(_tightWait)) return KeeperResult.AskedToExit;
                     continue;
                 }
                 bool carryOn = _failures.Record();

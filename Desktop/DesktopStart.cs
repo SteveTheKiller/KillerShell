@@ -86,7 +86,8 @@ namespace KillerShell.Desktop
                 }
                 result = new Keeper(Start, exit, beat, DesktopSession.Failures(),
                     new ImageWatch(image).Replaced, busy: () => busy.WaitOne(0), moving: () => moving.WaitOne(0),
-                    memoryIsTight: PcMemory.IsTight, note: BarLog.Note).Run();
+                    memoryIsTight: PcMemory.IsTight, note: BarLog.Note,
+                    putBackWindows: () => WindowsTaskbar.PutBack()).Run();
             }
             // The bar is gone by now, so nothing hides the Windows taskbar again after this.
             if (result == KeeperResult.GaveUp) DesktopSession.GiveUp(image);
