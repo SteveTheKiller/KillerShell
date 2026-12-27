@@ -31,7 +31,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
 - Localized in 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, with live switching and English fallback for incomplete translations
 - Runs portable or self-installs per-user without UAC or machine-wide with UAC; `/silent` supports WinGet and managed deployment
-- Runs on your PC and goes online only to check for updates, or when you use something that needs the network, such as a remote connection; no indexing service, cloud account, advertisements, or telemetry
+- GPLv3, no account, no telemetry. The only connection KillerShell makes on its own is an update check, which can be turned off
 
 ## Command line
 
