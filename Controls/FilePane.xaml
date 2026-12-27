@@ -105,9 +105,9 @@
                    over the band's 20) so the tab's icon and title darken with the rows above them,
                    and the list's own 28px cue steps aside while it shows so the two never stack.
                    Without it a list over bottom tabs has no shadow at all.
-                   Hidden when the list is scrolled to its end, when the status bar or a
-                   details panel sits between the list and the band, and whenever the tabs are on
-                   top, where the list's own cue draws it. -->
+                   Hidden when the list is scrolled to its end, when the folder's bar, the status
+                   bar or a details panel sits between the list and the band, and whenever the tabs
+                   are on top. The list's own cue draws the shadow then. -->
               <Border x:Name="TabScrollShadow" Grid.Row="1" Grid.RowSpan="2" Panel.ZIndex="30"
                       IsHitTestVisible="False" VerticalAlignment="Top" Visibility="Collapsed"
                       Opacity="{DynamicResource EdgeShadowOpacity}">

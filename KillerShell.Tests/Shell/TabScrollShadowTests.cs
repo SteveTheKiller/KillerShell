@@ -203,6 +203,8 @@ public static class TabScrollShadowScenario
         var window = fixture.Window;
         var pane = PaneRender.ScrollingFolder(fixture);
         window.SetTabPlacement(bottom: true, persist: false);
+        // The folder's bar stands between the files and their tab, so they only meet with the bar hidden.
+        window.SetMenuBar(pane, hidden: true, animate: false, persist: false);
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => pane.HasBottomTabPeek);
         // Part way down a row, so the list's foot cuts through a line of icons the way a real

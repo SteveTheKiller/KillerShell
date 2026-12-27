@@ -394,7 +394,8 @@ namespace KillerShell
         internal void RefreshBottomTabPeek()
         {
             bool listing = _paneScroller != null && IsVisualDescendantOf(_paneScroller, ResultsList);
-            bool covered = listing && (PaneStatusBar.Visibility == Visibility.Visible ||
+            // The folder's bar moves down with the tabs and stands between them and the files.
+            bool covered = listing && (LocationRow.ActualHeight > 0.5 || PaneStatusBar.Visibility == Visibility.Visible ||
                 (DetailsPane.Visibility == Visibility.Visible && !DetailsPaneOnRight));
             // A tool's bar between its page and the tabs ends the page there, so the page keeps its own shadow.
             covered |= Tools.ToolTabChrome.HasBarBelow(_paneScroller);
