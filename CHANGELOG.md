@@ -47,7 +47,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read.
 - A main button, such as OK or Search, is filled with the accent, and the ones beside it, such as Cancel, are solid gray without an outline. When KillerShell asks before it deletes or discards something, that answer is red, and if it can't be undone, Enter picks Cancel, which has a frame around it. 98SE and Trash Polka keep their own button styles.
 - Every button, on a toolbar too, now shows clearly when the pointer is over it.
-- The open tab has a soft shadow, in the Settings window too, and a pane's shadow is as dark at the top of its side as at the bottom. 98SE stays flat.
+- One soft shadow runs around the open tab and its page, in the Settings window too, and it is lighter in the Light theme. 98SE stays flat.
 - Animations follow KillerShell's own setting alone, so they also run on a PC where Windows' animation effects are off. Menus fade in without sliding, dialogs fade out as they close, Settings and new tabs fade in, and the headings in Settings slide open. Everything moves at the same speed as in the other Killer apps.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.

@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Interop;
 using KillerShell.Controls;
 using KillerShell.Services;
 using KillerShell.Shell;
@@ -13,7 +14,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>The open tab of the Settings window has a soft shadow above and below it, and its page and the file pane have one
 /// along their whole side, in every theme with soft shadows. None lies on the page or where the tab runs into it, and 98SE
-/// has none at all. The windows are built and never shown.</summary>
+/// has none at all. Trash Polka has it around the page alone. The windows are built and never shown.</summary>
 public sealed class TabAndPaneShadowTests
 {
     [Fact]
@@ -26,12 +27,22 @@ public sealed class TabAndPaneShadowTests
     public Task Pictures() => RuntimeComponentProcess.Run(nameof(ShadowPicturesScenario), 240000);
 }
 
-/// <summary>The Settings window with its first and a middle tab open, and the main window with two tabs, at 100% and 125%.</summary>
+/// <summary>A surface behind a window that is never shown. The page's shadow looks for its open tab only among parts that are
+/// loaded and visible, and without a surface none is.</summary>
+internal static class Hidden
+{
+    internal static HwndSource Behind(FrameworkElement content, double width, double height)
+        => new(new HwndSourceParameters("Shadows") { Width = (int)width, Height = (int)height, WindowStyle = 0 }) { RootVisual = content };
+}
+
+/// <summary>The Settings window with its first and a middle tab open, and the main window with two tabs, on top and below, at
+/// 100% and 125%.</summary>
 public static class ShadowPicturesScenario
 {
     public static void Run()
     {
         using var it = new RailWindow([]);
+        using var behind = Hidden.Behind(it.Content, it.Room.Width, it.Room.Height);
         it.Window.NewTab_Click(it.Window, new RoutedEventArgs());
         KillerShell.Tools.WifiPage.Store = () => new WifiStandIn(true);
         KillerShell.Tools.NetworkPage.Source = () => SettingsLook.Cable;
@@ -41,11 +52,17 @@ public static class ShadowPicturesScenario
             it.Settle(300);
             foreach (double scale in new[] { 1, 1.25 })
             {
-                Views.Save(it.Content, $"main-{theme}-{scale * 100}", scale);
+                foreach (bool below in new[] { true, false })
+                {
+                    it.Window.SetTabPlacement(below, persist: false);
+                    it.Settle(300);
+                    Views.Save(it.Content, $"main-{(below ? "below-" : "")}{theme}-{scale * 100}", scale);
+                }
                 foreach (string page in new[] { "general", "update" })
                 {
                     var look = new SettingsLook(page);
                     look.Dialog.OpenTall(1032);
+                    using var screen = Hidden.Behind((FrameworkElement)look.Dialog.Content, look.Dialog.Width, look.Dialog.Height);
                     look.Settle(100);
                     Views.Save((FrameworkElement)look.Dialog.Content, $"settings-{page}-{theme}-{scale * 100}", scale);
                     look.Close();
@@ -105,6 +122,7 @@ public static class SettingsShadowScenario
                 // White behind it, so that the shadow is seen as well in a black theme as in a light one.
                 foreach (string key in new[] { "BackgroundBrush", "OverlayWindowBrush" }) dialog.Resources[key] = System.Windows.Media.Brushes.White;
                 dialog.OpenTall(1032);   // room for every tab, or the list could scroll between the two pictures
+                using var screen = Hidden.Behind((FrameworkElement)dialog.Content, dialog.Width, dialog.Height);
                 look.Settle(50);
                 var root = (FrameworkElement)dialog.Content;
                 var shade = new ShadowMap(root, () => look.Settle(50));
@@ -121,6 +139,8 @@ public static class SettingsShadowScenario
                     if (y < open.Top - 11 || y > open.Bottom + 11)
                         Say(Math.Max(shade[beside, y], shade[beside, y + 1]) >= full * 0.6,   // a tab's divider covers one row of it
                             $"{where}: beside the page the shadow is {shade[beside, y]} at {y - pane.Top:0} from its top, and {full} in the middle");
+                // Trash Polka's window is black, and its shadow stays around the page alone.
+                if (theme == Theme.TrashPolka) { look.Close(); continue; }
                 double across = open.Left + open.Width / 2;
                 Say(shade[across, open.Top - 2] > 0, $"{where}: there is no shadow above the open tab");
                 Say(shade[open.Left - 3, open.Top + open.Height / 2] > 0, $"{where}: the shadow is cut off at the open tab's left edge");
@@ -153,6 +173,7 @@ public static class FilePaneShadowScenario
     {
         var faults = new List<string>();
         using var it = new RailWindow(new() { ["TreePanelOpen"] = "0" });
+        using var behind = Hidden.Behind(it.Content, it.Room.Width, it.Room.Height);
         var window = it.Window;
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
         {
