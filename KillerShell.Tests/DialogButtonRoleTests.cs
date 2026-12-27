@@ -55,7 +55,7 @@ namespace KillerShell.Tests
                 && (string?)e.Attribute("Content") == "{DynamicResource Str_Btn_Close}");
             Assert.Equal("True", (string?)close.Attribute("IsDefault"));
             Assert.Equal("True", (string?)close.Attribute("IsCancel"));
-            Assert.Equal("{StaticResource OutlineButton}", (string?)close.Attribute("Style"));
+            Assert.Equal("{StaticResource PrimaryButton}", (string?)close.Attribute("Style"));
 
             XElement clear = dialog.Descendants().Single(e => (string?)e.Attribute(X + "Name") == "ClearDataButton");
             Assert.Equal("Button", clear.Name.LocalName);
@@ -72,12 +72,35 @@ namespace KillerShell.Tests
         // The Run box also reads Ctrl+Shift+Enter there, which IsDefault would swallow.
         private static readonly string[] EnterInTheBox = { "RegistryInputDialog.xaml:OkBtn", "RenameDialog.xaml:OkButton", "RunDialog.xaml:OkButton" };
 
-        // Buttons on Settings' pages, not answers at a window's foot. They look like the Windows pages' own beside them (PcPage.Action).
-        private static readonly string[] OnASettingsPage = new[] { "AssocRegisterBtn", "AssocSettingsBtn", "TaskbarPartBack", "TaskbarPartOn" }.Select(name => "AppSettingsDialog.xaml:" + name).ToArray();
+        // Every question whose yes deletes, discards, clears or ends something has a red yes: the method it is asked in, by file.
+        [Fact]
+        public void AQuestionThatDestroysSomethingHasARedYes()
+        {
+            var wrong = new System.Collections.Generic.List<string>();
+            foreach (var (file, text) in new[]
+            {
+                ("App.xaml.cs", "Str_Btn_Uninstall"), ("Desktop/DeskCommands.cs", "Text(confirm)"), ("Shell/AppSettings.cs", "Str_Dlg_ClearDataMsg"),
+                ("Shell/ArchiveEdit.cs", "Str_Dlg_ArchiveDeleteMsg"), ("Shell/DeviceView.cs", "Str_Dlg_DeleteMsg"), ("Shell/EditorTabs.cs", "Str_Ed_ChangedOnDisk\""),
+                ("Shell/EditorTabs.cs", "Str_Dlg_DiscardMsg"), ("Shell/FileCommands.cs", "ConfirmDialog(fmsg"), ("Shell/FileCommands.cs", "ConfirmDialog(msg"),
+                ("Shell/RecycleBinView.cs", "ConfirmDialog("), ("Shell/NetworkView.cs", "Str_Net_InUse"), ("Terminal/PromptScript.cs", "Str_Dlg_ResetPromptMsg"),
+                ("Tools/PcPage.cs", "ConfirmDialog(question"), ("Tools/ProcessListControl.cs", "Str_Menu_ProcKill\")) { Owner"),
+                ("Tools/ProcessListControl.cs", "Str_Menu_ProcRunAsAdmin\" : \"Str_Menu_ProcRestart"), ("Tools/RegistryEditorControl.cs", "ConfirmDialog(msg"),
+            })
+            {
+                string code = Read(file.Split('/'));
+                int at = code.IndexOf(text, StringComparison.Ordinal);
+                Assert.True(at >= 0, $"{file} doesn't have {text}.");
+                for (; at >= 0; at = code.IndexOf(text, at + 1, StringComparison.Ordinal))
+                {
+                    int shown = code.IndexOf("ShowDialog()", at, StringComparison.Ordinal);
+                    if (shown < 0 || !Regex.IsMatch(code.Substring(at, shown - at), @"\.(Destructive|DefaultToCancel)\(\)")) wrong.Add($"{file}: {text}");
+                }
+            }
+            Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+        }
 
-        // Every accent (OutlineButton) button in a dialog is either the one Enter presses or a destructive action
-        // painted red; anything else is the secondary SurfaceButton. The X-chip DangerButton is for tab and filter
-        // chips, never a dialog answer.
+        // The accent fills one button of a dialog, the one Enter presses. A destructive action beside it is an outline in red,
+        // and anything else is the gray SurfaceButton. The X-chip DangerButton is for tab and filter chips, never a dialog answer.
         [Fact]
         public void EveryDialogAccentIsTheEnterButtonOrRed()
         {
@@ -93,8 +116,12 @@ namespace KillerShell.Tests
                     string label = $"{file}:{name}";
                     string content = (string?)button.Attribute("Content") ?? "";
                     if (style == "{StaticResource DangerButton}") wrong.Add($"{label} {content} uses the X-chip DangerButton");
-                    if (style is not ("{StaticResource OutlineButton}" or "{StaticResource SettingsButton}") || OnASettingsPage.Contains(label)) continue;
                     bool isDefault = (string?)button.Attribute("IsDefault") == "True";
+                    if (style is not ("{StaticResource OutlineButton}" or "{StaticResource PrimaryButton}"))
+                    {
+                        if (isDefault && !style.StartsWith("{StaticResource Picker", StringComparison.Ordinal)) wrong.Add($"{label} {content} is what Enter presses and isn't filled");
+                        continue;
+                    }
                     // DangerPaint.Apply paints a button red for good. ConfirmDialog's PaintDanger runs only when DefaultToCancel
                     // moves Enter off that button, which ReplacePromptPutsTheAccentOnCancel covers.
                     bool painted = name.Length > 0 && code.Contains($"DangerPaint.Apply({name});");
@@ -102,6 +129,7 @@ namespace KillerShell.Tests
                     bool enterInBox = EnterInTheBox.Contains(label);
                     if (!isDefault && !red && !enterInBox) wrong.Add($"{label} {content} has the accent but Enter does not press it");
                     if (isDefault && painted) wrong.Add($"{label} {content} is red and also the Enter button");
+                    if (style == "{StaticResource OutlineButton}" && !red) wrong.Add($"{label} {content} is an outline in the accent, where a main button is filled");
                 }
             }
             Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));

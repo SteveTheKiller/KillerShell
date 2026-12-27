@@ -554,6 +554,7 @@ namespace KillerShell.Shell
             var dlg = new ConfirmDialog(Loc("Str_Dlg_DiscardMsg"),
                                         t.Editor.IsUntitled ? Loc("Str_Ed_Untitled") : t.Editor.FilePath,
                                         Loc("Str_Btn_Discard")) { Owner = this };
+            dlg.Destructive();
             dlg.ShowDialog();
             return dlg.Confirmed;
         }

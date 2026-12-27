@@ -77,7 +77,7 @@ namespace KillerShell.Tools
 
             AutomationProperties.SetLiveSetting(_question.Title, AutomationLiveSetting.Polite);
             _goBack = Action("UndoDisplay", "Str_Pc_GoBack", 0xE7A7, () => Finish(keep: false));
-            _keep = Card(_question, Buttons(Action("KeepDisplay", "Str_Pc_Keep", 0xE73E, () => Finish(keep: true)), _goBack));
+            _keep = Card(_question, Buttons(Action("KeepDisplay", "Str_Pc_Keep", 0xE73E, () => Finish(keep: true), main: true), _goBack));
             _keep.Visibility = Visibility.Collapsed;
             Children.Add(Stack(_keep, _settingRows));   // the question on top, where it is in view however short the window is
 

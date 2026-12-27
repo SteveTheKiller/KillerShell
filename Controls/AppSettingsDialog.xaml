@@ -34,20 +34,21 @@
             <Setter Property="MinWidth" Value="200"/>
             <Setter Property="MaxWidth" Value="300"/>
         </Style>
-        <!-- A button with its glyph (TabGlyph) before the word. -->
-        <Style x:Key="SettingsButton" TargetType="Button" BasedOn="{StaticResource OutlineButton}">
+        <!-- A button with its glyph (TabGlyph) before the word: gray, or filled with the accent for a page's main one. -->
+        <DataTemplate x:Key="GlyphAndWord">
+            <StackPanel Orientation="Horizontal">
+                <a11y:Glyph Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=Button}}"
+                            FontFamily="Segoe MDL2 Assets" FontSize="12" FlowDirection="LeftToRight" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </DataTemplate>
+        <Style x:Key="SettingsButton" TargetType="Button" BasedOn="{StaticResource SurfaceButton}">
             <Setter Property="MinWidth" Value="80"/>
-            <Setter Property="ContentTemplate">
-                <Setter.Value>
-                    <DataTemplate>
-                        <StackPanel Orientation="Horizontal">
-                            <a11y:Glyph Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=Button}}"
-                                        FontFamily="Segoe MDL2 Assets" FontSize="12" FlowDirection="LeftToRight" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                            <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
-                        </StackPanel>
-                    </DataTemplate>
-                </Setter.Value>
-            </Setter>
+            <Setter Property="ContentTemplate" Value="{StaticResource GlyphAndWord}"/>
+        </Style>
+        <Style x:Key="SettingsMainButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="MinWidth" Value="80"/>
+            <Setter Property="ContentTemplate" Value="{StaticResource GlyphAndWord}"/>
         </Style>
         <Style x:Key="SettingsIcon" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
@@ -425,7 +426,7 @@
                             <WrapPanel Margin="0,4,0,0">
                                 <!-- One button: Register while nothing is registered, Unregister once it is
                                      (AssociationsCard.cs SyncAssocCard sets the label). -->
-                                <Button x:Name="AssocRegisterBtn" icons:AppSettingsDialog.TabGlyph="&#xE710;" Style="{StaticResource SettingsButton}" Margin="0,0,8,4"
+                                <Button x:Name="AssocRegisterBtn" icons:AppSettingsDialog.TabGlyph="&#xE710;" Style="{StaticResource SettingsMainButton}" Margin="0,0,8,4"
                                         Content="{DynamicResource Str_Assoc_Register}"/>
                                 <Button x:Name="AssocSettingsBtn" icons:AppSettingsDialog.TabGlyph="&#xECAA;" Style="{StaticResource SettingsButton}" Margin="0,0,8,4"
                                         Content="{DynamicResource Str_Assoc_OpenSettings}"/>
@@ -575,9 +576,9 @@
                                 <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE8AB;"/>
                                 <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Order}" Style="{StaticResource SettingsName}"/>
                                 <StackPanel Grid.Row="6" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <Button x:Name="TaskbarPartBack" Style="{StaticResource OutlineButton}" ToolTip="{DynamicResource Str_Taskbar_MoveBack}" Margin="0,0,4,4"
+                                    <Button x:Name="TaskbarPartBack" Style="{StaticResource SurfaceButton}" ToolTip="{DynamicResource Str_Taskbar_MoveBack}" Margin="0,0,4,4"
                                             FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="7,6" Content="&#xE76B;"/>
-                                    <Button x:Name="TaskbarPartOn" Style="{StaticResource OutlineButton}" ToolTip="{DynamicResource Str_Taskbar_MoveOn}" Margin="0,0,0,4"
+                                    <Button x:Name="TaskbarPartOn" Style="{StaticResource SurfaceButton}" ToolTip="{DynamicResource Str_Taskbar_MoveOn}" Margin="0,0,0,4"
                                             FontFamily="Segoe MDL2 Assets" FontSize="12" Padding="7,6" Content="&#xE76C;"/>
                                 </StackPanel>
                                 <icons:BarPartsList x:Name="TaskbarParts" Grid.Row="7" Grid.Column="1" Grid.ColumnSpan="2" ItemContainerStyle="{StaticResource BarPartChip}" Background="Transparent" BorderThickness="0"
@@ -685,7 +686,7 @@
                          deletes anything. -->
                     <DockPanel x:Name="SettingsFoot" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,8,0,0">
                         <Button DockPanel.Dock="Right" Content="{DynamicResource Str_Btn_Close}" Click="Close_Click"
-                                Style="{StaticResource OutlineButton}" MinWidth="80" IsDefault="True" IsCancel="True"/>
+                                Style="{StaticResource PrimaryButton}" MinWidth="80" IsDefault="True" IsCancel="True"/>
                         <Button x:Name="ClearDataButton" DockPanel.Dock="Left" HorizontalAlignment="Left"
                                 Content="{DynamicResource Str_About_ClearData}" Style="{StaticResource OutlineButton}"
                                 MinWidth="80" IsDefault="False"/>

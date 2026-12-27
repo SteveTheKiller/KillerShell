@@ -119,7 +119,7 @@ namespace KillerShell.Tools
                     Show(connections);
                 });
                 return true;
-            });
+            }, main: true);
             var rows = Stack([Set(0xE70F, "Str_Pc_IpAssignment", ip), .. own, Set(0xE70F, "Str_Pc_DnsAssignment", dns), .. ownDns, Buttons(save)]);
             foreach (var field in new[] { address, mask, gateway, first, second }) field.TextChanged += (_, _) => Edited();
             Arrange();

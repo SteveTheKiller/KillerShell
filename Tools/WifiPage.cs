@@ -120,7 +120,7 @@ namespace KillerShell.Tools
                 string typed = password.Password;
                 _asking = null;
                 return Start(store => store.Join(network, typed));
-            });
+            }, main: true);
             // Enter and Esc belong to the box here, not to the window's Close button.
             password.PreviewKeyDown += (_, e) =>
             {

@@ -106,7 +106,7 @@ namespace KillerShell.Tools
             // Any color can be typed in as a web page writes it.
             _code.FlowDirection = FlowDirection.LeftToRight;
             _code.MaxLength = 7;
-            _use = Action("BackgroundUseColor", "Str_Card_Save", 0xE74E, UseCode);
+            _use = Action("BackgroundUseColor", "Str_Card_Save", 0xE74E, UseCode, main: true);
             _code.TextChanged += (_, _) => _use.IsEnabled = ColorOf(_code.Text) is { } typed && typed != _color;
             _code.KeyDown += (_, e) =>
             {

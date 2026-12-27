@@ -27,7 +27,7 @@ namespace KillerShell.Tools
         internal BluetoothPage()
         {
             _on = SwitchRow("BluetoothOn", "Str_Pc_Bluetooth", on => Change(store => store.SetOn(on)));
-            _look = Action("BluetoothLook", "Str_Pc_LookForDevices", 0xE721, Look);
+            _look = Action("BluetoothLook", "Str_Pc_LookForDevices", 0xE721, Look, main: true);
             _noRadio = new PcRow(0xE702, "MutedTextBrush") { Margin = new Thickness(9, 0, 9, 0) };
             _noRadio.Title.SetResourceReference(TextBlock.TextProperty, "Str_Pc_NoBluetooth");
             _card = Card(_on, _paired);

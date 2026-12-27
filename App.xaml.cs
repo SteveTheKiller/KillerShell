@@ -1054,6 +1054,7 @@ namespace KillerShell
                     var confirm = new ConfirmDialog(
                         AppMainWindow.LocStatic("Str_Dlg_UninstallConfirm"), "",
                         AppMainWindow.LocStatic("Str_Btn_Uninstall"), installer: true);
+                    confirm.Destructive();
                     confirm.ShowDialog();
                     if (!confirm.Confirmed) return KillerFamily.Deployment.InstallerExitCodes.Cancelled;
                 }

@@ -22,7 +22,7 @@ namespace KillerShell.Tools
         {
             _managed = SwitchRow("ManagedPrinter", "Str_Pc_ManagedPrinter", on => Change(store => store.SetManaged(on)));
             _none.Visibility = Visibility.Collapsed;
-            Children.Add(Card(_managed, _none, _list, Buttons(Action("AddPrinter", "Str_Pc_AddPrinter", 0xE710, () => (_store ??= Store()).Add()))));
+            Children.Add(Card(_managed, _none, _list, Buttons(Action("AddPrinter", "Str_Pc_AddPrinter", 0xE710, () => (_store ??= Store()).Add(), main: true))));
         }
 
         internal override string Id => "printers";

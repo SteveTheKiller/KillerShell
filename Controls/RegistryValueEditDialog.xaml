@@ -187,7 +187,7 @@
                             Style="{StaticResource SurfaceButton}"
                             MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="OkBtn" Content="{DynamicResource Str_RegEd_Save}" Click="OK_Click" IsDefault="True"
-                            Style="{StaticResource OutlineButton}"
+                            Style="{StaticResource PrimaryButton}"
                             MinWidth="86"/>
                 </StackPanel>
             </Grid>

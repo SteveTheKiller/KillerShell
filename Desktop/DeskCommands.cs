@@ -341,6 +341,7 @@ namespace KillerShell.Desktop
         {
             var dialog = new ConfirmDialog(string.Format(question, files.Length.ToString("N0")), VisibleName.PathList(files, 8), Text(confirm), check1Label: boxText) { Owner = desk };
             if (careful) dialog.DefaultToCancel();   // there is no undo behind this one
+            else if (confirm == "Str_Btn_Delete") dialog.Destructive();
             Ask(() => dialog.ShowDialog());
             box = dialog.Check1Checked;
             return dialog.Confirmed;

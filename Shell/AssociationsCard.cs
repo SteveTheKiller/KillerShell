@@ -37,7 +37,8 @@ namespace KillerShell.Shell
             dlg.AssocAllUsers.IsChecked = machine;
             dlg.AssocAllUsers.ToolTip   = IsElevated ? null : Loc("Str_Assoc_NeedsAdmin");
 
-            // One button that says what it will do: Register, or Unregister once either scope holds it.
+            // One button that says what it will do: Register, or Unregister once either scope holds it, which is no main action.
+            dlg.AssocRegisterBtn.Style = (System.Windows.Style)dlg.FindResource(user || machine ? "SettingsButton" : "SettingsMainButton");
             dlg.AssocRegisterBtn.SetResourceReference(System.Windows.Controls.ContentControl.ContentProperty,
                 user || machine ? "Str_Assoc_Remove" : "Str_Assoc_Register");
             Controls.AppSettingsDialog.SetTabGlyph(dlg.AssocRegisterBtn, user || machine ? "\uE711" : "\uE710");

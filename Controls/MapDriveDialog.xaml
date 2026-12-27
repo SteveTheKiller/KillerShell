@@ -120,7 +120,7 @@
 
                 <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="8,0,8,8">
                     <Button x:Name="OkButton" Content="{DynamicResource Str_Btn_OK}" Click="OK_Click" IsDefault="True"
-                            Style="{StaticResource OutlineButton}" MinWidth="86" Margin="0,0,8,0"/>
+                            Style="{StaticResource PrimaryButton}" MinWidth="86" Margin="0,0,8,0"/>
                     <Button x:Name="CancelButton" Content="{DynamicResource Str_Btn_Cancel}" Click="Cancel_Click" IsCancel="True"
                             Style="{StaticResource SurfaceButton}" MinWidth="86"/>
                 </StackPanel>

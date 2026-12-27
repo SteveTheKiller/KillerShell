@@ -1414,6 +1414,7 @@ namespace KillerShell.Tools
             }
             var dlg = new ConfirmDialog(msg, p.HasPath ? p.Path ?? "" : "",
                                         MainWindow.LocStatic("Str_Menu_ProcKill")) { Owner = owner };
+            dlg.Destructive();
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 
@@ -1464,6 +1465,7 @@ namespace KillerShell.Tools
                             string.Format(MainWindow.LocStatic("Str_Dlg_ProcKillMsg"), p.Name, p.Pid), path,
                             MainWindow.LocStatic(elevated ? "Str_Menu_ProcRunAsAdmin" : "Str_Menu_ProcRestart"))
                             { Owner = Window.GetWindow(this) };
+                        confirmation.Destructive();   // it ends the program first, with whatever isn't saved
                         confirmation.ShowDialog();
                         return confirmation.Confirmed;
                     });

@@ -51,7 +51,7 @@ namespace KillerShell.Tools
                 if (Typed() is not { } time) return;
                 if (_time.Text == _followed) time = time.Date + DateTime.Now.TimeOfDay;   // only the date was changed
                 Change((_, _, sync) => sync.SetClock(time));
-            });
+            }, main: true);
 
             var typed = new Grid();
             foreach (var (part, width) in new (FrameworkElement, GridLength)[] { (_date, new GridLength(1.2, GridUnitType.Star)), (_time, new GridLength(1, GridUnitType.Star)), (_set, GridLength.Auto) })

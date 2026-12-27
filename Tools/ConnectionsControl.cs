@@ -82,7 +82,7 @@ namespace KillerShell.Tools
             SetRowSpan(grain, 2);
             Children.Add(grain);
 
-            _add = Action("ConnectionAdd", "Str_Btn_ArchiveAdd", 0xE710, () => AddOne(null));
+            _add = Action("ConnectionAdd", "Str_Btn_ArchiveAdd", 0xE710, () => AddOne(null), main: true);
             _add.Margin = new Thickness(4, 0, 0, 0);
             _search.SetResourceReference(InputContentHost.HintProperty, "Str_Card_Search");
             _search.SetResourceReference(AutomationProperties.NameProperty, "Str_Card_Search");
@@ -121,7 +121,7 @@ namespace KillerShell.Tools
             foreach (var (glyph, key) in new[] { (DesktopGlyph, "Str_Remote_HowDesktop"), (SshGlyph, "Str_Remote_HowSsh"), (0xE72E, "Str_Remote_HowPassword") })
                 _how.Children.Add(new DockPanel { VerticalAlignment = VerticalAlignment.Center, Children = { Icon(glyph, 14, "MutedTextBrush"), Note(key) } });
             _cancel = Action("ConnectionCancel", "Str_Btn_Cancel", 0xE711, Cancel);
-            var press = Buttons(Action("ConnectionSave", "Str_Btn_Save", 0xE74E, Save), _cancel);
+            var press = Buttons(Action("ConnectionSave", "Str_Btn_Save", 0xE74E, Save, main: true), _cancel);
             DockPanel.SetDock(press, Dock.Left);
             _form = Card(_adding, _changing, _fieldRows, new DockPanel { Children = { press, _how } });
             _form.PreviewKeyDown += OnFormKey;
@@ -137,7 +137,7 @@ namespace KillerShell.Tools
                 foreach (var (box, _) in _offered) box.IsChecked = _all.IsChecked;
                 Chosen();
             };
-            _take = Action("ImportAdd", "Str_Btn_ArchiveAdd", 0xE710, Take);
+            _take = Action("ImportAdd", "Str_Btn_ArchiveAdd", 0xE710, Take, main: true);
             _choose = Buttons(_take, Action("ImportCancel", "Str_Btn_Cancel", 0xE711, CallOff));
             _nothingNew.Margin = new Thickness(0);
             _found = Stack(_nothingNew, _leftOut, _all, _offers, _choose);

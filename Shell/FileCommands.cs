@@ -214,6 +214,7 @@ namespace KillerShell.Shell
                 var fdlg = new ConfirmDialog(fmsg, Services.VisibleName.PathList(paths, 8),
                                              Loc("Str_Btn_Delete"),
                                              check1Label: Loc("Str_Chk_DontAskAgain")) { Owner = this };
+                fdlg.Destructive();
                 fdlg.ShowDialog();
                 if (!fdlg.Confirmed) return;
 
@@ -227,6 +228,7 @@ namespace KillerShell.Shell
                 string msg = string.Format(Loc("Str_Dlg_DeleteMsg"), paths.Count.ToString("N0"));
                 var dlg = new ConfirmDialog(msg, Services.VisibleName.PathList(paths, 8),
                                             Loc("Str_Btn_Delete")) { Owner = this };
+                dlg.Destructive();
                 dlg.ShowDialog();
                 if (!dlg.Confirmed) return;
 

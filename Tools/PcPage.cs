@@ -317,25 +317,30 @@ namespace KillerShell.Tools
 
         /// <summary>A button with a glyph before its word, which a ring takes the place of while what was pressed is going on
         /// (<see cref="Busy"/>). A press in that time does nothing.</summary>
-        protected static Button Action(string id, string key, int glyph, Action click)
+        /// <param name="main">What the page or card is there for, which is filled with the accent (<see cref="Fill"/>).</param>
+        protected static Button Action(string id, string key, int glyph, Action click, bool main = false)
         {
             var mark = new BusyGlyph(glyph, 12, null) { Margin = new Thickness(0, 0, 6, 0) };
             var word = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             word.SetResourceReference(TextBlock.TextProperty, key);
             var button = new Button
             {
-                Style = (Style)Application.Current.FindResource("OutlineButton"), MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Left,
+                MinWidth = 80, HorizontalAlignment = HorizontalAlignment.Left,
                 Content = new StackPanel { Orientation = Orientation.Horizontal, Children = { mark, word } },
             };
+            Fill(button, main);
             AutomationProperties.SetAutomationId(button, id);
             button.SetResourceReference(AutomationProperties.NameProperty, key);
             button.Click += (_, _) => { if (mark.Tag == null) click(); };
             return button;
         }
 
+        /// <summary>Fills a page's main button with the accent. The others are gray, and so is a button that every row of a list has.</summary>
+        protected static void Fill(Button button, bool main) => button.SetResourceReference(StyleProperty, main ? "PrimaryButton" : "SurfaceButton");
+
         /// <summary>One for something that takes a moment: its ring turns, and the status line says to wait, until Windows is done.</summary>
         /// <param name="start">Starts it with <see cref="Run"/>, or returns false when it isn't wanted after all.</param>
-        protected Button Slow(string id, string key, int glyph, Func<bool> start)
+        protected Button Slow(string id, string key, int glyph, Func<bool> start, bool main = false)
         {
             Button button = null!;
             button = Action(id, key, glyph, () =>
@@ -345,7 +350,7 @@ namespace KillerShell.Tools
                 Report(Wait);
                 Say(Loc(Wait));
                 _waiting = true;
-            });
+            }, main);
             return button;
         }
 

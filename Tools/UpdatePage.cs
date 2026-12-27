@@ -42,7 +42,7 @@ namespace KillerShell.Tools
             AutomationProperties.SetLiveSetting(_status.Title, AutomationLiveSetting.Polite);
             _policy = Named(new PcRow(0xE72E, "MutedTextBrush"), "Str_Pc_Policy");
             _restartCard = Card(Named(new PcRow(0xE777, "PrimaryBrush",
-                Action("RestartForUpdates", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })), "Str_Pc_RestartNeeded"));
+                Action("RestartForUpdates", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); }, main: true)), "Str_Pc_RestartNeeded"));
 
             _all = Action("InstallAll", "Str_Pc_InstallAll", 0xE896, () => Install([.. (_found ?? []).Where(update => !update.Optional).Select(update => update.Id)], _all!));
             _wantedPart = Section("Str_Pc_Available", _all, _wanted);
@@ -177,6 +177,9 @@ namespace KillerShell.Tools
             _rows.Clear();
             List(_wanted, _wantedPart, update => !update.Optional);
             List(_optional, _optionalPart, update => update.Optional);
+            // What comes next is filled: restarting, or else installing, or else checking.
+            Fill(_all, !_restart);
+            Fill(_check, !_restart && _wantedPart.Visibility != Visibility.Visible);
             ShowDoing();
             _past.Children.Clear();
             foreach (var one in state.History) _past.Children.Add(Past(one));

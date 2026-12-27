@@ -229,11 +229,8 @@ namespace KillerShell.Tools
             SetColumn(browse, 1);
 
             _scanBtn = new Button { MinWidth = 64, Height = 24, Margin = new Thickness(6, 0, 0, 0), Padding = new Thickness(10, 0, 10, 0) };
-            // OutlineButton, not SurfaceButton: Scan/Stop is the MAIN action of this tab, and the
-            // family's main button is an accent outline at rest that fills solid on hover.
-            // SurfaceButton is the secondary tier - a filled chip face - which put a flat gray
-            // slab on the one control the tab exists to be driven by.
-            _scanBtn.SetResourceReference(FrameworkElement.StyleProperty, "OutlineButton");
+            // Scan is the main action of this tab, so it is filled with the accent.
+            _scanBtn.SetResourceReference(FrameworkElement.StyleProperty, "PrimaryButton");
             _scanBtn.SetResourceReference(ContentControl.ContentProperty, "Str_Storage_Scan");
             _scanBtn.Click += (_, _) => { if (_scanning) CancelScan(); else StartScan(); };
             SetColumn(_scanBtn, 2);
