@@ -672,8 +672,6 @@
                                         AutomationProperties.Name="{DynamicResource Str_Motion_Speed}"/>
                             </DockPanel>
                         </Grid>
-                        <!-- Shown while Windows' own animation effects are off: then nothing moves, whatever is picked here. -->
-                        <TextBlock x:Name="MotionNote" Text="{DynamicResource Str_Motion_WindowsOff}" Visibility="Collapsed" Style="{StaticResource SettingsNote}" Margin="26,0,0,4"/>
                         </StackPanel>
                         </icons:SettingsCard>
                     </StackPanel>

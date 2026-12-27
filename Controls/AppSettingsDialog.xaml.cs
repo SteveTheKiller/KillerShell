@@ -17,6 +17,7 @@ namespace KillerShell.Controls
         public AppSettingsDialog()
         {
             InitializeComponent();
+            DialogFade.Follow(this, RootBorder);
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             BuildSidebar();
             SourceInitialized += (_, _) =>

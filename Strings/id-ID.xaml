@@ -1566,7 +1566,6 @@
     <sys:String x:Key="Str_Motion_Subtle">Hanya memudar</sys:String>
     <sys:String x:Key="Str_Motion_Off">Mati</sys:String>
     <sys:String x:Key="Str_Motion_Speed">Kecepatan</sys:String>
-    <sys:String x:Key="Str_Motion_WindowsOff">Efek animasi mati di Windows, jadi ini juga mati.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Simpan</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell dan Command Prompt sudah bawaan. Distribusi WSL yang terinstal muncul otomatis dan memakai Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Jenis shell</sys:String>

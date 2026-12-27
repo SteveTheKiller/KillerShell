@@ -1519,7 +1519,6 @@
     <sys:String x:Key="Str_Motion_Subtle">Solo fundidos</sys:String>
     <sys:String x:Key="Str_Motion_Off">Desactivado</sys:String>
     <sys:String x:Key="Str_Motion_Speed">Velocidad</sys:String>
-    <sys:String x:Key="Str_Motion_WindowsOff">Los efectos de animación están desactivados en Windows, así que estos también.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Guardar</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell y el Símbolo del sistema están integrados. Las distribuciones de WSL instaladas aparecen automáticamente y usan Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Tipo de shell</sys:String>

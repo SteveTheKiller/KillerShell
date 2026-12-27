@@ -20,6 +20,7 @@ namespace KillerShell
         internal MapDriveDialog(string share, IReadOnlyList<string> letters)
         {
             InitializeComponent();
+            DialogFade.Follow(this, RootBorder);
             if (!DialogChrome.SetTitleIcon(TitleIcon)) TitleIcon.Visibility = Visibility.Collapsed;
             LetterBox.ItemsSource = letters;
             LetterBox.SelectedIndex = letters.Count > 0 ? 0 : -1;
@@ -27,7 +28,6 @@ namespace KillerShell
             ShowReady();
             Loaded += (_, _) =>
             {
-                Anim.FadeIn(RootBorder);
                 FolderBox.Focus();
                 FolderBox.CaretIndex = FolderBox.Text.Length;
             };

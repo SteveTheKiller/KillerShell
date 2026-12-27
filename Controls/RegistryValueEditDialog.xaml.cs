@@ -46,7 +46,7 @@ namespace KillerShell
             catch { TitleIcon.Visibility = Visibility.Collapsed; }
             _kind = kind;
 
-            Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Follow(this, RootBorder);
             SourceInitialized += (_, _) => MainWindow.ApplyThemeBorder(this);
 
             // Escape cancels without writing, the same as every other dialog here.

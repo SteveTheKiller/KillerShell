@@ -149,7 +149,7 @@ namespace KillerShell.Shell
                 frame?.Invoke();
                 return;
             }
-            var fade = new DoubleAnimation(1, 0, Anim.Length(220))
+            var fade = new DoubleAnimation(1, 0, Anim.Length(180))
             { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
             var g = ghost;
             fade.Completed += (_, _) => RootGrid.Children.Remove(g);
@@ -180,7 +180,7 @@ namespace KillerShell.Shell
                             {
                                 // Its own animation instance, same parameters: an Animation
                                 // already started on one target cannot be reused on another.
-                                var mfade = new DoubleAnimation(1, 0, Anim.Length(220))
+                                var mfade = new DoubleAnimation(1, 0, Anim.Length(180))
                                 { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
                                 mfade.Completed += (_, _) => (mg.Parent as System.Windows.Controls.Panel)?.Children.Remove(mg);
                                 mg.BeginAnimation(OpacityProperty, mfade);

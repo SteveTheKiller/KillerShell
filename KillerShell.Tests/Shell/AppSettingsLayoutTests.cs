@@ -100,7 +100,7 @@ namespace KillerShell.Tests.Shell
         [InlineData("TaskbarPage", "TaskbarBox TaskbarOptions")]
         [InlineData("BarLookPage", "TaskbarTray TaskbarStyle TaskbarLook TaskbarAutoHide")]
         [InlineData("ClockPage", "ClockRows TaskbarClockSeconds TaskbarClockPreview")]
-        [InlineData("MotionPage", "MotionRows MotionNote")]
+        [InlineData("MotionPage", "MotionRows MotionSpeed")]
         [InlineData("AssociationsPage", "AssocExtList AssocStatus AssocRegisterBtn")]
         public void EachPartHoldsItsOwnSettings(string pageName, string holds)
         {

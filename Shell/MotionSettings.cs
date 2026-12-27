@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Windows;
 using System.Windows.Controls;
 using KillerShell.Services;
 
@@ -32,7 +31,6 @@ namespace KillerShell.Shell
                 App.SetSetting(Motion.SpeedSetting, dlg.MotionSpeed.Value.ToString(CultureInfo.InvariantCulture));
                 Motion.Apply();
             };
-            dlg.Settings.OwnShown += part => { if (part == "animations") ShowMotionRows(dlg); };   // Windows' switch may have moved since it opened
             ShowMotionRows(dlg);
         }
 
@@ -59,7 +57,6 @@ namespace KillerShell.Shell
                 dlg.MotionSpeedValue.Text = SpeedText(Motion.Speed);
                 // Speed means nothing with motion off.
                 dlg.MotionSpeed.IsEnabled = level != Motion.Off;
-                dlg.MotionNote.Visibility = WindowsMotion.Allowed ? Visibility.Collapsed : Visibility.Visible;
             }
             finally { _showingMotionRows = false; }
         }

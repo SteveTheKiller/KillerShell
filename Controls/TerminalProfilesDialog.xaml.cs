@@ -19,6 +19,7 @@ namespace KillerShell
         public TerminalProfilesDialog()
         {
             InitializeComponent();
+            Controls.DialogFade.Follow(this, RootBorder);
             try
             {
                 var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(

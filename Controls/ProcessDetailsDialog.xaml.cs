@@ -38,7 +38,7 @@ namespace KillerShell
             _entries = entries;
             _index = startIndex >= 0 && startIndex < entries.Count ? startIndex : 0;
 
-            Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Follow(this, RootBorder);
 
             // Opens sized to its content, then becomes an ordinary resizable window whose body
             // scrolls instead of overflowing (Controls/DialogContentSize.cs).

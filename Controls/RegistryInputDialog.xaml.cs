@@ -26,6 +26,7 @@ namespace KillerShell
                                    Func<string, string?>? validate = null)
         {
             InitializeComponent();
+            DialogFade.Follow(this, RootBorder);
             try
             {
                 var decoder = System.Windows.Media.Imaging.BitmapDecoder.Create(
@@ -37,7 +38,6 @@ namespace KillerShell
             catch { TitleIcon.Visibility = Visibility.Collapsed; }
             Loaded += (_, _) =>
             {
-                Anim.FadeIn(RootBorder);
                 InputBox.Text = initialValue;
                 InputBox.SelectAll();
                 InputBox.Focus();

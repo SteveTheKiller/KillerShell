@@ -1434,7 +1434,6 @@
     <sys:String x:Key="Str_Motion_Subtle">Tylko przenikanie</sys:String>
     <sys:String x:Key="Str_Motion_Off">Wyłączone</sys:String>
     <sys:String x:Key="Str_Motion_Speed">Szybkość</sys:String>
-    <sys:String x:Key="Str_Motion_WindowsOff">Efekty animacji są wyłączone w systemie Windows, więc te również są wyłączone.</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">Zapisz</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell i Wiersz polecenia są wbudowane. Zainstalowane dystrybucje WSL pojawiają się automatycznie i używają Bash.</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Typ powłoki</sys:String>

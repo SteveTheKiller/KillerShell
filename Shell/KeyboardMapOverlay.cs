@@ -427,7 +427,9 @@ namespace KillerShell.Shell
             TextOptions.SetTextFormattingMode(probe, TextOptions.GetTextFormattingMode(act));
             probe.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             double over = probe.DesiredSize.Width - host.ActualWidth;
-            if (over <= 0.5) return;
+            // With motion off it stays put, and a tooltip has the whole of it.
+            host.ToolTip = over > 0.5 && !Controls.Anim.Enabled ? act.Text : null;
+            if (over <= 0.5 || !Controls.Anim.Enabled) return;
 
             // Reparent the caption into a Canvas for the ride. A Canvas measures children with
             // INFINITE space, so the TextBlock escapes WPF's layout clip and renders the whole

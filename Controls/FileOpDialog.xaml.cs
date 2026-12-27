@@ -56,7 +56,7 @@ namespace KillerShell
                 TitleIcon.Source = decoder.Frames[0];
             }
             catch { TitleIcon.Visibility = Visibility.Collapsed; }
-            Loaded += (_, _) => Anim.FadeIn(RootBorder);
+            DialogFade.Follow(this, RootBorder);
             SourceInitialized += (_, _) => MainWindow.ApplyThemeBorder(this);
             // Replace overwrites the file already there: the danger red, and never what Enter presses.
             DangerPaint.Apply(ReplaceButton);

@@ -73,7 +73,7 @@ namespace KillerShell.Shell
         private void OpenSettings(Action<AppSettingsDialog> go)
         {
             ThemeFlyout.IsOpen = false;
-            if (_appSettings is { } open)
+            if (_appSettings is { } open && !DialogFade.Leaving(open))
             {
                 if (open.WindowState == WindowState.Minimized) open.WindowState = WindowState.Normal;
                 open.Activate();
@@ -127,7 +127,7 @@ namespace KillerShell.Shell
             dlg.Closed += (_, _) =>
             {
                 ThemeManager.ThemeChanged -= themed;
-                _appSettings = null;
+                if (_appSettings == dlg) _appSettings = null;   // or it was opened again while this one faded
             };
 
             _appSettings = dlg;

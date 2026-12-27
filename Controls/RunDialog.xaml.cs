@@ -27,7 +27,7 @@ namespace KillerShell
         private readonly string _workingFolder;
         private readonly List<string> _history;
         private int _historyAt = -1;
-        private bool _stepping;
+        private bool _stepping, _started;
 
         /// <summary>Saves the last commands. The taskbar's process has its own way to save (Desktop/Bars.cs).</summary>
         internal Action<string, string> Save { get; set; } = (key, value) => Services.ThemeManager.SetSetting(key, value);
@@ -37,6 +37,8 @@ namespace KillerShell
         public RunDialog(string? workingFolder, string command = "")
         {
             InitializeComponent();
+            // What it started comes up as it goes, and a fade would end by bringing KillerShell forward over it.
+            DialogFade.Follow(this, RootBorder, atOnce: () => _started);
             _workingFolder = workingFolder is { Length: > 0 } && Directory.Exists(workingFolder)
                 ? workingFolder
                 : Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
@@ -59,7 +61,6 @@ namespace KillerShell
             HistoryButton.IsEnabled = _history.Count > 0;
             Loaded += (_, _) =>
             {
-                Anim.FadeIn(RootBorder);
                 // Windows opens Run on the last command, selected, so Enter repeats it and typing replaces it.
                 if (command.Length > 0) CommandBox.Text = command;
                 else if (_history.Count > 0) { _stepping = true; CommandBox.Text = _history[0]; _stepping = false; _historyAt = 0; }
@@ -130,6 +131,7 @@ namespace KillerShell
                 return;
             }
             Save(HistoryKey, string.Join("\n", Remember(_history, line)));
+            _started = true;
             Close();
         }
 

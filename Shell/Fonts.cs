@@ -215,15 +215,14 @@ namespace KillerShell.Shell
             ThemeFlyout.IsOpen = false;
             if (!_fontsBuilt) BuildFontCombos();
             SyncFontCombos();
-            FontsOverlay.Visibility = Visibility.Visible;
-            Anim.FadeIn(FontsOverlay);       // Anim.cs
+            FadeOverlayIn(FontsOverlay);     // About.cs
         }
 
         private void FontsClose_Click(object sender, RoutedEventArgs e) => HideFonts();
         private void FontsOverlay_Click(object sender, MouseButtonEventArgs e) => HideFonts();
         private void FontsCard_Click(object sender, MouseButtonEventArgs e) => e.Handled = true;
 
-        private void HideFonts() => FontsOverlay.Visibility = Visibility.Collapsed;
+        private void HideFonts() => FadeOverlayOut(FontsOverlay);
 
         /// <summary>
         /// Default row plus the installed families each slot can actually use.

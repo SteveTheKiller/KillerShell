@@ -1566,7 +1566,6 @@
     <sys:String x:Key="Str_Motion_Subtle">केवल फ़ेड</sys:String>
     <sys:String x:Key="Str_Motion_Off">बंद</sys:String>
     <sys:String x:Key="Str_Motion_Speed">रफ़्तार</sys:String>
-    <sys:String x:Key="Str_Motion_WindowsOff">Windows में एनिमेशन इफ़ेक्ट बंद हैं, इसलिए ये भी बंद हैं।</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">सहेजें</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">PowerShell और कमांड प्रॉम्प्ट पहले से शामिल हैं। इंस्टॉल की गई WSL डिस्ट्रीब्यूशन अपने आप दिखती हैं और Bash का उपयोग करती हैं।</sys:String>
     <sys:String x:Key="Str_Term_ShellType">शेल प्रकार</sys:String>

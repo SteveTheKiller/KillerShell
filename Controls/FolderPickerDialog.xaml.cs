@@ -74,6 +74,7 @@ namespace KillerShell
             _validationWork = new Services.PickerWork(Dispatcher);
             Closed += (_, _) => { _navigationWork.Dispose(); _sortWork.Dispose(); _placesWork.Dispose(); _validationWork.Dispose(); };
             InitializeComponent();
+            DialogFade.Follow(this, RootBorder);
             // Esc is Cancel. Enter is Select, the default button, except in the path box, which goes to the typed path.
             PreviewKeyDown += (_, e) => { if (e.Key == Key.Escape) { Close(); e.Handled = true; } };
             try
@@ -86,7 +87,6 @@ namespace KillerShell
             }
             catch { TitleIcon.Visibility = Visibility.Collapsed; }
             PathBox.TextChanged += (_, _) => _validationWork.Cancel();
-            Loaded += (_, _) => Anim.FadeIn(RootBorder);
             void RefreshPickerChrome() => PickerWindowChrome.Apply(this, RootBorder);
             Loaded += (_, _) => Services.ThemeManager.ThemeChanged += RefreshPickerChrome;
             Closed += (_, _) => Services.ThemeManager.ThemeChanged -= RefreshPickerChrome;

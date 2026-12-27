@@ -8,7 +8,7 @@ namespace KillerShell.Services
     /// <summary>
     /// How much KillerShell moves: Full (fades and glides), Subtle (fades only) or Off, and how fast. App Settings
     /// saves the choice; every KillerShell process, the taskbar's and the desktop's included, follows it as soon as
-    /// it changes. Off is also what Windows' own "Animation effects" switch means (WindowsMotion.cs).
+    /// it changes. Windows' own "Animation effects" switch isn't asked.
     /// </summary>
     internal static class Motion
     {
@@ -24,11 +24,11 @@ namespace KillerShell.Services
             => double.TryParse(saved, NumberStyles.Float, CultureInfo.InvariantCulture, out double speed) && speed > 0
                 ? Math.Max(SlowestSpeed, Math.Min(FastestSpeed, speed)) : 1;
 
-        /// <summary>True while anything may move: not turned off here, nor in Windows.</summary>
-        internal static bool Allowed => Level != Off && WindowsMotion.Allowed;
+        /// <summary>True while anything may move.</summary>
+        internal static bool Allowed => Level != Off;
 
-        /// <summary>True while things may slide as well as fade: Full, and not turned off in Windows.</summary>
-        internal static bool Slides => Level == Full && WindowsMotion.Allowed;
+        /// <summary>True while things may slide as well as fade.</summary>
+        internal static bool Slides => Level == Full;
 
         /// <summary>Hands the choice to the kit's shared timing (Controls/Anim.cs).</summary>
         internal static void Apply()

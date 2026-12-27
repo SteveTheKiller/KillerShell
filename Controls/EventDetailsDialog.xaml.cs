@@ -64,7 +64,7 @@ namespace KillerShell
             _xmlEditor = BuildXmlEditor();
             XmlHost.Child = _xmlEditor;
 
-            Loaded += (_, _) => Anim.FadeIn(RootFade);
+            DialogFade.Follow(this, RootFade);
 
             // Opens sized to its content, then becomes an ordinary resizable window whose body
             // scrolls instead of overflowing (Controls/DialogContentSize.cs).

@@ -1516,7 +1516,6 @@
     <sys:String x:Key="Str_Motion_Subtle">僅淡入淡出</sys:String>
     <sys:String x:Key="Str_Motion_Off">關閉</sys:String>
     <sys:String x:Key="Str_Motion_Speed">速度</sys:String>
-    <sys:String x:Key="Str_Motion_WindowsOff">Windows 的動畫效果已關閉，因此這些動畫也會關閉。</sys:String>
     <sys:String x:Key="Str_Term_ProfileSave">儲存</sys:String>
     <sys:String x:Key="Str_Term_ProfileHint">內建 PowerShell 與命令提示字元。已安裝的 WSL 發行版會自動顯示並使用 Bash。</sys:String>
     <sys:String x:Key="Str_Term_ShellType">Shell 類型</sys:String>

@@ -10,6 +10,7 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using KillerShell.Services;
 using KillerShell.Tools;
 
@@ -37,8 +38,8 @@ namespace KillerShell.Controls
             _head.Children.Add(_heading);
             Children.Add(_head);
             Children.Add(_room);
-            _heading.Checked += (_, _) => _room.Visibility = Visibility.Visible;
-            _heading.Unchecked += (_, _) => _room.Visibility = Visibility.Collapsed;
+            _heading.Checked += (_, _) => _room.Show(true, slide: _heading.ByHand && IsVisible);
+            _heading.Unchecked += (_, _) => _room.Show(false, slide: _heading.ByHand && IsVisible);
             _heading.Chosen += Remember;
         }
 
@@ -81,6 +82,7 @@ namespace KillerShell.Controls
         {
             _revealed = true;
             _heading.IsChecked = true;
+            _room.Show(true, slide: false);   // at once, as where it is gets scrolled to
         }
 
         /// <summary>The heading over a whole part of a page, which is larger and has room over it.</summary>
@@ -109,7 +111,49 @@ namespace KillerShell.Controls
     }
 
     /// <summary>What a heading folds. The settings in it are still found by the search.</summary>
-    internal sealed class FoldBody : Decorator { }
+    internal sealed class FoldBody : Decorator
+    {
+        // How much of its height it takes: all of it, but for the moment it slides.
+        private static readonly DependencyProperty ShareProperty = DependencyProperty.Register(
+            "Share", typeof(double), typeof(FoldBody), new FrameworkPropertyMetadata(1.0, FrameworkPropertyMetadataOptions.AffectsMeasure));
+
+        private DoubleAnimation? _slide;
+
+        private double Share => (double)GetValue(ShareProperty);
+
+        internal void Show(bool open, bool slide)
+        {
+            double from = Visibility == Visibility.Visible ? Share : 0;
+            if (!slide || !Anim.Enabled || Anim.Travel <= 0) { End(open); return; }
+
+            Visibility = Visibility.Visible;
+            ClipToBounds = true;
+            var move = _slide = new DoubleAnimation(from, open ? 1 : 0, Anim.Length()) { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } };
+            move.Completed += (_, _) => { if (_slide == move) End(open); };   // one that was replaced is told that it ended too
+            BeginAnimation(ShareProperty, move);
+        }
+
+        private void End(bool open)
+        {
+            _slide = null;
+            Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+            BeginAnimation(ShareProperty, null);
+            ClipToBounds = false;
+        }
+
+        protected override Size MeasureOverride(Size room)
+        {
+            var whole = base.MeasureOverride(room);
+            return new Size(whole.Width, whole.Height * Share);
+        }
+
+        protected override Size ArrangeOverride(Size room)
+        {
+            if (Child == null || Share >= 1) return base.ArrangeOverride(room);
+            Child.Arrange(new Rect(0, 0, room.Width, Math.Max(room.Height, Child.DesiredSize.Height)));
+            return room;
+        }
+    }
 
     /// <summary>The heading itself: a chevron and the words, which the mouse, Space and Enter fold and open.</summary>
     internal sealed class FoldHeading : ToggleButton
@@ -146,12 +190,17 @@ namespace KillerShell.Controls
         /// <summary>Someone folded or opened it.</summary>
         internal event Action? Chosen;
 
+        /// <summary>True while it changes because someone folds or opens it.</summary>
+        internal bool ByHand { get; private set; }
+
         // The mouse, the keyboard and a screen reader's Toggle all come through here.
         protected override void OnToggle() => Choose(IsChecked != true);
 
         private void Choose(bool open)
         {
-            IsChecked = open;
+            ByHand = true;
+            try { IsChecked = open; }
+            finally { ByHand = false; }
             Chosen?.Invoke();
         }
 
