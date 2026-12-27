@@ -28,7 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
-- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons.
+- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. In every theme, the last tab keeps its right edge whatever the window's width.
 - In compact mode the panes and their tabs keep the same gap to the top of the window as to its side and foot. They touched the top edge.
 
 ### Changed
@@ -41,7 +41,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
 - The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read.
-- A main button, such as OK or Search, is filled with the accent, and the ones beside it, such as Cancel, are solid gray without an outline. When KillerShell asks before it deletes or discards something, that answer is red. 98SE and Trash Polka keep their own button styles.
+- A main button, such as OK or Search, is filled with the accent, and the ones beside it, such as Cancel, are solid gray without an outline. When KillerShell asks before it deletes or discards something, that answer is red, and Enter picks Cancel if it can't be undone. 98SE and Trash Polka keep their own button styles.
 - Every button, on a toolbar too, now shows clearly when the pointer is over it.
 - The open tab has a soft shadow around it, in the Settings window too, and a pane's shadow is as dark at the top of its side as at the bottom. 98SE stays flat.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.

@@ -514,8 +514,11 @@ namespace KillerShell.Shell
 
             double stripAvail = Math.Max(0, avail - (overflow ? TabChevronWidth : 0));
             int visibleCount = overflow ? cap : n;
-            p.TabStripHost.Width = Math.Max(TabFloorWidth,
-                Math.Min(stripAvail, visibleCount * TabCeilingWidth));
+            // Whole pixels for every tab. A tab with a long title rounds half a pixel up to a whole one, and four of
+            // those run past the end of the strip, where the last one loses its right edge.
+            double pixels = VisualTreeHelper.GetDpi(p).DpiScaleX;
+            double tabWidth = Math.Floor(Math.Min(stripAvail / visibleCount, TabCeilingWidth) * pixels) / pixels;
+            p.TabStripHost.Width = Math.Max(TabFloorWidth, tabWidth * visibleCount);
 
             int start = 0;
             if (overflow)
@@ -1214,7 +1217,7 @@ namespace KillerShell.Shell
             SystemToolsRailBtn.Tag = procs || events || perf || registry || storage || settings || connections ? "on" : null;
         }
 
-        private void SwitchToTab(SearchTab t)
+        internal void SwitchToTab(SearchTab t)
         {
             if (t == _active) return;
             // Deliberately instant: blending two result lists reads as flicker.

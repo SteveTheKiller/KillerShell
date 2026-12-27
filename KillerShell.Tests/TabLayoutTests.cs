@@ -17,7 +17,7 @@ public sealed class TabLayoutTests
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
 
         Assert.Contains("int visibleCount = overflow ? cap : n;", source, StringComparison.Ordinal);
-        Assert.Contains("visibleCount * TabCeilingWidth", source, StringComparison.Ordinal);
+        Assert.Contains("Math.Min(stripAvail / visibleCount, TabCeilingWidth)", source, StringComparison.Ordinal);
 
         XElement host = document.Descendants()
             .Single(element => (string?)element.Attribute(x + "Name") == "TabStripHost");

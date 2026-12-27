@@ -192,6 +192,7 @@ internal sealed class RailWindow : IDisposable
     internal Dictionary<string, string> Settings { get; }
     internal MainWindow Window { get; }
     internal FrameworkElement Content => (FrameworkElement)Window.Content;
+    internal Size Room = new(1000, 700);
     internal Point? Mouse;
     internal Func<(Point At, bool Pressed)?> RealPointer { get; }
     internal bool Last;
@@ -249,8 +250,8 @@ internal sealed class RailWindow : IDisposable
             // Without a window behind it nothing else says that the mouse moved.
             Window.Autohide.Look();
             Views.Pump(100);
-            Content.Measure(new Size(1000, 700));
-            Content.Arrange(new Rect(0, 0, 1000, 700));
+            Content.Measure(Room);
+            Content.Arrange(new Rect(Room));
             Content.UpdateLayout();
         }
     }

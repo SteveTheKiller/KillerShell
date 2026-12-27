@@ -253,7 +253,7 @@
                 </Button>
                 <!-- Overflow chevron: only tabs collapsed out of this pane's strip (Tabs.cs
                      TabOverflowMenu). Docked BEFORE the strip so the strip's remaining width is
-                     what the ScrollViewer measures against - docked after, the strip would take
+                     what the strip measures against - docked after, the strip would take
                      the whole band and the chevron would sit on top of the last tab.
                      Collapsed while everything fits, which is the normal case: a chevron that is
                      always there is a control that does nothing most of the time, and its 26px
@@ -266,15 +266,10 @@
                         Width="22" Height="20" Margin="2,4,2,3" VerticalAlignment="Center"
                         FocusVisualStyle="{x:Null}"
                         ToolTip="{DynamicResource Str_TT_TabOverflow}" Click="TabOverflow_Click"/>
-                <!-- Horizontal scrolling is DISABLED, not hidden: hidden still measures the
-                     content at infinite width, which would let the tabs size to their own
-                     content and defeat the UniformGrid below. Disabled constrains them to the
-                     bar's actual width, which is the point. -->
-                <!-- FocusVisualStyle nulled: a ScrollViewer is focusable, and once focus lands
-                     here WPF draws its stock dotted rectangle around the whole strip. -->
-                <ScrollViewer x:Name="TabScroll" VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Disabled"
-                              Background="Transparent" FocusVisualStyle="{x:Null}" HorizontalContentAlignment="Left"
-                              UseLayoutRounding="True" SnapsToDevicePixels="True">
+                <!-- Not a ScrollViewer: the tabs never scroll, and it would cut off the shadow beside the
+                     first and the last tab (Controls/TabStripBox.cs). -->
+                <kc:TabStripBox x:Name="TabScroll" Background="Transparent" Shadow="{DynamicResource PaneShadowOpacity}"
+                                UseLayoutRounding="True" SnapsToDevicePixels="True">
                     <Grid x:Name="TabStripHost" HorizontalAlignment="Left"
                           UseLayoutRounding="True" SnapsToDevicePixels="True">
                     <!-- Not a Tab stop itself: the strip has no automation peer, so a stop here was
@@ -883,7 +878,7 @@
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
                     </Grid>
-                </ScrollViewer>
+                </kc:TabStripBox>
                 </DockPanel>
                </Grid>
               </Border>
