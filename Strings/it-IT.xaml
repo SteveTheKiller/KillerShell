@@ -316,7 +316,7 @@
     <!-- About overlay -->
     <sys:String x:Key="Str_About_Title">Informazioni su KillerShell</sys:String>
     <sys:String x:Key="Str_Status_TextSize">Dimensione testo: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Un browser di file avanzato per utenti esperti, con terminali, un editor di testo e strumenti di amministrazione. Un'utilità di </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Una shell per Windows per utenti esperti e amministratori, con gestore di file, terminali, editor di testo e strumenti di amministrazione. Un'utilità di </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Version">VERSIONE</sys:String>
     <sys:String x:Key="Str_About_Publisher">EDITORE</sys:String>

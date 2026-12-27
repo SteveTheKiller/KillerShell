@@ -249,7 +249,7 @@
     <!-- About overlay -->
     <sys:String x:Key="Str_About_Title">KillerShell について</sys:String>
     <sys:String x:Key="Str_Status_TextSize">文字サイズ: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">パワーユーザー向けの高度なファイルブラウザー。ターミナル、テキストエディター、管理ツールを搭載。</sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">パワーユーザーと管理者のための Windows 用シェル。ファイルマネージャー、ターミナル、テキストエディター、管理ツールを搭載。</sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> のユーティリティです。</sys:String>
     <sys:String x:Key="Str_About_Version">バージョン</sys:String>
     <sys:String x:Key="Str_About_Publisher">発行元</sys:String>

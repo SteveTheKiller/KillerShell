@@ -329,7 +329,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
     <sys:String x:Key="Str_About_Title">درباره KillerShell</sys:String>
     <sys:String x:Key="Str_Status_TextSize">اندازه متن: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">یک مرورگر پیشرفته فایل برای کاربران حرفه‌ای، همراه با ترمینال، ویرایشگر متن و ابزارهای مدیریتی. ابزاری از </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">پوسته‌ای برای Windows ویژه کاربران حرفه‌ای و مدیران سیستم، همراه با مدیر فایل، ترمینال، ویرایشگر متن و ابزارهای مدیریتی. ابزاری از </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Version">نسخه</sys:String>
     <sys:String x:Key="Str_About_Publisher">ناشر</sys:String>

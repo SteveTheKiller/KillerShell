@@ -364,7 +364,7 @@ namespace KillerShell
             {
                 cap.SetValue("ApplicationName", AssocAppName);
                 cap.SetValue("ApplicationDescription",
-                    "A shell for power users: file browser, terminal and text editor.");
+                    "A Windows shell for power users and admins, with a file manager, terminals, a text editor, search, and administration tools.");
                 cap.SetValue("ApplicationIcon", exe + ",0");
 
                 using var fa = cap.CreateSubKey("FileAssociations");

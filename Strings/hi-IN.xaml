@@ -329,7 +329,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
     <sys:String x:Key="Str_About_Title">KillerShell के बारे में</sys:String>
     <sys:String x:Key="Str_Status_TextSize">टेक्स्ट का आकार: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">पावर उपयोगकर्ताओं के लिए एक उन्नत फ़ाइल ब्राउज़र, जिसमें टर्मिनल, टेक्स्ट एडिटर और एडमिन टूल हैं। एक </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">पावर यूज़र और एडमिन के लिए एक Windows शेल, जिसमें फ़ाइल मैनेजर, टर्मिनल, टेक्स्ट एडिटर और एडमिन टूल हैं। एक </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> यूटिलिटी।</sys:String>
     <sys:String x:Key="Str_About_Version">संस्करण</sys:String>
     <sys:String x:Key="Str_About_Publisher">प्रकाशक</sys:String>

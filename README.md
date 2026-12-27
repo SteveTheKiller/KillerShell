@@ -1,8 +1,8 @@
 <p align="center">
-  <a href="https://killershell.net"><img src="docs/wordmark.png" height="180" alt="KillerShell - one portable Windows exe for managing a computer and everything on it"></a>
+  <a href="https://killershell.net"><img src="docs/wordmark.png" height="180" alt="KillerShell - free and open-source Windows shell"></a>
 </p>
 
-Free and open-source Windows shell for power users. A file browser, terminal, text editor, search engine, and administration toolkit share one window, one tab strip, and one set of keys.
+Free and open-source Windows shell for power users and admins. Use KillerShell as a file manager with terminals, a text editor, search, and administration tools in one window, or turn on its taskbar and desktop too.
 
 KillerShell is one portable EXE with no agent, account, telemetry, or separate runtime installer. Run it from anywhere, install it for your account, or install it machine-wide for every user.
 

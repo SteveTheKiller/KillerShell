@@ -329,7 +329,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
     <sys:String x:Key="Str_About_Title">Tentang KillerShell</sys:String>
     <sys:String x:Key="Str_Status_TextSize">Ukuran Teks: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Penjelajah file tingkat lanjut untuk pengguna mahir, dengan terminal, editor teks, dan alat admin. Utilitas </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">Shell Windows untuk pengguna mahir dan admin, dengan pengelola file, terminal, editor teks, dan alat admin. Utilitas </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Version">VERSI</sys:String>
     <sys:String x:Key="Str_About_Publisher">PENERBIT</sys:String>

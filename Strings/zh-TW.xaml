@@ -194,7 +194,7 @@
     <!-- About overlay -->
     <sys:String x:Key="Str_About_Title">關於 KillerShell</sys:String>
     <sys:String x:Key="Str_Status_TextSize">文字大小: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">為進階使用者打造的進階檔案瀏覽器，整合終端機、文字編輯器與管理工具。由 </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">適合進階使用者和系統管理員的 Windows 殼層，整合檔案管理員、終端機、文字編輯器與管理工具。由 </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> 出品的實用工具。</sys:String>
     <sys:String x:Key="Str_About_Version">版本</sys:String>
     <sys:String x:Key="Str_About_Publisher">發行者</sys:String>

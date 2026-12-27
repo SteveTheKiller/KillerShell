@@ -329,7 +329,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
     <sys:String x:Key="Str_About_Title">حول KillerShell</sys:String>
     <sys:String x:Key="Str_Status_TextSize">حجم النص: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">متصفح ملفات متقدم للمستخدمين المحترفين، مع محطات طرفية ومحرر نصوص وأدوات إدارة. وهو أداة من </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">واجهة Shell لنظام Windows للمستخدمين المتقدمين والمسؤولين، مع مدير ملفات ومحطات طرفية ومحرر نصوص وأدوات إدارة. وهي أداة من</sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
     <sys:String x:Key="Str_About_Version">الإصدار</sys:String>
     <sys:String x:Key="Str_About_Publisher">الناشر</sys:String>

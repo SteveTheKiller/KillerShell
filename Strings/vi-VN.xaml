@@ -314,7 +314,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
   <sys:String x:Key="Str_About_Title">Giới thiệu về KillerShell</sys:String>
   <sys:String x:Key="Str_Status_TextSize">Cỡ chữ: {0}%</sys:String>
-  <sys:String x:Key="Str_About_DescA" xml:space="preserve">Trình duyệt tệp nâng cao dành cho người dùng chuyên sâu, tích hợp các cửa sổ dòng lệnh, trình soạn thảo văn bản và công cụ quản trị. Một tiện ích </sys:String>
+  <sys:String x:Key="Str_About_DescA" xml:space="preserve">Shell cho Windows dành cho người dùng chuyên sâu và quản trị viên, có trình quản lý tệp, terminal, trình soạn thảo văn bản và công cụ quản trị. Một tiện ích </sys:String>
   <sys:String x:Key="Str_About_DescB" xml:space="preserve">.</sys:String>
   <sys:String x:Key="Str_About_Version">PHIÊN BẢN</sys:String>
   <sys:String x:Key="Str_About_Publisher">NHÀ PHÁT HÀNH</sys:String>

@@ -194,7 +194,7 @@
     <!-- About overlay -->
     <sys:String x:Key="Str_About_Title">KillerShell সম্পর্কে</sys:String>
     <sys:String x:Key="Str_Status_TextSize">টেক্সটের আকার: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">অভিজ্ঞ ব্যবহারকারীদের জন্য একটি উন্নত ফাইল ব্রাউজার, যাতে টার্মিনাল, টেক্সট এডিটর ও অ্যাডমিন টুল রয়েছে। একটি </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">দক্ষ ব্যবহারকারী ও অ্যাডমিনদের জন্য একটি Windows শেল, যাতে ফাইল ম্যানেজার, টার্মিনাল, টেক্সট এডিটর ও অ্যাডমিন টুল রয়েছে। একটি </sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> ইউটিলিটি।</sys:String>
     <sys:String x:Key="Str_About_Version">সংস্করণ</sys:String>
     <sys:String x:Key="Str_About_Publisher">প্রকাশক</sys:String>

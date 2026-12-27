@@ -329,7 +329,7 @@
          GPLv3 and the product name stay out of the translatable text (family standard). -->
     <sys:String x:Key="Str_About_Title">KillerShell 정보</sys:String>
     <sys:String x:Key="Str_Status_TextSize">텍스트 크기: {0}%</sys:String>
-    <sys:String x:Key="Str_About_DescA" xml:space="preserve">터미널, 텍스트 편집기, 관리 도구를 갖춘 파워 유저용 고급 파일 브라우저입니다. </sys:String>
+    <sys:String x:Key="Str_About_DescA" xml:space="preserve">파일 관리자, 터미널, 텍스트 편집기, 관리 도구를 갖춘 고급 사용자와 관리자용 Windows 셸입니다.</sys:String>
     <sys:String x:Key="Str_About_DescB" xml:space="preserve"> 유틸리티입니다.</sys:String>
     <sys:String x:Key="Str_About_Version">버전</sys:String>
     <sys:String x:Key="Str_About_Publisher">게시자</sys:String>
