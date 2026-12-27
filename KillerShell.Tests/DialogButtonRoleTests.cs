@@ -21,7 +21,7 @@ namespace KillerShell.Tests
             string source = Read("Controls", "ConfirmDialog.xaml.cs");
             Match method = Regex.Match(source, @"public void DefaultToCancel\(\)\s*\{.*?\n        \}", RegexOptions.Singleline);
             Assert.True(method.Success, "DefaultToCancel was not found.");
-            Assert.Contains("CancelButton.Style = (Style)FindResource(\"OutlineButton\");", method.Value);
+            Assert.Contains("CancelButton.Style = (Style)FindResource(\"PrimaryButton\");", method.Value);
             Assert.Contains("PaintDanger(OkButton);", method.Value);
             Match paint = Regex.Match(source, @"private static void PaintDanger\(.*?\n        \}", RegexOptions.Singleline);
             Assert.True(paint.Success, "PaintDanger was not found.");

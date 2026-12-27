@@ -49,6 +49,7 @@ public static class PickerThemeScenario
                         Assert.Equal(3, headers.Length);
                         // The file dialog's own Accept and Cancel styles are BasedOn these two, so the chain counts.
                         var actions = Buttons(picker.Content).Where(button =>
+                            DerivesFrom(button.Style, (Style)picker.FindResource("PrimaryButton")) ||
                             DerivesFrom(button.Style, (Style)picker.FindResource("OutlineButton")) ||
                             DerivesFrom(button.Style, (Style)picker.FindResource("SurfaceButton"))).ToArray();
                         Assert.Equal(2, actions.Length);
