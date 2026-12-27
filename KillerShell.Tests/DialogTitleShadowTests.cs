@@ -6,8 +6,8 @@ using Xunit;
 
 namespace KillerShell.Tests
 {
-    // Dialog title shadows cover the wordmark only, never the title words after it, and Light's shadow is barely
-    // there so its dark title text stays clean (KillerUI 1782997 and 34de539).
+    // Dialog title shadows cover the wordmark only, never the title words after it (KillerUI 1782997), and Light has
+    // none, as the app's name is on a marker stroke there (KillerUI 97c20c7).
     public sealed class DialogTitleShadowTests
     {
         [Fact]
@@ -29,12 +29,12 @@ namespace KillerShell.Tests
         }
 
         [Fact]
-        public void LightWordmarkShadowIsFaint()
+        public void LightWordmarkHasNoShadow()
         {
             var xaml = XDocument.Load(Path.Combine(Root(), "Themes", "Light.xaml"));
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             XElement opacity = xaml.Descendants().Single(e => (string?)e.Attribute(x + "Key") == "WordmarkShadowOpacity");
-            Assert.Equal("0.12", opacity.Value.Trim());
+            Assert.Equal("0", opacity.Value.Trim());
         }
 
         private static string Root()

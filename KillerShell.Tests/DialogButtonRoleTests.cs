@@ -22,11 +22,7 @@ namespace KillerShell.Tests
             Match method = Regex.Match(source, @"public void DefaultToCancel\(\)\s*\{.*?\n        \}", RegexOptions.Singleline);
             Assert.True(method.Success, "DefaultToCancel was not found.");
             Assert.Contains("CancelButton.Style = (Style)FindResource(\"PrimaryButton\");", method.Value);
-            Assert.Contains("PaintDanger(OkButton);", method.Value);
-            Match paint = Regex.Match(source, @"private static void PaintDanger\(.*?\n        \}", RegexOptions.Singleline);
-            Assert.True(paint.Success, "PaintDanger was not found.");
-            foreach (string key in new[] { "OutlineRestBrush", "OutlineTextBrush", "OutlineHoverBrush", "OutlineHoverTextBrush" })
-                Assert.Contains($"button.Resources[\"{key}\"]", paint.Value);
+            Assert.Contains("DangerButton.Paint(OkButton);", method.Value);
         }
 
         // Checkbox and radio wells are a dark see-through fill on every ordinary theme, and the rows carry no grain.
