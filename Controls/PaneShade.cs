@@ -26,6 +26,10 @@ namespace KillerShell.Controls
         private static readonly DependencyProperty ShadowProperty = DependencyProperty.Register(
             "Shadow", typeof(object), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
 
+        // The window's own surface, which the shadow falls onto.
+        private static readonly DependencyProperty StripProperty = DependencyProperty.Register(
+            "Strip", typeof(Brush), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
+
         private readonly Grid _upper = new(), _lower = new();
         private readonly Border _even = Caster(), _falling = Caster();
 
@@ -43,6 +47,7 @@ namespace KillerShell.Controls
                 _lower.Clip = new RectangleGeometry(new Rect(-Beyond, middle, width, e.NewSize.Height - middle + Beyond));
             };
             SetResourceReference(ShadowProperty, "PaneShadowEffect");
+            SetResourceReference(StripProperty, "BackgroundBrush");
             Refresh();
         }
 
@@ -53,8 +58,10 @@ namespace KillerShell.Controls
             if (_falling is null) return;   // a value arrived while the parts were still being built
             _even.CornerRadius = _falling.CornerRadius = Corners;
             var shadow = GetValue(ShadowProperty) as DropShadowEffect;
-            _falling.Effect = shadow;
-            _even.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = 0, Opacity = shadow.Opacity };
+            // On a nearly black window it is stronger, as the open tab's is, or it couldn't be seen.
+            double opacity = shadow is null ? 0 : System.Math.Min(1, shadow.Opacity * TabShade.OnStrip(GetValue(StripProperty) as Brush));
+            _falling.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = shadow.ShadowDepth, Direction = shadow.Direction, Opacity = opacity };
+            _even.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = 0, Opacity = opacity };
             _upper.Visibility = _lower.Visibility = shadow is null ? Visibility.Collapsed : Visibility.Visible;
         }
 
