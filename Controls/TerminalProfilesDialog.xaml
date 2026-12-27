@@ -107,11 +107,11 @@
                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                             <Button Content="&#xE710;" FontFamily="Segoe MDL2 Assets" Click="Add_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28" Margin="0,0,3,0"
                                     ToolTip="{DynamicResource Str_Term_AddProfile}" AutomationProperties.Name="{DynamicResource Str_Term_AddProfile}"/>
-                            <Button x:Name="RemoveBtn" Grid.Column="1" Content="&#xE738;" FontFamily="Segoe MDL2 Assets" Click="Remove_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28"
+                            <Button x:Name="RemoveBtn" Grid.Column="1" Content="&#xE74D;" FontFamily="Segoe MDL2 Assets" Click="Remove_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28"
                                     ToolTip="{DynamicResource Str_Term_RemoveProfile}" AutomationProperties.Name="{DynamicResource Str_Term_RemoveProfile}"/>
-                            <Button Grid.Column="3" Content="&#xE70E;" FontFamily="Segoe MDL2 Assets" Click="Up_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28" Margin="0,0,3,0"
+                            <Button Grid.Column="3" Content="&#xE74A;" FontFamily="Segoe MDL2 Assets" Click="Up_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28" Margin="0,0,3,0"
                                     ToolTip="{DynamicResource Str_Term_MoveUp}" AutomationProperties.Name="{DynamicResource Str_Term_MoveUp}"/>
-                            <Button Grid.Column="4" Content="&#xE70D;" FontFamily="Segoe MDL2 Assets" Click="Down_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28"
+                            <Button Grid.Column="4" Content="&#xE74B;" FontFamily="Segoe MDL2 Assets" Click="Down_Click" Style="{StaticResource SurfaceButton}" Padding="0" Height="28"
                                     ToolTip="{DynamicResource Str_Term_MoveDown}" AutomationProperties.Name="{DynamicResource Str_Term_MoveDown}"/>
                         </Grid>
                     </Grid>

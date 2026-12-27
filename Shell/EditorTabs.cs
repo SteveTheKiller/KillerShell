@@ -198,7 +198,7 @@ namespace KillerShell.Shell
         internal void NewDocAdmin_Click(object sender, RoutedEventArgs e) => NewDocumentAdmin();
 
         /// <summary>
-        /// The rail pencil's right-click card: a blank document, the admin-save one, and a new
+        /// The new document button's right-click card: a blank document, the admin-save one, and a new
         /// text file made in the folder the focused pane is showing and opened straight into the editor.
         /// </summary>
         internal void FillEditorRailCard(System.Windows.Controls.ContextMenu menu)
@@ -208,7 +208,7 @@ namespace KillerShell.Shell
             Controls.CardMenus.WatchKeyboardStart(card);
             card.Items.Add(Controls.CardMenus.Tiles(card, new[]
             {
-                Controls.CardMenus.Tile("newdoc", 0xE70F, "Str_Rail_NewDoc", null, null, NewDocument),
+                Controls.CardMenus.Tile("newdoc", 0xE7C3, "Str_Rail_NewDoc", null, null, NewDocument),
                 Controls.CardMenus.Tile("newdocadmin", 0xE7EF, "Str_Rail_NewDocAdmin", null, "Ctrl+F7", NewDocumentAdmin),
                 Controls.CardMenus.Tile("newfile", 0xE8A5, "Str_Rail_NewFileHere", null, null, NewFileHere, enabled: TargetFolder() != null),
             }));

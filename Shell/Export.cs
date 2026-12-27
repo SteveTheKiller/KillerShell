@@ -16,20 +16,24 @@ namespace KillerShell.Shell
         // (CSV and HTML, each with its shortcut), so the location row is not carrying two text buttons.
         internal void ExportButton_Click(object sender, RoutedEventArgs e)
         {
-            if (sender is not FrameworkElement button) return;
+            if (sender is FrameworkElement button) OpenUnder(ExportCard(), button);
+        }
+
+        internal System.Windows.Controls.ContextMenu ExportCard()
+        {
             var card = CardMenus.TileCard();
             card.Tag = "exportcard";
             CardMenus.WatchKeyboardStart(card);
             card.Items.Add(CardMenus.Tiles(card, new[]
             {
-                new KillerFamily.Controls.CardTile(((char)0xE80A).ToString(), Loc("Str_Export_TitleCsv"), "Ctrl+Alt+Shift+E",
+                new KillerFamily.Controls.CardTile(((char)0xE9F9).ToString(), Loc("Str_Export_TitleCsv"), "Ctrl+Alt+Shift+E",
                     () => ExportCsv_Click(this, new RoutedEventArgs())) { Id = "csv", Shown = "CSV" },
                 new KillerFamily.Controls.CardTile(((char)0xE943).ToString(), Loc("Str_Export_TitleHtml"), "Ctrl+Alt+E",
                     () => Export_Click(this, new RoutedEventArgs())) { Id = "html", Shown = "HTML" },
                 new KillerFamily.Controls.CardTile(((char)0xE8A5).ToString(), Loc("Str_Export_TitleTxt"), null,
                     ExportTxt) { Id = "txt", Shown = "TXT" },
             }));
-            OpenUnder(card, button);
+            return card;
         }
 
         // Plain text in aligned columns (TxtExport.cs), the card's third tile so the two-tile card no longer

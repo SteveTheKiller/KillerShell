@@ -174,6 +174,7 @@ public static class MenuIconScenario
         bars.Settle(400);
         found.Add("settings taskbar edge " + Beside(bars.Dialog.TaskbarEdge, (FrameworkElement)bars.Dialog.TaskbarEdge.Parent));
         bars.Save("settings-taskbar-look");
+        found.Add("settings auto-hide " + Beside(bars.Dialog.TaskbarAutoHide, bars.Dialog.TaskbarAutoHide));
         bars.Close();
 
         var start = (IReadOnlyList<LauncherTool>)typeof(Launcher).GetMethod("Tools", Hidden)!.Invoke(null, null)!;
@@ -182,7 +183,41 @@ public static class MenuIconScenario
         menu.Find("pc settings");
         menu.Lay();
         Views.Save(menu.Content, "start");
+        Is("start newdoc", Symbol(ById(menu.Content, "LauncherRailNewDocument")));
         menu.Leave();
+
+        var export = it.Window.ExportCard();
+        Card("export-card", export, "csv");
+        Is("rail newdoc", it.Window.NewDocRailBtn.Content as string);
+        var blank = new ContextMenu();
+        it.Window.FillEditorRailCard(blank);
+        Card("newdoc-card", blank, "newdoc");
+
+        using (var clips = new ClipboardCardScenario.Made())
+        {
+            clips.Copy("Fairview Dental, 214 Harbor Street, Suite 3");
+            clips.Open();
+            Is("clipboard clear", Symbol(ById((FrameworkElement)clips.Card.Content, "ClipboardClear")));
+            Views.Save((FrameworkElement)clips.Card.Content, "clipboard-card");
+        }
+        ClipboardPage.Store = () => new ClipboardStandIn();
+        var history = new SettingsLook("clipboard");
+        history.Page.Refresh();
+        history.Settle(300);
+        Is("clipboard page clear", Symbol(history.Part<Button>("ClipboardClearAll")));
+        history.Save("settings-clipboard");
+        history.Close();
+
+        var profiles = new TerminalProfilesDialog();
+        var shells = (FrameworkElement)profiles.Content;
+        shells.Measure(new Size(720, 520));
+        shells.Arrange(new Rect(0, 0, 720, 520));
+        shells.UpdateLayout();
+        foreach (string does in new[] { "RemoveProfile", "MoveUp", "MoveDown" })
+            Is("profiles " + does, MenuBarTabBlendScenario.Descendants<Button>(shells)
+                .Single(button => AutomationProperties.GetName(button) == MainWindow.LocStatic("Str_Term_" + does)).Content as string);
+        Views.Save(shells, "profiles");
+        profiles.Close();
 
         using (var bluetooth = new BluetoothDevicesStandIn())
         {
@@ -214,12 +249,15 @@ public static class MenuIconScenario
             "shell reloadprofile E72C",
             "storage opentab E710", "storage opentab says " + NewTab, "storage bytype drawing MapBlocks", "storage color button MapBlocks",
             "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
-            "editor drawing NumberedLines",
+            "editor drawing LineNumbers",
             "battery left-click drawing Plug", "battery right-click drawing Plug",
             "taskbar auto-hide drawing EyeOff", "window move drawing MoveArrows",
             "file exclude drawing EyeOff", "file archive drawing ZippedFolder", "file archive rows ZippedFolder ZippedFolder ZippedFolder",
-            "settings hide taskbar EyeOff", "settings taskbar edge MoveArrows",
-            "start pcsettings F259",
+            "settings hide taskbar EyeOff", "settings taskbar edge MoveArrows", "settings auto-hide EyeOff",
+            "start pcsettings F259", "start newdoc E7C3",
+            "export-card csv E9F9", "rail newdoc E7C3", "newdoc-card newdoc E7C3",
+            "clipboard clear E75C", "clipboard page clear E75C",
+            "profiles RemoveProfile E74D", "profiles MoveUp E74A", "profiles MoveDown E74B",
             "bluetooth forget E74D",
             "startup none F103", "startup page F103", "startup sidebar F103", "startup search F103",
         ], found);   // one list, so a failure names every place that is off
@@ -234,6 +272,9 @@ public static class MenuIconScenario
 
     private static Button Tile(ContextMenu card, string caption)
         => CardMenus.Buttons(card).Single(button => AutomationProperties.GetName(button) == caption);
+
+    private static Button ById(FrameworkElement within, string id)
+        => MenuBarTabBlendScenario.Descendants<Button>(within).Single(button => AutomationProperties.GetAutomationId(button) == id);
 
     /// <summary>The icon of a button that has words beside it.</summary>
     private static string? Symbol(Button button)

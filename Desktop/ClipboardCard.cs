@@ -134,7 +134,7 @@ namespace KillerShell.Desktop
             AutomationProperties.SetName(Box, search);
             _buttons.Children.Clear();
             _buttons.Children.Add(TopButton("ClipboardPins", 0xE718, "Str_Launcher_Pinned", ShowPins));
-            _buttons.Children.Add(TopButton("ClipboardClear", 0xE74D, "Str_Clip_Clear", _ => _history.Clear(pins: false)));
+            _buttons.Children.Add(TopButton("ClipboardClear", 0xE75C, "Str_Clip_Clear", _ => _history.Clear(pins: false)));
             _buttons.Children.Add(TopButton("ClipboardSettings", 0xE713, "Str_Sys_Settings", _ => { Dismiss(giveBack: false); _ways.OpenSettings(); }));
 
             _said = null;

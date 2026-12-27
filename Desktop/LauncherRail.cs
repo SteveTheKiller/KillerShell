@@ -34,7 +34,7 @@ namespace KillerShell.Desktop
         private void BuildRail()
         {
             Rail("Bookmarks", 0xE734, "Str_TT_Bookmarks", OpenBookmarks);
-            Rail("NewDocument", 0xE70F, "Str_Rail_NewDoc", _ => OpenWindow("--new-document"));
+            Rail("NewDocument", 0xE7C3, "Str_Rail_NewDoc", _ => OpenWindow("--new-document"));
             BarCard.OnRightClick(Rail("Terminal", 0xE756, "Str_Ks_ScopeTerminal", _ => OpenTool("terminal")), OpenTerminals);
             Rail("SystemTools", 0xE90F, "Str_TT_SystemTools", OpenSystemTools);
             _clipboard = Rail("Clipboard", 0xF0E3, "Str_Clip_Title", _ => OpenTool(ClipboardTool));

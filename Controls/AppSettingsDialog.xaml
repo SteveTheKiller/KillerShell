@@ -587,7 +587,7 @@
                                     <ListBox.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ListBox.ItemsPanel>
                                 </icons:BarPartsList>
                             </Grid>
-                            <CheckBox x:Name="TaskbarAutoHide" icons:AppSettingsDialog.TabGlyph="&#xE70D;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarAutoHide" icons:AppSettingsDialog.TabDrawing="EyeOff" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AutoHide}" TextWrapping="Wrap"/>
                             </CheckBox>
                         </StackPanel>

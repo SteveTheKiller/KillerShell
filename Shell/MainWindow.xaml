@@ -759,13 +759,13 @@
                     <Button x:Name="BookmarksBtn" Style="{StaticResource RailButton}" Content="&#xE734;"
                             FontSize="12" Margin="0,0,0,10" Click="BookmarksBtn_Click"
                             ToolTip="{DynamicResource Str_TT_Bookmarks}"/>
-                    <!-- E70F (pencil): a blank document in a new tab in the FOCUSED pane, the
-                         same glyph an editor tab carries (EditorTabs.GlyphEdit). No shortcut of
+                    <!-- E7C3 (an empty page): a blank document in a new tab in the FOCUSED pane. The
+                         pencil an editor tab carries means editing what is there. No shortcut of
                          its own - F7 is the editor key and it belongs to the row you have
                          selected; this is the one way in that starts from nothing, and nothing
                          is written to disk until the first save asks where it goes. -->
                     <!-- Right-click: the editor rail card (EditorTabs.cs FillEditorRailCard). -->
-                    <Button x:Name="NewDocRailBtn" Style="{StaticResource RailButton}" Content="&#xE70F;"
+                    <Button x:Name="NewDocRailBtn" Style="{StaticResource RailButton}" Content="&#xE7C3;"
                             FontSize="12" Margin="0,0,0,10" Click="NewDoc_Click" ContextMenuOpening="EditorRail_Opening"
                             ToolTip="{DynamicResource Str_TT_NewDoc}">
                         <Button.ContextMenu>

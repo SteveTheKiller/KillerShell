@@ -418,7 +418,7 @@ namespace KillerShell.Shell
             card.Items.Add(Controls.CardMenus.Tiles(card, new[]
             {
                 Toggle("linenumbers", 0xE8FD, "Str_Ed_OptLineNumbers", EditorOptions.LineNumbers,
-                    () => EditorOptions.LineNumbers = !EditorOptions.LineNumbers) with { Drawing = KillerFamily.Controls.IconDrawing.NumberedLines },
+                    () => EditorOptions.LineNumbers = !EditorOptions.LineNumbers) with { Drawing = KillerFamily.Controls.IconDrawing.LineNumbers },
                 Toggle("currentline", 0xE7E6, "Str_Ed_OptCurrentLine", EditorOptions.CurrentLine,
                     () => EditorOptions.CurrentLine = !EditorOptions.CurrentLine),
                 Toggle("whitespace", 0xE890, "Str_Ed_OptWhitespace", EditorOptions.Whitespace,

@@ -34,7 +34,7 @@ namespace KillerShell.Tools
             var howLong = Set(0xE81C, "Str_Clip_HowLong", _keep);
             TextBlock remoteNote = Under("Str_Clip_RemoteNote"), winVNote = Under("Str_Clip_WinVNote");
             _gray = [_winV, winVNote, howLong.Glyph, howLong.Title, _remote, remoteNote];
-            _more = Stack(_keys, _winV, winVNote, howLong, _remote, remoteNote, Buttons(Action("ClipboardClearAll", "Str_Clip_ClearAll", 0xE74D, () =>
+            _more = Stack(_keys, _winV, winVNote, howLong, _remote, remoteNote, Buttons(Action("ClipboardClearAll", "Str_Clip_ClearAll", 0xE75C, () =>
             {
                 if (Agreed(Loc("Str_Clip_ClearAsk"), "Str_Btn_Delete")) Change(store => store.Clear());
             })));
