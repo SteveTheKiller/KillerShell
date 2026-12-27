@@ -18,7 +18,8 @@ namespace KillerShell.Controls
     /// strip's list changes, every tab is still drawn where it was; once the strip has laid itself out again, each one
     /// starts from that spot and slides to its new one. Closing a tab, moving one with the keyboard or a menu and a tab
     /// arriving from elsewhere all go through the list, so this one hook covers them. A new tab fades in. Call
-    /// TabGlide.Follow(strip) once, on the ItemsControl that holds the tabs.
+    /// TabGlide.Follow(strip) once, on the ItemsControl that holds the tabs. An app that places the strip itself, as in a title
+    /// bar, gives it its new place in the same go as the change to the list.
     ///
     /// A tab the user closes fades out first and leaves the list after that, so the others slide over once it is gone. Wrap
     /// the removal in TabGlide.Close(strip, item, remove), after every question and save.
@@ -32,6 +33,7 @@ namespace KillerShell.Controls
         internal static void Follow(ItemsControl strip)
         {
             Dictionary<object, Point>? before = null;
+            (Point Start, Point End) stood = default;
             var added = new HashSet<object>();
 #if !NET48 && !WINDOWS
             // Avalonia tells this first and gives the strip's tabs to their items afterwards, so which tab was whose is kept
@@ -43,6 +45,7 @@ namespace KillerShell.Controls
             {
                 if (change.Action == NotifyCollectionChangedAction.Reset || !Anim.Enabled || !strip.IsVisible || Dragging(strip)) return;
                 bool first = before == null;
+                if (first) stood = Ends(strip);
 #if NET48 || WINDOWS
                 before ??= Places(strip, Tabs(strip));
 #else
@@ -67,6 +70,7 @@ namespace KillerShell.Controls
                 var fresh = added.ToList();
                 added.Clear();
                 if (from == null) return;
+                var shift = OwnMove(strip, stood);
                 foreach (var (item, tab) in Tabs(strip))
                 {
                     if (!from.TryGetValue(item, out var was))
@@ -76,7 +80,7 @@ namespace KillerShell.Controls
                     }
                     if (Anim.Travel <= 0) continue;
                     var now = LaidOut(strip, tab);
-                    double dx = was.X - now.X, dy = was.Y - now.Y;
+                    double dx = was.X + shift.X - now.X, dy = was.Y + shift.Y - now.Y;
                     if (Math.Abs(dx) < 0.5 && Math.Abs(dy) < 0.5) continue;
                     Slide(tab, dx, dy);
                 }
@@ -103,7 +107,7 @@ namespace KillerShell.Controls
             var length = Anim.Length();
             tab.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, length)
             { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
-            // A clock of its own: the fade's Completed never comes when another animation takes the fade's place.
+            // A clock of its own: the fade's Completed may never come when another animation takes the fade's place.
             var end = new DispatcherTimer(DispatcherPriority.Normal) { Interval = length.TimeSpan };
             end.Tick += (_, _) =>
             {
@@ -158,6 +162,33 @@ namespace KillerShell.Controls
                 if (tab.IsVisible) places[item] = tab.TranslatePoint(new Point(), strip);
             return places;
         }
+
+        // Where the strip starts and ends in the window.
+        private static (Point Start, Point End) Ends(ItemsControl strip)
+        {
+            var ground = Ground(strip);
+            return (strip.TranslatePoint(new Point(), ground), strip.TranslatePoint(new Point(strip.RenderSize.Width, strip.RenderSize.Height), ground));
+        }
+
+        // How far back the strip started before this change, in its own units. Tabs in a title bar end at its right, so there a
+        // tab that comes or goes moves the strip's start and hardly its end (an arrow there can come or go too), and the tabs
+        // have to start from where they were in the window. A strip whose end moves along was moved by something else, such as a
+        // pane that opened beside it, and its tabs slide only within it.
+        private static Point OwnMove(ItemsControl strip, (Point Start, Point End) stood)
+        {
+            var (start, end) = Ends(strip);
+            if (Far(start, stood.Start) < 0.5 || Far(end, stood.End) > Far(start, stood.Start) / 2) return new Point();
+            return Ground(strip).TranslatePoint(stood.Start, strip);
+        }
+
+        private static double Far(Point a, Point b) => Math.Max(Math.Abs(a.X - b.X), Math.Abs(a.Y - b.Y));
+
+        private static UIElement Ground(ItemsControl strip)
+#if NET48 || WINDOWS
+            => PresentationSource.FromVisual(strip)?.RootVisual as UIElement ?? strip;
+#else
+            => Avalonia.Controls.TopLevel.GetTopLevel(strip) ?? (UIElement)strip;
+#endif
 
         // Where the tab is laid out, without whatever transform is still on it. A finished glide or drag sets the
         // transform back to null (Anim.EndSlide), so null means nothing is moving it.
