@@ -42,6 +42,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
 - The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read.
 - Gray buttons, such as Cancel, are solid gray with dark words and no outline, and stand out from whatever they sit on. 98SE and Trash Polka keep their own button styles. Every button, on a toolbar too, now shows clearly when the pointer is over it.
+- The open tab has a soft shadow around it, in the Settings window too, and a pane's shadow is as dark at the top of its side as at the bottom. 98SE stays flat.
 - Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
 - The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
 - The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.

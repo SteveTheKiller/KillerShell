@@ -897,9 +897,8 @@
               <!-- RESULTS: distinct recessed surface, bordered + shadowed like KillerPDF.
                    The tab's location and run-status lines live INSIDE the pane now - each tab
                    is its own search, so the old full-width bars were wasted space. -->
-              <!-- No bottom margin: PaneShadow is Direction=270 and casts DOWN over the footer,
-                   and a DropShadowEffect draws outside the element's bounds without taking any
-                   layout space. Any gap here is real padding, not room for the shadow, and it
+              <!-- No bottom margin: the pane's shadow falls onto the footer and takes no layout
+                   space. Any gap here is real padding, not room for the shadow, and it
                    just lifts the pane off the footer. -->
               <!-- -1 top: the pane's own top border tucks UNDER the tab strip band, which is
                    opaque, so the active tab and the pane read as one surface instead of being
@@ -918,9 +917,10 @@
                    client area fills its frame.
                    The bottom frame is an overlay inside PaneContent so scrolling children
                    cannot paint over it. Scroll cues are independent of the pane frame. -->
+              <!-- The pane's shadow, as dark at the top of its side as further down. -->
+              <kc:PaneShade x:Name="PaneShadow" Grid.Row="1" Margin="{Binding Margin, ElementName=ResultsPane}" Corners="{Binding CornerRadius, ElementName=ResultsPane}"/>
               <kc:PickerBorder x:Name="ResultsPane" Grid.Row="1" Margin="{DynamicResource PaneOuterMargin}" Background="{DynamicResource MenuBackgroundBrush}"
-                    BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}"
-                    Effect="{DynamicResource PaneShadowEffect}">
+                    BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
               <!-- The frame clips content to its inner stroke edge, including headers exposed by a split. -->
               <Grid x:Name="PaneContent" SizeChanged="PaneContent_SizeChanged">
                 <!-- Same treatment as KillerPDF's document pane: the whole content pane is grain-wrapped. -->

@@ -100,6 +100,7 @@ namespace KillerShell.Controls
         {
             double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - AroundTabs) / _tabs.Count)));
             foreach (var tab in _tabs.Values) tab.Height = each;
+            TopTabShade.Height = each;
         }
 
         // The height it opens with leaves no margin on its screen, so none is taken off it again.
@@ -134,9 +135,14 @@ namespace KillerShell.Controls
             if (Settings.Entry == null) Settings.Open(first, unfold: false);
         }
 
-        // The first tab stands at the page's top edge. While it is open there, the page has no corner beside it.
+        // The first tab stands at the page's top edge. While it is open there, the page has no corner beside it, and the window
+        // draws the tab's shadow, which reaches out above the list.
         private void JoinTop()
-            => SettingsPane.Tag = SettingsTabs.Children[0] is RadioButton { IsChecked: true } && TabsScroll.VerticalOffset < 0.5 ? "joined" : null;
+        {
+            bool joined = SettingsTabs.Children[0] is RadioButton { IsChecked: true } && TabsScroll.VerticalOffset < 0.5;
+            SettingsPane.Tag = joined ? "joined" : null;
+            TopTabShade.Visibility = joined ? Visibility.Visible : Visibility.Collapsed;
+        }
 
         private void ShowOpen()
         {

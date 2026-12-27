@@ -31,6 +31,9 @@
                                     </LinearGradientBrush>
                                 </Border.OpacityMask>
                             </Border>
+                            <!-- The open tab's shadow. The first tab's reaches out above the list of tabs, which would cut it off, so the
+                                 window draws that one itself (AppSettingsDialog.xaml TopTabShade). -->
+                            <icons:SettingsTabShade x:Name="Shade" Visibility="Collapsed"/>
                             <!-- The open tab's face: the page's ink and grain, then its outline over them. -->
                             <Grid x:Name="Face" Visibility="Collapsed" IsHitTestVisible="False">
                                 <Border CornerRadius="{DynamicResource SideTabCornerRadius}" Background="{DynamicResource ContentPaneBrush}"
@@ -124,6 +127,7 @@
                                 <Setter Property="Panel.ZIndex" Value="1"/>
                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="Shade" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="Face" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="TopEar" Property="Visibility" Value="Visible"/>
                                 <Setter TargetName="BottomEar" Property="Visibility" Value="Visible"/>
@@ -139,6 +143,7 @@
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                             </MultiTrigger>
                             <Trigger Property="Tag" Value="{x:Null}">
+                                <Setter TargetName="Shade" Property="Visibility" Value="Collapsed"/>
                                 <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">

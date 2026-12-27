@@ -163,7 +163,7 @@ namespace KillerShell
             // A rotated or sheared host has no straight edges to snap; 1:1 needs none.
             if (toDevice.M12 != 0 || toDevice.M21 != 0 || sx <= 0 || Math.Abs(sx - Math.Round(sx)) < 0.0005)
             {
-                ClearSnap(ResultsPane); ClearSnap(TabBar); ClearSnap(TabFadeGhost);
+                ClearSnap(ResultsPane); ClearSnap(PaneShadow); ClearSnap(TabBar); ClearSnap(TabFadeGhost);
                 return;
             }
             Vector offset = VisualTreeHelper.GetOffset(ResultsPane);
@@ -176,6 +176,7 @@ namespace KillerShell
             double shift = (snappedLeft - left) / sx;
             double stretch = (snappedRight - snappedLeft) / (right - left);
             ApplySnap(ResultsPane, shift, stretch);
+            ApplySnap(PaneShadow, shift, stretch);
             ApplySnap(TabFadeGhost, shift, stretch);
             // The band shares the pane's side margins, so the same correction lands its edges.
             ApplySnap(TabBar, shift, stretch);
