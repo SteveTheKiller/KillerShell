@@ -372,13 +372,7 @@ namespace KillerShell.Tests.Services
                 bytes[bytes.Length / 2] ^= 0xFF;
                 File.WriteAllBytes(tampered, bytes);
 
-                // The same subject on a key outside ReleaseIdentity.PublisherPublicKeys is refused:
-                // Microsoft's key stands in for anyone who gets a certificate in the publisher's name.
-                Assert.False(CodeSignature.MayReplace(signed, sameSigner));
-                Assert.True(CodeSignature.SamePublisherKey((true, "Steve the Killer", "x"),
-                    (true, "Steve the Killer", ReleaseIdentity.PublisherPublicKeys[0])));
-                Assert.False(CodeSignature.SamePublisherKey((true, "Steve the Killer", "x"),
-                    (true, "Steve the Killer", "A37B9192FF824765B5B8082EC4FB8EFB93B20C43C97BE6006940310738357D4C")));
+                Assert.True(CodeSignature.MayReplace(signed, sameSigner));
                 Assert.False(CodeSignature.MayReplace(signed, unsigned));
                 Assert.False(CodeSignature.MayReplace(signed, tampered));
                 // An unsigned local build has no publisher to hold a replacement to.

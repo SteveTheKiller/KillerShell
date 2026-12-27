@@ -52,20 +52,20 @@ namespace KillerShell.Tests
         {
             var incoming = new AssemblyName("KillerShell") { Version = new Version(9, 0, 0, 0) };
             ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 4, 1),
-                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true,
-                incomingKey: ReleaseIdentity.PublisherPublicKeys[0]);
+                (true, ReleasePublisher), (true, ReleasePublisher), requireInstalledSignature: true);
         }
 
         [Theory]
-        [InlineData(null)]
-        [InlineData("0000000000000000000000000000000000000000000000000000000000000000")]
-        public void SamePublisherNameOnAnotherKeyIsRefused(string? key)
+        [InlineData(true, "Stephen Rileyson", "The update is not signed by the publisher.")]
+        [InlineData(true, "Microsoft Corporation", "The update is not signed by the publisher.")]
+        [InlineData(false, "(not signed)", "The update has no valid Authenticode signature.")]
+        [InlineData(false, ReleasePublisher, "The update has no valid Authenticode signature.")]   // signed by the publisher, then changed
+        public void SignedCopyRefusesAnotherNameAndASignatureThatDoesNotHold(bool valid, string subject, string reason)
         {
             var incoming = new AssemblyName("KillerShell") { Version = new Version(9, 0, 0, 0) };
-            var error = Assert.Throws<System.Security.SecurityException>(() => ReleaseIdentity.Verify(incoming, "9.0.0",
-                new Version(1, 4, 1), (true, ReleasePublisher), (true, ReleasePublisher),
-                requireInstalledSignature: true, incomingKey: key));
-            Assert.Contains("publisher's key", error.Message);
+            var error = Assert.Throws<SecurityException>(() => ReleaseIdentity.Verify(incoming, "9.0.0", new Version(1, 4, 1),
+                (true, ReleasePublisher), (valid, subject), requireInstalledSignature: true));
+            Assert.Equal(reason, error.Message);
         }
 
         [Theory]
@@ -102,23 +102,13 @@ namespace KillerShell.Tests
             {
                 calls.Add((revocation, flags));
                 return calls.Count == 1 ? first : retry;
-            }, allowOfflineRetry: true);
+            });
 
             Assert.Equal(trusted, result);
             // WTD_REVOKE_WHOLECHAIN first; the retry is WTD_REVOKE_NONE with cache-only retrieval.
             Assert.Equal((1u, 0x80u), calls[0]);
             Assert.Equal(first == 0x80092013u || first == 0x800B010Eu ? 2 : 1, calls.Count);
             if (calls.Count == 2) Assert.Equal((0u, 0x1010u), calls[1]);
-        }
-
-        [Theory]
-        [InlineData(0x80092013u)]
-        [InlineData(0x800B010Eu)]
-        public void AnElevatedCheckNeverTakesTheCacheOnlyRetry(uint first)
-        {
-            int calls = 0;
-            Assert.False(CodeSignature.VerifyTrust((_, _) => ++calls == 1 ? first : 0u, allowOfflineRetry: false));
-            Assert.Equal(1, calls);
         }
 
         [Fact]

@@ -4,7 +4,6 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
-using System.Security.Principal;
 
 namespace KillerShell.Services
 {
@@ -55,51 +54,18 @@ namespace KillerShell.Services
 
         /// <summary>Reads the running exe's Authenticode certificate for display and validates the
         /// signature, including chain revocation. An offline revocation server permits a second
-        /// cache-only integrity and chain check, even elevated, because this is the running exe
-        /// checking itself (see GetOwnImageSigner); other trust failures remain rejected.</summary>
+        /// cache-only integrity and chain check; other trust failures remain rejected.</summary>
         internal static (bool valid, string subject, string thumb) GetSignerInfo()
         {
-            try
-            {
-                var (valid, subject, thumb, _) = GetOwnImageSigner(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty);
-                return (valid, subject, thumb);
-            }
+            try { return GetSignerInfo(Process.GetCurrentProcess().MainModule?.FileName ?? string.Empty); }
             catch { return (false, "(unavailable)", "(none)"); }
         }
 
         internal static (bool valid, string subject, string thumb) GetSignerInfo(string exePath)
         {
-            var (valid, subject, thumb, _, _) = Inspect(exePath);
+            var (valid, subject, thumb, _) = Inspect(exePath);
             return (valid, subject, thumb);
         }
-
-        /// <summary>The install's check of its own running exe. It keeps the cache-only retry when
-        /// the revocation server can't be reached, even elevated: the code checking is already running
-        /// as administrator, so refusing it offline protects nothing and only breaks offline installs
-        /// (winget's validation VMs, air-gapped RMM targets). A revoked certificate still fails, and
-        /// downloaded update files keep the strict elevated rule.</summary>
-        internal static (bool valid, string subject, string thumb, string key) GetOwnImageSigner(string exePath)
-        {
-            var (valid, subject, thumb, _, key) = Inspect(exePath, allowOfflineRetry: true);
-            return (valid, subject, thumb, key);
-        }
-
-        /// <summary>The signature state of <paramref name="exePath"/> with the SHA-256 of the verified
-        /// signer's public key (upper-case hex, empty when there is no signer), read from the same
-        /// WinVerifyTrust state that decided the result.</summary>
-        internal static (bool valid, string subject, string thumb, string key) GetVerifiedSigner(string exePath)
-        {
-            var (valid, subject, thumb, _, key) = Inspect(exePath);
-            return (valid, subject, thumb, key);
-        }
-
-        /// <summary>True when both signatures validate, name the same publisher, and the candidate's
-        /// signing key is one of the pinned publisher keys (<see cref="ReleaseIdentity.IsPublisherKey"/>).
-        /// A certificate that only copies the publisher's name never matches.</summary>
-        internal static bool SamePublisherKey((bool valid, string subject, string key) current,
-            (bool valid, string subject, string key) candidate)
-            => current.valid && candidate.valid && SamePublisher(current.subject, candidate.subject)
-                && ReleaseIdentity.IsPublisherKey(candidate.key);
 
         /// <summary>
         /// Whether <paramref name="candidate"/> may replace the signed exe at
@@ -117,13 +83,11 @@ namespace KillerShell.Services
                 // Keep the current bytes stable while distinguishing an unsigned local image
                 // from a signed image whose verification failed or could not be completed.
                 using var currentImage = new FileStream(current, FileMode.Open, FileAccess.Read, FileShare.Read);
-                // The current copy is the running install checking itself, so it keeps the offline
-                // retry; the candidate is a download and keeps the strict elevated rule.
-                var (currentValid, currentSubject, _, currentPublisher, currentKey) = Inspect(current, allowOfflineRetry: true);
+                var (currentValid, currentSubject, _, currentPublisher) = Inspect(current);
                 if (!currentValid)
                     return currentPublisher.Length == 0 && IsUnsignedImage(currentImage);
-                var (candidateValid, candidateSubject, _, _, candidateKey) = Inspect(candidate);
-                return SamePublisherKey((currentValid, currentSubject, currentKey), (candidateValid, candidateSubject, candidateKey));
+                var (candidateValid, candidateSubject, _, _) = Inspect(candidate);
+                return candidateValid && SamePublisher(currentSubject, candidateSubject);
             }
             catch { return false; }
         }
@@ -196,41 +160,6 @@ namespace KillerShell.Services
             return context == IntPtr.Zero ? null : new X509Certificate2(context);
         }
 
-        // CRYPT_PROVIDER_SGNR up to pChainContext; the marshaler works out the padding per architecture.
-        [StructLayout(LayoutKind.Sequential)]
-        private struct ProviderSigner
-        {
-            public uint cbStruct; public uint verifyAsOfLow; public uint verifyAsOfHigh;
-            public uint csCertChain; public IntPtr pasCertChain; public uint dwSignerType; public IntPtr psSigner;
-            public uint dwError; public uint csCounterSigners; public IntPtr pasCounterSigners; public IntPtr pChainContext;
-        }
-
-        /// <summary>The dwErrorStatus of the chain WinVerifyTrust built for the first signer of the
-        /// verification held in <paramref name="dataPtr"/>, or CERT_TRUST_REVOCATION_STATUS_UNKNOWN
-        /// when that chain can't be read, so an unreadable chain never counts as checked.</summary>
-        private static uint ReadSignerChainErrors(IntPtr dataPtr)
-        {
-            const uint unknown = 0x40;
-            var data = Marshal.PtrToStructure<WINTRUST_DATA>(dataPtr);
-            if (data.hWVTStateData == IntPtr.Zero) return unknown;
-            IntPtr provider = WTHelperProvDataFromStateData(data.hWVTStateData);
-            if (provider == IntPtr.Zero) return unknown;
-            IntPtr signer = WTHelperGetProvSignerFromChain(provider, 0, false, 0);
-            if (signer == IntPtr.Zero) return unknown;
-            int offset = (int)Marshal.OffsetOf<ProviderSigner>(nameof(ProviderSigner.pChainContext));
-            if (Marshal.ReadInt32(signer) < offset + IntPtr.Size) return unknown;
-            IntPtr chain = Marshal.ReadIntPtr(signer, offset);
-            // CERT_CHAIN_CONTEXT: DWORD cbSize, then CERT_TRUST_STATUS { dwErrorStatus, dwInfoStatus }.
-            return chain == IntPtr.Zero ? unknown : (uint)Marshal.ReadInt32(chain, 4);
-        }
-
-        /// <summary>The status the trust decision sees. Windows' default offline-OK policy makes
-        /// WinVerifyTrust return 0 when the revocation server can't be reached; the signer chain still
-        /// carries CERT_TRUST_REVOCATION_STATUS_UNKNOWN or CERT_TRUST_IS_OFFLINE_REVOCATION, and that is
-        /// reported as CRYPT_E_REVOCATION_OFFLINE so an elevated check refuses it.</summary>
-        internal static uint EffectiveStatus(uint status, uint chainErrors) =>
-            status == 0 && (chainErrors & 0x01000040u) != 0 ? 0x80092013u : status;
-
         private static void CloseVerification(IntPtr dataPtr)
         {
             var data = Marshal.PtrToStructure<WINTRUST_DATA>(dataPtr);
@@ -242,12 +171,10 @@ namespace KillerShell.Services
         }
 
         /// <summary><paramref name="afterVerify"/> is a test seam: it runs right after each
-        /// WinVerifyTrust call, before the signer is read from that call's state. <paramref name="allowOfflineRetry"/>
-        /// defaults to whether this process is not elevated.</summary>
-        internal static (bool valid, string subject, string thumb, string publisher, string key) Inspect(string exePath, Action? afterVerify = null,
-            bool? allowOfflineRetry = null)
+        /// WinVerifyTrust call, before the signer is read from that call's state.</summary>
+        internal static (bool valid, string subject, string thumb, string publisher) Inspect(string exePath, Action? afterVerify = null)
         {
-            if (exePath.Length == 0) return (false, "(unavailable)", "(none)", string.Empty, string.Empty);
+            if (exePath.Length == 0) return (false, "(unavailable)", "(none)", string.Empty);
             X509Certificate2? signer = null;
             var pathPtr    = Marshal.StringToHGlobalUni(exePath);
             var fileInfoPtr = Marshal.AllocHGlobal(Marshal.SizeOf<WINTRUST_FILE_INFO>());
@@ -263,7 +190,6 @@ namespace KillerShell.Services
                 // The signer is read from the state of the verification that decides the result (the
                 // last call, which is the cache-only retry after an offline revocation server), and
                 // the state is closed straight after, so nothing re-reads the file by path.
-                bool offlineRetry = allowOfflineRetry ?? !IsElevated();
                 bool valid = VerifyTrust((revocation, flags) =>
                 {
                     Marshal.StructureToPtr(new WINTRUST_DATA
@@ -281,15 +207,10 @@ namespace KillerShell.Services
                         var fresh = ReadVerifiedSigner(dataPtr);
                         signer?.Dispose();
                         signer = fresh;
-                        // Only the whole-chain revocation call is read this way; the cache-only retry
-                        // asked for no revocation check, so its chain is expected to say unknown.
-                        // With the offline retry allowed (the running exe checking itself, as the
-                        // silent install does) Windows' own answer stands, exactly as in 1.6.2.
-                        if (revocation == 1 && !offlineRetry) status = EffectiveStatus(status, ReadSignerChainErrors(dataPtr));
                     }
                     finally { CloseVerification(dataPtr); }
                     return status;
-                }, offlineRetry);
+                });
                 return Describe(valid, signer);
             }
             catch { return Describe(false, signer); }
@@ -302,48 +223,24 @@ namespace KillerShell.Services
             }
         }
 
-        private static (bool valid, string subject, string thumb, string publisher, string key) Describe(bool valid, X509Certificate2? cert)
+        private static (bool valid, string subject, string thumb, string publisher) Describe(bool valid, X509Certificate2? cert)
         {
-            if (cert == null) return (false, "(not signed)", "(none)", string.Empty, string.Empty);
+            if (cert == null) return (false, "(not signed)", "(none)", string.Empty);
             var subj = cert.GetNameInfo(X509NameType.SimpleName, false);
             return (valid,
                 string.IsNullOrEmpty(subj) ? cert.Subject : subj,
                 string.IsNullOrEmpty(cert.Thumbprint) ? "(none)" : cert.Thumbprint,
-                cert.Subject ?? string.Empty,
-                PublicKeyHash(cert));
+                cert.Subject ?? string.Empty);
         }
 
-        // net48 has neither SHA256.HashData nor Convert.ToHexString; same upper-case hex.
-        private static string PublicKeyHash(X509Certificate2 cert)
-        {
-            using var sha = SHA256.Create();
-            return BitConverter.ToString(sha.ComputeHash(cert.GetPublicKey())).Replace("-", "");
-        }
-
-        /// <summary>Whether this process runs with administrator rights. An elevated process never
-        /// accepts a signature whose revocation check could not finish.</summary>
-        internal static bool IsElevated()
-        {
-            try
-            {
-                using var identity = WindowsIdentity.GetCurrent();
-                return new WindowsPrincipal(identity).IsInRole(WindowsBuiltInRole.Administrator);
-            }
-            catch { return true; }
-        }
-
-        internal static bool VerifyTrust(Func<uint, uint, uint> nativeVerify) => VerifyTrust(nativeVerify, !IsElevated());
-
-        internal static bool VerifyTrust(Func<uint, uint, uint> nativeVerify, bool allowOfflineRetry)
+        internal static bool VerifyTrust(Func<uint, uint, uint> nativeVerify)
         {
             uint status = nativeVerify(1, 0x80);
             if (status == 0) return true;
             // Only a revocation server that could not be reached permits an integrity and trusted-chain
             // retry. Windows reports that as CRYPT_E_REVOCATION_OFFLINE or, when its offline-OK policy is
-            // off, CERT_E_REVOCATION_FAILURE. A revoked certificate is never retried, and an elevated
-            // update never retries at all: it waits until revocation can be checked. The install's
-            // check of its own running exe passes true (GetOwnImageSigner).
-            return allowOfflineRetry && (status == 0x80092013 || status == 0x800B010E) && nativeVerify(0, 0x1010) == 0;
+            // off, CERT_E_REVOCATION_FAILURE. A revoked certificate is never retried.
+            return (status == 0x80092013 || status == 0x800B010E) && nativeVerify(0, 0x1010) == 0;
         }
 
         /// <summary>SHA-256 of the running exe as lower-case hex. Slow on a large file, so callers
