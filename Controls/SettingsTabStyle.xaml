@@ -31,8 +31,7 @@
                                     </LinearGradientBrush>
                                 </Border.OpacityMask>
                             </Border>
-                            <!-- The open tab's shadow. The first tab's reaches out above the list of tabs, which would cut it off, so the
-                                 window draws that one itself (AppSettingsDialog.xaml TopTabShade). -->
+                            <!-- The page's shadow runs around the open tab too (AppSettingsDialog.xaml PaneShade). This tells it where the tab is. -->
                             <icons:SettingsTabShade x:Name="Shade" Visibility="Collapsed"/>
                             <!-- The open tab's face: the page's ink and grain, then its outline over them. -->
                             <Grid x:Name="Face" Visibility="Collapsed" IsHitTestVisible="False">
@@ -143,7 +142,7 @@
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                             </MultiTrigger>
                             <Trigger Property="Tag" Value="{x:Null}">
-                                <Setter TargetName="Shade" Property="Visibility" Value="Collapsed"/>
+                                <Setter TargetName="Shade" Property="AtTop" Value="True"/>
                                 <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
                             </Trigger>
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">

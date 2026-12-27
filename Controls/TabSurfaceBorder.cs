@@ -3,7 +3,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using System.Windows.Media.Effects;
 using KillerShell.Services;
 #if NET48 || WINDOWS
 using BorderBase = System.Windows.Controls.Border;
@@ -14,7 +13,7 @@ using BorderBase = KillerFamily.Compat.DrawnBorder;   // Avalonia seals its own 
 namespace KillerShell.Controls
 {
     /// <summary>Joins a selected tab's face to its content as the intervening menu collapses.</summary>
-    public class TabSurfaceBorder : BorderBase
+    public class TabSurfaceBorder : BorderBase, IOpenTab
     {
         public TabSurfaceBorder()
         {
@@ -22,7 +21,20 @@ namespace KillerShell.Controls
             // foot is measured after every layout pass while the tab is shown.
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; MeasureFoot(); };
             Unloaded += (_, _) => LayoutUpdated -= OnLayoutUpdated;
-            TabShade.Follow(this);
+            PaneShade.Follow(this);
+        }
+
+        /// <summary>The open tab and its page are one piece, and the page's shadow (PaneShade) runs around both.</summary>
+        TabFace? IOpenTab.Face
+        {
+            get
+            {
+                CornerRadius r = CornerRadius;
+                double w = RenderSize.Width, h = RenderSize.Height, most = Math.Min(h / 2, w / 4);
+                bool open = Flares(out _, out _) && Background != null && Background is not SolidColorBrush { Color.A: 0 };
+                return !open || !(w > 0) || !(h > 0) ? null : new TabFace(new Point(0, h), new Point(w, h), new Point(0, 0), r.TopLeft, r.TopRight,
+                    FlareLeft ? Math.Min(r.TopLeft, most) : 0, FlareRight ? Math.Min(r.TopRight, most) : 0);
+            }
         }
 
         protected override void OnRender(DrawingContext drawingContext)
@@ -60,13 +72,6 @@ namespace KillerShell.Controls
             bool curves = BorderBrush != null && b.Left > 0 && b.Right > 0;
             double leftStop = curves && FlareLeft && CurveStart(r.TopLeft, fw, fh) is double ls ? ls : outer.Height;
             double rightStop = curves && FlareRight && CurveStart(r.TopRight, fw, fh) is double rs ? rs : outer.Height;
-            // The open tab is the pane's own sheet and casts its shadow onto the strip, down to the pane's line.
-            if (Background != null)
-            {
-                (double landing, double line) = Landing(fh);
-                TabShade.Draw(dc, new Rect(0, 0, fw, landing), landing - line, r.TopLeft, r.TopRight,
-                    leftStop < outer.Height ? landing - leftStop : 0, rightStop < outer.Height ? landing - rightStop : 0, TabShade.ShadowOf(this));
-            }
             if (DividerBrush is Brush edge && BorderBrush is not SolidColorBrush)
             {
                 if (b.Left > 0 && leftStop > r.TopLeft) dc.DrawRectangle(edge, null, new Rect(0, r.TopLeft, b.Left, leftStop - r.TopLeft));
@@ -725,137 +730,10 @@ namespace KillerShell.Controls
         private Blend? _blend;
     }
 
-    /// <summary>
-    /// The shadow an open top tab casts left and right onto its strip: its pane's, going on up the tab. TabSurfaceBorder
-    /// draws it for itself. An app with a tab template of its own puts this first in it, over the tab's whole area, with
-    /// the tab's CornerRadius, and shows it for the open tab. It ends <see cref="Foot"/> above its own foot, where the
-    /// pane's line is, so nothing falls onto the pane. A strip that scrolls has to leave <see cref="Reach"/> units free
-    /// at both ends, or it cuts the shadow of the first and the last tab. A theme without soft shadows (98SE) shows none.
-    /// </summary>
-    public sealed class TabShade : BorderBase
+    /// <summary>What a tab's shadow needs. The page's <see cref="PaneShade"/> draws it.</summary>
+    public static class TabShade
     {
-        /// <summary>How far the shadow reaches.</summary>
-        public const int Reach = 12;
-
-        // The pane's own shadow as the theme has it, so the tab's can never look like another one.
-        private static readonly DependencyProperty ShadowProperty = DependencyProperty.RegisterAttached(
-            "PaneShadow", typeof(object), typeof(TabShade), new PropertyMetadata(null, OnChanged));
-
-        // A Windows contrast theme sets this to 0 and leaves the shadow in place.
-        private static readonly DependencyProperty StrengthProperty = DependencyProperty.RegisterAttached(
-            "Strength", typeof(double), typeof(TabShade), new PropertyMetadata(0.0, OnChanged));
-
-        // Trash Polka. Its tabs have no shadow.
-        private static readonly DependencyProperty MotifProperty = DependencyProperty.RegisterAttached(
-            "Motif", typeof(object), typeof(TabShade), new PropertyMetadata(null, OnChanged));
-
-        private static void OnChanged(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as UIElement)?.InvalidateVisual();
-
-        /// <summary>Has a tab take its shadow from the theme.</summary>
-        internal static void Follow(FrameworkElement tab)
-        {
-            tab.SetResourceReference(ShadowProperty, "PaneShadowEffect");
-            tab.SetResourceReference(StrengthProperty, "PaneShadowOpacity");
-            tab.SetResourceReference(MotifProperty, "ThemeMotif");
-        }
-
-        /// <summary>The shadow a tab casts, or null for none.</summary>
-        internal static DropShadowEffect? ShadowOf(DependencyObject tab)
-        {
-            bool shown = tab.GetValue(StrengthProperty) is double strength && strength > 0 && tab.GetValue(MotifProperty) is not true;
-            return shown ? tab.GetValue(ShadowProperty) as DropShadowEffect : null;
-        }
-
-        /// <summary>How far above the tab's own foot the pane starts.</summary>
-        public double Foot { get; set; } = 1;
-
-        public TabShade()
-        {
-            IsHitTestVisible = false;
-            Follow(this);
-        }
-
-        protected override void OnRender(DrawingContext drawingContext)
-        {
-            var tab = new Rect(RenderSize);
-            Draw(drawingContext, tab, tab.Height - Foot, CornerRadius.TopLeft, CornerRadius.TopRight, 0, 0, ShadowOf(this));
-        }
-
-        /// <summary>
-        /// Lines around the tab's outline, each wider and fainter than the one before, add up to a blurred edge. They follow
-        /// the corners and the curves at the foot, and unlike an effect they leave the tab's text sharp.
-        /// </summary>
-        /// <param name="end">Where the shadow ends, at the pane's line.</param>
-        /// <param name="curveLeft">The radius of the curve at the tab's left foot, 0 for a straight side.</param>
-        internal static void Draw(DrawingContext dc, Rect tab, double end, double left, double right, double curveLeft, double curveRight, DropShadowEffect? shadow)
-        {
-            if (shadow is null ||tab.Width < left + right + 2 || end <= Math.Max(left, right)) return;
-            var outline = new StreamGeometry();
-            using (StreamGeometryContext c = outline.Open())
-            {
-                double foot = tab.Bottom;
-                if (curveLeft > 0)
-                {
-                    c.BeginFigure(new Point(tab.Left, foot - curveLeft), isFilled: false, isClosed: false);
-                    c.ArcTo(new Point(tab.Left - curveLeft, foot), new Size(curveLeft, curveLeft), 0, false, SweepDirection.Clockwise, true, false);
-                }
-                if (curveRight > 0)
-                {
-                    c.BeginFigure(new Point(tab.Right + curveRight, foot), isFilled: false, isClosed: false);
-                    c.ArcTo(new Point(tab.Right, foot - curveRight), new Size(curveRight, curveRight), 0, false, SweepDirection.Clockwise, true, false);
-                }
-                c.BeginFigure(new Point(tab.Left, foot - curveLeft), isFilled: false, isClosed: false);
-                c.LineTo(new Point(tab.Left, tab.Top + left), true, false);
-                if (left > 0) c.ArcTo(new Point(tab.Left + left, tab.Top), new Size(left, left), 0, false, SweepDirection.Clockwise, true, false);
-                c.LineTo(new Point(tab.Right - right, tab.Top), true, false);
-                if (right > 0) c.ArcTo(new Point(tab.Right, tab.Top + right), new Size(right, right), 0, false, SweepDirection.Clockwise, true, false);
-                c.LineTo(new Point(tab.Right, foot - curveRight), true, false);
-            }
-            outline.Freeze();
-
-            // Outside the tab and above the pane only.
-            var strip = new RectangleGeometry(new Rect(tab.Left - 40, tab.Top - 20, tab.Width + 80, end - tab.Top + 20));
-            var sheet = new StreamGeometry();
-            using (StreamGeometryContext c = sheet.Open())
-            {
-                c.BeginFigure(new Point(tab.Left, tab.Bottom + 1), isFilled: true, isClosed: true);
-                c.LineTo(new Point(tab.Left, tab.Top + left), true, false);
-                if (left > 0) c.ArcTo(new Point(tab.Left + left, tab.Top), new Size(left, left), 0, false, SweepDirection.Clockwise, true, false);
-                c.LineTo(new Point(tab.Right - right, tab.Top), true, false);
-                if (right > 0) c.ArcTo(new Point(tab.Right, tab.Top + right), new Size(right, right), 0, false, SweepDirection.Clockwise, true, false);
-                c.LineTo(new Point(tab.Right, tab.Bottom + 1), true, false);
-            }
-            sheet.Freeze();
-            dc.PushClip(new CombinedGeometry(GeometryCombineMode.Exclude, strip, sheet));
-            // Darkest at the foot and gone where the corners begin, so nothing lies above the tab.
-            Color color = shadow.Color;
-            double beyond = 0;   // how dark the wider lines have made it already
-            for (int away = Reach; away >= 1; away--)
-            {
-                double dark = AtFoot * shadow.Opacity * Blurred((away - 0.5) / Spread(shadow.BlurRadius));
-                double alpha = 1 - (1 - dark) / (1 - beyond);
-                beyond = dark;
-                var ink = new LinearGradientBrush { MappingMode = BrushMappingMode.Absolute, StartPoint = GradientPoint.Px(0, tab.Top + Math.Max(left, right)), EndPoint = GradientPoint.Px(0, end) };
-                ink.GradientStops.Add(new GradientStop(Color.FromArgb(0, color.R, color.G, color.B), 0));
-                ink.GradientStops.Add(new GradientStop(Color.FromArgb((byte)Math.Round(255 * alpha), color.R, color.G, color.B), 1));
-                ink.Freeze();
-                dc.DrawGeometry(null, new Pen(ink, 2 * away) { StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round, LineJoin = PenLineJoin.Round }, outline);
-            }
-            dc.Pop();
-        }
-
-        /// <summary>What the tab adds right at its foot. The pane's shadow reaches up over the pane's own edge with nearly half
-        /// its strength there, and the two together are as dark as the pane's shadow beside the pane.</summary>
-        private const double AtFoot = 0.6;
-
-        /// <summary>The standard deviation of an effect's blur.</summary>
-        private static double Spread(double radius) => 0.2887 * radius + 0.5;
-
-        /// <summary>What is left of a blurred edge's darkness this many standard deviations out: half at the edge itself.</summary>
-        private static double Blurred(double away)
-        {
-            double t = 1 / (1 + 0.2316419 * away);
-            return 0.3989423 * Math.Exp(-away * away / 2) * t * (0.3193815 + t * (-0.3565638 + t * (1.7814779 + t * (-1.8212560 + t * 1.3302744))));
-        }
+        /// <summary>How far the shadow reaches. A strip that cuts off what is outside it leaves this much free at both ends.</summary>
+        public const int Reach = PaneShade.Reach;
     }
 }

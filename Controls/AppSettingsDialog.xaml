@@ -288,13 +288,10 @@
                     <!-- The tabs stand down the pane's left side, which tucks a column under them, so the open tab covers
                          the pane's left line. -->
                     <Grid Grid.Row="1" Panel.ZIndex="20" VerticalAlignment="Stretch">
-                        <!-- The first tab's shadow while it is open at the page's top edge (AppSettingsDialog.Sidebar.cs JoinTop). -->
-                        <icons:SettingsTabShade x:Name="TopTabShade" AtTop="True" VerticalAlignment="Top" Visibility="Collapsed"/>
                         <!-- Filled from Tools/SettingsMap.cs by AppSettingsDialog.Sidebar.cs. Each tab's Tag is what is above it: a tab
                              drops this one's divider while it is open, and a heading keeps it. The tabs get two pixels lower in a low
                              window, and from there they scroll and fade, with no bar. The first tab starts at the page's top edge.
-                             The room under the last is for its curve when it is open. The list begins 8 before its tabs, or it
-                             would cut off the open tab's shadow. -->
+                             The room under the last is for its curve when it is open. -->
                         <ScrollViewer x:Name="TabsScroll" Margin="-8,0,0,0" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled" Focusable="False">
                             <StackPanel x:Name="SettingsTabs" Orientation="Vertical" VerticalAlignment="Top" MinWidth="180" Margin="8,0,0,8"/>
                         </ScrollViewer>
@@ -302,7 +299,7 @@
                     <!-- Shown on 98SE alone, for the pane's triggers. -->
                     <Border x:Name="RetroPane" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
 
-                    <!-- The page's shadow, as dark at the top of its side as further down. -->
+                    <!-- The shadow of the page and its open tab, one around both. -->
                     <icons:PaneShade Grid.Row="1" Grid.Column="1" Margin="{Binding Margin, ElementName=SettingsPane}" Corners="{Binding CornerRadius, ElementName=SettingsPane}"/>
                     <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentPaneBrush}"
                                          BorderBrush="{DynamicResource PaneEdgeBrush}">
