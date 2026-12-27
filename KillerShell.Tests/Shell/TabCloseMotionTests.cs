@@ -31,7 +31,7 @@ public static class TabCloseMotionScenario
         it.Settle(300);
         var chip = (UIElement)pane.TabStrip.ItemContainerGenerator.ContainerFromItem(open);
         Close(open);
-        chip.BeginAnimation(UIElement.OpacityProperty, null);
+        FadeLoss.Lose(chip);   // WindowCloseMotionTests.cs
         it.Settle(600);
         Assert.DoesNotContain(open, pane.Tabs);
         Assert.Equal(3, pane.Tabs.Count);

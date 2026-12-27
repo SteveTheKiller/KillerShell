@@ -195,7 +195,7 @@ namespace KillerShell.Shell
         // skips the dialog - and note "stay" only suppresses the ESC path; the close
         // button is already an explicit quit, so it always closes. The final close
         // fades the window out first (at the time everything fades, Anim.cs).
-        private bool _fadeOutDone;
+        private bool _fadeOutBegun;
 
         protected override void OnClosing(System.ComponentModel.CancelEventArgs e)
         {
@@ -226,12 +226,11 @@ namespace KillerShell.Shell
             }
 
             // Stage 2: fade the window out once, then really close.
-            if (!_fadeOutDone)
+            if (!_fadeOutBegun)
             {
                 // The next window opens here (WindowBounds.cs). Not from an admin window or a
                 // handed-off program's, which may be widened or maximized for that one job.
                 if (!IsElevated && !IsConsoleWindow) SaveWindowBounds();
-                e.Cancel        = true;
                 _closeConfirmed = true;   // never re-prompt after the fade starts
                 IsEnabled = false;       // no edits after discard approval while the fade runs
 
@@ -244,17 +243,10 @@ namespace KillerShell.Shell
                 ShutdownAllPerformanceMonitors();// PerformanceTabs.cs
                 ShutdownAllRegistryEditors();    // RegistryEditorTabs.cs
                 ShutdownAllStorageAnalyzers();   // StorageTabs.cs
-                var fade = new System.Windows.Media.Animation.DoubleAnimation(0, Anim.Length())
-                {
-                    EasingFunction = new System.Windows.Media.Animation.QuadraticEase
-                        { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
-                };
-                fade.Completed += (_, _) => { _fadeOutDone = true; Close(); };
-                BeginAnimation(OpacityProperty, fade);
-                base.OnClosing(e);
-                return;
             }
 
+            // This close is held while the kit's fade runs, which then closes the window itself. With animations off it goes ahead.
+            if (Anim.FadeOutAndClose(this, ref _fadeOutBegun)) e.Cancel = true;
             base.OnClosing(e);
         }
 
