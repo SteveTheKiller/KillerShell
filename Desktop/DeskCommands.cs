@@ -211,7 +211,7 @@ namespace KillerShell.Desktop
             if (files.Any(FileOps.IsWhole)) { Say(desk, "Str_Status_OpFailed"); return; }
             if (forever)
             {
-                if (!Agreed(desk, Text("Str_Dlg_DeleteMsg"), files, out _)) return;
+                if (!Agreed(desk, Text("Str_Dlg_DeleteMsg"), files, out _, careful: true)) return;
                 FileOpResult deleted;
                 using (Working()) deleted = FileOpDialog.Delete(desk, files);
                 Report(desk, deleted);

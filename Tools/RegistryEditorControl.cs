@@ -1071,7 +1071,7 @@ namespace KillerShell.Tools
             string msg = string.Format(MainWindow.LocStatic("Str_Dlg_RegDeleteKeyMsg"), node.Name);
             var dlg = new ConfirmDialog(msg, node.FullPath, MainWindow.LocStatic("Str_Menu_RegDelete"))
                 { Owner = Window.GetWindow(this) };
-            dlg.Destructive();
+            dlg.DefaultToCancel();   // there is no undo behind this one
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 
@@ -1186,7 +1186,7 @@ namespace KillerShell.Tools
             string msg = string.Format(MainWindow.LocStatic("Str_Dlg_RegDeleteValueMsg"), row.DisplayName);
             var dlg = new ConfirmDialog(msg, node.FullPath, MainWindow.LocStatic("Str_Menu_RegDelete"))
                 { Owner = Window.GetWindow(this) };
-            dlg.Destructive();
+            dlg.DefaultToCancel();   // there is no undo behind this one
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 

@@ -209,7 +209,7 @@ namespace KillerShell.Shell
         {
             var dlg = new ConfirmDialog(Loc("Str_Dlg_ClearDataMsg"), "",
                                         Loc("Str_About_ClearData")) { Owner = (Window?)_appSettings ?? this };
-            dlg.Destructive();
+            dlg.DefaultToCancel();
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 

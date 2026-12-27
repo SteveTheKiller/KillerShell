@@ -99,6 +99,34 @@ namespace KillerShell.Tests
             Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
         }
 
+        // Enter answers a red yes only where it can be taken back: a folder in the Recycle Bin is restored, and an uninstalled
+        // app is installed again. Every other question that destroys something answers Enter with Cancel.
+        [Fact]
+        public void EnterNeverAnswersAYesWithNoWayBack()
+        {
+            var may = new[] { ("App.xaml.cs", "Str_Dlg_UninstallConfirm"), ("FileCommands.cs", "ConfirmDialog(fmsg"), ("DeskCommands.cs", "Text(confirm)") };
+            var wrong = new System.Collections.Generic.List<string>();
+            foreach (string folder in new[] { "", "Shell", "Controls", "Tools", "Desktop", "Terminal", "Services", "Features" })
+            {
+                var deep = folder.Length == 0 ? SearchOption.TopDirectoryOnly : SearchOption.AllDirectories;
+                foreach (string path in Directory.GetFiles(Path.Combine(Root(), folder), "*.cs", deep))
+                {
+                    string code = File.ReadAllText(path), file = Path.GetFileName(path);
+                    foreach (Match call in Regex.Matches(code, @"\w+\.Destructive\(\)"))
+                    {
+                        string question = code.Substring(0, call.Index);
+                        question = question.Substring(question.LastIndexOf("new ConfirmDialog(", StringComparison.Ordinal));
+                        if (!may.Any(one => one.Item1 == file && question.Contains(one.Item2))) wrong.Add(file + ": " + question.Split('\n')[0].Trim());
+                    }
+                }
+            }
+            // The desktop asks both kinds through one method, and what goes for good says so.
+            Match forGood = Regex.Match(Read("Desktop", "DeskCommands.cs"), @"Agreed\(desk, Text\(""Str_Dlg_DeleteMsg""\)[^;]*;");
+            Assert.True(forGood.Success);
+            if (!forGood.Value.Contains("careful: true")) wrong.Add("DeskCommands.cs: deleting for good");
+            Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+        }
+
         // The accent fills one button of a dialog, the one Enter presses. A destructive action beside it is an outline in red,
         // and anything else is the gray SurfaceButton. The X-chip DangerButton is for tab and filter chips, never a dialog answer.
         [Fact]

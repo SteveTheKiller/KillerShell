@@ -174,7 +174,7 @@ namespace KillerShell.Shell
                 string.Format(Loc("Str_Dlg_ArchiveDeleteMsg"), entries.Count.ToString("N0")),
                 string.Join(Environment.NewLine, entries.Take(8)),
                 Loc("Str_Btn_Delete")) { Owner = this };
-            dlg.Destructive();
+            dlg.DefaultToCancel();   // there is no undo behind this one
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 

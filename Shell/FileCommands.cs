@@ -228,7 +228,7 @@ namespace KillerShell.Shell
                 string msg = string.Format(Loc("Str_Dlg_DeleteMsg"), paths.Count.ToString("N0"));
                 var dlg = new ConfirmDialog(msg, Services.VisibleName.PathList(paths, 8),
                                             Loc("Str_Btn_Delete")) { Owner = this };
-                dlg.Destructive();
+                dlg.DefaultToCancel();   // there is no undo behind this one
                 dlg.ShowDialog();
                 if (!dlg.Confirmed) return;
 

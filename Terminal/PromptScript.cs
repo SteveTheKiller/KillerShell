@@ -196,7 +196,7 @@ namespace KillerShell.Shell
         {
             var dlg = new ConfirmDialog(Loc("Str_Dlg_ResetPromptMsg"), PromptPath(kind),
                                         Loc("Str_Btn_Reset")) { Owner = this };
-            dlg.Destructive();
+            dlg.DefaultToCancel();
             dlg.ShowDialog();
             if (!dlg.Confirmed) return;
 
