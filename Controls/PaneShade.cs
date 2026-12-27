@@ -26,10 +26,6 @@ namespace KillerShell.Controls
         private static readonly DependencyProperty ShadowProperty = DependencyProperty.Register(
             "Shadow", typeof(object), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
 
-        // The window's own surface, which the shadow falls onto.
-        private static readonly DependencyProperty StripProperty = DependencyProperty.Register(
-            "Strip", typeof(Brush), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
-
         // A Windows contrast theme sets this to 0 and leaves the effect in place.
         private static readonly DependencyProperty StrengthProperty = DependencyProperty.Register(
             "Strength", typeof(double), typeof(PaneShade), new PropertyMetadata(0.0, OnChanged));
@@ -38,19 +34,21 @@ namespace KillerShell.Controls
         private static readonly DependencyProperty MotifProperty = DependencyProperty.Register(
             "Motif", typeof(object), typeof(PaneShade), new PropertyMetadata(null, OnChanged));
 
-        private readonly Grid _upper = new(), _lower = new();
-        private readonly Border _even = Caster(), _falling = Caster();
+        private readonly Grid _upper = new(), _side = new(), _lower = new();
+        private readonly Border _even = Caster(), _tall = Caster(), _falling = Caster();
 
         public PaneShade()
         {
             IsHitTestVisible = false;
             _upper.Children.Add(_even);
             _lower.Children.Add(_falling);
+            _tall.Margin = new Thickness(0, -Beyond, 0, 0);
+            _side.Children.Add(_tall);
+            Children.Add(_side);
             Children.Add(_upper);
             Children.Add(_lower);
             SizeChanged += (_, e) => { _size = e.NewSize; Divide(); };
             SetResourceReference(ShadowProperty, "PaneShadowEffect");
-            SetResourceReference(StripProperty, "BackgroundBrush");
             SetResourceReference(StrengthProperty, "PaneShadowOpacity");
             SetResourceReference(MotifProperty, "ThemeMotif");
             Refresh();
@@ -65,7 +63,12 @@ namespace KillerShell.Controls
         private void Divide()
         {
             double width = _size.Width + 2 * Beyond, middle = System.Math.Round(_size.Height / 2);
-            _upper.Clip = new RectangleGeometry(new Rect(-Beyond, -Beyond, width, middle + Beyond));
+            var above = new Rect(-Beyond, -Beyond, width, Beyond);
+            var beside = new Rect(-Beyond, 0, Beyond, middle);
+            var rest = new Rect(0, 0, width - Beyond, middle);
+            _side.Clip = new RectangleGeometry(beside);
+            _upper.Clip = Corners.TopLeft > 0 ? new RectangleGeometry(new Rect(-Beyond, -Beyond, width, middle + Beyond))
+                : new GeometryGroup { FillRule = FillRule.Nonzero, Children = { new RectangleGeometry(above), new RectangleGeometry(rest) } };
             _lower.Clip = Motif ? null : new RectangleGeometry(new Rect(-Beyond, middle, width, _size.Height - middle + Beyond));
         }
 
@@ -74,13 +77,13 @@ namespace KillerShell.Controls
             if (_falling is null) return;   // a value arrived while the parts were still being built
             _even.CornerRadius = _falling.CornerRadius = Corners;
             var shadow = GetValue(StrengthProperty) is double strength && strength > 0 ? GetValue(ShadowProperty) as DropShadowEffect : null;
-            // On a nearly black window it is stronger, as the open tab's is, or it couldn't be seen.
-            double more = Motif ? 1 : TabShade.OnStrip(GetValue(StripProperty) as Brush);
-            double opacity = shadow is null ? 0 : System.Math.Min(1, shadow.Opacity * more);
-            _falling.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = shadow.ShadowDepth, Direction = shadow.Direction, Opacity = opacity };
-            _even.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = 0, Opacity = opacity };
+            _falling.Effect = shadow;
+            _even.Effect = shadow is null ? null : new DropShadowEffect { Color = shadow.Color, BlurRadius = shadow.BlurRadius, ShadowDepth = 0, Opacity = shadow.Opacity };
+            // Beside a square corner the open tab goes on from the pane, so the shadow there starts at its full strength.
+            _tall.Effect = Corners.TopLeft > 0 ? null : _even.Effect;
             _lower.Visibility = shadow is null ? Visibility.Collapsed : Visibility.Visible;
             _upper.Visibility = shadow is null || Motif ? Visibility.Collapsed : Visibility.Visible;
+            _side.Visibility = Corners.TopLeft > 0 ? Visibility.Collapsed : _upper.Visibility;
             Divide();
         }
 

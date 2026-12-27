@@ -106,7 +106,8 @@ public static class ShadedStripEndsScenario
                     it.Window.SwitchToTab(last ? pane.Tabs.Last(tab => tab.IsStripVisible) : pane.Tabs.First(tab => tab.IsStripVisible));
                     it.Settle(200);
                     Rect tab = FullStrip.Tab(pane, last);
-                    int x = last ? (int)Math.Ceiling(tab.Right) + 2 : (int)tab.Left - 3, y = (int)(tab.Top + tab.Height / 2);
+                    // The shadow is darkest at the tab's foot.
+                    int x = last ? (int)Math.Ceiling(tab.Right) + 2 : (int)tab.Left - 3, y = (int)(tab.Bottom - tab.Height / 4);
                     int with = Light(x, y, pane);
                     it.Window.Resources["PaneShadowOpacity"] = 0.0;
                     it.Settle(100);
