@@ -126,8 +126,9 @@
                                             <Border x:Name="cbDark" Margin="{DynamicResource BevelInnerMargin}" BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource BevelDarkThickness}"/>
                                             <Border x:Name="cbInnerLight" Margin="{DynamicResource BevelInnerMargin}" BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="{DynamicResource BevelInnerLightThickness}"/>
                                             <Border x:Name="cbOuterDark" BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
-                                            <TextBlock x:Name="classicChev" Text="{DynamicResource ComboChevGlyph}" FontFamily="{DynamicResource ComboChevFont}" FontSize="8"
-                                                       Foreground="{DynamicResource TextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            <Path x:Name="classicArrow" Data="M 0,0 H 7 V 1 H 6 V 2 H 5 V 3 H 4 V 4 H 3 V 3 H 2 V 2 H 1 V 1 H 0 Z" Width="7" Height="4" Margin="4,0,0,0"
+                                                  Fill="{DynamicResource TextBrush}" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                  UseLayoutRounding="True" SnapsToDevicePixels="True"/>
                                         </Grid>
                                         <TextBlock x:Name="modernChev" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="8"
                                                    Foreground="{DynamicResource MutedTextBrush}"
@@ -149,7 +150,7 @@
                                             <Setter TargetName="cbOuterDark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                                         </Trigger>
                                         <Trigger Property="IsEnabled" Value="False">
-                                            <Setter TargetName="classicChev" Property="Foreground" Value="{DynamicResource DimTextBrush}"/>
+                                            <Setter TargetName="classicArrow" Property="Fill" Value="{DynamicResource DimTextBrush}"/>
                                             <Setter TargetName="modernChev" Property="Opacity" Value="0.4"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
