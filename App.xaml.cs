@@ -52,6 +52,12 @@ namespace KillerShell
             catch { /* an older framework without the switch: the selection just stays as it was */ }
 
             Services.BundledFonts.KeepInMemory();   // before any text, in every process alike
+
+            // The colors only KillerShell has, with a Windows contrast theme on: an error and the administrator word are
+            // written in the contrast theme's text color, and the bar over an admin tool takes its window color.
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
+                "MenuDangerBrush", "ElevatedTagBrush");
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ToolBarBrush");
         }
 
         internal const string RegKey = @"Software\KillerShell";

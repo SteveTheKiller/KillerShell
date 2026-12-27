@@ -30,6 +30,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
 - A translation file given with `--lang-file` loads even when it has texts KillerShell no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
+- With a Windows contrast theme on, error messages, the bars of tools such as Processes and Registry, and the word that marks an administrator window can be read. They kept the KillerShell theme's colors.
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. In every theme, the last tab keeps its right edge whatever the window's width.
 - The open tab and the page it belongs to have one color where they meet, with the tabs on top or below, in Performance too. The shadow that says there is more to scroll darkened one of them, and now runs only beside the tab.
