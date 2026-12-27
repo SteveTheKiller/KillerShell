@@ -5,7 +5,7 @@
   var chromeEnglish = {"site_ui_theme":"Theme","site_ui_choose_theme":"Choose theme","site_ui_accent":"Accent color","site_ui_close":"Close","site_ui_language":"Language","site_ui_copy":"Copy to clipboard","site_ui_copied":"Copied","site_ui_click":"Click me","site_ui_home":"Home","site_ui_shortcuts":"Shortcut view","site_ui_screenshot":"Screenshot","site_ui_red":"Red","site_ui_orange":"Orange","site_ui_yellow":"Yellow","site_ui_green":"Green","site_ui_teal":"Teal","site_ui_blue":"Blue","site_ui_purple":"Purple","site_ui_magenta":"Magenta","site_ui_expand":"Expand section","site_ui_collapse":"Collapse section","site_ui_family":"Part of","footer_src":"Source on GitHub"};
   chromeEnglish.site_ui_more = 'More';
   chromeEnglish.site_ui_store = 'Get KillerShell from the Microsoft Store';
-  chromeEnglish.index_title = 'A desktop environment for Windows';
+  chromeEnglish.index_title = 'Free and open-source Windows shell';
   function chromeText(key) {
     var lang = root.getAttribute('lang') || 'en';
     if (lang === 'zh-Hant') lang = 'zh';

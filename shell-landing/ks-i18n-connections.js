@@ -1018,7 +1018,6 @@
       hx_146: [["<b>Retur</b>, eller <b>Ctrl+Skift+Retur</b>", "<b>Enter</b>, eller <b>Ctrl+Shift+Enter</b>"]]
     },
     "pl": {
-      app_p1: [["Zainstaluj ją albo", "Zainstaluj je albo"]],
       t_admin_p6: [["używają powrprof, który może zmieniać konto standardowe", "używają powrprof i może je zmieniać także konto standardowe"]]
     },
     "sl": {
@@ -1026,16 +1025,16 @@
       hx_116: [["KillerShell riše lastne ikone. Posebne mape imajo prepoznavne podobe:", "KillerShell riše lastne ikone in si jih ne izposoja od lupine Windows. Mape imajo svojo podobo, tiste s posebnim pomenom pa so narisane kot to, kar so, in ne kot splošna mapa:"]]
     },
     "ru": {
-      app_p1: [["<b>KillerShell</b> - это среда рабочего стола", "<b>KillerShell</b> представляет собой среду рабочего стола"]],
+      app_p1: [["<b>KillerShell</b> - это оболочка", "<b>KillerShell</b> представляет собой оболочку"]],
       hx_116: [["он тоже есть - оболочка,", "он тоже есть: оболочка,"], ["Редактор реестра - и дерево", "Редактор реестра. Дерево"], ["разрешаются через одно и то же место, поэтому ни у чего не оказывается значка, отличного от соседского", "берут значки из одного места, поэтому у соседних элементов они всегда одинаковые"]]
     },
     "uk": {
       h_win_p1: [["у розділі «Програми за замовчуванням»", "у розділі «Типові програми»"]],
-      app_p1: [["<b>KillerShell</b> - це середовище робочого столу", "<b>KillerShell</b> є середовищем робочого стола"]],
+      app_p1: [["<b>KillerShell</b> - це оболонка", "<b>KillerShell</b> є оболонкою"]],
       hx_116: [["теж має піктограму - оболонка, адмінська оболонка, оболонка, що завершилася,", "теж має піктограму: оболонка, оболонка адміністратора, оболонка, що завершилася,"], ["Редактор реєстру - а дерево", "Редактор реєстру. Дерево"]]
     },
     "kk": {
-      app_p1: [["<b>KillerShell</b> - бір дербес", "<b>KillerShell</b> бір дербес"], ["жұмыс үстелі ортасы: оның", "жұмыс үстелі ортасы болып табылады: оның"]],
+      app_p1: [["<b>KillerShell</b> - бір дербес", "<b>KillerShell</b> бір дербес"], ["қабықша: оның", "қабықша болып табылады: оның"]],
       hx_116: [["өз таңбашасы бар - қабықша,", "өз таңбашасы бар: қабықша,"], ["құжат, Processes,", "құжат, Процестер,"], ["Тізілім өңдегіші - әрі ағаш", "Тізілім өңдегіші. Ағаш"]]
     },
     "bn": {
