@@ -6,8 +6,46 @@ using System.Threading;
 
 namespace KillerShell.Services
 {
+    /// <summary>What Windows says about its graphics adapters at one moment, by the LUID the GPU counters carry.</summary>
+    /// <param name="names">The graphics cards and their names.</param>
+    /// <param name="noCardLuids">Adapters that are no graphics card, such as a software renderer or a virtual display.</param>
+    /// <param name="unnamedCards">Graphics cards it was asked about that have no name in the list.</param>
+    internal sealed class GpuAdapterList(IReadOnlyDictionary<string, string> names, IReadOnlyCollection<string> noCardLuids,
+        IReadOnlyCollection<string> unnamedCards)
+    {
+        internal IReadOnlyDictionary<string, string> Names { get; } = names;
+        internal IReadOnlyCollection<string> NoCardLuids { get; } = noCardLuids;
+        internal IReadOnlyCollection<string> UnnamedCards { get; } = unnamedCards;
+    }
+
     internal static class PerformanceGpuAdapterService
     {
+        /// <summary>Reads the adapters again and looks for the ones <paramref name="luids"/> names, which counters carry and
+        /// the page doesn't know. One that Windows no longer has is in none of the lists.</summary>
+        internal static GpuAdapterList LookUp(IReadOnlyCollection<string> luids, CancellationToken cancellationToken)
+        {
+            var (names, others) = ReadAdapters(cancellationToken);
+            var noCard = new HashSet<string>(others, StringComparer.OrdinalIgnoreCase);
+            var unnamed = new List<string>();
+            foreach (string luid in luids)
+            {
+                if (names.ContainsKey(luid) || noCard.Contains(luid)) continue;
+                string[] parts = luid.Split('_');   // 0x00000003_0xdb4b06e6
+                if (parts.Length != 2 || !Hex(parts[0], out uint high) || !Hex(parts[1], out uint low)) continue;
+                if (AdapterType(low, unchecked((int)high)) is not { } type) continue;
+                if ((type & (IndirectDisplayDevice | SoftwareDevice)) != 0) noCard.Add(luid);
+                else unnamed.Add(luid);
+            }
+            return new GpuAdapterList(names, noCard, unnamed);
+
+            static bool Hex(string text, out uint value)
+            {
+                value = 0;
+                return text.StartsWith("0x", StringComparison.OrdinalIgnoreCase)
+                    && uint.TryParse(text.Substring(2), NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out value);
+            }
+        }
+
         // DXGI returns adapter names and the exact locally unique IDs in GPU counters.
         // Enumeration is read-only and runs on the existing hardware discovery worker.
         // The IDs of what is no graphics card come back apart, so their counters can be left out.
@@ -60,6 +98,9 @@ namespace KillerShell.Services
         // A display with no card of its own: Remote Desktop's, a USB display adapter's or a virtual one. Windows gives it an
         // adapter with its own ID, and DXGI can list it under the name of the card that draws for it.
         private const uint IndirectDisplayDevice = 0x40;
+
+        // A software renderer, by the graphics kernel's own word.
+        private const uint SoftwareDevice = 4;
 
         /// <summary>The adapter's D3DKMT_ADAPTERTYPE, or null when Windows doesn't say.</summary>
         internal static uint? AdapterType(uint luidLow, int luidHigh)

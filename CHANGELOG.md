@@ -22,6 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. It is smaller when there is less in it.
 - In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal reads from right to left with its letters joined, where it came out backward. In Hindi and Bengali those lines are no longer squeezed.
+- In Performance, a graphics card keeps its readings when its driver restarts, as in a driver update. They moved to a card named "Unassigned GPU counters" and the real card stood still.
 - Performance leaves out graphics adapters that Windows marks as virtual displays.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
 - In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.

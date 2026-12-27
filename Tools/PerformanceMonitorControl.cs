@@ -74,6 +74,15 @@ namespace KillerShell.Tools
         private readonly Dictionary<string, MetricTile> _gpuHardwareTiles = new(StringComparer.OrdinalIgnoreCase);
         private IReadOnlyCollection<string> _noCardGpuLuids = [];
 
+        // Windows gives a card a new LUID when its driver starts again, so the adapters are read again when a counter
+        // has one the page doesn't know: at once, and while that explains nothing after 8, 16, 32 and then 64 samples.
+        private readonly HashSet<string> _unnamedGpuLuids = new(StringComparer.OrdinalIgnoreCase);
+        private bool _lookingUpGpus;
+        private int _gpuLookups;
+        private int _gpuLookupCountdown;
+        /// <summary>A starting driver's card can be without a name for a moment, so the third look decides.</summary>
+        private const int LooksBeforeUnassigned = 3;
+
         private bool _countersAvailable;
 
         // GPU Engine / GPU Adapter Memory instances are per-PROCESS, not per-adapter, so unlike
@@ -104,6 +113,7 @@ namespace KillerShell.Tools
         // this so the live RAM percent has something to divide against.
         private double _totalRamGb;
         private readonly Func<CancellationToken, Task<Services.PerformanceHardwareInfo>> _discoverHardware;
+        private readonly Func<IReadOnlyCollection<string>, CancellationToken, Task<Services.GpuAdapterList>> _lookUpGpus;
 
         internal bool IsSampling => _timer.IsEnabled;
 
@@ -143,10 +153,14 @@ namespace KillerShell.Tools
             ArrangePanels();
         }
 
-        internal PerformanceMonitorControl(Func<CancellationToken, Task<Services.PerformanceHardwareInfo>>? discoverHardware = null)
+        internal PerformanceMonitorControl(Func<CancellationToken, Task<Services.PerformanceHardwareInfo>>? discoverHardware = null,
+            Func<IReadOnlyCollection<string>, CancellationToken, Task<Services.GpuAdapterList>>? lookUpGpus = null)
         {
             _discoverHardware = discoverHardware ?? (token => Task.Factory.StartNew(
                 () => Services.PerformanceHardwareService.Gather(token), token,
+                TaskCreationOptions.LongRunning, TaskScheduler.Default));
+            _lookUpGpus = lookUpGpus ?? ((luids, token) => Task.Factory.StartNew(
+                () => Services.PerformanceGpuAdapterService.LookUp(luids, token), token,
                 TaskCreationOptions.LongRunning, TaskScheduler.Default));
             SizeChanged += (_, e) => FitToWidth(e.NewSize.Width);
             RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });   // summary strip
@@ -524,6 +538,8 @@ namespace KillerShell.Tools
             _gpuCounterTiles.Clear();
             _gpuHardwareTiles.Clear();
             _noCardGpuLuids = info.NoCardGpuLuids;
+            _unnamedGpuLuids.Clear();
+            _gpuLookups = _gpuLookupCountdown = 0;
 
             // Local, cheap, no WMI: whether these two counter categories exist at all on this
             // machine, checked once so SampleGpus doesn't have to probe (and possibly throw)
@@ -1206,6 +1222,9 @@ namespace KillerShell.Tools
         {
             var current = new HashSet<string>(allLuids, StringComparer.OrdinalIgnoreCase);
             current.ExceptWith(_noCardGpuLuids);   // Windows' own renderer is no graphics card
+            // With no adapter known at all, every counter shows under its own heading and there is nothing to match.
+            var unknown = _gpuHardwareTiles.Count == 0 ? [] : current.Where(luid => !_gpuHardwareTiles.ContainsKey(luid)).ToList();
+            current.ExceptWith(unknown.Where(luid => !_unnamedGpuLuids.Contains(luid)));
             bool cardsChanged = false;
             foreach (string missing in _gpuCounterTiles.Keys.Where(key => !current.Contains(key)).ToList())
             {
@@ -1218,11 +1237,7 @@ namespace KillerShell.Tools
                     foreach (var value in old.LegendValueBlocks) ShowDash(value);
                 }
                 else
-                {
-                    ForgetReadouts(old);
-                    if (((GpuState)old.State!).Card is { } card) cardsChanged |= RemovePanelCard(card);   // PerformanceMonitorCards.cs
-                    _tiles.Remove(old);
-                }
+                    cardsChanged |= RemoveUnassignedGpu(old);
             }
             foreach (string luid in current.OrderBy(value => value, StringComparer.Ordinal))
             {
@@ -1245,6 +1260,69 @@ namespace KillerShell.Tools
                 ApplyGpuSample(tile, util, ded, shr);
             }
             if (cardsChanged) ArrangePanels();   // PerformanceMonitorCards.cs
+
+            if (unknown.Count == 0) _gpuLookups = _gpuLookupCountdown = 0;
+            else if (!_lookingUpGpus && --_gpuLookupCountdown < 0) LookUpGpus(unknown);
+        }
+
+        private async void LookUpGpus(IReadOnlyCollection<string> unknown)
+        {
+            _lookingUpGpus = true;
+            try
+            {
+                var adapters = await _lookUpGpus(unknown, _lifetimeCts.Token);
+                if (_lifetimeCts.IsCancellationRequested) return;
+                _gpuLookupCountdown = 8 << Math.Min(_gpuLookups, 3);
+                _gpuLookups++;
+                ApplyGpuAdapters(adapters);
+            }
+            catch (OperationCanceledException) { }   // the page closed
+            finally { _lookingUpGpus = false; }
+        }
+
+        /// <summary>Gives each adapter Windows lists now its card. A card whose LUID is gone goes on under the new LUID of
+        /// the adapter with its name, with its graphs and its place.</summary>
+        private void ApplyGpuAdapters(Services.GpuAdapterList adapters)
+        {
+            _noCardGpuLuids = new HashSet<string>(_noCardGpuLuids.Concat(adapters.NoCardLuids), StringComparer.OrdinalIgnoreCase);
+            _unnamedGpuLuids.Clear();
+            if (_gpuLookups >= LooksBeforeUnassigned) _unnamedGpuLuids.UnionWith(adapters.UnnamedCards);
+
+            var listed = new HashSet<string>(adapters.Names.Keys, StringComparer.OrdinalIgnoreCase);
+            bool cardsChanged = false;
+            foreach (var adapter in adapters.Names)
+            {
+                if (_gpuHardwareTiles.ContainsKey(adapter.Key)) continue;
+                if (_gpuCounterTiles.TryGetValue(adapter.Key, out var unassigned))
+                {
+                    _gpuCounterTiles.Remove(adapter.Key);
+                    cardsChanged |= RemoveUnassignedGpu(unassigned);
+                }
+                string? before = _gpuHardwareTiles.Where(t => !listed.Contains(t.Key) && t.Value.Description == adapter.Value)
+                    .OrderBy(t => _gpuTiles.IndexOf(t.Value)).Select(t => t.Key).FirstOrDefault();
+                if (before != null)
+                {
+                    var tile = _gpuHardwareTiles[before];
+                    _gpuHardwareTiles.Remove(before);
+                    _gpuCounterTiles.Remove(before);
+                    _gpuHardwareTiles.Add(adapter.Key, tile);
+                    continue;
+                }
+                var added = BuildGpuTile(adapter.Value, _gpuTiles.Count, liveCounters: true, assigned: true);
+                _tiles.Add(added);
+                _gpuTiles.Add(added);
+                _gpuHardwareTiles.Add(adapter.Key, added);
+                AddPanelCard(BuildGpuPanel(added, UniquePanelId("gpu:" + added.Description)));
+                cardsChanged = true;
+            }
+            if (cardsChanged) ArrangePanels();
+        }
+
+        private bool RemoveUnassignedGpu(MetricTile tile)
+        {
+            ForgetReadouts(tile);
+            _tiles.Remove(tile);
+            return ((GpuState)tile.State!).Card is { } card && RemovePanelCard(card);   // PerformanceMonitorCards.cs
         }
 
         private static string ExtractGpuLuid(string instanceName)
