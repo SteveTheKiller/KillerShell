@@ -127,10 +127,10 @@ public static class MenuIconScenario
         var status = new TrayStatus(SoundState.None, new NetworkState(NetworkKind.Wired, true, ""), new BatteryState(64, false, false, 8100));
         var left = Hide(new BarTray(status), "BatteryCard", [null]);
         Card("battery-left", left);
-        Is("battery left-click", Tile(left, "Power settings"));
+        found.Add("battery left-click drawing " + Drawn(Tile(left, "Power settings")));
         var right = TrayMenus.Battery(null!, status);
         Card("battery-right", right);
-        Is("battery right-click", Tile(right, "Power settings"));
+        found.Add("battery right-click drawing " + Drawn(Tile(right, "Power settings")));
 
         var start = (IReadOnlyList<LauncherTool>)typeof(Launcher).GetMethod("Tools", Hidden)!.Invoke(null, null)!;
         Is("start pcsettings", ((char)start.Single(tool => tool.Id == "pcsettings").Glyph).ToString());
@@ -171,15 +171,15 @@ public static class MenuIconScenario
             "storage opentab E710", "storage opentab says " + NewTab, "storage bytype drawing MapBlocks", "storage color button MapBlocks",
             "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
             "editor drawing NumberedLines",
-            "battery left-click E83F", "battery right-click E83F",
+            "battery left-click drawing Plug", "battery right-click drawing Plug",
             "start pcsettings F259",
             "bluetooth forget E74D",
             "startup none F103", "startup page F103", "startup sidebar F103", "startup search F103",
         ], found);   // one list, so a failure names every place that is off
     }
 
-    private static string? Tile(ContextMenu card, string caption)
-        => CardMenus.Buttons(card).Single(button => AutomationProperties.GetName(button) == caption).Content as string;
+    private static Button Tile(ContextMenu card, string caption)
+        => CardMenus.Buttons(card).Single(button => AutomationProperties.GetName(button) == caption);
 
     /// <summary>The icon of a button that has words beside it.</summary>
     private static string? Symbol(Button button)
