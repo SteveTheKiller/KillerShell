@@ -219,7 +219,7 @@ namespace KillerShell
             {
                 TaskbarIdentity.UseUninstall();
                 int uninstalled = Uninstall(string.Equals(e.Args[0], "/uninstall-silent", StringComparison.OrdinalIgnoreCase), e.Args);
-                if (Services.RemoteConnections.GoWith(uninstalled, e.Args))
+                if (Services.RemoteConnections.GoWith(uninstalled, e.Args, copyStays: UserInstallExists() || MachineInstallExists()))
                 {
                     ForgetConnections();
                     Desktop.ClipboardSwitch.Account.Clear();   // the taskbar has been closed, and wrote its last before that
@@ -989,13 +989,19 @@ namespace KillerShell
                     removed = true;
                     // The child took the package identity from its own account, once this process has finished.
                     Services.PackageIdentity.RemoveAfterExit();
-                    RemoveTerminalClass(machine: false, restoreDefault: true);   // DefaultTerminal.cs
-                    try { FolderOpenerSetting().TurnOff(); } catch { }
-                    // Likewise "Start with Windows": the child removed the Run value from the
-                    // administrator's hive, and this user's still names the deleted exe.
-                    try { KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false); } catch { }
-                    KillerFamily.Deployment.StartupRegistration.Set(Desktop.DesktopSession.RunEntry, false);
+                    // This user's own copy, if there is one, goes on using all of it.
+                    string? stays = UserInstallExists() ? InstallExe : null;
+                    if (stays == null)
+                    {
+                        RemoveTerminalClass(machine: false, restoreDefault: true);   // DefaultTerminal.cs
+                        try { FolderOpenerSetting().TurnOff(); } catch { }
+                    }
+                    else RepointFolderOpener(stays);
+                    // Likewise "Start with Windows": the child saw to the administrator's Run values, and this user's may
+                    // still name the deleted exe.
+                    try { Services.OtherCopy.LeaveStartup(MachineInstallExe, stays); } catch { }
                     Desktop.WindowsTaskbar.PutBackIfNobodyElseWill();
+                    if (taskbarStopped && stays != null) Desktop.DesktopSession.Start(stays);
                 }
                 return child.ExitCode;
             }
@@ -1061,6 +1067,10 @@ namespace KillerShell
 
                 const string uninstallKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\KillerShell";
                 var hive = machine ? Registry.LocalMachine : Registry.CurrentUser;
+                // The other installed copy of this account, which keeps what the two share (Services/OtherCopy.cs).
+                string own = machine ? MachineInstallExe : InstallExe;
+                string? stays = machine ? (UserInstallExists() ? InstallExe : null) : (MachineInstallExists() ? MachineInstallExe : null);
+                bool taskbar = stays != null && Desktop.DesktopSession.IsRunningFrom(own);
                 var metadata = new Services.UninstallMetadata(hive, RegKey, uninstallKey);
                 // The package identity goes with the app, once this process and the one that elevated it have finished (Services/PackageIdentity.cs).
                 using var removal = Services.UninstallRemoval.Begin(machine,
@@ -1075,23 +1085,32 @@ namespace KillerShell
                     catch (DirectoryNotFoundException) { /* The shortcut's parent is already absent. */ }
                     if (Directory.Exists(startMenuDir) && Directory.GetFileSystemEntries(startMenuDir).Length == 0)
                         Directory.Delete(startMenuDir, recursive: false);
-                    try { File.Delete(DesktopLnk); }
-                    catch (DirectoryNotFoundException) { /* The desktop folder is already absent. */ }
+                    // One shortcut for both copies.
+                    if (stays != null && File.Exists(DesktopLnk)) SetDesktopShortcut(true, stays);
+                    else
+                        try { File.Delete(DesktopLnk); }
+                        catch (DirectoryNotFoundException) { /* The desktop folder is already absent. */ }
                     Services.CommandLinePath.UnregisterRequired(targetDir, machine);
-                    if (!KillerFamily.Deployment.StartupRegistration.Set(Services.AppInfo.DisplayName, false)
-                        || !KillerFamily.Deployment.StartupRegistration.Set(Desktop.DesktopSession.RunEntry, false))
-                        throw new UnauthorizedAccessException();
-                    if (!UnregisterAssociations(machine)) throw new UnauthorizedAccessException();
-                    if (machine) UnregisterAssociations(machine: false);
+                    Services.OtherCopy.LeaveStartup(own, stays);
+                    if (!UnregisterAssociations(machine, keepFolderOpener: stays != null)) throw new UnauthorizedAccessException();
+                    if (machine && stays == null) UnregisterAssociations(machine: false);
                     if (machine) TurnOffFolderOpenerForOtherUsers();      // DefaultTerminal.cs
                     // Before RegKey goes: it holds the default terminal pair to put back.
-                    RemoveTerminalClass(machine, restoreDefault: true);    // DefaultTerminal.cs
-                    if (machine) RemoveTerminalClass(machine: false, restoreDefault: false);
+                    RemoveTerminalClass(machine, restoreDefault: stays == null);    // DefaultTerminal.cs
+                    if (machine && stays == null) RemoveTerminalClass(machine: false, restoreDefault: false);
+                    if (stays != null)
+                    {
+                        // As when a second copy is removed for being one too many (RemoveInstallConflict).
+                        if (!machine) RegisterTerminalClass(machine: false, stays);
+                        RepointFolderOpener(stays);
+                    }
                     Desktop.WindowsTaskbar.PutBackIfNobodyElseWill();      // so does how the Windows taskbar was
-                    hive.DeleteSubKeyTree(RegKey, throwOnMissingSubKey: false);
+                    // An account's own settings are never in the machine's key.
+                    Services.OtherCopy.RemoveSettings(hive, RegKey, InstallMarkers, stays: !machine && stays != null);
                     hive.DeleteSubKeyTree(uninstallKey, throwOnMissingSubKey: false);
                     removal.Commit();
                     Services.UpdateTaskSweep.Run();
+                    if (taskbar && stays != null) Desktop.DesktopSession.Start(stays);
                 }
                 catch (Exception failure)
                 {

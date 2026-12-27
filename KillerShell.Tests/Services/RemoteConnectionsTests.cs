@@ -372,7 +372,10 @@ public sealed class RemoteConnectionsTests
     [InlineData(false, 1223, "/uninstall")]
     [InlineData(false, 1618, "/uninstall-silent")]
     public void AnUninstallTakesTheListOfTheAccountThatStartedIt(bool gone, int result, params string[] arguments)
-        => Assert.Equal(gone, RemoteConnections.GoWith(result, arguments));
+    {
+        Assert.Equal(gone, RemoteConnections.GoWith(result, arguments, copyStays: false));
+        Assert.False(RemoteConnections.GoWith(result, arguments, copyStays: true));
+    }
 
     [Fact]
     public void OnlyTheListIsForgotten()

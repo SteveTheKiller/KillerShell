@@ -328,8 +328,8 @@ namespace KillerShell.Services
         //  UNINSTALL
         // ═══════════════════════════════════════════════════════════
         /// <summary>Whether this process should take the list with it after an uninstall. It is the one that the account asked, not the
-        /// elevated copy started by it, which may be an administrator's.</summary>
-        internal static bool GoWith(int result, string[] arguments) => result == 0 && arguments.Length == 1;
+        /// elevated copy started by it, which may be an administrator's. Another installed copy goes on using the list.</summary>
+        internal static bool GoWith(int result, string[] arguments, bool copyStays) => result == 0 && arguments.Length == 1 && !copyStays;
 
         /// <summary>Removes the list of this account. Uninstalling a copy for all users leaves its other settings, and what other
         /// accounts have.</summary>
