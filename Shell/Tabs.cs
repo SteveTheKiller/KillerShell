@@ -1323,21 +1323,9 @@ namespace KillerShell.Shell
 
             t.Cts?.Cancel();   // stop its search; the engine winds down gracefully
 
-            // Fade the tab CHIP out first (when the bar is visible), then remove.
-            var cont = owner.TabStrip.ItemContainerGenerator.ContainerFromItem(t) as FrameworkElement;
-            if (cont != null && owner.Tabs.Count > 1)
-            {
-                cont.IsHitTestVisible = false;   // no clicks on a dying tab
-                var chipFade = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length())
-                {
-                    EasingFunction = new System.Windows.Media.Animation.QuadraticEase
-                        { EasingMode = System.Windows.Media.Animation.EasingMode.EaseOut },
-                };
-                chipFade.Completed += (_, _) => FinishCloseTab(owner, t);
-                cont.BeginAnimation(OpacityProperty, chipFade);
-                return;
-            }
-            FinishCloseTab(owner, t);
+            // The tab itself fades out first, unless it is the pane's only one, whose bar may not be there.
+            if (owner.Tabs.Count > 1) Controls.TabGlide.Close(owner.TabStrip, t, () => FinishCloseTab(owner, t));
+            else FinishCloseTab(owner, t);
         }
 
         private void FinishCloseTab(FilePane owner, SearchTab t)

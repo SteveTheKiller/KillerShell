@@ -3,11 +3,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Animation;
+using System.Windows.Threading;
 
 namespace KillerShell.Controls
 {
@@ -17,6 +19,9 @@ namespace KillerShell.Controls
     /// starts from that spot and slides to its new one. Closing a tab, moving one with the keyboard or a menu and a tab
     /// arriving from elsewhere all go through the list, so this one hook covers them. A new tab fades in. Call
     /// TabGlide.Follow(strip) once, on the ItemsControl that holds the tabs.
+    ///
+    /// A tab the user closes fades out first and leaves the list after that, so the others slide over once it is gone. Wrap
+    /// the removal in TabGlide.Close(strip, item, remove), after every question and save.
     ///
     /// A tab being dragged within its strip is left alone: the drag moves its neighbors itself. The glide's transform
     /// is a group, never a bare TranslateTransform, so an app's drag code that takes over any TranslateTransform it finds
@@ -78,6 +83,53 @@ namespace KillerShell.Controls
             }
         }
 
+        private static readonly ConditionalWeakTable<ItemsControl, HashSet<object>> Closing = new();
+
+        /// <summary>
+        /// Fades the item's tab out, then calls remove, which takes it out of the strip's list. It is called once, whatever
+        /// happens to the tab meanwhile, and at once when animations are off or the tab isn't on screen. The list and the open
+        /// tab can change during the fade, so remove looks both up again. When the item is still there afterwards, because the
+        /// close was called off, its tab comes back. A second close of a tab that is fading does nothing.
+        /// </summary>
+        internal static void Close(ItemsControl strip, object item, Action remove)
+        {
+            var closing = Closing.GetValue(strip, _ => new HashSet<object>());
+            if (closing.Contains(item)) return;
+            if (!Anim.Enabled || !strip.IsVisible || TabOf(strip, item) is not { IsVisible: true } tab) { remove(); return; }
+
+            closing.Add(item);
+            bool clickable = tab.IsHitTestVisible;
+            tab.IsHitTestVisible = false;
+            var length = Anim.Length();
+            tab.BeginAnimation(UIElement.OpacityProperty, new DoubleAnimation(0, length)
+            { EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut } });
+            // A clock of its own: the fade's Completed never comes when another animation takes the fade's place.
+            var end = new DispatcherTimer(DispatcherPriority.Normal) { Interval = length.TimeSpan };
+            end.Tick += (_, _) =>
+            {
+                end.Stop();
+                closing.Remove(item);
+                try { remove(); }
+                finally
+                {
+                    // Also for a tab that is gone, as a list can use it again for another item.
+                    tab.BeginAnimation(UIElement.OpacityProperty, null);
+#if !NET48 && !WINDOWS
+                    tab.ClearValue(UIElement.OpacityProperty);   // there the fade's last value stays on the tab
+#endif
+                    tab.IsHitTestVisible = clickable;
+                }
+            };
+            end.Start();
+        }
+
+        private static UIElement? TabOf(ItemsControl strip, object item)
+#if NET48 || WINDOWS
+            => strip.ItemContainerGenerator.ContainerFromItem(item) as UIElement;
+#else
+            => strip.ContainerFromItem(item);
+#endif
+
         private static bool Dragging(ItemsControl strip)
 #if NET48 || WINDOWS
             => strip.IsMouseCaptureWithin;
@@ -89,11 +141,7 @@ namespace KillerShell.Controls
         {
             var tabs = new List<(object, UIElement)>();
             foreach (var item in strip.Items)
-#if NET48 || WINDOWS
-                if (item != null && strip.ItemContainerGenerator.ContainerFromItem(item) is UIElement tab) tabs.Add((item, tab));
-#else
-                if (item != null && strip.ContainerFromItem(item) is { } tab) tabs.Add((item, tab));
-#endif
+                if (item != null && TabOf(strip, item) is { } tab) tabs.Add((item, tab));
             return tabs;
         }
 
