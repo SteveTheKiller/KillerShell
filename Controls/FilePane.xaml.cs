@@ -42,7 +42,7 @@ namespace KillerShell
             // hooks queue a snap of their own as well, so a pane never keeps a stale position
             // when that notification arrives late or not at all: a hidden pane skips the snap,
             // and showing it again need not run another layout pass.
-            PaneStack.LayoutUpdated += (_, _) => SnapPaneSidesToPixels();
+            PaneStack.LayoutUpdated += (_, _) => { SnapPaneSidesToPixels(); UpdateShadeGap(); };
             PaneStack.SizeChanged += (_, _) => QueueSnap();
             ResultsPane.SizeChanged += (_, _) => QueueSnap();
             PaneStack.IsVisibleChanged += (_, _) => QueueSnap();
@@ -222,25 +222,10 @@ namespace KillerShell
             new PropertyMetadata(false, (d, _) => ((FilePane)d).ApplyBottomTabPeek()));
         public bool HasBottomTabPeek => (bool)GetValue(HasBottomTabPeekProperty);
 
-        // The list has no bottom cue where it meets its tab: the two are one surface, and a shade that ended at the join
-        // or ran on through the tab would give them two colors. The cut-off row in the tab says there is more. Set on the
-        // scroller, not the pane, so the details panel keeps its cue.
-        private ScrollViewer? _cueHiddenOn;
-
         private void ApplyBottomTabPeek()
         {
-            bool on = HasBottomTabPeek;
-            if (_cueHiddenOn != null && (!on || !ReferenceEquals(_cueHiddenOn, _paneScroller)))
-            {
-                _cueHiddenOn.Resources.Remove("ScrollBottomCueBrush");
-                _cueHiddenOn = null;
-            }
-            if (on && _paneScroller != null && _cueHiddenOn == null)
-            {
-                _paneScroller.Resources["ScrollBottomCueBrush"] = Brushes.Transparent;
-                _cueHiddenOn = _paneScroller;
-            }
-            if (!on) return;
+            UpdateShadeGap();   // FilePane.ShadeGap.cs
+            if (!HasBottomTabPeek) return;
             UpdateBottomTabPeek();
             Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded,
                 (Action)UpdateBottomTabPeek);

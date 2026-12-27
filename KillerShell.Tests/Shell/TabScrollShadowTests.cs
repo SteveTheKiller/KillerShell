@@ -214,8 +214,8 @@ public static class TabScrollShadowScenario
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => scroller.VerticalOffset > 60);
 
-        // The list has no cue where it meets its tab.
-        Assert.Same(Brushes.Transparent, scroller.Resources["ScrollBottomCueBrush"]);
+        // The list's cue leaves out its tab.
+        ShellWindowFixture.PumpUntil(() => scroller.Resources.Contains("ScrollBottomCueMask"));
 
         var tabFace = MenuBarTabBlendScenario.TabBorder(pane, pane.Active);
         var peek = PaneRender.FindNamedBorder(tabFace, "tabListPeek")!;
@@ -235,11 +235,11 @@ public static class TabScrollShadowScenario
         Assert.True(brightest > 120, "The cut-off icons must show through the tab's face: brightest " + brightest.ToString("0"));
 
         // Scrolled to the end there is nothing below, so the peek goes and the
-        // list's cue comes back for the next time there is.
+        // gap in the list's cue goes too.
         scroller.ScrollToEnd();
         window.UpdateLayout();
         ShellWindowFixture.PumpUntil(() => !pane.HasBottomTabPeek);
-        Assert.False(scroller.Resources.Contains("ScrollBottomCueBrush"));
+        Assert.False(scroller.Resources.Contains("ScrollBottomCueMask"));
     }
 }
 
