@@ -11,6 +11,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - With KillerShell installed both for you and for everyone, uninstalling one copy keeps what the other uses: your settings, and whether it starts with Windows. They were lost.
+- KillerShell's icon on the desktop stays when a silent install, such as one by WinGet or Chocolatey, updates KillerShell or replaces your own copy with one for everyone. It was deleted.
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes, where on some PCs it stayed behind the desktop until you clicked. When anything else hides, moves or covers it, it puts itself right within a few seconds.
 - A file, folder or terminal opened from Explorer comes up as a tab in the KillerShell window you already have, and the KillerShell icon brings that window forward. Both opened a second window with a copy of all your tabs.
 - A folder stays where you scrolled it when you switch tabs and come back, and when its files change. In a large folder both could leave you thousands of files away.

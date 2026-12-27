@@ -700,7 +700,7 @@ namespace KillerShell
         private static void RemovePerUserInstall()
         {
             bool taskbar = Desktop.DesktopSession.IsRunningFrom(InstallExe);
-            RemoveInstallConflict(machine: false);
+            Services.DesktopIcon.HandOver(DesktopLnk, MachineInstallExe, () => RemoveInstallConflict(machine: false));
             Desktop.DesktopSession.MoveRunEntry(MachineInstallExe);
             if (taskbar) Desktop.DesktopSession.Start(MachineInstallExe);
         }
@@ -778,7 +778,7 @@ namespace KillerShell
                 // per-user install with no prompt. The app never needs admin rights.
                 if (!KillerFamily.Deployment.InstallerExitCodes.IsElevated())
                 {
-                    InstallForCurrentUser(wantDesktop: false);
+                    InstallForCurrentUser(wantDesktop: null);   // nobody was asked about the desktop icon
                     return KillerFamily.Deployment.InstallerExitCodes.Success;
                 }
 
@@ -879,7 +879,7 @@ namespace KillerShell
 
         /// <summary>The per-user install itself, shared by the Install button and a silent install
         /// without admin rights. Failures propagate to the caller.</summary>
-        private static void InstallForCurrentUser(bool wantDesktop)
+        private static void InstallForCurrentUser(bool? wantDesktop)
         {
             Directory.CreateDirectory(InstallDir);
             string src = Process.GetCurrentProcess().MainModule!.FileName;
@@ -917,7 +917,7 @@ namespace KillerShell
             RegisterTerminalClass(machine: false, InstallExe);   // DefaultTerminal.cs
         }
 
-        private static void CreateShortcut(string lnkPath, string targetPath)
+        internal static void CreateShortcut(string lnkPath, string targetPath)
         {
             // Reflection over IDispatch instead of `dynamic` - avoids needing the
             // Microsoft.CSharp runtime binder reference this project doesn't carry.
@@ -939,13 +939,8 @@ namespace KillerShell
             catch { /* best-effort */ }
         }
 
-        private static void SetDesktopShortcut(bool enabled, string targetPath)
-        {
-            if (enabled)
-                CreateShortcut(DesktopLnk, targetPath);
-            else
-                try { if (File.Exists(DesktopLnk)) File.Delete(DesktopLnk); } catch { }
-        }
+        private static void SetDesktopShortcut(bool? wanted, string targetPath)
+            => Services.DesktopIcon.Set(DesktopLnk, wanted, targetPath);
 
         // ============================================================
         // Uninstall
