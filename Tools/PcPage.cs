@@ -246,7 +246,10 @@ namespace KillerShell.Tools
                 FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
             };
             value.SetResourceReference(Control.ForegroundProperty, "TextBrush");
-            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "AccentFillBrush");
+            // As in the kit's DarkTextBox, whose style it doesn't take.
+            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionBrushProperty, "TextSelectionBrush");
+            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionTextBrushProperty, "TextSelectionTextBrush");
+            value.SetResourceReference(System.Windows.Controls.Primitives.TextBoxBase.SelectionOpacityProperty, "TextSelectionOpacity");
             return value;
         }
 
