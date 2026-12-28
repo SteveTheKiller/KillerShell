@@ -39,10 +39,10 @@ namespace KillerShell.Services
             return false;
         }
 
-        /// <summary>Called at startup before any window exists.</summary>
+        /// <summary>Called at startup before anything is drawn.</summary>
         internal static void Apply()
         {
-            RenderOptions.ProcessRenderMode = RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
+            RenderOptions.ProcessRenderMode = DrawingGuard.Again || RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
         }
     }
 }

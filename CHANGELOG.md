@@ -19,7 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - KillerShell's icon on the desktop stays when a silent install, such as one by WinGet or Chocolatey, updates KillerShell or replaces your own copy with one for everyone. It was deleted.
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes, where on some PCs it stayed behind the desktop until you clicked. When anything else hides, moves or covers it, it puts itself right within a few seconds.
 - A file, folder or terminal opened from Explorer comes up as a tab in the KillerShell window you already have, and the KillerShell icon brings that window forward. Both opened a second window with a copy of all your tabs.
-- A folder opened from Explorer or a link reaches your open KillerShell window even when the graphics driver hangs. The launch waited for the driver first, so nothing opened and it kept a processor core busy.
+- A folder opened from Explorer or a link reaches your open KillerShell window even when the graphics driver hangs. With no window open, a start that gets no answer from the driver ends after 10 seconds and tries once more without the graphics card, instead of keeping a processor core busy with nothing to see.
 - A folder stays where you scrolled it when you switch tabs and come back, and when its files change. In a large folder both could leave you thousands of files away.
 - A maximized window that you minimize and then close opens maximized the next time. It opened at its normal size.
 - KillerShell pinned to its own taskbar is one icon that opens, shows its windows and unpins. Since 1.8.2 an older pin stood beside a second KillerShell icon, and unpinning one left the other.

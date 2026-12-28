@@ -46,6 +46,9 @@ namespace KillerShell.Desktop
         /// <summary>Set only while files move (Services/FileJob.cs), and not while a question about them is open.</summary>
         internal static EventWaitHandle Moving() => new(false, EventResetMode.ManualReset, Prefix + "Moving");
 
+        /// <summary>Set once the taskbar has drawn something, so the keeper knows whether one that failed got that far.</summary>
+        internal static EventWaitHandle Drawn() => new(false, EventResetMode.ManualReset, Prefix + "Drawn");
+
         /// <summary>Has the taskbar let go of the clipboard history. Only the taskbar makes it: made by an administrator's
         /// window first, it would keep the taskbar out.</summary>
         internal static EventWaitHandle ClipboardDrop() => new(false, EventResetMode.AutoReset, Prefix + "ClipboardDrop");

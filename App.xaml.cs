@@ -184,11 +184,12 @@ namespace KillerShell
             KillerFamily.Controls.WheelScroll.Register();   // Controls/WheelScroll.cs - the family wheel step
             Services.ScrollTips.Register();     // no tooltip opens while its view scrolls
             ShutdownMode = ShutdownMode.OnExplicitShutdown;
-            AppMainWindow.PublishGrainTile();   // install and uninstall dialogs open before any main window
-
             // The GPU draws unless a remote session or a screen-sharing agent is running, where a
             // hardware-rendered window can come up black (Services/RenderModeService.cs).
             Services.RenderModeService.Apply();
+            // The first drawing, for the install and uninstall dialogs too, which open before any main window. A graphics
+            // driver that hangs in it doesn't hang KillerShell (Services/DrawingGuard.cs).
+            Services.DrawingGuard.Run(() => AppMainWindow.PublishGrainTile(), e.Args);
 
             // Standalone installer dialogs need the saved language before their early return.
             // The kit's LocaleManager persists through the ThemeManager hooks.

@@ -141,6 +141,7 @@ namespace KillerShell.Desktop
             App.ConfigureDialogChrome();
             Controls.DialogChrome.IconUri = new Uri("pack://application:,,,/Resources/ksh-icon.ico");
             Shell.MainWindow.PublishGrainTile();
+            using (var drawn = DesktopSession.Drawn()) drawn.Set();   // the graphics driver answers (DesktopStart.cs)
             LocaleManager.Initialize();
             Controls.ThemeMotif.EnableForAllWindows();
             ThemeManager.Initialize();

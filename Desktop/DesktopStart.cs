@@ -79,10 +79,17 @@ namespace KillerShell.Desktop
                 exit.Reset();
                 using var busy = DesktopSession.Busy();
                 using var moving = DesktopSession.Moving();
+                using var drawn = DesktopSession.Drawn();
+                bool oneBefore = false;
                 BarProcess Start()
                 {
                     moving.Reset();   // left set by a bar that crashed in the middle of a copy
-                    return new BarProcess(image);
+                    // A graphics driver that hangs keeps a bar from drawing at all (Services/DrawingGuard.cs).
+                    bool without = Services.DrawingGuard.BarGoesWithout(oneBefore, drawn.WaitOne(0), PcMemory.IsTight());
+                    if (without) BarLog.Note("the last taskbar never drew anything, so this one draws without the graphics card");
+                    drawn.Reset();
+                    oneBefore = true;
+                    return new BarProcess(image, without);
                 }
                 result = new Keeper(Start, exit, beat, DesktopSession.Failures(),
                     new ImageWatch(image).Replaced, busy: () => busy.WaitOne(0), moving: () => moving.WaitOne(0),
@@ -123,11 +130,13 @@ namespace KillerShell.Desktop
         private readonly Process _process;
         private readonly ProcessLook _look;
 
-        internal BarProcess(string image)
+        internal BarProcess(string image, bool withoutGraphicsCard)
         {
             using var current = Process.GetCurrentProcess();
-            _process = Process.Start(new ProcessStartInfo(image,
-                DesktopSession.BarArgument + " " + current.Id.ToString(CultureInfo.InvariantCulture)) { UseShellExecute = false })
+            var start = new ProcessStartInfo(image,
+                DesktopSession.BarArgument + " " + current.Id.ToString(CultureInfo.InvariantCulture)) { UseShellExecute = false };
+            if (withoutGraphicsCard) start.EnvironmentVariables[Services.DrawingGuard.Variable] = "1";
+            _process = Process.Start(start)
                 ?? throw new InvalidOperationException("The taskbar did not start.");
             Exited = new ProcessHandle(_process);
             _look = new ProcessLook(_process);
