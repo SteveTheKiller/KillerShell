@@ -23,6 +23,9 @@ public sealed class TitleBarGrowthTests
 {
     [Fact]
     public Task TheTitleBarGrowsAsOnePieceAndNothingCoversItsNeighbor() => RuntimeComponentProcess.Run(nameof(TitleBarGrowthScenario), 600000);
+
+    [Fact]
+    public Task TheTabsMakeUpTheirMindAtEveryWidth() => RuntimeComponentProcess.Run(nameof(TitleBarSettlesScenario), 240000);
 }
 
 public static class TitleBarGrowthScenario
@@ -72,11 +75,44 @@ public static class TitleBarGrowthScenario
                         if (theme == Theme.SE98 && it.Place(parts[name]).Bottom > page.Top + 0.51) missed.Add($"{when}: the page covers {it.Place(parts[name]).Bottom - page.Top:0.##} of the {name}");
                     if (page.Bottom > footer.Top + 0.01) missed.Add($"{when}: the page covers {page.Bottom - footer.Top:0.##} of the footer");
                     if (page.Bottom < footer.Top - 1) missed.Add($"{when}: the page ends {footer.Top - page.Bottom:0.##} over the footer");
+                    if (theme == Theme.SE98)
+                    {
+                        // The buttons fill the blue above the page, which starts 26 units down, with 2 over and under them.
+                        double blue = Math.Ceiling(26 * scale - 0.01), edge = Math.Floor(2 * scale + 0.5);
+                        foreach (var button in new[] { it.Named("MinimizeBtn"), it.Named("MaximizeBtn"), it.Named("CloseBtn"), it.Named("SearchPanelBtn"), it.Window.Pane.NewTabBtn })
+                        {
+                            Rect at = it.Place(button), want = new(at.X, bar.Top + edge, blue - edge, blue - 2 * edge);
+                            if (Math.Abs(at.Top - want.Top) > 0.05 || Math.Abs(at.Height - want.Height) > 0.05 || Math.Abs(at.Width - want.Width) > 0.05)
+                                missed.Add($"{when}: {button.Name} is {at.Width:0.##} x {at.Height:0.##} at {at.Top:0.##}, want {want.Width} x {want.Height} at {want.Top:0.##}");
+                        }
+                    }
                     if (Plus(it, 11 * scale) is { } wrong) missed.Add($"{when}: the plus {wrong}");
                 }
             }
         }
         Assert.True(missed.Count == 0, missed.Count + " faults" + Environment.NewLine + string.Join(Environment.NewLine, missed));
+    }
+
+    /// <summary>98SE's buttons are smaller without tabs beside them, which leaves the tabs more room. They still have to make up
+    /// their mind at every width.</summary>
+    public static void Settles()
+    {
+        using var it = new StagedWindow(new Size(1600, 900));
+        it.Use(Theme.SE98);
+        var states = new List<bool>();
+        for (int width = 400; width <= 560; width += 4)
+        {
+            it.Resize(new Size(width, 700));
+            bool up = it.Window.TabsInTitleBar;
+            states.Add(up);
+            for (int again = 0; again < 4; again++)
+            {
+                it.Settle();
+                Assert.True(up == it.Window.TabsInTitleBar, $"{width}: the tabs jump in and out of the title bar");
+            }
+        }
+        Assert.Contains(true, states);
+        Assert.Contains(false, states);
     }
 
     /// <summary>What is wrong with the drawn plus, or nothing: both strokes run through the middle, from end to end.</summary>
@@ -101,6 +137,11 @@ public static class TitleBarGrowthScenario
         // Two arms and a stroke, all in whole pixels, so it can be up to two pixels smaller than its room.
         return Math.Abs(across - size) <= 2 && across == down ? null : $"is {across} wide and {down} tall, want {size:0.##}";
     }
+}
+
+public static class TitleBarSettlesScenario
+{
+    public static void Run() => TitleBarGrowthScenario.Settles();
 }
 
 /// <summary>The main window, maximized, with three folder tabs and its content told that it is on show, so the tabs go up
@@ -144,6 +185,14 @@ internal sealed class StagedWindow : IDisposable
         Window.ApplyAppScale(percent / 100.0);
         _it.Settle(200);
     }
+
+    internal void Resize(Size room)
+    {
+        _it.Room = room;
+        Settle();
+    }
+
+    internal void Settle() => _it.Settle(100);
 
     internal BitmapSource Picture()
     {

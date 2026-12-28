@@ -157,7 +157,7 @@ namespace KillerShell.Shell
             // past the chevron, as a green stripe up the far right with nothing under it.
             bool chevron = Pane.TabOverflowBtn.Visibility == Visibility.Visible;
             bool hostFillsBand = Pane.TabStripHost.Width >=
-                Math.Max(0, Pane.TabBar.ActualWidth - (chevron ? TabChevronWidth : 0)) - 0.5;
+                Math.Max(0, Pane.TabBar.ActualWidth - (chevron ? ChevronRoom(Pane) : 0)) - 0.5;
 
             var strip = _tabs.Where(t => t.IsStripVisible).ToList();
             foreach (var t in _tabs)
@@ -467,6 +467,9 @@ namespace KillerShell.Shell
         /// <summary>What the chevron takes out of the band while it is showing.</summary>
         private const double TabChevronWidth = 26;
 
+        // A little more in 98SE's title bar, where it is as large as the window's buttons (TitleTabs.cs).
+        private static double ChevronRoom(FilePane p) => p.TabOverflowBtn.Width + p.TabOverflowBtn.Margin.Left + p.TabOverflowBtn.Margin.Right;
+
         /// <summary>
         /// Decide which of <paramref name="p"/>'s tabs are in the strip at its current width, and
         /// show or hide the chevron. Called from UpdateTabBarInPane, before anything reads which
@@ -502,17 +505,18 @@ namespace KillerShell.Shell
             // Two passes, because the chevron's width changes the answer that decides whether
             // there is a chevron. Asked without it first: if everything fits there is none, and
             // the whole band belongs to the strip.
+            double chevronRoom = ChevronRoom(p);
             int cap = (int)(avail / TabFloorWidth);
             bool overflow = cap < n;
             if (overflow)
             {
-                cap = Math.Max(1, (int)((avail - TabChevronWidth) / TabFloorWidth));
+                cap = Math.Max(1, (int)((avail - chevronRoom) / TabFloorWidth));
                 if (cap >= n) overflow = false;
             }
 
             p.TabOverflowBtn.Visibility = overflow ? Visibility.Visible : Visibility.Collapsed;
 
-            double stripAvail = Math.Max(0, avail - (overflow ? TabChevronWidth : 0));
+            double stripAvail = Math.Max(0, avail - (overflow ? chevronRoom : 0));
             int visibleCount = overflow ? cap : n;
             // Whole pixels for every tab. A tab with a long title rounds half a pixel up to a whole one, and four of
             // those run past the end of the strip, where the last one loses its right edge.

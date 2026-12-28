@@ -97,7 +97,7 @@ namespace KillerShell.Shell
 
             // In RootGrid's own space, which a right-to-left language mirrors along with everything in it.
             double free = TitleLogoPanel.TranslatePoint(new Point(TitleLogoPanel.ActualWidth, 0), RootGrid).X + TitleTabsGap * _appScale;
-            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - TitleTabsGap * _appScale;
+            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - (TitleTabsGap + ClassicButtonsGrowth()) * _appScale;
             double least = TabFloorWidth + TabChevronWidth + NewTabRoom;
             const double area = 10000;
             foreach (var pair in PaneHost.Tree.Arrange(new Rect(0, 0, area, area), _ => default, PaneTiles.Gap).Panes)
@@ -134,8 +134,47 @@ namespace KillerShell.Shell
         {
             if (button.TryFindResource(raised ? "ChromeButton" : plain) is not Style style || ReferenceEquals(button.Style, style)) return;
             button.Style = style;
-            button.Width = raised ? 20 : 22;
-            button.Height = raised ? 18 : 20;
+            if (raised) return;   // SizeStripButtons
+            button.Width = 22;
+            button.Height = 20;
+            button.Margin = new Thickness(2, 4, 2, 3);
+            button.VerticalAlignment = VerticalAlignment.Center;
+        }
+
+        /// <summary>98SE's title bar around tabs in a band this tall, without the tabs' feet, which stand on the page.</summary>
+        private static double ClassicCaption(double band) =>
+            KillerFamily.Windowing.TitleTabs.ClassicBar(band - KillerFamily.Windowing.TitleTabs.Clear);
+
+        /// <summary>In 98SE's title bar the buttons beside the tabs are as large as the window's, and in line with them.</summary>
+        /// <param name="row">The title bar's height in the window.</param>
+        private void SizeStripButtons(double row)
+        {
+            if (!FlatChrome || _titleTabsRise <= 0) return;
+            if (TitleBarParts.TryFindResource("CaptionButtonWidth") is not double width || TitleBarParts.TryFindResource("CaptionButtonHeight") is not double height) return;
+            // The strips stand on the foot of the row, which can be a fraction of a pixel taller than they are.
+            var place = new Thickness(2, (TitleBarParts.Height - height) / 2 - (row / _appScale - _titleTabsRise), 2, 0);
+            var panes = _titleTabs.Keys.ToList();
+            var resized = panes.FirstOrDefault(pane => pane.NewTabBtn.Width != width);
+            foreach (var pane in panes)
+                foreach (var button in new[] { pane.NewTabBtn, pane.TabOverflowBtn })
+                {
+                    button.Width = width;
+                    button.Height = height;
+                    button.Margin = place;
+                    button.VerticalAlignment = VerticalAlignment.Top;
+                }
+            if (resized is not null) TabBarResized(resized);   // Tabs.cs, every pane at once
+        }
+
+        /// <summary>How much wider the window's buttons get once 98SE's tabs are up between them. Counting it before they go up
+        /// keeps the tabs from going up, losing that room and coming down again without end.</summary>
+        private double ClassicButtonsGrowth()
+        {
+            if (!FlatChrome || TabsInTitleBar || TryFindResource("TabBandHeight") is not double band
+                || TitleBarParts.TryFindResource("CaptionButtonWidth") is not double now) return 0;
+            double pixels = _appScale * System.Windows.Media.VisualTreeHelper.GetDpi(this).DpiScaleY;
+            double wide = KillerFamily.Windowing.TitleTabs.ClassicButton(Math.Ceiling(ClassicCaption(band) * pixels - 0.01) / pixels, pixels).Width;
+            return CaptionPanel.Children.OfType<Button>().Count(button => button.IsVisible) * Math.Max(0, wide - now);
         }
     }
 }

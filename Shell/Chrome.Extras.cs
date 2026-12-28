@@ -108,9 +108,13 @@ namespace KillerShell.Shell
             // The bar and everything in it grows with the app size as one piece (KillerUI TitleBarSize). A strip of tabs in
             // it that is taller gets whole pixels too, never less than it needs.
             double tall = TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0, pixels = VisualTreeHelper.GetDpi(this).DpiScaleY;
-            double h = Math.Max(KillerFamily.Windowing.TitleBarSize.Grow(TitleBarParts, tall, _appScale, Services.ThemeManager.Current == Services.Theme.SE98),
-                Math.Ceiling(TitleTabsHeight * pixels - 0.01) / pixels);   // TitleTabs.cs
-            KeepCaptionButtonsInBar();
+            bool classic = Services.ThemeManager.Current == Services.Theme.SE98, classicTabs = classic && _titleTabsRise > 0;
+            // Around its tabs 98SE's bar ends where the page begins. The tabs' feet run on over that, and so does the row.
+            if (classicTabs) tall = ClassicCaption(_titleTabsRise);
+            double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarParts, tall, _appScale, classic);
+            double h = Math.Max(bar, Math.Ceiling(TitleTabsHeight * pixels - 0.01) / pixels);   // TitleTabs.cs
+            TitleBarParts.VerticalAlignment = classicTabs ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+            TitleBarParts.Height = classicTabs ? bar / _appScale : double.NaN;            KeepCaptionButtonsInBar();
             // Trash Polka pins its ink to the window: a taller bar moves the surfaces under it, so they repaint.
             if (IsLoaded && h != _titleBarHeight) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
             _titleBarHeight = h;
@@ -131,6 +135,7 @@ namespace KillerShell.Shell
             if (chrome != null)
                 chrome.CaptionHeight = Math.Max(0, RootGrid.Margin.Top + WindowFrame.BorderThickness.Top
                     + h * (1 - TitleAway) - chrome.ResizeBorderThickness.Top);
+            SizeStripButtons(h);   // TitleTabs.cs. Last, because it can lay the tabs out again.
         }
 
         [DllImport("dwmapi.dll")]
