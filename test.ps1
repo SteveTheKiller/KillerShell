@@ -4,7 +4,7 @@
 #   .\test.ps1
 #
 # Window tests show real windows and DisposableVm tests belong to a Hyper-V guest, so both stay out
-# of this host run. They run on SN01 or SN02.
+# of this host run. They run on a test machine.
 
 Set-Location -Path $PSScriptRoot
 
