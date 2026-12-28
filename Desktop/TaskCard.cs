@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using KillerFamily.Controls;
+using KillerShell.Services;
 
 namespace KillerShell.Desktop
 {
@@ -17,7 +18,8 @@ namespace KillerShell.Desktop
     internal static class TaskCard
     {
         /// <param name="connect">Opens the connection that is pinned here.</param>
-        internal static ContextMenu Build(BarCard opened, TaskGroup group, ImageSource? icon, Action connect)
+        /// <param name="failed">Says that the program couldn't be started.</param>
+        internal static ContextMenu Build(BarCard opened, TaskGroup group, ImageSource? icon, Action connect, Action? failed = null)
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             var picture = new Controls.PixelImage { Source = icon, Width = 24, Height = 24 };
@@ -27,7 +29,7 @@ namespace KillerShell.Desktop
             CardTile Tile(int glyph, string key, bool enabled, Action run)
                 => new(char.ConvertFromUtf32(glyph), Shell.MainWindow.LocStatic(key), null, run) { Enabled = enabled };
             var open = Tile(0xE78B, group.Windows.Count == 0 ? "Str_Btn_Open" : "Str_Sys_NewWindow", group.App.Known,
-                () => { opened.HandOn(); if (group.Windows.Count == 0 || !StartAnother(group.App)) Start(group.App); });
+                () => { opened.HandOn(); if (group.Windows.Count == 0 || !StartAnother(group.App)) Start(group.App, failed, again: true); });
             // Only a pin has a button without a window.
             bool pinned = group.Windows.Count == 0 || TaskPins.Load(App.GetSetting(TaskPins.Setting)).Any(pin => pin.Id == group.App.Id);
             var pin = Tile(pinned ? 0xE77A : 0xE718, pinned ? "Str_Taskbar_Unpin" : "Str_Taskbar_Pin", group.App.Known,
@@ -66,7 +68,25 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>Starts a program the way the Start menu does, or from its file when it isn't there.</summary>
-        internal static void Start(TaskApp app) => DeskCommands.OffTheBeat(() => WaysToStart(app).Any(way => TryStart(way)));
+        /// <param name="again">Asked for on purpose, so it starts even while one is on its way.</param>
+        internal static void Start(TaskApp app, Action? failed = null, bool again = false)
+            => Starts.Now.Begin(TaskGroups.KeyOf(app), Starts.WindowOf(app), () => Launch(app), failed, again);
+
+        /// <summary>From the KillerShell menu, which knows some programs by another name than the bar does.</summary>
+        internal static void Start(InstalledApp app, Action failed)
+            => Starts.Now.Begin(TaskGroups.KeyOf(app.OnBar), Starts.WindowOf(app.OnBar), () => Launch(new TaskApp(app.Id, app.Name, app.Target)), failed, fromMenu: true);
+
+        private static ShellOpenResult Launch(TaskApp app)
+        {
+            var result = ShellOpenResult.Failed;
+            foreach (string way in WaysToStart(app))
+                if ((result = TryStart(way)) != ShellOpenResult.Failed) break;   // No to Windows' question is an answer
+            return result;
+        }
+
+        /// <summary>The card that says a program couldn't be opened, on the button that was pressed.</summary>
+        internal static ContextMenu NotOpened(string name, CardTile? unpin)
+            => BarConnections.Because(name, "Str_Taskbar_StartFailed", unpin == null ? [] : [unpin]);
 
         /// <param name="own">The button is KillerShell's own.</param>
         internal static TaskPress Clicked(bool own, bool shift, int windows)
@@ -78,7 +98,7 @@ namespace KillerShell.Desktop
         internal static bool StartAnother(TaskApp app)
         {
             if (AnotherWindow(app) is not { } own) return false;
-            DeskCommands.OffTheBeat(() => TryStart(own.File, arguments: own.Arguments));
+            Starts.Now.Begin(TaskGroups.KeyOf(app), Starts.WindowOf(app), () => TryStart(own.File, arguments: own.Arguments), again: true);
             return true;
         }
 
@@ -94,20 +114,22 @@ namespace KillerShell.Desktop
             => BarConnections.NumberIn(app.Id) != null ? [] : app.Path.Length > 0 ? [@"shell:AppsFolder\" + app.Id, app.Path] : [@"shell:AppsFolder\" + app.Id];
 
         /// <summary>Opens a file in the program Windows has for it.</summary>
-        internal static void OpenFile(string file) => DeskCommands.OffTheBeat(() => TryStart(file));
+        internal static void OpenFile(string file, Action failed) => Starts.OpenFile(file, () => TryStart(file), failed, fromMenu: true);
 
         /// <summary>Windows asks before it starts one, and no is an answer.</summary>
-        internal static void StartAsAdministrator(string file) => DeskCommands.OffTheBeat(() => TryStart(file, "runas"));
+        internal static void StartAsAdministrator(TaskApp app, string file, Action failed)
+            => Starts.Now.Begin(TaskGroups.KeyOf(app) + " administrator", Starts.WindowOf(app), () => TryStart(file, "runas"), failed, fromMenu: true);
 
-        private static bool TryStart(string what, string verb = "", string arguments = "")
+        private static ShellOpenResult TryStart(string what, string verb = "", string arguments = "")
         {
             try
             {
                 using var started = Process.Start(new ProcessStartInfo(what, arguments) { UseShellExecute = true, ErrorDialog = false, Verb = verb,
                     WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) });
-                return true;
+                return ShellOpenResult.Opened;
             }
-            catch (Exception error) when (error is Win32Exception or System.IO.FileNotFoundException or InvalidOperationException) { return false; }
+            catch (Win32Exception error) when (error.NativeErrorCode == ShellOpen.ErrorCancelled) { return ShellOpenResult.Declined; }
+            catch (Exception error) when (error is Win32Exception or System.IO.FileNotFoundException or InvalidOperationException) { return ShellOpenResult.Failed; }
         }
     }
 }

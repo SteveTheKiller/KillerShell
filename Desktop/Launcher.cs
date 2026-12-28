@@ -283,6 +283,7 @@ namespace KillerShell.Desktop
         private void ShowTiles()
         {
             _right.Children.Clear();
+            foreach (var gone in _starters.Keys.Where(button => !_rail.Children.Contains(button)).ToList()) _starters.Remove(gone);
             var pins = TaskPins.Load(_saved(LauncherList.PinsSetting))
                 .Select(pin => BarConnections.OfPin(pin, _connections) ?? _apps.Now.FirstOrDefault(app => app.Id == pin.Id)).OfType<InstalledApp>().ToList();
             var family = LauncherList.Family(_apps.Now);
@@ -307,7 +308,7 @@ namespace KillerShell.Desktop
             }
             _right.Children.Add(Heading("KillerShell"));
             LauncherTool[] shown = [.. _tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))];
-            var tools = Grid(shown.Select(tool => Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool)))));
+            var tools = Grid(shown.Select(tool => Starter(Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))), Starts.OwnKey(tool.Arguments))));
             double longest = shown.Max(tool => LongestWord(tool.Name));
             tools.SizeChanged += (_, _) => tools.Columns = tools.ActualWidth / 3 < longest + 10 ? 2 : 3;   // with the tile's own edge
             _right.Children.Add(tools);
@@ -353,9 +354,26 @@ namespace KillerShell.Desktop
             _right.Children.Add(rows);
         }
 
+        // The tiles and rail buttons that start something, each with the name Starts knows it by.
+        private readonly Dictionary<Button, string> _starters = [];
+
+        private Button Starter(Button button, string key)
+        {
+            _starters[button] = key;
+            StartSign.SetIsOn(button, Starts.Now.Has(key));
+            return button;
+        }
+
+        /// <summary>Shows on each of them whether it is starting.</summary>
+        internal void ShowStarts()
+        {
+            foreach (var one in _starters) StartSign.SetIsOn(one.Key, Starts.Now.Has(one.Value));
+        }
+
         private Button AppTile(string id, InstalledApp app)
         {
             var tile = PictureTile(id, app.Name, picture => FindIcon(app, TileIcon, icon => picture.Source = icon), () => Open(new LauncherRow(app.Name, app)));
+            if (app.Connection == null) Starter(tile, TaskGroups.KeyOf(app.OnBar));
             if (app.Connection is { Place.Length: > 0 } to) tile.ToolTip = to.Place;   // a removed one has none
             tile.MouseRightButtonUp += (_, e) => { OpenCard(app, tile, keyboard: false, default); e.Handled = true; };
             tile.PreviewMouseLeftButtonDown += (_, e) => { _pressedApp = app; _dragged = false; _pressedAt = e.GetPosition(this); };
@@ -476,19 +494,20 @@ namespace KillerShell.Desktop
             if (row.App?.Connection is { } to && BarConnections.Open(_saved, _save, to.Id, Handle) is { } why) { Refuse(row.App, why); return; }
             Dismiss(giveBack: false);
             if (row.App?.Connection != null) return;
-            if (row.File.Length > 0) TaskCard.OpenFile(row.File);
+            void NotOpened() => _sources.NotOpened(row.Name);
+            if (row.File.Length > 0) TaskCard.OpenFile(row.File, NotOpened);
             else if (row.Tool?.Id.StartsWith(KillerSearch.Power, StringComparison.Ordinal) == true)
                 Power.Do((PowerAction)Enum.Parse(typeof(PowerAction), row.Tool.Id.Substring(KillerSearch.Power.Length)));
             else if (row.App is { } app)
             {
                 _save(LauncherList.RecentSetting, LauncherList.Remember(_saved(LauncherList.RecentSetting), app.Id));
-                if (asAdministrator && app.IsProgramFile) TaskCard.StartAsAdministrator(app.Target);
-                else TaskCard.Start(new TaskApp(app.Id, app.Name, app.Target));
+                if (asAdministrator && app.IsProgramFile) TaskCard.StartAsAdministrator(app.OnBar, app.Target, NotOpened);
+                else TaskCard.Start(app, NotOpened);
             }
             else if (row.Tool?.Id == "run") ShowRun(row.Tool.Arguments);
             else if (row.Tool?.Id == ClipboardTool) _sources.Clipboard?.Invoke()?.Invoke(_screen, Before);
             else if (row.Tool?.Id == "start") DesktopNative.PressWindowsKey();
-            else if (row.Tool is { } tool) BarMenu.Start("--new-window " + tool.Arguments);
+            else if (row.Tool is { } tool) Starts.OpenOwn(tool.Arguments, fromMenu: true);
         }
 
         /// <summary>The menu stays, and a card on what was pressed says why it didn't open.</summary>

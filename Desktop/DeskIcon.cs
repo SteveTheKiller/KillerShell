@@ -11,7 +11,7 @@ namespace KillerShell.Desktop
     {
         private double _left, _top;
         private CloudState _cloud;
-        private bool _aimed, _blank;
+        private bool _aimed, _blank, _starting;
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -50,6 +50,9 @@ namespace KillerShell.Desktop
 
         /// <summary>True while something that can go into this folder is held over it.</summary>
         public bool IsAimed { get => _aimed; set { if (_aimed != value) { _aimed = value; Tell(nameof(IsAimed)); } } }
+
+        /// <summary>It was opened and has no window yet (Starts.cs).</summary>
+        public bool IsStarting { get => _starting; set { if (_starting != value) { _starting = value; Tell(nameof(IsStarting)); } } }
 
         public CloudState Cloud
         {

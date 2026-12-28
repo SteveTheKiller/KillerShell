@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
+using KillerFamily.Controls;
 using KillerShell.Services;
 
 namespace KillerShell.Desktop
@@ -124,6 +125,7 @@ namespace KillerShell.Desktop
                 else if (before != null && groups[i].Windows[0] is var now && (before.Title != now.Title || before.Redraws != now.Redraws)) AskForIconAgain(button);
                 _previews?.Follow(button, groups[i]);
             }
+            ShowStarts();
             MeasureAgain();   // a pinned program's button changes length when it opens
         }
 
@@ -144,7 +146,7 @@ namespace KillerShell.Desktop
                 if (does == TaskPress.Previews) { Previews().Toggle(button, group, _shape, keyboard: button.IsKeyboardFocused); return; }
                 _previews?.Dismiss();
                 if (does == TaskPress.Another) TaskCard.StartAnother(group.App);
-                else if (does == TaskPress.Start) Start(button);
+                else if (does == TaskPress.Start) Start(button, again: Keyboard.Modifiers == ModifierKeys.Shift);
                 else WindowControl.Click(group.Windows[0].Handle, _inFront);
             };
             button.MouseUp += (_, e) =>
@@ -224,17 +226,37 @@ namespace KillerShell.Desktop
         private void OpenCard(TaskButton button)
         {
             _previews?.Dismiss();
-            BarCard.Open(button, _shape, opened => TaskCard.Build(opened, button.Group, button.Icon, () => Start(button)));
+            BarCard.Open(button, _shape, opened => TaskCard.Build(opened, button.Group, button.Icon, () => Start(button), () => NotOpened(button)));
         }
 
-        /// <summary>Opens what is pinned here. When that is a connection that can't open, a card on its button says why.</summary>
-        private void Start(TaskButton button)
+        /// <summary>The first of a program's buttons shows that the program is starting.</summary>
+        internal void ShowStarts()
+        {
+            var shown = new HashSet<string>();
+            foreach (var button in InternalChildren.Cast<TaskButton>())
+            {
+                string key = TaskGroups.KeyOf(button.Group.App);
+                StartSign.SetIsOn(button, Starts.Now.Has(key) && shown.Add(key));
+            }
+        }
+
+        private void NotOpened(TaskButton button)
+        {
+            if (!Children.Contains(button) || PresentationSource.FromVisual(button) == null) return;
+            var app = button.Group.App;
+            BarCard.Open(button, _shape, _ => TaskCard.NotOpened(app.Name, button.Group.Windows.Count > 0 ? null : Unpin(app)));
+        }
+
+        private static CardTile Unpin(TaskApp app)
+            => BarConnections.Unpin("Str_Taskbar_Unpin", () => App.SetSetting(TaskPins.Setting, TaskPins.Toggle(App.GetSetting(TaskPins.Setting), app)));
+
+        /// <summary>Opens what is pinned here. When it can't open, a card on its button says so.</summary>
+        private void Start(TaskButton button, bool again = false)
         {
             var app = button.Group.App;
-            if (BarConnections.NumberIn(app.Id) is not { } number) { TaskCard.Start(app); return; }
+            if (BarConnections.NumberIn(app.Id) is not { } number) { TaskCard.Start(app, () => NotOpened(button), again); return; }
             if (PresentationSource.FromVisual(button) is not HwndSource bar || BarConnections.Open(App.GetSetting, App.SetSetting, number, bar.Handle) is not { } why) return;
-            BarCard.Open(button, _shape, opened => BarConnections.Refused(app.Name, why, () => { opened.HandOn(); BarMenu.Start("--new-window --connections"); },
-                BarConnections.Unpin("Str_Taskbar_Unpin", () => App.SetSetting(TaskPins.Setting, TaskPins.Toggle(App.GetSetting(TaskPins.Setting), app)))));
+            BarCard.Open(button, _shape, opened => BarConnections.Refused(app.Name, why, () => { opened.HandOn(); BarMenu.Start("--new-window --connections"); }, Unpin(app)));
         }
 
         private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);

@@ -14,7 +14,7 @@ namespace KillerShell.Services
     /// </summary>
     internal static class ShellOpen
     {
-        private const int ErrorCancelled = 1223;
+        internal const int ErrorCancelled = 1223;
 
         internal static ShellOpenResult Open(string path, string? verb = null)
         {

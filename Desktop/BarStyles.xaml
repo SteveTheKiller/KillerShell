@@ -1,5 +1,6 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:desktop="clr-namespace:KillerShell.Desktop">
     <!-- A button on the taskbar. Flat, with no shadow. Hovering or being the window in front lifts its
          face, the accent line along the foot marks the one in front, and a window asking for attention
@@ -46,6 +47,10 @@
                                 BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                        <!-- Its program is starting (Starts.cs). The family's progress line, half as high. -->
+                        <kc:ProgressLine x:Name="starting" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="4,0,4,1">
+                            <kc:ProgressLine.LayoutTransform><ScaleTransform ScaleY="0.5"/></kc:ProgressLine.LayoutTransform>
+                        </kc:ProgressLine>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <!-- On an upright bar the line runs down the button's side. -->
@@ -82,6 +87,23 @@
                         </Trigger>
                         <Trigger Property="desktop:EscalatedMark.IsOn" Value="True">
                             <Setter TargetName="escalated" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <!-- Pressed as the kit's icon buttons in a bar are: their pressed face, and on 98SE the edge turned round, so
+                             the button goes in. -->
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource IconButtonPressedFaceBrush}"/>
+                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="light" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="dark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                        <!-- DialogWordmarkVisibility hides the line on 98SE, where the pointer alone says it. -->
+                        <Trigger Property="desktop:StartSign.IsOn" Value="True">
+                            <Setter TargetName="starting" Property="Visibility" Value="{DynamicResource DialogWordmarkVisibility}"/>
+                            <Setter TargetName="starting" Property="IsBusy" Value="True"/>
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

@@ -92,6 +92,10 @@ namespace KillerShell.Desktop
         /// <summary>The card that says why a connection didn't open, with the way to the page where it can be changed.</summary>
         /// <param name="unpin">Takes a pin off, and is only there when its connection is gone for good.</param>
         internal static ContextMenu Refused(string name, string why, Action openPage, CardTile? unpin = null)
+            => Because(name, why, unpin != null && why == "Str_Remote_Gone" ? [Page(openPage), unpin] : [Page(openPage)]);
+
+        /// <summary>A card that says why something didn't open, with what can be done about it.</summary>
+        internal static ContextMenu Because(string name, string why, CardTile[] tiles)
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             card.Items.Add(CardBuilder.Header(name));
@@ -99,8 +103,7 @@ namespace KillerShell.Desktop
             reason.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             card.Items.Add(CardBuilder.Slot(reason, new Thickness(8, 4, 8, 8)));
             // As many columns as tiles, or the card would be only as wide as they are, which is too narrow to read in.
-            CardTile[] tiles = unpin != null && why == "Str_Remote_Gone" ? [Page(openPage), unpin] : [Page(openPage)];
-            card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Connection", [tiles], columns: tiles.Length), new Thickness(0)));
+            if (tiles.Length > 0) card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Connection", [tiles], columns: tiles.Length), new Thickness(0)));
             return card;
         }
     }

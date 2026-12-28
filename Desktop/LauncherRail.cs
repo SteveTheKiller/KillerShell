@@ -64,7 +64,12 @@ namespace KillerShell.Desktop
                 button.ToolTip = WithoutShortcut(Text(key));
                 AutomationProperties.SetName(button, (string)button.ToolTip);
             }
-            _rail.Children[0].Visibility = Places().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
+            void Opens(string id, string arguments) => Starter(_railNames.First(one => AutomationProperties.GetAutomationId(one.Button) == "LauncherRail" + id).Button, Starts.OwnKey(arguments));
+            Opens("NewDocument", "--new-document");
+            Opens("Shortcuts", "--shortcuts");
+            Opens("Terminal", _tools.First(tool => tool.Id == "terminal").Arguments);
+            Opens("Settings", _tools.First(tool => tool.Id == "settings").Arguments);
+            _rail.Children[0].Visibility =Places().Count > 0 ? Visibility.Visible : Visibility.Collapsed;
             if (_clipboard == null) return;
             _clipboard.Visibility = _tools.Any(tool => tool.Id == ClipboardTool) ? Visibility.Visible : Visibility.Collapsed;
             if (_saved(ClipSettings.WinVSetting) == "1") _clipboard.ToolTip += " (Win+V)";
@@ -106,7 +111,7 @@ namespace KillerShell.Desktop
         private void OpenWindow(string arguments)
         {
             Dismiss(giveBack: false);
-            BarMenu.Start("--new-window " + arguments);
+            Starts.OpenOwn(arguments, fromMenu: true);
         }
 
         private void OpenFolder(string folder)

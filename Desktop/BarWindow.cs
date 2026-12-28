@@ -221,6 +221,19 @@ namespace KillerShell.Desktop
             _menu.Toggle();
         }
 
+        internal void ShowStarts()
+        {
+            _tasks.ShowStarts();
+            StartSign.SetIsOn(_menu, Starts.Now.FromMenu);
+        }
+
+        /// <summary>Says that something from the KillerShell menu couldn't be opened, on the button of that menu.</summary>
+        internal void NotOpened(string name)
+        {
+            Reveal();
+            BarCard.Open(_menu, _shape, _ => TaskCard.NotOpened(name, null));
+        }
+
         /// <summary>The bar's own card, starting this far along it.</summary>
         internal void OpenOptions(double along)
             => BarCard.Open(_face, _shape, opened => TrayMenus.Taskbar(opened, _shape, (setting, value) => App.SetSetting(BarShape.SavedAs(App.GetSetting, setting, ScreenId), value)),

@@ -3,6 +3,7 @@
                     xmlns:a11y="clr-namespace:KillerFamily.Accessibility"
                     xmlns:shell="clr-namespace:KillerShell.Shell"
                     xmlns:kc="clr-namespace:KillerShell.Controls"
+                    xmlns:desktop="clr-namespace:KillerShell.Desktop"
                     xmlns:svc="clr-namespace:KillerShell.Services">
     <!-- An icon on the desktop. Its name is white on any wallpaper because of the dark shadow behind it. A selected one has the
          theme's own colors under it, so its name takes the matching one and drops the shadow. -->
@@ -14,6 +15,7 @@
         <Setter Property="Width" Value="{Binding CellWidth, RelativeSource={RelativeSource AncestorType=Window}}"/>
         <Setter Property="Height" Value="{Binding CellHeight, RelativeSource={RelativeSource AncestorType=Window}}"/>
         <Setter Property="ToolTip" Value="{Binding Tip}"/>
+        <Setter Property="desktop:StartSign.IsOn" Value="{Binding IsStarting}"/>
         <Setter Property="FocusVisualStyle">
             <Setter.Value>
                 <Style TargetType="Control">
@@ -58,11 +60,18 @@
                                        TextAlignment="Center" TextWrapping="Wrap" TextTrimming="CharacterEllipsis"
                                        FontFamily="{DynamicResource UiFont}" FontSize="12" Foreground="White" Effect="{StaticResource DeskNameShadow}"/>
                         </StackPanel>
+                        <kc:ProgressLine x:Name="starting" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="8,0,8,4">
+                            <kc:ProgressLine.LayoutTransform><ScaleTransform ScaleY="0.5"/></kc:ProgressLine.LayoutTransform>
+                        </kc:ProgressLine>
                     </Grid>
                     <ControlTemplate.Triggers>
                         <DataTrigger Binding="{Binding Cloud}" Value="None">
                             <Setter TargetName="cloud" Property="Visibility" Value="Collapsed"/>
                         </DataTrigger>
+                        <Trigger Property="desktop:StartSign.IsOn" Value="True">
+                            <Setter TargetName="starting" Property="Visibility" Value="{DynamicResource DialogWordmarkVisibility}"/>
+                            <Setter TargetName="starting" Property="IsBusy" Value="True"/>
+                        </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="wash" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="edge" Property="Visibility" Value="Visible"/>

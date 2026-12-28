@@ -43,8 +43,11 @@ namespace KillerShell.Desktop
             _clipboard = new BarClipboard(ClipboardHistory.AccountFolder, ClipSettings.Account, () => DateTime.UtcNow, BarShortcut.Clipboard, DesktopSession.ClipboardDrop(),
                 look => new WindowsClipboard(look), error => App.WriteCrashLog("clipboard history", error)) { Open = OpenClipboard };
             _launcher = new Launcher(apps, name => DemoBar.IsOn ? DemoBar.Saved(name, App.GetSetting) : App.GetSetting(name),
-                (name, value) => { if (!DemoBar.IsOn) App.SetSetting(name, value); }, new LauncherSources(() => _windows.Windows, RecentFiles.Now, FileIndex.Find, () => _clipboard.Opener));
+                (name, value) => { if (!DemoBar.IsOn) App.SetSetting(name, value); }, new LauncherSources(() => _windows.Windows, RecentFiles.Now, FileIndex.Find, () => _clipboard.Opener) { NotOpened = name => MenuBar()?.NotOpened(name) });
             _windows.Changed += ShowWindows;
+            _windows.Changed += () => Starts.Now.Look(_windows.Windows, _windows.InFront);
+            Starts.Now.Look(_windows.Windows, _windows.InFront);
+            Starts.Now.Changed += () => { _launcher.ShowStarts(); foreach (var bar in Open) bar.ShowStarts(); };
             _keys = new KeyHook(answer => app.Dispatcher.BeginInvoke(DispatcherPriority.Send, new Action(() =>
             {
                 if (answer == KeyAnswer.Run) _launcher.ShowRun("");
@@ -211,10 +214,18 @@ namespace KillerShell.Desktop
             if (Open.Count == 0) return;
             var here = Here();
             if (_launcher.ToggleCenter(here)) return;
+            MenuBar()!.ToggleMenu();
+        }
+
+        /// <summary>The bar whose menu a key opens, or null when there is none.</summary>
+        private static BarWindow? MenuBar()
+        {
+            if (Open.Count == 0) return null;
+            var here = Here();
             string chosen = BarScreens.ForMenu([.. Open.Select(bar => bar.ScreenId)],
                 main: DesktopNative.Screens().FirstOrDefault(screen => screen.IsMain)?.Id,
                 here: Open.FirstOrDefault(bar => DesktopNative.ScreenOf(bar.FullPlace).Equals(here))?.ScreenId);
-            Open.First(bar => bar.ScreenId == chosen).ToggleMenu();
+            return Open.First(bar => bar.ScreenId == chosen);
         }
 
         /// <summary>Off this thread, because it waits for Explorer's answer.</summary>

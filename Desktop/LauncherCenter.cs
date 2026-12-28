@@ -18,7 +18,11 @@ namespace KillerShell.Desktop
     /// The files are asked for on a thread of their own.</summary>
     /// <param name="Clipboard">What opens the clipboard history on a screen, to paste into a window, or null while it is off.</param>
     internal sealed record LauncherSources(Func<IReadOnlyList<OpenWindow>>? Windows = null, Func<IReadOnlyList<string>>? RecentFiles = null,
-        Func<string, IReadOnlyList<string>>? Files = null, Func<Action<DesktopNative.Rect, IntPtr>?>? Clipboard = null);
+        Func<string, IReadOnlyList<string>>? Files = null, Func<Action<DesktopNative.Rect, IntPtr>?>? Clipboard = null)
+    {
+        /// <summary>Says that something of this name couldn't be opened, once the menu is gone.</summary>
+        internal Action<string> NotOpened { get; init; } = _ => { };
+    }
 
     /// <summary>The same menu in the middle of the screen: open windows, pins and recent files until something is typed,
     /// and then one list of everything that matches (KillerSearch.cs).</summary>

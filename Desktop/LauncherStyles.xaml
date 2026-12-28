@@ -1,6 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:kc="clr-namespace:KillerShell.Controls"
+                    xmlns:desktop="clr-namespace:KillerShell.Desktop"
                     xmlns:theme="clr-namespace:KillerFamily.Theming">
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as the family cards do: the menu's hover
          fill, its grain over that, and the words and glyphs on top. -->
@@ -53,6 +54,15 @@
                             <Border x:Name="grain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
                                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                            <!-- Its program is starting (Starts.cs), as on the taskbar's button. -->
+                            <kc:ProgressLine x:Name="starting" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="4,0,4,1">
+                                <kc:ProgressLine.LayoutTransform><ScaleTransform ScaleY="0.5"/></kc:ProgressLine.LayoutTransform>
+                            </kc:ProgressLine>
+                            <!-- 98SE's edge of a button that is pressed. Nothing on any other theme. -->
+                            <Border x:Name="light" Visibility="Collapsed" IsHitTestVisible="False"
+                                    BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource ToolHoverBevelLightThickness}"/>
+                            <Border x:Name="dark" Visibility="Collapsed" IsHitTestVisible="False"
+                                    BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Grid>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -60,6 +70,18 @@
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
                             <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
                             <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource IconButtonPressedFaceBrush}"/>
+                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                        <!-- Hidden on 98SE, where the pointer alone says it. -->
+                        <Trigger Property="desktop:StartSign.IsOn" Value="True">
+                            <Setter TargetName="starting" Property="Visibility" Value="{DynamicResource DialogWordmarkVisibility}"/>
+                            <Setter TargetName="starting" Property="IsBusy" Value="True"/>
                         </Trigger>
                         <!-- One that stays on until it is pressed again. -->
                         <Trigger Property="Tag" Value="on">

@@ -65,13 +65,16 @@ namespace KillerShell.Desktop
         {
             foreach (var icon in icons)
             {
-                if (icon.Item.Place == DeskPlace.ControlPanel) Start(desk, SystemTools.ControlPanel);
-                else if (icon.IsDirectory) OpenFolder(icon.Item.Path);
-                else Start(desk, icon.Item.Path);
+                string path = icon.Item.Place == DeskPlace.ControlPanel ? SystemTools.ControlPanel : icon.Item.Path;
+                void Ended() => icon.IsStarting = false;
+                if (icon.IsDirectory && icon.Item.Place != DeskPlace.ControlPanel ? Starts.OpenOwn(FolderWindow(path), ended: Ended)
+                    : Starts.OpenFile(path, () => ShellOpen.Open(path), () => Say(desk, "Str_Status_ShellFailed", path), ended: Ended)) icon.IsStarting = true;
             }
         }
 
-        internal static void OpenFolder(string path) => BarMenu.Start("--new-window --cwd " + Quoted(path));
+        private static string FolderWindow(string path) => "--cwd " + Quoted(path);
+
+        internal static void OpenFolder(string path) => BarMenu.Start("--new-window " + FolderWindow(path));
 
         internal static void OpenAsAdministrator(DeskWindow desk, IReadOnlyList<DeskIcon> icons) { if (OneFile(icons) is { } file) Start(desk, file, "runas"); }
 
