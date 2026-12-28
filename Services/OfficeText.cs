@@ -81,47 +81,20 @@ namespace KillerShell.Services
 
     internal static class OfficeXml
     {
-        /// <summary>Deeper than Word and Excel write: Word's tables in tables stay under 200 levels.</summary>
-        private const int MostLevels = 256;
-
         /// <summary>
-        /// The element the reader is on with all it holds, and the reader moves past it. Null when it is nested too deep, because
-        /// the previews read it with methods that call themselves for each level.
+        /// The element the reader is on with all it holds, and the reader moves past it. Null when it is nested deeper than Word
+        /// and Excel write, whose tables in tables stay under 200 levels. A damaged file still throws.
         /// </summary>
         internal static XElement? Element(XmlReader reader)
         {
-            int top = reader.Depth;
-            XElement? root = null, at = null;
-            do
+            XElement? element = null;
+            using (var part = reader.ReadSubtree())   // closing it moves the reader to the element's end
             {
-                switch (reader.NodeType)
-                {
-                    case XmlNodeType.Element:
-                        if (reader.Depth - top > MostLevels)
-                        {
-                            while (reader.Depth > top) reader.Read();
-                            reader.Read();
-                            return null;
-                        }
-                        var element = new XElement(XName.Get(reader.LocalName, reader.NamespaceURI));
-                        bool empty = reader.IsEmptyElement;
-                        while (reader.MoveToNextAttribute())
-                            if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName) element.Add(new XAttribute(XName.Get(reader.LocalName, reader.NamespaceURI), reader.Value));
-                        reader.MoveToElement();
-                        at?.Add(element);
-                        root ??= element;
-                        if (!empty) at = element;
-                        break;
-                    case XmlNodeType.EndElement:
-                        at = at!.Parent;
-                        break;
-                    case XmlNodeType.Text: case XmlNodeType.CDATA: case XmlNodeType.Whitespace: case XmlNodeType.SignificantWhitespace:
-                        at!.Add(new XText(reader.Value));
-                        break;
-                }
+                try { element = KillerFamily.Files.BoundedXml.Load(part).Root; }
+                catch (XmlException) when (reader.ReadState != ReadState.Error) { }
             }
-            while (reader.Read() && at != null);
-            return root;
+            reader.Read();
+            return element;
         }
 
         internal static bool Is(this XElement element, string name) => element.Name.LocalName == name;

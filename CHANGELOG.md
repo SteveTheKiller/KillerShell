@@ -8,6 +8,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 1.8.3 adds remote connections and a clipboard history, and brings the taskbar back after a full screen remote desktop or a screen capture.
 
+### Security
+- A Word or Excel file made to cause trouble can no longer hold up the previews. The part that can't be read is left out, and the rest of the file shows.
+
 ### Fixed
 - When the PC is short of memory, a slow desktop and taskbar get two minutes to answer, where KillerShell closed them after ten seconds and started them again. Low memory alone never turns the taskbar off, and files on the move are not cut off when the taskbar freezes. `taskbar.log` says when and why it was started again.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
@@ -29,7 +32,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The file picker lists your pinned folders and drives as soon as it opens, where one slow network drive kept that list empty for several seconds and then cut it short. A second click on the sort button closes its menu.
 - Photos stay sharp when you make the whole app larger or drag the details pane larger.
 - In Startup apps, the tick box of the selected program shows in the Light theme, where it had the same color as the row. In Blood, Greed, Cyanotic and Ectoplasm, an empty one is no longer faint.
-- The preview of a damaged Word document shows the parts that can be read. Some such files had no preview at all.
 - A second right-click on the icons beside the folder tree closes the card it opened. The card closed and came straight back.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
