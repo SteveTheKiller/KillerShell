@@ -1,4 +1,8 @@
+using System;
+using System.IO;
+using System.Threading.Tasks;
 using KillerShell.Services;
+using KillerShell.Tests.Terminal;
 using Xunit;
 
 namespace KillerShell.Tests.Services;
@@ -72,4 +76,19 @@ public class FolderToTabTests
     [Fact]
     public void TheFolderGoesOverAsATab()
         => Assert.Equal("--cwd \"C:\\Program Files\"", FolderToTab.Handoff(@"C:\Program Files"));
+
+    // Drawing waits for the graphics driver. When the driver hangs, a window that is already open can still take the folder.
+    [Fact]
+    public Task ALaunchThatHandsOverNeverStartsDrawing() => RuntimeComponentProcess.Run(nameof(HandOverScenario));
+
+    [Fact]
+    public void TheOpenWindowIsAskedBeforeAnythingIsDrawn()
+    {
+        string root = AppContext.BaseDirectory;
+        while (!File.Exists(Path.Combine(root, "KillerShell.csproj"))) root = Path.GetDirectoryName(root)!;
+        string app = File.ReadAllText(Path.Combine(root, "App.xaml.cs"));
+        int draws = app.IndexOf("AppMainWindow.PublishGrainTile()", StringComparison.Ordinal);
+        Assert.InRange(app.IndexOf("Services.TrayWake.ComesForward(e.Args)", StringComparison.Ordinal), 0, draws);
+        Assert.InRange(app.IndexOf("Services.FolderToTab.TryHandOver(e.Args)", StringComparison.Ordinal), 0, draws);
+    }
 }

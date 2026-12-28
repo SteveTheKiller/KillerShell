@@ -149,6 +149,24 @@ namespace KillerShell
                 return;
             }
 
+            // The next two come before anything is drawn. The first picture waits for the graphics driver, and one that
+            // hangs there would keep a file or folder from a window that is open and well.
+            // The taskbar or Start icon while a KillerShell is open, or hidden in the notification
+            // area (Close to system tray, About card): bring that one forward instead of starting a
+            // second copy. Only a launch with no arguments does this; --new-window, --cwd, --edit
+            // and the Run value's --minimized still open their own window (Services/TrayWake.cs).
+            if (Services.TrayWake.ComesForward(e.Args))
+            {
+                Shutdown();
+                return;
+            }
+            // A file or folder from Explorer opens as a tab in the KillerShell window already open (Services/FolderToTab.cs).
+            if (Services.FolderToTab.TryHandOver(e.Args))
+            {
+                Shutdown();
+                return;
+            }
+
             ScrollLongCardTitles();
             // Every window (dialogs, pickers) takes the family UI face from the active theme unless it
             // sets its own, so no dialog falls back to the system Segoe UI.
@@ -276,21 +294,6 @@ namespace KillerShell
             // the tree built before it can be navigated, and a file needs an editor tab.
             AppMainWindow.StartupPaths.AddRange(AppMainWindow.PathsIn(e.Args));
 
-            // The taskbar or Start icon while a KillerShell is open, or hidden in the notification
-            // area (Close to system tray, About card): bring that one forward instead of starting a
-            // second copy. Only a launch with no arguments does this; --new-window, --cwd, --edit
-            // and the Run value's --minimized still open their own window (Services/TrayWake.cs).
-            if (Services.TrayWake.ComesForward(e.Args))
-            {
-                Shutdown();
-                return;
-            }
-            // A file or folder from Explorer opens as a tab in the KillerShell window already open (Services/FolderToTab.cs).
-            if (Services.FolderToTab.TryHandOver(e.Args))
-            {
-                Shutdown();
-                return;
-            }
             // The package identity the notification drawer needs, once per user and version (Services/PackageIdentity.cs).
             // A window's process does it, not the taskbar's or the desktop's, which all start together at sign-in.
             if (!Array.Exists(e.Args, a => a is "--taskbar" or "--desktop"))
