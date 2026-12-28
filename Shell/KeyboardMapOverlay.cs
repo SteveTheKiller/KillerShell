@@ -32,6 +32,9 @@ namespace KillerShell.Shell
         private TextBlock? _kbDetail;
         private TextBlock? _kbHoverAct;   // caption of the key under the mouse (marquee restart on layer switch)
         private string? _kbHoverId;
+        private string? _kbFocusId;       // the key with the keyboard focus
+        private ModifierKeys _kbHeld;     // the modifiers the board last followed
+        internal Func<ModifierKeys> KbModifiers = () => Keyboard.Modifiers;
         private TextBlock? _kbScopeName;  // the applet name in the board's scope caption
         private readonly Dictionary<string, (Border Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
         private readonly Dictionary<KbLayer, Button> _kbLayerBtns = [];
@@ -171,6 +174,7 @@ namespace KillerShell.Shell
                 // Re-point the scope caption before the layer paints, so the board never shows
                 // one scope's keys under another scope's name.
                 _kbScopeName?.SetResourceReference(TextBlock.TextProperty, KsScopeLabelKey(_kbScope));
+                _kbHeld = KbModifiers();
                 SetKbLayer(KbLayer.Base);
             }
             if (persist) Services.ThemeManager.SetSetting(KsViewSetting, keyboard ? "keyboard" : "list");
@@ -305,7 +309,7 @@ namespace KillerShell.Shell
                     inner.Children.Add(actHost);
                     inner.Children.Add(bar);
 
-                    var key = new Border
+                    var key = new KeyCap
                     {
                         Width = U * w - 4, Height = 44,
                         CornerRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("ControlCornerRadius", 4)),
@@ -336,9 +340,19 @@ namespace KillerShell.Shell
                     key.MouseLeave += (_, _2) =>
                     {
                         _kbHoverAct = null; _kbHoverId = null;
-                        _kbDetail?.Text = " ";
+                        KbShowDetail(_kbFocusId);
                         lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
                         KbMarqueeStop(act);
+                    };
+                    // SetKbLayer says which keys take the focus. One that has it keeps it when the layer changes, or
+                    // the focus would leave the board.
+                    key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
+                    key.GotKeyboardFocus += (_, _2) => { _kbFocusId = keyId; KbShowDetail(keyId); };
+                    key.LostKeyboardFocus += (_, _2) =>
+                    {
+                        if (_kbFocusId == keyId) _kbFocusId = null;
+                        key.Focusable = _kbLit.ContainsKey(keyId);
+                        KbShowDetail(_kbHoverId);
                     };
 
                     _kbKeys[id] = (key, act, bar);
@@ -385,10 +399,28 @@ namespace KillerShell.Shell
             return new ControlTemplate(typeof(Button)) { VisualTree = b };
         }
 
-        private void KbShowDetail(string id)
+        /// <summary>A key of the board. A plain Border never reaches a screen reader.</summary>
+        private sealed class KeyCap : Border
+        {
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer()
+                => new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+        }
+
+        /// <summary>What a screen reader calls a lit key: its shortcut, then what that does.</summary>
+        private string KbSpoken(string id, KsBinding b)
+        {
+            string keys = b.Keys;
+            if (keys.Length == 0)   // on the list it is part of another shortcut's row
+            {
+                keys = b.Layer == KbLayer.Base ? id : Array.Find(KbLayerButtons, button => button.Layer == b.Layer).Caption + "+" + id;
+            }
+            return keys + "   " + (TryFindResource(b.Label) as string ?? b.Label);
+        }
+
+        private void KbShowDetail(string? id)
         {
             if (_kbDetail is null) return;
-            if (_kbLit.TryGetValue(id, out var b))
+            if (id is not null && _kbLit.TryGetValue(id, out var b))
             {
                 string section = TryFindResource(KsCatLabelKey(b.Cat)) as string ?? b.Cat;
                 string label   = TryFindResource(b.Label) as string ?? b.Label;
@@ -486,9 +518,13 @@ namespace KillerShell.Shell
                     Act.SetResourceReference(TextBlock.TextProperty, b.Label);
                     Act.SetResourceReference(TextBlock.ForegroundProperty, "KsCat" + b.Cat);
                     Act.Visibility = Visibility.Visible;
+                    Cap.Focusable = true;
+                    System.Windows.Automation.AutomationProperties.SetName(Cap, KbSpoken(kv.Key, b));
                 }
                 else
                 {
+                    Cap.Focusable = kv.Key == _kbFocusId;
+                    Cap.ClearValue(System.Windows.Automation.AutomationProperties.NameProperty);
                     Cap.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
                     Bar.Visibility = Visibility.Collapsed;
                     Act.Visibility = Visibility.Collapsed;
@@ -521,6 +557,7 @@ namespace KillerShell.Shell
                     if (ReferenceEquals(act, _kbHoverAct)) KbMarqueeStart(act);
                 }), System.Windows.Threading.DispatcherPriority.Loaded);
             }
+            else KbShowDetail(_kbFocusId);
         }
 
         /// <summary>
@@ -531,7 +568,12 @@ namespace KillerShell.Shell
         {
             if (!_kbBuilt || ShortcutKeyboardHost.Visibility != Visibility.Visible) return;
 
-            var m = Keyboard.Modifiers;
+            // Only a modifier changes the layer, so one picked with its button stays while Tab goes through its keys.
+            var m = KbModifiers();
+            if (m == _kbHeld) return;
+            // Shift+Tab goes back through the keys on show.
+            if (m == ModifierKeys.Shift && _kbHeld == ModifierKeys.None && (_kbFocusId is not null || ShortcutKeyboardHost.IsKeyboardFocusWithin)) return;
+            _kbHeld = m;
             var layer = m.HasFlag(ModifierKeys.Control) && m.HasFlag(ModifierKeys.Alt)
                           ? (m.HasFlag(ModifierKeys.Shift) ? KbLayer.CtrlAltShift : KbLayer.CtrlAlt)
                       : m.HasFlag(ModifierKeys.Control) && m.HasFlag(ModifierKeys.Shift) ? KbLayer.CtrlShift

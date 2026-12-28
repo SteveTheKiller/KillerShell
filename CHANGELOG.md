@@ -33,6 +33,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
 - A translation file given with `--lang-file` loads even when it has texts KillerShell no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
+- The keyboard on the F1 card works without a mouse. Tab goes through the keys that have a shortcut, the line below says what each one does, and a screen reader reads it. A layer you pick, such as CTRL, stays when you press a key, where it went back to BASE.
 - The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
 - With a Windows contrast theme on, error messages, the bars of tools such as Processes and Registry, and the word that marks an administrator window can be read. They kept the KillerShell theme's colors.
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
