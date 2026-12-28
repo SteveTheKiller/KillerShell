@@ -14,7 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Fixed
 - When the PC is short of memory, a slow desktop and taskbar get two minutes to answer, where KillerShell closed them after ten seconds and started them again. Low memory alone never turns the taskbar off, and files on the move are not cut off when the taskbar freezes. `taskbar.log` says when and why it was started again.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
-- With KillerShell installed both for you and for everyone, uninstalling one copy keeps what the other uses: your settings, and whether it starts with Windows. They were lost.
+- With KillerShell installed both for you and for everyone, uninstalling one copy keeps what the other uses: your settings, and whether it starts with Windows. They were lost. When one copy replaces the other, KillerShell still starts with Windows too.
 - An update of a copy installed for everyone goes through when Windows can't reach the server that lists withdrawn certificates, such as behind a strict firewall. It was refused.
 - KillerShell's icon on the desktop stays when a silent install, such as one by WinGet or Chocolatey, updates KillerShell or replaces your own copy with one for everyone. It was deleted.
 - The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes, where on some PCs it stayed behind the desktop until you clicked. When anything else hides, moves or covers it, it puts itself right within a few seconds.
@@ -25,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. It is smaller when there is less in it.
 - In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal reads from right to left with its letters joined, where it came out backward. In Hindi and Bengali those lines are no longer squeezed.
+- In those four languages the file search box is as wide as in the others. It opened at its narrowest.
 - In Performance, a graphics card keeps its readings when its driver restarts, as in a driver update. They moved to a card named "Unassigned GPU counters" and the real card stood still.
 - Performance leaves out graphics adapters that Windows marks as virtual displays.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.

@@ -101,6 +101,9 @@ public sealed class DesktopIconTests : IDisposable
         var removal = Regex.Match(app, @"private static void RemovePerUserInstall\(\).*?private static void RemoveInstallConflict", RegexOptions.Singleline);
         Assert.True(removal.Success);
         Assert.Contains("DesktopIcon.HandOver(DesktopLnk, MachineInstallExe,", removal.Value);
+        // So does starting with Windows, whichever of the two copies goes. OtherCopyTests has what the call does.
+        Assert.Contains("OtherCopy.LeaveStartup(InstallExe, MachineInstallExe)", removal.Value);
+        Assert.Contains("OtherCopy.LeaveStartup(MachineInstallExe, current)", app);
     }
 
     private string Program(string folder)

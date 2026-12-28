@@ -599,6 +599,7 @@ namespace KillerShell
                         if (p == null) throw new IOException("The installation repair helper could not start.");
                         p.WaitForExit();
                         if (p.ExitCode != 0) throw new System.ComponentModel.Win32Exception(p.ExitCode);
+                        try { Services.OtherCopy.LeaveStartup(MachineInstallExe, current); } catch { }
                     }
                     finally { if (taskbar) Desktop.DesktopSession.Start(current); }
                 }
@@ -708,6 +709,7 @@ namespace KillerShell
             bool taskbar = Desktop.DesktopSession.IsRunningFrom(InstallExe);
             Services.DesktopIcon.HandOver(DesktopLnk, MachineInstallExe, () => RemoveInstallConflict(machine: false));
             Desktop.DesktopSession.MoveRunEntry(MachineInstallExe);
+            try { Services.OtherCopy.LeaveStartup(InstallExe, MachineInstallExe); } catch { }
             if (taskbar) Desktop.DesktopSession.Start(MachineInstallExe);
         }
 
