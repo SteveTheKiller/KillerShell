@@ -68,10 +68,28 @@ namespace KillerShell.Shell
             if (root == IntPtr.Zero) root = hit;
 
             var self = new WindowInteropHelper(this).Handle;
-            if (root == self) return IntPtr.Zero;
-
-            return IsKillerShellProcessWindow(root) ? root : IntPtr.Zero;
+            return WindowForTab(root, self, TakesTabs, IsKillerShellProcessWindow);
         }
+
+        /// <summary>The window that a tab let go over <paramref name="root"/> goes to, or none. KillerShell's desktop, taskbar,
+        /// menus, cards and Settings run the same program and have no tabs.</summary>
+        internal static IntPtr WindowForTab(IntPtr root, IntPtr self, Func<IntPtr, bool> takesTabs, Func<IntPtr, bool> sameProgram)
+            => root != IntPtr.Zero && root != self && takesTabs(root) && sameProgram(root) ? root : IntPtr.Zero;
+
+        // The windows are processes of their own, so each one with tabs carries a mark that the others can read.
+        private const string TabsMark = "KillerShell.TakesTabs";
+
+        internal static bool TakesTabs(IntPtr window) => GetProp(window, TabsMark) != IntPtr.Zero;
+
+        internal static void MarkForTabs(IntPtr window, bool takes)
+        {
+            if (takes) SetProp(window, TabsMark, new IntPtr(1));
+            else RemoveProp(window, TabsMark);   // Windows wants it gone before the window is
+        }
+
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr GetProp(IntPtr hwnd, string name);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern bool SetProp(IntPtr hwnd, string name, IntPtr value);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] private static extern IntPtr RemoveProp(IntPtr hwnd, string name);
 
         // ═══════════════════════════════════════════════════════════
         //  HOVER FEEDBACK
@@ -198,18 +216,20 @@ namespace KillerShell.Shell
         /// here - the merge half of a drag that let go over another KillerShell window
         /// (Tab_DragUp, Tabs.cs).
         /// </summary>
-        private void MergeTabIntoWindow(SearchTab t, IntPtr targetHwnd)
+        /// <returns>False when that window didn't take the tab.</returns>
+        private bool MergeTabIntoWindow(SearchTab t, IntPtr targetHwnd)
         {
             string? args = BuildRelaunchArgs(t, out _);   // TabTearOut.cs
-            if (args == null) return;   // needs a save first - BuildRelaunchArgs already set the status
+            if (args == null) return true;   // needs a save first - BuildRelaunchArgs already set the status
 
-            if (!SendHandoffArgs(args, targetHwnd)) return;
+            if (!SendHandoffArgs(args, targetHwnd)) return false;
 
             // Same rule TearOutTab follows: only close it here once the handoff is actually on
             // its way, and leave the window's only tab alone - CloseTab would just spawn a fresh
             // blank one in its place (Tabs.cs), which makes "move my only tab" read as "clone
             // this window" instead of moving it.
             if (_tabs.Count > 1 || Tiled) CloseTab(t);   // Tabs.cs
+            return true;
         }
 
         /// <summary>

@@ -32,11 +32,14 @@ namespace KillerShell.Shell
         /// than snapping back to a reorder.
         /// </summary>
         private bool OutsideWindow(System.Windows.Input.MouseEventArgs e)
+            => IsOutside(e.GetPosition(this), new System.Windows.Size(ActualWidth, ActualHeight), WindowState == System.Windows.WindowState.Maximized);
+
+        internal static bool IsOutside(System.Windows.Point p, System.Windows.Size window, bool maximized)
         {
-            const double slack = 40;
-            var p = e.GetPosition(this);
-            return p.X < -slack || p.X > ActualWidth + slack
-                || p.Y < -slack || p.Y > ActualHeight + slack;
+            // Around a maximized window there may be nothing but a taskbar, which can be less than 40 high.
+            double slack = maximized ? 8 : 40;
+            return p.X < -slack || p.X > window.Width + slack
+                || p.Y < -slack || p.Y > window.Height + slack;
         }
 
         /// <summary>A tab let go outside the window, from its strip (Tabs.cs) or its grip (LoneTabGrip.cs): another
@@ -44,8 +47,14 @@ namespace KillerShell.Shell
         private void DropOutsideWindow(SearchTab t, System.Windows.Input.MouseEventArgs e)
         {
             var other = FindOtherKillerShellWindowAt(PointToScreen(e.GetPosition(this)));   // TabHandoff.cs
-            if (other != IntPtr.Zero) MergeTabIntoWindow(t, other);   // TabHandoff.cs
-            else TearOutTab(t);
+            LetGo(other, window => MergeTabIntoWindow(t, window), () => TearOutTab(t));   // TabHandoff.cs
+        }
+
+        /// <param name="hand">Offers the tab to a window. False when that one refused it or didn't answer.</param>
+        /// <param name="tearOut">Gives the tab a window of its own.</param>
+        internal static void LetGo(IntPtr other, Func<IntPtr, bool> hand, Action tearOut)
+        {
+            if (other == IntPtr.Zero || !hand(other)) tearOut();
         }
 
         // ═══════════════════════════════════════════════════════════

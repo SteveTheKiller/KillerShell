@@ -35,6 +35,7 @@ namespace KillerShell.Shell
                 ApplyThemeBorder(this);
                 // Added after the kit's WndProc, so it sees these messages first.
                 HwndSource.FromHwnd(new WindowInteropHelper(this).Handle)?.AddHook(ExtrasWndProc);
+                MarkForTabs(new WindowInteropHelper(this).Handle, true);   // TabHandoff.cs
                 HoldWatchedDrives();   // Drives.cs: anything watched before there was a window to tell
                 WatchForDevices();     // DeviceView.cs
             };
@@ -266,6 +267,8 @@ namespace KillerShell.Shell
             // A caption right-click or Alt+Space: the themed system menu instead of Windows' white
             // one (SystemMenu.cs).
             if (TryHandleSystemMenu(msg, wParam, lParam)) { handled = true; return IntPtr.Zero; }
+
+            if (msg == 0x0002) MarkForTabs(hwnd, false);   // WM_DESTROY (TabHandoff.cs)
 
             // WM_ENDSESSION, wParam FALSE: the session end that SessionEnding approved was
             // called off, so its document confirmations are void (Session.cs).
