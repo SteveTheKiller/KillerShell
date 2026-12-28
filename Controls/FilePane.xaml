@@ -220,8 +220,8 @@
                         Width="22" Height="20" Margin="2,4,2,3" VerticalAlignment="Center"
                         AutomationProperties.Name="{DynamicResource Str_Ks_NewTab}"
                         ToolTip="{DynamicResource Str_TT_NewTab}" Click="NewTab_Click">
-                    <kc:PlusMark Width="11" Height="11" IsHitTestVisible="False"
-                                 Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
+                    <kc:PlusMark Width="11" Height="11"
+                                 BorderBrush="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                 </Button>
                 <!-- Overflow chevron: only tabs collapsed out of this pane's strip (Tabs.cs
                      TabOverflowMenu). Docked BEFORE the strip so the strip's remaining width is
