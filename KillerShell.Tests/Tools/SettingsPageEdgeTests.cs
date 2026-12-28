@@ -29,7 +29,7 @@ public static class SettingsPageEdgeScenario
             ThemeManager.LoadDict(Theme.SE98, Accent.Blue);
             string seen = "";
             bool raised = true;
-            foreach (double scale in new[] { 1, 1.5 })
+            foreach (double scale in new[] { 1, 1.25, 1.5 })
             {
                 var look = new SettingsLook("time");
                 VisualTreeHelper.SetRootDpi((Visual)look.Dialog.Content, new DpiScale(scale, scale));
@@ -44,7 +44,7 @@ public static class SettingsPageEdgeScenario
             }
             Assert.True(raised, "the page has no raised edge of the kit's, and draws " + seen);
             // From the outer edge inwards: black, then dark gray at the foot, and white, then light gray at the left.
-            Assert.Equal("100: 000000 808080, FFFFFF DFDFDF; 150: 000000 808080 808080, FFFFFF FFFFFF DFDFDF DFDFDF; ", seen);
+            Assert.Equal("100: 000000 808080, FFFFFF DFDFDF; 125: 000000 808080, FFFFFF DFDFDF; 150: 000000 808080 808080, FFFFFF FFFFFF DFDFDF DFDFDF; ", seen);
 
             ThemeManager.LoadDict(Theme.Dark, Accent.Blue);
             var dark = new SettingsLook("time");
