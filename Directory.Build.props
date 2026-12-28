@@ -1,0 +1,7 @@
+<Project>
+  <!-- What people get. A release build of it doesn't name the folder it was built in (build/kit/BuildFolder.targets). -->
+  <PropertyGroup>
+    <ShippedProjects>;KillerShell;</ShippedProjects>
+  </PropertyGroup>
+  <Import Project="build\kit\BuildFolder.targets" />
+</Project>
