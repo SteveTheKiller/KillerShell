@@ -476,7 +476,7 @@ public static class TaskbarSettingsScenario
             look(dialog);
         }
         finally { dialog.Close(); }
-        Assert.Null(MainWindow.PcSettingsWindow);
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow == null);   // it fades out first
     }
 
     internal static void Save(Window dialog, string name)

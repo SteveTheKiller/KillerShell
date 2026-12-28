@@ -104,14 +104,14 @@ public sealed class UpdateRightsTests : IDisposable
 
     // An update cut off halfway would be worse than one that ends a little after the window that asked for it.
     [Fact]
-    public void ClosingSettingsLetsTheRunningInstallEndAndNothingAfterIt()
+    public async Task ClosingSettingsLetsTheRunningInstallEndAndNothingAfterIt()
     {
         _go.Reset();
         var running = Task.Run(() => _rights.Install([First], _ => { }));
         Assert.True(_busy.Wait(10000));
         _rights.Dispose();
-        Assert.True(running.Wait(10000));
-        Assert.Equal(AdminAnswer.Failed, running.Result);
+        Assert.Same(running, await Task.WhenAny(running, Task.Delay(10000)));
+        Assert.Equal(AdminAnswer.Failed, await running);
         Assert.Empty(_done);
         _go.Set();
         HelpersEnd();
