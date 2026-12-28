@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">هنوز در این ترمینال در حال اجراست: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">شاید هنوز برنامه‌ای در این ترمینال در حال اجرا باشد.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">برنامه‌های در حال اجرا را نمی‌توان به پنجره دیگری منتقل کرد. انتقال زبانه آن‌ها را می‌بندد و آنجا ترمینال جدیدی باز می‌کند.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">این کار آنچه را هنوز در ترمینال‌ها اجرا می‌شود می‌بندد: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">شاید هنوز برنامه‌ای در یک ترمینال در حال اجرا باشد. این کار آن را می‌بندد.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">این برنامه باز نشد.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">بستن و انتقال</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">تصویر چسبانده نشد. این برنامه روی رایانه دیگری اجرا می‌شود که نمی‌تواند آن را باز کند.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">تصویر موجود در کلیپ‌بورد چسبانده نشد.</sys:String>

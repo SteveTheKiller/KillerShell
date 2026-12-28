@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">In diesem Terminal läuft noch: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">In diesem Terminal läuft möglicherweise noch ein Programm.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Laufende Programme können nicht in ein anderes Fenster umziehen. Beim Verschieben des Tabs werden sie beendet, und dort öffnet sich ein neues Terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Das beendet, was in den Terminals noch läuft: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">In einem Terminal läuft möglicherweise noch ein Programm. Es wird dadurch beendet.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Diese App konnte nicht geöffnet werden.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Beenden und verschieben</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Das Bild wurde nicht eingefügt. Dieses Programm läuft auf einem anderen Computer, der es nicht öffnen kann.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Das Bild in der Zwischenablage konnte nicht eingefügt werden.</sys:String>

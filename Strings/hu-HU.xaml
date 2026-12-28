@@ -295,6 +295,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Ebben a terminálban még fut: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Ebben a terminálban lehet, hogy még fut egy program.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">A futó programok nem helyezhetők át másik ablakba. A lap áthelyezése bezárja őket, és ott új terminált nyit.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Ez bezárja, ami még fut a terminálokban: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Lehet, hogy az egyik terminálban még fut egy program. Ez bezárja.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Ezt az alkalmazást nem sikerült megnyitni.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Bezárás és áthelyezés</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">A kép nem lett beillesztve. Ez a program egy másik számítógépen fut, amely nem tudja megnyitni.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">A vágólapon lévő képet nem sikerült beilleszteni.</sys:String>

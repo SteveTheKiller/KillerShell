@@ -218,6 +218,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">V tomto terminálu stále běží: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">V tomto terminálu možná stále běží nějaký program.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Spuštěné programy nelze přesunout do jiného okna. Přesunutím karty se ukončí a otevře se tam nový terminál.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Tím se ukončí, co v terminálech ještě běží: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">V některém terminálu možná stále běží program. Tím se ukončí.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Tuto aplikaci se nepodařilo otevřít.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Ukončit a přesunout</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Obrázek nebyl vložen. Tento program běží na jiném počítači, který ho nemůže otevřít.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Obrázek ze schránky se nepodařilo vložit.</sys:String>

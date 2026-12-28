@@ -75,6 +75,13 @@ public sealed class TerminalWorkTests
         Assert.Equal(asked, questions);
     }
 
+    [Theory]
+    [InlineData(null, "-", "-")]                    // idle shells: the question stays as it is
+    [InlineData("claude, ping", "claude", "-", "ping", "", "Claude")]
+    [InlineData("", "-", "")]
+    public void AWindowTellsWhatRunsInAllItsTerminals(string? told, params string[] terminals)
+        => Assert.Equal(told, MainWindow.RunningIn(terminals.Select(one => one == "-" ? null : one)));
+
     [Fact]
     public Task RealShellsTellWhenTheyAreBusy() => RuntimeComponentProcess.Run(nameof(TerminalWorkScenario), 120000);
 }
@@ -113,6 +120,7 @@ public static class TerminalWorkScenario
                 Assert.Equal("", term.Running(shell));   // the one typed ahead runs now, though a prompt came between
                 until(null);
                 term.Send("Read-Host\r");
+                Views.Pump(2000);       // typed before it listens, the shell keeps the words for its own next prompt
                 term.Send("this Enter is for Read-Host\r");
                 Views.Pump(1000);
                 until(null);     // so no prompt of its own follows it
@@ -123,17 +131,43 @@ public static class TerminalWorkScenario
             Assert.False(((Button)question.FindName("OkButton")).IsDefault);
             Assert.Equal("Still running in this terminal: claude", ((TextBlock)question.FindName("HeadingText")).Text);
             Assert.Equal("A program may still be running in this terminal.", ((TextBlock)MainWindow.EndQuestion("").FindName("HeadingText")).Text);
+
+            // Quitting and updating name them in the question they ask anyway, and Enter then keeps them.
+            foreach (var (running, says) in new[] { ("claude", "This ends what still runs in the terminals: claude"), ("", "A program may still be running in a terminal. This ends it.") })
+            {
+                var quit = MainWindow.QuitQuestion(running, closeTabs: false);
+                Assert.Equal(("Quit KillerShell?", says), (Text(quit, "HeadingText"), Text(quit, "DetailText")));
+                Assert.Equal(Visibility.Visible, ((UIElement)quit.FindName("DetailText")).Visibility);
+                Assert.True(((Button)quit.FindName("CancelButton")).IsDefault);
+                Assert.Equal(Visibility.Visible, ((UIElement)quit.FindName("Check2")).Visibility);
+                var update = new KillerShell.Controls.ConfirmDialog("Update?", "It reopens.", "Update", "Not now");
+                MainWindow.NameRunning(update, running);
+                Assert.Equal("It reopens.\n\n" + says, Text(update, "DetailText"));
+                Assert.True(((Button)update.FindName("CancelButton")).IsDefault);
+            }
+            var idle = MainWindow.QuitQuestion(null, closeTabs: true);
+            Assert.Equal(Visibility.Collapsed, ((UIElement)idle.FindName("DetailText")).Visibility);
+            Assert.True(((Button)idle.FindName("OkButton")).IsDefault);
+            Assert.True(idle.Check1Checked);
+
             foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 }) Draw(theme);
         }
         finally { app.Shutdown(); }
     }
+
+    private static string Text(Window question, string part) => ((TextBlock)question.FindName(part)).Text;
 
     /// <summary>Pictures of the question, when they are asked for.</summary>
     private static void Draw(Theme theme)
     {
         if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE"))) return;
         ThemeManager.LoadDict(theme, Accent.Blue);
-        var question = MainWindow.EndQuestion("claude");
+        Draw(MainWindow.EndQuestion("claude"), "move-" + theme);
+        Draw(MainWindow.QuitQuestion("claude, ping", closeTabs: false), "quit-" + theme);
+    }
+
+    private static void Draw(Window question, string name)
+    {
         var content = (FrameworkElement)question.Content;
         question.Content = null;
         content.Opacity = 1;      // it fades in once it is shown
@@ -142,11 +176,12 @@ public static class TerminalWorkScenario
         stage.Measure(new Size(900, 600));
         stage.Arrange(new Rect(stage.DesiredSize));
         stage.UpdateLayout();
-        Views.Save(stage, "move-" + theme);
+        Views.Save(stage, name);
     }
 
     private static void In(string command, TerminalShellKind kind, string exe, Action<TerminalControl, Action<string?>> test)
     {
+        int step = 0;
         var term = new TerminalControl(TerminalSkin.Default) { ShellKind = kind };
         try
         {
@@ -155,9 +190,11 @@ public static class TerminalWorkScenario
             term.Start(command, Path.GetTempPath());
             test(term, running =>
             {
+                step++;
                 var clock = Stopwatch.StartNew();
                 while (!string.Equals(term.Running(exe), running, StringComparison.OrdinalIgnoreCase) && clock.ElapsedMilliseconds < 15000) Views.Pump(50);
-                Assert.Equal(running, term.Running(exe), ignoreCase: true);
+                string? now = term.Running(exe);
+                Assert.True(string.Equals(running, now, StringComparison.OrdinalIgnoreCase), $"{kind}, step {step}: expected {running ?? "idle"}, but it was {now ?? "idle"}.");
             });
         }
         finally { term.Close(); }

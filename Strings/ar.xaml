@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">ما زال يعمل في هذه المحطة الطرفية: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">ربما ما زال برنامج يعمل في هذه المحطة الطرفية.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">لا يمكن نقل البرامج قيد التشغيل إلى نافذة أخرى. نقل علامة التبويب ينهيها ويفتح محطة طرفية جديدة هناك.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">سينهي هذا ما زال يعمل في المحطات الطرفية: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">ربما ما زال برنامج يعمل في إحدى المحطات الطرفية. سينهيه هذا.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">تعذر فتح هذا التطبيق.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">إنهاء ونقل</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">لم يتم لصق الصورة. يعمل هذا البرنامج على كمبيوتر آخر لا يمكنه فتحها.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">تعذّر لصق الصورة الموجودة في الحافظة.</sys:String>

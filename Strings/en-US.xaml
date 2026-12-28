@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Still running in this terminal: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">A program may still be running in this terminal.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Running programs can't move to another window. Moving the tab ends them and opens a new terminal there.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">This ends what still runs in the terminals: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">A program may still be running in a terminal. This ends it.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">This app couldn't be opened.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">End and move</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">The picture wasn't pasted. This program runs on another computer, which can't open it.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">The picture on the clipboard couldn't be pasted.</sys:String>

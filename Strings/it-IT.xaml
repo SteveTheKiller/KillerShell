@@ -285,6 +285,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Ancora in esecuzione in questo terminale: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">In questo terminale potrebbe essere ancora in esecuzione un programma.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">I programmi in esecuzione non possono passare a un'altra finestra. Spostando la scheda vengono chiusi e lì si apre un nuovo terminale.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Questo chiude ciò che è ancora in esecuzione nei terminali: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">In un terminale potrebbe essere ancora in esecuzione un programma. Questo lo chiude.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Impossibile aprire questa app.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Chiudi e sposta</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">L'immagine non è stata incollata. Questo programma è in esecuzione su un altro computer, che non può aprirla.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Impossibile incollare l'immagine negli appunti.</sys:String>

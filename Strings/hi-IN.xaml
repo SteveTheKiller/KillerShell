@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">इस टर्मिनल में अभी भी चल रहा है: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">हो सकता है कि इस टर्मिनल में कोई प्रोग्राम अभी भी चल रहा हो।</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">चल रहे प्रोग्राम दूसरी विंडो में नहीं ले जाए जा सकते। टैब को ले जाने पर वे बंद हो जाते हैं और वहाँ एक नया टर्मिनल खुलता है।</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">इससे टर्मिनलों में अभी भी चल रहे प्रोग्राम बंद हो जाएँगे: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">हो सकता है कि किसी टर्मिनल में कोई प्रोग्राम अभी भी चल रहा हो। इससे वह बंद हो जाएगा।</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">यह ऐप नहीं खोला जा सका।</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">बंद करके ले जाएँ</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">चित्र पेस्ट नहीं किया गया। यह प्रोग्राम किसी दूसरे कंप्यूटर पर चल रहा है, जो इसे नहीं खोल सकता।</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">क्लिपबोर्ड का चित्र पेस्ट नहीं किया जा सका।</sys:String>

@@ -295,6 +295,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Kjører fortsatt i denne terminalen: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Et program kjører kanskje fortsatt i denne terminalen.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Programmer som kjører, kan ikke flyttes til et annet vindu. Når du flytter fanen, avsluttes de, og en ny terminal åpnes der.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Dette avslutter det som fortsatt kjører i terminalene: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Et program kjører kanskje fortsatt i en terminal. Dette avslutter det.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Denne appen kunne ikke åpnes.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Avslutt og flytt</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Bildet ble ikke limt inn. Dette programmet kjører på en annen datamaskin, som ikke kan åpne det.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Bildet på utklippstavlen kunne ikke limes inn.</sys:String>

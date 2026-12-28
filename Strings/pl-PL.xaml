@@ -366,6 +366,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">W tym terminalu nadal działa: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">W tym terminalu może nadal działać jakiś program.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Uruchomionych programów nie można przenieść do innego okna. Przeniesienie karty kończy je i otwiera tam nowy terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">To zakończy to, co nadal działa w terminalach: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">W którymś terminalu może nadal działać program. To go zakończy.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Nie udało się otworzyć tej aplikacji.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Zakończ i przenieś</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Obraz nie został wklejony. Ten program działa na innym komputerze, który nie może go otworzyć.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Nie udało się wkleić obrazu ze schowka.</sys:String>

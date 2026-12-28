@@ -256,16 +256,23 @@ namespace KillerShell.Shell
         /// ticking "Close my open tabs" is what forgets them.</summary>
         private bool ShowQuitDialog()
         {
-            var dlg = new ConfirmDialog(
-                Loc("Str_Dlg_QuitMsg"), "", Loc("Str_Btn_Quit"),
-                check1Label: Loc("Str_Chk_CloseTabs"), check1Initial: Services.ThemeManager.GetSetting("RememberTabs") == "0",
-                check2Label: Loc("Str_Chk_RememberChoice")) { Owner = this };
+            var dlg = QuitQuestion(RunningHere(), Services.ThemeManager.GetSetting("RememberTabs") == "0");
+            dlg.Owner = this;
             dlg.ShowDialog();
 
             Services.ThemeManager.SetSetting("RememberTabs", dlg.Check1Checked ? "0" : "1");
             if (dlg.Check2Checked)
                 Services.ThemeManager.SetSetting("EscQuit", dlg.Confirmed ? "quit" : "stay");
             return dlg.Confirmed;
+        }
+
+        /// <param name="running">What runs in the terminals (RunningHere in TabTearOut.cs).</param>
+        internal static ConfirmDialog QuitQuestion(string? running, bool closeTabs)
+        {
+            var question = new ConfirmDialog(LocStatic("Str_Dlg_QuitMsg"), "", LocStatic("Str_Btn_Quit"),
+                check1Label: LocStatic("Str_Chk_CloseTabs"), check1Initial: closeTabs, check2Label: LocStatic("Str_Chk_RememberChoice"));
+            NameRunning(question, running);
+            return question;
         }
 
         // ═══════════════════════════════════════════════════════════

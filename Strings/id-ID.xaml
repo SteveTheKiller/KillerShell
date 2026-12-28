@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Masih berjalan di terminal ini: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Mungkin masih ada program yang berjalan di terminal ini.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Program yang sedang berjalan tidak dapat dipindahkan ke jendela lain. Memindahkan tab akan mengakhirinya dan membuka terminal baru di sana.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Ini mengakhiri yang masih berjalan di terminal: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Mungkin masih ada program yang berjalan di salah satu terminal. Ini akan mengakhirinya.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Aplikasi ini tidak dapat dibuka.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Akhiri dan pindahkan</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Gambar tidak ditempel. Program ini berjalan di komputer lain yang tidak dapat membukanya.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Gambar di papan klip tidak dapat ditempel.</sys:String>

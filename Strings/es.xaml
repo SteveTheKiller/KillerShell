@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Todavía en ejecución en esta terminal: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Es posible que un programa siga en ejecución en esta terminal.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Los programas en ejecución no se pueden mover a otra ventana. Al mover la pestaña se cierran y allí se abre una terminal nueva.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Esto cierra lo que sigue en ejecución en las terminales: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Es posible que un programa siga en ejecución en una terminal. Esto lo cierra.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">No se pudo abrir esta aplicación.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Cerrar y mover</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">No se pegó la imagen. Este programa se ejecuta en otro equipo, que no puede abrirla.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">No se pudo pegar la imagen del portapapeles.</sys:String>

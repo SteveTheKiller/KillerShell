@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">עדיין פועל במסוף הזה: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">ייתכן שתוכנית עדיין פועלת במסוף הזה.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">אי אפשר להעביר תוכניות פועלות לחלון אחר. העברת הלשונית מסיימת אותן ופותחת שם מסוף חדש.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">הפעולה תסיים את מה שעדיין פועל במסופים: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">ייתכן שתוכנית עדיין פועלת באחד המסופים. הפעולה תסיים אותה.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">לא ניתן היה לפתוח את האפליקציה הזו.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">סיום והעברה</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">התמונה לא הודבקה. התוכנית הזו פועלת במחשב אחר, שאינו יכול לפתוח אותה.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">לא ניתן להדביק את התמונה שבלוח.</sys:String>

@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Bu terminalde hâlâ çalışıyor: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Bu terminalde hâlâ bir program çalışıyor olabilir.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Çalışan programlar başka bir pencereye taşınamaz. Sekmeyi taşımak onları sonlandırır ve orada yeni bir terminal açar.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Bu, terminallerde hâlâ çalışanları sonlandırır: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Bir terminalde hâlâ bir program çalışıyor olabilir. Bu onu sonlandırır.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Bu uygulama açılamadı.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Sonlandır ve taşı</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Resim yapıştırılmadı. Bu program, resmi açamayan başka bir bilgisayarda çalışıyor.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Panodaki resim yapıştırılamadı.</sys:String>

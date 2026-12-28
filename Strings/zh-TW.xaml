@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">此終端機中仍在執行：{0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">此終端機中可能仍有程式在執行。</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">執行中的程式無法移至其他視窗。移動分頁會結束這些程式，並在那裡開啟新的終端機。</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">這會結束終端機中仍在執行的程式：{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">某個終端機中可能仍有程式在執行。這會結束該程式。</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">無法開啟此應用程式。</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">結束並移動</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">未貼上圖片。此程式在另一台電腦上執行，那台電腦無法開啟該圖片。</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">無法貼上剪貼簿中的圖片。</sys:String>

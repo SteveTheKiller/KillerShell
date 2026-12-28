@@ -295,6 +295,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">У цьому терміналі ще працює: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Можливо, у цьому терміналі ще працює програма.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Запущені програми не можна перемістити в інше вікно. Переміщення вкладки завершить їх і відкриє там новий термінал.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Це завершить те, що ще працює в терміналах: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Можливо, в одному з терміналів ще працює програма. Це її завершить.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Не вдалося відкрити цей застосунок.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Завершити й перемістити</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Зображення не вставлено. Ця програма працює на іншому комп’ютері, який не може його відкрити.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Не вдалося вставити зображення з буфера обміну.</sys:String>

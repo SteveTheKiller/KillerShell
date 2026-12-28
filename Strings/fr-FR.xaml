@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Toujours en cours d’exécution dans ce terminal : {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Un programme est peut-être encore en cours d’exécution dans ce terminal.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Les programmes en cours d’exécution ne peuvent pas passer dans une autre fenêtre. Déplacer l’onglet les ferme et ouvre un nouveau terminal là-bas.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Cela ferme ce qui est encore en cours d’exécution dans les terminaux : {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Un programme est peut-être encore en cours d’exécution dans un terminal. Cela le ferme.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Cette application n’a pas pu être ouverte.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Fermer et déplacer</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">L’image n’a pas été collée. Ce programme s’exécute sur un autre ordinateur, qui ne peut pas l’ouvrir.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Impossible de coller l’image du presse-papiers.</sys:String>

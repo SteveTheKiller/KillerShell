@@ -78,6 +78,28 @@ namespace KillerShell.Shell
             return question;
         }
 
+        /// <summary>What runs in this window's terminals, for a question before all of them end.</summary>
+        internal string? RunningHere() => RunningIn(AllPanes.SelectMany(pane => pane.Tabs).Where(tab => tab.Term != null)
+            .Select(tab => tab.Term!.Running(tab.LaunchProfile?.ExePath ?? string.Empty)).ToList());
+
+        /// <param name="each">For each terminal: names, an empty text for something without one, or null when it is idle.</param>
+        internal static string? RunningIn(IEnumerable<string?> each)
+        {
+            var busy = each.OfType<string>().ToList();
+            return busy.Count == 0 ? null : string.Join(", ", busy.Where(names => names.Length > 0).SelectMany(names => names.Split([", "], StringSplitOptions.None))
+                .Distinct(StringComparer.OrdinalIgnoreCase));
+        }
+
+        /// <summary>Says in a question that closes KillerShell what it would end, and has Enter keep it.</summary>
+        internal static void NameRunning(Controls.ConfirmDialog question, string? running)
+        {
+            if (running == null) return;
+            string says = running.Length == 0 ? LocStatic("Str_Dlg_EndsMayRun") : string.Format(LocStatic("Str_Dlg_EndsRunning"), running);
+            question.DetailText.Text = question.DetailText.Text.Length == 0 ? says : question.DetailText.Text + "\n\n" + says;
+            question.DetailText.Visibility = System.Windows.Visibility.Visible;
+            question.DefaultToCancel();
+        }
+
         /// <param name="hand">Offers the tab to a window. False when that one refused it or didn't answer.</param>
         /// <param name="tearOut">Gives the tab a window of its own.</param>
         internal static void LetGo(IntPtr other, Func<IntPtr, bool> hand, Action tearOut)

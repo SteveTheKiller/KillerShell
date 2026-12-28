@@ -295,6 +295,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Ainda em execução neste terminal: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Um programa ainda pode estar em execução neste terminal.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Programas em execução não podem ser movidos para outra janela. Mover a guia encerra esses programas e abre um novo terminal lá.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Isso encerra o que ainda está em execução nos terminais: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Um programa ainda pode estar em execução em um terminal. Isso o encerra.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Não foi possível abrir este aplicativo.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Encerrar e mover</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">A imagem não foi colada. Este programa está em execução em outro computador, que não consegue abri-la.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Não foi possível colar a imagem da área de transferência.</sys:String>

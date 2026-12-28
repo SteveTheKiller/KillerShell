@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">이 터미널에서 아직 실행 중: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">이 터미널에서 프로그램이 아직 실행 중일 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">실행 중인 프로그램은 다른 창으로 이동할 수 없습니다. 탭을 이동하면 프로그램이 종료되고 그 창에 새 터미널이 열립니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">터미널에서 아직 실행 중인 항목이 종료됩니다: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">터미널에서 프로그램이 아직 실행 중일 수 있습니다. 그 프로그램이 종료됩니다.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">이 앱을 열 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">종료하고 이동</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">사진을 붙여넣지 않았습니다. 이 프로그램은 다른 컴퓨터에서 실행 중이며 그 컴퓨터는 사진을 열 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">클립보드의 사진을 붙여넣을 수 없습니다.</sys:String>

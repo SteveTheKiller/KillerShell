@@ -771,6 +771,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">এই টার্মিনালে এখনও চলছে: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">এই টার্মিনালে হয়তো এখনও কোনো প্রোগ্রাম চলছে।</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">চলমান প্রোগ্রাম অন্য উইন্ডোতে সরানো যায় না। ট্যাবটি সরালে সেগুলো বন্ধ হয়ে যায় এবং সেখানে একটি নতুন টার্মিনাল খোলে।</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">এতে টার্মিনালগুলোতে এখনও যা চলছে তা বন্ধ হয়ে যাবে: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">কোনো টার্মিনালে হয়তো এখনও একটি প্রোগ্রাম চলছে। এতে সেটি বন্ধ হয়ে যাবে।</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">এই অ্যাপটি খোলা যায়নি।</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">বন্ধ করে সরান</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">ছবিটি পেস্ট করা হয়নি। এই প্রোগ্রামটি অন্য একটি কম্পিউটারে চলছে, যা ছবিটি খুলতে পারে না।</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">ক্লিপবোর্ডের ছবিটি পেস্ট করা যায়নি।</sys:String>

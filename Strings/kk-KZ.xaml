@@ -287,6 +287,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">Бұл терминалда әлі жұмыс істеп тұр: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">Бұл терминалда әлі бір бағдарлама жұмыс істеп тұруы мүмкін.</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">Жұмыс істеп тұрған бағдарламаларды басқа терезеге жылжыту мүмкін емес. Қойындыны жылжыту оларды жабады және сол жерде жаңа терминал ашады.</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">Бұл терминалдарда әлі жұмыс істеп тұрғанды жабады: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">Терминалдардың бірінде әлі бір бағдарлама жұмыс істеп тұруы мүмкін. Бұл оны жабады.</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">Бұл қолданбаны ашу мүмкін болмады.</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">Жабу және жылжыту</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">Сурет қойылмады. Бұл бағдарлама басқа компьютерде жұмыс істейді, ол суретті аша алмайды.</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">Алмасу буферіндегі суретті қою мүмкін болмады.</sys:String>

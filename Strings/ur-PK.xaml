@@ -296,6 +296,9 @@
     <sys:String x:Key="Str_Dlg_MoveRuns">اس ٹرمینل میں ابھی بھی چل رہا ہے: {0}</sys:String>
     <sys:String x:Key="Str_Dlg_MoveMayRun">ہو سکتا ہے کہ اس ٹرمینل میں کوئی پروگرام ابھی بھی چل رہا ہو۔</sys:String>
     <sys:String x:Key="Str_Dlg_MoveEnds">چلتے ہوئے پروگرام دوسری ونڈو میں منتقل نہیں ہو سکتے۔ ٹیب کو منتقل کرنے سے وہ بند ہو جاتے ہیں اور وہاں نیا ٹرمینل کھلتا ہے۔</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsRunning">اس سے وہ بند ہو جائے گا جو ٹرمینلز میں ابھی بھی چل رہا ہے: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_EndsMayRun">ہو سکتا ہے کہ کسی ٹرمینل میں کوئی پروگرام ابھی بھی چل رہا ہو۔ اس سے وہ بند ہو جائے گا۔</sys:String>
+    <sys:String x:Key="Str_Taskbar_StartFailed">یہ ایپ نہیں کھل سکی۔</sys:String>
     <sys:String x:Key="Str_Btn_EndAndMove">بند کر کے منتقل کریں</sys:String>
     <sys:String x:Key="Str_Term_PictureOther">تصویر پیسٹ نہیں کی گئی۔ یہ پروگرام کسی دوسرے کمپیوٹر پر چل رہا ہے، جو اسے نہیں کھول سکتا۔</sys:String>
     <sys:String x:Key="Str_Term_PictureFailed">کلپ بورڈ کی تصویر پیسٹ نہیں ہو سکی۔</sys:String>
