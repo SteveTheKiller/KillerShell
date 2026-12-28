@@ -336,12 +336,7 @@
                           icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush">
                     <Border IsHitTestVisible="False" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                     <!-- The raised Windows 98 page. -->
-                    <Grid IsHitTestVisible="False" Visibility="{DynamicResource RetroTabJoinVisibility}">
-                        <Border BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="1,1,0,0"/>
-                        <Border BorderBrush="{DynamicResource BevelInnerLightBrush}" BorderThickness="1,1,0,0" Margin="1,1,1,1"/>
-                        <Border BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="0,0,1,1" Margin="1,1,1,1"/>
-                        <Border BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="0,0,1,1"/>
-                    </Grid>
+                    <picker:RaisedEdge/>
                     <!-- The open page (Tools/PcSettingsControl.cs). -->
                     <Border x:Name="Body" Margin="0,4,0,0"/>
                     <!-- KillerShell's own parts of the pages wait here until AppSettingsDialog.Sidebar.cs puts them on theirs. -->
