@@ -46,6 +46,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - An address or name you select in Settings to copy it can be read in the Light theme. Its letters turned white on a pale color.
 - With the KillerShell taskbar off, Clock font in Settings is gray like the settings around it. It looked as if you could still change it.
 - No key puts a frame around a whole file list, folder tree or editor. Buttons and rows keep theirs, and with a Windows contrast theme on, the panes do too.
+- Closing the keyboard shortcuts or About no longer leaves a focus ring over the window when a link in the card had the keyboard.
 - A second right-click on the icons beside the folder tree closes the card it opened. The card closed and came straight back.
 - The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
 - The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
