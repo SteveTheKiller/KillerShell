@@ -166,8 +166,7 @@ public static class SearchFlyoutScrollScenario
             view.Open();
             view.AssertWholeFormViewport();
             ShellWindowFixture.PumpUntil(() => view.Viewport.ScrollableHeight > 0);
-            Assert.Equal(scale, view.Root.LayoutTransform.Value.M11, 2);
-            Assert.Equal(scale, view.Root.LayoutTransform.Value.M22, 2);
+            Assert.Equal(scale, view.Scale, 2);
             view.AssertWithinWorkArea();
             view.AssertAnchoredBelowButton();
 
@@ -197,6 +196,9 @@ internal sealed class SearchFlyoutLayoutProbe
     internal ItemsControl Filters { get; }
     internal FrameworkElement Advanced { get; }
     internal FrameworkElement Root => (FrameworkElement)Popup.Child;
+    /// <summary>How large the flyout is drawn. It takes the title bar's size through the popup.</summary>
+    internal double Scale => InPopup(new Rect(0, 0, 1, 1)).Height;
+    private Rect InPopup(Rect part) => Root.TransformToAncestor(PresentationSource.FromVisual(Root)!.RootVisual).TransformBounds(part);
     internal bool SawOpeningFade { get; private set; }
 
     internal SearchFlyoutLayoutProbe(MainWindow window)
@@ -233,7 +235,7 @@ internal sealed class SearchFlyoutLayoutProbe
         ShellWindowFixture.PumpUntil(() => Popup.IsOpen && Root.ActualHeight > 0 && Viewport.ActualHeight > 0 && Root.Opacity >= 0.99,
             diagnostic: () => "Popup open=" + Popup.IsOpen + "; opacity=" + Root.Opacity
                 + "; surface=" + Root.RenderSize + "; viewport=" + Viewport.RenderSize
-                + "; scale=" + Root.LayoutTransform.Value.M11 + "; window=" + _window.RenderSize);
+                + "; window=" + _window.RenderSize);
         Assert.Same(Terms, _window.FindName("TermsList"));
         Assert.Same(Filters, _window.FindName("FiltersList"));
     }
@@ -274,7 +276,7 @@ internal sealed class SearchFlyoutLayoutProbe
 
     internal void AssertWithinWorkArea()
     {
-        Rect scaled = Root.LayoutTransform.TransformBounds(new Rect(Root.RenderSize));
+        Rect scaled = InPopup(new Rect(Root.RenderSize));
         Assert.True(scaled.Height <= SystemParameters.WorkArea.Height + 2, "The flyout must fit the work area's height.");
         Assert.True(scaled.Width <= SystemParameters.WorkArea.Width + 2, "The flyout must fit the work area's width.");
     }
@@ -287,12 +289,12 @@ internal sealed class SearchFlyoutLayoutProbe
         // A flyout wider than the space left of the button is kept on screen, which moves it
         // right of the button; that is Windows' popup placement, not a misalignment.
         double dpi = PresentationSource.FromVisual(Root)?.CompositionTarget?.TransformToDevice.M11 ?? 1;
-        double popupLeft = Root.PointToScreen(new Point(0, 0)).X - Root.Margin.Left * dpi;
+        double popupLeft = Root.PointToScreen(new Point(0, 0)).X - Root.Margin.Left * dpi * Scale;
         bool keptOnScreen = popupLeft <= SystemParameters.VirtualScreenLeft * dpi + 1;
         Assert.True(keptOnScreen || Math.Abs(buttonEdge.X - flyoutEdge.X) <= 4,
             "Flyout right edge=" + flyoutEdge + "; button edge=" + buttonEdge + "; popup left=" + popupLeft
-            + "; scale=" + Root.LayoutTransform.Value.M11 + "; surface=" + Root.RenderSize);
-        Assert.InRange(flyoutEdge.Y - buttonEdge.Y, 2, 8);
+            + "; scale=" + Scale + "; surface=" + Root.RenderSize);
+        Assert.InRange((flyoutEdge.Y - buttonEdge.Y) / Scale, 2, 8);
     }
 
     private static ScrollViewer? ScrollParent(DependencyObject child)

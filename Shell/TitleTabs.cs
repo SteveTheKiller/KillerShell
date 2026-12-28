@@ -96,8 +96,8 @@ namespace KillerShell.Shell
             if (shown <= 0 || WindowState != WindowState.Maximized || TabsAtBottom || !PaneHost.IsVisible || PaneHost.ActualWidth <= 0) return strips;
 
             // In RootGrid's own space, which a right-to-left language mirrors along with everything in it.
-            double free = TitleLogoPanel.TranslatePoint(new Point(TitleLogoPanel.ActualWidth, 0), RootGrid).X + TitleTabsGap;
-            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - TitleTabsGap;
+            double free = TitleLogoPanel.TranslatePoint(new Point(TitleLogoPanel.ActualWidth, 0), RootGrid).X + TitleTabsGap * _appScale;
+            double end = CaptionPanel.TranslatePoint(new Point(), RootGrid).X - TitleTabsGap * _appScale;
             double least = TabFloorWidth + TabChevronWidth + NewTabRoom;
             const double area = 10000;
             foreach (var pair in PaneHost.Tree.Arrange(new Rect(0, 0, area, area), _ => default, PaneTiles.Gap).Panes)

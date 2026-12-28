@@ -103,18 +103,21 @@
               Margin="{DynamicResource TitleBarBleed}"
               Background="{DynamicResource TitleBarBrush}"
               icons:ThemeMotif.Part="Chrome" icons:ThemeMotif.BaseBrush="TitleBarBrush">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Border Grid.ColumnSpan="3" IsHitTestVisible="False">
+            <Border IsHitTestVisible="False">
                 <Border.Background>
                     <ImageBrush x:Name="TitleGrainBrush" TileMode="Tile" ViewportUnits="Absolute" Viewport="0,0,256,256" Stretch="None"/>
                 </Border.Background>
                 <Border.OpacityMask><SolidColorBrush Color="White" Opacity="{DynamicResource GrainOpacity}"/></Border.OpacityMask>
             </Border>
 
+            <!-- Everything in the bar, which grows with the app size as one piece (Chrome.Extras.cs SyncTitleBarMetrics). A
+                 popup in here grows with it, so what is in it takes no size of its own. -->
+            <Grid x:Name="TitleBarParts">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="TitleLogoCol" Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
             <!-- App icon + wordmark, exactly like KillerScan: icon in the corner, then the
                  typewriter wordmark with a blurred dark copy behind the crisp text
                  (faded by WordmarkEmbossOpacity; off on 98SE). -->
@@ -208,7 +211,6 @@
                        Placement="Bottom"
                        AllowsTransparency="True" StaysOpen="True" Opened="TitleSearchPopup_Opened" Closed="TitleSearchPopup_Closed">
                     <Grid x:Name="TitleSearchSurface" Margin="8" Opacity="0" PreviewKeyDown="TitleSearch_KeyDown"
-                          LayoutTransform="{Binding LayoutTransform, ElementName=ScaleHost}"
                           TextOptions.TextFormattingMode="{Binding Path=(TextOptions.TextFormattingMode), ElementName=ScaleHost}"
                           TextOptions.TextRenderingMode="{Binding Path=(TextOptions.TextRenderingMode), ElementName=ScaleHost}">
                         <Border Background="{DynamicResource BackgroundBrush}" CornerRadius="{DynamicResource PanelCornerRadius}"
@@ -302,7 +304,6 @@
                                 icons:ThemeMotif.Part="Popup" icons:ThemeMotif.BaseBrush="ComboPopupBrush"
                                 BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1" CornerRadius="{DynamicResource SmallCornerRadius}"
                                 Margin="22,0,22,26" UseLayoutRounding="True" Effect="{DynamicResource ComboPopupShadow}"
-                                LayoutTransform="{Binding LayoutTransform, ElementName=ScaleHost}"
                                 TextOptions.TextFormattingMode="{Binding Path=(TextOptions.TextFormattingMode), ElementName=ScaleHost}"
                                 TextOptions.TextRenderingMode="{Binding Path=(TextOptions.TextRenderingMode), ElementName=ScaleHost}">
                             <Grid>
@@ -348,13 +349,14 @@
                 </Button>
                 <Button x:Name="CloseBtn"    Click="CloseBtn_Click"    Style="{StaticResource ChromeCloseButton}" Content="&#xE8BB;" AutomationProperties.Name="{DynamicResource Str_Menu_Close}"/>
             </StackPanel>
+            </Grid>
 
         </Grid>
 
         <!-- ══════════ ROW 1 - 2-PANEL GRID ══════════ -->
         <!-- ScaleHost: the app-wide accessibility zoom (AppScale.cs) puts a LayoutTransform
-             here, not on the root grid, so the title bar and footer keep a fixed size and the
-             wordmark you scroll over never moves. LayoutTransform reflows and re-rasterizes
+             here, not on the root grid. The title bar takes the size by itself (TitleBarParts), and
+             the footer keeps a fixed one.LayoutTransform reflows and re-rasterizes
              text; RenderTransform would bitmap-stretch it. -->
         <kl:UnclippedGrid x:Name="ScaleHost" Grid.Row="1" Panel.ZIndex="1">
             <Grid.ColumnDefinitions>

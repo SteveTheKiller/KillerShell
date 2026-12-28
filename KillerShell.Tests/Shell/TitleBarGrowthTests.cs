@@ -1,0 +1,197 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.Serialization;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Threading;
+using KillerShell.Services;
+using KillerShell.Shell;
+using Xunit;
+
+namespace KillerShell.Tests.Terminal;
+
+/// <summary>The whole title bar grows with the app size, and at every size the bar, the page and the footer meet without
+/// covering each other. The window is maximized with its tabs in the title bar, laid out and never shown.</summary>
+public sealed class TitleBarGrowthTests
+{
+    [Fact]
+    public Task TheTitleBarGrowsAsOnePieceAndNothingCoversItsNeighbor() => RuntimeComponentProcess.Run(nameof(TitleBarGrowthScenario), 600000);
+}
+
+public static class TitleBarGrowthScenario
+{
+    public static void Run()
+    {
+        var missed = new List<string>();
+        using (var it = new StagedWindow(new Size(1600, 900)))
+        {
+            foreach (Theme theme in new[] { Theme.SE98, Theme.Dark, Theme.Light })
+            {
+                it.Use(theme);
+                it.Zoom(100);
+                var parts = new Dictionary<string, FrameworkElement>
+                {
+                    ["icon"] = it.Named("TitleIcon"),
+                    ["name"] = it.Named(theme == Theme.SE98 ? "PlainTitle" : "LogoBar"),
+                    ["search button"] = it.Named("SearchPanelBtn"),
+                    ["close button"] = it.Named("CloseBtn"),
+                };
+                var at100 = parts.ToDictionary(part => part.Key, part => it.Place(part.Value));
+                double shortest = 0;
+                // Every step in 98SE, whose lines have to land on whole pixels.
+                for (int level = 70; level <= 250; level += theme == Theme.SE98 ? 2 : 20)
+                {
+                    it.Zoom(level);
+                    double scale = level / 100.0;
+                    string when = $"{theme} {level}%";
+                    Assert.True(it.Window.TabsInTitleBar, when);
+                    foreach (var part in parts)
+                    {
+                        Rect now = it.Place(part.Value), was = at100[part.Key];
+                        // 98SE's buttons are whole pixels, with whole ones around them. Text off 100% is laid out without
+                        // hinting, which makes 98SE's narrower.
+                        double off = part.Key == "name" ? 1 + 0.09 * was.Width * scale : theme == Theme.SE98 ? 2 : 1;
+                        if (Math.Abs(now.Width - was.Width * scale) > off || Math.Abs(now.Height - was.Height * scale) > (part.Key == "name" ? 1 + 0.05 * was.Height * scale : off))
+                            missed.Add($"{when}: the {part.Key} is {now.Width:0.##} x {now.Height:0.##}, want {was.Width * scale:0.##} x {was.Height * scale:0.##}");
+                    }
+
+                    Rect bar = it.Place(it.Named("TitleBarGrid")), page = it.Place(it.Window.Pane.ResultsPane), footer = it.Place(it.Named("FooterBar"));
+                    if (Math.Abs(bar.Height - Math.Round(bar.Height)) > 0.01) missed.Add($"{when}: the bar is {bar.Height:0.##} tall, not whole pixels");
+                    if (bar.Height < shortest) missed.Add($"{when}: the bar is {bar.Height:0.##} tall, lower than a step before ({shortest:0.##})");
+                    shortest = bar.Height;
+                    Rect strip = it.Place(it.Window.Pane.TabBar);
+                    if (strip.Top < bar.Top - 0.01) missed.Add($"{when}: the tabs start {bar.Top - strip.Top:0.##} over the bar");
+                    foreach (string name in new[] { "icon", "close button" })
+                        if (theme == Theme.SE98 && it.Place(parts[name]).Bottom > page.Top + 0.51) missed.Add($"{when}: the page covers {it.Place(parts[name]).Bottom - page.Top:0.##} of the {name}");
+                    if (page.Bottom > footer.Top + 0.01) missed.Add($"{when}: the page covers {page.Bottom - footer.Top:0.##} of the footer");
+                    if (page.Bottom < footer.Top - 1) missed.Add($"{when}: the page ends {footer.Top - page.Bottom:0.##} over the footer");
+                    if (Plus(it, 11 * scale) is { } wrong) missed.Add($"{when}: the plus {wrong}");
+                }
+            }
+        }
+        Assert.True(missed.Count == 0, missed.Count + " faults" + Environment.NewLine + string.Join(Environment.NewLine, missed));
+    }
+
+    /// <summary>What is wrong with the drawn plus, or nothing: both strokes run through the middle, from end to end.</summary>
+    private static string? Plus(StagedWindow it, double size)
+    {
+        var button = it.Window.Pane.NewTabBtn;
+        Rect place = it.Place(button);
+        var ink = ((SolidColorBrush)button.Foreground).Color;
+        var picture = it.Picture();
+        // Inside 98SE's two edge lines, which have the plus's color.
+        int left = (int)Math.Round(place.Left) + 2, top = (int)Math.Round(place.Top) + 2;
+        var spot = new Int32Rect(left, top, (int)Math.Round(place.Right) - 2 - left, (int)Math.Round(place.Bottom) - 2 - top);
+        var pixels = new byte[spot.Width * spot.Height * 4];
+        picture.CopyPixels(spot, pixels, spot.Width * 4, 0);
+        bool Ink(int x, int y)
+        {
+            int at = (y * spot.Width + x) * 4;
+            return Math.Abs(pixels[at] - ink.B) + Math.Abs(pixels[at + 1] - ink.G) + Math.Abs(pixels[at + 2] - ink.R) < 12;
+        }
+        int across = Enumerable.Range(0, spot.Height).Max(y => Enumerable.Range(0, spot.Width).Count(x => Ink(x, y)));
+        int down = Enumerable.Range(0, spot.Width).Max(x => Enumerable.Range(0, spot.Height).Count(y => Ink(x, y)));
+        // Two arms and a stroke, all in whole pixels, so it can be up to two pixels smaller than its room.
+        return Math.Abs(across - size) <= 2 && across == down ? null : $"is {across} wide and {down} tall, want {size:0.##}";
+    }
+}
+
+/// <summary>The main window, maximized, with three folder tabs and its content told that it is on show, so the tabs go up
+/// into the title bar. There is no native window.</summary>
+internal sealed class StagedWindow : IDisposable
+{
+    private const BindingFlags All = BindingFlags.Instance | BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.Public;
+    private readonly RailWindow _it;
+    private readonly Stage _stage = new();
+
+    internal StagedWindow(Size room)
+    {
+        SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+        _it = new RailWindow([]) { Room = room, Last = true };
+        Window.WindowState = WindowState.Maximized;
+        var tabs = Window.Pane.Tabs;
+        var blank = tabs.ToList();
+        object first = Call("AddDemoBrowseTab", @"C:\Users\Demo\Documents", "Documents")!;
+        Call("AddDemoBrowseTab", @"C:\Users\Demo\Pictures", "Pictures");
+        Call("AddDemoBrowseTab", @"C:\Users\Demo\code", "code");
+        foreach (var old in blank) tabs.Remove(old);
+        Call("UpdateTabBar");
+        Call("ActivateTab", first);
+        Call("OnStateChanged", EventArgs.Empty);
+        _stage.RootVisual = _it.Content;
+        _it.Settle(1000);
+    }
+
+    internal MainWindow Window => _it.Window;
+    internal FrameworkElement Named(string name) => (FrameworkElement)Window.FindName(name);
+    internal Rect Place(FrameworkElement part) => part.TransformToAncestor(_it.Content).TransformBounds(new Rect(part.RenderSize));
+
+    internal void Use(Theme theme)
+    {
+        ThemeManager.Apply(theme);
+        _it.Settle(500);
+    }
+
+    internal void Zoom(int percent)
+    {
+        Window.ApplyAppScale(percent / 100.0);
+        _it.Settle(200);
+    }
+
+    internal BitmapSource Picture()
+    {
+        var picture = new RenderTargetBitmap((int)_it.Room.Width, (int)_it.Room.Height, 96, 96, PixelFormats.Pbgra32);
+        picture.Render(_it.Content);
+        return picture;
+    }
+
+    public void Dispose() => _it.Dispose();
+
+    private object? Call(string name, params object[] values)
+    {
+        var method = typeof(MainWindow).GetMethods(All).Where(m => m.Name == name && m.GetParameters().Length >= values.Length)
+            .OrderBy(m => m.GetParameters().Length).First();
+        return method.Invoke(Window, [.. values, .. method.GetParameters().Skip(values.Length).Select(p => p.DefaultValue!)]);
+    }
+
+    /// <summary>Tells WPF that its root is on show, at 100% Windows scaling.</summary>
+    private sealed class Stage : PresentationSource
+    {
+        private readonly CompositionTarget _target = Target();
+        private Visual? _root;
+
+        public override bool IsDisposed => false;
+        protected override CompositionTarget GetCompositionTargetCore() => _target;
+        public override Visual RootVisual
+        {
+            get => _root!;
+            set
+            {
+                AddSource();
+                var old = _root;
+                _root = value;
+                RootChanged(old, value);
+            }
+        }
+
+        // Its constructor asks for a native window.
+        private static CompositionTarget Target()
+        {
+            var target = (CompositionTarget)FormatterServices.GetUninitializedObject(typeof(HwndTarget));
+            GC.SuppressFinalize(target);
+            foreach (var field in typeof(HwndTarget).GetFields(All))
+            {
+                if (field.FieldType.Name == "DpiScale2") field.SetValue(target, Activator.CreateInstance(field.FieldType, All, null, [1.0, 1.0], null));
+                else if (field.FieldType == typeof(DpiScale)) field.SetValue(target, new DpiScale(1, 1));
+            }
+            return target;
+        }
+    }
+}

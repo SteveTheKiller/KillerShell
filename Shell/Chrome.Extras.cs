@@ -20,6 +20,11 @@ namespace KillerShell.Shell
         /// MainWindow_SourceInitialized, so this runs after the kit's handler.</summary>
         private void InitChromeExtras()
         {
+            // The title bar is a whole number of the display's pixels.
+            Loaded += (_, _) => SyncTitleBarMetrics();
+            DpiChanged += (_, _) => SyncTitleBarMetrics();
+            TitleBarGrid.SizeChanged += (_, _) => KeepCaptionButtonsInBar();
+            CaptionPanel.SizeChanged += (_, _) => KeepCaptionButtonsInBar();
             SourceInitialized += (_, _) =>
             {
                 Services.PackageIdentity.GoByFile(this);   // before Windows' taskbar gets to see the window
@@ -72,9 +77,20 @@ namespace KillerShell.Shell
             ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;
         }
 
+        private double _titleBarHeight;
+
+        /// <summary>In a narrow window at a large app size the icon and name are cut short, so the window's buttons stay in
+        /// reach.</summary>
+        private void KeepCaptionButtonsInBar()
+        {
+            if (TitleBarGrid.ActualWidth > 0)
+                TitleLogoCol.MaxWidth = Math.Max(0, TitleBarGrid.ActualWidth / _appScale - CaptionPanel.DesiredSize.Width);
+        }
+
         /// <summary>
         /// Pin the title bar's ROW, and the WindowChrome caption band, to the theme's
-        /// TitleBarHeight. Called from the ctor and again on every theme change, because the two
+        /// TitleBarHeight at the app size. Called from the ctor and again when the theme, the app size
+        /// or the display's scale changes, because the two
         /// flat/non-flat captions are different heights (22 vs 36).
         ///
         /// Both halves are needed and neither works alone:
@@ -89,7 +105,15 @@ namespace KillerShell.Shell
         /// </summary>
         private void SyncTitleBarMetrics()
         {
-            double h = Math.Max(TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0, TitleTabsHeight);   // TitleTabs.cs
+            // The bar and everything in it grows with the app size as one piece (KillerUI TitleBarSize). A strip of tabs in
+            // it that is taller gets whole pixels too, never less than it needs.
+            double tall = TryFindResource("TitleBarHeight") is double d && d > 0 ? d : 36.0, pixels = VisualTreeHelper.GetDpi(this).DpiScaleY;
+            double h = Math.Max(KillerFamily.Windowing.TitleBarSize.Grow(TitleBarParts, tall, _appScale, Services.ThemeManager.Current == Services.Theme.SE98),
+                Math.Ceiling(TitleTabsHeight * pixels - 0.01) / pixels);   // TitleTabs.cs
+            KeepCaptionButtonsInBar();
+            // Trash Polka pins its ink to the window: a taller bar moves the surfaces under it, so they repaint.
+            if (IsLoaded && h != _titleBarHeight) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
+            _titleBarHeight = h;
 
             if (TitleRow != null) SizeCompactRow(TitleRow, TitleBarGrid, h, TitleAway);   // CompactMode.cs
             UpdateCaptionGlyphs();

@@ -162,7 +162,7 @@ namespace KillerShell.Shell
             double scale = Math.Max(0.5, _appScale);
             double anchorRight = SearchPanelBtn.ActualWidth > 0
                 ? SearchPanelBtn.TranslatePoint(new Point(SearchPanelBtn.ActualWidth, 0), this).X
-                : windowWidth - 132;
+                : windowWidth - 132 * scale;
             double available = Math.Max(160, (anchorRight - 24) / scale);
             bool helpOpen = PatternHelpOverlay.Visibility == Visibility.Visible;
             bool helpBeside = helpOpen && available >= 660;
@@ -194,10 +194,11 @@ namespace KillerShell.Shell
 
         private void UpdateTitleSearchPlacement()
         {
-            // Include the measured scrollbar and help drawer when aligning the outer edge.
+            // Include the measured scrollbar and help drawer when aligning the outer edge. The popup takes the title bar's
+            // size from the button it hangs from, and so do these numbers.
             double width = TitleSearchSurface.ActualWidth > 0
                 ? TitleSearchSurface.ActualWidth : TitleSearchLayout.Width + 2;
-            TitleSearchPopup.HorizontalOffset = SearchPanelBtn.ActualWidth - width * Math.Max(0.5, _appScale);
+            TitleSearchPopup.HorizontalOffset = SearchPanelBtn.ActualWidth - width;
             TitleSearchPopup.VerticalOffset = 4;
         }
 

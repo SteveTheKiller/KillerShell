@@ -103,7 +103,9 @@ namespace KillerShell.Shell
             ShowTitleBarForSearch();   // CompactMode.cs
             _toolSearchReturn = Keyboard.FocusedElement;
             _toolSearchEntries = BuildToolSearchEntries();
-            double caption = TryFindResource("CaptionButtonHeight") is double height ? height : 32;
+            // The bar's own units, which grow with the app size (KillerUI TitleBarSize). The list below takes them over.
+            double scale = Math.Max(0.5, _appScale);
+            double caption = ToolSearchBox.TryFindResource("CaptionButtonHeight") is double height ? height : 32;
             ToolSearchBox.Height = Math.Min(24, caption);
             ToolSearchInput.Text = "";
             RefreshToolSearchResults();
@@ -112,7 +114,7 @@ namespace KillerShell.Shell
             double buttonWidth = SearchPanelBtn.ActualWidth + SearchPanelBtn.Margin.Left + SearchPanelBtn.Margin.Right;
             double others = ((FrameworkElement)ToolSearchHost.Parent).ActualWidth - ToolSearchHost.ActualWidth - buttonWidth;
             double logo = LogoBar.IsVisible ? LogoBar.ActualWidth : PlainTitle.ActualWidth;
-            double room = ActualWidth - others - logo - 56;
+            double room = ActualWidth / scale - others - logo - 56;
             // In a narrow administrator window the tag steps aside, so the Close button stays in view
             // and the list under the box stays inside the window.
             if (room < ToolSearchBoxWidth && ElevatedTag.IsVisible)
@@ -125,8 +127,7 @@ namespace KillerShell.Shell
             SearchPanelBtn.Visibility = Visibility.Collapsed;
             ToolSearchBox.Visibility = Visibility.Visible;
 
-            double scale = Math.Max(0.5, _appScale);
-            ToolSearchCard.MinWidth = width / scale;
+            ToolSearchCard.MinWidth = width;
             // Every row shows when the window is tall enough; a shorter one scrolls the list.
             ToolSearchScroll.MaxHeight = Math.Max(80, (ActualHeight - 80) / scale);
 

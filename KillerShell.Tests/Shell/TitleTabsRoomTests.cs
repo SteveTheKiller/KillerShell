@@ -9,7 +9,7 @@ using Xunit;
 namespace KillerShell.Tests.Terminal;
 
 /// <summary>Three panes across a maximized window on a screen 1920 wide keep their tabs in the title bar up to 125% app zoom. At
-/// 150% the last one has 207 units left beside the window's buttons, less than a tab, the arrow and the new tab button need,
+/// 150% the last one has too little left beside the window's buttons for a tab, the arrow and the new tab button,
 /// and the tabs of all three go back above their panes. The window is laid out in a native window that is never shown.</summary>
 [Trait("Category", "Window")]
 [Collection(NativeAccessibilityCollection.Name)]

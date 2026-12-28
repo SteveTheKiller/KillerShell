@@ -205,7 +205,7 @@ namespace KillerShell.Controls
             _drawn.Clear();
             foreach (var pair in arrangement.Panes)
             {
-                var to = Snap(pair.Value);
+                var to = Snap(pair.Value, size);
                 _drawn[pair.Key] = _from != null && _from.TryGetValue(pair.Key, out var was) ? Between(was, to, progress) : to;
             }
             if (_leaving != null && _from != null && !_drawn.ContainsKey(_leaving)) _drawn[_leaving] = _from[_leaving];
@@ -219,18 +219,34 @@ namespace KillerShell.Controls
                 _dividers[i].Cursor = divider.Cross != null ? Cursors.SizeAll : divider.Columns ? Cursors.SizeWE : Cursors.SizeNS;
                 // From the keyboard the pieces around a crossing reach everything it does.
                 _dividers[i].Focusable = divider.Cross == null;
-                bars.Add(Snap(divider.Bounds));
+                bars.Add(Snap(divider.Bounds, size));
             }
             return bars;
         }
 
         // Edges on whole pixels, worked out from the edge and not the size, so the gaps all come out the same.
-        private Rect Snap(Rect r)
+        // The outer ones stay where the room ends: at a larger app size a rounded one lay over the footer's edge.
+        private Rect Snap(Rect r, Size room)
         {
             var dpi = VisualTreeHelper.GetDpi(this);
-            double X(double v) => Math.Round(v * dpi.DpiScaleX) / dpi.DpiScaleX;
-            double Y(double v) => Math.Round(v * dpi.DpiScaleY) / dpi.DpiScaleY;
+            double Whole(double v, double end, double pixels) => _zoom != 1 && Math.Abs(v - end) < 0.001 ? end : Math.Round(v * pixels) / pixels;
+            double X(double v) => Whole(v, room.Width, dpi.DpiScaleX * _zoom);
+            double Y(double v) => Whole(v, room.Height, dpi.DpiScaleY * _zoom);
             return new Rect(new Point(X(r.Left), Y(r.Top)), new Point(X(r.Right), Y(r.Bottom)));
+        }
+
+        private double _zoom = 1;
+
+        /// <summary>The app size, which makes one unit here that many pixels.</summary>
+        internal double Zoom
+        {
+            get => _zoom;
+            set
+            {
+                if (_zoom == value) return;
+                _zoom = value;
+                InvalidateMeasure();
+            }
         }
 
         // ── Dividers ────────────────────────────────────────────

@@ -39,6 +39,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
 - In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. In every theme, the last tab keeps its right edge whatever the window's width.
 - The open tab and the page it belongs to have one color where they meet, with the tabs on top or below, in Performance too. The shadow that says there is more to scroll darkened one of them, and now runs only beside the tab.
+- When the app is larger or smaller than 100%, the page no longer covers the top edge of the footer, and the plus on the new tab button is always whole. At some sizes it lost a line or was empty.
 - In compact mode the panes and their tabs keep the same gap to the top of the window as to its side and foot. They touched the top edge.
 
 ### Changed
@@ -52,6 +53,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
 - The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read. Text boxes and drop-downs are paler than the window around them.
 - A main button, such as OK or Search, is filled with the accent, and the ones beside it, such as Cancel, are solid gray without an outline. When KillerShell asks before it deletes or discards something, that answer is red, and if it can't be undone, Enter picks Cancel, which has a frame around it. 98SE and Trash Polka keep their own button styles.
+- The whole title bar grows when you make the app larger, with the icon, KillerShell's name and the window buttons, in every theme. They kept their size while the tabs beside them grew.
 - Every button, on a toolbar too, now shows clearly when the pointer is over it.
 - One soft shadow runs around the open tab and its page, in the Settings window too, and it is lighter in the Light theme. 98SE stays flat.
 - Animations follow KillerShell's own setting alone, so they also run on a PC where Windows' animation effects are off. Menus fade in without sliding, dialogs fade out as they close, Settings and new tabs fade in, and the headings in Settings slide open. Everything moves at the same speed as in the other Killer apps.

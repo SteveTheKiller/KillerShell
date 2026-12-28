@@ -138,7 +138,7 @@ public static class TitleTabsScenario
             RightToLeftWindowScenario.Capture(window, "title-tabs-scale-" + scale.ToString(System.Globalization.CultureInfo.InvariantCulture));
             // The larger the text, the less of the last pane's strip fits beside the window's buttons. With no room there
             // for a tab, the arrow and the new tab button the tabs go back below (TitleTabsRoomTests).
-            double room = (Place(window, (FrameworkElement)window.FindName("CaptionPanel")).Left - 8 - Place(window, third).Left) / scale;
+            double room = (Place(window, (FrameworkElement)window.FindName("CaptionPanel")).Left - Place(window, third).Left) / scale - 8;
             if (room >= 212) Check(window, first, second, third);
             else Assert.False(window.TabsInTitleBar);
         }

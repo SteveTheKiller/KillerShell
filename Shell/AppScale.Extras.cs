@@ -18,11 +18,18 @@ namespace KillerShell.Shell
             smoothText = true;
         }
 
+        // Rounded in its own units, the page came out up to one unit taller than its room and lay over the footer's edge.
+        partial void ConfigureAppScaleLayout(ref bool unroundedLayout) => unroundedLayout = true;
+
         partial void ApplyAppScaleTo(double scale, ref bool handled)
         {
             // Photos are read larger when they are drawn larger (ResultsView.cs, DetailsPane.cs).
             TileArt.SetZoom(ScaleHost, scale);
             foreach (var pane in AllPanes) RefreshDetailsPicture(pane);
+
+            PaneHost.Zoom = scale;
+            // The title bar is outside ScaleHost and takes the size itself.
+            SyncTitleBarMetrics();   // Chrome.Extras.cs
 
             // Tiling.cs: the tab tuck depends on the scale. The kit sets the new transform after this
             // hook, and the strip reads its old size until layout runs, so the tuck is measured once the

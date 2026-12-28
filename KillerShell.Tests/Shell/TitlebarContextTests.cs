@@ -94,11 +94,12 @@ public static class TitlebarContextScenario
             window.ApplyAppScale(scale);
             window.UpdateLayout();
             popupGrid.UpdateLayout();
-            ShellWindowFixture.PumpUntil(() => popupGrid.LayoutTransform.Value.M11 == scale && viewport.ActualHeight > 0);
-            Assert.Equal(scale, popupGrid.LayoutTransform.Value.M22, 2);
+            // The popup takes the title bar's size from the button it hangs from.
+            Rect InPopup(Rect part) => popupGrid.TransformToAncestor(PresentationSource.FromVisual(popupGrid)!.RootVisual).TransformBounds(part);
+            ShellWindowFixture.PumpUntil(() => Math.Abs(InPopup(new Rect(0, 0, 1, 1)).Height - scale) < 0.01 && viewport.ActualHeight > 0);
             Assert.Equal(TextFormattingMode.Ideal, TextOptions.GetTextFormattingMode(popupGrid));
             Assert.Equal(TextRenderingMode.Grayscale, TextOptions.GetTextRenderingMode(popupGrid));
-            Assert.True(popupGrid.LayoutTransform.TransformBounds(new Rect(popupGrid.RenderSize)).Height <= window.ActualHeight,
+            Assert.True(InPopup(new Rect(popupGrid.RenderSize)).Height <= window.ActualHeight,
                 "The scaled search form must fit the available height.");
             Assert.True(viewport.ExtentHeight <= viewport.ViewportHeight + viewport.ScrollableHeight + 1,
                 "The complete form must fit or remain reachable by scrolling in a short window.");
