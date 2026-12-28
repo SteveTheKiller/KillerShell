@@ -390,7 +390,6 @@ namespace KillerShell.Shell
             strip.Child = new Viewbox { Child = ClockFace.Build(shape, now), StretchDirection = StretchDirection.DownOnly };
             bool fonts = shape.ClockStyle is ClockFace.Text or ClockFace.Flip;
             dlg.TaskbarClockFont.IsEnabled = fonts;
-            dlg.TaskbarClockFont.Opacity = fonts ? 1 : 0.4;
         }
 
         internal static string NameOf(DesktopNative.Screen screen)

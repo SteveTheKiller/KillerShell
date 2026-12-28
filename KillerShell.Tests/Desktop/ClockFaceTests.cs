@@ -205,6 +205,16 @@ public static class ClockPreviewScenario
                                 wrong.Add($"{ClockLook.Name(style)} {size} {edge} {thickness}: the strip is {strip.RenderSize}");
                             if (Math.Abs(bar.Width - preview.Width) > 0.5 || Math.Abs(bar.Height - preview.Height) > 0.5) wrong.Add($"{ClockLook.Name(style)} {size} {edge} {thickness}: {bar} on the bar and {preview} in Settings");
                         }
+
+            // Grayed out, the font looks like the boxes around it: with the taskbar off, whatever face it has.
+            dialog.ClockRows.IsEnabled = false;
+            foreach (string style in ClockFace.Styles)
+            {
+                MainWindow.ShowClockPreview(dialog, new BarShape(BarEdge.Bottom, 48) { ClockStyle = style }, ClockLook.Now);
+                foreach (var box in new[] { dialog.TaskbarClockFont, dialog.TaskbarClockSize }) { box.ApplyTemplate(); box.UpdateLayout(); }
+                if (dialog.TaskbarClockFont.Opacity != dialog.TaskbarClockSize.Opacity)
+                    wrong.Add($"{ClockLook.Name(style)}: the font's opacity is {dialog.TaskbarClockFont.Opacity} and the size's {dialog.TaskbarClockSize.Opacity}");
+            }
         }
         finally { app.Shutdown(); }
         Assert.True(wrong.Count == 0, string.Join("\n", wrong));
