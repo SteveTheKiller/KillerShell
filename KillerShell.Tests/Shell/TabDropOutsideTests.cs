@@ -64,6 +64,19 @@ public sealed class TabDropMarkTests
     [Fact]
     public void AWindowSaysThatItTakesTabs()
     {
+        System.Runtime.ExceptionServices.ExceptionDispatchInfo? failure = null;
+        var thread = new System.Threading.Thread(() =>
+        {
+            try { Check(); } catch (Exception error) { failure = System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(error); }
+        });
+        thread.SetApartmentState(System.Threading.ApartmentState.STA);   // a window needs one
+        thread.Start();
+        thread.Join();
+        failure?.Throw();
+    }
+
+    private static void Check()
+    {
         using var window = new HwndSource(new HwndSourceParameters("tabs") { WindowStyle = 0 });
         Assert.False(MainWindow.TakesTabs(window.Handle));
         MainWindow.MarkForTabs(window.Handle, true);
