@@ -682,6 +682,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">顯示或隱藏窗格功能表列</sys:String>
     <sys:String x:Key="Str_Ks_Compact">精簡模式</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">開啟新視窗</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">在工作列的 KillerShell 按鈕上：開啟新視窗</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">最近造訪的資料夾  (Alt+R)</sys:String>

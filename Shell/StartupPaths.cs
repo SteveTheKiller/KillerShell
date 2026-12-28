@@ -146,9 +146,18 @@ namespace KillerShell.Shell
         /// <summary>Asked once, before the first tab: does this window have the remembered tabs?</summary>
         private readonly bool _hasSession;
 
+        /// <summary>Whether a start beside this window gets one tab instead of the remembered ones. An administrator's window,
+        /// the demo and the window of a handed-off program are there for one job, and the one behind Settings alone is never
+        /// shown.</summary>
+        internal static bool CountsAsOpen(string[] args, bool demo, bool elevated, bool console)
+            => !demo && !elevated && !console && PcSettingsPage(args) == null && !SettingsAlone(args);
+
+        /// <param name="othersOpen">Another KillerShell window is open. After an update or an install the new one starts
+        /// beside the one it replaces, which has saved its tabs for it.</param>
         /// <param name="take">Whether no other KillerShell has them (Services/SessionOwner.cs).</param>
-        internal static bool TakesSession(string[] args, bool elevated, bool taskWindow, bool demo, System.Func<bool> take)
-            => !demo && !KeepsNoSession(args, elevated, taskWindow) && take();
+        internal static bool TakesSession(string[] args, bool elevated, bool taskWindow, bool demo, bool othersOpen, System.Func<bool> take)
+            => !demo && !KeepsNoSession(args, elevated, taskWindow)
+                && (!othersOpen || System.Array.IndexOf(args, Services.TrayWake.NoWakeArgument) >= 0) && take();
 
         /// <remarks>
         /// --new-window marks a Ctrl+N window and a torn-out tab. They start without restoring the

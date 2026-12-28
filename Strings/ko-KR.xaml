@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">창 메뉴 모음 숨기기 또는 표시</sys:String>
     <sys:String x:Key="Str_Ks_Compact">컴팩트 모드</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">새 창 열기</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">작업 표시줄의 KillerShell 단추에서: 새 창 열기</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">최근 방문한 폴더  (Alt+R)</sys:String>

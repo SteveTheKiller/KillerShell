@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">पैन का मेनू बार छिपाएँ या दिखाएँ</sys:String>
     <sys:String x:Key="Str_Ks_Compact">कॉम्पैक्ट मोड</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">नई विंडो खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">टास्कबार में KillerShell के बटन पर: नई विंडो खोलें</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">हाल में देखे गए फ़ोल्डर  (Alt+R)</sys:String>

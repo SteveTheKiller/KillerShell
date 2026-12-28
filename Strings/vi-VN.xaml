@@ -810,6 +810,7 @@
   <sys:String x:Key="Str_Ks_MenuBar">ẩn hoặc hiện thanh menu của ngăn</sys:String>
   <sys:String x:Key="Str_Ks_Compact">chế độ thu gọn</sys:String>
   <sys:String x:Key="Str_Ks_NewWindow">mở cửa sổ mới</sys:String>
+  <sys:String x:Key="Str_Ks_BarNewWindow">trên nút KillerShell ở thanh tác vụ: mở cửa sổ mới</sys:String>
   <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
   <sys:String x:Key="Str_TT_Recents">Các thư mục đã truy cập gần đây  (Alt+R)</sys:String>
   <sys:String x:Key="Str_Recents_Empty">Chưa có thư mục nào được truy cập gần đây</sys:String>

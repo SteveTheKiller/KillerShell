@@ -232,6 +232,7 @@ namespace KillerShell.Shell
                 // handed-off program's, which may be widened or maximized for that one job.
                 if (!IsElevated && !IsConsoleWindow) SaveWindowBounds();
                 _closeConfirmed = true;   // never re-prompt after the fade starts
+                if (!Application.Current.Windows.OfType<MainWindow>().Any(window => window != this)) SessionOwner.Mine.Leave();
                 IsEnabled = false;       // no edits after discard approval while the fade runs
 
                 // Give any open Processes tab's background owner-lookup thread, and any open

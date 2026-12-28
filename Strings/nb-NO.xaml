@@ -830,6 +830,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">skjul eller vis panelets menylinje</sys:String>
     <sys:String x:Key="Str_Ks_Compact">kompaktmodus</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">åpne et nytt vindu</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">på KillerShell-knappen på oppgavelinjen: åpne et nytt vindu</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Nylig besøkte mapper  (Alt+R)</sys:String>

@@ -682,6 +682,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">mostrar u ocultar la barra del panel</sys:String>
     <sys:String x:Key="Str_Ks_Compact">modo compacto</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">abrir una ventana nueva</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">en el botón de KillerShell de la barra de tareas: abrir una ventana nueva</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Carpetas visitadas recientemente  (Alt+R)</sys:String>

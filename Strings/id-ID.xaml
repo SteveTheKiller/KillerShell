@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">sembunyikan atau tampilkan bilah menu panel</sys:String>
     <sys:String x:Key="Str_Ks_Compact">mode ringkas</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">buka jendela baru</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">pada tombol KillerShell di bilah tugas: buka jendela baru</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Folder yang baru dikunjungi  (Alt+R)</sys:String>

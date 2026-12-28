@@ -682,6 +682,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">显示或隐藏窗格菜单栏</sys:String>
     <sys:String x:Key="Str_Ks_Compact">紧凑模式</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">打开新窗口</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">在任务栏的 KillerShell 按钮上：打开新窗口</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">最近访问的文件夹  (Alt+R)</sys:String>

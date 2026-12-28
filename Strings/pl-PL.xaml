@@ -876,6 +876,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">ukryj lub pokaż pasek menu panelu</sys:String>
     <sys:String x:Key="Str_Ks_Compact">tryb kompaktowy</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">otwórz nowe okno</sys:String>
+  <sys:String x:Key="Str_Ks_BarNewWindow">na przycisku KillerShell na pasku zadań: otwórz nowe okno</sys:String>
     <sys:String x:Key="Str_TT_Recents">Ostatnio odwiedzone foldery  (Alt+R)</sys:String>
     <sys:String x:Key="Str_Recents_Empty">Brak ostatnich folderów</sys:String>
     <sys:String x:Key="Str_Recents_Clear">Wyczyść listę</sys:String>

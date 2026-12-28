@@ -834,6 +834,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">hide or show the pane menubar</sys:String>
     <sys:String x:Key="Str_Ks_Compact">compact mode</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">open a new window</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">on KillerShell's taskbar button: open a new window</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Recently visited folders  (Alt+R)</sys:String>

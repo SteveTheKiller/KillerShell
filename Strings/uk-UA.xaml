@@ -830,6 +830,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">сховати або показати рядок меню панелі</sys:String>
     <sys:String x:Key="Str_Ks_Compact">компактний режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">відкрити нове вікно</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">на кнопці KillerShell на панелі завдань: відкрити нове вікно</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Нещодавно відвідані папки  (Alt+R)</sys:String>

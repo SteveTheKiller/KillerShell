@@ -140,15 +140,21 @@ namespace KillerShell.Desktop
             button.Click += (_, _) =>
             {
                 var group = button.Group;
-                if (group.Windows.Count > 1) { Previews().Toggle(button, group, _shape, keyboard: button.IsKeyboardFocused); return; }
+                var does = TaskCard.Clicked(TaskCard.AnotherWindow(group.App) != null, Keyboard.Modifiers == ModifierKeys.Shift, group.Windows.Count);
+                if (does == TaskPress.Previews) { Previews().Toggle(button, group, _shape, keyboard: button.IsKeyboardFocused); return; }
                 _previews?.Dismiss();
-                if (group.Windows.Count == 0) Start(button);
+                if (does == TaskPress.Another) TaskCard.StartAnother(group.App);
+                else if (does == TaskPress.Start) Start(button);
                 else WindowControl.Click(group.Windows[0].Handle, _inFront);
             };
             button.MouseUp += (_, e) =>
             {
-                if (e.ChangedButton != MouseButton.Middle || button.Group.Windows.Count != 1) return;
-                WindowControl.Close(button.Group.Windows[0].Handle);
+                if (e.ChangedButton != MouseButton.Middle) return;
+                var group = button.Group;
+                var does = TaskCard.MiddleClicked(TaskCard.AnotherWindow(group.App) != null, group.Windows.Count);
+                if (does == TaskPress.Nothing) return;
+                if (does == TaskPress.Another) { _previews?.Dismiss(); TaskCard.StartAnother(group.App); }
+                else WindowControl.Close(group.Windows[0].Handle);
                 e.Handled = true;
             };
             BarCard.OnRightClick(button, () => OpenCard(button));

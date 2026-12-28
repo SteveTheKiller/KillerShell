@@ -152,8 +152,8 @@ namespace KillerShell
 
             // The next two come before anything is drawn. The first picture waits for the graphics driver, and one that
             // hangs there would keep a file or folder from a window that is open and well.
-            // The taskbar or Start icon while a KillerShell is open, or hidden in the notification
-            // area (Close to system tray, About card): bring that one forward instead of starting a
+            // The taskbar or Start icon while a KillerShell is hidden in the notification
+            // area (Close to system tray, About card): bring that one back instead of starting a
             // second copy. Only a launch with no arguments does this; --new-window, --cwd, --edit
             // and the Run value's --minimized still open their own window (Services/TrayWake.cs).
             if (Services.TrayWake.ComesForward(e.Args))

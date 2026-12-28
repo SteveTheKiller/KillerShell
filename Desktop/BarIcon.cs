@@ -55,7 +55,7 @@ namespace KillerShell.Desktop
         }
 
         /// <summary>The card's Open shows its window. This one is never seen: showing it opens a
-        /// KillerShell window instead, which a running one answers by coming forward.</summary>
+        /// KillerShell window instead, or brings back a hidden one.</summary>
         private sealed class Owner : Window
         {
             internal Owner(string image)

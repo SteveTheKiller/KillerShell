@@ -39,15 +39,15 @@ namespace KillerShell.Services
 
         /// <summary>True when an open KillerShell window took all this launch was asked to open, so the launch should end.</summary>
         internal static bool TryHandOver(string[] args)
-            => TryHandOver(args, Shell.MainWindow.IsElevated, (tab, patient) => TryHandOverTab(tab, sameExe: false, patient), TrayWake.TryWakeHiddenInstance);
+            => TryHandOver(args, Shell.MainWindow.IsElevated, TryHandOverTab, TrayWake.TryWakeHiddenInstance);
 
         /// <param name="send">Offers a tab to the open windows, and waits for a busy one when asked to.</param>
         /// <param name="wake">Brings back a window that is hidden in the notification area.</param>
         internal static bool TryHandOver(string[] args, bool elevated, Func<string, bool, bool> send, Func<bool> wake)
         {
             if (FolderOf(args) is { } folder) return send(Handoff(folder), false);
-            // Anything else starts the window that restores the session, so a second one would come up with every tab of the
-            // first. An administrator launch keeps its own window: the open one doesn't have its rights.
+            // A file, a folder or a terminal opened from Windows goes to the open window too. An administrator launch keeps
+            // its own window: the open one doesn't have its rights.
             var tabs = elevated ? [] : TabsOf(args);
             if (tabs.Count == 0) return false;
             if (!send(tabs[0], false) && !(wake() && send(tabs[0], false))) return false;
@@ -77,24 +77,17 @@ namespace KillerShell.Services
             return tabs;
         }
 
-        /// <summary>What asks an open window only to come to the front.</summary>
-        internal const string ShowArgument = "--show";
-
-        /// <summary>Brings the window used last to the front. Only one of this same exe: a newer KillerShell that was just
-        /// downloaded has to start, to offer its installation.</summary>
-        internal static bool TryShowOpenWindow() => TryHandOverTab(ShowArgument, sameExe: true);
-
         /// <summary>The same for any tab, named by its arguments. Waits for the windows' answers.</summary>
-        internal static bool TryHandOverTab(string args) => TryHandOverTab(args, sameExe: false);
+        internal static bool TryHandOverTab(string args) => TryHandOverTab(args, patient: false);
 
-        private static bool TryHandOverTab(string args, bool sameExe, bool patient = false)
+        private static bool TryHandOverTab(string args, bool patient)
         {
             try
             {
                 using var me = Process.GetCurrentProcess();
                 // From the front of the screen back, so the window last used gets it. The taskbar and the desktop are
                 // KillerShell too, and turn it down.
-                foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id, sameExe ? me.MainModule!.FileName : null))
+                foreach (var (window, pid) in WindowsInFront(me.ProcessName, me.Id))
                 {
                     AllowSetForegroundWindow((uint)pid);
                     if (Shell.MainWindow.SendHandoffArgs(args, window, patient)) return true;
@@ -104,7 +97,7 @@ namespace KillerShell.Services
             return false;
         }
 
-        private static List<(IntPtr Window, int Pid)> WindowsInFront(string processName, int ownPid, string? exe)
+        private static List<(IntPtr Window, int Pid)> WindowsInFront(string processName, int ownPid)
         {
             var found = new List<(IntPtr, int)>();
             var names = new Dictionary<int, bool>();
@@ -119,8 +112,7 @@ namespace KillerShell.Services
                     try
                     {
                         using var process = Process.GetProcessById(pid);
-                        ours = string.Equals(process.ProcessName, processName, StringComparison.OrdinalIgnoreCase)
-                            && (exe == null || string.Equals(process.MainModule!.FileName, exe, StringComparison.OrdinalIgnoreCase));
+                        ours = string.Equals(process.ProcessName, processName, StringComparison.OrdinalIgnoreCase);
                     }
                     // It has ended, or it is elevated and wouldn't answer anyway.
                     catch (Exception error) when (error is ArgumentException or InvalidOperationException or System.ComponentModel.Win32Exception) { ours = false; }

@@ -830,6 +830,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">a panel menüsor elrejtése vagy megjelenítése</sys:String>
     <sys:String x:Key="Str_Ks_Compact">kompakt mód</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">nyisson meg egy új ablakot</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">a KillerShell gombján a tálcán: új ablak megnyitása</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Nemrég látogatott mappák (Alt+R)</sys:String>

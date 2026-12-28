@@ -42,12 +42,10 @@ namespace KillerShell.Services
         /// Anything else is a job of its own and opens its own window.</summary>
         internal static bool IsPlainLaunch(string[] args) => args.Length == 0;
 
-        /// <summary>True when a plain launch brought a KillerShell that is already running to the front, so it should end.</summary>
-        internal static bool ComesForward(string[] args)
-            => ComesForward(args, Shell.MainWindow.IsElevated, TryWakeHiddenInstance, FolderToTab.TryShowOpenWindow);
+        /// <summary>True when a plain launch brought back a KillerShell that was hidden, so it should end.</summary>
+        internal static bool ComesForward(string[] args) => ComesForward(args, TryWakeHiddenInstance);
 
-        internal static bool ComesForward(string[] args, bool elevated, Func<bool> wake, Func<bool> show)
-            => IsPlainLaunch(args) && (wake() || (!elevated && show()));   // the open one doesn't have an administrator's rights
+        internal static bool ComesForward(string[] args, Func<bool> wake) => IsPlainLaunch(args) && wake();
 
         /// <summary>The tray window of the first other process that has no visible window, or Zero.
         /// This process is skipped: it has no main window yet, so it would look hidden itself.</summary>

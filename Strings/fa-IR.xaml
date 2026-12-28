@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">پنهان یا نمایان کردن نوار منوی قاب</sys:String>
     <sys:String x:Key="Str_Ks_Compact">حالت فشرده</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">باز کردن پنجره جدید</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">روی دکمه KillerShell در نوار وظیفه: باز کردن پنجره جدید</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">پوشه‌های اخیراً بازدیدشده  (Alt+R)</sys:String>

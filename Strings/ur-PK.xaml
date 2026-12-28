@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">پین کا مینیو بار چھپائیں یا دکھائیں</sys:String>
     <sys:String x:Key="Str_Ks_Compact">کمپیکٹ موڈ</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">نئی ونڈو کھولیں</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">ٹاسک بار میں KillerShell کے بٹن پر: نئی ونڈو کھولیں</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">حال ہی میں دیکھے گئے فولڈرز  (Alt+R)</sys:String>

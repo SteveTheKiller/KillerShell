@@ -771,6 +771,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">skrij ali prikaži menijsko vrstico podokna</sys:String>
     <sys:String x:Key="Str_Ks_Compact">strnjeni način</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">odpri novo okno</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">na gumbu KillerShell v opravilni vrstici: odpri novo okno</sys:String>
     <sys:String x:Key="Str_TT_Recents">Nedavno obiskane mape  (Alt+R)</sys:String>
     <sys:String x:Key="Str_Recents_Empty">Nedavnih map še ni</sys:String>
     <sys:String x:Key="Str_Recents_Clear">Počisti seznam</sys:String>

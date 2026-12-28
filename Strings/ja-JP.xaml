@@ -737,6 +737,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">ペインのバーの表示を切り替え</sys:String>
     <sys:String x:Key="Str_Ks_Compact">コンパクトモード</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">新しいウィンドウを開く</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">タスク バーの KillerShell のボタンで: 新しいウィンドウを開く</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">最近開いたフォルダー  (Alt+R)</sys:String>

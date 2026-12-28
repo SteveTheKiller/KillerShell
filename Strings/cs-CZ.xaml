@@ -737,6 +737,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">zobrazit nebo skrýt lištu panelu</sys:String>
     <sys:String x:Key="Str_Ks_Compact">kompaktní režim</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">otevřít nové okno</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">na tlačítku KillerShell na hlavním panelu: otevřít nové okno</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Naposledy navštívené složky  (Alt+R)</sys:String>

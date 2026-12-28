@@ -10,6 +10,9 @@ using KillerFamily.Controls;
 
 namespace KillerShell.Desktop
 {
+    /// <summary>What a click on a button of the taskbar does.</summary>
+    internal enum TaskPress { Nothing, Window, Previews, Start, Another, Close }
+
     /// <summary>The card a right-click on a window's button opens, and starting the program behind a button.</summary>
     internal static class TaskCard
     {
@@ -24,7 +27,7 @@ namespace KillerShell.Desktop
             CardTile Tile(int glyph, string key, bool enabled, Action run)
                 => new(char.ConvertFromUtf32(glyph), Shell.MainWindow.LocStatic(key), null, run) { Enabled = enabled };
             var open = Tile(0xE78B, group.Windows.Count == 0 ? "Str_Btn_Open" : "Str_Sys_NewWindow", group.App.Known,
-                () => { opened.HandOn(); if (group.Windows.Count > 0 && AnotherWindow(group.App) is { } own) TryStart(own.File, arguments: own.Arguments); else Start(group.App); });
+                () => { opened.HandOn(); if (group.Windows.Count == 0 || !StartAnother(group.App)) Start(group.App); });
             // Only a pin has a button without a window.
             bool pinned = group.Windows.Count == 0 || TaskPins.Load(App.GetSetting(TaskPins.Setting)).Any(pin => pin.Id == group.App.Id);
             var pin = Tile(pinned ? 0xE77A : 0xE718, pinned ? "Str_Taskbar_Unpin" : "Str_Taskbar_Pin", group.App.Known,
@@ -65,8 +68,22 @@ namespace KillerShell.Desktop
         /// <summary>Starts a program the way the Start menu does, or from its file when it isn't there.</summary>
         internal static void Start(TaskApp app) => DeskCommands.OffTheBeat(() => WaysToStart(app).Any(way => TryStart(way)));
 
-        /// <summary>How to get one more window of KillerShell itself, or null for any other program. Its file alone brings the
-        /// open window forward (Services/TrayWake.cs).</summary>
+        /// <param name="own">The button is KillerShell's own.</param>
+        internal static TaskPress Clicked(bool own, bool shift, int windows)
+            => own && shift ? TaskPress.Another : windows > 1 ? TaskPress.Previews : windows == 0 ? TaskPress.Start : TaskPress.Window;
+
+        internal static TaskPress MiddleClicked(bool own, int windows) => own ? TaskPress.Another : windows == 1 ? TaskPress.Close : TaskPress.Nothing;
+
+        /// <summary>One more window of KillerShell, with one tab. False for any other program.</summary>
+        internal static bool StartAnother(TaskApp app)
+        {
+            if (AnotherWindow(app) is not { } own) return false;
+            DeskCommands.OffTheBeat(() => TryStart(own.File, arguments: own.Arguments));
+            return true;
+        }
+
+        /// <summary>How to get one more window of KillerShell itself, or null for any other program. Its file alone brings back a
+        /// hidden window (Services/TrayWake.cs).</summary>
         internal static (string File, string Arguments)? AnotherWindow(TaskApp app)
             => string.Equals(System.IO.Path.GetFileName(app.Path), System.IO.Path.GetFileName(typeof(App).Assembly.Location), StringComparison.OrdinalIgnoreCase)
                 ? (app.Path, "--new-window") : null;

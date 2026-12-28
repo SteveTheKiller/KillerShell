@@ -814,6 +814,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">скрыть или показать строку меню панели</sys:String>
     <sys:String x:Key="Str_Ks_Compact">компактный режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">открыть новое окно</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">на кнопке KillerShell на панели задач: открыть новое окно</sys:String>
 
     <!-- Recently visited folders -->
     <sys:String x:Key="Str_TT_Recents">Недавно посещённые папки  (Alt+R)</sys:String>

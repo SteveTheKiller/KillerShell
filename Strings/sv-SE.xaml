@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">dölj eller visa panelens menyrad</sys:String>
     <sys:String x:Key="Str_Ks_Compact">kompakt läge</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">öppna ett nytt fönster</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">på KillerShells knapp i aktivitetsfältet: öppna ett nytt fönster</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">Nyligen besökta mappar  (Alt+R)</sys:String>

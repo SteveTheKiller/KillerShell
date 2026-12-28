@@ -51,17 +51,70 @@ namespace KillerShell.Tests.Services
         [Fact]
         public void AWindowIsOnlyAskedForTheTabsWhenItWouldShowThem()
         {
-            Assert.True(MainWindow.TakesSession([], elevated: false, taskWindow: false, demo: false, () => true));
-            Assert.False(MainWindow.TakesSession([], elevated: false, taskWindow: false, demo: false, () => false));   // another window has them
-            Assert.True(MainWindow.TakesSession([@"C:\Users"], elevated: false, taskWindow: false, demo: false, () => true));
+            static bool Takes(string[] args, Func<bool> take, bool elevated = false, bool task = false, bool demo = false, bool open = false)
+                => MainWindow.TakesSession(args, elevated, task, demo, open, take);
+            Assert.True(Takes([], () => true));
+            Assert.False(Takes([], () => false));   // another window has them
+            Assert.True(Takes([@"C:\Users"], () => true));
+            Assert.True(Takes(["--no-tray-wake"], () => true, open: true));   // the updated KillerShell goes on where the old one was
             bool asked = false;
             bool Ask() => asked = true;
-            Assert.False(MainWindow.TakesSession(["--new-window"], elevated: false, taskWindow: false, demo: false, Ask));
-            Assert.False(MainWindow.TakesSession([], elevated: true, taskWindow: false, demo: false, Ask));
-            Assert.False(MainWindow.TakesSession([], elevated: false, taskWindow: true, demo: false, Ask));
-            Assert.False(MainWindow.TakesSession([], elevated: false, taskWindow: false, demo: true, Ask));
+            Assert.False(Takes([], Ask, open: true));   // a window is open: this one gets a tab of its own
+            Assert.False(Takes([@"C:\Users"], Ask, open: true));
+            Assert.False(Takes(["--new-window"], Ask));
+            Assert.False(Takes([], Ask, elevated: true));
+            Assert.False(Takes([], Ask, task: true));
+            Assert.False(Takes([], Ask, demo: true));
             Assert.False(asked);
         }
+
+        [Fact]
+        public void AWindowKnowsWhetherAnotherIsOpen()
+        {
+            using var first = new SessionOwner(_name);
+            Assert.False(first.Join());
+            Assert.False(first.Join());   // it isn't another one itself
+            Assert.True(Elsewhere(second => second.Join()));
+            first.Leave();
+            Assert.False(Elsewhere(second => second.Join()));
+        }
+
+        // Settings opened from the taskbar has a main window behind it that is never shown. A start beside it brings the tabs.
+        [Fact]
+        public void OnlyAWindowPeopleSeeCountsAsOpen()
+        {
+            const string exe = @"C:\Apps\KillerShell.exe";
+            Assert.True(MainWindow.CountsAsOpen([exe], demo: false, elevated: false, console: false));
+            Assert.True(MainWindow.CountsAsOpen([exe, "--new-window"], demo: false, elevated: false, console: false));
+            Assert.False(MainWindow.CountsAsOpen([exe, "--new-window", "--settings"], demo: false, elevated: false, console: false));
+            Assert.False(MainWindow.CountsAsOpen([exe, "--new-window", MainWindow.PcSettingsFlag], demo: false, elevated: false, console: false));
+            Assert.False(MainWindow.CountsAsOpen([exe], demo: true, elevated: false, console: false));
+            Assert.False(MainWindow.CountsAsOpen([exe], demo: false, elevated: true, console: false));
+            Assert.False(MainWindow.CountsAsOpen([exe], demo: false, elevated: false, console: true));
+        }
+
+        // The button of KillerShell's own windows, and of any other program.
+        [Theory]
+        [InlineData(true, false, 1, TaskPress.Window)]
+        [InlineData(true, false, 2, TaskPress.Previews)]
+        [InlineData(true, false, 0, TaskPress.Start)]
+        [InlineData(true, true, 1, TaskPress.Another)]
+        [InlineData(true, true, 2, TaskPress.Another)]
+        [InlineData(true, true, 0, TaskPress.Another)]
+        [InlineData(false, false, 1, TaskPress.Window)]
+        [InlineData(false, true, 1, TaskPress.Window)]
+        [InlineData(false, true, 0, TaskPress.Start)]
+        public void ShiftAndAClickOpensOneMoreKillerShell(bool own, bool shift, int windows, object does)
+            => Assert.Equal(does, TaskCard.Clicked(own, shift, windows));
+
+        [Theory]
+        [InlineData(true, 0, TaskPress.Another)]
+        [InlineData(true, 1, TaskPress.Another)]
+        [InlineData(true, 3, TaskPress.Another)]
+        [InlineData(false, 0, TaskPress.Nothing)]
+        [InlineData(false, 1, TaskPress.Close)]
+        [InlineData(false, 2, TaskPress.Nothing)]
+        public void SoDoesAMiddleClick(bool own, int windows, object does) => Assert.Equal(does, TaskCard.MiddleClicked(own, windows));
 
         // "New window" on KillerShell's own taskbar button. Its program alone only brings the open window forward.
         [Fact]

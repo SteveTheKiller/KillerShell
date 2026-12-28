@@ -814,6 +814,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">тақта мәзір жолағын жасыру немесе көрсету</sys:String>
     <sys:String x:Key="Str_Ks_Compact">ықшам режим</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">жаңа терезе ашу</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">тапсырмалар тақтасындағы KillerShell түймесінде: жаңа терезе ашу</sys:String>
 
     <!-- Recently visited folders -->
     <sys:String x:Key="Str_TT_Recents">Жақында ашылған қалталар  (Alt+R)</sys:String>

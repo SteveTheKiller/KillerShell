@@ -831,6 +831,7 @@
     <sys:String x:Key="Str_Ks_MenuBar">إخفاء شريط قوائم اللوحة أو إظهاره</sys:String>
     <sys:String x:Key="Str_Ks_Compact">الوضع المضغوط</sys:String>
     <sys:String x:Key="Str_Ks_NewWindow">فتح نافذة جديدة</sys:String>
+    <sys:String x:Key="Str_Ks_BarNewWindow">على زر KillerShell في شريط المهام: فتح نافذة جديدة</sys:String>
 
     <!-- Recently visited folders, behind the address bar's chevron (Recents.cs) -->
     <sys:String x:Key="Str_TT_Recents">المجلدات التي زرتها مؤخرًا  (Alt+R)</sys:String>

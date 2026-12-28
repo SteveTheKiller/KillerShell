@@ -283,11 +283,7 @@ namespace KillerShell.Shell
         {
             var tok = TokenizeArgs(args);   // TabTearOut.cs
 
-            if (tok is [Services.FolderToTab.ShowArgument])
-            {
-                // Only to come forward, below.
-            }
-            else if (tok.Exists(a => string.Equals(a, "--processes", StringComparison.OrdinalIgnoreCase)))
+            if (tok.Exists(a => string.Equals(a, "--processes", StringComparison.OrdinalIgnoreCase)))
             {
                 OpenTaskManager();   // ProcessTabs.cs - singleton; fine even as an extra tab
             }
