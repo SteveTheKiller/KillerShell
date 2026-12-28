@@ -573,6 +573,7 @@
   <sys:String x:Key="Str_Pc_InstallAll">Cài đặt tất cả</sys:String>
   <sys:String x:Key="Str_Pc_RestartNeeded">Khởi động lại PC để hoàn tất cài đặt bản cập nhật.</sys:String>
   <sys:String x:Key="Str_Pc_RestartAsk">Khởi động lại PC ngay bây giờ?</sys:String>
+  <sys:String x:Key="Str_Pc_UpdateDeclined">Yêu cầu quyền quản trị viên đã bị từ chối. Không có gì thay đổi và bạn có thể thử lại.</sys:String>
   <sys:String x:Key="Str_Pc_UpdateFailed">Windows không thể hoàn tất. Hãy thử lại hoặc mở Cài đặt Windows.</sys:String>
   <sys:String x:Key="Str_Pc_UpdateHistory">Lịch sử cập nhật</sys:String>
   <sys:String x:Key="Str_Pc_Failed">Thất bại</sys:String>

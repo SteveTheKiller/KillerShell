@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">सभी इंस्टॉल करें</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">अपडेट इंस्टॉल करने का काम पूरा करने के लिए PC रीस्टार्ट करें।</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">PC अभी रीस्टार्ट करें?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">व्यवस्थापक अनुमति का अनुरोध अस्वीकार किया गया। कुछ भी नहीं बदला, और आप फिर से कोशिश कर सकते हैं।</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows इसे पूरा नहीं कर सका। फिर से कोशिश करें या Windows सेटिंग्स खोलें।</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">अपडेट इतिहास</sys:String>
     <sys:String x:Key="Str_Pc_Failed">विफल</sys:String>

@@ -576,6 +576,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Барлығын орнату</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Жаңартуларды орнатуды аяқтау үшін компьютерді қайта іске қосыңыз.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Компьютер қазір қайта іске қосылсын ба?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Әкімші құқықтарын сұрау қабылданбады. Ештеңе өзгерген жоқ, қайталап көруге болады.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows аяқтай алмады. Қайталап көріңіз немесе Windows параметрлерін ашыңыз.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Жаңартулар тарихы</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Сәтсіз</sys:String>

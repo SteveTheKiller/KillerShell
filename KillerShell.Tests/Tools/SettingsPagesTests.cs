@@ -111,6 +111,26 @@ public static class UpdatePageScenario
             look.Until(() => Status(look).StartsWith("Windows couldn't finish"));
             Assert.Equal(4, windows.Updates.Count);
             windows.Fails = false;
+
+            // A no to the administrator prompt is told as one, and the next click may ask again.
+            const string no = "The administrator prompt was declined. Nothing was changed, and you can try again.";
+            windows.Declines = true;
+            Views.Click(look.Part<Button>("InstallAll"));
+            look.Until(() => Status(look) == no);
+            Assert.True(look.Part<Button>("InstallAll").IsEnabled);
+            windows.Declines = false;
+            Views.Click(look.Part<Button>("InstallAll"));
+            look.Until(() => Status(look) == "Ready to install: 4");
+            var products = look.Part<CheckBox>("OtherProducts");
+            windows.Declines = true;
+            products.RaiseEvent(new RoutedEventArgs(SwitchBox.AskedEvent, products));
+            look.Until(() => Status(look) == no);
+            Assert.True(products.IsChecked);
+            windows.Declines = false;
+            products.RaiseEvent(new RoutedEventArgs(SwitchBox.AskedEvent, products));
+            look.Until(() => products.IsChecked == false);
+            Assert.Equal("Ready to install: 4", Status(look));
+
             (windows.Updates, windows.Restarts) = ([], true);
             Views.Click(look.Part<Button>("CheckUpdates"));
             look.Until(() => Status(look) == "A restart is waiting.");
@@ -122,7 +142,9 @@ public static class UpdatePageScenario
             // Read out: what has no words but a mark on the screen, and a button by its word alone.
             Assert.Contains(look.Parts<TextBlock>(), text => AutomationProperties.GetName(text).StartsWith("Installed, "));
             Assert.Equal("Check for updates", UIElementAutomationPeer.CreatePeerForElement(look.Part<Button>("CheckUpdates")).GetName());
+            Assert.False(windows.Closed);
             look.Close();
+            Assert.True(windows.Closed);   // with it go the administrator's rights
         }
         finally { app.Shutdown(); }
     }

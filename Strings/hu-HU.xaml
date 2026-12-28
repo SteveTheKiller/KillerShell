@@ -592,6 +592,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Összes telepítése</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">A frissítések telepítésének befejezéséhez indítsa újra a gépet.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Újraindítja most a gépet?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">A rendszergazdai jogok kérését elutasították. Semmi sem változott, és újra megpróbálhatja.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">A Windows nem tudta befejezni a műveletet. Próbálja újra, vagy nyissa meg a Windows gépházat.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Frissítési előzmények</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Sikertelen</sys:String>

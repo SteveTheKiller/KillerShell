@@ -592,6 +592,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Installer alle</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Start PC-en på nytt for å fullføre installasjonen av oppdateringene.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Starte PC-en på nytt nå?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Forespørselen om administratorrettigheter ble avslått. Ingenting ble endret, og du kan prøve på nytt.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows kunne ikke fullføre. Prøv på nytt, eller åpne Windows-innstillingene.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Oppdateringslogg</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Mislyktes</sys:String>

@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Tümünü yükle</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Güncellemelerin yüklenmesini tamamlamak için bilgisayarı yeniden başlatın.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Bilgisayar şimdi yeniden başlatılsın mı?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Yönetici izni isteği reddedildi. Hiçbir şey değişmedi, yeniden deneyebilirsiniz.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows işlemi tamamlayamadı. Yeniden deneyin veya Windows Ayarları'nı açın.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Güncelleme geçmişi</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Başarısız</sys:String>

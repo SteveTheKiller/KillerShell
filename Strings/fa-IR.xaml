@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">نصب همه</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">برای تکمیل نصب به‌روزرسانی‌ها، رایانه را دوباره راه‌اندازی کنید.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">رایانه اکنون دوباره راه‌اندازی شود؟</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">درخواست دسترسی مدیر رد شد. چیزی تغییر نکرد و می‌توانید دوباره امتحان کنید.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows نتوانست کار را تمام کند. دوباره امتحان کنید یا تنظیمات Windows را باز کنید.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">تاریخچه به‌روزرسانی</sys:String>
     <sys:String x:Key="Str_Pc_Failed">ناموفق</sys:String>

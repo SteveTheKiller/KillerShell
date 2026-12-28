@@ -309,14 +309,16 @@ public static class WindowsPagesScenario
             if (online) _updates = [new("monthly", "2026-12 Cumulative Update for Windows 11, version 25H2 for x64-based Systems (KB5000003)", false), new("driver", "Example - Display - 31.0.15", true)];
             return _updates;
         }
-        public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+        public AdminAnswer Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
         {
-            if (Fails) return false;
+            if (Fails) return AdminAnswer.Failed;
             Installed.AddRange(ids);
             _updates = [.. _updates.Where(update => !ids.Contains(update.Id))];
-            return _restart = true;
+            _restart = true;
+            return AdminAnswer.Done;
         }
-        public bool SetOtherProducts(bool on) => true;
+        public AdminAnswer SetOtherProducts(bool on) => AdminAnswer.Done;
+        public void Dispose() { }
     }
 }
 

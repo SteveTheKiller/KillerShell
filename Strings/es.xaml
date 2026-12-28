@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Instalar todo</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Reinicia el PC para terminar de instalar las actualizaciones.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">¿Reiniciar el PC ahora?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Se rechazó la solicitud de permisos de administrador. No se cambió nada y puedes volver a intentarlo.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows no pudo terminar. Inténtalo de nuevo o abre la Configuración de Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Historial de actualizaciones</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Error</sys:String>

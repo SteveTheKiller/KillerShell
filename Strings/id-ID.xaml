@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Instal semua</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Mulai ulang PC untuk menyelesaikan penginstalan pembaruan.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Mulai ulang PC sekarang?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Permintaan izin administrator ditolak. Tidak ada yang berubah, dan Anda dapat mencoba lagi.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows tidak dapat menyelesaikannya. Coba lagi, atau buka Pengaturan Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Riwayat pembaruan</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Gagal</sys:String>

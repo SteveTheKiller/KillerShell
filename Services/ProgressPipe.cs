@@ -20,13 +20,19 @@ namespace KillerShell.Services
         /// <param name="told">Hears each line, on a thread of its own.</param>
         internal ProgressPipe(Action<string> told)
         {
+            _server = new NamedPipeServerStream(Name, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 4096, 4096, OnlyUs());
+            _ = Listen(told);
+        }
+
+        /// <summary>This account and the administrators, on this PC only.</summary>
+        internal static PipeSecurity OnlyUs()
+        {
             var security = new PipeSecurity();
             using var identity = WindowsIdentity.GetCurrent();
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.NetworkSid, null), PipeAccessRights.FullControl, AccessControlType.Deny));
             security.AddAccessRule(new PipeAccessRule(identity.User!, PipeAccessRights.FullControl, AccessControlType.Allow));
             security.AddAccessRule(new PipeAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null), PipeAccessRights.ReadWrite, AccessControlType.Allow));
-            _server = new NamedPipeServerStream(Name, PipeDirection.In, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous, 4096, 4096, security);
-            _ = Listen(told);
+            return security;
         }
 
         private async Task Listen(Action<string> told)

@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Install all</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Restart the PC to finish installing updates.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Restart the PC now?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">The administrator prompt was declined. Nothing was changed, and you can try again.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows couldn't finish. Try again, or open Windows Settings.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Update history</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Failed</sys:String>

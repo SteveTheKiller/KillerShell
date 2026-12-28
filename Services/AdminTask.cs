@@ -11,28 +11,32 @@ namespace KillerShell.Services
     internal static class AdminTask
     {
         /// <summary>True when the script ran to its end. False when it failed or the user said no. Waits, so call it off the window's thread.</summary>
-        /// <param name="minutes">How long it may take, for the few that run longer than a setting does.</param>
-        internal static bool Run(string script, int minutes = 10)
+        internal static bool Run(string script)
         {
-            script = "$ErrorActionPreference='Stop';try{" + script + ";exit 0}catch{exit 1}";
+            if (Shell.MainWindow.IsElevated) return RunElevated(script);
             try
             {
-                ProcessStartInfo start;
-                if (Shell.MainWindow.IsElevated) start = ElevatedStart.PowerShell(script);
-                else
-                {
-                    start = ElevatedRelaunch.Info(PowerShell, ImmutablePowerShell.Arguments(script));
-                    start.WindowStyle = ProcessWindowStyle.Hidden;
-                }
-                return Finished(start, minutes);
+                var start = ElevatedRelaunch.Info(PowerShell, ImmutablePowerShell.Arguments(ToItsEnd(script)));
+                start.WindowStyle = ProcessWindowStyle.Hidden;
+                return Finished(start, 10);
             }
             catch (Exception error) when (error is Win32Exception or SecurityException or InvalidOperationException or IOException) { return false; }
         }
 
+        /// <summary>The same in a process that runs as administrator already.</summary>
+        /// <param name="minutes">How long it may take, for the few that run longer than a setting does.</param>
+        internal static bool RunElevated(string script, int minutes = 10)
+        {
+            try { return Finished(ElevatedStart.PowerShell(ToItsEnd(script)), minutes); }
+            catch (Exception error) when (error is Win32Exception or SecurityException or InvalidOperationException or IOException) { return false; }
+        }
+
+        private static string ToItsEnd(string script) => "$ErrorActionPreference='Stop';try{" + script + ";exit 0}catch{exit 1}";
+
         /// <summary>The same for what the user's own account may do, with no question from Windows.</summary>
         internal static bool RunAsUser(string script)
         {
-            script = "$ErrorActionPreference='Stop';try{" + script + ";exit 0}catch{exit 1}";
+            script = ToItsEnd(script);
             try
             {
                 return Finished(Shell.MainWindow.IsElevated ? ElevatedStart.PowerShell(script)

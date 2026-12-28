@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">모두 설치</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">업데이트 설치를 완료하려면 PC를 다시 시작하세요.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">지금 PC를 다시 시작할까요?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">관리자 권한 요청이 거부되었습니다. 변경된 내용은 없으며 다시 시도할 수 있습니다.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows에서 작업을 완료하지 못했습니다. 다시 시도하거나 Windows 설정을 여세요.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">업데이트 기록</sys:String>
     <sys:String x:Key="Str_Pc_Failed">실패</sys:String>

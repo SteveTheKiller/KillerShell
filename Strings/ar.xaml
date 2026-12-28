@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">تثبيت الكل</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">أعد تشغيل الكمبيوتر لإكمال تثبيت التحديثات.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">هل تريد إعادة تشغيل الكمبيوتر الآن؟</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">تم رفض طلب صلاحيات المسؤول. لم يتغير شيء، ويمكنك المحاولة مجددًا.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">تعذر على Windows إكمال العملية. حاول مجددًا أو افتح إعدادات Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">سجل التحديثات</sys:String>
     <sys:String x:Key="Str_Pc_Failed">فشل</sys:String>

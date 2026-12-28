@@ -640,6 +640,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Zainstaluj wszystkie</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Uruchom komputer ponownie, aby zakończyć instalowanie aktualizacji.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Uruchomić komputer ponownie teraz?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Odrzucono prośbę o uprawnienia administratora. Nic się nie zmieniło i możesz spróbować ponownie.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">System Windows nie mógł dokończyć operacji. Spróbuj ponownie lub otwórz Ustawienia systemu Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Historia aktualizacji</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Niepowodzenie</sys:String>

@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">התקנת הכול</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">יש להפעיל מחדש את המחשב כדי להשלים את התקנת העדכונים.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">להפעיל מחדש את המחשב עכשיו?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">בקשת הרשאות המנהל נדחתה. דבר לא השתנה, ואפשר לנסות שוב.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">הפעולה לא הושלמה. אפשר לנסות שוב או לפתוח את הגדרות Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">היסטוריית עדכונים</sys:String>
     <sys:String x:Key="Str_Pc_Failed">נכשל</sys:String>

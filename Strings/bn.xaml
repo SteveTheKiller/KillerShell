@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">সব ইনস্টল করুন</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">আপডেট ইনস্টল করা শেষ করতে পিসি রিস্টার্ট করুন।</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">পিসি এখনই রিস্টার্ট করবেন?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">প্রশাসকের অনুমতির অনুরোধ প্রত্যাখ্যান করা হয়েছে। কিছুই বদলায়নি, আপনি আবার চেষ্টা করতে পারেন।</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows কাজটি শেষ করতে পারেনি। আবার চেষ্টা করুন অথবা Windows সেটিংস খুলুন।</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">আপডেটের ইতিহাস</sys:String>
     <sys:String x:Key="Str_Pc_Failed">ব্যর্থ</sys:String>

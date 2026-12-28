@@ -43,6 +43,7 @@ namespace KillerShell.Services
         internal static bool StartsAgain(string[] args)
             => args.Length == 0 || !(args[0].StartsWith("/", StringComparison.Ordinal)
                 || args[0] == ProcessRestart.ElevatedArgument
+                || UpdateHelper.Is(args)
                 || string.Equals(args[0], "--recycle", StringComparison.OrdinalIgnoreCase)
                 || string.Equals(args[0], "--elevated-save", StringComparison.OrdinalIgnoreCase));
 

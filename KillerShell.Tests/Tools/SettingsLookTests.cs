@@ -44,7 +44,7 @@ public static class SettingsPicturesScenario
             foreach (var (name, theme, accent) in Looks)
             {
                 ThemeManager.LoadDict(theme, accent);
-                foreach (string state in new[] { "checking", "waiting", "installing", "uptodate", "restart", "failed" })
+                foreach (string state in new[] { "checking", "waiting", "installing", "uptodate", "restart", "failed", "declined" })
                 {
                     using var windows = new UpdatesStandIn();
                     UpdatePage.Store = () => windows;
@@ -195,7 +195,9 @@ internal sealed class UpdatesStandIn : IUpdateStore, IDisposable
         new("d", "Example Studio 2026 (18.13.1)", false, PcUpdateKind.Other),
     ];
     internal IReadOnlyList<PcUpdate> Updates = [];
-    internal bool Fails, Restarts;
+    /// <summary>Declines: the user says no when Windows asks for an administrator.</summary>
+    internal bool Fails, Restarts, Declines, Closed;
+    private bool _products = true;
     internal int OnlineLooks;
 
     /// <summary>What Windows is asked to do from now on goes on until <see cref="LetGo"/>.</summary>
@@ -205,7 +207,7 @@ internal sealed class UpdatesStandIn : IUpdateStore, IDisposable
     /// <summary>Windows says how far it is.</summary>
     internal void Tell(UpdateStep step) => _told(step);
 
-    public WindowsUpdateState Read() => new(new DateTime(2026, 12, 23, 12, 38, 0), Restarts, true, false, false, null, (17, 22),
+    public WindowsUpdateState Read() => new(new DateTime(2026, 12, 23, 12, 38, 0), Restarts, _products, false, false, null, (17, 22),
     [
         new("2026-12 Security Update (KB5000002)", new DateTime(2026, 12, 11), true, ""),
         new("Example Studio 2026 Security Update (18.13.0)", new DateTime(2026, 12, 9), false, ""),
@@ -220,31 +222,41 @@ internal sealed class UpdatesStandIn : IUpdateStore, IDisposable
         }
         return online && Fails ? null : Updates;
     }
-    public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+    public AdminAnswer Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
     {
         _told = told;
         _go.Wait();
-        return !Fails;
+        return Declines ? AdminAnswer.Declined : Fails ? AdminAnswer.Failed : AdminAnswer.Done;
     }
-    public bool SetOtherProducts(bool on) => true;
+    public AdminAnswer SetOtherProducts(bool on)
+    {
+        if (Declines) return AdminAnswer.Declined;
+        _products = on;
+        return AdminAnswer.Done;
+    }
 
     internal void Bring(SettingsLook look, string state)
     {
-        if (state is "waiting" or "installing") Updates = Waiting;
+        if (state is "waiting" or "installing" or "declined") Updates = Waiting;
         Restarts = state == "restart";
         look.Page.Refresh();
         look.Settle(500);
         if (state is "waiting" or "uptodate" or "restart") return;
         Fails = state == "failed";
-        if (!Fails) Hold();
-        Views.Click(look.Part<Button>(state == "installing" ? "InstallAll" : "CheckUpdates"));
+        Declines = state == "declined";
+        if (!Fails && !Declines) Hold();
+        Views.Click(look.Part<Button>(state is "installing" or "declined" ? "InstallAll" : "CheckUpdates"));
         look.Settle(500);
         if (state != "installing") return;
         Tell(new("b", false, 43));
         look.Settle();
     }
 
-    public void Dispose() => _go.Set();
+    public void Dispose()
+    {
+        Closed = true;
+        _go.Set();
+    }
 }
 
 /// <summary>Bluetooth devices as Windows lists them: one entry for every adapter the PC ever paired a device through.</summary>

@@ -499,6 +499,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Nainstalovat vše</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Restartujte počítač, aby se dokončila instalace aktualizací.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Restartovat počítač hned?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Žádost o oprávnění správce byla odmítnuta. Nic se nezměnilo a můžete to zkusit znovu.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Systému Windows se to nepodařilo dokončit. Zkuste to znovu nebo otevřete Nastavení Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Historie aktualizací</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Neúspěšné</sys:String>

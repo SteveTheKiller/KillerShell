@@ -576,6 +576,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Установить все</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Перезагрузите компьютер, чтобы завершить установку обновлений.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Перезагрузить компьютер сейчас?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Запрос прав администратора отклонен. Ничего не изменилось, можно повторить попытку.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows не удалось завершить операцию. Повторите попытку или откройте параметры Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Журнал обновлений</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Ошибка</sys:String>

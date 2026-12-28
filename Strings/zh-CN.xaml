@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">全部安装</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">重启电脑以完成更新安装。</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">现在重启电脑吗？</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">管理员权限请求已被拒绝。未做任何更改，您可以重试。</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows 未能完成操作。请重试，或打开 Windows 设置。</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">更新历史记录</sys:String>
     <sys:String x:Key="Str_Pc_Failed">失败</sys:String>

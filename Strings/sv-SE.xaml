@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Installera alla</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Starta om datorn för att slutföra installationen av uppdateringarna.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Starta om datorn nu?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Begäran om administratörsbehörighet nekades. Inget ändrades och du kan försöka igen.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows kunde inte slutföra åtgärden. Försök igen eller öppna Windows-inställningarna.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Uppdateringshistorik</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Misslyckades</sys:String>

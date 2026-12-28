@@ -24,12 +24,12 @@ namespace KillerShell.Tools
         private readonly Border _restartCard;
         private readonly CheckBox _products;
         private readonly Dictionary<string, (PcRow Row, string Kind)> _rows = new(StringComparer.OrdinalIgnoreCase);
-        private IUpdateStore? _store;
+        private volatile IUpdateStore? _store;
 
         // Written by the work in the background and read when it shows.
         private volatile IReadOnlyList<PcUpdate>? _found;
         private volatile string? _doing;   // the key of what is going on, or null
-        private volatile bool _failed;
+        private volatile bool _failed, _declined;
         private bool _looked, _blocked, _restart;
         private Button? _pressed;   // what is going on was started here, and its ring turns
         private PcRow? _at;         // or in the row of the update that Windows is at
@@ -50,7 +50,7 @@ namespace KillerShell.Tools
             _pastPart = Section("Str_Pc_UpdateHistory", _past);
 
             _hours = Named(new PcRow(0xE823), "Str_Pc_ActiveHours");
-            _products = SwitchRow("OtherProducts", "Str_Pc_OtherProducts", on => Change(store => store.SetOtherProducts(on)));
+            _products = SwitchRow("OtherProducts", "Str_Pc_OtherProducts", on => Change(store => Took(store.SetOtherProducts(on)) != AdminAnswer.Failed));
             foreach (var hidden in new UIElement[] { _policy, _restartCard, _wantedPart, _optionalPart, _pastPart, _hours }) hidden.Visibility = Visibility.Collapsed;
 
             Children.Add(Part(Card(_status, _policy), _restartCard, _wantedPart, _optionalPart,
@@ -78,7 +78,27 @@ namespace KillerShell.Tools
 
         internal override void Refresh() => Change(_ => true);
 
-        private void Change(Func<IUpdateStore, bool> change) => Run(() => change(_store ??= Store()), () => _store!.Read(), Show);
+        /// <summary>Settings closes, and with it go the administrator's rights the updates may have been given.</summary>
+        internal override void Shutdown()
+        {
+            base.Shutdown();
+            _store?.Dispose();
+        }
+
+        // What is still in line when Settings closes doesn't start any more, or Windows would ask for an administrator out of nowhere.
+        private void Change(Func<IUpdateStore, bool> change) => Run(() =>
+        {
+            var store = _store ??= Store();
+            if (Closed) store.Dispose();
+            return change(store);
+        }, () => _store!.Read(), Show);
+
+        /// <summary>Remembers a no to Windows' question, which the page tells apart from a failure.</summary>
+        private AdminAnswer Took(AdminAnswer answer)
+        {
+            _declined = answer == AdminAnswer.Declined;
+            return answer;
+        }
 
         /// <summary>Looks for updates. The first visit only asks this PC what it already knows, which takes a moment and no connection.</summary>
         private void Look(bool online) => Work("Str_Pc_Checking", _check, null, store =>
@@ -91,7 +111,7 @@ namespace KillerShell.Tools
         private void Install(IReadOnlyList<string> ids, Button pressed)
             => Work("Str_Pc_Installing", pressed, ids.Count == 1 && _rows.TryGetValue(ids[0], out var only) ? only.Row : null, store =>
             {
-                _failed = !store.Install(ids, step => Dispatcher.BeginInvoke(new Action(() => ShowStep(step))));
+                _failed = Took(store.Install(ids, step => Dispatcher.BeginInvoke(new Action(() => ShowStep(step))))) == AdminAnswer.Failed;
                 _found = store.Find(online: false) ?? _found;
             });
 
@@ -99,7 +119,7 @@ namespace KillerShell.Tools
         {
             if (_doing != null) return;
             _doing = doing;
-            _failed = false;
+            _failed = _declined = false;
             (_pressed, _at) = (pressed, at);
             ShowDoing();
             Change(store =>
@@ -133,8 +153,9 @@ namespace KillerShell.Tools
             if (idle) (_pressed, _at) = (null, null);
 
             int waiting = (_found ?? []).Count(update => !update.Optional);
-            // With nothing going on: a failure first, then what there is to do, and then that there is nothing.
+            // With nothing going on: what went wrong first, then what there is to do, and then that there is nothing.
             var (glyph, brush, say) = doing != null ? (doing == "Str_Pc_Checking" ? 0xE895 : 0xE896, "PrimaryBrush", Loc(doing))
+                : _declined ? (0xE7BA, "MenuDangerBrush", Loc("Str_Pc_UpdateDeclined"))
                 : _failed ? (0xE7BA, "MenuDangerBrush", Loc("Str_Pc_UpdateFailed"))
                 : waiting > 0 ? (0xE896, "PrimaryBrush", string.Format(Loc("Str_Pc_ReadyToInstall"), waiting))
                 : _restart ? (0xE777, "PrimaryBrush", Loc("Str_Pc_RestartWaits"))

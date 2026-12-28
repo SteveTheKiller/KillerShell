@@ -592,6 +592,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Інсталювати всі</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Перезавантажте комп'ютер, щоб завершити інсталяцію оновлень.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Перезавантажити комп'ютер зараз?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Запит прав адміністратора відхилено. Нічого не змінилося, можна повторити спробу.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows не вдалося завершити операцію. Повторіть спробу або відкрийте налаштування Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Журнал оновлень</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Помилка</sys:String>

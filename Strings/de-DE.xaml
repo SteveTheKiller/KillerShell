@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Alle installieren</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Starten Sie den PC neu, um die Installation der Updates abzuschließen.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">PC jetzt neu starten?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">Die Abfrage der Administratorrechte wurde abgelehnt. Es wurde nichts geändert, und Sie können es erneut versuchen.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows konnte den Vorgang nicht abschließen. Versuchen Sie es erneut oder öffnen Sie die Windows-Einstellungen.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Updateverlauf</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Fehlgeschlagen</sys:String>

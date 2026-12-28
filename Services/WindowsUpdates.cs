@@ -24,18 +24,20 @@ namespace KillerShell.Services
     internal sealed record WindowsUpdateState(DateTime? Checked, bool Restart, bool OtherProducts, bool Managed, bool Blocked, DateTime? PausedUntil, (int From, int To)? ActiveHours,
         IReadOnlyList<PastUpdate> History);
 
-    internal interface IUpdateStore
+    /// <remarks>Closed with Settings, which gives back the administrator's rights it may have.</remarks>
+    internal interface IUpdateStore : IDisposable
     {
         WindowsUpdateState Read();
         /// <summary>The updates there are, from Windows Update itself or from what this PC already knows. Null when Windows couldn't look.</summary>
         IReadOnlyList<PcUpdate>? Find(bool online);
         /// <param name="told">Hears how far it is, on a thread of its own, if Windows says so.</param>
-        bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told);
-        bool SetOtherProducts(bool on);
+        AdminAnswer Install(IReadOnlyList<string> ids, Action<UpdateStep> told);
+        AdminAnswer SetOtherProducts(bool on);
     }
 
     /// <summary>
-    /// Windows Update through the objects Windows documents for it. Looking needs no administrator; installing asks for one.
+    /// Windows Update through the objects Windows documents for it. Looking needs no administrator. The first install asks for
+    /// one, for as long as Settings is open (<see cref="UpdateRights"/>).
     /// Pausing and the active hours can only be read here: the documented way to set them is an organization's policy, which
     /// would leave the PC saying it is managed, so the page sends the user to Windows Settings for those two.
     /// </summary>
@@ -161,10 +163,22 @@ namespace KillerShell.Services
             return KindOf((int)update.Type, all);
         }
 
-        public bool Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+        private readonly UpdateRights _rights = new(UpdateRights.AsAdministrator);
+
+        public AdminAnswer Install(IReadOnlyList<string> ids, Action<UpdateStep> told)
+            => Shell.MainWindow.IsElevated ? Said(InstallNow(ids, told)) : _rights.Install(ids, told);
+
+        public AdminAnswer SetOtherProducts(bool on) => Shell.MainWindow.IsElevated ? Said(SetOtherProductsNow(on)) : _rights.SetOtherProducts(on);
+
+        private static AdminAnswer Said(bool done) => done ? AdminAnswer.Done : AdminAnswer.Failed;
+
+        public void Dispose() => _rights.Dispose();
+
+        /// <summary>Installs in a process that runs as administrator: this one, or the <see cref="UpdateHelper"/>.</summary>
+        internal static bool InstallNow(IReadOnlyList<string> ids, Action<UpdateStep> told)
         {
             using var pipe = new ProgressPipe(line => { if (Step(line) is { } step) told(step); });
-            return AdminTask.Run(InstallScript(ids, pipe.Name), minutes: 240);
+            return AdminTask.RunElevated(InstallScript(ids, pipe.Name), minutes: 240);
         }
 
         /// <summary>Looks for the same updates again, since nothing found here may be handed to an administrator, and installs the ones whose ids were chosen.
@@ -188,8 +202,8 @@ namespace KillerShell.Services
                 + "if($job){Tell $job 'i' $ready;$r=$i.EndInstall($job)}else{$r=$i.Install()};"
                 + "if($r.ResultCode -ne 2 -or $ready.Count -ne $pick.Count){throw 'install'}";
 
-        public bool SetOtherProducts(bool on)
-            => AdminTask.Run("$m=New-Object -ComObject Microsoft.Update.ServiceManager;$m.ClientApplicationID='" + Ours + "';"
+        internal static bool SetOtherProductsNow(bool on)
+            => AdminTask.RunElevated("$m=New-Object -ComObject Microsoft.Update.ServiceManager;$m.ClientApplicationID='" + Ours + "';"
                 + (on ? "[void]$m.AddService2('" + MicrosoftUpdate + "',7,'')" : "$m.RemoveService('" + MicrosoftUpdate + "')"));
     }
 }

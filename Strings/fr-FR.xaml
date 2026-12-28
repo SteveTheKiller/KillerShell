@@ -444,6 +444,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">Tout installer</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">Redémarrez le PC pour terminer l’installation des mises à jour.</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">Redémarrer le PC maintenant ?</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">La demande de droits d’administrateur a été refusée. Rien n’a été modifié et vous pouvez réessayer.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows n’a pas pu terminer. Réessayez ou ouvrez les Paramètres Windows.</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">Historique des mises à jour</sys:String>
     <sys:String x:Key="Str_Pc_Failed">Échec</sys:String>

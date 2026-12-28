@@ -35,6 +35,7 @@ namespace KillerShell.Tests.Services
         [InlineData(false, "--restart-process-elevated", "1")]
         [InlineData(false, "--recycle", @"C:\file")]
         [InlineData(false, "--elevated-save", "x")]
+        [InlineData(false, "--update-helper", "x")]
         public void OnlyAStartThatOpensAWindowIsStartedAgain(bool again, params string[] args)
             => Assert.Equal(again, DrawingGuard.StartsAgain(args));
 

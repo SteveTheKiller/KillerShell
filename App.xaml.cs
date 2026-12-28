@@ -105,6 +105,18 @@ namespace KillerShell
                 Shutdown(thumbnailExit);
                 return;
             }
+            // The administrator's side of the Windows Update page (Services/UpdateRights.cs). It lives as long as Settings is
+            // open, so its work is off this thread, which has to answer Windows. It comes before anything that draws.
+            if (Services.UpdateHelper.Is(e.Args))
+            {
+                ShutdownMode = ShutdownMode.OnExplicitShutdown;
+                System.Threading.Tasks.Task.Run(() =>
+                {
+                    int code = Services.UpdateHelper.Run(e.Args);
+                    Dispatcher.BeginInvoke(new Action(() => Shutdown(code)));
+                });
+                return;
+            }
             // Fades, glides and their speed, in every process alike: the taskbar and the desktop leave just below.
             Services.Motion.Start(this);
             // The background keeper, the taskbar and the request to stop them (Desktop/DesktopStart.cs).

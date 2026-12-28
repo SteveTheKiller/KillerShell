@@ -593,6 +593,7 @@
     <sys:String x:Key="Str_Pc_InstallAll">سب انسٹال کریں</sys:String>
     <sys:String x:Key="Str_Pc_RestartNeeded">اپ ڈیٹس کی تنصیب مکمل کرنے کے لیے پی سی دوبارہ شروع کریں۔</sys:String>
     <sys:String x:Key="Str_Pc_RestartAsk">کیا پی سی ابھی دوبارہ شروع کرنا ہے؟</sys:String>
+    <sys:String x:Key="Str_Pc_UpdateDeclined">ایڈمنسٹریٹر کی اجازت کی درخواست مسترد کر دی گئی۔ کچھ تبدیل نہیں ہوا، اور آپ دوبارہ کوشش کر سکتے ہیں۔</sys:String>
     <sys:String x:Key="Str_Pc_UpdateFailed">Windows یہ کام مکمل نہیں کر سکا۔ دوبارہ کوشش کریں یا Windows کی ترتیبات کھولیں۔</sys:String>
     <sys:String x:Key="Str_Pc_UpdateHistory">اپ ڈیٹس کی سرگزشت</sys:String>
     <sys:String x:Key="Str_Pc_Failed">ناکام</sys:String>
