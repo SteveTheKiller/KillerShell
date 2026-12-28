@@ -186,6 +186,30 @@ namespace KillerShell.Tests.Services
             Assert.Equal("First words", Text(Assert.Single(document.Blocks)));
         }
 
+        [Theory]
+        [InlineData("<w:p>", "<w:hyperlink>", "</w:hyperlink>", "</w:p>", 1000)]
+        [InlineData("<w:sdt>", "<w:sdtContent>", "</w:sdtContent>", "</w:sdt>", 1000)]
+        [InlineData("<w:tbl>", "<w:sdt>", "</w:sdt>", "</w:tbl>", 1000)]
+        [InlineData("<w:p>", "<w:hyperlink>", "</w:hyperlink>", "</w:p>", 200000)]
+        public void APartNestedDeeperThanWordWritesIsLeftOut(string open, string level, string close, string end, int levels)
+        {
+            string deep = open + string.Concat(Enumerable.Repeat(level, levels))
+                + "<w:tr><w:tc><w:p><w:r><w:t>Deep</w:t></w:r></w:p></w:tc></w:tr><w:p><w:r><w:t>Deep</w:t></w:r></w:p>"
+                + string.Concat(Enumerable.Repeat(close, levels)) + end;
+            var document = Read(Samples.BareWord(At("Deep.docx"), "<w:p><w:r><w:t>Before</w:t></w:r></w:p>" + deep + "<w:p><w:r><w:t>After</w:t></w:r></w:p>"))!;
+            Assert.True(document.Partial);
+            Assert.Equal(["Before", "After"], document.Blocks.Select(Text));
+        }
+
+        [Fact]
+        public void TablesInTablesAreRead()
+        {
+            string body = string.Concat(Enumerable.Repeat("<w:tbl><w:tr><w:tc>", 60)) + "<w:p><w:r><w:t>Innermost</w:t></w:r></w:p>" + string.Concat(Enumerable.Repeat("</w:tc></w:tr></w:tbl>", 60));
+            var document = Read(Samples.BareWord(At("Tables.docx"), body))!;
+            Assert.False(document.Partial);
+            Assert.Equal("Innermost", Assert.Single(Assert.Single(document.Blocks).Cells!));
+        }
+
         [Fact]
         public void AListItemWithANegativeLevelStaysAtTheMargin()
         {

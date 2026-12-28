@@ -61,7 +61,9 @@ namespace KillerShell.Services
         internal XElement? Xml(string? name)
         {
             using var reader = Stream(name);
-            return reader == null ? null : XDocument.Load(reader).Root;
+            if (reader == null) return null;
+            reader.MoveToContent();
+            return OfficeXml.Element(reader);
         }
 
         internal List<Relation> Related(string part)
@@ -79,6 +81,49 @@ namespace KillerShell.Services
 
     internal static class OfficeXml
     {
+        /// <summary>Deeper than Word and Excel write: Word's tables in tables stay under 200 levels.</summary>
+        private const int MostLevels = 256;
+
+        /// <summary>
+        /// The element the reader is on with all it holds, and the reader moves past it. Null when it is nested too deep, because
+        /// the previews read it with methods that call themselves for each level.
+        /// </summary>
+        internal static XElement? Element(XmlReader reader)
+        {
+            int top = reader.Depth;
+            XElement? root = null, at = null;
+            do
+            {
+                switch (reader.NodeType)
+                {
+                    case XmlNodeType.Element:
+                        if (reader.Depth - top > MostLevels)
+                        {
+                            while (reader.Depth > top) reader.Read();
+                            reader.Read();
+                            return null;
+                        }
+                        var element = new XElement(XName.Get(reader.LocalName, reader.NamespaceURI));
+                        bool empty = reader.IsEmptyElement;
+                        while (reader.MoveToNextAttribute())
+                            if (reader.NamespaceURI != XNamespace.Xmlns.NamespaceName) element.Add(new XAttribute(XName.Get(reader.LocalName, reader.NamespaceURI), reader.Value));
+                        reader.MoveToElement();
+                        at?.Add(element);
+                        root ??= element;
+                        if (!empty) at = element;
+                        break;
+                    case XmlNodeType.EndElement:
+                        at = at!.Parent;
+                        break;
+                    case XmlNodeType.Text: case XmlNodeType.CDATA: case XmlNodeType.Whitespace: case XmlNodeType.SignificantWhitespace:
+                        at!.Add(new XText(reader.Value));
+                        break;
+                }
+            }
+            while (reader.Read() && at != null);
+            return root;
+        }
+
         internal static bool Is(this XElement element, string name) => element.Name.LocalName == name;
         internal static XElement? Child(this XElement? element, string name) => element?.Elements().FirstOrDefault(child => child.Name.LocalName == name);
         internal static IEnumerable<XElement> Children(this XElement? element, string name) => (element?.Elements() ?? []).Where(child => child.Name.LocalName == name);
@@ -137,7 +182,8 @@ namespace KillerShell.Services
                 {
                     if (reader.NodeType != XmlNodeType.Element) { reader.Read(); continue; }
                     if (Full) { partial = reader.LocalName != "sectPr"; break; }
-                    Add((XElement)XNode.ReadFrom(reader));
+                    if (OfficeXml.Element(reader) is { } part) Add(part);
+                    else partial = true;
                 }
             }
             catch (XmlException) when (_blocks.Count > 0) { partial = true; }   // too long, or damaged further on
@@ -414,7 +460,7 @@ namespace KillerShell.Services
                     if (reader.LocalName == "sheetView") rightToLeft = reader.GetAttribute("rightToLeft") is "1" or "true";
                     if (reader.LocalName != "row") { reader.Read(); continue; }
 
-                    var row = (XElement)XNode.ReadFrom(reader);
+                    if (OfficeXml.Element(reader) is not { } row) { partial = true; continue; }
                     int at = row.Number("r", rows.Count + 1) - 1;
                     if (at < 0 || !row.Elements().Any(cell => cell.HasElements)) continue;   // no such row, or only formatting
                     if (at >= PreviewDocument.MostRows || cells >= PreviewDocument.MostCells) { partial = true; return; }
@@ -461,7 +507,7 @@ namespace KillerShell.Services
             while (!reader.EOF && strings.Count < wanted.Count)
             {
                 if (reader.NodeType != XmlNodeType.Element || reader.LocalName != "si") { reader.Read(); continue; }
-                if (wanted.Contains(index++)) strings[index - 1] = Text((XElement)XNode.ReadFrom(reader));
+                if (wanted.Contains(index++)) strings[index - 1] = Text(OfficeXml.Element(reader));
                 else reader.Skip();
             }
             return strings;
