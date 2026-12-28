@@ -17,36 +17,36 @@ public sealed class RegistryVmBoundaryTests
         var fact = Assert.Single(method.GetCustomAttributes<FactAttribute>());
 
         Assert.IsType<DisposableVmFactAttribute>(fact);
-        if (Environment.MachineName.Equals("SHREDDER", StringComparison.OrdinalIgnoreCase)
-            || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_DISPOSABLE_VM")))
+        if (!TestMachine.IsMarked || string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_DISPOSABLE_VM")))
             Assert.False(string.IsNullOrWhiteSpace(fact.Skip));
     }
 
     [Theory]
-    [InlineData("SHREDDER", "SHREDDER", "Microsoft Corporation", "Virtual Machine")]
-    [InlineData("shredder", "SHREDDER", "Microsoft Corporation", "Virtual Machine")]
-    [InlineData("KILLERLAB", null, "Microsoft Corporation", "Virtual Machine")]
-    [InlineData("KILLERLAB", "", "Microsoft Corporation", "Virtual Machine")]
-    [InlineData("KILLERLAB", "OTHER-VM", "Microsoft Corporation", "Virtual Machine")]
-    [InlineData("KILLERLAB", "KILLERLAB", "To Be Filled By O.E.M.", "To Be Filled By O.E.M.")]
-    [InlineData("KILLERLAB", "KILLERLAB", "Microsoft Corporation", "Surface")]
-    [InlineData("KILLERLAB", "KILLERLAB", "Other", "Virtual Machine")]
-    [InlineData("KILLERLAB", "KILLERLAB", null, "Virtual Machine")]
-    [InlineData("KILLERLAB", "KILLERLAB", "Microsoft Corporation", null)]
-    [InlineData("", "", "Microsoft Corporation", "Virtual Machine")]
-    public void AdmissionRefusesHostsAndUnverifiedOrUnacknowledgedGuests(string machine,
+    [InlineData(false, "TEST-VM", "TEST-VM", "Microsoft Corporation", "Virtual Machine")]
+    [InlineData(false, "test-vm", "TEST-VM", "Microsoft Corporation", "Virtual Machine")]
+    [InlineData(false, "DESKTOP-PC", "DESKTOP-PC", "To Be Filled By O.E.M.", "To Be Filled By O.E.M.")]
+    [InlineData(true, "TEST-VM", null, "Microsoft Corporation", "Virtual Machine")]
+    [InlineData(true, "TEST-VM", "", "Microsoft Corporation", "Virtual Machine")]
+    [InlineData(true, "TEST-VM", "OTHER-VM", "Microsoft Corporation", "Virtual Machine")]
+    [InlineData(true, "TEST-VM", "TEST-VM", "To Be Filled By O.E.M.", "To Be Filled By O.E.M.")]
+    [InlineData(true, "TEST-VM", "TEST-VM", "Microsoft Corporation", "Surface")]
+    [InlineData(true, "TEST-VM", "TEST-VM", "Other", "Virtual Machine")]
+    [InlineData(true, "TEST-VM", "TEST-VM", null, "Virtual Machine")]
+    [InlineData(true, "TEST-VM", "TEST-VM", "Microsoft Corporation", null)]
+    [InlineData(true, "", "", "Microsoft Corporation", "Virtual Machine")]
+    public void AdmissionRefusesHostsAndUnverifiedOrUnacknowledgedGuests(bool marked, string machine,
         string? acknowledgment, string? manufacturer, string? product)
     {
         Assert.False(string.IsNullOrWhiteSpace(
-            DisposableVmGuard.GetRefusalReason(machine, acknowledgment, manufacturer, product)));
+            DisposableVmGuard.GetRefusalReason(marked, machine, acknowledgment, manufacturer, product)));
     }
 
     [Theory]
-    [InlineData("KILLERLAB", "KILLERLAB")]
-    [InlineData("KillerLab", "killerlab")]
+    [InlineData("TEST-VM", "TEST-VM")]
+    [InlineData("Test-Vm", "test-vm")]
     public void AdmissionAllowsAnAcknowledgedHyperVGuest(string machine, string acknowledgment)
     {
-        Assert.Null(DisposableVmGuard.GetRefusalReason(machine, acknowledgment,
+        Assert.Null(DisposableVmGuard.GetRefusalReason(marked: true, machine, acknowledgment,
             "Microsoft Corporation", "Virtual Machine"));
     }
 }

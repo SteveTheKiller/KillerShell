@@ -162,7 +162,7 @@ public sealed class FolderOpenerSettingTests
     public void ProgramsAskingWindowsToOpenAFolderGetKillerShellToo()
     {
         // Start-Process and ShellExecute ask for "open", which a custom default never reaches
-        // (KillerLab-W11, first KS-C run). Directory and Drive have no "open" of their own, so
+        // (seen on a clean Windows 11). Directory and Drive have no "open" of their own, so
         // Explorer's on Folder answers unless one sits in front of it.
         var registry = new FakeRegistryStore();
         var setting = new FolderOpenerSetting(registry, installed: true, exePath: Exe);

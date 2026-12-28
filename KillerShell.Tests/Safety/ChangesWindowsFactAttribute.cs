@@ -11,12 +11,14 @@ public sealed class ChangesWindowsFactAttribute : FactAttribute
 }
 
 /// <summary>
-/// True only where KILLERSHELL_CHANGE_WINDOWS names the computer, which is set on a test VM and nowhere else. Apart from
+/// True only on a computer marked for tests (TestMachine.cs) where KILLERSHELL_CHANGE_WINDOWS also names it. Apart from
 /// the attribute, because the process a scenario runs in has no xunit.core.
 /// </summary>
 internal static class ChangesWindows
 {
     internal static bool Allowed
-        => !string.Equals(Environment.MachineName, "SHREDDER", StringComparison.OrdinalIgnoreCase)
-           && string.Equals(Environment.GetEnvironmentVariable("KILLERSHELL_CHANGE_WINDOWS"), Environment.MachineName, StringComparison.OrdinalIgnoreCase);
+        => MayChange(TestMachine.IsMarked, Environment.MachineName, Environment.GetEnvironmentVariable("KILLERSHELL_CHANGE_WINDOWS"));
+
+    internal static bool MayChange(bool marked, string machine, string? acknowledged)
+        => marked && machine.Length > 0 && string.Equals(acknowledged, machine, StringComparison.OrdinalIgnoreCase);
 }

@@ -38,7 +38,7 @@ public sealed class BinPictureTests
     [Trait("Category", "Window")]
     public Task WindowsTellsWhenTheBinIsFilledAndEmptied()
     {
-        Assert.NotEqual("SHREDDER", Environment.MachineName.ToUpperInvariant());
+        Safety.TestMachine.Require();
         return RuntimeComponentProcess.Run(nameof(BinNewsScenario), 120000);
     }
 }
@@ -128,7 +128,7 @@ public static class BinNewsScenario
 {
     public static void Run()
     {
-        if (Environment.MachineName.Equals("SHREDDER", StringComparison.OrdinalIgnoreCase)) throw new InvalidOperationException("Not on this PC.");
+        Safety.TestMachine.Require();
         var app = RuntimeComponentProcess.StartApplication();
         string file = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "KillerShell-bin-news-" + Guid.NewGuid().ToString("N") + ".txt");
         var began = DateTime.UtcNow;

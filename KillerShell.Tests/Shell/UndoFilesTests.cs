@@ -35,7 +35,7 @@ public static class UndoFilesScenario
 {
     public static void Run()
     {
-        Assert.NotEqual("SHREDDER", Environment.MachineName.ToUpperInvariant());
+        Safety.TestMachine.Require();
         LayoutDirection.Install();
         using var fixture = new ShellWindowFixture(new Dictionary<string, string> { ["ResultsViewL"] = "2" });
         var window = fixture.Window;

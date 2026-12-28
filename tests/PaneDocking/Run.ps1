@@ -1,9 +1,9 @@
 param([Parameter(Mandatory = $true)][string]$AssemblyPath, [string]$Output = '', [switch]$VerifySquareTabs)
 $ErrorActionPreference = 'Stop'
 $bios = Get-ItemProperty 'HKLM:\HARDWARE\DESCRIPTION\System\BIOS'
-if ([Environment]::MachineName -ne 'KILLERLAB-W11' -or
+if (-not (Test-Path -LiteralPath (Join-Path ([Environment]::GetFolderPath('CommonApplicationData')) 'killer-test-machine') -PathType Leaf) -or
     $bios.SystemManufacturer -ne 'Microsoft Corporation' -or $bios.SystemProductName -ne 'Virtual Machine') {
-    throw 'Run pane docking checks only in KillerLab-W11.'
+    throw 'Run pane docking checks only in a Hyper-V guest that is marked for tests (KillerShell.Tests\Safety\TestMachine.cs).'
 }
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Xaml, UIAutomationTypes, UIAutomationProvider
 $assembly = [Reflection.Assembly]::LoadFrom($AssemblyPath)

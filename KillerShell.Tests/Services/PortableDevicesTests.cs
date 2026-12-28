@@ -89,7 +89,7 @@ public sealed class PortableDevicesLiveTests
     [Fact]
     public void FilesAreListedAndCopiedAndDeletedWithoutADisk()
     {
-        Assert.NotEqual("SHREDDER", Environment.MachineName.ToUpperInvariant());
+        Safety.TestMachine.Require();
         string root = Path.Combine(Path.GetTempPath(), "KillerShell-live-device-" + Guid.NewGuid().ToString("N"));
         string zip = Path.Combine(root, "Phone.zip"), here = Path.Combine(root, "here");
         Directory.CreateDirectory(here);
@@ -137,7 +137,7 @@ public sealed class PortableDevicesLiveTests
     [Fact]
     public void FilesGoOnAndFoldersAreMadeAndRenamed()
     {
-        Assert.NotEqual("SHREDDER", Environment.MachineName.ToUpperInvariant());
+        Safety.TestMachine.Require();
         string root = Path.Combine(Path.GetTempPath(), "KillerShell-live-device-" + Guid.NewGuid().ToString("N")), phone = Path.Combine(root, "Phone");
         string mine = Path.Combine(root, "mine.txt"), album = Path.Combine(root, "Album"), there = Path.Combine(phone, "Storage", "DCIM");
         Directory.CreateDirectory(there);

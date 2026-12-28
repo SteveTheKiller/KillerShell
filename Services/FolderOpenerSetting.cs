@@ -10,7 +10,7 @@ using Microsoft.Win32;
 // KillerShell and leaves everything else, the desktop and the open/save dialogs with Explorer.
 //
 // A program that asks Windows to open a folder (Start-Process, ShellExecute) asks for the "open"
-// verb instead, and the default never reaches it (KillerLab-W11, the first KS-C run). Directory and
+// verb instead, and the default never reaches it (seen on a clean Windows 11). Directory and
 // Drive have no "open" of their own, so Explorer's on Folder answers; one of ours in HKCU sits in
 // front of it. Programs that run explorer.exe themselves still get Explorer.
 //

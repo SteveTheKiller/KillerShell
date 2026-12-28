@@ -16,7 +16,7 @@ public sealed class RecycleBinLiveTests
     [Fact]
     public void ItemsComeBackWhereTheyWereAndGoForGood()
     {
-        Assert.NotEqual("SHREDDER", Environment.MachineName.ToUpperInvariant());
+        Safety.TestMachine.Require();
         string root = Path.Combine(Path.GetTempPath(), "KillerShell-live-bin-" + Guid.NewGuid().ToString("N"));
         string plain = Path.Combine(root, "plain.txt"), taken = Path.Combine(root, "taken.txt"), doomed = Path.Combine(root, "doomed.txt");
         string folder = Path.Combine(root, "folder.v1"), lost = Path.Combine(root, "gone", "lost.txt");

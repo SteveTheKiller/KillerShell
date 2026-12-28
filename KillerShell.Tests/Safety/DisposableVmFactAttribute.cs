@@ -20,13 +20,14 @@ internal static class DisposableVmGuard
         {
             string machineName = Environment.MachineName;
             string? acknowledgment = Environment.GetEnvironmentVariable(AcknowledgmentVariable);
-            string? machineRefusal = GetMachineRefusal(machineName, acknowledgment);
+            bool marked = TestMachine.IsMarked;
+            string? machineRefusal = GetMachineRefusal(marked, machineName, acknowledgment);
             if (machineRefusal != null)
                 return machineRefusal;
 
             // Read firmware identity. Hyper-V being enabled on a host does not make it a guest.
             using var bios = Registry.LocalMachine.OpenSubKey(@"HARDWARE\DESCRIPTION\System\BIOS", false);
-            return GetRefusalReason(machineName, acknowledgment,
+            return GetRefusalReason(marked, machineName, acknowledgment,
                 bios?.GetValue("SystemManufacturer") as string,
                 bios?.GetValue("SystemProductName") as string);
         }
@@ -43,10 +44,10 @@ internal static class DisposableVmGuard
             throw new InvalidOperationException(refusal);
     }
 
-    internal static string? GetRefusalReason(string machineName, string? acknowledgment,
+    internal static string? GetRefusalReason(bool marked, string machineName, string? acknowledgment,
         string? manufacturer, string? productName)
     {
-        string? machineRefusal = GetMachineRefusal(machineName, acknowledgment);
+        string? machineRefusal = GetMachineRefusal(marked, machineName, acknowledgment);
         if (machineRefusal != null)
             return machineRefusal;
 
@@ -56,10 +57,10 @@ internal static class DisposableVmGuard
             : "VM-only registry test: firmware must identify a Hyper-V guest.";
     }
 
-    private static string? GetMachineRefusal(string machineName, string? acknowledgment)
+    private static string? GetMachineRefusal(bool marked, string machineName, string? acknowledgment)
     {
-        if (string.Equals(machineName, "SHREDDER", StringComparison.OrdinalIgnoreCase))
-            return "VM-only registry test: execution on SHREDDER is prohibited.";
+        if (!marked)
+            return "VM-only registry test: this computer isn't marked for tests (TestMachine.cs).";
 
         if (string.IsNullOrWhiteSpace(machineName) || string.IsNullOrWhiteSpace(acknowledgment)
             || !string.Equals(machineName, acknowledgment, StringComparison.OrdinalIgnoreCase))
