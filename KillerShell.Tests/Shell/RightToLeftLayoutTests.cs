@@ -173,8 +173,6 @@ public sealed class RightToLeftLayoutTests
     [InlineData("Controls/RegistryValueEditDialog.xaml", "MultiStringBox")]
     [InlineData("Controls/RegistryValueEditDialog.xaml", "NumberBox")]
     [InlineData("Controls/RegistryValueEditDialog.xaml", "BinaryBox")]
-    // The English copyright line keeps its own order, so its sign stays in front.
-    [InlineData("Shell/MainWindow.xaml", "FooterCopyright")]
     public void ThisFieldStaysLeftToRight(string file, string name)
     {
         string xaml = Read(file.Split('/'));

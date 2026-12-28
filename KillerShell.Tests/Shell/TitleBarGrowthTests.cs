@@ -47,6 +47,14 @@ public static class TitleBarGrowthScenario
                     ["close button"] = it.Named("CloseBtn"),
                 };
                 var at100 = parts.ToDictionary(part => part.Key, part => it.Place(part.Value));
+                var below = new Dictionary<string, FrameworkElement>
+                {
+                    ["light"] = it.Named("StatusDot"),
+                    ["version"] = ((KillerFamily.Controls.FooterCorner)it.Named("FooterCell")).VersionText,
+                    ["copyright"] = ((KillerFamily.Controls.FooterCorner)it.Named("FooterCell")).Copyright,
+                    ["grip"] = it.Named(theme == Theme.SE98 ? "ResizeGripLines" : "ResizeGripDots"),
+                };
+                var below100 = below.ToDictionary(part => part.Key, part => it.Place(part.Value));
                 double shortest = 0;
                 // Every step in 98SE, whose lines have to land on whole pixels.
                 for (int level = 70; level <= 250; level += theme == Theme.SE98 ? 2 : 20)
@@ -75,6 +83,13 @@ public static class TitleBarGrowthScenario
                         if (theme == Theme.SE98 && it.Place(parts[name]).Bottom > page.Top + 0.51) missed.Add($"{when}: the page covers {it.Place(parts[name]).Bottom - page.Top:0.##} of the {name}");
                     if (page.Bottom > footer.Top + 0.01) missed.Add($"{when}: the page covers {page.Bottom - footer.Top:0.##} of the footer");
                     if (page.Bottom < footer.Top - 1) missed.Add($"{when}: the page ends {footer.Top - page.Bottom:0.##} over the footer");
+                    if (Math.Abs(footer.Height - Math.Round(24 * scale)) > 0.01) missed.Add($"{when}: the footer is {footer.Height:0.##} tall, want {Math.Round(24 * scale)}");
+                    foreach (var part in below)
+                    {
+                        Rect now = it.Place(part.Value), was = below100[part.Key];
+                        if (Math.Abs(now.Height - was.Height * scale) > 1.6) missed.Add($"{when}: the footer's {part.Key} is {now.Height:0.##} tall, want {was.Height * scale:0.##}");
+                        if (now.Top < footer.Top - 0.01 || now.Bottom > footer.Bottom + 0.01) missed.Add($"{when}: the footer's {part.Key} sticks out of it");
+                    }
                     if (theme == Theme.SE98)
                     {
                         // The buttons fill the blue above the page, which starts 26 units down, with 2 over and under them.

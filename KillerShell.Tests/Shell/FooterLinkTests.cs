@@ -1,9 +1,30 @@
 using System;
 using System.IO;
 using System.Runtime.CompilerServices;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Automation.Peers;
+using KillerFamily.Controls;
 using Xunit;
 
-namespace KillerShell.Tests.Shell;
+namespace KillerShell.Tests.Terminal
+{
+    /// <summary>The footer's right end, as the kit builds it.</summary>
+    public static class FooterCornerScenario
+    {
+        public static void Run()
+        {
+            var corner = new FooterCorner();
+            foreach (var link in new[] { corner.VersionText, corner.PortableText, corner.Copyright })
+                Assert.Equal(AutomationControlType.Hyperlink, UIElementAutomationPeer.CreatePeerForElement(link).GetAutomationControlType());
+            // The English line keeps its own order in a right-to-left language, so its sign stays in front.
+            Assert.Equal(FlowDirection.LeftToRight, corner.Copyright.FlowDirection);
+        }
+    }
+}
+
+namespace KillerShell.Tests.Shell
+{
 
 /// <summary>
 /// The footer's version, PORTABLE and copyright links. The first two are wired in MainWindow's constructor
@@ -21,10 +42,6 @@ public sealed class FooterLinkTests
         => Assert.Contains($"FooterLink.AddClickHandler({link}, {handler});", Source(@"Shell\MainWindow.xaml.cs"));
 
     [Fact]
-    public void EveryFooterLinkReadsAsALinkToAScreenReader()
-    {
-        string markup = Source(@"Shell\MainWindow.xaml");
-        foreach (string name in new[] { "VersionLabel", "PortableBadge", "FooterCopyright" })
-            Assert.Matches($"<kfc:LinkText x:Name=\"{name}\"", markup);
-    }
+    public Task EveryFooterLinkReadsAsALinkToAScreenReader() => Terminal.RuntimeComponentProcess.Run(nameof(Terminal.FooterCornerScenario));
+}
 }

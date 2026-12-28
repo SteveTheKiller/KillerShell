@@ -24,11 +24,11 @@ public static class FooterLinkScenario
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
-        foreach (string name in new[] { "VersionLabel", "PortableBadge", "FooterCopyright" })
+        var corner = (FooterCorner)window.FindName("FooterCell");
+        foreach (var link in new[] { corner.VersionText, corner.PortableText, corner.Copyright })
         {
-            var link = (TextBlock)window.FindName(name);
-            Assert.True(FooterLink.GetIsLink(link), name + " has no link states.");
-            Assert.True(link.Focusable, name + " is not a keyboard stop.");
+            Assert.True(FooterLink.GetIsLink(link), link.Text + " has no link states.");
+            Assert.True(link.Focusable, link.Text + " is not a keyboard stop.");
         }
 
         // The install window is modal, so it is closed from inside its own message loop.
@@ -40,12 +40,12 @@ public static class FooterLinkScenario
                 if (open is ConfirmDialog dialog) { asked = true; closer.Stop(); dialog.Close(); return; }
         };
         closer.Start();
-        Click(window, "PortableBadge");
+        corner.PortableText.RaiseEvent(new RoutedEventArgs(FooterLink.ClickEvent));
         closer.Stop();
         Assert.True(asked, "PORTABLE did not open the install window.");
 
         // Enter on a link is the link's: the window sees the key first, and Enter nearly everywhere else starts a search.
-        var version = (TextBlock)window.FindName("VersionLabel");
+        var version = corner.VersionText;
         Assert.False(Enter(UIElement.PreviewKeyDownEvent), "The window took Enter from the version link.");
         Assert.True(Enter(UIElement.KeyDownEvent), "Enter did nothing on the version link.");
         Assert.Equal(Visibility.Visible, ((FrameworkElement)window.FindName("AboutOverlay")).Visibility);
@@ -57,7 +57,4 @@ public static class FooterLinkScenario
             return key.Handled;
         }
     }
-
-    private static void Click(Window window, string name)
-        => ((UIElement)window.FindName(name)).RaiseEvent(new RoutedEventArgs(FooterLink.ClickEvent));
 }

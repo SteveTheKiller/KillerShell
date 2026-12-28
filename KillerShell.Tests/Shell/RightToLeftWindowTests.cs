@@ -90,7 +90,7 @@ public static class RightToLeftWindowScenario
         window.UpdateLayout();
         foreach (string name in new[] { "AddressBox", "RootPathBox" })
             Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)left.FindName(name)).FlowDirection);
-        Assert.Equal(FlowDirection.LeftToRight, ((FrameworkElement)window.FindName("FooterCopyright")).FlowDirection);
+        Assert.Equal(FlowDirection.LeftToRight, ((KillerFamily.Controls.FooterCorner)window.FindName("FooterCell")).Copyright.FlowDirection);
         Capture(window, "ar-files");
         CheckSidebarChevron(window);
         CheckAdvancedChevron(window);

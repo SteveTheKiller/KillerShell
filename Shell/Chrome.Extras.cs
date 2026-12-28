@@ -77,7 +77,11 @@ namespace KillerShell.Shell
             ClassicRestoreGlyph.Visibility = classic && restored ? Visibility.Visible : Visibility.Collapsed;
         }
 
-        private double _titleBarHeight;
+        private (double Title, double Footer) _barHeights;
+
+        // The kit's footer corner (MainWindow.xaml FooterCell).
+        private System.Windows.Controls.TextBlock VersionLabel => FooterCell.VersionText;
+        private System.Windows.Controls.TextBlock PortableBadge => FooterCell.PortableText;
 
         /// <summary>In a narrow window at a large app size the icon and name are cut short, so the window's buttons stay in
         /// reach.</summary>
@@ -114,20 +118,19 @@ namespace KillerShell.Shell
             double bar = KillerFamily.Windowing.TitleBarSize.Grow(TitleBarParts, tall, _appScale, classic);
             double h = Math.Max(bar, Math.Ceiling(TitleTabsHeight * pixels - 0.01) / pixels);   // TitleTabs.cs
             TitleBarParts.VerticalAlignment = classicTabs ? VerticalAlignment.Top : VerticalAlignment.Stretch;
-            TitleBarParts.Height = classicTabs ? bar / _appScale : double.NaN;            KeepCaptionButtonsInBar();
-            // Trash Polka pins its ink to the window: a taller bar moves the surfaces under it, so they repaint.
-            if (IsLoaded && h != _titleBarHeight) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
-            _titleBarHeight = h;
+            TitleBarParts.Height = classicTabs ? bar / _appScale : double.NaN;
+            KeepCaptionButtonsInBar();
 
             if (TitleRow != null) SizeCompactRow(TitleRow, TitleBarGrid, h, TitleAway);   // CompactMode.cs
             UpdateCaptionGlyphs();
 
-            // Same treatment for the footer. 98SE's sunken cells need more room than the 24px the
-            // rounded themes use - the cell loses 2px a side to FooterCellMargin and the bevel
-            // borders paint OVER the content rather than reserving space, so at 24 the status and
-            // version text ran into the cell edges.
+            // Same treatment for the footer.
             double fh = TryFindResource("FooterHeight") is double fd && fd > 0 ? fd : 24.0;
+            fh = KillerFamily.Windowing.TitleBarSize.Footer(fh, _appScale, FooterParts, FooterGrip);
             if (FooterRow != null) SizeCompactRow(FooterRow, FooterBar, fh, FooterAway);
+            // Trash Polka pins its ink to the window: a taller bar or footer moves the surfaces beside it, so they repaint.
+            if (IsLoaded && (h, fh) != _barHeights) Dispatcher.BeginInvoke(new Action(Controls.ThemeMotif.Retune), System.Windows.Threading.DispatcherPriority.Loaded);
+            _barHeights = (h, fh);
 
             var chrome = System.Windows.Shell.WindowChrome.GetWindowChrome(this);
             // WindowChrome measures the band from the foot of its resize border, not from the window's edge, so what that
