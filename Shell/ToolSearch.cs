@@ -62,8 +62,11 @@ namespace KillerShell.Shell
         }
 
         // The list hangs straight off the box: the corners where they meet go square while it is open.
+        private double ToolSearchRoom => Math.Max(80, (ActualHeight - 80) / Math.Max(0.5, _appScale));
+
         private void ToolSearchPopup_Opened(object sender, EventArgs e)
         {
+            FlyoutOpened();   // SearchPanel.cs
             // WPF reuses the popup's last size when the window changed width and reading direction
             // while the list was closed, which cut the list's edge off. Measure the whole popup afresh.
             for (DependencyObject? part = ToolSearchCard; part != null; part = VisualTreeHelper.GetParent(part))
@@ -129,7 +132,7 @@ namespace KillerShell.Shell
 
             ToolSearchCard.MinWidth = width;
             // Every row shows when the window is tall enough; a shorter one scrolls the list.
-            ToolSearchScroll.MaxHeight = Math.Max(80, (ActualHeight - 80) / scale);
+            ToolSearchScroll.MaxHeight = ToolSearchRoom;
 
             // The box grows out of the button, then the list drops from it.
             if (Services.Motion.Slides)

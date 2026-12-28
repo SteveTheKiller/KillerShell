@@ -172,6 +172,22 @@ public static class ToolSearchLooksScenario
         }
         window.ApplyAppScale(1);
 
+        // The app size changes while the list is open, and the list goes along.
+        ToolSearchBox.Open(window);
+        var list = (FrameworkElement)window.FindName("ToolSearchCard");
+        ShellWindowFixture.PumpUntil(() => list.IsVisible && list.ActualHeight > 0);
+        foreach (double scale in new[] { 1.25, 0.8, 1 })
+        {
+            window.ApplyAppScale(scale);
+            ShellWindowFixture.PumpUntil(() => Math.Abs(list.TransformToAncestor(PresentationSource.FromVisual(list)!.RootVisual)
+                .TransformBounds(new Rect(0, 0, 1, 1)).Height - scale) < 0.01);
+            var input = (FrameworkElement)window.FindName("ToolSearchBox");
+            Point box = input.PointToScreen(new Point(0, input.ActualHeight)), top = list.PointToScreen(new Point(0, 0));
+            Assert.True(Math.Abs(box.X - top.X) <= 2 && Math.Abs(box.Y - top.Y) <= 3, "at " + scale + " the box ends at " + box + " and the list starts at " + top);
+        }
+        Assert.True(PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.Escape, ModifierKeys.None).Handled);
+        ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen);
+
         // The narrowest window, with the Administrator tag in the same row.
         var tag = (FrameworkElement)window.FindName("ElevatedTag");
         tag.Visibility = Visibility.Visible;

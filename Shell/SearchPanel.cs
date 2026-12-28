@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace KillerShell.Shell
 {
@@ -202,8 +203,28 @@ namespace KillerShell.Shell
             TitleSearchPopup.VerticalOffset = 4;
         }
 
+        // WPF sizes a flyout once, when it opens, by the bar it hangs from. When the app size changes under an open one,
+        // its place follows by itself and its size comes from here. Only one of the two is open at a time.
+        private double _flyoutOpenedAt = 1;
+        private double FlyoutGrowth => TitleSearchPopup.IsOpen || ToolSearchPopup.IsOpen ? _appScale / _flyoutOpenedAt : 1;
+
+        private void GrowOpenFlyouts()
+        {
+            double growth = FlyoutGrowth;
+            foreach (var part in new FrameworkElement[] { TitleSearchSurface, ToolSearchCard })
+                part.LayoutTransform = growth == 1 ? Transform.Identity : new ScaleTransform(growth, growth);
+            if (_toolSearchOpen) ToolSearchScroll.MaxHeight = ToolSearchRoom;   // ToolSearch.cs
+        }
+
+        private void FlyoutOpened()
+        {
+            _flyoutOpenedAt = _appScale;
+            GrowOpenFlyouts();
+        }
+
         private void TitleSearchPopup_Opened(object sender, EventArgs e)
         {
+            FlyoutOpened();
             TitleSearchViewport.ScrollToTop();
             Anim.FadeIn(TitleSearchSurface);
         }

@@ -97,6 +97,10 @@ public static class TitlebarContextScenario
             // The popup takes the title bar's size from the button it hangs from.
             Rect InPopup(Rect part) => popupGrid.TransformToAncestor(PresentationSource.FromVisual(popupGrid)!.RootVisual).TransformBounds(part);
             ShellWindowFixture.PumpUntil(() => Math.Abs(InPopup(new Rect(0, 0, 1, 1)).Height - scale) < 0.01 && viewport.ActualHeight > 0);
+            // Its right edge stays under the button's, unless it is too wide for that and stops at the screen's left edge.
+            double button = search.PointToScreen(new Point(search.ActualWidth, 0)).X, box = popupGrid.PointToScreen(new Point(popupGrid.ActualWidth, 0)).X;
+            Assert.True(Math.Abs(button - box) <= 4 || popupGrid.PointToScreen(new Point(0, 0)).X <= SystemParameters.VirtualScreenLeft + 10 * scale,
+                "at " + scale + " the button ends at " + button + " and the box at " + box);
             Assert.Equal(TextFormattingMode.Ideal, TextOptions.GetTextFormattingMode(popupGrid));
             Assert.Equal(TextRenderingMode.Grayscale, TextOptions.GetTextRenderingMode(popupGrid));
             Assert.True(InPopup(new Rect(popupGrid.RenderSize)).Height <= window.ActualHeight,
