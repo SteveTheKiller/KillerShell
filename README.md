@@ -1,5 +1,8 @@
 <p align="center">
-  <a href="https://killershell.net"><img src="docs/wordmark.png" height="180" alt="KillerShell - free and open-source Windows shell"></a>
+  <a href="https://killershell.net"><picture>
+    <source media="(prefers-color-scheme: light)" srcset="docs/wordmark-light.png">
+    <img src="docs/wordmark.png" height="180" alt="KillerShell: Free Open-Source Windows Shell for Power Users and Admins">
+  </picture></a>
 </p>
 
 Free and open-source Windows shell for power users and admins. Use KillerShell as a file manager with terminals, a text editor, search, and administration tools in one window, or turn on its taskbar and desktop too.
