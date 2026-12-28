@@ -32,6 +32,8 @@ namespace KillerShell.Features.About
 
         /// <summary>Checks unsaved documents before starting a relaunch that cannot be canceled.</summary>
         bool ConfirmShutdown();
+        /// <summary>What runs in the window's terminals, as MainWindow.RunningIn has it.</summary>
+        string? RunningHere();
 
         /// <summary>Restores close prompts when a relaunch fails.</summary>
         void CancelShutdown();
@@ -79,6 +81,9 @@ namespace KillerShell.Features.About
 
         // Captures stay clean under --demo.
         partial void SkipStartupCheck(ref bool skip) => skip |= Shell?.DemoPreview == true;
+
+        // Nobody expects an update to end what runs in a terminal.
+        partial void UpdateQuestion(ConfirmDialog question) => global::KillerShell.Shell.MainWindow.NameRunning(question, Shell?.RunningHere());
 
         // Checked after the download: documents can change while it is in progress.
         partial void ConfirmUpdateShutdown(ref bool proceed)

@@ -265,6 +265,7 @@ namespace KillerShell.Shell
         }
 
         bool IAboutShell.DemoPreview => DemoMode;
+        string? IAboutShell.RunningHere() => RunningHere();
         bool IAboutShell.ConfirmShutdown() => ConfirmShutdown();
         void IAboutShell.CancelShutdown() => CancelShutdown();
         bool IAboutShell.ExitForUpdate() => ExitForUpdate();
