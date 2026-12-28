@@ -21,6 +21,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A file, folder or terminal opened from Explorer comes up as a tab in the KillerShell window you already have, and the KillerShell icon brings that window forward. Both opened a second window with a copy of all your tabs.
 - A folder stays where you scrolled it when you switch tabs and come back, and when its files change. In a large folder both could leave you thousands of files away.
 - A maximized window that you minimize and then close opens maximized the next time. It opened at its normal size.
+- KillerShell pinned to its own taskbar is one icon that opens, shows its windows and unpins. Since 1.8.2 an older pin stood beside a second KillerShell icon, and unpinning one left the other.
 - On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
 - The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
 - The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. It is smaller when there is less in it.

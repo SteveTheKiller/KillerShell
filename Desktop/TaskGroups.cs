@@ -17,9 +17,11 @@ namespace KillerShell.Desktop
         internal bool Escalated { get; init; }
 
         /// <summary>A window can name an app of its own, as each browser profile does. After that comes the app
-        /// Windows started the program as, and after that the program's file.</summary>
+        /// Windows started the program as, and after that the program's file. KillerShell goes by its file: only a copy that
+        /// has registered its package has that name, and its pin has to stay the same one before and after.</summary>
         internal static string IdFrom(string window, string process, string file)
-            => window.Length > 0 ? window : process.Length > 0 ? process : file.ToLowerInvariant();
+            => window.Length > 0 ? window
+                : process.Length > 0 && !(file.Length > 0 && Services.PackageIdentity.IsPackage(process)) ? process : file.ToLowerInvariant();
     }
 
     /// <summary>One taskbar button: a window, all of one program's windows, or a pinned program with none open.</summary>
@@ -108,6 +110,11 @@ namespace KillerShell.Desktop
 
         internal static IReadOnlyList<string> Load(string? saved) => [.. (saved ?? "").Split(['\n'], StringSplitOptions.RemoveEmptyEntries)];
 
+        /// <summary>The saved order with KillerShell under its file, as <see cref="TaskPins.Repair"/> has it.</summary>
+        internal static string Repair(string? saved, string running)
+            => string.Join("\n", Load(saved).Select(key => key.StartsWith("app ", StringComparison.Ordinal) && Services.PackageIdentity.IsPackage(key.Substring(4))
+                ? "app " + TaskApp.IdFrom("", "", running) : key).Distinct());
+
         private static int IndexOf(IReadOnlyList<string> order, string key)
         {
             for (int i = 0; i < order.Count; i++) if (order[i] == key) return i;
@@ -138,6 +145,27 @@ namespace KillerShell.Desktop
         // Neither a file's path nor the id Windows gives an app can hold a bar character or a line break.
         internal static string Save(IEnumerable<TaskApp> pins)
             => string.Join("\n", pins.Select(app => app.Id + "|" + app.Path + "|" + app.Name.Replace('\n', ' ')));
+
+        /// <summary>What to save before the bar first shows its pins. KillerShell's own went by the name of its package in
+        /// 1.8.2, beside one pinned earlier by its file, and one can name a copy that another has replaced. Those
+        /// go by the file again, once. All other pins stay as they are.</summary>
+        /// <param name="running">The KillerShell that is running.</param>
+        internal static string Repair(string? saved, Func<string, bool> exists, string running)
+        {
+            TaskApp Today(TaskApp pin)
+            {
+                bool package = Services.PackageIdentity.IsPackage(pin.Id);
+                if (!package && !pin.Id.EndsWith(@"\KillerShell.exe", StringComparison.OrdinalIgnoreCase)) return pin;
+                string file = package ? pin.Path : pin.Id;
+                bool there = file.Length > 0 && exists(file);
+                if (there && !package) return pin;
+                if (!there) file = running;
+                return pin with { Id = TaskApp.IdFrom("", "", file), Path = pin.Path.Length > 0 && exists(pin.Path) ? pin.Path : file };
+            }
+            var pins = Load(saved);
+            var today = pins.Select(Today).GroupBy(pin => pin.Id).Select(same => same.First()).ToList();
+            return today.SequenceEqual(pins) ? saved ?? "" : Save(today);
+        }
 
         /// <summary>What to save after a program is pinned, or taken off.</summary>
         internal static string Toggle(string? saved, TaskApp app)

@@ -112,6 +112,51 @@ public sealed class TaskGroupsTests
         Assert.Equal(new TaskApp(@"d:\", @"D:\", @"D:\"), TaskPins.FromFile(@"D:\", isFolder: true, link: _ => null, described: _ => ""));
     }
 
+    private const string Installed = @"C:\Program Files\KillerShell\KillerShell.exe", Package = "KillerShell_r8pg84hgj9zs0!KillerShell";
+    private static readonly TaskApp Shell = new(@"c:\program files\killershell\killershell.exe", "KillerShell", Installed), PackagedShell = new(Package, "KillerShell", Installed);
+
+    private static TaskApp[] Repaired(string running, string[] there, params TaskApp[] pins)
+        => [.. TaskPins.Load(TaskPins.Repair(TaskPins.Save(pins), there.Contains, running))];
+
+    [Fact]
+    public void KillerShellsWindowsBelongToItsPinWithAndWithoutItsPackage()
+    {
+        Assert.Equal(Shell.Id, TaskApp.IdFrom("", "", Installed));
+        Assert.Equal(Shell.Id, TaskApp.IdFrom("", Package, Installed));
+        Assert.Equal("Claude_pzs8sxrjxfjjc!Claude", TaskApp.IdFrom("", "Claude_pzs8sxrjxfjjc!Claude", @"C:\Apps\claude.exe"));
+    }
+
+    [Fact]
+    public void KillerShellPinnedUnderBothItsNamesBecomesOnePinThatUnpinTakesOff()
+    {
+        string[] there = [Installed, Shell.Id];
+        var pins = Repaired(Installed, there, Mail, Shell, Notes, PackagedShell);
+        Assert.Equal([Mail, Shell, Notes], pins);
+        Assert.Equal([Mail, Notes], TaskPins.Load(TaskPins.Toggle(TaskPins.Save(pins), pins[1])));
+        Assert.Equal([Mail, Shell], Repaired(Installed, there, Mail, PackagedShell));
+        Assert.Equal(["app mail", Shell.Id.Insert(0, "app "), "app notes"],
+            TaskOrder.Load(TaskOrder.Repair("app mail\napp " + Package + "\napp notes\napp " + Shell.Id, Installed)));
+    }
+
+    [Fact]
+    public void AKillerShellPinFollowsACopyThatReplacedItsOwn()
+    {
+        const string own = @"C:\Users\Demo\AppData\Local\Programs\KillerShell\KillerShell.exe", link = @"C:\Links\Shell.lnk";
+        var old = new TaskApp(own.ToLowerInvariant(), "KillerShell", own);
+        Assert.Equal([Shell, Notes], Repaired(Installed, [Installed, Shell.Id], old, Notes));
+        Assert.Equal([Shell with { Path = link }], Repaired(Installed, [Installed, Shell.Id, link], old with { Path = link }));
+        // Two copies that are both there are two programs, and other programs' pins stay as they are, also without a file.
+        Assert.Equal([old, Shell, Notes], Repaired(Installed, [Installed, Shell.Id, own, old.Id], old, Shell, Notes));
+    }
+
+    [Fact]
+    public void PinsWithNothingToRepairAreLeftAsTheyWereSaved()
+    {
+        string saved = TaskPins.Save([Mail, Shell]) + "\nbroken line";
+        Assert.Equal(saved, TaskPins.Repair(saved, _ => true, Installed));
+        Assert.Equal("", TaskPins.Repair(null, _ => true, Installed));
+    }
+
     [Fact]
     public void DroppingAddsNewPinsAfterTheOthersAndSkipsOnesAlreadyThere()
     {

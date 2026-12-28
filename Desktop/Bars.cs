@@ -32,6 +32,7 @@ namespace KillerShell.Desktop
         internal static void Start(Application app)
         {
             LoadLook();
+            RepairPins();
             App.ScrollLongCardTitles();
             Controls.TextInputMenu.Register();   // the menu's search box
             _windows = new OpenWindows();
@@ -88,6 +89,16 @@ namespace KillerShell.Desktop
                 Open[(current + 1) % Open.Count].TakeKeyboard();
                 handled = true;
             };
+        }
+
+        /// <summary>Nothing is saved unless a pin of KillerShell's own needs it.</summary>
+        private static void RepairPins()
+        {
+            if (System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName is not { } running) return;
+            string pins = App.GetSetting(TaskPins.Setting) ?? "", order = App.GetSetting(TaskOrder.Setting) ?? "";
+            string pinsNow = TaskPins.Repair(pins, System.IO.File.Exists, running), orderNow = TaskOrder.Repair(order, running);
+            if (pinsNow != pins) App.SetSetting(TaskPins.Setting, pinsNow);
+            if (orderNow != order) App.SetSetting(TaskOrder.Setting, orderNow);
         }
 
         /// <summary>Everything Windows calls here for stops, or it still calls while the process ends (BarOrder.Stop).</summary>

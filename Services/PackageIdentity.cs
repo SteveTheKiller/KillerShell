@@ -22,6 +22,10 @@ namespace KillerShell.Services
         private const string Resource = "KillerShell.Identity.msix";
         private const string RegisteredSetting = "PackageIdentityVersion";
 
+        /// <summary>Whether this is the id Windows gives KillerShell while it runs as its package.</summary>
+        internal static bool IsPackage(string id)
+            => id.StartsWith(PackageName + "_", StringComparison.Ordinal) && id.EndsWith("!" + PackageName, StringComparison.Ordinal);
+
         /// <summary>True when this process runs as the packaged app.</summary>
         internal static bool IsPackaged
         {
