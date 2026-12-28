@@ -168,6 +168,35 @@ public sealed class CliCommandTests
         Assert.Contains("\"subkeys\":[", key.Output, StringComparison.Ordinal);
     }
 
+    [Fact]
+    public void RegistryHidesProductKeysAndShowsTheRest()
+    {
+        foreach (string name in new[] { "DigitalProductId", "digitalproductid4", "DigitalProductID", "BackupProductKeyDefault", "ProductKey" })
+        {
+            Assert.Equal("{\"name\":\"" + name + "\",\"kind\":\"Binary\",\"data\":null,\"hidden\":true}",
+                KillerShell.Cli.Program.RegistryEntry(name, Microsoft.Win32.RegistryValueKind.Binary, new byte[] { 0xA4, 0xB5 }));
+            Assert.DoesNotContain("MADE-UP", KillerShell.Cli.Program.RegistryEntry(name, Microsoft.Win32.RegistryValueKind.String, "MADE-UP"), StringComparison.Ordinal);
+        }
+        foreach (string name in new[] { "ProductName", "ProductId", "" })
+            Assert.Equal("{\"name\":\"" + name + "\",\"kind\":\"String\",\"data\":\"Shown\"}",
+                KillerShell.Cli.Program.RegistryEntry(name, Microsoft.Win32.RegistryValueKind.String, "Shown"));
+    }
+
+    /// <summary>Windows' own values. A failure says only that, never what they hold.</summary>
+    [Theory]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion")]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\DefaultProductKey")]
+    [InlineData(@"HKLM\SOFTWARE\WOW6432Node\Microsoft\Windows NT\CurrentVersion")]
+    [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\SoftwareProtectionPlatform")]
+    public void RegistryNeverShowsTheKeyWindowsKeeps(string path)
+    {
+        Result result = Run("registry", path, "--limit", "100");
+        if (result.ExitCode != 0) return;   // not every Windows has all of them
+        bool shown = System.Text.RegularExpressions.Regex.IsMatch(result.Output,
+            "\"name\":\"(DigitalProductId[^\"]*|[^\"]*ProductKey[^\"]*)\",\"kind\":\"[A-Za-z]+\",\"data\":\"", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        Assert.False(shown, "A product key is shown under " + path);
+    }
+
     [Theory]
     [InlineData("--version")]
     [InlineData("-v")]

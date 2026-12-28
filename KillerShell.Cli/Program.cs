@@ -359,17 +359,23 @@ namespace KillerShell.Cli
             for (int i = 0; i < names.Length; i++)
             {
                 if (i > 0) output.Append(',');
-                string name = names[i];
-                RegistryValueKind kind = key.GetValueKind(name);
-                object value = key.GetValue(name, null, RegistryValueOptions.DoNotExpandEnvironmentNames);
-                output.Append("{\"name\":").Append(JsonString(name));
-                output.Append(",\"kind\":").Append(JsonString(kind.ToString()));
-                output.Append(",\"data\":").Append(JsonString(RegistryData(value))).Append('}');
+                output.Append(RegistryEntry(names[i], key.GetValueKind(names[i]),
+                    key.GetValue(names[i], null, RegistryValueOptions.DoNotExpandEnvironmentNames)));
             }
             bool limited = key.SubKeyCount > subkeys.Length || key.ValueCount > names.Length;
             output.Append("],\"limitReached\":").Append(limited ? "true" : "false").Append('}');
             Console.WriteLine(output.ToString());
             return 0;
+        }
+
+        /// <summary>One value. A product key is named but never shown, wherever it is kept, because this output is read by scripts and
+        /// other programs. The Registry Editor in the window shows it.</summary>
+        internal static string RegistryEntry(string name, RegistryValueKind kind, object? value)
+        {
+            bool key = name.StartsWith("DigitalProductId", StringComparison.OrdinalIgnoreCase)
+                || name.IndexOf("ProductKey", StringComparison.OrdinalIgnoreCase) >= 0;
+            return "{\"name\":" + JsonString(name) + ",\"kind\":" + JsonString(kind.ToString())
+                + (key ? ",\"data\":null,\"hidden\":true}" : ",\"data\":" + JsonString(RegistryData(value)) + "}");
         }
 
         private static int Drives(string[] args)
@@ -425,7 +431,7 @@ namespace KillerShell.Cli
             return subkey.Length == 0 ? root : root.OpenSubKey(subkey, false);
         }
 
-        private static string RegistryData(object value)
+        private static string RegistryData(object? value)
         {
             string text = value switch
             {
