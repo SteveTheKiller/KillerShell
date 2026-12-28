@@ -93,6 +93,7 @@ namespace KillerShell
             HookCrashLogging();   // CrashLog.cs - first, so it covers startup itself
             // The motif cache builder: a windowless child the main window starts at idle priority (Controls/ThemeMotif.cs).
             // It runs before anything else, so the child never claims the single instance or opens a window.
+            if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) Services.DrawingGuard.TryOut();
             if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
             {
                 Shutdown(builderExit);

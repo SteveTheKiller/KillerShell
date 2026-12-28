@@ -4,6 +4,8 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace KillerShell.Services
 {
@@ -58,6 +60,10 @@ namespace KillerShell.Services
                 using (var me = Process.GetCurrentProcess()) program = me.MainModule!.FileName;
             Run(draw, Again ? SecondLimit : FirstLimit, program, Marshal.PtrToStringUni(GetCommandLineW()) ?? "", endCode: 1);
         }
+
+        /// <summary>Draws one dot, for a process without a window that nobody would end. Its real work has no time limit.</summary>
+        internal static void TryOut()
+            => Run(() => _ = new WriteableBitmap(1, 1, 96, 96, PixelFormats.Bgra32, null), SecondLimit, null, "", endCode: 1);
 
         /// <param name="program">What to start when the drawing takes too long, or null to only end.</param>
         internal static void Run(Action draw, int milliseconds, string? program, string command, int endCode)

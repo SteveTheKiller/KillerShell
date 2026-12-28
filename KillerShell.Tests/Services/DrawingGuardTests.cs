@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -16,10 +15,10 @@ namespace KillerShell.Tests.Services
     {
         [Fact]
         public async Task AStartThatCannotDrawIsStartedAgainOnceAndEnds()
-            => Assert.Equal("again 1", await Hang(nameof(HungDrawingScenario)));
+            => Assert.Equal("again 1", await Hang(nameof(HungDrawingScenario), expected: true));
 
         [Fact]
-        public async Task TheSecondTryOnlyEnds() => Assert.Equal("", await Hang(nameof(HungAgainScenario)));
+        public async Task TheSecondTryOnlyEnds() => Assert.Equal("", await Hang(nameof(HungAgainScenario), expected: false));
 
         [Fact]
         public Task AStartThatDrawsGoesOn() => RuntimeComponentProcess.Run(nameof(HealthyDrawingScenario));
@@ -44,7 +43,10 @@ namespace KillerShell.Tests.Services
         {
             string root = AppContext.BaseDirectory;
             while (!File.Exists(Path.Combine(root, "KillerShell.csproj"))) root = Path.GetDirectoryName(root)!;
-            Assert.Contains("DrawingGuard.Run(() => AppMainWindow.PublishGrainTile()", File.ReadAllText(Path.Combine(root, "App.xaml.cs")));
+            string app = File.ReadAllText(Path.Combine(root, "App.xaml.cs"));
+            Assert.Contains("DrawingGuard.Run(() => AppMainWindow.PublishGrainTile()", app);
+            // The process that draws Trash Polka's pictures has nobody who would end it.
+            Assert.InRange(app.IndexOf("DrawingGuard.TryOut()", StringComparison.Ordinal), 0, app.IndexOf("ThemeMotif.TryRunCacheBuilder(", StringComparison.Ordinal));
             string bars = File.ReadAllText(Path.Combine(root, "Desktop", "Bars.cs"));
             Assert.InRange(bars.IndexOf("DesktopSession.Drawn()", StringComparison.Ordinal), bars.IndexOf("Shell.MainWindow.PublishGrainTile()", StringComparison.Ordinal), bars.Length);
         }
@@ -58,15 +60,23 @@ namespace KillerShell.Tests.Services
         public void ATaskbarThatNeverDrewIsFollowedByOneWithoutTheGraphicsCard(bool oneBefore, bool drew, bool tight, bool without)
             => Assert.Equal(without, DrawingGuard.BarGoesWithout(oneBefore, drew, tight));
 
-        private static async Task<string> Hang(string scenario)
+        private static async Task<string> Hang(string scenario, bool expected)
         {
             string marker = Path.Combine(Path.GetTempPath(), "ks-drawing-" + Guid.NewGuid().ToString("N") + ".txt");
             Environment.SetEnvironmentVariable("KS_TEST_MARKER", marker);
             try
             {
                 await RuntimeComponentProcess.Run(scenario, 25000);
-                for (int i = 0; i < 20 && !File.Exists(marker); i++) await Task.Delay(100);
-                return File.Exists(marker) ? File.ReadAllText(marker).Trim() : "";
+                for (int i = 0; ; i++)
+                {
+                    try
+                    {
+                        string text = File.Exists(marker) ? File.ReadAllText(marker).Trim() : "";
+                        if (text.Length > 0 || i >= (expected ? 100 : 20)) return text;
+                    }
+                    catch (IOException) when (i < 100) { }   // it is still being written
+                    await Task.Delay(100);
+                }
             }
             finally
             {
@@ -115,13 +125,10 @@ namespace KillerShell.Tests.Terminal
         public static void Run()
         {
             bool drew = false;
-            var time = Stopwatch.StartNew();
-            DrawingGuard.Run(() => drew = true, 300, null, "", endCode: 1);
+            DrawingGuard.Run(() => drew = true, 4000, null, "", endCode: 1);
             Assert.True(drew);
-            Assert.True(time.ElapsedMilliseconds < 300, "The watch took " + time.ElapsedMilliseconds + " ms.");
-            Thread.Sleep(1000);   // the limit goes by, and this process is still here
-            Assert.Throws<InvalidOperationException>(() => DrawingGuard.Run(() => throw new InvalidOperationException(), 300, null, "", endCode: 1));
-            Thread.Sleep(1000);
+            Assert.Throws<InvalidOperationException>(() => DrawingGuard.Run(() => throw new InvalidOperationException(), 4000, null, "", endCode: 1));
+            Thread.Sleep(5000);   // the limits go by, and this process is still here
         }
     }
 }

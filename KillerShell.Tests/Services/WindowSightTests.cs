@@ -42,6 +42,14 @@ public class WindowSightTests
     [InlineData(-1, false)]   // unknown
     public void OnlyALockedSessionCountsAsLocked(int flags, bool locked) => Assert.Equal(locked, WindowSight.IsLocked(flags));
 
+    // One on another virtual desktop is hidden by Windows' shell, not by its app.
+    [Theory]
+    [InlineData(0, false)]
+    [InlineData(1, true)]     // DWM_CLOAKED_APP
+    [InlineData(2, true)]     // DWM_CLOAKED_SHELL
+    [InlineData(4, true)]     // DWM_CLOAKED_INHERITED
+    public void AWindowThatIsKeptOutOfSightIsHidden(int why, bool hidden) => Assert.Equal(hidden, WindowSight.IsHidden(why));
+
     [Theory]
     [InlineData(0, true)]     // off
     [InlineData(1, false)]    // on

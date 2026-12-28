@@ -11,7 +11,7 @@ namespace KillerShell.Services
     internal static class WindowSight
     {
         internal static bool CanBeSeen(IntPtr window)
-            => !ScreenIsOff && !DesktopNative.IsCloaked(window) && !IsLocked(ReadSession().Flags) && !IsCovered(Frame(window), InFrontOf(window));
+            => !ScreenIsOff && !IsHidden(Hidden(window)) && !IsLocked(ReadSession().Flags) && !IsCovered(Frame(window), InFrontOf(window));
 
         /// <summary>True when the windows in front leave nothing of this one.</summary>
         internal static bool IsCovered(DesktopNative.Rect window, IEnumerable<DesktopNative.Rect> inFront)
@@ -46,7 +46,7 @@ namespace KillerShell.Services
             const long clickedThrough = 0x20, layered = 0x80000, drawsItself = 0x200000;   // WS_EX_TRANSPARENT, WS_EX_LAYERED, WS_EX_NOREDIRECTIONBITMAP
             window = GetWindow(window, 3);   // GW_HWNDPREV
             for (int looked = 0; window != IntPtr.Zero && looked < 5000; looked++, window = GetWindow(window, 3))   // the order can change on the way
-                if (IsWindowVisible(window) && !IsIconic(window) && !DesktopNative.IsCloaked(window)
+                if (IsWindowVisible(window) && !IsIconic(window) && !IsHidden(Hidden(window))
                     && (DesktopNative.ExtendedStyle(window) & (clickedThrough | layered | drawsItself)) == 0
                     && GetWindowRgnBox(window, out _) == 0)
                     yield return Frame(window);
@@ -55,6 +55,11 @@ namespace KillerShell.Services
         // Without the unseen border around a window that is there to be dragged.
         private static DesktopNative.Rect Frame(IntPtr window)
             => DwmGetWindowAttribute(window, 9, out DesktopNative.Rect frame, Marshal.SizeOf<DesktopNative.Rect>()) == 0 ? frame : default;   // DWMWA_EXTENDED_FRAME_BOUNDS
+
+        private static int Hidden(IntPtr window) => DwmGetWindowAttribute(window, 14, out int why, sizeof(int)) == 0 ? why : 0;   // DWMWA_CLOAKED
+
+        /// <summary>For any reason: its own app, or Windows for one on another virtual desktop.</summary>
+        internal static bool IsHidden(int why) => why != 0;
 
         internal static bool IsLocked(int flags) => flags == 0;   // WTS_SESSIONSTATE_LOCK
 
@@ -97,6 +102,8 @@ namespace KillerShell.Services
         [DllImport("user32.dll")] private static extern bool IsWindowVisible(IntPtr window);
         [DllImport("user32.dll")] private static extern bool IsIconic(IntPtr window);
         [DllImport("user32.dll")] private static extern int GetWindowRgnBox(IntPtr window, out DesktopNative.Rect box);
+        [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+        [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out int value, int size);
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
         [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(IntPtr window, int attribute, out DesktopNative.Rect value, int size);
         [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
