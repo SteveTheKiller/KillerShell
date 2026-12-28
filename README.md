@@ -7,7 +7,7 @@
 
 Free and open-source Windows shell for power users and admins. Use KillerShell as a file manager with terminals, a text editor, search, and administration tools in one window, or turn on its taskbar and desktop too.
 
-KillerShell is one portable EXE with no agent, account, telemetry, or separate runtime installer. Run it from anywhere, install it for your account, or install it machine-wide for every user.
+KillerShell is one portable EXE. Run it from anywhere, install it for your account, or install it machine-wide for every user.
 
 Full how-tos live on the [help page](https://killershell.net/help.html); architecture, formats, security decisions, and implementation details are on the [technical page](https://killershell.net/technical.html).
 
@@ -34,7 +34,7 @@ Full how-tos live on the [help page](https://killershell.net/help.html); archite
 - Fourteen themes, including a full 98SE recreation; eight accents on Dark, Light, Black, 98SE, and Trash Polka give 49 looks
 - Localized in 28 languages, including Hindi, Indonesian, and Arabic, Hebrew, Persian and Urdu right to left, with live switching and English fallback for incomplete translations
 - Runs portable or self-installs per-user without UAC or machine-wide with UAC; `/silent` supports WinGet and managed deployment
-- GPLv3, no account, no telemetry. The only connection KillerShell makes on its own is an update check, which can be turned off
+- Free and open source under the GPLv3. On its own it connects only to check for updates, and you can turn that off
 
 ## Command line
 
