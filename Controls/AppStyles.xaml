@@ -17,43 +17,6 @@
          and avoid drawing a picture and a character for the same tab. -->
     <kui:TabHasArtConverter x:Key="TabHasArt"/>
 
-    <!-- A password box looks like the text fields beside it (DarkTextBox in Controls.xaml). WPF's own is white on every theme. -->
-    <Style TargetType="PasswordBox">
-        <Setter Property="Background" Value="{DynamicResource TextFieldBrush}"/>
-        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-        <Setter Property="BorderBrush" Value="{DynamicResource InputEdgeBrush}"/>
-        <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="Padding" Value="6,0"/>
-        <Setter Property="FontSize" Value="13"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
-        <Setter Property="SelectionBrush" Value="{DynamicResource TextSelectionBrush}"/>
-        <Setter Property="SelectionTextBrush" Value="{DynamicResource TextSelectionTextBrush}"/>
-        <Setter Property="SelectionOpacity" Value="{DynamicResource TextSelectionOpacity}"/>
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="PasswordBox">
-                    <Grid>
-                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{DynamicResource ControlCornerRadius}">
-                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
-                        </Border>
-                        <!-- 98SE's sunken edge. Nothing on any other theme. -->
-                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource InputBevelLightThickness}"/>
-                        <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
-                        <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelDark2Brush}" BorderThickness="{DynamicResource InputBevel2LightThickness}"/>
-                        <Border IsHitTestVisible="False" Margin="{DynamicResource PaneBevelInnerMargin}" BorderBrush="{DynamicResource PaneBevelLight2Brush}" BorderThickness="{DynamicResource InputBevel2DarkThickness}"/>
-                    </Grid>
-                    <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource InputHoverBrush}"/></Trigger>
-                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="border" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/></Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
-    </Style>
-
     <!-- Toolbar button, KillerPDF's toolbar look: no face and no outline at rest, so a bar reads as its icons. Hover
          fills it and brings the chip's edge back, and a button that is on (Tag="on") keeps the selection face with the
          edge. Every tab's bar takes it: the folder bar's right side, the terminal and editor bars and the tool tabs'

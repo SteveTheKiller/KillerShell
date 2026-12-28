@@ -67,7 +67,19 @@ public static class SettingsInventoryScenario
         {
             Views.Click(look.Part<Button>("Join:Example Cafe"));   // asks for its password
             look.Settle(200);
-            Assert.Same(look.Dialog.FindResource("TextFieldBrush"), look.Part<PasswordBox>("WifiPassword").Background);   // a field like the others, not a white one
+            var password = look.Part<PasswordBox>("WifiPassword");
+            password.Password = "example";
+            if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("KILLERSHELL_UI_EVIDENCE")))
+            {
+                foreach (var theme in new[] { Theme.Light, Theme.SE98, Theme.Dark })
+                {
+                    ThemeManager.LoadDict(theme, Accent.Blue);
+                    look.Settle(200);
+                    look.Save("wifi-password-" + theme);
+                }
+            }
+            Assert.Same(look.Dialog.FindResource("TextFieldBrush"), password.Background);   // a field like the others, not a white one
+            Assert.Same(look.Dialog.FindResource("DarkPasswordBox"), password.Style?.BasedOn);
         }
         var page = part.Own ? Own(look, part.Id) : look.Page;
         foreach (var control in MenuBarTabBlendScenario.Descendants<FrameworkElement>(page).Where(IsControl))
