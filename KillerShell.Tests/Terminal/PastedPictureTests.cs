@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -8,6 +10,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using KillerShell.Services;
+using KillerShell.Shell;
 using KillerShell.Terminal;
 using Xunit;
 
@@ -30,6 +33,27 @@ public sealed class PastedPictureTests
         string[] running = programs.Split(' ');
         Assert.Equal(said != null, PastedPicture.CanOpen(running));
         if (said != null) Assert.Equal(said, PastedPicture.PathFor(file, (TerminalShellKind)Enum.Parse(typeof(TerminalShellKind), kind), running));
+    }
+
+    /// <summary>Any other program of the user could swap a picture in the ordinary folder while an administrator's program opens it.</summary>
+    [Fact]
+    public void AnAdministratorsPictureIsNeverWhereTheUsersProgramsCanWrite()
+    {
+        string made = Path.Combine(Path.GetTempPath(), "ks-pasted-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(made);
+        MainWindow.ElevatedBase = made;
+        try
+        {
+            Assert.Equal(Path.Combine(Path.GetTempPath(), "KillerShell-pasted"), PastedPicture.FolderFor(elevated: false));
+            string? folder = null;
+            try { folder = PastedPicture.FolderFor(elevated: true); } catch (IOException) { }
+            if (folder != null) Assert.True(AdminOnlyFolder.IsAdminOnly(Path.GetDirectoryName(folder)!));
+        }
+        finally
+        {
+            MainWindow.ElevatedBase = null;
+            try { Directory.Delete(made, true); } catch (UnauthorizedAccessException) { }
+        }
     }
 
     [Fact]
@@ -73,6 +97,14 @@ public static class PastedPictureScenario
             Assert.Equal(png, File.ReadAllBytes(first));
             Assert.False(File.Exists(old));
             Assert.True(File.Exists(other));
+
+            // Only this account, Windows and administrators, whatever the folder above allows, also when it was there before.
+            var access = new DirectoryInfo(folder).GetAccessControl();
+            Assert.True(access.AreAccessRulesProtected);
+            var allowed = new[] { WindowsIdentity.GetCurrent().User!.Value, "S-1-5-18", "S-1-5-32-544" }.OrderBy(sid => sid);
+            foreach (FileSystemSecurity security in new FileSystemSecurity[] { access, new FileInfo(first).GetAccessControl() })
+                Assert.Equal(allowed, security.GetAccessRules(true, true, typeof(SecurityIdentifier)).Cast<FileSystemAccessRule>()
+                    .Select(rule => rule.IdentityReference.Value).Distinct().OrderBy(sid => sid));
 
             // Most programs leave only a bitmap there.
             held = new DataObject();

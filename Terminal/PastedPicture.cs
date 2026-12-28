@@ -3,6 +3,8 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.AccessControl;
+using System.Security.Principal;
 using System.Windows;
 using KillerShell.Services;
 
@@ -20,7 +22,12 @@ namespace KillerShell.Terminal
 
         static PastedPicture() => AppDomain.CurrentDomain.ProcessExit += (_, _) => Forget(Ours.Keys);
 
-        internal static string Folder { get; set; } = Path.Combine(Path.GetTempPath(), "KillerShell-pasted");
+        private static string? _folder;
+
+        internal static string Folder { get => _folder ?? FolderFor(Shell.MainWindow.IsElevated); set => _folder = value; }
+
+        /// <summary>An administrator window has a folder that the user's other programs can't write in (AppTemp.cs).</summary>
+        internal static string FolderFor(bool elevated) => Path.Combine(AppTemp.Root(elevated), "KillerShell-pasted");
 
         internal static bool IsIn(IDataObject held) => held.GetDataPresent(Png) || held.GetDataPresent(DataFormats.Dib) || held.GetDataPresent(DataFormats.Bitmap);
 
@@ -31,14 +38,39 @@ namespace KillerShell.Terminal
 
         internal static string Save(byte[] png)
         {
-            var folder = Directory.CreateDirectory(Folder);
-            if ((folder.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException("The folder for pasted pictures leads somewhere else.");
+            var folder = new DirectoryInfo(Folder);
+            if (_folder == null && Shell.MainWindow.IsElevated)
+            {
+                folder.Create();   // takes over who may write from the folder above
+                if (!AdminOnlyFolder.IsAdminOnly(folder.FullName)) throw new IOException("Other programs can write to the administrator's folder for pasted pictures.");
+            }
+            else KeepPrivate(folder);
             // What an earlier KillerShell couldn't delete, because it was ended.
             Forget(folder.EnumerateFiles("picture-*.png").Where(old => DateTime.UtcNow - old.LastWriteTimeUtc > Kept).Select(old => old.FullName));
-            string file = Path.Combine(Folder, "picture-" + Guid.NewGuid().ToString("N").Substring(0, 12) + ".png");
+            string file = Path.Combine(folder.FullName, "picture-" + Guid.NewGuid().ToString("N").Substring(0, 12) + ".png");
             using (var to = new FileStream(file, FileMode.CreateNew, FileAccess.Write)) to.Write(png, 0, png.Length);
             Ours[file] = true;
             return file;
+        }
+
+        /// <summary>A screenshot can show anything, and some PCs let other accounts into the temporary folder. So this one is for the
+        /// account itself, Windows and administrators only.</summary>
+        private static void KeepPrivate(DirectoryInfo folder)
+        {
+            var me = WindowsIdentity.GetCurrent().User!;
+            var administrators = new SecurityIdentifier(WellKnownSidType.BuiltinAdministratorsSid, null);
+            var security = new DirectorySecurity();
+            security.SetAccessRuleProtection(isProtected: true, preserveInheritance: false);
+            foreach (var who in new[] { me, administrators, new SecurityIdentifier(WellKnownSidType.LocalSystemSid, null) })
+                security.AddAccessRule(new FileSystemAccessRule(who, FileSystemRights.FullControl,
+                    InheritanceFlags.ContainerInherit | InheritanceFlags.ObjectInherit, PropagationFlags.None, AccessControlType.Allow));
+            if (!folder.Exists) folder.Create(security);
+            folder.Refresh();
+            if ((folder.Attributes & FileAttributes.ReparsePoint) != 0) throw new IOException("The folder for pasted pictures leads somewhere else.");
+            // Whoever owns it can always let others back in.
+            var owner = folder.GetAccessControl(AccessControlSections.Owner).GetOwner(typeof(SecurityIdentifier));
+            if (!me.Equals(owner) && !administrators.Equals(owner)) throw new UnauthorizedAccessException("The folder for pasted pictures belongs to somebody else.");
+            folder.SetAccessControl(security);
         }
 
         internal static void Forget(IEnumerable<string> files)
