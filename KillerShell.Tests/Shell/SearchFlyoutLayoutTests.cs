@@ -28,6 +28,39 @@ public sealed class SearchFlyoutLayoutTests
     [Fact]
     public Task SearchScopeCanUseResultsAndReturnToFolderSearch()
         => RuntimeComponentProcess.Run(nameof(SearchScopeResultsScenario));
+
+    [Fact]
+    public Task TheFormIsAsWideInArabicAsInEnglish()
+        => RuntimeComponentProcess.Run(nameof(SearchFlyoutArabicScenario));
+}
+
+public static class SearchFlyoutArabicScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        KillerShell.Services.LayoutDirection.Install();
+        var view = new SearchFlyoutLayoutProbe(fixture.Window);
+        view.SetRows(1, 0);
+        double english = Width();
+        KillerShell.Services.LocaleManager.Apply(KillerShell.Services.Locale.Ar);
+        ShellWindowFixture.PumpUntil(() => fixture.Window.FlowDirection == FlowDirection.RightToLeft);
+        Assert.Equal(english, Width(), 1);
+
+        double Width()
+        {
+            view.Open();
+            double width = view.Named<FrameworkElement>("TitleSearchForm").ActualWidth;
+            // It hangs from its button and stays inside the window.
+            var button = view.Named<Button>("SearchPanelBtn");
+            double[] Ends(FrameworkElement part) => new[] { part.PointToScreen(new Point(0, 0)).X, part.PointToScreen(new Point(part.ActualWidth, 0)).X };
+            Assert.InRange(Ends(view.Root)[1] - Ends(button)[1], -4, 4);
+            var window = Ends((FrameworkElement)fixture.Window.Content);
+            Assert.InRange(Ends(view.Root)[0], window.Min(), window.Max());
+            view.Close();
+            return width;
+        }
+    }
 }
 
 public static class SearchFlyoutGrowthScenario

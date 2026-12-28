@@ -162,7 +162,7 @@ namespace KillerShell.Shell
             double windowWidth = ActualWidth > 0 ? ActualWidth : Width;
             double scale = Math.Max(0.5, _appScale);
             double anchorRight = SearchPanelBtn.ActualWidth > 0
-                ? SearchPanelBtn.TranslatePoint(new Point(SearchPanelBtn.ActualWidth, 0), this).X
+                ? SearchPanelBtn.TranslatePoint(new Point(SearchPanelBtn.ActualWidth, 0), RootGrid).X   // reads left to right in Arabic too
                 : windowWidth - 132 * scale;
             double available = Math.Max(160, (anchorRight - 24) / scale);
             bool helpOpen = PatternHelpOverlay.Visibility == Visibility.Visible;
