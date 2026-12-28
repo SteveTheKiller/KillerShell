@@ -13,14 +13,14 @@ public sealed class FolderSortMemoryTests
 
     [Fact]
     public void AnUnknownFolderOpensNewestFirst()
-        => Assert.Equal((4, false), Memory().For(@"C:\Users\steve\Pictures"));
+        => Assert.Equal((4, false), Memory().For(@"C:\Users\alice\Pictures"));
 
     [Fact]
     public void AFolderKeepsTheSortItWasGiven()
     {
-        Memory().Remember(@"C:\Users\steve\Pictures\Screenshots", 1, true);
-        Assert.Equal((1, true), Memory().For(@"C:\Users\steve\Pictures\Screenshots"));
-        Assert.Equal((4, false), Memory().For(@"C:\Users\steve\Pictures"));
+        Memory().Remember(@"C:\Users\alice\Pictures\Screenshots", 1, true);
+        Assert.Equal((1, true), Memory().For(@"C:\Users\alice\Pictures\Screenshots"));
+        Assert.Equal((4, false), Memory().For(@"C:\Users\alice\Pictures"));
     }
 
     [Fact]

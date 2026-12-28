@@ -8,7 +8,7 @@ namespace KillerShell.Services
 {
     /// <summary>
     /// The drives of the PC a remote desktop session is coming from. Remote Desktop brings them over as \\tsclient
-    /// shares, which no drive letter here points at, so Explorer lists them by name ("C on SHREDDER") and so does
+    /// shares, which no drive letter here points at, so Explorer lists them by name ("C on HOMEPC") and so does
     /// KillerShell. Only the share list is read: a drive's space is a trip across the connection, and is left for when
     /// it is opened.
     /// </summary>

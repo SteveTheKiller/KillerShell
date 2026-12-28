@@ -11,7 +11,7 @@ namespace KillerShell.Tests;
 public sealed class TerminalProfileTests
 {
     [Theory]
-    [InlineData(@"\\wsl.localhost\Ubuntu\home\steve\My Project", "Ubuntu", "/home/steve/My Project")]
+    [InlineData(@"\\wsl.localhost\Ubuntu\home\alice\My Project", "Ubuntu", "/home/alice/My Project")]
     [InlineData(@"\\wsl$\Ubuntu-24.04\", "Ubuntu-24.04", "/")]
     [InlineData(@"\\WSL.LOCALHOST\Debian", "Debian", "/")]
     public void WslPathsPreserveDistributionAndLinuxCase(string path, string distro, string linux)
@@ -25,7 +25,7 @@ public sealed class TerminalProfileTests
 
     [Theory]
     [InlineData(@"C:\My Project", "/mnt/c/My Project")]
-    [InlineData("/home/steve/Project", "/home/steve/Project")]
+    [InlineData("/home/alice/Project", "/home/alice/Project")]
     [InlineData(@"\\wsl$\Debian\home\a", "~")]
     [InlineData(@"\\server\share", "~")]
     [InlineData(null, "~")]
@@ -102,8 +102,8 @@ public sealed class TerminalProfileTests
     public void WslLaunchLoadsBashStartupBeforeEditablePromptAndReportsCwd()
     {
         var profile = TerminalProfile.Wsl("Ubuntu-24.04");
-        string command = profile.LaunchCommand("/home/steve/My Project");
-        Assert.Contains("--distribution Ubuntu-24.04 --cd \"/home/steve/My Project\" --exec bash", command);
+        string command = profile.LaunchCommand("/home/alice/My Project");
+        Assert.Contains("--distribution Ubuntu-24.04 --cd \"/home/alice/My Project\" --exec bash", command);
         Assert.DoesNotContain("PowerShell", command);
         var encoded = System.Text.RegularExpressions.Regex.Match(command, "printf %s ([A-Za-z0-9+/=]+)").Groups[1].Value;
         string script = Encoding.UTF8.GetString(Convert.FromBase64String(encoded));
@@ -114,7 +114,7 @@ public sealed class TerminalProfileTests
         Assert.Contains("PROMPT_COMMAND+=", script);
         Assert.DoesNotContain("PS1=", script);
         Assert.Equal("clear\r", profile.ClearCommand);
-        Assert.Equal(@"\\wsl.localhost\Ubuntu-24.04\home\steve", profile.BrowsePath("/home/steve"));
+        Assert.Equal(@"\\wsl.localhost\Ubuntu-24.04\home\alice", profile.BrowsePath("/home/alice"));
         var restored = TerminalProfile.FromHandoffToken(profile.HandoffToken());
         Assert.Equal("Ubuntu-24.04", restored!.Distribution);
     }
@@ -185,17 +185,17 @@ public sealed class TerminalProfileTests
         var parser = new VtParser(buffer);
         string? cwd = null;
         buffer.DirectoryChanged += directory => cwd = directory;
-        byte[] data = Encoding.UTF8.GetBytes("\u001b]9;9;/home/steve/My Project\u0007");
+        byte[] data = Encoding.UTF8.GetBytes("\u001b]9;9;/home/alice/My Project\u0007");
         parser.Feed(data, data.Length);
-        Assert.Equal("/home/steve/My Project", cwd);
+        Assert.Equal("/home/alice/My Project", cwd);
     }
 
     [Theory]
-    [InlineData("/home/steve/trailing  ", "/home/steve/trailing  ")]
-    [InlineData("/home/steve/  leading", "/home/steve/  leading")]
-    [InlineData("/home/steve/caf\u00e9 \U0001f4c1", "/home/steve/caf\u00e9 \U0001f4c1")]
-    [InlineData("/home/steve/a\"b", "/home/steve/a\"b")]
-    [InlineData("\"C:\\Users\\steve\"", "C:\\Users\\steve")]
+    [InlineData("/home/alice/trailing  ", "/home/alice/trailing  ")]
+    [InlineData("/home/alice/  leading", "/home/alice/  leading")]
+    [InlineData("/home/alice/caf\u00e9 \U0001f4c1", "/home/alice/caf\u00e9 \U0001f4c1")]
+    [InlineData("/home/alice/a\"b", "/home/alice/a\"b")]
+    [InlineData("\"C:\\Users\\alice\"", "C:\\Users\\alice")]
     public void ReportedFoldersKeepEveryCharacter(string payload, string expected)
     {
         var buffer = new TerminalBuffer(80, 25);
@@ -245,8 +245,8 @@ public sealed class TerminalProfileTests
     }
 
     [Theory]
-    [InlineData("\u001b]7;file:///C:/Users/steve\u0007", "C:\\Users\\steve")]
-    [InlineData("\u001b]9;9;C:\\Users\\steve\u0007", "C:\\Users\\steve")]
+    [InlineData("\u001b]7;file:///C:/Users/alice\u0007", "C:\\Users\\alice")]
+    [InlineData("\u001b]9;9;C:\\Users\\alice\u0007", "C:\\Users\\alice")]
     [InlineData("\u001b]9;9;\\\\wsl.localhost\\Ubuntu\\home\u0007", "\\\\wsl.localhost\\Ubuntu\\home")]
     [InlineData("\u001b]9;9;\\\\wsl$\\Ubuntu\\home\u0007", "\\\\wsl$\\Ubuntu\\home")]
     [InlineData("\u001b]9;9;\\??\\C:\\Users\u0007", "\\??\\C:\\Users")]

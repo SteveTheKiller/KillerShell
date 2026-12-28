@@ -46,7 +46,7 @@ namespace KillerShell.Tests.Shell
         [Fact]
         public void AWslTabKeepsTheTextForTheDistribution()
         {
-            var target = TermCwdInput.Resolve("projects", TerminalProfile.Wsl("Ubuntu"), "/home/steve");
+            var target = TermCwdInput.Resolve("projects", TerminalProfile.Wsl("Ubuntu"), "/home/alice");
             Assert.Equal(TermCwdKind.Folder, target.Kind);
             Assert.Equal("projects", target.Path);
         }

@@ -13,11 +13,11 @@ namespace KillerShell.Tests.Services
             {
                 Name = "pwsh",
                 Path = @"C:\Program Files\PowerShell\pwsh.exe",
-                User = "DOMAIN\\steve",
+                User = "DOMAIN\\alice",
             };
 
             Assert.True(ProcessListLogic.Matches(process, "POWER"));
-            Assert.True(ProcessListLogic.Matches(process, "steve"));
+            Assert.True(ProcessListLogic.Matches(process, "alice"));
             Assert.False(ProcessListLogic.Matches(process, "notepad"));
         }
 

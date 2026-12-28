@@ -11,15 +11,15 @@ public class RemoteHostDrivesTests
     [Fact]
     public void TheHostsDrivesAreNamedByLetterAndHost()
     {
-        var drives = RemoteHostDrives.From("SHREDDER", [@"\\tsclient\D", @"\\TSCLIENT\C", @"\\tsclient\Media"], "{0} on {1}");
+        var drives = RemoteHostDrives.From("HOMEPC", [@"\\tsclient\D", @"\\TSCLIENT\C", @"\\tsclient\Media"], "{0} on {1}");
         Assert.Equal([@"\\tsclient\C", @"\\tsclient\D", @"\\tsclient\Media"], drives.Select(d => d.Path));
-        Assert.Equal(["C on SHREDDER", "D on SHREDDER", "Media on SHREDDER"], drives.Select(d => d.Name));
+        Assert.Equal(["C on HOMEPC", "D on HOMEPC", "Media on HOMEPC"], drives.Select(d => d.Name));
     }
 
     [Fact]
     public void NoHostMeansNoDrives()
     {
         Assert.Empty(RemoteHostDrives.From("", [@"\\tsclient\C"], "{0} on {1}"));
-        Assert.Empty(RemoteHostDrives.From("SHREDDER", [@"\\server\share", "junk"], "{0} on {1}"));
+        Assert.Empty(RemoteHostDrives.From("HOMEPC", [@"\\server\share", "junk"], "{0} on {1}"));
     }
 }
