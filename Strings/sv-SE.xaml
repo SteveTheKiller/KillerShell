@@ -293,6 +293,12 @@
     <sys:String x:Key="Str_Status_Hashing">Beräknar hash för {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 för {0} kopierades</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Det gick inte att läsa filen för att beräkna hash</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Körs fortfarande i den här terminalen: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Ett program kanske fortfarande körs i den här terminalen.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Program som körs kan inte flyttas till ett annat fönster. När du flyttar fliken avslutas de och en ny terminal öppnas där.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Avsluta och flytta</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Bilden klistrades inte in. Det här programmet körs på en annan dator, som inte kan öppna den.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Det gick inte att klistra in bilden från Urklipp.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Upphöjningen nekades</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Det kommandot fungerar bara på filer, inte mappar</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows ville inte öppna det</sys:String>

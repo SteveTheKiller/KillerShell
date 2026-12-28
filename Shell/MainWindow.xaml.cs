@@ -1789,6 +1789,7 @@ namespace KillerShell.Shell
         [
             "Str_Status_FileOnly", "Str_Status_ClipboardBusy", "Str_Status_ElevationDeclined",
             "Str_Status_SearchPartial", "Str_Status_ShellSelectionNeedsOneFolder",
+            "Str_Term_PictureOther", "Str_Term_PictureFailed",
         ];
 
         private static readonly string[] ErrorKeys =

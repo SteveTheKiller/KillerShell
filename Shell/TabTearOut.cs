@@ -15,7 +15,7 @@ using KillerShell.Terminal;
 // rebuild the tab, the same --new-window / --cwd / --shell mechanism NewWindow.cs and Elevation.cs
 // already use to seed a fresh process: a folder tears out exactly like Ctrl+N, a shell tab tears
 // out as a FRESH shell in the same folder (the actual running process cannot follow, so this is a
-// restart, not a reattachment), a document tab as the same file reopened, and a Processes or
+// restart, not a reattachment, and MayMove asks before it ends anything), a document tab as the same file reopened, and a Processes or
 // Event Viewer tab as a fresh one of its own kind. BACKLOG.md has the case for going further
 // (real in-process multi-window) if that trade-off ever stops being good enough - flagged there
 // rather than assumed.
@@ -47,7 +47,35 @@ namespace KillerShell.Shell
         private void DropOutsideWindow(SearchTab t, System.Windows.Input.MouseEventArgs e)
         {
             var other = FindOtherKillerShellWindowAt(PointToScreen(e.GetPosition(this)));   // TabHandoff.cs
+            if (!MayMove(t)) return;
             LetGo(other, window => MergeTabIntoWindow(t, window), () => TearOutTab(t));   // TabHandoff.cs
+        }
+
+        /// <summary>
+        /// Asks before a move to another window ends what runs in a terminal. Only an idle shell can be started again there. A
+        /// window's only tab stays where it is (TearOutTab), and a program Windows handed over never leaves (BuildRelaunchArgs).
+        /// </summary>
+        private bool MayMove(SearchTab t)
+        {
+            if (t.Term == null || _tabs.Count <= 1 && !Tiled || t.LaunchProfile?.Id == TerminalProfile.HandoffId) return true;
+            return MayEnd(t.Term.Running(t.LaunchProfile?.ExePath ?? string.Empty), running =>
+            {
+                var question = EndQuestion(running);
+                question.Owner = this;
+                question.ShowDialog();
+                return question.Confirmed && _tabs.Contains(t);
+            });
+        }
+
+        /// <param name="running">What runs, an empty text when it has no name, or null when nothing does.</param>
+        internal static bool MayEnd(string? running, Func<string, bool> ask) => running == null || ask(running);
+
+        internal static Controls.ConfirmDialog EndQuestion(string running)
+        {
+            var question = new Controls.ConfirmDialog(running.Length == 0 ? LocStatic("Str_Dlg_MoveMayRun") : string.Format(LocStatic("Str_Dlg_MoveRuns"), running),
+                LocStatic("Str_Dlg_MoveEnds"), LocStatic("Str_Btn_EndAndMove"));
+            question.DefaultToCancel();
+            return question;
         }
 
         /// <param name="hand">Offers the tab to a window. False when that one refused it or didn't answer.</param>

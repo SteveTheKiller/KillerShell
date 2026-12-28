@@ -215,6 +215,12 @@
     <sys:String x:Key="Str_Status_Hashing">{0} をハッシュ計算中...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">{0} の SHA-256 をコピーしました</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">ファイルを読み取れずハッシュを計算できませんでした</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">このターミナルでまだ実行中です: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">このターミナルでまだプログラムが実行中の可能性があります。</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">実行中のプログラムは別のウィンドウに移動できません。タブを移動するとプログラムは終了し、移動先で新しいターミナルが開きます。</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">終了して移動</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">画像は貼り付けられませんでした。このプログラムは別のコンピューターで実行されていて、画像を開けません。</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">クリップボードの画像を貼り付けられませんでした。</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">昇格が拒否されました</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">このコマンドはファイル専用です (フォルダーには使えません)</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows がこれを開けませんでした</sys:String>

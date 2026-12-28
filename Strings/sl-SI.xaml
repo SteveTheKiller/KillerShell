@@ -257,6 +257,12 @@
     <sys:String x:Key="Str_Status_Hashing">Izračun zgoščene vrednosti za {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 datoteke {0} je kopiran</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Datoteke ni bilo mogoče prebrati za izračun zgoščene vrednosti</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">V tem terminalu se še izvaja: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">V tem terminalu se morda še izvaja program.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Programov, ki se izvajajo, ni mogoče premakniti v drugo okno. Premik zavihka jih konča in tam odpre nov terminal.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Končaj in premakni</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Slika ni bila prilepljena. Ta program se izvaja v drugem računalniku, ki je ne more odpreti.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Slike iz odložišča ni bilo mogoče prilepiti.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Dvig pravic je zavrnjen</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Ta ukaz deluje samo za datoteke, ne za mape</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows tega ni odprl</sys:String>

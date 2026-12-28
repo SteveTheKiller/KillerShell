@@ -293,6 +293,12 @@
     <sys:String x:Key="Str_Status_Hashing">{0}의 해시 계산 중...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">{0}의 SHA-256을 복사했습니다</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">해시를 계산할 파일을 읽을 수 없습니다</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">이 터미널에서 아직 실행 중: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">이 터미널에서 프로그램이 아직 실행 중일 수 있습니다.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">실행 중인 프로그램은 다른 창으로 이동할 수 없습니다. 탭을 이동하면 프로그램이 종료되고 그 창에 새 터미널이 열립니다.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">종료하고 이동</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">사진을 붙여넣지 않았습니다. 이 프로그램은 다른 컴퓨터에서 실행 중이며 그 컴퓨터는 사진을 열 수 없습니다.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">클립보드의 사진을 붙여넣을 수 없습니다.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">권한 상승이 거부되었습니다</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">이 명령은 폴더가 아닌 파일에서만 작동합니다</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows에서 열지 못했습니다</sys:String>

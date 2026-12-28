@@ -12,6 +12,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A Word or Excel file made to cause trouble can no longer hold up the previews. The part that can't be read is left out, and the rest of the file shows.
 
 ### Fixed
+- Moving a terminal tab to another window asks first when something runs in it, and names the program. The move ended it without a word. Enter picks Cancel, and an idle terminal moves as before.
+- A screenshot or another copied picture can be pasted into a terminal with Ctrl+V, for example into Claude Code. KillerShell saves it as a temporary file and pastes the path. Nothing happened before. When the program runs on another computer over SSH, the status line says that it can't open the picture.
 - When the PC is short of memory, a slow desktop and taskbar get two minutes to answer, where KillerShell closed them after ten seconds and started them again. Low memory alone never turns the taskbar off, and files on the move are not cut off when the taskbar freezes. `taskbar.log` says when and why it was started again.
 - The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
 - With KillerShell installed both for you and for everyone, uninstalling one copy keeps what the other uses: your settings, and whether it starts with Windows. They were lost. When one copy replaces the other, KillerShell still starts with Windows too.

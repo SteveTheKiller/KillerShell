@@ -292,6 +292,12 @@
     <sys:String x:Key="Str_Status_Hashing">{0} kivonatolása...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256/{0} másolva</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Nem sikerült beolvasni a fájlt a kivonatoláshoz</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Ebben a terminálban még fut: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Ebben a terminálban lehet, hogy még fut egy program.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">A futó programok nem helyezhetők át másik ablakba. A lap áthelyezése bezárja őket, és ott új terminált nyit.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Bezárás és áthelyezés</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">A kép nem lett beillesztve. Ez a program egy másik számítógépen fut, amely nem tudja megnyitni.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">A vágólapon lévő képet nem sikerült beilleszteni.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">A jogosultság-emelés elutasítva</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Ez a parancs csak fájlokon működik, mappákon nem</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">A Windows nem nyitja meg</sys:String>

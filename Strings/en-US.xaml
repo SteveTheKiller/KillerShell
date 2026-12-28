@@ -293,6 +293,12 @@
     <sys:String x:Key="Str_Status_Hashing">Hashing {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 of {0} copied</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Could not read the file to hash it</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Still running in this terminal: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">A program may still be running in this terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Running programs can't move to another window. Moving the tab ends them and opens a new terminal there.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">End and move</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">The picture wasn't pasted. This program runs on another computer, which can't open it.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">The picture on the clipboard couldn't be pasted.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Elevation declined</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">That command only works on files, not folders</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows would not open that</sys:String>

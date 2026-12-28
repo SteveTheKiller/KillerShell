@@ -363,6 +363,12 @@
     <sys:String x:Key="Str_Status_Hashing">Obliczanie skrótu {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">Skopiowano SHA-256 pliku {0}</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Nie można odczytać pliku, aby obliczyć skrót</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">W tym terminalu nadal działa: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">W tym terminalu może nadal działać jakiś program.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Uruchomionych programów nie można przenieść do innego okna. Przeniesienie karty kończy je i otwiera tam nowy terminal.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Zakończ i przenieś</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Obraz nie został wklejony. Ten program działa na innym komputerze, który nie może go otworzyć.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Nie udało się wkleić obrazu ze schowka.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Odmówiono podwyższenia uprawnień</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">To polecenie działa tylko na plikach, nie na folderach</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">System Windows nie mógł tego otworzyć</sys:String>

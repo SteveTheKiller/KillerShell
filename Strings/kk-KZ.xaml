@@ -284,6 +284,12 @@
     <sys:String x:Key="Str_Status_Hashing">{0} хеші есептелуде...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">{0} файлының SHA-256 мәні көшірілді</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Хеш есептеу үшін файл оқылмады</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Бұл терминалда әлі жұмыс істеп тұр: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Бұл терминалда әлі бір бағдарлама жұмыс істеп тұруы мүмкін.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Жұмыс істеп тұрған бағдарламаларды басқа терезеге жылжыту мүмкін емес. Қойындыны жылжыту оларды жабады және сол жерде жаңа терминал ашады.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Жабу және жылжыту</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Сурет қойылмады. Бұл бағдарлама басқа компьютерде жұмыс істейді, ол суретті аша алмайды.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Алмасу буферіндегі суретті қою мүмкін болмады.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Құқықты арттырудан бас тартылды</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Бұл пәрмен тек файлдармен жұмыс істейді, қалталармен емес</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows оны ашпады</sys:String>

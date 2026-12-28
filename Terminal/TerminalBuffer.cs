@@ -108,6 +108,9 @@ namespace KillerShell.Terminal
         public event Action<string>? TitleChanged;
         public event Action<string>? DirectoryChanged;
 
+        /// <summary>The shell shows its prompt: KillerShell's own part of it reports the folder each time, the same one too.</summary>
+        internal event Action? Prompted;
+
         /// <summary>
         /// Replies the terminal owes the shell, complete sequences including the escape, so the
         /// control can pass them straight to the pty without knowing what they are.
@@ -858,7 +861,10 @@ namespace KillerShell.Terminal
                     // Only the "9;" prefix comes off. Spaces are legal at either end of a Linux
                     // folder name, so trimming would point the tab at a different folder.
                     if (data.StartsWith("9;", StringComparison.Ordinal))
+                    {
                         SetDir(Unquote(data[2..]));
+                        Prompted?.Invoke();
+                    }
                     break;
             }
         }

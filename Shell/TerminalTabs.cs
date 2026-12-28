@@ -200,7 +200,8 @@ namespace KillerShell.Shell
             }
             finally { FocusPaneQuiet(keep); }
 
-            var term = new TerminalControl(profile.Skin) { ShellKind = profile.Kind };
+            var term = new TerminalControl(profile.Skin) { ShellKind = profile.Kind, ShellPath = profile.ExePath };
+            term.Notice += key => SetTabStatusKey(tab, key);
             tab.Term = term;
             tab.LaunchProfile = profile;
             tab.TabGlyph = profile.Glyph;

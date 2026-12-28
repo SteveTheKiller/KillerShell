@@ -119,8 +119,9 @@ namespace KillerShell.Terminal
         }
 
         public TerminalControl(TerminalSkin skin, Action<AutomationPeer, AutomationEvents>? automationEventSink = null,
-                               Action<string>? clipboardWrite = null)
+                               Action<string>? clipboardWrite = null, Func<IDataObject?>? clipboardRead = null)
         {
+            _clipboardRead = clipboardRead ?? Clipboard.GetDataObject;
             // The terminal draws its own glyph runs on a character grid; a right-to-left interface
             // language must not mirror it, or every line would read backwards (LayoutDirection.cs).
             FlowDirection = FlowDirection.LeftToRight;
@@ -143,6 +144,7 @@ namespace KillerShell.Terminal
             // The buffer emits COMPLETE replies, escape included, so they pass straight
             // through. Prefixing another escape here would double it.
             _buf.Respond += Send;
+            _buf.Prompted += Prompted;
 
             // Before LoadFont, since the cell metrics are derived from the size.
             _fontSize = MainWindow.TerminalFontSize;
@@ -438,6 +440,7 @@ namespace KillerShell.Terminal
                 _buf.StartOver();
             }
             _pty = connection;
+            (_atPrompt, _maybeAtPrompt, _ahead) = (false, false, 0);
             _input = new TerminalInput(_pty.Input);
             _pty.Exited += code => Dispatcher.BeginInvoke(new Action(() =>
             {
@@ -669,9 +672,59 @@ namespace KillerShell.Terminal
             InvalidateVisual();
         }
 
+        // Where the shell stands, by its prompt's own report. An Enter typed while something runs gets a prompt later, so those are
+        // counted. But a script or a Linux program may have taken it for itself, and then the count never comes out. So a prompt
+        // that came early also counts when the cursor's line begins the way the last sure prompt did.
+        private bool _atPrompt, _maybeAtPrompt;
+        private int _ahead;
+        private string _promptStart = string.Empty;
+
+        private bool AtPrompt => _atPrompt || _maybeAtPrompt && !_buf.AltScreen && _promptStart.Length > 0
+            && CursorLine().StartsWith(_promptStart, StringComparison.Ordinal);
+
+        private string CursorLine() => TextOf(_buf.LineAt(_buf.ScrollbackCount + _buf.CursorRow));
+
+        private void Entered(string s)
+        {
+            if (s.IndexOf('\r') < 0 || s.StartsWith(Csi + "200~", StringComparison.Ordinal)) return;
+            if (_atPrompt)
+            {
+                string line = CursorLine();
+                _promptStart = line.Substring(0, Math.Min(line.Length, line.Length - line.TrimStart().Length + 2));
+            }
+            if (AtPrompt) _ahead = 0;
+            else if (Running(string.Empty) is not { Length: > 0 }) _ahead++;   // a program that Windows sees takes it for itself
+            _atPrompt = _maybeAtPrompt = false;
+        }
+
+        private void Prompted()
+        {
+            if (_ahead > 0) (_ahead, _maybeAtPrompt) = (_ahead - 1, true);
+            else _atPrompt = true;
+        }
+
+        private System.Collections.Generic.IReadOnlyList<string> Programs() => _pty is ConPtySession own ? TerminalWork.Programs(own.ProcessId) : [];
+
+        /// <summary>What closing this terminal would end besides an idle shell: its name, or an empty text when something seems to
+        /// run and can't be named. Null when there is nothing.</summary>
+        internal string? Running(string shell)
+        {
+            if (_pty == null || _pty.HasExited) return null;
+            try { return TerminalWork.Running(ShellKind, shell, AtPrompt, CursorLine(), Programs()); }
+            catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException) { return string.Empty; }
+        }
+
+        private static string TextOf(Cell[] line)
+        {
+            var text = new StringBuilder(line.Length);
+            foreach (var cell in line) text.Append(cell.Ch is 0 or (>= 0xD800 and <= 0xDFFF) ? " " : char.ConvertFromUtf32(cell.Ch));
+            return text.ToString();
+        }
+
         public void Send(string s)
         {
             if (_pty == null || _pty.HasExited || string.IsNullOrEmpty(s)) return;
+            Entered(s);
             if (_input != null && !_input.TrySend(s))
                 WriteLocal("\r\n" + MainWindow.LocStatic("Str_Term_InputBusy") + "\r\n");
         }
@@ -701,6 +754,7 @@ namespace KillerShell.Terminal
                 Monitor.PulseAll(_gate);
             }
             LetGo();
+            PastedPicture.Forget(_pictures);
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -1439,7 +1493,7 @@ namespace KillerShell.Terminal
         /// here (a plain Space is text and reaches the shell through TextInput).</summary>
         internal static string? SpaceBytes(bool ctrl, bool alt) => ctrl && !alt ? Nul : null;
 
-        private string? Encode(Key key, bool ctrl, bool shift, bool alt)
+        internal string? Encode(Key key, bool ctrl, bool shift, bool alt)
         {
             // Arrows and Home/End change form when the shell asks for application mode, which
             // PSReadLine does. Getting this wrong is why arrow keys print gibberish. A MODIFIED
@@ -1512,16 +1566,64 @@ namespace KillerShell.Terminal
             return null;
         }
 
-        private void Paste()
+        private readonly Func<IDataObject?> _clipboardRead;
+        private readonly System.Collections.Generic.List<string> _pictures = [];   // the files of the ones pasted here (PastedPicture.cs)
+
+        /// <summary>The program this terminal was started with.</summary>
+        internal string ShellPath { get; set; } = string.Empty;
+
+        /// <summary>Hears a text's key when something has to be told that isn't the program's business.</summary>
+        internal event Action<string>? Notice;
+
+        /// <summary>Gets what is pasted in place of the program. For tests.</summary>
+        internal Action<string>? Typed { get; init; }
+
+        internal void Paste()
         {
+            if (Typed == null && _pty is not { HasExited: false }) return;
             try
             {
-                if (!Clipboard.ContainsText()) return;
-
-                Send(PasteBytes(Clipboard.GetText(), _buf.BracketedPaste));
-                _scroll = 0;
+                if (_clipboardRead() is not { } held) return;
+                if (held.GetDataPresent(DataFormats.UnicodeText) && held.GetData(DataFormats.UnicodeText) is string { Length: > 0 } text) Put(text);
+                else if (PastedPicture.IsIn(held)) PastePicture(held);
             }
-            catch { /* another app holding the clipboard is not our problem */ }
+            catch (System.Runtime.InteropServices.ExternalException) { /* another app holding the clipboard is not our problem */ }
+        }
+
+        private void Put(string text)
+        {
+            (Typed ?? Send)(PasteBytes(text, _buf.BracketedPaste));
+            _scroll = 0;
+            if (_told) Notice?.Invoke("Str_Status_Ready");
+            _told = false;
+        }
+
+        private bool _told;
+
+        private void Tell(string key)
+        {
+            _told = true;
+            Notice?.Invoke(key);
+        }
+
+        private void PastePicture(IDataObject held)
+        {
+            var programs = new System.Collections.Generic.List<string> { System.IO.Path.GetFileNameWithoutExtension(ShellPath) };
+            try { programs.AddRange(Programs()); }
+            catch (System.ComponentModel.Win32Exception) { /* then what the terminal started with has to do */ }
+            if (!PastedPicture.CanOpen(programs)) { Tell("Str_Term_PictureOther"); return; }
+            try
+            {
+                if (PastedPicture.Read(held) is { } png)
+                {
+                    string file = PastedPicture.Save(png);
+                    _pictures.Add(file);
+                    Put(PastedPicture.PathFor(file, ShellKind, programs));
+                    return;
+                }
+            }
+            catch (Exception error) when (error is IOException or UnauthorizedAccessException) { /* told below */ }
+            Tell("Str_Term_PictureFailed");
         }
 
         /// <summary>What a paste of <paramref name="text"/> sends to the shell.</summary>

@@ -768,6 +768,12 @@
     <sys:String x:Key="Str_Status_Hashing">正在计算 {0} 的哈希...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">已复制 {0} 的 SHA-256</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">无法读取文件以计算哈希</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">此终端中仍在运行：{0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">此终端中可能仍有程序在运行。</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">正在运行的程序无法移到其他窗口。移动标签页会结束这些程序，并在那里打开新终端。</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">结束并移动</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">未粘贴图片。此程序在另一台电脑上运行，那台电脑无法打开该图片。</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">无法粘贴剪贴板中的图片。</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">已拒绝提权</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">该命令只能用于文件，不能用于文件夹</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows 未能打开它</sys:String>

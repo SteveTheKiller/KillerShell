@@ -293,6 +293,12 @@
     <sys:String x:Key="Str_Status_Hashing">{0} का हैश निकाला जा रहा है...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">{0} का SHA-256 कॉपी किया गया</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">हैश निकालने के लिए फ़ाइल पढ़ी नहीं जा सकी</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">इस टर्मिनल में अभी भी चल रहा है: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">हो सकता है कि इस टर्मिनल में कोई प्रोग्राम अभी भी चल रहा हो।</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">चल रहे प्रोग्राम दूसरी विंडो में नहीं ले जाए जा सकते। टैब को ले जाने पर वे बंद हो जाते हैं और वहाँ एक नया टर्मिनल खुलता है।</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">बंद करके ले जाएँ</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">चित्र पेस्ट नहीं किया गया। यह प्रोग्राम किसी दूसरे कंप्यूटर पर चल रहा है, जो इसे नहीं खोल सकता।</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">क्लिपबोर्ड का चित्र पेस्ट नहीं किया जा सका।</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">उन्नयन अस्वीकार किया गया</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">यह कमांड केवल फ़ाइलों पर काम करती है, फ़ोल्डरों पर नहीं</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows ने उसे नहीं खोला</sys:String>

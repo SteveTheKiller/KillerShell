@@ -280,6 +280,12 @@
   <sys:String x:Key="Str_Status_Hashing">Đang tính hàm băm cho {0}...</sys:String>
   <sys:String x:Key="Str_Status_HashCopied">Đã sao chép SHA-256 của {0}</sys:String>
   <sys:String x:Key="Str_Status_HashFailed">Không thể đọc tệp để tính hàm băm</sys:String>
+  <sys:String x:Key="Str_Dlg_MoveRuns">Vẫn đang chạy trong cửa sổ dòng lệnh này: {0}</sys:String>
+  <sys:String x:Key="Str_Dlg_MoveMayRun">Có thể vẫn còn chương trình đang chạy trong cửa sổ dòng lệnh này.</sys:String>
+  <sys:String x:Key="Str_Dlg_MoveEnds">Không thể chuyển chương trình đang chạy sang cửa sổ khác. Khi chuyển tab, các chương trình đó sẽ kết thúc và một cửa sổ dòng lệnh mới sẽ mở ra ở đó.</sys:String>
+  <sys:String x:Key="Str_Btn_EndAndMove">Kết thúc và chuyển</sys:String>
+  <sys:String x:Key="Str_Term_PictureOther">Ảnh chưa được dán. Chương trình này đang chạy trên một máy tính khác, máy đó không mở được ảnh.</sys:String>
+  <sys:String x:Key="Str_Term_PictureFailed">Không thể dán ảnh trong bảng tạm.</sys:String>
   <sys:String x:Key="Str_Status_ElevationDeclined">Đã từ chối cấp quyền quản trị</sys:String>
   <sys:String x:Key="Str_Status_FileOnly">Lệnh đó chỉ dùng được với tệp, không dùng được với thư mục</sys:String>
   <sys:String x:Key="Str_Status_ShellFailed">Windows không thể mở mục đó</sys:String>

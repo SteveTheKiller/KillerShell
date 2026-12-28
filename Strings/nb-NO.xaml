@@ -292,6 +292,12 @@
     <sys:String x:Key="Str_Status_Hashing">Beregner hash for {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 for {0} er kopiert</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Kunne ikke lese filen for å beregne hash</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Kjører fortsatt i denne terminalen: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Et program kjører kanskje fortsatt i denne terminalen.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Programmer som kjører, kan ikke flyttes til et annet vindu. Når du flytter fanen, avsluttes de, og en ny terminal åpnes der.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Avslutt og flytt</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Bildet ble ikke limt inn. Dette programmet kjører på en annen datamaskin, som ikke kan åpne det.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Bildet på utklippstavlen kunne ikke limes inn.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Heving av rettigheter ble avslått</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Den kommandoen fungerer bare på filer, ikke mapper</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows ville ikke åpne det</sys:String>

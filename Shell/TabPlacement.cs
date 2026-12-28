@@ -137,7 +137,7 @@ namespace KillerShell.Shell
                 Controls.CardMenus.Tile("newwindow", 0xE8A7, "Str_Card_MoveNewWindow", "Str_Card_NewWindow", null, () =>
                 {
                     FocusPane(pane);
-                    TearOutTab(tab);   // TabTearOut.cs, the same as dragging it out of the window
+                    if (MayMove(tab)) TearOutTab(tab);   // TabTearOut.cs, the same as dragging it out of the window
                 }),
                 Controls.CardMenus.Tile("pipe", 0xE721, "Str_Menu_PipeTab", null, "Ctrl+Shift+F", () =>
                 {

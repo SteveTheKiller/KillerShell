@@ -768,6 +768,12 @@
     <sys:String x:Key="Str_Status_Hashing">Calcul de l'empreinte de {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 de {0} copié</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Impossible de lire le fichier pour calculer l'empreinte</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Toujours en cours d’exécution dans ce terminal : {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Un programme est peut-être encore en cours d’exécution dans ce terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Les programmes en cours d’exécution ne peuvent pas passer dans une autre fenêtre. Déplacer l’onglet les ferme et ouvre un nouveau terminal là-bas.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Fermer et déplacer</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">L’image n’a pas été collée. Ce programme s’exécute sur un autre ordinateur, qui ne peut pas l’ouvrir.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Impossible de coller l’image du presse-papiers.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Élévation refusée</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Cette commande ne fonctionne que sur les fichiers, pas les dossiers</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows n'a pas voulu ouvrir cela</sys:String>

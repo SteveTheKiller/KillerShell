@@ -40,6 +40,8 @@ namespace KillerShell.Terminal
 
         public bool HasExited { get; private set; }
 
+        internal int ProcessId { get; private set; }
+
         // ═══════════════════════════════════════════════════════════
         //  START
         // ═══════════════════════════════════════════════════════════
@@ -144,6 +146,7 @@ namespace KillerShell.Terminal
 
                 _process = pi.hProcess;
                 _thread  = pi.hThread;
+                ProcessId = pi.dwProcessId;
             }
             finally
             {

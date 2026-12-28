@@ -292,6 +292,12 @@
     <sys:String x:Key="Str_Status_Hashing">Calculando hash de {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 de {0} copiado</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Não foi possível ler o arquivo para calcular o hash</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Ainda em execução neste terminal: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Um programa ainda pode estar em execução neste terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Programas em execução não podem ser movidos para outra janela. Mover a guia encerra esses programas e abre um novo terminal lá.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Encerrar e mover</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">A imagem não foi colada. Este programa está em execução em outro computador, que não consegue abri-la.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Não foi possível colar a imagem da área de transferência.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Elevação recusada</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Esse comando só funciona com arquivos, não com pastas</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">O Windows não abriu esse item</sys:String>

@@ -768,6 +768,12 @@
     <sys:String x:Key="Str_Status_Hashing">Calculando el hash de {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 de {0} copiado</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">No se pudo leer el archivo para calcular el hash</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">Todavía en ejecución en esta terminal: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Es posible que un programa siga en ejecución en esta terminal.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Los programas en ejecución no se pueden mover a otra ventana. Al mover la pestaña se cierran y allí se abre una terminal nueva.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Cerrar y mover</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">No se pegó la imagen. Este programa se ejecuta en otro equipo, que no puede abrirla.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">No se pudo pegar la imagen del portapapeles.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Elevación rechazada</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Ese comando solo funciona con archivos, no con carpetas</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows no quiso abrir eso</sys:String>

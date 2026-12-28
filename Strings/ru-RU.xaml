@@ -284,6 +284,12 @@
     <sys:String x:Key="Str_Status_Hashing">Вычисление хеша {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 файла {0} скопирован</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Не удалось прочитать файл для вычисления хеша</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">В этом терминале ещё работает: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">Возможно, в этом терминале ещё работает программа.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Работающие программы нельзя переместить в другое окно. При перемещении вкладки они завершатся, а там откроется новый терминал.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Завершить и переместить</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Изображение не вставлено. Эта программа работает на другом компьютере, который не может его открыть.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Не удалось вставить изображение из буфера обмена.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Повышение прав отклонено</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Эта команда работает только с файлами, не с папками</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows отказалась это открыть</sys:String>

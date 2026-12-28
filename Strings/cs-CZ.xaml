@@ -215,6 +215,12 @@
     <sys:String x:Key="Str_Status_Hashing">Počítám hash {0}...</sys:String>
     <sys:String x:Key="Str_Status_HashCopied">SHA-256 souboru {0} zkopírován</sys:String>
     <sys:String x:Key="Str_Status_HashFailed">Soubor se nepodařilo přečíst pro výpočet hashe</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveRuns">V tomto terminálu stále běží: {0}</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveMayRun">V tomto terminálu možná stále běží nějaký program.</sys:String>
+    <sys:String x:Key="Str_Dlg_MoveEnds">Spuštěné programy nelze přesunout do jiného okna. Přesunutím karty se ukončí a otevře se tam nový terminál.</sys:String>
+    <sys:String x:Key="Str_Btn_EndAndMove">Ukončit a přesunout</sys:String>
+    <sys:String x:Key="Str_Term_PictureOther">Obrázek nebyl vložen. Tento program běží na jiném počítači, který ho nemůže otevřít.</sys:String>
+    <sys:String x:Key="Str_Term_PictureFailed">Obrázek ze schránky se nepodařilo vložit.</sys:String>
     <sys:String x:Key="Str_Status_ElevationDeclined">Zvýšení oprávnění odmítnuto</sys:String>
     <sys:String x:Key="Str_Status_FileOnly">Tento příkaz funguje jen na soubory, ne na složky</sys:String>
     <sys:String x:Key="Str_Status_ShellFailed">Windows to nechtěly otevřít</sys:String>
