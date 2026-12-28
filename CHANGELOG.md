@@ -9,7 +9,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.3 adds remote connections and a clipboard history, and brings the taskbar back after a full screen remote desktop or a screen capture.
 
 ### Security
-- The command line's registry output no longer contains your Windows or Office product key. It says that the value is there and hidden.
+- The command line's registry output no longer contains your Windows or Office product key or a saved password. It says that the value is there and hidden.
 - A Word or Excel file made to cause trouble can no longer hold up the previews. The part that can't be read is left out, and the rest of the file shows.
 
 ### Fixed

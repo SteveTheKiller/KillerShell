@@ -315,7 +315,7 @@ namespace KillerShell.Cli
                 queryText = EventLevelQuery.For(level);
             }
             var query = new EventLogQuery(log, PathType.LogName, queryText) { ReverseDirection = true };
-            using var reader = new EventLogReader(query);
+            using var reader = OpenEvents(query, log);
             var output = new StringBuilder("{\"log\":").Append(JsonString(log)).Append(",\"events\":[");
             int count = 0;
             int scanned = 0;
@@ -346,6 +346,15 @@ namespace KillerShell.Cli
             return 0;
         }
 
+        private static EventLogReader OpenEvents(EventLogQuery query, string log)
+        {
+            try { return new EventLogReader(query); }
+            catch (UnauthorizedAccessException error)
+            {
+                throw new UnauthorizedAccessException("The " + log + " log needs administrator rights. Run this command as administrator to read it.", error);
+            }
+        }
+
         private static int Registry(string[] args)
         {
             if (args.Length < 2 || args.Length > 4) throw new ArgumentException("Registry inspection needs one key path and optional limit");
@@ -360,7 +369,7 @@ namespace KillerShell.Cli
             {
                 if (i > 0) output.Append(',');
                 output.Append(RegistryEntry(names[i], key.GetValueKind(names[i]),
-                    key.GetValue(names[i], null, RegistryValueOptions.DoNotExpandEnvironmentNames)));
+                    key.GetValue(names[i], null, RegistryValueOptions.DoNotExpandEnvironmentNames), key.Name));
             }
             bool limited = key.SubKeyCount > subkeys.Length || key.ValueCount > names.Length;
             output.Append("],\"limitReached\":").Append(limited ? "true" : "false").Append('}');
@@ -368,14 +377,20 @@ namespace KillerShell.Cli
             return 0;
         }
 
-        /// <summary>One value. A product key is named but never shown, wherever it is kept, because this output is read by scripts and
-        /// other programs. The Registry Editor in the window shows it.</summary>
-        internal static string RegistryEntry(string name, RegistryValueKind kind, object? value)
+        /// <summary>One value. A product key or a password is named but never shown, wherever it is kept, because this output is read by
+        /// scripts and other programs. The Registry Editor in the window shows it.</summary>
+        /// <param name="path">The key's full name.</param>
+        internal static string RegistryEntry(string name, RegistryValueKind kind, object? value, string path = "")
         {
-            bool key = name.StartsWith("DigitalProductId", StringComparison.OrdinalIgnoreCase)
-                || name.IndexOf("ProductKey", StringComparison.OrdinalIgnoreCase) >= 0;
+            bool Named(string part) => name.IndexOf(part, StringComparison.OrdinalIgnoreCase) >= 0;
+            bool number = kind is RegistryValueKind.DWord or RegistryValueKind.QWord;   // a setting about passwords, and not one of them
+            // Windows' two stores of account secrets, where the names say nothing.
+            bool vault = (path + "\\").StartsWith(@"HKEY_LOCAL_MACHINE\SECURITY\", StringComparison.OrdinalIgnoreCase)
+                || (path + "\\").StartsWith(@"HKEY_LOCAL_MACHINE\SAM\", StringComparison.OrdinalIgnoreCase);
+            bool secret = vault || name.StartsWith("DigitalProductId", StringComparison.OrdinalIgnoreCase) || Named("ProductKey")
+                || !number && (Named("Password") || Named("Passphrase"));
             return "{\"name\":" + JsonString(name) + ",\"kind\":" + JsonString(kind.ToString())
-                + (key ? ",\"data\":null,\"hidden\":true}" : ",\"data\":" + JsonString(RegistryData(value)) + "}");
+                + (secret ? ",\"data\":null,\"hidden\":true}" : ",\"data\":" + JsonString(RegistryData(value)) + "}");
         }
 
         private static int Drives(string[] args)

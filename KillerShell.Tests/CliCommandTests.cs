@@ -182,6 +182,33 @@ public sealed class CliCommandTests
                 KillerShell.Cli.Program.RegistryEntry(name, Microsoft.Win32.RegistryValueKind.String, "Shown"));
     }
 
+    // Made-up values only. Windows keeps the password it signs in with by itself in DefaultPassword as plain text.
+    [Fact]
+    public void RegistryNamesASavedPasswordAndHidesIt()
+    {
+        var text = Microsoft.Win32.RegistryValueKind.String;
+        foreach (string name in new[] { "DefaultPassword", "AltDefaultPassword", "defaultpassword", "Password", "PasswordViewOnly", "ProxyPassword", "Passphrase" })
+        {
+            Assert.Equal("{\"name\":\"" + name + "\",\"kind\":\"String\",\"data\":null,\"hidden\":true}", KillerShell.Cli.Program.RegistryEntry(name, text, "MADE-UP"));
+            Assert.Contains("\"hidden\":true", KillerShell.Cli.Program.RegistryEntry(name, Microsoft.Win32.RegistryValueKind.Binary, new byte[] { 1 }), StringComparison.Ordinal);
+        }
+        // Settings about passwords are numbers and no secret.
+        Assert.Contains("\"data\":\"5\"", KillerShell.Cli.Program.RegistryEntry("PasswordExpiryWarning", Microsoft.Win32.RegistryValueKind.DWord, 5), StringComparison.Ordinal);
+        Assert.Contains("\"data\":\"Shown\"", KillerShell.Cli.Program.RegistryEntry("DefaultUserName", text, "Shown"), StringComparison.Ordinal);
+        // Here Windows keeps account secrets under names that say nothing.
+        foreach (string key in new[] { @"HKEY_LOCAL_MACHINE\SECURITY\Policy\Secrets\DefaultPassword\CurrVal", @"HKEY_LOCAL_MACHINE\SAM\SAM\Domains", @"HKEY_LOCAL_MACHINE\security" })
+            Assert.Contains("\"hidden\":true", KillerShell.Cli.Program.RegistryEntry("", Microsoft.Win32.RegistryValueKind.Binary, new byte[] { 1 }, key), StringComparison.Ordinal);
+        Assert.DoesNotContain("hidden", KillerShell.Cli.Program.RegistryEntry("Start", text, "Shown", @"HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SamSs"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheSecurityLogSaysThatItNeedsAnAdministrator()
+    {
+        Result result = Run("events", "Security", "--limit", "1");
+        if (result.ExitCode == 0) return;   // this one is
+        Assert.Contains("The Security log needs administrator rights.", result.Error, StringComparison.Ordinal);
+    }
+
     /// <summary>Windows' own values. A failure says only that, never what they hold.</summary>
     [Theory]
     [InlineData(@"HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion")]
