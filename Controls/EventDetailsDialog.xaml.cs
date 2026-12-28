@@ -247,10 +247,11 @@ namespace KillerShell
         /// the content inside is mirrored), so left here is already the screen's left.</summary>
         private int HitTestEdge(Point p)
         {
-            bool left   = p.X <= ResizeEdge;
-            bool right  = p.X >= ActualWidth - ResizeEdge;
-            bool top    = p.Y <= ResizeEdge;
-            bool bottom = p.Y >= ActualHeight - ResizeEdge;
+            double edge = ResizeEdge * KillerFamily.Windowing.DialogScale.Drawn(this);   // the halo grows with the app's size
+            bool left   = p.X <= edge;
+            bool right  = p.X >= ActualWidth - edge;
+            bool top    = p.Y <= edge;
+            bool bottom = p.Y >= ActualHeight - edge;
 
             if (top && left)     return HTTOPLEFT;
             if (top && right)    return HTTOPRIGHT;

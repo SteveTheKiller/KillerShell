@@ -31,6 +31,7 @@ namespace KillerShell.Shell
             // The title bar is outside ScaleHost and takes the size itself.
             SyncTitleBarMetrics();   // Chrome.Extras.cs
             GrowOpenFlyouts();       // SearchPanel.cs
+            _appSettings?.FitAppSize(scale);   // Settings stays open beside this window (DialogSizes.cs)
 
             // Tiling.cs: the tab tuck depends on the scale. The kit sets the new transform after this
             // hook, and the strip reads its old size until layout runs, so the tuck is measured once the

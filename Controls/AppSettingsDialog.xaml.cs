@@ -66,8 +66,9 @@ namespace KillerShell.Controls
         private int HitTestEdge(Point p)
         {
             Thickness halo = RootBorder.Margin;
-            bool left = p.X <= halo.Left + ResizeGrabInside, right = p.X >= ActualWidth - halo.Right - ResizeGrabInside;
-            bool top = p.Y <= halo.Top + ResizeGrabInside, bottom = p.Y >= ActualHeight - halo.Bottom - ResizeGrabInside;
+            double drawn = KillerFamily.Windowing.DialogScale.Drawn(this);   // the halo grows with the app's size
+            bool left = p.X <= (halo.Left + ResizeGrabInside) * drawn, right = p.X >= ActualWidth - (halo.Right + ResizeGrabInside) * drawn;
+            bool top = p.Y <= (halo.Top + ResizeGrabInside) * drawn, bottom = p.Y >= ActualHeight - (halo.Bottom + ResizeGrabInside) * drawn;
             // WM_NCLBUTTONDOWN's hit codes.
             if (top) return left ? 13 : right ? 14 : 12;
             if (bottom) return left ? 16 : right ? 17 : 15;

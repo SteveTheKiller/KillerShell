@@ -66,6 +66,20 @@ namespace KillerShell
         internal static bool UsableSavedPosition(double x, double y)
             => !double.IsNaN(x) && !double.IsInfinity(x) && !double.IsNaN(y) && !double.IsInfinity(y);
 
+        internal void RememberPlace()
+        {
+            try
+            {
+                var ci = System.Globalization.CultureInfo.InvariantCulture;
+                double drawn = KillerFamily.Windowing.DialogScale.Drawn(this);   // or it would grow at every opening
+                Services.ThemeManager.SetSetting("PickerW", (Width / drawn).ToString(ci));
+                Services.ThemeManager.SetSetting("PickerH", (Height / drawn).ToString(ci));
+                Services.ThemeManager.SetSetting("PickerX", Left.ToString(ci));
+                Services.ThemeManager.SetSetting("PickerY", Top.ToString(ci));
+            }
+            catch { /* registry unavailable - not worth failing the close */ }
+        }
+
         public FolderPickerDialog(string? initialPath = null)
         {
             _navigationWork = new Services.PickerWork(Dispatcher);
@@ -120,18 +134,7 @@ namespace KillerShell
                 }
             }
             catch { /* bad/missing value - keep the default size/placement */ }
-            Closing += (_, _) =>
-            {
-                try
-                {
-                    var ci = System.Globalization.CultureInfo.InvariantCulture;
-                    Services.ThemeManager.SetSetting("PickerW", Width.ToString(ci));
-                    Services.ThemeManager.SetSetting("PickerH", Height.ToString(ci));
-                    Services.ThemeManager.SetSetting("PickerX", Left.ToString(ci));
-                    Services.ThemeManager.SetSetting("PickerY", Top.ToString(ci));
-                }
-                catch { /* registry unavailable - not worth failing the close */ }
-            };
+            Closing += (_, _) => RememberPlace();
             // Win11 rounds the HWND and draws the drop shadow (no-op on Win10) -
             // same native-chrome approach as the KillerScan main window. The hook also
             // claims WM_ERASEBKGND (KillerPDF's anti-flash trick for resizes).

@@ -64,9 +64,13 @@ namespace KillerShell.Shell
                 var pointer = System.Windows.Forms.Cursor.Position;
                 var over = DesktopNative.BoundsOf(new System.Windows.Interop.WindowInteropHelper(this).Handle);
                 dlg.OpenTall(SavedWindowBounds.RoomAt(IsVisible ? new Rect(over.Left, over.Top, over.Width, over.Height) : new Rect(pointer.X, pointer.Y, 0, 0),
-                    SavedWindowBounds.ReadScreens(out _)));
+                    SavedWindowBounds.ReadScreens(out _)) / KillerFamily.Windowing.DialogScale.Of(this));   // it is drawn at the app's size
             }
-            dlg.SizedByHand = () => App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{dlg.ActualWidth:0}x{dlg.ActualHeight:0}"));
+            dlg.SizedByHand = () =>
+            {
+                Size size = dlg.TakeSize(dlg.RenderSize);
+                App.SetSetting(SettingsSizeSetting, FormattableString.Invariant($"{size.Width:0}x{size.Height:0}"));
+            };
         }
 
         /// <summary>Brings the Settings window up, or forward when it is open already, on the page <paramref name="go"/> picks.</summary>
@@ -102,6 +106,7 @@ namespace KillerShell.Shell
                 dlg.ShowInTaskbar = true;
                 dlg.Settings.OpenFolder = folder => BarMenu.Start("--new-window \"" + folder + "\"");
             }
+            dlg.FitAppSize(KillerFamily.Windowing.DialogScale.Of(this));   // DialogSizes.cs, and again from AppScale.Extras.cs
             Bind(dlg.StartupUpdateCheckBox, AboutStartupUpdateCheck);
             Bind(dlg.WhatsNewBox, AboutWhatsNewCheck);
             OnChoice(dlg.StartupUpdateCheckBox, _about.SetStartupCheck);
