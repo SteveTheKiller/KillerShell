@@ -29,6 +29,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal reads from right to left with its letters joined, where it came out backward. In Hindi and Bengali those lines are no longer squeezed.
 - In those four languages the file search box is as wide as in the others. It opened at its narrowest.
 - In Performance, a graphics card keeps its readings when its driver restarts, as in a driver update. They moved to a card named "Unassigned GPU counters" and the real card stood still.
+- Performance's graphs stop sliding while nobody can see them: other windows cover KillerShell, the PC is locked or the screen is off. The readings go on, so the lines have no gap when you look again.
 - Performance leaves out graphics adapters that Windows marks as virtual displays.
 - After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
 - In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.

@@ -43,9 +43,18 @@ namespace KillerShell.Tools
         /// almost fully busy. A test can stand in for either kind of PC.</summary>
         internal static bool GraphicsCard { get; set; } = Desktop.GraphicsHardware.Present;
 
+        /// <summary>False while nobody can see the window: other windows cover it, the PC is locked or the screen is off
+        /// (Services/WindowSight.cs). A test can stand in for it.</summary>
+        internal static Func<IntPtr, bool> CanBeSeen { get; set; } = Services.WindowSight.CanBeSeen;
+
+        // Asked once for each sample, because Windows has to look at every window in front for it.
+        private bool _seen = true;
+
+        private void LookIfSeen() => _seen = PresentationSource.FromVisual(this) is not System.Windows.Interop.HwndSource source || CanBeSeen(source.Handle);
+
         /// <summary>On screen and worth moving: the PC has a graphics card, the Animations setting lets things
-        /// slide, and the tab is loaded, visible, in a window that is not minimized, and not shut down.</summary>
-        private bool CanAnimate => GraphicsCard && Controls.Anim.Enabled && Controls.Anim.Travel > 0 && IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
+        /// slide, and the tab is loaded, visible, in a window that can be seen and is not minimized, and not shut down.</summary>
+        private bool CanAnimate => _seen && GraphicsCard &&Controls.Anim.Enabled && Controls.Anim.Travel > 0 && IsLoaded && IsVisible && !_lifetimeCts.IsCancellationRequested
             && Window.GetWindow(this) is { WindowState: not WindowState.Minimized };
 
         /// <summary>Counts a number readout toward its new sample.</summary>

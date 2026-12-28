@@ -109,20 +109,23 @@ public static class MotionSettingScenario
         ShellWindowFixture.PumpUntil(() => window.Pane.Active?.Perf != null);
         var perf = window.Pane.Active!.Perf!;
         var moving = perf.GetType().GetField("_framesHooked", Inside)!;
-        foreach (var (level, card) in new[] { (Motion.Full, true), (Motion.Subtle, true), (Motion.Off, true), (Motion.Full, false) })
+        // They rest while nobody can see the window, and slide again once somebody can.
+        foreach (var (level, card, seen) in new[] { (Motion.Full, true, true), (Motion.Subtle, true, true), (Motion.Off, true, true), (Motion.Full, false, true),
+            (Motion.Full, true, false), (Motion.Full, true, true) })
         {
             KillerShell.Tools.PerformanceMonitorControl.GraphicsCard = card;
+            KillerShell.Tools.PerformanceMonitorControl.CanBeSeen = _ => seen;
             App.SetSetting(Motion.LevelSetting, level);
             Motion.Apply();
             Rest(window, 1500);   // a sample already on its way finishes first
             // The page's first reading can take a while, so the case that slides comes first and gets longer.
-            bool slides = level == Motion.Full && card, moved = false;
+            bool slides = level == Motion.Full && card && seen, moved = false;
             for (int look = 0; look < (slides ? 200 : 30) && !(slides && moved); look++)
             {
                 Rest(window, 100);
                 moved |= (bool)moving.GetValue(perf)!;
             }
-            if (moved != slides) failures.Add(level + (card ? "" : " without a graphics card") + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
+            if (moved != slides) failures.Add(level + (card ? "" : " without a graphics card") + (seen ? "" : " with nobody looking") + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
         }
         App.SetSetting(Motion.LevelSetting, "");
         Motion.Apply();

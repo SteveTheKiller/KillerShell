@@ -880,6 +880,7 @@ namespace KillerShell.Tools
         {
             if (!_countersAvailable) return;
             _cadence.Mark(MotionNow());   // PerformanceMonitorMotion.cs - every reading below blends from here
+            LookIfSeen();                 // or lands at once while nobody can see it
 
             foreach (var tile in _tiles)
             {
