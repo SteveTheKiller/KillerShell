@@ -276,9 +276,15 @@ namespace KillerShell.Shell
         {
             // Only the main window writes the session: never demo mode, an administrator window,
             // a task window or a Ctrl+N or torn-out window (StartupPaths.cs KeepsNoSession). Held
-            // here rather than at each caller, so closing and Install/Update agree.
-            if (DemoMode || KeepsNoSessionHere) return;
+            // here rather than at each caller, so closing and Install/Update agree. An install that Windows
+            // refused lets this window go on, so it asks for the tabs again (Services/SessionOwner.cs).
+            if (DemoMode || KeepsNoSessionHere || !SessionOwner.Mine.Take(0)) return;
+            try { SaveTabs(); }
+            finally { SessionOwner.Mine.Release(); }   // the next window may have them now
+        }
 
+        private void SaveTabs()
+        {
             // Opt-out model: tabs are remembered UNLESS the user ticked "Close my
             // open tabs" (RememberTabs == "0"). Unset means remember.
             if (Services.ThemeManager.GetSetting("RememberTabs") == "0")

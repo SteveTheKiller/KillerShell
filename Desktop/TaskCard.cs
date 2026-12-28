@@ -23,7 +23,8 @@ namespace KillerShell.Desktop
 
             CardTile Tile(int glyph, string key, bool enabled, Action run)
                 => new(char.ConvertFromUtf32(glyph), Shell.MainWindow.LocStatic(key), null, run) { Enabled = enabled };
-            var open = Tile(0xE78B, group.Windows.Count == 0 ? "Str_Btn_Open" : "Str_Sys_NewWindow", group.App.Known, () => { opened.HandOn(); Start(group.App); });
+            var open = Tile(0xE78B, group.Windows.Count == 0 ? "Str_Btn_Open" : "Str_Sys_NewWindow", group.App.Known,
+                () => { opened.HandOn(); if (group.Windows.Count > 0 && AnotherWindow(group.App) is { } own) TryStart(own.File, arguments: own.Arguments); else Start(group.App); });
             // Only a pin has a button without a window.
             bool pinned = group.Windows.Count == 0 || TaskPins.Load(App.GetSetting(TaskPins.Setting)).Any(pin => pin.Id == group.App.Id);
             var pin = Tile(pinned ? 0xE77A : 0xE718, pinned ? "Str_Taskbar_Unpin" : "Str_Taskbar_Pin", group.App.Known,
@@ -64,6 +65,12 @@ namespace KillerShell.Desktop
         /// <summary>Starts a program the way the Start menu does, or from its file when it isn't there.</summary>
         internal static void Start(TaskApp app) => DeskCommands.OffTheBeat(() => WaysToStart(app).Any(way => TryStart(way)));
 
+        /// <summary>How to get one more window of KillerShell itself, or null for any other program. Its file alone brings the
+        /// open window forward (Services/TrayWake.cs).</summary>
+        internal static (string File, string Arguments)? AnotherWindow(TaskApp app)
+            => string.Equals(System.IO.Path.GetFileName(app.Path), System.IO.Path.GetFileName(typeof(App).Assembly.Location), StringComparison.OrdinalIgnoreCase)
+                ? (app.Path, "--new-window") : null;
+
         /// <summary>What to start for a pin, the first one that works. Nothing for a connection's, which BarConnections opens by its
         /// number: its path is only there for the icon.</summary>
         internal static IReadOnlyList<string> WaysToStart(TaskApp app)
@@ -75,11 +82,11 @@ namespace KillerShell.Desktop
         /// <summary>Windows asks before it starts one, and no is an answer.</summary>
         internal static void StartAsAdministrator(string file) => DeskCommands.OffTheBeat(() => TryStart(file, "runas"));
 
-        private static bool TryStart(string what, string verb = "")
+        private static bool TryStart(string what, string verb = "", string arguments = "")
         {
             try
             {
-                using var started = Process.Start(new ProcessStartInfo(what) { UseShellExecute = true, ErrorDialog = false, Verb = verb,
+                using var started = Process.Start(new ProcessStartInfo(what, arguments) { UseShellExecute = true, ErrorDialog = false, Verb = verb,
                     WorkingDirectory = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile) });
                 return true;
             }

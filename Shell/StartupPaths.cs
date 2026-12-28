@@ -141,7 +141,14 @@ namespace KillerShell.Shell
         /// Whether this window leaves the remembered session alone: it never writes its tabs back
         /// and skips the quit prompt that offers to keep them.
         /// </summary>
-        internal bool KeepsNoSessionHere => KeepsNoSession(System.Environment.GetCommandLineArgs(), IsElevated, IsTaskWindow);
+        internal bool KeepsNoSessionHere => !_hasSession && !DemoMode;
+
+        /// <summary>Asked once, before the first tab: does this window have the remembered tabs?</summary>
+        private readonly bool _hasSession;
+
+        /// <param name="take">Whether no other KillerShell has them (Services/SessionOwner.cs).</param>
+        internal static bool TakesSession(string[] args, bool elevated, bool taskWindow, bool demo, System.Func<bool> take)
+            => !demo && !KeepsNoSession(args, elevated, taskWindow) && take();
 
         /// <remarks>
         /// --new-window marks a Ctrl+N window and a torn-out tab. They start without restoring the

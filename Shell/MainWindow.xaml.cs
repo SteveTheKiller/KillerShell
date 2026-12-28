@@ -145,9 +145,8 @@ namespace KillerShell.Shell
 
             // A window opened with Ctrl+N is a NEW window, not a resumed session. It runs as its
             // own process (NewWindow.cs), so without this it read the same saved tab list the
-            // first window did and came up carrying every tab from last time.
-            bool freshWindow = Array.Exists(Environment.GetCommandLineArgs(),
-                a => string.Equals(a, "--new-window", StringComparison.OrdinalIgnoreCase));
+            // first window did and came up carrying every tab from last time. The same goes for any other
+            // window that starts while one has those tabs (Services/SessionOwner.cs).
 
             // An ELEVATED window does not restore the session either. It already refuses to SAVE
             // it (see Closing, below: both instances share one settings store, and an admin
@@ -156,7 +155,9 @@ namespace KillerShell.Shell
             // --processes / --shell, never --new-window, so freshWindow was false and the admin
             // window came up carrying every tab from the ordinary one.
             // Nor does the window of a handed-off console program (ConsoleHandoff.cs).
-            if (DemoMode || freshWindow || IsElevated || IsConsoleWindow || !TryRestoreTabs())
+            _hasSession = TakesSession(Environment.GetCommandLineArgs(), IsElevated, IsTaskWindow, DemoMode,
+                () => Services.SessionOwner.Mine.Take(Services.SessionOwner.ClosingTime));
+            if (!_hasSession || !TryRestoreTabs())
                 ActivateTab(CreateTab());   // Session.cs / Tabs.cs
 
             // Restore the saved app-wide accessibility size (AppScale.cs). After the tabs so
