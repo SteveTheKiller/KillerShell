@@ -69,15 +69,20 @@ namespace KillerShell.Services
             IntPtr self = GetCurrentProcess();
             int state = 0;   // 1: it has drawn. 2: it took too long.
 
-            var done = new ManualResetEvent(false);
+            using var done = new ManualResetEvent(false);
             using var ready = new CountdownEvent(2);
-            void Watch(int limit, Action late) => new Thread(() =>
+            Thread Watch(int limit, Action late)
             {
-                ready.Signal();
-                if (!done.WaitOne(limit)) late();
-            }) { IsBackground = true, Name = "First drawing" }.Start();
+                var thread = new Thread(() =>
+                {
+                    ready.Signal();
+                    if (!done.WaitOne(limit)) late();
+                }) { IsBackground = true, Name = "First drawing" };
+                thread.Start();
+                return thread;
+            }
 
-            Watch(milliseconds, () =>
+            var first = Watch(milliseconds, () =>
             {
                 if (Interlocked.CompareExchange(ref state, 2, 0) != 0) return;
                 if (program != null)
@@ -88,15 +93,17 @@ namespace KillerShell.Services
                 TerminateProcess(self, endCode);
             });
             // Starting a program can wait for the loader lock too. This process ends either way.
-            Watch(milliseconds + Grace, () => { if (Volatile.Read(ref state) == 2) TerminateProcess(self, endCode); });
+            var second = Watch(milliseconds + Grace, () => { if (Volatile.Read(ref state) == 2) TerminateProcess(self, endCode); });
             ready.Wait();
 
             try { draw(); }
             finally
             {
                 bool inTime = Interlocked.CompareExchange(ref state, 1, 0) == 0;
-                if (inTime) done.Set();
-                else Thread.Sleep(Timeout.Infinite);   // the next one is already on its way, and this one is ending
+                if (!inTime) Thread.Sleep(Timeout.Infinite);   // the next one is already on its way, and this one is ending
+                done.Set();
+                first.Join();
+                second.Join();
             }
         }
 
