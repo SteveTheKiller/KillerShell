@@ -85,7 +85,7 @@ public static class SettingsWindowScenario
         }
 
         dialog.Close();
-        Assert.Null(MainWindow.PcSettingsWindow);
+        ShellWindowFixture.PumpUntil(() => MainWindow.PcSettingsWindow == null);   // it fades out first
         // From nothing, straight to a Windows page.
         window.OpenPcSettings("mouse");
         dialog = MainWindow.PcSettingsWindow!;

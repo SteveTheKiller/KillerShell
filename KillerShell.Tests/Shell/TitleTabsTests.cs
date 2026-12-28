@@ -192,7 +192,8 @@ public static class TitleTabsScenario
     private static void Check(MainWindow window, params FilePane[] panes)
     {
         Assert.True(window.TabsInTitleBar);
-        var bar = Place(window, (FrameworkElement)((FrameworkElement)window.FindName("CaptionPanel")).Parent);
+        // The whole row: 98SE's tabs run on past the bar with their feet, over the page's edge.
+        var bar = Place(window, (FrameworkElement)window.FindName("TitleBarGrid"));
         var logo = Place(window, (FrameworkElement)window.FindName("TitleLogoPanel"));
         var caption = Place(window, (FrameworkElement)window.FindName("CaptionPanel"));
         foreach (var pane in panes)

@@ -63,14 +63,16 @@ public static class RetroLastTabEdgeScenario
             if (lastIsActive != ReferenceEquals(pane.Active, last)) continue;
 
             var cp = (FrameworkElement)pane.TabStrip.ItemContainerGenerator.ContainerFromItem(last);
-            Rect tab = cp.TransformToAncestor(pane).TransformBounds(new Rect(cp.RenderSize));
-            Rect strip = scroll.TransformToAncestor(pane).TransformBounds(new Rect(scroll.RenderSize));
-            if (tab.Right < strip.Right - 3) continue;
+            // Measured and drawn in the window, whose pixels the tabs stand on once they are drawn larger.
+            var all = (FrameworkElement)window.Content;
+            Rect tab = cp.TransformToAncestor(all).TransformBounds(new Rect(cp.RenderSize));
+            Rect strip = scroll.TransformToAncestor(all).TransformBounds(new Rect(scroll.RenderSize));
+            if (tab.Right < strip.Right - (3 + visible.Count) * scale) continue;   // whole pixels leave up to one free for each tab
             filled++;
 
-            int w = (int)Math.Ceiling(pane.ActualWidth), h = (int)Math.Ceiling(pane.ActualHeight);
+            int w = (int)Math.Ceiling(all.ActualWidth), h = (int)Math.Ceiling(all.ActualHeight);
             var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-            bitmap.Render(pane);
+            bitmap.Render(all);
             var px = new byte[w * h * 4];
             bitmap.CopyPixels(px, w * 4, 0);
 
