@@ -87,7 +87,7 @@ public static class RailAutohideScenario
             // Off until somebody turns it on.
             it.Window.ToggleTreePanel(); it.Settle(900);
             Assert.True(it.Shown);
-            Assert.Equal(24, Room(), 1);
+            Assert.Equal(32, Room(), 1);
             Rect usual = it.Panes;
 
             Assert.Null(it.Settings.TryGetValue(MainWindow.RailAutohideSetting, out var before) ? before : null);
@@ -102,8 +102,8 @@ public static class RailAutohideScenario
 
             it.Mouse = new Point(left ? 2 : it.Width - 2, 300); it.Settle(900);
             Assert.True(it.Shown, "resting at the edge didn't bring the rail");
-            Assert.Equal(left ? 0 : it.Width - 24, it.Rail.Left, 1);
-            Assert.Equal(24, it.Rail.Width, 1);
+            Assert.Equal(left ? 0 : it.Width - 32, it.Rail.Left, 1);
+            Assert.Equal(32, it.Rail.Width, 1);
             Assert.Equal(folded, it.Panes);
             it.Mouse = null; it.Settle(1300);
             Assert.False(it.Shown, "the rail stayed after the mouse left");
@@ -118,7 +118,7 @@ public static class RailAutohideScenario
             // In compact mode the rail stands in for the title bar, so it always stays.
             it.Window.SetCompactMode(true, animate: false); it.Settle(1200);
             Assert.True(it.Shown, "compact mode has no rail");
-            Assert.Equal(24, Room(), 1);
+            Assert.Equal(32, Room(), 1);
             it.Window.SetCompactMode(false, animate: false); it.Settle(1200);
             Assert.False(it.Shown);
             Assert.Equal(folded, it.Panes);
@@ -129,7 +129,7 @@ public static class RailAutohideScenario
             Assert.Equal(left ? it.Width - it.Panes.Right : it.Panes.Left, Room(), 1);
             it.Mouse = new Point(left ? 2 : it.Width - 2, 300); it.Settle(900);
             Assert.True(it.Shown, "98SE's rail doesn't come");
-            Assert.Equal(20, it.Rail.Width, 1);
+            Assert.Equal(28, it.Rail.Width, 1);
             it.Mouse = null;
             ThemeManager.Apply(Theme.Dark); it.Settle(1300);
             Assert.False(it.Shown);

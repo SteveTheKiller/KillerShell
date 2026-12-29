@@ -127,7 +127,7 @@ namespace KillerShell.Shell
             // 98SE's title bar is the accent itself, where every button is a raised one.
             bool raised = inCaption && FlatChrome;
             DressStripButton(pane.NewTabBtn, raised, "PaneViewButton");
-            DressStripButton(pane.TabOverflowBtn, raised, "RailButton");
+            DressStripButton(pane.TabOverflowBtn, raised, "SmallGlyphButton");
         }
 
         private static void DressStripButton(Button button, bool raised, string plain)

@@ -566,8 +566,8 @@ namespace KillerShell.Services
             SetIfAbsent("ThemeCommandRowPadding", new Thickness(14, 5, 6, 5));
             SetIfAbsent("ThemeFlyoutInnerMargin", new Thickness(15, 7, 5, 7));
             SetIfAbsent("AccentStripDotMargin", new Thickness(0, 0, 0, 8));
-            // The icon rail column. 98SE narrows it to hug the 20px rail buttons.
-            SetIfAbsent("RailColumnWidth", new GridLength(24));
+            // The icon rail column. 98SE narrows it to hug the 28px rail buttons.
+            SetIfAbsent("RailColumnWidth", new GridLength(32));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
             // the way a Win98 message box does.
             // 16 all round (24 and 18 until KillerPDF 1.9.7; 8 crowded the text and buttons against the edge).

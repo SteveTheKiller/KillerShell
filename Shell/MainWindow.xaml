@@ -752,14 +752,14 @@
                      separate rail icon; the search panel on the far right is not this
                      chevron's business and has its own toggle below. -->
                 <Button x:Name="SidebarToggleBtn" Style="{StaticResource RailButton}"
-                        Content="&#xE76B;" FontSize="16"
+                        Content="&#xE76B;"
                         VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,10,0,0"
                         ToolTip="{DynamicResource Str_TT_CollapseSidebar}" Click="TreePanel_Click"/>
                 <StackPanel x:Name="RailBottom" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,6">
                     <!-- E734 (star): the saved-locations slide-up under the tree
                          (Bookmarks.cs). Accents while open, like the search toggle. -->
                     <Button x:Name="BookmarksBtn" Style="{StaticResource RailButton}" Content="&#xE734;"
-                            FontSize="12" Margin="0,0,0,10" Click="BookmarksBtn_Click"
+                            Margin="0,0,0,10" Click="BookmarksBtn_Click"
                             ToolTip="{DynamicResource Str_TT_Bookmarks}"/>
                     <!-- E7C3 (an empty page): a blank document in a new tab in the FOCUSED pane. The
                          pencil an editor tab carries means editing what is there. No shortcut of
@@ -768,7 +768,7 @@
                          is written to disk until the first save asks where it goes. -->
                     <!-- Right-click: the editor rail card (EditorTabs.cs FillEditorRailCard). -->
                     <Button x:Name="NewDocRailBtn" Style="{StaticResource RailButton}" Content="&#xE7C3;"
-                            FontSize="12" Margin="0,0,0,10" Click="NewDoc_Click" ContextMenuOpening="EditorRail_Opening"
+                            Margin="0,0,0,10" Click="NewDoc_Click" ContextMenuOpening="EditorRail_Opening"
                             ToolTip="{DynamicResource Str_TT_NewDoc}">
                         <Button.ContextMenu>
                             <ContextMenu Style="{StaticResource CardMenu}"/>
@@ -780,7 +780,7 @@
                          profile list and the profile manager, built as it opens so a shell
                          installed mid-session shows up. -->
                     <Button x:Name="TerminalRailBtn" Style="{StaticResource RailButton}" Content="&#xE756;"
-                            FontSize="12" Margin="0,0,0,10" Click="TerminalRail_Click" ContextMenuOpening="TerminalRail_Opening"
+                            Margin="0,0,0,10" Click="TerminalRail_Click" ContextMenuOpening="TerminalRail_Opening"
                             ToolTip="{DynamicResource Str_TT_Terminal}">
                         <Button.ContextMenu>
                             <ContextMenu Style="{StaticResource CardMenu}"/>
@@ -788,7 +788,7 @@
                     </Button>
                     <!-- System tools share one rail button; right-click offers elevated actions. -->
                     <Button x:Name="SystemToolsRailBtn" Style="{StaticResource RailButton}" Content="&#xE90F;"
-                            FontSize="12" Margin="0,0,0,10" Click="SystemToolsRail_Click"
+                            Margin="0,0,0,10" Click="SystemToolsRail_Click"
                             ToolTip="{DynamicResource Str_TT_SystemTools}" ContextMenuOpening="SystemToolsAdmin_Opening">
                         <!-- Two tile cards, like the app's other menus, built as each opens (SystemTools.cs
                              FillSystemToolsCard): the click card holds all the tools, the right-click
@@ -804,7 +804,7 @@
                          the globe, which is where KillerNotes and KillerScan put it - the rail
                          order is family furniture, so it has to match. -->
                     <Button Style="{StaticResource RailButton}" Content="?"
-                            FontFamily="Consolas" FontSize="18" Margin="0,0,0,10"
+                            FontFamily="Consolas" FontSize="22" Margin="0,0,0,10"
                             Click="Shortcuts_Click">
                         <!-- Str_Help_Shortcuts is also the card's heading, so F1 is appended here. -->
                         <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Help_Shortcuts}"/><Run Text="  (F1)"/></TextBlock></Button.ToolTip>
@@ -1424,11 +1424,6 @@
                 <ColumnDefinition Width="*"/>
                 <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <!-- 10.5 left, not the 16 the rest of the family uses: the status dot is the first
-                 thing in this row and it should sit on the same vertical line as the icon rail
-                 above it (RailCol, 24 wide, so its icons center at 12). The dot is 3 wide, so
-                 the row starts at 12 - 1.5. Everything after it moves with it, which is the
-                 "tiny bit left" this is for. -->
             <!-- The status line's own SUNKEN CELL, matching the version cell on the right. This
                  is the half KillerShell was missing: it had the version block in a cell and the
                  status line loose on the strip, then a bevel round the whole strip to make up for
