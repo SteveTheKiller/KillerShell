@@ -45,6 +45,10 @@ namespace KillerShell.Services
             return now.Exists && now.Length == Size && now.LastWriteTimeUtc == TimeUtc;
         }
 
+        /// <summary>False when both paths lead to one file, as a short name or a dot at the end can, and when Windows can't tell.</summary>
+        internal static bool AreDifferentFiles(string one, string other) =>
+            Identify(one) is { } first && Identify(other) is { } second && first != second;
+
         private static FileIdentity? Identify(string path)
         {
             const uint readAttributes = 0x80;

@@ -198,6 +198,93 @@ namespace KillerShell.Tests.Services
             Assert.Equal(emptied, Assert.Single(undone.Failed).Path);
         }
 
+        private RenameOver.Outcome Rename(string path, string name, bool agree = true, bool forGood = false, Action<string, string>? move = null)
+            => RenameOver.Give(path, name, (file, gone) => { _asked.Add((Path.GetFileName(file), gone)); return agree; }, _bin, _bin.Recycle, _ => forGood, move);
+
+        private readonly List<(string Name, bool ForGood)> _asked = [];
+
+        [Fact]
+        public void ARenameCanReplaceTheFileThatHasTheNameAndOneUndoBringsBothBack()
+        {
+            string newer = Write(_from, "KillerShot (2).exe", "new"), older = Write(_from, "KillerShot.exe", "old");
+
+            var done = Rename(newer, "KillerShot.exe");
+
+            Assert.Equal((older, null), (done.Renamed, done.Reason));
+            Assert.Equal([("KillerShot.exe", false)], _asked);
+            Assert.Equal(["new"], AllText(_from));
+            Assert.Equal([older], _bin.Recycled);
+
+            var stack = new UndoStack();
+            stack.Push(UndoKind.Rename, done.Changes);
+            var step = stack.Take()!;
+            var undone = Undo(step.Kind, step.Changes);
+            Assert.Empty(undone.Failed);
+            Assert.Equal(("new", "old"), (File.ReadAllText(newer), File.ReadAllText(older)));
+            Assert.Null(stack.Next);
+
+            Assert.Empty(Undo(UndoKind.Rename, undone.Reverse).Failed);   // and again
+            Assert.Equal(["new"], AllText(_from));
+        }
+
+        [Fact]
+        public void CancelLeavesBothFilesAlone()
+        {
+            string newer = Write(_from, "b.txt", "new"), older = Write(_from, "a.txt", "old");
+            var done = Rename(newer, "a.txt", agree: false);
+            Assert.Null(done.Renamed);
+            Assert.Null(done.Reason);
+            Assert.Empty(done.Changes);
+            Assert.Equal(("new", "old"), (File.ReadAllText(newer), File.ReadAllText(older)));
+        }
+
+        [Fact]
+        public void WithoutARecycleBinTheQuestionSaysSoAndThereIsNothingToUndo()
+        {
+            string newer = Write(_from, "b.txt", "new"), older = Write(_from, "a.txt", "old");
+            File.SetAttributes(older, FileAttributes.ReadOnly);
+            var done = Rename(newer, "a.txt", forGood: true);
+            Assert.Equal([("a.txt", true)], _asked);
+            Assert.Equal(older, done.Renamed);
+            Assert.Equal(["new"], AllText(_from));
+            Assert.Empty(_bin.Recycled);
+            var stack = new UndoStack();
+            stack.Push(UndoKind.Rename, done.Changes);
+            Assert.Null(stack.Next);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TheOldFileComesBackWhenTheRenameFails(bool forGood)
+        {
+            string newer = Write(_from, "b.txt", "new"), older = Write(_from, "a.txt", "old");
+            var done = Rename(newer, "a.txt", forGood: forGood, move: (_, _) => throw new IOException("in use"));
+            Assert.Equal((null, "in use"), (done.Renamed, done.Reason));
+            Assert.Empty(done.Changes);
+            Assert.Equal(("new", "old"), (File.ReadAllText(newer), File.ReadAllText(older)));
+            Assert.Equal(2, Directory.GetFileSystemEntries(_from).Length);
+        }
+
+        [Fact]
+        public void OnlyAnotherFileIsEverReplaced()
+        {
+            string file = Write(_from, "a.txt", "a"), folder = Folder(@"from\album"), other = Folder(@"from\songs");
+            Write(_from, "b.txt", "b");
+            Assert.Equal("already exists", Rename(file, "album").Reason);
+            Assert.Equal("already exists", Rename(folder, "songs").Reason);
+            Assert.Equal("already exists", Rename(folder, "b.txt").Reason);
+            Assert.Equal("already exists", Rename(file, "a.txt.").Reason);   // Windows drops the dot, so that is the file itself
+            Assert.Empty(_asked);
+            Assert.Equal("a", File.ReadAllText(file));
+
+            var free = Rename(file, "c.txt");
+            Assert.Equal(Path.Combine(_from, "c.txt"), free.Renamed);
+            Assert.Equal(ChangeKind.Moved, Assert.Single(free.Changes).Kind);
+            Assert.Empty(Rename(other, "songs").Changes);   // nothing changed
+            Assert.Empty(_asked);
+        }
+
         [Fact]
         public void StoppingHalfwayKeepsTheRestForLater()
         {

@@ -240,8 +240,8 @@ namespace KillerShell.Desktop
         {
             if (icons.Count(icon => icon.IsFile) > 1) { RenameSeveral(desk, icons); return; }
             if (icons.FirstOrDefault(icon => icon.IsFile)?.Item.Path is not { } path) return;
-            if (AskForName(desk, path) is { } renamed && !string.Equals(path, renamed, StringComparison.Ordinal))
-                MainWindow.Undoable.Push(UndoKind.Rename, [FileChange.Moved(path, renamed, Directory.Exists(renamed))]);
+            AskForName(desk, path, out var changes);
+            MainWindow.Undoable.Push(UndoKind.Rename, changes);
         }
 
         private static void RenameSeveral(DeskWindow desk, IReadOnlyList<DeskIcon> icons)
@@ -259,13 +259,21 @@ namespace KillerShell.Desktop
             else Report(desk, result);
         }
 
-        private static string? AskForName(DeskWindow desk, string path)
+        private static string? AskForName(DeskWindow desk, string path, out IReadOnlyList<FileChange> changes)
         {
+            changes = [];
             var dialog = new RenameDialog(Path.GetFileName(path)) { Owner = desk };
             Ask(() => dialog.ShowDialog());
             if (!dialog.Confirmed) return null;
-            if (FileOps.Rename(path, dialog.NewName) is { } reason) { Say(desk, string.Format(Text("Str_Status_RenameFailed"), MainWindow.LocReason(reason)), ""); return null; }
-            string renamed = Path.Combine(Path.GetDirectoryName(path)!, dialog.NewName);
+            var done = RenameOver.Give(path, dialog.NewName, (file, forGood) =>
+            {
+                bool agreed = false;
+                Ask(() => agreed = MainWindow.MayReplace(desk, file, forGood));
+                return agreed;
+            }, MainWindow.Bin, MainWindow.RecycleQuietly);
+            changes = done.Changes;
+            if (done.Reason != null) Say(desk, string.Format(Text("Str_Status_RenameFailed"), MainWindow.LocReason(done.Reason)), "");
+            if (done.Renamed is not { } renamed) return null;
             Nicknames.Move(path, renamed);
             Desks.Renamed(path, renamed);
             Desks.Pick(renamed);
@@ -279,7 +287,7 @@ namespace KillerShell.Desktop
             if (spot != null) Desks.Land([made], spot, desk.Area(Desks.IconSize));
             Desks.Pick(made);
             Desks.Ask();
-            MainWindow.Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(desk, made) ?? made)]);   // making and naming it is one thing to undo
+            MainWindow.Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(desk, made, out _) ?? made)]);   // making and naming it is one thing to undo
         }
 
         internal static void NewFile(DeskWindow desk, NewFileType type, DeskSpot? spot)

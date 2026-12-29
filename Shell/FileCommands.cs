@@ -292,7 +292,7 @@ namespace KillerShell.Shell
             // Straight into a rename, the way Explorer does - a folder called "New folder" is
             // never what anyone wanted, it is just the fastest way to get to naming one. Making it and
             // naming it is one thing to undo.
-            Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(made) ?? made)]);
+            Undoable.Push(UndoKind.NewFolder, [FileChange.Made("", AskForName(made, out _) ?? made)]);
         }
 
         internal void RenameSelection()
@@ -339,26 +339,37 @@ namespace KillerShell.Shell
 
         private void RenamePath(string path)
         {
-            if (AskForName(path) is { } renamed && !string.Equals(path, renamed, StringComparison.Ordinal))
-                Undoable.Push(UndoKind.Rename, [FileChange.Moved(path, renamed, Directory.Exists(renamed))]);
+            AskForName(path, out var changes);
+            Undoable.Push(UndoKind.Rename, changes);
         }
 
         /// <summary>Asks for a new name and gives it. Returns the new path, or null when nothing was renamed.</summary>
-        private string? AskForName(string path)
+        private string? AskForName(string path, out IReadOnlyList<FileChange> changes)
         {
+            changes = [];
             var dlg = new RenameDialog(Path.GetFileName(path)) { Owner = this };
             dlg.ShowDialog();
             if (!dlg.Confirmed) return null;
 
-            string? err = FileOps.Rename(path, dlg.NewName);
-            if (err != null) { SetTabStatusKey(_active, "Str_Status_RenameFailed", LocReason(err)); return null; }
-
-            // A nickname follows its item to the new name (Services/Nicknames.cs).
-            string renamed = Path.Combine(Path.GetDirectoryName(path.TrimEnd('\\')) ?? "", dlg.NewName);
-            Services.Nicknames.Move(path, renamed);
-            _ = RefreshAfterFileOp();
-            return renamed;
+            var done = RenameOver.Give(path, dlg.NewName, (file, forGood) => MayReplace(this, file, forGood), Bin, RecycleQuietly);
+            changes = done.Changes;
+            if (done.Reason != null) SetTabStatusKey(_active, "Str_Status_RenameFailed", LocReason(done.Reason));
+            if (done.Renamed != null) Services.Nicknames.Move(path, done.Renamed);   // a nickname follows its item to the new name
+            if (done.Renamed != null || changes.Count > 0) _ = RefreshAfterFileOp();
+            return done.Renamed;
         }
+
+        /// <summary>Asks before a rename replaces the file that has the name. Enter keeps that file, as in the file picker.</summary>
+        internal static bool MayReplace(Window owner, string file, bool forGood)
+        {
+            var dialog = new ConfirmDialog(string.Format(LocStatic("Str_Dlg_OverwriteMsg"), Services.VisibleName.Escape(Path.GetFileName(file))),
+                forGood ? string.Format(LocStatic("Str_Dlg_DeleteMsg"), "1") : "", LocStatic("Str_Btn_Replace")) { Owner = owner };
+            dialog.DefaultToCancel();
+            dialog.ShowDialog();
+            return dialog.Confirmed;
+        }
+
+        internal static FileOpResult RecycleQuietly(IReadOnlyList<string> paths) => ShellOperation.OnShellThread(() => FileOps.Recycle(paths));
 
         // ── Shared plumbing ──────────────────────────────────────
 
