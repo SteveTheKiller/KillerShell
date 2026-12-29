@@ -316,6 +316,13 @@ namespace KillerShell.Cli
             }
             var query = new EventLogQuery(log, PathType.LogName, queryText) { ReverseDirection = true };
             using var reader = OpenEvents(query, log);
+            Console.WriteLine(EventList(log, reader.ReadEvent, filter, limit));
+            return 0;
+        }
+
+        /// <param name="next">The log's next entry, newest first, or null after the last one.</param>
+        internal static string EventList(string log, Func<EventRecord?> next, string? filter, int limit)
+        {
             var output = new StringBuilder("{\"log\":").Append(JsonString(log)).Append(",\"events\":[");
             int count = 0;
             int scanned = 0;
@@ -323,28 +330,47 @@ namespace KillerShell.Cli
             bool more = false;
             while (scanned < MaximumEventScan)
             {
-                using EventRecord record = reader.ReadEvent();
+                using EventRecord? record = next();
                 if (record == null) break;
                 scanned++;
-                string message;
-                try { message = record.FormatDescription() ?? string.Empty; } catch { message = string.Empty; }
-                if (filter != null && !(Contains(record.ProviderName, filter) || Contains(message, filter)
-                    || record.Id.ToString(CultureInfo.InvariantCulture).Equals(filter, StringComparison.Ordinal)))
+                // An entry of a program that is gone can't be asked for its words, and one entry must not stop the list.
+                string message = Read(record.FormatDescription) ?? string.Empty, provider = Read(() => record.ProviderName) ?? string.Empty;
+                string id = Read(() => (int?)record.Id).GetValueOrDefault().ToString(CultureInfo.InvariantCulture);
+                if (filter != null && !(Contains(provider, filter) || Contains(message, filter) || id.Equals(filter, StringComparison.Ordinal)))
                     continue;
                 if (count == limit) { more = true; break; }
                 if (count > 0) output.Append(',');
-                output.Append("{\"id\":").Append(record.Id.ToString(CultureInfo.InvariantCulture));
-                output.Append(",\"level\":").Append(JsonString(record.LevelDisplayName ?? string.Empty));
-                output.Append(",\"provider\":").Append(JsonString(record.ProviderName ?? string.Empty));
-                output.Append(",\"timeUtc\":").Append(record.TimeCreated.HasValue ? JsonString(record.TimeCreated.Value.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture)) : "null");
+                var time = Read(() => record.TimeCreated);
+                output.Append("{\"id\":").Append(id);
+                output.Append(",\"level\":").Append(JsonString(Read(() => record.LevelDisplayName) is { Length: > 0 } level ? level : LevelName(Read(() => record.Level))));
+                output.Append(",\"provider\":").Append(JsonString(provider));
+                output.Append(",\"timeUtc\":").Append(time.HasValue ? JsonString(time.Value.ToUniversalTime().ToString("O", CultureInfo.InvariantCulture)) : "null");
                 output.Append(",\"message\":").Append(JsonString(message.Length <= 2000 ? message : message[..2000])).Append('}');
                 count++;
             }
             output.Append("],\"limitReached\":").Append(more ? "true" : "false");
             output.Append(",\"scanLimitReached\":").Append(!more && scanned >= MaximumEventScan ? "true" : "false").Append('}');
-            Console.WriteLine(output.ToString());
-            return 0;
+            return output.ToString();
         }
+
+        /// <summary>One thing an entry says, or null when Windows can't tell.</summary>
+        private static T? Read<T>(Func<T?> what)
+        {
+            try { return what(); }
+            catch { return default; }   // whatever is wrong with it, the entries after it are still wanted
+        }
+
+        /// <summary>A level by its number, for an entry whose program can't name it. Level 0 counts as Information, as in <see cref="EventLevelQuery"/>.</summary>
+        private static string LevelName(byte? level) => level switch
+        {
+            null => string.Empty,
+            1 => "Critical",
+            2 => "Error",
+            3 => "Warning",
+            0 or 4 => "Information",
+            5 => "Verbose",
+            _ => level.Value.ToString(CultureInfo.InvariantCulture),
+        };
 
         private static EventLogReader OpenEvents(EventLogQuery query, string log)
         {
