@@ -244,25 +244,28 @@ public static class BarIconScenario
             // The previews over that button tell which of its windows it is.
             ThemeManager.Apply(Theme.Dark);
             Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-            ShellWindowFixture.PumpUntil(() => Application.Current.Windows.OfType<TaskPreviews>().Any(p => p.IsUp));
-            var previews = Application.Current.Windows.OfType<TaskPreviews>().Single();
+            PreviewSurface? Up() => Application.Current.Windows.OfType<PreviewSurface>().SingleOrDefault(surface => surface.IsUp);
+            bool Seen() => Up() is { } up && !DesktopNative.IsCloaked(up.Handle);
+            bool Gone() => Application.Current.Windows.OfType<PreviewSurface>().All(surface => !surface.IsUp && DesktopNative.IsCloaked(surface.Handle));
+            void Dismiss() => Inside<TaskStrip>(bar).Single().ClosePreviews();
+            ShellWindowFixture.PumpUntil(Seen);
             BarTrayScenario.Pump(600);
-            Assert.Equal([false, true], Inside<System.Windows.Controls.Button>(previews).Where(b => b.Content is System.Windows.Controls.StackPanel).Select(EscalatedMark.GetIsOn));
-            BarTrayScenario.Save((FrameworkElement)previews.Content, "previews-escalated");
+            Assert.Equal([false, true], Up()!.Box.Cells.Select(EscalatedMark.GetIsOn));
+            BarTrayScenario.Save((FrameworkElement)Up()!.Content, "previews-escalated");
 
             // Once closed there is nothing left to see, even when the bar makes way for a full screen app and comes back.
-            var place = DesktopNative.BoundsOf(HandleOf(previews));
-            previews.Dismiss();
-            Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The previews are still in sight after closing.");
+            var place = Up()!.Area;
+            Dismiss();
+            ShellWindowFixture.PumpUntil(Gone, diagnostic: () => "The previews are still in sight after closing.");
             for (int i = 0; i < 3; i++)   // a screenshot, a remote desktop, another screenshot
             {
                 bar.OutOfSight(true);
                 BarTrayScenario.Pump(200);
                 bar.OutOfSight(false);
                 Assert.False(DesktopNative.IsCloaked(HandleOf(bar)), "The bar didn't come back.");
-                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The closed previews came back with the bar.");
+                Assert.True(Gone(), "The closed previews came back with the bar.");
                 BarTrayScenario.Pump(300);
-                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The closed previews came back after the bar.");
+                Assert.True(Gone(), "The closed previews came back after the bar.");
             }
 
             // Another window in front, with the pointer nowhere near the bar, opens nothing.
@@ -272,24 +275,24 @@ public static class BarIconScenario
                 window.Activate();
                 bar.StayOnTop();
                 BarTrayScenario.Pump(700);
-                Assert.False(previews.IsUp, "The previews opened because another window came to the front.");
-                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The previews are in sight because another window came to the front.");
+                Assert.True(Gone(), "The previews are in sight because another window came to the front.");
             }
 
             // Ones opened without the pointer close when another window comes to the front.
             Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-            ShellWindowFixture.PumpUntil(() => previews.IsUp);
+            ShellWindowFixture.PumpUntil(Seen);
             second.Activate();
-            ShellWindowFixture.PumpUntil(() => !previews.IsUp && DesktopNative.IsCloaked(HandleOf(previews)), diagnostic: () => "The previews stay after another window came to the front.");
+            ShellWindowFixture.PumpUntil(Gone, diagnostic: () => "The previews stay after another window came to the front.");
             Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-            ShellWindowFixture.PumpUntil(() => previews.IsUp && !DesktopNative.IsCloaked(HandleOf(previews)));
-            Assert.Equal(place, DesktopNative.BoundsOf(HandleOf(previews)));
+            ShellWindowFixture.PumpUntil(Seen);
+            Assert.Equal(place, Up()!.Area);
 
-            // Whatever else brings the closed box back, the bar's own look every other second puts it away.
-            previews.Dismiss();
-            DesktopNative.Cloak(HandleOf(previews), false);
+            // Whatever else brings a closed one back, the bar's own look every other second puts it away.
+            Dismiss();
+            ShellWindowFixture.PumpUntil(Gone);
+            DesktopNative.Cloak(Application.Current.Windows.OfType<PreviewSurface>().First().Handle, false);
             bar.StayOnTop();
-            Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "A closed box that came back stays there.");
+            Assert.True(Gone(), "A closed one that came back stays there.");
 
             // Open ones go along when the bar makes way, and close once the pointer is on neither, also when Windows doesn't
             // say that it left.
@@ -297,35 +300,35 @@ public static class BarIconScenario
             void Opens()
             {
                 Point(Button());
-                ShellWindowFixture.PumpUntil(() => previews.IsUp && !DesktopNative.IsCloaked(HandleOf(previews)), diagnostic: () => "Resting on the button opened nothing.");
+                ShellWindowFixture.PumpUntil(Seen, diagnostic: () => "Resting on the button opened nothing.");
                 BarTrayScenario.Pump(500);
             }
             Opens();
             bar.OutOfSight(true);
-            Assert.False(previews.IsUp, "The previews stay when the bar makes way.");
+            Assert.Null(Up());   // they go when the bar makes way
             bar.OutOfSight(false);
             SetCursorPos(5, 5);
             BarTrayScenario.Pump(500);
             Opens();
-            var box = DesktopNative.BoundsOf(HandleOf(previews));
+            var box = Up()!.Area;
             foreach (var (x, y) in new[] { (box.Left - 40, box.Top + 20), (box.Right + 40, box.Top + 20), (box.Left + 20, box.Top - 40) })
             {
                 SetCursorPos((box.Left + box.Right) / 2, (box.Top + box.Bottom) / 2);
                 BarTrayScenario.Pump(900);
-                Assert.True(previews.IsUp, "The previews closed under the pointer.");
+                Assert.True(Seen(), "The previews closed under the pointer.");
                 SetCursorPos(x, y);
-                ShellWindowFixture.PumpUntil(() => !previews.IsUp && DesktopNative.IsCloaked(HandleOf(previews)), diagnostic: () => $"The previews stay with the pointer at {x},{y}.");
+                ShellWindowFixture.PumpUntil(Gone, diagnostic: () => $"The previews stay with the pointer at {x},{y}.");
                 Opens();
             }
             SetCursorPos(5, 5);
-            ShellWindowFixture.PumpUntil(() => !previews.IsUp);
+            ShellWindowFixture.PumpUntil(Gone);
 
             // Gone again before they open: they don't.
             Point(Button());
             BarTrayScenario.Pump(200);
             SetCursorPos(5, 5);
             BarTrayScenario.Pump(900);
-            Assert.False(previews.IsUp, "The previews opened after the pointer had left.");
+            Assert.True(Gone(), "The previews opened after the pointer had left.");
         }
         finally
         {
@@ -334,7 +337,7 @@ public static class BarIconScenario
             launcher.Leave();
             bar.Leave();
         }
-        Assert.Empty(Application.Current.Windows.OfType<TaskPreviews>());   // they go with their bar
+        Assert.Empty(Application.Current.Windows.OfType<PreviewSurface>());   // they go with their bar
     }
 
     private static IntPtr HandleOf(Window window) => new WindowInteropHelper(window).Handle;

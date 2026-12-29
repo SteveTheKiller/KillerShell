@@ -533,6 +533,12 @@
                                 <ComboBox x:Name="TaskbarPreviews" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_PreviewSize}"/>
                             </Grid>
+                            <CheckBox x:Name="TaskbarPreviewFrame" icons:AppSettingsDialog.TabGlyph="&#xE8B9;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_PreviewFrame}" TextWrapping="Wrap"/>
+                            </CheckBox>
+                            <CheckBox x:Name="TaskbarPreviewTitle" icons:AppSettingsDialog.TabGlyph="&#xE8AC;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                                <TextBlock Text="{DynamicResource Str_Taskbar_PreviewTitle}" TextWrapping="Wrap"/>
+                            </CheckBox>
                             <Grid x:Name="TaskbarStyle" Margin="24,3,0,3">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>

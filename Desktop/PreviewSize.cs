@@ -34,7 +34,18 @@ namespace KillerShell.Desktop
             return new Size(window.Width * fit, window.Height * fit);
         }
 
+        /// <summary>The same on whole pixels of the screen, so nothing shows between the picture and what is around it.</summary>
+        internal static Size OnPixels(Size picture, double scale) => new(Math.Round(picture.Width * scale) / scale, Math.Round(picture.Height * scale) / scale);
+
         /// <summary>As wide as the picture, but with room for some of the name over it.</summary>
         internal static double Box(Size picture, double width) => Math.Max(picture.Width, Math.Min(NameRoom, width));
+    }
+
+    /// <summary>What is around the pictures. Neither, unless it is turned on.</summary>
+    internal sealed record PreviewLook(bool Frame, bool Title)
+    {
+        internal const string FrameSetting = "TaskbarPreviewFrame", TitleSetting = "TaskbarPreviewTitle";
+
+        internal static PreviewLook Of(Func<string, string?> saved) => new(saved(FrameSetting) == "1", saved(TitleSetting) == "1");
     }
 }

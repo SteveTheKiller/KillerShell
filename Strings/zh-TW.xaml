@@ -486,6 +486,8 @@
     <sys:String x:Key="Str_Pc_BackColor">背景色彩</sys:String>
     <sys:String x:Key="Str_Pc_Time">日期和時間</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">自動隱藏</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">在視窗預覽周圍顯示邊框</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">在視窗預覽上方顯示標題</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">視窗預覽大小</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">顯示名稱</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">工作列設定</sys:String>

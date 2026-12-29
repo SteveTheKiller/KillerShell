@@ -642,6 +642,8 @@
     <sys:String x:Key="Str_Pc_BackColor">Háttérszín</sys:String>
     <sys:String x:Key="Str_Pc_Time">Dátum és idő</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automatikus elrejtés</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Keret megjelenítése az ablakelőnézetek körül</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Címek megjelenítése az ablakelőnézetek fölött</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Ablakelőnézetek mérete</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Nevek megjelenítése</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Tálcabeállítások</sys:String>

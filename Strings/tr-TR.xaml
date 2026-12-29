@@ -486,6 +486,8 @@
     <sys:String x:Key="Str_Pc_BackColor">Arka plan rengi</sys:String>
     <sys:String x:Key="Str_Pc_Time">Tarih ve saat</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Otomatik gizle</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Pencere önizlemelerinin çevresinde çerçeve göster</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Pencere önizlemelerinin üstünde başlıkları göster</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Pencere önizleme boyutu</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Adları göster</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Görev çubuğu ayarları</sys:String>

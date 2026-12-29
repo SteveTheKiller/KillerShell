@@ -20,7 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - Settings have the app's usual text size again, with less space between the rows.
 - The mouse wheel over the wordmark in Settings changes the app size, as in the main window.
-- The taskbar's window previews fit the shape of each window, with small margins.
+- Window previews on the taskbar are only the pictures, in each window's own shape, with a shadow. They fade in and out.
 - The preview pane has that name everywhere, and Alt+P is its one key.
 - Performance opens with Shift+F9 instead of Shift+F11, and Storage with Shift+F3 instead of Shift+F4.
 - Theme, language, tab position and the PowerShell profile are in the menus and Search Tools, without a key.
@@ -36,7 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - The pane beside or below the files shows the size of a selected folder and how many items are in it.
-- Window previews on the taskbar can be small, medium, large or off.
+- Window previews on the taskbar can be small, medium, large or off, and can have a frame, titles or both.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 - Ctrl+Shift+T reopens the last closed tab, then the one before it.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.

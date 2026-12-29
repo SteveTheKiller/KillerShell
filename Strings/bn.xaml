@@ -486,6 +486,8 @@
     <sys:String x:Key="Str_Pc_BackColor">পটভূমির রং</sys:String>
     <sys:String x:Key="Str_Pc_Time">তারিখ ও সময়</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">স্বয়ংক্রিয়ভাবে লুকান</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">উইন্ডো প্রিভিউর চারপাশে ফ্রেম দেখান</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">উইন্ডো প্রিভিউর উপরে শিরোনাম দেখান</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">উইন্ডো প্রিভিউর আকার</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">নাম দেখান</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">টাস্কবার সেটিংস</sys:String>

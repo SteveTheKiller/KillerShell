@@ -643,6 +643,8 @@
     <sys:String x:Key="Str_Pc_BackColor">Bakgrundsfärg</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum och tid</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Dölj automatiskt</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Visa en ram runt förhandsvisningar av fönster</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Visa titlar ovanför förhandsvisningar av fönster</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Storlek på förhandsvisning av fönster</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Visa namn</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Inställningar för aktivitetsfältet</sys:String>

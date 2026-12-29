@@ -63,7 +63,7 @@ namespace KillerShell.Shell
             Picks(dlg.TaskbarMenuPlace, KillerSearch.PlaceSetting, () => { });
             Picks(dlg.TaskbarAltTab, SwitchKeys.AltTabSetting, () => { });
             Picks(dlg.TaskbarWinTab, SwitchKeys.WinTabSetting, () => { });
-            Picks(dlg.TaskbarPreviews, PreviewSize.Setting, () => { });
+            Picks(dlg.TaskbarPreviews, PreviewSize.Setting, SyncTaskbarRows);
             Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
             Picks(dlg.TaskbarDate, BarShape.DateSetting, () => { });
             Picks(dlg.TaskbarTime, BarShape.TimeSetting, () => { });
@@ -110,6 +110,8 @@ namespace KillerShell.Shell
             Saves(dlg.TaskbarTray, on => App.SetSetting(TrayLook.Setting, on ? "1" : "0"));
             Saves(dlg.TaskbarNames, on => SaveShape(dlg, BarShape.NamesSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarGroup, on => App.SetSetting(TaskGroups.Setting, on ? "1" : "0"));
+            Saves(dlg.TaskbarPreviewFrame, on => App.SetSetting(PreviewLook.FrameSetting, on ? "1" : "0"));
+            Saves(dlg.TaskbarPreviewTitle, on => App.SetSetting(PreviewLook.TitleSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinKey, on => App.SetSetting(WinKeys.MenuSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinR, on => App.SetSetting(WinKeys.RunSetting, on ? "1" : "0"));
             Saves(dlg.TaskbarWinApps, on => App.SetSetting(WinKeys.AppsSetting, on ? "1" : "0"));
@@ -316,6 +318,11 @@ namespace KillerShell.Shell
             dlg.TaskbarClockSeconds.IsChecked = shape.ClockSeconds;
             ShowClockPreview(dlg);
             Choose(dlg.TaskbarPreviews, App.GetSetting(PreviewSize.Setting));
+            var previews = PreviewLook.Of(App.GetSetting);
+            dlg.TaskbarPreviewFrame.IsChecked = previews.Frame;
+            dlg.TaskbarPreviewTitle.IsChecked = previews.Title;
+            // Without pictures there is only the list of names, which has both.
+            dlg.TaskbarPreviewFrame.IsEnabled = dlg.TaskbarPreviewTitle.IsEnabled = PreviewSize.OpensOnRest(App.GetSetting(PreviewSize.Setting));
             static void Choose(ComboBox box, string? saved) => box.SelectedItem =
                 box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items.Cast<ComboBoxItem>().First(item => (string)item.Tag == "");
 

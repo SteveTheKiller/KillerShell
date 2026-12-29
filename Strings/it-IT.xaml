@@ -624,6 +624,8 @@
     <sys:String x:Key="Str_Pc_BackColor">Colore di sfondo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e ora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Nascondi automaticamente</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Mostra una cornice intorno alle anteprime</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Mostra i titoli sopra le anteprime</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Dimensione delle anteprime</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Mostra nomi</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Impostazioni della barra delle applicazioni</sys:String>

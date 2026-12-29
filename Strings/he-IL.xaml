@@ -643,6 +643,8 @@
     <sys:String x:Key="Str_Pc_BackColor">צבע רקע</sys:String>
     <sys:String x:Key="Str_Pc_Time">תאריך ושעה</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">הסתרה אוטומטית</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">הצגת מסגרת סביב התצוגה המקדימה של חלונות</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">הצגת כותרות מעל התצוגה המקדימה של חלונות</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">גודל התצוגה המקדימה של חלונות</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">הצגת שמות</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">הגדרות שורת המשימות</sys:String>

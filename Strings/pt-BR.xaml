@@ -642,6 +642,8 @@
     <sys:String x:Key="Str_Pc_BackColor">Cor da tela de fundo</sys:String>
     <sys:String x:Key="Str_Pc_Time">Data e hora</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Ocultar automaticamente</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Mostrar uma moldura em volta da visualização das janelas</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Mostrar títulos acima da visualização das janelas</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Tamanho da visualização das janelas</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Mostrar nomes</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Configurações da barra de tarefas</sys:String>

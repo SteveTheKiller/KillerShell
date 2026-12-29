@@ -130,4 +130,38 @@
             </DataTrigger>
         </Style.Triggers>
     </Style>
+
+    <!-- A window's live picture without a frame (PreviewBox.cs). Windows draws the picture over everything in here, so what
+         has to be seen goes around it: red for an administrator's window, the accent for the keyboard. -->
+    <Style x:Key="PreviewPicture" TargetType="Button">
+        <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+        <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
+        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid>
+                        <ContentPresenter/>
+                        <Border x:Name="ring" Visibility="Collapsed" IsHitTestVisible="False" Margin="-2" BorderThickness="2" BorderBrush="#E04444"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="desktop:EscalatedMark.IsOn" Value="True">
+                            <Setter TargetName="ring" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="ring" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+        <Style.Triggers>
+            <DataTrigger Binding="{Binding IsActive, RelativeSource={RelativeSource AncestorType=Window}}" Value="True">
+                <Setter Property="Focusable" Value="True"/>
+            </DataTrigger>
+        </Style.Triggers>
+    </Style>
 </ResourceDictionary>

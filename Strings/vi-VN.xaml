@@ -623,6 +623,8 @@
   <sys:String x:Key="Str_Pc_BackColor">Màu nền</sys:String>
   <sys:String x:Key="Str_Pc_Time">Ngày và giờ</sys:String>
   <sys:String x:Key="Str_Taskbar_AutoHideShort">Tự động ẩn</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewFrame">Hiện khung quanh bản xem trước cửa sổ</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewTitle">Hiện tiêu đề phía trên bản xem trước cửa sổ</sys:String>
     <sys:String x:Key="Str_Taskbar_PreviewSize">Cỡ bản xem trước cửa sổ</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Hiện tên</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Cài đặt thanh tác vụ</sys:String>
