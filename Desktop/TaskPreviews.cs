@@ -28,18 +28,20 @@ namespace KillerShell.Desktop
         private readonly PreviewWatch _watch = new();
         private readonly Grid _cells = new() { Margin = new Thickness(Inset / 2) };
         private readonly LivePictures _pictures;
-        private readonly IntPtr _handle;
+        private readonly IntPtr _handle, _bar;
         private Button? _button;
         private Action? _next;
         private IReadOnlyList<OpenWindow> _windows = [];
         private BarShape _shape = null!;
-        private IntPtr _before;
-        private bool _clicked;
+        private IntPtr _before, _front;
+        private bool _clicked, _leaving;
 
         internal TaskPreviews(Window bar, WindowIcons icons)
         {
             _icons = icons;
-            Owner = bar;
+            // The bar is not its owner. Windows takes a window's own ones out of sight and back along with it, so each time the
+            // bar came back after a full screen app, the closed previews came back too, empty, and stayed.
+            _bar = new WindowInteropHelper(bar).Handle;
             Title = "KillerShell";
             Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Desktop/BarStyles.xaml") });
             WindowStyle = WindowStyle.None;
@@ -61,9 +63,14 @@ namespace KillerShell.Desktop
             Content = layers;
 
             _wait.Tick += (_, _) => { _wait.Stop(); _next?.Invoke(); };
-            _look.Tick += (_, _) => { if (_watch.IsLeft(_button is { } button && IsOn(button) || DesktopNative.PointerIn(DesktopNative.BoundsOf(_handle)), IsActive)) Close(giveBack: false); };
+            _look.Tick += (_, _) =>
+            {
+                var front = DesktopNative.GetForegroundWindow();   // none for a moment while it changes
+                bool on = _button is { } button && IsOn(button) || DesktopNative.PointerIn(DesktopNative.BoundsOf(_handle));
+                if (_watch.IsLeft(on, IsActive, elsewhere: front != IntPtr.Zero && front != _front && front != _handle)) Close(giveBack: false);
+            };
             MouseEnter += (_, _) => _wait.Stop();
-            MouseLeave += (_, _) => Leave();
+            MouseLeave += (_, _) => PointerLeft();
             Deactivated += (_, _) => { if (IsUp && !IsMouseOver) Close(giveBack: false); };
             KeyboardNavigation.SetDirectionalNavigation(_cells, KeyboardNavigationMode.Cycle);
             KeyboardNavigation.SetTabNavigation(_cells, KeyboardNavigationMode.Cycle);
@@ -83,9 +90,19 @@ namespace KillerShell.Desktop
                 handled = true;
                 return new IntPtr(3);   // MA_NOACTIVATE
             });
-            Closing += (_, e) => { e.Cancel = true; Close(giveBack: true); };   // Alt+F4 puts it away, to be shown again
+            Closing += (_, e) => { if (!_leaving) { e.Cancel = true; Close(giveBack: true); } };   // Alt+F4 puts it away, to be shown again
             Closed += (_, _) => Clear();
             Cloak(true);
+        }
+
+        /// <summary>Closes them for good, along with the bar.</summary>
+        internal void Leave()
+        {
+            _wait.Stop();
+            _look.Stop();
+            IsUp = false;
+            _leaving = true;
+            Close();
         }
 
         internal bool IsUp { get; private set; }
@@ -110,7 +127,7 @@ namespace KillerShell.Desktop
             });
         }
 
-        internal void Leave()
+        internal void PointerLeft()
         {
             if (IsActive) return;   // the keyboard is in it
             After(300, () => Close(giveBack: false));
@@ -156,6 +173,7 @@ namespace KillerShell.Desktop
             _button = button;
             _shape = shape;
             _clicked = false;
+            _front = DesktopNative.GetForegroundWindow();
             Fill(group);
             _watch.Start();
             _look.Start();
@@ -171,15 +189,12 @@ namespace KillerShell.Desktop
             _look.Stop();
             IsUp = false;
             Cloak(true);
-            // The bar that owns this can bring it back into sight along with itself. Then there is nothing to see.
-            DesktopNative.SetWindowPos(_handle, IntPtr.Zero, 0, 0, 0, 0, 0x16);   // no size, in the same place and order
             Clear();
             _button = null;
             if (giveBack) DesktopNative.SetForegroundWindow(_before);
         }
 
-        /// <summary>Out of sight once more, unless it is open. For when the bar has come back (BarWindow.OutOfSight), and every
-        /// other second, whatever else has brought this one back.</summary>
+        /// <summary>Out of sight once more, unless it is open. Every other second, whatever has brought it back.</summary>
         internal void KeepAway()
         {
             if (!IsUp && !DesktopNative.IsCloaked(_handle)) Cloak(true);
@@ -197,8 +212,8 @@ namespace KillerShell.Desktop
             Clear();
             _windows = group.Windows;
             DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
-            double scale = DesktopNative.ScaleOf(new WindowInteropHelper(Owner).Handle);
-            DesktopNative.Rect bar = DesktopNative.BoundsOf(new WindowInteropHelper(Owner).Handle), screen = DesktopNative.ScreenOf(bar);
+            double scale = DesktopNative.ScaleOf(_bar);
+            DesktopNative.Rect bar = DesktopNative.BoundsOf(_bar), screen = DesktopNative.ScreenOf(bar);
             double roomAcross = (screen.Width - (_shape.Upright ? bar.Width : 0)) / scale - 3 * Gap, roomDown = (screen.Height - (_shape.Upright ? 0 : bar.Height)) / scale - 3 * Gap;
 
             double widest = PreviewSize.Widest(App.GetSetting(PreviewSize.Setting));
@@ -300,7 +315,7 @@ namespace KillerShell.Desktop
             // A file dragged here can't be dropped on a picture. It brings the window forward instead.
             cell.AllowDrop = true;
             cell.DragEnter += (_, _) => After(400, () => { Close(giveBack: false); WindowControl.Show(window.Handle); });
-            cell.DragLeave += (_, _) => Leave();
+            cell.DragLeave += (_, _) => PointerLeft();
             cell.DragOver += (_, e) => { e.Effects = DragDropEffects.None; e.Handled = true; };
             if (picture) _pictures.Add(window.Handle, place);
             return (cell, place);

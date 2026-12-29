@@ -17,11 +17,13 @@ namespace KillerShell.Desktop
             _away = 0;
         }
 
-        /// <summary>One look. Previews that were opened without the pointer, as by a screen reader, stay until it has been there.</summary>
+        /// <summary>One look. Previews that were opened without the pointer, as by a screen reader, stay until it has been there
+        /// or another window comes to the front.</summary>
         /// <param name="inUse">The keyboard is in the previews.</param>
-        internal bool IsLeft(bool on, bool inUse)
+        /// <param name="elsewhere">Another window is in front than when they opened.</param>
+        internal bool IsLeft(bool on, bool inUse, bool elsewhere)
         {
-            _seen |= on;
+            _seen |= on || elsewhere;
             _away = on || inUse || !_seen ? 0 : _away + 1;
             return _away >= Enough;
         }

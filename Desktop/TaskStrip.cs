@@ -163,7 +163,7 @@ namespace KillerShell.Desktop
             };
             BarCard.OnRightClick(button, () => OpenCard(button));
             button.MouseEnter += (_, _) => Previews().Rest(button, button.Group, _shape);
-            button.MouseLeave += (_, _) => _previews?.Leave();
+            button.MouseLeave += (_, _) => _previews?.PointerLeft();
             button.PreviewMouseLeftButtonDown += (_, e) => Press(button, e.GetPosition(this));
 
             // A file dragged from another program can't be dropped here. Resting on a button brings its window
@@ -316,6 +316,13 @@ namespace KillerShell.Desktop
 
         internal void KeepPreviewsAway() => _previews?.KeepAway();
         internal void ClosePreviews() => _previews?.Dismiss();
+
+        /// <summary>The bar has closed.</summary>
+        internal void Leave()
+        {
+            _previews?.Leave();
+            _previews = null;
+        }
 
         private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);
 

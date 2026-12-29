@@ -254,13 +254,33 @@ public static class BarIconScenario
             var place = DesktopNative.BoundsOf(HandleOf(previews));
             previews.Dismiss();
             Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The previews are still in sight after closing.");
-            bar.OutOfSight(true);
-            bar.OutOfSight(false);
-            Assert.False(DesktopNative.IsCloaked(HandleOf(bar)), "The bar didn't come back.");
-            BarTrayScenario.Pump(300);
-            var left = DesktopNative.BoundsOf(HandleOf(previews));
-            Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), $"The closed previews came back with the bar, {left.Width}x{left.Height}.");
-            Assert.True(left.Width == 0 && left.Height == 0, $"The closed previews still take {left.Width}x{left.Height}.");
+            for (int i = 0; i < 3; i++)   // a screenshot, a remote desktop, another screenshot
+            {
+                bar.OutOfSight(true);
+                BarTrayScenario.Pump(200);
+                bar.OutOfSight(false);
+                Assert.False(DesktopNative.IsCloaked(HandleOf(bar)), "The bar didn't come back.");
+                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The closed previews came back with the bar.");
+                BarTrayScenario.Pump(300);
+                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The closed previews came back after the bar.");
+            }
+
+            // Another window in front, with the pointer nowhere near the bar, opens nothing.
+            SetCursorPos(5, 5);
+            foreach (var window in new[] { first, second, first })
+            {
+                window.Activate();
+                bar.StayOnTop();
+                BarTrayScenario.Pump(700);
+                Assert.False(previews.IsUp, "The previews opened because another window came to the front.");
+                Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The previews are in sight because another window came to the front.");
+            }
+
+            // Ones opened without the pointer close when another window comes to the front.
+            Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            ShellWindowFixture.PumpUntil(() => previews.IsUp);
+            second.Activate();
+            ShellWindowFixture.PumpUntil(() => !previews.IsUp && DesktopNative.IsCloaked(HandleOf(previews)), diagnostic: () => "The previews stay after another window came to the front.");
             Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
             ShellWindowFixture.PumpUntil(() => previews.IsUp && !DesktopNative.IsCloaked(HandleOf(previews)));
             Assert.Equal(place, DesktopNative.BoundsOf(HandleOf(previews)));
@@ -314,6 +334,7 @@ public static class BarIconScenario
             launcher.Leave();
             bar.Leave();
         }
+        Assert.Empty(Application.Current.Windows.OfType<TaskPreviews>());   // they go with their bar
     }
 
     private static IntPtr HandleOf(Window window) => new WindowInteropHelper(window).Handle;

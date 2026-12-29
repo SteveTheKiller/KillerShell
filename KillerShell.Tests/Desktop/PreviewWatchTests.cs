@@ -10,9 +10,18 @@ public sealed class PreviewWatchTests
     private static int ClosesAt(string looks)
     {
         var watch = new PreviewWatch();
-        for (int i = 0; i < looks.Length; i++) if (watch.IsLeft(looks[i] == 'o', inUse: looks[i] == 'k')) return i + 1;
+        for (int i = 0; i < looks.Length; i++) if (watch.IsLeft(looks[i] is 'o' or 'O', inUse: looks[i] == 'k', elsewhere: looks[i] is 'x' or 'O')) return i + 1;
         return 0;
     }
+
+    /// <summary>x: another window came to the front, by Alt+Tab, a click, a screenshot or a remote desktop that ended.</summary>
+    [Theory]
+    [InlineData("xxx", 3)]
+    [InlineData("..........xxx", 13)]    // opened without the pointer
+    [InlineData("..........x..", 13)]    // and back again
+    [InlineData("ooxxx", 5)]
+    [InlineData("ooOOOOOO", 0)]          // the pointer is still on them
+    public void TheyCloseWhenAnotherWindowComesToTheFront(string looks, int at) => Assert.Equal(at, ClosesAt(looks));
 
     [Theory]
     [InlineData("oo...", 5)]       // left for good
@@ -39,9 +48,9 @@ public sealed class PreviewWatchTests
     public void EachOpeningStartsAgain()
     {
         var watch = new PreviewWatch();
-        Assert.False(watch.IsLeft(true, false));
-        Assert.True(Enumerable.Range(0, 3).Select(_ => watch.IsLeft(false, false)).Last());
+        Assert.False(watch.IsLeft(true, false, false));
+        Assert.True(Enumerable.Range(0, 3).Select(_ => watch.IsLeft(false, false, false)).Last());
         watch.Start();
-        Assert.DoesNotContain(true, Enumerable.Range(0, 10).Select(_ => watch.IsLeft(false, false)).ToList());
+        Assert.DoesNotContain(true, Enumerable.Range(0, 10).Select(_ => watch.IsLeft(false, false, false)).ToList());
     }
 }

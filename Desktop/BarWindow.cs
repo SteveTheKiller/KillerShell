@@ -150,7 +150,7 @@ namespace KillerShell.Desktop
 
             SourceInitialized += (_, _) => Claim();
             Closing += (_, e) => e.Cancel = !_leaving;   // Alt+F4 would leave the screen without its taskbar
-            Closed += (_, _) => { _watch.Stop(); _behind.Stop(); _check.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
+            Closed += (_, _) => { _tasks.Leave(); _watch.Stop(); _behind.Stop(); _check.Stop(); CompositionTarget.Rendering -= Glide; var data = Data(); DesktopNative.SHAppBarMessage(DesktopNative.AbmRemove, ref data); };
         }
 
         internal string ScreenId { get; }
@@ -413,13 +413,11 @@ namespace KillerShell.Desktop
             if (changed) BarLog.Note(under ? "out of the way of an app that fills the screen" : "back", _handle, filler);
         }
 
-        /// <summary>Puts the bar out of sight with its previews, or brings it back. Its closed previews are put away once more
-        /// then, because taskbar.log has them in sight each time the bar came back.</summary>
+        /// <summary>Puts the bar out of sight and closes its previews, or brings it back.</summary>
         internal void OutOfSight(bool away)
         {
             if (away) _tasks.ClosePreviews();
             DesktopNative.Cloak(_handle, away);
-            if (!away) _tasks.KeepPreviewsAway();
         }
 
         private void Reveal()
