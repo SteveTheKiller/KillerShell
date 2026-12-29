@@ -1463,7 +1463,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">ট্যাবটি ওই দিকের প্যানে সরান</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">পরের প্যানে যান</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">লুকানো ও সিস্টেম আইটেম দেখান বা লুকান</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">নিচে বিবরণ / ডান দিকে বিবরণ / বিবরণ বন্ধ</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">প্রিভিউ প্যান</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">তালিকা, আইকন বা বিস্তারিত ভিউ</sys:String>
     <sys:String x:Key="Str_Ks_Density">ফলাফলের ঘনত্ব বদলান</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">আইকন বড় বা ছোট করুন, Ctrl+হুইলের মতো</sys:String>

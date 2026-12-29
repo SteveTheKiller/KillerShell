@@ -1463,7 +1463,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">將分頁移到該方向的窗格</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">切換到下一個窗格</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">顯示或隱藏隱藏和系統項目</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">在底部顯示詳細資料 / 在右側顯示詳細資料 / 隱藏詳細資料</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">預覽窗格</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">清單、圖示或詳細資料檢視</sys:String>
     <sys:String x:Key="Str_Ks_Density">切換結果密度</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">放大或縮小圖示，與 Ctrl+滾輪相同</sys:String>

@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">העברת הכרטיסייה לחלונית שבצד הזה</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">מעבר לחלונית הבאה</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">הצגה או הסתרה של פריטים מוסתרים ופריטי מערכת</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">פרטים בתחתית / פרטים בצד / פרטים כבויים</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">חלונית תצוגה מקדימה</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">תצוגת רשימה, סמלים או פרטים</sys:String>
     <sys:String x:Key="Str_Ks_Density">החלפת צפיפות התוצאות</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">סמלים גדולים או קטנים יותר, כמו Ctrl+גלגלת</sys:String>

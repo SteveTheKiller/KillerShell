@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">ٹیب کو اس طرف کے پین میں منتقل کریں</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">اگلے پین پر جائیں</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">پوشیدہ اور سسٹم آئٹمز دکھائیں یا چھپائیں</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">تفصیلات نیچے / تفصیلات بائیں / تفصیلات بند</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">پیش منظر پین</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">فہرست، آئیکن یا تفصیلی منظر</sys:String>
     <sys:String x:Key="Str_Ks_Density">نتائج کی کثافت بدلتے رہیں</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">بڑے یا چھوٹے آئیکنز، جیسے Ctrl+وہیل</sys:String>

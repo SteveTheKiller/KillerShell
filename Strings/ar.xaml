@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">نقل علامة التبويب إلى اللوحة في ذلك الاتجاه</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">التبديل إلى اللوحة التالية</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">إظهار العناصر المخفية وعناصر النظام أو إخفاؤها</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">التفاصيل في الأسفل / التفاصيل على اليسار / إيقاف التفاصيل</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">جزء المعاينة</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">عرض القائمة أو الأيقونات أو التفاصيل</sys:String>
     <sys:String x:Key="Str_Ks_Density">التبديل بين كثافات النتائج</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">أيقونات أكبر أو أصغر، مثل Ctrl+العجلة</sys:String>

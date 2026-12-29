@@ -1392,7 +1392,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">перемістити вкладку в панель з того боку</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">перейти до наступної панелі</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">показати або сховати приховані та системні елементи</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Відомості внизу / Відомості праворуч / Приховати відомості</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Панель попереднього перегляду</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">вигляд: список, значки або таблиця</sys:String>
     <sys:String x:Key="Str_Ks_Density">перемкнути щільність результатів</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">більші або менші значки, як Ctrl+коліщатко</sys:String>

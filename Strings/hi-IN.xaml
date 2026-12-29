@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">टैब को उस ओर के पैन में ले जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">अगले पैन पर जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ या छिपाएँ</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">नीचे विवरण / दाईं ओर विवरण / विवरण बंद</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">पूर्वावलोकन पैन</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">सूची, आइकन या विवरण दृश्य</sys:String>
     <sys:String x:Key="Str_Ks_Density">परिणामों का घनत्व बदलें</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">बड़े या छोटे आइकन, Ctrl+व्हील की तरह</sys:String>

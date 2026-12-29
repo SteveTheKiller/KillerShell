@@ -1392,7 +1392,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">a lap áthelyezése az arra lévő panelre</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">váltás a következő panelre</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">rejtett és rendszerelemek megjelenítése vagy elrejtése</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Részletek alul / Részletek jobb oldalon / Részletek kikapcsolása</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Előnézeti panel</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">lista, ikon vagy részletek nézet</sys:String>
     <sys:String x:Key="Str_Ks_Density">az eredménysűrűség váltása</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">nagyobb vagy kisebb ikonok, mint a Ctrl+görgő</sys:String>

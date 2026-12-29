@@ -1354,7 +1354,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Ks_MoveTabSide">chuyển thẻ sang ngăn ở phía đó</sys:String>
   <sys:String x:Key="Str_Ks_SwitchPane">chuyển sang ngăn tiếp theo</sys:String>
   <sys:String x:Key="Str_Ks_ShowHidden">hiện hoặc ẩn các mục ẩn và mục hệ thống</sys:String>
-  <sys:String x:Key="Str_Ks_DetailsPane">Chi tiết ở dưới / Chi tiết bên phải / Ẩn chi tiết</sys:String>
+  <sys:String x:Key="Str_Ks_DetailsPane">Ngăn xem trước</sys:String>
   <sys:String x:Key="Str_Ks_ResultsViews">dạng xem danh sách, biểu tượng hoặc chi tiết</sys:String>
   <sys:String x:Key="Str_Ks_Density">chuyển đổi mật độ kết quả</sys:String>
   <sys:String x:Key="Str_Ks_IconSize">biểu tượng lớn hơn hoặc nhỏ hơn, như Ctrl+cuộn chuột</sys:String>

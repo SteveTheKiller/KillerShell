@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">انتقال زبانه به قابِ آن سمت</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">رفتن به قاب بعدی</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">نمایش یا پنهان کردن موارد پنهان و سیستمی</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">جزئیات در پایین / جزئیات در چپ / جزئیات خاموش</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">قاب پیش‌نمایش</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">نمای فهرست، نمادها یا جزئیات</sys:String>
     <sys:String x:Key="Str_Ks_Density">چرخش بین تراکم‌های نتایج</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">نمادهای بزرگ‌تر یا کوچک‌تر، مانند Ctrl+wheel</sys:String>

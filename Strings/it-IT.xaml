@@ -1357,7 +1357,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">spostare la scheda nel riquadro su quel lato</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">passare al riquadro successivo</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrare o nascondere gli elementi nascosti e di sistema</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Dettagli in basso / Dettagli a destra / Nascondi dettagli</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Riquadro di anteprima</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">vista elenco, icone o dettagli</sys:String>
     <sys:String x:Key="Str_Ks_Density">cambiare la densità dei risultati</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">icone più grandi o più piccole, come Ctrl+rotellina</sys:String>

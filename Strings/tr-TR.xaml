@@ -1466,7 +1466,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">sekmeyi o yöndeki bölmeye taşı</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">sonraki bölmeye geç</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">gizli ve sistem öğelerini göster veya gizle</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Ayrıntılar altta / Ayrıntılar sağda / Ayrıntıları gizle</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Önizleme bölmesi</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">liste, simge veya ayrıntı görünümü</sys:String>
     <sys:String x:Key="Str_Ks_Density">sonuç yoğunluğunu değiştir</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">simgeleri büyüt veya küçült, Ctrl+tekerlek gibi</sys:String>

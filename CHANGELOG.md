@@ -17,6 +17,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Settings have the app's usual text size again, with less space between the rows.
 - The mouse wheel over the wordmark in Settings changes the app size, as in the main window.
 - The taskbar's window previews fit the shape of each window, with small margins.
+- The keyboard shortcuts list calls Alt+P the preview pane.
 
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.

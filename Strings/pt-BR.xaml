@@ -1392,7 +1392,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">mover a aba para o painel daquele lado</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">alternar para o próximo painel</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrar ou ocultar itens ocultos e de sistema</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Detalhes embaixo / Detalhes à direita / Ocultar detalhes</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Painel de visualização</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">exibição em lista, ícones ou detalhes</sys:String>
     <sys:String x:Key="Str_Ks_Density">alternar a densidade dos resultados</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">ícones maiores ou menores, como Ctrl+roda</sys:String>

@@ -1466,7 +1466,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">mover la pestaña al panel de ese lado</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">cambiar al panel siguiente</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">mostrar u ocultar elementos ocultos y del sistema</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Detalles abajo / Detalles a la derecha / Ocultar detalles</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Panel de vista previa</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">vista de lista, iconos o detalles</sys:String>
     <sys:String x:Key="Str_Ks_Density">cambiar la densidad de resultados</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">iconos más grandes o más pequeños, como Ctrl+rueda</sys:String>

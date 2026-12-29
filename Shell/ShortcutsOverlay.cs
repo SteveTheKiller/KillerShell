@@ -551,7 +551,7 @@ namespace KillerShell.Shell
                 ShortcutListHost.Children.Add(rule);
                 firstScope = false;
 
-                ShortcutListHost.Children.Add(BuildScopeColumns(scope));
+                ShortcutListHost.Children.Add(BuildScopeColumns(scope, _ksKeyWidth));
             }
         }
 
@@ -559,7 +559,7 @@ namespace KillerShell.Shell
         /// The two-column body of one scope section. Columns are balanced INSIDE a scope rather
         /// than across the whole card, so a scope heading always sits above its own rows.
         /// </summary>
-        private Grid BuildScopeColumns(KsScope scope)
+        private static Grid BuildScopeColumns(KsScope scope, double keyWidth)
         {
             // Two columns side by side rather than one long scroll. Categories are dealt out
             // whole (a group is never split across the fold), but by rendered WEIGHT rather than
@@ -594,7 +594,7 @@ namespace KillerShell.Shell
                 double catWeight = 1.0;
                 foreach (var r in rowsInCat)
                 {
-                    string text = TryFindResource(r.Label) as string ?? "";
+                    string text = Application.Current.TryFindResource(r.Label) as string ?? "";
                     catWeight += Math.Max(1, Math.Ceiling(text.Length / 42.0));
                 }
 
@@ -612,7 +612,7 @@ namespace KillerShell.Shell
                 column.Children.Add(heading);
 
                 var grid = new Grid();
-                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(_ksKeyWidth) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(keyWidth) });
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
                 int row = 0;

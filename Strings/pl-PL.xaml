@@ -1273,7 +1273,7 @@
   <sys:String x:Key="Str_Ks_MoveTabSide">przenieś kartę do panelu po tej stronie</sys:String>
   <sys:String x:Key="Str_Ks_SwitchPane">przełącz na następny panel</sys:String>
   <sys:String x:Key="Str_Ks_ShowHidden">pokaż lub ukryj elementy ukryte i systemowe</sys:String>
-  <sys:String x:Key="Str_Ks_DetailsPane">Szczegóły na dole / Szczegóły po prawej / Ukryj szczegóły</sys:String>
+  <sys:String x:Key="Str_Ks_DetailsPane">Panel podglądu</sys:String>
   <sys:String x:Key="Str_Ks_ResultsViews">widok listy, ikon lub szczegółów</sys:String>
   <sys:String x:Key="Str_Ks_Density">przełącz gęstość wyników</sys:String>
   <sys:String x:Key="Str_Ks_IconSize">większe lub mniejsze ikony, jak Ctrl+kółko</sys:String>

@@ -1360,7 +1360,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">қойындыны сол жақтағы тақтаға жылжыту</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">келесі тақтаға ауысу</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">жасырын және жүйелік элементтерді көрсету немесе жасыру</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Мәліметтер төменде / Мәліметтер оң жақта / Мәліметтерді жасыру</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Алдын ала қарау тақтасы</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">тізім, таңбашалар немесе кесте көрінісі</sys:String>
     <sys:String x:Key="Str_Ks_Density">нәтиже тығыздығын ауыстыру</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">таңбашаларды үлкейту немесе кішірейту, Ctrl+дөңгелек сияқты</sys:String>

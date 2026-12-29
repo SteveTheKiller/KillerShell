@@ -1463,7 +1463,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">将标签页移到该方向的窗格</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">切换到下一个窗格</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">显示或隐藏隐藏和系统项目</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">在底部显示详细信息 / 在右侧显示详细信息 / 隐藏详细信息</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">预览窗格</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">列表、图标或详细信息视图</sys:String>
     <sys:String x:Key="Str_Ks_Density">切换结果密度</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">放大或缩小图标，与 Ctrl+滚轮相同</sys:String>

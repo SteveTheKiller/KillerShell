@@ -1392,7 +1392,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">flytt fanen til ruten på den siden</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">bytt til neste rute</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">vis eller skjul skjulte elementer og systemelementer</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">Detaljer nederst / Detaljer til høyre / Skjul detaljer</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">Forhåndsvisningsrute</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">liste-, ikon- eller detaljvisning</sys:String>
     <sys:String x:Key="Str_Ks_Density">bla gjennom resultattettheten</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">større eller mindre ikoner, som Ctrl+hjul</sys:String>

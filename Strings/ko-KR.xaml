@@ -1393,7 +1393,7 @@
     <sys:String x:Key="Str_Ks_MoveTabSide">탭을 그 방향의 창으로 이동</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">다음 창으로 전환</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">숨겨진 항목 및 시스템 항목 표시 또는 숨기기</sys:String>
-    <sys:String x:Key="Str_Ks_DetailsPane">아래쪽에 세부 정보 / 오른쪽에 세부 정보 / 세부 정보 끄기</sys:String>
+    <sys:String x:Key="Str_Ks_DetailsPane">미리 보기 창</sys:String>
     <sys:String x:Key="Str_Ks_ResultsViews">목록, 아이콘 또는 자세히 보기</sys:String>
     <sys:String x:Key="Str_Ks_Density">결과 밀도 순환</sys:String>
     <sys:String x:Key="Str_Ks_IconSize">아이콘 크게 또는 작게 (Ctrl+휠과 같음)</sys:String>
