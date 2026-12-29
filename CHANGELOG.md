@@ -6,6 +6,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.8.4] - Unreleased
 
+1.8.4 adds folder sizes and undo and redo keys for files, with simpler taskbar previews and reworked keyboard shortcuts.
+
 ### Fixed
 - The command line lists the event log even when an entry's program is no longer installed.
 - Window previews on the taskbar always close, and no longer leave an empty box behind.
