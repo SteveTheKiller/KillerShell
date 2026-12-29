@@ -8,43 +8,25 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - The command line lists the event log even when an entry's program is no longer installed.
-- An empty preview box no longer stays above the taskbar after a full screen app, a remote desktop or a screen capture.
-- Window previews on the taskbar always close once the pointer has left them.
+- Window previews on the taskbar always close, and no longer leave an empty box behind.
 - Renaming a file to a name that's taken asks whether to replace the other file.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.
 - In Performance, the memory, processor and graphics figures go back beside the name once their card is wide enough.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
-- Ctrl+Enter opens the selected folder in a new tab from the file list too, not just from the folder tree.
 
 ### Changed
-- Settings have the app's usual text size again, with less space between the rows.
-- The mouse wheel over the wordmark in Settings changes the app size, as in the main window.
-- Window previews on the taskbar are only the pictures, in each window's own shape, with a shadow. They fade in and out.
+- The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list.
+- Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and Ctrl+Shift+T reopens a closed tab.
+- Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
+- Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
-- The preview pane has that name everywhere, and Alt+P is its one key.
-- Performance opens with Shift+F9 instead of Shift+F11, and Storage with Shift+F3 instead of Shift+F4.
-- Theme, language, tab position and the PowerShell profile are in the menus and Search Tools, without a key.
-- Ctrl+Alt+arrow goes to the pane on that side.
-- Side by side and one above the other are in the pane bar's menu and Search Tools, without a key.
-- A terminal in a new pane is Alt+F8 instead of Ctrl+Alt+T.
-- Files in a new pane are Ctrl+Shift+P instead of Ctrl+Alt+F, from any kind of tab.
-- PowerShell as administrator is Ctrl+F8 only.
-- Ctrl+S saves the results as HTML instead of Ctrl+Alt+E, and Ctrl+Shift+S as CSV instead of Ctrl+Alt+Shift+E.
-- Ctrl+E opens the search panel and closes it again, instead of Ctrl+Shift+S.
-- Alt+F adds a search filter instead of Shift+F7.
-- Ctrl+Shift+K opens this folder in a new tab instead of Ctrl+Shift+T, which reopens a closed tab now.
-- Esc closes popups and stops a search, and no longer closes the window. Alt+F4 does that.
+- The preview pane has that name everywhere.
 - F3 with nothing selected searches the open folder.
-- The keyboard shortcuts list shows the editor's keys for find next, delete line, indent and block select too.
 
 ### Added
-- The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
-- The pane beside or below the files shows the size of a selected folder and how many items are in it.
-- Window previews on the taskbar can be small, medium, large or off.
-- Window previews can have a frame, titles or both, each with its own switch in Settings.
+- Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
-- Ctrl+Shift+T reopens the last closed tab, then the one before it.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
 
 ## [1.8.3] - 2026-12-28
