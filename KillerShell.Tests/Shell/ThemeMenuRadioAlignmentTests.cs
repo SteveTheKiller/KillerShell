@@ -6,6 +6,7 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using KillerFamily.Windowing;
 using KillerShell.Services;
 using Xunit;
 
@@ -29,8 +30,7 @@ public static class ThemeMenuRadioAlignmentScenario
         using var fixture = new ShellWindowFixture();
         var menu = (ContextMenu)fixture.Window.FindName("ThemeFlyout");
         var failures = new List<string>();
-        // 100%, and two app sizes where the window switches its own text from Display to Ideal (Shell/AppScale.cs).
-        // The flyout must not follow it: the ring offset is measured for Display-mode text.
+        // 100%, and two app sizes. The flyout is drawn at the app size, with Ideal text at any size but 100% (Controls/DialogScale.cs).
         foreach (double scale in new[] { 1.0, 1.1, 1.25 })
         {
             fixture.Window.ApplyAppScale(scale);
@@ -39,7 +39,7 @@ public static class ThemeMenuRadioAlignmentScenario
                 ThemeManager.Apply(theme);
                 menu.IsOpen = true;
                 ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.ActualHeight > 0);
-                failures.AddRange(Measure(menu, $"{theme} at {scale:P0}"));
+                failures.AddRange(Measure(menu, $"{theme} at {scale:P0}", scale));
                 menu.IsOpen = false;
                 ShellWindowFixture.PumpUntil(() => !menu.IsOpen);
             }
@@ -48,7 +48,7 @@ public static class ThemeMenuRadioAlignmentScenario
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 
-    private static IEnumerable<string> Measure(ContextMenu menu, string theme)
+    private static IEnumerable<string> Measure(ContextMenu menu, string theme, double scale)
     {
         // Only the rings and the labels are colored, so the render shows nothing else in pure red or blue.
         // Every label reads HHHH: capitals only, so a descender never stretches the measured rows.
@@ -65,10 +65,18 @@ public static class ThemeMenuRadioAlignmentScenario
         for (int pass = 0; pass < 3; pass++)
             menu.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.Background, new Action(() => menu.UpdateLayout()));
 
-        // The flyout sits outside the app-size ScaleHost: it keeps its size and its Display-mode text at every app size.
-        Assert.True(menu.LayoutTransform.Value.IsIdentity, $"{theme}: the theme menu picked up a layout transform");
+        double drawn = DialogScale.MenuScale(menu);
+        Assert.True(Math.Abs(drawn - scale) < 0.001, $"{theme}: the theme menu is drawn at {drawn:P0}");
+        var mode = scale == 1 ? TextFormattingMode.Display : TextFormattingMode.Ideal;
         var root = menu;
-        int w = (int)Math.Ceiling(root.ActualWidth), h = (int)Math.Ceiling(root.ActualHeight);
+        // The picture has the flyout as it is drawn, but places inside it are told at 100%.
+        Rect Shown(FrameworkElement part)
+        {
+            var box = part.TransformToAncestor(root).TransformBounds(new Rect(part.RenderSize));
+            box.Scale(scale, scale);
+            return box;
+        }
+        int w = (int)Math.Ceiling(root.ActualWidth * scale), h = (int)Math.Ceiling(root.ActualHeight * scale);
         var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
         bitmap.Render(root);
         var px = new byte[w * h * 4];
@@ -81,8 +89,8 @@ public static class ThemeMenuRadioAlignmentScenario
             row.Content = content;
             if (row.IsChecked == true) continue;   // the checked ring and label share PrimaryBrush
             var ring = (FrameworkElement)row.Template.FindName("ring", row);
-            Rect ringBox = ring.TransformToAncestor(root).TransformBounds(new Rect(ring.RenderSize));
-            Rect rowBox = row.TransformToAncestor(root).TransformBounds(new Rect(row.RenderSize));
+            Rect ringBox = Shown(ring);
+            Rect rowBox = Shown(row);
             var ringRows = Rows(px, w, h, ringBox.Left, ringBox.Right, rowBox.Top, rowBox.Bottom, red: true);
             var capRows = Rows(px, w, h, ringBox.Right + 1, rowBox.Right, rowBox.Top, rowBox.Bottom, red: false);
             if (ringRows is null || capRows is null)
@@ -92,9 +100,9 @@ public static class ThemeMenuRadioAlignmentScenario
             }
             measured++;
             double offset = (ringRows.Value.Top + ringRows.Value.Bottom) / 2.0 - (capRows.Value.Top + capRows.Value.Bottom) / 2.0;
-            if (TextOptions.GetTextFormattingMode(row) != TextFormattingMode.Display)
-                failures.Add($"{theme}: theme menu text is {TextOptions.GetTextFormattingMode(row)}, not Display");
-            if (Math.Abs(offset) > 0.5)
+            if (TextOptions.GetTextFormattingMode(row) != mode)
+                failures.Add($"{theme}: theme menu text is {TextOptions.GetTextFormattingMode(row)}, not {mode}");
+            if (Math.Abs(offset) > 0.5 * scale)
                 failures.Add($"{theme}: ring rows {ringRows.Value.Top}-{ringRows.Value.Bottom}, capitals {capRows.Value.Top}-{capRows.Value.Bottom}, ring is {Math.Abs(offset):0.#}px {(offset < 0 ? "high" : "low")} ({TextOptions.GetTextFormattingMode(row)} text)");
         }
         if (measured == 0) failures.Add($"{theme}: no theme menu rows measured");
