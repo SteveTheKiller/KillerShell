@@ -5,7 +5,7 @@
 <script>/* Apply saved theme + accent before first paint to avoid a reload flash, and paint the
 theme's background on the very first frame (the browser's default white shows otherwise). */
 (function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('kshell-theme');if(t){d.setAttribute('data-theme',t);if({dark:1,light:1,hc:1,trashpolka:1}[t]){var v=localStorage.getItem('kshell-av');if(v){var s=v.split('|');d.style.setProperty('--accent',s[0]);d.style.setProperty('--btn',s[1]);}}}}catch(e){}
-var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a5234',cyanotic:'#0a4a6e'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
+var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',blood:'#4c2328',greed:'#00462d',cyanotic:'#003a5a'};d.style.backgroundColor=bg[t]||bg.dark;})();</script>
 <link rel="preload" href="brand/KillerSans-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Punktype.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="brand/Lacquer-Regular.ttf" as="font" type="font/ttf" crossorigin>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="darkreader-lock">
@@ -15,8 +15,9 @@ var bg={dark:'#333333',light:'#b8b8b8',hc:'#161616',blood:'#4a1f20',greed:'#0a52
 <link rel="icon" type="image/x-icon" href="brand/ksh-icon.ico">
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="9cc61d36-68e1-484e-b080-909faa784701"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
-<link rel="stylesheet" href="ks.css?v=36">
+<link rel="stylesheet" href="ks.css?v=37">
 <link rel="stylesheet" href="landing-scale.css?v=2">
+<link rel="stylesheet" href="landing-bar.css?v=1">
 <link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .page-hero { text-align: center; padding: 44px 16px 8px; }
@@ -259,7 +260,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 <script src="ks-i18n-connections.js?v=2"></script>
 <script src="ks-i18n-about.js?v=1"></script>
 <script src="trash-polka.js?v=2"></script>
-<script src="ks.js?v=36"></script>
+<script src="ks.js?v=37"></script>
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.outline a'));
