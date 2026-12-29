@@ -368,7 +368,8 @@
   <sys:String x:Key="Str_Ks_Esc">đóng cửa sổ bật lên hoặc dừng tìm kiếm</sys:String>
   <sys:String x:Key="Str_Ks_FilterResults">lọc kết quả</sys:String>
   <sys:String x:Key="Str_Ks_NewTab">mở tab mới tại Trang chủ</sys:String>
-  <sys:String x:Key="Str_Ks_CloseTab">đóng tab hiện tại</sys:String>
+  <sys:String x:Key="Str_Ks_ReopenTab">mở lại tab vừa đóng</sys:String>
+    <sys:String x:Key="Str_Ks_CloseTab">đóng tab hiện tại</sys:String>
   <sys:String x:Key="Str_Ks_NextTab">chuyển đến tab tiếp theo (Shift: tab trước)</sys:String>
   <sys:String x:Key="Str_Ks_JumpTab">chuyển đến tab 1-9 (9 = tab cuối)</sys:String>
   <sys:String x:Key="Str_Ks_AddTerm">thêm cụm từ tìm kiếm</sys:String>
@@ -897,7 +898,7 @@
   <sys:String x:Key="Str_TT_TermCwd">Bấm để chỉnh sửa, nhập một thư mục rồi nhấn Enter để cd đến đó</sys:String>
   <sys:String x:Key="Str_TT_TermNew">Terminal mới  (F8)</sys:String>
   <sys:String x:Key="Str_TT_TermAdmin">Terminal mới với quyền quản trị viên  (Ctrl+F8)</sys:String>
-  <sys:String x:Key="Str_TT_TermFolder">Mở thư mục này trong một tab  (Ctrl+Shift+T)</sys:String>
+  <sys:String x:Key="Str_TT_TermFolder">Mở thư mục này trong một tab  (Ctrl+Shift+K)</sys:String>
   <sys:String x:Key="Str_TT_TermClear">Xóa lịch sử cuộn  (Ctrl+Shift+L)</sys:String>
   <sys:String x:Key="Str_TT_TermFonts">Phông chữ...  (Ctrl+Shift+,)</sys:String>
   <sys:String x:Key="Str_TT_EdPath">Bấm để chỉnh sửa, nhập đường dẫn rồi nhấn Enter để đổi tên hoặc di chuyển tệp. Nhập một tệp có sẵn để mở tệp đó.</sys:String>

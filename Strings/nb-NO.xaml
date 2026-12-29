@@ -385,6 +385,7 @@
     <sys:String x:Key="Str_Ks_Esc">lukk hurtigvinduer eller stopp søket</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrer resultatene</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">åpne en ny fane i Hjem</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">åpne den sist lukkede fanen igjen</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">lukk gjeldende fane</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">neste fane (Shift: forrige)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">gå til fane 1-9 (9 = siste)</sys:String>
@@ -925,7 +926,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Klikk for å redigere - skriv en mappe og trykk Enter for å bytte dit med cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Ny terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Ny terminal som administrator  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Åpne denne mappen i en fane  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Åpne denne mappen i en fane  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Tøm rullehistorikk  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Skrifttyper...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Klikk for å redigere - skriv en sti og trykk Enter for å gi filen nytt navn eller flytte den. Skriv en eksisterende fil for å åpne den.</sys:String>

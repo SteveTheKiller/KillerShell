@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">關閉彈窗或停止搜尋</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">篩選結果</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">在主資料夾中開啟新分頁</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">重新開啟最近關閉的分頁</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">關閉目前分頁</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">下一個分頁（Shift：上一個）</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">跳到分頁 1-9（9 = 最後）</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">按一下即可編輯：輸入資料夾並按 Enter，以 cd 切換到該處</sys:String>
     <sys:String x:Key="Str_TT_TermNew">新增終端機  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">以系統管理員身分新增終端機  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">在分頁中開啟此資料夾  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">在分頁中開啟此資料夾  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">清除回捲記錄  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">字型...  (Ctrl+Shift+,)</sys:String>
 

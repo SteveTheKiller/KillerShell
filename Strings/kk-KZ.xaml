@@ -371,6 +371,7 @@
     <sys:String x:Key="Str_Ks_Esc">қалқымалы терезелерді жабу немесе іздеуді тоқтату</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">нәтижелерді сүзу</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">Басты қалтада жаңа қойынды ашу</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">соңғы жабылған қойындыны қайта ашу</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">ағымдағы қойындыны жабу</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">келесі қойынды (Shift: алдыңғы)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">1-9 қойындысына өту (9 = соңғы)</sys:String>
@@ -909,7 +910,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Өзгерту үшін басыңыз - қалтаны теріп, өту үшін Enter басыңыз</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Жаңа терминал  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Әкімші атынан жаңа терминал  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Осы қалтаны қойындыда ашу  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Осы қалтаны қойындыда ашу  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Айналдыру тарихын тазалау  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Қаріптер...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Өзгерту үшін басыңыз - файлдың атын өзгерту немесе жылжыту үшін жолды теріп, Enter басыңыз. Бар файлды ашу үшін оның атын теріңіз.</sys:String>

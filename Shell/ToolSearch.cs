@@ -256,6 +256,7 @@ namespace KillerShell.Shell
                 ["newdoc"] = NewDocument,
                 ["newdocadmin"] = NewDocumentAdmin,
                 ["newtab"] = () => NewTab_Click(this, none),
+                ["reopentab"] = ReopenClosedTab,
                 ["newwindow"] = OpenNewWindow,
                 ["splitpane"] = SplitPane,
                 ["sidebyside"] = () => SetPaneOrientation(true),

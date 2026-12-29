@@ -369,6 +369,7 @@
     <sys:String x:Key="Str_Ks_Esc">chiudere i popup o fermare la ricerca</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrare i risultati</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">aprire una nuova scheda in Home</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">riaprire l'ultima scheda chiusa</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">chiudere la scheda corrente</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">scheda successiva (Shift: precedente)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">andare alla scheda 1-9 (9 = ultima)</sys:String>
@@ -907,7 +908,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Clicca per modificare - digita una cartella e premi Enter per fare cd lì</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Nuovo terminale  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Nuovo terminale come amministratore  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Apri questa cartella in una scheda  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Apri questa cartella in una scheda  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Cancella cronologia di scorrimento  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Font...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Clicca per modificare - digita un percorso e premi Enter per rinominare/spostare il file. Digita un file esistente per aprirlo.</sys:String>

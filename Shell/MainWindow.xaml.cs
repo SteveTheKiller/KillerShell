@@ -1338,8 +1338,13 @@ namespace KillerShell.Shell
             }
             else if (ctrl && e.Key == System.Windows.Input.Key.T)
             {
-                if (!alt && shift) OpenCurrentFolderTab();
+                if (!alt && shift) { if (!e.IsRepeat && !OverlayUp) ReopenClosedTab(); }   // ClosedTabs.cs
                 else if (!alt) NewTab_Click(this, new RoutedEventArgs());
+                e.Handled = true;
+            }
+            else if (ctrl && shift && !alt && e.Key == System.Windows.Input.Key.K)
+            {
+                if (!e.IsRepeat && !OverlayUp) OpenCurrentFolderTab();   // Tabs.cs
                 e.Handled = true;
             }
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.W)

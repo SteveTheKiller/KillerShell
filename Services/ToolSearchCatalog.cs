@@ -71,6 +71,7 @@ namespace KillerShell.Services
             new("mapdrive", "Nav", "Str_Menu_MapDrive", "", "map network drive letter share nas smb net use connect"),
             new("bookmarks", "Nav", "Str_Ks_Bookmarks", "Str_Ks_Bookmarks", "favorites saved folders"),
             new("newtab", "Tabs", "Str_Ks_NewTab", "Str_Ks_NewTab", "file browser explorer"),
+            new("reopentab", "Tabs", "Str_Ks_ReopenTab", "Str_Ks_ReopenTab", "restore undo close bring back"),
             new("newwindow", "Tabs", "Str_Ks_NewWindow", "Str_Ks_NewWindow", ""),
             new("splitpane", "View", "Str_Ks_SplitPane", "Str_Ks_SplitPane", "tile side by side"),
             new("sidebyside", "View", "Str_Layout_LeftRight", "", "panes side by side layout vertical"),

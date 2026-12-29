@@ -385,6 +385,7 @@
     <sys:String x:Key="Str_Ks_Esc">fechar pop-ups ou interromper a pesquisa</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrar os resultados</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">abrir uma nova guia em Início</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">reabrir a última guia fechada</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">fechar a guia atual</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">próxima guia (Shift: anterior)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">ir para a guia 1-9 (9 = última)</sys:String>
@@ -925,7 +926,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Clique para editar - digite uma pasta e pressione Enter para ir até ela com cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Novo terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Novo terminal como administrador  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Abrir esta pasta em uma guia  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Abrir esta pasta em uma guia  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Limpar histórico de rolagem  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Fontes...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Clique para editar - digite um caminho e pressione Enter para renomear/mover o arquivo. Digite um arquivo existente para abri-lo.</sys:String>

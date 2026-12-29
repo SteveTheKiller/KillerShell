@@ -334,6 +334,7 @@
     <sys:String x:Key="Str_Ks_Esc">zapri pojavna okna ali ustavi iskanje</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtriraj rezultate</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">odpri nov zavihek na domačem mestu</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">znova odpri zadnji zaprti zavihek</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zapri trenutni zavihek</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">naslednji zavihek (Shift: prejšnji)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">skoči na zavihek 1-9 (9 = zadnji)</sys:String>
@@ -850,7 +851,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Kliknite za urejanje, vnesite mapo in pritisnite Enter za prehod z ukazom cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Nov terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Nov terminal kot skrbnik  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Odpri to mapo v zavihku  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Odpri to mapo v zavihku  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Počisti zgodovino pomikanja  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Pisave...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Kliknite za urejanje, vnesite pot in pritisnite Enter za preimenovanje/premik datoteke. Vnesite obstoječo datoteko, da jo odprete.</sys:String>

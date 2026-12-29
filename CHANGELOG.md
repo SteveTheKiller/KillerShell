@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - PowerShell as administrator is Ctrl+F8 only.
 - Ctrl+S saves the results as HTML instead of Ctrl+Alt+E, and Ctrl+Shift+S as CSV instead of Ctrl+Alt+Shift+E.
 - Ctrl+E opens the search panel and closes it again, instead of Ctrl+Shift+S. Alt+F adds a filter instead of Shift+F7.
+- Ctrl+Shift+K opens this folder in a new tab instead of Ctrl+Shift+T, which reopens a closed tab now.
 - Esc closes popups and stops a search, and no longer closes the window. Alt+F4 does that.
 - F3 with nothing selected searches the open folder.
 
@@ -35,6 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - The pane beside or below the files shows the size of a selected folder and how many items are in it.
 - Window previews on the taskbar can be small, medium, large or off.
+- Ctrl+Shift+T reopens the last closed tab, then the one before it.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
 
 ## [1.8.3] - 2026-12-28

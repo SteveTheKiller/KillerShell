@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">پاپ اپس بند کریں یا تلاش روکیں</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">نتائج کو فلٹر کریں</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ہوم پر نیا ٹیب کھولیں</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">آخری بند کیا گیا ٹیب دوبارہ کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">موجودہ ٹیب بند کریں</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">اگلا ٹیب (Shift: پچھلا)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">ٹیب 1-9 پر جائیں (9 = آخری)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">ترمیم کے لیے کلک کریں: فولڈر لکھیں اور وہاں cd کرنے کے لیے Enter دبائیں</sys:String>
     <sys:String x:Key="Str_TT_TermNew">نیا ٹرمینل  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">نیا ٹرمینل بطور ایڈمنسٹریٹر  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">اس فولڈر کو ٹیب میں کھولیں  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">اس فولڈر کو ٹیب میں کھولیں  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">اسکرول بیک صاف کریں  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">فونٹس...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">ترمیم کے لیے کلک کریں: فائل کا نام بدلنے یا منتقل کرنے کے لیے راستہ لکھیں اور Enter دبائیں۔ کسی موجودہ فائل کو کھولنے کے لیے اس کا راستہ لکھیں۔</sys:String>

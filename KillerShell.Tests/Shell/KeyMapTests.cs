@@ -62,6 +62,13 @@ public sealed class KeyMapTests
     public Task FileTabsHaveTheirOwnKeys() => RuntimeComponentProcess.Run(nameof(FileKeysScenario), 120000);
 
     [Fact]
+    public Task CtrlShiftTReopensTheLastClosedTab() => RuntimeComponentProcess.Run(nameof(ReopenTabScenario), 120000);
+
+    [Fact]
+    public void TheFolderTooltipNamesItsNewKeyInEveryLanguage()
+        => Assert.Empty(KeyTexts.Languages().Where(it => !it.Words["Str_TT_TermFolder"].EndsWith("+K)")).Select(it => it.Language));
+
+    [Fact]
     public void TooltipsNameTheSearchAndExportKeysInEveryLanguage()
     {
         var wrong = new List<string>();
@@ -274,6 +281,102 @@ public static class PaneKeysScenario
             menu.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.ContextMenu.OpenedEvent));
             KillerShell.Controls.CardMenus.TileButton(menu, tile)!.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             shell.Settle(600);
+        }
+    }
+}
+
+public static class ReopenTabScenario
+{
+    private const ModifierKeys CtrlShift = KeyPresses.Ctrl | KeyPresses.Shift;
+
+    public static void Run()
+    {
+        using var shell = new RailWindow([]);
+        var window = shell.Window;
+        var keys = new KeyPresses(window);
+        var tabs = window.Pane.Tabs;
+
+        Assert.Equal(["Global Ctrl+Shift+T"], KeyPresses.Listed("Str_Ks_ReopenTab"));
+        Assert.Equal(["Global Ctrl+Shift+K"], KeyPresses.Listed("Str_Term_OpenFolder"));
+
+        // With nothing closed yet the key does nothing.
+        Assert.True(keys.Press(Key.T, CtrlShift));
+        Assert.Single(tabs);
+
+        // Two folder tabs and a search, closed in that order, come back in the opposite one.
+        Folder(@"C:\Music");
+        Folder(@"C:\Photos");
+        Folder(@"C:\Work");
+        var search = window.Pane.Active;
+        search.IsBrowsing = false;
+        search.Groups[0].Terms[0].Pattern = "invoice";
+        search.HasSearch = true;
+        Assert.Equal(4, tabs.Count);
+        Close(tabs[1]);
+        Close(tabs[1]);
+        Close(search);
+        Assert.Single(tabs);
+
+        Reopen(2);
+        Assert.False(window.Pane.Active.IsBrowsing);
+        Assert.Equal("invoice", window.Pane.Active.Groups[0].Terms[0].Pattern);
+        Reopen(3);
+        Assert.Equal(@"C:\Photos", window.Pane.Active.CurrentFolder);
+        Assert.True(window.Pane.Active.IsBrowsing);
+        Reopen(4);
+        Assert.Equal(@"C:\Music", window.Pane.Active.CurrentFolder);
+        Reopen(4);   // nothing left
+
+        // A tool comes back too. A tab that went to another window did not close, so it doesn't.
+        Assert.True(keys.Press(Key.F3, KeyPresses.Shift));
+        Assert.True(window.Pane.Active.IsStorageAnalyzer);
+        Close(window.Pane.Active);
+        Assert.DoesNotContain(tabs, tab => tab.IsStorageAnalyzer);
+        window.CloseTab(tabs[3], moved: true);
+        shell.Settle(600);
+        Assert.Equal(3, tabs.Count);
+        Reopen(4);
+        Assert.True(window.Pane.Active.IsStorageAnalyzer);
+        Reopen(4);
+
+        // A document opens again from its file, and one whose file is gone is passed over.
+        string file = System.IO.Path.GetTempFileName();
+        MainWindow.DemoMode = false;
+        try
+        {
+            window.OpenForEditing(file);
+            shell.Settle(300);
+            Assert.Equal(file, window.Pane.Active.Editor?.FilePath);
+            Close(window.Pane.Active);
+            Reopen(5);
+            Assert.Equal(file, window.Pane.Active.Editor?.FilePath);
+            Close(window.Pane.Active);
+            System.IO.File.Delete(file);
+            Reopen(4);
+        }
+        finally
+        {
+            MainWindow.DemoMode = true;
+            System.IO.File.Delete(file);
+        }
+
+        void Folder(string path)
+        {
+            Assert.True(keys.Press(Key.T, KeyPresses.Ctrl));
+            window.Pane.Active.CurrentFolder = path;
+            window.Pane.Active.IsBrowsing = true;
+        }
+        void Close(KillerShell.Models.SearchTab tab)
+        {
+            window.CloseTab(tab);
+            shell.Settle(600);
+            Assert.DoesNotContain(tab, tabs);
+        }
+        void Reopen(int count)
+        {
+            Assert.True(keys.Press(Key.T, CtrlShift));
+            shell.Settle(300);
+            Assert.Equal(count, tabs.Count);
         }
     }
 }

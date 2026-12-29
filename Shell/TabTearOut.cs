@@ -141,7 +141,7 @@ namespace KillerShell.Shell
             // If it was the ONLY tab in the window, leave it: CloseTab would just spawn a fresh
             // blank tab in its place (Tabs.cs), which makes tearing out your one tab read as
             // "clone this window" rather than "move it" - not what the gesture means.
-            if (_tabs.Count > 1 || Tiled) CloseTab(t);   // Tabs.cs
+            if (_tabs.Count > 1 || Tiled) CloseTab(t, moved: true);   // Tabs.cs
         }
 
         /// <summary>

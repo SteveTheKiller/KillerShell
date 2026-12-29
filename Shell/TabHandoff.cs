@@ -228,7 +228,7 @@ namespace KillerShell.Shell
             // its way, and leave the window's only tab alone - CloseTab would just spawn a fresh
             // blank one in its place (Tabs.cs), which makes "move my only tab" read as "clone
             // this window" instead of moving it.
-            if (_tabs.Count > 1 || Tiled) CloseTab(t);   // Tabs.cs
+            if (_tabs.Count > 1 || Tiled) CloseTab(t, moved: true);   // Tabs.cs
             return true;
         }
 

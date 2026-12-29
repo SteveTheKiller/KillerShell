@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">açılır pencereleri kapat veya aramayı durdur</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">sonuçları filtrele</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ana klasörde yeni sekme aç</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">son kapatılan sekmeyi yeniden aç</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">geçerli sekmeyi kapat</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">sonraki sekme (Shift: önceki)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">1-9 sekmesine git (9 = son)</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Düzenlemek için tıklayın: bir klasör yazın ve oraya cd ile geçmek için Enter tuşuna basın</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Yeni terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Yönetici olarak yeni terminal  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Bu klasörü bir sekmede aç  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Bu klasörü bir sekmede aç  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Kaydırma geçmişini temizle  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Yazı tipleri...  (Ctrl+Shift+,)</sys:String>
 

@@ -385,6 +385,7 @@
     <sys:String x:Key="Str_Ks_Esc">a felugró ablakok bezárása vagy a keresés leállítása</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">szűrje le az eredményeket</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">nyisson meg egy új lapot az Otthon mappában</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">az utoljára bezárt lap újranyitása</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zárja be az aktuális lapot</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">következő lap (Shift: előző)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">ugrás az 1-9. lapra (9 = utolsó)</sys:String>
@@ -925,7 +926,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Kattintson a szerkesztéshez: írjon be egy mappát, és az Enterrel cd paranccsal oda vált</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Új terminál (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Új terminál rendszergazdaként (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Nyissa meg ezt a mappát egy lapon (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Nyissa meg ezt a mappát egy lapon (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Visszagörgetési előzmények törlése (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Betűtípusok... (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Kattintson a szerkesztéshez - írjon be egy elérési utat, és nyomja meg az Enter billentyűt a fájl átnevezéséhez/áthelyezéséhez. Meglévő fájl megadásával megnyithatja azt.</sys:String>

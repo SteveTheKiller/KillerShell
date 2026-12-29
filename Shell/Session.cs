@@ -438,91 +438,100 @@ namespace KillerShell.Shell
             foreach (var line in raw!.Split('\n'))
             {
                 FocusPaneQuiet(pane);
-                SearchTab? t = null;
-                try
-                {
-                    // A shell, document or Processes tab, saved as BuildRelaunchArgs flags
-                    // rather than the classic 11-field shape below (see the remark on
-                    // SaveTabsOnExit). ApplyHandoff (TabHandoff.cs) is the exact same "reopen
-                    // fresh" parser a cross-window drag-merge uses on the receiving end - a
-                    // restore is just a merge into the window that is about to be itself.
-                    if (line.Length > 0 && line[0] == '\x01')
-                    {
-                        ApplyHandoff(line[1..], restoringSession: true);   // TabHandoff.cs
-                        continue;
-                    }
-
-                    var p = line.Split('|');
-                    if (p.Length < 9) continue;
-
-                    t = CreateTab();
-                    t.Title           = Uri.UnescapeDataString(p[0]);
-                    t.RootPath        = Uri.UnescapeDataString(p[1]);
-                    t.IncludePatterns = Uri.UnescapeDataString(p[2]);
-                    t.ExcludePatterns = Uri.UnescapeDataString(p[3]);
-                    t.CaseSensitive   = p[4] == "1";
-                    t.SortIndex       = int.TryParse(p[5], out int si) ? si : 0;
-                    t.SortAsc         = p[6] == "1";
-                    RestoreWindowSort(t, pane);
-
-                    // Browse state, appended after the nine original fields. A blob from a build
-                    // that predates it is nine fields long and simply restores as a search tab,
-                    // which is what it was.
-                    if (p.Length >= 11)
-                    {
-                        t.CurrentFolder = Uri.UnescapeDataString(p[9]);
-                        t.IsBrowsing    = p[10] == "1";
-                    }
-
-                    // The appended field preserves groups. Older rows retain their original
-                    // single ANY group, and older readers can still read the flat term field.
-                    t.Groups.Clear();
-                    foreach (string groupText in p.Length >= 12 ? p[11].Split('/') : new[] { "0:" + p[7] })
-                    {
-                        if (groupText.Length < 2 || groupText[1] != ':'
-                            || (groupText[0] != '0' && groupText[0] != '1'))
-                            throw new FormatException("Invalid saved search group.");
-                        var group = new TermGroup
-                        {
-                            Mode = groupText[0] == '1' ? TermGroup.GroupMode.And : TermGroup.GroupMode.Or
-                        };
-                        foreach (string termText in groupText.Substring(2).Split(';'))
-                        {
-                            int separator = termText.IndexOf('~');
-                            if (separator < 0) continue;
-                            group.Terms.Add(new SearchTerm
-                            {
-                                Mode = termText.Substring(0, separator) == "1" ? SearchTerm.SearchMode.Content : SearchTerm.SearchMode.FileName,
-                                Pattern = Uri.UnescapeDataString(termText.Substring(separator + 1)),
-                            });
-                        }
-                        if (group.Terms.Count == 0) group.Terms.Add(new SearchTerm());
-                        t.Groups.Add(group);
-                    }
-
-                    foreach (var fs in p[8].Split(';'))
-                    {
-                        var f = DecodeSessionFilter(fs);
-                        if (f != null) t.Filters.Add(f);
-                    }
-
-                    // Set once the terms and filters are back, so the tab strip redraws a restored
-                    // search with its search icon. TabFolderIconConverter reruns on HasSearch; it
-                    // never sees the terms change.
-                    t.HasSearch = !t.IsBrowsing
-                        && (t.Groups.Any(group => group.Terms.Any(x => !string.IsNullOrWhiteSpace(x.Pattern))) || t.Filters.Count > 0);
-                }
-                catch
-                {
-                    // This one line is corrupt - drop it, and drop the half-built tab it may
-                    // already have registered, rather than lose every tab after it (or worse,
-                    // leave a "nothing" tab behind for ActivateTab to land on).
-                    if (t != null) pane.Tabs.Remove(t);
-                }
+                RestoreTab(pane, line, restoringSession: true);
             }
 
             FocusPaneQuiet(pane);
             if (pane.Tabs.Count > 0) ActivateTab(pane.Tabs[0]);
+        }
+
+        /// <summary>Puts one saved tab back at the end of <paramref name="pane"/>, the focused one. A shell, a document
+        /// or a tool opens itself, so only a folder or a search is returned, for the caller to show.</summary>
+        private SearchTab? RestoreTab(FilePane pane, string line, bool restoringSession)
+        {
+            SearchTab? t = null;
+            try
+            {
+                // A shell, document or Processes tab, saved as BuildRelaunchArgs flags
+                // rather than the classic 11-field shape below (see the remark on
+                // SaveTabsOnExit). ApplyHandoff (TabHandoff.cs) is the exact same "reopen
+                // fresh" parser a cross-window drag-merge uses on the receiving end - a
+                // restore is just a merge into the window that is about to be itself.
+                if (line.Length > 0 && line[0] == '\x01')
+                {
+                    ApplyHandoff(line[1..], restoringSession);   // TabHandoff.cs
+                    return null;
+                }
+
+                var p = line.Split('|');
+                if (p.Length < 9) return null;
+
+                t = CreateTab();
+                t.Title           = Uri.UnescapeDataString(p[0]);
+                t.RootPath        = Uri.UnescapeDataString(p[1]);
+                t.IncludePatterns = Uri.UnescapeDataString(p[2]);
+                t.ExcludePatterns = Uri.UnescapeDataString(p[3]);
+                t.CaseSensitive   = p[4] == "1";
+                t.SortIndex       = int.TryParse(p[5], out int si) ? si : 0;
+                t.SortAsc         = p[6] == "1";
+                RestoreWindowSort(t, pane);
+
+                // Browse state, appended after the nine original fields. A blob from a build
+                // that predates it is nine fields long and simply restores as a search tab,
+                // which is what it was.
+                if (p.Length >= 11)
+                {
+                    t.CurrentFolder = Uri.UnescapeDataString(p[9]);
+                    t.IsBrowsing    = p[10] == "1";
+                }
+
+                // The appended field preserves groups. Older rows retain their original
+                // single ANY group, and older readers can still read the flat term field.
+                t.Groups.Clear();
+                foreach (string groupText in p.Length >= 12 ? p[11].Split('/') : new[] { "0:" + p[7] })
+                {
+                    if (groupText.Length < 2 || groupText[1] != ':'
+                        || (groupText[0] != '0' && groupText[0] != '1'))
+                        throw new FormatException("Invalid saved search group.");
+                    var group = new TermGroup
+                    {
+                        Mode = groupText[0] == '1' ? TermGroup.GroupMode.And : TermGroup.GroupMode.Or
+                    };
+                    foreach (string termText in groupText.Substring(2).Split(';'))
+                    {
+                        int separator = termText.IndexOf('~');
+                        if (separator < 0) continue;
+                        group.Terms.Add(new SearchTerm
+                        {
+                            Mode = termText.Substring(0, separator) == "1" ? SearchTerm.SearchMode.Content : SearchTerm.SearchMode.FileName,
+                            Pattern = Uri.UnescapeDataString(termText.Substring(separator + 1)),
+                        });
+                    }
+                    if (group.Terms.Count == 0) group.Terms.Add(new SearchTerm());
+                    t.Groups.Add(group);
+                }
+
+                foreach (var fs in p[8].Split(';'))
+                {
+                    var f = DecodeSessionFilter(fs);
+                    if (f != null) t.Filters.Add(f);
+                }
+
+                // Set once the terms and filters are back, so the tab strip redraws a restored
+                // search with its search icon. TabFolderIconConverter reruns on HasSearch; it
+                // never sees the terms change.
+                t.HasSearch = !t.IsBrowsing
+                    && (t.Groups.Any(group => group.Terms.Any(x => !string.IsNullOrWhiteSpace(x.Pattern))) || t.Filters.Count > 0);
+            }
+            catch
+            {
+                // This one line is corrupt - drop it, and drop the half-built tab it may
+                // already have registered, rather than lose every tab after it (or worse,
+                // leave a "nothing" tab behind for ActivateTab to land on).
+                if (t != null) pane.Tabs.Remove(t);
+                return null;
+            }
+            return t;
         }
     }
 }

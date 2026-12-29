@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">पॉपअप बंद करें या खोज रोकें</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">परिणाम फ़िल्टर करें</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">होम पर नया टैब खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">आख़िरी बंद किया गया टैब फिर से खोलें</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">मौजूदा टैब बंद करें</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">अगला टैब (Shift: पिछला)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">टैब 1-9 पर जाएँ (9 = अंतिम)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">संपादित करने के लिए क्लिक करें: फ़ोल्डर टाइप करें और वहाँ cd करने के लिए Enter दबाएँ</sys:String>
     <sys:String x:Key="Str_TT_TermNew">नया टर्मिनल  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">व्यवस्थापक के रूप में नया टर्मिनल  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">इस फ़ोल्डर को टैब में खोलें  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">इस फ़ोल्डर को टैब में खोलें  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">स्क्रॉलबैक साफ़ करें  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">फ़ॉन्ट...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">संपादित करने के लिए क्लिक करें: फ़ाइल का नाम बदलने या उसे ले जाने के लिए पाथ टाइप करें और Enter दबाएँ। कोई मौजूदा फ़ाइल टाइप करने पर वह खुल जाती है।</sys:String>

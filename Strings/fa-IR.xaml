@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">بستن پنجره‌های بازشو یا توقف جست‌وجو</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">فیلتر کردن نتایج</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">باز کردن زبانه جدید در خانه</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">باز کردن دوبارهٔ آخرین زبانهٔ بسته‌شده</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">بستن زبانه فعلی</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">زبانه بعدی (Shift: قبلی)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">رفتن به زبانه 1 تا 9 (9 = آخرین)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">برای ویرایش کلیک کنید: یک پوشه تایپ کنید و Enter بزنید تا با cd به آنجا بروید</sys:String>
     <sys:String x:Key="Str_TT_TermNew">ترمینال جدید  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">ترمینال جدید با دسترسی مدیر  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">باز کردن این پوشه در یک زبانه  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">باز کردن این پوشه در یک زبانه  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">پاک کردن تاریخچه پیمایش  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">قلم‌ها...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">برای ویرایش کلیک کنید: یک مسیر تایپ کنید و Enter بزنید تا فایل تغییر نام یا انتقال یابد. نام یک فایل موجود را تایپ کنید تا باز شود.</sys:String>

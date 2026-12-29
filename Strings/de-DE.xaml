@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">Popups schließen oder die Suche stoppen</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">Ergebnisse filtern</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">neuen Tab im Home-Ordner öffnen</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">zuletzt geschlossenen Tab wieder öffnen</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">aktuellen Tab schließen</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">nächster Tab (Shift: voriger)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">zu Tab 1-9 springen (9 = letzter)</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Klicken zum Bearbeiten - Ordner eingeben und Eingabetaste drücken, um mit cd dorthin zu wechseln</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Neues Terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Neues Terminal als Administrator  (Strg+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Diesen Ordner in einem Tab öffnen  (Strg+Umschalt+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Diesen Ordner in einem Tab öffnen  (Strg+Umschalt+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Verlauf leeren  (Strg+Umschalt+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Schriftarten...  (Strg+Umschalt+,)</sys:String>
 

@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">팝업 닫기 또는 검색 중지</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">결과 필터링</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">Home에서 새 탭 열기</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">마지막으로 닫은 탭 다시 열기</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">현재 탭 닫기</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">다음 탭 (Shift: 이전 탭)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">탭 1-9로 이동 (9 = 마지막)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">클릭하여 편집 - 폴더를 입력하고 Enter를 누르면 cd로 이동합니다</sys:String>
     <sys:String x:Key="Str_TT_TermNew">새 터미널  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">관리자 권한으로 새 터미널  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">이 폴더를 탭에서 열기  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">이 폴더를 탭에서 열기  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">스크롤백 지우기  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">글꼴...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">클릭하여 편집 - 경로를 입력하고 Enter를 누르면 파일 이름이 바뀌거나 이동됩니다. 기존 파일을 입력하면 그 파일이 열립니다.</sys:String>

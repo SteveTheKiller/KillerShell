@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">关闭弹窗或停止搜索</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">筛选结果</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">在主文件夹中打开新标签页</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">重新打开最近关闭的标签页</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">关闭当前标签页</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">下一个标签页（Shift：上一个）</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">跳到标签页 1-9（9 = 最后）</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">点击编辑 - 输入文件夹后按 Enter 即可 cd 到该处</sys:String>
     <sys:String x:Key="Str_TT_TermNew">新建终端  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">以管理员身份新建终端  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">在标签页中打开此文件夹  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">在标签页中打开此文件夹  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">清除回滚历史  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">字体...  (Ctrl+Shift+,)</sys:String>
 

@@ -162,7 +162,7 @@ namespace KillerShell.Terminal
                 KillerShell.Controls.CardMenus.Tile("clear", 0xE75C, "Str_Term_Clear", "Str_Card_Clear", "Ctrl+Shift+L", ClearScrollback),
                 // The reverse of "open a terminal here": whatever the shell has cd'd to, opened as a
                 // folder tab. The buffer tracks the working directory already (OSC 7).
-                KillerShell.Controls.CardMenus.Tile("folder", 0xE8B7, "Str_Term_OpenFolder", "Str_Card_Folder", "Ctrl+Shift+T",
+                KillerShell.Controls.CardMenus.Tile("folder", 0xE8B7, "Str_Term_OpenFolder", "Str_Card_Folder", "Ctrl+Shift+K",
                     () => MenuCommand?.Invoke(TerminalMenuCommand.OpenFolder)),
                 // No Close here: one click on it ended a running shell. Ctrl+W and the tab's own
                 // close button close the terminal.

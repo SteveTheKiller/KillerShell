@@ -385,6 +385,7 @@
     <sys:String x:Key="Str_Ks_Esc">закрити спливні вікна або зупинити пошук</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">фільтрувати результати</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">відкрити нову вкладку в Домівці</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">знову відкрити останню закриту вкладку</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">закрити поточну вкладку</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">наступна вкладка (Shift: попередня)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">перейти до вкладки 1-9 (9 = остання)</sys:String>
@@ -925,7 +926,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Клацніть, щоб редагувати - введіть папку та натисніть Enter, щоб перейти до неї через cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Новий термінал  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Новий термінал від імені адміністратора  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Відкрити цю папку у вкладці  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Відкрити цю папку у вкладці  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Очистити історію прокручування  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Шрифти...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Клацніть, щоб редагувати - введіть шлях і натисніть Enter, щоб перейменувати/перемістити файл. Введіть наявний файл, щоб відкрити його.</sys:String>

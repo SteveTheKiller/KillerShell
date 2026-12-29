@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">close popups, or stop the search</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filter the results</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">open a new tab at Home</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">reopen the last closed tab</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">close the current tab</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">next tab (Shift: previous)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">jump to tab 1-9 (9 = last)</sys:String>
@@ -929,7 +930,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Click to edit - type a folder and press Enter to cd there</sys:String>
     <sys:String x:Key="Str_TT_TermNew">New terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">New terminal as administrator  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Open this folder in a tab  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Open this folder in a tab  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Clear scrollback  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Fonts...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Click to edit - type a path and press Enter to rename/move the file. Type an existing file to open it.</sys:String>

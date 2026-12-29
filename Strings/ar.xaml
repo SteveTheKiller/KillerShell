@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">إغلاق النوافذ المنبثقة أو إيقاف البحث</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">تصفية النتائج</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">فتح علامة تبويب جديدة في الرئيسية</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">إعادة فتح آخر علامة تبويب مغلقة</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">إغلاق علامة التبويب الحالية</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">علامة التبويب التالية (مع Shift: السابقة)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">الانتقال إلى علامة التبويب 1-9 (9 = الأخيرة)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">انقر للتحرير: اكتب مجلدًا واضغط Enter للانتقال إليه باستخدام cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">محطة طرفية جديدة  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">محطة طرفية جديدة كمسؤول  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">فتح هذا المجلد في علامة تبويب  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">فتح هذا المجلد في علامة تبويب  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">مسح سجل التمرير  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">الخطوط...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">انقر للتحرير: اكتب مسارًا واضغط Enter لإعادة تسمية الملف أو نقله. اكتب اسم ملف موجود لفتحه.</sys:String>

@@ -122,7 +122,8 @@ namespace KillerShell.Shell
             // On KillerShell's own button in its taskbar (Desktop/TaskCard.cs). No keycap, as for Alt+drag below.
             new(KsScope.Global, "Tabs",   "Shift / middle-click", "Str_Ks_BarNewWindow", KbLayer.Shift),
             new(KsScope.Global, "Tabs",   "Ctrl+T",         "Str_Ks_NewTab",       KbLayer.Ctrl, "T"),
-            new(KsScope.Global, "Tabs",   "Ctrl+Shift+T",   "Str_Term_OpenFolder", KbLayer.CtrlShift, "T"),
+            new(KsScope.Global, "Tabs",   "Ctrl+Shift+T",   "Str_Ks_ReopenTab",    KbLayer.CtrlShift, "T"),
+            new(KsScope.Global, "Tabs",   "Ctrl+Shift+K",   "Str_Term_OpenFolder", KbLayer.CtrlShift, "K"),
             new(KsScope.Global, "Tabs",   "Ctrl+W / Ctrl+F4", "Str_Ks_CloseTab",   KbLayer.Ctrl, "W", "F4"),
             new(KsScope.Global, "Tabs",   "Ctrl+Tab",       "Str_Ks_NextTab",      KbLayer.Ctrl, "Tab"),
             // Ctrl+Shift+Tab is the same action backwards, so it lights the same cap on the

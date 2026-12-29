@@ -439,6 +439,7 @@
     <sys:String x:Key="Str_Ks_Esc">zamknij okna podręczne lub zatrzymaj wyszukiwanie</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtruj wyniki</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">otwórz nową kartę w folderze domowym</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">otwórz ponownie ostatnio zamkniętą kartę</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zamknij bieżącą kartę</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">następna karta (Shift: poprzednia)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">przejdź do karty 1-9 (9 = ostatnia)</sys:String>
@@ -955,7 +956,7 @@
   <sys:String x:Key="Str_TT_TermCwd">Kliknij, aby edytować - wpisz folder i naciśnij Enter, aby do niego przejść</sys:String>
   <sys:String x:Key="Str_TT_TermNew">Nowy terminal  (F8)</sys:String>
   <sys:String x:Key="Str_TT_TermAdmin">Nowy terminal jako administrator  (Ctrl+F8)</sys:String>
-  <sys:String x:Key="Str_TT_TermFolder">Otwórz ten folder na karcie  (Ctrl+Shift+T)</sys:String>
+  <sys:String x:Key="Str_TT_TermFolder">Otwórz ten folder na karcie  (Ctrl+Shift+K)</sys:String>
   <sys:String x:Key="Str_TT_TermClear">Wyczyść historię przewijania  (Ctrl+Shift+L)</sys:String>
   <sys:String x:Key="Str_TT_TermFonts">Czcionki...  (Ctrl+Shift+,)</sys:String>
   <sys:String x:Key="Str_TT_EdPath">Kliknij, aby edytować - wpisz ścieżkę i naciśnij Enter, aby zmienić nazwę lub przenieść plik. Wpisz istniejący plik, aby go otworzyć.</sys:String>

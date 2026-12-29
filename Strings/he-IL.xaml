@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">סגירת חלונות קופצים או עצירת החיפוש</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">סינון התוצאות</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">פתיחת לשונית חדשה בתיקיית הבית</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">פתיחה מחדש של הלשונית האחרונה שנסגרה</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">סגירת הלשונית הנוכחית</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">הלשונית הבאה (Shift: הקודמת)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">מעבר ללשונית 1-9 (9 = האחרונה)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">לחיצה לעריכה: יש להקליד תיקייה וללחוץ על Enter כדי לעבור אליה עם cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">מסוף חדש  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">מסוף חדש כמנהל  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">פתיחת התיקייה הזו בלשונית  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">פתיחת התיקייה הזו בלשונית  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">ניקוי היסטוריית הגלילה  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">גופנים...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">לחיצה לעריכה: יש להקליד נתיב וללחוץ על Enter כדי לשנות את שם הקובץ או להעביר אותו. הקלדת קובץ קיים פותחת אותו.</sys:String>

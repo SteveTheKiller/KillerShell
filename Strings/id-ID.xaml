@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">tutup popup atau hentikan pencarian</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">saring hasil</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">buka tab baru di Beranda</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">buka kembali tab yang terakhir ditutup</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">tutup tab saat ini</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">tab berikutnya (Shift: sebelumnya)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">buka tab 1-9 (9 = terakhir)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Klik untuk mengedit: ketik folder lalu tekan Enter untuk cd ke sana</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Terminal baru  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Terminal baru sebagai administrator  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Buka folder ini di tab  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Buka folder ini di tab  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Hapus riwayat gulir  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Font...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Klik untuk mengedit: ketik jalur lalu tekan Enter untuk mengganti nama atau memindahkan file. Ketik file yang sudah ada untuk membukanya.</sys:String>

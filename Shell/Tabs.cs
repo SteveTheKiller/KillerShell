@@ -1323,7 +1323,8 @@ namespace KillerShell.Shell
 
         private readonly System.Collections.Generic.HashSet<SearchTab> _closingTabs = [];
 
-        private void CloseTab(SearchTab t)
+        /// <param name="moved">The tab carries on in another window, so there is nothing to reopen here.</param>
+        internal void CloseTab(SearchTab t, bool moved = false)
         {
             var owner = PaneOf(t);   // Tiling.cs
             if (owner == null || _closingTabs.Contains(t)) return;
@@ -1332,6 +1333,7 @@ namespace KillerShell.Shell
             // dialog has to be able to call the whole thing off.
             if (!ConfirmDiscard(t)) return;
             _closingTabs.Add(t);
+            if (!moved) RememberClosedTab(t);   // ClosedTabs.cs
 
             t.Cts?.Cancel();   // stop its search; the engine winds down gracefully
 

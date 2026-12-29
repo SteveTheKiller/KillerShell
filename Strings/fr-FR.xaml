@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">fermer les fenêtres contextuelles ou arrêter la recherche</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrer les résultats</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ouvrir un nouvel onglet dans le dossier personnel</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">rouvrir le dernier onglet fermé</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">fermer l'onglet actuel</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">onglet suivant (Shift : précédent)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">aller à l'onglet 1-9 (9 = dernier)</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Cliquez pour modifier - saisissez un dossier et appuyez sur Entrée pour y accéder avec cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Nouveau terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Nouveau terminal en tant qu'administrateur  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Ouvrir ce dossier dans un onglet  (Ctrl+Maj+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Ouvrir ce dossier dans un onglet  (Ctrl+Maj+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Effacer l'historique de défilement  (Ctrl+Maj+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Polices...  (Ctrl+Maj+,)</sys:String>
 

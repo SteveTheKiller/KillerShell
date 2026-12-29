@@ -386,6 +386,7 @@
     <sys:String x:Key="Str_Ks_Esc">stäng popup-fönster eller stoppa sökningen</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrera resultaten</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">öppna en ny flik på Home</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">öppna den senast stängda fliken igen</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">stäng den aktuella fliken</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">nästa flik (Shift: föregående)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">hoppa till flik 1-9 (9 = sista)</sys:String>
@@ -926,7 +927,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Klicka för att redigera - skriv en mapp och tryck på Retur för att gå dit med cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Ny terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Ny terminal som administratör  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Öppna den här mappen i en flik  (Ctrl+Shift+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Öppna den här mappen i en flik  (Ctrl+Shift+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Rensa bakåtrullning  (Ctrl+Shift+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Teckensnitt...  (Ctrl+Shift+,)</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Klicka för att redigera - skriv en sökväg och tryck på Retur för att byta namn på eller flytta filen. Skriv en befintlig fil för att öppna den.</sys:String>

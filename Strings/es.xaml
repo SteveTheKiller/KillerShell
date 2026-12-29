@@ -239,6 +239,7 @@
     <sys:String x:Key="Str_Ks_Esc">cerrar ventanas emergentes o detener la búsqueda</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrar los resultados</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">abrir una pestaña nueva en Inicio</sys:String>
+    <sys:String x:Key="Str_Ks_ReopenTab">volver a abrir la última pestaña cerrada</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">cerrar la pestaña actual</sys:String>
     <sys:String x:Key="Str_Ks_NextTab">pestaña siguiente (Shift: anterior)</sys:String>
     <sys:String x:Key="Str_Ks_JumpTab">ir a la pestaña 1-9 (9 = última)</sys:String>
@@ -961,7 +962,7 @@
     <sys:String x:Key="Str_TT_TermCwd">Haz clic para editar: escribe una carpeta y pulsa Entrar para ir a ella con cd</sys:String>
     <sys:String x:Key="Str_TT_TermNew">Nueva terminal  (F8)</sys:String>
     <sys:String x:Key="Str_TT_TermAdmin">Nueva terminal como administrador  (Ctrl+F8)</sys:String>
-    <sys:String x:Key="Str_TT_TermFolder">Abrir esta carpeta en una pestaña  (Ctrl+Mayús+T)</sys:String>
+    <sys:String x:Key="Str_TT_TermFolder">Abrir esta carpeta en una pestaña  (Ctrl+Mayús+K)</sys:String>
     <sys:String x:Key="Str_TT_TermClear">Borrar historial de desplazamiento  (Ctrl+Mayús+L)</sys:String>
     <sys:String x:Key="Str_TT_TermFonts">Fuentes...  (Ctrl+Mayús+,)</sys:String>
 
