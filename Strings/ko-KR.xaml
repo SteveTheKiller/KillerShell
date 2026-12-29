@@ -206,6 +206,7 @@
     <sys:String x:Key="Str_Col_DateTaken">찍은 날짜</sys:String>
     <sys:String x:Key="Str_GroupByDate">날짜별로 그룹화</sys:String>
     <sys:String x:Key="Str_GroupByType">유형별로 그룹화</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">폴더 크기 표시</sys:String>
     <sys:String x:Key="Str_GroupBySize">크기별로 그룹화</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">지정되지 않음</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">비어 있음</sys:String>

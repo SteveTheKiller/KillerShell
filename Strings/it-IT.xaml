@@ -197,6 +197,7 @@
     <sys:String x:Key="Str_Col_DateTaken">data di scatto</sys:String>
     <sys:String x:Key="Str_GroupByDate">Raggruppa per data</sys:String>
     <sys:String x:Key="Str_GroupByType">Raggruppa per tipo</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Mostra le dimensioni delle cartelle</sys:String>
     <sys:String x:Key="Str_GroupBySize">Raggruppa per dimensione</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Non specificato</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Vuoto</sys:String>

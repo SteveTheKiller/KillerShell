@@ -116,6 +116,8 @@ namespace KillerShell.Shell
         private void ApplySort(SearchTab t)
         {
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(t.Results);
+            // Every change of tab, folder and sort comes through here, and each can start or end the folder sizes.
+            if (PaneOf(t) is { } sized && ReferenceEquals(sized.Active, t)) SyncFolderSizes(sized);   // FolderSizing.cs
             using var once = view.DeferRefresh();   // or every line that touches the sort below puts all the rows in order again
             view.SortDescriptions.Clear();
             t.SortRun++;
@@ -160,9 +162,10 @@ namespace KillerShell.Shell
             //
             // Not under date groups. A group sits where its first row lands, so folders sorted
             // ahead of the files would drag their groups to the top out of date order. Under type
-            // and size groups the folders are a group of their own, and it goes first.
+            // and size groups the folders are a group of their own, and it goes first. Under size groups that is so even
+            // with folders not kept on top, or the group would land wherever the largest folder does.
             bool dated = groupBy != null && t.SortIndex is 4 or 6 or 10;
-            if (!dated && t.IsBrowsing && FoldersOnTop)   // ViewOptions.cs
+            if (!dated && t.IsBrowsing && (FoldersOnTop || groupBy == nameof(SearchResult.SizeGroup)))   // ViewOptions.cs
                 view.SortDescriptions.Add(new System.ComponentModel.SortDescription(
                     nameof(SearchResult.IsDirectory), System.ComponentModel.ListSortDirection.Descending));
 
@@ -170,7 +173,7 @@ namespace KillerShell.Shell
             {
                 1 => nameof(SearchResult.FileName),
                 2 => nameof(SearchResult.Directory),
-                3 => nameof(SearchResult.SizeBytes),
+                3 => nameof(SearchResult.SizeOrder),
                 4 => nameof(SearchResult.Modified),
                 5 => nameof(SearchResult.TypeName),
                 6 => nameof(SearchResult.Created),

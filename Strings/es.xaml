@@ -123,6 +123,7 @@
     <sys:String x:Key="Str_Col_DateTaken">fecha de captura</sys:String>
     <sys:String x:Key="Str_GroupByDate">Agrupar por fecha</sys:String>
     <sys:String x:Key="Str_GroupByType">Agrupar por tipo</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Mostrar el tamaño de las carpetas</sys:String>
     <sys:String x:Key="Str_GroupBySize">Agrupar por tamaño</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Sin especificar</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Vacío</sys:String>

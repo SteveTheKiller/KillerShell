@@ -19,6 +19,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The taskbar's window previews fit the shape of each window, with small margins.
 
 ### Added
+- The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - Window previews on the taskbar can be small, medium, large or off.
 
 ## [1.8.3] - 2026-12-28

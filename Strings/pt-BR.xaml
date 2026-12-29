@@ -205,6 +205,7 @@
     <sys:String x:Key="Str_Col_DateTaken">data da foto</sys:String>
     <sys:String x:Key="Str_GroupByDate">Agrupar por data</sys:String>
     <sys:String x:Key="Str_GroupByType">Agrupar por tipo</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Mostrar o tamanho das pastas</sys:String>
     <sys:String x:Key="Str_GroupBySize">Agrupar por tamanho</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Não especificado</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Vazio</sys:String>

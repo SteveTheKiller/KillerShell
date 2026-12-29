@@ -206,6 +206,7 @@
     <sys:String x:Key="Str_Col_DateTaken">Tanggal diambil</sys:String>
     <sys:String x:Key="Str_GroupByDate">Kelompokkan menurut tanggal</sys:String>
     <sys:String x:Key="Str_GroupByType">Kelompokkan menurut jenis</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Tampilkan ukuran folder</sys:String>
     <sys:String x:Key="Str_GroupBySize">Kelompokkan menurut ukuran</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Tidak ditentukan</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Kosong</sys:String>

@@ -1,0 +1,224 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Runtime.ExceptionServices;
+using System.Threading;
+using System.Windows.Data;
+using System.Windows.Threading;
+using KillerShell.Models;
+using KillerShell.Services;
+using Xunit;
+
+namespace KillerShell.Tests.Services;
+
+/// <summary>The sizes of the folders in a listing: read in the background, put on the rows, and dropped once the
+/// listing has moved on.</summary>
+public sealed class FolderSizesTests
+{
+    [Fact]
+    public void FoldersGetTheSizeOfEverythingInThem() => OnUiThread(() =>
+    {
+        using var fixture = new ReparseFixture();
+        string music = Directory.CreateDirectory(Path.Combine(fixture.Scan, "Music")).FullName;
+        Directory.CreateDirectory(Path.Combine(music, "Live"));
+        Directory.CreateDirectory(Path.Combine(fixture.Scan, "Empty"));
+        File.WriteAllBytes(Path.Combine(music, "one.wav"), new byte[1024]);
+        File.WriteAllBytes(Path.Combine(music, "Live", "two.wav"), new byte[2048]);
+        fixture.AddJunction("Elsewhere");
+        var rows = Rows(fixture.Scan, "Music", "Empty", "Elsewhere");
+        var file = new SearchResult { FilePath = Path.Combine(fixture.Scan, "real.bin"), FileName = "real.bin", SizeBytes = 100 };
+        var told = new List<string?>();
+        rows[0].PropertyChanged += (_, e) => told.Add(e.PropertyName);
+        Assert.Equal("", rows[0].SizeLabel);
+
+        bool settled = false;
+        new FolderSizes(fixture.Scan, FolderSizes.Measure, () => settled = true).Ask(rows.Append(file));
+        Until(() => settled);
+
+        Assert.Equal("3 KB", rows[0].SizeLabel);
+        Assert.Contains(nameof(SearchResult.SizeLabel), told);
+        Assert.Equal((2, 1), (rows[0].FolderSize!.Files, rows[0].FolderSize!.Folders));
+        Assert.Equal("0 B", rows[1].SizeLabel);
+        Assert.Equal("", rows[2].SizeLabel);   // a link to a folder somewhere else holds nothing here
+        Assert.Null(file.FolderSize);
+        Assert.Equal(0, rows[0].SizeBytes);    // what the exports and the details strip read stays as it was
+    });
+
+    [Fact]
+    public void AScanEndsWhenTheListingMovesOn() => OnUiThread(() =>
+    {
+        var rows = Rows(@"C:\Left", "One", "Two", "Three");
+        using var started = new CountdownEvent(2);
+        int ended = 0, asked = 0;
+        var sizes = new FolderSizes(@"C:\Left", (_, token) =>
+        {
+            Interlocked.Increment(ref asked);
+            started.Signal();
+            token.WaitHandle.WaitOne();
+            Interlocked.Increment(ref ended);
+            return new FolderSize(5, 1, 0);
+        }, () => Assert.Fail("A scan that was stopped has nothing to report."));
+        sizes.Ask(rows);
+        Assert.True(started.Wait(5000));
+        sizes.Stop(5000);
+
+        Assert.Equal(2, ended);   // so nothing is left holding the drive
+        Pump(200);
+        Assert.Equal(2, asked);
+        Assert.All(rows, row => Assert.Null(row.FolderSize));
+    });
+
+    [Fact]
+    public void AFolderThatTakesLongDoesNotHoldUpTheOthers() => OnUiThread(() =>
+    {
+        var rows = Rows(@"C:\Slow", "Huge", "A", "B", "C");
+        using var release = new ManualResetEventSlim();
+        bool settled = false;
+        new FolderSizes(@"C:\Slow", (path, _) =>
+        {
+            if (path.EndsWith("Huge")) release.Wait();
+            return new FolderSize(7, 1, 0);
+        }, () => settled = true).Ask(rows);
+
+        Until(() => rows.Skip(1).All(row => row.FolderSize != null));
+        Assert.Null(rows[0].FolderSize);
+        Assert.False(settled);
+        release.Set();
+        Until(() => settled);
+        Assert.Equal(7, rows[0].FolderSize!.Bytes);
+    });
+
+    [Fact]
+    public void ListingTheSameFolderAgainKeepsItsSizesAndItsScans() => OnUiThread(() =>
+    {
+        var asked = new ConcurrentQueue<string>();
+        using var release = new ManualResetEventSlim();
+        long size = 7;
+        int settled = 0;
+        var sizes = new FolderSizes(@"C:\Again", (path, _) =>
+        {
+            asked.Enqueue(Path.GetFileName(path));
+            if (path.EndsWith("Slow")) release.Wait();
+            return new FolderSize(Interlocked.Read(ref size), 1, 0);
+        }, () => settled++);
+        sizes.Ask(Rows(@"C:\Again", "Quick", "Slow"));
+        Until(() => asked.Count == 2);
+        Pump(200);
+
+        // The rows are new ones. A known size is there at once, and the scan still running fills in the new row.
+        var second = Rows(@"C:\Again", "Quick", "Slow");
+        sizes.Ask(second);
+        Assert.Equal(7, second[0].FolderSize!.Bytes);
+        release.Set();
+        Until(() => second[1].FolderSize != null);
+        Assert.Equal(["Quick", "Slow"], asked.OrderBy(name => name));
+
+        // Something was put into one of them since, which its date tells.
+        size = 9;
+        var third = Rows(@"C:\Again", "Quick", "Slow");
+        third[0].Modified = new DateTime(2026, 12, 29);
+        sizes.Ask(third);
+        Assert.Equal(7, third[0].FolderSize!.Bytes);
+        Until(() => third[0].FolderSize!.Bytes == 9);
+        Assert.Equal(7, third[1].FolderSize!.Bytes);
+        Assert.Equal(3, asked.Count);
+
+        // Asked for all of them again, the old sizes stay until the new ones are there.
+        sizes.Ask(third, again: true);
+        Until(() => third[1].FolderSize!.Bytes == 9);
+        Assert.Equal(5, asked.Count);
+    });
+
+    [Fact]
+    public void AFolderThatChangedIsReadAgain() => OnUiThread(() =>
+    {
+        long size = 1;
+        var row = Rows(@"C:\Changing", "Inbox");
+        var sizes = new FolderSizes(@"C:\Changing", (_, _) => new FolderSize(Interlocked.Read(ref size), 1, 0), () => { });
+        sizes.Ask(row);
+        Until(() => row[0].FolderSize?.Bytes == 1);
+        size = 2;
+        sizes.Touched(row[0]);
+        sizes.Touched(row[0]);
+        Until(() => row[0].FolderSize!.Bytes == 2);
+    });
+
+    [Fact]
+    public void AFolderThatCannotBeReadStaysWithoutASize() => OnUiThread(() =>
+    {
+        var rows = Rows(@"C:\Gone", "Missing", "Refused");
+        int tried = 0;
+        new FolderSizes(@"C:\Gone", (path, token) =>
+        {
+            Interlocked.Increment(ref tried);
+            if (path.EndsWith("Refused")) throw new IOException();
+            return FolderSizes.Measure(Path.Combine(Path.GetTempPath(), "ks-not-here-" + Guid.NewGuid().ToString("N")), token);
+        }, () => { }).Ask(rows);
+        Until(() => tried == 2);
+        Pump(300);
+        Assert.All(rows, row => Assert.Equal("", row.SizeLabel));
+
+        using var cancelled = new CancellationTokenSource();
+        cancelled.Cancel();
+        Assert.Null(FolderSizes.Measure(Path.GetTempPath(), cancelled.Token));   // part of a total would pass for all of it
+    });
+
+    [Fact]
+    public void SortingBySizeMixesFoldersAndFiles()
+    {
+        var rows = new List<SearchResult>
+        {
+            new() { FileName = "small.txt", SizeBytes = 10 },
+            new() { FileName = "Big", IsDirectory = true, FolderSize = new FolderSize(1L << 41, 1, 0) },
+            new() { FileName = "large.iso", SizeBytes = 4000 },
+            new() { FileName = "Middle", IsDirectory = true, FolderSize = new FolderSize(500, 1, 0) },
+            new() { FileName = "Unknown", IsDirectory = true },
+        };
+        var view = new ListCollectionView(rows);
+        view.SortDescriptions.Add(new SortDescription(nameof(SearchResult.SizeOrder), ListSortDirection.Descending));
+        Assert.Equal(["Big", "large.iso", "Middle", "small.txt", "Unknown"], view.Cast<SearchResult>().Select(row => row.FileName));
+        Assert.Equal(2.0.ToString("0.00") + " TB", rows[1].SizeLabel);
+    }
+
+    private static List<SearchResult> Rows(string folder, params string[] names) =>
+        [.. names.Select(name => new SearchResult { FilePath = Path.Combine(folder, name), FileName = name, Directory = folder, IsDirectory = true })];
+
+    private static void Until(Func<bool> done)
+    {
+        var watch = Stopwatch.StartNew();
+        while (!done())
+        {
+            Assert.True(watch.ElapsedMilliseconds < 8000, "It never happened.");
+            Pump(15);
+        }
+    }
+
+    private static void Pump(int milliseconds)
+    {
+        var frame = new DispatcherFrame();
+        var timer = new DispatcherTimer(DispatcherPriority.Background) { Interval = TimeSpan.FromMilliseconds(milliseconds) };
+        timer.Tick += (_, _) => { timer.Stop(); frame.Continue = false; };
+        timer.Start();
+        Dispatcher.PushFrame(frame);
+    }
+
+    private static void OnUiThread(Action test)
+    {
+        Exception? failure = null;
+        var thread = new Thread(() =>
+        {
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
+            try { test(); }
+            catch (Exception ex) { failure = ex; }
+            finally { Dispatcher.CurrentDispatcher.InvokeShutdown(); }
+        });
+        thread.SetApartmentState(ApartmentState.STA);
+        thread.Start();
+        thread.Join();
+        if (failure != null) ExceptionDispatchInfo.Capture(failure).Throw();
+    }
+}

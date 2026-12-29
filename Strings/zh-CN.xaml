@@ -123,6 +123,7 @@
     <sys:String x:Key="Str_Col_DateTaken">拍摄日期</sys:String>
     <sys:String x:Key="Str_GroupByDate">按日期分组</sys:String>
     <sys:String x:Key="Str_GroupByType">按类型分组</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">显示文件夹大小</sys:String>
     <sys:String x:Key="Str_GroupBySize">按大小分组</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">未指定</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">空</sys:String>

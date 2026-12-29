@@ -205,6 +205,7 @@
     <sys:String x:Key="Str_Col_DateTaken">dato tatt</sys:String>
     <sys:String x:Key="Str_GroupByDate">Grupper etter dato</sys:String>
     <sys:String x:Key="Str_GroupByType">Grupper etter type</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Vis mappestørrelser</sys:String>
     <sys:String x:Key="Str_GroupBySize">Grupper etter størrelse</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Ikke angitt</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Tom</sys:String>

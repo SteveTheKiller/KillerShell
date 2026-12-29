@@ -1,0 +1,140 @@
+using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using KillerShell.Models;
+
+namespace KillerShell.Services
+{
+    /// <summary>What a folder holds, everything below it included.</summary>
+    internal sealed class FolderSize(long bytes, int files, int folders)
+    {
+        internal long Bytes { get; } = bytes;
+        internal int Files { get; } = files;
+        internal int Folders { get; } = folders;
+    }
+
+    /// <summary>
+    /// The sizes of the folders in one listing. The scanning happens in the background with the storage command's own
+    /// walk (StorageScan.cs) and each size goes on its row as it comes in. Everything here except
+    /// <paramref name="measure"/> runs on the thread that made it, so a listing that has moved on is never written to.
+    /// </summary>
+    /// <param name="folder">The folder being listed.</param>
+    /// <param name="measure">Reads one folder, or answers null when it can't say. Runs in the background.</param>
+    /// <param name="settled">Called when nothing is left to read and at least one size changed.</param>
+    internal sealed class FolderSizes(string folder, Func<string, CancellationToken, FolderSize?> measure, Action settled)
+    {
+        // Two, so one huge folder doesn't hold up all the others, and no more, so the disk stays free for the rest of the app.
+        private const int AtOnce = 2;
+
+        private const int MostKnown = 20_000;
+
+        /// <summary>Sizes already read, and the folder's date at the time: a file put in or taken out changes that date.</summary>
+        private static readonly ConcurrentDictionary<string, (FolderSize Size, DateTime Modified)> Known = new(StringComparer.OrdinalIgnoreCase);
+
+        private readonly CancellationTokenSource _stop = new();
+        private readonly Dictionary<string, SearchResult> _rows = new(StringComparer.OrdinalIgnoreCase);
+        private readonly Queue<string> _waiting = new();
+        private readonly HashSet<string> _busy = new(StringComparer.OrdinalIgnoreCase);     // waiting or being read
+        private readonly HashSet<string> _touched = new(StringComparer.OrdinalIgnoreCase);  // to be read again in a moment
+        private readonly HashSet<string> _again = new(StringComparer.OrdinalIgnoreCase);    // changed while it was being read
+        private readonly List<Task> _reading = [];
+        private long _longest;
+        private bool _changed;
+
+        internal string Folder { get; } = folder;
+
+        /// <summary>
+        /// Reads one folder, or null when there is no total to give: it can't be opened, it holds more than the scanner's
+        /// limit, or the scan was stopped halfway. A link to another folder has no size of its own, as in the scanner.
+        /// </summary>
+        internal static FolderSize? Measure(string path, CancellationToken token)
+        {
+            if ((File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0) return null;
+            var scan = StorageScan.Scan(path, 1, buildTree: false, token);
+            return scan.Truncated || scan.RootUnreadable ? null : new FolderSize(scan.TotalBytes, scan.Files, scan.Directories);
+        }
+
+        /// <summary>Puts the known sizes on these rows and reads the others. <paramref name="again"/> reads the known ones
+        /// too, which keep their size until the new one is there.</summary>
+        internal void Ask(IEnumerable<SearchResult> rows, bool again = false)
+        {
+            if (_stop.IsCancellationRequested) return;
+            foreach (var row in rows)
+            {
+                if (!row.IsDirectory) continue;
+                _rows[row.FilePath] = row;
+                if (Known.TryGetValue(row.FilePath, out var known))
+                {
+                    row.FolderSize = known.Size;
+                    if (!again && known.Modified == row.Modified) continue;
+                }
+                if (_busy.Add(row.FilePath)) _waiting.Enqueue(row.FilePath);
+            }
+            ReadNext();
+        }
+
+        /// <summary>Something in this folder changed. It is read again after a while, longer when its scans take long, so a
+        /// folder that is written to all the time isn't read all the time.</summary>
+        internal async void Touched(SearchResult row)
+        {
+            string path = row.FilePath;
+            _rows[path] = row;
+            if (_stop.IsCancellationRequested || !_touched.Add(path)) return;
+            try { await Task.Delay((int)Math.Min(60_000, Math.Max(1000, _longest * 10)), _stop.Token); }
+            catch (OperationCanceledException) { return; }
+            _touched.Remove(path);
+            if (_busy.Add(path)) _waiting.Enqueue(path);
+            else _again.Add(path);
+            ReadNext();
+        }
+
+        /// <summary>Ends it. With <paramref name="wait"/>, for that many milliseconds at most, the scans have let go of the
+        /// drive when this returns.</summary>
+        internal void Stop(int wait = 0)
+        {
+            _stop.Cancel();
+            _waiting.Clear();
+            if (wait > 0) Task.WaitAll([.. _reading], wait);
+        }
+
+        private void ReadNext()
+        {
+            while (_reading.Count < AtOnce && _waiting.Count > 0) Read(_waiting.Dequeue());
+            if (_reading.Count > 0 || !_changed) return;
+            _changed = false;
+            settled();
+        }
+
+        private async void Read(string path)
+        {
+            var modified = _rows[path].Modified;
+            var time = Stopwatch.StartNew();
+            var task = Task.Run(() =>
+            {
+                try { return measure(path, _stop.Token); }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
+            });
+            _reading.Add(task);
+            var size = await task;
+            _reading.Remove(task);
+            if (_stop.IsCancellationRequested) return;
+
+            _longest = Math.Max(_longest, time.ElapsedMilliseconds);
+            _busy.Remove(path);
+            if (Known.Count >= MostKnown) Known.Clear();
+            if (size != null) Known[path] = (size, modified);
+            else Known.TryRemove(path, out _);
+
+            var row = _rows[path];
+            _changed |= row.FolderSize?.Bytes != size?.Bytes;
+            row.FolderSize = size;
+            if (_again.Remove(path) && _busy.Add(path)) _waiting.Enqueue(path);
+            ReadNext();
+        }
+    }
+}

@@ -199,6 +199,7 @@
     <sys:String x:Key="Str_Col_DateTaken">дата съемки</sys:String>
     <sys:String x:Key="Str_GroupByDate">Группировать по дате</sys:String>
     <sys:String x:Key="Str_GroupByType">Группировать по типу</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Показывать размер папок</sys:String>
     <sys:String x:Key="Str_GroupBySize">Группировать по размеру</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Не указано</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Пустые</sys:String>

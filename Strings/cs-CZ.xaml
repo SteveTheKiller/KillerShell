@@ -149,6 +149,7 @@
     <sys:String x:Key="Str_Col_DateTaken">datum pořízení</sys:String>
     <sys:String x:Key="Str_GroupByDate">Seskupit podle data</sys:String>
     <sys:String x:Key="Str_GroupByType">Seskupit podle typu</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Zobrazit velikosti složek</sys:String>
     <sys:String x:Key="Str_GroupBySize">Seskupit podle velikosti</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Neurčeno</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Prázdné</sys:String>

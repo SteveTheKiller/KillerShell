@@ -244,6 +244,7 @@ namespace KillerShell.Shell
                 ShutdownAllPerformanceMonitors();// PerformanceTabs.cs
                 ShutdownAllRegistryEditors();    // RegistryEditorTabs.cs
                 ShutdownAllStorageAnalyzers();   // StorageTabs.cs
+                foreach (var pane in LivePanes()) pane.Sizing?.Stop();   // FolderSizing.cs
             }
 
             // This close is held while the kit's fade runs, which then closes the window itself. With animations off it goes ahead.

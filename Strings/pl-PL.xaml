@@ -301,6 +301,7 @@
     <sys:String x:Key="Str_Col_DateTaken">data wykonania</sys:String>
     <sys:String x:Key="Str_GroupByDate">Grupuj według daty</sys:String>
     <sys:String x:Key="Str_GroupByType">Grupuj według typu</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Pokaż rozmiary folderów</sys:String>
     <sys:String x:Key="Str_GroupBySize">Grupuj według rozmiaru</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Nieokreślone</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Puste</sys:String>

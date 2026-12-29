@@ -123,6 +123,7 @@
     <sys:String x:Key="Str_Col_DateTaken">prise de vue</sys:String>
     <sys:String x:Key="Str_GroupByDate">Grouper par date</sys:String>
     <sys:String x:Key="Str_GroupByType">Grouper par type</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Afficher la taille des dossiers</sys:String>
     <sys:String x:Key="Str_GroupBySize">Grouper par taille</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Non spécifié</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Vide</sys:String>

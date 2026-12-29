@@ -248,6 +248,7 @@ namespace KillerShell.Shell
             FilePane next = pane;
             DetachContent(pane);
             pane.Active = null!;
+            SyncFolderSizes(pane);   // FolderSizing.cs: nothing to show them in any more
             PaneHost.Change(tree => next = tree.Remove(pane), leaving: pane);
             KeepFirstSlot();
             // Before anything else runs through the focused pane, which must not be one that is gone.

@@ -681,6 +681,9 @@ namespace KillerShell
         /// <summary>The folder listing this pane is waiting for (Shell/Browse.cs).</summary>
         internal System.Threading.CancellationTokenSource? ListCts { get; set; }
 
+        /// <summary>The folder sizes this pane is reading, or null when its list doesn't show any (Shell/FolderSizing.cs).</summary>
+        internal Services.FolderSizes? Sizing { get; set; }
+
         internal Services.NavigationRequests NavigationRequests { get; } = new();
 
         // ── Per-pane results view state ──────────────────────────

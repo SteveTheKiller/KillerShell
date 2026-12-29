@@ -173,6 +173,7 @@ namespace KillerShell.Shell
             pane.ListCts?.Cancel();
             pane.ListCts = new CancellationTokenSource();
             var ct = pane.ListCts.Token;
+            SyncFolderSizes(pane);   // FolderSizing.cs: the scans of the folder we just left end here
 
             // The sentinel is never shown: the address row reads "This PC" the way Explorer's
             // does. It is what CaptureTab stores as the tab's search root too, which is not a
@@ -368,6 +369,9 @@ namespace KillerShell.Shell
                 // top or wherever the restored selection pulls it. Another folder starts at the top,
                 // which the list doesn't do by itself: it stays as far down as the last folder was.
                 var place = Controls.ListPlace.Of(pane.ResultsList);
+                // Before the refill, so the sizes known already are there to sort by. The folder that was on screen keeps
+                // its sizes where nothing changed, and one you go to is read again (FolderSizing.cs).
+                SyncFolderSizes(pane)?.Ask(entries, again: !relisting);
                 if (keeping) _restoringSelection = true;
                 try
                 {

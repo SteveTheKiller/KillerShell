@@ -123,6 +123,7 @@
     <sys:String x:Key="Str_Col_DateTaken">çekim tarihi</sys:String>
     <sys:String x:Key="Str_GroupByDate">Tarihe göre grupla</sys:String>
     <sys:String x:Key="Str_GroupByType">Türe göre grupla</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Klasör boyutlarını göster</sys:String>
     <sys:String x:Key="Str_GroupBySize">Boyuta göre grupla</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Belirtilmemiş</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Boş</sys:String>

@@ -69,7 +69,8 @@ namespace KillerShell.Services
                     }
                 }
                 catch (Exception ex) { failure = ex; }
-            }, StackBytes);
+            }, StackBytes)
+            { IsBackground = true };   // or a share that doesn't answer keeps the app from closing
             thread.Start();
             thread.Join();
             if (failure != null) throw failure;

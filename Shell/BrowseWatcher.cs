@@ -267,6 +267,7 @@ namespace KillerShell.Shell
                 }
 
                 existing.ApplyRename(newPath, Path.GetFileName(newPath));
+                if (existing.IsDirectory) Pane.Sizing?.Touched(existing);   // a scan of the old name finds nothing
                 changed = true;
                 renamedInPlace = true;
                 if (wasSelected) selectionChanged = true;
@@ -314,6 +315,7 @@ namespace KillerShell.Shell
                     {
                         if (synced) entry.Cloud = Services.CloudFiles.ReadOne(path);
                         tab.Results.Add(entry);
+                        if (isDir) Pane.Sizing?.Ask([entry]);   // FolderSizing.cs
                         changed = true;
                     }
                     continue;
@@ -332,7 +334,8 @@ namespace KillerShell.Shell
                 // Already listed: refresh the columns that can move under us. Size and date are
                 // plain properties with no change notification, so the row is replaced rather
                 // than mutated - cheaper than making every column notifying for this one case.
-                if (!isDir)
+                if (isDir) Pane.Sizing?.Touched(existing);   // something was put in it or taken out
+                else
                 {
                     var fresh = MakeEntry(path, tab.CurrentFolder, false, existing.Seq);
                     if (fresh != null && (fresh.SizeBytes != existing.SizeBytes ||

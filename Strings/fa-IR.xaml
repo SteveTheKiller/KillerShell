@@ -206,6 +206,7 @@
     <sys:String x:Key="Str_Col_DateTaken">تاریخ عکس‌برداری</sys:String>
     <sys:String x:Key="Str_GroupByDate">گروه‌بندی بر اساس تاریخ</sys:String>
     <sys:String x:Key="Str_GroupByType">گروه‌بندی بر اساس نوع</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">نمایش اندازهٔ پوشه‌ها</sys:String>
     <sys:String x:Key="Str_GroupBySize">گروه‌بندی بر اساس اندازه</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">نامشخص</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">خالی</sys:String>

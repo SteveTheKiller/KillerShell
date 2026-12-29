@@ -217,6 +217,10 @@ namespace KillerShell.Shell
         public bool TypeGroups { get => _typeGroups; set => SetGroups(ref _typeGroups, value); }
         public bool SizeGroups { get => _sizeGroups; set => SetGroups(ref _sizeGroups, value); }
 
+        /// <summary>True while folders show what they hold in the size column (Shell/FolderSizing.cs).</summary>
+        public bool FolderSizes { get => _folderSizes; set => SetGroups(ref _folderSizes, value); }
+        private bool _folderSizes;
+
         private void SetGroups(ref bool field, bool value, [CallerMemberName] string? name = null)
         {
             if (field == value) return;
@@ -805,6 +809,7 @@ namespace KillerShell.Shell
             {
                 if (e.PropertyName is nameof(ResultsViewState.DateGroups) or nameof(ResultsViewState.TypeGroups)
                     or nameof(ResultsViewState.SizeGroups)) ReapplyGroups(p);
+                else if (e.PropertyName is nameof(ResultsViewState.FolderSizes) or nameof(ResultsViewState.SizeVisible)) FolderSizesChanged(p);
             };
         }
 
@@ -858,6 +863,9 @@ namespace KillerShell.Shell
                 () => pane.ViewState.TypeGroups,      v => { pane.ViewState.TypeGroups = v; if (v) sortBy?.Invoke(5); }),
             new Services.ColumnVisibilityMenu.Entry("SizeGroups", "Str_GroupBySize", false,
                 () => pane.ViewState.SizeGroups,      v => { pane.ViewState.SizeGroups = v; if (v) sortBy?.Invoke(3); }),
+            // Off, because it reads everything below the folder you open (FolderSizing.cs).
+            new Services.ColumnVisibilityMenu.Entry("FolderSizes", "Str_ShowFolderSizes", false,
+                () => pane.ViewState.FolderSizes,     v => pane.ViewState.FolderSizes = v),
         ];
 
         /// <summary>Right-click the details column-header band: the same shared toggle menu the
@@ -961,6 +969,7 @@ namespace KillerShell.Shell
             ScrollViewer.SetVerticalScrollBarVisibility(Pane.ResultsList,
                 mode == 0 && !drives ? ScrollBarVisibility.Disabled : ScrollBarVisibility.Auto);
             ScrollViewer.SetCanContentScroll(Pane.ResultsList, true);
+            SyncFolderSizes(Pane);   // FolderSizing.cs: only details view has the column for them
 
             // Column headers belong to details view. Expand-all had a role only on the old
             // expandable-cards template that mode 0 used to carry; the compact list has nothing

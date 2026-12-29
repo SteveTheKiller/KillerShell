@@ -1136,7 +1136,10 @@ namespace KillerShell.Shell
                 // which is what F5 already did, so nothing was taken away. Enter still runs a
                 // search from the panel.
                 if (_active != null && _active.IsBrowsing && !string.IsNullOrEmpty(_active.CurrentFolder))
+                {
+                    Pane.Sizing?.Ask(_active.Results, again: true);          // FolderSizing.cs
                     _ = NavigateTo(_active.CurrentFolder!, record: false);   // Browse.cs
+                }
                 else
                     Search_Click(this, new RoutedEventArgs());
                 e.Handled = true;

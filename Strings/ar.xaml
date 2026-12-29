@@ -206,6 +206,7 @@
     <sys:String x:Key="Str_Col_DateTaken">تاريخ الالتقاط</sys:String>
     <sys:String x:Key="Str_GroupByDate">تجميع حسب التاريخ</sys:String>
     <sys:String x:Key="Str_GroupByType">تجميع حسب النوع</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">إظهار أحجام المجلدات</sys:String>
     <sys:String x:Key="Str_GroupBySize">تجميع حسب الحجم</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">غير محدد</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">فارغ</sys:String>

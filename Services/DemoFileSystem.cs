@@ -282,6 +282,24 @@ namespace KillerShell.Services
             return p;
         }
 
+        /// <summary>What a fabricated folder holds, or null for one whose contents were never invented.</summary>
+        internal static FolderSize? SizeOf(string folder)
+        {
+            if (!Has(folder)) return null;
+            long bytes = 0;
+            int files = 0, folders = 0;
+            foreach (var entry in Children(folder))
+            {
+                if (!entry.IsDir) { bytes += entry.Size; files++; continue; }
+                folders++;
+                if (SizeOf(Path.Combine(folder, entry.Name)) is not { } below) continue;
+                bytes += below.Bytes;
+                files += below.Files;
+                folders += below.Folders;
+            }
+            return new FolderSize(bytes, files, folders);
+        }
+
         // The clock part of a timestamp is DERIVED from the name rather than written out. Giving
         // every entry the same hour and minute made the modified column read as a wall of
         // identical times, and spelling one out per file would have tripled the table; a hash of

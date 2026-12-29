@@ -73,18 +73,39 @@ namespace KillerShell.Models
         /// </summary>
         public bool IsDirectory { get; set; }
 
+        private Services.FolderSize? _folderSize;
+
+        /// <summary>What a folder holds, once it has been read (Services/FolderSizes.cs), and null until then. Apart from
+        /// SizeBytes, which stays what the listing itself was told.</summary>
+        internal Services.FolderSize? FolderSize
+        {
+            get => _folderSize;
+            set
+            {
+                if (_folderSize == value) return;
+                _folderSize = value;
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(SizeLabel)));
+            }
+        }
+
+        /// <summary>What a sort by size goes by. A folder nobody has read yet counts as empty.</summary>
+        public long SizeOrder => _folderSize?.Bytes ?? SizeBytes;
+
         public string SizeLabel
         {
             get
             {
-                long b = SizeBytes;
-                if (b <= 0) return string.Empty;
+                long b = SizeOrder;
+                // An empty folder says so, or it would look like one that hasn't been read.
+                if (b <= 0) return _folderSize != null ? "0 B" : string.Empty;
                 if (b < 1024) return b + " B";
                 double kb = b / 1024.0;
                 if (kb < 1024) return kb.ToString("0") + " KB";
                 double mb = kb / 1024.0;
                 if (mb < 1024) return mb.ToString("0.0") + " MB";
-                return (mb / 1024.0).ToString("0.00") + " GB";
+                double gb = mb / 1024.0;
+                if (gb < 1024) return gb.ToString("0.00") + " GB";
+                return (gb / 1024.0).ToString("0.00") + " TB";
             }
         }
 

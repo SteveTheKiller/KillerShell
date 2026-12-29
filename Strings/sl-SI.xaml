@@ -176,6 +176,7 @@
     <sys:String x:Key="Str_Col_DateTaken">datum posnetka</sys:String>
     <sys:String x:Key="Str_GroupByDate">Združi po datumu</sys:String>
     <sys:String x:Key="Str_GroupByType">Združi po vrsti</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Pokaži velikosti map</sys:String>
     <sys:String x:Key="Str_GroupBySize">Združi po velikosti</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Ni določeno</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Prazne</sys:String>

@@ -149,6 +149,7 @@
     <sys:String x:Key="Str_Col_DateTaken">撮影日時</sys:String>
     <sys:String x:Key="Str_GroupByDate">日付でグループ化</sys:String>
     <sys:String x:Key="Str_GroupByType">種類でグループ化</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">フォルダーのサイズを表示</sys:String>
     <sys:String x:Key="Str_GroupBySize">サイズでグループ化</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">未指定</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">空</sys:String>

@@ -205,6 +205,7 @@
     <sys:String x:Key="Str_Col_DateTaken">készítés dátuma</sys:String>
     <sys:String x:Key="Str_GroupByDate">Csoportosítás dátum szerint</sys:String>
     <sys:String x:Key="Str_GroupByType">Csoportosítás típus szerint</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Mappák méretének megjelenítése</sys:String>
     <sys:String x:Key="Str_GroupBySize">Csoportosítás méret szerint</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Nincs megadva</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Üres</sys:String>

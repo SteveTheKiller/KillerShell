@@ -206,6 +206,7 @@
     <sys:String x:Key="Str_Col_DateTaken">खींचने की तारीख़</sys:String>
     <sys:String x:Key="Str_GroupByDate">तारीख़ के अनुसार समूहित करें</sys:String>
     <sys:String x:Key="Str_GroupByType">प्रकार के अनुसार समूहित करें</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">फ़ोल्डर के आकार दिखाएँ</sys:String>
     <sys:String x:Key="Str_GroupBySize">आकार के अनुसार समूहित करें</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">अनिर्दिष्ट</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">खाली</sys:String>

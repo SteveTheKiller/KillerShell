@@ -199,6 +199,7 @@
     <sys:String x:Key="Str_Col_DateTaken">түсірілген күні</sys:String>
     <sys:String x:Key="Str_GroupByDate">Күні бойынша топтау</sys:String>
     <sys:String x:Key="Str_GroupByType">Түрі бойынша топтау</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">Қалталардың өлшемін көрсету</sys:String>
     <sys:String x:Key="Str_GroupBySize">Өлшемі бойынша топтау</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">Көрсетілмеген</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">Бос</sys:String>

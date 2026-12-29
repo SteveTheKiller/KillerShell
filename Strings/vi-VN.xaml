@@ -195,6 +195,7 @@
   <sys:String x:Key="Str_Col_DateTaken">ngày chụp</sys:String>
   <sys:String x:Key="Str_GroupByDate">Nhóm theo ngày</sys:String>
   <sys:String x:Key="Str_GroupByType">Nhóm theo loại</sys:String>
+  <sys:String x:Key="Str_ShowFolderSizes">Hiển thị kích thước thư mục</sys:String>
   <sys:String x:Key="Str_GroupBySize">Nhóm theo kích thước</sys:String>
   <sys:String x:Key="Str_Group_Unspecified">Không xác định</sys:String>
   <sys:String x:Key="Str_SizeGroup_Empty">Trống</sys:String>

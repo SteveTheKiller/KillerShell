@@ -123,6 +123,7 @@
     <sys:String x:Key="Str_Col_DateTaken">তোলার তারিখ</sys:String>
     <sys:String x:Key="Str_GroupByDate">তারিখ অনুযায়ী গ্রুপ করুন</sys:String>
     <sys:String x:Key="Str_GroupByType">ধরন অনুযায়ী গ্রুপ করুন</sys:String>
+    <sys:String x:Key="Str_ShowFolderSizes">ফোল্ডারের আকার দেখান</sys:String>
     <sys:String x:Key="Str_GroupBySize">আকার অনুযায়ী গ্রুপ করুন</sys:String>
     <sys:String x:Key="Str_Group_Unspecified">অনির্দিষ্ট</sys:String>
     <sys:String x:Key="Str_SizeGroup_Empty">খালি</sys:String>
