@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">ابزار یا فرمان منطبقی یافت نشد</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">جستجوی فایل‌ها</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">جستجوی ابزارها  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">نمایش یا پنهان کردن پنل جست‌وجو  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">نمایش یا پنهان کردن پنل جست‌وجو  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">نمایش یا پنهان کردن درخت پوشه‌ها</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">جمع کردن پنل‌های کناری  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">نتایج</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">نتایج  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">برون‌بری نتایج  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E برای CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">برون‌بری نتایج  (Ctrl+S)  |  Ctrl+Shift+S برای CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">برای باز کردن کلیک کنید  |  برای نمایش در Explorer دوبار کلیک کنید  |  برای گزینه‌های بیشتر کلیک راست کنید</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">باز کردن همه</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">بستن همه</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">میان‌برها</sys:String>
     <sys:String x:Key="Str_Ks_Run">اجرای جست‌وجو</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">بستن پنجره‌های بازشو، توقف جست‌وجو، سپس پیشنهاد خروج</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">بستن پنجره‌های بازشو یا توقف جست‌وجو</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">فیلتر کردن نتایج</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">باز کردن زبانه جدید در خانه</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">بستن زبانه فعلی</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">رفتن به یک پوشه بالاتر</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">تازه‌سازی: فهرست پوشه را دوباره بخواند یا جست‌وجو را دوباره اجرا کند</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">انتخاب همه نتایج</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">قرار دادن نشانگر در کادر جست‌وجو</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">واگرد آخرین عملیات فایل</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">انجام دوبارهٔ آخرین عملیات فایل</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">باز کردن با نگه داشتن Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">یافتن مورد بعدی / قبلی</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">حذف خط</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">تنظیم دوبارهٔ تورفتگی خط‌های انتخاب‌شده</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">انتخاب یک بلوک مستطیلی</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">در حال کپی...</sys:String>

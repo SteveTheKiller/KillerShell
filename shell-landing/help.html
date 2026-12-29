@@ -386,10 +386,8 @@ killershell /version</code></pre>
 <div class="kbd-group"><h4>SEARCH</h4>
 <div class="kbd-row"><span class="k">Ctrl+K / Alt+K</span><span class="d">Search Tools</span></div>
 <div class="kbd-row"><span class="k">Enter</span><span class="d">run the search</span></div>
-<div class="kbd-row"><span class="k">Ctrl+E</span><span class="d">put the caret in the search box</span></div>
+<div class="kbd-row"><span class="k">Ctrl+E</span><span class="d">show or hide the search panel</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+A</span><span class="d">add a search term</span></div>
-<div class="kbd-row"><span class="k">Shift+F7</span><span class="d">add a filter</span></div>
-<div class="kbd-row"><span class="k">Alt+C</span><span class="d">toggle case-sensitive matching</span></div>
 <div class="kbd-row"><span class="k">Ctrl+F</span><span class="d">filter the results</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+F</span><span class="d">search within these results, in a new tab</span></div>
 </div>
@@ -437,9 +435,6 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Alt+P</span><span class="d">Preview pane</span></div>
 <div class="kbd-row"><span class="k">Alt+F8</span><span class="d">terminal in a new pane</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Alt+Arrows</span><span class="d">go to the pane that way</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Shift+S</span><span class="d">show or hide the search panel</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Right</span><span class="d">expand every result</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Left</span><span class="d">collapse every result</span></div>
 <div class="kbd-row"><span class="k">Alt+B</span><span class="d">show or hide the side panels</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+Left / Right</span><span class="d">move the folder tree left or right</span></div>
 <div class="kbd-row"><span class="k">Alt+H</span><span class="d">show or hide hidden and dotfolders in the tree</span></div>
@@ -450,13 +445,11 @@ killershell /version</code></pre>
 </div>
 
 <div class="kbd-group"><h4>FILE</h4>
-<div class="kbd-row"><span class="k">Ctrl+Alt+E</span><span class="d">export the results as HTML</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Alt+Shift+E</span><span class="d">export the results as CSV</span></div>
 <div class="kbd-row"><span class="k">Ctrl+,</span><span class="d">Settings</span></div>
 </div>
 
 <div class="kbd-group"><h4>EDITING</h4>
-<div class="kbd-row"><span class="k">Esc</span><span class="d">close popups, stop the search, then offer to quit</span></div>
+<div class="kbd-row"><span class="k">Esc</span><span class="d">close popups, or stop the search</span></div>
 </div>
 
 <div class="kbd-group"><h4>HELP</h4>
@@ -471,11 +464,18 @@ killershell /version</code></pre>
 <div class="kbd-cols">
 <div class="kbd-col">
 
+<div class="kbd-group"><h4>SEARCH</h4>
+<div class="kbd-row"><span class="k">Alt+F</span><span class="d">add a filter</span></div>
+<div class="kbd-row"><span class="k">Alt+C</span><span class="d">toggle case-sensitive matching</span></div>
+</div>
+
 <div class="kbd-group"><h4>NAVIGATION</h4>
 <div class="kbd-row"><span class="k">Alt+R</span><span class="d">show recently visited folders</span></div>
 </div>
 
 <div class="kbd-group"><h4>VIEW</h4>
+<div class="kbd-row"><span class="k">Ctrl+Right</span><span class="d">expand every result</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Left</span><span class="d">collapse every result</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+1 / 2 / 3</span><span class="d">list, icon or details view</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+4</span><span class="d">cycle the results density</span></div>
 <div class="kbd-row"><span class="k">Ctrl +/-</span><span class="d">larger or smaller icons, like Ctrl+wheel</span></div>
@@ -486,6 +486,8 @@ killershell /version</code></pre>
 
 <div class="kbd-group"><h4>FILE</h4>
 <div class="kbd-row"><span class="k">Enter</span><span class="d">Open file</span></div>
+<div class="kbd-row"><span class="k">Shift+Enter</span><span class="d">open with Shift held down</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Enter</span><span class="d">Open in new tab</span></div>
 <div class="kbd-row"><span class="k">F7</span><span class="d">Edit</span></div>
 <div class="kbd-row"><span class="k">Ctrl+F7</span><span class="d">new document, admin-save retry</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+O</span><span class="d">Open with...</span></div>
@@ -497,12 +499,15 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Alt+Enter</span><span class="d">Properties</span></div>
 <div class="kbd-row"><span class="k">Shift+F10</span><span class="d">More Windows options...</span></div>
 <div class="kbd-row"><span class="k">Shift+F3</span><span class="d">Analyze storage</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Enter</span><span class="d">Open in new tab</span></div>
+<div class="kbd-row"><span class="k">Ctrl+S</span><span class="d">export the results as HTML</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Shift+S</span><span class="d">export the results as CSV</span></div>
 </div>
 
 <div class="kbd-group"><h4>EDITING</h4>
 <div class="kbd-row"><span class="k">Ctrl+A</span><span class="d">select every result</span></div>
 <div class="kbd-row"><span class="k">Ctrl+X / C / V</span><span class="d">cut / copy / paste files</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d">undo the last file operation</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d">redo the last file operation</span></div>
 <div class="kbd-row"><span class="k">F2</span><span class="d">rename</span></div>
 <div class="kbd-row"><span class="k">Delete</span><span class="d">send to the Recycle Bin</span></div>
 <div class="kbd-row"><span class="k">Shift+Delete</span><span class="d">delete permanently</span></div>
@@ -541,7 +546,7 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Esc</span><span class="d">clear the typed command (Ctrl+U in WSL)</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+C</span><span class="d">Copy</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+A</span><span class="d">Select all</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Shift+V / Ctrl+V</span><span class="d">Paste</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Shift+V / Ctrl+V / Shift+Insert</span><span class="d">Paste</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+L</span><span class="d">Clear scrollback</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+E</span><span class="d">Edit prompt...</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift+R</span><span class="d">Reset prompt</span></div>
@@ -557,6 +562,7 @@ killershell /version</code></pre>
 
 <div class="kbd-group"><h4>SEARCH</h4>
 <div class="kbd-row"><span class="k">Ctrl+F</span><span class="d">Find...</span></div>
+<div class="kbd-row"><span class="k">F3 / Shift+F3</span><span class="d">find the next / previous match</span></div>
 </div>
 
 <div class="kbd-group"><h4>VIEW</h4>
@@ -567,6 +573,9 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Ctrl+O</span><span class="d">Open...</span></div>
 <div class="kbd-row"><span class="k">Ctrl+G</span><span class="d">Go to line...</span></div>
 <div class="kbd-row"><span class="k">Ctrl+S</span><span class="d">Save</span></div>
+<div class="kbd-row"><span class="k">Ctrl+D</span><span class="d">delete the line</span></div>
+<div class="kbd-row"><span class="k">Ctrl+I</span><span class="d">re-indent the selected lines</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+Arrows</span><span class="d">select a rectangular block</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d">Undo</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d">Redo</span></div>
 </div>

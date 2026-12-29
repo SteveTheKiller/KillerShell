@@ -57,6 +57,23 @@ public sealed class KeyMapTests
 
     [Fact]
     public Task CtrlAltArrowsGoToThePaneOnThatSide() => RuntimeComponentProcess.Run(nameof(PaneKeysScenario), 120000);
+
+    [Fact]
+    public Task FileTabsHaveTheirOwnKeys() => RuntimeComponentProcess.Run(nameof(FileKeysScenario), 120000);
+
+    [Fact]
+    public void TooltipsNameTheSearchAndExportKeysInEveryLanguage()
+    {
+        var wrong = new List<string>();
+        foreach (var (language, words) in KeyTexts.Languages())
+        {
+            string control = words["Str_TT_TermClear"].Contains("(Strg+") ? "Strg" : "Ctrl";
+            if (!words["Str_TT_SearchPanel"].EndsWith("(" + control + "+E)")) wrong.Add(language + ": " + words["Str_TT_SearchPanel"]);
+            string export = words["Str_Btn_Export"];
+            if (export.Contains("Alt") || !export.Contains("(" + control + "+S)") || !export.Contains("CSV")) wrong.Add(language + ": " + export);
+        }
+        Assert.Empty(wrong);
+    }
 }
 
 /// <summary>The words of every language, read from the files.</summary>
@@ -258,6 +275,95 @@ public static class PaneKeysScenario
             KillerShell.Controls.CardMenus.TileButton(menu, tile)!.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
             shell.Settle(600);
         }
+    }
+}
+
+public static class FileKeysScenario
+{
+    public static void Run()
+    {
+        using var shell = new RailWindow([]);
+        var window = shell.Window;
+        var keys = new KeyPresses(window);
+
+        foreach (var (label, listed) in new[]
+                 {
+                     ("Str_Ks_ExportHtml", "Files Ctrl+S"), ("Str_Ks_ExportCsv", "Files Ctrl+Shift+S"), ("Str_Ks_SearchPanel", "Global Ctrl+E"),
+                     ("Str_Ks_AddFilter", "Files Alt+F"), ("Str_Ks_CaseSensitive", "Files Alt+C"),
+                     ("Str_Ks_ExpandAll", "Files Ctrl+Right"), ("Str_Ks_CollapseAll", "Files Ctrl+Left"),
+                     ("Str_Ks_UndoFiles", "Files Ctrl+Z"), ("Str_Ks_RedoFiles", "Files Ctrl+Y"),
+                     ("Str_Menu_OpenInNewTab", "Files Ctrl+Enter"), ("Str_Ks_OpenShift", "Files Shift+Enter"),
+                     ("Str_Ks_FindNextPrevious", "Editor F3 / Shift+F3"), ("Str_Ks_DeleteLine", "Editor Ctrl+D"),
+                     ("Str_Ks_IndentLines", "Editor Ctrl+I"), ("Str_Ks_BlockSelect", "Editor Alt+Shift+Arrows"),
+                     ("Str_Term_Paste", "Terminal Ctrl+Shift+V / Ctrl+V / Shift+Insert"),
+                 })
+            Assert.Equal([listed], KeyPresses.Listed(label));
+
+        // Ctrl+S and Ctrl+Shift+S save the results. With none there is nothing to ask about.
+        // A window that is never shown has not gone to its first folder, so the tab is put in one.
+        var tab = window.Pane.Active;
+        tab.CurrentFolder = System.IO.Path.GetTempPath();
+        tab.IsBrowsing = true;
+        tab.Results.Clear();
+        foreach (var held in new[] { KeyPresses.Ctrl, KeyPresses.Ctrl | KeyPresses.Shift })
+        {
+            tab.StatusKey = "";
+            Assert.True(keys.Press(Key.S, held));
+            Assert.Equal("Str_Status_NothingExport", tab.StatusKey);
+        }
+        foreach (var held in new[] { KeyPresses.Ctrl | KeyPresses.Alt, KeyPresses.Ctrl | KeyPresses.Alt | KeyPresses.Shift }) Assert.False(keys.Press(Key.E, held));
+
+        int filters = tab.Filters.Count;
+        Assert.False(keys.Press(Key.F7, KeyPresses.Shift));
+        Assert.True(keys.Press(Key.F, KeyPresses.Alt));
+        Assert.Equal(filters + 1, tab.Filters.Count);
+        bool matching = window.CaseSensitiveCheck.IsChecked == true;
+        Assert.True(keys.Press(Key.C, KeyPresses.Alt));
+        Assert.Equal(!matching, window.CaseSensitiveCheck.IsChecked == true);
+
+        // In a folder Ctrl+arrow moves without selecting, as in Explorer. In a search it opens and closes every result.
+        Assert.False(keys.Press(Key.Right, KeyPresses.Ctrl));
+        tab.IsBrowsing = false;
+        Assert.True(keys.Press(Key.Right, KeyPresses.Ctrl));
+        tab.IsBrowsing = true;
+
+        foreach (var key in new[] { Key.Z, Key.Y }) Assert.True(keys.Press(key, KeyPresses.Ctrl));
+
+        // Ctrl+Enter opens a folder in a new tab, and leaves this one where it is.
+        var folder = new KillerShell.Models.SearchResult { FileName = "Music", FilePath = @"C:\Music", IsDirectory = true };
+        tab.Results.Add(folder);
+        window.Pane.ResultsList.SelectedItem = folder;
+        Assert.Same(folder, window.Pane.ResultsList.SelectedItem);
+        int tabs = window.Pane.Tabs.Count;
+        window.MenuOpenNewTab_Click(window, new RoutedEventArgs());
+        Assert.Equal(tabs + 1, window.Pane.Tabs.Count);
+        Assert.NotSame(tab, window.Pane.Active);
+        tab = window.Pane.Active;
+        tab.CurrentFolder = System.IO.Path.GetTempPath();
+        tab.IsBrowsing = true;
+
+        // With nothing selected F3 searches the folder itself.
+        tab.StatusKey = "";
+        Assert.True(keys.Press(Key.F3));
+        Assert.Equal(tab.CurrentFolder, tab.RootPath);
+        Assert.Equal("on", window.SearchPanelBtn.Tag);
+
+        // Esc has nothing left to close, and leaves the window alone.
+        bool closing = false;
+        window.Closing += (_, _) => closing = true;
+        keys.Press(Key.Escape);
+        keys.Press(Key.Escape);
+        Assert.False(closing);
+
+        // Another kind of tab keeps these keys for itself.
+        Assert.True(keys.Press(Key.F3, KeyPresses.Shift));
+        Assert.True(window.Pane.Active.IsStorageAnalyzer);
+        foreach (var (key, held) in new[]
+                 {
+                     (Key.S, KeyPresses.Ctrl), (Key.S, KeyPresses.Ctrl | KeyPresses.Shift), (Key.Z, KeyPresses.Ctrl), (Key.Y, KeyPresses.Ctrl),
+                     (Key.F, KeyPresses.Alt), (Key.C, KeyPresses.Alt), (Key.Right, KeyPresses.Ctrl), (Key.Left, KeyPresses.Ctrl),
+                 })
+            Assert.False(keys.Press(key, held), held + " " + key);
     }
 }
 

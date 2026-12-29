@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">کوئی مطابق ٹول یا کمانڈ نہیں ملی</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">فائلیں تلاش کریں</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">ٹولز تلاش کریں  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">تلاش کا پینل دکھائیں یا چھپائیں  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">تلاش کا پینل دکھائیں یا چھپائیں  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">فولڈر ٹری دکھائیں یا چھپائیں</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">سائیڈ پینلز سمیٹیں  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">نتائج</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">نتائج  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">نتائج برآمد کریں  (Ctrl+Alt+E)  |  CSV کے لیے Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">نتائج برآمد کریں  (Ctrl+S)  |  CSV کے لیے Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">پھیلانے کے لیے کلک کریں  |  ایکسپلورر میں دکھانے کے لیے ڈبل کلک کریں  |  مزید کے لیے رائٹ کلک کریں</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">سب پھیلائیں</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">سب سمیٹیں</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">شارٹ کٹس</sys:String>
     <sys:String x:Key="Str_Ks_Run">تلاش چلائیں</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">پاپ اپس بند کریں، تلاش روکیں، پھر باہر نکلنے کی پیشکش کریں</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">پاپ اپس بند کریں یا تلاش روکیں</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">نتائج کو فلٹر کریں</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ہوم پر نیا ٹیب کھولیں</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">موجودہ ٹیب بند کریں</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">ایک فولڈر اوپر جائیں</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">ریفریش: فولڈر کی فہرست دوبارہ بنائیں یا تلاش دوبارہ چلائیں</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">ہر نتیجہ منتخب کریں</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">کرسر کو تلاش کے خانے میں رکھیں</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">فائلوں پر آخری کارروائی واپس کریں</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">فائلوں پر آخری کارروائی دوبارہ کریں</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift دبائے رکھ کر کھولیں</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">اگلا / پچھلا نتیجہ تلاش کریں</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">سطر حذف کریں</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">منتخب سطروں کا حاشیہ درست کریں</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">مستطیل بلاک منتخب کریں</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">کاپی ہو رہا ہے...</sys:String>

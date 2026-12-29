@@ -51,7 +51,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Nincs egyező eszköz vagy parancs</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Fájlok keresése</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Eszközök keresése  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">A keresőpanel megjelenítése vagy elrejtése (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">A keresőpanel megjelenítése vagy elrejtése (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">A mappafa megjelenítése vagy elrejtése</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Hajtsa össze az oldalsó paneleket (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -254,7 +254,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">EREDMÉNYEK</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">EREDMÉNYEK ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Eredmények exportálása (Ctrl+Alt+E) |  Ctrl+Alt+Shift+E CSV esetén</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Eredmények exportálása (Ctrl+S) |  Ctrl+Shift+S CSV esetén</sys:String>
     <sys:String x:Key="Str_TT_Result">Kattintson a kibontáshoz |  Kattintson duplán a megjelenítéshez az Intézőben |  Továbbiakért kattintson a jobb gombbal</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">ÖSSZES KIBONTÁSA</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">ÖSSZES ÖSSZECSUKÁSA</sys:String>
@@ -382,7 +382,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Parancsikonok</sys:String>
     <sys:String x:Key="Str_Ks_Run">futtassa a keresést</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">zárja be a felugró ablakokat, állítsa le a keresést, majd ajánlja fel a kilépést</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">a felugró ablakok bezárása vagy a keresés leállítása</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">szűrje le az eredményeket</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">nyisson meg egy új lapot az Otthon mappában</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zárja be az aktuális lapot</sys:String>
@@ -990,7 +990,13 @@
     <sys:String x:Key="Str_Ks_Up">menj fel egy mappával</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">frissítés - listázza újra a mappát, vagy futtassa újra a keresést</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">válassza ki az összes eredményt</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">tedd a kurzort a keresőmezőbe</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">az utolsó fájlművelet visszavonása</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">az utolsó fájlművelet megismétlése</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">megnyitás lenyomott Shift billentyűvel</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">a következő / előző találat keresése</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">a sor törlése</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">a kijelölt sorok behúzásának igazítása</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">téglalap alakú blokk kijelölése</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Másolás...</sys:String>

@@ -157,7 +157,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">SONUÇLAR</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">SONUÇLAR  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Sonuçları dışa aktar  (Ctrl+Alt+E)  |  CSV için Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Sonuçları dışa aktar  (Ctrl+S)  |  CSV için Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">Genişletmek için tıklayın  |  Explorer'da göstermek için çift tıklayın  |  Daha fazlası için sağ tıklayın</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">TÜMÜNÜ AÇ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">TÜMÜNÜ KAPAT</sys:String>
@@ -236,7 +236,7 @@
     <!-- Help card: shortcuts -->
     <sys:String x:Key="Str_Help_Shortcuts">Kısayollar</sys:String>
     <sys:String x:Key="Str_Ks_Run">aramayı çalıştır</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">pencereleri kapat, aramayı durdur, sonra çıkmayı öner</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">açılır pencereleri kapat veya aramayı durdur</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">sonuçları filtrele</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ana klasörde yeni sekme aç</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">geçerli sekmeyi kapat</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Eşleşen araç veya komut yok</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Dosya ara</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Araç ara  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Arama panelini göster veya gizle  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Arama panelini göster veya gizle  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Klasör ağacını göster veya gizle</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Yan panelleri daralt  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Kayıtlı konumlar  (Ctrl+B)</sys:String>
@@ -812,7 +812,13 @@
     <sys:String x:Key="Str_Ks_Up">bir klasör yukarı</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">yenile - klasörü yeniden listele veya aramayı yeniden çalıştır</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">tüm sonuçları seç</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">imleci arama kutusuna getir</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">son dosya işlemini geri al</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">son dosya işlemini yinele</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift basılıyken aç</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">sonraki / önceki eşleşmeyi bul</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">satırı sil</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">seçili satırları yeniden girintile</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">dikdörtgen bir blok seç</sys:String>
 
     <!-- Dosya islemleri: ilerleme, catismalar ve dugmeleri -->
     <sys:String x:Key="Str_Fo_Copying">Kopyalanıyor...</sys:String>

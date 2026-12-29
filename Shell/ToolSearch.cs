@@ -195,7 +195,7 @@ namespace KillerShell.Shell
                 return true;
             }
             if (!_toolSearchOpen || !ToolSearchInput.IsKeyboardFocusWithin) return false;
-            if (e.Key == Key.S && ctrl && shift && !alt) return false;   // over to the file search, whose button the box covers
+            if (e.Key == Key.E && ctrl && !shift && !alt) return false;   // over to the file search, whose button the box covers
             if (ctrl || alt) return !IsWindowChord(e, ctrl, shift, alt);   // TerminalTabs.cs
             switch (e.Key)
             {
@@ -291,10 +291,10 @@ namespace KillerShell.Shell
             // Named for what it would undo, so it can't be taken for the text editor's Undo.
             if (Undoable.Next is { } last)
                 entries.Add(new ToolSearchEntry("undo", "File", Loc(UndoLabelKey(last)), EnglishText(UndoLabelKey(last)),
-                    "undo revert take back restore copy move rename new folder delete", run: () => _ = UndoFiles()));
+                    "undo revert take back restore copy move rename new folder delete", ShortcutKeysFor("Str_Ks_UndoFiles"), () => _ = UndoFiles()));
             if (Undoable.NextRedo is { } undone)
                 entries.Add(new ToolSearchEntry("redo", "File", Loc(UndoLabelKey(undone, redo: true)), EnglishText(UndoLabelKey(undone, redo: true)),
-                    "redo again repeat copy move rename new folder delete", run: () => _ = UndoFiles(redo: true)));
+                    "redo again repeat copy move rename new folder delete", ShortcutKeysFor("Str_Ks_RedoFiles"), () => _ = UndoFiles(redo: true)));
 
             // The shells this computer has, as the rail's terminal card lists them, ahead of the
             // fixed terminal rows. The default one answers to plain "terminal".

@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">No matching tools or commands</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Search for files</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Search Tools  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Show or hide the search panel  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Show or hide the search panel  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Show or hide the folder tree</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Collapse the side panels  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RESULTS</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RESULTS  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Export results  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E for CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Export results  (Ctrl+S)  |  Ctrl+Shift+S for CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Click to expand  |  Double-click to reveal in Explorer  |  Right-click for more</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">EXPAND ALL</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">COLLAPSE ALL</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Shortcuts</sys:String>
     <sys:String x:Key="Str_Ks_Run">run the search</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">close popups, stop the search, then offer to quit</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">close popups, or stop the search</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filter the results</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">open a new tab at Home</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">close the current tab</sys:String>
@@ -994,7 +994,13 @@
     <sys:String x:Key="Str_Ks_Up">go up one folder</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">refresh - re-list the folder, or re-run the search</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">select every result</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">put the caret in the search box</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">undo the last file operation</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">redo the last file operation</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">open with Shift held down</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">find the next / previous match</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">delete the line</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">re-indent the selected lines</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">select a rectangular block</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Copying...</sys:String>

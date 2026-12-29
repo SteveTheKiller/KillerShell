@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">일치하는 도구나 명령이 없습니다</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">파일 검색</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">도구 검색  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">검색 패널 표시 또는 숨기기  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">검색 패널 표시 또는 숨기기  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">폴더 트리 표시 또는 숨기기</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">사이드 패널 접기  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">결과</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">결과  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">결과 내보내기  (Ctrl+Alt+E)  |  CSV는 Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">결과 내보내기  (Ctrl+S)  |  CSV는 Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">클릭하여 펼치기  |  두 번 클릭하여 파일 탐색기에서 보기  |  마우스 오른쪽 단추로 더 보기</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">모두 펼치기</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">모두 접기</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">바로 가기 키</sys:String>
     <sys:String x:Key="Str_Ks_Run">검색 실행</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">팝업 닫기, 검색 중지, 그다음 종료 제안</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">팝업 닫기 또는 검색 중지</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">결과 필터링</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">Home에서 새 탭 열기</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">현재 탭 닫기</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">상위 폴더로 이동</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">새로 고침 - 폴더를 다시 나열하거나 검색을 다시 실행</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">모든 결과 선택</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">검색 상자에 커서 놓기</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">마지막 파일 작업 실행 취소</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">마지막 파일 작업 다시 실행</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift를 누른 채로 열기</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">다음 / 이전 일치 항목 찾기</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">줄 삭제</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">선택한 줄 들여쓰기 다시 맞추기</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">사각형 블록 선택</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">복사 중...</sys:String>

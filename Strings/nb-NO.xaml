@@ -51,7 +51,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Ingen samsvarende verktøy eller kommandoer</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Søk etter filer</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Søk i verktøy  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Vis eller skjul søkepanelet  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Vis eller skjul søkepanelet  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Vis eller skjul mappetreet</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Skjul sidepanelene  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -254,7 +254,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RESULTATER</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RESULTATER  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Eksporter resultater  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E for CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Eksporter resultater  (Ctrl+S)  |  Ctrl+Shift+S for CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Klikk for å utvide  |  Dobbeltklikk for å vise i Filutforsker  |  Høyreklikk for mer</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">UTVID ALLE</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">SLÅ SAMMEN ALLE</sys:String>
@@ -382,7 +382,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Hurtigtaster</sys:String>
     <sys:String x:Key="Str_Ks_Run">kjør søket</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">lukk hurtigvinduer, stopp søket, og tilby deretter å avslutte</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">lukk hurtigvinduer eller stopp søket</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrer resultatene</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">åpne en ny fane i Hjem</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">lukk gjeldende fane</sys:String>
@@ -990,7 +990,13 @@
     <sys:String x:Key="Str_Ks_Up">gå opp ett mappenivå</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">oppdater - list mappen på nytt, eller kjør søket på nytt</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">merk alle resultater</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">sett markøren i søkefeltet</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">angre siste filoperasjon</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">gjør om siste filoperasjon</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">åpne med Shift holdt nede</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">finn neste / forrige treff</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">slett linjen</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">rykk inn de merkede linjene på nytt</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">merk en rektangulær blokk</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Kopierer...</sys:String>

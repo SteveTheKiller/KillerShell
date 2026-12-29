@@ -20,7 +20,7 @@ namespace KillerShell.Shell
     // list, and KbMap in KeyboardMapOverlay.cs for the keyboard. They had already drifted from
     // each other and from the handler:
     //   * the map lit bare F7 as "add a filter" when both the list and Window_PreviewKeyDown
-    //     had moved that to Shift+F7 and given bare F7 to "edit the selected file";
+    //     had moved that away and given bare F7 to "edit the selected file";
     //   * the map lit Ctrl+Shift+C as case-sensitive matching when that had moved to Alt+C and
     //     the chord had become Windows' Copy as path;
     //   * Ctrl+Shift+F8 (elevated CMD) was on the map and missing from the list entirely.
@@ -99,15 +99,9 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Search", "Ctrl+K / Alt+K", "Str_ToolSearch",      KbLayer.Ctrl, "K"),
             new(KsScope.Global, "Search", "",               "Str_ToolSearch",      KbLayer.Alt, "K"),
             new(KsScope.Global, "Search", "Enter",          "Str_Ks_Run",          KbLayer.Base, "Enter"),
-            new(KsScope.Global, "Search", "Ctrl+E",         "Str_Ks_FocusSearch",  KbLayer.Ctrl, "E"),
+            // The first press puts the caret in the search box, and a press from there closes the panel.
+            new(KsScope.Global, "Search", "Ctrl+E",         "Str_Ks_SearchPanel",  KbLayer.Ctrl, "E"),
             new(KsScope.Global, "Search", "Ctrl+Shift+A",   "Str_Ks_AddTerm",      KbLayer.CtrlShift, "A"),
-            // Shift+F7, not bare F7: bare F7 edits the selected file and this branch sits ahead
-            // of it in the chain, so an unguarded F7 here used to swallow the key outright. The
-            // map went on lighting bare F7 with this label long after the handler had stopped.
-            new(KsScope.Global, "Search", "Shift+F7",       "Str_Ks_AddFilter",    KbLayer.Shift, "F7"),
-            // Alt+C, not Ctrl+Shift+C: case-sensitivity gave that chord up to Windows' own
-            // Copy as path. The map still lit it on the Ctrl+Shift layer until this merge.
-            new(KsScope.Global, "Search", "Alt+C",          "Str_Ks_CaseSensitive", KbLayer.Alt, "C"),
             new(KsScope.Global, "Search", "Ctrl+F",         "Str_Ks_FilterResults", KbLayer.Ctrl, "F"),
             new(KsScope.Global, "Search", "Ctrl+Shift+F",   "Str_Ks_Pipe",         KbLayer.CtrlShift, "F"),
 
@@ -203,9 +197,6 @@ namespace KillerShell.Shell
             new(KsScope.Global, "View", "Alt+F8", "Str_Ks_SplitShell", KbLayer.Alt, "F8"),
             new(KsScope.Global, "View", "Ctrl+Alt+Arrows", "Str_Ks_GoPaneSide", KbLayer.CtrlAlt, "Left", "Right", "Up", "Down"),
             new(KsScope.Global, "Tabs", "Ctrl+Alt+Shift+Arrows", "Str_Ks_MoveTabSide", KbLayer.CtrlAltShift, "Left", "Right", "Up", "Down"),
-            new(KsScope.Global, "View",   "Ctrl+Shift+S",   "Str_Ks_SearchPanel",  KbLayer.CtrlShift, "S"),
-            new(KsScope.Global, "View",   "Ctrl+Right",     "Str_Ks_ExpandAll",    KbLayer.Ctrl, "Right"),
-            new(KsScope.Global, "View",   "Ctrl+Left",      "Str_Ks_CollapseAll",  KbLayer.Ctrl, "Left"),
             // The window's own appearance (KeyCommands.cs). App size is the family chord that
             // KillerPDF, KillerNotes and KillerScan already use.
             new(KsScope.Global, "View",   "Alt+B",          "Str_Ks_Sidebar",      KbLayer.Alt, "B"),
@@ -221,8 +212,6 @@ namespace KillerShell.Shell
             // in Search Tools and have no key.
             new(KsScope.Global, "View",   "Alt+Shift+G",    "Str_Ks_FilmGrain",    KbLayer.AltShift, "G"),
 
-            new(KsScope.Global, "File",   "Ctrl+Alt+E",       "Str_Ks_ExportHtml", KbLayer.CtrlAlt, "E"),
-            new(KsScope.Global, "File",   "Ctrl+Alt+Shift+E", "Str_Ks_ExportCsv",  KbLayer.CtrlAltShift, "E"),
             // Ctrl+comma opens Settings (AppSettings.cs), the settings key every app shares.
             new(KsScope.Global, "File",   "Ctrl+,",         "Str_Sys_Settings",    KbLayer.Ctrl, "Comma"),
 
@@ -242,6 +231,8 @@ namespace KillerShell.Shell
             // Analyzer's Enter DOES take the cap further down, because on that tab the window
             // stands down entirely and only the zoom meaning is left.
             new(KsScope.Files, "File",   "Enter",           "Str_Menu_OpenFile",   KbLayer.Base),
+            new(KsScope.Files, "File",   "Shift+Enter",     "Str_Ks_OpenShift",    KbLayer.Shift, "Enter"),
+            new(KsScope.Files, "File",   "Ctrl+Enter",      "Str_Menu_OpenInNewTab", KbLayer.Ctrl, "Enter"),
             // Bare F7 edits the selected file, or opens a blank document with nothing selected.
             new(KsScope.Files, "File",   "F7",              "Str_Menu_Edit",       KbLayer.Base, "F7"),
             new(KsScope.Files, "File",   "Ctrl+F7",         "Str_Ks_NewDocAdmin",  KbLayer.Ctrl, "F7"),
@@ -254,9 +245,16 @@ namespace KillerShell.Shell
             new(KsScope.Files, "File",   "Alt+Enter",       "Str_Menu_Properties", KbLayer.Alt, "Enter"),
             new(KsScope.Files, "File",   "Shift+F10",       "Str_Menu_ShellMenu",  KbLayer.Shift, "F10"),
             new(KsScope.Files, "File",   "Shift+F3",        "Str_Menu_AnalyzeStorage", KbLayer.Shift, "F3"),
-            // The folder tree takes the same keys for its selected node while it has focus, plus
-            // Ctrl+Enter, which only its menu offers (KeyCommands.cs HandleTreeKey).
-            new(KsScope.Files, "File",   "Ctrl+Enter",      "Str_Menu_OpenInNewTab", KbLayer.Ctrl, "Enter"),
+            // The folder tree takes the same keys for its selected node while it has focus (KeyCommands.cs HandleTreeKey).
+            // The save key saves the results here, as HTML, and with Shift as CSV (Export.cs).
+            new(KsScope.Files, "File",   "Ctrl+S",          "Str_Ks_ExportHtml",   KbLayer.Ctrl, "S"),
+            new(KsScope.Files, "File",   "Ctrl+Shift+S",    "Str_Ks_ExportCsv",    KbLayer.CtrlShift, "S"),
+
+            new(KsScope.Files, "Search", "Alt+F",           "Str_Ks_AddFilter",    KbLayer.Alt, "F"),
+            new(KsScope.Files, "Search", "Alt+C",           "Str_Ks_CaseSensitive", KbLayer.Alt, "C"),
+            // Search results only. In a folder Ctrl+arrow moves without selecting, as in Explorer.
+            new(KsScope.Files, "View",   "Ctrl+Right",      "Str_Ks_ExpandAll",    KbLayer.Ctrl, "Right"),
+            new(KsScope.Files, "View",   "Ctrl+Left",       "Str_Ks_CollapseAll",  KbLayer.Ctrl, "Left"),
 
             // The pane's view buttons (KeyCommands.cs). Ctrl +/- walks the same ladder as
             // Ctrl+wheel over the list.
@@ -270,6 +268,8 @@ namespace KillerShell.Shell
 
             new(KsScope.Files, "Edit",   "Ctrl+A",          "Str_Ks_SelectAll",    KbLayer.Ctrl, "A"),
             new(KsScope.Files, "Edit",   "Ctrl+X / C / V",  "Str_Ks_CutCopyPaste", KbLayer.Ctrl, "X", "C", "V"),
+            new(KsScope.Files, "Edit",   "Ctrl+Z",          "Str_Ks_UndoFiles",    KbLayer.Ctrl, "Z"),
+            new(KsScope.Files, "Edit",   "Ctrl+Y",          "Str_Ks_RedoFiles",    KbLayer.Ctrl, "Y"),
             new(KsScope.Files, "Edit",   "F2",              "Str_Ks_Rename",       KbLayer.Base, "F2"),
             new(KsScope.Files, "Edit",   "Delete",          "Str_Ks_Recycle",      KbLayer.Base, "Del"),
             new(KsScope.Files, "Edit",   "Shift+Delete",    "Str_Ks_DeleteForever", KbLayer.Shift, "Del"),
@@ -301,7 +301,8 @@ namespace KillerShell.Shell
             new(KsScope.Terminal, "Edit", "Esc",            "Str_Ks_TermClearLine", KbLayer.Base, "Esc"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+C",   "Str_Term_Copy",       KbLayer.CtrlShift, "C"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+A",   "Str_Term_SelectAll",  KbLayer.CtrlShift, "A"),
-            new(KsScope.Terminal, "Edit", "Ctrl+Shift+V / Ctrl+V", "Str_Term_Paste", KbLayer.CtrlShift, "V"),
+            new(KsScope.Terminal, "Edit", "Ctrl+Shift+V / Ctrl+V / Shift+Insert", "Str_Term_Paste", KbLayer.CtrlShift, "V"),
+            new(KsScope.Terminal, "Edit", "",               "Str_Term_Paste",      KbLayer.Shift, "Ins"),
             new(KsScope.Terminal, "Edit", "",               "Str_Term_Paste",      KbLayer.Ctrl, "V"),
             new(KsScope.Terminal, "Edit", "Ctrl+Shift+L",   "Str_Term_Clear",      KbLayer.CtrlShift, "L"),
             new(KsScope.Terminal, "View", "Ctrl+Shift+,",   "Str_Term_Fonts",      KbLayer.CtrlShift, "Comma"),
@@ -322,6 +323,11 @@ namespace KillerShell.Shell
             new(KsScope.Editor, "Edit",  "Ctrl+S",          "Str_Ed_Save",         KbLayer.Ctrl, "S"),
             // The document's own keys, the rows its right-click menu prints (EditorMenu.cs).
             new(KsScope.Editor, "Search", "Ctrl+F",         "Str_Ed_Find",         KbLayer.Ctrl, "F"),
+            new(KsScope.Editor, "Search", "F3 / Shift+F3",  "Str_Ks_FindNextPrevious", KbLayer.Base, "F3"),
+            new(KsScope.Editor, "Search", "",               "Str_Ks_FindNextPrevious", KbLayer.Shift, "F3"),
+            new(KsScope.Editor, "Edit",  "Ctrl+D",          "Str_Ks_DeleteLine",   KbLayer.Ctrl, "D"),
+            new(KsScope.Editor, "Edit",  "Ctrl+I",          "Str_Ks_IndentLines",  KbLayer.Ctrl, "I"),
+            new(KsScope.Editor, "Edit",  "Alt+Shift+Arrows", "Str_Ks_BlockSelect", KbLayer.AltShift, "Left", "Right", "Up", "Down"),
             new(KsScope.Editor, "Edit",  "Ctrl+Z",          "Str_Ed_Undo",         KbLayer.Ctrl, "Z"),
             new(KsScope.Editor, "Edit",  "Ctrl+Y",          "Str_Ed_Redo",         KbLayer.Ctrl, "Y"),
             new(KsScope.Editor, "View",  "Alt+Z",           "Str_Ed_OptWrap",      KbLayer.Alt, "Z"),

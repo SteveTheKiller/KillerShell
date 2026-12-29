@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">لا توجد أدوات أو أوامر مطابقة</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">البحث عن ملفات</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">بحث في الأدوات  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">إظهار لوحة البحث أو إخفاؤها  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">إظهار لوحة البحث أو إخفاؤها  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">إظهار شجرة المجلدات أو إخفاؤها</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">طي اللوحات الجانبية  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">النتائج</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">النتائج  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">تصدير النتائج  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E لـ CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">تصدير النتائج  (Ctrl+S)  |  Ctrl+Shift+S لـ CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">انقر للتوسيع  |  انقر مرتين للإظهار في المستكشف  |  انقر بزر الماوس الأيمن للمزيد</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">توسيع الكل</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">طي الكل</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">الاختصارات</sys:String>
     <sys:String x:Key="Str_Ks_Run">تشغيل البحث</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">إغلاق النوافذ المنبثقة، وإيقاف البحث، ثم عرض خيار الخروج</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">إغلاق النوافذ المنبثقة أو إيقاف البحث</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">تصفية النتائج</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">فتح علامة تبويب جديدة في الرئيسية</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">إغلاق علامة التبويب الحالية</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">الانتقال إلى مجلد أعلى</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">تحديث: إعادة سرد المجلد أو إعادة تشغيل البحث</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">تحديد كل نتيجة</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">وضع المؤشر في مربع البحث</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">التراجع عن آخر عملية على الملفات</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">إعادة آخر عملية على الملفات</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">الفتح مع الضغط على Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">البحث عن التطابق التالي / السابق</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">حذف السطر</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">إعادة ضبط المسافة البادئة للأسطر المحددة</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">تحديد كتلة مستطيلة</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">جارٍ النسخ...</sys:String>

@@ -26,7 +26,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Žádné odpovídající nástroje ani příkazy</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Hledat soubory</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Hledat nástroje  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Zobrazit nebo skrýt panel hledání  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Zobrazit nebo skrýt panel hledání  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Zobrazit nebo skrýt strom složek</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Sbalit boční panely  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Uložená místa  (Ctrl+B)</sys:String>
@@ -183,7 +183,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">VÝSLEDKY</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">VÝSLEDKY  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Exportovat výsledky  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E pro CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Exportovat výsledky  (Ctrl+S)  |  Ctrl+Shift+S pro CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Kliknutím rozbalíte  |  Dvojklikem zobrazíte v Průzkumníku  |  Pravým tlačítkem další volby</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">ROZBALIT VŠE</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">SBALIT VŠE</sys:String>
@@ -300,7 +300,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Klávesové zkratky</sys:String>
     <sys:String x:Key="Str_Ks_Run">spustit hledání</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">zavřít vyskakovací okna, zastavit hledání, pak nabídnout ukončení</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">zavřít vyskakovací okna nebo zastavit hledání</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrovat výsledky</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">otevřít novou kartu ve složce Domů</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zavřít aktuální kartu</sys:String>
@@ -810,7 +810,13 @@
     <sys:String x:Key="Str_Ks_Up">o složku výš</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">obnovit - znovu vypsat složku nebo znovu spustit hledání</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">vybrat všechny výsledky</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">umístit kurzor do pole hledání</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">vrátit zpět poslední operaci se soubory</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">znovu provést poslední operaci se soubory</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">otevřít se stisknutou klávesou Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">najít další / předchozí shodu</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">odstranit řádek</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">znovu odsadit vybrané řádky</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">vybrat obdélníkový blok</sys:String>
 
     <!-- Souborove operace: prubeh, konflikty a tlacitka -->
     <sys:String x:Key="Str_Fo_Copying">Kopírování...</sys:String>

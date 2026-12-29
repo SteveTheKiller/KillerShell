@@ -45,7 +45,7 @@ namespace KillerShell.Shell
         // There is no table here any more. The board used to carry its own KbMap - key id ->
         // (category, label) per layer - beside ShortcutsOverlay's KsRows, and two tables meant
         // two versions of the truth. They had drifted: the map lit bare F7 as "add a filter"
-        // after the handler moved that to Shift+F7, lit Ctrl+Shift+C as case-sensitive matching
+        // after the handler moved that away, lit Ctrl+Shift+C as case-sensitive matching
         // after that moved to Alt+C, and carried Ctrl+Shift+F8 which the list did not have at
         // all. Everything now comes from KsAll (ShortcutsOverlay.cs), which also carries the
         // SCOPE each binding belongs to.

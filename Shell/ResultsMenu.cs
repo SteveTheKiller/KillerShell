@@ -150,10 +150,10 @@ namespace KillerShell.Shell
                 // start in the Hidden drawer so the default card is two full rows. Undo comes after them, and only
                 // while there is something to undo, and redo likewise. Inverting comes last, and only while something is picked to invert.
                 var undo = Undoable.Next is { } last
-                    ? new[] { Tile("undo", "", UndoLabelKey(last), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles())) }
+                    ? new[] { Tile("undo", "", UndoLabelKey(last), null, "Ctrl+Z", (_, _) => AfterMenuCloses(() => _ = UndoFiles())) }
                     : [];
                 var redo = Undoable.NextRedo is { } undone
-                    ? new[] { Tile("redo", ((char)0xE7A6).ToString(), UndoLabelKey(undone, redo: true), null, null, (_, _) => AfterMenuCloses(() => _ = UndoFiles(redo: true))) }
+                    ? new[] { Tile("redo", ((char)0xE7A6).ToString(), UndoLabelKey(undone, redo: true), null, "Ctrl+Y", (_, _) => AfterMenuCloses(() => _ = UndoFiles(redo: true))) }
                     : [];
                 var invert =Pane.ResultsList.SelectedItems.Count > 0
                     ? new[] { Tile("invert", ((char)0xE762).ToString(), "Str_Menu_InvertSelection", null, null, (_, _) => InvertSelection()) }
@@ -416,6 +416,17 @@ namespace KillerShell.Shell
             }
         }
 
+        /// <summary>Ctrl+Enter: the folder or archive that Enter would go into opens in a new tab. A file opens as
+        /// Enter opens it.</summary>
+        internal void MenuOpenNewTab_Click(object sender, RoutedEventArgs e)
+        {
+            if (MenuRows().FirstOrDefault() is not { Binned: null } row) return;   // nothing in the Recycle Bin opens
+            bool place = row.IsDirectory || Directory.Exists(row.FilePath) || (Services.ArchiveProvider.IsReadable(row.FilePath)
+                && (DemoMode ? Services.DemoArchives.Contains(row.FilePath) : File.Exists(row.FilePath)));
+            if (place) OpenFolderInNewTab(row.FilePath);   // FolderTree.cs
+            else MenuOpen_Click(sender, e);
+        }
+
         internal void MenuOpen_Click(object sender, RoutedEventArgs e)
         {
             if (_active.IsBrowsing && !DemoMode)
@@ -657,6 +668,19 @@ namespace KillerShell.Shell
             if (folder == null) return;
 
             ScopeToFolder(folder);   // ResultsInteraction.cs - same path a dropped folder takes
+        }
+
+        /// <summary>F3 searches the selected folder, and with nothing selected the folder that is open. This PC and
+        /// the network are lists of places, with no folder to search.</summary>
+        private void SearchHereFromKeyboard()
+        {
+            bool open = Pane.ResultsList.SelectedItems.Count == 0 && DeviceSelection().Count == 0;
+            if (!open) { FromKeyboard(MenuSearchHere_Click); return; }
+            if (IsListingOnly(_active.CurrentFolder)) return;   // NetworkView.cs
+            _menuSeed = null;
+            _menuBackground = true;
+            MenuSearchHere_Click(this, new RoutedEventArgs());
+            _menuBackground = false;
         }
 
         // Appends the folder NAME rather than its full path, because that is what the exclude

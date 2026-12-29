@@ -7,7 +7,7 @@ using KillerShell.Models;
 using KillerShell.Services;
 using KillerShell.Tools;
 
-// Session concerns: the portable Install flow, the smart-Esc quit prompt, and tab
+// Session concerns: the portable Install flow, the quit prompt, and tab
 // persistence to the registry. Partial of MainWindow.
 namespace KillerShell.Shell
 {
@@ -85,7 +85,7 @@ namespace KillerShell.Shell
         }
 
         // ═══════════════════════════════════════════════════════════
-        //  SMART QUIT (Esc key AND the window close button)
+        //  QUITTING
         // ═══════════════════════════════════════════════════════════
         private bool _closeConfirmed;
         private readonly DiscardApproval<SearchTab> _discards = new();
@@ -163,37 +163,10 @@ namespace KillerShell.Shell
         /// </summary>
         internal void SessionEndCancelled() => CancelShutdown();
 
-        public enum EscAction { Stay, Close, Prompt }
-
-        // Esc path: a remembered "stay" swallows the key, a remembered "quit" closes.
-        private void RequestQuit()
-        {
-            string remembered = Services.ThemeManager.GetSetting("EscQuit") ?? string.Empty;
-            switch (DecideEsc(IsElevated || IsTaskWindow, KeepsNoSessionHere, remembered))
-            {
-                case EscAction.Stay: return;
-                case EscAction.Close: ConfirmedClose(); return;   // still checks unsaved documents
-                default: if (ShowQuitDialog()) ConfirmedClose(); return;
-            }
-        }
-
-        /// <summary>
-        /// What Esc does. Admin and task windows close, as they always have. Everywhere else a
-        /// remembered choice holds, including in a Ctrl+N or torn-out window; such a window keeps no
-        /// session, so with nothing remembered it closes instead of asking about keeping tabs.
-        /// </summary>
-        internal static EscAction DecideEsc(bool elevatedOrTask, bool keepsNoSession, string remembered)
-        {
-            if (elevatedOrTask) return EscAction.Close;
-            if (remembered == "stay") return EscAction.Stay;
-            if (remembered == "quit" || keepsNoSession) return EscAction.Close;
-            return EscAction.Prompt;
-        }
-
-        // X button / Alt+F4 / caption-menu Close land here without RequestQuit, so the
-        // quit prompt (close tabs? remember?) runs for them too. A remembered choice
-        // skips the dialog - and note "stay" only suppresses the ESC path; the close
-        // button is already an explicit quit, so it always closes. The final close
+        // The X button, Alt+F4 and the caption menu's Close all land here, and Esc never does.
+        // A remembered choice skips the quit prompt, whichever one it was, because closing is
+        // already an explicit quit. The setting keeps the name it had when Esc asked too, so a
+        // choice made then still holds. The final close
         // fades the window out first (at the time everything fades, Anim.cs).
         private bool _fadeOutBegun;
 

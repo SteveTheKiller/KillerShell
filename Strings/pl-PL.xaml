@@ -188,7 +188,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Brak pasujących narzędzi i poleceń</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Szukaj plików</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Szukaj narzędzi  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Pokaż lub ukryj panel wyszukiwania  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Pokaż lub ukryj panel wyszukiwania  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Pokaż lub ukryj drzewo folderów</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Zwiń panele boczne  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Zakładki  (Ctrl+B)</sys:String>
@@ -340,7 +340,7 @@
     <sys:String x:Key="Str_TT_ViewDetails">Widok szczegółów</sys:String>
     <sys:String x:Key="Str_Lbl_SearchTerms">WARUNKI WYSZUKIWANIA</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">WYNIKI  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Eksportuj wyniki  (Ctrl+Alt+E)  |  CSV: Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Eksportuj wyniki  (Ctrl+S)  |  CSV: Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">Kliknij, aby rozwinąć  |  Kliknij dwukrotnie, aby pokazać w Eksploratorze  |  Kliknij prawym po więcej</sys:String>
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Analizuj pamięć masową</sys:String>
     <sys:String x:Key="Str_Menu_TreeShowHidden">Pokaż ukryte elementy i foldery z kropką</sys:String>
@@ -436,7 +436,7 @@
     <sys:String x:Key="Str_Chk_CloseTabs">Zamknij otwarte karty</sys:String>
     <sys:String x:Key="Str_Help_Shortcuts">Skróty</sys:String>
     <sys:String x:Key="Str_Ks_Run">uruchom wyszukiwanie</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">zamknij okna podręczne, zatrzymaj wyszukiwanie, a następnie zaproponuj wyjście</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">zamknij okna podręczne lub zatrzymaj wyszukiwanie</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtruj wyniki</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">otwórz nową kartę w folderze domowym</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zamknij bieżącą kartę</sys:String>
@@ -1005,7 +1005,13 @@
   <sys:String x:Key="Str_Ks_Up">przejdź o folder wyżej</sys:String>
   <sys:String x:Key="Str_Ks_Refresh">odśwież - ponownie wyświetl folder lub wyszukaj</sys:String>
   <sys:String x:Key="Str_Ks_SelectAll">zaznacz wszystkie wyniki</sys:String>
-  <sys:String x:Key="Str_Ks_FocusSearch">ustaw kursor w polu wyszukiwania</sys:String>
+  <sys:String x:Key="Str_Ks_UndoFiles">cofnij ostatnią operację na plikach</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">ponów ostatnią operację na plikach</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">otwórz z wciśniętym klawiszem Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">znajdź następne / poprzednie dopasowanie</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">usuń wiersz</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">popraw wcięcia zaznaczonych wierszy</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">zaznacz blok prostokątny</sys:String>
   <sys:String x:Key="Str_Fo_Copying">Kopiowanie...</sys:String>
   <sys:String x:Key="Str_Fo_Moving">Przenoszenie...</sys:String>
   <sys:String x:Key="Str_Fo_Deleting">Usuwanie...</sys:String>

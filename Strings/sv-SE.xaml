@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Inga matchande verktyg eller kommandon</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Sök efter filer</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Sök verktyg  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Visa eller dölj sökpanelen  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Visa eller dölj sökpanelen  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Visa eller dölj mappträdet</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Fäll ihop sidopanelerna  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RESULTAT</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RESULTAT  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Exportera resultat  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E för CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Exportera resultat  (Ctrl+S)  |  Ctrl+Shift+S för CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Klicka för att expandera  |  Dubbelklicka för att visa i Utforskaren  |  Högerklicka för fler alternativ</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">EXPANDERA ALLA</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">FÄLL IHOP ALLA</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Kortkommandon</sys:String>
     <sys:String x:Key="Str_Ks_Run">kör sökningen</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">stäng popup-fönster, stoppa sökningen och erbjud sedan att avsluta</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">stäng popup-fönster eller stoppa sökningen</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrera resultaten</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">öppna en ny flik på Home</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">stäng den aktuella fliken</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">gå upp en mapp</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">uppdatera - lista mappen igen eller kör sökningen igen</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">markera alla resultat</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">placera markören i sökrutan</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">ångra den senaste filåtgärden</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">gör om den senaste filåtgärden</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">öppna med Skift nedtryckt</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">hitta nästa / föregående träff</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">ta bort raden</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">gör om indraget för de markerade raderna</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">markera ett rektangulärt block</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Kopierar...</sys:String>

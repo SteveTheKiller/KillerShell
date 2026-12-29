@@ -36,8 +36,8 @@ public static class PaneDropdownCardScenario
         ShellWindowFixture.PumpUntil(() => (export = Open("exportcard")) != null && export.ActualWidth > 0);
         Assert.Same(pane.ExportBtn, export!.PlacementTarget);
         Assert.Equal(new[] { "csv", "html", "txt" }, CardMenus.Buttons(export).Select(b => b.CommandParameter as string).OfType<string>().ToArray());
-        Assert.Equal("Ctrl+Alt+Shift+E", System.Windows.Automation.AutomationProperties.GetAcceleratorKey(CardMenus.TileButton(export, "csv")!));
-        Assert.Equal("Ctrl+Alt+E", System.Windows.Automation.AutomationProperties.GetAcceleratorKey(CardMenus.TileButton(export, "html")!));
+        Assert.Equal("Ctrl+Shift+S", System.Windows.Automation.AutomationProperties.GetAcceleratorKey(CardMenus.TileButton(export, "csv")!));
+        Assert.Equal("Ctrl+S", System.Windows.Automation.AutomationProperties.GetAcceleratorKey(CardMenus.TileButton(export, "html")!));
         export.IsOpen = false;
         ShellWindowFixture.PumpUntil(() => Open("exportcard") == null);
 

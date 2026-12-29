@@ -52,6 +52,18 @@ public static class StandardKeysScenario
         ShellWindowFixture.PumpUntil(() => string.Equals(pane.Active.CurrentFolder, fixture.Root, StringComparison.OrdinalIgnoreCase));
         Assert.False(pane.AddressBox.IsVisible);
 
+        // Ctrl+Enter opens the selected folder in a new tab, from the list as from the folder tree.
+        string inside = Directory.CreateDirectory(Path.Combine(fixture.Root, "Inside")).FullName;
+        Assert.True(Press(Key.F5));
+        SearchResult? row = null;
+        ShellWindowFixture.PumpUntil(() => (row = pane.Active.Results.FirstOrDefault(result => result.FilePath == inside)) != null);
+        pane.ResultsList.SelectedItem = row;
+        pane.ResultsList.Focus();
+        int before = pane.Tabs.Count;
+        Assert.True(PaneKeyboardScenario.Raise(pane.ResultsList, Key.Enter, ModifierKeys.Control).Handled);
+        Assert.Equal(before + 1, pane.Tabs.Count);
+        ShellWindowFixture.PumpUntil(() => string.Equals(pane.Active.CurrentFolder, inside, StringComparison.OrdinalIgnoreCase));
+
         // F10 puts the pane's menu bar away and brings it back, and never splits the window.
         Assert.True(Press(Key.F10));
         Assert.True(pane.MenuBarHidden);

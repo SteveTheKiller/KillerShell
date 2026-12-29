@@ -157,7 +157,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">ফলাফল</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">ফলাফল  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">ফলাফল রপ্তানি করুন  (Ctrl+Alt+E)  |  CSV-এর জন্য Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">ফলাফল রপ্তানি করুন  (Ctrl+S)  |  CSV-এর জন্য Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">প্রসারিত করতে ক্লিক করুন  |  এক্সপ্লোরারে দেখাতে ডাবল-ক্লিক করুন  |  আরও অপশনের জন্য ডান-ক্লিক করুন</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">সব প্রসারিত করুন</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">সব সংকুচিত করুন</sys:String>
@@ -236,7 +236,7 @@
     <!-- Help card: shortcuts -->
     <sys:String x:Key="Str_Help_Shortcuts">শর্টকাট</sys:String>
     <sys:String x:Key="Str_Ks_Run">সার্চ চালান</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">পপআপ বন্ধ, সার্চ থামানো, তারপর বেরোনোর প্রস্তাব</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">পপআপ বন্ধ করুন, অথবা সার্চ থামান</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">ফলাফল ফিল্টার করুন</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">হোম-এ একটি নতুন ট্যাব খুলুন</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">বর্তমান ট্যাব বন্ধ করুন</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_ToolSearch_None">মিলে যাওয়া কোনো টুল বা কমান্ড নেই</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">ফাইল খুঁজুন</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">টুল খুঁজুন  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">সার্চ প্যানেল দেখান বা লুকান  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">সার্চ প্যানেল দেখান বা লুকান  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">ফোল্ডার ট্রি দেখান বা লুকান</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">পাশের প্যানেলগুলো বন্ধ করুন  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">সংরক্ষিত অবস্থান  (Ctrl+B)</sys:String>
@@ -812,7 +812,13 @@
     <sys:String x:Key="Str_Ks_Up">এক ফোল্ডার উপরে</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">রিফ্রেশ - ফোল্ডার আবার তালিকাভুক্ত করুন বা সার্চ আবার চালান</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">সব ফলাফল নির্বাচন করুন</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">কার্সার সার্চ বাক্সে রাখুন</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">ফাইলের শেষ কাজটি পূর্বাবস্থায় ফেরান</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">ফাইলের শেষ কাজটি আবার করুন</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift চেপে রেখে খুলুন</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">পরের / আগের মিল খুঁজুন</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">লাইনটি মুছুন</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">নির্বাচিত লাইনগুলোর ইনডেন্ট ঠিক করুন</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">আয়তাকার ব্লক নির্বাচন করুন</sys:String>
 
     <!-- ফাইল অপারেশন: অগ্রগতি, দ্বন্দ্ব এবং বোতাম -->
     <sys:String x:Key="Str_Fo_Copying">কপি করা হচ্ছে...</sys:String>

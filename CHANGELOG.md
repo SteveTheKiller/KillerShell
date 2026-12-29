@@ -14,6 +14,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
+- Ctrl+Enter opens the selected folder in a new tab from the file list too, not just from the folder tree.
 
 ### Changed
 - Settings have the app's usual text size again, with less space between the rows.
@@ -25,11 +26,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Ctrl+Alt+arrow goes to the pane on that side. Side by side and one above the other moved to the pane bar's menu.
 - A terminal in a new pane is Alt+F8 instead of Ctrl+Alt+T, and Ctrl+Shift+P splits the pane from any kind of tab.
 - PowerShell as administrator is Ctrl+F8 only.
+- Ctrl+S saves the results as HTML instead of Ctrl+Alt+E, and Ctrl+Shift+S as CSV instead of Ctrl+Alt+Shift+E.
+- Ctrl+E opens the search panel and closes it again, instead of Ctrl+Shift+S. Alt+F adds a filter instead of Shift+F7.
+- Esc closes popups and stops a search, and no longer closes the window. Alt+F4 does that.
+- F3 with nothing selected searches the open folder.
 
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - The pane beside or below the files shows the size of a selected folder and how many items are in it.
 - Window previews on the taskbar can be small, medium, large or off.
+- Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
 
 ## [1.8.3] - 2026-12-28
 

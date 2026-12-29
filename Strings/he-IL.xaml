@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">לא נמצאו כלים או פקודות תואמים</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">חיפוש קבצים</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">חיפוש כלים  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">הצגה או הסתרה של לוח החיפוש  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">הצגה או הסתרה של לוח החיפוש  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">הצגה או הסתרה של עץ התיקיות</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">כיווץ לוחות הצד  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">תוצאות</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">תוצאות  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">ייצוא תוצאות  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E ל-CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">ייצוא תוצאות  (Ctrl+S)  |  Ctrl+Shift+S ל-CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">לחיצה מרחיבה  |  לחיצה כפולה מציגה בסייר הקבצים  |  לחיצה ימנית לאפשרויות נוספות</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">הרחבת הכול</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">כיווץ הכול</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">קיצורי דרך</sys:String>
     <sys:String x:Key="Str_Ks_Run">הרצת החיפוש</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">סגירת חלונות קופצים, עצירת החיפוש, ואז הצעה לצאת</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">סגירת חלונות קופצים או עצירת החיפוש</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">סינון התוצאות</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">פתיחת לשונית חדשה בתיקיית הבית</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">סגירת הלשונית הנוכחית</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">תיקייה אחת למעלה</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">רענון: רשימה מחדש של התיקייה, או הרצה מחדש של החיפוש</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">בחירת כל התוצאות</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">העברת הסמן לתיבת החיפוש</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">ביטול הפעולה האחרונה על הקבצים</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">ביצוע חוזר של הפעולה האחרונה על הקבצים</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">פתיחה כשמקש Shift לחוץ</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">חיפוש ההתאמה הבאה / הקודמת</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">מחיקת השורה</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">הזחה מחדש של השורות שנבחרו</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">בחירת בלוק מלבני</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">מעתיק...</sys:String>

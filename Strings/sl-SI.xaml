@@ -36,7 +36,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Ni ustreznih orodij ali ukazov</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Poišči datoteke</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Poišči orodja  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Prikaži ali skrij iskalno podokno  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Prikaži ali skrij iskalno podokno  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Prikaži ali skrij drevo map</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Strni stranska podokna  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Zaznamki  (Ctrl+B)</sys:String>
@@ -221,7 +221,7 @@
     <sys:String x:Key="Str_Btn_Stop">USTAVI</sys:String>
     <sys:String x:Key="Str_Lbl_Results">REZULTATI</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">REZULTATI  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Izvozi rezultate  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E za CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Izvozi rezultate  (Ctrl+S)  |  Ctrl+Shift+S za CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Kliknite za razširitev  |  Dvokliknite za prikaz v Raziskovalcu  |  Desni klik za več možnosti</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">RAZŠIRI VSE</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">STRNI VSE</sys:String>
@@ -331,7 +331,7 @@
     <sys:String x:Key="Str_Chk_CloseTabs">Zapri moje odprte zavihke</sys:String>
     <sys:String x:Key="Str_Help_Shortcuts">Bližnjice</sys:String>
     <sys:String x:Key="Str_Ks_Run">zaženi iskanje</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">zapri pojavna okna, ustavi iskanje, nato ponudi izhod</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">zapri pojavna okna ali ustavi iskanje</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtriraj rezultate</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">odpri nov zavihek na domačem mestu</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">zapri trenutni zavihek</sys:String>
@@ -900,7 +900,13 @@
     <sys:String x:Key="Str_Ks_Up">pojdi eno mapo višje</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">osveži seznam mape ali znova zaženi iskanje</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">izberi vse rezultate</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">postavi kazalec v iskalno polje</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">razveljavi zadnjo operacijo z datotekami</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">uveljavi zadnjo operacijo z datotekami</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">odpri s pritisnjeno tipko Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">poišči naslednji / prejšnji zadetek</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">izbriši vrstico</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">znova zamakni izbrane vrstice</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">izberi pravokoten blok</sys:String>
     <sys:String x:Key="Str_Fo_Copying">Kopiranje...</sys:String>
     <sys:String x:Key="Str_Fo_Moving">Premikanje...</sys:String>
     <sys:String x:Key="Str_Fo_Deleting">Brisanje...</sys:String>

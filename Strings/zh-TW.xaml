@@ -157,7 +157,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">搜尋結果</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">搜尋結果  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">匯出結果  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E 匯出 CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">匯出結果  (Ctrl+S)  |  Ctrl+Shift+S 匯出 CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">按一下展開  |  連按兩下在檔案總管中顯示  |  按右鍵以取得更多選項</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">全部展開</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">全部摺疊</sys:String>
@@ -236,7 +236,7 @@
     <!-- Help card: shortcuts -->
     <sys:String x:Key="Str_Help_Shortcuts">快速鍵</sys:String>
     <sys:String x:Key="Str_Ks_Run">執行搜尋</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">關閉彈窗、停止搜尋，然後詢問是否離開</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">關閉彈窗或停止搜尋</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">篩選結果</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">在主資料夾中開啟新分頁</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">關閉目前分頁</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_ToolSearch_None">沒有符合的工具或命令</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">搜尋檔案</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">搜尋工具  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">顯示或隱藏搜尋面板  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">顯示或隱藏搜尋面板  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">顯示或隱藏資料夾樹狀結構</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">摺疊側邊面板  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">已儲存的位置  (Ctrl+B)</sys:String>
@@ -812,7 +812,13 @@
     <sys:String x:Key="Str_Ks_Up">上一層資料夾</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">重新整理 - 重新列出資料夾，或重新執行搜尋</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">選取所有結果</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">將游標移到搜尋框</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">復原上一次檔案操作</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">重做上一次檔案操作</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">按住 Shift 開啟</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">尋找下一個 / 上一個相符項目</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">刪除該行</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">重新縮排所選的行</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">選取矩形區塊</sys:String>
 
     <!-- 檔案操作：進度、衝突及其按鈕 -->
     <sys:String x:Key="Str_Fo_Copying">正在複製...</sys:String>

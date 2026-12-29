@@ -983,15 +983,10 @@ namespace KillerShell.Shell
             // Ctrl+D and the rest for its selected node rather than for the listing's selection.
             if (HandleCommandKey(e, ctrl, shift, alt)) return;
 
-            // The only Ctrl+Alt chord below is Ctrl+Alt+E (HTML export, with Shift CSV); the pane
-            // chords were taken just above. Any other Ctrl+Alt key must not fall into a plain
-            // Ctrl+letter branch, because the chain's Ctrl tests do not look at Alt.
-            // With the right Alt key down on a layout that has an AltGr layer, Ctrl+Alt is that
-            // layer even for a key it leaves empty, so AltGr+E cannot export.
-            bool rightAltDown = ctrl && alt && System.Windows.Input.Keyboard.IsKeyDown(System.Windows.Input.Key.RightAlt);
-            if (!CtrlAltChord.ReachesChain(ctrl, alt,
-                    e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key,
-                    rightAltDown, rightAltDown && LayoutKeyTextProbe.ForCurrentLayout().HasAltGr())) return;
+            // The pane chords, taken just above, are the only ones with Ctrl+Alt. Any other Ctrl+Alt
+            // key must not fall into a plain Ctrl+letter branch, because the chain's Ctrl tests do
+            // not look at Alt.
+            if (ctrl && alt) return;
 
             // Alt+1-0 jumps to a saved location. Alt chords arrive as Key.System with the real
             // key parked in SystemKey, so they have to be unwrapped before anything can match -
@@ -1102,17 +1097,9 @@ namespace KillerShell.Shell
             }
             else if (e.Key == System.Windows.Input.Key.S && ctrl && !shift && !alt && _active.Editor != null)
             {
-                // Ctrl+S saves the document. Guarded on there BEING one rather than handled
-                // unconditionally, so the chord stays free on every other kind of tab instead of
-                // being quietly swallowed by a no-op (EditorTabs.cs).
+                // Ctrl+S saves the document. On a file tab it has saved the results already
+                // (KeyCommands.cs), and every other kind of tab keeps the chord (EditorTabs.cs).
                 SaveActiveEditor();
-                e.Handled = true;
-            }
-            else if (e.Key == System.Windows.Input.Key.S && ctrl && shift && !alt)
-            {
-                // Search is an optional panel now, so it needs a way in from the keyboard
-                // (SearchPanel.cs). The chevron's tooltip names this chord.
-                ToggleSearchPanel();
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F1)
@@ -1320,29 +1307,18 @@ namespace KillerShell.Shell
             }
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.E)
             {
-                // Explorer's Ctrl+E puts the caret in the search box, so this does too.
-                FocusSearchTerms();   // SearchPanel.cs
-                e.Handled = true;
-            }
-            else if (ctrl && alt && !shift && e.Key == System.Windows.Input.Key.E)
-            {
-                // Ctrl+Alt+E: export as HTML. Export used to live on F9, which the Processes tab
-                // needed - Ctrl+E and Ctrl+Shift+E were already taken
-                // (search focus, exclude folder), so export moved here instead.
-                Export_Click(this, new RoutedEventArgs());   // Export.cs - HTML
-                e.Handled = true;
-            }
-            else if (ctrl && alt && shift && e.Key == System.Windows.Input.Key.E)
-            {
-                // Ctrl+Alt+Shift+E: the CSV variant, same reasoning as Ctrl+Alt+E above.
-                ExportCsv_Click(this, new RoutedEventArgs());   // Export.cs - CSV
+                // Explorer's Ctrl+E puts the caret in the search box, so this does too, and pressed
+                // again from there it closes the panel. The panel's close button names this chord.
+                if (_searchOpen && TitleSearchSurface.IsKeyboardFocusWithin) ToggleSearchPanel();
+                else FocusSearchTerms();   // SearchPanel.cs
                 e.Handled = true;
             }
             else if (ctrl && (e.Key == System.Windows.Input.Key.Right || e.Key == System.Windows.Input.Key.Left)
-                     && e.OriginalSource is not TextBox)
+                     && e.OriginalSource is not TextBox && !_active.IsBrowsing && CanShowListing(_active))
             {
                 // Explicit expand / collapse - the toolbar button toggles, these don't.
-                // Skipped inside a TextBox so Ctrl+arrow keeps its word-jump meaning there.
+                // Skipped inside a TextBox so Ctrl+arrow keeps its word-jump meaning there, and in a
+                // folder, where Ctrl+arrow moves without selecting as in Explorer.
                 bool expand = e.Key == System.Windows.Input.Key.Right;
                 foreach (var r in _active.Results) r.IsExpanded = expand;
                 SetExpandAllLabel(expand);   // Results.cs
@@ -1407,20 +1383,6 @@ namespace KillerShell.Shell
                 _active.Groups[^1].Terms.Add(new SearchTerm());
                 e.Handled = true;
             }
-            else if (shift && !ctrl && !alt && e.Key == System.Windows.Input.Key.F7)
-            {
-                // Add a filter. It was Ctrl+Shift+N until New Folder claimed that chord back for
-                // Explorer, then bare F7 - which collided with the editor further down this same
-                // chain. This branch is FIRST, so an unguarded F7 here swallowed the key and the
-                // editor's branch never ran at all: F7 opened a filter row and nothing else,
-                // while the card, the README and the results menu all promised it opened the
-                // file. The editor keeps the bare key, because opening what you just found is
-                // the more common thing to want and it has no other keyboard route; adding a
-                // filter still has its own button in the search panel. Shift for the secondary,
-                // as with Shift+F8 for CMD.
-                AddFilter_Click(this, new RoutedEventArgs());
-                e.Handled = true;
-            }
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.O)
             {
                 // !shift matters: without it this swallows Ctrl+Shift+O (Open with), because
@@ -1432,8 +1394,7 @@ namespace KillerShell.Shell
             // ── Shell (TerminalTabs.cs) ─────────────────────────
             // F8 is the primary key: opening a shell in the folder you are looking at is one of
             // the reasons to use this app, and a two-hand chord is the wrong price for it. It
-            // took F8 from CSV export, which moved to Ctrl+Alt+Shift+E once F9 itself went to the
-            // Processes tab.
+            // took F8 from CSV export, which is Ctrl+Shift+S now.
             //
             // Shift picks CMD (the LCD skin), Ctrl asks for the elevated one - which relaunches
             // us through UAC (Elevation.cs) rather than opening a tab in this process.
@@ -1483,7 +1444,7 @@ namespace KillerShell.Shell
             }
             else if (e.Key == System.Windows.Input.Key.F3 && !ctrl && !shift && !alt)
             {
-                FromKeyboard(MenuSearchHere_Click);    // Explorer's search key
+                SearchHereFromKeyboard();    // Explorer's search key (ResultsMenu.cs)
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.F6 && ctrl && !shift && !alt)
@@ -1563,15 +1524,6 @@ namespace KillerShell.Shell
                 FromKeyboard(MenuCopyHash_Click);
                 e.Handled = true;
             }
-            else if (alt && !ctrl && !shift
-                     && (e.Key == System.Windows.Input.Key.C
-                         || (e.Key == System.Windows.Input.Key.System && e.SystemKey == System.Windows.Input.Key.C)))
-            {
-                // Case-sensitivity, moved off Ctrl+Shift+C so Windows' copy-as-path can have it.
-                // Alt chords arrive as Key.System with the real key in SystemKey.
-                CaseSensitiveCheck.IsChecked = CaseSensitiveCheck.IsChecked != true;
-                e.Handled = true;
-            }
             // Alt+Enter arrives as Key.System with Enter parked in SystemKey, exactly like the
             // Alt chords at the top of this method - so matching on e.Key alone would never see
             // it and Properties would silently do nothing.
@@ -1594,12 +1546,14 @@ namespace KillerShell.Shell
                 // selected it OPENS, which is what Enter does in every file manager. Anywhere
                 // else - the search panel, an empty list, no selection - it still runs the
                 // search. Ctrl+Shift+Enter opens elevated, the Start menu's chord, and Shift+Enter
-                // opens the selection with Shift down, as Explorer does.
+                // opens the selection with Shift down, as Explorer does. Ctrl+Enter opens the folder in a
+                // new tab, as in the folder tree.
                 if (ResultsListHasFocus() && Pane.ResultsList.SelectedItems.Count > 0)
                 {
                     if (ctrl && shift) FromKeyboard(MenuOpenAdmin_Click);
                     else if (alt)      FromKeyboard(MenuProperties_Click);
                     else if (shift)    FromKeyboard(MenuOpenShift_Click);
+                    else if (ctrl)     FromKeyboard(MenuOpenNewTab_Click);
                     else               FromKeyboard(MenuOpen_Click);
                     e.Handled = true;
                     return;
@@ -1611,7 +1565,7 @@ namespace KillerShell.Shell
             else if (e.Key == System.Windows.Input.Key.Escape)
             {
                 // Smart Esc, in order: close the filter bar > close an open overlay >
-                // stop a running search > offer to quit (with remember-my-choice).
+                // stop a running search. It never closes the window; Alt+F4 does that.
                 e.Handled = true;
                 if (Pane.ResultFilterBar.Visibility == Visibility.Visible)
                     ResultFilterClose_Click(this, new RoutedEventArgs());
@@ -1623,8 +1577,6 @@ namespace KillerShell.Shell
                     AboutClose_Click(this, new RoutedEventArgs());
                 else if (_active.IsSearching)
                     _active.Cts?.Cancel();
-                else
-                    RequestQuit();   // Session.cs
             }
         }
 

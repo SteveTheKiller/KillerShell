@@ -51,7 +51,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Немає відповідних інструментів або команд</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Пошук файлів</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Пошук інструментів  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Показати або сховати панель пошуку  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Показати або сховати панель пошуку  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Показати або сховати дерево папок</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Згорнути бічні панелі  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -254,7 +254,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">РЕЗУЛЬТАТИ</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">РЕЗУЛЬТАТИ  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Експортувати результати  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E для CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Експортувати результати  (Ctrl+S)  |  Ctrl+Shift+S для CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Клацніть, щоб розгорнути  |  Подвійне клацання показує в Провіднику  |  Права кнопка для додаткових дій</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">РОЗГОРНУТИ ВСЕ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">ЗГОРНУТИ ВСЕ</sys:String>
@@ -382,7 +382,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Комбінації клавіш</sys:String>
     <sys:String x:Key="Str_Ks_Run">запустити пошук</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">закрити спливні вікна, зупинити пошук, а потім запропонувати вийти</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">закрити спливні вікна або зупинити пошук</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">фільтрувати результати</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">відкрити нову вкладку в Домівці</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">закрити поточну вкладку</sys:String>
@@ -990,7 +990,13 @@
     <sys:String x:Key="Str_Ks_Up">на одну папку вгору</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">оновити - заново показати вміст папки або повторити пошук</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">вибрати всі результати</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">поставити курсор у поле пошуку</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">скасувати останню операцію з файлами</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">повторити останню операцію з файлами</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">відкрити з натиснутою клавішею Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">знайти наступний / попередній збіг</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">видалити рядок</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">вирівняти відступи виділених рядків</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">виділити прямокутний блок</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Копіювання...</sys:String>

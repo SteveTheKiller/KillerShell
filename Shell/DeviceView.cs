@@ -39,7 +39,7 @@ namespace KillerShell.Shell
         // Every other command on the file list is refused, so one added later can't act on a device by accident.
         private static readonly HashSet<string> DeviceCommands =
         [
-            nameof(MenuOpen_Click), nameof(MenuOpenShift_Click), nameof(MenuCopy_Click), nameof(MenuPaste_Click), nameof(MenuRename_Click), nameof(MenuDelete_Click),
+            nameof(MenuOpen_Click), nameof(MenuOpenShift_Click), nameof(MenuOpenNewTab_Click),nameof(MenuCopy_Click), nameof(MenuPaste_Click), nameof(MenuRename_Click), nameof(MenuDelete_Click),
             nameof(MenuNewFolder_Click), nameof(MenuCopyPath_Click), nameof(MenuCopyName_Click), nameof(MenuCopyFolder_Click),
         ];
 

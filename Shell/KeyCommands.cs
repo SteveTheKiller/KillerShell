@@ -194,6 +194,27 @@ namespace KillerShell.Shell
                 }
             }
 
+            // Ctrl+S saves the results as HTML, and with Shift as CSV. On a document it saves the document.
+            if (ctrl && !alt && key == Key.S)
+            {
+                if (!e.IsRepeat)
+                {
+                    if (shift) ExportCsv_Click(this, new RoutedEventArgs());   // Export.cs
+                    else       Export_Click(this, new RoutedEventArgs());
+                }
+                e.Handled = true;
+                return true;
+            }
+
+            // Explorer's undo and redo, for copies, moves, renames, new items and deletions. A box being typed in
+            // keeps its own.
+            if (ctrl && !shift && !alt && key is Key.Z or Key.Y && e.OriginalSource is not System.Windows.Controls.Primitives.TextBoxBase)
+            {
+                if (!e.IsRepeat && !OverlayUp) _ = UndoFiles(redo: key == Key.Y);   // UndoFiles.cs
+                e.Handled = true;
+                return true;
+            }
+
             if (ctrl && !shift && !alt && e.OriginalSource is not TextBox)
             {
                 // The Ctrl+wheel ladder: icon size, then the next view at either end.
@@ -216,6 +237,13 @@ namespace KillerShell.Shell
                         e.Handled = true; return true;
                     case Key.R when !shift:
                         Recents_Click(Pane);   // Recents.cs
+                        e.Handled = true; return true;
+                    // The two search options. A shell keeps Alt+C and Alt+F for its command line.
+                    case Key.C when !shift:
+                        CaseSensitiveCheck.IsChecked = CaseSensitiveCheck.IsChecked != true;
+                        e.Handled = true; return true;
+                    case Key.F when !shift:
+                        AddFilter_Click(this, new RoutedEventArgs());   // MainWindow.xaml.cs
                         e.Handled = true; return true;
                 }
             }

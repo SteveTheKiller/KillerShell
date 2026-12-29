@@ -48,7 +48,7 @@ public static class ShortcutMapScenario
         PaneKeyboardScenario.Raise(window, Key.LeftAlt, ModifierKeys.Control | ModifierKeys.Alt);
         VerifyLabels(host, "Str_Ks_GoPaneSide");
         PaneKeyboardScenario.Raise(window, Key.LeftShift, ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift);
-        VerifyLabels(host, "Str_Ks_ExportCsv", "Str_Ks_MoveTabSide");
+        VerifyLabels(host, "Str_Ks_MoveTabSide");
         RightToLeftWindowScenario.Capture(window, "shortcut-map-ctrlaltshift");
     }
 

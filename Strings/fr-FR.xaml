@@ -157,7 +157,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RÉSULTATS</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RÉSULTATS  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Exporter les résultats  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E pour CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Exporter les résultats  (Ctrl+S)  |  Ctrl+Maj+S pour CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Cliquez pour déplier  |  Double-clic : afficher dans l'Explorateur  |  Clic droit pour plus d'options</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">TOUT DÉPLIER</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">TOUT REPLIER</sys:String>
@@ -236,7 +236,7 @@
     <!-- Help card: shortcuts -->
     <sys:String x:Key="Str_Help_Shortcuts">Raccourcis</sys:String>
     <sys:String x:Key="Str_Ks_Run">lancer la recherche</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">fermer les fenêtres, arrêter la recherche, puis proposer de quitter</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">fermer les fenêtres contextuelles ou arrêter la recherche</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrer les résultats</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ouvrir un nouvel onglet dans le dossier personnel</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">fermer l'onglet actuel</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Aucun outil ni aucune commande ne correspond</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Rechercher des fichiers</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Rechercher des outils  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Afficher ou masquer le panneau de recherche  (Ctrl+Maj+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Afficher ou masquer le panneau de recherche  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Afficher ou masquer l'arborescence des dossiers</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Replier les panneaux latéraux  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Emplacements enregistrés  (Ctrl+B)</sys:String>
@@ -812,7 +812,13 @@
     <sys:String x:Key="Str_Ks_Up">remonter d'un dossier</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">actualiser - relister le dossier ou relancer la recherche</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">sélectionner tous les résultats</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">placer le curseur dans le champ de recherche</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">annuler la dernière opération sur les fichiers</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">rétablir la dernière opération sur les fichiers</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">ouvrir avec la touche Maj enfoncée</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">rechercher l'occurrence suivante / précédente</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">supprimer la ligne</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">réindenter les lignes sélectionnées</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">sélectionner un bloc rectangulaire</sys:String>
 
     <!-- Operations sur les fichiers : progression, conflits et boutons -->
     <sys:String x:Key="Str_Fo_Copying">Copie en cours...</sys:String>

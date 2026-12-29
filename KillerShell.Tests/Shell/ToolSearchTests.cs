@@ -124,14 +124,17 @@ public static class ToolSearchScenario
         ToolSearchBox.OpenFileSearch(window);
         ToolSearchBox.Open(window);
         Assert.False(search.IsOpen);
-        PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.S, ModifierKeys.Control | ModifierKeys.Shift);
+        PaneKeyboardScenario.Raise(ToolSearchBox.Input(window), Key.E, ModifierKeys.Control);
         ShellWindowFixture.PumpUntil(() => !ToolSearchBox.Popup(window).IsOpen && search.IsOpen);
         // The panel hangs from its button, which was hidden until this moment.
         var fileSearch = (Button)window.FindName("SearchPanelBtn");
         var surface = (FrameworkElement)window.FindName("TitleSearchSurface");
         ShellWindowFixture.PumpUntil(() => fileSearch.IsVisible && Math.Abs(surface.PointToScreen(new Point(surface.ActualWidth, 0)).X
             - fileSearch.PointToScreen(new Point(fileSearch.ActualWidth, 0)).X) <= 2);
-        search.IsOpen = false;
+        // Pressed again from inside the panel, the same key closes it.
+        ShellWindowFixture.PumpUntil(() => surface.IsKeyboardFocusWithin);
+        Assert.True(PaneKeyboardScenario.Raise(surface, Key.E, ModifierKeys.Control).Handled);
+        ShellWindowFixture.PumpUntil(() => !search.IsOpen);
 
         ToolSearchBox.Run(window, "task manager");
         ShellWindowFixture.PumpUntil(() => window.Pane.Active?.IsProcessList == true);

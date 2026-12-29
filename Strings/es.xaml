@@ -157,7 +157,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RESULTADOS</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RESULTADOS  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Exportar resultados  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E para CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Exportar resultados  (Ctrl+S)  |  Ctrl+Mayús+S para CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Clic para expandir  |  Doble clic para mostrar en Explorer  |  Clic derecho para más opciones</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">EXPANDIR TODO</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">CONTRAER TODO</sys:String>
@@ -236,7 +236,7 @@
     <!-- Help card: shortcuts -->
     <sys:String x:Key="Str_Help_Shortcuts">Atajos</sys:String>
     <sys:String x:Key="Str_Ks_Run">ejecutar la búsqueda</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">cerrar ventanas, detener la búsqueda, luego ofrecer salir</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">cerrar ventanas emergentes o detener la búsqueda</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrar los resultados</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">abrir una pestaña nueva en Inicio</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">cerrar la pestaña actual</sys:String>
@@ -727,7 +727,7 @@
     <sys:String x:Key="Str_ToolSearch_None">No hay herramientas ni comandos que coincidan</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Buscar archivos</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Buscar herramientas  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Mostrar u ocultar el panel de búsqueda  (Ctrl+Mayús+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Mostrar u ocultar el panel de búsqueda  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostrar u ocultar el árbol de carpetas</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Contraer los paneles laterales  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Ubicaciones guardadas  (Ctrl+B)</sys:String>
@@ -812,7 +812,13 @@
     <sys:String x:Key="Str_Ks_Up">subir una carpeta</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">actualizar - volver a listar la carpeta o repetir la búsqueda</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">seleccionar todos los resultados</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">poner el cursor en el cuadro de búsqueda</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">deshacer la última operación con archivos</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">rehacer la última operación con archivos</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">abrir con Mayús pulsada</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">buscar la coincidencia siguiente / anterior</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">eliminar la línea</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">volver a sangrar las líneas seleccionadas</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">seleccionar un bloque rectangular</sys:String>
 
     <!-- Operaciones de archivo: progreso, conflictos y sus botones -->
     <sys:String x:Key="Str_Fo_Copying">Copiando...</sys:String>

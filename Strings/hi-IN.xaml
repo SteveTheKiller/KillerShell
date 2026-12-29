@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">कोई मेल खाता टूल या कमांड नहीं</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">फ़ाइलें खोजें</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">टूल खोजें  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">खोज पैनल दिखाएँ या छिपाएँ  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">खोज पैनल दिखाएँ या छिपाएँ  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">फ़ोल्डर ट्री दिखाएँ या छिपाएँ</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">साइड पैनल समेटें  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">परिणाम</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">परिणाम  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">परिणाम निर्यात करें  (Ctrl+Alt+E)  |  CSV के लिए Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">परिणाम निर्यात करें  (Ctrl+S)  |  CSV के लिए Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">फैलाने के लिए क्लिक करें  |  Explorer में दिखाने के लिए डबल-क्लिक करें  |  और विकल्पों के लिए राइट-क्लिक करें</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">सभी फैलाएँ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">सभी समेटें</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">शॉर्टकट</sys:String>
     <sys:String x:Key="Str_Ks_Run">खोज चलाएँ</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">पॉपअप बंद करें, खोज रोकें, फिर बाहर निकलने का विकल्प दें</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">पॉपअप बंद करें या खोज रोकें</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">परिणाम फ़िल्टर करें</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">होम पर नया टैब खोलें</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">मौजूदा टैब बंद करें</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">एक फ़ोल्डर ऊपर जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">रीफ़्रेश करें: फ़ोल्डर की सूची फिर बनाएँ या खोज फिर चलाएँ</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">हर परिणाम चुनें</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">कर्सर को खोज बॉक्स में रखें</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">फ़ाइलों पर की गई पिछली कार्रवाई पूर्ववत करें</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">फ़ाइलों पर की गई पिछली कार्रवाई फिर से करें</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift दबाए रखकर खोलें</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">अगला / पिछला मिलान ढूँढें</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">पंक्ति हटाएँ</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">चुनी गई पंक्तियों का इंडेंट ठीक करें</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">आयताकार ब्लॉक चुनें</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">कॉपी हो रहा है...</sys:String>

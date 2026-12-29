@@ -52,7 +52,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Tidak ada alat atau perintah yang cocok</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Cari File</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Cari Alat  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Tampilkan atau sembunyikan panel pencarian  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Tampilkan atau sembunyikan panel pencarian  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Tampilkan atau sembunyikan pohon folder</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Ciutkan bilah sisi  (Alt+B)</sys:String>
     <!-- Bookmarks (Bookmarks.cs) -->
@@ -255,7 +255,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">HASIL</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">HASIL  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Ekspor hasil  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E untuk CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Ekspor hasil  (Ctrl+S)  |  Ctrl+Shift+S untuk CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Klik untuk memperluas  |  Klik dua kali untuk menampilkan di Explorer  |  Klik kanan untuk opsi lainnya</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">PERLUAS SEMUA</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">CIUTKAN SEMUA</sys:String>
@@ -383,7 +383,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Pintasan</sys:String>
     <sys:String x:Key="Str_Ks_Run">jalankan pencarian</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">tutup popup, hentikan pencarian, lalu tawarkan untuk keluar</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">tutup popup atau hentikan pencarian</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">saring hasil</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">buka tab baru di Beranda</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">tutup tab saat ini</sys:String>
@@ -991,7 +991,13 @@
     <sys:String x:Key="Str_Ks_Up">naik satu folder</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">segarkan: buat ulang daftar folder, atau jalankan ulang pencarian</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">pilih setiap hasil</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">arahkan kursor ke kotak pencarian</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">urungkan operasi file terakhir</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">ulangi operasi file terakhir</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">buka sambil menahan Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">temukan hasil berikutnya / sebelumnya</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">hapus baris</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">atur ulang indentasi baris yang dipilih</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">pilih blok persegi panjang</sys:String>
 
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Menyalin...</sys:String>

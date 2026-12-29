@@ -47,7 +47,7 @@
   <sys:String x:Key="Str_ToolSearch_None">Không có công cụ hoặc lệnh phù hợp</sys:String>
   <sys:String x:Key="Str_ToolSearch_Files">Tìm tệp</sys:String>
   <sys:String x:Key="Str_TT_ToolSearch">Tìm công cụ  (Ctrl+K)</sys:String>
-  <sys:String x:Key="Str_TT_SearchPanel">Hiện hoặc ẩn bảng tìm kiếm  (Ctrl+Shift+S)</sys:String>
+  <sys:String x:Key="Str_TT_SearchPanel">Hiện hoặc ẩn bảng tìm kiếm  (Ctrl+E)</sys:String>
   <sys:String x:Key="Str_TT_TreePanel">Hiện hoặc ẩn cây thư mục</sys:String>
   <sys:String x:Key="Str_TT_CollapseSidebar">Thu gọn các bảng bên  (Alt+B)</sys:String>
   <!-- Bookmarks (Bookmarks.cs) -->
@@ -242,7 +242,7 @@
   <!-- Results -->
   <sys:String x:Key="Str_Lbl_Results">KẾT QUẢ</sys:String>
   <sys:String x:Key="Str_Lbl_ResultsCount">KẾT QUẢ  ({0})</sys:String>
-  <sys:String x:Key="Str_Btn_Export">Xuất kết quả  (Ctrl+Alt+E)  |  Nhấn Ctrl+Alt+Shift+E để xuất CSV</sys:String>
+  <sys:String x:Key="Str_Btn_Export">Xuất kết quả  (Ctrl+S)  |  Nhấn Ctrl+Shift+S để xuất CSV</sys:String>
   <sys:String x:Key="Str_TT_Result">Bấm để mở rộng  |  Bấm đúp để hiển thị trong Explorer  |  Bấm chuột phải để xem thêm</sys:String>
   <sys:String x:Key="Str_Btn_ExpandAll">MỞ RỘNG TẤT CẢ</sys:String>
   <sys:String x:Key="Str_Btn_CollapseAll">THU GỌN TẤT CẢ</sys:String>
@@ -365,7 +365,7 @@
   <!-- Help card: keyboard shortcuts section (F1) -->
   <sys:String x:Key="Str_Help_Shortcuts">Phím tắt</sys:String>
   <sys:String x:Key="Str_Ks_Run">chạy tìm kiếm</sys:String>
-  <sys:String x:Key="Str_Ks_Esc">đóng cửa sổ bật lên, dừng tìm kiếm, sau đó hỏi có muốn thoát không</sys:String>
+  <sys:String x:Key="Str_Ks_Esc">đóng cửa sổ bật lên hoặc dừng tìm kiếm</sys:String>
   <sys:String x:Key="Str_Ks_FilterResults">lọc kết quả</sys:String>
   <sys:String x:Key="Str_Ks_NewTab">mở tab mới tại Trang chủ</sys:String>
   <sys:String x:Key="Str_Ks_CloseTab">đóng tab hiện tại</sys:String>
@@ -957,7 +957,13 @@
   <sys:String x:Key="Str_Ks_Up">đi lên một thư mục</sys:String>
   <sys:String x:Key="Str_Ks_Refresh">làm mới, liệt kê lại thư mục hoặc chạy lại tìm kiếm</sys:String>
   <sys:String x:Key="Str_Ks_SelectAll">chọn mọi kết quả</sys:String>
-  <sys:String x:Key="Str_Ks_FocusSearch">đặt con trỏ vào hộp tìm kiếm</sys:String>
+  <sys:String x:Key="Str_Ks_UndoFiles">hoàn tác thao tác tệp gần nhất</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">làm lại thao tác tệp gần nhất</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">mở trong khi giữ Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">tìm kết quả tiếp theo / trước đó</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">xóa dòng</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">thụt lề lại các dòng đã chọn</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">chọn một khối hình chữ nhật</sys:String>
   <!-- File operations: progress, conflicts, and their buttons -->
   <sys:String x:Key="Str_Fo_Copying">Đang sao chép...</sys:String>
   <sys:String x:Key="Str_Fo_Moving">Đang di chuyển...</sys:String>

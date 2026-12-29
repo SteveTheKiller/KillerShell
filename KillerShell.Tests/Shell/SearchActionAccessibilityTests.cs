@@ -105,7 +105,7 @@ public static class SearchActionAccessibilityScenario
             var add = view.Named<Button>("SearchAddFilterButton");
             window.Dispatcher.Invoke(() => { }, DispatcherPriority.DataBind);
             foreach (var action in new[] { (Button: clear, Key: "Str_Ks_Clear", Chord: "Ctrl+Shift+L"),
-                (Button: add, Key: "Str_Ks_AddFilter", Chord: "Shift+F7") })
+                (Button: add, Key: "Str_Ks_AddFilter", Chord: "Alt+F") })
             {
                 action.Button.BringIntoView();
                 view.Refresh();

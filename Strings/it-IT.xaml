@@ -46,7 +46,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Nessuno strumento o comando corrispondente</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Cerca file</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Cerca strumenti  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Mostra o nascondi il pannello di ricerca  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Mostra o nascondi il pannello di ricerca  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Mostra o nascondi l'albero delle cartelle</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Comprimi i pannelli laterali  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Segnalibri  (Ctrl+B)</sys:String>
@@ -246,7 +246,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">RISULTATI</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RISULTATI  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Esporta i risultati  (Ctrl+Alt+E)  |  Ctrl+Alt+Shift+E per CSV</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Esporta i risultati  (Ctrl+S)  |  Ctrl+Shift+S per CSV</sys:String>
     <sys:String x:Key="Str_TT_Result">Clic per espandere  |  Doppio clic per mostrare in Explorer  |  Clic destro per altro</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">ESPANDI TUTTO</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">COMPRIMI TUTTO</sys:String>
@@ -366,7 +366,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Scorciatoie</sys:String>
     <sys:String x:Key="Str_Ks_Run">eseguire la ricerca</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">chiudere i popup, fermare la ricerca, poi proporre di uscire</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">chiudere i popup o fermare la ricerca</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">filtrare i risultati</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">aprire una nuova scheda in Home</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">chiudere la scheda corrente</sys:String>
@@ -966,7 +966,13 @@
     <sys:String x:Key="Str_Ks_Up">salire di una cartella</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">aggiornare - rielencare la cartella, o rieseguire la ricerca</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">selezionare ogni risultato</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">mettere il cursore nella casella di ricerca</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">annullare l'ultima operazione sui file</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">ripetere l'ultima operazione sui file</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">aprire tenendo premuto Shift</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">trovare la corrispondenza successiva / precedente</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">eliminare la riga</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">reimpostare il rientro delle righe selezionate</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">selezionare un blocco rettangolare</sys:String>
 
     <!-- File operations -->
     <sys:String x:Key="Str_Fo_Copying">Copia in corso...</sys:String>

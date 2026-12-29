@@ -9,8 +9,8 @@ namespace KillerShell.Shell
     /// (AltGr+0 is "}" on German and Nordic layouts, AltGr+E is the euro sign). That
     /// is text, never a chord, wherever the focus is, so Window_PreviewKeyDown returns before any
     /// chord gate or branch looks at it. That holds only for a key the layout gives a character
-    /// with AltGr held (a US layout has none, so its Ctrl+Alt+E stays the export chord).
-    /// Left Ctrl+Alt is a real chord (Ctrl+Alt+E export).
+    /// with AltGr held (a US layout has none).
+    /// Left Ctrl+Alt is a real chord (Ctrl+Alt+arrows go to a pane).
     /// </summary>
     public static class AltGrKey
     {

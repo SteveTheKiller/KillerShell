@@ -48,7 +48,7 @@
     <sys:String x:Key="Str_ToolSearch_None">Сәйкес құралдар немесе пәрмендер жоқ</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">Файлдарды іздеу</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">Құралдарды іздеу  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">Іздеу тақтасын көрсету немесе жасыру  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">Іздеу тақтасын көрсету немесе жасыру  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">Қалталар ағашын көрсету немесе жасыру</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">Бүйір тақталарды жию  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">Бетбелгілер  (Ctrl+B)</sys:String>
@@ -248,7 +248,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">НӘТИЖЕЛЕР</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">НӘТИЖЕЛЕР  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">Нәтижелерді экспорттау  (Ctrl+Alt+E)  |  CSV үшін Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">Нәтижелерді экспорттау  (Ctrl+S)  |  CSV үшін Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">Басу жаяды  |  Қос басу Explorer-де көрсетеді  |  Қалғаны үшін оң жақ басу</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">БӘРІН ЖАЮ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">БӘРІН ЖИЮ</sys:String>
@@ -368,7 +368,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">Пернелер тіркесімдері</sys:String>
     <sys:String x:Key="Str_Ks_Run">іздеуді іске қосу</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">қалқымалы терезелерді жабу, іздеуді тоқтату, содан соң шығуды ұсыну</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">қалқымалы терезелерді жабу немесе іздеуді тоқтату</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">нәтижелерді сүзу</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">Басты қалтада жаңа қойынды ашу</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">ағымдағы қойындыны жабу</sys:String>
@@ -968,7 +968,13 @@
     <sys:String x:Key="Str_Ks_Up">бір қалта жоғары</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">жаңарту - қалтаны қайта оқу немесе іздеуді қайталау</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">барлық нәтижені таңдау</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">меңзерді іздеу өрісіне қою</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">файлдармен соңғы әрекетті болдырмау</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">файлдармен соңғы әрекетті қайталау</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift пернесін басып тұрып ашу</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">келесі / алдыңғы сәйкестікті табу</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">жолды жою</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">таңдалған жолдардың шегінісін түзету</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">тікбұрышты блокты таңдау</sys:String>
 
     <!-- File operations -->
     <sys:String x:Key="Str_Fo_Copying">Көшірілуде...</sys:String>

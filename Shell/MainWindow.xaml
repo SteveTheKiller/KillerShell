@@ -1098,7 +1098,7 @@
                             <Button x:Name="SearchAddFilterButton" Grid.Column="1" Content="{DynamicResource Str_Btn_AddFilter}" Style="{StaticResource SurfaceButton}"
                                     MinHeight="28" Padding="8,3" Click="AddFilter_Click"
                                     AutomationProperties.Name="{DynamicResource Str_Ks_AddFilter}"
-                                    AutomationProperties.HelpText="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Shift+F7)'}"
+                                    AutomationProperties.HelpText="{Binding Path=(AutomationProperties.Name), RelativeSource={RelativeSource Self}, StringFormat='{}{0} (Alt+F)'}"
                                     ToolTip="{Binding Path=(AutomationProperties.HelpText), RelativeSource={RelativeSource Self}}"/>
                         </Grid>
 

@@ -26,7 +26,7 @@
     <sys:String x:Key="Str_ToolSearch_None">一致するツールやコマンドはありません</sys:String>
     <sys:String x:Key="Str_ToolSearch_Files">ファイルを検索</sys:String>
     <sys:String x:Key="Str_TT_ToolSearch">ツールを検索  (Ctrl+K)</sys:String>
-    <sys:String x:Key="Str_TT_SearchPanel">検索パネルの表示・非表示  (Ctrl+Shift+S)</sys:String>
+    <sys:String x:Key="Str_TT_SearchPanel">検索パネルの表示・非表示  (Ctrl+E)</sys:String>
     <sys:String x:Key="Str_TT_TreePanel">フォルダー ツリーの表示・非表示</sys:String>
     <sys:String x:Key="Str_TT_CollapseSidebar">サイドパネルを折りたたむ  (Alt+B)</sys:String>
     <sys:String x:Key="Str_TT_Bookmarks">保存した場所  (Ctrl+B)</sys:String>
@@ -183,7 +183,7 @@
     <!-- Results -->
     <sys:String x:Key="Str_Lbl_Results">結果</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">結果  ({0})</sys:String>
-    <sys:String x:Key="Str_Btn_Export">結果を書き出し  (Ctrl+Alt+E)  |  CSV は Ctrl+Alt+Shift+E</sys:String>
+    <sys:String x:Key="Str_Btn_Export">結果を書き出し  (Ctrl+S)  |  CSV は Ctrl+Shift+S</sys:String>
     <sys:String x:Key="Str_TT_Result">クリックで展開  |  ダブルクリックでエクスプローラーに表示  |  右クリックでその他</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">すべて展開</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">すべて折りたたむ</sys:String>
@@ -300,7 +300,7 @@
     <!-- Help card: keyboard shortcuts section (F1) -->
     <sys:String x:Key="Str_Help_Shortcuts">ショートカット</sys:String>
     <sys:String x:Key="Str_Ks_Run">検索を実行</sys:String>
-    <sys:String x:Key="Str_Ks_Esc">ポップアップを閉じ、検索を止め、次に終了を確認</sys:String>
+    <sys:String x:Key="Str_Ks_Esc">ポップアップを閉じる、または検索を止める</sys:String>
     <sys:String x:Key="Str_Ks_FilterResults">結果を絞り込む</sys:String>
     <sys:String x:Key="Str_Ks_NewTab">ホームで新しいタブを開く</sys:String>
     <sys:String x:Key="Str_Ks_CloseTab">現在のタブを閉じる</sys:String>
@@ -810,7 +810,13 @@
     <sys:String x:Key="Str_Ks_Up">一つ上のフォルダーへ</sys:String>
     <sys:String x:Key="Str_Ks_Refresh">更新 - フォルダーを再表示、または検索を再実行</sys:String>
     <sys:String x:Key="Str_Ks_SelectAll">すべての結果を選択</sys:String>
-    <sys:String x:Key="Str_Ks_FocusSearch">検索ボックスにカーソルを移動</sys:String>
+    <sys:String x:Key="Str_Ks_UndoFiles">直前のファイル操作を元に戻す</sys:String>
+    <sys:String x:Key="Str_Ks_RedoFiles">直前のファイル操作をやり直す</sys:String>
+    <sys:String x:Key="Str_Ks_OpenShift">Shift キーを押した状態で開く</sys:String>
+    <sys:String x:Key="Str_Ks_FindNextPrevious">次 / 前の一致を検索</sys:String>
+    <sys:String x:Key="Str_Ks_DeleteLine">行を削除</sys:String>
+    <sys:String x:Key="Str_Ks_IndentLines">選択した行のインデントを整える</sys:String>
+    <sys:String x:Key="Str_Ks_BlockSelect">矩形ブロックを選択</sys:String>
 
     <!-- ファイル操作: 進行状況、競合、ボタン -->
     <sys:String x:Key="Str_Fo_Copying">コピーしています...</sys:String>
