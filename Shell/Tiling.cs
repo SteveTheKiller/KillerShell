@@ -136,20 +136,20 @@ namespace KillerShell.Shell
         //  SPLIT, TURN, CLOSE
         // ═══════════════════════════════════════════════════════════
         /// <summary>
-        /// Ctrl+Shift+P: the focused pane shares its place with a new one on the same folder. Beside it where there is room,
-        /// widening a floating window if that is what it takes, and under it otherwise.
+        /// Ctrl+Shift+P: the focused pane shares its place with a new file list on the folder its tab is in, whatever kind
+        /// of tab it is. Beside it where there is room, widening a floating window if that is what it takes, and under it
+        /// otherwise.
         /// </summary>
         internal void SplitPane()
         {
             if (!TrySplitPane(PaneSide.Right) && !TrySplitPane(PaneSide.Bottom)) System.Media.SystemSounds.Beep.Play();
         }
 
-        private bool TrySplitPane(PaneSide side, string? folder = null)
+        private bool TrySplitPane(PaneSide side)
         {
             // It opens on the same folder: the point of a second pane is usually to work between two places, and the
-            // first of them is where you already are.
-            var from = Pane.Active;
-            folder ??= from != null && from.IsBrowsing ? from.CurrentFolder : null;
+            // first of them is where you already are. A Linux shell's folder is opened where Windows sees it.
+            string? folder = Pane.Active is { } from ? from.LaunchProfile?.BrowsePath(from.CurrentFolder) ?? from.CurrentFolder : null;
             if (AddPane(side) is not { } pane) return false;
             SeedPane(pane, folder);
             return true;
@@ -172,15 +172,7 @@ namespace KillerShell.Shell
         // ═══════════════════════════════════════════════════════════
         //  FROM THE KEYBOARD
         // ═══════════════════════════════════════════════════════════
-        /// <summary>Ctrl+Alt+F: a second file list on the folder this tab is in, whatever kind of tab it is.</summary>
-        private void SplitForFiles()
-        {
-            string? folder = Pane.Active?.CurrentFolder;
-            if (!TrySplitPane(PaneSide.Right, folder) && !TrySplitPane(PaneSide.Bottom, folder))
-                System.Media.SystemSounds.Beep.Play();
-        }
-
-        /// <summary>Ctrl+Alt+T: a new pane holding nothing but a shell on the folder this tab is in.</summary>
+        /// <summary>Alt+F8: a new pane holding nothing but a shell on the folder this tab is in.</summary>
         private void SplitForShell()
         {
             var profile = Terminal.TerminalProfileStore.Default();
@@ -197,6 +189,24 @@ namespace KillerShell.Shell
             FocusTabContent(pane, pane.Active);   // Panes.cs
         }
 
+        // The layout is kept in reading order, so a mirrored window has its left and right the other way round.
+        private PaneSide InReadingOrder(PaneSide side)
+            => PaneHost.FlowDirection != FlowDirection.RightToLeft ? side
+                : side == PaneSide.Left ? PaneSide.Right : side == PaneSide.Right ? PaneSide.Left : side;
+
+        private FilePane? PaneToward(PaneSide side)
+            => PaneHost.Tree.Neighbor(Pane, side, new Rect(0, 0, PaneHost.ActualWidth, PaneHost.ActualHeight),
+                _ => PaneTiles.LeastPane, PaneTiles.Gap);
+
+        /// <summary>Ctrl+Alt+arrows: focus goes to the pane on that side, and stays put where there is none.</summary>
+        private void GoToPane(PaneSide side)
+        {
+            if (PaneToward(InReadingOrder(side)) is not { Active: { } tab } target) return;
+            if (Pane.AddressBox.IsVisible) EndEditAddress();
+            FocusPane(target);              // Panes.cs
+            FocusTabContent(target, tab);
+        }
+
         /// <summary>
         /// Ctrl+Alt+Shift+arrows: the tab goes to the pane on that side, and where there is none it gets a new one
         /// there. A pane's only tab with no pane that way stays put.
@@ -205,12 +215,8 @@ namespace KillerShell.Shell
         {
             var source = Pane;
             if (source.Active is not { } tab) return;
-            // The layout is kept in reading order, so a mirrored window has its left and right the other way round.
-            if (PaneHost.FlowDirection == FlowDirection.RightToLeft)
-                side = side == PaneSide.Left ? PaneSide.Right : side == PaneSide.Right ? PaneSide.Left : side;
-
-            var target = PaneHost.Tree.Neighbor(source, side, new Rect(0, 0, PaneHost.ActualWidth, PaneHost.ActualHeight),
-                _ => PaneTiles.LeastPane, PaneTiles.Gap);
+            side = InReadingOrder(side);
+            var target = PaneToward(side);
             if (target != null) MoveTabToPaneAt(tab, target, target.Tabs.Count);   // PaneDrag.cs
             else if (source.Tabs.Count > 1 && AddPane(side) is { } added)
             {
@@ -223,8 +229,8 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// Ctrl+Alt+Left and Ctrl+Alt+Up: puts the focused pane and its neighbors side by side or one above the other.
-        /// A pane with no neighbors splits that way instead.
+        /// Puts the focused pane and its neighbors side by side or one above the other, from the pane bar's menu and Search
+        /// Tools. A pane with no neighbors splits that way instead.
         /// </summary>
         internal void SetPaneOrientation(bool sideBySide)
         {

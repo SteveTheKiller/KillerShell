@@ -1039,6 +1039,10 @@ namespace KillerShell
                 CardMenus.Tile("newwindow", 0xE78B, "Str_Sys_NewWindow", null, "Ctrl+N", Owner.OpenNewWindow),
             }, new[]
             {
+                CardMenus.Tile("sidebyside", 0xF57C, "Str_Layout_LeftRight", null, null, () => Owner.SetPaneOrientation(true)),
+                CardMenus.Tile("stacked", 0xE75B, "Str_Layout_TopBottom", null, null, () => Owner.SetPaneOrientation(false)),
+            }, new[]
+            {
                 CardMenus.Tile("run", 0xE7AC, "Str_Run_Tile", null, null, Owner.ShowRunDialog),
                 CardMenus.Tile("settings", 0xE713, "Str_Sys_Settings", null, "Ctrl+,", Owner.ShowAppSettings),
             }));

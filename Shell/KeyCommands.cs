@@ -38,6 +38,14 @@ namespace KillerShell.Shell
             }), handledEventsToo: true);
         }
 
+        private static Services.PaneSide SideOf(Key arrow) => arrow switch
+        {
+            Key.Left => Services.PaneSide.Left,
+            Key.Right => Services.PaneSide.Right,
+            Key.Up => Services.PaneSide.Top,
+            _ => Services.PaneSide.Bottom,
+        };
+
         /// <summary>
         /// Runs the command bound to this key, if there is one. True when the key was used.
         /// </summary>
@@ -55,7 +63,7 @@ namespace KillerShell.Shell
 
             // AltGr (Ctrl+Alt with the right Alt key down) reaches here when its key gives no
             // character on the layout: Window_PreviewKeyDown returns it as text first only for a
-            // key the layer fills (AltGrKey.cs), and the arrow keys and 0 are often empty. So the
+            // key the layer fills (AltGrKey.cs), and the arrow keys are empty. So the
             // pane chords refuse the right Alt key on a layout that has an AltGr layer; a layout
             // with none, US included, keeps its right Ctrl+Alt chords.
             if (ctrl && alt && shift && key is Key.Left or Key.Right or Key.Up or Key.Down)
@@ -64,9 +72,7 @@ namespace KillerShell.Shell
                 if (!CtrlAltChord.AllowsPaneChord(ctrl, alt, rightAltDown,
                         rightAltDown && LayoutKeyTextProbe.ForCurrentLayout().HasAltGr()))
                     return false;
-                if (!e.IsRepeat && !OverlayUp)
-                    MoveTabToward(key == Key.Left ? Services.PaneSide.Left : key == Key.Right ? Services.PaneSide.Right
-                        : key == Key.Up ? Services.PaneSide.Top : Services.PaneSide.Bottom);   // Tiling.cs
+                if (!e.IsRepeat && !OverlayUp) MoveTabToward(SideOf(key));   // Tiling.cs
                 e.Handled = true;
                 return true;
             }
@@ -77,16 +83,11 @@ namespace KillerShell.Shell
                 if (!CtrlAltChord.AllowsPaneChord(ctrl, alt, rightAltDown,
                         rightAltDown && LayoutKeyTextProbe.ForCurrentLayout().HasAltGr()))
                     return false;
-                switch (key)
+                if (key is Key.Left or Key.Right or Key.Up or Key.Down)
                 {
-                    case Key.Left: SetPaneOrientation(true); e.Handled = true; return true;
-                    case Key.Up: SetPaneOrientation(false); e.Handled = true; return true;
-                    case Key.T:
-                        if (!e.IsRepeat && !OverlayUp) SplitForShell();   // Tiling.cs
-                        e.Handled = true; return true;
-                    case Key.F:
-                        if (!e.IsRepeat && !OverlayUp) SplitForFiles();
-                        e.Handled = true; return true;
+                    if (!OverlayUp) GoToPane(SideOf(key));   // Tiling.cs
+                    e.Handled = true;
+                    return true;
                 }
             }
 
@@ -141,6 +142,10 @@ namespace KillerShell.Shell
                     // window's chrome toggles are Alt letters (TreePanel.cs).
                     case Key.B:
                         ToggleTreePanel();
+                        e.Handled = true; return true;
+                    // F8 opens a terminal, and Alt puts it in a new pane.
+                    case Key.F8:
+                        if (!e.IsRepeat && !OverlayUp) SplitForShell();   // Tiling.cs
                         e.Handled = true; return true;
                     case Key.H:
                         ToggleTreeHidden();   // FolderTree.cs

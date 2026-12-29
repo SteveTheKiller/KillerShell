@@ -1268,7 +1268,7 @@
   <sys:String x:Key="Str_Ks_FilmGrain">włącz lub wyłącz ziarno filmowe</sys:String>
   <sys:String x:Key="Str_Ks_SplitPane">podziel panel</sys:String>
   <sys:String x:Key="Str_Ks_SplitShell">terminal w nowym panelu</sys:String>
-  <sys:String x:Key="Str_Ks_SplitFiles">pliki w nowym panelu</sys:String>
+  <sys:String x:Key="Str_Ks_GoPaneSide">przejdź do panelu po tej stronie</sys:String>
   <sys:String x:Key="Str_Ks_MoveTabSide">przenieś kartę do panelu po tej stronie</sys:String>
   <sys:String x:Key="Str_Ks_SwitchPane">przełącz na następny panel</sys:String>
   <sys:String x:Key="Str_Ks_ShowHidden">pokaż lub ukryj elementy ukryte i systemowe</sys:String>

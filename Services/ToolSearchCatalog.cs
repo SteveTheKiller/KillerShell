@@ -73,6 +73,8 @@ namespace KillerShell.Services
             new("newtab", "Tabs", "Str_Ks_NewTab", "Str_Ks_NewTab", "file browser explorer"),
             new("newwindow", "Tabs", "Str_Ks_NewWindow", "Str_Ks_NewWindow", ""),
             new("splitpane", "View", "Str_Ks_SplitPane", "Str_Ks_SplitPane", "tile side by side"),
+            new("sidebyside", "View", "Str_Layout_LeftRight", "", "panes side by side layout vertical"),
+            new("stacked", "View", "Str_Layout_TopBottom", "", "panes one above the other stacked layout horizontal"),
             new("sidebar", "View", "Str_Ks_Sidebar", "Str_Ks_Sidebar", "folder tree sidebar"),
             new("menubar", "View", "Str_Ks_MenuBar", "Str_Ks_MenuBar", "toolbar"),
             new("compact", "View", "Str_Ks_Compact", "Str_Ks_Compact", "full screen fullscreen hide title bar footer"),

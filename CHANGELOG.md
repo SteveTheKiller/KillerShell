@@ -22,6 +22,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The preview pane has that name everywhere, and Alt+P is its one key.
 - Performance opens with Shift+F9 instead of Shift+F11, and Storage with Shift+F3 instead of Shift+F4.
 - Theme, language, tab position and the PowerShell profile are in the menus and Search Tools, without a key.
+- Ctrl+Alt+arrow goes to the pane on that side. Side by side and one above the other moved to the pane bar's menu.
+- A terminal in a new pane is Alt+F8 instead of Ctrl+Alt+T, and Ctrl+Shift+P splits the pane from any kind of tab.
 - PowerShell as administrator is Ctrl+F8 only.
 
 ### Added

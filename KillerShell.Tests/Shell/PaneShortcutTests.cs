@@ -20,6 +20,7 @@ public sealed class PaneShortcutTests
 public static class PaneShortcutScenario
 {
     private const ModifierKeys CtrlAlt = ModifierKeys.Control | ModifierKeys.Alt;
+    private const ModifierKeys CtrlShift = ModifierKeys.Control | ModifierKeys.Shift;
     private const ModifierKeys CtrlAltShift = CtrlAlt | ModifierKeys.Shift;
 
     public static void Run()
@@ -35,7 +36,7 @@ public static class PaneShortcutScenario
 
         // A second file browser, on the same folder, to the right.
         first.ResultsList.Focus();
-        Assert.True(PaneKeyboardScenario.Raise(first.ResultsList, Key.F, CtrlAlt).Handled);
+        Assert.True(PaneKeyboardScenario.Raise(first.ResultsList, Key.P, CtrlShift).Handled);
         ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 2 && window.Pane.Active?.IsBrowsing == true);
         var second = window.Pane;
         Assert.NotSame(first, second);
@@ -60,7 +61,7 @@ public static class PaneShortcutScenario
         // A shell in a new pane to the right: that pane holds the shell and nothing else.
         window.FocusPane(whole);
         var stays = whole.Active;
-        Assert.True(PaneKeyboardScenario.Raise(whole.ResultsList, Key.T, CtrlAlt).Handled);
+        Assert.True(PaneKeyboardScenario.Raise(whole.ResultsList, Key.F8, ModifierKeys.Alt).Handled);
         ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 3 && window.Pane.Active?.Term != null);
         var shell = window.Pane;
         var tab = shell.Active!;
@@ -78,6 +79,12 @@ public static class PaneShortcutScenario
         Assert.NotSame(whole, below);
         Assert.True(below.TranslatePoint(new Point(), tiles).Y > whole.TranslatePoint(new Point(), tiles).Y);
 
+        // Ctrl+Alt+arrow goes to the pane on that side, from inside the shell and back into it.
+        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.Up, CtrlAlt).Handled);
+        ShellWindowFixture.PumpUntil(() => ReferenceEquals(window.Pane, whole) && whole.ResultsList.IsKeyboardFocusWithin);
+        Assert.True(PaneKeyboardScenario.Raise(whole.ResultsList, Key.Down, CtrlAlt).Handled);
+        ShellWindowFixture.PumpUntil(() => ReferenceEquals(window.Pane, below) && tab.Term!.IsKeyboardFocusWithin);
+
         // The only tab of a pane at the edge has nowhere to go.
         Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.Down, CtrlAltShift).Handled);
         Assert.Equal(3, tiles.Tree.Count);
@@ -85,12 +92,12 @@ public static class PaneShortcutScenario
         Assert.Equal(new[] { tab }, below.Tabs.ToArray());
 
         // Both splits from inside a shell, on the folder the shell is in.
-        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.F, CtrlAlt).Handled);
+        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.P, CtrlShift).Handled);
         ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 4 && window.Pane.Active?.IsBrowsing == true);
         Assert.Equal(tab.CurrentFolder, window.Pane.Active!.CurrentFolder);
         window.FocusPane(below);
         ShellWindowFixture.PumpUntil(() => ReferenceEquals(window.Pane, below));
-        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.T, CtrlAlt).Handled);
+        Assert.True(PaneKeyboardScenario.Raise(tab.Term!, Key.F8, ModifierKeys.Alt).Handled);
         ShellWindowFixture.PumpUntil(() => tiles.Tree.Count == 5 && window.Pane.Active?.Term != null);
         Assert.NotSame(tab, window.Pane.Active);
 

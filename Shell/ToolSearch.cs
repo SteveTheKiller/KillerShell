@@ -258,6 +258,8 @@ namespace KillerShell.Shell
                 ["newtab"] = () => NewTab_Click(this, none),
                 ["newwindow"] = OpenNewWindow,
                 ["splitpane"] = SplitPane,
+                ["sidebyside"] = () => SetPaneOrientation(true),
+                ["stacked"] = () => SetPaneOrientation(false),
                 ["filesearch"] = ToggleSearchPanel,
                 ["bookmarks"] = () => BookmarksBtn_Click(this, none),
                 ["sidebar"] = ToggleTreePanel,

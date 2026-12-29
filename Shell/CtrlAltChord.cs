@@ -11,7 +11,7 @@ namespace KillerShell.Shell
             => !(ctrl && alt) || key == Key.E;
 
         /// <summary>
-        /// Whether Ctrl+Alt can be a pane layout chord (Ctrl+Alt+arrows and 0) at all. With the
+        /// Whether Ctrl+Alt can be a pane chord (Ctrl+Alt+arrows) at all. With the
         /// right Alt key down on a layout that has an AltGr layer it is that layer, which gives no
         /// character on an arrow key yet still never means a chord.
         /// A layout with no AltGr layer, US included, keeps its right Ctrl+Alt chords.

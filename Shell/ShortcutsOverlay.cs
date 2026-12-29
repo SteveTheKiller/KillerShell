@@ -199,10 +199,9 @@ namespace KillerShell.Shell
             new(KsScope.Global, "View",   "",               "Str_Ks_SwitchPane",   KbLayer.Shift, "F6"),
             new(KsScope.Global, "View",   "Ctrl+H",         "Str_Ks_ShowHidden",   KbLayer.Ctrl, "H"),
             new(KsScope.Global, "View",   "Alt+P",          "Str_Ks_DetailsPane",  KbLayer.Alt, "P"),
-            new(KsScope.Global, "View", "Ctrl+Alt+Left", "Str_Layout_LeftRight", KbLayer.CtrlAlt, "Left"),
-            new(KsScope.Global, "View", "Ctrl+Alt+Up", "Str_Layout_TopBottom", KbLayer.CtrlAlt, "Up"),
-            new(KsScope.Global, "View", "Ctrl+Alt+T", "Str_Ks_SplitShell", KbLayer.CtrlAlt, "T"),
-            new(KsScope.Global, "View", "Ctrl+Alt+F", "Str_Ks_SplitFiles", KbLayer.CtrlAlt, "F"),
+            // Ctrl+Alt+arrow goes to the pane on that side, and with Shift it carries the tab along.
+            new(KsScope.Global, "View", "Alt+F8", "Str_Ks_SplitShell", KbLayer.Alt, "F8"),
+            new(KsScope.Global, "View", "Ctrl+Alt+Arrows", "Str_Ks_GoPaneSide", KbLayer.CtrlAlt, "Left", "Right", "Up", "Down"),
             new(KsScope.Global, "Tabs", "Ctrl+Alt+Shift+Arrows", "Str_Ks_MoveTabSide", KbLayer.CtrlAltShift, "Left", "Right", "Up", "Down"),
             new(KsScope.Global, "View",   "Ctrl+Shift+S",   "Str_Ks_SearchPanel",  KbLayer.CtrlShift, "S"),
             new(KsScope.Global, "View",   "Ctrl+Right",     "Str_Ks_ExpandAll",    KbLayer.Ctrl, "Right"),

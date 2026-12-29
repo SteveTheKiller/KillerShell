@@ -54,6 +54,9 @@ public sealed class KeyMapTests
         }
         Assert.Empty(wrong);
     }
+
+    [Fact]
+    public Task CtrlAltArrowsGoToThePaneOnThatSide() => RuntimeComponentProcess.Run(nameof(PaneKeysScenario), 120000);
 }
 
 /// <summary>The words of every language, read from the files.</summary>
@@ -102,7 +105,7 @@ internal sealed class KeyPresses(MainWindow window)
                 if (Keyboard.Modifiers == held) break;
             }
             Assert.Equal(held, Keyboard.Modifiers);
-            var press = new KeyEventArgs(Keyboard.PrimaryDevice, new NoWindow(), Environment.TickCount, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
+            var press = Make(key);
             if ((held & Alt) != 0 || key == Key.F10)
                 typeof(KeyEventArgs).GetMethod("MarkSystem", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(press, null);
             window.RaiseEvent(press);
@@ -110,6 +113,9 @@ internal sealed class KeyPresses(MainWindow window)
         }
         finally { Assert.True(SetKeyboardState(original)); }
     }
+
+    internal static KeyEventArgs Make(Key key)
+        => new(Keyboard.PrimaryDevice, new NoWindow(), Environment.TickCount, key) { RoutedEvent = Keyboard.PreviewKeyDownEvent };
 
     /// <summary>What the shortcuts list prints for a label, one entry per row.</summary>
     internal static string[] Listed(string label)
@@ -177,6 +183,82 @@ public static class ToolKeysScenario
 
     private static string Shown(System.Windows.Controls.ContextMenu card, string id)
         => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(KillerShell.Controls.CardMenus.TileButton(card, id)!);
+}
+
+public static class PaneKeysScenario
+{
+    private const ModifierKeys CtrlAlt = KeyPresses.Ctrl | KeyPresses.Alt;
+
+    // The list comes first: pressing an old key here would start a shell.
+    public static void Run()
+    {
+        using var shell = new RailWindow([]);
+        var window = shell.Window;
+        var keys = new KeyPresses(window);
+
+        foreach (var (label, listed) in new[]
+                 {
+                     ("Str_Ks_SplitShell", "Global Alt+F8"), ("Str_Ks_GoPaneSide", "Global Ctrl+Alt+Arrows"),
+                     ("Str_Ks_MoveTabSide", "Global Ctrl+Alt+Shift+Arrows"), ("Str_Ks_SplitPane", "Global Ctrl+Shift+P"),
+                 })
+            Assert.Equal([listed], KeyPresses.Listed(label));
+        foreach (string menuOnly in new[] { "Str_Layout_LeftRight", "Str_Layout_TopBottom" }) Assert.Empty(KeyPresses.Listed(menuOnly));
+        foreach (var gone in new[] { Key.F, Key.T }) Assert.False(keys.Press(gone, CtrlAlt), gone.ToString());
+
+        shell.Room = new Size(1600, 900);
+        shell.Settle(300);
+        var first = window.Pane;
+        Assert.True(keys.Press(Key.P, KeyPresses.Ctrl | KeyPresses.Shift));
+        shell.Settle(600);
+        var second = window.Pane;
+        Assert.NotSame(first, second);
+
+        Go(Key.Left, first);
+        Go(Key.Left, first);   // nothing further that way
+        Go(Key.Up, first);
+        Go(Key.Right, second);
+        Assert.Equal(2, window.PaneHost.Tree.Count);
+
+        // A mirrored window goes by what is on screen.
+        window.FlowDirection = FlowDirection.RightToLeft;
+        shell.Settle(300);
+        Go(Key.Right, first);
+        Go(Key.Left, second);
+        window.FlowDirection = FlowDirection.LeftToRight;
+
+        // A focused document keeps block selection and "find previous", and gives up the rest.
+        Assert.False(ToWindow(Key.Left, KeyPresses.Alt | KeyPresses.Shift));
+        Assert.False(ToWindow(Key.F3, KeyPresses.Shift));
+        Assert.True(ToWindow(Key.Left, CtrlAlt | KeyPresses.Shift));
+        Assert.True(ToWindow(Key.Left, CtrlAlt));
+        Assert.True(ToWindow(Key.P, KeyPresses.Ctrl | KeyPresses.Shift));
+        Assert.False(ToWindow(Key.P, KeyPresses.Ctrl));
+        Assert.True(ToWindow(Key.F8, KeyPresses.Alt));
+        static bool ToWindow(Key key, ModifierKeys held) => MainWindow.IsEditorChord(KeyPresses.Make(key),
+            (held & KeyPresses.Ctrl) != 0, (held & KeyPresses.Shift) != 0, (held & KeyPresses.Alt) != 0);
+
+        // The menu of a pane's bar turns the panes, which had a key before.
+        var menu = (System.Windows.Controls.ContextMenu)first.ScopeBar.FindResource("BarMenu");
+        Turn("stacked");
+        Go(Key.Up, first);
+        Go(Key.Down, second);
+        Turn("sidebyside");
+        Go(Key.Left, first);
+        Assert.Equal(2, window.PaneHost.Tree.Count);
+
+        void Go(Key key, FilePane to, [System.Runtime.CompilerServices.CallerLineNumber] int line = 0)
+        {
+            Assert.True(keys.Press(key, CtrlAlt), "line " + line);
+            Assert.True(ReferenceEquals(to, window.Pane), $"line {line}: {key} went to slot {window.Pane.Slot}");
+        }
+
+        void Turn(string tile)
+        {
+            menu.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.ContextMenu.OpenedEvent));
+            KillerShell.Controls.CardMenus.TileButton(menu, tile)!.RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            shell.Settle(600);
+        }
+    }
 }
 
 public static class PreviewPaneKeyScenario

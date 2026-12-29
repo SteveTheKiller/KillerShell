@@ -40,13 +40,13 @@ public static class ShortcutMapScenario
         var ctrlAlt = buttons.SingleOrDefault(button => Equals(button.Content, "CTRL+ALT"));
         Assert.NotNull(ctrlAlt);
         ctrlAlt!.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        VerifyLabels(host, "Str_Layout_LeftRight", "Str_Layout_TopBottom", "Str_Ks_SplitShell", "Str_Ks_SplitFiles");
+        VerifyLabels(host, "Str_Ks_GoPaneSide");
         RightToLeftWindowScenario.Capture(window, "shortcut-map-ctrlalt");
 
         buttons.Single(button => Equals(button.Content, "CTRL")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         VerifyLabels(host, "Str_Ks_CloseTab");
         PaneKeyboardScenario.Raise(window, Key.LeftAlt, ModifierKeys.Control | ModifierKeys.Alt);
-        VerifyLabels(host, "Str_Layout_LeftRight", "Str_Layout_TopBottom");
+        VerifyLabels(host, "Str_Ks_GoPaneSide");
         PaneKeyboardScenario.Raise(window, Key.LeftShift, ModifierKeys.Control | ModifierKeys.Alt | ModifierKeys.Shift);
         VerifyLabels(host, "Str_Ks_ExportCsv", "Str_Ks_MoveTabSide");
         RightToLeftWindowScenario.Capture(window, "shortcut-map-ctrlaltshift");

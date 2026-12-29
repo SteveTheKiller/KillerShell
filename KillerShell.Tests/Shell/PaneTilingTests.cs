@@ -368,12 +368,19 @@ public static class PaneSplitKeysScenario
         PaneTiling.Settle(window);
         SideBySide();
 
-        // Ctrl+Alt+Up and Left turn the two without touching their tabs.
-        PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Control | ModifierKeys.Alt);
+        // Ctrl+Alt+arrow goes to the pane on that side and changes no layout.
+        PaneKeyboardScenario.Raise(window, Key.Left, ModifierKeys.Control | ModifierKeys.Alt);
+        Assert.Same(left, window.Pane);
+        PaneKeyboardScenario.Raise(window, Key.Right, ModifierKeys.Control | ModifierKeys.Alt);
+        Assert.Same(right, window.Pane);
+        SideBySide();
+
+        // The layout entries turn the two without touching their tabs.
+        window.SetPaneOrientation(sideBySide: false);
         PaneTiling.Settle(window);
         Assert.Equal(PaneTiling.Place(window, left).X, PaneTiling.Place(window, right).X, 0);
         Assert.True(PaneTiling.Place(window, right).Y > PaneTiling.Place(window, left).Bottom);
-        PaneKeyboardScenario.Raise(window, Key.Left, ModifierKeys.Control | ModifierKeys.Alt);
+        window.SetPaneOrientation(sideBySide: true);
         PaneTiling.Settle(window);
         SideBySide();
         Assert.Same(kept, right.Active);

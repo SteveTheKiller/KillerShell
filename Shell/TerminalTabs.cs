@@ -471,6 +471,7 @@ namespace KillerShell.Shell
                 // cycle tabs
                 System.Windows.Input.Key.Tab or System.Windows.Input.Key.T => true,
                 System.Windows.Input.Key.W or System.Windows.Input.Key.OemTilde => !shift,
+                System.Windows.Input.Key.P => shift,   // split the pane; Ctrl+P is the shell's
                 // Ctrl+comma opens App Settings (AppSettings.cs). The window's, even from inside a
                 // shell, as in every app that has a settings key; PSReadLine does not bind it.
                 System.Windows.Input.Key.OemComma => !shift,

@@ -1388,7 +1388,7 @@
     <sys:String x:Key="Str_Ks_FilmGrain">فلمی دانے آن یا آف کریں</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">پین تقسیم کریں</sys:String>
     <sys:String x:Key="Str_Ks_SplitShell">نئے پین میں ٹرمینل</sys:String>
-    <sys:String x:Key="Str_Ks_SplitFiles">نئے پین میں فائلیں</sys:String>
+    <sys:String x:Key="Str_Ks_GoPaneSide">اس طرف کے پین پر جائیں</sys:String>
     <sys:String x:Key="Str_Ks_MoveTabSide">ٹیب کو اس طرف کے پین میں منتقل کریں</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">اگلے پین پر جائیں</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">پوشیدہ اور سسٹم آئٹمز دکھائیں یا چھپائیں</sys:String>

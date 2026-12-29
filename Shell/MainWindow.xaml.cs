@@ -1470,10 +1470,10 @@ namespace KillerShell.Shell
             //
             // All of them go through FromKeyboard, never straight at the handler: see the note
             // on that method about the stale right-click seed.
-            else if (ctrl && shift && e.Key == System.Windows.Input.Key.P)
+            else if (ctrl && shift && !alt && e.Key == System.Windows.Input.Key.P)
             {
                 // Split the focused pane. F10 did this too until it went back to the menu bar.
-                SplitPane();   // Tiling.cs
+                if (!e.IsRepeat && !OverlayUp) SplitPane();   // Tiling.cs
                 e.Handled = true;
             }
             else if (IsF10(e) && shift)

@@ -1355,8 +1355,8 @@
     <sys:String x:Key="Str_Ks_FilmGrain">пленка түйіршігін қосу немесе өшіру</sys:String>
     <sys:String x:Key="Str_Ks_SplitPane">тақтаны бөлу</sys:String>
     <sys:String x:Key="Str_Ks_SplitShell">жаңа тақтадағы терминал</sys:String>
-    <sys:String x:Key="Str_Ks_SplitFiles">жаңа тақтадағы файлдар</sys:String>
-    <sys:String x:Key="Str_Ks_MoveTabSide">қойындыны сол жақтағы тақтаға жылжыту</sys:String>
+    <sys:String x:Key="Str_Ks_GoPaneSide">сол бағыттағы тақтаға өту</sys:String>
+    <sys:String x:Key="Str_Ks_MoveTabSide">қойындыны сол бағыттағы тақтаға жылжыту</sys:String>
     <sys:String x:Key="Str_Ks_SwitchPane">келесі тақтаға ауысу</sys:String>
     <sys:String x:Key="Str_Ks_ShowHidden">жасырын және жүйелік элементтерді көрсету немесе жасыру</sys:String>
     <sys:String x:Key="Str_Ks_DetailsPane">Алдын ала қарау тақтасы</sys:String>

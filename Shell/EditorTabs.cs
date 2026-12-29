@@ -616,10 +616,11 @@ namespace KillerShell.Shell
             if (key == System.Windows.Input.Key.F3 && shift && !ctrl && !alt) return false;
 
             // Alt+Shift+arrows are the editor's column (box) selection: Up/Down by line and
-            // Left/Right by character, with Ctrl added for Left/Right by word. They are not the
+            // Left/Right by character. They are not the
             // tree side chords while a document has focus; claiming Left/Right
             // flipped or closed the folder tree in the middle of a sideways box selection.
-            if (alt && shift && key is System.Windows.Input.Key.Up or System.Windows.Input.Key.Down
+            // With Ctrl added they carry the tab to the pane on that side, as on every other tab.
+            if (alt && shift && !ctrl && key is System.Windows.Input.Key.Up or System.Windows.Input.Key.Down
                     or System.Windows.Input.Key.Left or System.Windows.Input.Key.Right)
                 return false;
 
