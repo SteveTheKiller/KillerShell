@@ -34,6 +34,7 @@ public static class TabAutomationScenario
         try
         {
             var pane = new FilePane();
+            pane.TabBar.Visibility = Visibility.Visible;
             var tabs = new ObservableCollection<SearchTab> { new("Songs") { IsActive = true }, new("Invoices"), new("Letters") };
             pane.TabStrip.ItemsSource = tabs;
             pane.TabStrip.Measure(new Size(600, 40));
@@ -64,6 +65,10 @@ public static class TabAutomationScenario
 
             // The x keeps its own button inside the tab.
             Assert.Contains(items[0].GetChildren(), part => part.GetAutomationControlType() == AutomationControlType.Button && part.GetName().Contains("Songs"));
+
+            // A row of tabs that isn't shown, as with a single tab, isn't there for a screen reader either.
+            pane.TabBar.Visibility = Visibility.Collapsed;
+            Assert.All(items.Append(strip), part => Assert.False(part.IsControlElement() || part.IsContentElement()));
         }
         finally { app.Shutdown(); }
     }
