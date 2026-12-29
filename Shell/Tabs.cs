@@ -1425,6 +1425,7 @@ namespace KillerShell.Shell
         //  ItemsControl strip): arm on press; past the threshold the grabbed tab
         //  glues to the cursor and neighbors glide aside as it crosses their
         //  layout-slot midpoints. A plain click still switches on release.
+        //  How they move is in Controls/DragShift.cs, which the taskbar's buttons use too.
         // ═══════════════════════════════════════════════════════════
         private SearchTab? _tabDragTab;
         private Point  _tabDragStart;
@@ -1440,36 +1441,6 @@ namespace KillerShell.Shell
             while (d != null && d is not Button && d is not Window)
                 d = System.Windows.Media.VisualTreeHelper.GetParent(d);
             return d is Button;
-        }
-
-        private static double LayoutMidX(FrameworkElement fe)
-        {
-            var slot = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(fe);
-            return slot.X + slot.Width / 2;
-        }
-
-        private static void SetTabOffsetX(FrameworkElement tab, double x)
-        {
-            if (tab.RenderTransform is not System.Windows.Media.TranslateTransform tt)
-            {
-                tt = new System.Windows.Media.TranslateTransform();
-                tab.RenderTransform = tt;
-            }
-            tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, null);
-            tt.X = x;
-        }
-
-        private static void AnimateTabSlide(FrameworkElement? tab, double fromX)
-        {
-            if (tab == null) return;
-            SetTabOffsetX(tab, 0);
-            if (!Services.Motion.Slides) return;
-            var tt = (System.Windows.Media.TranslateTransform)tab.RenderTransform;
-            var anim = new System.Windows.Media.Animation.DoubleAnimation(fromX, 0, Controls.Anim.Length(Controls.Anim.RoomMs))
-            {
-                EasingFunction = Controls.Anim.SlideEase,
-            };
-            tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, anim);
         }
 
         internal void Tab_DragDown(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -1515,24 +1486,22 @@ namespace KillerShell.Shell
             int cur = _tabs.IndexOf(_tabDragTab);
             double slide   = cont.ActualWidth + 1;               // +1 = tab margin gap
             double rawLeft = x - _tabGrabDX;
-            double leftEdge  = rawLeft;
-            double rightEdge = rawLeft + cont.ActualWidth;
             double maxLeft = Math.Max(0, Pane.TabStrip.ActualWidth - slide);
             double renderLeft = Math.Min(Math.Max(0, rawLeft), maxLeft);
 
             // Swap when the ADVANCING edge crosses a neighbor's layout-slot midpoint
             // (edge-vs-midpoint gives natural hysteresis, no bounce).
             bool swapped = false;
-            if (cur + 1 < _tabs.Count && TabContainer(_tabs[cur + 1]) is { } right && rightEdge > LayoutMidX(right))
+            if (cur + 1 < _tabs.Count && TabContainer(_tabs[cur + 1]) is { } right && Controls.DragShift.Past(rawLeft, cont.ActualWidth, right, after: true))
             {
                 _tabs.Move(cur + 1, cur);
-                AnimateTabSlide(TabContainer(_tabs[cur]), slide);    // it jumped left; glide it in from the right
+                if (TabContainer(_tabs[cur]) is { } passed) Controls.DragShift.MakeRoom(passed, new Vector(slide, 0));    // it jumped left; glide it in from the right
                 swapped = true;
             }
-            else if (cur - 1 >= 0 && TabContainer(_tabs[cur - 1]) is { } left && leftEdge < LayoutMidX(left))
+            else if (cur - 1 >= 0 && TabContainer(_tabs[cur - 1]) is { } left && Controls.DragShift.Past(rawLeft, cont.ActualWidth, left, after: false))
             {
                 _tabs.Move(cur - 1, cur);
-                AnimateTabSlide(TabContainer(_tabs[cur]), -slide);   // it jumped right; glide it in from the left
+                if (TabContainer(_tabs[cur]) is { } passed) Controls.DragShift.MakeRoom(passed, new Vector(-slide, 0));   // it jumped right; glide it in from the left
                 swapped = true;
             }
 
@@ -1540,7 +1509,7 @@ namespace KillerShell.Shell
             var dragged = TabContainer(_tabDragTab);
             if (dragged == null) return;
             var slot = System.Windows.Controls.Primitives.LayoutInformation.GetLayoutSlot(dragged);
-            SetTabOffsetX(dragged, renderLeft - slot.X);
+            Controls.DragShift.Hold(dragged, new Vector(renderLeft - slot.X, 0));
         }
 
         internal void Tab_DragUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -1621,16 +1590,8 @@ namespace KillerShell.Shell
         // transform and z-order are cleared.
         private void SettleDraggedTab(SearchTab? t)
         {
-            var cont = t != null ? TabContainer(t) : null;
-            if (Services.Motion.Slides && cont?.RenderTransform is System.Windows.Media.TranslateTransform tt && Math.Abs(tt.X) > 0.5)
-            {
-                var settle = new System.Windows.Media.Animation.DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.SettleMs))
-                {
-                    EasingFunction = Controls.Anim.SlideEase,
-                };
-                settle.Completed += (_, _) => CleanupTabTransforms();
-                tt.BeginAnimation(System.Windows.Media.TranslateTransform.XProperty, settle);
-            }
+            if (t != null && TabContainer(t) is { } cont)
+                Controls.DragShift.Settle(cont, () => { if (!_tabDragging) CleanupTabTransforms(); });   // unless the next drag is on already
             else CleanupTabTransforms();
         }
 

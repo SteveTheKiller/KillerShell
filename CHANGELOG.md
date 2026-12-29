@@ -12,6 +12,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Renaming a file to a name that's taken asks whether to replace the other file.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.
+- A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
 
 ### Changed
 - Settings have the app's usual text size again, with less space between the rows.

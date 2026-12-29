@@ -19,6 +19,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
+                        <!-- Under a button that is dragged over the others, so none of them shows through it. -->
+                        <Border x:Name="under" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
+                                Background="{DynamicResource FooterBackgroundBrush}"/>
                         <Border x:Name="face" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
                                 Background="{DynamicResource ToolHoverFaceBrush}"/>
                         <Border x:Name="grain" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
@@ -71,6 +74,14 @@
                             <Setter TargetName="dark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                         </Trigger>
                         <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <!-- The bar holds the mouse during a drag, so the dragged button isn't under it. -->
+                        <Trigger Property="desktop:TaskButton.IsLifted" Value="True">
+                            <Setter TargetName="under" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="light" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="face" Property="Visibility" Value="Visible"/>

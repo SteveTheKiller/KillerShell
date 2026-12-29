@@ -10,6 +10,7 @@ using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Threading;
 using KillerFamily.Controls;
+using KillerShell.Controls;
 using KillerShell.Services;
 
 namespace KillerShell.Desktop
@@ -28,7 +29,8 @@ namespace KillerShell.Desktop
         private readonly Action<TaskGroup, TaskGroup, bool> _move;
         private readonly DispatcherTimer _dragRest = new() { Interval = TimeSpan.FromMilliseconds(600) };
         private TaskButton? _pressed, _dragged, _dragOver;
-        private Point _pressedAt;
+        private Point _pressedAt, _at;   // where the pointer is now
+        private Vector _grab;            // how far into the button it took hold
 
         /// <summary>The buttons need this many rows now. The bar answers by setting <see cref="Rows"/>.</summary>
         internal event Action<int>? NeedsRows;
@@ -162,7 +164,7 @@ namespace KillerShell.Desktop
             BarCard.OnRightClick(button, () => OpenCard(button));
             button.MouseEnter += (_, _) => Previews().Rest(button, button.Group, _shape);
             button.MouseLeave += (_, _) => _previews?.Leave();
-            button.PreviewMouseLeftButtonDown += (_, e) => { _pressed = button; _pressedAt = e.GetPosition(this); };
+            button.PreviewMouseLeftButtonDown += (_, e) => Press(button, e.GetPosition(this));
 
             // A file dragged from another program can't be dropped here. Resting on a button brings its window
             // forward, to drop it there.
@@ -179,24 +181,72 @@ namespace KillerShell.Desktop
         protected override void OnPreviewMouseMove(MouseEventArgs e)
         {
             base.OnPreviewMouseMove(e);
-            if (e.LeftButton != MouseButtonState.Pressed || _dragged != null && !Children.Contains(_dragged)) { EndDrag(); return; }   // its window closed
-            var at = e.GetPosition(this);
+            if (e.LeftButton != MouseButtonState.Pressed) { EndDrag(); return; }
+            DragTo(e.GetPosition(this));
+        }
+
+        internal void Press(TaskButton button, Point at)
+        {
+            _pressed = button;
+            _pressedAt = at;
+            _grab = at - (BoxOf(button).TopLeft + DragShift.Offset(button));
+        }
+
+        /// <summary>The button stays where the pointer holds it, and the ones it passes make room, as a pane's tabs do
+        /// (Controls/DragShift.cs).</summary>
+        internal void DragTo(Point at)
+        {
+            if (_dragged != null && !Children.Contains(_dragged)) { EndDrag(); return; }   // its window closed
             if (_dragged == null)
             {
                 if (_pressed == null || !Children.Contains(_pressed)
                     || Math.Abs(at.X - _pressedAt.X) < 2 * SystemParameters.MinimumHorizontalDragDistance && Math.Abs(at.Y - _pressedAt.Y) < 2 * SystemParameters.MinimumVerticalDragDistance) return;
                 _dragged = _pressed;
                 _previews?.Dismiss();
-                _dragged.Opacity = 0.6;
+                TaskButton.SetIsLifted(_dragged, true);
+                SetZIndex(_dragged, 3);
                 CaptureMouse();
             }
-            var over = InternalChildren.Cast<TaskButton>().FirstOrDefault(b => b != _dragged && BoxOf(b).Contains(at));
-            if (over == null) return;
-            // Past its middle, so two buttons of different lengths can't keep swapping under a still pointer.
-            var box = BoxOf(over);
-            bool after = InternalChildren.IndexOf(over) > InternalChildren.IndexOf(_dragged), otherRow = BoxOf(_dragged) is var own && (_shape.Upright ? own.X != box.X : own.Y != box.Y);
-            double along = _shape.Upright ? (at.Y - box.Y) / box.Height : (at.X - box.X) / box.Width;
-            if (otherRow || (after ? along > 0.5 : along < 0.5)) _move(_dragged.Group, over.Group, after);
+            _at = at;
+            if (Reached(_dragged) is { } reached)
+            {
+                bool after = InternalChildren.IndexOf(reached) > InternalChildren.IndexOf(_dragged);
+                var were = InternalChildren.Cast<TaskButton>().Where(b => b != _dragged).ToDictionary(b => b, b => (Slot: BoxOf(b).TopLeft, Off: DragShift.Offset(b)));
+                _move(_dragged.Group, reached.Group, after);
+                UpdateLayout();
+                foreach (var other in InternalChildren.Cast<TaskButton>())
+                    if (were.TryGetValue(other, out var was) && was.Slot - BoxOf(other).TopLeft is { Length: > 0.5 } moved) DragShift.MakeRoom(other, moved + was.Off);
+            }
+            Follow(RenderSize);
+        }
+
+        /// <summary>The furthest button the dragged one has passed in its row, or the one under the pointer in another.</summary>
+        private TaskButton? Reached(TaskButton dragged)
+        {
+            var buttons = InternalChildren.Cast<TaskButton>().ToList();
+            var own = BoxOf(dragged);
+            // Beside the bar is still on it, as beside a row of tabs is.
+            var at = new Point(Math.Max(0, Math.Min(RenderSize.Width - 1, _at.X)), Math.Max(0, Math.Min(RenderSize.Height - 1, _at.Y)));
+            bool SameRow(Rect box) => _shape.Upright ? Math.Abs(own.X - box.X) < 0.5 : Math.Abs(own.Y - box.Y) < 0.5;
+            if (_shape.Upright ? at.X < own.Left || at.X >= own.Right : at.Y < own.Top || at.Y >= own.Bottom)
+                return buttons.FirstOrDefault(b => BoxOf(b) is var box && !SameRow(box) && box.Contains(at));
+
+            var drawn = _at - _grab;
+            double start = _shape.Upright ? drawn.Y : drawn.X, length = _shape.Upright ? own.Height : own.Width;
+            int from = buttons.IndexOf(dragged);
+            return buttons.Skip(from + 1).LastOrDefault(b => SameRow(BoxOf(b)) && DragShift.Past(start, length, b, after: true, _shape.Upright))
+                ?? buttons.Take(from).FirstOrDefault(b => SameRow(BoxOf(b)) && DragShift.Past(start, length, b, after: false, _shape.Upright));
+        }
+
+        /// <summary>Draws the dragged button under the pointer, as far as the strip goes.</summary>
+        private void Follow(Size room)
+        {
+            if (_dragged == null) return;
+            var slot = BoxOf(_dragged);
+            var to = _at - _grab;
+            DragShift.Hold(_dragged, new Vector(
+                Math.Max(0, Math.Min(room.Width - slot.Width, to.X)) - slot.X,
+                Math.Max(0, Math.Min(room.Height - slot.Height, to.Y)) - slot.Y));
         }
 
         protected override void OnPreviewMouseLeftButtonUp(MouseButtonEventArgs e)
@@ -212,13 +262,18 @@ namespace KillerShell.Desktop
             if (e.OriginalSource == this) EndDrag();
         }
 
-        private void EndDrag()
+        internal void EndDrag()
         {
             _pressed = null;
-            if (_dragged == null) return;
-            _dragged.ClearValue(OpacityProperty);
+            if (_dragged is not { } button) return;
             _dragged = null;
             if (IsMouseCaptured) ReleaseMouseCapture();
+            DragShift.Settle(button, () =>
+            {
+                if (button == _dragged) return;   // taken up again on its way
+                TaskButton.SetIsLifted(button, false);
+                button.ClearValue(ZIndexProperty);
+            });
         }
 
         private static Rect BoxOf(UIElement button) => LayoutInformation.GetLayoutSlot((FrameworkElement)button);
@@ -308,6 +363,7 @@ namespace KillerShell.Desktop
             bool[] alone = IconsAlone();
             var places = BarRows.Places(alone, Along(final), _shape, _rows);
             for (int i = 0; i < places.Count; i++) InternalChildren[i].Arrange(RectOf(places[i], final));
+            Follow(final);   // the dragged button may have another place now, as when a window opens
             int needed = BarRows.Needed(alone, _room, _shape, _rows);
             if (needed != _rows) Dispatcher.BeginInvoke(new Action(() => NeedsRows?.Invoke(needed)));
             return final;
@@ -362,6 +418,13 @@ namespace KillerShell.Desktop
             Content = layers;
             SetResourceReference(StyleProperty, "BarButton");
         }
+
+        /// <summary>Dragged along the bar, over the other buttons. The BarButton style gives it a face then (BarStyles.xaml).</summary>
+        public static readonly DependencyProperty IsLiftedProperty = DependencyProperty.RegisterAttached(
+            "IsLifted", typeof(bool), typeof(TaskButton), new PropertyMetadata(false));
+
+        public static bool GetIsLifted(DependencyObject element) => (bool)element.GetValue(IsLiftedProperty);
+        public static void SetIsLifted(DependencyObject element, bool value) => element.SetValue(IsLiftedProperty, value);
 
         internal TaskGroup Group { get; private set; } = null!;
 
