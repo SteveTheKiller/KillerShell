@@ -35,6 +35,11 @@ namespace KillerShell.Desktop
             return Math.Max(width / 4, Math.Min(width * 5 / 8, Math.Ceiling(tallest)));
         }
 
+        /// <summary>The size of the window shown in a place, or nothing when Windows has no picture of it.</summary>
+        internal Size WindowIn(FrameworkElement place, double scale)
+            => _pictures.FirstOrDefault(p => p.Place == place) is { Place: not null } found && DwmQueryThumbnailSourceSize(found.Thumbnail, out var size) == 0
+                ? new Size(Math.Max(0, size.Width) / scale, Math.Max(0, size.Height) / scale) : new Size(0, 0);
+
         internal IEnumerable<FrameworkElement> Places => _pictures.Select(p => p.Place);
 
         /// <summary>Fits each window's picture in its place, whole and in proportion, and never larger than life.</summary>

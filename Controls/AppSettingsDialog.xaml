@@ -522,6 +522,17 @@
                             <CheckBox x:Name="TaskbarNames" icons:AppSettingsDialog.TabGlyph="&#xE8D2;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_Names}" TextWrapping="Wrap"/>
                             </CheckBox>
+                            <Grid x:Name="TaskbarPreviewRow" Margin="24,3,0,3">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Style="{StaticResource SettingsControls}"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8FF;"/>
+                                <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_PreviewSize}" Style="{StaticResource SettingsName}"/>
+                                <ComboBox x:Name="TaskbarPreviews" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
+                                          AutomationProperties.Name="{DynamicResource Str_Taskbar_PreviewSize}"/>
+                            </Grid>
                             <Grid x:Name="TaskbarStyle" Margin="24,3,0,3">
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>

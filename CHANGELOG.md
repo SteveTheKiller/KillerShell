@@ -10,6 +10,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - An empty preview box no longer stays above the taskbar after a screen capture or a full screen app.
 - Renaming a file to a name that's taken asks whether to replace the other file.
 
+### Changed
+- The taskbar's window previews fit the shape of each window, with small margins.
+
+### Added
+- Window previews on the taskbar can be small, medium, large or off.
+
 ## [1.8.3] - 2026-12-28
 
 1.8.3 adds remote connections and a clipboard history, and brings the taskbar back after a full screen remote desktop or a screen capture.

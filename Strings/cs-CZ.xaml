@@ -548,6 +548,7 @@
     <sys:String x:Key="Str_Pc_BackColor">Barva pozadí</sys:String>
     <sys:String x:Key="Str_Pc_Time">Datum a čas</sys:String>
     <sys:String x:Key="Str_Taskbar_AutoHideShort">Automaticky skrývat</sys:String>
+    <sys:String x:Key="Str_Taskbar_PreviewSize">Velikost náhledů oken</sys:String>
     <sys:String x:Key="Str_Taskbar_NamesShort">Zobrazit názvy</sys:String>
     <sys:String x:Key="Str_Taskbar_Settings">Nastavení hlavního panelu</sys:String>
     <sys:String x:Key="Str_Pc_DateFormat">Formát data</sys:String>

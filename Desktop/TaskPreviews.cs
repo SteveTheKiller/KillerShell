@@ -19,13 +19,13 @@ namespace KillerShell.Desktop
     /// </summary>
     internal sealed class TaskPreviews : Window
     {
-        private const double Gap = 8, TitleHeight = 30;
-        private static readonly double[] PictureWidths = [240, 200, 160, 120, 90];
+        /// <summary>Gap is what stays free around the whole of it, Inset what stays free around each picture.</summary>
+        private const double Gap = 8, Inset = 4, TitleHeight = 30;
         private static readonly IntPtr AlwaysOnTop = new(-1);
 
         private readonly WindowIcons _icons;
         private readonly DispatcherTimer _wait = new();
-        private readonly Grid _cells = new() { Margin = new Thickness(Gap / 2) };
+        private readonly Grid _cells = new() { Margin = new Thickness(Inset / 2) };
         private readonly LivePictures _pictures;
         private readonly IntPtr _handle;
         private Button? _button;
@@ -92,7 +92,7 @@ namespace KillerShell.Desktop
         internal void Rest(Button button, TaskGroup group, BarShape shape)
         {
             if (IsFor(button)) { _wait.Stop(); return; }
-            if (group.Windows.Count == 0) { Dismiss(); return; }
+            if (group.Windows.Count == 0 || !PreviewSize.OpensOnRest(App.GetSetting(PreviewSize.Setting))) { Dismiss(); return; }
             After(IsUp ? 80 : 400, () => Open(button, group, shape, keyboard: false));
         }
 
@@ -177,16 +177,24 @@ namespace KillerShell.Desktop
             DesktopNative.Rect bar = DesktopNative.BoundsOf(new WindowInteropHelper(Owner).Handle), screen = DesktopNative.ScreenOf(bar);
             double roomAcross = (screen.Width - (_shape.Upright ? bar.Width : 0)) / scale - 3 * Gap, roomDown = (screen.Height - (_shape.Upright ? 0 : bar.Height)) / scale - 3 * Gap;
 
-            // As large as fits: across the screen first, then in more rows, then smaller.
-            double picture = PictureWidths[PictureWidths.Length - 1];
+            double widest = PreviewSize.Widest(App.GetSetting(PreviewSize.Setting));
+            var cells = group.Windows.Select(window => Cell(window, scale, picture: widest > 0)).ToList();
+            var windows = cells.Select(cell => _pictures.WindowIn(cell.Place, scale)).ToList();
+
+            // As large as fits: across the screen first, then in more rows, then smaller. Each box is as wide as its window's
+            // picture, and all are as high as the highest one.
+            var boxes = new List<double>();
+            double tall = 0;
             int columns = 1, rows = 1;
-            foreach (double width in PictureWidths)
+            foreach (double width in PreviewSize.ToTry(widest))
             {
-                double cellWidth = width + 3 * Gap, cellHeight = width * 5 / 8 + TitleHeight + 3 * Gap;
+                var pictures = windows.Select(window => PreviewSize.Picture(window, width)).ToList();
+                boxes = [.. pictures.Select(picture => widest > 0 ? PreviewSize.Box(picture, width) : width)];
+                tall = Math.Ceiling(pictures.Max(picture => picture.Height));
+                double cellWidth = boxes.Max() + 3 * Inset, cellHeight = tall + TitleHeight + 3 * Inset;
                 int most = Math.Max(1, (int)(roomAcross / cellWidth)), deep = Math.Max(1, (int)(roomDown / cellHeight));
                 columns = _shape.Upright ? Math.Max(1, (group.Windows.Count + deep - 1) / deep) : Math.Min(most, group.Windows.Count);
                 rows = (group.Windows.Count + columns - 1) / columns;
-                picture = width;
                 if (columns <= most && rows <= deep) break;
             }
 
@@ -194,16 +202,15 @@ namespace KillerShell.Desktop
             _cells.RowDefinitions.Clear();
             for (int i = 0; i < columns; i++) _cells.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             for (int i = 0; i < rows; i++) _cells.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-            for (int i = 0; i < group.Windows.Count; i++)
+            for (int i = 0; i < cells.Count; i++)
             {
-                var cell = Cell(group.Windows[i], picture, scale);
+                var (cell, place) = cells[i];
+                ((FrameworkElement)cell.Content).Width = Math.Ceiling(boxes[i]);
+                place.Height = tall;
                 Grid.SetColumn(cell, i % columns);
                 Grid.SetRow(cell, i / columns);
                 _cells.Children.Add(cell);
             }
-
-            double tall = _pictures.HeightFor(picture, scale);
-            foreach (var place in _pictures.Places) place.Height = tall;
 
             _cells.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
             int wide = (int)Math.Ceiling(_cells.DesiredSize.Width * scale), high = (int)Math.Ceiling(_cells.DesiredSize.Height * scale), gap = (int)Math.Round(Gap * scale);
@@ -223,7 +230,8 @@ namespace KillerShell.Desktop
 
         private void Cloak(bool away) => DesktopNative.Cloak(_handle, away);
 
-        private Button Cell(OpenWindow window, double width, double scale)
+        /// <summary>A window's button, and the place in it for its picture.</summary>
+        private (Button Cell, Border Place) Cell(OpenWindow window, double scale, bool picture)
         {
             var icon = new PixelImage { Width = 16, Height = 16, VerticalAlignment = VerticalAlignment.Center };
             RenderOptions.SetBitmapScalingMode(icon, BitmapScalingMode.HighQuality);
@@ -248,12 +256,12 @@ namespace KillerShell.Desktop
             head.Children.Add(icon);
             head.Children.Add(close);
             head.Children.Add(title);
-            var place = new Border { Width = width, Height = width * 5 / 8 };
-            var body = new StackPanel { Width = width };
+            var place = new Border();
+            var body = new StackPanel();
             body.Children.Add(head);
             body.Children.Add(place);
 
-            var cell = new Button { Content = body, Padding = new Thickness(Gap), Margin = new Thickness(Gap / 2) };
+            var cell = new Button { Content = body, Padding = new Thickness(Inset), Margin = new Thickness(Inset / 2) };
             cell.SetResourceReference(StyleProperty, "BarButton");
             EscalatedMark.SetIsOn(cell, window.App.Escalated);
             AutomationProperties.SetName(cell, window.Title);
@@ -269,8 +277,8 @@ namespace KillerShell.Desktop
             cell.DragEnter += (_, _) => After(400, () => { Close(giveBack: false); WindowControl.Show(window.Handle); });
             cell.DragLeave += (_, _) => Leave();
             cell.DragOver += (_, e) => { e.Effects = DragDropEffects.None; e.Handled = true; };
-            _pictures.Add(window.Handle, place);
-            return cell;
+            if (picture) _pictures.Add(window.Handle, place);
+            return (cell, place);
         }
     }
 }

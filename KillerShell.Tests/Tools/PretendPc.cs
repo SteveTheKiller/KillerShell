@@ -200,7 +200,7 @@ internal sealed class PretendPc : IDisplayStore, IPowerStore, IPrinterStore, IIn
             (dialog.TaskbarMenuPlace, "Str_Taskbar_MenuAtBar"), (dialog.TaskbarAltTab, "Str_Switch_Windows"), (dialog.TaskbarWinTab, "Str_Switch_Flow"), (dialog.TaskbarTheme, "Str_Taskbar_SameAsWindows"),
             (dialog.TaskbarEdge, "Str_Taskbar_Bottom"), (dialog.TaskbarDock, "Str_Taskbar_FullWidth"), (dialog.TaskbarDate, "Str_Taskbar_WindowsFormat"), (dialog.TaskbarTime, "Str_Taskbar_WindowsFormat"),
             (dialog.TaskbarClockStyle, "Str_Taskbar_ClockFlip"), (dialog.TaskbarClockSize, "Str_Taskbar_ClockLarge"), (dialog.TaskbarClockFont, "Str_Taskbar_ClockTheme"),
-            (dialog.TaskbarClockColor, "Str_Taskbar_ClockTheme"), (dialog.MotionLevel, "Str_Motion_Full"),
+            (dialog.TaskbarPreviews, "Str_Taskbar_ClockMedium"), (dialog.TaskbarClockColor, "Str_Taskbar_ClockTheme"),(dialog.MotionLevel, "Str_Motion_Full"),
         })
         {
             box.Items.Clear();

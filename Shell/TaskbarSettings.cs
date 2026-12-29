@@ -63,6 +63,7 @@ namespace KillerShell.Shell
             Picks(dlg.TaskbarMenuPlace, KillerSearch.PlaceSetting, () => { });
             Picks(dlg.TaskbarAltTab, SwitchKeys.AltTabSetting, () => { });
             Picks(dlg.TaskbarWinTab, SwitchKeys.WinTabSetting, () => { });
+            Picks(dlg.TaskbarPreviews, PreviewSize.Setting, () => { });
             Picks(dlg.TaskbarTheme, BarAccent.ThemeSetting, SyncTaskbarRows);
             Picks(dlg.TaskbarDate, BarShape.DateSetting, () => { });
             Picks(dlg.TaskbarTime, BarShape.TimeSetting, () => { });
@@ -130,8 +131,11 @@ namespace KillerShell.Shell
         private void FillTaskbarChoices(Controls.AppSettingsDialog dlg)
         {
             foreach (var box in new[] { dlg.TaskbarEdge, dlg.TaskbarDock, dlg.TaskbarTheme, dlg.TaskbarDate, dlg.TaskbarTime,
-                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor, dlg.TaskbarMenuPlace, dlg.TaskbarAltTab, dlg.TaskbarWinTab })
+                dlg.TaskbarClockStyle, dlg.TaskbarClockSize, dlg.TaskbarClockFont, dlg.TaskbarClockColor, dlg.TaskbarMenuPlace, dlg.TaskbarAltTab, dlg.TaskbarWinTab, dlg.TaskbarPreviews })
                 box.Items.Clear();
+
+            foreach (var (value, _) in PreviewSize.Choices)
+                dlg.TaskbarPreviews.Items.Add(new ComboBoxItem { Content = Loc(value == PreviewSize.Off ? "Str_Motion_Off" : "Str_Taskbar_Clock" + (value.Length == 0 ? "Medium" : value)), Tag = value });
 
             dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuAtBar"), Tag = "" });
             dlg.TaskbarMenuPlace.Items.Add(new ComboBoxItem { Content = Loc("Str_Taskbar_MenuCenter"), Tag = KillerSearch.Center });
@@ -311,8 +315,9 @@ namespace KillerShell.Shell
             Choose(dlg.TaskbarClockColor, shape.ClockColor);
             dlg.TaskbarClockSeconds.IsChecked = shape.ClockSeconds;
             ShowClockPreview(dlg);
+            Choose(dlg.TaskbarPreviews, App.GetSetting(PreviewSize.Setting));
             static void Choose(ComboBox box, string? saved) => box.SelectedItem =
-                box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items[0];
+                box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items.Cast<ComboBoxItem>().First(item => (string)item.Tag == "");
 
             // Five themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);
