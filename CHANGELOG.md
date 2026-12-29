@@ -32,7 +32,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Changed
 - Settings is one list of 21 pages, with a search that finds single settings.
-- Windows show the name and icon of their active tab, and administrator windows glow red.
+- Windows show the name and icon of their active tab, and administrator windows glow red in KillerShell's taskbar.
 - 31 kinds of files have their own icons, in the color you pick for folders.
 - The Light theme has highlighter accent colors, and main buttons are filled in most themes.
 - The title bar, footer and dialogs grow with the app's size.
