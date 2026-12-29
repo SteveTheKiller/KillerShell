@@ -26,6 +26,26 @@ Preserve behavior outside the approved scope. Reuse the existing architecture, c
 
 Do not bump versions, change release dates, prepare packages, or rewrite release notes unless the contribution is specifically approved release work. Ask which branch to target before starting an approved feature.
 
+## Building
+
+Open `KillerShell.sln` in Visual Studio 2022 and build, or run:
+
+```powershell
+dotnet publish KillerShell.csproj -c Release
+```
+
+The app targets .NET Framework 4.8 and publishes as one portable executable. AvalonEdit is vendored under `third_party/AvalonEdit` and compiled into it.
+
+Bundled components keep their own licenses:
+
+- AvalonEdit: MIT ([license](third_party/AvalonEdit/LICENSE))
+- `Fonts/KillerGlyphs.ttf`, a Terminess Nerd Font subset: SIL OFL 1.1 ([notice](Fonts/KillerGlyphs-NOTICE.txt), [license](Fonts/KillerGlyphs-OFL.txt))
+- 98SE icons from [Chicago95](https://github.com/grassmunk/Chicago95): GPL-3.0+/MIT ([attribution](Resources/icons/98/ATTRIBUTION.md))
+
+## Translating
+
+The app's texts are in `Strings/`, one file per language. To add or improve one, see [TRANSLATING.md](TRANSLATING.md). Missing texts fall back to English, so a partial translation is welcome.
+
 ## Testing
 
 Follow the repository's build and test instructions. Add a focused regression test for a reproducible bug when there is a useful test boundary.
