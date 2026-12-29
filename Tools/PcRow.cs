@@ -11,7 +11,13 @@ namespace KillerShell.Tools
     internal sealed class PcRow : Grid
     {
         /// <summary>A row's height with one line and with two, and the room of the glyph or tick box before the words.</summary>
-        internal const double Low = 32, High = 44, GlyphRoom = 24;
+        internal const double Low = 26, High = 38, GlyphRoom = 24;
+
+        /// <summary>The size of a page's text, and of the smaller line under a name.</summary>
+        internal const double Text = 12, SmallText = 11;
+
+        // A dropdown or a button is as high as a row, so it keeps this much from the ones over and under it.
+        private const double Apart = 3;
 
         /// <summary>The widest a control in a row gets (a dropdown holding "1:05 PM" ran 460 wide before), unless a
         /// dropdown's longest choice needs more, and the narrowest.</summary>
@@ -20,12 +26,12 @@ namespace KillerShell.Tools
         // The names beside values to read share a column down the page. One longer than this goes on a second line.
         private const double FactMost = 200;
 
-        private readonly TextBlock _read = Small(13, "MutedTextBrush"), _under = Small(12, "MutedTextBrush");
+        private readonly TextBlock _read = Small(Text, "MutedTextBrush"), _under = Small(SmallText, "MutedTextBrush");
         private readonly int _glyph;
         private readonly string _brush;
 
         internal BusyGlyph Glyph { get; }
-        internal TextBlock Title { get; } = Small(13, "TextBrush");
+        internal TextBlock Title { get; } = Small(Text, "TextBrush");
 
         /// <param name="glyph">0 for a line that belongs to the one over it, such as an address under its connection's name.</param>
         /// <param name="end">How it stands and what to press, at the far end.</param>
@@ -49,7 +55,7 @@ namespace KillerShell.Tools
             Children.Add(words);
 
             if (end.Length == 0) return;
-            var last = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, 0, 0, 0) };
+            var last = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(12, Apart, 0, Apart) };
             foreach (var one in end)
             {
                 if (one is Button next && last.Children.Count > 0) next.Margin = new Thickness(last.Children[last.Children.Count - 1] is Button ? 8 : 12, 0, 0, 0);
@@ -66,6 +72,7 @@ namespace KillerShell.Tools
             row.ColumnDefinitions[2] = new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = ControlLeast, MaxWidth = ControlMost };
             row.Title.Margin = new Thickness(0, 0, 12, 0);
             if (control is Panel) control.VerticalAlignment = VerticalAlignment.Center;
+            if (control.Margin == default) control.Margin = new Thickness(0, Apart, 0, Apart);
             SetColumn(control, 2);
             row.Children.Add(control);
             row.Names(control);

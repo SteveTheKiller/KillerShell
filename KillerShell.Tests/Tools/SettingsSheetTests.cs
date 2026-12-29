@@ -15,7 +15,7 @@ namespace KillerShell.Tests.Terminal;
 
 /// <summary>A picture of every page of Settings over a made-up PC, without a window. KILLERSHELL_UI_LOOK says which look, as in
 /// "Dark EnUS 100 whole": the theme, the language, Windows' scaling, and "usual", "whole" for a page that scrolls drawn whole, or the window's height.
-/// KILLERSHELL_UI_FOLD has the keys of headings with commas between, those to open after a + and those to fold after a -, and KILLERSHELL_UI_SCROLL how far the page is scrolled.</summary>
+/// KILLERSHELL_UI_FOLD has the keys of headings with commas between, those to open after a + and those to fold after a -, KILLERSHELL_UI_SCROLL how far the page is scrolled, and KILLERSHELL_UI_APPSIZE the app's size in percent.</summary>
 public sealed class SettingsSheetTests
 {
     [EvidenceFact]
@@ -64,6 +64,7 @@ public static class SettingsSheetScenario
                 if (double.TryParse(wanted[3], NumberStyles.None, CultureInfo.InvariantCulture, out double high)) look.Dialog.Height = high;
                 if (wanted[3] == "usual") look.Dialog.OpenTall(1032);   // as on a screen of 1920x1080
                 if (wanted[3] == "whole") look.Dialog.Height = Math.Min(2600, look.Dialog.Height + look.Dialog.Settings.View.ScrollableHeight);
+                if (double.TryParse(Environment.GetEnvironmentVariable("KILLERSHELL_UI_APPSIZE"), NumberStyles.None, CultureInfo.InvariantCulture, out double size)) look.Dialog.FitAppSize(size / 100);   // in percent
                 look.Settle(150);
                 if (double.TryParse(Environment.GetEnvironmentVariable("KILLERSHELL_UI_SCROLL"), NumberStyles.None, CultureInfo.InvariantCulture, out double down))
                 {

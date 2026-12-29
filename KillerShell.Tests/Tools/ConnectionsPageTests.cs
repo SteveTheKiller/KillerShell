@@ -395,7 +395,7 @@ public static class ConnectionsPageScenario
             Open([.. entries]);
             Settle(wide, high);
             Assert.Equal(["pc16", "pc17", "Fairview", "pc10", "pc11", "pc12", "pc13", "Lab", "pc14", "pc15"], Names());
-            var names = Parts<TextBlock>().Where(text => Visible(text) && text.FontSize == 14 && Plain(text.Text) is "Fairview" or "Lab").Select(text => text.TranslatePoint(new Point(0, text.ActualHeight), _page)).ToList();
+            var names = Parts<TextBlock>().Where(text => Visible(text) && text.FontSize == 13 && Plain(text.Text) is "Fairview" or "Lab").Select(text => text.TranslatePoint(new Point(0, text.ActualHeight), _page)).ToList();
             Assert.Equal(2, names.Count);
             Assert.All(names, name => Assert.InRange(name.X, 8, 10));
             var tops = Places("Connection:").Select(tile => tile.Top).ToList();
@@ -438,6 +438,8 @@ public static class ConnectionsPageScenario
         // Beside a line that wraps, one that doesn't stays level with its glyph.
         Settle(900, 1200);
         var lines = new[] { "Str_Remote_HowDesktop", "Str_Remote_HowSsh", "Str_Remote_HowPassword" }.Select(key => Parts<TextBlock>().Single(text => text.Text == Words(key))).ToArray();
+        lines[0].Text += " " + lines[0].Text;   // as long as in some languages
+        Settle(900, 1200);
         Assert.NotEqual(lines[0].ActualHeight, lines[1].ActualHeight);
         Assert.All(lines, line => Assert.Equal(Middle((FrameworkElement)((DockPanel)line.Parent).Children[0]), Middle(line), 1.0));
 
@@ -704,7 +706,7 @@ public static class ConnectionsPageScenario
         var names = new List<string>();
         foreach (var part in Parts<FrameworkElement>().Where(Visible))
             if (part is PcRow row && MenuBarTabBlendScenario.Descendants<Button>(row).Any(button => AutomationProperties.GetAutomationId(button).StartsWith("Connect:"))) names.Add(Plain(row.Title.Text));
-            else if (part is TextBlock { FontSize: 14 } heading && heading.FontWeight == FontWeights.SemiBold) names.Add(Plain(heading.Text));
+            else if (part is TextBlock { FontSize: 13 } heading && heading.FontWeight == FontWeights.SemiBold) names.Add(Plain(heading.Text));
         return names;
     }
 

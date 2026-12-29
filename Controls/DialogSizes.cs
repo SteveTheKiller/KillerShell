@@ -91,6 +91,11 @@ namespace KillerShell.Controls
             if (IsLoaded) WorkAreaFit.Fit(this, keepMargin: false);
         }
 
+        /// <summary>Takes the wheel over the title's wordmark. The main window sizes the app with it (Shell/AppSettings.cs).</summary>
+        internal System.Action<System.Windows.Input.MouseWheelEventArgs>? SizeWheel { get; set; }
+
+        private void TitleParts_MouseWheel(object sender, System.Windows.Input.MouseWheelEventArgs e) => SizeWheel?.Invoke(e);
+
         /// <summary>Keeps the size it was dragged to, and returns what that is at 100%.</summary>
         internal Size TakeSize(Size now)
         {

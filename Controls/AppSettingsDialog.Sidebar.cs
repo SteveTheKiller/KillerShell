@@ -35,7 +35,6 @@ namespace KillerShell.Controls
             {
                 SettingsPages.Children.Remove(page);
                 page.Margin = PcSettingsControl.Around;
-                System.Windows.Documents.TextElement.SetFontSize(page, 13);   // the Windows pages' size
                 Settings.Take(id, page);
             }
 

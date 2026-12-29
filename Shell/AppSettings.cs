@@ -107,6 +107,7 @@ namespace KillerShell.Shell
                 dlg.Settings.OpenFolder = folder => BarMenu.Start("--new-window \"" + folder + "\"");
             }
             dlg.FitAppSize(KillerFamily.Windowing.DialogScale.Of(this));   // DialogSizes.cs, and again from AppScale.Extras.cs
+            dlg.SizeWheel = e => LogoBar_MouseWheel(dlg, e);     // AppScale.cs
             Bind(dlg.StartupUpdateCheckBox, AboutStartupUpdateCheck);
             Bind(dlg.WhatsNewBox, AboutWhatsNewCheck);
             OnChoice(dlg.StartupUpdateCheckBox, _about.SetStartupCheck);

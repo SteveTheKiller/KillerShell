@@ -19,7 +19,7 @@ namespace KillerShell.Tools
                 AutoGenerateColumns = false, IsReadOnly = true, Background = Brushes.Transparent, BorderThickness = new Thickness(0),
                 GridLinesVisibility = DataGridGridLinesVisibility.Horizontal, HeadersVisibility = DataGridHeadersVisibility.Column,
                 SelectionMode = DataGridSelectionMode.Single, SelectionUnit = DataGridSelectionUnit.FullRow,
-                ColumnHeaderHeight = 26, RowHeight = 30, AlternationCount = 2, FontSize = 13,
+                ColumnHeaderHeight = 26, RowHeight = 30, AlternationCount = 2, FontSize = PcRow.Text,
                 RowStyle = Found("DarkDataGridRow"), CellStyle = Found("DarkDataGridCell"), ColumnHeaderStyle = Found("DarkDataGridColumnHeader"),
                 HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden,   // the columns share the width out, and rounding it at 110% scaling would bring the bar up
             };

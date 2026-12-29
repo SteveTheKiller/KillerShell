@@ -11,6 +11,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Renaming a file to a name that's taken asks whether to replace the other file.
 
 ### Changed
+- Settings have the app's usual text size again, with less space between the rows.
+- The mouse wheel over the wordmark in Settings changes the app size, as in the main window.
 - The taskbar's window previews fit the shape of each window, with small margins.
 
 ### Added

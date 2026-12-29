@@ -241,7 +241,7 @@ namespace KillerShell.Tools
             var value = new TextBox
             {
                 Style = new Style(typeof(TextBox)), Template = new ControlTemplate(typeof(TextBox)) { VisualTree = host },
-                Text = text, IsReadOnly = true, IsUndoEnabled = false /* the page's own changes are not the user's to undo */, TextWrapping = TextWrapping.Wrap, FontSize = 13, Margin = new Thickness(-2, 0, 0, 0),
+                Text = text, IsReadOnly = true, IsUndoEnabled = false /* the page's own changes are not the user's to undo */, TextWrapping = TextWrapping.Wrap, FontSize = PcRow.Text, Margin = new Thickness(-2, 0, 0, 0),
                 VerticalAlignment = VerticalAlignment.Center, HorizontalAlignment = HorizontalAlignment.Left,
                 FlowDirection = FlowDirection.LeftToRight,   // an address reads left to right in every language
             };
@@ -256,7 +256,7 @@ namespace KillerShell.Tools
         /// <summary>Something to type in, such as an address.</summary>
         protected static TextBox Field(string id)
         {
-            var field = new TextBox { Height = 26, FontSize = 13, Padding = new Thickness(2, 0, 2, 0), VerticalContentAlignment = VerticalAlignment.Center };
+            var field = new TextBox { Height = 26, FontSize = PcRow.Text,Padding = new Thickness(2, 0, 2, 0), VerticalContentAlignment = VerticalAlignment.Center };
             AutomationProperties.SetAutomationId(field, id);
             return field;
         }
@@ -276,7 +276,7 @@ namespace KillerShell.Tools
         /// <param name="chosen">Hears which way the user wants it. The page checks the box once Windows agrees.</param>
         protected static CheckBox Check(string id, string key, Action<bool> chosen)
         {
-            var check = new Controls.SwitchBox { Style = (Style)Application.Current.FindResource("ThemeCheck"), FontSize = 13, Margin = new Thickness(4, 4, 0, 4), HorizontalAlignment = HorizontalAlignment.Left };
+            var check = new Controls.SwitchBox { Style = (Style)Application.Current.FindResource("ThemeCheck"), FontSize = PcRow.Text,Margin = new Thickness(4, 4, 0, 4), HorizontalAlignment = HorizontalAlignment.Left };
             check.SetResourceReference(ContentControl.ContentProperty, key);
             // Long words in a narrow window go on a second line, and the box stays on the first.
             check.ContentTemplate = Wrapped;
@@ -312,7 +312,7 @@ namespace KillerShell.Tools
 
         protected static TextBlock Note(string key)
         {
-            var note = new TextBlock { FontSize = 12, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
+            var note = new TextBlock { FontSize = PcRow.SmallText,TextWrapping = TextWrapping.Wrap, Margin = new Thickness(1, 0, 0, 0), HorizontalAlignment = HorizontalAlignment.Left };
             note.SetResourceReference(TextBlock.TextProperty, key);
             note.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             return note;
@@ -430,7 +430,7 @@ namespace KillerShell.Tools
         {
             var words = new TextBlock
             {
-                Text = BidiText.Isolate(name), FontSize = 14, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap,
+                Text = BidiText.Isolate(name), FontSize = 13,FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap,
                 VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(1, 8, 12, 4),
             };
             words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
@@ -449,7 +449,6 @@ namespace KillerShell.Tools
         protected static PcRow Line(int glyph, string key)
         {
             var line = Named(new PcRow(glyph, "MutedTextBrush"), key);
-            line.Title.FontSize = 12;
             line.Title.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             line.Margin = new Thickness(9, 0, 9, 0);   // under the glyphs and words of the groups
             return line;

@@ -88,7 +88,7 @@ namespace KillerShell.Controls
         /// <summary>The heading over a whole part of a page, which is larger and has room over it.</summary>
         internal FoldSection Large()
         {
-            _heading.Size = 16;
+            _heading.Size = 14;
             _head.Margin = new Thickness(17, 8, 16, 0);
             return this;
         }
@@ -168,7 +168,7 @@ namespace KillerShell.Controls
 
         internal FoldHeading()
         {
-            Size = 14;
+            Size = 13;
             _chevron.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             Words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             _row.Children.Add(_chevron);

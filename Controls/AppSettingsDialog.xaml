@@ -70,14 +70,14 @@
         <!-- A note under a box starts where the box's label starts. -->
         <Style x:Key="SettingsNote" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="50,0,0,4"/>
         </Style>
         <!-- Plain text on the File associations part, under its rows' names. -->
         <Style x:Key="SettingsText" TargetType="TextBlock">
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontSize" Value="11"/>
             <Setter Property="TextWrapping" Value="Wrap"/>
             <Setter Property="Margin" Value="50,0,0,4"/>
         </Style>
@@ -86,8 +86,7 @@
              sets Foreground itself so the label keeps the text color when ticked. -->
         <Style x:Key="SettingsCheck" TargetType="CheckBox" BasedOn="{StaticResource ThemeCheck}">
             <Setter Property="Margin" Value="4,0,0,0"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="MinHeight" Value="32"/>
+            <Setter Property="MinHeight" Value="26"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="ContentTemplate">
                 <Setter.Value>
@@ -204,7 +203,8 @@
                 <Border x:Name="TitleBand" Background="{DynamicResource DialogTitleBarBrush}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                     <Grid>
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
-                        <StackPanel x:Name="TitleParts" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
+                        <!-- The wheel over it sizes the app, as over the main window's wordmark. -->
+                        <StackPanel x:Name="TitleParts" Background="Transparent" MouseWheel="TitleParts_MouseWheel" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Top"
                                Width="{DynamicResource TitleIconSize}" Height="{DynamicResource TitleIconSize}"
                                Margin="{DynamicResource TitleIconMargin}"
@@ -373,7 +373,7 @@
                         </StackPanel>
                         <!-- Filled by Shell/FolderColorPicker.cs. -->
                         <StackPanel x:Name="FolderColorRows" Margin="24,0,0,0">
-                            <DockPanel MinHeight="32">
+                            <DockPanel MinHeight="26">
                                 <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
                                 <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
@@ -411,12 +411,12 @@
                         <icons:SettingsCard>
                         <StackPanel>
                             <!-- How it stands comes first. AssociationsCard.cs sets the mark and the words. -->
-                            <DockPanel MinHeight="32" Margin="24,0,0,0">
+                            <DockPanel MinHeight="26" Margin="24,0,0,0">
                                 <a11y:Glyph x:Name="AssocMark" FontFamily="Segoe MDL2 Assets" FontSize="16" Width="26" VerticalAlignment="Center"/>
                                 <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
                             <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
-                            <DockPanel MinHeight="32" Margin="24,0,0,0">
+                            <DockPanel MinHeight="26" Margin="24,0,0,0">
                                 <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8E3;"/>
                                 <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsName}"/>
                             </DockPanel>

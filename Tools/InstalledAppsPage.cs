@@ -31,7 +31,7 @@ namespace KillerShell.Tools
             _table = BuildTable();
             Children.Add(ToolTabChrome.WrapTable(_table, "ToolContentBrush"));
 
-            var label = new TextBlock { FontSize = 13, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
+            var label = new TextBlock { FontSize = PcRow.Text,VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
             label.SetResourceReference(TextBlock.TextProperty, "Str_Card_Search");
             label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
             _find.SetResourceReference(AutomationProperties.NameProperty, "Str_Card_Search");
