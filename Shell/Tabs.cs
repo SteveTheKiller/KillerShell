@@ -1229,6 +1229,14 @@ namespace KillerShell.Shell
             ActivateTab(t);
         }
 
+        /// <summary>Opens a tab of any pane, as a click on it does: the pane is the one in use then.</summary>
+        internal void SelectTab(FilePane pane, SearchTab t)
+        {
+            if (_closingTabs.Contains(t)) return;
+            FocusPane(pane);
+            if (Pane == pane && pane.Tabs.Contains(t)) SwitchToTab(t);
+        }
+
         // ── Pane crossfade (tab CLOSE only) ────────────────────────
         // Closing the active tab yanks its content away, so a short ghost fade
         // softens it. Plain tab switches are instant by design.

@@ -244,9 +244,10 @@
                                 UseLayoutRounding="True" SnapsToDevicePixels="True">
                     <Grid x:Name="TabStripHost" HorizontalAlignment="Left"
                           UseLayoutRounding="True" SnapsToDevicePixels="True">
-                    <!-- Not a Tab stop itself: the strip has no automation peer, so a stop here was
-                         an unnamed dotted outline around every tab. The tabs' own buttons stay stops. -->
-                    <ItemsControl x:Name="TabStrip" Focusable="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                    <!-- Not a Tab stop itself: a stop here was an unnamed dotted outline around every tab.
+                         The tabs' own buttons stay stops. Screen readers find the tabs through
+                         Controls/PaneTabFace.cs. -->
+                    <kc:PaneTabStrip x:Name="TabStrip" Focusable="False" UseLayoutRounding="True" SnapsToDevicePixels="True">
                         <!-- The ACTIVE tab draws above its neighbors. Items paint in index
                              order, so the tab to the right of the active one was painting over
                              the active tab's 1px right border and the ring stopped dead at that
@@ -294,7 +295,7 @@
                                 <!-- TabPadding keeps each label aligned within its tab state. The
                                      98SE value also uses a tighter left inset so the icon leaves
                                      more room for the title. -->
-                                <kc:TabSurfaceBorder x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
+                                <kc:PaneTabFace x:Name="tabBd" CornerRadius="0" Margin="{DynamicResource TabMargin}" Padding="{DynamicResource TabPadding}"
                                         RetroBottomEdges="{DynamicResource TabRetroBottomEdges}"
                                         MinWidth="160" MaxWidth="165"
                                         RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"
@@ -545,7 +546,7 @@
                                             </Border.OpacityMask>
                                         </Border>
                                     </Grid>
-                                </kc:TabSurfaceBorder>
+                                </kc:PaneTabFace>
                                 <DataTemplate.Triggers>
                                     <DataTrigger Binding="{Binding TabGlyph}" Value="">
                                         <Setter TargetName="tabGlyph" Property="Visibility" Value="Collapsed"/>
@@ -848,7 +849,7 @@
                                 </DataTemplate.Triggers>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    </kc:PaneTabStrip>
                     </Grid>
                 </kc:TabStripBox>
                 </DockPanel>
