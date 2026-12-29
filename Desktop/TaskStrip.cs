@@ -259,6 +259,8 @@ namespace KillerShell.Desktop
             BarCard.Open(button, _shape, opened => BarConnections.Refused(app.Name, why, () => { opened.HandOn(); BarMenu.Start("--new-window --connections"); }, Unpin(app)));
         }
 
+        internal void KeepPreviewsAway() => _previews?.KeepAway();
+
         private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);
 
         private void AskForIcon(TaskButton button)

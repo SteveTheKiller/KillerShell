@@ -170,7 +170,7 @@ namespace KillerShell.Desktop
         {
             IntPtr front = DesktopNative.GetForegroundWindow();
             if (front != _handle) _before = front;
-            if (_under) DesktopNative.Cloak(_handle, false);   // it can't be used unseen
+            if (_under) OutOfSight(false);   // it can't be used unseen
             DesktopNative.SetForegroundWindow(_handle);
             Dispatcher.BeginInvoke(DispatcherPriority.Input, new Action(() => _menu.Focus()));
         }
@@ -408,8 +408,16 @@ namespace KillerShell.Desktop
             _behind.IsEnabled = under;
             bool changed = under != _under, unseen = under && !IsActive;   // with the keyboard on it, it is in use
             _under = under;
-            if (unseen != DesktopNative.IsCloaked(_handle)) DesktopNative.Cloak(_handle, unseen);
+            if (unseen != DesktopNative.IsCloaked(_handle)) OutOfSight(unseen);
             if (changed) BarLog.Note(under ? "out of the way of an app that fills the screen" : "back", _handle, filler);
+        }
+
+        /// <summary>Puts the bar out of sight, or brings it back. Its closed previews are put away once more then, because
+        /// taskbar.log has them in sight each time the bar came back.</summary>
+        internal void OutOfSight(bool away)
+        {
+            DesktopNative.Cloak(_handle, away);
+            if (!away) _tasks.KeepPreviewsAway();
         }
 
         private void Reveal()

@@ -250,13 +250,16 @@ public static class BarIconScenario
             Assert.Equal([false, true], Inside<System.Windows.Controls.Button>(previews).Where(b => b.Content is System.Windows.Controls.StackPanel).Select(EscalatedMark.GetIsOn));
             BarTrayScenario.Save((FrameworkElement)previews.Content, "previews-escalated");
 
-            // Once closed there is nothing left to see, even when the bar goes away and comes back.
+            // Once closed there is nothing left to see, even when the bar makes way for a full screen app and comes back.
             var place = DesktopNative.BoundsOf(HandleOf(previews));
             previews.Dismiss();
-            DesktopNative.Cloak(HandleOf(bar), true);
-            DesktopNative.Cloak(HandleOf(bar), false);
+            Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), "The previews are still in sight after closing.");
+            bar.OutOfSight(true);
+            bar.OutOfSight(false);
+            Assert.False(DesktopNative.IsCloaked(HandleOf(bar)), "The bar didn't come back.");
             BarTrayScenario.Pump(300);
             var left = DesktopNative.BoundsOf(HandleOf(previews));
+            Assert.True(DesktopNative.IsCloaked(HandleOf(previews)), $"The closed previews came back with the bar, {left.Width}x{left.Height}.");
             Assert.True(left.Width == 0 && left.Height == 0, $"The closed previews still take {left.Width}x{left.Height}.");
             Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
             ShellWindowFixture.PumpUntil(() => previews.IsUp && !DesktopNative.IsCloaked(HandleOf(previews)));

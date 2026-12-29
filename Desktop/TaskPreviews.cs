@@ -154,11 +154,17 @@ namespace KillerShell.Desktop
             _wait.Stop();
             IsUp = false;
             Cloak(true);
-            // Windows shows this again along with the bar that owns it, after an app that filled the screen. Then there is nothing to see.
+            // The bar that owns this can bring it back into sight along with itself. Then there is nothing to see.
             DesktopNative.SetWindowPos(_handle, IntPtr.Zero, 0, 0, 0, 0, 0x16);   // no size, in the same place and order
             Clear();
             _button = null;
             if (giveBack) DesktopNative.SetForegroundWindow(_before);
+        }
+
+        /// <summary>Out of sight once more, unless it is open (BarWindow.OutOfSight).</summary>
+        internal void KeepAway()
+        {
+            if (!IsUp) Cloak(true);
         }
 
         private void Clear()
@@ -220,6 +226,7 @@ namespace KillerShell.Desktop
                 : Math.Max(screen.Left + gap, Math.Min(screen.Right - gap - wide, (int)button.X - wide / 2));
             int y = _shape.Edge == BarEdge.Top ? bar.Bottom + gap : _shape.Edge == BarEdge.Bottom ? bar.Top - gap - high
                 : Math.Max(screen.Top + gap, Math.Min(screen.Bottom - gap - high, (int)button.Y - high / 2));
+            KeepAway();   // until it is drawn
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, x, y, wide, high, 0x10);
             UpdateLayout();
