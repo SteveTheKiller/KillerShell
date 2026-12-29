@@ -9,87 +9,41 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 1.8.3 adds remote connections and a clipboard history, and brings the taskbar back after a full screen remote desktop or a screen capture.
 
 ### Security
-- The command line's registry output no longer contains your Windows or Office product key or a saved password. It says that the value is there and hidden.
-- A Word or Excel file made to cause trouble can no longer hold up the previews. The part that can't be read is left out, and the rest of the file shows.
+- The command line's registry output hides your Windows and Office product keys and saved passwords.
+- A Word or Excel file made to cause trouble can no longer hold up the previews.
 
 ### Fixed
-- Moving a terminal tab to another window asks first when something runs in it, and names the program. The move ended it without a word. Enter picks Cancel, and an idle terminal moves as before.
-- The questions before KillerShell quits or updates name what still runs in the terminals, and Enter keeps it running. Both ended those programs without a word.
-- An icon on the taskbar goes in when you press it and shows that its app is starting until the window is there. A second click no longer opens the app twice, and a start that fails says so. The KillerShell menu and the desktop's icons do the same. Shift+click and "Open" on the icon's card still start another one at once.
-- A screenshot or another copied picture can be pasted into a terminal with Ctrl+V, for example into Claude Code. KillerShell saves it as a temporary file and pastes the path. Nothing happened before. When the program runs on another computer over SSH, the status line says that it can't open the picture.
-- When the PC is short of memory, a slow desktop and taskbar get two minutes to answer, where KillerShell closed them after ten seconds and started them again. Low memory alone never turns the taskbar off, and files on the move are not cut off when the taskbar freezes. `taskbar.log` says when and why it was started again.
-- The taskbar no longer crashes while it closes, as it often did during an update or when you turned it off.
-- With KillerShell installed both for you and for everyone, uninstalling one copy keeps what the other uses: your settings, and whether it starts with Windows. They were lost. When one copy replaces the other, KillerShell still starts with Windows too.
-- An update of a copy installed for everyone goes through when Windows can't reach the server that lists withdrawn certificates, such as behind a strict firewall. It was refused.
-- KillerShell's icon on the desktop stays when a silent install, such as one by WinGet or Chocolatey, updates KillerShell or replaces your own copy with one for everyone. It was deleted.
-- The taskbar comes back when a full screen app, a remote desktop or a screenshot tool's capture closes, where on some PCs it stayed behind the desktop until you clicked. When anything else hides, moves or covers it, it puts itself right within a few seconds.
-- With a KillerShell window already open, its icon and "New window" on its taskbar button open a new window with one tab, and a file, folder or terminal opened from Explorer comes up as a tab in the open window. All of them opened a second window with a copy of all your tabs.
-- A tab you drag out of the window opens in a window of its own again when you let go over the KillerShell desktop, its taskbar or Settings. It stayed where it was. The same happens when another KillerShell window doesn't take the tab, and from a maximized window you can drop it on the taskbar.
-- Windows Update in Settings asks for an administrator once, at the first install or when you turn updates for other Microsoft products on or off, and the prompt names KillerShell. It lasts until you close Settings. Every click brought up a new prompt for Windows PowerShell. If you decline it, the page says so.
-- A folder opened from Explorer or a link reaches your open KillerShell window even when the graphics driver hangs. With no window open, a start that gets no answer from the driver ends after 10 seconds and tries once more without the graphics card, instead of keeping a processor core busy with nothing to see.
-- A folder stays where you scrolled it when you switch tabs and come back, and when its files change. In a large folder both could leave you thousands of files away.
-- A maximized window that you minimize and then close opens maximized the next time. It opened at its normal size.
-- KillerShell pinned to its own taskbar is one icon that opens, shows its windows and unpins. Since 1.8.2 an older pin stood beside a second KillerShell icon, and unpinning one left the other.
-- On Windows' own taskbar KillerShell has its icon again. In 1.8.2 it became a gray square after the first run.
-- The Recycle Bin has the icon of a bin, empty or full. It had the one for a terminal whose program has ended.
-- The KillerShell menu in the center of the screen no longer leaves large empty areas when you have few open windows, pinned apps or recent files. It is smaller when there is less in it.
-- In Arabic, Hebrew, Persian and Urdu, what KillerShell itself writes in a terminal reads from right to left with its letters joined, where it came out backward. In Hindi and Bengali those lines are no longer squeezed.
-- In those four languages the file search box is as wide as in the others. It opened at its narrowest.
-- In Performance, a graphics card keeps its readings when its driver restarts, as in a driver update. They moved to a card named "Unassigned GPU counters" and the real card stood still.
-- Performance's graphs stop sliding while nobody can see them: other windows cover KillerShell, the PC is locked or the screen is off. The readings go on, so the lines have no gap when you look again.
-- Performance leaves out graphics adapters that Windows marks as virtual displays.
-- After you change the language, open tabs such as Performance and This PC change their names too, and the KillerShell taskbar picks up an icon that a program changes while its window is open.
-- In List view, Home, End, Page Up and Page Down go through the whole folder. They never got past the files in view.
-- The file picker lists your pinned folders and drives as soon as it opens, where one slow network drive kept that list empty for several seconds and then cut it short. A second click on the sort button closes its menu.
-- Photos stay sharp when you make the whole app larger or drag the details pane larger.
-- In Startup apps, the tick box of the selected program shows in the Light theme, where it had the same color as the row. In Blood, Greed, Cyanotic and Ectoplasm, an empty one is no longer faint.
-- An address or name you select in Settings to copy it can be read in the Light theme. Its letters turned white on a pale color.
-- With the KillerShell taskbar off, Clock font in Settings is gray like the settings around it. It looked as if you could still change it.
-- No key puts a frame around a whole file list, folder tree or editor. Buttons and rows keep theirs, and with a Windows contrast theme on, the panes do too.
-- Closing the keyboard shortcuts or About no longer leaves a focus ring over the window when a link in the card had the keyboard.
-- A second right-click on the icons beside the folder tree closes the card it opened. The card closed and came straight back.
-- The F1 shortcuts show long keys in full, such as Ctrl+Shift+Up / Down / PgUp / PgDn. Their end was cut off.
-- The messages about a failed install or uninstall and about a second installed copy keep their line breaks in every language. They ran together into one block.
-- A translation file given with `--lang-file` loads even when it has texts KillerShell no longer uses, and a notice names the ones left out. One such text made it refuse the whole file.
-- The keyboard on the F1 card works without a mouse. Tab goes through the keys that have a shortcut, the line below says what each one does, and a screen reader reads it. A layer you pick, such as CTRL, stays when you press a key, where it went back to BASE.
-- The violet shortcut group is lighter in most dark themes, where it was hard to read. The red of delete buttons, errors and a card's X is lighter there too, and darker in Light and 98SE.
-- With a Windows contrast theme on, error messages, the bars of tools such as Processes and Registry, and the word that marks an administrator window can be read. They kept the KillerShell theme's colors.
-- In Trash Polka, About, What's new, the folder picker, and the process and service details show the theme's artwork where they were plain gray or black. The theme has its name in every language, in the saved storage report too.
-- In the 98SE theme, the window's gray border is even on every side. It was missing around the title bar, most of all beside the window buttons. In every theme, the last tab keeps its right edge whatever the window's width.
-- The open tab and the page it belongs to have one color where they meet, with the tabs on top or below, in Performance too. The shadow that says there is more to scroll darkened one of them, and now runs only beside the tab.
-- When the app is larger or smaller than 100%, the page no longer covers the top edge of the footer, and the plus on the new tab button is always whole. At some sizes it lost a line or was empty.
-- In compact mode the panes and their tabs keep the same gap to the top of the window as to its side and foot. They touched the top edge.
+- The taskbar comes back after a full screen app, a remote desktop or a screen capture.
+- The taskbar no longer crashes while closing, and low memory alone no longer turns it off.
+- Moving a terminal tab, quitting and updating ask first when a program still runs in a terminal.
+- Icons show that an app is starting, and a second click doesn't open it twice.
+- A copied picture or screenshot can be pasted into a terminal with Ctrl+V.
+- A new window opens with one tab, without copying the tabs you already have open.
+- A tab dropped on the desktop, the taskbar or Settings opens in its own window.
+- KillerShell has one icon on its own taskbar, and its icon is back on Windows' taskbar.
+- Updating or uninstalling one of two installed copies keeps your settings, startup choice and desktop icon.
+- Windows Update asks for an administrator once while Settings is open, and the prompt names KillerShell.
+- KillerShell still starts when the graphics driver hangs.
+- Folders keep their scroll position, and Home, End and the Page keys cover all of List view.
+- Performance keeps a graphics card's readings after a driver restart and uses less processor time when hidden.
+- Terminal messages read correctly in Arabic, Hebrew, Persian, Urdu, Hindi and Bengali.
+- Text, tick boxes and focus frames are easier to see in many themes and Windows contrast themes.
+- The F1 card shows long shortcuts in full, and its keyboard works without a mouse.
 
 ### Changed
-- Settings is one list of 21 pages in place of two lists and their tabs. The search in its title bar (Ctrl+F) finds pages and single settings by their words, opens the page there and marks the spot.
-- Every Settings page has an icon for each setting and headings that fold what is under them, and a long page starts with its less used parts folded. An update says what it is for and how far it is, and a paired Bluetooth device is listed once.
-- The Settings window opens narrower, and tall enough for its whole list when the screen has room. Once you resize it, it opens at your size.
-- In the taskbar, Alt+Tab and Win+Tab, a KillerShell window has the name and icon of what its active tab shows, such as the folder, Performance or the open file, where they all said KillerShell. On Windows' own taskbar an installed KillerShell keeps its shell icon.
-- On KillerShell's own button in its taskbar, a Shift+click or a middle-click opens a new window. The middle-click closed the window.
-- An administrator window's name starts with "Escalated", and on the KillerShell taskbar the button of every window that runs as administrator glows red, whichever program it is.
-- The taskbar clock on Large fills the bar in every style, and the text clock then shows the time over the date. LED digits and flip cards are bigger on Small and Medium too.
-- 31 kinds of files have an icon of their own, whichever program opens them, such as text, PDFs, pictures, music and archives. They are sharp at every Windows scaling and take the color you pick for the folders, in the setting now called Icon color.
-- In Explorer, the files that KillerShell opens have these icons in black. After an update, a type you had already picked an app for keeps the text icon, so Windows doesn't ask you about it again.
-- The Light theme's accent colors are highlighter inks, which fill buttons, switches and selected rows and mark headings and the open tab. Links, icons and small text are dark, so every accent is easy to read. Text boxes and drop-downs are paler than the window around them.
-- A main button, such as OK or Search, is filled with the accent, and the ones beside it, such as Cancel, are solid gray without an outline. When KillerShell asks before it deletes or discards something, that answer is red, and if it can't be undone, Enter picks Cancel, which has a frame around it. 98SE and Trash Polka keep their own button styles.
-- The whole title bar and the footer grow when you make the app larger, with the icon, KillerShell's name and the window buttons, in every theme. They kept their size while everything between them grew. In 98SE the buttons beside the tabs fill the bar. Dialogs, tooltips and the Settings window grow too, as far as the screen has room. Letters are sharp again when you go back to 100%.
-- A thin line parts the version, PORTABLE and the copyright in the footer, and in 98SE they are easier to read.
-- Every button, on a toolbar too, now shows clearly when the pointer is over it.
-- One soft shadow runs around the open tab and its page, in the Settings window too, and it is lighter in the Light theme. 98SE stays flat.
-- Animations follow KillerShell's own setting alone, so they also run on a PC where Windows' animation effects are off. Menus fade in without sliding, dialogs fade out as they close, Settings and new tabs fade in, and the headings in Settings slide open. Everything moves at the same speed as in the other Killer apps.
-- Film Grain works in the 98SE theme too. It's on the white areas, such as the file list, the editor and the text boxes, and the gray surfaces stay clean.
-- Some buttons have an icon that fits what they do better, such as an eraser for clearing a terminal, two halves for Split pane and a window with a gear for PC Settings. On a folder's right-click card, "Open folder" now says "Open in new tab", which is what it does.
-- The app icon is redrawn with a brighter edge, to match the other Killer apps' new icons.
-- The KillerShell menu has rounder corners where it draws its own, as in a virtual machine or on Windows 10.
+- Settings is one list of 21 pages, with a search that finds single settings.
+- Windows show the name and icon of their active tab, and administrator windows glow red.
+- 31 kinds of files have their own icons, in the color you pick for folders.
+- The Light theme has highlighter accent colors, and main buttons are filled in most themes.
+- The title bar, footer and dialogs grow with the app's size.
+- Animations follow KillerShell's own setting instead of Windows' setting.
 
 ### Added
-- Remote connections, under System Tools, keeps your PCs and servers in groups and imports them from Remote Desktop, .rdp files and your SSH config. You can also find them in the KillerShell menu and pin them, and KillerShell never asks for a password or saves one.
-- Clipboard history keeps the text, pictures and files you copy while the KillerShell taskbar is on, and Win+Alt+V opens it, or Win+V with a switch in Settings. Search it, pin what you need again, and paste with or without the formatting.
-- The clipboard history is on from the start, encrypted for your Windows account, and deletes what is older than 7 days. What a program marks as private never gets in, and turning it off deletes all of it.
-- The sidebar's right-click card has Autohide rail: while the folder tree is closed, the icons beside it slide out of the window and come back over the panes when the mouse rests at that edge. In compact mode they always stay.
-- Settings has a switch between the Killer icons and Windows' own for files, folders, drives and the Recycle Bin, in the lists, the folder tree, the tabs and the file picker. In 98SE the Killer icons are pixel drawings of their own.
-- When you pick a picture for the desktop background, the file picker shows the selected one beside the list.
-- The KillerShell menu lists the other Killer apps you have installed, in a section of their own.
+- Remote connections keeps your PCs and servers in groups and imports them from Remote Desktop and SSH.
+- Clipboard history (Win+Alt+V), on by default, keeps copied text, pictures and files encrypted for 7 days.
+- Autohide rail slides the icons beside the folder tree out of the way.
+- A switch in Settings picks the Killer icons or Windows' own.
+- The KillerShell menu lists your other installed Killer apps.
 
 ## [1.8.2] - 2026-12-23
 
