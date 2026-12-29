@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Penanda  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Tandai folder ini  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Tampilkan item tersembunyi dan sistem  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Detail di bawah / Detail di kanan / Detail mati (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Tampilkan folder di atas file  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Tambahkan ke Penanda</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Hapus dari Penanda</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Halaman ke kanan</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Hasil sebagian: {0} file cocok; {1} jalur tidak dapat dicari sepenuhnya; {2} tautan direktori dilewati.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} tautan direktori dilewati.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Panel atas dan bawah (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Panel kiri dan kanan (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Detail di bawah</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Detail di kanan</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Detail mati</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Panel pratinjau di bawah</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Panel pratinjau di kanan</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Panel pratinjau mati</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tab di atas</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tab di bawah</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Panel kiri dan kanan</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Cari di jendela ini</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Cari di semua tab yang terbuka</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Cari di seluruh komputer</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Detail di bawah (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Detail di kanan (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Detail mati (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Panel pratinjau di bawah (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Panel pratinjau di kanan (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Panel pratinjau mati (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">Dimensi</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">rasio aspek</sys:String>

@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Bookmarks  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Bookmark this folder  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Show hidden and system items  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Details at bottom / Details on right / Details off (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Keep folders above files  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Add to Bookmarks</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Remove from Bookmarks</sys:String>
@@ -1602,11 +1601,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Page right</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Partial results: {0} file(s) matched; {1} path(s) could not be searched completely; {2} directory link(s) skipped.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} directory link(s) skipped.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Top and bottom panes (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Left and right panes (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Details at bottom</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Details on right</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Details off</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Preview pane at bottom</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Preview pane on right</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Preview pane off</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tabs on top</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tabs on bottom</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Left and right panes</sys:String>
@@ -1621,9 +1618,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Search this window</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Search all open tabs</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Search whole computer</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Details at bottom (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Details on right (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Details off (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Preview pane at bottom (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Preview pane on right (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Preview pane off (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">dimensions</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">aspect ratio</sys:String>

@@ -87,13 +87,6 @@ namespace KillerShell.Shell
                     case Key.F:
                         if (!e.IsRepeat && !OverlayUp) SplitForFiles();
                         e.Handled = true; return true;
-                    case Key.Down when _active != null && CanShowListing(_active):
-                        SetDetailsPanePosition(Pane, 1); e.Handled = true; return true;
-                    case Key.Right when _active != null && CanShowListing(_active):
-                        SetDetailsPanePosition(Pane, 2); e.Handled = true; return true;
-                    case Key.D0 when _active != null && CanShowListing(_active):
-                    case Key.NumPad0 when _active != null && CanShowListing(_active):
-                        SetDetailsPanePosition(Pane, 0); e.Handled = true; return true;
                 }
             }
 

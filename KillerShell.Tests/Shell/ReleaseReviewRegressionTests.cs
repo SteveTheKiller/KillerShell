@@ -91,9 +91,8 @@ public static class AltGrZeroScenario
     {
         using var fixture = new ShellWindowFixture();
         var window = fixture.Window;
-        // AltGr is text only on a layout that has an AltGr layer (US has none, so its right
-        // Ctrl+Alt+0 stays the details chord). Pin the German layout on this thread so the
-        // scenario does not depend on the machine's input language.
+        // AltGr is text only on a layout that has an AltGr layer. Pin the German layout on this thread
+        // so the scenario does not depend on the machine's input language.
         IntPtr previous = GetKeyboardLayout(0);
         IntPtr german = LoadKeyboardLayout("00000407", 0);
         Assert.NotEqual(IntPtr.Zero, german);
@@ -116,13 +115,13 @@ public static class AltGrZeroScenario
                 ReviewKeys.Control, ReviewKeys.LeftControl, ReviewKeys.Menu, ReviewKeys.RightMenu);
             Assert.True(pane.DetailsPaneOpen, "AltGr+0 types a character in the address box.");
 
-            // Ctrl+Alt+0 with the left keys still turns details off.
+            // Ctrl+Alt+0 with the left keys does nothing either: Alt+P is the pane's one key.
             pane.ResultsList.Focus();
             ShellWindowFixture.PumpUntil(() => pane.ResultsList.IsKeyboardFocusWithin);
             var chord = ReviewKeys.Raise(pane.ResultsList, Key.D0,
                 ReviewKeys.Control, ReviewKeys.LeftControl, ReviewKeys.Menu, ReviewKeys.LeftMenu);
-            Assert.True(chord.Handled);
-            Assert.False(pane.DetailsPaneOpen);
+            Assert.False(chord.Handled);
+            Assert.True(pane.DetailsPaneOpen);
         }
         finally { ActivateKeyboardLayout(previous, 0); }
     }

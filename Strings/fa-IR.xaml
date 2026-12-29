@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">نشانک‌ها  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">نشان‌گذاری این پوشه  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">نمایش موارد پنهان و سیستمی  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">جزئیات در پایین / جزئیات در چپ / جزئیات خاموش (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">نگه داشتن پوشه‌ها بالای فایل‌ها  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">افزودن به نشانک‌ها</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">حذف از نشانک‌ها</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">صفحه راست</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">نتایج ناقص: {0} فایل منطبق بود؛ جست‌وجوی کامل {1} مسیر ممکن نشد؛ {2} پیوند پوشه نادیده گرفته شد.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} پیوند پوشه نادیده گرفته شد.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">قاب‌های بالا و پایین (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">قاب‌های چپ و راست (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">جزئیات در پایین</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">جزئیات در چپ</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">جزئیات خاموش</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">قاب پیش‌نمایش در پایین</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">قاب پیش‌نمایش در چپ</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">قاب پیش‌نمایش خاموش</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">زبانه‌ها در بالا</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">زبانه‌ها در پایین</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">قاب‌های چپ و راست</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">جست‌وجو در این پنجره</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">جست‌وجو در همه زبانه‌های باز</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">جست‌وجو در کل رایانه</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">جزئیات در پایین (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">جزئیات در چپ (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">جزئیات خاموش (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">قاب پیش‌نمایش در پایین (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">قاب پیش‌نمایش در چپ (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">قاب پیش‌نمایش خاموش (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">ابعاد</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">نسبت تصویر</sys:String>

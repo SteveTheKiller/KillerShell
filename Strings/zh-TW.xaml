@@ -1261,7 +1261,6 @@
     <sys:String x:Key="Str_Svc_Started">{0} 已啟動</sys:String>
     <sys:String x:Key="Str_Svc_StopFailed">無法停止 {0} - {1}</sys:String>
     <sys:String x:Key="Str_Svc_Stopped">{0} 已停止</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">在底部顯示詳細資料 / 在右側顯示詳細資料 / 隱藏詳細資料 (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_EdEncoding">按一下即可變更下次儲存所使用的編碼</sys:String>
     <sys:String x:Key="Str_TT_EdPath">按一下即可編輯 - 輸入路徑後按 Enter 以重新命名/移動檔案。輸入現有檔案即可開啟。</sys:String>
     <sys:String x:Key="Str_TT_EventViewer">事件檢視器  (Ctrl+F12)</sys:String>
@@ -1549,11 +1548,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">向右翻頁</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">部分結果：{0} 個檔案符合；無法完整搜尋 {1} 個路徑；已略過 {2} 個目錄連結。</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">已略過 {0} 個資料夾連結。</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">上下窗格 (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">左右窗格 (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">在底部顯示詳細資料</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">在右側顯示詳細資料</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">隱藏詳細資料</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">在底部顯示預覽窗格</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">在右側顯示預覽窗格</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">隱藏預覽窗格</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">分頁置頂</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">分頁置底</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">左右窗格</sys:String>
@@ -1568,9 +1565,9 @@
     <sys:String x:Key="Str_SearchScope_Window">搜尋此視窗</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">搜尋所有開啟的分頁</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">搜尋整部電腦</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">在底部顯示詳細資料 (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">在右側顯示詳細資料 (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">隱藏詳細資料 (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">在底部顯示預覽窗格 (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">在右側顯示預覽窗格 (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">隱藏預覽窗格 (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">尺寸</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">長寬比</sys:String>

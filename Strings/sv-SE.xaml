@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Bokmärken  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Bokmärk den här mappen  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Visa dolda objekt och systemobjekt  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Detaljer nederst / Detaljer till höger / Detaljer av (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Håll mappar ovanför filer  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Lägg till i bokmärken</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Ta bort från bokmärken</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Sida åt höger</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Ofullständiga resultat: {0} fil(er) matchade; {1} sökväg(ar) kunde inte genomsökas helt; {2} kataloglänk(ar) hoppades över.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} kataloglänk(ar) hoppades över.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Paneler överst och nederst (Ctrl+Alt+Upp)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Paneler till vänster och höger (Ctrl+Alt+Vänster)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Detaljer nederst</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Detaljer till höger</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Detaljer av</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Förhandsgranskningspanel nederst</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Förhandsgranskningspanel till höger</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Förhandsgranskningspanel av</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Flikar överst</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Flikar nederst</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Paneler till vänster och höger</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Sök i det här fönstret</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Sök i alla öppna flikar</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Sök på hela datorn</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Detaljer nederst (Ctrl+Alt+Ned; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Detaljer till höger (Ctrl+Alt+Höger; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Detaljer av (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Förhandsgranskningspanel nederst (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Förhandsgranskningspanel till höger (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Förhandsgranskningspanel av (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">dimensioner</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">bildförhållande</sys:String>

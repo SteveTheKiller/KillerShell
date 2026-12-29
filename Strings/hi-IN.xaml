@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">बुकमार्क  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">इस फ़ोल्डर को बुकमार्क करें  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">छिपे हुए और सिस्टम आइटम दिखाएँ  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">नीचे विवरण / दाईं ओर विवरण / विवरण बंद (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">फ़ोल्डर को फ़ाइलों के ऊपर रखें  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">बुकमार्क में जोड़ें</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">बुकमार्क से हटाएँ</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">पृष्ठ दाएँ</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">आंशिक परिणाम: {0} फ़ाइल मिलीं; {1} पाथ पूरी तरह खोजे नहीं जा सके; {2} डायरेक्टरी लिंक छोड़े गए।</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} डायरेक्टरी लिंक छोड़े गए।</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">ऊपर और नीचे के पैन (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">बाएँ और दाएँ के पैन (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">नीचे विवरण</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">दाईं ओर विवरण</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">विवरण बंद</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">नीचे पूर्वावलोकन पैन</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">दाईं ओर पूर्वावलोकन पैन</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">पूर्वावलोकन पैन बंद</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">टैब ऊपर</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">टैब नीचे</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">बाएँ और दाएँ पैन</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">इस विंडो में खोजें</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">सभी खुले टैब में खोजें</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">पूरे कंप्यूटर में खोजें</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">नीचे विवरण (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">दाईं ओर विवरण (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">विवरण बंद (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">नीचे पूर्वावलोकन पैन (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">दाईं ओर पूर्वावलोकन पैन (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">पूर्वावलोकन पैन बंद (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">आयाम</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">आस्पेक्ट रेशियो</sys:String>

@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">المفضلة  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">إضافة هذا المجلد إلى المفضلة  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">إظهار العناصر المخفية وعناصر النظام  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">التفاصيل في الأسفل / التفاصيل على اليسار / إيقاف التفاصيل (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">إبقاء المجلدات فوق الملفات  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">إضافة إلى المفضلة</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">إزالة من المفضلة</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">صفحة لليمين</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">نتائج جزئية: تطابق {0} ملف؛ وتعذّر البحث بالكامل في {1} مسار؛ وتم تخطي {2} من روابط المجلدات.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">تم تخطي {0} من روابط المجلدات.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">اللوحتان العلوية والسفلية (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">اللوحتان اليسرى واليمنى (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">التفاصيل في الأسفل</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">التفاصيل على اليسار</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">إيقاف التفاصيل</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">جزء المعاينة في الأسفل</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">جزء المعاينة على اليسار</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">إيقاف جزء المعاينة</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">علامات التبويب في الأعلى</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">علامات التبويب في الأسفل</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">اللوحتان اليسرى واليمنى</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">البحث في هذه النافذة</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">البحث في كل علامات التبويب المفتوحة</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">البحث في الكمبيوتر بالكامل</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">التفاصيل في الأسفل (Ctrl+Alt+Down؛ Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">التفاصيل على اليسار (Ctrl+Alt+Right؛ Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">إيقاف التفاصيل (Ctrl+Alt+0؛ Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">جزء المعاينة في الأسفل (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">جزء المعاينة على اليسار (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">إيقاف جزء المعاينة (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">الأبعاد</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">نسبة العرض إلى الارتفاع</sys:String>

@@ -1261,7 +1261,6 @@
     <sys:String x:Key="Str_Svc_Started">{0} শুরু হয়েছে</sys:String>
     <sys:String x:Key="Str_Svc_StopFailed">{0} বন্ধ করা যায়নি - {1}</sys:String>
     <sys:String x:Key="Str_Svc_Stopped">{0} বন্ধ হয়েছে</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">নিচে বিবরণ / ডান দিকে বিবরণ / বিবরণ বন্ধ (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_EdEncoding">পরবর্তী সংরক্ষণের এনকোডিং বদলাতে ক্লিক করুন</sys:String>
     <sys:String x:Key="Str_TT_EdPath">সম্পাদনা করতে ক্লিক করুন - ফাইলটির নাম বদলাতে বা সরাতে একটি পাথ লিখে Enter চাপুন। বিদ্যমান কোনো ফাইলের নাম লিখলে সেটি খুলবে।</sys:String>
     <sys:String x:Key="Str_TT_EventViewer">ইভেন্ট ভিউয়ার  (Ctrl+F12)</sys:String>
@@ -1549,11 +1548,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">এক পৃষ্ঠা ডানে</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">আংশিক ফলাফল: {0}টি ফাইল মিলেছে; {1}টি পাথে সম্পূর্ণ অনুসন্ধান করা যায়নি; {2}টি ডিরেক্টরি লিঙ্ক বাদ দেওয়া হয়েছে।</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">বাদ দেওয়া ফোল্ডার লিংক: {0}।</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">উপর ও নিচের প্যান (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">বাম ও ডান প্যান (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">নিচে বিবরণ</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">ডান দিকে বিবরণ</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">বিবরণ বন্ধ</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">নিচে প্রিভিউ প্যান</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">ডান দিকে প্রিভিউ প্যান</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">প্রিভিউ প্যান বন্ধ</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">ট্যাব উপরে</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">ট্যাব নিচে</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">বাম ও ডান প্যান</sys:String>
@@ -1568,9 +1565,9 @@
     <sys:String x:Key="Str_SearchScope_Window">এই উইন্ডোতে খুঁজুন</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">সব খোলা ট্যাবে খুঁজুন</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">পুরো কম্পিউটারে খুঁজুন</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">নিচে বিবরণ (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">ডান দিকে বিবরণ (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">বিবরণ বন্ধ (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">নিচে প্রিভিউ প্যান (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">ডান দিকে প্রিভিউ প্যান (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">প্রিভিউ প্যান বন্ধ (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">মাত্রা</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">অনুপাত</sys:String>

@@ -58,7 +58,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Könyvjelzők (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Könyvjelzők közé sorolja ezt a mappát (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Rejtett és rendszerelemek megjelenítése (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Részletek alul / Részletek jobb oldalon / Részletek kikapcsolása (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Tartsa a mappákat a fájlok felett (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Hozzáadás a könyvjelzőkhöz</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Eltávolítás a könyvjelzők közül</sys:String>
@@ -1598,11 +1597,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Egy oldallal jobbra</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Részleges eredmények: {0} egyező fájl; {1} útvonal keresése nem volt teljes; {2} könyvtárhivatkozás kihagyva.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Kihagyott mappahivatkozások: {0}.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Felső és alsó panel (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Bal és jobb oldali panel (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Részletek alul</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Részletek jobb oldalon</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Részletek kikapcsolása</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Előnézeti panel alul</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Előnézeti panel jobb oldalon</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Előnézeti panel kikapcsolása</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Lapok felül</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Lapok alul</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Bal és jobb oldali panel</sys:String>
@@ -1617,9 +1614,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Keresés ebben az ablakban</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Keresés az összes megnyitott lapon</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Keresés az egész számítógépen</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Részletek alul (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Részletek jobb oldalon (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Részletek kikapcsolása (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Előnézeti panel alul (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Előnézeti panel jobb oldalon (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Előnézeti panel kikapcsolása (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">méretek</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">képarány</sys:String>

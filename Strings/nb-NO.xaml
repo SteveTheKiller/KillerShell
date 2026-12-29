@@ -58,7 +58,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Bokmerker  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Legg til bokmerke for denne mappen  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Vis skjulte elementer og systemelementer  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Detaljer nederst / Detaljer til høyre / Skjul detaljer (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Hold mapper over filer  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Legg til i bokmerker</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Fjern fra bokmerker</sys:String>
@@ -1598,11 +1597,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Side til høyre</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Delvise resultater: {0} fil(er) samsvarte; {1} bane(r) kunne ikke gjennomsøkes fullstendig; {2} kataloglenke(r) hoppet over.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Hoppet over {0} mappelenker.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Ruter øverst og nederst (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Ruter til venstre og høyre (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Detaljer nederst</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Detaljer til høyre</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Skjul detaljer</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Forhåndsvisningsrute nederst</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Forhåndsvisningsrute til høyre</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Skjul forhåndsvisningsruten</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Faner øverst</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Faner nederst</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Ruter til venstre og høyre</sys:String>
@@ -1617,9 +1614,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Søk i dette vinduet</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Søk i alle åpne faner</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Søk på hele datamaskinen</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Detaljer nederst (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Detaljer til høyre (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Skjul detaljer (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Forhåndsvisningsrute nederst (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Forhåndsvisningsrute til høyre (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Skjul forhåndsvisningsruten (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">dimensjoner</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">sideforhold</sys:String>

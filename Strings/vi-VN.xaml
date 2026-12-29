@@ -54,7 +54,6 @@
   <sys:String x:Key="Str_TT_Bookmarks">Dấu trang  (Ctrl+B)</sys:String>
   <sys:String x:Key="Str_TT_Favorite">Đánh dấu thư mục này  (Ctrl+D)</sys:String>
   <sys:String x:Key="Str_TT_ShowHidden">Hiện các mục ẩn và mục hệ thống  (Ctrl+H)</sys:String>
-  <sys:String x:Key="Str_TT_DetailsPane">Chi tiết ở dưới / Chi tiết bên phải / Ẩn chi tiết (Alt+P)</sys:String>
   <sys:String x:Key="Str_TT_FoldersTop">Luôn đặt thư mục phía trên tệp  (Alt+O)</sys:String>
   <sys:String x:Key="Str_Menu_AddFavorite">Thêm vào Dấu trang</sys:String>
   <sys:String x:Key="Str_Menu_RemoveFavorite">Xóa khỏi Dấu trang</sys:String>
@@ -1554,11 +1553,9 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Scroll_PageRight">Sang phải một trang</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Kết quả một phần: {0} tệp khớp; không thể tìm kiếm đầy đủ trong {1} đường dẫn; đã bỏ qua {2} liên kết thư mục.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Đã bỏ qua {0} liên kết thư mục.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Ngăn trên và dưới (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Ngăn trái và phải (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Chi tiết ở dưới</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Chi tiết bên phải</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Ẩn chi tiết</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Ngăn xem trước ở dưới</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Ngăn xem trước bên phải</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Ẩn ngăn xem trước</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Tab ở trên</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Tab ở dưới</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Ngăn trái và phải</sys:String>
@@ -1573,9 +1570,9 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_SearchScope_Window">Tìm trong cửa sổ này</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Tìm trong tất cả thẻ đang mở</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Tìm trên toàn bộ máy tính</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Chi tiết ở dưới (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Chi tiết bên phải (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Ẩn chi tiết (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Ngăn xem trước ở dưới (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Ngăn xem trước bên phải (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Ẩn ngăn xem trước (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">độ phân giải</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">tỷ lệ khung hình</sys:String>

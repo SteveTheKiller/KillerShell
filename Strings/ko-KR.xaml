@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">책갈피  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">이 폴더를 책갈피에 추가  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">숨겨진 항목 및 시스템 항목 표시  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">아래쪽에 세부 정보 / 오른쪽에 세부 정보 / 세부 정보 끄기 (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">폴더를 파일 위에 표시  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">책갈피에 추가</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">책갈피에서 제거</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">페이지 오른쪽으로</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">부분 결과: 파일 {0}개 일치, 경로 {1}개를 끝까지 검색하지 못함, 디렉터리 링크 {2}개 건너뜀.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">디렉터리 링크 {0}개를 건너뛰었습니다.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">위쪽과 아래쪽 창 (Ctrl+Alt+위쪽 화살표)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">왼쪽과 오른쪽 창 (Ctrl+Alt+왼쪽 화살표)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">아래쪽에 세부 정보</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">오른쪽에 세부 정보</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">세부 정보 끄기</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">아래쪽에 미리 보기 창</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">오른쪽에 미리 보기 창</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">미리 보기 창 끄기</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">위쪽에 탭</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">아래쪽에 탭</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">왼쪽과 오른쪽 창</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">이 창에서 검색</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">열려 있는 모든 탭에서 검색</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">컴퓨터 전체에서 검색</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">아래쪽에 세부 정보 (Ctrl+Alt+아래쪽 화살표; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">오른쪽에 세부 정보 (Ctrl+Alt+오른쪽 화살표; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">세부 정보 끄기 (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">아래쪽에 미리 보기 창 (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">오른쪽에 미리 보기 창 (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">미리 보기 창 끄기 (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">해상도</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">가로세로 비율</sys:String>

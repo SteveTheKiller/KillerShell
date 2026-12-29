@@ -54,7 +54,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">Бетбелгілер  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">Бұл қалтаны бетбелгіге қосу  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">Жасырын және жүйелік элементтерді көрсету  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Мәліметтер төменде / Мәліметтер оң жақта / Мәліметтерді жасыру (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">Қалталарды файлдардан жоғары ұстау  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">Бетбелгілерге қосу</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">Бетбелгілерден алып тастау</sys:String>
@@ -1564,11 +1563,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Бір бет оңға</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Ішінара нәтижелер: {0} файл сәйкес келді; {1} жолда толық іздеу мүмкін болмады; {2} каталог сілтемесі өткізіп жіберілді.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Өткізіп жіберілген қалта сілтемелері: {0}.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Жоғарғы және төменгі тақталар (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Сол және оң жақ тақталар (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Мәліметтер төменде</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Мәліметтер оң жақта</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Мәліметтерді жасыру</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Алдын ала қарау тақтасы төменде</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Алдын ала қарау тақтасы оң жақта</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Алдын ала қарау тақтасын жасыру</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Қойындылар жоғарыда</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Қойындылар төменде</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Сол және оң жақ тақталар</sys:String>
@@ -1583,9 +1580,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Осы терезеде іздеу</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Барлық ашық қойындыларда іздеу</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Бүкіл компьютерде іздеу</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Мәліметтер төменде (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Мәліметтер оң жақта (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Мәліметтерді жасыру (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Алдын ала қарау тақтасы төменде (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Алдын ала қарау тақтасы оң жақта (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Алдын ала қарау тақтасын жасыру (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">өлшемдері</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">арақатынасы</sys:String>

@@ -20,11 +20,11 @@ namespace KillerShell.Shell
             Controls.CardMenus.WatchKeyboardStart(menu);
             menu.Items.Add(Controls.CardMenus.Tiles(menu, new[]
             {
-                Controls.CardMenus.Tile("detailsbottom", 0xE74B, "Str_Layout_DetailsBottom", null, "Ctrl+Alt+Down",
+                Controls.CardMenus.Tile("detailsbottom", 0xE74B, "Str_Layout_DetailsBottom", null, null,
                     () => SetDetailsPanePosition(pane, 1), on: pane.DetailsPaneOpen && !pane.DetailsPaneOnRight),
-                Controls.CardMenus.Tile("detailsright", 0xE72A, "Str_Layout_DetailsRight", null, "Ctrl+Alt+Right",
+                Controls.CardMenus.Tile("detailsright", 0xE72A, "Str_Layout_DetailsRight", null, null,
                     () => SetDetailsPanePosition(pane, 2), on: pane.DetailsPaneOpen && pane.DetailsPaneOnRight),
-                Controls.CardMenus.Tile("detailsoff", 0xE711, "Str_Layout_DetailsOff", null, "Ctrl+Alt+0",
+                Controls.CardMenus.Tile("detailsoff", 0xE711, "Str_Layout_DetailsOff", null, null,
                     () => SetDetailsPanePosition(pane, 0), on: !pane.DetailsPaneOpen),
             }));
         }

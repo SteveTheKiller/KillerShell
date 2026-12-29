@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">بک مارکس  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">اس فولڈر کو بک مارک کریں  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">پوشیدہ اور سسٹم آئٹمز دکھائیں  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">تفصیلات نیچے / تفصیلات بائیں / تفصیلات بند (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">فولڈرز کو فائلوں سے اوپر رکھیں  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">بک مارکس میں شامل کریں</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">بک مارکس سے ہٹائیں</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">صفحہ دائیں</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">جزوی نتائج: {0} فائل(یں) ملیں؛ {1} راستے مکمل طور پر تلاش نہیں ہو سکے؛ {2} ڈائریکٹری لنک(س) چھوڑ دیے گئے۔</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} ڈائریکٹری لنک(س) چھوڑ دیے گئے۔</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">اوپر اور نیچے کے پین (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">دائیں اور بائیں کے پین (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">تفصیلات نیچے</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">تفصیلات بائیں</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">تفصیلات بند</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">پیش منظر پین نیچے</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">پیش منظر پین بائیں</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">پیش منظر پین بند</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">ٹیبز اوپر</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">ٹیبز نیچے</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">دائیں اور بائیں کے پین</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">اس ونڈو میں تلاش کریں</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">تمام کھلے ٹیبز میں تلاش کریں</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">پورے کمپیوٹر میں تلاش کریں</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">تفصیلات نیچے (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">تفصیلات بائیں (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">تفصیلات بند (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">پیش منظر پین نیچے (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">پیش منظر پین بائیں (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">پیش منظر پین بند (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">ابعاد</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">تناسب</sys:String>

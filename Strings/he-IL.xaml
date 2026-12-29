@@ -59,7 +59,6 @@
     <sys:String x:Key="Str_TT_Bookmarks">סימניות  (Ctrl+B)</sys:String>
     <sys:String x:Key="Str_TT_Favorite">הוספת התיקייה הזו לסימניות  (Ctrl+D)</sys:String>
     <sys:String x:Key="Str_TT_ShowHidden">הצגת פריטים מוסתרים ופריטי מערכת  (Ctrl+H)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">פרטים בתחתית / פרטים משמאל / פרטים כבויים (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_FoldersTop">הצגת תיקיות מעל קבצים  (Alt+O)</sys:String>
     <sys:String x:Key="Str_Menu_AddFavorite">הוספה לסימניות</sys:String>
     <sys:String x:Key="Str_Menu_RemoveFavorite">הסרה מהסימניות</sys:String>
@@ -1599,11 +1598,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">עמוד ימינה</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">תוצאות חלקיות: {0} קבצים תואמים; לא ניתן היה לחפש עד הסוף ב-{1} נתיבים; {2} קישורי תיקיות דולגו.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">{0} קישורי תיקיות דולגו.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">חלוניות עליונה ותחתונה (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">חלוניות ימנית ושמאלית (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">פרטים בתחתית</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">פרטים בצד</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">פרטים כבויים</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">חלונית תצוגה מקדימה בתחתית</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">חלונית תצוגה מקדימה בצד</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">חלונית תצוגה מקדימה כבויה</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">כרטיסיות למעלה</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">כרטיסיות למטה</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">חלוניות ימנית ושמאלית</sys:String>
@@ -1618,9 +1615,9 @@
     <sys:String x:Key="Str_SearchScope_Window">חיפוש בחלון הזה</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">חיפוש בכל הלשוניות הפתוחות</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">חיפוש בכל המחשב</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">פרטים בתחתית (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">פרטים בצד (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">פרטים כבויים (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">חלונית תצוגה מקדימה בתחתית (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">חלונית תצוגה מקדימה בצד (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">חלונית תצוגה מקדימה כבויה (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">מידות</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">יחס גובה-רוחב</sys:String>

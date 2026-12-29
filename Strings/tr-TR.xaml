@@ -1264,7 +1264,6 @@
     <sys:String x:Key="Str_Svc_Started">{0} başlatıldı</sys:String>
     <sys:String x:Key="Str_Svc_StopFailed">{0} durdurulamadı - {1}</sys:String>
     <sys:String x:Key="Str_Svc_Stopped">{0} durduruldu</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Ayrıntılar altta / Ayrıntılar sağda / Ayrıntıları gizle (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_EdEncoding">Sonraki kaydetmede kullanılacak kodlamayı değiştirmek için tıklayın</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Düzenlemek için tıklayın - dosyayı yeniden adlandırmak/taşımak için bir yol yazıp Enter'a basın. Açmak için var olan bir dosyanın adını yazın.</sys:String>
     <sys:String x:Key="Str_TT_EventViewer">Olay Görüntüleyicisi  (Ctrl+F12)</sys:String>
@@ -1552,11 +1551,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">Bir sayfa sağa</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Kısmi sonuçlar: {0} dosya eşleşti; {1} yolda arama tamamlanamadı; {2} dizin bağlantısı atlandı.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Atlanan klasör bağlantısı: {0}.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Üst ve alt bölmeler (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Sol ve sağ bölmeler (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Ayrıntılar altta</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Ayrıntılar sağda</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Ayrıntıları gizle</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Önizleme bölmesi altta</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Önizleme bölmesi sağda</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Önizleme bölmesini gizle</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Sekmeler üstte</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Sekmeler altta</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Sol ve sağ bölmeler</sys:String>
@@ -1571,9 +1568,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Bu pencerede ara</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Tüm açık sekmelerde ara</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Tüm bilgisayarda ara</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Ayrıntılar altta (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Ayrıntılar sağda (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Ayrıntıları gizle (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Önizleme bölmesi altta (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Önizleme bölmesi sağda (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Önizleme bölmesini gizle (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">boyutlar</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">en boy oranı</sys:String>

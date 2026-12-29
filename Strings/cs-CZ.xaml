@@ -1262,7 +1262,6 @@
     <sys:String x:Key="Str_Svc_Started">{0} spuštěna</sys:String>
     <sys:String x:Key="Str_Svc_StopFailed">Nepodařilo se zastavit {0} - {1}</sys:String>
     <sys:String x:Key="Str_Svc_Stopped">{0} zastavena</sys:String>
-    <sys:String x:Key="Str_TT_DetailsPane">Podrobnosti dole / Podrobnosti vpravo / Vypnout podrobnosti (Alt+P)</sys:String>
     <sys:String x:Key="Str_TT_EdEncoding">Kliknutím změníte kódování, se kterým se příště uloží</sys:String>
     <sys:String x:Key="Str_TT_EdPath">Kliknutím upravíte - zadejte cestu a stiskněte Enter pro přejmenování/přesun souboru. Zadáním existujícího souboru jej otevřete.</sys:String>
     <sys:String x:Key="Str_TT_EventViewer">Prohlížeč událostí  (Ctrl+F12)</sys:String>
@@ -1550,11 +1549,9 @@
     <sys:String x:Key="Str_Scroll_PageRight">O stránku doprava</sys:String>
     <sys:String x:Key="Str_Status_SearchPartial">Částečné výsledky: odpovídající soubory: {0}; zcela neprohledané cesty: {1}; přeskočené odkazy na složky: {2}.</sys:String>
     <sys:String x:Key="Str_Status_DirectoryLinksSkipped">Přeskočené odkazy na složky: {0}.</sys:String>
-    <sys:String x:Key="Str_TT_PanesTopBottom">Panely nahoře a dole (Ctrl+Alt+Up)</sys:String>
-    <sys:String x:Key="Str_TT_PanesLeftRight">Panely vlevo a vpravo (Ctrl+Alt+Left)</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsBottom">Podrobnosti dole</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsRight">Podrobnosti vpravo</sys:String>
-    <sys:String x:Key="Str_Layout_DetailsOff">Vypnout podrobnosti</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsBottom">Panel náhledu dole</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsRight">Panel náhledu vpravo</sys:String>
+    <sys:String x:Key="Str_Layout_DetailsOff">Vypnout panel náhledu</sys:String>
     <sys:String x:Key="Str_Layout_TabsTop">Karty nahoře</sys:String>
     <sys:String x:Key="Str_Layout_TabsBottom">Karty dole</sys:String>
     <sys:String x:Key="Str_Layout_LeftRight">Panely vlevo a vpravo</sys:String>
@@ -1569,9 +1566,9 @@
     <sys:String x:Key="Str_SearchScope_Window">Prohledat toto okno</sys:String>
     <sys:String x:Key="Str_SearchScope_Tabs">Prohledat všechny otevřené karty</sys:String>
     <sys:String x:Key="Str_SearchScope_Computer">Prohledat celý počítač</sys:String>
-    <sys:String x:Key="Str_TT_DetailsBottom">Podrobnosti dole (Ctrl+Alt+Down; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsRight">Podrobnosti vpravo (Ctrl+Alt+Right; Alt+P)</sys:String>
-    <sys:String x:Key="Str_TT_DetailsOff">Vypnout podrobnosti (Ctrl+Alt+0; Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsBottom">Panel náhledu dole (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsRight">Panel náhledu vpravo (Alt+P)</sys:String>
+    <sys:String x:Key="Str_TT_DetailsOff">Vypnout panel náhledu (Alt+P)</sys:String>
     <!-- File-specific details -->
     <sys:String x:Key="Str_Details_Dimensions">rozměry</sys:String>
     <sys:String x:Key="Str_Details_AspectRatio">poměr stran</sys:String>
