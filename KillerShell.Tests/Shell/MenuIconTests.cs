@@ -126,6 +126,10 @@ public static class MenuIconScenario
         var numbers = CardMenus.TileButton(it.Window.EditorGearCard(), "linenumbers");
         found.Add("editor drawing " + Drawn(numbers));
 
+        var bell = TrayMenus.Notifications(null!);
+        Card("bell", bell);
+        found.Add("bell " + string.Join(", ", CardMenus.Buttons(bell).Select(tile => AutomationProperties.GetName(tile) + " " + ((int)((string)tile.Content)[0]).ToString("X4"))));
+
         var status = new TrayStatus(SoundState.None, new NetworkState(NetworkKind.Wired, true, ""), new BatteryState(64, false, false, 8100));
         var left = Hide(new BarTray(status), "BatteryCard", [null]);
         Card("battery-left", left);
@@ -250,6 +254,7 @@ public static class MenuIconScenario
             "storage opentab E710", "storage opentab says " + NewTab, "storage bytype drawing MapBlocks", "storage color button MapBlocks",
             "storage color button, on: its color", "storage color button, off: its color", "storage color button, pointer: its color",
             "editor drawing LineNumbers",
+            "bell Do not disturb E7ED, Notification settings EA8F",
             "battery left-click drawing Plug", "battery right-click drawing Plug",
             "taskbar auto-hide drawing EyeOff", "window move drawing MoveArrows",
             "file exclude drawing EyeOff", "file archive drawing ZippedFolder", "file archive rows ZippedFolder ZippedFolder ZippedFolder",

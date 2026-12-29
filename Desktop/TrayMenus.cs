@@ -51,7 +51,9 @@ namespace KillerShell.Desktop
                 Ours(opened, 0xE83F, "Str_Tray_PowerSettings", "power") with { Drawing = IconDrawing.Plug },
                 Windows(opened, 0xE945, "Str_Tray_PowerOptions", "control.exe", "powercfg.cpl"));
 
-        internal static ContextMenu Notifications(BarCard opened) => Card(Text("Str_Tray_Notifications"), null, NotificationSettings(opened));
+        /// <summary>Windows gives programs no way to turn Do not disturb on or off, so its tile opens the page with the switch.</summary>
+        internal static ContextMenu Notifications(BarCard opened)
+            => Card(Text("Str_Tray_Notifications"), null, Windows(opened, 0xE7ED, "Str_Pc_Dnd", "ms-settings:notifications"), NotificationSettings(opened));
 
         internal static ContextMenu Clock(BarCard opened, string now)
             => Card(now, null, Month(), [Ours(opened, 0xE823, "Str_Pc_Time", "time"), NotificationSettings(opened)]);

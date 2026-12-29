@@ -36,6 +36,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - The pane beside or below the files shows the size of a selected folder and how many items are in it.
 - Window previews on the taskbar can be small, medium, large or off.
+- Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 - Ctrl+Shift+T reopens the last closed tab, then the one before it.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
 

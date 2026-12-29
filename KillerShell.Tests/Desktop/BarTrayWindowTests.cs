@@ -132,7 +132,7 @@ public static class BarTrayScenario
         ("BarBluetooth", ["Add a device", "Send a file", "Receive a file", "Bluetooth settings"]),
         ("BarSound", ["Mute", "Volume mixer", "Sound devices", "Sound settings"]),
         ("BarBattery", ["Power settings", "Power options"]),
-        ("BarNotifications", ["Notification settings"]),
+        ("BarNotifications", ["Do not disturb", "Notification settings"]),
         ("BarClock", ["Date and time", "Notification settings"]),
         ("BarMenu", ["Show names", "Auto-hide", "Screen edge", "Processes", "Taskbar settings"]),   // the bar's own card
     ];
