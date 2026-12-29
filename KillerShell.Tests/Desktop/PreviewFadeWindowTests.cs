@@ -144,6 +144,40 @@ public static class PreviewFadeScenario
         Views.Pump(350);
         NothingLeft("after the keyboard");
 
+        // Minimized ones, alone and beside others, and one whose picture Windows doesn't have.
+        programs[1].WindowState = WindowState.Minimized;
+        Views.Pump(500);
+        previews.Toggle(one, new TaskGroup("", new TaskApp("", "", ""), [Of(programs[1])]), Shape, keyboard: false);
+        Views.Pump(350);
+        var small = Up();
+        Assert.Equal("90x150", Sizes(small));   // as it was before
+        Views.Write(Together([small], small), "real-dark-minimized-1");
+        previews.Dismiss();
+        Views.Pump(350);
+        previews.Toggle(one, new TaskGroup("", new TaskApp("", "", ""), [Of(programs[0]), Of(programs[1]), new OpenWindow(new IntPtr(1), "No picture", IntPtr.Zero, false, new TaskApp("", "No picture", ""))]), Shape, keyboard: false);
+        Views.Pump(350);
+        Assert.Equal("240x135 90x150 0x0", Sizes(Up()));
+        Assert.Equal(["No picture"], PreviewBoxScenario.Inside<TextBlock>(Up().Box).Select(text => text.Text).Where(text => text.Contains("No picture")).Select(_ => "No picture"));
+        Views.Write(Together([Up()], Up()), "real-dark-mixed");
+        previews.Dismiss();
+        Views.Pump(350);
+        NothingLeft("after minimized ones");
+        programs[1].WindowState = WindowState.Normal;
+        Views.Pump(300);
+
+        // One that started minimized, so nobody has ever seen it.
+        var never = new Window { Title = "Never seen", ShowInTaskbar = false, ShowActivated = false, Width = 900, Height = 600, WindowState = WindowState.Minimized };
+        never.Show();
+        Views.Pump(500);
+        previews.Toggle(one, new TaskGroup("", new TaskApp("", "", ""), [Of(programs[0]), Of(never)]), Shape, keyboard: false);
+        Views.Pump(350);
+        Views.Write(Together([Up()], Up()), "real-dark-never-seen");
+        Assert.Equal("240x135 0x0", Sizes(Up()));
+        Assert.Contains(PreviewBoxScenario.Inside<TextBlock>(Up().Box), text => text.Text.Contains("Never seen"));
+        previews.Dismiss();
+        never.Close();
+        Views.Pump(350);
+
         // A fade that is cut short, over and over.
         for (int i = 0; i < 12; i++)
         {
@@ -209,6 +243,9 @@ public static class PreviewFadeScenario
         previews.Leave();
         Assert.Empty(Application.Current.Windows.OfType<PreviewSurface>());
     }
+
+    private static string Sizes(PreviewSurface surface) => string.Join(" ", PreviewBoxScenario.Inside<Border>(surface.Box)
+        .Where(border => border.Background is SolidColorBrush { Color: { A: 1 } }).Select(place => $"{place.ActualWidth}x{place.ActualHeight}"));
 
     private static string Say(List<List<double>> frames) => string.Join(" ", frames.Select(frame => "[" + string.Join(", ", frame.Select(o => o.ToString("0.00"))) + "]"));
 

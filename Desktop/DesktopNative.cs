@@ -136,6 +136,19 @@ namespace KillerShell.Desktop
 
         internal static bool IsShown(IntPtr window) => IsWindowVisible(window) && !IsIconic(window);
 
+        /// <summary>A minimized window that nobody has seen since it opened. All Windows has of it is a small gray card with its
+        /// icon, far smaller than the window itself.</summary>
+        internal static bool IsUnseen(IntPtr window, double pictureWidth, double pictureHeight)
+        {
+            var about = new WindowPlacement { Size = Marshal.SizeOf(typeof(WindowPlacement)) };
+            return IsIconic(window) && GetWindowPlacement(window, ref about) && pictureWidth < about.Normal.Width / 2.0 && pictureHeight < about.Normal.Height / 2.0;
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct WindowPlacement { internal int Size, Flags, Show, MinimizedX, MinimizedY, MaximizedX, MaximizedY; internal Rect Normal; }
+
+        [DllImport("user32.dll")] private static extern bool GetWindowPlacement(IntPtr window, ref WindowPlacement about);
+
         /// <summary>All of that in words, for a log.</summary>
         internal static string StateOf(IntPtr window)
             => (IsOnTop(window) ? "on top" : "not on top") + (IsShown(window) ? "" : ", hidden") + (IsCloaked(window) ? ", unseen" : "");

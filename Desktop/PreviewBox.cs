@@ -180,7 +180,9 @@ namespace KillerShell.Desktop
                 Content = "\uE8BB", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10, Width = Corner, Height = Corner, Padding = new Thickness(0), Margin = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center,
             };
-            close.SetResourceReference(StyleProperty, "BarButton");
+            bool raised = TryFindResource("CaptionDrawnGlyphVisibility") is Visibility.Visible;   // 98SE: the one its small windows have
+            close.SetResourceReference(StyleProperty, raised ? "OverlayCloseButton" : "BarButton");
+            if (raised && named) (close.Width, close.Height, close.VerticalAlignment) = (16, 14, VerticalAlignment.Center);
             AutomationProperties.SetName(close, Shell.MainWindow.LocStatic("Str_Sys_Close") + ", " + window.Title);
             close.Click += (_, e) => { e.Handled = true; Closes?.Invoke(window); };
 

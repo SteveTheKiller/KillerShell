@@ -105,7 +105,8 @@ namespace KillerShell.Desktop
             _scale = DesktopNative.ScaleOf(barWindow);
             var places = windows.Select(_ => new Border()).ToList();
             if (widest > 0) for (int i = 0; i < windows.Count; i++) _pictures.Add(windows[i].Handle, places[i]);
-            var sizes = places.Select(place => _pictures.WindowIn(place, _scale)).ToList();
+            var sizes = places.Select((place, i) => _pictures.WindowIn(place, _scale) is var size && DesktopNative.IsUnseen(windows[i].Handle, size.Width * _scale, size.Height * _scale)
+                ? new Size(0, 0) : size).ToList();   // that one is there by name
             _names = sizes.All(size => size.Width <= 0 || size.Height <= 0);
             if (_names && widest > 0 && !asked)
             {
@@ -118,6 +119,9 @@ namespace KillerShell.Desktop
                 Math.Max(0, (screen.Height - (shape.Upright ? 0 : bar.Height)) / _scale - 3 * Gap));
             if (!IsFading && !IsUp) DesktopNative.Cloak(Handle, true);   // until it is drawn
             if (!IsVisible) Show();
+            // Onto the bar's screen before anything is measured. Coming from one with another scale, WPF makes the window that
+            // much larger or smaller as it arrives.
+            if (DesktopNative.ScaleOf(Handle) != _scale) DesktopNative.SetWindowPos(Handle, AlwaysOnTop, bar.Left, bar.Top, 1, 1, 0x10);
             // A list of names is nothing without the frame and the names.
             Box.Fill(windows, places, sizes, _names ? new PreviewLook(true, true) : look, widest, shape, room, _scale,
                 (window, image) => _icons.Ask(window.Handle, window.App, (int)Math.Round(16 * _scale), found => Dispatcher.BeginInvoke(new Action(() => image.Source = found))));
