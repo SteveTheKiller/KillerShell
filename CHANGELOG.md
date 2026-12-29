@@ -25,19 +25,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The preview pane has that name everywhere, and Alt+P is its one key.
 - Performance opens with Shift+F9 instead of Shift+F11, and Storage with Shift+F3 instead of Shift+F4.
 - Theme, language, tab position and the PowerShell profile are in the menus and Search Tools, without a key.
-- Ctrl+Alt+arrow goes to the pane on that side. Side by side and one above the other moved to the pane bar's menu.
-- A terminal in a new pane is Alt+F8 instead of Ctrl+Alt+T, and Ctrl+Shift+P splits the pane from any kind of tab.
+- Ctrl+Alt+arrow goes to the pane on that side.
+- Side by side and one above the other are in the pane bar's menu and Search Tools, without a key.
+- A terminal in a new pane is Alt+F8 instead of Ctrl+Alt+T.
+- Files in a new pane are Ctrl+Shift+P instead of Ctrl+Alt+F, from any kind of tab.
 - PowerShell as administrator is Ctrl+F8 only.
 - Ctrl+S saves the results as HTML instead of Ctrl+Alt+E, and Ctrl+Shift+S as CSV instead of Ctrl+Alt+Shift+E.
-- Ctrl+E opens the search panel and closes it again, instead of Ctrl+Shift+S. Alt+F adds a filter instead of Shift+F7.
+- Ctrl+E opens the search panel and closes it again, instead of Ctrl+Shift+S.
+- Alt+F adds a search filter instead of Shift+F7.
 - Ctrl+Shift+K opens this folder in a new tab instead of Ctrl+Shift+T, which reopens a closed tab now.
 - Esc closes popups and stops a search, and no longer closes the window. Alt+F4 does that.
 - F3 with nothing selected searches the open folder.
+- The keyboard shortcuts list shows the editor's keys for find next, delete line, indent and block select too.
 
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
 - The pane beside or below the files shows the size of a selected folder and how many items are in it.
-- Window previews on the taskbar can be small, medium, large or off, and can have a frame, titles or both.
+- Window previews on the taskbar can be small, medium, large or off.
+- Window previews can have a frame, titles or both, each with its own switch in Settings.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 - Ctrl+Shift+T reopens the last closed tab, then the one before it.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
