@@ -1,4 +1,4 @@
-/* KillerShell site translations: the 1.8.4 keys, and the preview pane's one name.
+/* KillerShell site translations: the 1.9.0 keys, and the preview pane's one name.
    "same" lists changes that read alike in every language, as [old words, new words] pairs for one text.
    "words" has the rest. In it a string is a whole new text, "+" is a sentence added at the end, and
    anything else is a list of pairs.
