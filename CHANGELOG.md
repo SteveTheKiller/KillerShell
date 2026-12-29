@@ -8,7 +8,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Fixed
 - The command line lists the event log even when an entry's program is no longer installed.
-- An empty preview box no longer stays above the taskbar after a screen capture or a full screen app.
+- An empty preview box no longer stays above the taskbar after a full screen app, a remote desktop or a screen capture.
+- Window previews on the taskbar always close once the pointer has left them.
 - Renaming a file to a name that's taken asks whether to replace the other file.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.

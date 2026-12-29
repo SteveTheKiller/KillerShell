@@ -315,6 +315,7 @@ namespace KillerShell.Desktop
         }
 
         internal void KeepPreviewsAway() => _previews?.KeepAway();
+        internal void ClosePreviews() => _previews?.Dismiss();
 
         private TaskPreviews Previews() => _previews ??= new TaskPreviews(Window.GetWindow(this)!, _icons);
 

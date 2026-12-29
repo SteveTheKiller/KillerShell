@@ -336,6 +336,7 @@ namespace KillerShell.Desktop
         {
             MakeWay();
             Mend();
+            _tasks.KeepPreviewsAway();
             if (BarOrder.IsUnderWindowsTaskbar(_handle)) Raise();
         }
 
@@ -412,10 +413,11 @@ namespace KillerShell.Desktop
             if (changed) BarLog.Note(under ? "out of the way of an app that fills the screen" : "back", _handle, filler);
         }
 
-        /// <summary>Puts the bar out of sight, or brings it back. Its closed previews are put away once more then, because
-        /// taskbar.log has them in sight each time the bar came back.</summary>
+        /// <summary>Puts the bar out of sight with its previews, or brings it back. Its closed previews are put away once more
+        /// then, because taskbar.log has them in sight each time the bar came back.</summary>
         internal void OutOfSight(bool away)
         {
+            if (away) _tasks.ClosePreviews();
             DesktopNative.Cloak(_handle, away);
             if (!away) _tasks.KeepPreviewsAway();
         }

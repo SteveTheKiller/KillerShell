@@ -24,7 +24,8 @@ namespace KillerShell.Desktop
         private static readonly IntPtr AlwaysOnTop = new(-1);
 
         private readonly WindowIcons _icons;
-        private readonly DispatcherTimer _wait = new();
+        private readonly DispatcherTimer _wait = new(), _look = new() { Interval = TimeSpan.FromMilliseconds(PreviewWatch.Every) };
+        private readonly PreviewWatch _watch = new();
         private readonly Grid _cells = new() { Margin = new Thickness(Inset / 2) };
         private readonly LivePictures _pictures;
         private readonly IntPtr _handle;
@@ -60,6 +61,7 @@ namespace KillerShell.Desktop
             Content = layers;
 
             _wait.Tick += (_, _) => { _wait.Stop(); _next?.Invoke(); };
+            _look.Tick += (_, _) => { if (_watch.IsLeft(_button is { } button && IsOn(button) || DesktopNative.PointerIn(DesktopNative.BoundsOf(_handle)), IsActive)) Close(giveBack: false); };
             MouseEnter += (_, _) => _wait.Stop();
             MouseLeave += (_, _) => Leave();
             Deactivated += (_, _) => { if (IsUp && !IsMouseOver) Close(giveBack: false); };
@@ -93,7 +95,19 @@ namespace KillerShell.Desktop
         {
             if (IsFor(button)) { _wait.Stop(); return; }
             if (group.Windows.Count == 0 || !PreviewSize.OpensOnRest(App.GetSetting(PreviewSize.Setting))) { Dismiss(); return; }
-            After(IsUp ? 80 : 400, () => Open(button, group, shape, keyboard: false));
+            After(IsUp ? 80 : 400, () => { if (IsOn(button)) Open(button, group, shape, keyboard: false); else Dismiss(); });
+        }
+
+        /// <summary>The pointer is on the button now, whatever Windows has or hasn't said about it.</summary>
+        private static bool IsOn(Button button)
+        {
+            if (!button.IsVisible || PresentationSource.FromVisual(button) == null) return false;
+            Point one = button.PointToScreen(new Point()), two = button.PointToScreen(new Point(button.ActualWidth, button.ActualHeight));
+            return DesktopNative.PointerIn(new DesktopNative.Rect
+            {
+                // One pixel more, for rounding. Right to left, the button's start is on the right.
+                Left = (int)Math.Min(one.X, two.X) - 1, Top = (int)one.Y - 1, Right = (int)Math.Max(one.X, two.X) + 1, Bottom = (int)two.Y + 1,
+            });
         }
 
         internal void Leave()
@@ -143,6 +157,8 @@ namespace KillerShell.Desktop
             _shape = shape;
             _clicked = false;
             Fill(group);
+            _watch.Start();
+            _look.Start();
             if (!keyboard) return;
             _before = DesktopNative.GetForegroundWindow();
             DesktopNative.SetForegroundWindow(_handle);
@@ -152,6 +168,7 @@ namespace KillerShell.Desktop
         private void Close(bool giveBack)
         {
             _wait.Stop();
+            _look.Stop();
             IsUp = false;
             Cloak(true);
             // The bar that owns this can bring it back into sight along with itself. Then there is nothing to see.
@@ -161,10 +178,11 @@ namespace KillerShell.Desktop
             if (giveBack) DesktopNative.SetForegroundWindow(_before);
         }
 
-        /// <summary>Out of sight once more, unless it is open (BarWindow.OutOfSight).</summary>
+        /// <summary>Out of sight once more, unless it is open. For when the bar has come back (BarWindow.OutOfSight), and every
+        /// other second, whatever else has brought this one back.</summary>
         internal void KeepAway()
         {
-            if (!IsUp) Cloak(true);
+            if (!IsUp && !DesktopNative.IsCloaked(_handle)) Cloak(true);
         }
 
         private void Clear()
