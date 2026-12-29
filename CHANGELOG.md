@@ -7,6 +7,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ## [1.8.4] - Unreleased
 
 ### Fixed
+- An empty preview box no longer stays above the taskbar after a screen capture or a full screen app.
 - Renaming a file to a name that's taken asks whether to replace the other file.
 
 ## [1.8.3] - 2026-12-28

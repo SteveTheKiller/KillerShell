@@ -249,6 +249,18 @@ public static class BarIconScenario
             BarTrayScenario.Pump(600);
             Assert.Equal([false, true], Inside<System.Windows.Controls.Button>(previews).Where(b => b.Content is System.Windows.Controls.StackPanel).Select(EscalatedMark.GetIsOn));
             BarTrayScenario.Save((FrameworkElement)previews.Content, "previews-escalated");
+
+            // Once closed there is nothing left to see, even when the bar goes away and comes back.
+            var place = DesktopNative.BoundsOf(HandleOf(previews));
+            previews.Dismiss();
+            DesktopNative.Cloak(HandleOf(bar), true);
+            DesktopNative.Cloak(HandleOf(bar), false);
+            BarTrayScenario.Pump(300);
+            var left = DesktopNative.BoundsOf(HandleOf(previews));
+            Assert.True(left.Width == 0 && left.Height == 0, $"The closed previews still take {left.Width}x{left.Height}.");
+            Button().RaiseEvent(new RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            ShellWindowFixture.PumpUntil(() => previews.IsUp && !DesktopNative.IsCloaked(HandleOf(previews)));
+            Assert.Equal(place, DesktopNative.BoundsOf(HandleOf(previews)));
         }
         finally
         {
