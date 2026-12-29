@@ -519,6 +519,8 @@ namespace KillerShell.Tools
                 FontSize = valueSize,
                 FontWeight = FontWeights.Bold,
                 Text = "-",
+                // As wide as its text, also under the name, because KeepNameWordsWhole goes by that width.
+                HorizontalAlignment = HorizontalAlignment.Left,
                 VerticalAlignment = VerticalAlignment.Center,
             };
             value.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");

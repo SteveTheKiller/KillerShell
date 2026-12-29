@@ -13,6 +13,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Renaming a file to a name that's taken asks whether to replace the other file.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.
+- In Performance, the memory, processor and graphics figures go back beside the name once their card is wide enough.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
 - Ctrl+Enter opens the selected folder in a new tab from the file list too, not just from the folder tree.
 
