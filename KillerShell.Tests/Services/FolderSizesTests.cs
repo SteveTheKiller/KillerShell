@@ -16,7 +16,11 @@ using Xunit;
 namespace KillerShell.Tests.Services;
 
 /// <summary>The sizes of the folders in a listing: read in the background, put on the rows, and dropped once the
-/// listing has moved on.</summary>
+/// listing has moved on. Not beside other tests: the ones that move files pause every scan, as the app does.</summary>
+[CollectionDefinition("Folder sizes", DisableParallelization = true)]
+public sealed class FolderSizesCollection { }
+
+[Collection("Folder sizes")]
 public sealed class FolderSizesTests
 {
     [Fact]
@@ -145,6 +149,57 @@ public sealed class FolderSizesTests
         sizes.Touched(row[0]);
         sizes.Touched(row[0]);
         Until(() => row[0].FolderSize!.Bytes == 2);
+    });
+
+    /// <summary>Windows moves no folder while anything has a folder below it open, which a scan nearly always does.</summary>
+    [Fact]
+    public void AFolderBeingReadCanStillBeRenamedMovedAndDeleted() => OnUiThread(() =>
+    {
+        using var fixture = new ReparseFixture();
+        string path = Path.Combine(fixture.Scan, "Big0");
+        for (int i = 0; i < 40; i++)
+            for (int j = 0; j < 40; j++) Directory.CreateDirectory(Path.Combine(path, i.ToString(), j.ToString()));
+
+        int begun = 0;
+        var sizes = new FolderSizes(fixture.Scan, (folder, token) =>
+        {
+            Interlocked.Increment(ref begun);
+            return FolderSizes.Measure(folder, token);
+        }, () => { });
+        void ReadIt()
+        {
+            int before = begun;
+            sizes.Ask(Rows(Path.GetDirectoryName(path)!, Path.GetFileName(path)), again: true);
+            Until(() => begun > before);
+        }
+
+        for (int i = 1; i <= 25; i++)
+        {
+            ReadIt();
+            string? refused = FileOps.Rename(path, "Big" + i);
+            Assert.True(refused == null, "rename " + i + ": " + refused);
+            path = Path.Combine(fixture.Scan, "Big" + i);
+        }
+
+        ReadIt();
+        var moved = FileOps.CopyOrMove([path], fixture.Outside, move: true, _ => throw new InvalidOperationException(), _ => { }, CancellationToken.None);
+        Assert.Empty(moved.Failed);
+        path = Path.Combine(fixture.Outside, Path.GetFileName(path));
+
+        // What was being read is read after all, once the folder has its new place.
+        var row = Rows(fixture.Outside, Path.GetFileName(path));
+        using (FolderSizes.Hold())
+        {
+            sizes.Ask(row, again: true);
+            Pump(200);
+            Assert.Null(row[0].FolderSize);
+        }
+        Until(() => row[0].FolderSize?.Folders == 1640);
+
+        ReadIt();
+        Assert.Empty(FileOps.Delete([path], _ => { }, CancellationToken.None).Failed);
+        Assert.False(Directory.Exists(path));
+        sizes.Stop(1000);
     });
 
     [Fact]

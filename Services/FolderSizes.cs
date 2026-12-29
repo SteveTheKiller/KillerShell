@@ -59,6 +59,71 @@ namespace KillerShell.Services
             return scan.Truncated || scan.RootUnreadable ? null : new FolderSize(scan.TotalBytes, scan.Files, scan.Directories);
         }
 
+        /// <summary>
+        /// Until this is disposed no folder is being read, in any pane. Windows refuses to rename, move or delete a folder
+        /// while a folder below it is open. A scan ended by this starts over afterwards.
+        /// </summary>
+        internal static IDisposable Hold()
+        {
+            lock (Gate)
+            {
+                if (++_holds == 1) _pause.Cancel();
+                // Moments, but a share that doesn't answer must not keep the file operation waiting.
+                var time = Stopwatch.StartNew();
+                while (_inside > 0 && time.ElapsedMilliseconds < 500) Monitor.Wait(Gate, 50);
+            }
+            return new Held();
+        }
+
+        private static readonly object Gate = new();
+        private static CancellationTokenSource _pause = new();
+        private static int _holds, _inside;
+
+        private sealed class Held : IDisposable
+        {
+            private int _done;
+            public void Dispose()
+            {
+                if (Interlocked.Exchange(ref _done, 1) != 0) return;
+                lock (Gate)
+                {
+                    if (--_holds > 0) return;
+                    _pause = new CancellationTokenSource();
+                    Monitor.PulseAll(Gate);
+                }
+            }
+        }
+
+        // In the background. Null when it was stopped or can't be read.
+        private FolderSize? ReadUnlessHeld(string path)
+        {
+            while (true)
+            {
+                CancellationToken pause;
+                lock (Gate)
+                {
+                    while (_holds > 0 && !_stop.IsCancellationRequested) Monitor.Wait(Gate, 100);
+                    if (_stop.IsCancellationRequested) return null;
+                    _inside++;
+                    pause = _pause.Token;
+                }
+                try
+                {
+                    using var either = CancellationTokenSource.CreateLinkedTokenSource(_stop.Token, pause);
+                    var size = measure(path, either.Token);
+                    if (!pause.IsCancellationRequested) return size;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException)
+                {
+                    if (!pause.IsCancellationRequested) return null;
+                }
+                finally
+                {
+                    lock (Gate) { _inside--; Monitor.PulseAll(Gate); }
+                }
+            }
+        }
+
         /// <summary>Puts the known sizes on these rows and reads the others. <paramref name="again"/> reads the known ones
         /// too, which keep their size until the new one is there.</summary>
         internal void Ask(IEnumerable<SearchResult> rows, bool again = false)
@@ -114,11 +179,7 @@ namespace KillerShell.Services
         {
             var modified = _rows[path].Modified;
             var time = Stopwatch.StartNew();
-            var task = Task.Run(() =>
-            {
-                try { return measure(path, _stop.Token); }
-                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException or NotSupportedException) { return null; }
-            });
+            var task = Task.Run(() => ReadUnlessHeld(path));
             _reading.Add(task);
             var size = await task;
             _reading.Remove(task);

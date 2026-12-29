@@ -214,7 +214,10 @@ namespace KillerShell.Services
                                               Func<ConflictInfo, ConflictChoice> onConflict,
                                               Action<FileOpProgress> onProgress,
                                               CancellationToken ct)
-            => CopyOrMoveCore(sources, targetDir, move, onConflict, onProgress, ct, true);
+        {
+            using var still = move ? FolderSizes.Hold() : null;
+            return CopyOrMoveCore(sources, targetDir, move, onConflict, onProgress, ct, true);
+        }
 
         internal static FileOpResult CopyOrMove(IEnumerable<string> sources, string targetDir, bool move,
             Func<ConflictInfo, ConflictChoice> onConflict, Action<FileOpProgress> onProgress,
@@ -423,6 +426,7 @@ namespace KillerShell.Services
                                       Action<FileOpProgress> onProgress, CancellationToken ct, FileOpResult? result = null,
                                       Action<string, string, uint>? renameFile = null)
         {
+            using var still = folder ? FolderSizes.Hold() : null;
             if (folder && string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) RecaseFolder(path, oldPath);
             else if (folder) Directory.Move(path, oldPath);
             else if (string.Equals(path, oldPath, StringComparison.OrdinalIgnoreCase)) File.Move(path, oldPath);
@@ -729,6 +733,7 @@ namespace KillerShell.Services
         internal static FileOpResult Delete(IEnumerable<string> paths, Action<FileOpProgress> onProgress,
                                             CancellationToken ct, Action<string>? removed)
         {
+            using var still = FolderSizes.Hold();
             var result = new FileOpResult();
             var list = WithoutWhole(paths, result);
             var progress = new FileOpProgress { ItemsTotal = list.Count };
@@ -835,6 +840,7 @@ namespace KillerShell.Services
                                   | FOF_NOERRORUI | (silent ? FOF_SILENT : 0)),
             };
 
+            using var still = FolderSizes.Hold();
             int rc = SHFileOperation(ref op);
 
             if (rc != 0 || op.fAnyOperationsAborted)
@@ -902,7 +908,9 @@ namespace KillerShell.Services
 
             try
             {
-                if (!Directory.Exists(path)) File.Move(path, target);
+                bool folder = Directory.Exists(path);
+                using var still = folder ? FolderSizes.Hold() : null;   // a folder being read can't be renamed
+                if (!folder) File.Move(path, target);
                 else if (caseOnly) RecaseFolder(path, target);
                 else Directory.Move(path, target);
                 return null;
