@@ -48,6 +48,14 @@ namespace KillerShell.Services
 
         internal string Folder { get; } = folder;
 
+        /// <summary>Told the path of each folder that was read, or couldn't be.</summary>
+        internal event Action<string>? Answered;
+
+        internal FolderSize? SizeOf(string path) => _rows.TryGetValue(path, out var row) ? row.FolderSize : null;
+
+        /// <summary>True while the folder waits for its turn or is being read.</summary>
+        internal bool IsReading(string path) => _busy.Contains(path);
+
         /// <summary>
         /// Reads one folder, or null when there is no total to give: it can't be opened, it holds more than the scanner's
         /// limit, or the scan was stopped halfway. A link to another folder has no size of its own, as in the scanner.
@@ -195,6 +203,7 @@ namespace KillerShell.Services
             _changed |= row.FolderSize?.Bytes != size?.Bytes;
             row.FolderSize = size;
             if (_again.Remove(path) && _busy.Add(path)) _waiting.Enqueue(path);
+            Answered?.Invoke(path);
             ReadNext();
         }
     }

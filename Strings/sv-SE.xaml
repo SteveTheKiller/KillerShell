@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">transparens</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Stöds</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Ingen</sys:String>
+    <sys:String x:Key="Str_Details_Items">objekt</sys:String>
     <sys:String x:Key="Str_Details_Pages">sidor</sys:String>
     <sys:String x:Key="Str_Details_Duration">längd</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">filversion</sys:String>

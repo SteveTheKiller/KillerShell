@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">شفافیت</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">پشتیبانی می‌شود</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">هیچ</sys:String>
+    <sys:String x:Key="Str_Details_Items">موردها</sys:String>
     <sys:String x:Key="Str_Details_Pages">صفحه‌ها</sys:String>
     <sys:String x:Key="Str_Details_Duration">مدت</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">نسخه فایل</sys:String>

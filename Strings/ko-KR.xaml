@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">투명도</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">지원됨</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">없음</sys:String>
+    <sys:String x:Key="Str_Details_Items">항목</sys:String>
     <sys:String x:Key="Str_Details_Pages">페이지</sys:String>
     <sys:String x:Key="Str_Details_Duration">길이</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">파일 버전</sys:String>

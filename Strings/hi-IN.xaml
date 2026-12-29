@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">पारदर्शिता</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">समर्थित</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">कोई नहीं</sys:String>
+    <sys:String x:Key="Str_Details_Items">आइटम</sys:String>
     <sys:String x:Key="Str_Details_Pages">पृष्ठ</sys:String>
     <sys:String x:Key="Str_Details_Duration">अवधि</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">फ़ाइल संस्करण</sys:String>

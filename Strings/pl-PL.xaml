@@ -1496,6 +1496,7 @@
     <sys:String x:Key="Str_Details_Transparency">przezroczystość</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Obsługiwana</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Brak</sys:String>
+    <sys:String x:Key="Str_Details_Items">elementy</sys:String>
     <sys:String x:Key="Str_Details_Pages">strony</sys:String>
     <sys:String x:Key="Str_Details_Duration">czas trwania</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">wersja pliku</sys:String>

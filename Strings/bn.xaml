@@ -1578,6 +1578,7 @@
     <sys:String x:Key="Str_Details_Transparency">স্বচ্ছতা</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">সমর্থিত</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">নেই</sys:String>
+    <sys:String x:Key="Str_Details_Items">আইটেম</sys:String>
     <sys:String x:Key="Str_Details_Pages">পৃষ্ঠা</sys:String>
     <sys:String x:Key="Str_Details_Duration">সময়কাল</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">ফাইল সংস্করণ</sys:String>

@@ -20,6 +20,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.
+- The pane beside or below the files shows the size of a selected folder and how many items are in it.
 - Window previews on the taskbar can be small, medium, large or off.
 
 ## [1.8.3] - 2026-12-28

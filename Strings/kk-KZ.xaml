@@ -1593,6 +1593,7 @@
     <sys:String x:Key="Str_Details_Transparency">мөлдірлік</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Қолдау бар</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Жоқ</sys:String>
+    <sys:String x:Key="Str_Details_Items">элементтер</sys:String>
     <sys:String x:Key="Str_Details_Pages">беттер</sys:String>
     <sys:String x:Key="Str_Details_Duration">ұзақтығы</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">файл нұсқасы</sys:String>

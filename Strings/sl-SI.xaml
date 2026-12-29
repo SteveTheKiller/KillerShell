@@ -1500,6 +1500,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Details_Transparency">prosojnost</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Podprta</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Brez</sys:String>
+    <sys:String x:Key="Str_Details_Items">elementi</sys:String>
     <sys:String x:Key="Str_Details_Pages">strani</sys:String>
     <sys:String x:Key="Str_Details_Duration">trajanje</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">različica datoteke</sys:String>

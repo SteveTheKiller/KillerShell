@@ -1583,7 +1583,8 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
     <sys:String x:Key="Str_Details_Transparency">độ trong suốt</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Có hỗ trợ</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Không có</sys:String>
-    <sys:String x:Key="Str_Details_Pages">số trang</sys:String>
+    <sys:String x:Key="Str_Details_Items">số mục</sys:String>
+  <sys:String x:Key="Str_Details_Pages">số trang</sys:String>
     <sys:String x:Key="Str_Details_Duration">thời lượng</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">phiên bản tệp</sys:String>
   <!-- File card (FilePane.xaml ResultMenu) -->

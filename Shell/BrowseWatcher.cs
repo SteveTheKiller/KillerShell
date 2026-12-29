@@ -334,7 +334,7 @@ namespace KillerShell.Shell
                 // Already listed: refresh the columns that can move under us. Size and date are
                 // plain properties with no change notification, so the row is replaced rather
                 // than mutated - cheaper than making every column notifying for this one case.
-                if (isDir) Pane.Sizing?.Touched(existing);   // something was put in it or taken out
+                if (isDir) FolderTouched(Pane, existing);   // FolderSizing.cs: something was put in it or taken out
                 else
                 {
                     var fresh = MakeEntry(path, tab.CurrentFolder, false, existing.Seq);

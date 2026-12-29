@@ -65,7 +65,7 @@ namespace KillerShell.Shell
         {
             var window = new WindowInteropHelper(this).Handle;
             if (window == IntPtr.Zero) return;
-            var wanted = new HashSet<string>(_treeWatchers.Keys.Append(_watcher?.Path).Concat(LivePanes().Select(pane => pane.Sizing?.Folder)).Select(DriveThatCanLeave).OfType<string>(), StringComparer.OrdinalIgnoreCase);
+            var wanted = new HashSet<string>(_treeWatchers.Keys.Append(_watcher?.Path).Concat(LivePanes().Select(pane => pane.Sizing?.Folder ?? pane.SelectedFolder?.Folder)).Select(DriveThatCanLeave).OfType<string>(), StringComparer.OrdinalIgnoreCase);
 
             foreach (var held in _heldDrives.Where(each => each.Value.Handle.IsClosed || !wanted.Contains(each.Value.Root)).ToList()) Forget(held.Key);
             foreach (string root in wanted.Where(root => _heldDrives.Values.All(held => !string.Equals(held.Root, root, StringComparison.OrdinalIgnoreCase))))
@@ -137,6 +137,7 @@ namespace KillerShell.Shell
                 pane.Sizing!.Stop(wait: 500);   // FolderSizing.cs: a scan has folders of the drive open
                 pane.Sizing = null;
             }
+            foreach (var pane in LivePanes().Where(pane => pane.SelectedFolder is { } selected && IsOn(root, selected.Folder))) DropSelectedFolder(pane, wait: 500);
             foreach (string folder in _treeWatchers.Keys.Where(folder => IsOn(root, folder)).ToList())
             {
                 DisposeTreeWatcher(_treeWatchers[folder]);                             // TreeWatcher.cs
@@ -147,7 +148,11 @@ namespace KillerShell.Shell
         private void WatchDriveAgain(string root)
         {
             if (_watcher == null && _active is { IsBrowsing: true } tab && IsOn(root, tab.CurrentFolder)) StartWatching(tab.CurrentFolder);
-            foreach (var pane in LivePanes().ToList()) SyncFolderSizes(pane);   // FolderSizing.cs
+            foreach (var pane in LivePanes().ToList())
+            {
+                SyncFolderSizes(pane);   // FolderSizing.cs
+                if (pane.SelectedFolder == null && pane.ResultsList.SelectedItem is Models.SearchResult { IsDirectory: true }) UpdateDetailsPaneForSelection(pane, animate: false);
+            }
             SyncTreeWatchers();
         }
 

@@ -1581,6 +1581,7 @@
     <sys:String x:Key="Str_Details_Transparency">saydamlık</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Destekleniyor</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Yok</sys:String>
+    <sys:String x:Key="Str_Details_Items">öğeler</sys:String>
     <sys:String x:Key="Str_Details_Pages">sayfalar</sys:String>
     <sys:String x:Key="Str_Details_Duration">süre</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">dosya sürümü</sys:String>

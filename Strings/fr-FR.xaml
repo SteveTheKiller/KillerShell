@@ -1581,6 +1581,7 @@
     <sys:String x:Key="Str_Details_Transparency">transparence</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Prise en charge</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Aucune</sys:String>
+    <sys:String x:Key="Str_Details_Items">éléments</sys:String>
     <sys:String x:Key="Str_Details_Pages">pages</sys:String>
     <sys:String x:Key="Str_Details_Duration">durée</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">version du fichier</sys:String>

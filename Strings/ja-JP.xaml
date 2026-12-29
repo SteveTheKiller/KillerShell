@@ -1577,6 +1577,7 @@
     <sys:String x:Key="Str_Details_Transparency">透明度</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">対応</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">なし</sys:String>
+    <sys:String x:Key="Str_Details_Items">項目数</sys:String>
     <sys:String x:Key="Str_Details_Pages">ページ数</sys:String>
     <sys:String x:Key="Str_Details_Duration">再生時間</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">ファイルバージョン</sys:String>

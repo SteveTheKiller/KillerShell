@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">الشفافية</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">مدعومة</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">بلا</sys:String>
+    <sys:String x:Key="Str_Details_Items">العناصر</sys:String>
     <sys:String x:Key="Str_Details_Pages">الصفحات</sys:String>
     <sys:String x:Key="Str_Details_Duration">المدة</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">إصدار الملف</sys:String>

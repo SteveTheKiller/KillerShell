@@ -1627,6 +1627,7 @@
     <sys:String x:Key="Str_Details_Transparency">átlátszóság</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Támogatott</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Nincs</sys:String>
+    <sys:String x:Key="Str_Details_Items">elemek</sys:String>
     <sys:String x:Key="Str_Details_Pages">oldalak</sys:String>
     <sys:String x:Key="Str_Details_Duration">időtartam</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">fájlverzió</sys:String>

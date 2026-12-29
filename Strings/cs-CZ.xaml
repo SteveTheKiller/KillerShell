@@ -1579,6 +1579,7 @@
     <sys:String x:Key="Str_Details_Transparency">průhlednost</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Podporována</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Žádná</sys:String>
+    <sys:String x:Key="Str_Details_Items">položky</sys:String>
     <sys:String x:Key="Str_Details_Pages">strany</sys:String>
     <sys:String x:Key="Str_Details_Duration">délka</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">verze souboru</sys:String>

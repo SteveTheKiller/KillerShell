@@ -1627,6 +1627,7 @@
     <sys:String x:Key="Str_Details_Transparency">прозорість</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Підтримується</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Немає</sys:String>
+    <sys:String x:Key="Str_Details_Items">елементи</sys:String>
     <sys:String x:Key="Str_Details_Pages">сторінки</sys:String>
     <sys:String x:Key="Str_Details_Duration">тривалість</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">версія файлу</sys:String>

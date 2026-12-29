@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">شفافیت</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">معاون</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">کوئی نہیں</sys:String>
+    <sys:String x:Key="Str_Details_Items">آئٹمز</sys:String>
     <sys:String x:Key="Str_Details_Pages">صفحات</sys:String>
     <sys:String x:Key="Str_Details_Duration">دورانیہ</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">فائل ورژن</sys:String>

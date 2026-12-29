@@ -223,6 +223,79 @@ public sealed class FolderSizesTests
     });
 
     [Fact]
+    public void ASelectedFolderWaitsForTheSizeTheColumnIsReading() => OnUiThread(() =>
+    {
+        var asked = new ConcurrentQueue<string>();
+        using var release = new ManualResetEventSlim();
+        FolderSize? Read(string path, CancellationToken token)
+        {
+            asked.Enqueue(Path.GetFileName(path));
+            release.Wait();
+            return path.EndsWith("Locked") ? null : new FolderSize(70, 3, 2);
+        }
+        var rows = Rows(@"C:\Picked", "Mixes", "Locked");
+        var column = new FolderSizes(@"C:\Picked", Read, () => { });
+        column.Ask(rows);
+
+        var shown = new List<string>();
+        void Show(FolderSize? size, bool reading) => shown.Add(size?.Bytes + (reading ? "..." : ""));
+        var mixes = new SelectedFolder(rows[0], Read, Show);
+        mixes.Use(column);
+        Assert.Equal(["..."], shown);
+        release.Set();
+        Until(() => shown.Count == 2);
+        Assert.Equal("70", shown[1]);
+
+        // One that can't be read says so instead of waiting forever.
+        shown.Clear();
+        new SelectedFolder(rows[1], Read, Show).Use(column);
+        Until(() => shown.LastOrDefault() == "");
+        Assert.Equal(["Locked", "Mixes"], asked.OrderBy(name => name));   // each read once, by the column
+
+        // The one selected before says nothing more.
+        shown.Clear();
+        mixes.Stop();
+        column.Ask([rows[0]], again: true);
+        Until(() => asked.Count == 3);
+        Pump(200);
+        Assert.Empty(shown);
+    });
+
+    [Fact]
+    public void ASelectedFolderIsReadByItselfWhenTheColumnIsOff() => OnUiThread(() =>
+    {
+        int asked = 0;
+        long size = 5;
+        var row = Rows(@"C:\Alone", "Mixes")[0];
+        FolderSize? Read(string path, CancellationToken token) { Interlocked.Increment(ref asked); return new FolderSize(Interlocked.Read(ref size), 1, 1); }
+        FolderSize? shown = null;
+        var picked = new SelectedFolder(row, Read, (now, _) => shown = now ?? shown);
+        picked.Use(null);
+        Until(() => shown?.Bytes == 5);
+        Assert.Null(row.FolderSize);   // the column is off, so its cell stays empty
+        picked.Use(null);
+        Pump(200);
+        Assert.Equal(1, asked);
+
+        size = 6;
+        picked.Changed(row);
+        Until(() => shown!.Bytes == 6);
+        size = 7;
+        picked.Again();
+        Until(() => shown!.Bytes == 7);
+
+        // Turned on now, the column takes over with what is known already.
+        var column = new FolderSizes(@"C:\Alone", Read, () => { });
+        column.Ask([row]);
+        int before = asked;
+        picked.Use(column);
+        Pump(200);
+        Assert.Equal(before, asked);
+        Assert.Equal(7, row.FolderSize!.Bytes);
+        picked.Stop(1000);
+    });
+
+    [Fact]
     public void SortingBySizeMixesFoldersAndFiles()
     {
         var rows = new List<SearchResult>

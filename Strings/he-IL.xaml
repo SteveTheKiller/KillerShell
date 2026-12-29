@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">שקיפות</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">נתמכת</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">ללא</sys:String>
+    <sys:String x:Key="Str_Details_Items">פריטים</sys:String>
     <sys:String x:Key="Str_Details_Pages">עמודים</sys:String>
     <sys:String x:Key="Str_Details_Duration">משך</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">גרסת קובץ</sys:String>

@@ -1627,6 +1627,7 @@
     <sys:String x:Key="Str_Details_Transparency">gjennomsiktighet</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Støttes</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Ingen</sys:String>
+    <sys:String x:Key="Str_Details_Items">elementer</sys:String>
     <sys:String x:Key="Str_Details_Pages">sider</sys:String>
     <sys:String x:Key="Str_Details_Duration">varighet</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">filversjon</sys:String>

@@ -1628,6 +1628,7 @@
     <sys:String x:Key="Str_Details_Transparency">transparansi</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Didukung</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Tidak ada</sys:String>
+    <sys:String x:Key="Str_Details_Items">item</sys:String>
     <sys:String x:Key="Str_Details_Pages">halaman</sys:String>
     <sys:String x:Key="Str_Details_Duration">durasi</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">versi file</sys:String>

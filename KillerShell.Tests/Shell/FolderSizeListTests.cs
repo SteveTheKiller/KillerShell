@@ -22,6 +22,70 @@ public sealed class FolderSizeListTests
     public Task AFoldersSizeShowsInTheSizeColumn() => RuntimeComponentProcess.Run(nameof(FolderSizeListScenario));
 }
 
+/// <summary>What the details strip says about a selected folder, in the pane's own markup and without a window. With
+/// KILLERSHELL_UI_EVIDENCE set, the strip before (nothing to say about a folder), while reading and after are pictures.</summary>
+public sealed class FolderDetailsTests
+{
+    [Fact]
+    public Task ASelectedFolderShowsItsSizeAndItsItems() => RuntimeComponentProcess.Run(nameof(FolderDetailsScenario));
+}
+
+public static class FolderDetailsScenario
+{
+    public static void Run()
+    {
+        var app = RuntimeComponentProcess.StartApplication();
+        try
+        {
+            var pane = new FilePane();
+            pane.DetailsFieldsGrid.Visibility = Visibility.Collapsed;
+            pane.DetailsEmptyText.Visibility = Visibility.Visible;
+            Draw(pane, "folder-details-before");
+
+            pane.DetailsEmptyText.Visibility = Visibility.Collapsed;
+            pane.DetailsFieldsGrid.Visibility = pane.DetailsItemsRow.Visibility = Visibility.Visible;
+            pane.DetailsNameText.Text = "Multitracks";
+            pane.DetailsModifiedText.Text = "12/9/2026 9:14 PM";
+            pane.DetailsCreatedText.Text = "3/2/2026 10:01 AM";
+            pane.DetailsTypeText.Text = "File folder";
+            pane.DetailsPathText.Text = @"C:\Studio\Multitracks";
+            pane.DetailsPreviewIcon.Source = IconCache.StandIn(@"C:\Studio\Multitracks", 128, true);
+            pane.DetailsPreviewIcon.Visibility = Visibility.Visible;
+
+            MainWindow.ShowFolderSize(pane, null, reading: true);
+            Assert.Equal(("...", "..."), (pane.DetailsSizeText.Text, pane.DetailsItemsText.Text));
+            Draw(pane, "folder-details-reading");
+            var size = new FolderSize(48_700_000_000, 1166, 38);
+            MainWindow.ShowFolderSize(pane, size, reading: false);
+            Assert.Contains(new SearchResult { IsDirectory = true, FolderSize = size }.SizeLabel, pane.DetailsSizeText.Text);
+            Assert.Equal(1204.ToString("N0"), pane.DetailsItemsText.Text);
+            Draw(pane, "folder-details-after");
+            MainWindow.ShowFolderSize(pane, null, reading: false);
+            Assert.Equal(("-", "-"), (pane.DetailsSizeText.Text, pane.DetailsItemsText.Text));
+        }
+        finally { app.Shutdown(); }
+    }
+
+    private static void Draw(FilePane pane, string name)
+    {
+        const double wide = 700, high = 170, scale = 1.5;
+        var strip = pane.DetailsPaneContent;
+        strip.Measure(new Size(wide, high));
+        strip.Arrange(new Rect(0, 0, wide, high));
+        strip.UpdateLayout();
+        var drawing = new DrawingVisual();
+        using (var context = drawing.RenderOpen())
+        {
+            var area = new Rect(0, 0, wide, high);
+            context.DrawRectangle((Brush)pane.FindResource("PaneBrush"), null, area);
+            context.DrawRectangle(new VisualBrush(strip) { Stretch = Stretch.None, ViewboxUnits = BrushMappingMode.Absolute, Viewbox = area }, null, area);
+        }
+        var picture = new RenderTargetBitmap((int)(wide * scale), (int)(high * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
+        picture.Render(drawing);
+        Views.Write(picture, name);
+    }
+}
+
 /// <summary>Folder sizes from the headings menu to the list, in a real window with real folders.</summary>
 [Collection(NativeAccessibilityCollection.Name)]
 [Trait("Category", "Window")]
@@ -173,6 +237,24 @@ public static class FolderSizeWindowScenario
         Assert.All(pane.Active.Results.Where(row => row.IsDirectory), row => Assert.Equal("", row.SizeLabel));
         pane.ViewState.FolderSizes = true;
         ShellWindowFixture.PumpUntil(() => Names(pane).SequenceEqual(["Small", "Large", "Middle", "song.wav"]));
+
+        // The details strip says what the selected folder holds, with the column on and off.
+        if (!pane.DetailsPaneOpen) window.DetailsPaneToggle_Click(pane);
+        foreach (bool column in new[] { true, false })
+        {
+            pane.ResultsList.SelectedItem = null;
+            pane.ViewState.FolderSizes = column;
+            pane.ResultsList.SelectedItem = pane.Active.Results.Single(row => row.FileName == "Small");
+            ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "2");
+            Assert.True(pane.DetailsItemsRow.IsVisible);
+            Assert.Contains("1.9 MB", pane.DetailsSizeText.Text);
+        }
+        File.WriteAllBytes(Path.Combine(folder, "Small", "third.wav"), new byte[10]);
+        ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "3");
+        pane.ResultsList.SelectedItem = pane.Active.Results.Single(row => row.FileName == "song.wav");
+        Assert.False(pane.DetailsItemsRow.IsVisible);
+        Assert.Null(pane.SelectedFolder);
+        pane.ViewState.FolderSizes = true;
 
         // Going somewhere else ends the reading there and starts it here, and a tab without a listing has none.
         var before = pane.Sizing;

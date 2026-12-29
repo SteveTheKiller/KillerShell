@@ -1138,6 +1138,7 @@ namespace KillerShell.Shell
                 if (_active != null && _active.IsBrowsing && !string.IsNullOrEmpty(_active.CurrentFolder))
                 {
                     Pane.Sizing?.Ask(_active.Results, again: true);          // FolderSizing.cs
+                    Pane.SelectedFolder?.Again();
                     _ = NavigateTo(_active.CurrentFolder!, record: false);   // Browse.cs
                 }
                 else

@@ -1593,6 +1593,7 @@
     <sys:String x:Key="Str_Details_Transparency">прозрачность</sys:String>
     <sys:String x:Key="Str_Details_TransparencySupported">Поддерживается</sys:String>
     <sys:String x:Key="Str_Details_TransparencyNone">Нет</sys:String>
+    <sys:String x:Key="Str_Details_Items">элементы</sys:String>
     <sys:String x:Key="Str_Details_Pages">страницы</sys:String>
     <sys:String x:Key="Str_Details_Duration">длительность</sys:String>
     <sys:String x:Key="Str_Details_FileVersion">версия файла</sys:String>

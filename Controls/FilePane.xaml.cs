@@ -684,6 +684,9 @@ namespace KillerShell
         /// <summary>The folder sizes this pane is reading, or null when its list doesn't show any (Shell/FolderSizing.cs).</summary>
         internal Services.FolderSizes? Sizing { get; set; }
 
+        /// <summary>The one folder selected here, while the details strip shows what it holds.</summary>
+        internal Services.SelectedFolder? SelectedFolder { get; set; }
+
         internal Services.NavigationRequests NavigationRequests { get; } = new();
 
         // ── Per-pane results view state ──────────────────────────

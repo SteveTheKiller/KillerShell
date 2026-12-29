@@ -381,6 +381,7 @@ namespace KillerShell.Shell
             }
             else
             {
+                DropSelectedFolder(pane);   // FolderSizing.cs
                 AnimateDetailsPane(pane, 0, animate, collapseWhenDone: true);
             }
             RefreshActiveTabSurface(pane);
@@ -472,9 +473,9 @@ namespace KillerShell.Shell
         /// <summary>
         /// Repaints one pane's strip for whatever is now selected in it, then grows or collapses
         /// it to match (SyncDetailsPaneCollapse). No-ops when the strip is closed - no reason to
-        /// stat a file or decode a thumbnail nobody can see. A folder gets the same collapsed
-        /// treatment as no selection (a folder's dash-filled fields are not
-        /// worth the strip's usual height).
+        /// stat a file or decode a thumbnail nobody can see. A folder shows what it holds
+        /// (FolderSizing.cs); a drive, and a folder in an archive or on a phone, has nothing to add up
+        /// and is treated like no selection.
         /// </summary>
         internal void UpdateDetailsPaneForSelection(FilePane pane, bool animate = true)
         {
@@ -490,7 +491,7 @@ namespace KillerShell.Shell
             // to its empty state, so a selection that never actually went away would blink.
             if (_restoringSelection) return;
 
-            if (!pane.DetailsPaneOpen) return;
+            if (!pane.DetailsPaneOpen) { DropSelectedFolder(pane); return; }
             // ...and no-ops on a non-listing tab too, for the same reason ApplyDetailsPane does:
             // this is reachable straight from a selection change, and without the guard it would
             // grow a collapsed strip back open over a terminal.
@@ -513,12 +514,16 @@ namespace KillerShell.Shell
             pane.DetailsPreviewIcon.Source = null;
             pane.DetailsPreviewIcon.Visibility = Visibility.Collapsed;
 
-            if (count == 1 && list!.SelectedItem is SearchResult one && !one.IsDirectory)
+            var folder = count == 1 && list!.SelectedItem is SearchResult { IsDirectory: true } picked && HasFolderSize(pane, picked) ? picked : null;
+            if (folder == null) DropSelectedFolder(pane);
+            pane.DetailsItemsRow.Visibility = folder == null ? Visibility.Collapsed : Visibility.Visible;
+
+            if (count == 1 && list!.SelectedItem is SearchResult one && (!one.IsDirectory || folder != null))
                 ShowDetailsSingle(pane, one, gen);
             else if (count > 1)
                 ShowDetailsMulti(pane, [.. list!.SelectedItems.Cast<SearchResult>()]);
             else
-                ShowDetailsEmpty(pane);   // nothing selected, or a single folder - nothing meaningful to show
+                ShowDetailsEmpty(pane);   // nothing selected, or a drive or the like
 
             SyncDetailsPaneCollapse(pane, animate);
         }
@@ -551,10 +556,9 @@ namespace KillerShell.Shell
 
             pane.DetailsNameText.Text = r.FileName;
             FitDetailsFilename(pane);
-            // A folder's own size is not shown without a recursive walk we are not doing here
-            // (Explorer either omits it too or computes it lazily) - the size ROW still shows,
-            // just with a dash, so the field layout does not jump between a file and a folder.
-            pane.DetailsSizeText.Text = r.IsDirectory ? "-" : Services.BidiText.Isolate(r.SizeLabel.Length > 0 ? r.SizeLabel : "0 B");
+            // A folder's size and count fill in when they are known, and stay as they are when it was selected already.
+            if (r.IsDirectory) ShowSelectedFolder(pane, r);   // FolderSizing.cs
+            else pane.DetailsSizeText.Text = Services.BidiText.Isolate(r.SizeLabel.Length > 0 ? r.SizeLabel : "0 B");
             pane.DetailsModifiedText.Text = r.ModifiedLabel.Length > 0 ? Services.BidiText.Date(r.ModifiedLabel) : "-";
             pane.DetailsPathText.Text = r.ShownPath;
             pane.DetailsTypeText.Text = r.IsDirectory ? Loc("Str_Details_Folder") : DescribeExtension(r.FileName);
