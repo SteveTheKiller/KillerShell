@@ -14,17 +14,16 @@ public sealed class CtrlAltChordTests
     [InlineData(Key.D)]
     [InlineData(Key.N)]
     [InlineData(Key.Left)]
+    [InlineData(Key.OemTilde)]
     public void CtrlAltChordsOutsideTheChainStopBeforeIt(Key key)
     {
         Assert.False(CtrlAltChord.ReachesChain(ctrl: true, alt: true, key));
     }
 
-    [Theory]
-    [InlineData(Key.E)]
-    [InlineData(Key.OemTilde)]
-    public void ExportAndElevatedShellChordsReachTheChain(Key key)
+    [Fact]
+    public void TheExportChordReachesTheChain()
     {
-        Assert.True(CtrlAltChord.ReachesChain(ctrl: true, alt: true, key));
+        Assert.True(CtrlAltChord.ReachesChain(ctrl: true, alt: true, Key.E));
     }
 
     [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
@@ -35,14 +34,6 @@ public sealed class CtrlAltChordTests
         var hkl = LoadKeyboardLayout(klid, 0);
         Assert.NotEqual(System.IntPtr.Zero, hkl);
         return CtrlAltChord.ReachesChain(true, true, key, rightAlt, new LayoutKeyTextProbe(hkl).HasAltGr());
-    }
-
-    [Fact]
-    public void GermanAltGrOUmlautDoesNotStartElevation()
-    {
-        // The O-umlaut key is Key.OemTilde on German: left Ctrl+Alt+` elevates, AltGr+O-umlaut must not.
-        Assert.False(Reaches("00000407", Key.OemTilde, rightAlt: true));
-        Assert.True(Reaches("00000407", Key.OemTilde, rightAlt: false));
     }
 
     [Fact]
@@ -57,7 +48,6 @@ public sealed class CtrlAltChordTests
     public void UsRightCtrlAltEStillExports()
     {
         Assert.True(Reaches("00000409", Key.E, rightAlt: true));
-        Assert.True(Reaches("00000409", Key.OemTilde, rightAlt: true));
     }
 
     [Fact]

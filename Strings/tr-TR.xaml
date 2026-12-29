@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Dil  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Tema  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Dil</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
     <sys:String x:Key="Str_TT_AppSize">Uygulama boyutunu değiştirmek için logo üzerinde tekerleği kaydırın  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Uygulama boyutu %{0}</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">tema</sys:String>
@@ -1279,7 +1279,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Biçimlendirilmiş görünüm  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Ham XML görünümü  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Yeni belge, yönetici olarak kaydetmeyi yeniden dene  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Performans  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Performans  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Kapat  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Ayrıntıları kopyala  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Ada, yola veya kullanıcıya göre filtrele</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Str_Perf_Idle">boşta</sys:String>
     <!-- Depolama Çözümleyicisi -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Depolamayı çözümle</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Depolama Çözümleyicisi  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Depolama Çözümleyicisi  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Depolama Çözümleyicisi</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Depolama Çözümleyicisi</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Depolama Çözümleyicisi (yükseltilmiş tarama)</sys:String>

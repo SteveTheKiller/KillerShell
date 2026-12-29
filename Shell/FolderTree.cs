@@ -556,7 +556,7 @@ namespace KillerShell.Shell
                 Tile("search", 0xE721, "Str_Menu_SearchHere", "Str_Card_Search", "F3", TreeSearchHere_Click),
                 Tile("terminal", 0xE756, "Str_Menu_OpenTerminal", "Str_Card_Terminal", "F8", TreeTerminal_Click),
                 Tile("terminaladmin", 0xE7EF, "Str_Menu_OpenTerminalAdmin", null, "Ctrl+F8", TreeTerminalAdmin_Click),
-                Tile("analyze", 0xEDA2, "Str_Menu_AnalyzeStorage", null, "Shift+F4", TreeAnalyze_Click),
+                Tile("analyze", 0xEDA2, "Str_Menu_AnalyzeStorage", null, "Shift+F3", TreeAnalyze_Click),
                 // E8C8 (Copy, two documents), not E71B (Link, a chain).
                 Tile("copypath", 0xE8C8, "Str_Menu_CopyPath", "Str_Storage_CopyPath", "Ctrl+Shift+C", TreeCopyPath_Click),
                 Tile("fav", favorite ? 0xE735 : 0xE734, favorite ? "Str_Menu_RemoveFavorite" : "Str_Menu_AddFavorite", null, "Ctrl+D", TreeFavorite_Click),

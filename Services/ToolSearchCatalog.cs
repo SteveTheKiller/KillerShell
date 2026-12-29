@@ -59,7 +59,7 @@ namespace KillerShell.Services
 
             new("psadmin", Terminal, "Str_Term_PowerShellAdmin", "Str_Ks_ShellAdmin", "terminal admin elevated pwsh"),
             new("cmdadmin", Terminal, "Str_Term_CmdAdmin", "Str_Ks_ShellCmdAdmin", "terminal admin elevated cmd"),
-            new("psprofile", Terminal, "Str_Prof_Edit", "Str_Prof_Edit", "terminal startup script"),
+            new("psprofile", Terminal, "Str_Prof_Edit", "", "terminal startup script"),
             new("profiles", Terminal, "Str_Term_ManageProfiles", "", "terminal settings default shell"),
 
             new("newdoc", Editor, "Str_Rail_NewDoc", "", "text editor notepad txt write note blank file"),
@@ -77,8 +77,8 @@ namespace KillerShell.Services
             new("menubar", "View", "Str_Ks_MenuBar", "Str_Ks_MenuBar", "toolbar"),
             new("compact", "View", "Str_Ks_Compact", "Str_Ks_Compact", "full screen fullscreen hide title bar footer"),
             new("hidden", "View", "Str_Ks_ShowHidden", "Str_Ks_ShowHidden", "dotfiles"),
-            new("theme", "View", "Str_Ks_Theme", "Str_Ks_Theme", "dark mode light mode appearance colors"),
-            new("language", "View", "Str_Ks_Language", "Str_Ks_Language", "translation"),
+            new("theme", "View", "Str_Ks_Theme", "", "dark mode light mode appearance colors"),
+            new("language", "View", "Str_Ks_Language", "", "translation"),
             new("exporthtml", "File", "Str_Ks_ExportHtml", "Str_Ks_ExportHtml", "save report"),
             new("exportcsv", "File", "Str_Ks_ExportCsv", "Str_Ks_ExportCsv", "save spreadsheet excel"),
             new("invert", "File", "Str_Menu_InvertSelection", "", "select the other files opposite reverse selection"),

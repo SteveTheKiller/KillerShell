@@ -1,8 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <sys:String x:Key="Str_TT_Language">Jezik  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Tema  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Jezik</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
     <sys:String x:Key="Str_TT_AppSize">Zavrtite kolešček nad logotipom za spremembo velikosti aplikacije  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Velikost aplikacije {0}%</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">tema</sys:String>
@@ -1104,7 +1104,7 @@
     <sys:String x:Key="Str_Evt_DetailsId">ID dogodka</sys:String>
     <sys:String x:Key="Str_Evt_DetailsCategory">Kategorija opravila</sys:String>
     <sys:String x:Key="Str_Evt_DetailsMessage">Sporočilo</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Učinkovitost delovanja  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Učinkovitost delovanja  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Učinkovitost delovanja</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Branje podatkov o strojni opremi...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Podatkov o strojni opremi ni bilo mogoče prebrati: {0}</sys:String>
@@ -1245,7 +1245,7 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Btn_Uninstall">Odstrani</sys:String>
     <sys:String x:Key="Str_Perf_MbFree">Prosto: {0} MB</sys:String>
     <sys:String x:Key="Str_Perf_Idle">mirovanje</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Analizator shrambe  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analizator shrambe  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analizator shrambe</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analizator shrambe</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analizator shrambe (pregled s skrbniškimi pravicami)</sys:String>

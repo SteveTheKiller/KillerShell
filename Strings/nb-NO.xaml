@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Språk  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Tema  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Språk</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">Rull over ordmerket for å endre størrelsen på appen  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Appstørrelse {0} %</sys:String>
@@ -1221,7 +1221,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Melding</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Ytelse  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Ytelse  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Ytelse</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Leser maskinvareinformasjon...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Kunne ikke lese maskinvareinformasjon - {0}</sys:String>
@@ -1358,7 +1358,7 @@
     <sys:String x:Key="Str_Perf_Idle">inaktiv</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Lagringsanalyse  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Lagringsanalyse  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Lagringsanalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Lagringsanalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Lagringsanalyse (skanning med utvidede rettigheter)</sys:String>

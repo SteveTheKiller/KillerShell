@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">שפה  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">ערכת נושא  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">שפה</sys:String>
+    <sys:String x:Key="Str_TT_Theme">ערכת נושא</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">גלילה מעל סימן השם משנה את גודל היישום  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">גודל היישום {0}%</sys:String>
@@ -1222,7 +1222,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">הודעה</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">ביצועים  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">ביצועים  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">ביצועים</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">קורא נתוני חומרה...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">לא ניתן היה לקרוא נתוני חומרה: {0}</sys:String>
@@ -1359,7 +1359,7 @@
     <sys:String x:Key="Str_Perf_Idle">במנוחה</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">מנתח האחסון  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">מנתח האחסון  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">מנתח האחסון</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">מנתח האחסון</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">מנתח האחסון (סריקה בהרשאות מוגברות)</sys:String>

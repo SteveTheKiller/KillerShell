@@ -983,13 +983,11 @@ namespace KillerShell.Shell
             // Ctrl+D and the rest for its selected node rather than for the listing's selection.
             if (HandleCommandKey(e, ctrl, shift, alt)) return;
 
-            // The only Ctrl+Alt chords below are Ctrl+Alt+E (HTML export, with Shift CSV) and
-            // Ctrl+Alt+` (elevated shell); the pane layout chords were taken just above. Any
-            // other Ctrl+Alt key must not fall into a plain Ctrl+letter branch, because the
-            // chain's Ctrl tests do not look at Alt.
+            // The only Ctrl+Alt chord below is Ctrl+Alt+E (HTML export, with Shift CSV); the pane
+            // chords were taken just above. Any other Ctrl+Alt key must not fall into a plain
+            // Ctrl+letter branch, because the chain's Ctrl tests do not look at Alt.
             // With the right Alt key down on a layout that has an AltGr layer, Ctrl+Alt is that
-            // layer even for a key it leaves empty, so AltGr+O-umlaut (German's Ctrl+Alt+` key)
-            // cannot elevate and AltGr+E cannot export.
+            // layer even for a key it leaves empty, so AltGr+E cannot export.
             bool rightAltDown = ctrl && alt && System.Windows.Input.Keyboard.IsKeyDown(System.Windows.Input.Key.RightAlt);
             if (!CtrlAltChord.ReachesChain(ctrl, alt,
                     e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key,
@@ -1091,14 +1089,8 @@ namespace KillerShell.Shell
             else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.OemComma)
             {
                 // Ctrl+comma: App Settings (AppSettings.cs), the settings key nearly every program
-                // uses. It used to edit $PROFILE, which moved to Ctrl+Alt+comma below.
+                // uses.
                 ShowAppSettings();
-                e.Handled = true;
-            }
-            else if (ctrl && !shift && alt && e.Key == System.Windows.Input.Key.OemComma)
-            {
-                // Ctrl+Alt+comma: edit the preferred PowerShell host's $PROFILE (ProfileMenu.cs).
-                EditPreferredProfile();
                 e.Handled = true;
             }
             else if (e.Key == System.Windows.Input.Key.G && ctrl && !shift && !alt && _active.Editor != null)
@@ -1157,17 +1149,17 @@ namespace KillerShell.Shell
                 CloseActiveTab_Click(this, new RoutedEventArgs());
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F4 && shift && !ctrl && !alt)
+            else if (e.Key == System.Windows.Input.Key.F3 && shift && !ctrl && !alt)
             {
-                // Shift+F4: the Storage Analyzer tab, singleton same as the rail icon. With a
-                // folder chosen in the list or the tree it has already been analyzed and this is
-                // not reached (KeyCommands.cs).
+                // Shift+F3: the Storage Analyzer tab, singleton same as the rail icon. F3 searches a
+                // folder and this shows what fills it. With a folder chosen in the list or the tree it
+                // has already been analyzed and this is not reached (KeyCommands.cs).
                 OpenStorageAnalyzer();   // StorageTabs.cs
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F4 && ctrl && shift && !alt)
+            else if (e.Key == System.Windows.Input.Key.F3 && ctrl && shift && !alt)
             {
-                // Ctrl+Shift+F4: the same Storage Analyzer, elevated - an elevated scan sees the
+                // Ctrl+Shift+F3: the same Storage Analyzer, elevated - an elevated scan sees the
                 // folders an ordinary token gets Access Denied on. Same relaunch shape as
                 // Ctrl+F9 for Processes ("--storage" flag, runas verb, reuse of an existing
                 // elevated window - Elevation.cs RelaunchElevatedStorage).
@@ -1178,8 +1170,7 @@ namespace KillerShell.Shell
             {
                 // Plain F9: the Processes tab, singleton same as the rail icon
                 // (OpenTaskManager, ProcessTabs.cs). F9 took over from F11 -
-                // export moved off F9 onto Ctrl+Alt+E below to make room for this. F11 itself went
-                // to the Performance tab below rather than staying unbound.
+                // export moved off F9 to make room for this. Shift+F9 is its sibling, Performance.
                 OpenTaskManager();   // ProcessTabs.cs
                 e.Handled = true;
             }
@@ -1200,9 +1191,9 @@ namespace KillerShell.Shell
                 ToggleCompactMode();   // CompactMode.cs
                 e.Handled = true;
             }
-            else if (e.Key == System.Windows.Input.Key.F11 && shift && !ctrl && !alt)
+            else if (e.Key == System.Windows.Input.Key.F9 && shift && !ctrl && !alt)
             {
-                // Shift+F11: the Performance Monitor tab, singleton same as the rail icon
+                // Shift+F9: the Performance Monitor tab, singleton same as the rail icon
                 // (OpenPerformanceMonitor, PerformanceTabs.cs). No elevated key - unlike Processes and
                 // Event Viewer, Performance needs no elevated variant: every counter it reads
                 // (CPU/RAM/network/disk via PerformanceCounter, the one-time hardware inventory
@@ -1297,7 +1288,7 @@ namespace KillerShell.Shell
             else if (e.Key == System.Windows.Input.Key.F11 && ctrl && !shift && !alt)
             {
                 // Ctrl+F11: the Registry Editor tab, elevated - there is no unelevated variant for
-                // this one; bare F11 is compact mode and Shift+F11 the Performance tab (above).
+                // this one; bare F11 is compact mode (above).
                 // Relaunches KillerShell through UAC and lands directly on a fresh Registry
                 // Editor tab, the same "--registry" flag an unelevated tear-out already uses to
                 // reopen the tab in a new window (TabTearOut.cs ApplyStartupTearOut), just
@@ -1375,7 +1366,7 @@ namespace KillerShell.Shell
                 else if (!alt) NewTab_Click(this, new RoutedEventArgs());
                 e.Handled = true;
             }
-            else if (ctrl && !alt && e.Key == System.Windows.Input.Key.W)
+            else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.W)
             {
                 CloseActiveTab_Click(this, new RoutedEventArgs());
                 e.Handled = true;
@@ -1461,18 +1452,9 @@ namespace KillerShell.Shell
             }
             // Ctrl+` is the chord VS Code and Windows Terminal both use for "open a terminal
             // here", so a hand trained on either arrives expecting it. Kept as an alias for F8.
-            else if (ctrl && !alt && e.Key == System.Windows.Input.Key.OemTilde)
+            else if (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.OemTilde)
             {
-                OpenShell(shift ? Terminal.TerminalProfile.Cmd()
-                                : Terminal.TerminalProfileStore.Default());
-                e.Handled = true;
-            }
-            else if (ctrl && alt && e.Key == System.Windows.Input.Key.OemTilde)
-            {
-                // Ctrl+Alt+` asks for the elevated one, which relaunches us through UAC
-                // (Elevation.cs) rather than opening a tab here.
-                OpenShell(shift ? Terminal.TerminalProfile.Cmd(elevated: true)
-                                : Terminal.TerminalProfile.PowerShell(elevated: true));
+                OpenShell(Terminal.TerminalProfileStore.Default());
                 e.Handled = true;
             }
             // ── Results context-menu commands (ResultsMenu.cs) ───

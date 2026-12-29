@@ -21,7 +21,7 @@ namespace KillerShell.Tests.Terminal;
 public sealed class TabPlacementTests
 {
     [Fact]
-    public Task PlacementWorksFromShortcutsAndEveryTabSurfaceAndSurvivesRestart()
+    public Task PlacementWorksFromEveryTabSurfaceAndSurvivesRestart()
         => RuntimeComponentProcess.Run(nameof(TabPlacementScenario));
 
     [Fact]
@@ -41,7 +41,7 @@ public static class DetailsTabJoinScenario
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         ShellWindowFixture.PumpUntil(() => pane.TabStrip.Items.Count == 2 && pane.Active.IsBrowsing);
         pane.ResultsList.Focus();
-        Assert.True(PaneKeyboardScenario.Raise(pane.ResultsList, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift).Handled);
+        window.SetTabPlacement(true);
         Assert.True(window.TabsAtBottom);
         for (int i = 0; i < 3 && !(pane.DetailsPaneOpen && !pane.DetailsPaneOnRight); i++)
             window.DetailsPaneToggle_Click(pane);
@@ -111,8 +111,7 @@ public static class TabPlacementScenario
             Assert.True(stripRight <= overflowLeft + 1,
                 "The tab strip must leave room for both the New Tab and overflow buttons.");
             AssertPlacement(window, bottom: false);
-            Assert.True(PaneKeyboardScenario.Raise(window, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift).Handled,
-                "Alt+Shift+Down must move the tabs to the bottom.");
+            window.SetTabPlacement(true);
             AssertPlacement(window, bottom: true);
 
             var active = MenuBarTabBlendScenario.TabBorder(left, left.Active);
@@ -123,13 +122,12 @@ public static class TabPlacementScenario
                 Choose(window, target, "Str_Layout_TabsBottom");
                 AssertPlacement(window, bottom: true);
             }
-            Assert.True(PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift).Handled,
-                "Alt+Shift+Up must move the tabs to the top.");
+            window.SetTabPlacement(false);
             AssertPlacement(window, bottom: false);
             foreach (var theme in new[] { Theme.Sepulchre, Theme.SE98 })
             {
                 ThemeManager.Apply(theme);
-                PaneKeyboardScenario.Raise(window, Key.Down, ModifierKeys.Alt | ModifierKeys.Shift);
+                window.SetTabPlacement(true);
                 AssertPlacement(window, bottom: true);
                 Assert.Equal(0, left.ResultsPane.Margin.Top);
                 Assert.True(left.ResultsPane.Margin.Bottom < 0, $"{theme}: the pane must tuck under bottom tabs.");
@@ -164,7 +162,7 @@ public static class TabPlacementScenario
             Close(window);
             window = Open();
             AssertPlacement(window, bottom: true);
-            PaneKeyboardScenario.Raise(window, Key.Up, ModifierKeys.Alt | ModifierKeys.Shift);
+            window.SetTabPlacement(false);
             AssertPlacement(window, bottom: false);
         }
         finally

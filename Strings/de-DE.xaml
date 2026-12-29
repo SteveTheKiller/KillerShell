@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Sprache  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Design  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Sprache</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Design</sys:String>
     <sys:String x:Key="Str_TT_AppSize">Mit dem Mausrad über dem Schriftzug die App-Größe ändern  (Strg+Umschalt +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">App-Größe {0} %</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">Design</sys:String>
@@ -1279,7 +1279,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Formatiert anzeigen  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Rohes XML anzeigen  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Neues Dokument, erhöhter Speicherversuch  (Strg+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Leistung  (Umschalt+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Leistung  (Umschalt+F9)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Schließen  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Details kopieren  (Strg+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Nach Name, Pfad oder Benutzer filtern</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Str_Perf_Idle">Leerlauf</sys:String>
     <!-- Speicheranalyse -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Speicher analysieren</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Speicheranalyse  (Umschalt+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Speicheranalyse  (Umschalt+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Speicheranalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Speicheranalyse</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Speicheranalyse (erhöhter Scan)</sys:String>

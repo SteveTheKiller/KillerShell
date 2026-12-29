@@ -233,7 +233,7 @@ public static class TabCardScenario
         Assert.Equal(new[] { "newtab", "otherpane", "newwindow", "close", "tabstop", "tabsbottom" },
             KillerShell.Controls.CardMenus.Buttons(card).Select(b => b.CommandParameter as string).ToArray());
         Assert.False(KillerShell.Controls.CardMenus.TileButton(card, "otherpane")!.IsEnabled);
-        Assert.Equal("Alt+Shift+Down", AutomationProperties.GetAcceleratorKey(KillerShell.Controls.CardMenus.TileButton(card, "tabsbottom")!));
+        Assert.Equal("", AutomationProperties.GetAcceleratorKey(KillerShell.Controls.CardMenus.TileButton(card, "tabsbottom")!));
 
         // Two panes: Next pane lights up and moves the tab across.
         window.SplitPane();

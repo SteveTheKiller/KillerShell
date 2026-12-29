@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">زبان  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">زمینه  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">زبان</sys:String>
+    <sys:String x:Key="Str_TT_Theme">زمینه</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">برای تغییر اندازه برنامه، چرخ ماوس را روی نام برنامه بچرخانید  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">اندازه برنامه {0}%</sys:String>
@@ -1222,7 +1222,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">پیام</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">کارایی  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">کارایی  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">کارایی</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">در حال خواندن اطلاعات سخت‌افزار...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">خواندن اطلاعات سخت‌افزار ممکن نشد: {0}</sys:String>
@@ -1359,7 +1359,7 @@
     <sys:String x:Key="Str_Perf_Idle">بیکار</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">تحلیلگر فضای ذخیره‌سازی  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">تحلیلگر فضای ذخیره‌سازی  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">تحلیلگر فضای ذخیره‌سازی</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">تحلیلگر فضای ذخیره‌سازی</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">تحلیلگر فضای ذخیره‌سازی (اسکن با دسترسی مدیر)</sys:String>

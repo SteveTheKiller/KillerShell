@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">اللغة  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">السمة  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">اللغة</sys:String>
+    <sys:String x:Key="Str_TT_Theme">السمة</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">مرّر فوق الشعار لتغيير حجم التطبيق  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">حجم التطبيق {0}%</sys:String>
@@ -1222,7 +1222,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">الرسالة</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">الأداء  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">الأداء  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">الأداء</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">جارٍ قراءة معلومات الأجهزة...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">تعذّرت قراءة معلومات الأجهزة: {0}</sys:String>
@@ -1359,7 +1359,7 @@
     <sys:String x:Key="Str_Perf_Idle">خامل</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">محلل التخزين  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">محلل التخزين  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">محلل التخزين</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">محلل التخزين</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">محلل التخزين (فحص بصلاحيات مرتفعة)</sys:String>

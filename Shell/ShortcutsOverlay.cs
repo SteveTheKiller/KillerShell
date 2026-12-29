@@ -141,16 +141,15 @@ namespace KillerShell.Shell
             // Shells open as tabs in the focused pane, so they are grouped with tabs rather
             // than given a category of their own - one more heading for four rows would cost
             // a Str_Ks_Cat key in ten locale files to say the same thing.
-            // Ctrl+` and Ctrl+Alt+` are real aliases in the handler (MainWindow.xaml.cs), kept
+            // Ctrl+` is a real alias in the handler (MainWindow.xaml.cs), kept
             // because VS Code and Windows Terminal both train that chord. Listed on the same row
-            // rather than their own, the way Ctrl+L / Alt+D already is - a second row would need
+            // rather than its own, the way Ctrl+L / Alt+D already is - a second row would need
             // a second locale key to say the same sentence twice - and carried onto the board by
             // the empty-Keys alias row underneath.
             new(KsScope.Global, "Tabs",   "F8 / Ctrl+`",    "Str_Ks_Shell",        KbLayer.Base, "F8"),
             new(KsScope.Global, "Tabs",   "",               "Str_Ks_Shell",        KbLayer.Ctrl, "Grave"),
             new(KsScope.Global, "Tabs",   "Shift+F8",       "Str_Ks_ShellCmd",     KbLayer.Shift, "F8"),
-            new(KsScope.Global, "Tabs",   "Ctrl+F8 / Ctrl+Alt+`", "Str_Ks_ShellAdmin", KbLayer.Ctrl, "F8"),
-            new(KsScope.Global, "Tabs",   "",               "Str_Ks_ShellAdmin", KbLayer.CtrlAlt, "Grave"),
+            new(KsScope.Global, "Tabs",   "Ctrl+F8",        "Str_Ks_ShellAdmin",   KbLayer.Ctrl, "F8"),
             // Ctrl+Shift+F8 is the elevated CMD. The handler has always had it (F8 with ctrl for
             // admin and shift for CMD) and the map has always lit it; only the LIST was missing
             // it, which is exactly the drift one table removes.
@@ -163,21 +162,20 @@ namespace KillerShell.Shell
             new(KsScope.Global, "Tabs",   "F9",             "Str_Ks_TaskManager",      KbLayer.Base, "F9"),
             new(KsScope.Global, "Tabs",   "Ctrl+F9",        "Str_Ks_TaskManagerAdmin", KbLayer.Ctrl, "F9"),
 
-            // A key Windows uses everywhere means the same thing here. The tool that would have had
-            // it takes it with Shift, and with Ctrl+Shift as administrator.
+            // On a tool key, Shift opens the sibling tool and Ctrl opens it as administrator.
             //
-            // Shift+F11: the Performance Monitor tab, singleton same as the rail icon
+            // Shift+F9: the Performance Monitor tab, singleton same as the rail icon
             // (PerformanceRailBtn in MainWindow.xaml, OpenPerformanceMonitor in
             // PerformanceTabs.cs). No elevated row - unlike Processes/Event Viewer, every counter
             // it reads is available to an ordinary user account (PerformanceTabs.cs has the full
             // reasoning).
-            new(KsScope.Global, "Tabs",   "Shift+F11",      "Str_Ks_Performance",  KbLayer.Shift, "F11"),
+            new(KsScope.Global, "Tabs",   "Shift+F9",       "Str_Ks_Performance",  KbLayer.Shift, "F9"),
 
-            // Shift+F4: the Storage Analyzer tab, singleton same as the rail icon (StorageRailBtn
+            // Shift+F3: the Storage Analyzer tab, singleton same as the rail icon (StorageRailBtn
             // in MainWindow.xaml, OpenStorageAnalyzer in StorageTabs.cs). The elevated scan sees
             // folders an ordinary token cannot open (Elevation.cs RelaunchElevatedStorage).
-            new(KsScope.Global, "Tabs",   "Shift+F4",       "Str_Ks_Storage",      KbLayer.Shift, "F4"),
-            new(KsScope.Global, "Tabs",   "Ctrl+Shift+F4",  "Str_Ks_StorageAdmin", KbLayer.CtrlShift, "F4"),
+            new(KsScope.Global, "Tabs",   "Shift+F3",       "Str_Ks_Storage",      KbLayer.Shift, "F3"),
+            new(KsScope.Global, "Tabs",   "Ctrl+Shift+F3",  "Str_Ks_StorageAdmin", KbLayer.CtrlShift, "F3"),
 
             // Ctrl+F12 ONLY - no bare-F-key row, unlike F9/Ctrl+F9 above, because there is no
             // unelevated way in: bare F12 is locked family-wide to the About card, and the
@@ -213,8 +211,6 @@ namespace KillerShell.Shell
             // KillerPDF, KillerNotes and KillerScan already use.
             new(KsScope.Global, "View",   "Alt+B",          "Str_Ks_Sidebar",      KbLayer.Alt, "B"),
             new(KsScope.Global, "View",   "Alt+Shift+Left / Right", "Str_Ks_TreeSide", KbLayer.AltShift, "Left", "Right"),
-            new(KsScope.Global, "Tabs",   "Alt+Shift+Up", "Str_Layout_TabsTop", KbLayer.AltShift, "Up"),
-            new(KsScope.Global, "Tabs",   "Alt+Shift+Down", "Str_Layout_TabsBottom", KbLayer.AltShift, "Down"),
             new(KsScope.Global, "View",   "Alt+H",          "Str_Ks_TreeHidden",   KbLayer.Alt, "H"),
             new(KsScope.Global, "View",   "Ctrl+Shift +/- / 0", "Str_Ks_AppSize",  KbLayer.CtrlShift, "Equals", "Minus", "D0"),
             // Mouse gestures every window takes (Controls/AltDrag.cs). No keycap: Alt only holds
@@ -222,18 +218,14 @@ namespace KillerShell.Shell
             // nothing by itself.
             new(KsScope.Global, "View",   "Alt+drag",       "Str_Ks_AltDragMove",  KbLayer.Alt),
             new(KsScope.Global, "View",   "Alt+right-drag", "Str_Ks_AltDragResize", KbLayer.Alt),
-            new(KsScope.Global, "View",   "Alt+T",          "Str_Ks_Theme",        KbLayer.Alt, "T"),
+            // Theme, language, where the tabs sit and the PowerShell profile are chosen once, so they are in the menus and
+            // in Search Tools and have no key.
             new(KsScope.Global, "View",   "Alt+Shift+G",    "Str_Ks_FilmGrain",    KbLayer.AltShift, "G"),
-            new(KsScope.Global, "View",   "Alt+L",          "Str_Ks_Language",     KbLayer.Alt, "L"),
 
             new(KsScope.Global, "File",   "Ctrl+Alt+E",       "Str_Ks_ExportHtml", KbLayer.CtrlAlt, "E"),
             new(KsScope.Global, "File",   "Ctrl+Alt+Shift+E", "Str_Ks_ExportCsv",  KbLayer.CtrlAltShift, "E"),
             // Ctrl+comma opens Settings (AppSettings.cs), the settings key every app shares.
-            // Ctrl+Alt+comma edits the preferred PowerShell host's $PROFILE (ProfileMenu.cs). Both
-            // are the window's even from inside a shell, which is why they sit here rather than
-            // under Terminal.
             new(KsScope.Global, "File",   "Ctrl+,",         "Str_Sys_Settings",    KbLayer.Ctrl, "Comma"),
-            new(KsScope.Global, "File",   "Ctrl+Alt+,",     "Str_Prof_Edit",       KbLayer.CtrlAlt, "Comma"),
 
             new(KsScope.Global, "Edit",   "Esc",            "Str_Ks_Esc",          KbLayer.Base, "Esc"),
 
@@ -262,7 +254,7 @@ namespace KillerShell.Shell
             new(KsScope.Files, "File",   "Ctrl+D",          "Str_Menu_AddFavorite", KbLayer.Ctrl, "D"),
             new(KsScope.Files, "File",   "Alt+Enter",       "Str_Menu_Properties", KbLayer.Alt, "Enter"),
             new(KsScope.Files, "File",   "Shift+F10",       "Str_Menu_ShellMenu",  KbLayer.Shift, "F10"),
-            new(KsScope.Files, "File",   "Shift+F4",        "Str_Menu_AnalyzeStorage", KbLayer.Shift, "F4"),
+            new(KsScope.Files, "File",   "Shift+F3",        "Str_Menu_AnalyzeStorage", KbLayer.Shift, "F3"),
             // The folder tree takes the same keys for its selected node while it has focus, plus
             // Ctrl+Enter, which only its menu offers (KeyCommands.cs HandleTreeKey).
             new(KsScope.Files, "File",   "Ctrl+Enter",      "Str_Menu_OpenInNewTab", KbLayer.Ctrl, "Enter"),

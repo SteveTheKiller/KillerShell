@@ -127,7 +127,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>
-        /// Ctrl+Shift+F4: relaunch elevated with the Storage Analyzer tab already open, so a scan
+        /// Ctrl+Shift+F3: relaunch elevated with the Storage Analyzer tab already open, so a scan
         /// can read the folders an ordinary token gets Access Denied on. Same shape as
         /// RelaunchElevatedProcesses above - nothing to carry across but the "--storage" flag,
         /// the same one an unelevated tear-out hands a fresh window (TabTearOut.cs

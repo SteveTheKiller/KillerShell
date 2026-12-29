@@ -8,7 +8,7 @@ namespace KillerShell.Shell
     public static class CtrlAltChord
     {
         public static bool ReachesChain(bool ctrl, bool alt, Key key)
-            => !(ctrl && alt) || key == Key.E || key == Key.OemTilde;
+            => !(ctrl && alt) || key == Key.E;
 
         /// <summary>
         /// Whether Ctrl+Alt can be a pane layout chord (Ctrl+Alt+arrows and 0) at all. With the
@@ -22,8 +22,7 @@ namespace KillerShell.Shell
         /// <summary>
         /// As above, plus the AltGr rule: with the right Alt key down on a layout that has an AltGr
         /// layer at all, Ctrl+Alt is that layer and never a chord, even for a key the layer leaves
-        /// empty (AltGr+O-umlaut on German is the same physical key as Ctrl+Alt+`, and AltGr+E must
-        /// not export on a layout that types nothing there). A layout with no AltGr layer, US
+        /// empty (AltGr+E must not export on a layout that types nothing there). A layout with no AltGr layer, US
         /// included, keeps its right Ctrl+Alt chords.
         /// </summary>
         public static bool ReachesChain(bool ctrl, bool alt, Key key, bool rightAltDown, bool layoutHasAltGr)

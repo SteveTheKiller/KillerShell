@@ -13,7 +13,7 @@ using KillerFamily.Accessibility;
 //
 //   rail button, right-click     the terminal rail card's profile tile (TerminalProfiles.cs)
 //   inside a shell, right-click  the terminal's own menu (Terminal/TerminalMenu.cs)
-//   Ctrl+Alt+comma               from anywhere in the window (plain Ctrl+comma is App Settings)
+//   Search Tools                 from anywhere in the window (Services/ToolSearchCatalog.cs)
 //
 // The rows are built from the hosts actually INSTALLED rather than being a fixed pair. On a
 // machine with no PowerShell 7 a "PowerShell 7" row would either open the wrong file or do

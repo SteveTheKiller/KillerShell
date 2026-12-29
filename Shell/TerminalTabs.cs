@@ -441,9 +441,11 @@ namespace KillerShell.Shell
             // Window and overlay level, no modifier needed.
             if (key == System.Windows.Input.Key.F1) return true;    // shortcuts card
             if (key == System.Windows.Input.Key.F6 && !ctrl && !alt) return true;   // next pane, or Shift for the previous one
-            // Ctrl+F4 closes the tab as Ctrl+W does, and Shift+F4 and Ctrl+Shift+F4 open Storage.
-            // Bare F4 is left to the program in the tab, which has no address box to drop.
-            if (key == System.Windows.Input.Key.F4 && (ctrl || shift)) return true;
+            // Ctrl+F4 closes the tab as Ctrl+W does. Bare F4 is left to the program in the tab, which
+            // has no address box to drop.
+            if (key == System.Windows.Input.Key.F4 && ctrl && !shift) return true;
+            // Shift+F3 and Ctrl+Shift+F3 open Storage. Bare F3 is the program's own.
+            if (key == System.Windows.Input.Key.F3 && shift) return true;
             // F10 arrives as Key.System with the real key in SystemKey (see IsF10 in MenuBar.cs),
             // which the unwrap above has already resolved. Both bare F10 (the menu bar) and
             // Shift+F10 (the shell context menu) are the window's.
@@ -456,8 +458,8 @@ namespace KillerShell.Shell
             // the feature it opens is worse than a missing history binding. Ctrl+r and prefix
             // plus Up still search history; nothing else opens a shell.
             if (key == System.Windows.Input.Key.F8) return true;
-            if (key == System.Windows.Input.Key.F9) return true;    // Processes tab, plain or Ctrl for elevated
-            if (key == System.Windows.Input.Key.F11) return true;   // compact mode, Shift for Performance, or Ctrl for the registry
+            if (key == System.Windows.Input.Key.F9) return true;    // Processes tab, Ctrl for elevated, or Shift for Performance
+            if (key == System.Windows.Input.Key.F11) return true;   // compact mode, or Ctrl for the registry
             if (key == System.Windows.Input.Key.F12) return true;   // about card, or Ctrl for Event Viewer
 
             if (alt) return true;      // Alt chords are the app's: bookmarks, menus, Alt+F4
@@ -467,10 +469,10 @@ namespace KillerShell.Shell
             return key switch
             {
                 // cycle tabs
-                System.Windows.Input.Key.Tab or System.Windows.Input.Key.W or System.Windows.Input.Key.T or System.Windows.Input.Key.OemTilde => true,
+                System.Windows.Input.Key.Tab or System.Windows.Input.Key.T => true,
+                System.Windows.Input.Key.W or System.Windows.Input.Key.OemTilde => !shift,
                 // Ctrl+comma opens App Settings (AppSettings.cs). The window's, even from inside a
                 // shell, as in every app that has a settings key; PSReadLine does not bind it.
-                // Ctrl+Alt+comma, which edits $PROFILE, is already the window's as an Alt chord.
                 System.Windows.Input.Key.OemComma => !shift,
                 // Ctrl+PageUp/Down is not a window chord: the window has no handler for it, so it
                 // falls through to the shell with the other unlisted Ctrl keys.

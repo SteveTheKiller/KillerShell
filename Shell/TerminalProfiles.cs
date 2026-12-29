@@ -49,7 +49,7 @@ namespace KillerShell.Shell
             // The two profile tiles share a row of their own.
             var profiles = new[]
             {
-                Controls.CardMenus.LiveFlyout(card, "profile", "", Loc("Str_Prof_Edit"), "Ctrl+Alt+,", BuildProfileMenu),
+                Controls.CardMenus.LiveFlyout(card, "profile", "", Loc("Str_Prof_Edit"), null, BuildProfileMenu),
                 Controls.CardMenus.Tile("manage", 0xE713, "Str_Term_ManageProfiles", "Str_Term_Profiles", null,
                     () => Dispatcher.BeginInvoke(new System.Action(() => ManageTerminalProfiles_Click(this, new RoutedEventArgs())))),
             };

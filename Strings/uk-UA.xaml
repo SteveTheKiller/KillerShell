@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Мова  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Тема  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Мова</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Тема</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">Прокрутіть коліщатко над назвою, щоб змінити розмір застосунку  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Розмір застосунку {0}%</sys:String>
@@ -1221,7 +1221,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Повідомлення</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Продуктивність  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Продуктивність  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Продуктивність</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Читання відомостей про обладнання...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Не вдалося прочитати відомості про обладнання - {0}</sys:String>
@@ -1358,7 +1358,7 @@
     <sys:String x:Key="Str_Perf_Idle">простій</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Аналізатор сховища  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Аналізатор сховища  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Аналізатор сховища</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Аналізатор сховища</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Аналізатор сховища (сканування з підвищеними правами)</sys:String>

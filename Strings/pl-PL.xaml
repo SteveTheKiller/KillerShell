@@ -1,8 +1,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:sys="clr-namespace:System;assembly=mscorlib">
-    <sys:String x:Key="Str_TT_Language">Język  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Motyw  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Język</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Motyw</sys:String>
     <sys:String x:Key="Str_Btn_Search">SZUKAJ</sys:String>
     <sys:String x:Key="Str_Btn_Stop">ZATRZYMAJ</sys:String>
     <sys:String x:Key="Str_Btn_Clear">WYCZYŚĆ</sys:String>
@@ -1209,7 +1209,7 @@
   <sys:String x:Key="Str_Evt_DetailsId">Identyfikator zdarzenia</sys:String>
   <sys:String x:Key="Str_Evt_DetailsCategory">Kategoria zadania</sys:String>
   <sys:String x:Key="Str_Evt_DetailsMessage">Komunikat</sys:String>
-  <sys:String x:Key="Str_TT_Performance">Wydajność  (Shift+F11)</sys:String>
+  <sys:String x:Key="Str_TT_Performance">Wydajność  (Shift+F9)</sys:String>
   <sys:String x:Key="Str_TabTitle_Performance">Wydajność</sys:String>
   <sys:String x:Key="Str_Perf_Gathering">Odczytywanie informacji o sprzęcie...</sys:String>
   <sys:String x:Key="Str_Perf_GatherFailed">Nie udało się odczytać informacji o sprzęcie - {0}</sys:String>
@@ -1240,7 +1240,7 @@
   <sys:String x:Key="Str_Perf_Cores">Rdzenie</sys:String>
   <sys:String x:Key="Str_Perf_LogicalProcessors">Procesory logiczne</sys:String>
   <sys:String x:Key="Str_Perf_BaseSpeed">Szybkość bazowa</sys:String>
-  <sys:String x:Key="Str_TT_Storage">Analizator miejsca  (Shift+F4)</sys:String>
+  <sys:String x:Key="Str_TT_Storage">Analizator miejsca  (Shift+F3)</sys:String>
   <sys:String x:Key="Str_TabTitle_Storage">Analizator miejsca</sys:String>
   <sys:String x:Key="Str_Rail_StorageOpen">Analizator miejsca</sys:String>
   <sys:String x:Key="Str_Rail_StorageAdmin">Analizator miejsca (skan z podwyższonymi uprawnieniami)</sys:String>

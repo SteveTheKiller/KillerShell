@@ -37,6 +37,23 @@ public sealed class KeyMapTests
         }
         Assert.Empty(wrong);
     }
+
+    [Fact]
+    public Task ToolsSitBesideTheKeyTheyBelongTo() => RuntimeComponentProcess.Run(nameof(ToolKeysScenario), 120000);
+
+    [Fact]
+    public void TooltipsNameTheToolKeysInEveryLanguage()
+    {
+        var wrong = new List<string>();
+        foreach (var (language, words) in KeyTexts.Languages())
+        {
+            foreach (var (label, end) in new[] { ("Str_TT_Performance", "+F9)"), ("Str_TT_Storage", "+F3)") })
+                if (!words[label].EndsWith(end)) wrong.Add(language + ": " + words[label]);
+            foreach (string label in new[] { "Str_TT_Theme", "Str_TT_Language" })
+                if (words[label].Contains("(") || words[label] != words[label].Trim()) wrong.Add(language + ": " + words[label]);
+        }
+        Assert.Empty(wrong);
+    }
 }
 
 /// <summary>The words of every language, read from the files.</summary>
@@ -111,6 +128,55 @@ internal sealed class KeyPresses(MainWindow window)
         public override bool IsDisposed => false;
         protected override CompositionTarget? GetCompositionTargetCore() => null;
     }
+}
+
+public static class ToolKeysScenario
+{
+    // The list comes first: with an old key still in place, pressing it here could ask for an administrator.
+    public static void Run()
+    {
+        using var shell = new RailWindow([]);
+        var keys = new KeyPresses(shell.Window);
+        var pane = shell.Window.Pane;
+
+        foreach (var (label, listed) in new[]
+                 {
+                     ("Str_Ks_Performance", "Global Shift+F9"), ("Str_Ks_Storage", "Global Shift+F3"), ("Str_Ks_StorageAdmin", "Global Ctrl+Shift+F3"),
+                     ("Str_Menu_AnalyzeStorage", "Files Shift+F3"), ("Str_Ks_ShellAdmin", "Global Ctrl+F8"),
+                 })
+            Assert.Equal([listed], KeyPresses.Listed(label));
+        // Looks and files you choose once are in the menus, without a key.
+        foreach (string menuOnly in new[] { "Str_Ks_Theme", "Str_Ks_Language", "Str_Layout_TabsTop", "Str_Layout_TabsBottom", "Str_Prof_Edit" })
+            Assert.Empty(KeyPresses.Listed(menuOnly));
+
+        var card = new System.Windows.Controls.ContextMenu();
+        shell.Window.FillSystemToolsCard(card, admin: false);
+        Assert.Equal("Shift+F9", Shown(card, "performance"));
+        Assert.Equal("Shift+F3", Shown(card, "storage"));
+        shell.Window.FillSystemToolsCard(card, admin: true);
+        Assert.Equal("Ctrl+Shift+F3", Shown(card, "storageadmin"));
+
+        Assert.True(keys.Press(Key.F9, KeyPresses.Shift));
+        Assert.True(pane.Active.IsPerformanceMonitor);
+        Assert.True(keys.Press(Key.F3, KeyPresses.Shift));
+        Assert.True(pane.Active.IsStorageAnalyzer);
+        int tabs = pane.Tabs.Count;
+
+        foreach (var (key, held) in new[]
+                 {
+                     (Key.F11, KeyPresses.Shift), (Key.F4, KeyPresses.Shift), (Key.F4, KeyPresses.Ctrl | KeyPresses.Shift),
+                     (Key.OemTilde, KeyPresses.Ctrl | KeyPresses.Alt), (Key.OemTilde, KeyPresses.Ctrl | KeyPresses.Shift),
+                     (Key.OemTilde, KeyPresses.Ctrl | KeyPresses.Alt | KeyPresses.Shift), (Key.W, KeyPresses.Ctrl | KeyPresses.Shift),
+                     (Key.OemComma, KeyPresses.Ctrl | KeyPresses.Alt), (Key.T, KeyPresses.Alt), (Key.L, KeyPresses.Alt),
+                     (Key.Down, KeyPresses.Alt | KeyPresses.Shift), (Key.Up, KeyPresses.Alt | KeyPresses.Shift),
+                 })
+            Assert.False(keys.Press(key, held), held + " " + key);
+        Assert.Equal(tabs, pane.Tabs.Count);
+        Assert.False(shell.Window.TabsAtBottom);
+    }
+
+    private static string Shown(System.Windows.Controls.ContextMenu card, string id)
+        => System.Windows.Automation.AutomationProperties.GetAcceleratorKey(KillerShell.Controls.CardMenus.TileButton(card, id)!);
 }
 
 public static class PreviewPaneKeyScenario

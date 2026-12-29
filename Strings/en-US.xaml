@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Language  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Theme  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Language</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Theme</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">Scroll over the wordmark to resize the app  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">App size {0}%</sys:String>
@@ -1225,7 +1225,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Message</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">Performance  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Performance  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Performance</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Reading hardware info...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Could not read hardware info - {0}</sys:String>
@@ -1362,7 +1362,7 @@
     <sys:String x:Key="Str_Perf_Idle">idle</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">Storage Analyzer  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Storage Analyzer  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Storage Analyzer</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Storage Analyzer</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Storage Analyzer (elevated scan)</sys:String>

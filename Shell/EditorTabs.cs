@@ -611,11 +611,14 @@ namespace KillerShell.Shell
                     || e.Key == System.Windows.Input.Key.O))
                 return true;
 
+            // Shift+F3 finds the previous match in a document. It is Storage everywhere else.
+            var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
+            if (key == System.Windows.Input.Key.F3 && shift && !ctrl && !alt) return false;
+
             // Alt+Shift+arrows are the editor's column (box) selection: Up/Down by line and
             // Left/Right by character, with Ctrl added for Left/Right by word. They are not the
-            // tab placement or tree side chords while a document has focus; claiming Left/Right
+            // tree side chords while a document has focus; claiming Left/Right
             // flipped or closed the folder tree in the middle of a sideways box selection.
-            var key = e.Key == System.Windows.Input.Key.System ? e.SystemKey : e.Key;
             if (alt && shift && key is System.Windows.Input.Key.Up or System.Windows.Input.Key.Down
                     or System.Windows.Input.Key.Left or System.Windows.Input.Key.Right)
                 return false;

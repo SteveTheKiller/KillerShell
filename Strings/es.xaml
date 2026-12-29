@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Idioma  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Tema  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Idioma</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
     <sys:String x:Key="Str_TT_AppSize">Desplaza la rueda sobre el logotipo para cambiar el tamaño de la aplicación  (Ctrl+Mayús +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Tamaño de la aplicación {0} %</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">tema</sys:String>
@@ -1279,7 +1279,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">Ver con formato  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">Ver el XML sin procesar  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">Documento nuevo, reintentar guardado como administrador  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">Rendimiento  (Mayús+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Rendimiento  (Mayús+F9)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">Cerrar  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">Copiar detalles  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">Filtrar por nombre, ruta o usuario</sys:String>
@@ -1433,7 +1433,7 @@
     <sys:String x:Key="Str_Perf_Idle">inactivo</sys:String>
     <!-- Analizador de almacenamiento -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Analizar almacenamiento</sys:String>
-    <sys:String x:Key="Str_TT_Storage">Analizador de almacenamiento  (Mayús+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analizador de almacenamiento  (Mayús+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analizador de almacenamiento</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analizador de almacenamiento</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analizador de almacenamiento (análisis elevado)</sys:String>

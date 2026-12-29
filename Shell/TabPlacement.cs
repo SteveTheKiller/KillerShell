@@ -80,8 +80,8 @@ namespace KillerShell.Shell
             var menu = Controls.CardMenus.Prepare((ContextMenu)sender);
             var placement = new[]
             {
-                Controls.CardMenus.Tile("tabstop", 0xE74A, "Str_Layout_TabsTop", null, "Alt+Shift+Up", () => SetTabPlacement(false), on: !TabsAtBottom),
-                Controls.CardMenus.Tile("tabsbottom", 0xE74B, "Str_Layout_TabsBottom", null, "Alt+Shift+Down", () => SetTabPlacement(true), on: TabsAtBottom),
+                Controls.CardMenus.Tile("tabstop", 0xE74A, "Str_Layout_TabsTop", null, null, () => SetTabPlacement(false), on: !TabsAtBottom),
+                Controls.CardMenus.Tile("tabsbottom", 0xE74B, "Str_Layout_TabsBottom", null, null, () => SetTabPlacement(true), on: TabsAtBottom),
             };
             if (Equals(menu.Tag, "tabcard") && (menu.PlacementTarget as FrameworkElement)?.DataContext is Models.SearchTab tab
                 && FillTabCard(menu, tab) is { } verbs)

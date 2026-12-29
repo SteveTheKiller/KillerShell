@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">言語  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">テーマ  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">言語</sys:String>
+    <sys:String x:Key="Str_TT_Theme">テーマ</sys:String>
     <sys:String x:Key="Str_TT_AppSize">ワードマーク上でスクロールするとアプリのサイズを変更できます  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">アプリサイズ {0}%</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">テーマ</sys:String>
@@ -1274,7 +1274,7 @@
     <sys:String x:Key="Str_TT_EvtViewFormatted">整形して表示  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_EvtViewXml">生の XML を表示  (Alt+X)</sys:String>
     <sys:String x:Key="Str_TT_NewDocAdmin">新しいドキュメント、管理者権限で保存を再試行  (Ctrl+F7)</sys:String>
-    <sys:String x:Key="Str_TT_Performance">パフォーマンス  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">パフォーマンス  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TT_ProcClose">閉じる  (Esc)</sys:String>
     <sys:String x:Key="Str_TT_ProcCopyDetails">詳細をコピー  (Ctrl+C)</sys:String>
     <sys:String x:Key="Str_TT_ProcFilter">名前、パス、ユーザーで絞り込み</sys:String>
@@ -1429,7 +1429,7 @@
     <sys:String x:Key="Str_Perf_Idle">アイドル</sys:String>
     <!-- ストレージ分析 -->
     <sys:String x:Key="Str_Menu_AnalyzeStorage">ストレージを分析</sys:String>
-    <sys:String x:Key="Str_TT_Storage">ストレージ分析  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">ストレージ分析  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">ストレージ分析</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">ストレージ分析</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">ストレージ分析（管理者スキャン）</sys:String>

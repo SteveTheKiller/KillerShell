@@ -31,8 +31,7 @@ public static class RetroBottomTabJoinScenario
         pane.NewTabBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         ShellWindowFixture.PumpUntil(() => pane.TabStrip.Items.Count == 2 && pane.Active.IsBrowsing);
         pane.ResultsList.Focus();
-        Assert.True(PaneKeyboardScenario.Raise(pane.ResultsList, System.Windows.Input.Key.Down,
-            System.Windows.Input.ModifierKeys.Alt | System.Windows.Input.ModifierKeys.Shift).Handled);
+        window.SetTabPlacement(true);
         Assert.True(window.TabsAtBottom);
         for (int pass = 0; pass < 3; pass++)
             pane.Dispatcher.Invoke(System.Windows.Threading.DispatcherPriority.Background, new Action(() => pane.UpdateLayout()));

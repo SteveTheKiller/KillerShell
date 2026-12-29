@@ -9,8 +9,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">Lingua  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">Tema  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">Lingua</sys:String>
+    <sys:String x:Key="Str_TT_Theme">Tema</sys:String>
     <sys:String x:Key="Str_TT_AppSize">Ruota la rotellina sul logo per ridimensionare l'app  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">Dimensione app {0}%</sys:String>
     <sys:String x:Key="Str_Lbl_Theme">tema</sys:String>
@@ -1187,7 +1187,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">Messaggio</sys:String>
 
     <!-- Performance Monitor tab -->
-    <sys:String x:Key="Str_TT_Performance">Prestazioni  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">Prestazioni  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">Prestazioni</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">Lettura delle informazioni hardware...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">Impossibile leggere le informazioni hardware - {0}</sys:String>
@@ -1324,7 +1324,7 @@
     <sys:String x:Key="Str_Perf_Idle">inattivo</sys:String>
 
     <!-- Storage Analyzer tab -->
-    <sys:String x:Key="Str_TT_Storage">Analizzatore di spazio  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">Analizzatore di spazio  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">Analizzatore di spazio</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">Analizzatore di spazio</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">Analizzatore di spazio (scansione elevata)</sys:String>

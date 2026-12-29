@@ -32,7 +32,7 @@ public static class ShortcutMapScenario
         RightToLeftWindowScenario.Capture(window, "shortcut-map");
         var buttons = Descendants(host).OfType<Button>().ToArray();
         buttons.Single(button => Equals(button.Content, "SHIFT")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        // In a folder tab Shift+F4 works on the chosen folder, so the key says that instead of naming the tool.
+        // In a folder tab Shift+F3 works on the chosen folder, so the key says that instead of naming the tool.
         VerifyLabels(host, "Str_Menu_AnalyzeStorage", "Str_Ks_SwitchPane", "Str_Ks_Performance");
         RightToLeftWindowScenario.Capture(window, "shortcut-map-shift");
         buttons.Single(button => Equals(button.Content, "CTRL+SHIFT")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));

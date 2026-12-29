@@ -142,12 +142,6 @@ namespace KillerShell.Shell
                     case Key.B:
                         ToggleTreePanel();
                         e.Handled = true; return true;
-                    case Key.T:
-                        ThemeButton_Click(this, new RoutedEventArgs());   // ThemeFlyout.cs
-                        e.Handled = true; return true;
-                    case Key.L:
-                        LangButton_Click(this, new RoutedEventArgs());    // Language.cs
-                        e.Handled = true; return true;
                     case Key.H:
                         ToggleTreeHidden();   // FolderTree.cs
                         e.Handled = true; return true;
@@ -159,12 +153,6 @@ namespace KillerShell.Shell
             if (alt && shift && !ctrl && key is Key.Left or Key.Right)
             {
                 if (!e.IsRepeat) TreeSideShortcut(key == Key.Right);
-                e.Handled = true; return true;
-            }
-
-            if (alt && shift && !ctrl && key is Key.Up or Key.Down)
-            {
-                if (!e.IsRepeat) SetTabPlacement(key == Key.Down);
                 e.Handled = true; return true;
             }
 
@@ -230,9 +218,9 @@ namespace KillerShell.Shell
             // The rest act on the selected rows, so they need the list to hold the keyboard.
             if (!ResultsListHasFocus()) return false;   // ResultsMenu.cs
 
-            // Shift+F4 is Storage everywhere else, and Storage on the chosen folder here. With nothing to work on
-            // it falls through to the window's own Shift+F4.
-            if (shift && !ctrl && !alt && key == Key.F4)
+            // Shift+F3 is Storage everywhere else, and Storage on the chosen folder here. With nothing to work on
+            // it falls through to the window's own Shift+F3.
+            if (shift && !ctrl && !alt && key == Key.F3)
             {
                 _menuSeed = null;
                 _menuBackground = false;
@@ -293,7 +281,7 @@ namespace KillerShell.Shell
             }
             else if (shift && !ctrl && !alt)
             {
-                if (key == Key.F4) cmd = TreeAnalyze_Click;
+                if (key == Key.F3) cmd = TreeAnalyze_Click;
                 else if (key == Key.F10) cmd = TreeShellMenu_Click;
             }
             else if (ctrl && shift && !alt)

@@ -20,6 +20,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The mouse wheel over the wordmark in Settings changes the app size, as in the main window.
 - The taskbar's window previews fit the shape of each window, with small margins.
 - The preview pane has that name everywhere, and Alt+P is its one key.
+- Performance opens with Shift+F9 instead of Shift+F11, and Storage with Shift+F3 instead of Shift+F4.
+- Theme, language, tab position and the PowerShell profile are in the menus and Search Tools, without a key.
+- PowerShell as administrator is Ctrl+F8 only.
 
 ### Added
 - The size column shows folder sizes too, and sorts by them. Right-click the column headings to turn it on.

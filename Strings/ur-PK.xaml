@@ -10,8 +10,8 @@
          ================================================================ -->
 
     <!-- Title bar / flyout -->
-    <sys:String x:Key="Str_TT_Language">زبان  (Alt+L)</sys:String>
-    <sys:String x:Key="Str_TT_Theme">تھیم  (Alt+T)</sys:String>
+    <sys:String x:Key="Str_TT_Language">زبان</sys:String>
+    <sys:String x:Key="Str_TT_Theme">تھیم</sys:String>
     <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
     <sys:String x:Key="Str_TT_AppSize">ایپ کا سائز بدلنے کے لیے لوگو پر اسکرول کریں  (Ctrl+Shift +/- / 0)</sys:String>
     <sys:String x:Key="Str_St_AppSize">ایپ کا سائز {0}%</sys:String>
@@ -1222,7 +1222,7 @@
     <sys:String x:Key="Str_Evt_DetailsMessage">پیغام</sys:String>
 
     <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-    <sys:String x:Key="Str_TT_Performance">کارکردگی  (Shift+F11)</sys:String>
+    <sys:String x:Key="Str_TT_Performance">کارکردگی  (Shift+F9)</sys:String>
     <sys:String x:Key="Str_TabTitle_Performance">کارکردگی</sys:String>
     <sys:String x:Key="Str_Perf_Gathering">ہارڈویئر کی معلومات پڑھی جا رہی ہیں...</sys:String>
     <sys:String x:Key="Str_Perf_GatherFailed">ہارڈویئر کی معلومات نہیں پڑھی جا سکیں: {0}</sys:String>
@@ -1359,7 +1359,7 @@
     <sys:String x:Key="Str_Perf_Idle">غیر فعال</sys:String>
 
     <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-    <sys:String x:Key="Str_TT_Storage">اسٹوریج اینالائزر  (Shift+F4)</sys:String>
+    <sys:String x:Key="Str_TT_Storage">اسٹوریج اینالائزر  (Shift+F3)</sys:String>
     <sys:String x:Key="Str_TabTitle_Storage">اسٹوریج اینالائزر</sys:String>
     <sys:String x:Key="Str_Rail_StorageOpen">اسٹوریج اینالائزر</sys:String>
     <sys:String x:Key="Str_Rail_StorageAdmin">اسٹوریج اینالائزر (بلند اختیارات کے ساتھ اسکین)</sys:String>

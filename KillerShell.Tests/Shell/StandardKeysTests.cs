@@ -59,12 +59,12 @@ public static class StandardKeysScenario
         Assert.True(Press(Key.F10));
         Assert.False(pane.MenuBarHidden);
 
-        // F11 is compact mode. Shift+F11 is Performance.
+        // F11 is compact mode. Shift+F9 is Performance, beside F9 for Processes.
         Assert.True(Press(Key.F11));
         Assert.True(window.Compact);
         Assert.True(Press(Key.F11));
         Assert.False(window.Compact);
-        Assert.True(Press(Key.F11, ModifierKeys.Shift));
+        Assert.True(Press(Key.F9, ModifierKeys.Shift));
         Assert.True(window.Pane.Active.IsPerformanceMonitor);
 
         // Ctrl+F4 closes the tab, from inside a tool's tab too.
@@ -73,12 +73,12 @@ public static class StandardKeysScenario
         ShellWindowFixture.PumpUntil(() => pane.Tabs.Count == tabs - 1);
         Assert.DoesNotContain(pane.Tabs, tab => tab.IsPerformanceMonitor);
 
-        // With no folder to work on, Shift+F4 opens Storage itself.
+        // With no folder to work on, Shift+F3 opens Storage itself.
         Keyboard.ClearFocus();
-        Assert.True(Press(Key.F4, ModifierKeys.Shift));
+        Assert.True(Press(Key.F3, ModifierKeys.Shift));
         Assert.True(window.Pane.Active.IsStorageAnalyzer);
 
-        // A focused shell gives these up, and keeps bare F4 and Ctrl+F6 for the program in it.
+        // A focused shell gives these up, and keeps bare F3, bare F4 and Ctrl+F6 for the program in it.
         var shell = new SearchTab("Terminal") { Term = new TerminalControl(TerminalSkin.Default) };
         pane.Tabs.Add(shell);
         typeof(MainWindow).GetMethod("SwitchToTab", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!
@@ -89,6 +89,8 @@ public static class StandardKeysScenario
         Assert.True(PaneKeyboardScenario.Raise(shell.Term!, Key.F6, ModifierKeys.Shift).Handled);
         PaneKeyboardScenario.Raise(shell.Term!, Key.F4, ModifierKeys.None);
         Assert.False(pane.AddressBox.IsVisible);
+        Assert.True(PaneKeyboardScenario.Raise(shell.Term!, Key.F3, ModifierKeys.Shift).Handled);
+        Assert.True(window.Pane.Active.IsStorageAnalyzer);
 
         bool Press(Key key, ModifierKeys modifiers = ModifierKeys.None) => PaneKeyboardScenario.Raise(window, key, modifiers).Handled;
     }

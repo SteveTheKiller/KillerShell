@@ -7,8 +7,8 @@
          app - keep them.
          ================================================================ -->
   <!-- Title bar / flyout -->
-  <sys:String x:Key="Str_TT_Language">Ngôn ngữ  (Alt+L)</sys:String>
-  <sys:String x:Key="Str_TT_Theme">Giao diện  (Alt+T)</sys:String>
+  <sys:String x:Key="Str_TT_Language">Ngôn ngữ</sys:String>
+  <sys:String x:Key="Str_TT_Theme">Giao diện</sys:String>
   <!-- App-wide accessibility zoom: wheel over the title-bar wordmark (AppScale.cs) -->
   <sys:String x:Key="Str_TT_AppSize">Cuộn chuột trên biểu trưng để thay đổi kích thước ứng dụng  (Ctrl+Shift +/- / 0)</sys:String>
   <sys:String x:Key="Str_St_AppSize">Kích thước ứng dụng {0}%</sys:String>
@@ -1178,7 +1178,7 @@
   <sys:String x:Key="Str_Evt_DetailsCategory">Danh mục tác vụ</sys:String>
   <sys:String x:Key="Str_Evt_DetailsMessage">Thông báo</sys:String>
   <!-- Performance Monitor tab (Shell/PerformanceTabs.cs, Tools/PerformanceMonitorControl.cs) -->
-  <sys:String x:Key="Str_TT_Performance">Hiệu suất  (Shift+F11)</sys:String>
+  <sys:String x:Key="Str_TT_Performance">Hiệu suất  (Shift+F9)</sys:String>
   <sys:String x:Key="Str_TabTitle_Performance">Hiệu suất</sys:String>
   <sys:String x:Key="Str_Perf_Gathering">Đang đọc thông tin phần cứng...</sys:String>
   <sys:String x:Key="Str_Perf_GatherFailed">Không thể đọc thông tin phần cứng: {0}</sys:String>
@@ -1320,7 +1320,7 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Perf_MbFree">còn trống {0} MB</sys:String>
   <sys:String x:Key="Str_Perf_Idle">không hoạt động</sys:String>
   <!-- Storage Analyzer tab (Shell/StorageTabs.cs, Tools/StorageAnalyzerControl.cs) -->
-  <sys:String x:Key="Str_TT_Storage">Trình phân tích lưu trữ  (Shift+F4)</sys:String>
+  <sys:String x:Key="Str_TT_Storage">Trình phân tích lưu trữ  (Shift+F3)</sys:String>
   <sys:String x:Key="Str_TabTitle_Storage">Trình phân tích lưu trữ</sys:String>
   <sys:String x:Key="Str_Rail_StorageOpen">Trình phân tích lưu trữ</sys:String>
   <sys:String x:Key="Str_Rail_StorageAdmin">Trình phân tích lưu trữ (quét với quyền quản trị viên)</sys:String>

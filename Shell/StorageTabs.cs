@@ -9,7 +9,7 @@ using KillerShell.Tools;
 // reasons: a new tab in the FOCUSED pane, and a SINGLETON - the analyzer's value is the scan
 // it holds, and two of them would just split that state across tabs.
 //
-// Keys: Shift+F4 opens it, since bare F4 is the address box as in Explorer, and Ctrl+Shift+F4
+// Keys: Shift+F3 opens it, beside F3, which searches the chosen folder, and Ctrl+Shift+F3
 // relaunches elevated so a scan can see the folders an ordinary token gets Access Denied on
 // (Elevation.cs RelaunchElevatedStorage).
 namespace KillerShell.Shell
@@ -26,7 +26,7 @@ namespace KillerShell.Shell
         // ═══════════════════════════════════════════════════════════
         /// <summary>
         /// Open the Storage Analyzer tab, or switch to it if one is already open somewhere in
-        /// the window. The rail's click, Shift+F4, and the --storage startup flag.
+        /// the window. The rail's click, Shift+F3, and the --storage startup flag.
         /// </summary>
         internal void OpenStorageAnalyzer()
         {
@@ -66,7 +66,7 @@ namespace KillerShell.Shell
         }
 
         // The rail button's right-click pair, mirroring RailProcessesOpen/Admin: plain open and
-        // the elevated relaunch, same two actions Shift+F4 / Ctrl+Shift+F4 drive.
+        // the elevated relaunch, same two actions Shift+F3 / Ctrl+Shift+F3 drive.
         private void RailStorageOpen_Click(object sender, RoutedEventArgs e)  => OpenStorageAnalyzer();
         private void RailStorageAdmin_Click(object sender, RoutedEventArgs e) => RelaunchElevatedStorage();   // Elevation.cs
 

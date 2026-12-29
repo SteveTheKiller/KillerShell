@@ -14,7 +14,7 @@ using KillerShell.Tools;
 // query, and the one-time hardware inventory (CPU model, installed RAM, GPU model, adapter names)
 // is read through the same unauthenticated local WMI classes Processes already uses
 // (Win32_Processor/Win32_VideoController/Win32_ComputerSystem/Win32_NetworkAdapter). So there is
-// no elevated variant here - Shift+F11 is the only key, since bare F11 is compact mode.
+// no elevated variant here - Shift+F9 is the only key, beside F9 for Processes.
 namespace KillerShell.Shell
 {
     public partial class MainWindow
@@ -30,7 +30,7 @@ namespace KillerShell.Shell
         // ═══════════════════════════════════════════════════════════
         /// <summary>
         /// Open the Performance Monitor tab, or switch to it if one is already open somewhere in
-        /// the window. The rail's left click, and Shift+F11.
+        /// the window. The rail's left click, and Shift+F9.
         /// </summary>
         internal void OpenPerformanceMonitor()
         {
