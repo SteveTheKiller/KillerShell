@@ -167,8 +167,8 @@
     return caption ? 'KillerShell --demo: ' + caption.replace(/&amp;/g, '&') : english;
   }
   window.ksLocalizeChrome = function () { localizeChrome(); localizeExtras(); };
-  // The highlighter ink of the Light theme, the same file on every site.
-  document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=2', document.currentScript.src).href;
+  // The marker strokes and the open tabs, the same file on every site.
+  document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=3', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
   var THEMES = ['dark','light','hc','blood','greed','cyanotic','ectoplasm','decay','malaise','sepulchre','delirium','mourning','trashpolka'];
