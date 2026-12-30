@@ -1,4 +1,4 @@
-/* KillerShell site translations: the 1.9.0 keys, and the preview pane's one name.
+/* KillerShell site translations: the 1.9.0 keys, folder sizes, and the preview pane's one name.
    "same" lists changes that read alike in every language, as [old words, new words] pairs for one text.
    "words" has the rest. In it a string is a whole new text, "+" is a sentence added at the end, and
    anything else is a list of pairs.
@@ -324,6 +324,38 @@
       h_tabs_p1: [["+", "<b>Ctrl+Shift+T</b> membuka kembali tab yang terakhir ditutup."]]
     }
   };
+  // Folder sizes, added at the end of the text about the column headings. The bold words are the app's own menu line.
+  var sizes = {
+    "sl": "Tam izberite <b>Pokaži velikosti map</b>, če želite videti, koliko prostora zasede posamezna mapa. Na začetku je izklopljeno, ker prebere vse, kar je v vsaki mapi. Podokno za predogled velikost izbrane mape pokaže v vsakem primeru.",
+    "vi": "Chọn <b>Hiển thị kích thước thư mục</b> trong menu đó để xem mỗi thư mục chiếm bao nhiêu dung lượng. Ban đầu tùy chọn này tắt vì nó phải đọc mọi thứ bên trong từng thư mục. Ngăn xem trước luôn hiện kích thước của thư mục đang chọn.",
+    "hu": "Ugyanitt a <b>Mappák méretének megjelenítése</b> pont megmutatja, mennyi helyet foglalnak az egyes mappák. Kezdetben ki van kapcsolva, mert minden mappa teljes tartalmát beolvassa. Az előnézeti panel a kijelölt mappa méretét enélkül is mutatja.",
+    "pl": "Wybierz tam <b>Pokaż rozmiary folderów</b>, aby zobaczyć, ile miejsca zajmuje każdy folder. Na początku jest to wyłączone, bo odczytuje całą zawartość każdego folderu. Panel podglądu pokazuje rozmiar zaznaczonego folderu niezależnie od tego.",
+    "es": "Elige ahí <b>Mostrar el tamaño de las carpetas</b> para ver cuánto ocupa cada carpeta. Al principio está desactivado, porque lee todo lo que hay dentro de cada carpeta. El panel de vista previa muestra el tamaño de la carpeta seleccionada en cualquier caso.",
+    "de": "Wähle dort <b>Ordnergrößen anzeigen</b>, um zu sehen, wie viel jeder Ordner belegt. Das ist anfangs aus, weil dafür alles in jedem Ordner gelesen wird. Der Vorschaubereich zeigt die Größe eines ausgewählten Ordners in jedem Fall.",
+    "fr": "Choisissez-y <b>Afficher la taille des dossiers</b> pour voir la place qu'occupe chaque dossier. L'option est désactivée au départ, car elle lit tout le contenu de chaque dossier. Le volet d'aperçu affiche la taille du dossier sélectionné dans tous les cas.",
+    "tr": "Her klasörün ne kadar yer kapladığını görmek için aynı menüden <b>Klasör boyutlarını göster</b> seçeneğini seçin. Her klasörün içindeki her şeyi okuduğu için başlangıçta kapalıdır. Önizleme bölmesi, seçili klasörün boyutunu her durumda gösterir.",
+    "zh-cn": "在该菜单中选择<b>显示文件夹大小</b>，即可查看每个文件夹占用多少空间。此项默认关闭，因为它要读取每个文件夹中的全部内容。无论是否开启，预览窗格都会显示所选文件夹的大小。",
+    "zh": "在該選單中選擇<b>顯示資料夾大小</b>，即可查看每個資料夾占用多少空間。此項預設為關閉，因為它要讀取每個資料夾中的全部內容。無論是否開啟，預覽窗格都會顯示所選資料夾的大小。",
+    "cs": "Volbou <b>Zobrazit velikosti složek</b> v téže nabídce zjistíte, kolik místa zabírá každá složka. Zpočátku je vypnutá, protože čte veškerý obsah každé složky. Panel náhledu ukazuje velikost vybrané složky v každém případě.",
+    "ja": "同じメニューの<b>フォルダーのサイズを表示</b>を選ぶと、各フォルダーの使用容量がわかります。各フォルダーの中身をすべて読み取るため、最初はオフになっています。プレビュー ペインには、この設定に関係なく、選択したフォルダーのサイズが表示されます。",
+    "bn": "প্রতিটি ফোল্ডার কতটা জায়গা নিচ্ছে তা দেখতে সেখানে <b>ফোল্ডারের আকার দেখান</b> বেছে নিন। শুরুতে এটি বন্ধ থাকে, কারণ এটি প্রতিটি ফোল্ডারের ভেতরের সবকিছু পড়ে। এটি বন্ধ থাকলেও প্রিভিউ প্যান নির্বাচিত ফোল্ডারের আকার দেখায়।",
+    "it": "Scegli lì <b>Mostra le dimensioni delle cartelle</b> per vedere quanto spazio occupa ogni cartella. All'inizio è disattivato, perché legge tutto il contenuto di ogni cartella. Il riquadro di anteprima mostra comunque la dimensione della cartella selezionata.",
+    "ru": "Выберите там <b>Показывать размер папок</b>, чтобы увидеть, сколько места занимает каждая папка. Сначала это выключено, потому что читается всё содержимое каждой папки. Панель предпросмотра показывает размер выбранной папки в любом случае.",
+    "kk": "Әр қалтаның қанша орын алатынын көру үшін сол мәзірден <b>Қалталардың өлшемін көрсету</b> тармағын таңдаңыз. Бастапқыда ол өшірулі, себебі әр қалтаның ішіндегінің бәрін оқиды. Алдын ала қарау тақтасы таңдалған қалтаның өлшемін бәрібір көрсетеді.",
+    "uk": "Виберіть там <b>Показувати розмір папок</b>, щоб побачити, скільки місця займає кожна папка. Спочатку це вимкнено, бо читається весь вміст кожної папки. Панель попереднього перегляду показує розмір вибраної папки в будь-якому разі.",
+    "nb": "Velg <b>Vis mappestørrelser</b> der for å se hvor mye plass hver mappe tar. Det er av til å begynne med, fordi alt i hver mappe må leses. Forhåndsvisningsruten viser størrelsen på en valgt mappe uansett.",
+    "pt": "Escolha ali <b>Mostrar o tamanho das pastas</b> para ver quanto espaço cada pasta ocupa. No início a opção vem desativada, porque lê tudo o que há dentro de cada pasta. O painel de visualização mostra o tamanho da pasta selecionada de qualquer forma.",
+    "sv": "Välj <b>Visa mappstorlekar</b> där för att se hur mycket plats varje mapp tar. Det är av från början, eftersom allt i varje mapp måste läsas. Förhandsgranskningspanelen visar storleken på en markerad mapp i vilket fall.",
+    "ko": "같은 메뉴에서 <b>폴더 크기 표시</b>를 선택하면 폴더마다 얼마나 차지하는지 볼 수 있습니다. 각 폴더 안의 모든 내용을 읽기 때문에 처음에는 꺼져 있습니다. 미리 보기 창은 이 설정과 관계없이 선택한 폴더의 크기를 표시합니다.",
+    "ar": "اختر <b>إظهار أحجام المجلدات</b> من القائمة نفسها لترى المساحة التي يشغلها كل مجلد. يكون هذا الخيار متوقفًا في البداية لأنه يقرأ كل ما في داخل كل مجلد. ويعرض جزء المعاينة حجم المجلد المحدد في كل الأحوال.",
+    "he": "בחרו שם ב<b>הצגת גודל התיקיות</b> כדי לראות כמה מקום תופסת כל תיקייה. בהתחלה האפשרות כבויה, כי היא קוראת את כל מה שנמצא בכל תיקייה. חלונית התצוגה המקדימה מציגה את גודל התיקייה שנבחרה בכל מקרה.",
+    "fa": "در همان منو <b>نمایش اندازهٔ پوشه‌ها</b> را انتخاب کنید تا ببینید هر پوشه چقدر جا می‌گیرد. این گزینه در ابتدا خاموش است، چون همهٔ محتوای هر پوشه را می‌خواند. قاب پیش‌نمایش در هر حال اندازهٔ پوشهٔ انتخاب‌شده را نشان می‌دهد.",
+    "ur": "ہر فولڈر کتنی جگہ لیتا ہے یہ دیکھنے کے لیے اسی مینو میں <b>فولڈرز کا سائز دکھائیں</b> منتخب کریں۔ شروع میں یہ بند ہوتا ہے، کیونکہ یہ ہر فولڈر کے اندر کی ہر چیز پڑھتا ہے۔ پیش منظر پین منتخب فولڈر کا سائز ہر صورت میں دکھاتا ہے۔",
+    "hi": "हर फ़ोल्डर कितनी जगह लेता है, यह देखने के लिए उसी मेनू में <b>फ़ोल्डर के आकार दिखाएँ</b> चुनें। शुरू में यह बंद रहता है, क्योंकि यह हर फ़ोल्डर के अंदर की हर चीज़ पढ़ता है। पूर्वावलोकन पैन चुने गए फ़ोल्डर का आकार हर हाल में दिखाता है।",
+    "id": "Pilih <b>Tampilkan ukuran folder</b> di menu itu untuk melihat berapa banyak ruang yang dipakai setiap folder. Awalnya opsi ini mati, karena membaca semua isi setiap folder. Panel pratinjau tetap menampilkan ukuran folder yang dipilih.",
+    "nl": "Kies daar <b>Mapgroottes tonen</b> om te zien hoeveel ruimte elke map inneemt. Dit staat in het begin uit, omdat alles in elke map wordt gelezen. Het voorbeeldvenster toont de grootte van een geselecteerde map hoe dan ook.",
+    "th": "เลือก <b>แสดงขนาดโฟลเดอร์</b> ในเมนูนั้นเพื่อดูว่าแต่ละโฟลเดอร์ใช้พื้นที่เท่าใด ตอนแรกตัวเลือกนี้ปิดอยู่ เพราะต้องอ่านทุกอย่างในแต่ละโฟลเดอร์ บานหน้าต่างตัวอย่างแสดงขนาดของโฟลเดอร์ที่เลือกเสมอ"
+  };
   function apply(dict, key, change) {
     if (typeof dict[key] !== 'string') return;
     if (typeof change === 'string') { dict[key] = change; return; }
@@ -331,6 +363,7 @@
       dict[key] = pair[0] === '+' ? dict[key] + ' ' + pair[1] : dict[key].split(pair[0]).join(pair[1]);
     });
   }
+  for (var site in sizes) if (I18N[site]) apply(I18N[site], 'hx_019', [['+', sizes[site]]]);
   // The words first: some of them name a whole sentence with its old key in it.
   for (var lang in words) {
     var dict = I18N[lang];
