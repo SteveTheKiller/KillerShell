@@ -23,18 +23,6 @@ var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',blood:'#4c2328',greed:'#0046
 .page-hero { text-align: center; padding: 44px 16px 8px; }
 .page-hero .wm-logo { height: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); width: auto; margin: 0 auto 8px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
 .page-hero p { color: var(--muted); font-size: 15px; margin-top: 4px; }
-/* The icon and the name are centered as one block. Everything follows --wm, the height of the name's file
-   (1860 units, with empty space under the drips). The icon is 1.078 of it: its top is level with the top
-   of "About" and its foot with the drips. */
-.page-hero { container: hero / inline-size; }
-.page-hero .about-brand { --wm: clamp(99.9px, 17.256vw / var(--ui-scale, 1), 165.3px); display: flex; align-items: flex-end; justify-content: center; gap: 20px; height: var(--wm); direction: ltr; margin: 0 auto 8px; } /* the icon stands taller than the row, beside "About" */
-.page-hero .about-icon { flex: none; width: calc(var(--wm) * 1.078); height: calc(var(--wm) * 1.078); margin: 0 0 calc(var(--wm) * .196); }
-.page-hero .about-brand .wm-logo { flex: none; height: var(--wm); margin: 0; }
-/* On a phone both shrink together to fit beside each other. 5.33 is the widest name's file (7892 / 1860)
-   plus the icon. cqi stays inside this query: Safari applies the page's scale to it twice. */
-@media (max-width: 765px) {
-  .page-hero .about-brand { --wm: min(clamp(99.9px, 17.256vw, 165.3px), (100cqi - 10px) / 5.33); gap: 10px; }
-}
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
@@ -153,7 +141,7 @@ html[data-theme="light"] .also-wm.light { display: block; }
 
 <section class="page-hero">
 <span class="page-title" data-i18n="about_kicker">About</span>
-<div class="about-brand"><img class="about-icon" src="brand/ksh-icon.png" alt="" width="256" height="256"><img class="wm-logo" src="brand/killershell-logo-dark-blue.svg" alt="KillerShell"></div>
+<div class="about-brand" style="--fit:5.33"><img class="about-icon" src="brand/ksh-icon.png" alt="" width="256" height="256"><img class="wm-logo" src="brand/killershell-logo-dark-blue.svg" alt="KillerShell"></div>
 <p data-i18n="about_sub">The story behind the shell, and the technician who built it.</p>
 </section>
 
