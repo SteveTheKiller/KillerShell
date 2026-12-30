@@ -250,6 +250,8 @@ public static class FolderSizeWindowScenario
             Assert.Contains("1.9 MB", pane.DetailsSizeText.Text);
         }
         File.WriteAllBytes(Path.Combine(folder, "Small", "third.wav"), new byte[10]);
+        // Windows can keep the last change inside a folder to itself until something opens that folder, however long it takes.
+        Directory.GetFiles(Path.Combine(folder, "Small"));
         ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "3");
         pane.ResultsList.SelectedItem = pane.Active.Results.Single(row => row.FileName == "song.wav");
         Assert.False(pane.DetailsItemsRow.IsVisible);
