@@ -8,7 +8,7 @@ using System.Windows.Media.Effects;
 // Promoted from KillerShell, the family reference for theme colors, grain and geometry.
 namespace KillerShell.Services
 {
-    // Fourteen palettes, in picker order. SE98 cannot be written "98SE" because an enum member
+    // Fourteen palettes. SE98 cannot be written "98SE" because an enum member
     // may not start with a digit; ThemeFileName below maps it back to the real file and accent
     // folder name. Order matches KillerNotes, which is the reference for the theme set.
     public enum Theme
@@ -35,10 +35,13 @@ namespace KillerShell.Services
 
         /// <summary>Killer Sans UI (Killer Sans scaled to Segoe UI proportions) with the Segoe fallback stack.</summary>
         private static readonly string AssemblyName = typeof(ThemeManager).Assembly.GetName().Name!;
+        // The fonts are in this assembly, so their base names it instead of the program that was started: a test
+        // runner would otherwise miss Lacquer and Killer Sans and draw a system face.
+        private static readonly Uri FontBase = new($"pack://application:,,,/{AssemblyName};component/");
         /// <summary>The interface language the font stacks are built for, a culture name such as "zh-CN".</summary>
         internal static string UiLanguage { get; private set; } = "en-US";
         internal static FontFamily KillerSansUiStack { get; private set; } = UiStack(UiLanguage);
-        internal static readonly FontFamily KillerSansFont = new(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans");
+        internal static readonly FontFamily KillerSansFont = UiFontStack.Family(FontBase, "./Fonts/#Killer Sans");
         internal static FontFamily LacquerHeadingStack { get; private set; } = HeadingStack(UiLanguage);
         // The title bar's file name: Killer Sans over the language's fallbacks, so a CJK name is not left to the
         // system default face.
@@ -47,11 +50,11 @@ namespace KillerShell.Services
         // The title and heading stacks draw CJK characters at UiFontStack.CjkScale against their Latin text (#490).
         // The UI stack keeps CJK at full size: menus, dialogs and buttons draw at 10 to 13, where 90% clogs the strokes.
         private static FontFamily UiStack(string language) =>
-            new(new Uri($"pack://application:,,,/{AssemblyName};component/"), UiFontStack.For(language));
+            UiFontStack.Family(FontBase, UiFontStack.For(language));
         private static FontFamily TitleStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.ScaledTitle(language));
+            UiFontStack.Family(FontBase, UiFontStack.ScaledTitle(language));
         private static FontFamily HeadingStack(string language) =>
-            new(new Uri("pack://application:,,,/"), UiFontStack.ScaledHeading(language));
+            UiFontStack.Family(FontBase, UiFontStack.ScaledHeading(language));
 
         /// <summary>
         /// Builds the font stacks for an interface language and republishes the theme when they
@@ -60,13 +63,15 @@ namespace KillerShell.Services
         /// </summary>
         internal static void SetUiLanguage(string language)
         {
-            bool changed = UiFontStack.ScaledFor(language) != UiFontStack.ScaledFor(UiLanguage);
+            // Traditional Chinese shares the Latin stack but not its caption gap.
+            bool changed = UiFontStack.ScaledFor(language) != UiFontStack.ScaledFor(UiLanguage) ||
+                           UiFontStack.ToolbarCaptionUnderGap(language) != UiFontStack.ToolbarCaptionUnderGap(UiLanguage);
             UiLanguage = language;
             if (!changed) return;
             KillerSansUiStack = UiStack(language);
             LacquerHeadingStack = HeadingStack(language);
             KillerSansTitleStack = TitleStack(language);
-            LoadDict(_current);
+            LoadDict(Current);
         }
         /// <summary>
         /// Read a corner radius out of the live theme. For code-built controls, which cannot use a
@@ -78,7 +83,7 @@ namespace KillerShell.Services
         public static double Radius(string key, double fallback)
         {
             var v = System.Windows.Application.Current?.TryFindResource(key);
-            if (v is System.Windows.CornerRadius cr) return cr.TopLeft;
+            if (v is CornerRadius cr) return cr.TopLeft;
             if (v is double d) return d;
             return fallback;
         }
@@ -138,13 +143,26 @@ namespace KillerShell.Services
             _current = theme; _darkAccent = dark; _lightAccent = light; _blackAccent = black; _se98Accent = se98;
         }
 
-        public static Theme Current => _current;
+        // A theme shown for now in place of the saved one and never saved: Black while a Linux desktop asks for high contrast.
+        private static Theme? _standIn;
+
+        public static Theme Current => _standIn ?? _current;
+        /// <summary>The theme the user picked, which a stand-in shows over. Pickers mark this one.</summary>
+        public static Theme Saved => _current;
         public static Accent AccentChoiceFor(Theme t) => AccentFor(t);
+
+        /// <summary>Shows a theme without saving it, or with null goes back to the saved one.</summary>
+        public static void StandIn(Theme? theme)
+        {
+            if (_standIn == theme) return;
+            _standIn = theme;
+            Reload();
+        }
 
         /// <summary>Publishes the theme on show again, as after a change to what it is built from, and saves nothing.</summary>
         public static void Reload()
         {
-            LoadDict(_current);
+            LoadDict(Current);
             ThemeChanged?.Invoke();
         }
 
@@ -166,9 +184,9 @@ namespace KillerShell.Services
         /// own <paramref name="preferred"/> when that already clears WCAG AA (4.5:1), and
         /// otherwise falls back to whichever pole - near-black or white - scores higher.
         /// </summary>
-        private static SolidColorBrush ReadableOn(SolidColorBrush? fill, SolidColorBrush? preferred)
+        internal static SolidColorBrush ReadableOn(SolidColorBrush? fill, SolidColorBrush? preferred)
         {
-            var white = new SolidColorBrush(Color.FromRgb(0xFF, 0xFF, 0xFF));
+            var white = Frozen(Color.FromRgb(0xFF, 0xFF, 0xFF));
             if (fill == null) return preferred ?? white;
             if (preferred != null && Contrast(fill.Color, preferred.Color) >= 4.5) return preferred;
 
@@ -235,12 +253,13 @@ namespace KillerShell.Services
             // SE98Accent is the spelling some apps once wrote.
             _se98Accent  = Enum.TryParse<Accent>(GetSetting("98SEAccent") ?? GetSetting("SE98Accent"), out var wa) && Enum.IsDefined(typeof(Accent), wa) ? wa : _se98Accent;
             _trashPolkaAccent = Enum.TryParse<Accent>(GetSetting(ThemeAccentRules.SettingKey("TrashPolka")), out var ta) && Enum.IsDefined(typeof(Accent), ta) ? ta : _trashPolkaAccent;
-            LoadDict(_current);
+            LoadDict(Current);
         }
 
         public static void Apply(Theme theme)
         {
             _current = theme;
+            _standIn = null;   // a theme picked by hand shows, contrast or not
             // Persist the FILE name, not the enum name, so the stored value reads "98SE" the
             // same way every other app in the family writes it.
             SetSetting(ThemeKey, ThemeFileName(theme));
@@ -256,11 +275,7 @@ namespace KillerShell.Services
             else if (family == Theme.TrashPolka) { _trashPolkaAccent = accent; SetSetting(ThemeAccentRules.SettingKey("TrashPolka"), accent.ToString()); }
             else                            { _darkAccent  = accent; SetSetting("DarkAccent",  accent.ToString()); }
 
-            if (_current == family)
-            {
-                LoadDict(_current);
-                ThemeChanged?.Invoke();
-            }
+            if (Current == family) Reload();
         }
 
         /// <summary>Publishes a theme as MergedDictionaries[0]. The accent defaults to the one saved
@@ -437,8 +452,8 @@ namespace KillerShell.Services
             // twelve rounded themes are unaffected; a flat theme states a 1px foot instead of the
             // shared 2px, because a doubled rule under the tab strip reads as a sunken menu bar.
             SetIfAbsent("TabInactiveBevelDarkThickness", new Thickness(0));
-            // The tab band's ring line when the pane is NOT the lit one of several - which in
-            // a single-pane window is always. UpdatePaneFocusRing (Tiling.cs) used to hardcode
+            // The tab band's ring line when the pane is NOT the lit half of a dual pane - which in
+            // a single-pane window is always. UpdatePaneFocusRing (DualPane.cs) used to hardcode
             // PaneBorderBrush here, overriding the transparent PaneEdgeBrush the markup asks for,
             // so on 98SE the ring drew a gray rule at the foot of the tab strip AND two 1px
             // verticals hanging 6px into the top of the pane - the line under the active tab and
@@ -530,7 +545,7 @@ namespace KillerShell.Services
             // round every secondary button.
             Mirror("ChipEdgeBrush", "PaneBorderBrush");
             // A gray button is lighter than anything it can stand on, so it shows on a pane, a card, a
-            // dialog or a flyout alike. GrayButtonFaceTests holds every theme to that.
+            // dialog or a flyout alike. KillerUI's tests/ButtonFill holds every theme to that.
             if (!combined.Contains("ChipFaceBrush")) combined["ChipFaceBrush"] = ColorContrast.ButtonFace(combined);
             // One hover for it, whether it is built in code or in XAML (ChipHoverFaceBrush below).
             if (!combined.Contains("ChipHoverBrush"))
@@ -566,6 +581,12 @@ namespace KillerShell.Services
             SetIfAbsent("ThemeCommandRowPadding", new Thickness(14, 5, 6, 5));
             SetIfAbsent("ThemeFlyoutInnerMargin", new Thickness(15, 7, 5, 7));
             SetIfAbsent("AccentStripDotMargin", new Thickness(0, 0, 0, 8));
+            // The two-column language lists (the locale picker and any other language list) share one
+            // row spacing: the gap under a row and the top and bottom padding inside it. On the card
+            // themes it is the flyout rows' spacing; 98SE sets its own, between its 18px menu rows and
+            // the card themes'.
+            SetIfAbsent("LanguageRowMargin", new Thickness(0, 0, 0, 8));
+            SetIfAbsent("LanguageRowPadding", new Thickness(0, 4, 0, 4));
             // The icon rail column. 98SE narrows it to hug the 28px rail buttons.
             SetIfAbsent("RailColumnWidth", new GridLength(32));
             // The confirm dialog's body inset, checkbox gaps and button row. 98SE packs them
@@ -577,11 +598,14 @@ namespace KillerShell.Services
             SetIfAbsent("ConfirmButtonGap", new Thickness(0, 0, 8, 0));
             SetIfAbsent("DialogButtonHeight", 26.0);
             SetIfAbsent("DialogContentMargin", new Thickness(0));
+            // A dialog body's inset inside the card: the family 8, and 1 on 98SE (98SE.xaml).
+            SetIfAbsent("DialogBodyMargin", new Thickness(8));
             SetIfAbsent("DialogOuterBorderThickness", new Thickness(1));
             // Right 2: the card themes' close X has no visible face, so it reads against the card's
             // corner and sits as far in from the right edge as down from the top (16 px).
             // Left 2: the caption icon sits as far in from the card's left edge as down from its top
-            // (TitleIconMargin), so it reads square in the corner.
+            // (the 27px icon centered in the 32px band), so it reads centered in the corner, as
+            // FileDialog's PickerTitleRow and KillerPDF 1.9.7's DialogFrame place it.
             SetIfAbsent("DialogTitleBarPadding", new Thickness(2, 0, 2, 0));
             SetIfAbsent("DialogFieldMargin", new Thickness(16, 12, 16, 0));
             // 10, the halo every dialog already reserved for its drop shadow. 98SE sets 0: it
@@ -652,8 +676,6 @@ namespace KillerShell.Services
             SetIfAbsent("FooterCellMargin", new Thickness(0));
             SetIfAbsent("FooterCellPadding", new Thickness(0));
             SetIfAbsent("FooterCornerPadding", new Thickness(0));   // 98SE: 4,0,-2,0 keeps the copyright 8px from the grip
-            // 98SE's sunken cells already part the status from the version.
-            SetIfAbsent("FooterVersionDividerVisibility", combined["FooterCellLightThickness"] is Thickness { Left: > 0 } ? Visibility.Collapsed : Visibility.Visible);
             SetIfAbsent("FooterPadding", new Thickness(0));
             SetIfAbsent("FrameInnerDarkBrush", Transparent);
             SetIfAbsent("FrameInnerDarkThickness", new Thickness(0));
@@ -696,9 +718,6 @@ namespace KillerShell.Services
             // states its own for the same reason too: its accent is picked against light gray
             // and all but disappears on the black cells.
             Mirror("MonitorAccentBrush", "PrimaryBrush");
-            // One fixed color per Performance graph, so no two metrics share one; Light states
-            // its own darker set.
-            KillerShell.Tools.PerformanceGraphBrushes.Complete(combined);
             // The DataGrids' alternate-row stripe (Events, Processes, Registry). RowAltBrush
             // everywhere, exactly as the style hardcoded; 98SE states a real Win98-adjacent
             // stripe - white rows with a gray that is NOT the window face gray.
@@ -727,8 +746,8 @@ namespace KillerShell.Services
             // 'FontFamily'", the Mourning theme-switch crash.
             if (!combined.Contains("DetailsNameFont"))
                 combined["DetailsNameFont"] =
-                    Application.Current?.TryFindResource("BrandSansFont") as System.Windows.Media.FontFamily
-                    ?? new System.Windows.Media.FontFamily("Consolas");
+                    Application.Current?.TryFindResource("BrandSansFont") as FontFamily
+                    ?? new FontFamily("Consolas");
             // The About card's content inset - 0 like the old AboutCaptionMargin the wrapper
             // borrowed; 98SE adds top room under the caption band.
             SetIfAbsent("AboutContentMargin", new Thickness(0));
@@ -740,29 +759,22 @@ namespace KillerShell.Services
             // The Storage Analyzer address row (StorageAnalyzerControl.cs). Mirrors the info
             // panel margin it used to share, so nothing moves on any ordinary theme; 98SE states
             // its own inset because there the info margin is flush.
-            // 4 from the pane, as every other toolbar sits; it used to borrow the info panel's 8.
-            SetIfAbsent("StorageBarMargin", new Thickness(4));
+            Mirror("StorageBarMargin", "MonitorInfoMargin");
             // The toolbar overflow popup's corner and shadow (FilePane.xaml). Defaults are the
             // literals the markup carried, so the ordinary themes are unchanged; 98SE squares it.
             SetIfAbsent("OverflowCornerRadius", new CornerRadius(4));
             SetIfAbsent("OverflowShadowOpacity", 0.5);
             SetIfAbsent("MonitorTileListMargin", new Thickness(8, 0, 4, 8));
-            // The Performance cards sit 4 apart, tighter than the 8 they keep from the pane's edges:
-            // 2 around each card, and 6 more inside the pane's edges
-            // (MonitorStripMargin above the panels, MonitorPanelsPadding around them), so 8 there.
-            // 98SE states its own tile margin and a 0 grid, and both performance insets follow its
-            // grid so its cells still run to the pane edge.
+            // The Performance cards' standard 8px: 4 around each card, so 8 between any two, and
+            // 4 more inside the pane's edges (MonitorStripMargin above the panels, MonitorPanelsPadding
+            // around them), so 8 there too. 98SE states its own tile margin and a 0 grid, and both
+            // performance insets follow its grid so its cells still run to the pane edge.
             bool gridStated = combined.Contains("MonitorGridMargin");
-            SetIfAbsent("MonitorTileMargin",     new Thickness(2));
-            // The Storage Analyzer map's outer margin. No bottom: the status line under the map is the app
-            // footer's height on its own, and 5px more stood it 29px tall beside a 24px footer.
-            SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 0));
-            SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 6, 6, 0));
-            SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(6, 0, 6, 6));
-            // The panels' scrollbar lies over that 8px right gutter instead of taking a column of its own, so the
-            // cards line up with the strip's tiles above. 98SE's cells run to the pane edge with no gutter, so its
-            // Win98 bar keeps its column.
-            SetIfAbsent("MonitorScrollGutter", !gridStated);
+            SetIfAbsent("MonitorTileMargin",     new Thickness(4));
+            // The Storage Analyzer map's outer margin.
+            SetIfAbsent("MonitorGridMargin", new Thickness(2, 0, 2, 5));
+            SetIfAbsent("MonitorStripMargin",   gridStated ? combined["MonitorGridMargin"] : new Thickness(4, 4, 4, 0));
+            SetIfAbsent("MonitorPanelsPadding", gridStated ? combined["MonitorGridMargin"] : new Thickness(4, 0, 4, 4));
             SetIfAbsent("PerformanceTabFootThickness", new Thickness(0));
             // Space reserved INSIDE the Performance tab host for its classic page bevel. The
             // ordinary themes have no bevel and no inset; 98SE reserves two physical pixels.
@@ -848,7 +860,7 @@ namespace KillerShell.Services
                 var c = solid.Color;
                 var top = c;
                 var bottom = Color.FromArgb(c.A, (byte)(c.R * 0.84), (byte)(c.G * 0.84), (byte)(c.B * 0.84));
-                var gradient = new LinearGradientBrush(top, bottom, 90);
+                var gradient = GradientPoint.Down(top, bottom);
                 gradient.Freeze();
                 return gradient;
             }
@@ -881,10 +893,6 @@ namespace KillerShell.Services
             SetIfAbsent("InputBevelDarkThickness", combined["PaneBevelDarkThickness"]);
             SetIfAbsent("InputBevel2LightThickness", combined["PaneBevel2LightThickness"]);
             SetIfAbsent("InputBevel2DarkThickness", combined["PaneBevel2DarkThickness"]);
-            SetIfAbsent("ToolTableInset", new Thickness(0));
-            // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
-            // tier. 98SE keeps its window-face bars, as its folder bars do (Tiling.cs focus ring).
-            Mirror("ToolBarBrush", theme == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush");
             Mirror("PaneEdgeBrush", "PaneBorderBrush");
             SetIfAbsent("PaneShadowOpacity", 0.6);
             // The well inside a checkbox's box and a radio's ring: a dark see-through fill over whatever
@@ -947,20 +955,16 @@ namespace KillerShell.Services
             SetIfAbsent("DetailsPaneBorderThickness", new Thickness(0, 1, 0, 0));
             SetIfAbsent("DetailsDividerWidth", 1.0);
             // The tab's outer margin. Default is the literal it replaced; a flat theme opens a 2px
-            // gap on the right so both chamfered corners are visible against the band. No top gap: the
-            // 3px it had read as dead room between the title bar and the tabs and pushed the page down
-            // with them. 98SE sets its own.
-            SetIfAbsent("TabMargin", new Thickness(0, 0, 0, 1));
-            SetIfAbsent("TabActiveMargin", new Thickness(0, 0, 0, 0));
-            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 0, 0, 1));
-            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 0, 0, 1));
-            SetIfAbsent("TabActiveFirstMargin", new Thickness(0, 0, 0, 0));
-            SetIfAbsent("TabActiveLastMargin", new Thickness(0, 0, 0, 0));
+            // gap on the right so both chamfered corners are visible against the band.
+            SetIfAbsent("TabMargin", new Thickness(0, 3, 0, 1));
+            SetIfAbsent("TabActiveMargin", new Thickness(0, 3, 0, 0));
+            SetIfAbsent("TabInactiveFirstMargin", new Thickness(0, 3, 0, 1));
+            SetIfAbsent("TabInactiveLastMargin", new Thickness(0, 3, 0, 1));
+            SetIfAbsent("TabActiveFirstMargin", new Thickness(0, 3, 0, 0));
+            SetIfAbsent("TabActiveLastMargin", new Thickness(0, 3, 0, 0));
             SetIfAbsent("TabActiveOnlyMargin", new Thickness(0, 3, 0, 0));
             SetIfAbsent("TabActiveOuterOutlineMargin", new Thickness(0));
             SetIfAbsent("TabInactiveOuterOutlineMargin", new Thickness(0));
-            // How far a tab's edges hang past its right side (Tabs.cs ApplyTabWindow). 98SE sets 2.
-            SetIfAbsent("TabEdgeOverhang", 0.0);
             // The retro outer outline's brush and thickness (FilePane.xaml, MainWindow.xaml drag
             // ghost). Defaults are the PaneBorderBrush 1,1,1,0 cap the markup used to hardcode,
             // and the outline is collapsed on every theme but 98SE anyway, so the twelve rounded
@@ -976,12 +980,6 @@ namespace KillerShell.Services
             SetIfAbsent("TabActiveBevelLightMargin", new Thickness(-12, -4, -5, -5));
             SetIfAbsent("RetroTabJoinVisibility", Visibility.Collapsed);
             SetIfAbsent("RetroActiveTabOutlineVisibility", Visibility.Collapsed);
-            // The active tab's top corners (FilePane.xaml tabBd). A theme that outlines its tabs the retro way
-            // (98SE) has a square bevel, so the face is square too: a rounded face left its corner pixels open and
-            // the neighbouring tab's black outline showed through as a dot. Every other theme takes KillerPDF's 8px,
-            // which the foot's curve turns over into the pane (TabSurfaceBorder.DrawFlare).
-            SetIfAbsent("TabActiveCornerRadius", combined["RetroActiveTabOutlineVisibility"] is Visibility.Visible
-                ? new CornerRadius(0) : new CornerRadius(8, 8, 0, 0));
             SetIfAbsent("TabBandHeight", double.NaN);
             // The ACTIVE tab's dark-bevel margin. Defaults to the same family literal the shared
             // TabBevelMargin uses (harmless - only a flat theme draws tab bevels at all); 98SE
@@ -999,7 +997,7 @@ namespace KillerShell.Services
             SetIfAbsent("ComboChevMargin", new Thickness(5, 0, 0, 0));
             SetIfAbsent("ComboChevGlyphMargin", new Thickness(0, 1, 0, 0));
             SetIfAbsent("ComboChevGlyph", "\uE70D");
-            SetIfAbsent("ComboChevFont", new System.Windows.Media.FontFamily("Segoe MDL2 Assets"));
+            SetIfAbsent("ComboChevFont", new FontFamily("Segoe MDL2 Assets"));
             // The footer STATUS cell's inner inset. Deliberately its own key rather than reusing
             // FooterCellPadding, which belongs to the version cell and carries a different number.
             // Default is the literal MainWindow.xaml had, so the twelve rounded themes do not move.
@@ -1142,10 +1140,6 @@ namespace KillerShell.Services
             // Flush right it sat 2px closer to the side than to the top.
             SetIfAbsent("DialogCaptionButtonsMargin", new Thickness(0, 0,
                 !pickerCaption ? 2 : combined["CaptionButtonsMargin"] is Thickness pickerButtons ? pickerButtons.Right : 0, 0));
-            // The search panel's rows (MainWindow.xaml SearchPanel). 98SE stands its fields, dropdowns and square
-            // buttons at the Win98 field height and its push buttons at the dialog button height; 32 elsewhere.
-            SetIfAbsent("SearchFieldHeight", pickerCaption && combined["CompactInputMinHeight"] is double sf ? sf : 32.0);
-            SetIfAbsent("SearchActionHeight", pickerCaption && combined["DialogButtonHeight"] is double sa ? sa : 32.0);
             SetIfAbsent("TitleLogoMargin", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fc && fc
                 ? combined["TitleBarPadding"] : new Thickness(4, 0, 0, 0));
             if (!combined.Contains("TitleLogoTransform"))
@@ -1164,7 +1158,7 @@ namespace KillerShell.Services
             // the wordmark, falling back to Killer Sans UI for scripts Lacquer does not cover. 98SE keeps
             // Killer Sans. Secondary headings, the footer and the interface stay Killer Sans.
             SetIfAbsent("HeadingFont", combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool fh && fh
-                ? new FontFamily(new Uri("pack://application:,,,/"), "./Fonts/#Killer Sans") : LacquerHeadingStack);
+                ? KillerSansFont : LacquerHeadingStack);
             // KillerSearch is a product name, so it keeps Lacquer even on 98SE. The search box's own
             // section labels follow HeadingFont, except where 98SE sets them to its interface face.
             SetIfAbsent("SearchTitleFont", LacquerHeadingStack);
@@ -1177,7 +1171,11 @@ namespace KillerShell.Services
             // theme keeps its caption font beside its plain title.
             bool flatTitle = combined.Contains("UseDialogCaption") && combined["UseDialogCaption"] is bool ft && ft;
             SetIfAbsent("FileNameFont", flatTitle ? combined["ChromeFontFamily"] : KillerSansTitleStack);
+            // Every language keeps these sizes: the stacks scale CJK characters themselves (#490).
             SetIfAbsent("FileNameFontSize", flatTitle ? 11.0 : 18.0);
+            SetIfAbsent("ToolbarCaptionFontSize", 16.0);
+            SetIfAbsent("ToolbarCaptionUnderFontSize", 14.0);
+            SetIfAbsent("ToolbarCaptionUnderMargin", new Thickness(0, UiFontStack.ToolbarCaptionUnderGap(UiLanguage), 0, 0));
             if (!combined.Contains("FileNameTransform"))
             {
                 // 1 puts the name's baseline on the wordmark's in the running app. Screenshots of the real title bar
@@ -1189,14 +1187,15 @@ namespace KillerShell.Services
             // The title bar lost 3px at the bottom. The file name takes a 3px top margin, so it stays centered
             // where it was and only the toolbar moves up. The logo row's offset lives in TitleLogoTransform.
             SetIfAbsent("FileNameMargin", new Thickness(16, flatTitle ? 0 : 3, 12, 0));
+            // The open database's button (TitleNameButton): an outline 21px tall in the 29px bar, or on a flat
+            // theme a raised caption button as tall as the others.
+            SetIfAbsent("TitleNameInset", flatTitle ? new Thickness(8, 0, 0, 0) : new Thickness(8, 4, 0, 4));
+            SetIfAbsent("TitleNameEdge", new Thickness(flatTitle ? 0 : 1));
             // The app (mono) slot: Killer Sans UI, the family UI face, over the Segoe stack. It is
             // completed here rather than in AppStyles.xaml so 98SE can state its own face; a font
             // picked in Fonts still overrides it from the top-level application dictionary.
             SetIfAbsent("MonoFont", KillerSansUiStack);
-            // The main window's title icon, and the icon of a dialog with a taller caption row, are centered in
-            // their row, so they take no top margin of their own. A theme that states TitleIconMargin states both.
-            SetIfAbsent("MainTitleIconMargin", combined["TitleIconMargin"] is Thickness iconMargin ? iconMargin : new Thickness(0, 0, 7, 0));
-            // Top 2: the other dialog caption icons are pinned to the band's top (27 in 32 centered is
+            // Top 2: the dialog caption icons are pinned to the band's top (27 in 32 centered is
             // 2.5, which rounds a pixel either way per dialog), 2 down matching DialogTitleBarPadding's
             // 2 in, so the icon sits square in the corner.
             SetIfAbsent("TitleIconMargin", new Thickness(0, 2, 7, 0));
@@ -1280,8 +1279,8 @@ namespace KillerShell.Services
                 // fill - and 98SE gets the black bold E8BB on the gray caption-button face with
                 // no hover change at all.
                 combined["AboutCloseGlyph"] = flat ? "\uE8BB" : "\u2715";
-                combined["AboutCloseFont"]  = flat ? new System.Windows.Media.FontFamily("Segoe MDL2 Assets")
-                                                   : new System.Windows.Media.FontFamily("Segoe UI");
+                combined["AboutCloseFont"]  = flat ? new FontFamily("Segoe MDL2 Assets")
+                                                   : new FontFamily("Segoe UI");
                 // 8 on 98SE: the 16x14 caption button has a 2 px bevel all round, and at the old
                 // 11 the bold X filled the whole face, jammed against the left highlight and the
                 // bottom shadow. 8 draws it centered with the bevel clear, the Win98 proportion.
@@ -1303,9 +1302,11 @@ namespace KillerShell.Services
                 combined["ElevationHaloVisibility"] = flat ? Visibility.Collapsed : Visibility.Visible;
 
                 // Folder tree and places icons. An ordinary theme draws them smoothed at 20 in a
-                // 16px slot. A flat theme keeps them at 16, the size of small icons in Win98.
+                // 16px slot. The 98SE pack is 32px pixel art, which a 20px draw smears, so a flat
+                // theme draws it at 16 with nearest-neighbor sampling, the way Win98 drew small icons.
                 combined["SidebarIconSize"]    = flat ? 16.0 : 20.0;
                 combined["SidebarIconMargin"]  = flat ? new Thickness(0, 0, 4, 0) : new Thickness(-2, -2, 4, -2);
+                combined["SidebarIconScaling"] = flat ? BitmapScalingMode.NearestNeighbor : BitmapScalingMode.HighQuality;
 
                 // Menu and flyout shadows. Win98 context menus cast a HARD solid drop shadow -
                 // the one shadow this otherwise-flat theme keeps - while
@@ -1364,16 +1365,15 @@ namespace KillerShell.Services
                 combined["ElevationEdgeBrush"] = flat ? lightEdge : combined["WindowEdgeBrush"];
                 combined["ElevationEdgeThickness"] = flat ? new Thickness(2) : combined["WindowEdgeThickness"];
 
-                // KillerScan is the family reference for overlay-card padding. This is the
-                // shortcuts viewer's padding, and on a flat theme the viewer already starts below
-                // the caption band, so the flat top is only the 8px gap under that band.
+                // KillerScan is the family reference for overlay-card padding. The flat theme's
+                // extra 12px clears its 20px caption band; ordinary themes use the bare-card inset.
                 // The bottom inset is tighter: only the one-line hint sits there.
-                combined["ShortcutsContentMargin"] = flat ? new Thickness(24, 8, 24, 12)
+                combined["ShortcutsContentMargin"] = flat ? new Thickness(24, 30, 24, 12)
                                                           : new Thickness(24, 18, 24, 10);
-                // The Fonts card, which pads its own sides: 8px top and bottom by the dialog rule
-                // (8 sides, 4 between side-by-side pieces), and 12px more at the top clears the caption band.
-                combined["OverlayCardContentMargin"] = flat ? new Thickness(0, 20, 0, 20)
-                                                            : new Thickness(0, 8, 0, 20);
+                // The Fonts and File associations cards, which pad their own sides: the same 12px
+                // more at the top clears the caption band.
+                combined["OverlayCardContentMargin"] = flat ? new Thickness(0, 32, 0, 20)
+                                                            : new Thickness(0, 20, 0, 20);
 
                 // The details filename's family drop shadow - null on a flat theme, which casts
                 // nothing (its 98SE depth comes from the hard white emboss copy instead).
@@ -1478,10 +1478,6 @@ namespace KillerShell.Services
                     if (p > 0) p = Math.Max(p, 8.0);
                     combined["TabCornerRadius"] = new CornerRadius(p, p, 0, 0);
                 }
-                // The settings windows' side tabs: the same corner, on the left where they stand out from the page.
-                if (!combined.Contains("SideTabCornerRadius"))
-                    combined["SideTabCornerRadius"] = combined["TabCornerRadius"] is CornerRadius tcr
-                        ? new CornerRadius(tcr.TopLeft, 0, 0, tcr.TopLeft) : new CornerRadius(8, 0, 0, 8);
 
                 // Menus, cards and dropdowns use their own copy of the panel radius. The workspace
                 // pane overrides PanelCornerRadius for its subtree to square the tab side, and a
@@ -1527,7 +1523,7 @@ namespace KillerShell.Services
                 if (combined["TabActiveRingBrush"] is SolidColorBrush ring)
                 {
                     var c = ring.Color;
-                    var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     fade.GradientStops.Add(new GradientStop(c, 0));
                     fade.GradientStops.Add(new GradientStop(c, 0.3));
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 1));
@@ -1582,7 +1578,7 @@ namespace KillerShell.Services
                 if (!flatDivider && combined.Contains("PaneEdgeBrush") && combined["PaneEdgeBrush"] is SolidColorBrush divider)
                 {
                     var c = divider.Color;
-                    var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                    var fade = new LinearGradientBrush { StartPoint = GradientPoint.At(0, 0), EndPoint = GradientPoint.At(0, 1) };
                     fade.GradientStops.Add(new GradientStop(Color.FromArgb(0, c.R, c.G, c.B), 0));
                     fade.GradientStops.Add(new GradientStop(c, 0.6));
                     fade.GradientStops.Add(new GradientStop(c, 1));

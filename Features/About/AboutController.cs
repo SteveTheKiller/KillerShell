@@ -97,14 +97,14 @@ namespace KillerShell.Features.About
 
         internal static bool StartupCheckEnabled => ThemeManager.GetSetting(StartupCheckSetting) != "0";
 
-        /// <summary>Saves the startup check choice from either the About checkbox or the prompt.</summary>
+        /// <summary>Saves the startup check choice from either the settings checkbox or the prompt.</summary>
         internal void SetStartupCheck(bool enabled)
         {
             ThemeManager.SetSetting(StartupCheckSetting, enabled ? "1" : "0");
             _host.StartupUpdateCheck = enabled;
         }
 
-        /// <summary>Adds or removes the app's Run value from the About checkbox, then shows what the
+        /// <summary>Adds or removes the app's Run value from the settings checkbox, then shows what the
         /// registry actually holds, so a refused write unchecks the box again.</summary>
         internal void SetStartWithWindows(bool enabled)
         {
@@ -117,7 +117,7 @@ namespace KillerShell.Features.About
         /// CloseToTray each time the window closes, so the checkbox takes effect at once.</summary>
         internal static bool CloseToTrayEnabled => ThemeManager.GetSetting(KillerFamily.Shell.CloseToTray.SettingName) == "1";
 
-        /// <summary>Saves the Close to system tray choice from the About checkbox.</summary>
+        /// <summary>Saves the Close to system tray choice from the settings checkbox.</summary>
         internal void SetCloseToTray(bool enabled)
         {
             ThemeManager.SetSetting(KillerFamily.Shell.CloseToTray.SettingName, enabled ? "1" : "0");
@@ -126,7 +126,7 @@ namespace KillerShell.Features.About
 
         /// <summary>Once per run, after the main window is showing: when a newer release exists, offers
         /// it in the same dialog as the About card's update, with an "Always check on startup" box so the
-        /// check can be turned off right there. The About card's checkbox turns it back on.</summary>
+        /// check can be turned off right there. The checkbox in the app's settings turns it back on.</summary>
         internal async void CheckOnStartup()
         {
             bool skip = false;
@@ -211,22 +211,22 @@ namespace KillerShell.Features.About
 
         private void ShowSignature(bool sigValid, string subject, string thumb)
         {
+            AdjustSignature(ref sigValid, ref subject, ref thumb);
 #if !NET48 && !WINDOWS
             // A Linux program carries no signature to read the publisher from, so the card names them itself.
             _host.Publisher = AppInfo.SignerName;
             _host.AliasVisible = true;
 #else
-            AdjustSignature(ref sigValid, ref subject, ref thumb);
             _host.Publisher = sigValid ? subject : _host.Loc("Str_About_Unsigned");
 
             // Shown only when the exe is signed by the expected publisher AND the signature actually
             // verifies: reading a certificate out of a file does not prove the file is untampered.
             _host.AliasVisible = sigValid &&
                 subject.IndexOf(AppInfo.SignerName, StringComparison.OrdinalIgnoreCase) >= 0;
+#endif
             string shownThumb = thumb;
             ShownValue(ref shownThumb);
             _host.Thumbprint = shownThumb;
-#endif
         }
 
         /// <summary>Opens the release page for the running version.</summary>
@@ -269,7 +269,7 @@ namespace KillerShell.Features.About
             var tag = _updateTag;
             if (string.IsNullOrEmpty(tag) || _updating) return;
 #if !NET48 && !WINDOWS
-            if (OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
+            if (TellAlreadyUpdated() || OtherWay(tag!, startup: false)) return;   // Linux/Kit/LinuxUpdate.cs
 #endif
 
             var dlg = new ConfirmDialog(
@@ -373,11 +373,11 @@ namespace KillerShell.Features.About
         {
 #if NET48 || WINDOWS
             if (!SelfUpdate.IsReplaced()) return false;
+#else
+            if (!LinuxUpdate.IsReplaced()) return false;
+#endif
             ConfirmDialog.ShowNotice(string.Format(_host.Loc("Str_About_AlreadyUpdated"), AppInfo.DisplayName, _host.Loc("Str_Tray_Exit")), _host.Window);
             return true;
-#else
-            return false;
-#endif
         }
 
         /// <summary>Tells the user a downloaded update was refused by its checksum or signature. Each app

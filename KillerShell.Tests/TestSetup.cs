@@ -14,6 +14,8 @@ namespace KillerShell.Tests
         {
             _ = System.IO.Packaging.PackUriHelper.UriSchemePack;
             RuntimeHelpers.RunClassConstructor(typeof(System.Windows.Application).TypeHandle);
+            // KillerShell's own theme values, as the app and the taskbar set them up before their first theme.
+            global::KillerShell.Services.AppTheme.Configure();
         }
 
         // Tests that hand bytes through a pipe in this one host (the elevated save transfer) need a free I/O thread

@@ -16,6 +16,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A window that opens maximized shows the Restore button right away.
 - In Performance, the memory, processor and graphics figures go back beside the name once their card is wide enough.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
+- A file name typed with a dot at its end is saved with one dot before its type instead of two.
 
 ### Changed
 - The icons beside the folder tree are larger, sharper and easier to press, and a click in the free space above them opens or closes the tree.

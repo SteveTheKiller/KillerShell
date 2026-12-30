@@ -137,6 +137,7 @@ namespace KillerShell.Desktop
         private static void LoadLook()
         {
             _look = Saved();
+            AppTheme.Configure();
             ThemeManager.GetSetting = Read;
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             LayoutDirection.Install();

@@ -206,6 +206,7 @@ namespace KillerShell
 
             // Standalone installer dialogs need the saved language before their early return.
             // The kit's LocaleManager persists through the ThemeManager hooks.
+            Services.AppTheme.Configure();
             Services.ThemeManager.GetSetting = GetSetting;
             Services.ThemeManager.SetSetting = SetSetting;
             // The file window shows the Killer icons in the color picked in Settings, as the lists do.
