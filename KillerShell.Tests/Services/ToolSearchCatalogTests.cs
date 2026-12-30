@@ -83,6 +83,17 @@ public sealed class ToolSearchCatalogTests
         Assert.Equal(ToolSearchCatalog.Items.Length, ToolSearchCatalog.Items.Select(item => item.Id).Distinct().Count());
     }
 
+    // Thai texts carry invisible marks between their words, for the line breaks. Nobody types those.
+    [Fact]
+    public void AThaiNameMatchesWithoutItsWordMarks()
+    {
+        static int Score(string typed, string name) =>
+            CommandSearch.ScoreText(CommandSearch.Normalize(typed), CommandSearch.Normalize(name));
+
+        Assert.True(Score("แก้ไขเอกสาร", "แก้ไขเอกสาร") > 0);
+        Assert.Equal(Score("แก้ไขเอกสาร", "แก้ไขเอกสาร"), Score("แก้ไขเอกสาร", "แก้ไข\u200Bเอกสาร"));
+    }
+
     private static List<ToolSearchEntry> English() => Entries("en-US");
 
     private static List<ToolSearchEntry> Entries(string locale)

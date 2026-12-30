@@ -5,14 +5,14 @@ using System.Windows;
 
 namespace KillerShell.Services
 {
-    // The family's 28 UI languages, KillerPDF's set and names. Arabic, Hebrew, Persian and Urdu read
+    // The family's 30 UI languages, KillerPDF's set and names. Arabic, Hebrew, Persian and Urdu read
     // right to left (LayoutDirection.cs). An app lists only the ones it ships (ShippedLanguages.cs).
     // en-US is always the base layer, so a locale that omits a key falls back to English; the chosen
     // locale's file layers on top.
     //
     // The choice is saved by NAME, not ordinal, so members can be reordered freely - but keep these
     // names, because they are the "Locale" setting every app already has stored.
-    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR, Ar, HeIL, FaIR, UrPK, HiIN, IdID }
+    internal enum Locale { EnUS, Bn, CsCZ, De, Es, Fr, HuHU, ItIT, JaJP, KkKZ, PlPL, RuRU, NbNO, PtBR, TrTR, UkUA, ViVN, ZhCN, ZhTW, SlSI, SvSE, KoKR, Ar, HeIL, FaIR, UrPK, HiIN, IdID, NlNL, ThTH }
 
     /// <summary>
     /// Hot-swaps the string dictionaries at runtime. Persistence goes through the same
@@ -153,10 +153,12 @@ namespace KillerShell.Services
                 "ja" => Locale.JaJP,
                 "kk" => Locale.KkKZ,
                 "ko" => Locale.KoKR,
+                "nl" => Locale.NlNL,
                 "pl" => Locale.PlPL,
                 "ru" => Locale.RuRU,
                 "sl" => Locale.SlSI,
                 "sv" => Locale.SvSE,
+                "th" => Locale.ThTH,
                 "tr" => Locale.TrTR,
                 "vi" => Locale.ViVN,
                 "uk" => Locale.UkUA,
@@ -199,7 +201,9 @@ namespace KillerShell.Services
             Locale.SvSE => "sv-SE",
             Locale.KoKR => "ko-KR",
             Locale.NbNO => "nb-NO",
+            Locale.NlNL => "nl-NL",
             Locale.PtBR => "pt-BR",
+            Locale.ThTH => "th-TH",
             Locale.TrTR => "tr-TR",
             Locale.UkUA => "uk-UA",
             Locale.UrPK => "ur-PK",
@@ -238,7 +242,10 @@ namespace KillerShell.Services
             Locale.SvSE => "sv-SE",
             Locale.KoKR => "ko-KR",
             Locale.NbNO => "nb-NO",
+            Locale.NlNL => "nl-NL",
             Locale.PtBR => "pt-BR",
+            // th-TH counts years in the Buddhist era, which is what Thailand uses day to day. Its digits are 0 to 9.
+            Locale.ThTH => "th-TH",
             Locale.TrTR => "tr-TR",
             Locale.UkUA => "uk-UA",
             Locale.ViVN => "vi-VN",
@@ -270,7 +277,7 @@ namespace KillerShell.Services
             // Windows region, so Chinese and Japanese text draws in that language's face.
             ThemeManager.SetUiLanguage(CultureFor(locale).Name);
 
-            var merged = Application.Current.Resources.MergedDictionaries;
+            var merged = Merged();
             LanguageTag = "en-US";
 
             // Re-assert the English base so a partial locale falls back to English for missing keys.
@@ -319,7 +326,7 @@ namespace KillerShell.Services
         /// dictionary it did not put there.</summary>
         private static void SetOverride(ResourceDictionary? dictionary)
         {
-            var merged = Application.Current.Resources.MergedDictionaries;
+            var merged = Merged();
             int existing = _override == null ? -1 : merged.IndexOf(_override);
             if (dictionary == null)
             {
@@ -331,6 +338,12 @@ namespace KillerShell.Services
             else merged.Insert(Math.Min(merged.Count, StringsBaseIndex(merged) + 1), dictionary);
             _override = dictionary;
         }
+
+#if NET48 || WINDOWS
+        private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => Application.Current.Resources.MergedDictionaries;
+#else
+        private static System.Collections.ObjectModel.Collection<ResourceDictionary> Merged() => new MergedDictionaries(Application.Current!.Resources.MergedDictionaries);
+#endif
 
         /// <summary>Where the English string base is merged, found by its source. Slot 2, the
         /// README layout, if it cannot be found.</summary>
@@ -365,7 +378,7 @@ namespace KillerShell.Services
             _externalNote = null;
             try
             {
-                var merged = Application.Current.Resources.MergedDictionaries;
+                var merged = Merged();
                 int baseIndex = StringsBaseIndex(merged);
                 if (merged.Count <= baseIndex) return false;
                 // Parsed as data, never as XAML: XamlReader would instantiate whatever the file
@@ -398,13 +411,18 @@ namespace KillerShell.Services
             if (_watcher is not null) return;
             string dir  = Path.GetDirectoryName(ExternalFile!) is { Length: > 0 } d ? d : ".";
             string name = Path.GetFileName(ExternalFile!);
-            _watcher = new FileSystemWatcher(dir, name) { EnableRaisingEvents = true };
+            var watcher = new FileSystemWatcher(dir, name);
             // Editors save as write, replace, or delete-and-rename depending on the editor, so
             // watch every shape. Events arrive on a worker thread and usually several per save:
             // marshal to the UI thread and debounce into one re-apply.
-            _watcher.Changed += (_, _) => QueueExternalReload();
-            _watcher.Created += (_, _) => QueueExternalReload();
-            _watcher.Renamed += (_, _) => QueueExternalReload();
+            watcher.Changed += (_, _) => QueueExternalReload();
+            watcher.Created += (_, _) => QueueExternalReload();
+            watcher.Renamed += (_, _) => QueueExternalReload();
+            // A Linux account has a limited number of watchers. The file is loaded all the same, and a later save shows
+            // after a restart.
+            try { watcher.EnableRaisingEvents = true; }
+            catch (IOException) { watcher.Dispose(); return; }
+            _watcher = watcher;
         }
 
         private static void QueueExternalReload()

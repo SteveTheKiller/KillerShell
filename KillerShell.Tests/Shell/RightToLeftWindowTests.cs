@@ -45,6 +45,7 @@ public static class NewLanguagesWindowScenario
             (Locale.Ar, "ar", FlowDirection.RightToLeft), (Locale.HeIL, "he-IL", FlowDirection.RightToLeft),
             (Locale.FaIR, "fa-IR", FlowDirection.RightToLeft), (Locale.UrPK, "ur-PK", FlowDirection.RightToLeft),
             (Locale.HiIN, "hi-IN", FlowDirection.LeftToRight), (Locale.IdID, "id-ID", FlowDirection.LeftToRight),
+            (Locale.NlNL, "nl-NL", FlowDirection.LeftToRight), (Locale.ThTH, "th-TH", FlowDirection.LeftToRight),
         })
         {
             LocaleManager.Apply(locale);
@@ -234,7 +235,7 @@ public static class RightToLeftWindowScenario
         Assert.Equal(arabic, toggle.Content);
     }
 
-    /// <summary>The language menu lists all 28 languages KillerShell ships, each behind its own flag.</summary>
+    /// <summary>The language menu lists all 30 languages KillerShell ships, each behind its own flag.</summary>
     internal static void CaptureLanguageMenu(MainWindow window, string name)
     {
         var menu = (System.Windows.Controls.ContextMenu)window.FindName("LangMenu");
@@ -244,9 +245,11 @@ public static class RightToLeftWindowScenario
         var codes = new System.Collections.Generic.List<string>();
         foreach (var radio in Descendants<System.Windows.Controls.RadioButton>(menu))
             codes.Add(((System.Windows.Controls.TextBlock)((System.Windows.Controls.Grid)radio.Content).Children[2]).Text);
-        Assert.Equal(28, codes.Count);
+        Assert.Equal(30, codes.Count);
         Assert.Contains("hi-IN", codes);
         Assert.Contains("id-ID", codes);
+        Assert.Contains("nl-NL", codes);
+        Assert.Contains("th-TH", codes);
         // A menu turns itself inside its own popup, so its picture already reads the right way.
         Capture(menu, FlowDirection.LeftToRight, name);
         menu.IsOpen = false;

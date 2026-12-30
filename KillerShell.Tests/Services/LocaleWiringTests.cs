@@ -62,6 +62,9 @@ public sealed class LocaleWiringTests
     [InlineData("ur-PK", "UrPK")]
     [InlineData("hi-IN", "HiIN")]
     [InlineData("id-ID", "IdID")]
+    [InlineData("nl-NL", "NlNL")]
+    [InlineData("nl-BE", "NlNL")]
+    [InlineData("th-TH", "ThTH")]
     public void WindowsDisplayLanguageMapsToTheLocale(string culture, string expected)
     {
         Assert.Equal(expected, LocaleManager.LocaleForCulture(CultureInfo.GetCultureInfo(culture)).ToString());
@@ -72,6 +75,18 @@ public sealed class LocaleWiringTests
     {
         Assert.Contains("Malgun Gothic", UiFontStack.Fallbacks("ko-KR"));
         Assert.DoesNotContain("Malgun Gothic", UiFontStack.Fallbacks("sv-SE"));
+    }
+
+    // WPF doesn't know where a Thai word ends and cuts one anywhere in a narrow box, so the longer texts
+    // carry a zero-width space between their words.
+    [Fact]
+    public void LongThaiTextsMarkTheirWords()
+    {
+        string text = File.ReadAllText(Path.Combine(FindRepoRoot(), "Strings", "th-TH.xaml"));
+        var unmarked = System.Text.RegularExpressions.Regex.Matches(text, "[\u0E00-\u0E7F]{30,}")
+            .Cast<System.Text.RegularExpressions.Match>().Select(match => match.Value);
+        Assert.Empty(unmarked);
+        Assert.Contains("&#8203;", text);
     }
 
     private static string FindRepoRoot()

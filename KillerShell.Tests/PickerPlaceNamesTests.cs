@@ -30,7 +30,7 @@ public sealed class PickerPlaceNamesTests
     public void EveryLanguageNamesThePickersPlacesAndFileTypes()
     {
         string[] files = Directory.GetFiles(Path.Combine(Root(), "Strings"), "*.xaml");
-        Assert.Equal(28, files.Length);
+        Assert.Equal(30, files.Length);
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         string Value(string file, string key) => XDocument.Load(file).Root!.Elements()
             .Single(element => (string?)element.Attribute(x + "Key") == key).Value;

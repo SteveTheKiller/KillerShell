@@ -23,11 +23,13 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - `Strings/kk-KZ.xaml` - Kazakh
 - `Strings/ko-KR.xaml` - Korean
 - `Strings/nb-NO.xaml` - Norwegian Bokmål
+- `Strings/nl-NL.xaml` - Dutch
 - `Strings/pl-PL.xaml` - Polish
 - `Strings/pt-BR.xaml` - Portuguese (Brazil)
 - `Strings/ru-RU.xaml` - Russian
 - `Strings/sl-SI.xaml` - Slovenian
 - `Strings/sv-SE.xaml` - Swedish
+- `Strings/th-TH.xaml` - Thai
 - `Strings/tr-TR.xaml` - Turkish
 - `Strings/uk-UA.xaml` - Ukrainian
 - `Strings/ur-PK.xaml` - Urdu
@@ -64,7 +66,7 @@ Each language is a single XAML `ResourceDictionary` in the `Strings/` folder, na
 - Missing keys always fall back to `Strings/en-US.xaml`, so you never have to keep a file fully in sync.
 - The Chinese and Bengali files are a machine-assisted first pass - native corrections are very welcome.
 - The Arabic, Hebrew, Persian and Urdu files are a machine-assisted first pass too. Those four languages turn the whole interface right to left; paths, commands, registry data, the terminal and the editor stay left to right.
-- The Hindi and Indonesian files are a machine-assisted first pass as well.
+- The Hindi, Indonesian, Dutch and Thai files are a machine-assisted first pass as well.
 
 ## Questions
 

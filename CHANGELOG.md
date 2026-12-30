@@ -28,6 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - F3 with nothing selected searches the open folder.
 
 ### Added
+- Dutch and Thai, which makes thirty languages.
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
 - Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.

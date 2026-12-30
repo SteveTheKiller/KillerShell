@@ -30,7 +30,8 @@ namespace KillerShell.Services
             bool pendingSpace = false;
             foreach (char character in text.Normalize(NormalizationForm.FormD))
             {
-                if (CharUnicodeInfo.GetUnicodeCategory(character) == UnicodeCategory.NonSpacingMark) continue;
+                // Invisible format characters, such as the marks between Thai words, don't part a word either.
+                if (CharUnicodeInfo.GetUnicodeCategory(character) is UnicodeCategory.NonSpacingMark or UnicodeCategory.Format) continue;
                 if (char.IsLetterOrDigit(character))
                 {
                     if (pendingSpace && normalized.Length > 0) normalized.Append(' ');

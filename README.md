@@ -43,7 +43,7 @@ KillerShell is a free, open-source Windows shell for power users and admins. Fil
 - Get file, process, and system information as JSON from the command line
 - Run it as a portable app, or install it for yourself or everyone
 - 14 themes, accent colors, and a choice of Killer or Windows icons
-- 28 languages, including right-to-left ones
+- 30 languages, including right-to-left ones
 
 ## Install
 

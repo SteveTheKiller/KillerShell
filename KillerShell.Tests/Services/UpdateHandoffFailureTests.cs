@@ -59,7 +59,7 @@ public sealed class UpdateHandoffFailureTests
         string? dir = AppContext.BaseDirectory;
         while (dir != null && !File.Exists(Path.Combine(dir, "Strings", "en-US.xaml"))) dir = Path.GetDirectoryName(dir);
         string[] files = Directory.GetFiles(Path.Combine(dir!, "Strings"), "*.xaml");
-        Assert.Equal(28, files.Length);
+        Assert.Equal(30, files.Length);
         foreach (string file in files)
         {
             string? text = System.Xml.Linq.XDocument.Load(file).Root!.Elements()

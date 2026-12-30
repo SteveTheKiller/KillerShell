@@ -275,7 +275,7 @@ public static class LauncherScenario
 
         Click("Language");
         card = Card();
-        Assert.Equal(28, Inside<RadioButton>(card).Count());
+        Assert.Equal(30, Inside<RadioButton>(card).Count());
         Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "De").IsChecked = true;
         Assert.Equal(("De", true), (Settings["Locale"], card.IsOpen));
         LocaleManager.Apply(Locale.De);   // as the bar does once it is saved

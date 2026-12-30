@@ -29,7 +29,7 @@ public static class PreviewPaneShortcutScenario
         ["en-US"] = "Preview pane", ["es"] = "Panel de vista previa", ["fa-IR"] = "قاب پیش‌نمایش", ["fr-FR"] = "Volet d’aperçu",
         ["he-IL"] = "חלונית תצוגה מקדימה", ["hi-IN"] = "पूर्वावलोकन पैन", ["hu-HU"] = "Előnézeti panel", ["id-ID"] = "Panel pratinjau",
         ["it-IT"] = "Riquadro di anteprima", ["ja-JP"] = "プレビュー ペイン", ["kk-KZ"] = "Алдын ала қарау тақтасы", ["ko-KR"] = "미리 보기 창",
-        ["nb-NO"] = "Forhåndsvisningsrute", ["pl-PL"] = "Panel podglądu", ["pt-BR"] = "Painel de visualização",
+        ["nb-NO"] = "Forhåndsvisningsrute", ["nl-NL"] = "Voorbeeldvenster", ["th-TH"] = "บานหน้าต่าง\u200Bตัวอย่าง", ["pl-PL"] = "Panel podglądu", ["pt-BR"] = "Painel de visualização",
         ["ru-RU"] = "Панель предпросмотра", ["sl-SI"] = "Podokno za predogled", ["sv-SE"] = "Förhandsgranskningspanel",
         ["tr-TR"] = "Önizleme bölmesi", ["uk-UA"] = "Панель попереднього перегляду", ["ur-PK"] = "پیش منظر پین",
         ["vi-VN"] = "Ngăn xem trước", ["zh-CN"] = "预览窗格", ["zh-TW"] = "預覽窗格",

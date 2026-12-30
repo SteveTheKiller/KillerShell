@@ -90,7 +90,7 @@ internal static class KeyTexts
     {
         XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
         var files = Directory.GetFiles(Path.Combine(Root(), "Strings"), "*.xaml");
-        Assert.Equal(28, files.Length);
+        Assert.Equal(30, files.Length);
         return files.Select(file => (Path.GetFileNameWithoutExtension(file),
             XDocument.Load(file).Root!.Elements().ToDictionary(e => (string)e.Attribute(x + "Key")!, e => e.Value)));
     }

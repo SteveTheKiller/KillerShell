@@ -50,7 +50,7 @@ public sealed class RightToLeftLayoutTests
         var names = ShippedLanguages.ResourceNames(typeof(LocaleManager).Assembly);
         foreach (Locale locale in Enum.GetValues(typeof(Locale)))
             Assert.True(ShippedLanguages.Contains(names, LocaleManager.FileFor(locale)), locale + " is not in the build");
-        Assert.Equal(28, Enum.GetValues(typeof(Locale)).Length);
+        Assert.Equal(30, Enum.GetValues(typeof(Locale)).Length);
     }
 
     [Theory]
@@ -58,6 +58,8 @@ public sealed class RightToLeftLayoutTests
     [InlineData("HeIL")]
     [InlineData("FaIR")]
     [InlineData("UrPK")]
+    [InlineData("NlNL")]
+    [InlineData("ThTH")]
     public void EachNewLanguageWearsItsOwnFlag(string name)
     {
         // A locale the flag table does not know falls through to the US flag.
