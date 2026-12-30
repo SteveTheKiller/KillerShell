@@ -8,4 +8,4 @@ Include the KillerShell version, your Windows version, and the steps that show t
 
 ## Supported versions
 
-Only the latest release gets security fixes. KillerShell checks for updates itself, so staying current is the fix path.
+Only the latest release gets security fixes.
