@@ -24,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
+- In Trash Polka, headings stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
 - The preview pane has that name everywhere.
 - F3 with nothing selected searches the open folder.
 
