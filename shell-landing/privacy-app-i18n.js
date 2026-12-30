@@ -1,5 +1,7 @@
 /* KillerShell's own paragraph in the Privacy section. The shared wording is in privacy-i18n.js, which loads next. */
 window.KILLER_PRIVACY_APP = {
+  nl: "Als je een gebeurtenis online opzoekt, opent een Google-zoekopdracht met de bron en het nummer ervan. Een geëxporteerd HTML-rapport laadt zijn logo en achtergrond van killershell.net, elke keer dat je het opent.",
+  th: "การค้นหาเหตุการณ์ทางออนไลน์จะเปิดการค้นหาของ Google พร้อมแหล่งที่มาและหมายเลขของเหตุการณ์นั้น รายงาน HTML ที่ส่งออกจะโหลดโลโก้และพื้นหลังจาก killershell.net ทุกครั้งที่เปิด",
   es: "Al buscar un evento en línea se abre una búsqueda de Google con su origen y su número. Un informe HTML exportado carga su logotipo y su fondo desde killershell.net cada vez que se abre.",
   fr: "La recherche d'un événement en ligne ouvre une recherche Google avec sa source et son numéro. Un rapport HTML exporté charge son logo et son arrière-plan depuis killershell.net à chaque ouverture.",
   de: "Die Onlinesuche zu einem Ereignis öffnet eine Google-Suche mit dessen Quelle und Nummer. Ein exportierter HTML-Bericht lädt sein Logo und seinen Hintergrund bei jedem Öffnen von killershell.net.",

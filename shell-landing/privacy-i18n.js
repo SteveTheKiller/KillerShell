@@ -6,6 +6,14 @@
   'use strict';
   var KEYS = ['priv_h', 'priv_1', 'priv_2', 'priv_site'];
   var T = {
+    nl: ["Privacy",
+      "De app heeft geen account, telemetrie of reclame. Je bestanden blijven op je apparaat, tenzij je ze zelf ergens heen stuurt.",
+      "De desktop-app zoekt bij het starten op GitHub naar updates, tenzij je dat uitzet in de instellingen, en ook wanneer je Over opent. Een update wordt alleen geïnstalleerd als jij dat goedvindt.",
+      "Deze website telt bezoeken met een eigen script. De app stuurt daar niets naartoe."],
+    th: ["ความเป็นส่วนตัว",
+      "แอปนี้ไม่มีบัญชีผู้ใช้ การเก็บข้อมูลการใช้งาน หรือโฆษณา ไฟล์ของคุณจะอยู่ในอุปกรณ์ของคุณ เว้นแต่คุณจะส่งไปที่อื่นเอง",
+      "แอปเดสก์ท็อปตรวจหาอัปเดตบน GitHub เมื่อเริ่มทำงาน เว้นแต่คุณจะปิดไว้ในการตั้งค่า และเมื่อคุณเปิดหน้าต่างเกี่ยวกับ แอปจะติดตั้งอัปเดตก็ต่อเมื่อคุณยืนยันเท่านั้น",
+      "เว็บไซต์นี้นับจำนวนการเข้าชมด้วยสคริปต์ของตัวเอง แอปไม่ได้ส่งข้อมูลใดๆ มาที่นี่"],
     es: ["Privacidad",
       "La aplicación no tiene cuentas, telemetría ni anuncios. Sus archivos permanecen en su dispositivo salvo que usted los envíe a algún sitio.",
       "La aplicación de escritorio busca actualizaciones en GitHub al iniciarse, salvo que lo desactive en la configuración, y al abrir Acerca de. Solo instala una si usted lo confirma.",
