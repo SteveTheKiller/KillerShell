@@ -18,7 +18,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
 
 ### Changed
-- The icons beside the folder tree are larger, sharper and easier to press.
+- The icons beside the folder tree are larger, sharper and easier to press, and a click in the free space above them opens or closes the tree.
 - The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list.
 - Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and Ctrl+Shift+T reopens a closed tab.
 - Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.

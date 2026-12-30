@@ -26,6 +26,8 @@ namespace KillerShell.Shell
 
         private void InitTreePanel()
         {
+            InitRailToggle();   // TreeAutohide.cs
+
             // Defaults to CLOSED, so only an explicit "1" opens it. A first run should be the
             // listing and nothing else: the tiles are what the app is for, and a sidebar the
             // user did not ask for costs a column of them before they have seen the thing work.

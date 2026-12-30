@@ -119,8 +119,16 @@ public static class RailAutohideScenario
             it.Window.SetCompactMode(true, animate: false); it.Settle(1200);
             Assert.True(it.Shown, "compact mode has no rail");
             Assert.Equal(32, Room(), 1);
+            // There it moves the window, so its free part is no button.
+            var free = new Point(16, 120);
+            Assert.False(it.Window.FreeRail.Down(free));
             it.Window.SetCompactMode(false, animate: false); it.Settle(1200);
             Assert.False(it.Shown);
+            Assert.Equal(folded, it.Panes);
+            Assert.True(it.Window.FreeRail.Down(free), "the free part of the rail takes no click");
+            it.Window.FreeRail.Up(free); it.Settle(900);
+            Assert.True(Room() > 180, "the free part of the rail didn't open the tree");
+            it.Window.FreeRail.Down(free); it.Window.FreeRail.Up(free); it.Window.FreeRail.Move(null); it.Settle(1500);
             Assert.Equal(folded, it.Panes);
 
             // 98SE's rail is narrower and its panes meet the frame.

@@ -18,6 +18,15 @@ namespace KillerShell.Shell
             Ground = ClientFace,
         };
 
+        /// <summary>The free part of the rail opens and closes the tree, as its chevron does. In compact mode it moves the
+        /// window instead (CompactMode.cs).</summary>
+        internal RailToggle FreeRail { get; private set; } = null!;
+        private void InitRailToggle() => FreeRail = new RailToggle(IconRail, SidebarToggleBtn, () => RailBottom)
+        {
+            Off = () => Compact,
+            JustOut = () => _railAutohide?.JustOut == true,
+        };
+
         private static bool RailAutohides => Services.ThemeManager.GetSetting(RailAutohideSetting) == "1";
         private bool RailAway => _railAutohide?.Away == true;
 
