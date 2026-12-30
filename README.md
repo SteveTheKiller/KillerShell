@@ -17,6 +17,7 @@ KillerShell is a free, open-source Windows shell for power users and admins. Fil
 ## Features
 
 - Browse files in tabs, with bookmarks, a folder tree, and three views
+- See how much each folder holds, in the file list or the preview pane
 - Tile files, terminals, and tools side by side, and get the layout back next time
 - Run PowerShell, CMD, WSL, or your own commands in terminal tabs
 - Save terminal profiles, and customize the PowerShell or Bash prompt
