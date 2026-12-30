@@ -1475,7 +1475,7 @@
                      re-runs it so a window resize re-cuts the path.
                      11.5 status / 10 corner type is the family footer standard. -->
                 <TextBlock x:Name="StatusText" Grid.Column="2" Text="{DynamicResource Str_Status_Ready}" Foreground="{DynamicResource TextFooter}"
-                           FontFamily="{DynamicResource BrandSansFont}" FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
+                           FontFamily="{DynamicResource FooterFont}" FontSize="16" TextOptions.TextFormattingMode="Ideal" VerticalAlignment="Center"
                            SizeChanged="StatusText_SizeChanged"/>
             </Grid>
             </Grid>

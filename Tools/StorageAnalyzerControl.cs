@@ -352,12 +352,12 @@ namespace KillerShell.Tools
             // the FRONT instead and SizeChanged re-cuts it, so a resize re-measures against the
             // untrimmed original. Same treatment as the window footer's status line.
             _footerLeft = new TextBlock { FontSize = 16, VerticalAlignment = VerticalAlignment.Center };
-            _footerLeft.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            _footerLeft.SetResourceReference(TextBlock.FontFamilyProperty, "FooterFont");
             _footerLeft.SetResourceReference(TextBlock.ForegroundProperty, "TextFooter");
             TextOptions.SetTextFormattingMode(_footerLeft, TextFormattingMode.Ideal);
             _footerLeft.SizeChanged += (_, _) => ElideFooterLeft();
             _footerRight = new TextBlock { FontSize = 16, Margin = new Thickness(16, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
-            _footerRight.SetResourceReference(TextBlock.FontFamilyProperty, "BrandSansFont");
+            _footerRight.SetResourceReference(TextBlock.FontFamilyProperty, "FooterFont");
             TextOptions.SetTextFormattingMode(_footerRight, TextFormattingMode.Ideal);
             _footerRight.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             SetColumn(_footerLeft, 0);
