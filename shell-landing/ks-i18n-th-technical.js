@@ -15,7 +15,7 @@ Object.assign(window.I18N["th"], {
  "t_cli_h": "CLI",
  "t_nav_terminal": "เทอร์มินัล",
  "t_nav_editor": "ตัวแก้ไข",
- "t_nav_admin": "กระบวนการ ที่เก็บข้อมูล ประสิทธิภาพ &amp; รีจิสทรี",
+ "t_nav_admin": "กระบวนการ ที่เก็บข้อมูล &amp; รีจิสทรี",
  "t_admin_processes_h": "กระบวนการ &amp; บริการ",
  "t_admin_performance_h": "ตัวตรวจสอบประสิทธิภาพ",
  "t_admin_storage_h": "ตัววิเคราะห์ที่เก็บข้อมูล",
