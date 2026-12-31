@@ -45,12 +45,14 @@ public static class RetroLastTabEdgeScenario
         var scroll = (FrameworkElement)pane.FindName("TabScroll");
         var switchTo = window.GetType().GetMethod("SwitchToTab", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!;
         var failures = new System.Collections.Generic.List<string>();
+        var seen = new System.Collections.Generic.List<string>();
         int filled = 0;
         // Above 100% the band is narrower in tab units, and the overflow squeezes the tabs it keeps
         // until they fill it exactly. That is when the last tab's edges reach the band's end.
         foreach (double scale in new[] { 1.0, 1.1, 1.25, 1.5 })
         foreach (bool lastIsActive in new[] { true, false })
         {
+            window.Width = 800;
             window.ApplyAppScale(scale);
             Pump(pane);
             var visible = pane.Tabs.Where(t => t.IsStripVisible).ToList();
@@ -65,8 +67,12 @@ public static class RetroLastTabEdgeScenario
             var cp = (FrameworkElement)pane.TabStrip.ItemContainerGenerator.ContainerFromItem(last);
             // Measured and drawn in the window, whose pixels the tabs stand on once they are drawn larger.
             var all = (FrameworkElement)window.Content;
-            Rect tab = cp.TransformToAncestor(all).TransformBounds(new Rect(cp.RenderSize));
-            Rect strip = scroll.TransformToAncestor(all).TransformBounds(new Rect(scroll.RenderSize));
+            Rect Place(FrameworkElement part) => part.TransformToAncestor(all).TransformBounds(new Rect(part.RenderSize));
+            // A tab is only so wide, so the window gives up the room that is left beside the last one.
+            window.Width -= Math.Floor(Place(scroll).Right - Place(cp).Right);
+            TrashPolkaTabSeamScenario.Settle(window, 400);   // the open tab's edges fade in
+            Rect tab = Place(cp), strip = Place(scroll);
+            seen.Add($"{scale:P0}: {visible.Count} of {pane.Tabs.Count} tabs, the last ends {tab.Right:0.0}, the bar {strip.Right:0.0}");
             if (tab.Right < strip.Right - (3 + visible.Count) * scale) continue;   // whole pixels leave up to one free for each tab
             filled++;
 
@@ -88,12 +94,13 @@ public static class RetroLastTabEdgeScenario
             }
             string state = lastIsActive ? "selected" : "unselected";
             if (gray < 0 || black < 0)
-                failures.Add($"at {scale:P0}: the {state} last tab has no {(gray < 0 ? "#808080" : "black")} right edge (tab {tab.Left}-{tab.Right}, strip ends {strip.Right})");
+                failures.Add($"at {scale:P0}: the {state} last tab has no {(gray < 0 ? "#808080" : "black")} right edge (tab {tab.Left}-{tab.Right}, strip ends {strip.Right}, there is " +
+                    string.Join(" ", Enumerable.Range((int)tab.Right - 6, 14).Select(x => $"{px[(y * w + x) * 4 + 2]:X2}{px[(y * w + x) * 4 + 1]:X2}{px[(y * w + x) * 4]:X2}")) + ")");
             else if (black >= strip.Right)
                 failures.Add($"at {scale:P0}: the {state} last tab's black right edge is at x={black}, past the strip's end at {strip.Right}");
         }
         window.ApplyAppScale(1.0);
-        Assert.True(filled > 0, "the tabs never filled the bar, so nothing was measured");
+        Assert.True(filled > 0, "the tabs never filled the bar, so nothing was measured: " + string.Join("; ", seen));
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
     }
 

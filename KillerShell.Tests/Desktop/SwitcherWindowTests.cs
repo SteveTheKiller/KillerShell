@@ -185,7 +185,7 @@ public static class SwitcherScenario
                         switcher.Press(KeyAnswer.Back);
                         switcher.Press(KeyAnswer.Back);
                         Assert.Equal(opened.Windows[count - 1].Handle, switcher.Chosen);
-                        if (look == Switcher.InGrid) Assert.Equal(1, Inside<Border>((DependencyObject)switcher.Content).Count(border => border.BorderThickness.Left == 2 && border.IsVisible));
+                        if (look == Switcher.InGrid) Assert.Equal((1, 0), Picked(switcher));
                     }
                     Press(switcher, Key.Escape);
                     Views.Pump(200);
@@ -201,6 +201,7 @@ public static class SwitcherScenario
                     switcher.Press(KeyAnswer.Tasks);
                     Views.Pump(900);
                     Views.Save((FrameworkElement)switcher.Content, $"switch-{look}-{theme}".ToLowerInvariant());
+                    if (look == Switcher.InGrid) Assert.Equal((1, theme == Theme.SE98 ? 1 : 0), Picked(switcher));
                     Press(switcher, Key.Escape);
                     Views.Pump(200);
                 }
@@ -211,6 +212,14 @@ public static class SwitcherScenario
             switcher.Leave();
             foreach (var window in real) window.Close();
         }
+    }
+
+    /// <summary>How many windows in the grid are marked as the picked one, and how many have the frame that 98SE adds.</summary>
+    private static (int Marked, int Framed) Picked(Switcher switcher)
+    {
+        var grid = (DependencyObject)switcher.Content;
+        return (Inside<Button>(grid).Count(button => OpenSign.GetLook(button) == OpenSign.On),
+            Inside<Border>(grid).Count(border => border.BorderThickness.Left == 2 && border.IsVisible));
     }
 
     private static void InTheMiddle(IntPtr window, DesktopNative.Rect screen)

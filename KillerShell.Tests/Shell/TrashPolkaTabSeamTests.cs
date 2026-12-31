@@ -663,9 +663,18 @@ public static class TrashPolkaTabSeamScenario
     /// columns, so an ink shape that happens to cross the join moves a few columns and not the answer. The tab side
     /// and the page side match, and no row jumps from its neighbour: a line or a shadow band shows as a jump, a
     /// different surface as a step. The frame is read only once two renders a moment apart agree, so a blend or a
-    /// raster still landing is reported as unstable rather than as a seam.
+    /// raster still landing is reported as unstable rather than as a seam. The marker stroke that fills the open tab
+    /// ends a few rows before the join and is no part of the surface, so it is put away meanwhile.
     /// </summary>
     internal static string? Check(Window window, FilePane pane, SearchTab tab, bool bottom, string label)
+    {
+        var stroke = Visuals(MenuBarTabBlendScenario.TabBorder(pane, tab)).OfType<KillerFamily.Theming.MarkerBack>().Single(back => back.Name == "tabMark");
+        stroke.Visibility = Visibility.Hidden;
+        try { return CheckSurface(window, pane, tab, bottom, label); }
+        finally { stroke.ClearValue(UIElement.VisibilityProperty); }
+    }
+
+    private static string? CheckSurface(Window window, FilePane pane, SearchTab tab, bool bottom, string label)
     {
         var root = PaneRender.Screen(window);
         double scale = PaneRender.DeviceScale(window);

@@ -150,12 +150,14 @@ public static class SettingsShadowScenario
                     Say(Math.Abs(shade[x, open.Top + open.Height / 2]) <= 1, $"{where}: a shadow of {shade[x, open.Top + open.Height / 2]} lies on the tab, the join or the page, at {x - pane.Left:0} from the page's side");
                 if (page == "general")
                     for (double x = open.Left + 40; x < pane.Left + 60; x += 4)
-                        Say(Math.Abs(shade[x, pane.Top - 2] - shade[pane.Left + 150, pane.Top - 2]) <= 8,
-                            $"{where}: above the tab and the page the shadow is {shade[x, pane.Top - 2]} at {x - pane.Left:0} from the page's side, and {shade[pane.Left + 150, pane.Top - 2]} further along");
+                        Say(Math.Abs(Above(x) - Above(pane.Left + 150)) <= 12,   // where the slant covers half a pixel, the darkest whole one lies one further out
+                            $"{where}: above the tab and the page the shadow is {Above(x)} at {x - pane.Left:0} from the page's side, and {Above(pane.Left + 150)} further along");
                 look.Close();
 
                 Rect Place(FrameworkElement part) => part.TransformToAncestor(root).TransformBounds(new Rect(part.RenderSize));
                 void Say(bool right, string fault) { if (!right) faults.Add(fault); }
+                // The open tab is cut crooked, so the shadow is darkest at another height above each part of it.
+                int Above(double x) => Enumerable.Range((int)Math.Min(open.Top, pane.Top) - 12, 24).Max(y => shade[x, y]);
             }
         }
         Assert.True(faults.Count == 0, faults.Count + " faults\n" + string.Join("\n", faults.Take(40)));
