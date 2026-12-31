@@ -70,6 +70,13 @@ namespace KillerShell
                 new ScrollChangedEventHandler(PaneScroller_ScrollChanged), handledEventsToo: true);
         }
 
+        // The columns are whole pixels of the screen (ResultsViewState.Pixels), so they follow the window to another one.
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            if (IsLoaded) Owner.UpdateColumnFit();
+        }
+
         // ---- The gap above the pane in compact mode (Shell/TitleTabs.cs) ----
 
         private double _roomAbove;

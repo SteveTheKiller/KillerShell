@@ -265,7 +265,22 @@ namespace KillerShell.Shell
         // A floor per column even after scaling, so a very narrow pane leaves something to read
         // rather than four slivers. Below this the last column does get clipped, which at that
         // width is unavoidable and is what Explorer does too.
-        private GridLength Fit(int column) => new(_shown[column] ? Math.Max(24, _px[column] * FitFactor) : 0);
+        // Whole pixels of the screen, rounded down so that they still fit. The headings and the rows
+        // round a fraction in different ways, and by the last column that was two pixels apart.
+        private GridLength Fit(int column) => new(_shown[column] ? Math.Floor(Math.Max(24, _px[column] * FitFactor) * Pixels + 0.001) / Pixels : 0);
+
+        /// <summary>The pixels of the screen in one unit: 1.25 at 125%.</summary>
+        internal double Pixels
+        {
+            get => _pixels;
+            set
+            {
+                if (_pixels == value) return;
+                _pixels = value;
+                NotifyColumnWidths();
+            }
+        }
+        private double _pixels = 1;
 
         public GridLength NameWidth       => Fit(1);
         public GridLength LocationWidth   => Fit(2);
@@ -408,10 +423,12 @@ namespace KillerShell.Shell
 
         // The header's own vertical padding is fixed - it is a band of type, not a row of
         // results, and letting it shrink would just make the column names harder to hit.
+        // On the left it is the row's number and 2: the rows also have the list's own 8, and a
+        // heading's words have the 6 of its button.
         private static readonly Thickness[] HeaderPads =
         [
-            new(20, 1, 36, 1), new(14, 1, 30, 1), new(10, 1, 26, 1),
-            new(8, 1, 24, 1),  new(6, 1, 22, 1),
+            new(22, 1, 36, 1), new(16, 1, 30, 1), new(12, 1, 26, 1),
+            new(10, 1, 24, 1), new(8, 1, 22, 1),
         ];
 
         public Thickness RowPad    => RowPads[_density];
@@ -1188,6 +1205,7 @@ namespace KillerShell.Shell
                 var state = p.ViewState;
                 double icon = state.RowIconColumn.Value;
                 double pad  = state.RowPad.Left + state.RowPad.Right;
+                state.Pixels = VisualTreeHelper.GetDpi(p).DpiScaleX;
                 state.AvailableWidth = Math.Max(0, w - icon - pad);
             }
         }
