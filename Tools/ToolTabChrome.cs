@@ -231,6 +231,7 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetBaseBrush(card, "MonitorCellBrush");
             Controls.ThemeMotif.SetCell(card, true);
             Controls.ThemeMotif.SetPart(card, Controls.MotifPart.Window);
+            Controls.PaneEdge.SetIsBar(card, true);   // a card's edge is as strong as a button's, not as soft as a pane's
             card.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
             return card;
         }
