@@ -33,7 +33,7 @@ namespace KillerShell.Shell
             if (_closedTabs.Count > ClosedTabsKept) _closedTabs.RemoveAt(0);
         }
 
-        private void ReopenClosedTab()
+        internal void ReopenClosedTab()
         {
             while (_closedTabs.Count > 0)
             {
@@ -42,7 +42,11 @@ namespace KillerShell.Shell
                 if (document != null && !File.Exists(document)) continue;   // that file is gone, so the tab before it
 
                 CaptureTab(_active);
-                if (RestoreTab(Pane, saved, restoringSession: false) is { } tab) ActivateTab(tab);   // Session.cs
+                if (RestoreTab(Pane, saved, restoringSession: false) is not { } tab) return;   // Session.cs
+                ActivateTab(tab);
+                // That lists only what is a folder right now. An archive has its files too, and a folder that is gone says so.
+                if (tab.IsBrowsing && tab.CurrentFolder is { Length: > 0 } folder && !IsListingOnly(folder) && !Directory.Exists(folder))
+                    _ = NavigateTo(folder, record: false);   // Browse.cs
                 return;
             }
         }
