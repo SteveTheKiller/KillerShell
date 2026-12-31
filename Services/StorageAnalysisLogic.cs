@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.Windows;
 using System.Windows.Media;
 
 namespace KillerShell.Services
 {
+    /// <summary>The kinds of file the storage map tells apart by color. None is a folder, or a file nobody has looked at yet.</summary>
+    internal enum StorageKind : byte { None, Data, Programs, Videos, System, Pictures, Archives, Music, Documents, Code, Other }
+
     internal static class StorageAnalysisLogic
     {
         private static readonly Dictionary<string, string> ExtensionCategories = BuildCategories();
@@ -47,66 +49,74 @@ namespace KillerShell.Services
             return ExtensionCategories.TryGetValue(extension, out string? category) ? category : "oth";
         }
 
-        internal static Color CategoryColor(string category) => category switch
+        /// <summary>What the map colors a file as. Broader than CategoryFor, whose names the command line prints.</summary>
+        internal static StorageKind KindOf(string fileName)
         {
-            "img" => Color.FromRgb(0xF2, 0x22, 0xFF),
-            "vid" => Color.FromRgb(0x8C, 0x1E, 0xFF),
-            "aud" => Color.FromRgb(0x00, 0xC8, 0xC3),
-            "doc" => Color.FromRgb(0xFF, 0xD3, 0x19),
-            "arc" => Color.FromRgb(0xFF, 0x8C, 0x00),
-            "code" => Color.FromRgb(0x39, 0xC8, 0x14),
-            "sys" => Color.FromRgb(0xC8, 0x3C, 0x38),
-            "data" => Color.FromRgb(0x2D, 0x8C, 0xFF),
-            "pkg" => Color.FromRgb(0xFF, 0x5C, 0x8A),
-            "font" => Color.FromRgb(0xB9, 0x8A, 0xFF),
-            "cfg" => Color.FromRgb(0x00, 0xA8, 0x78),
-            _ => Color.FromRgb(0x6E, 0x6E, 0x6E),
+            string category = CategoryFor(fileName);
+            return category switch
+            {
+                "img" => StorageKind.Pictures,
+                "vid" => StorageKind.Videos,
+                "aud" => StorageKind.Music,
+                "doc" => StorageKind.Documents,
+                "arc" => StorageKind.Archives,
+                "code" => StorageKind.Code,
+                "data" or "pkg" => StorageKind.Data,
+                "font" or "cfg" => StorageKind.System,
+                "sys" => SystemFiles.Contains(fileName[fileName.LastIndexOf('.')..]) ? StorageKind.System : StorageKind.Programs,
+                _ => StorageKind.Other,
+            };
+        }
+
+        private static readonly HashSet<string> SystemFiles = new(StringComparer.OrdinalIgnoreCase)
+            { ".sys", ".drv", ".efi", ".mui", ".winmd", ".pdb", ".lib", ".obj", ".lnk" };
+
+        internal static Color KindColor(StorageKind kind) => kind switch
+        {
+            StorageKind.Data => Color.FromRgb(0x38, 0xA0, 0x83),
+            StorageKind.Programs => Color.FromRgb(0x3F, 0x7F, 0xC4),
+            StorageKind.Videos => Color.FromRgb(0xD9, 0x69, 0x4F),
+            StorageKind.System => Color.FromRgb(0x7B, 0x80, 0x87),
+            StorageKind.Pictures => Color.FromRgb(0xCF, 0x7F, 0xB4),
+            StorageKind.Archives => Color.FromRgb(0x8B, 0x7F, 0xD0),
+            StorageKind.Music => Color.FromRgb(0x6F, 0xA9, 0xCF),
+            StorageKind.Documents => Color.FromRgb(0xC9, 0xAD, 0x4B),
+            StorageKind.Code => Color.FromRgb(0xD3, 0x9A, 0x55),
+            _ => Color.FromRgb(0x56, 0x5B, 0x61),
         };
 
-        internal static Rect[] Squarify(IReadOnlyList<long> sizes, long total, Rect bounds)
+        /// <summary>The kind's name: the key of its text, and the English for where there are no language files.</summary>
+        internal static (string Key, string English) KindName(StorageKind kind) => kind switch
         {
-            var result = new Rect[sizes.Count];
-            double x = bounds.X, y = bounds.Y, width = bounds.Width, height = bounds.Height;
-            double scale = width * height / Math.Max(1, total);
-            int index = 0;
-            while (index < sizes.Count)
-            {
-                bool horizontal = width < height;
-                double side = horizontal ? width : height;
-                if (side < 1) break;
-                int start = index, end = index;
-                double rowArea = 0, rowMax = 0, rowMin = double.MaxValue, worst = double.MaxValue;
-                while (end < sizes.Count)
-                {
-                    double area = Math.Max(0.0001, sizes[end] * scale);
-                    double nextArea = rowArea + area;
-                    double nextMax = Math.Max(rowMax, area), nextMin = Math.Min(rowMin, area);
-                    double nextWorst = Math.Max(side * side * nextMax / (nextArea * nextArea),
-                        nextArea * nextArea / (side * side * nextMin));
-                    if (nextWorst > worst && end > start) break;
-                    rowArea = nextArea;
-                    rowMax = nextMax;
-                    rowMin = nextMin;
-                    worst = nextWorst;
-                    end++;
-                }
-                double thickness = rowArea / side;
-                double along = horizontal ? x : y;
-                for (int item = start; item < end; item++)
-                {
-                    double area = Math.Max(0.0001, sizes[item] * scale);
-                    double length = area / Math.Max(0.0001, thickness);
-                    result[item] = horizontal
-                        ? new Rect(along, y, length, thickness)
-                        : new Rect(x, along, thickness, length);
-                    along += length;
-                }
-                if (horizontal) { y += thickness; height -= thickness; }
-                else { x += thickness; width -= thickness; }
-                index = end;
-                if (width < 0.5 || height < 0.5) break;
-            }
-            return result;
+            StorageKind.Data => ("Str_Storage_KindData", "Data"),
+            StorageKind.Programs => ("Str_Pc_Programs", "Programs"),
+            StorageKind.Videos => ("Str_QA_Videos", "Videos"),
+            StorageKind.System => ("Str_Storage_KindSystem", "System"),
+            StorageKind.Pictures => ("Str_QA_Pictures", "Pictures"),
+            StorageKind.Archives => ("Str_Storage_KindArchives", "Archives"),
+            StorageKind.Music => ("Str_QA_Music", "Music"),
+            StorageKind.Documents => ("Str_QA_Documents", "Documents"),
+            StorageKind.Code => ("Str_Storage_KindCode", "Code"),
+            _ => ("Str_Storage_KindOther", "Other"),
+        };
+
+        internal const int Kinds = 11;
+
+        /// <summary>The legend: the kinds that take up room, largest first, each with its share of the total in percent.</summary>
+        internal static List<(StorageKind Kind, string Share)> Shares(long[] bytesByKind, long total)
+        {
+            var kinds = new List<(StorageKind Kind, long Bytes)>();
+            for (int i = 1; i < bytesByKind.Length; i++)
+                if (bytesByKind[i] > 0) kinds.Add(((StorageKind)i, bytesByKind[i]));
+            kinds.Sort((a, b) => a.Bytes == b.Bytes ? a.Kind.CompareTo(b.Kind) : b.Bytes.CompareTo(a.Bytes));   // two of one size never trade places
+            return kinds.ConvertAll(k => (k.Kind, Percent(k.Bytes, total)));
+        }
+
+        private static string Percent(long bytes, long total)
+        {
+            double percent = total > 0 ? 100.0 * bytes / total : 0;
+            return percent < 0.05 ? "<0.1%"
+                : percent.ToString(percent < 9.95 ? "0.0" : "0", CultureInfo.InvariantCulture) + "%";
         }
 
         private static Dictionary<string, string> BuildCategories()

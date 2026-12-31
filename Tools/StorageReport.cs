@@ -20,8 +20,10 @@ namespace KillerShell.Tools
     {
         internal StorageReport(string scanRoot, string viewRoot, long totalSize, int depthLimit,
                                long minimumSize, bool colorByFolder, StorageReportNode root,
-                               bool truncated = false, int skippedDirectories = 0)
+                               bool truncated = false, int skippedDirectories = 0,
+                               int branch = -1, long[]? kindBytes = null)
         {
+            Branch = branch; KindBytes = kindBytes;
             ScanRoot = scanRoot; ViewRoot = viewRoot; TotalSize = totalSize;
             DepthLimit = depthLimit; MinimumSize = minimumSize;
             ColorByFolder = colorByFolder; Root = root;
@@ -40,5 +42,9 @@ namespace KillerShell.Tools
         internal long MinimumSize { get; }
         internal bool ColorByFolder { get; }
         internal StorageReportNode Root { get; }
+        /// <summary>The top folder the view lies in, as its place under the scan root, so it keeps its color. Below 0 the view is the scan root.</summary>
+        internal int Branch { get; }
+        /// <summary>The view's bytes by kind, with those the smallest size hides. Without it they are counted from the tree.</summary>
+        internal long[]? KindBytes { get; }
     }
 }

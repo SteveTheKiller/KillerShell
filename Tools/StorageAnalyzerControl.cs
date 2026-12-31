@@ -41,6 +41,7 @@ namespace KillerShell.Tools
             internal string Name = "";
             internal long Size;                 // files: the file's bytes; dirs: aggregated after the scan
             internal bool IsDir;
+            internal Services.StorageKind Kind; // files: what the map colors it as
             internal FsNode? Parent;
             internal List<FsNode>? Children;    // dirs only, sorted largest-first after the scan
             internal Rect Rect;                 // where the last render put it (see _gen)
@@ -119,13 +120,13 @@ namespace KillerShell.Tools
         private readonly TreemapSurface _map;
         private readonly TextBlock _footerLeft;
         private readonly TextBlock _footerRight;
-        private readonly Border _categoryLegend;
+        private readonly WrapPanel _legend;
 
         // Color mode, persisted app-wide: "cat" = by extension category, "folder" = by
         // top-level folder hue. Toggled from the toolbar pair or the map's context menu.
         private bool _colorByFolder;
-        private readonly Border _colorTypeBtn = null!;
-        private readonly Border _colorFolderBtn = null!;
+        private readonly Controls.CutFace _colorTypeBtn = null!;
+        private readonly Controls.CutFace _colorFolderBtn = null!;
 
         // ── View controls (toolbar, right of Scan) ───────────────
         // Both are VIEW filters over the existing tree, never rescans: changing either just
@@ -138,7 +139,7 @@ namespace KillerShell.Tools
         // bytes, so no space ever goes missing from the picture, it is only summarized.
         private int _depthLimit;
         private static readonly int[] DepthChoices = [0, 1, 2, 3, 4];
-        private readonly Border _depthBtn = null!;
+        private readonly Controls.CutFace _depthBtn = null!;
         private readonly TextBlock _depthBadge = null!;
 
         // MIN SIZE: anything smaller is folded away rather than drawn. The bytes are NOT lost -
@@ -146,7 +147,7 @@ namespace KillerShell.Tools
         // while the thousands of sub-pixel rects that cost the most to draw disappear.
         private long _minSize;
         private static readonly long[] MinSizeChoices = [0, 1L << 20, 10L << 20, 100L << 20];
-        private readonly Border _minSizeBtn = null!;
+        private readonly Controls.CutFace _minSizeBtn = null!;
         private readonly TextBlock _minBadge = null!;
 
         internal StorageAnalyzerControl(string? initialPath,
@@ -293,7 +294,8 @@ namespace KillerShell.Tools
             Children.Add(bar);
 
             // ── Row 1: breadcrumb of the zoom root ───────────────
-            _breadcrumb = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(10, 0, 10, 4), Visibility = Visibility.Collapsed };
+            // A path reads left to right in every language.
+            _breadcrumb = new StackPanel { Orientation = Orientation.Horizontal, FlowDirection = FlowDirection.LeftToRight, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(10, 0, 10, 4), Visibility = Visibility.Collapsed };
             SetRow(_breadcrumb, 1);
             Children.Add(_breadcrumb);
 
@@ -316,9 +318,6 @@ namespace KillerShell.Tools
             var mapArea = new Grid();
             mapArea.SetResourceReference(MarginProperty, "MonitorGridMargin");
             mapArea.Children.Add(mapWell);
-            _categoryLegend = BuildCategoryLegend();
-            Panel.SetZIndex(_categoryLegend, 4);
-            mapArea.Children.Add(_categoryLegend);
             void AddBevel(string brushKey, string thickKey, bool inner)
             {
                 var b = new Border { IsHitTestVisible = false };
@@ -332,8 +331,14 @@ namespace KillerShell.Tools
             AddBevel("PaneBevelLightBrush",  "PaneBevelDarkThickness",  inner: false);
             AddBevel("PaneBevelDark2Brush",  "PaneBevel2LightThickness", inner: true);
             AddBevel("PaneBevelLight2Brush", "PaneBevel2DarkThickness",  inner: true);
-            SetRow(mapArea, 2);
-            Children.Add(mapArea);
+            // The legend stands under the map and covers none of it. The two share a row, so the rows the tab moves stay as they are.
+            _legend = new WrapPanel { Margin = new Thickness(10, 3, 10, 0), Visibility = Visibility.Collapsed };
+            var mapRow = new DockPanel();
+            DockPanel.SetDock(_legend, Dock.Bottom);
+            mapRow.Children.Add(_legend);
+            mapRow.Children.Add(mapArea);
+            SetRow(mapRow, 2);
+            Children.Add(mapRow);
 
             _map.MouseMove += Map_MouseMove;
             _map.MouseLeave += (_, _) => { _hover = null; UpdateFooterLeft(); _map.InvalidateOverlay(); };
@@ -404,7 +409,7 @@ namespace KillerShell.Tools
         private void OnThemeChanged()
         {
             ApplySurfaces();
-            _penCache = null;
+            _drawing = null;
             _map.InvalidateMap();
             _map.InvalidateOverlay();
         }
@@ -568,7 +573,7 @@ namespace KillerShell.Tools
         /// at its default the button is a clean glyph like the rest of the toolbar, and an
         /// active filter announces itself rather than hiding in a tooltip.
         /// </summary>
-        private static Border MakeFilterButton(int glyph, string tipKey, out TextBlock badge, Func<ContextMenu> buildMenu)
+        private static Controls.CutFace MakeFilterButton(int glyph, string tipKey, out TextBlock badge, Func<ContextMenu> buildMenu)
         {
             var g = new Glyph
             {
@@ -589,14 +594,14 @@ namespace KillerShell.Tools
             row.Children.Add(g);
             row.Children.Add(badge);
 
-            var b = new Border
+            var b = new Controls.CutFace
             {
                 Height = 24, MinWidth = 26, Padding = new Thickness(5, 0, 5, 0),
                 Margin = new Thickness(0, 0, 4, 0),
                 Cursor = Cursors.Hand, Background = Brushes.Transparent,
-                CornerRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("SmallCornerRadius", 3)),
                 Child = row,
             };
+            FollowPointer(b);
             b.SetResourceReference(ToolTipProperty, tipKey);
 
             var capturedGlyph = g;
@@ -659,20 +664,43 @@ namespace KillerShell.Tools
         /// reason the perfmon width toggle is: a Button with a transparent background keeps
         /// WPF's default template and its system-blue hover. Tag="on" marks the active mode,
         /// the family's own selected-toggle convention.</summary>
-        private Border MakeColorToggle(FrameworkElement icon, string tipKey, bool byFolder)
+        private Controls.CutFace MakeColorToggle(FrameworkElement icon, string tipKey, bool byFolder)
         {
-            var b = new Border
+            var b = new Controls.CutFace
             {
                 Width = 26, Height = 24, Margin = new Thickness(0, 0, 4, 0),
                 Cursor = Cursors.Hand, Background = Brushes.Transparent,
-                CornerRadius = new CornerRadius(KillerShell.Services.ThemeManager.Radius("SmallCornerRadius", 3)),
                 Child = icon,
             };
+            FollowPointer(b);
             b.SetResourceReference(ToolTipProperty, tipKey);
             b.MouseEnter += (_, _) => { if (b.Tag as string != "on") icon.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush"); };
             b.MouseLeave += (_, _) => { if (b.Tag as string != "on") icon.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush"); };
             b.MouseLeftButtonUp += (_, e) => { e.Handled = true; SetColorMode(byFolder); };
             return b;
+        }
+
+        // The kit's toolbar button (Controls.xaml ToolbarButton) in code: the piece under the pointer, up, and down while pressed.
+        private static void FollowPointer(Controls.CutFace b)
+        {
+            b.MouseEnter += (_, _) => ShowFace(b, false);
+            b.MouseLeave += (_, _) => ShowFace(b, false);
+            b.MouseLeftButtonDown += (_, _) => ShowFace(b, true);
+            b.MouseLeftButtonUp += (_, _) => ShowFace(b, false);
+        }
+
+        private static void ShowFace(Controls.CutFace b, bool down)
+        {
+            bool on = b.Tag as string == "on", over = b.IsMouseOver;
+            Paint(Controls.CutFace.CutFillProperty, over && !on, down ? "ToolPressedFaceBrush" : "ToolHoverFaceBrush");
+            Paint(Controls.CutFace.TintProperty, over && on, down ? "OnPressTintBrush" : "OnHoverTintBrush");
+            b.Lifted = (over || on) && !down;
+
+            void Paint(DependencyProperty property, bool shown, string brush)
+            {
+                if (shown) b.SetResourceReference(property, brush);
+                else b.ClearValue(property);
+            }
         }
 
         /// <summary>Repaints all four view controls from live state - captions for the two
@@ -687,12 +715,13 @@ namespace KillerShell.Tools
 
             SyncToggle(_colorTypeBtn, !_colorByFolder);
             SyncToggle(_colorFolderBtn, _colorByFolder);
-            _categoryLegend.Visibility = _colorByFolder ? Visibility.Collapsed : Visibility.Visible;
+            UpdateLegend();
         }
 
-        private static void SyncFilter(Border b, TextBlock badge, bool active, string value)
+        private static void SyncFilter(Controls.CutFace b, TextBlock badge, bool active, string value)
         {
             b.Tag = active ? "on" : null;
+            ShowFace(b, false);
             badge.Visibility = active ? Visibility.Visible : Visibility.Collapsed;
             badge.Text = value;
 
@@ -705,9 +734,10 @@ namespace KillerShell.Tools
                 glyph.SetResourceReference(TextBlock.ForegroundProperty, fg);
         }
 
-        private static void SyncToggle(Border b, bool on)
+        private static void SyncToggle(Controls.CutFace b, bool on)
         {
             b.Tag = on ? "on" : null;
+            ShowFace(b, false);
             if (on) b.SetResourceReference(Border.BackgroundProperty, "SelectionBg");
             else b.Background = Brushes.Transparent;
             // A glyph has this color itself, and a drawn icon takes it from here.
@@ -769,6 +799,8 @@ namespace KillerShell.Tools
             _hover = null; _selected = null;
             _scanning = true;
             StorageAutomationChanged();
+            _kindBytes = null; _kindBytesOf = null; _headings.Clear();   // or they keep the last scan in memory
+            UpdateLegend();
 
             _scanBtn.SetResourceReference(ContentControl.ContentProperty, "Str_Storage_Stop");
             _progressTimer.Start();
@@ -879,7 +911,7 @@ namespace KillerShell.Tools
                             candidateFiles++;
                             long size = entry.Size;
                             if (size < 0) { Interlocked.Increment(ref state.Skipped); continue; }
-                            node.Children!.Add(new FsNode { Name = entry.Name, Size = size, Parent = node });
+                            node.Children!.Add(new FsNode { Name = entry.Name, Size = size, Parent = node, Kind = Services.StorageAnalysisLogic.KindOf(entry.Name) });
                             Interlocked.Increment(ref state.Files);
                             Interlocked.Add(ref state.Bytes, size);
                         }
@@ -945,7 +977,7 @@ namespace KillerShell.Tools
                 }
                 else
                 {
-                    var child = new FsNode { Name = entry.Name, Size = entry.Size, Parent = node };
+                    var child = new FsNode { Name = entry.Name, Size = entry.Size, Parent = node, Kind = Services.StorageAnalysisLogic.KindOf(entry.Name) };
                     lock (children) children.Add(child);
                     Interlocked.Increment(ref scan.Files);
                     Interlocked.Add(ref scan.Bytes, entry.Size);
@@ -975,6 +1007,7 @@ namespace KillerShell.Tools
                 RebuildBreadcrumb();
                 UpdateFooterRight();
                 UpdateFooterLeft();
+                UpdateLegend();
                 _map.InvalidateMap();
                 _map.InvalidateOverlay();
                 StorageAutomationChanged();
@@ -1018,15 +1051,16 @@ namespace KillerShell.Tools
                 Focusable = true;
                 FocusVisualStyle = null;
                 ClipToBounds = true;
+                // The map is drawn, and in a right-to-left language its letters would come out mirrored.
+                FlowDirection = FlowDirection.LeftToRight;
                 Background = Brushes.Transparent;   // hit-testable everywhere, including pruned areas
                 _mapLayer = new MapLayer(owner);
                 _overlayLayer = new OverlayLayer(owner) { IsHitTestVisible = false };
-                Children.Add(_mapLayer);
                 // The map well is its own opaque surface, so the root grain sits underneath it
                 // and disappears. Repaint grain here: it gives the empty pre-scan canvas the
-                // same texture as the rest of the tab and gently unifies the colored blocks once
-                // a map exists. The selection/hover overlay stays above it and remains crisp.
+                // same texture as the rest of the tab. The map goes over it, so files have none.
                 Children.Add(ToolTabChrome.Grain());
+                Children.Add(_mapLayer);
                 Children.Add(_overlayLayer);
             }
 
@@ -1075,119 +1109,6 @@ namespace KillerShell.Tools
             }
         }
 
-        private Pen? _penCache;
-        private readonly Dictionary<string, SolidColorBrush> _brushCache = [];
-
-        private Pen BorderPen()
-        {
-            if (_penCache == null)
-            {
-                var p = new Pen(new SolidColorBrush(Color.FromArgb(110, 0, 0, 0)), 1);
-                p.Freeze();
-                _penCache = p;
-            }
-            return _penCache;
-        }
-
-        private SolidColorBrush CachedBrush(string key, Color c)
-        {
-            if (_brushCache.TryGetValue(key, out var b)) return b;
-            b = new SolidColorBrush(c);
-            b.Freeze();
-            _brushCache[key] = b;
-            return b;
-        }
-
-        private void RenderMap(DrawingContext dc, Size size)
-        {
-            // Never walk the tree while workers are still adding to it - the child lists are
-            // only locked on the WRITE side, so a mid-scan enumeration here would race them.
-            // _scanning flips on the UI thread only, after aggregation is fully done.
-            if (_scanning) return;
-            if (_zoomRoot == null || _zoomRoot.Size <= 0 || size.Width < 4 || size.Height < 4) return;
-
-            _gen++;
-            var rect = new Rect(0, 0, size.Width, size.Height);
-            _zoomRoot.Rect = rect;
-            _zoomRoot.Gen = _gen;
-            LayoutAndDraw(dc, _zoomRoot, rect, 1);
-        }
-
-        /// <summary>
-        /// Lays out and paints one folder's children, recursing into subfolders. Both view
-        /// filters apply HERE rather than to the tree, so neither ever loses bytes: a
-        /// depth-capped folder is drawn as one solid rect carrying its whole subtree, and a
-        /// child under the min-size threshold stays inside its parent's rectangle, just not
-        /// outlined on its own.
-        /// </summary>
-        private void LayoutAndDraw(DrawingContext dc, FsNode dir, Rect rect, int depth)
-        {
-            if (dir.Children == null || dir.Children.Count == 0 || dir.Size <= 0) return;
-            if (rect.Width < 3 || rect.Height < 3) return;
-
-            // Children are sorted largest-first, so the first one under the threshold means
-            // every one after it is too - the filtered view is a PREFIX of the list, and the
-            // squarify pass gets the sublist rather than a copy with holes in it.
-            var children = dir.Children;
-            if (_minSize > 0)
-            {
-                int keep = 0;
-                while (keep < children.Count && children[keep].Size >= _minSize) keep++;
-                if (keep == 0) return;                       // nothing here is big enough to draw
-                if (keep < children.Count) children = children.GetRange(0, keep);
-            }
-
-            // Squarify against the PARENT's full size, not the kept children's sum: the kept
-            // rectangles then keep their true proportion of the parent, and what is filtered
-            // out simply leaves the parent's own fill showing. Scaling to the subset instead
-            // would inflate every survivor and misrepresent the disk.
-            Squarify(children, dir.Size, rect);
-
-            foreach (var child in children)
-            {
-                var r = child.Rect;
-                if (r.Width < 1 || r.Height < 1 || child.Gen != _gen) continue;
-
-                bool atDepthCap = _depthLimit > 0 && depth >= _depthLimit;
-
-                if (child.IsDir && !atDepthCap)
-                {
-                    // A folder paints its own summary color first, so files too small to draw leave
-                    // color showing instead of a dark hole, then its children fill the whole rect, and
-                    // its edge goes on LAST, over the color. The old near-clear fill, 1px inset and
-                    // first-drawn outline stacked into dark strips at every nesting level, which read
-                    // as gaps between the tiles.
-                    dc.DrawRectangle(FolderSummaryBrush(child), null, r);
-                    LayoutAndDraw(dc, child, r, depth + 1);
-                    dc.DrawRectangle(null, BorderPen(), r);
-                }
-                else
-                {
-                    // At the cap a FOLDER paints as one block in its own summary color, so the
-                    // flattened view still reads as "this folder is the big one".
-                    var fill = child.IsDir ? FolderSummaryBrush(child) : FileBrush(child);
-                    dc.DrawRectangle(fill, r.Width > 2 && r.Height > 2 ? BorderPen() : null, r);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Squarified treemap (Bruls, Huizing, van Wijk): children (already largest-first) are
-        /// laid in greedy rows along the shorter side, each row accepted only while it improves
-        /// the worst aspect ratio. Writes every child's Rect + Gen; children too small to see
-        /// get a degenerate rect the render loop then prunes.
-        /// </summary>
-        private void Squarify(List<FsNode> children, long total, Rect rect)
-        {
-            Rect[] layout = Services.StorageAnalysisLogic.Squarify(
-                [.. children.Select(child => child.Size)], total, rect);
-            for (int index = 0; index < children.Count; index++)
-            {
-                children[index].Rect = layout[index];
-                children[index].Gen = _gen;
-            }
-        }
-
         private void RenderOverlay(DrawingContext dc)
         {
             if (_selected != null && _selected.Gen == _gen && _selected.Rect.Width > 0)
@@ -1200,91 +1121,6 @@ namespace KillerShell.Tools
                 var b = TryFindResource("PrimaryBrush") as Brush ?? Brushes.White;
                 dc.DrawRectangle(null, new Pen(b, 1), _hover.Rect);
             }
-        }
-
-        // ── Colors ───────────────────────────────────────────────
-        /// <summary>A folder's own block: the whole tile when the depth cap stopped the recursion, and
-        /// the backing under its children otherwise:
-        /// its own top-branch hue in folder mode, and a neutral slate in type mode - there is
-        /// no single "file type" for a whole subtree, and borrowing one would lie.</summary>
-        private SolidColorBrush FolderSummaryBrush(FsNode dir)
-        {
-            if (_colorByFolder)
-            {
-                int idx = TopBranchIndex(dir);
-                return CachedBrush("h" + idx, HsvToRgb((idx * 137.508) % 360.0, 0.55, 0.72));
-            }
-            return CachedBrush("dirsum", Color.FromRgb(0x8A, 0x8F, 0x98));
-        }
-
-        private SolidColorBrush FileBrush(FsNode file)
-        {
-            if (_colorByFolder)
-            {
-                // Hue per top-level branch of the SCAN root (stable while zooming), stepped by
-                // the golden angle so neighbors differ.
-                int idx = TopBranchIndex(file);
-                return CachedBrush("h" + idx, HsvToRgb((idx * 137.508) % 360.0, 0.55, 0.72));
-            }
-            return CategoryBrush(file.Name);
-        }
-
-        private int TopBranchIndex(FsNode n)
-        {
-            var cur = n;
-            while (cur.Parent != null && !ReferenceEquals(cur.Parent, _root)) cur = cur.Parent;
-            if (cur.Parent == null || _root?.Children == null) return 0;
-            int i = _root.Children.IndexOf(cur);
-            return i < 0 ? 0 : i;
-        }
-
-        private static Color HsvToRgb(double h, double s, double v)
-        {
-            double c = v * s, m = v - c;
-            double hp = h / 60.0, xx = c * (1 - Math.Abs(hp % 2 - 1));
-            double r = 0, g = 0, b = 0;
-            if (hp < 1) { r = c; g = xx; } else if (hp < 2) { r = xx; g = c; }
-            else if (hp < 3) { g = c; b = xx; } else if (hp < 4) { g = xx; b = c; }
-            else if (hp < 5) { r = xx; b = c; } else { r = c; b = xx; }
-            return Color.FromRgb((byte)((r + m) * 255), (byte)((g + m) * 255), (byte)((b + m) * 255));
-        }
-
-        private SolidColorBrush CategoryBrush(string fileName)
-        {
-            string key = Services.StorageAnalysisLogic.CategoryFor(fileName);
-            return CachedBrush(key, CategoryColor(key));
-        }
-
-        private static Color CategoryColor(string key)
-            => Services.StorageAnalysisLogic.CategoryColor(key);
-
-        private static Border BuildCategoryLegend()
-        {
-            var row = new WrapPanel { Margin = new Thickness(7, 4, 7, 4) };
-            foreach (var item in new[] { ("img", ".jpg"), ("vid", ".mp4"), ("aud", ".mp3"),
-                         ("doc", ".pdf"), ("arc", ".zip"), ("code", ".cs"),
-                         ("sys", ".exe"), ("data", ".db"), ("pkg", ".pak"),
-                         ("font", ".ttf"), ("cfg", ".ini"), ("oth", "...") })
-            {
-                var entry = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 10, 0) };
-                entry.Children.Add(new Border { Width = 9, Height = 9, Margin = new Thickness(0, 3, 4, 0), Background = new SolidColorBrush(CategoryColor(item.Item1)) });
-                var label = new TextBlock { Text = item.Item2, FontSize = 10 };
-                label.SetResourceReference(TextBlock.FontFamilyProperty, "MonoFont");
-                label.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
-                entry.Children.Add(label);
-                row.Children.Add(entry);
-            }
-            var legend = new Border
-            {
-                Child = row, HorizontalAlignment = HorizontalAlignment.Left,
-                VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(7),
-                IsHitTestVisible = false, Opacity = 0.92
-            };
-            legend.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
-            legend.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
-            legend.BorderThickness = new Thickness(1);
-            legend.SetResourceReference(Border.CornerRadiusProperty, "ControlCornerRadius");
-            return legend;
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -1306,8 +1142,12 @@ namespace KillerShell.Tools
                 if (_depthLimit > 0 && depth > _depthLimit) break;
 
                 FsNode? next = null;
+                // Largest first, and the drawing stops at the first one too small to see.
                 foreach (var c in cur.Children)
-                    if (c.Gen == _gen && c.Rect.Width > 0 && c.Rect.Contains(p)) { next = c; break; }
+                {
+                    if (c.Gen != _gen) break;
+                    if (c.Rect.Width > 0 && c.Rect.Contains(p)) { next = c; break; }
+                }
                 if (next == null) break;
                 cur = next;
                 depth++;
@@ -1317,17 +1157,33 @@ namespace KillerShell.Tools
 
         private void Map_MouseMove(object sender, MouseEventArgs e)
         {
-            var n = NodeAt(e.GetPosition(_map));
+            var at = e.GetPosition(_map);
+            var n = NodeAt(at);
+            _map.Cursor = HeadingAt(n, at) != null ? Cursors.Hand : null;
             if (ReferenceEquals(n, _hover)) return;
             _hover = n;
             UpdateFooterLeft();
             _map.InvalidateOverlay();
         }
 
-        private void Map_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        private bool _headingClicked;
+
+        private void Map_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) => ClickMap(e.GetPosition(_map), e.ClickCount);
+
+        internal void ClickMap(Point at, int clicks)
         {
-            var n = NodeAt(e.GetPosition(_map));
-            if (e.ClickCount == 2)
+            var n = NodeAt(at);
+            // One click on a heading goes into its folder. The second click of a double-click then lands
+            // on another map, so it does nothing.
+            if (clicks == 1) _headingClicked = HeadingAt(n, at) != null;
+            else if (_headingClicked) return;
+            if (_headingClicked)
+            {
+                SelectNode(n);
+                ZoomTo(n!);
+                return;
+            }
+            if (clicks == 2)
             {
                 // Double-click zooms: into the clicked node's FOLDER (or the folder itself).
                 var dir = n == null ? null : n.IsDir ? n : n.Parent;
@@ -1385,6 +1241,7 @@ namespace KillerShell.Tools
             _hover = null;
             if (_selected != null && !ContainsNode(dir, _selected)) SelectNode(dir);
             RebuildBreadcrumb();
+            UpdateLegend();
             _map.InvalidateMap();
             _map.InvalidateOverlay();
             StorageAutomationViewChanged(previousRoot);
@@ -1564,7 +1421,12 @@ namespace KillerShell.Tools
             // rescan needed for the map to be truthful again.
             long delta = n.Size;
             if (n.Parent?.Children != null) n.Parent.Children.Remove(n);
-            for (var cur = n.Parent; cur != null; cur = cur.Parent) cur.Size -= delta;
+            for (var cur = n.Parent; cur != null; cur = cur.Parent)
+            {
+                cur.Size -= delta;
+                cur.Parent?.Children?.Sort((left, right) => right.Size.CompareTo(left.Size));   // it may be smaller than its neighbor now
+            }
+            _kindBytes = null;
 
             // Deleting the zoom root (or something above it) zooms back to the survivor chain.
             for (var cur = _zoomRoot; cur != null; cur = cur.Parent)
@@ -1574,6 +1436,7 @@ namespace KillerShell.Tools
             if (ReferenceEquals(_hover, n)) _hover = null;
             UpdateFooterLeft();
             UpdateFooterRight();
+            UpdateLegend();
             _map.InvalidateMap();
             _map.InvalidateOverlay();
         }
@@ -1615,7 +1478,7 @@ namespace KillerShell.Tools
 
             return new StorageReport(
                 _rootPath, FullPath(_zoomRoot), _zoomRoot.Size, _depthLimit, _minSize,
-                _colorByFolder, Copy(_zoomRoot));
+                _colorByFolder, Copy(_zoomRoot), branch: TopBranchIndex(_zoomRoot), kindBytes: KindBytes(_zoomRoot));
         }
 
         private void UpdateFooterLeft()

@@ -99,13 +99,13 @@ namespace KillerShell.Tools
         private static Border Bar(double used)
         {
             used = Math.Max(0, Math.Min(1, used));
-            var fill = new Border { CornerRadius = new CornerRadius(2) };
+            var fill = new Border();
             fill.SetResourceReference(Border.BackgroundProperty, "AccentFillBrush");
             var parts = new Grid();
             parts.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(used, GridUnitType.Star) });
             parts.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1 - used, GridUnitType.Star) });
             parts.Children.Add(fill);
-            var bar = new Border { Height = 8, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(3), Child = parts };
+            var bar = new Border { Height = 8, BorderThickness = new Thickness(1), Child = parts };
             bar.SetResourceReference(Border.BackgroundProperty, "PaneBrush");
             bar.SetResourceReference(Border.BorderBrushProperty, "CardBorderBrush");
             return bar;

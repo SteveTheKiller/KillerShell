@@ -42,16 +42,27 @@ namespace KillerShell.Tests.Services
         public void CategoryFor_ClassifiesKnownExtensions(string fileName, string expected)
             => Assert.Equal(expected, StorageAnalysisLogic.CategoryFor(fileName));
 
-        [Fact]
-        public void Squarify_AllocatesVisibleAreaInInputOrder()
-        {
-            Rect bounds = new(0, 0, 100, 100);
-            Rect[] layout = StorageAnalysisLogic.Squarify(new long[] { 50, 30, 20 }, 100, bounds);
+        [Theory]
+        [InlineData("photo.JPG", "Pictures")]
+        [InlineData("setup.exe", "Programs")]
+        [InlineData("pagefile.SYS", "System")]
+        [InlineData("settings.toml", "System")]
+        [InlineData("level1.pak", "Data")]
+        [InlineData("a<b.dll", "Programs")]
+        [InlineData("README", "Other")]
+        public void KindOf_GroupsTypesForTheMap(string fileName, string expected)
+            => Assert.Equal(expected, StorageAnalysisLogic.KindOf(fileName).ToString());
 
-            Assert.Equal(3, layout.Length);
-            Assert.All(layout, rectangle => Assert.True(rectangle.Width > 0 && rectangle.Height > 0));
-            double area = layout.Sum(rectangle => rectangle.Width * rectangle.Height);
-            Assert.InRange(area, 9999.9, 10000.1);
+        [Fact]
+        public void Shares_NameOnlyTheKindsThatAreThere_LargestFirst()
+        {
+            var bytes = new long[StorageAnalysisLogic.Kinds];
+            bytes[(int)StorageKind.Music] = 44;
+            bytes[(int)StorageKind.Videos] = 9_955;
+            bytes[(int)StorageKind.Code] = 1;
+
+            Assert.Equal(new[] { (StorageKind.Videos, "100%"), (StorageKind.Music, "0.4%"), (StorageKind.Code, "<0.1%") },
+                StorageAnalysisLogic.Shares(bytes, 10_000));
         }
 
         [Theory]
