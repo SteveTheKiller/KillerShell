@@ -26,6 +26,7 @@ namespace KillerShell.Desktop
         {
             _status = status;
             _hidden = Add("BarHiddenIcons", 0xE70E);
+            ((CutIcon)_hidden.Content).Arrows = true;
             _network = Add("BarNetwork", 0);
             _bluetooth = Add("BarBluetooth", 0xE702);
             _sound = Add("BarSound", 0);
@@ -59,9 +60,13 @@ namespace KillerShell.Desktop
                 HorizontalAlignment = value.Upright ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
                 foreach (Button button in Children)
                 {
-                    TextElement.SetFontSize((Controls.Sign)button.Content, value.Size >= 48 ? 16 : 14);
-                    button.Width = value.Upright ? double.NaN : 28;
-                    button.Height = value.Upright ? 28 : double.NaN;
+                    // As large as the programs' icons up to 24, and 20 fits the thinnest bar. The font size is for 98SE.
+                    var icon = (Controls.Sign)button.Content;
+                    icon.Size = Math.Max(CutIcon.Smallest, Math.Min(24, value.IconSize));
+                    TextElement.SetFontSize(icon, value.Size >= 48 ? 16 : 14);
+                    button.Padding = value.Upright ? new Thickness(0, 6, 0, 6) : new Thickness(6, 0, 6, 0);
+                    button.MinWidth = value.Upright ? 0 : 28;
+                    button.MinHeight = value.Upright ? 28 : 0;
                 }
             }
         }
@@ -87,7 +92,6 @@ namespace KillerShell.Desktop
             var button = new Button
             {
                 Content = new Controls.Sign(glyph, 14),
-                Padding = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center,
             };
             button.SetResourceReference(StyleProperty, "BarButton");
