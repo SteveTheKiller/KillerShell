@@ -84,8 +84,8 @@ namespace KillerShell.Desktop
                 BarProcess Start()
                 {
                     moving.Reset();   // left set by a bar that crashed in the middle of a copy
-                    // A graphics driver that hangs keeps a bar from drawing at all (Services/DrawingGuard.cs).
-                    bool without = Services.DrawingGuard.BarGoesWithout(oneBefore, drawn.WaitOne(0), PcMemory.IsTight());
+                    // A graphics driver that hangs keeps a bar from drawing at all (Services/FirstDrawing.cs).
+                    bool without = Services.FirstDrawing.BarGoesWithout(oneBefore, drawn.WaitOne(0), PcMemory.IsTight());
                     if (without) BarLog.Note("the last taskbar never drew anything, so this one draws without the graphics card");
                     drawn.Reset();
                     oneBefore = true;
@@ -135,7 +135,7 @@ namespace KillerShell.Desktop
             using var current = Process.GetCurrentProcess();
             var start = new ProcessStartInfo(image,
                 DesktopSession.BarArgument + " " + current.Id.ToString(CultureInfo.InvariantCulture)) { UseShellExecute = false };
-            if (withoutGraphicsCard) start.EnvironmentVariables[Services.DrawingGuard.Variable] = "1";
+            if (withoutGraphicsCard) start.EnvironmentVariables[KillerFamily.Shell.DrawingGuard.Variable] = "1";   // the last bar has ended already
             _process = Process.Start(start)
                 ?? throw new InvalidOperationException("The taskbar did not start.");
             Exited = new ProcessHandle(_process);

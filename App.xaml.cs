@@ -96,7 +96,7 @@ namespace KillerShell
             HookCrashLogging();   // CrashLog.cs - first, so it covers startup itself
             // The motif cache builder: a windowless child the main window starts at idle priority (Controls/ThemeMotif.cs).
             // It runs before anything else, so the child never claims the single instance or opens a window.
-            if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) Services.DrawingGuard.TryOut();
+            if (e.Args.Length > 0 && e.Args[0] == Controls.ThemeMotif.CacheBuilderArgument) KillerFamily.Shell.DrawingGuard.TryOut();
             if (Controls.ThemeMotif.TryRunCacheBuilder(e.Args, Services.AppInfo.DisplayName) is int builderExit)
             {
                 Shutdown(builderExit);
@@ -205,8 +205,8 @@ namespace KillerShell
             // hardware-rendered window can come up black (Services/RenderModeService.cs).
             Services.RenderModeService.Apply();
             // The first drawing, for the install and uninstall dialogs too, which open before any main window. A graphics
-            // driver that hangs in it doesn't hang KillerShell (Services/DrawingGuard.cs).
-            Services.DrawingGuard.Run(() => AppMainWindow.PublishGrainTile(), e.Args);
+            // driver that hangs in it doesn't hang KillerShell (Services/FirstDrawing.cs).
+            Services.FirstDrawing.Run(() => AppMainWindow.PublishGrainTile(), e.Args);
 
             // Standalone installer dialogs need the saved language before their early return.
             // The kit's LocaleManager persists through the ThemeManager hooks.

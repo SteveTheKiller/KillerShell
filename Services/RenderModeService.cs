@@ -42,7 +42,7 @@ namespace KillerShell.Services
         /// <summary>Called at startup before anything is drawn.</summary>
         internal static void Apply()
         {
-            RenderOptions.ProcessRenderMode = DrawingGuard.Again || RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
+            RenderOptions.ProcessRenderMode = KillerFamily.Shell.DrawingGuard.Again || RemoteControlDetected() ? RenderMode.SoftwareOnly : RenderMode.Default;
         }
     }
 }

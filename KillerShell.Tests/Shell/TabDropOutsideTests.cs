@@ -54,7 +54,7 @@ public sealed class TabDropOutsideTests
     [InlineData("--terminal-profile")]
     [InlineData("--edit")]
     public void AGraphicsDriverThatHangsDoesntLoseTheNewWindow(string kind)
-        => Assert.True(DrawingGuard.StartsAgain(["--new-window", kind, @"C:\Files"]));
+        => Assert.True(FirstDrawing.StartsAgain(["--new-window", kind, @"C:\Files"]));
 }
 
 /// <summary>The mark on a real window, which another process reads.</summary>
