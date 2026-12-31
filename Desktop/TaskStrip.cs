@@ -164,6 +164,7 @@ namespace KillerShell.Desktop
             BarCard.OnRightClick(button, () => OpenCard(button));
             button.MouseEnter += (_, _) => Previews().Rest(button, button.Group, _shape);
             button.MouseLeave += (_, _) => _previews?.PointerLeft();
+            button.ToolTipOpening += (_, e) => e.Handled = !button.NeedsItsName(_previews?.IsFor(button) == true);
             button.PreviewMouseLeftButtonDown += (_, e) => Press(button, e.GetPosition(this));
 
             // A file dragged from another program can't be dropped here. Resting on a button brings its window
@@ -473,7 +474,18 @@ namespace KillerShell.Desktop
             {
                 _title.Text = shown;
                 _count.Text = count;
-                ToolTip = group.Windows.Count == 0 ? shown : null;   // an open window has its preview
+                ToolTip = shown;
+                if (group.Windows.Count == 0)
+                {
+                    ClearValue(ToolTipService.InitialShowDelayProperty);
+                    ClearValue(ToolTipService.BetweenShowDelayProperty);
+                }
+                else
+                {
+                    // Behind the preview, which is up by then if there is one (TaskPreviews.Rest) and turns the name down.
+                    ToolTipService.SetInitialShowDelay(this, 700);
+                    ToolTipService.SetBetweenShowDelay(this, 0);
+                }
                 AutomationProperties.SetName(this, count.Length > 0 ? group.Title + " (" + count + ")" : group.Title);
                 Arrange();
             }
@@ -481,6 +493,9 @@ namespace KillerShell.Desktop
             return before == null || before.App.Id != group.App.Id || group.Windows.Count == 0 && before.App.Path != group.App.Path || before.Windows.Count > 1 != group.Windows.Count > 1
                 || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
         }
+
+        /// <summary>Its name isn't on it, and no preview says what it is.</summary>
+        internal bool NeedsItsName(bool previewIsUp) => !previewIsUp && _titleClip.Visibility != Visibility.Visible;
 
         internal void ShowOpenSign() => OpenSign.SetLook(this, Tag is "front" || BarCard.IsAt(this) ? OpenSign.On : null);
 
