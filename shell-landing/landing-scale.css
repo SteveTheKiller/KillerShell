@@ -3,6 +3,8 @@
    behind each rule that begins with 90 has them. KillerHarness/scripts/Write-LandingSizes.js writes those lines, so
    change the rule and run it. Never use zoom or a transform to size the page, because the browser then draws letters and
    lines between pixels. A layout for small screens ends at 765px. */
+/* Text without a size of its own is 16px on a phone. */
+@media (min-width: 766px) { html { font-size: 14.5px /*=keep*/; } }
 
 /* KillerMCP's name has its own magenta in every theme and accent, in the top bar and on the KillerMCP page.
    In Light it is the marker stroke behind the dark letters. It is here because every page loads this file
