@@ -356,14 +356,89 @@
     "nl": "Kies daar <b>Mapgroottes tonen</b> om te zien hoeveel ruimte elke map inneemt. Dit staat in het begin uit, omdat alles in elke map wordt gelezen. Het voorbeeldvenster toont de grootte van een geselecteerde map hoe dan ook.",
     "th": "เลือก <b>แสดงขนาดโฟลเดอร์</b> ในเมนูนั้นเพื่อดูว่าแต่ละโฟลเดอร์ใช้พื้นที่เท่าใด ตอนแรกตัวเลือกนี้ปิดอยู่ เพราะต้องอ่านทุกอย่างในแต่ละโฟลเดอร์ บานหน้าต่างตัวอย่างแสดงขนาดของโฟลเดอร์ที่เลือกเสมอ"
   };
+  // The rest of 1.9.0 in the guide: the rail's sizes and its free space, the window previews and the bell, each a sentence
+  // at the end of its text. The last pair is for the technical page: Performance draws about 20 times a second.
+  var guide = {
+    "sl": ["V istem meniju so tri velikosti ikon, klik v prazen prostor nad ikonami pa odpre ali zapre drevo map.", "V nastavitvah pod <b>Videz opravilne vrstice</b> izberete velikost teh predogledov ali jih izklopite.", "Meni zvonca odpre tudi stran <b>Ne moti</b> v sistemu Windows.", ["riše po sličicah le", "riše približno 20-krat na sekundo le"]],
+    "vi": ["Trình đơn đó cũng có ba cỡ biểu tượng, và bấm vào chỗ trống phía trên các biểu tượng sẽ mở hoặc đóng cây thư mục.", "Trong Cài đặt, mục <b>Giao diện thanh tác vụ</b> cho bạn chọn cỡ các bản xem trước này hoặc tắt chúng.", "Trình đơn của chuông cũng mở trang <b>Không làm phiền</b> của Windows.", ["theo từng khung hình chỉ khi", "khoảng 20 lần mỗi giây, chỉ khi"]],
+    "hu": ["Ugyanebben a menüben háromféle ikonméret is van, az ikonok feletti üres helyre kattintva pedig megnyílik vagy bezárul a mappafa.", "A Beállításokban, <b>A tálca megjelenése</b> alatt választható ki ezeknek az előnézeteknek a mérete, és ki is kapcsolhatók.", "A harang menüje a Windows <b>Ne zavarjanak</b> oldalát is megnyitja.", ["képkockánként rajzolva, de csak", "másodpercenként körülbelül 20-szor rajzolva, de csak"]],
+    "pl": ["W tym samym menu są trzy rozmiary ikon, a kliknięcie wolnego miejsca nad ikonami otwiera lub zamyka drzewo folderów.", "W Ustawieniach, w części <b>Wygląd paska zadań</b>, wybierzesz rozmiar tych podglądów albo je wyłączysz.", "Menu dzwonka otwiera też stronę <b>Nie przeszkadzać</b> systemu Windows.", ["rysowany klatka po klatce tylko", "rysowany około 20 razy na sekundę tylko"]],
+    "es": ["El mismo menú tiene tres tamaños de iconos, y un clic en el espacio libre sobre los iconos abre o cierra el árbol de carpetas.", "En Configuración, en <b>Aspecto de la barra</b>, eliges el tamaño de estas vistas previas o las desactivas.", "El menú de la campana también abre la página <b>No molestar</b> de Windows.", ["dibujado fotograma a fotograma solo", "dibujado unas 20 veces por segundo y solo"]],
+    "de": ["Im selben Menü gibt es drei Symbolgrößen, und ein Klick in den freien Platz über den Symbolen öffnet oder schließt den Ordnerbaum.", "In den Einstellungen unter <b>Taskleisten-Aussehen</b> wählst du, wie groß diese Vorschauen sind, oder schaltest sie aus.", "Das Menü der Glocke öffnet auch die Windows-Seite <b>Nicht stören</b>.", ["Bild für Bild gezeichnet, aber nur", "etwa 20 Mal pro Sekunde gezeichnet, aber nur"]],
+    "fr": ["Le même menu propose trois tailles d'icônes, et un clic dans l'espace libre au-dessus des icônes ouvre ou ferme l'arborescence.", "Dans les Paramètres, sous <b>Aspect de la barre</b>, vous choisissez la taille de ces aperçus ou vous les désactivez.", "Le menu de la cloche ouvre aussi la page <b>Ne pas déranger</b> de Windows.", ["dessiné image par image seulement", "dessiné environ 20 fois par seconde et seulement"]],
+    "tr": ["Aynı menüde üç simge boyutu vardır; simgelerin üstündeki boş alana tıklamak klasör ağacını açar veya kapatır.", "Ayarlarda <b>Görev çubuğu görünümü</b> altında bu önizlemelerin boyutunu seçebilir veya onları kapatabilirsiniz.", "Zilin menüsü Windows'un <b>Rahatsız etmeyin</b> sayfasını da açar.", ["ekrandayken kare kare çizilir", "ekrandayken saniyede yaklaşık 20 kez çizilir"]],
+    "zh-cn": ["同一菜单中有三种图标大小；点击图标上方的空白处可打开或关闭文件夹树。", "在设置的<b>任务栏外观</b>中，可以选择这些预览的大小，也可以将其关闭。", "铃铛的菜单还能打开 Windows 的<b>请勿打扰</b>页面。", ["时才逐帧绘制", "时才绘制，每秒约 20 次"]],
+    "zh": ["同一選單中有三種圖示大小；按一下圖示上方的空白處可開啟或關閉資料夾樹。", "在設定的<b>工作列外觀</b>中，可以選擇這些預覽的大小，也可以將其關閉。", "鈴鐺的選單還能開啟 Windows 的<b>請勿打擾</b>頁面。", ["時才逐格繪製", "時才繪製，每秒約 20 次"]],
+    "cs": ["Ve stejné nabídce jsou tři velikosti ikon a klepnutí do volného místa nad ikonami otevře nebo zavře strom složek.", "V Nastavení v části <b>Vzhled hlavního panelu</b> zvolíte velikost těchto náhledů, nebo je vypnete.", "Nabídka zvonku otevírá také stránku <b>Nerušit</b> systému Windows.", ["vykreslovaný snímek po snímku jen", "vykreslovaný asi 20krát za sekundu, a to jen"]],
+    "ja": ["同じメニューでアイコンの大きさを 3 段階から選べます。アイコンの上の空いている場所をクリックすると、フォルダーツリーが開閉します。", "設定の<b>タスク バーの外観</b>で、このプレビューの大きさを選んだり、オフにしたりできます。", "ベルのメニューからは、Windows の<b>応答不可</b>のページも開けます。", ["フレームごとに描くのは", "1 秒に約 20 回描くのは"]],
+    "bn": ["একই মেনুতে আইকনের তিনটি আকার আছে, আর আইকনগুলির উপরের খালি জায়গায় ক্লিক করলে ফোল্ডার ট্রি খোলে বা বন্ধ হয়।", "সেটিংসের <b>টাস্কবারের চেহারা</b> অংশে এই প্রিভিউগুলির আকার বেছে নিতে বা সেগুলি বন্ধ করতে পারেন।", "ঘণ্টার মেনু থেকে Windows-এর <b>বিরক্ত করবেন না</b> পৃষ্ঠাও খোলা যায়।", ["ফ্রেম ধরে আঁকা হয় শুধু", "সেকেন্ডে প্রায় ২০ বার আঁকা হয়, শুধু"]],
+    "it": ["Lo stesso menu ha tre dimensioni delle icone, e un clic nello spazio libero sopra le icone apre o chiude l'albero delle cartelle.", "Nelle Impostazioni, in <b>Aspetto della barra</b>, scegli la dimensione di queste anteprime o le disattivi.", "Il menu della campanella apre anche la pagina <b>Non disturbare</b> di Windows.", ["disegnato fotogramma per fotogramma solo", "disegnato circa 20 volte al secondo e solo"]],
+    "ru": ["В том же меню есть три размера значков, а щелчок по свободному месту над значками открывает или закрывает дерево папок.", "В настройках, в разделе <b>Вид панели задач</b>, можно выбрать размер этих миниатюр или отключить их.", "Меню колокольчика также открывает страницу Windows <b>Не беспокоить</b>.", ["рисуясь покадрово только", "рисуясь около 20 раз в секунду и только"]],
+    "kk": ["Сол мәзірде белгішелердің үш өлшемі бар, ал белгішелердің үстіндегі бос жерді басу қалталар ағашын ашады немесе жабады.", "Параметрлердегі <b>Тақтаның көрінісі</b> бөлімінде осы алдын ала қараулардың өлшемін таңдайсыз немесе оларды өшіресіз.", "Қоңырау мәзірі Windows жүйесінің <b>Мазаламау</b> бетін де ашады.", ["ғана кадр сайын сызылады", "ғана секундына шамамен 20 рет сызылады"]],
+    "uk": ["У тому самому меню є три розміри піктограм, а клацання вільного місця над піктограмами відкриває або закриває дерево папок.", "У налаштуваннях, у розділі <b>Вигляд панелі завдань</b>, можна вибрати розмір цих мініатюр або вимкнути їх.", "Меню дзвіночка також відкриває сторінку Windows <b>Не турбувати</b>.", ["малюючись покадрово лише", "малюючись близько 20 разів на секунду й лише"]],
+    "nb": ["Den samme menyen har tre ikonstørrelser, og et klikk i det ledige området over ikonene åpner eller lukker mappetreet.", "I Innstillinger, under <b>Oppgavelinjens utseende</b>, velger du hvor store disse forhåndsvisningene er, eller slår dem av.", "Menyen til bjellen åpner også Windows-siden <b>Ikke forstyrr</b>.", ["tegnet bilde for bilde bare", "tegnet omtrent 20 ganger i sekundet og bare"]],
+    "pt": ["O mesmo menu tem três tamanhos de ícones, e um clique no espaço livre acima dos ícones abre ou fecha a árvore de pastas.", "Nas Configurações, em <b>Aparência da barra</b>, você escolhe o tamanho dessas visualizações ou as desativa.", "O menu do sino também abre a página <b>Não perturbe</b> do Windows.", ["desenhado quadro a quadro só", "desenhado cerca de 20 vezes por segundo e só"]],
+    "sv": ["I samma meny finns tre ikonstorlekar, och ett klick i det lediga utrymmet ovanför ikonerna öppnar eller stänger mappträdet.", "I Inställningar, under <b>Aktivitetsfältets utseende</b>, väljer du hur stora de här förhandsvisningarna är eller stänger av dem.", "Klockans meny öppnar också Windows-sidan <b>Stör ej</b>.", ["ritat per bildruta bara", "ritat ungefär 20 gånger i sekunden och bara"]],
+    "ko": ["같은 메뉴에서 아이콘 크기를 세 가지 중에서 고를 수 있고, 아이콘 위의 빈 곳을 클릭하면 폴더 트리가 열리거나 닫힙니다.", "설정의 <b>작업 표시줄 모양</b>에서 이 미리 보기의 크기를 고르거나 끌 수 있습니다.", "종 아이콘의 메뉴에서 Windows의 <b>방해 금지</b> 페이지도 열 수 있습니다.", ["동안에만 프레임마다 그려집니다", "동안에만 1초에 약 20번 그려집니다"]],
+    "ar": ["وفي القائمة نفسها ثلاثة أحجام للأيقونات، والنقر في المساحة الفارغة فوق الأيقونات يفتح شجرة المجلدات أو يغلقها.", "ومن الإعدادات، ضمن <b>مظهر شريط المهام</b>، تختار حجم هذه المعاينات أو توقفها.", "وتفتح قائمة الجرس أيضًا صفحة <b>عدم الإزعاج</b> في Windows.", ["ويُرسم في كل إطار فقط", "ويُرسم نحو 20 مرة في الثانية فقط"]],
+    "he": ["באותו תפריט יש שלושה גדלים של סמלים, ולחיצה בשטח הפנוי מעל הסמלים פותחת או סוגרת את עץ התיקיות.", "בהגדרות, תחת <b>מראה שורת המשימות</b>, בוחרים את גודל התצוגות המקדימות האלה או מכבים אותן.", "התפריט של הפעמון פותח גם את הדף <b>נא לא להפריע</b> של Windows.", ["מצויר בכל פריים רק", "מצויר כ-20 פעמים בשנייה ורק"]],
+    "fa": ["همان منو سه اندازه برای نمادها دارد، و کلیک روی فضای خالی بالای نمادها درخت پوشه‌ها را باز یا بسته می‌کند.", "در تنظیمات، زیر <b>ظاهر نوار وظیفه</b>، اندازهٔ این پیش‌نمایش‌ها را انتخاب می‌کنید یا آن‌ها را خاموش می‌کنید.", "منوی زنگ صفحهٔ <b>مزاحم نشوید</b> ویندوز را هم باز می‌کند.", ["در هر فریم کشیده می‌شود", "حدود ۲۰ بار در ثانیه کشیده می‌شود"]],
+    "ur": ["اسی مینو میں آئیکنز کے تین سائز ہیں، اور آئیکنز کے اوپر خالی جگہ پر کلک کرنے سے فولڈر ٹری کھلتا یا بند ہوتا ہے۔", "سیٹنگز میں <b>ٹاسک بار کی شکل</b> کے تحت آپ ان پیش مناظر کا سائز چنتے ہیں یا انہیں بند کرتے ہیں۔", "گھنٹی کا مینو Windows کا <b>پریشان نہ کریں</b> صفحہ بھی کھولتا ہے۔", ["فریم بہ فریم صرف تب بنتا ہے", "سیکنڈ میں تقریباً 20 بار صرف تب بنتا ہے"]],
+    "hi": ["उसी मेनू में आइकन के तीन आकार हैं, और आइकनों के ऊपर की ख़ाली जगह पर क्लिक करने से फ़ोल्डर ट्री खुलता या बंद होता है।", "सेटिंग में <b>टास्कबार का रूप</b> के नीचे आप इन पूर्वावलोकनों का आकार चुनते हैं या उन्हें बंद करते हैं।", "घंटी का मेनू Windows का <b>परेशान न करें</b> पेज भी खोलता है।", ["प्रति फ़्रेम तभी बनाया जाता है", "सेकंड में लगभग 20 बार तभी बनाया जाता है"]],
+    "id": ["Menu yang sama punya tiga ukuran ikon, dan klik di ruang kosong di atas ikon membuka atau menutup pohon folder.", "Di Pengaturan, pada <b>Tampilan bilah tugas</b>, Anda memilih ukuran pratinjau ini atau mematikannya.", "Menu lonceng juga membuka halaman <b>Jangan ganggu</b> milik Windows.", ["digambar per bingkai hanya", "digambar sekitar 20 kali per detik dan hanya"]],
+    "nl": ["Hetzelfde menu heeft drie pictogramgroottes, en een klik in de vrije ruimte boven de pictogrammen opent of sluit de mappenstructuur.", "In Instellingen kies je onder <b>Uiterlijk taakbalk</b> hoe groot deze voorbeelden zijn, of zet je ze uit.", "Het menu van de bel opent ook de Windows-pagina <b>Niet storen</b>.", ["per frame getekend en alleen", "ongeveer 20 keer per seconde getekend en alleen"]],
+    "th": ["เมนูเดียวกันมีขนาดไอคอนให้เลือกสามขนาด และการคลิกที่ว่างเหนือไอคอนจะเปิดหรือปิดแผนผังโฟลเดอร์", "ในการตั้งค่า ใต้ <b>รูปลักษณ์แถบงาน</b> คุณเลือกขนาดของตัวอย่างเหล่านี้หรือปิดได้", "เมนูของกระดิ่งเปิดหน้า <b>ห้ามรบกวน</b> ของ Windows ได้ด้วย", ["วาดทีละเฟรมเฉพาะ", "วาดประมาณ 20 ครั้งต่อวินาทีเฉพาะ"]]
+  };
+  // The storage card on the front page also says that the file list can show folder sizes.
+  var listed = {
+    "sl": "Tudi seznam datotek lahko pokaže velikost vsake mape.",
+    "vi": "Danh sách tệp cũng có thể hiện kích thước của từng thư mục.",
+    "hu": "A fájllista is meg tudja mutatni az egyes mappák méretét.",
+    "pl": "Lista plików też może pokazywać rozmiar każdego folderu.",
+    "es": "La lista de archivos también puede mostrar el tamaño de cada carpeta.",
+    "de": "Auch die Dateiliste kann die Größe jedes Ordners anzeigen.",
+    "fr": "La liste des fichiers peut aussi afficher la taille de chaque dossier.",
+    "tr": "Dosya listesi de her klasörün boyutunu gösterebilir.",
+    "zh-cn": "文件列表也能显示每个文件夹的大小。",
+    "zh": "檔案清單也能顯示每個資料夾的大小。",
+    "cs": "Velikost každé složky může ukázat i seznam souborů.",
+    "ja": "ファイル一覧にも各フォルダーのサイズを表示できます。",
+    "bn": "ফাইলের তালিকাতেও প্রতিটি ফোল্ডারের আকার দেখানো যায়।",
+    "it": "Anche l'elenco dei file può mostrare la dimensione di ogni cartella.",
+    "ru": "Список файлов тоже может показывать размер каждой папки.",
+    "kk": "Файлдар тізімі де әр қалтаның өлшемін көрсете алады.",
+    "uk": "Список файлів теж може показувати розмір кожної папки.",
+    "nb": "Fillisten kan også vise størrelsen på hver mappe.",
+    "pt": "A lista de arquivos também pode mostrar o tamanho de cada pasta.",
+    "sv": "Fillistan kan också visa storleken på varje mapp.",
+    "ko": "파일 목록에도 각 폴더의 크기를 표시할 수 있습니다.",
+    "ar": "ويمكن لقائمة الملفات أيضًا أن تعرض حجم كل مجلد.",
+    "he": "גם רשימת הקבצים יכולה להציג את הגודל של כל תיקייה.",
+    "fa": "فهرست فایل‌ها هم می‌تواند اندازهٔ هر پوشه را نشان دهد.",
+    "ur": "فائلوں کی فہرست بھی ہر فولڈر کا سائز دکھا سکتی ہے۔",
+    "hi": "फ़ाइलों की सूची भी हर फ़ोल्डर का आकार दिखा सकती है।",
+    "id": "Daftar file juga bisa menampilkan ukuran setiap folder.",
+    "nl": "Ook de bestandslijst kan de grootte van elke map tonen.",
+    "th": "รายการไฟล์ก็แสดงขนาดของแต่ละโฟลเดอร์ได้เช่นกัน"
+  };
+  for (var card in listed) if (I18N[card]) apply(I18N[card], 'f_storage_d', [['+', listed[card]]]);
   function apply(dict, key, change) {
     if (typeof dict[key] !== 'string') return;
     if (typeof change === 'string') { dict[key] = change; return; }
     change.forEach(function (pair) {
-      dict[key] = pair[0] === '+' ? dict[key] + ' ' + pair[1] : dict[key].split(pair[0]).join(pair[1]);
+      dict[key] = pair[0] === '+' ? dict[key] + (/。$/.test(dict[key]) ? '' : ' ') + pair[1] : dict[key].split(pair[0]).join(pair[1]);
     });
   }
   for (var site in sizes) if (I18N[site]) apply(I18N[site], 'hx_019', [['+', sizes[site]]]);
+  for (var tongue in guide) if (I18N[tongue]) {
+    var said = I18N[tongue], more = guide[tongue], close = /^(zh|zh-cn|ja)$/.test(tongue) ? '' : ' ';
+    apply(said, 'hx_183', [['+', more[0]]]);
+    apply(said, 'hx_149', [['+', more[2]]]);
+    apply(said, 't_admin_p2b', [more[3]]);
+    // The first sentence ends with the live preview, so its size comes right after that. Thai has no full stop.
+    if (typeof said.hx_144 === 'string') said.hx_144 = said.hx_144.replace(tongue === 'th' ? /ตัวอย่างสด/ : /[.。।۔]/, function (end) { return end + close + more[1]; });
+  }
+  if (I18N.fa) apply(I18N.fa, 't_admin_p2b', [["پیوستهمی‌لغزد", "پیوسته می‌لغزد"]]);
   // The words first: some of them name a whole sentence with its old key in it.
   for (var lang in words) {
     var dict = I18N[lang];
