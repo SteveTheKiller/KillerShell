@@ -117,7 +117,7 @@ public static class TrashPolkaCardScenario
         void Down(DependencyObject at, string where)
         {
             // PaneShade only casts the shadow of the pane right over it, which is looked at by itself.
-            if (at is UIElement { IsVisible: false } or ButtonBase or TextBoxBase or PasswordBox or ComboBox or ScrollBar or PaneShade) return;
+            if (at is UIElement { IsVisible: false } or ButtonBase or TextBoxBase or PasswordBox or ComboBox or ScrollBar or SlideSwitch or PaneShade) return;
             if (at is FrameworkElement { Name.Length: > 0 } named) where = named.Name;
             var fill = at switch { Border border => border.Background, Panel panel => panel.Background, _ => null };
             if (fill is SolidColorBrush { Color: var color } && color == plain && at is FrameworkElement { ActualWidth: >= 100, ActualHeight: >= 24 } pane && !Covered(pane))

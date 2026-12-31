@@ -52,7 +52,8 @@ public static class DriveTileSelectionScenario
             var navigate = typeof(MainWindow).GetMethod("NavigateTo", BindingFlags.NonPublic | BindingFlags.Instance)!;
             _ = (Task)navigate.Invoke(window, new object[] { MainWindow.ThisPc, true, false, false })!;
             int drives = MainWindow.ListDrives().Count;
-            ShellWindowFixture.PumpUntil(() => pane.Active!.Results.Count == drives && pane.Active.Results.Any(r => r.HasDriveSpace),
+            // A phone that is plugged in has a row too.
+            ShellWindowFixture.PumpUntil(() => pane.Active!.Results.Count >= drives && pane.Active.Results.Any(r => r.HasDriveSpace),
                 diagnostic: () => "rows=" + pane.Active!.Results.Count + " drives=" + drives);
             // A second pass re-lists This PC with new rows, so the listing settles before a row is picked.
             TrashPolkaTabSeamScenario.Settle(window, 500);
