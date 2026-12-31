@@ -98,6 +98,164 @@ namespace KillerShell.Shell
             return lit;
         }
 
+        // ── What a key says ────────────────────────────────────────────────────────────────────
+        // A key has room for one or two short words, so it doesn't get the list's sentence. This is the short name of every
+        // label that needs one, for this map and the website's (shell-landing/generate-shortcuts.ps1 reads the lines). A label
+        // that isn't here is short enough itself. "Str_Label C" is for the key C alone, and "Str_Label Shift" for one layer.
+        // The name is a string of the app, words that are the same in every language, or, with a bar, a string and what goes
+        // into its {0}. The whole sentence is in the list, in the line below the map and in what a screen reader says.
+        private static readonly Dictionary<string, string> KbShort = new()
+        {
+            ["Str_Ks_Run"] = "Str_Card_Search",
+            ["Str_Ks_SearchPanel"] = "Str_Cap_SearchPanel",
+            ["Str_Ks_AddTerm"] = "Str_Btn_AddTerm",
+            ["Str_Ks_FilterResults"] = "Str_Cap_Filter",
+            ["Str_Ks_Pipe"] = "Str_Cap_SearchResults",
+            ["Str_Ks_BackForward Left"] = "Str_Cap_Back",
+            ["Str_Ks_BackForward Right"] = "Str_Cap_Forward",
+            ["Str_Ks_Back"] = "Str_Cap_Back",
+            ["Str_Ks_Up"] = "Str_TT_Up",
+            ["Str_Ks_Address"] = "Str_Remote_Address",
+            ["Str_Ks_Folder"] = "Str_Pc_SlideFolder",
+            ["Str_Ks_Bookmarks"] = "Str_Cap_Bookmarks",
+            ["Str_Ks_JumpBookmark"] = "Str_Cap_Bookmark|#",
+            ["Str_Ks_JumpBookmark D0"] = "Str_Cap_Bookmark|10",
+            ["Str_Ks_NewWindow"] = "Str_Sys_NewWindow",
+            ["Str_Ks_NewTab"] = "Str_Card_NewTab",
+            ["Str_Ks_ReopenTab"] = "Str_Cap_ReopenTab",
+            ["Str_Term_OpenFolder"] = "Str_Card_OpenFolder",
+            ["Str_Ks_CloseTab"] = "Str_Cap_CloseTab",
+            ["Str_Ks_NextTab"] = "Str_Cap_NextTab",
+            ["Str_Ks_NextTab CtrlShift"] = "Str_Cap_PreviousTab",
+            ["Str_Ks_JumpTab"] = "Str_Cap_Tab|#",
+            ["Str_Ks_Shell"] = "Str_Ks_ScopeTerminal",
+            ["Str_Ks_ShellCmd"] = "CMD",
+            ["Str_Ks_ShellAdmin"] = "Str_Cap_Admin|PowerShell",
+            ["Str_Ks_ShellCmdAdmin"] = "Str_Cap_Admin|CMD",
+            ["Str_Ks_TaskManager"] = "Str_TabTitle_Processes",
+            ["Str_Ks_TaskManagerAdmin"] = "Str_Cap_Admin|Str_TabTitle_Processes",
+            ["Str_Ks_Performance"] = "Str_TabTitle_Performance",
+            ["Str_Ks_Storage"] = "Str_Pc_Storage",
+            ["Str_Ks_StorageAdmin"] = "Str_Cap_Admin|Str_Pc_Storage",
+            ["Str_Ks_EventViewer"] = "Str_TabTitle_EventViewer",
+            ["Str_Ks_RegistryEditor"] = "Str_TabTitle_RegistryEditor",
+            ["Str_Ks_Refresh"] = "Str_Btn_Reload",
+            ["Str_Ks_ContextMenu"] = "Str_Cap_Menu",
+            ["Str_Ks_MenuBar"] = "Str_Cap_MenuBar",
+            ["Str_Ks_SplitPane"] = "Str_Menu_SplitPane",
+            ["Str_Ks_SwitchPane"] = "Str_Card_NextPane",
+            ["Str_Ks_SwitchPane Shift"] = "Str_Cap_PreviousPane",
+            ["Str_Ks_ShowHidden"] = "Str_Cap_HiddenFiles",
+            ["Str_Ks_DetailsPane"] = "Str_Preview_Name",
+            ["Str_Ks_SplitShell"] = "Str_Cap_TerminalPane",
+            ["Str_Ks_GoPaneSide"] = "Str_Cap_GoToPane",
+            ["Str_Ks_MoveTabSide"] = "Str_Cap_MoveTab",
+            ["Str_Ks_Sidebar"] = "Str_Cap_SidePanels",
+            ["Str_Ks_TreeSide"] = "Str_Cap_MoveTree",
+            ["Str_Ks_TreeHidden"] = "Str_Cap_HiddenInTree",
+            ["Str_Ks_AppSize Equals"] = "Str_Cap_ZoomIn",
+            ["Str_Ks_AppSize Minus"] = "Str_Cap_ZoomOut",
+            ["Str_Ks_AppSize D0"] = "Str_Btn_Reset",
+            ["Str_KS_RailSize Equals"] = "Str_Cap_LargerIcons",
+            ["Str_KS_RailSize Minus"] = "Str_Cap_SmallerIcons",
+            ["Str_KS_RailSize D0"] = "Str_Btn_Reset",
+            ["Str_Ks_FilmGrain"] = "Str_Theme_FilmGrain",
+            ["Str_Ks_Esc"] = "Str_Sys_Close",
+            ["Str_Ks_Help"] = "Str_Help_Shortcuts",
+            ["Str_Ks_About"] = "Str_Cap_About",
+            ["Str_Ks_OpenShift"] = "Str_Btn_Open",
+            ["Str_Ks_NewDocAdmin"] = "Str_Rail_NewDoc",
+            ["Str_Menu_OpenAdmin"] = "Str_Card_AsAdmin",
+            ["Str_Menu_ShowExplorer"] = "Str_Card_Explorer",
+            ["Str_Menu_SearchHere"] = "Str_Cap_SearchHere",
+            ["Str_Menu_ExcludeFolder"] = "Str_Cap_ExcludeFolder",
+            ["Str_Menu_AddFavorite"] = "Str_Cap_AddBookmark",
+            ["Str_Menu_ShellMenu"] = "Str_Cap_MoreOptions",
+            ["Str_Ks_ExportHtml"] = "Str_Cap_Export|HTML",
+            ["Str_Ks_ExportCsv"] = "Str_Cap_Export|CSV",
+            ["Str_Ks_AddFilter"] = "Str_Btn_AddFilter",
+            ["Str_Ks_CaseSensitive"] = "Str_Chk_CaseSensitive",
+            ["Str_Ks_ExpandAll"] = "Str_Btn_ExpandAll",
+            ["Str_Ks_CollapseAll"] = "Str_Btn_CollapseAll",
+            ["Str_Ks_ResultsViews D1"] = "Str_TT_ViewList",
+            ["Str_Ks_ResultsViews D2"] = "Str_TT_ViewIcons",
+            ["Str_Ks_ResultsViews D3"] = "Str_TT_ViewDetails",
+            ["Str_Ks_Density"] = "Str_Cap_Density",
+            ["Str_Ks_IconSize Equals"] = "Str_Cap_LargerIcons",
+            ["Str_Ks_IconSize Minus"] = "Str_Cap_SmallerIcons",
+            ["Str_Ks_Sort"] = "Str_FD_Sort",
+            ["Str_Ks_SortDir"] = "Str_Cap_ReverseOrder",
+            ["Str_Ks_FoldersTop"] = "Str_Cap_FoldersFirst",
+            ["Str_Ks_Recents"] = "Str_TT_RecentLocations",
+            ["Str_Ks_SelectAll"] = "Str_Term_SelectAll",
+            ["Str_Ks_CutCopyPaste X"] = "Str_Ctx_Cut",
+            ["Str_Ks_CutCopyPaste C"] = "Str_Ctx_Copy",
+            ["Str_Ks_CutCopyPaste V"] = "Str_Ctx_Paste",
+            ["Str_Ks_UndoFiles"] = "Str_Kb_Undo",
+            ["Str_Ks_RedoFiles"] = "Str_Kb_Redo",
+            ["Str_Ks_Recycle"] = "Str_Nav_RecycleBin",
+            ["Str_Ks_DeleteForever"] = "Str_Cap_DeleteForever",
+            ["Str_Ks_Clear"] = "Str_Card_Clear",
+            ["Str_Menu_CopyPath"] = "Str_Storage_CopyPath",
+            ["Str_Menu_CopyName"] = "Str_Menu_RegCopyName",
+            ["Str_Menu_CopyLines"] = "Str_Cap_CopyLines",
+            ["Str_Ks_ExtractTo"] = "Str_Cap_ExtractToFolder",
+            ["Str_Ks_TermClearLine"] = "Str_Cap_ClearLine",
+            ["Str_Term_Clear"] = "Str_Card_Clear",
+            ["Str_Prof_Reload"] = "Str_Cap_ReloadProfile",
+            ["Str_Ks_TermTextSize Equals"] = "Str_Cap_LargerText",
+            ["Str_Ks_TermTextSize Minus"] = "Str_Cap_SmallerText",
+            ["Str_Ks_TermTextSize D0"] = "Str_Btn_Reset",
+            ["Str_Ks_TermScroll Up"] = "Str_Scroll_Up",
+            ["Str_Ks_TermScroll Down"] = "Str_Scroll_Down",
+            ["Str_Ks_TermScroll PgUp"] = "Str_Scroll_PageUp",
+            ["Str_Ks_TermScroll PgDn"] = "Str_Scroll_PageDown",
+            ["Str_Ks_TermScrollEnds Home"] = "Str_Cap_ToTop",
+            ["Str_Ks_TermScrollEnds End"] = "Str_Cap_ToBottom",
+            ["Str_Ks_FindNextPrevious"] = "Str_RegEd_FindNext",
+            ["Str_Ks_FindNextPrevious Shift"] = "Str_Cap_FindPrevious",
+            ["Str_Ks_IndentLines"] = "Str_Ed_OptIndent",
+            ["Str_Ks_BlockSelect"] = "Str_Cap_SelectBlock",
+            ["Str_Menu_ProcOpenLocation"] = "Str_Card_OpenFolder",
+            ["Str_Menu_ProcRunAsAdmin"] = "Str_Card_AsAdmin",
+            ["Str_Ks_ProcToggle"] = "Str_TabTitle_Services",
+            ["Str_Ks_OpenDetails"] = "Str_Cap_Details",
+            ["Str_Ks_RegFind"] = "Str_Ed_Find",
+            ["Str_Menu_RegCopyPath"] = "Str_Storage_CopyPath",
+            ["Str_Ks_RegRefresh"] = "Str_Btn_Reload",
+            ["Str_Ks_StorageScan"] = "Str_Storage_Scan",
+            ["Str_Ks_StorageDepth"] = "Str_Storage_Depth",
+            ["Str_Ks_StorageMin"] = "Str_StRpt_MinSize",
+            ["Str_Ks_StorageColor"] = "Str_Pc_Colors",
+            ["Str_Ks_StorageZoomIn"] = "Str_Cap_ZoomIn",
+            ["Str_Ks_StorageZoomOut"] = "Str_Cap_ZoomOut",
+            ["Str_Ks_StorageHome"] = "Str_Cap_ScanRoot",
+            ["Str_Ks_StorageRecycle"] = "Str_Nav_RecycleBin",
+            ["Str_Ks_StorageCancel"] = "Str_Storage_Stop",
+        };
+
+        /// <summary>What a key of the map says it does, in the current language.</summary>
+        private string KbName(KsBinding b, string cap)
+        {
+            string Words(string key) => key.StartsWith("Str_", StringComparison.Ordinal) ? TryFindResource(key) as string ?? key : key;
+            if (!KbShort.TryGetValue(b.Label + " " + cap, out string? name) && !KbShort.TryGetValue(b.Label + " " + b.Layer, out name)
+                && !KbShort.TryGetValue(b.Label, out name)) name = b.Label;
+            string[] parts = name.Split('|');
+            string words = KbTidy(Words(parts[0]), System.Globalization.CultureInfo.CurrentUICulture);
+            return parts.Length > 1 ? words.Replace("{0}", parts[1] == "#" ? cap.TrimStart('D') : Words(parts[1])) : words;
+        }
+
+        /// <summary>The strings come from buttons, menus and headings. On a key none has a plus in front or dots behind, and all
+        /// have one capital letter at the start.</summary>
+        internal static string KbTidy(string words, System.Globalization.CultureInfo culture)
+        {
+            words = words.TrimStart('+', ' ').TrimEnd('.', '…', ' ');
+            // A heading is all capitals. A letter of a script without capitals isn't one, so "SHA-256" stays in every language.
+            string letters = string.Concat(System.Linq.Enumerable.Where(words, char.IsLetter));
+            if (letters.Length > 4 && System.Linq.Enumerable.All(letters, char.IsUpper)) words = words.ToLower(culture);
+            return words.Length == 0 ? words : words.Substring(0, 1).ToUpper(culture) + words.Substring(1);
+        }
+
         // ── Physical layout ────────────────────────────────────────────────────────────────────
         // (id, cap text, width units). id "" = spacer. Numpad omitted - the digits mirror the
         // number row and it would double the board's width for nothing.

@@ -1005,6 +1005,57 @@
     <sys:String x:Key="Str_Ks_IndentLines">re-indent the selected lines</sys:String>
     <sys:String x:Key="Str_Ks_BlockSelect">select a rectangular block</sys:String>
 
+    <!-- What a key of the keyboard map says it does: one or two short words, no word longer than about ten letters. The sentences are above. -->
+    <sys:String x:Key="Str_Cap_SearchPanel">Search panel</sys:String>
+    <sys:String x:Key="Str_Cap_Filter">Filter</sys:String>
+    <sys:String x:Key="Str_Cap_SearchResults">Search in results</sys:String>
+    <sys:String x:Key="Str_Cap_Back">Back</sys:String>
+    <sys:String x:Key="Str_Cap_Forward">Forward</sys:String>
+    <sys:String x:Key="Str_Cap_Bookmarks">Bookmarks</sys:String>
+    <sys:String x:Key="Str_Cap_Bookmark">Bookmark {0}</sys:String>
+    <sys:String x:Key="Str_Cap_AddBookmark">Add bookmark</sys:String>
+    <sys:String x:Key="Str_Cap_Tab">Tab {0}</sys:String>
+    <sys:String x:Key="Str_Cap_NextTab">Next tab</sys:String>
+    <sys:String x:Key="Str_Cap_PreviousTab">Previous tab</sys:String>
+    <sys:String x:Key="Str_Cap_CloseTab">Close tab</sys:String>
+    <sys:String x:Key="Str_Cap_ReopenTab">Reopen tab</sys:String>
+    <sys:String x:Key="Str_Cap_MoveTab">Move tab</sys:String>
+    <sys:String x:Key="Str_Cap_PreviousPane">Previous pane</sys:String>
+    <sys:String x:Key="Str_Cap_GoToPane">Go to pane</sys:String>
+    <sys:String x:Key="Str_Cap_TerminalPane">Terminal pane</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Menu">Menu</sys:String>
+    <sys:String x:Key="Str_Cap_MenuBar">Menu bar</sys:String>
+    <sys:String x:Key="Str_Cap_SidePanels">Side panels</sys:String>
+    <sys:String x:Key="Str_Cap_MoveTree">Move tree</sys:String>
+    <sys:String x:Key="Str_Cap_HiddenFiles">Hidden files</sys:String>
+    <sys:String x:Key="Str_Cap_HiddenInTree">Hidden in tree</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomIn">Zoom in</sys:String>
+    <sys:String x:Key="Str_Cap_ZoomOut">Zoom out</sys:String>
+    <sys:String x:Key="Str_Cap_LargerIcons">Larger icons</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerIcons">Smaller icons</sys:String>
+    <sys:String x:Key="Str_Cap_LargerText">Larger text</sys:String>
+    <sys:String x:Key="Str_Cap_SmallerText">Smaller text</sys:String>
+    <sys:String x:Key="Str_Cap_About">About</sys:String>
+    <sys:String x:Key="Str_Cap_SearchHere">Search here</sys:String>
+    <sys:String x:Key="Str_Cap_ExcludeFolder">Exclude folder</sys:String>
+    <sys:String x:Key="Str_Cap_MoreOptions">More options</sys:String>
+    <sys:String x:Key="Str_Cap_Export">Export {0}</sys:String>
+    <sys:String x:Key="Str_Cap_Density">Density</sys:String>
+    <sys:String x:Key="Str_Cap_ReverseOrder">Reverse order</sys:String>
+    <sys:String x:Key="Str_Cap_FoldersFirst">Folders first</sys:String>
+    <sys:String x:Key="Str_Cap_DeleteForever">Delete forever</sys:String>
+    <sys:String x:Key="Str_Cap_CopyLines">Copy lines</sys:String>
+    <sys:String x:Key="Str_Cap_ExtractToFolder">Extract to folder</sys:String>
+    <sys:String x:Key="Str_Cap_ClearLine">Clear line</sys:String>
+    <sys:String x:Key="Str_Cap_ReloadProfile">Reload profile</sys:String>
+    <sys:String x:Key="Str_Cap_FindPrevious">Find previous</sys:String>
+    <sys:String x:Key="Str_Cap_SelectBlock">Select block</sys:String>
+    <sys:String x:Key="Str_Cap_ToTop">To the top</sys:String>
+    <sys:String x:Key="Str_Cap_ToBottom">To the bottom</sys:String>
+    <sys:String x:Key="Str_Cap_Details">Details</sys:String>
+    <sys:String x:Key="Str_Cap_ScanRoot">Scan root</sys:String>
+
     <!-- File operations: progress, conflicts, and their buttons -->
     <sys:String x:Key="Str_Fo_Copying">Copying...</sys:String>
     <sys:String x:Key="Str_Fo_Moving">Moving...</sys:String>
