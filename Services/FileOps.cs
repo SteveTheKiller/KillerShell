@@ -659,6 +659,17 @@ namespace KillerShell.Services
             throw new IOException($"Cannot open source '{path}': {error.Message}", error);
         }
 
+        /// <summary>Holds a file so that it can be renamed, by us as well, and nobody can start to keep it from that. Throws when somebody already does.</summary>
+        internal static SafeFileHandle HoldForRename(string path)
+        {
+            const uint readAttributes = 0x0080, deleteAccess = 0x00010000, openExisting = 3, openReparsePoint = 0x00200000;
+            var handle = CreateFile(path, readAttributes | deleteAccess, FileShare.ReadWrite | FileShare.Delete, IntPtr.Zero, openExisting, openReparsePoint, IntPtr.Zero);
+            if (!handle.IsInvalid) return handle;
+            var error = new Win32Exception(Marshal.GetLastWin32Error());
+            handle.Dispose();
+            throw new IOException(error.Message, error);
+        }
+
         private static void DeleteVerifiedMoveSource(string path, FileIdentity expected)
         {
             using var source = OpenMoveSource(path, forDeletion: true);

@@ -39,6 +39,13 @@ namespace KillerShell.Services
 
         private static Outcome Replace(string path, string target, IRecycleBin bin, Func<IReadOnlyList<string>, FileOpResult> recycle, Action<string, string> move)
         {
+            // The bin may have no room for the old file, and Windows then offers to delete it for good. So the rename has to be
+            // sure to work before that file goes, and stay so for as long as Windows asks.
+            Microsoft.Win32.SafeHandles.SafeFileHandle held;
+            try { held = FileOps.HoldForRename(path); }
+            catch (Exception ex) when (IsExpected(ex)) { return Failed(ex.Message); }
+            using var renameable = held;
+
             var since = DateTime.UtcNow;
             FileOpResult result;
             try { result = recycle([target]); }

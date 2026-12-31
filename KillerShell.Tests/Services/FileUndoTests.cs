@@ -266,6 +266,26 @@ namespace KillerShell.Tests.Services
             Assert.Equal(2, Directory.GetFileSystemEntries(_from).Length);
         }
 
+        /// <summary>A bin that has no room for the old file deletes it for good, so by then the rename has to be sure to work.</summary>
+        [Fact]
+        public void AFileInUseNeverCostsTheOneThatHasTheName()
+        {
+            string newer = Write(_from, "b.txt", "new"), older = Write(_from, "a.txt", "old");
+            using (File.Open(newer, FileMode.Open, FileAccess.Read, FileShare.Read))
+            {
+                var done = Rename(newer, "a.txt");
+                Assert.Null(done.Renamed);
+                Assert.False(string.IsNullOrEmpty(done.Reason));
+                Assert.Empty(done.Changes);
+            }
+            Assert.Empty(_bin.Recycled);
+            Assert.Equal(("new", "old"), (File.ReadAllText(newer), File.ReadAllText(older)));
+
+            // One that lets others rename it is no reason to refuse.
+            using (File.Open(newer, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete))
+                Assert.Equal(older, Rename(newer, "a.txt").Renamed);
+        }
+
         [Fact]
         public void OnlyAnotherFileIsEverReplaced()
         {
