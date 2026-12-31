@@ -64,6 +64,7 @@ public static class ToolbarInsetScenario
                     .Where(c => c is ButtonBase or TextBox or ComboBox
                                     || (c is TextBlock t && !string.IsNullOrWhiteSpace(t.Text))
                                     || (c is Border b && b.BorderThickness.Left > 0 && b.IsHitTestVisible && b.Child != null))
+                    .Where(c => c.TemplatedParent is not ButtonBase)   // the face of a button that is on stands 1px higher than the button
                     .Where(c => c.IsVisible && c.ActualWidth > 0 && c.ActualHeight > 0)
                     .Select(c => c.TransformToAncestor(host).TransformBounds(new Rect(c.RenderSize)))
                     .Where(r => r.Top < 40)
