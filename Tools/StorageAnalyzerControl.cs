@@ -1392,9 +1392,15 @@ namespace KillerShell.Tools
         /// </summary>
         private static bool MayRecycle(FsNode n) => n.Parent != null;
 
-        private void RecycleNode(FsNode n, string path)
+        /// <summary>Hands it to Windows while no folder is being read for its size, which would keep Windows from moving it.</summary>
+        internal static bool Recycle(string path, Func<string, bool> shell)
         {
-            if (!MayRecycle(n)) return;
+            using var still = Services.FolderSizes.Hold();
+            return shell(path);
+        }
+
+        private static bool AskWindows(string path)
+        {
             // FOF_ALLOWUNDO and NO FOF_NOCONFIRMATION: the shell's own recycle confirmation
             // stays on, and nothing here can permanently delete.
             var op = new SHFILEOPSTRUCT
@@ -1403,9 +1409,14 @@ namespace KillerShell.Tools
                 pFrom = path + "\0\0",           // double-null-terminated list of one
                 fFlags = 0x40,                   // FOF_ALLOWUNDO
             };
+            return SHFileOperationW(ref op) == 0 && !op.fAnyOperationsAborted;
+        }
+
+        private void RecycleNode(FsNode n, string path)
+        {
+            if (!MayRecycle(n)) return;
             var since = DateTime.UtcNow;
-            int rc = SHFileOperationW(ref op);
-            if (rc != 0 || op.fAnyOperationsAborted) return;
+            if (!Recycle(path, AskWindows)) return;
             MainWindow.Undoable.Push(Services.UndoKind.Delete, [Services.FileChange.Recycled(path, since)]);   // Shell/UndoFiles.cs
 
             // Peel the node out of the tree and roll its bytes out of every ancestor - no

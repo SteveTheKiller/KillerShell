@@ -230,6 +230,27 @@ public sealed class FolderSizesTests
     });
 
     [Fact]
+    public void NoFolderIsReadWhileTheStorageMapRecyclesOne() => OnUiThread(() =>
+    {
+        int inside = 0;
+        var row = Rows(@"C:\Map", "Old");
+        var sizes = new FolderSizes(@"C:\Map", (_, token) =>
+        {
+            Interlocked.Increment(ref inside);
+            try { return token.WaitHandle.WaitOne(3000) ? null : new FolderSize(7, 1, 0); }
+            finally { Interlocked.Decrement(ref inside); }
+        }, () => { });
+        sizes.Ask(row);
+        Until(() => Volatile.Read(ref inside) == 1);
+
+        int reading = -1;
+        Assert.True(KillerShell.Tools.StorageAnalyzerControl.Recycle(@"C:\Map\Old", _ => { reading = Volatile.Read(ref inside); return true; }));
+
+        Assert.Equal(0, reading);
+        sizes.Stop(1000);
+    });
+
+    [Fact]
     public void AFolderThatCannotBeReadStaysWithoutASize() => OnUiThread(() =>
     {
         var rows = Rows(@"C:\Gone", "Missing", "Refused");
