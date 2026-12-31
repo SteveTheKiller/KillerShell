@@ -23,6 +23,22 @@ namespace KillerShell.Tests
                     Path.GetFileName(locale) + " does not match the English resource key set.");
         }
 
+        /// <summary>Where the tabs sit has no keys since 1.9.0, only the menu, so the guide names none in any language.</summary>
+        [Fact]
+        public void TheGuideNamesNoKeysForWhereTheTabsSit()
+        {
+            string repo = FindRepoRoot(), site = Path.Combine(repo, "shell-landing");
+            foreach (string page in Directory.GetFiles(site, "*.html"))
+                Assert.DoesNotContain("Alt+Shift+Up", File.ReadAllText(page));
+
+            string changes = File.ReadAllText(Path.Combine(site, "ks-i18n-keys.js"));
+            int start = changes.IndexOf("var unkeyed = {", StringComparison.Ordinal);
+            Assert.True(start >= 0, "The translations still name them.");
+            string table = changes.Substring(start, changes.IndexOf("};", start, StringComparison.Ordinal) - start);
+            int languages = Directory.GetFiles(Path.Combine(repo, "Strings"), "*.xaml").Length - 1;   // all but English
+            Assert.Equal(languages, table.Split('\n').Count(line => line.TrimStart().StartsWith("\"", StringComparison.Ordinal)));
+        }
+
         [Fact]
         public void Themes_HaveOneDictionaryPerTheme()
         {

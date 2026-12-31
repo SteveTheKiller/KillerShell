@@ -438,6 +438,43 @@
     // The first sentence ends with the live preview, so its size comes right after that. Thai has no full stop.
     if (typeof said.hx_144 === 'string') said.hx_144 = said.hx_144.replace(tongue === 'th' ? /ตัวอย่างสด/ : /[.。।۔]/, function (end) { return end + close + more[1]; });
   }
+  // Where the tabs sit has no keys any more. Each is what goes: the words before the first key, between
+  // the two and after them, and what stands there now if that isn't nothing.
+  var unkeyed = {
+    "sl": [" ali pritisnite ", " ali ", ""],
+    "vi": [", hoặc nhấn ", " hay ", ""],
+    "hu": [", vagy nyomja meg az ", " vagy az ", " billentyűkombinációt"],
+    "pl": [", albo naciśnij ", " lub ", ""],
+    "es": [", o pulsa ", " o ", ""],
+    "de": [", oder drücke ", " bzw. ", ""],
+    "fr": [", ou appuyez sur ", " ou ", ""],
+    "tr": [" ya da ", " veya ", " tuşlarına basın"],
+    "zh-cn": ["，也可以按 ", " 或 ", ""],
+    "zh": ["，也可以按 ", " 或 ", ""],
+    "cs": [", nebo stiskněte ", " či ", ""],
+    "ja": ["選ぶか、", " または ", " を押してください", "選んでください"],
+    "bn": [", অথবা ", " বা ", " চাপুন"],
+    "it": [", oppure premi ", " o ", ""],
+    "ru": [", или нажмите ", " либо ", ""],
+    "kk": [" немесе ", " не ", " басыңыз"],
+    "uk": [", або натисніть ", " чи ", ""],
+    "nb": [", eller trykk ", " eller ", ""],
+    "pt": [", ou pressione ", " ou ", ""],
+    "sv": [", eller tryck på ", " eller ", ""],
+    "ko": ["고르거나 ", " 또는 ", "을 누르세요", "고르세요"],
+    "ar": ["، أو اضغط ", " أو ", ""],
+    "he": [", או לוחצים ", " או ", ""],
+    "fa": ["، یا ", " یا ", " را بزنید"],
+    "ur": ["، یا ", " یا ", " دبائیں"],
+    "hi": [", या ", " या ", " दबाएँ"],
+    "id": [", atau tekan ", " atau ", ""],
+    "nl": [", of druk op ", " of ", ""],
+    "th": [" หรือกด ", " หรือ ", ""]
+  };
+  for (var place in unkeyed) if (I18N[place]) {
+    var part = unkeyed[place];
+    apply(I18N[place], 'hx_135', [[part[0] + '<b>Alt+Shift+Up</b>' + part[1] + '<b>Alt+Shift+Down</b>' + part[2], part[3] || '']]);
+  }
   if (I18N.fa) apply(I18N.fa, 't_admin_p2b', [["پیوستهمی‌لغزد", "پیوسته می‌لغزد"]]);
   // The words first: some of them name a whole sentence with its old key in it.
   for (var lang in words) {
