@@ -514,6 +514,30 @@ public sealed class CliCommandTests
         finally { Directory.Delete(root, true); }
     }
 
+    /// <summary>Files too small for the page's list still take up room, and its kinds have to say so.</summary>
+    [Fact]
+    public void TheStoragePageCountsTheKindsOfFilesTooSmallToList()
+    {
+        string root = Path.Combine(Path.GetTempPath(), "KillerShell.Cli.Tests-" + Guid.NewGuid().ToString("N"));
+        string scan = Path.Combine(root, "scan");
+        Directory.CreateDirectory(scan);
+        try
+        {
+            File.WriteAllBytes(Path.Combine(scan, "film.mp4"), new byte[750_000]);
+            for (int i = 0; i < 2500; i++) File.WriteAllBytes(Path.Combine(scan, "p" + i + ".jpg"), new byte[100]);
+            string html = Path.Combine(root, "storage.html");
+
+            Result result = Run("storage", scan, "--html", html);
+
+            Assert.True(result.ExitCode == 0, result.Error);
+            string page = File.ReadAllText(html);
+            Assert.DoesNotContain("p1.jpg", page, StringComparison.Ordinal);
+            Assert.Matches("Videos <b>75[^<]*</b>", page);
+            Assert.Matches("Pictures <b>25[^<]*</b>", page);
+        }
+        finally { Directory.Delete(root, true); }
+    }
+
     private static Result Run(params string[] arguments)
     {
         string executable = typeof(SearchEngine).Assembly.Location;

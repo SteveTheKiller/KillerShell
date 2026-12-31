@@ -639,7 +639,7 @@ namespace KillerShell.Cli
                 StorageHtmlExporter.Export(htmlPath, new KillerShell.Tools.StorageReport(root, root, scan.TotalBytes, 0,
                     scan.PruneThresholdBytes, false,
                     scan.Tree ?? new KillerShell.Tools.StorageReportNode(root, root, scan.TotalBytes, true),
-                    scan.Truncated, scan.SkippedDirectories));
+                    scan.Truncated, scan.SkippedDirectories, kindBytes: scan.KindBytes));
                 claims.Keep();
             }
 

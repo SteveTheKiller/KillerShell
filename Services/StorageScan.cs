@@ -35,6 +35,8 @@ namespace KillerShell.Services
         internal List<StorageScanEntry> TopFolders { get; } = [];
         internal List<StorageScanEntry> TopFiles { get; } = [];
         internal StorageReportNode? Tree { get; set; }
+        /// <summary>Bytes by StorageKind, with the files that were cut from the report tree.</summary>
+        internal long[] KindBytes { get; } = new long[StorageAnalysisLogic.Kinds];
     }
 
     /// <summary>
@@ -127,7 +129,9 @@ namespace KillerShell.Services
                         total += entry.Size;
                         if (entry.Size > 0) _result.SizedFiles++;
                         Track(_result.TopFiles, child, entry.Size);
-                        if (_tree) children.Add(new StorageReportNode(entry.Name, child, entry.Size, false));
+                        if (!_tree) continue;
+                        _result.KindBytes[(int)StorageAnalysisLogic.KindOf(entry.Name)] += entry.Size;
+                        children.Add(new StorageReportNode(entry.Name, child, entry.Size, false));
                     }
                 }
                 if (!isRoot)
