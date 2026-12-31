@@ -1248,12 +1248,12 @@
                                 <!-- One row in the strip's own order (PaneToolbar.cs), so the shed
                                      buttons read like the toolbar they came from. -->
                                 <Border Background="{DynamicResource MenuBackgroundBrush}" BorderBrush="{DynamicResource MenuBorderBrush}"
-                                        BorderThickness="1" CornerRadius="{DynamicResource OverflowCornerRadius}" Padding="6">
-                                    <StackPanel x:Name="OverflowPanel" Orientation="Horizontal"/>
+                                        BorderThickness="1" CornerRadius="{DynamicResource OverflowCornerRadius}">
+                                    <Grid>
+                                        <Border Style="{StaticResource FlyoutGrain}" CornerRadius="{DynamicResource OverflowCornerRadius}"/>
+                                        <StackPanel x:Name="OverflowPanel" Orientation="Horizontal" Margin="6"/>
+                                    </Grid>
                                 </Border>
-                                <!-- Grain over the card like every other flyout (FlyoutGrain). -->
-                                <Border Style="{StaticResource FlyoutGrain}" Margin="1"
-                                        CornerRadius="{DynamicResource OverflowCornerRadius}"/>
                             </Grid>
                         </Popup>
                         <!-- No close button here. Every tab carries its own x in the strip, and

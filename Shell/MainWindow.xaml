@@ -227,6 +227,8 @@
                                 BorderBrush="{DynamicResource BevelOuterDarkBrush}" BorderThickness="{DynamicResource BevelOuterDarkThickness}"/>
                         <Border x:Name="TitleSearchCard" Background="{DynamicResource BackgroundBrush}" BorderBrush="{DynamicResource PrimaryBrush}"
                                 BorderThickness="{DynamicResource SearchCardBorderThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
+                            <Grid>
+                                <Border Style="{StaticResource FlyoutGrain}"/>
                                 <ScrollViewer x:Name="TitleSearchViewport" Style="{StaticResource ShadowScrollViewer}"
                                               VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
                                               HorizontalContentAlignment="Stretch" Focusable="False">
@@ -253,8 +255,8 @@
                                         <ContentControl x:Name="PatternHelpHost" Grid.Column="1" HorizontalContentAlignment="Stretch"/>
                                     </Grid>
                                 </ScrollViewer>
+                            </Grid>
                         </Border>
-                        <Border Style="{StaticResource FlyoutGrain}" IsHitTestVisible="False"/>
                     </Grid>
                 </Popup>
             </Grid>
@@ -826,8 +828,8 @@
                                         <Grid>
                                             <Border Style="{StaticResource FlyoutCard}">
                                                 <Grid>
-                                                    <ItemsPresenter/>
                                                     <Border Style="{StaticResource FlyoutGrain}"/>
+                                                    <ItemsPresenter/>
                                                 </Grid>
                                             </Border>
                                             <Border IsHitTestVisible="False" Margin="22,18,22,26"
@@ -860,8 +862,8 @@
                                         <Grid>
                                             <Border Style="{StaticResource FlyoutCard}">
                                                 <Grid>
-                                                    <ItemsPresenter/>
                                                     <Border Style="{StaticResource FlyoutGrain}"/>
+                                                    <ItemsPresenter/>
                                                 </Grid>
                                             </Border>
                                             <Border IsHitTestVisible="False" Margin="22,18,22,26"

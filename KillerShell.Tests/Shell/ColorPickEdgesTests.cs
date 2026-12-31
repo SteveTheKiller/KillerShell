@@ -17,6 +17,74 @@ public sealed class ColorPickEdgesTests
 {
     [Fact]
     public Task TheThemeMenusColorsStandOut() => RuntimeComponentProcess.Run(nameof(ColorPickEdgesScenario));
+
+    [Fact]
+    public Task FilmGrainStaysBehindWhatCanBeClicked() => RuntimeComponentProcess.Run(nameof(CardGrainScenario));
+}
+
+/// <summary>Film grain belongs to a card's paper. A color, a word or a button on the card is drawn over it, not under.</summary>
+public static class CardGrainScenario
+{
+    public static void Run()
+    {
+        using var fixture = new ShellWindowFixture();
+        ThemeManager.Apply(Theme.Dark);
+        var window = fixture.Window;
+        var wrong = new List<string>();
+
+        var menu = (ContextMenu)window.FindName("ThemeFlyout");
+        menu.IsOpen = true;
+        ShellWindowFixture.PumpUntil(() => menu.IsOpen && menu.ActualHeight > 0);
+        menu.UpdateLayout();
+        Views.Save(menu, "theme-menu-grain", 3);
+        for (int i = 0; i < 8; i++)
+        {
+            var piece = (FrameworkElement)window.FindName("AccentStripDot" + i);
+            double spread = SpreadAlong(menu, piece);
+            if (spread > 1) wrong.Add($"theme menu, {piece.Tag}: {spread:0.0}");
+        }
+        menu.IsOpen = false;
+
+        // The other cards by their order: whatever is drawn last lies on top.
+        var languages = (ContextMenu)window.FindName("LangMenu");
+        languages.IsOpen = true;
+        ShellWindowFixture.PumpUntil(() => languages.IsOpen && languages.ActualHeight > 0);
+        Order("language menu", languages);
+        languages.IsOpen = false;
+        Order("search card", ((System.Windows.Controls.Primitives.Popup)window.FindName("TitleSearchPopup")).Child);
+        Order("more tools", window.LeftPane.OverflowPopup.Child);
+        Assert.True(wrong.Count == 0, string.Join(Environment.NewLine, wrong));
+
+        void Order(string card, DependencyObject root)
+        {
+            var grain = window.TryFindResource("FlyoutGrain");
+            var drawn = All(root).ToList();
+            int last = drawn.FindLastIndex(e => e is FrameworkElement f && ReferenceEquals(f.Style, grain));
+            int content = drawn.FindIndex(e => e is ItemsPresenter or ScrollViewer or StackPanel);
+            if (last < 0 || content < 0) wrong.Add($"{card}: grain {last}, content {content}");
+            else if (last > content) wrong.Add($"{card}: the grain lies over the content");
+        }
+    }
+
+    private static IEnumerable<DependencyObject> All(DependencyObject root)
+    {
+        yield return root;
+        for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            foreach (var below in All(VisualTreeHelper.GetChild(root, i))) yield return below;
+    }
+
+    /// <summary>How much a line across the middle of a piece changes. A color runs from top to bottom, so it is one shade along a line.</summary>
+    private static double SpreadAlong(FrameworkElement card, FrameworkElement piece)
+    {
+        var picture = new RenderTargetBitmap((int)Math.Ceiling(card.ActualWidth), (int)Math.Ceiling(card.ActualHeight), 96, 96, PixelFormats.Pbgra32);
+        picture.Render(card);
+        var middle = piece.TranslatePoint(new Point(piece.ActualWidth / 2, piece.ActualHeight / 2), card);
+        const int width = 12;
+        var px = new byte[width * 4];
+        picture.CopyPixels(new Int32Rect((int)middle.X - width / 2, (int)middle.Y, width, 1), px, width * 4, 0);
+        double[] light = [.. Enumerable.Range(0, width).Select(x => px[x * 4] * 0.11 + px[x * 4 + 1] * 0.59 + px[x * 4 + 2] * 0.3)];
+        return light.Max() - light.Min();
+    }
 }
 
 public static class ColorPickEdgesScenario
