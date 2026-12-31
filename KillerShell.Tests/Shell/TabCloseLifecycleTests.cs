@@ -35,8 +35,7 @@ public static class TabCloseLifecycleScenario
             token.Register(() => { canceled++; pending.TrySetCanceled(); });
             return pending.Task;
         });
-        var tab = new SearchTab("Closing performance") { Perf = tool };
-        try
+        var tab = new SearchTab("Closing performance") { Perf = tool };        try
         {
             // A pane on its own hides a lone tab's strip, so a tab added behind it has no item container: its close
             // must finish synchronously.
@@ -63,8 +62,9 @@ public static class TabCloseLifecycleScenario
             window.CloseTab_Click(new Button { Tag = tab }, new RoutedEventArgs(Button.ClickEvent));
             Assert.Contains(tab, right.Tabs);
             window.FocusPane(left);
-            // Dispose closes the actual window while the chip's completion is still pending.
-        }
+            // Dispose closes the actual window while the tab's fade is still running. The window is closed first, and
+            // the tab goes when its own fade ends.
+            fixture.ClosedWhen = () => !right.Tabs.Contains(tab);        }
         finally { fixture.Dispose(); }
         Assert.DoesNotContain(tab, right.Tabs);
         Assert.Null(tab.Perf);

@@ -115,6 +115,9 @@ internal sealed class ShellWindowFixture : IDisposable
     internal string Root { get; } = Path.Combine(Path.GetTempPath(), "shell-tabs-" + Guid.NewGuid().ToString("N"));
     internal MainWindow Window { get; }
 
+    /// <summary>What has to be done besides the window's closing before the test application ends.</summary>
+    internal Func<bool> ClosedWhen { get; set; } = () => true;
+
     internal ShellWindowFixture() : this(null) { }
 
     internal ShellWindowFixture(IDictionary<string, string>? extraSettings)
@@ -182,7 +185,7 @@ internal sealed class ShellWindowFixture : IDisposable
         bool closed = false;
         Window.Closed += (_, _) => closed = true;
         Window.Close();
-        PumpUntil(() => closed);
+        PumpUntil(() => closed && ClosedWhen());
         _app.Shutdown();
         SynchronizationContext.SetSynchronizationContext(_context);
         try { Directory.Delete(Root, true); } catch (IOException) { }
