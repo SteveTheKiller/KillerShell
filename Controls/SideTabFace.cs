@@ -202,7 +202,6 @@ namespace KillerShell.Controls
         private sealed class LooseFace : BorderBase
         {
             private static readonly DependencyProperty FillProperty = DependencyProperty.Register("Fill", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
-            private static readonly DependencyProperty RimProperty = DependencyProperty.Register("Rim", typeof(Brush), typeof(LooseFace), new PropertyMetadata(null, Redraw));
             private static void Redraw(DependencyObject d, DependencyPropertyChangedEventArgs e) => (d as LooseFace)?.InvalidateVisual();
             private readonly SideTabFace _tab;
 
@@ -210,11 +209,10 @@ namespace KillerShell.Controls
             {
                 _tab = tab;
                 this.SetResourceReference(FillProperty, "RowHoverBrush");
-                this.SetResourceReference(RimProperty, "CutEdgeBrush");
             }
 
             protected override void OnRender(DrawingContext drawingContext) =>
-                CutTab.DrawLoose(drawingContext, CutTab.Loose(_tab, level: false, PaneShade.OpenBeside(_tab)), CutTab.Raised(_tab), false, GetValue(FillProperty) as Brush, GetValue(RimProperty) as Brush);
+                CutTab.DrawLoose(drawingContext, this, CutTab.Loose(_tab, level: false, PaneShade.OpenBeside(_tab)), CutTab.Raised(_tab), false, GetValue(FillProperty) as Brush);
         }
 
         private void OnLayoutUpdated(object? sender, System.EventArgs e)

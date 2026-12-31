@@ -5,6 +5,8 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
+using KillerFamily.Theming;
+using KillerShell.Services;
 
 namespace KillerShell.Controls
 {
@@ -310,26 +312,39 @@ namespace KillerShell.Controls
         /// <summary>How far the piece is up now, in units: one whole pixel at the most, or as many as fit in one unit.</summary>
         internal static double Raised(FrameworkElement tab)
         {
-            if (tab.GetValue(UpProperty) is not double part || part <= 0) return 0;
-            double scale = VisualTreeHelper.GetDpi(tab).DpiScaleY;
-            return part * (scale > 0 ? Math.Max(1, Math.Floor(scale)) / scale : 1);
+            return tab.GetValue(UpProperty) is double part && part > 0 ? part * Highest(tab) : 0;
         }
 
-        /// <summary>The loose piece, up by <paramref name="up"/>, with the paper's edge where it was. Below its page a tab is drawn
-        /// upside down (<paramref name="flipped"/>), and the piece goes up on the screen all the same.</summary>
-        internal static void DrawLoose(DrawingContext dc, Point[] corners, double up, bool flipped, Brush? fill, Brush? rim)
+        private static double Highest(Visual on)
         {
+            double scale = VisualTreeHelper.GetDpi(on).DpiScaleY;
+            return scale > 0 ? Math.Max(1, Math.Floor(scale)) / scale : 1;
+        }
+
+        /// <summary>The loose piece, up by <paramref name="up"/>, with its raised edges. Below its page a tab is drawn
+        /// upside down (<paramref name="flipped"/>), and the piece goes up on the screen all the same.</summary>
+        internal static void DrawLoose(DrawingContext dc, FrameworkElement on, Point[] corners, double up, bool flipped, Brush? fill)
+        {
+            if (fill is null || corners.Length == 0) return;
             double away = flipped ? up : -up;
             Point[] piece = corners.Select(p => new Point(p.X, p.Y + away)).ToArray();
-            if (up > 0)
+            dc.DrawGeometry(fill, null, Shape(piece));
+            DrawEdges(dc, on, piece, fill, up / Highest(on), flipped);
+        }
+
+        /// <summary>Draws the edges of a raised piece with this fill: light at the top and the left, dark at the bottom and the right
+        /// (CutShape.Edges in MarkerStroke.cs).</summary>
+        internal static void DrawEdges(DrawingContext dc, FrameworkElement on, Point[] corners, Brush? fill, double strength = 1, bool flipped = false, bool openLeft = false, bool openRight = false)
+        {
+            if (strength <= 0) return;
+            var bands = CutShape.Edges(corners.Select(p => (p.X, p.Y)).ToArray(), Hairline(on), on.FlowDirection == FlowDirection.RightToLeft, flipped, openLeft, openRight);
+            var (light, dark) = CutShape.Strength(ColorContrast.Lightness(ColorContrast.Middle(fill)));
+            void Band((double X, double Y)[] band, Color color, double part)
             {
-                (int one, int other) = flipped ? (0, 1) : (3, 2);
-                double under = flipped ? 0.5 : -0.5;   // a little of the edge lies under the piece, so nothing shows between the two
-                Geometry edge = Shape(new Point(piece[one].X, piece[one].Y + under), new Point(piece[other].X, piece[other].Y + under), corners[other], corners[one]);
-                if (fill is not null) dc.DrawGeometry(fill, null, edge);
-                if (rim is not null) dc.DrawGeometry(rim, null, edge);
+                if (band.Length > 0) dc.DrawGeometry(new SolidColorBrush(Color.FromArgb((byte)Math.Round(255 * part * Math.Min(1, strength)), color.R, color.G, color.B)), null, Shape(band.Select(p => new Point(p.X, p.Y)).ToArray()));
             }
-            if (fill is not null) dc.DrawGeometry(fill, null, Shape(piece));
+            Band(bands.Light, Colors.White, light);
+            Band(bands.Dark, Colors.Black, dark);
         }
 
         /// <summary>Has what stands on the piece go with it, unless its app moves it in a way of its own.</summary>

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
@@ -37,7 +38,10 @@ namespace KillerShell.Shell
         private ModifierKeys _kbHeld;     // the modifiers the board last followed
         internal Func<ModifierKeys> KbModifiers = () => Keyboard.Modifiers;
         private TextBlock? _kbScopeName;  // the applet name in the board's scope caption
-        private readonly Dictionary<string, (Border Cap, TextBlock Act, Rectangle Bar)> _kbKeys = [];
+        // The caption and the bar are those of a plain key. A key cut from paper has neither (Controls/PaperKey.cs).
+        private readonly Dictionary<string, (KeyCap Cap, TextBlock? Act, Rectangle? Bar)> _kbKeys = [];
+        private object?[] _kbLook = [];   // what the board was built in (KsLook, ShortcutsOverlay.cs)
+        private bool _kbCut;              // whether its keys are cut from paper. 98SE and a contrast theme have the plain ones.
         private readonly Dictionary<KbLayer, Button> _kbLayerBtns = [];
 
         private const string KsViewSetting = "ShortcutView";   // "list" (default) | "keyboard"
@@ -307,15 +311,28 @@ namespace KillerShell.Shell
         /// Shows the list or the keyboard inside the shortcuts card. Called on every open with
         /// the remembered choice, and by the two toggle captions.
         /// </summary>
-        private void ApplyShortcutView(bool keyboard, bool persist = false)
+        private void ApplyShortcutView(bool keyboard, bool persist = false) => ShowShortcutView(keyboard, persist, KbLayer.Base);
+
+        private void ShowShortcutView(bool keyboard, bool persist, KbLayer layer)
         {
+            if (!_ksFollows)
+            {
+                // Keys and strokes keep the colors of the theme they were made in.
+                _ksFollows = true;
+                Services.ThemeManager.ThemeChanged += () =>
+                {
+                    if (ShortcutsOverlay.Visibility == Visibility.Visible)
+                        ShowShortcutView(ShortcutKeyboardHost.Visibility == Visibility.Visible, persist: false, _kbLayer);
+                };
+            }
             // Re-read the active tab's scope on every open, BEFORE anything paints. The board is
             // built once and then only repainted, so a scope captured at build time would still
             // be showing the tab you happened to be on the first time the card was opened.
             _kbScope = KsActiveScope;                   // ShortcutsOverlay.cs
 
-            BuildShortcutsList();                       // ShortcutsOverlay.cs - no-op after the first
-            if (keyboard && !_kbBuilt) BuildKeyboardView();
+            bool cut = Controls.PaperKey.Cut(this);
+            if (!keyboard) BuildShortcutsList();        // ShortcutsOverlay.cs - no-op while the theme and the language stay
+            else if (!_kbBuilt || !_kbLook.SequenceEqual(KsLook())) BuildKeyboardView();
 
             ShortcutListHost.Visibility     = keyboard ? Visibility.Collapsed : Visibility.Visible;
             ShortcutKeyboardHost.Visibility = keyboard ? Visibility.Visible : Visibility.Collapsed;
@@ -323,7 +340,9 @@ namespace KillerShell.Shell
             // This is a preferred maximum, never a rendered fixed width. MainWindow.xaml stretches
             // the card inside a 32px window inset, so a narrow app makes the board scale down rather
             // than positioning part of the card outside the window.
-            ShortcutCard.MaxWidth = keyboard ? 1000 : 780;
+            // Keys cut from paper are larger, so that what they do can be read on them.
+            ShortcutCard.MaxWidth = keyboard ? cut ? 1240 : 1000 : cut ? 860 : 780;
+            ShowViewSwitch(keyboard, cut);
 
             KsViewListBtn.SetResourceReference(ForegroundProperty,     keyboard ? "UnpickedWordBrush" : "PickedWordBrush");
             KsViewKeyboardBtn.SetResourceReference(ForegroundProperty, keyboard ? "PickedWordBrush" : "UnpickedWordBrush");
@@ -336,9 +355,40 @@ namespace KillerShell.Shell
                 // one scope's keys under another scope's name.
                 _kbScopeName?.SetResourceReference(TextBlock.TextProperty, KsScopeLabelKey(_kbScope));
                 _kbHeld = KbModifiers();
-                SetKbLayer(KbLayer.Base);
+                SetKbLayer(layer);
             }
             if (persist) Services.ThemeManager.SetSetting(KsViewSetting, keyboard ? "keyboard" : "list");
+        }
+
+        private bool _ksFollows;
+        private Controls.SlideSwitch? _ksSwitch;
+        private RadioButton? _ksListChoice, _ksKeyboardChoice;
+
+        /// <summary>List or keyboard is one sliding switch where the theme cuts its pieces from paper, as in every app. It stands
+        /// where 98SE and a contrast theme have the two words.</summary>
+        private void ShowViewSwitch(bool keyboard, bool cut)
+        {
+            if (KsViewListBtn.Parent is not Panel words) return;
+            if (_ksSwitch is null)
+            {
+                if (!cut) return;
+                RadioButton Choice(string label, bool forKeyboard)
+                {
+                    var choice = new RadioButton { GroupName = "ShortcutView" };
+                    choice.SetResourceReference(ContentControl.ContentProperty, label);
+                    choice.Click += (_, _2) => ApplyShortcutView(forKeyboard, persist: true);
+                    return choice;
+                }
+                _ksListChoice = Choice("Str_Ks_ViewList", false);
+                _ksKeyboardChoice = Choice("Str_Ks_ViewKeyboard", true);
+                _ksSwitch = new Controls.SlideSwitch { Child = new StackPanel { Orientation = Orientation.Horizontal, Children = { _ksListChoice, _ksKeyboardChoice } } };
+                ((Panel)words.Parent).Children.Add(_ksSwitch);
+                Grid.SetColumn(_ksSwitch, Grid.GetColumn(words));
+                _ksSwitch.Margin = words.Margin;
+            }
+            (keyboard ? _ksKeyboardChoice : _ksListChoice)!.IsChecked = true;
+            _ksSwitch.Visibility = cut ? Visibility.Visible : Visibility.Collapsed;
+            words.Visibility = cut ? Visibility.Collapsed : Visibility.Visible;
         }
 
         private void ShortcutCardContent_SizeChanged(object sender, SizeChangedEventArgs e)
@@ -357,6 +407,9 @@ namespace KillerShell.Shell
         private void BuildKeyboardView()
         {
             _kbBuilt = true;
+            _kbLook = KsLook();
+            _kbCut = Controls.PaperKey.Cut(this);
+            _kbHoverAct = null; _kbHoverId = null; _kbFocusId = null;
             var host = ShortcutKeyboardHost;
             host.Children.Clear();
             _kbKeys.Clear();
@@ -419,7 +472,15 @@ namespace KillerShell.Shell
 
             // The board itself. A DownOnly Viewbox keeps it fitting a small window without
             // introducing a scrollbar across a picture of a keyboard.
-            const double U = 46;   // one key unit including its 4px gap
+            if (_kbCut)
+            {
+                // Which color stands for what. The plain keys leave that to the list.
+                var groups = Controls.PaperKey.Groups(this, KsCatOrder.Select(cat => (KsText(KsCatLabelKey(cat)), "KsCat" + cat)));
+                groups.Margin = new Thickness(0, 0, 0, 8);
+                host.Children.Add(groups);
+            }
+
+            double U = _kbCut ? Controls.PaperKey.Unit : 46;   // one key unit including its 4px gap
             var board = new StackPanel();
             // A keyboard's layout is physical, not reading order, so it stays left to right.
             board.FlowDirection = FlowDirection.LeftToRight;
@@ -429,6 +490,16 @@ namespace KillerShell.Shell
                 foreach (var (id, cap, w) in row)
                 {
                     if (id.Length == 0) { r.Children.Add(new Border { Width = U * w }); continue; }
+                    if (_kbCut)
+                    {
+                        // The place of a key. It has the focus and the name, and SetKbLayer puts the key itself in it, another
+                        // one for each layer, so the focus stays where it is while Ctrl, Shift or Alt is held.
+                        var place = new KeyCap { Printed = cap, Units = w, Place = _kbKeys.Count + 1, Margin = new Thickness(0, 0, Controls.PaperKey.Gap, 0) };
+                        Listen(place, id, null, null);
+                        _kbKeys[id] = (place, null, null);
+                        r.Children.Add(place);
+                        continue;
+                    }
 
                     var capText = new TextBlock
                     {
@@ -487,35 +558,7 @@ namespace KillerShell.Shell
                     // Hover lifts the cap a few pixels, like the cards on killertools.net.
                     var lift = new TranslateTransform();
                     key.RenderTransform = lift;
-                    string keyId = id;
-                    key.MouseEnter += (_, _2) =>
-                    {
-                        _kbHoverAct = act; _kbHoverId = keyId;
-                        KbShowDetail(keyId);
-                        if (_kbLit.ContainsKey(keyId))   // only bound keys lift; the rest stay put
-                        {
-                            if (Services.Motion.Slides) lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
-                            KbMarqueeStart(act);
-                        }
-                    };
-                    key.MouseLeave += (_, _2) =>
-                    {
-                        _kbHoverAct = null; _kbHoverId = null;
-                        KbShowDetail(_kbFocusId);
-                        lift.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
-                        KbMarqueeStop(act);
-                    };
-                    // SetKbLayer says which keys take the focus. One that has it keeps it when the layer changes, or
-                    // the focus would leave the board.
-                    key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
-                    key.GotKeyboardFocus += (_, _2) => { _kbFocusId = keyId; KbShowDetail(keyId); };
-                    key.LostKeyboardFocus += (_, _2) =>
-                    {
-                        if (_kbFocusId == keyId) _kbFocusId = null;
-                        key.Focusable = _kbLit.ContainsKey(keyId);
-                        KbShowDetail(_kbHoverId);
-                    };
-
+                    Listen(key, id, act, lift);
                     _kbKeys[id] = (key, act, bar);
                     r.Children.Add(key);
                 }
@@ -538,6 +581,52 @@ namespace KillerShell.Shell
             };
             _kbDetail.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
             host.Children.Add(_kbDetail);
+        }
+
+        /// <summary>The line below the board follows the pointer and the focus. A plain key also rises and moves its caption here. One
+        /// cut from paper rises by itself.</summary>
+        private void Listen(KeyCap key, string keyId, TextBlock? act, TranslateTransform? lift)
+        {
+            key.MouseEnter += (_, _2) =>
+            {
+                _kbHoverAct = act; _kbHoverId = keyId;
+                KbShowDetail(keyId);
+                if (act is null || !_kbLit.ContainsKey(keyId)) return;   // only bound keys lift; the rest stay put
+                if (Services.Motion.Slides) lift?.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(-3, Controls.Anim.Length(Controls.Anim.LiftMs)));
+                KbMarqueeStart(act);
+            };
+            key.MouseLeave += (_, _2) =>
+            {
+                _kbHoverAct = null; _kbHoverId = null;
+                KbShowDetail(_kbFocusId);
+                lift?.BeginAnimation(TranslateTransform.YProperty, new DoubleAnimation(0, Controls.Anim.Length(Controls.Anim.LowerMs)));
+                if (act is not null) KbMarqueeStop(act);
+            };
+            // SetKbLayer says which keys take the focus. One that has it keeps it when the layer changes, or
+            // the focus would leave the board.
+            key.FocusVisualStyle = KillerFamily.Accessibility.AccessibleControls.FocusStyleFor(key);
+            key.GotKeyboardFocus += (_, _2) => { _kbFocusId = keyId; KbShowDetail(keyId); };
+            key.LostKeyboardFocus += (_, _2) =>
+            {
+                if (_kbFocusId == keyId) _kbFocusId = null;
+                key.Focusable = _kbLit.ContainsKey(keyId);
+                KbShowDetail(_kbHoverId);
+            };
+        }
+
+        // The smallest words on a key, in the size the board has before a small window shrinks it.
+        private const double KbSmallestWords = 9;
+
+        /// <summary>The key that belongs in this place now. A name too long to read on it leaves the stroke in its group's color,
+        /// and the line below the board says it in full.</summary>
+        private Controls.PaperKey CutKey(KeyCap place, string id, KsBinding? b, bool held)
+        {
+            Controls.PaperKey Make(string? words) =>
+                Controls.PaperKey.Key(this, place.Printed, place.Units, place.Place, words, b is { } one ? "KsCat" + one.Cat : null, held);
+            var key = Make(b is { } does ? KbName(does, id) : null);
+            if (b is not null && key.WordSize < KbSmallestWords) key = Make(" ");
+            key.Margin = new Thickness(0);
+            return key;
         }
 
         /// <summary>A layer button's face: a quiet cut piece, in the selection's color while its layer shows (Tag "on"). 98SE and
@@ -578,8 +667,19 @@ namespace KillerShell.Shell
         /// <summary>A key of the board. A plain Border never reaches a screen reader.</summary>
         private sealed class KeyCap : Border
         {
-            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer()
-                => new System.Windows.Automation.Peers.FrameworkElementAutomationPeer(this);
+            /// <summary>For a key cut from paper: what is printed on it, its width, its number on the board, and what it shows now.</summary>
+            internal string Printed = "", Shows = "?";
+            internal double Units;
+            internal int Place;
+
+            protected override System.Windows.Automation.Peers.AutomationPeer OnCreateAutomationPeer() => new Peer(this);
+
+            // The key cut from paper in it would be read a second time.
+            private sealed class Peer(KeyCap key) : System.Windows.Automation.Peers.FrameworkElementAutomationPeer(key)
+            {
+                protected override List<System.Windows.Automation.Peers.AutomationPeer>? GetChildrenCore() =>
+                    ((KeyCap)Owner).Child is Controls.PaperKey ? null : base.GetChildrenCore();
+            }
         }
 
         /// <summary>What a screen reader calls a lit key: its shortcut, then what that does.</summary>
@@ -686,7 +786,19 @@ namespace KillerShell.Shell
             foreach (var kv in _kbKeys)   // no KeyValuePair deconstruction on net48
             {
                 var (Cap, Act, Bar) = kv.Value;
-                if (_kbLit.TryGetValue(kv.Key, out var b))
+                bool lit = _kbLit.TryGetValue(kv.Key, out var b);
+                if (Act is null || Bar is null)
+                {
+                    bool held = Array.IndexOf(KbLayerMods[layer], kv.Key) >= 0;
+                    string shows = lit ? KbSpoken(kv.Key, b) : held ? "held" : "";
+                    if (Cap.Shows != shows) Cap.Child = CutKey(Cap, kv.Key, lit ? b : null, held);
+                    Cap.Shows = shows;
+                    Cap.Focusable = lit || kv.Key == _kbFocusId;
+                    if (lit) System.Windows.Automation.AutomationProperties.SetName(Cap, shows);
+                    else Cap.ClearValue(System.Windows.Automation.AutomationProperties.NameProperty);
+                    continue;
+                }
+                if (lit)
                 {
                     Cap.SetResourceReference(Border.BorderBrushProperty, "KsCat" + b.Cat);
                     Bar.SetResourceReference(Shape.FillProperty, "KsCat" + b.Cat);
@@ -710,7 +822,7 @@ namespace KillerShell.Shell
             // Modifier caps that define the layer take the accent; the layer captions follow.
             string[] allMods = ["Ctrl", "RCtrl", "Shift", "RShift", "Alt", "RAlt"];
             foreach (var m in allMods)
-                if (_kbKeys.TryGetValue(m, out var vis))
+                if (!_kbCut && _kbKeys.TryGetValue(m, out var vis))
                     vis.Cap.SetResourceReference(Border.BorderBrushProperty,
                         Array.IndexOf(KbLayerMods[layer], m) >= 0 ? "PrimaryBrush" : "CardBorderBrush");
 
@@ -734,7 +846,7 @@ namespace KillerShell.Shell
                     if (ReferenceEquals(act, _kbHoverAct)) KbMarqueeStart(act);
                 }), System.Windows.Threading.DispatcherPriority.Loaded);
             }
-            else KbShowDetail(_kbFocusId);
+            else KbShowDetail(_kbHoverId ?? _kbFocusId);
         }
 
         /// <summary>

@@ -238,10 +238,7 @@ namespace KillerShell.Controls
                 Geometry shape = CutTab.Shape(piece);
                 dc.DrawGeometry(fill, null, shape);
                 Grained(dc, shape, fill);
-                // The paper's edge at its foot.
-                double line = CutTab.Hairline(this);
-                if (TryFindResource("CutEdgeBrush") is Brush rim)
-                    dc.DrawGeometry(rim, null, CutTab.Shape(new Point(piece[3].X, piece[3].Y - line), new Point(piece[2].X, piece[2].Y - line), piece[2], piece[3]));
+                if (CanBeClicked) CutTab.DrawEdges(dc, this, piece, fill);
             }
         }
     }

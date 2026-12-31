@@ -227,9 +227,6 @@ internal static class CutButtons
         Same("TitlePressedTextBrush", "SelectionFg");
         if (classic || theme["TextBrush"] is not SolidColorBrush { Color: var text }) return;
 
-        // The paper's edge under a button that is up: darker than the button on Light, lighter in the dark themes.
-        theme["CutEdgeBrush"] = Frozen(theme["MarkerBrush"] is SolidColorBrush ? Color.FromArgb(0x78, 0, 0, 0) : Color.FromArgb(0x66, 255, 255, 255));
-
         Color[] under = Surfaces.SelectMany(key => Opaque(theme.Contains(key) ? theme[key] : null)).ToArray();
         if (under.Length == 0) return;
         Color on = ColorContrast.Middle(theme["SelectionBg"]);

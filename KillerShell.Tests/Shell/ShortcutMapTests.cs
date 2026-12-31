@@ -54,8 +54,9 @@ public static class ShortcutMapScenario
 
     private static void VerifyLabels(DependencyObject host, params string[] keys)
     {
-        var labels = Descendants(host).OfType<TextBlock>().Select(text => text.Text).ToArray();
-        foreach (string key in keys) Assert.Contains(MainWindow.LocStatic(key), labels);
+        // A key has a short name on it. The whole sentence is what a screen reader says, behind the shortcut.
+        var spoken = Descendants(host).Select(System.Windows.Automation.AutomationProperties.GetName).ToArray();
+        foreach (string key in keys) Assert.Contains(spoken, name => name.EndsWith("   " + MainWindow.LocStatic(key), System.StringComparison.Ordinal));
     }
 
     private static IEnumerable<DependencyObject> Descendants(DependencyObject root)

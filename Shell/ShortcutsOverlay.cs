@@ -491,8 +491,22 @@ namespace KillerShell.Shell
             }
         }
 
-        private FontFamily? _ksListFont;   // the font the list was built in, whose keys its key column fits
+        private object?[] _ksLook = [];   // what the list was built in (KsLook)
         private double _ksKeyWidth;
+        private int _ksPlace;             // how the next key cut from paper is cut
+
+        /// <summary>What keys cut from paper and words on a stroke are made for: the font, the colors and the language. When one of
+        /// them is another, the list and the board are built anew.</summary>
+        private object?[] KsLook() =>
+        [
+            TextElement.GetFontFamily(ShortcutListHost), Controls.PaperKey.Cut(this), TryFindResource("QuietFaceBrush"),
+            TryFindResource("KsCatFile"), TryFindResource("KsCatNav"), TryFindResource("TextBrush"), KsText("Str_Help_Shortcuts"), KsText("Str_Ks_CatEdit"),
+        ];
+
+        private string KsText(string key) => TryFindResource(key) as string ?? key;
+
+        /// <summary>The table's "Ctrl +/- / 0" as <see cref="Controls.PaperKey.Keys"/> reads it: Ctrl with plus, minus or 0.</summary>
+        internal static string KsPieces(string keys) => System.Text.RegularExpressions.Regex.Replace(keys, @"\s*\+/-", "++ / -");
 
         private static TextBlock KsKeyText(string keys) => new()
         {
@@ -508,16 +522,19 @@ namespace KillerShell.Shell
         /// under it the two-column, color-headed CATEGORY groups. Built once, lazily - the card
         /// is not open at startup and most sessions never open it. Every brush and label is
         /// wired with SetResourceReference so a theme or language switch repaints it live rather
-        /// than needing a rebuild. Only a theme with a font of its own (98SE) builds it anew.
+        /// than needing a rebuild. The keys cut from paper and the strokes can't, so those are built anew (<see cref="KsLook"/>).
         /// </summary>
         private void BuildShortcutsList()
         {
-            FontFamily font = TextElement.GetFontFamily(ShortcutListHost);
-            if (Equals(_ksListFont, font)) return;
-            _ksListFont = font;
+            object?[] look = KsLook();
+            if (_ksLook.SequenceEqual(look)) return;
+            _ksLook = look;
+            _ksPlace = 0;
 
             ShortcutListHost.Children.Clear();
-            _ksKeyWidth = KeyColumn.Width(ShortcutListHost, KsKeyText(""), KsAll.Select(b => b.Keys), least: 128);
+            _ksKeyWidth = Controls.PaperKey.Cut(this)
+                ? Controls.PaperKey.KeysWidth(this, KsAll.Select(b => KsPieces(b.Keys)).Where(keys => keys.Length > 0), least: 128)
+                : KeyColumn.Width(ShortcutListHost, KsKeyText(""), KsAll.Select(b => b.Keys), least: 128);
 
             bool firstScope = true;
             foreach (var scope in KsScopeOrder)
@@ -556,8 +573,9 @@ namespace KillerShell.Shell
         /// The two-column body of one scope section. Columns are balanced INSIDE a scope rather
         /// than across the whole card, so a scope heading always sits above its own rows.
         /// </summary>
-        private static Grid BuildScopeColumns(KsScope scope, double keyWidth)
+        private Grid BuildScopeColumns(KsScope scope, double keyWidth)
         {
+            bool cut = Controls.PaperKey.Cut(this);
             // Two columns side by side rather than one long scroll. Categories are dealt out
             // whole (a group is never split across the fold), but by rendered WEIGHT rather than
             // raw row count - a plain count split looked balanced on paper and then rendered
@@ -606,10 +624,16 @@ namespace KillerShell.Shell
                 };
                 heading.SetResourceReference(TextBlock.TextProperty, KsCatLabelKey(cat));
                 heading.SetResourceReference(TextBlock.ForegroundProperty, "KsCat" + cat);
-                column.Children.Add(heading);
+                if (cut)
+                {
+                    var stroke = Controls.PaperKey.Stroke(this, KsText(KsCatLabelKey(cat)), "KsCat" + cat);
+                    stroke.Margin = new Thickness(0, 12, 0, 7);
+                    column.Children.Add(stroke);
+                }
+                else column.Children.Add(heading);
 
                 var grid = new Grid();
-                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(keyWidth) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(keyWidth + (cut ? 6 : 0)) });
                 grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
 
                 int row = 0;
@@ -617,8 +641,17 @@ namespace KillerShell.Shell
                 {
                     grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
 
-                    var keys = KsKeyText(r.Keys);
-                    keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+                    FrameworkElement keys;
+                    if (cut)
+                    {
+                        keys = Controls.PaperKey.Keys(this, KsPieces(r.Keys), _ksPlace);
+                        _ksPlace += 5;   // the next row's keys have another cut
+                    }
+                    else
+                    {
+                        keys = KsKeyText(r.Keys);
+                        keys.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+                    }
                     Grid.SetRow(keys, row);
                     Grid.SetColumn(keys, 0);
                     grid.Children.Add(keys);
@@ -627,7 +660,7 @@ namespace KillerShell.Shell
                     {
                         FontSize     = 11,
                         TextWrapping = TextWrapping.Wrap,
-                        Margin       = new Thickness(0, 1, 0, 7),
+                        Margin       = cut ? new Thickness(0, 3, 0, 3) : new Thickness(0, 1, 0, 7),
                     };
                     desc.SetResourceReference(TextBlock.TextProperty, r.Label);
                     desc.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");

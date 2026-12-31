@@ -22,7 +22,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 ### Changed
 - The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
 - The icons beside the folder tree are larger, sharper and easier to press, and a click in the free space above them opens or closes the tree. Right-click there for three sizes.
-- The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list.
+- The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list, or for a keyboard whose keys say what they do in a word or two.
 - Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and Ctrl+Shift+T reopens a closed tab.
 - Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.

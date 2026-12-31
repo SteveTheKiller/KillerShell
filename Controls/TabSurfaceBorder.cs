@@ -20,7 +20,6 @@ namespace KillerShell.Controls
             _pointer = new TabPointer(this, PointAt);
             this.IsEnabledChanged += (_, _) => PointAt();
             this.SetResourceReference(LooseFillProperty, "RowHoverBrush");
-            this.SetResourceReference(LooseRimProperty, "CutEdgeBrush");
             // The pane's line can move without the tab being laid out again (the pane's margin, the app size), so the
             // foot is measured after every layout pass while the tab is shown.
             Loaded += (_, _) => { LayoutUpdated -= OnLayoutUpdated; LayoutUpdated += OnLayoutUpdated; FindCut(); MeasureFoot(); PlaceRetroTop(); };
@@ -55,7 +54,6 @@ namespace KillerShell.Controls
         // ---- a closed tab under the pointer
 
         private static readonly DependencyProperty LooseFillProperty = DependencyProperty.Register("LooseFill", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
-        private static readonly DependencyProperty LooseRimProperty = DependencyProperty.Register("LooseRim", typeof(Brush), typeof(TabSurfaceBorder), new PropertyMetadata(null));
 
         private readonly TabPointer _pointer;
         private bool _loose;
@@ -163,7 +161,7 @@ namespace KillerShell.Controls
             // A right-only divider draws on the tab's own last column, as KillerPDF's tabs do.
             if (RetroBottomEdges || !DrawRoundedTop(drawingContext)) base.OnRender(drawingContext);
             if (RetroBottomEdges) DrawRetroBottomEdges(drawingContext);
-            if (_loose) CutTab.DrawLoose(drawingContext, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush, GetValue(LooseRimProperty) as Brush);
+            if (_loose) CutTab.DrawLoose(drawingContext, this, CutTab.Loose(this, level: true, PaneShade.OpenBeside(this)), CutTab.Raised(this), Flipped(), GetValue(LooseFillProperty) as Brush);
         }
 
         /// <summary>
@@ -333,7 +331,8 @@ namespace KillerShell.Controls
 
         public static readonly DependencyProperty FootEdgeProperty = DependencyProperty.Register(
             nameof(FootEdge), typeof(FrameworkElement),typeof(TabSurfaceBorder),
-            new FrameworkPropertyMetadata(null, (d, _) => ((TabSurfaceBorder)d).MeasureFoot()));
+            // It can be set after the last layout pass, and then nothing else would tell a 98SE tab that it stands on a page.
+            new FrameworkPropertyMetadata(null, (d, _) => { ((TabSurfaceBorder)d).MeasureFoot(); ((TabSurfaceBorder)d).PlaceRetroTop(); }));
         /// <summary>
         /// The pane whose edge line the foot's curves land on (FilePane.TabFootEdge). Where that line runs is measured, not
         /// worked out: off 100% the pane tucks a stroke further under the strip (DualPane.SetPaneMargin) and the app size is

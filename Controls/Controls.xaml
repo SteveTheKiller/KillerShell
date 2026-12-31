@@ -140,8 +140,7 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="tint" Property="Background" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
                             <Setter TargetName="border" Property="Tint" Value="{DynamicResource PrimaryButtonHoverTintBrush}"/>
-                            <Setter TargetName="border" Property="Lifted" Value="True"/>
-                            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
+                            <Setter TargetName="border" Property="Lifted" Value="True"/>                            <Setter Property="Foreground" Value="{DynamicResource PrimaryButtonHoverTextBrush}"/>
                         </Trigger>
                         <!-- 98SE: the letters are measured as the window's are and the padding is around them as on the gray
                              button beside it, so both words stand on the same line (tests/ButtonText). A window measures them
