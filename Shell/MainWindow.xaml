@@ -823,14 +823,18 @@
                                      treatment (its LangMenu template): two Borders aligned to the
                                      FlyoutCard itself, zero-thickness on every theme but 98SE, where
                                      the flyout becomes a hard raised Win98 box - the locale and
-                                     theme flyouts carry the same beveled edge as KillerNotes'. -->
+                                     theme flyouts carry the same beveled edge as KillerNotes'.
+                                     A low window caps the menu's height (FlyoutPlacement.FitWindow), and its rows
+                                     scroll then, as in the kit's own menus. -->
                                 <ContextMenu.Template>
                                     <ControlTemplate TargetType="ContextMenu">
                                         <Grid>
                                             <Border Style="{StaticResource FlyoutCard}">
                                                 <Grid>
                                                     <Border Style="{StaticResource FlyoutGrain}"/>
-                                                    <ItemsPresenter/>
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Focusable="False">
+                                                        <ItemsPresenter/>
+                                                    </ScrollViewer>
                                                 </Grid>
                                             </Border>
                                             <Border IsHitTestVisible="False" Margin="22,18,22,26"
@@ -859,14 +863,16 @@
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ThemeFlyout">
                                 <!-- Same raised bevel pair as LangMenu above - the KillerNotes
-                                     flyout treatment, inert off 98SE. -->
+                                     flyout treatment, inert off 98SE, and the same scrolling. -->
                                 <ContextMenu.Template>
                                     <ControlTemplate TargetType="ContextMenu">
                                         <Grid>
                                             <Border Style="{StaticResource FlyoutCard}">
                                                 <Grid>
                                                     <Border Style="{StaticResource FlyoutGrain}"/>
-                                                    <ItemsPresenter/>
+                                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" CanContentScroll="False" Focusable="False">
+                                                        <ItemsPresenter/>
+                                                    </ScrollViewer>
                                                 </Grid>
                                             </Border>
                                             <Border IsHitTestVisible="False" Margin="22,18,22,26"

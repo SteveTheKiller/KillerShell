@@ -268,9 +268,11 @@ namespace KillerShell.Shell
                     foreach (UIElement child in oldRoot.Children)
                         if (child is System.Windows.Controls.Image && System.Windows.Controls.Panel.GetZIndex(child) == 9500) ghosts.Add(child);
                 foreach (var ghost in ghosts) oldRoot!.Children.Remove(ghost);
+                double at = FindDescendant<ScrollViewer>(menu)?.VerticalOffset ?? 0;
                 menu.Template = null;
                 menu.Template = template;
                 menu.ApplyTemplate();
+                if (at > 0) FindDescendant<ScrollViewer>(menu)?.ScrollToVerticalOffset(at);   // where the row just picked is
                 if (ghosts.Count > 0 && VisualTreeHelper.GetChildrenCount(menu) > 0 && VisualTreeHelper.GetChild(menu, 0) is Grid newRoot)
                     foreach (var ghost in ghosts) newRoot.Children.Add(ghost);
             }
@@ -549,6 +551,20 @@ namespace KillerShell.Shell
                 {
                     EasingFunction = new QuadraticEase { EasingMode = EasingMode.EaseOut }
                 });
+            // Where the window is too low for all of it, it opens at the top, or further down if the language or theme in use would
+            // be out of sight.
+            FindDescendant<ScrollViewer>(menu)?.ScrollToTop();
+            Dispatcher.BeginInvoke(System.Windows.Threading.DispatcherPriority.Loaded, (Action)(() => PickedRow(menu)?.BringIntoView()));
+        }
+
+        private static RadioButton? PickedRow(DependencyObject root)
+        {
+            for (int i = 0; i < VisualTreeHelper.GetChildrenCount(root); i++)
+            {
+                var child = VisualTreeHelper.GetChild(root, i);
+                if ((child is RadioButton { IsChecked: true } row ? row : PickedRow(child)) is { } found) return found;
+            }
+            return null;
         }
     }
 }
