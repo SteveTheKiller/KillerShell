@@ -1268,6 +1268,10 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Ks_StorageZoomOut">pomanjšaj za eno raven (analizator shrambe)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">vrni se na koren pregleda (analizator shrambe)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">pošlji izbrani element v koš (analizator shrambe)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Majhne</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Srednje</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Velike</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">velikost ikon v stranski vrstici</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">povečaj celotno aplikacijo (0 ponastavi)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">premakni okno</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">spremeni velikost okna od najbližjega roba ali kota</sys:String>
@@ -1321,6 +1325,11 @@ Nastavitve bodo ohranjene.</sys:String>
     <sys:String x:Key="Str_Storage_Rescan">Znova preglej</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Obarvaj po vrsti datoteke</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Obarvaj po vrhnji mapi</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Podatki</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Sistem</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arhivi</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Koda</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Drugo</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Globina</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Vse</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Koliko ravni map dobi lastne pravokotnike. Manjša vrednost združi zemljevid v večje mape</sys:String>

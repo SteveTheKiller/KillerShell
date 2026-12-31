@@ -90,9 +90,12 @@ namespace KillerShell.Shell
             // (App.xaml.cs calls ThemeManager.Initialize before the window is constructed).
             _iconLook = Services.IconCache.Look;
             FitSidebarIcons();
+            Action resized = () => { if (RailAway) HideRail(Autohide.IsOut); };
+            RailSizes.Changed += resized;                        // the rail over the panes takes the new width too
+            Closed += (_, _) => RailSizes.Changed -= resized;
             Services.ThemeManager.ThemeChanged += () =>
             {
-                RebuildFlyoutCards();                            // ThemeFlyout.cs
+                RebuildFlyoutCards();                           // ThemeFlyout.cs
                 UpdateThemeSwatchSelection(); UpdateAccentStrip(animate: false); SyncTitleBarMetrics();
                 if (RailAway) HideRail(Autohide.IsOut);          // TreeAutohide.cs: 98SE's rail is narrower
                 UpdateTabBar();

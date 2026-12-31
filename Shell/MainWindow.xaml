@@ -614,7 +614,7 @@
                                          more places visible before anything has to scroll. Keep
                                          BookmarksRowHeight in Bookmarks.cs in step with this -
                                          the drawer sizes itself from that constant. -->
-                                    <Border Padding="4,1" CornerRadius="{DynamicResource SmallCornerRadius}" Cursor="Hand"
+                                    <icons:CutFace InRows="True" Padding="4,1" CornerRadius="{DynamicResource SmallCornerRadius}" Cursor="Hand"
                                             ToolTip="{Binding Tip}"
                                             ContextMenuOpening="BookmarkRow_ContextMenuOpening"
                                             PreviewMouseLeftButtonDown="Bookmark_DragDown"
@@ -678,7 +678,7 @@
                                                        FontFamily="{DynamicResource MonoFont}" FontSize="11"
                                                        TextTrimming="CharacterEllipsis"/>
                                         </StackPanel>
-                                    </Border>
+                                    </icons:CutFace>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>
                         </ListBox>
@@ -709,19 +709,10 @@
                             <!-- Transparent, not empty: a Border with no Background is not
                                  hit-testable, so the grip would be invisible AND unusable. -->
                             <Border x:Name="grip" Background="Transparent">
-                                <!-- Its ends fade out the way KillerPDF's sidebar grip does,
-                                     so the line tapers off instead of stopping square at the pane's edges. -->
+                                <!-- Its ends are square on a cut sidebar and fade out in 98SE (AppTheme.cs). -->
                                 <Rectangle x:Name="hint" Width="1" HorizontalAlignment="Right"
-                                           Fill="{DynamicResource TreeLineBrush}" Opacity="0">
-                                    <Rectangle.OpacityMask>
-                                        <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                            <GradientStop Color="Transparent" Offset="0"/>
-                                            <GradientStop Color="Black" Offset="0.045"/>
-                                            <GradientStop Color="Black" Offset="0.955"/>
-                                            <GradientStop Color="Transparent" Offset="1"/>
-                                        </LinearGradientBrush>
-                                    </Rectangle.OpacityMask>
-                                </Rectangle>
+                                           Fill="{DynamicResource TreeLineBrush}" Opacity="0"
+                                           OpacityMask="{DynamicResource TreeGripFade}"/>
                             </Border>
                             <ControlTemplate.Triggers>
                                 <Trigger Property="IsMouseOver" Value="True">
@@ -804,7 +795,7 @@
                          the globe, which is where KillerNotes and KillerScan put it - the rail
                          order is family furniture, so it has to match. -->
                     <Button Style="{StaticResource RailButton}" Content="?"
-                            FontFamily="Consolas" FontSize="22" Margin="0,0,0,10"
+                            FontFamily="Consolas" FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                             Click="Shortcuts_Click">
                         <!-- Str_Help_Shortcuts is also the card's heading, so F1 is appended here. -->
                         <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_Help_Shortcuts}"/><Run Text="  (F1)"/></TextBlock></Button.ToolTip>
@@ -1023,14 +1014,14 @@
                                                 <RowDefinition Height="*"/><RowDefinition Height="*"/>
                                                 <RowDefinition Height="*"/><RowDefinition Height="*"/>
                                             </Grid.RowDefinitions>
-                                            <Border x:Name="AccentStripDot0" Grid.Row="0" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot1" Grid.Row="1" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot2" Grid.Row="2" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot3" Grid.Row="3" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot4" Grid.Row="4" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot5" Grid.Row="5" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot6" Grid.Row="6" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
-                                            <Border x:Name="AccentStripDot7" Grid.Row="7" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="0" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot0" Grid.Row="0" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot1" Grid.Row="1" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot2" Grid.Row="2" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot3" Grid.Row="3" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot4" Grid.Row="4" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot5" Grid.Row="5" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot6" Grid.Row="6" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="{DynamicResource AccentStripDotMargin}" MouseLeftButtonUp="AccentStripDot_Click"/>
+                                            <icons:CutFace x:Name="AccentStripDot7" Grid.Row="7" Style="{StaticResource AccentDot}" Width="26" Height="Auto" VerticalAlignment="Stretch" Margin="0" MouseLeftButtonUp="AccentStripDot_Click"/>
                                         </Grid>
                                     </Grid>
                                 </Grid>
@@ -1110,7 +1101,7 @@
                                     <DataTemplate DataType="{x:Type models:SearchFilter}">
                                         <Grid Margin="0,0,0,6">
                                         <Border Background="Transparent" BorderBrush="{DynamicResource InputBorderBrush}"
-                                                BorderThickness="1" CornerRadius="5" Padding="6">
+                                                BorderThickness="1" Padding="6">
                                             <Grid>
                                             <StackPanel>
                                                 <Grid Margin="0,0,0,4">
@@ -1256,11 +1247,14 @@
                                     ToolTip="{DynamicResource Str_TT_PatternHelp}" Click="PatternHelp_Click">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border x:Name="hb" Background="Transparent" BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="1" CornerRadius="8">
+                                        <icons:CutFace x:Name="hb" NoLine="True" Background="Transparent" CutFill="{DynamicResource QuietFaceBrush}"
+                                                       BorderBrush="{DynamicResource InputBorderBrush}" BorderThickness="1">
                                             <TextBlock x:Name="ht" Text="?" Foreground="{DynamicResource DimTextBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
-                                        </Border>
+                                        </icons:CutFace>
                                         <ControlTemplate.Triggers>
                                             <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="hb" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                                                <Setter TargetName="hb" Property="Lifted" Value="True"/>
                                                 <Setter TargetName="hb" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                                                 <Setter TargetName="ht" Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                                             </Trigger>
@@ -1285,7 +1279,7 @@
                                 <ItemsControl.ItemTemplate>
                                     <DataTemplate DataType="{x:Type models:TermGroup}">
                                         <Grid Margin="0,0,0,8">
-                                        <Border Background="Transparent" BorderBrush="{DynamicResource InputBorderBrush}" CornerRadius="5">
+                                        <Border Background="Transparent" BorderBrush="{DynamicResource InputBorderBrush}">
                                             <Border.Style>
                                                 <Style TargetType="Border">
                                                     <Setter Property="BorderThickness" Value="1"/>
@@ -1463,7 +1457,7 @@
                 <!-- Height pinned. With none it defaults to Stretch and grew to the full cell
                      interior, which pinned the row's minimum height and stopped the cell ever
                      shrinking to fit its own text. -->
-                <Border x:Name="StatusDot" Grid.Column="1" Width="3" Height="12" Background="{DynamicResource OkBrush}" Margin="0,3,7,3" CornerRadius="2"/>
+                <Border x:Name="StatusDot" Grid.Column="1" Width="3" Height="12" Background="{DynamicResource OkBrush}" Margin="0,3,7,3"/>
                 <!-- The running commentary: "Ready", "Opening C:\...", "164 item(s)", "Cannot
                      open X". No MaxWidth - the * column IS the bound, so the line uses whatever
                      the window gives it: it stops at the portable badge while that is showing,
@@ -1878,7 +1872,7 @@
                 <Border.Effect><DropShadowEffect Color="Black" BlurRadius="30" ShadowDepth="6" Direction="270"
                                                  Opacity="{DynamicResource FlyoutShadowOpacity}"/></Border.Effect>
                 <Grid>
-                <Border IsHitTestVisible="False" CornerRadius="7" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
+                <Border IsHitTestVisible="False" CornerRadius="{DynamicResource PanelCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                 <!-- Raised card bevel, caption band, corner close X and Lacquer heading: the
                      Associations card's treatment, below. -->
                 <Border IsHitTestVisible="False" Panel.ZIndex="6"
@@ -2108,13 +2102,26 @@
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="BorderThickness" Value="0"/>
                                 <Setter Property="Cursor" Value="Hand"/>
-                                <Setter Property="Padding" Value="0"/>
+                                <Setter Property="Padding" Value="{DynamicResource WordTogglePadding}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="Button">
-                                            <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                                            <icons:CutFace x:Name="face" Background="Transparent" CutFill="{DynamicResource QuietFaceBrush}" Padding="{TemplateBinding Padding}">
                                                 <ContentPresenter VerticalAlignment="Center"/>
-                                            </Border>
+                                            </icons:CutFace>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="face" Property="CutFill" Value="{DynamicResource QuietHoverFaceBrush}"/>
+                                                    <Setter TargetName="face" Property="Lifted" Value="True"/>
+                                                </Trigger>
+                                                <Trigger Property="Tag" Value="on">
+                                                    <Setter TargetName="face" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                                                    <Setter TargetName="face" Property="Lifted" Value="True"/>
+                                                </Trigger>
+                                                <Trigger Property="IsPressed" Value="True">
+                                                    <Setter TargetName="face" Property="Lifted" Value="False"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
                                         </ControlTemplate>
                                     </Setter.Value>
                                 </Setter>
@@ -2123,8 +2130,8 @@
                         <Button x:Name="KsViewListBtn" Content="{DynamicResource Str_Ks_ViewList}"
                                 Style="{StaticResource KsViewToggle}" Click="KsViewList_Click"/>
                         <TextBlock Text="/" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource MonoFont}"
-                                   FontSize="10.5" Margin="7,0" VerticalAlignment="Center"/>
-                        <Button x:Name="KsViewKeyboardBtn" Content="{DynamicResource Str_Ks_ViewKeyboard}"
+                                   FontSize="10.5" Margin="7,0" VerticalAlignment="Center" Visibility="{DynamicResource WordToggleSlashVisibility}"/>
+                        <Button x:Name="KsViewKeyboardBtn" Content="{DynamicResource Str_Ks_ViewKeyboard}" Margin="{DynamicResource WordToggleGap}"
                                 Style="{StaticResource KsViewToggle}" Click="KsViewKeyboard_Click"/>
                     </StackPanel>
                     </Grid>

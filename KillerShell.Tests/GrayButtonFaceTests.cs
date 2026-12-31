@@ -93,8 +93,8 @@ public static class GrayButtonFaceScenario
 
                 AtLeast(Words("TextBrush", Pixels(Of("ChipFaceBrush"))), 4.5, $"{name}: the words on it");
                 if (theme == Theme.TrashPolka) continue;    // the pointer takes its artwork away and leaves a gray
-                foreach (string other in new[] { "ButtonFaceBrush", "IconButtonFaceBrush" })
-                    if (Pixels(Of(other))[0] != Pixels(Of("ChipFaceBrush"))[0]) faults.Add($"{name}: {other} isn't the gray button's");
+                if (Pixels(Of("ButtonFaceBrush"))[0] != Pixels(Of("ChipFaceBrush"))[0]) faults.Add($"{name}: ButtonFaceBrush isn't the gray button's");
+                if (Of("IconButtonFaceBrush") is not SolidColorBrush { Color.A: 0 }) faults.Add($"{name}: an icon has a face at rest");
                 AtLeast(Distance("ChipHoverFaceBrush", "ChipFaceBrush"), HoverApart, $"{name}: the change under the pointer");
                 AtLeast(Words("TextBrush", Pixels(Of("ChipHoverFaceBrush"))), 4.5, $"{name}: the words under the pointer");
             }

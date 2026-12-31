@@ -1454,6 +1454,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">oddálit o jednu úroveň (Analýza úložiště)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">zpět ke kořeni analýzy (Analýza úložiště)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">přesunout vybranou položku do Koše (Analýza úložiště)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Malé</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Střední</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Velké</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">velikost ikon postranního panelu</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">přiblížit nebo oddálit celou aplikaci (0 obnoví velikost)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">přesunout okno</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">změnit velikost okna od nejbližšího okraje nebo rohu</sys:String>
@@ -1507,6 +1511,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Analyzovat znovu</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Barva podle typu souboru</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Barva podle hlavní složky</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Data</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Systém</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Archivy</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kód</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Ostatní</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Hloubka</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Vše</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Počet úrovní složek s vlastními obdélníky - nižší hodnota zjednoduší mapu na velké složky</sys:String>

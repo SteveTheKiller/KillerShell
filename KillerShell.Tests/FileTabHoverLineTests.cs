@@ -31,7 +31,8 @@ namespace KillerShell.Tests
             Assert.Equal(new[] { "{Binding IsMouseOver, ElementName=tabBd}=True", "{Binding IsActive}=False" }, conditions);
 
             string theme = File.ReadAllText(Path.Combine(root, "Services", "ThemeManager.cs"));
-            Assert.Contains("combined[\"TabHoverLineBrush\"] = hover;", theme, StringComparison.Ordinal);
+            // The whole tab changes under the pointer now, so the line is clear unless a theme or a contrast theme colors it.
+            Assert.Contains("combined[\"TabHoverLineBrush\"] = Brushes.Transparent;", theme, StringComparison.Ordinal);
         }
 
         private static string Root()

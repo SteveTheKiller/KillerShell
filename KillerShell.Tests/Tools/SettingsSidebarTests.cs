@@ -299,7 +299,7 @@ public static class SettingsSidebarScenario
                     dialog.CloseFind(goBack: false);
                     look.Lay();
                     Assert.Equal((where, close), (where, Place(dialog.FindClose)));
-                    Assert.Equal((where, Place(dialog.SettingsPane).Top), (where, Place(dialog.TabsScroll).Top));
+                    Assert.Equal((where, Place(dialog.SettingsPane).Top), (where, Place(dialog.SettingsTabs).Top));
                 }
             LocaleManager.Apply(Locale.EnUS);
             look.Close();
@@ -309,8 +309,8 @@ public static class SettingsSidebarScenario
         }
     }
 
-    // While the first tab is open, one straight line is the top edge of the tab and of its page, with no step and no corner
-    // between them. Otherwise, and once the tabs are scrolled, the page has its corner.
+    // The first tab starts where its page does, and the page is square there. Cut from paper, the open tab leans up past the page,
+    // and the list of tabs doesn't trim it. In 98SE one straight line is the top edge of both.
     internal static void FirstTab()
     {
         foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.SE98 })
@@ -325,27 +325,26 @@ public static class SettingsSidebarScenario
             Point at = tab.TransformToAncestor(root).Transform(new Point()), page = dialog.SettingsPane.TransformToAncestor(root).Transform(new Point());
             Assert.Equal((theme, page.Y), (theme, at.Y));
 
+            Assert.Equal((theme, new CornerRadius(0)), (theme, dialog.SettingsPane.CornerRadius));
+
             const int Across = 60;   // from the middle of the tab to well inside the page
             var pixels = new byte[Across * 3 * 4];
-            Views.Picture(root).CopyPixels(new Int32Rect((int)page.X - Across / 2, (int)page.Y, Across, 3), pixels, Across * 4, 0);
-            foreach (int row in new[] { 0, 1, 2 })
-                Assert.True(Enumerable.Range(0, Across).All(x => Enumerable.Range(0, 3).All(part => Math.Abs(pixels[(row * Across + x) * 4 + part] - pixels[row * Across * 4 + part]) <= 2)),
-                    $"{theme}: row {row} of the top edge is {string.Join(" ", Enumerable.Range(0, Across).Select(x => pixels[(row * Across + x) * 4 + 1]))}.");
-
-            double corner = theme == Theme.SE98 ? 0 : 8;
-            Assert.Equal((theme, 0.0), (theme, dialog.SettingsPane.CornerRadius.TopLeft));
-            // The corner is read while it scrolls. Once it has changed, WPF lays out the window too, and one that was never shown
-            // gives the tabs all the room they want, so there is nothing left to scroll.
-            double? scrolled = null;
-            dialog.TabsScroll.ScrollChanged += (_, e) => { if (e.VerticalOffset == 20) scrolled = dialog.SettingsPane.CornerRadius.TopLeft; };
-            dialog.TabsScroll.ScrollToVerticalOffset(20);
-            dialog.TabsScroll.UpdateLayout();
-            Assert.Equal((theme, corner), (theme, scrolled));
-            look.Settle(50);
-            Assert.Equal((theme, 0.0, 0.0), (theme, dialog.TabsScroll.VerticalOffset, dialog.SettingsPane.CornerRadius.TopLeft));
-            dialog.Open("network");
-            look.Settle(50);
-            Assert.Equal((theme, "network", corner), (theme, dialog.Settings.Part, dialog.SettingsPane.CornerRadius.TopLeft));
+            var picture = Views.Picture(root);
+            if (theme == Theme.SE98)
+            {
+                picture.CopyPixels(new Int32Rect((int)page.X - Across / 2, (int)page.Y, Across, 3), pixels, Across * 4, 0);
+                foreach (int row in new[] { 0, 1, 2 })
+                    Assert.True(Enumerable.Range(0, Across).All(x => Enumerable.Range(0, 3).All(part => Math.Abs(pixels[(row * Across + x) * 4 + part] - pixels[row * Across * 4 + part]) <= 2)),
+                        $"{theme}: row {row} of the top edge is {string.Join(" ", Enumerable.Range(0, Across).Select(x => pixels[(row * Across + x) * 4 + 1]))}.");
+            }
+            else
+            {
+                // Two pixels over the page's top edge: near its outer end the tab is there, and over the page only the background.
+                byte[] over = new byte[4], beside = new byte[4];
+                picture.CopyPixels(new Int32Rect((int)at.X + 6, (int)page.Y - 2, 1, 1), over, 4, 0);
+                picture.CopyPixels(new Int32Rect((int)page.X + 40, (int)page.Y - 2, 1, 1), beside, 4, 0);
+                Assert.True(over.Zip(beside, (one, other) => Math.Abs(one - other)).Max() > 2, $"{theme}: the open tab is trimmed at the top.");
+            }
             look.Close();
         }
     }

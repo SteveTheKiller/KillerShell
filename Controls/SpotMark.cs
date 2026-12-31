@@ -66,9 +66,9 @@ namespace KillerShell.Controls
             var around = new Rect(AdornedElement.RenderSize);
             around.Inflate(4.5, 1.5);
             drawing.PushOpacity(0.14);
-            drawing.DrawRoundedRectangle(accent, null, around, 4, 4);
+            drawing.DrawRectangle(accent, null, around);
             drawing.Pop();
-            drawing.DrawRoundedRectangle(null, new Pen(accent, 1), around, 4, 4);
+            drawing.DrawRectangle(null, new Pen(accent, 1), around);
         }
     }
 }

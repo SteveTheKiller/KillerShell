@@ -1382,6 +1382,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">kicsinyítés egy szinttel (Tároláselemző)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">vissza a vizsgálat gyökeréhez (Tároláselemző)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">a kijelölt elem áthelyezése a Lomtárba (Tároláselemző)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Kicsi</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Közepes</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Nagy</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">az oldalsáv ikonjainak mérete</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">az egész alkalmazás nagyítása (0 visszaállítja)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">az ablak áthelyezése</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">az ablak átméretezése a legközelebbi széltől vagy saroktól</sys:String>
@@ -1435,6 +1439,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Újraszkennelés</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Szín fájltípus szerint</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Színezés felső mappa szerint</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Adatok</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Rendszer</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Archívumok</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kód</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Egyéb</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Mélység</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Mind</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Hány mappaszint kap saját téglalapot - az alsó a térképet a nagy mappákra simítja</sys:String>

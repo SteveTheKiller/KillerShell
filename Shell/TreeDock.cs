@@ -130,7 +130,7 @@ namespace KillerShell.Shell
         }
 
         /// <summary>A small strip card: one checked tile per side, the one in use lit, with the kit's side glyphs
-        /// (SidebarSide.TileGlyph: MDL2 DockLeft and DockRight), and the autohide rail's.</summary>
+        /// (SidebarSide.TileGlyph: MDL2 DockLeft and DockRight), and the autohide rail's. Below them, how large the icons are.</summary>
         internal ContextMenu RailCard()
         {
             var menu = Controls.CardMenus.TileCard();
@@ -141,6 +141,8 @@ namespace KillerShell.Shell
                 Controls.CardMenus.Tile("treeright", 0xE90D, "Str_Sidebar_Right", null, "Alt+Shift+Right", () => SelectTreeSide(true), on: _treeRight),
                 Controls.CardMenus.Tile("railautohide", 0xE77A, "Str_Sidebar_AutohideRail", null, null, ToggleRailAutohide, on: RailAutohides),
             }));
+            menu.Items.Add(Controls.CardMenus.Tiles(menu, RailSizes.Tiles(Loc).ToArray()));
+            menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };
             return menu;
         }
     }

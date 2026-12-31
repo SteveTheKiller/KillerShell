@@ -29,50 +29,6 @@
                      only way back once the bar is gone, so the shortcut on this card's tile is
                      its real payload. -->
                 <ContextMenu x:Key="BarMenu" Opened="BarMenu_Opened"/>
-                <!-- A one-shot action chip on a card row (the file card's Copy row). The same face as
-                     the kit's CardToggle chip, but a Button: it runs and closes the card instead of
-                     holding a state. Fixed height and centered text so a row of them lines up with
-                     the CardLabel beside it. -->
-                <Style x:Key="CardChip" TargetType="Button">
-                    <Setter Property="Foreground" Value="{DynamicResource MenuTextBrush}"/>
-                    <Setter Property="FontSize" Value="12"/>
-                    <Setter Property="Height" Value="24"/>
-                    <Setter Property="Padding" Value="9,0"/>
-                    <Setter Property="Margin" Value="0,2,6,2"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="Button">
-                                <Border x:Name="Bd" Background="Transparent" BorderBrush="{DynamicResource MenuBorderBrush}" BorderThickness="1"
-                                        CornerRadius="{DynamicResource SmallCornerRadius}">
-                                    <Grid>
-                                        <!-- Grain over the hover fill, under the label, as on menu rows and card tiles. -->
-                                        <Border x:Name="ChipGrain" IsHitTestVisible="False" Visibility="Collapsed"
-                                                CornerRadius="{DynamicResource SmallCornerRadius}"
-                                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                        <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="False"/>
-                                    </Grid>
-                                </Border>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                                        <Setter TargetName="ChipGrain" Property="Visibility" Value="Visible"/>
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource DimTextBrush}"/>
-                                        <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
-                                    </Trigger>
-                                    <Trigger Property="IsKeyboardFocused" Value="True">
-                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
-                                    </Trigger>
-                                    <Trigger Property="IsPressed" Value="True">
-                                        <Setter TargetName="Bd" Property="Background" Value="{DynamicResource RowSelectedBrush}"/>
-                                        <!-- The pressed fill takes no grain of its own, as on the kit's pressed tiles. -->
-                                        <Setter TargetName="ChipGrain" Property="Visibility" Value="Collapsed"/>
-                                    </Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
                 <Style x:Key="TerminalTabCloseButton" TargetType="Button" BasedOn="{StaticResource DangerButton}">
                     <Setter Property="Foreground" Value="{Binding MenuBarContentForeground, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                 </Style>
@@ -363,6 +319,10 @@
                                         <Border x:Name="tabListPeek" IsHitTestVisible="False" Visibility="Collapsed"
                                                 CornerRadius="{Binding CornerRadius, ElementName=tabBd}" Margin="{DynamicResource TabGrainMargin}"
                                                 RenderTransform="{DynamicResource TabPlacementTransform}" RenderTransformOrigin="0.5,0.5"/>
+                                        <!-- The open tab is filled with a marker stroke, with its icon, its name and its X on it. 98SE has none. -->
+                                        <theme:MarkerBack x:Name="tabMark" Words="{Binding Title}" Fills="True" Visibility="Collapsed"/>
+                                        <!-- Shown where nothing is cut from paper, for the triggers below. -->
+                                        <Border x:Name="tabUncut" Width="0" Height="0" Visibility="{DynamicResource UncutVisibility}"/>
                                         <!-- Win98 tab bevel: light along the top and left, dark
                                              down the right. A Win98 tab is a raised control, not
                                              a flat card. The margins undo the
@@ -499,9 +459,6 @@
                                                  end while the pointer is on the tab (KillerPDF #528). The kit's
                                                  TabTitleScroll sets the fade and runs the scroll; the StackPanel lays
                                                  the title out at full length so the scroll never runs out of letters. -->
-                                            <Grid>
-                                            <!-- The active tab's name stands on a marker stroke where the theme has ink. -->
-                                            <theme:MarkerBack x:Name="tabMark" Words="{Binding Title}" Margin="-7,-3,-4,-3" Visibility="Collapsed"/>
                                             <Border x:Name="tabLblClip" ClipToBounds="True" VerticalAlignment="Center"
                                                     kc:TabTitleScroll.HoverSource="{Binding ElementName=tabBd}">
                                                 <StackPanel Orientation="Horizontal">
@@ -512,7 +469,6 @@
                                                     </TextBlock>
                                                 </StackPanel>
                                             </Border>
-                                            </Grid>
                                         </DockPanel>
                                         <!-- KillerPDF's accent line on the active tab's foot, fading out at both ends (#528).
                                              The margins reach past the padding to sit about 10px in from each side, on the
@@ -602,6 +558,7 @@
                                             <Condition Binding="{Binding IsActive}" Value="False"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter TargetName="tabHoverLine" Property="Visibility" Value="Visible"/>
+                                        <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TabHoverNameBrush}"/>
                                     </MultiDataTrigger>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
@@ -631,7 +588,8 @@
                                         <!-- 3px, matched by the pane's corners at each end of the band (Tabs.cs TabRadius).
                                              Square on 98SE (TabActiveCornerRadius), whose bevel is square. -->
                                         <Setter TargetName="tabBd" Property="CornerRadius" Value="{DynamicResource TabActiveCornerRadius}"/>
-                                        <Setter TargetName="tabClose" Property="Style" Value="{StaticResource DangerButton}"/>
+                                        <Setter TargetName="tabClose" Property="Style" Value="{StaticResource OpenTabCloseButton}"/>
+                                        <Setter TargetName="tabGlyph" Property="Foreground" Value="{DynamicResource TabMarkBrush}"/>
                                         <Setter TargetName="tabBd" Property="BlendProgress" Value="{Binding MenuBarBlend, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                                         <!-- Only the active tab draws its own grain - it is opaque,
                                              so it hides the band's layer and needs to replace it. -->
@@ -680,7 +638,7 @@
                                              to the accent with the pane's own ring. -->
                                         <Setter TargetName="tabBd" Property="BorderBrush" Value="{DynamicResource PaneBorderBrush}"/>
                                         <Setter TargetName="tabAccentLine" Property="Visibility" Value="Visible"/>
-                                        <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                                        <Setter TargetName="tabLbl" Property="Foreground" Value="{DynamicResource TabMarkerTextBrush}"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding UseRetroTabChrome}" Value="True">
                                         <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
@@ -763,6 +721,10 @@
                                         <!-- The unfocused pane's accent line keeps its place in the accent's own gray (#528). -->
                                         <Setter TargetName="tabAccentLine" Property="Background" Value="{DynamicResource TabAccentDimBrush}"/>
                                     </DataTrigger>
+                                    <!-- A tab with a marker stroke has no line at its foot. -->
+                                    <DataTrigger Binding="{Binding Visibility, ElementName=tabUncut}" Value="Hidden">
+                                        <Setter TargetName="tabAccentLine" Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
                                     <!-- Focused pane: the ring continues UP both sides of the
                                          active tab, so the tab and the pane read as one outlined
                                          surface instead of the ring stopping dead at the strip.
@@ -830,6 +792,8 @@
                                             <Condition Binding="{Binding IsActive}" Value="True"/>
                                             <Condition Binding="{Binding IsTerminal}" Value="True"/>
                                             <Condition Binding="{Binding UsesContentBackground, ElementName=tabBd}" Value="True"/>
+                                            <!-- On a marker stroke the name has the stroke's color, whatever the terminal's is. -->
+                                            <Condition Binding="{Binding Visibility, ElementName=tabUncut}" Value="Visible"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter TargetName="tabLbl" Property="Foreground" Value="{Binding MenuBarContentForeground, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                                         <Setter TargetName="tabGlyph" Property="Foreground" Value="{Binding MenuBarContentForeground, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
@@ -1045,9 +1009,19 @@
                                     <Setter Property="Template">
                                         <Setter.Value>
                                             <ControlTemplate TargetType="Button">
-                                                <Border Background="{TemplateBinding Background}" CornerRadius="3">
+                                                <kc:CutFace x:Name="face" Background="{TemplateBinding Background}">
                                                     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
+                                                </kc:CutFace>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="face" Property="CutFill" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                                                        <Setter TargetName="face" Property="Lifted" Value="True"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="face" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                                                        <Setter TargetName="face" Property="Lifted" Value="False"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
                                             </ControlTemplate>
                                         </Setter.Value>
                                     </Setter>
@@ -1066,7 +1040,7 @@
                             </Button.Style>
                         </Button>
                     </StackPanel>
-                    <Border Grid.Column="1" x:Name="ScopeBar" CornerRadius="5,0,0,0" Padding="6,5,8,6" MinHeight="22"
+                    <Border Grid.Column="1" x:Name="ScopeBar" Padding="6,5,8,6" MinHeight="22"
                             Background="Transparent" Cursor="Hand" ToolTip="{DynamicResource Str_TT_Scope}" MouseLeftButtonUp="ScopeBar_Click">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -2296,21 +2270,6 @@
                              is set by an attached behavior rather than a plain binding because it
                              depends on both the file and the current size, and containers get
                              recycled onto different files as the grid scrolls (ResultsView.cs). -->
-                        <!-- Grain over a hovered row, under its icon and text. The hover fill is opaque, so
-                             without its own layer it covered the pane's grain and the row came up flat.
-                             The nearest Border above is the row itself. -->
-                        <Style x:Key="RowHoverGrain" TargetType="Border">
-                            <Setter Property="IsHitTestVisible" Value="False"/>
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                            <Setter Property="Background" Value="{DynamicResource GrainTileBrush}"/>
-                            <Setter Property="Opacity" Value="{DynamicResource GrainOpacity}"/>
-                            <Style.Triggers>
-                                <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Border}}" Value="True">
-                                    <Setter Property="Visibility" Value="Visible"/>
-                                </DataTrigger>
-                            </Style.Triggers>
-                        </Style>
-
                         <DataTemplate x:Key="TileTemplate" DataType="{x:Type models:SearchResult}">
                             <!-- x:Name="TileBd" so TileResultText (AppStyles.xaml) can bind the
                                  filename's hover-green to this Border's own IsMouseOver - the
@@ -2320,7 +2279,7 @@
                                  never shifts by a pixel when the pointer arrives. The hover stroke
                                  is InputHoverBrush, the same lit edge a text field gets, so a
                                  hovered tile reads as an outlined card and not only a gray wash. -->
-                            <Border x:Name="TileBd" CornerRadius="4" Cursor="Hand" BorderThickness="1"
+                            <Border x:Name="TileBd" Cursor="Hand" BorderThickness="1"
                                     Margin="{Binding Tag.TileMargin, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                     Tag="{Binding FilePath}" ToolTip="{Binding ShownPath}"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
@@ -2339,9 +2298,7 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
-                                <!-- The tile's padding sits on the content, so the hover grain fills the whole card. -->
                                 <Grid>
-                                <Border Style="{StaticResource RowHoverGrain}" CornerRadius="3"/>
                                 <StackPanel Margin="{Binding Tag.TilePad, RelativeSource={RelativeSource AncestorType=ListBox}}">
                                     <kc:PixelImage HorizontalAlignment="Center" VerticalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="HighQuality"
@@ -2385,7 +2342,7 @@
                              colored by how full the drive is, and is left out for a drive that did
                              not report its size. -->
                         <DataTemplate x:Key="DriveTileTemplate" DataType="{x:Type models:SearchResult}">
-                            <Border x:Name="TileBd" CornerRadius="4" Cursor="Hand" BorderThickness="1" Margin="3"
+                            <Border x:Name="TileBd" Cursor="Hand" BorderThickness="1" Margin="3"
                                     Tag="{Binding FilePath}" ToolTip="{Binding ShownPath}"
                                     PreviewMouseLeftButtonDown="ResultHeader_MouseDown">
                                 <Border.Style>
@@ -2404,7 +2361,6 @@
                                     </Style>
                                 </Border.Style>
                                 <Grid>
-                                <Border Style="{StaticResource RowHoverGrain}" CornerRadius="3"/>
                                 <Grid Margin="8,6,10,6">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="40"/>
@@ -2495,7 +2451,6 @@
                                     </Style>
                                 </Border.Style>
                                 <Grid>
-                                <Border Style="{StaticResource RowHoverGrain}"/>
                                 <!-- As wide as its content, and no wider than the column, so a long name ends in "..." with the cloud mark beside it. -->
                                 <DockPanel HorizontalAlignment="Left" Margin="4,2">
                                     <kc:PixelImage DockPanel.Dock="Left" Width="{Binding Tag.RowIconSize, RelativeSource={RelativeSource AncestorType=ListBox}}"
@@ -2532,9 +2487,8 @@
                                         </Style.Triggers>
                                     </Style>
                                 </Border.Style>
-                                <!-- RowPad sits on the columns, so the hover grain fills the whole row. -->
+                                <!-- RowPad sits on the columns, so the row's fill has its whole width. -->
                                 <Grid>
-                                <Border Style="{StaticResource RowHoverGrain}"/>
                                 <Grid Margin="{Binding Tag.RowPad, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                       kc:RowFacts.Row="{Binding}" kc:RowFacts.Unread="{Binding FactsUnread, Mode=OneWay}"
                                       kc:RowFacts.Shown="{Binding Tag.ShowsFacts, RelativeSource={RelativeSource AncestorType=ListBox}}">
@@ -2696,7 +2650,7 @@
                         <DataTemplate DataType="{x:Type models:SearchResult}">
                             <Border Style="{StaticResource Card}" BorderThickness="1" Padding="0" Margin="2,0,4,8" Effect="{DynamicResource BarShadowEffect}">
                                 <StackPanel>
-                                    <Border BorderBrush="{DynamicResource PrimaryPressedBrush}" BorderThickness="2,0,0,0" CornerRadius="3,3,0,0"
+                                    <Border BorderBrush="{DynamicResource PrimaryPressedBrush}" BorderThickness="2,0,0,0"
                                             Padding="{Binding Tag.CardPad, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                         Cursor="Hand" Tag="{Binding FilePath}"
                                             ToolTip="{DynamicResource Str_TT_Result}" MouseLeftButtonUp="ResultHeader_Click"
@@ -2809,9 +2763,9 @@
               <Border x:Name="ResultFilterBar" Visibility="Collapsed" Panel.ZIndex="20"
                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,192,0"
                       Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}"
-                      BorderThickness="1,0,1,1" CornerRadius="0,0,5,5" Padding="10,7" Effect="{DynamicResource BarShadowEffect}">
+                      BorderThickness="1,0,1,1" Padding="10,7" Effect="{DynamicResource BarShadowEffect}">
                   <Grid>
-                      <Border IsHitTestVisible="False" CornerRadius="0,0,4,4" Margin="-10,-7"
+                      <Border IsHitTestVisible="False" Margin="-10,-7"
                               Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                       <StackPanel Orientation="Horizontal">
                           <Canvas Width="10" Height="16" VerticalAlignment="Center" Margin="0,0,9,0"

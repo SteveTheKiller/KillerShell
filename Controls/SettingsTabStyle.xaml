@@ -2,14 +2,9 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:icons="clr-namespace:KillerShell.Controls"
                     xmlns:theme="clr-namespace:KillerFamily.Theming">
-        <!-- The main window's tab (FilePane.xaml TabStrip), down the left side of the page and drawn from the same theme
-             values. The open tab is the page's own face and ink,
-             rounded on the left and open on the right where it runs into the page over the page's left line, with a curve
-             above and below carrying its outline into that line, as the main window's tab does at its foot. Its title has
-             that tab's fading line under it. Closed tabs are see-through with a divider above, fading out to the left. Drawn upright,
-             not turned, so the open tab's ink is the page's ink with no seam. The dialog gives each tab the one ABOVE it
-             as its Tag. The first tab, with none, stands at the page's top edge: it has no divider above, and open, no curve
-             there either, because its top line goes straight on as the page's. -->
+        <!-- The main window's tab (FilePane.xaml TabStrip), down the left side of the page. SideTabFace draws it. The dialog gives
+             each tab what stands ABOVE it as its Tag. The first tab, with none, stands at the page's top edge. A tab under the
+             open one has no divider, because the open tab's outline is there. -->
         <Style x:Key="SettingsSideTab" TargetType="RadioButton">
             <!-- The main window's tab, on its side: its height and its 12 px title. -->
             <Setter Property="Height" Value="26"/>
@@ -18,165 +13,67 @@
             <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="icons:SideTabFace.HasDivider" Value="True"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="RadioButton">
                         <Grid Background="Transparent">
-                            <Border x:Name="Divider" Height="1" VerticalAlignment="Top" Margin="0,0,1,0" IsHitTestVisible="False"
-                                    Background="{DynamicResource PaneBorderBrush}">
-                                <Border.OpacityMask>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#00000000" Offset="0"/>
-                                        <GradientStop Color="#FF000000" Offset="0.75"/>
-                                    </LinearGradientBrush>
-                                </Border.OpacityMask>
-                            </Border>
-                            <!-- The page's shadow runs around the open tab too (AppSettingsDialog.xaml PaneShade). This tells it where the tab is. -->
-                            <icons:SettingsTabShade x:Name="Shade" Visibility="Collapsed"/>
-                            <!-- The open tab's face: the page's ink and grain, then its outline over them. -->
-                            <Grid x:Name="Face" Visibility="Collapsed" IsHitTestVisible="False">
-                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" Background="{DynamicResource ContentPaneBrush}"
-                                        icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
-                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                <Border CornerRadius="{DynamicResource SideTabCornerRadius}" BorderThickness="1,1,0,1" BorderBrush="{DynamicResource PaneBorderBrush}"/>
-                            </Grid>
-                            <!-- The curves above and below, from the tab's outline into the page's left line. Each box is the
-                                 corner beside the tab, the page's face inside the curve. -->
-                            <Grid x:Name="TopEar" Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-8,0,0"
-                                  Visibility="Collapsed" IsHitTestVisible="False">
-                                <Grid.Clip><PathGeometry Figures="M9,0 L9,9 L0,9 A9,9 0 0 0 9,0 Z"/></Grid.Clip>
-                                <Border Background="{DynamicResource ContentPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
-                                <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                <Path Data="M0,8.5 A8.5,8.5 0 0 0 8.5,0" Stroke="{DynamicResource PaneBorderBrush}" StrokeThickness="1"/>
-                            </Grid>
-                            <Grid x:Name="BottomEar" Width="9" Height="9" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,-8"
-                                  Visibility="Collapsed" IsHitTestVisible="False">
-                                <Grid.Clip><PathGeometry Figures="M9,9 L9,0 L0,0 A9,9 0 0 1 9,9 Z"/></Grid.Clip>
-                                <Border Background="{DynamicResource ContentPaneBrush}" icons:ThemeMotif.Part="Window" icons:ThemeMotif.BaseBrush="ContentPaneBrush"/>
-                                <Border Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                                <Path Data="M0,0.5 A8.5,8.5 0 0 1 8.5,9" Stroke="{DynamicResource PaneBorderBrush}" StrokeThickness="1"/>
-                            </Grid>
-                            <!-- Shown on 98SE alone, for the triggers below. -->
+                            <icons:SideTabFace IsHot="{Binding IsMouseOver, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <!-- The open tab is filled with a marker stroke, with its icon and its name on it. 98SE has none. -->
+                            <theme:MarkerBack x:Name="Mark" Words="{Binding Path=Content, RelativeSource={RelativeSource TemplatedParent}}" Fills="True" Visibility="Collapsed"/>
+                            <!-- Shown on 98SE alone, and where nothing is cut from paper, for the triggers below. -->
                             <Border x:Name="Retro" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
-                            <!-- The Windows 98 tab, the top tab's edge turned on its side line by line: light on the top and
-                                 left, dark along the bottom, open to the page on the right. The open one is the page's face, a
-                                 little bigger, over the page's two left rows, and its foot puts back what belongs below it. -->
-                            <Grid x:Name="Win98Tab" Visibility="Collapsed" IsHitTestVisible="False" Margin="3,0,2,0">
-                                <Border x:Name="Win98Face" Margin="1,1,0,1" Background="{DynamicResource TabInactiveBrush}"/>
-                                <Rectangle Height="1" VerticalAlignment="Top" Margin="2,0,0,0" Fill="{DynamicResource BevelLightBrush}"/>
-                                <Rectangle Height="1" VerticalAlignment="Top" Margin="2,1,0,0" Fill="{DynamicResource BevelInnerLightBrush}"/>
-                                <Rectangle Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="1,1,0,0" Fill="{DynamicResource BevelLightBrush}"/>
-                                <Rectangle Width="1" HorizontalAlignment="Left" Margin="0,2,0,2" Fill="{DynamicResource BevelLightBrush}"/>
-                                <Rectangle Width="1" HorizontalAlignment="Left" Margin="1,2,0,2" Fill="{DynamicResource BevelInnerLightBrush}"/>
-                                <Rectangle Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="1,0,0,1" Fill="{DynamicResource BevelOuterDarkBrush}"/>
-                                <Rectangle x:Name="Win98Inner" Height="1" VerticalAlignment="Bottom" Margin="2,0,0,1" Fill="{DynamicResource BevelDarkBrush}"/>
-                                <Rectangle x:Name="Win98Outer" Height="1" VerticalAlignment="Bottom" Margin="2,0,0,0" Fill="{DynamicResource BevelOuterDarkBrush}"/>
-                                <Grid x:Name="Win98Foot" Visibility="Collapsed" Width="2" Height="2" HorizontalAlignment="Right" VerticalAlignment="Bottom">
-                                    <Rectangle Width="1" Height="1" HorizontalAlignment="Left" VerticalAlignment="Bottom" Fill="{DynamicResource BevelLightBrush}"/>
-                                    <Rectangle Width="1" HorizontalAlignment="Right" Fill="{DynamicResource BevelInnerLightBrush}"/>
-                                </Grid>
-                            </Grid>
-                            <Grid HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,8,2">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock x:Name="Glyph" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"
-                                               FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,2,8,0" VerticalAlignment="Center"/>
-                                    <Grid VerticalAlignment="Center">
-                                        <!-- The open tab's name stands on a marker stroke where the theme has ink. -->
-                                        <theme:MarkerBack x:Name="Mark" Words="{Binding Path=Content, RelativeSource={RelativeSource TemplatedParent}}" Margin="-7,-3,-8,-3" Visibility="Collapsed"/>
-                                        <ContentPresenter/>
-                                    </Grid>
-                                </StackPanel>
-                            </Grid>
-                            <!-- The fading line runs the tab's width, as the top tab's does, not just under its title,
-                                 and sits on the tab's bottom edge, just inside its outline. -->
-                            <Border x:Name="Line" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="8,0,8,1"
-                                    Background="{DynamicResource TabHoverLineBrush}" Visibility="Collapsed">
-                                <Border.OpacityMask>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
-                                        <GradientStop Color="#00000000" Offset="0"/>
-                                        <GradientStop Color="#FF000000" Offset="0.3"/>
-                                        <GradientStop Color="#FF000000" Offset="0.7"/>
-                                        <GradientStop Color="#00000000" Offset="1"/>
-                                    </LinearGradientBrush>
-                                </Border.OpacityMask>
-                            </Border>
+                            <Border x:Name="Uncut" Width="0" Height="0" Visibility="{DynamicResource UncutVisibility}"/>
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="12,0,8,2">
+                                <TextBlock x:Name="Glyph" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"
+                                           FontFamily="Segoe MDL2 Assets" FontSize="14" Margin="0,2,8,0" VerticalAlignment="Center"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </StackPanel>
                         </Grid>
                         <ControlTemplate.Triggers>
-                            <DataTrigger Binding="{Binding Path=Tag, RelativeSource={RelativeSource Self}}" Value="{x:Null}">
-                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
-                            <!-- Under the open tab, this one's divider is the open tab's outline. -->
-                            <DataTrigger Binding="{Binding Path=Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
-                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
-                            </DataTrigger>
                             <!-- Windows 98 wrote every tab's name in black. Before the keyboard's color, which wins over it. -->
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 <Setter TargetName="Glyph" Property="Margin" Value="0,4,8,0"/>
                             </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
-                            </Trigger>
+                            <MultiTrigger>
+                                <MultiTrigger.Conditions>
+                                    <Condition Property="IsMouseOver" Value="True"/>
+                                    <Condition SourceName="Uncut" Property="Visibility" Value="Hidden"/>
+                                </MultiTrigger.Conditions>
+                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                            </MultiTrigger>
                             <Trigger Property="IsKeyboardFocused" Value="True">
-                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource PrimaryBrush}"/>
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
                             </Trigger>
                             <Trigger Property="IsChecked" Value="True">
-                                <Setter Property="Panel.ZIndex" Value="1"/>
-                                <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
-                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="Shade" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="Face" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="TopEar" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="BottomEar" Property="Visibility" Value="Visible"/>
+                                <Setter Property="Foreground" Value="{DynamicResource TabMarkerTextBrush}"/>
                                 <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="Line" Property="Background" Value="{DynamicResource TabFootLineBrush}"/>
-                                <Setter TargetName="Line" Property="Visibility" Value="Visible"/>
                             </Trigger>
+                            <!-- With the keyboard on it, the open tab's name has the accent. The accent can't be read on the stroke, so
+                                 there the focus ring alone says it. -->
                             <MultiTrigger>
                                 <MultiTrigger.Conditions>
                                     <Condition Property="IsChecked" Value="True"/>
                                     <Condition Property="IsKeyboardFocused" Value="True"/>
+                                    <Condition SourceName="Uncut" Property="Visibility" Value="Visible"/>
                                 </MultiTrigger.Conditions>
                                 <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
-                            </MultiTrigger>
-                            <Trigger Property="Tag" Value="{x:Null}">
-                                <Setter TargetName="Shade" Property="AtTop" Value="True"/>
-                                <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
-                            </Trigger>
-                            <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
-                                <Setter TargetName="Win98Tab" Property="Visibility" Value="Visible"/>
-                                <Setter TargetName="Divider" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="Face" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="TopEar" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="BottomEar" Property="Visibility" Value="Collapsed"/>
-                                <Setter TargetName="Line" Property="Visibility" Value="Collapsed"/>
-                            </Trigger>
-                            <!-- Open, it stands 2px wider and spreads over its neighbors, with its title held in place. -->
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition SourceName="Retro" Property="Visibility" Value="Visible"/>
-                                    <Condition Property="IsChecked" Value="True"/>
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Win98Tab" Property="Margin" Value="1,-2,0,-1"/>
-                                <Setter TargetName="Win98Face" Property="Background" Value="{DynamicResource ContentPaneBrush}"/>
-                                <Setter TargetName="Win98Inner" Property="Margin" Value="2,0,1,1"/>
-                                <Setter TargetName="Win98Outer" Property="Margin" Value="2,0,2,0"/>
-                                <Setter TargetName="Win98Foot" Property="Visibility" Value="Visible"/>
-                            </MultiTrigger>
-                            <!-- The first one has nothing above to spread over: its two light lines are the page's. -->
-                            <MultiTrigger>
-                                <MultiTrigger.Conditions>
-                                    <Condition SourceName="Retro" Property="Visibility" Value="Visible"/>
-                                    <Condition Property="IsChecked" Value="True"/>
-                                    <Condition Property="Tag" Value="{x:Null}"/>
-                                </MultiTrigger.Conditions>
-                                <Setter TargetName="Win98Tab" Property="Margin" Value="1,0,0,-1"/>
-                            </MultiTrigger>
-                        </ControlTemplate.Triggers>
+                            </MultiTrigger>                        </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="Tag" Value="{x:Null}">
+                    <Setter Property="icons:SideTabFace.AtTop" Value="True"/>
+                    <Setter Property="icons:SideTabFace.HasDivider" Value="False"/>
+                </Trigger>
+                <DataTrigger Binding="{Binding Path=Tag.IsChecked, RelativeSource={RelativeSource Self}}" Value="True">
+                    <Setter Property="icons:SideTabFace.HasDivider" Value="False"/>
+                </DataTrigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="icons:SideTabFace.IsOpen" Value="True"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 </ResourceDictionary>

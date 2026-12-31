@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">کوچک‌نمایی به اندازه یک سطح (تحلیلگر فضای ذخیره‌سازی)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">بازگشت به ریشه اسکن (تحلیلگر فضای ذخیره‌سازی)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">انتقال مورد انتخاب‌شده به سطل بازیافت (تحلیلگر فضای ذخیره‌سازی)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">کوچک</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Rail_Large">بزرگ</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">اندازهٔ نمادهای نوار کناری</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">بزرگ‌نمایی کل برنامه (0 آن را بازنشانی می‌کند)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">جابه‌جا کردن پنجره</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">تغییر اندازه پنجره از نزدیک‌ترین لبه یا گوشه</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">اسکن دوباره</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">رنگ بر اساس نوع فایل</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">رنگ بر اساس پوشه سطح بالا</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">داده‌ها</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">سیستم</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">بایگانی‌ها</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">کد</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">سایر</sys:String>
     <sys:String x:Key="Str_Storage_Depth">عمق</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">همه</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">چند سطح پوشه مستطیل جداگانه می‌گیرند: عدد کمتر نقشه را به پوشه‌های بزرگ ساده می‌کند</sys:String>

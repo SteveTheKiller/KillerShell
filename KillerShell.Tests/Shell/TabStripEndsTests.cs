@@ -113,7 +113,8 @@ public static class ShadedStripEndsScenario
                     it.Settle(100);
                     int without = Light(x, y, pane);
                     it.Window.Resources.Remove("PaneShadowOpacity");
-                    if (without - with < 8) faults.Add($"{zoom:P0}, {width} wide: beside the {(last ? "last" : "first")} tab the light goes from {without} to {with}");
+                    // A cut tab's edge leans, so at this height it can be a pixel or two away. Cut off, the shadow is 0 here.
+                    if (without - with < 6) faults.Add($"{zoom:P0}, {width} wide: beside the {(last ? "last" : "first")} tab the light goes from {without} to {with}");
                 }
         }
     });

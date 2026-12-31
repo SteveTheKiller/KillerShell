@@ -1456,6 +1456,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">eine Ebene herauszoomen (Speicheranalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">zurück zum Scan-Stamm (Speicheranalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">ausgewähltes Element in den Papierkorb verschieben (Speicheranalyse)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Klein</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Mittel</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Groß</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">Größe der Symbole in der Seitenleiste</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">die ganze App zoomen (0 setzt zurück)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">Fenster verschieben</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">Fenstergröße an der nächsten Kante oder Ecke ändern</sys:String>
@@ -1509,6 +1513,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Erneut scannen</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Nach Dateityp färben</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Nach oberstem Ordner färben</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Daten</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">System</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Archive</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Code</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Sonstiges</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Tiefe</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Alle</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Anzahl der Ordnerebenen mit eigenen Rechtecken - niedrigere Werte reduzieren die Karte auf große Ordner</sys:String>

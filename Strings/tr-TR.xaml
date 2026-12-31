@@ -1456,6 +1456,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">bir düzey uzaklaştır (Depolama Çözümleyicisi)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">tarama köküne dön (Depolama Çözümleyicisi)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">seçili öğeyi Geri Dönüşüm Kutusu'na gönder (Depolama Çözümleyicisi)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Küçük</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Orta</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Büyük</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">kenar çubuğu simgelerinin boyutu</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">tüm uygulamayı yakınlaştır veya uzaklaştır (0 sıfırlar)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">pencereyi taşı</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">pencereyi en yakın kenardan veya köşeden yeniden boyutlandır</sys:String>
@@ -1509,6 +1513,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Yeniden tara</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Dosya türüne göre renklendir</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Üst klasöre göre renklendir</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Veri</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Sistem</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arşivler</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kod</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Diğer</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Derinlik</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Tümü</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Kendi dikdörtgeni olan klasör düzeyi sayısı - daha düşük değer haritayı büyük klasörlere indirger</sys:String>

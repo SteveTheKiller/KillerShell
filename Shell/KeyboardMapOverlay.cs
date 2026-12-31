@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -166,8 +167,10 @@ namespace KillerShell.Shell
             // than positioning part of the card outside the window.
             ShortcutCard.MaxWidth = keyboard ? 1000 : 780;
 
-            KsViewListBtn.SetResourceReference(ForegroundProperty,     keyboard ? "MutedTextBrush" : "PrimaryBrush");
-            KsViewKeyboardBtn.SetResourceReference(ForegroundProperty, keyboard ? "PrimaryBrush" : "MutedTextBrush");
+            KsViewListBtn.SetResourceReference(ForegroundProperty,     keyboard ? "UnpickedWordBrush" : "PickedWordBrush");
+            KsViewKeyboardBtn.SetResourceReference(ForegroundProperty, keyboard ? "PickedWordBrush" : "UnpickedWordBrush");
+            KsViewListBtn.Tag = keyboard ? null : "on";
+            KsViewKeyboardBtn.Tag = keyboard ? "on" : null;
 
             if (keyboard)
             {
@@ -214,10 +217,10 @@ namespace KillerShell.Shell
                     BorderThickness = new Thickness(1),
                     Cursor = Cursors.Hand,
                     FocusVisualStyle = null,
-                    Template = BareButtonTemplate(),   // no stock WPF hover chrome
+                    Template = LayerButtonTemplate(),   // no stock WPF hover chrome
                 };
                 b.SetResourceReference(BackgroundProperty, "PaneBrush");
-                b.SetResourceReference(ForegroundProperty, "MutedTextBrush");
+                b.SetResourceReference(ForegroundProperty, "UnpickedWordBrush");
                 b.SetResourceReference(BorderBrushProperty, "CardBorderBrush");
                 var l = layer;
                 b.Click += (_, _2) => SetKbLayer(l);
@@ -379,11 +382,14 @@ namespace KillerShell.Shell
             host.Children.Add(_kbDetail);
         }
 
-        /// <summary>A Border + ContentPresenter, so a layer button carries no stock WPF chrome
-        /// and its local Foreground / BorderBrush actually show.</summary>
-        private static ControlTemplate BareButtonTemplate()
+        /// <summary>A layer button's face: a quiet cut piece, in the selection's color while its layer shows (Tag "on"). 98SE and
+        /// a contrast theme show the button's own Background and BorderBrush.</summary>
+        private static ControlTemplate LayerButtonTemplate()
         {
-            var b = new FrameworkElementFactory(typeof(Border));
+            const string face = "Face";
+            var b = new FrameworkElementFactory(typeof(Controls.CutFace), face);
+            b.SetValue(Controls.CutFace.NoLineProperty, true);
+            b.SetResourceReference(Controls.CutFace.CutFillProperty, "QuietFaceBrush");
             b.SetBinding(Border.BackgroundProperty,      new Binding("Background")      { RelativeSource = RelativeSource.TemplatedParent });
             b.SetBinding(Border.BorderBrushProperty,     new Binding("BorderBrush")     { RelativeSource = RelativeSource.TemplatedParent });
             b.SetBinding(Border.BorderThicknessProperty, new Binding("BorderThickness") { RelativeSource = RelativeSource.TemplatedParent });
@@ -396,7 +402,19 @@ namespace KillerShell.Shell
             cp.SetValue(ContentPresenter.VerticalAlignmentProperty, VerticalAlignment.Center);
             b.AppendChild(cp);
 
-            return new ControlTemplate(typeof(Button)) { VisualTree = b };
+            var template = new ControlTemplate(typeof(Button)) { VisualTree = b };
+            When(IsMouseOverProperty, true, "QuietHoverFaceBrush", true);
+            When(TagProperty, "on", "SelectionBg", true);
+            When(ButtonBase.IsPressedProperty, true, null, false);
+            return template;
+
+            void When(DependencyProperty property, object value, string? fill, bool lifted)
+            {
+                var trigger = new Trigger { Property = property, Value = value };
+                if (fill is not null) trigger.Setters.Add(new Setter(Controls.CutFace.CutFillProperty, new DynamicResourceExtension(fill), face));
+                trigger.Setters.Add(new Setter(Controls.CutFace.LiftedProperty, lifted, face));
+                template.Triggers.Add(trigger);
+            }
         }
 
         /// <summary>A key of the board. A plain Border never reaches a screen reader.</summary>
@@ -540,8 +558,9 @@ namespace KillerShell.Shell
 
             foreach (var kv in _kbLayerBtns)   // no KeyValuePair deconstruction on net48
             {
-                kv.Value.SetResourceReference(ForegroundProperty,  kv.Key == layer ? "PrimaryBrush" : "MutedTextBrush");
+                kv.Value.SetResourceReference(ForegroundProperty,  kv.Key == layer ? "PickedWordBrush" : "UnpickedWordBrush");
                 kv.Value.SetResourceReference(BorderBrushProperty, kv.Key == layer ? "PrimaryBrush" : "CardBorderBrush");
+                kv.Value.Tag = kv.Key == layer ? "on" : null;
             }
 
             // Layer changed while a key is hovered (holding Ctrl / Shift / Alt): restart that

@@ -83,10 +83,10 @@ namespace KillerShell.Controls
 
         private void Line(DrawingContext dc, Brush? ink, double filled)
         {
-            double width = RenderSize.Width, height = RenderSize.Height, round = height / 2;
+            double width = RenderSize.Width, height = RenderSize.Height;
             // The part still to come is a tint of the text's color, so it shows on a card and on the window alike.
             dc.PushOpacity(0.3);
-            dc.DrawRoundedRectangle(Named("DimTextBrush"), null, new Rect(0, 0, width, height), round, round);
+            dc.DrawRectangle(Named("DimTextBrush"), null, new Rect(0, 0, width, height));
             dc.Pop();
             double from = 0, to = filled;
             if (IsBusy)
@@ -95,8 +95,8 @@ namespace KillerShell.Controls
                 to = Math.Min(1, from + Piece);
                 from = Math.Max(0, from);
             }
-            // A start that can be seen is at least round.
-            if (to > from) dc.DrawRoundedRectangle(ink, null, new Rect(from * width, 0, Math.Max(height, (to - from) * width), height), round, round);
+            // A start that can be seen is at least as wide as it is high.
+            if (to > from) dc.DrawRectangle(ink, null, new Rect(from * width, 0, Math.Max(height, (to - from) * width), height));
         }
 
         private void Blocks(DrawingContext dc, Brush? ink, double filled)

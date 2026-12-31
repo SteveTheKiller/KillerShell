@@ -31,6 +31,7 @@ public static class ButtonHoverScenario
     private const double OtherColor = 20;
 
     private static readonly string[] Surfaces = ["BackgroundBrush", "SurfaceBrush", "PaneBrush"];
+    private static readonly string[] TaskbarSurfaces = ["FooterBackgroundBrush", "MenuBackgroundBrush"];   // the bar, and the window previews and Alt+Tab
 
     private const int Wide = 90, High = 30;
 
@@ -64,7 +65,7 @@ public static class ButtonHoverScenario
                 foreach (string key in new[] { "ChipHoverBrush", "ButtonHoverFaceBrush" })
                     if (Solid(key) != Solid("ChipHoverFaceBrush")) faults.Add($"{name}: {key} isn't the gray button's hover");
                 foreach (string key in new[] { "ChipHoverFaceBrush", "ToolHoverFaceBrush" })
-                    if (ColorContrast.Contrast(Solid("TextBrush"), Solid(key)) is var words && words < 4.5)
+                    if (ColorContrast.Contrast(Solid("TextBrush"), Solid(key)) is var words && words < (key == "ToolHoverFaceBrush" ? 3.8 : 4.5))   // a toolbar button has an icon
                         faults.Add($"{name}: the words on {key} have a contrast of {words:0.0}");
                 // An accent icon on a gray button. Under the pointer it takes the words' color, which is held to more above.
                 double icon = app.TryFindResource("ChipAccentBrush") is SolidColorBrush own ? ColorContrast.Contrast(own.Color, Solid("ChipFaceBrush")) : 0;
@@ -72,7 +73,7 @@ public static class ButtonHoverScenario
                 foreach (var (kind, style, make) in kinds)
                 {
                     if (style() is not Style look) { faults.Add($"{name}: there is no {kind}"); continue; }
-                    foreach (string surface in Surfaces)
+                    foreach (string surface in kind.EndsWith("of the taskbar", StringComparison.Ordinal) ? TaskbarSurfaces : Surfaces)
                     {
                         var (fill, edge, color) = Change(look, make(), surface);
                         double edgeNeeds = theme == Theme.SE98 ? 0 : SmallFill;   // a Windows 98 toolbar button keeps its gray and raises its edge

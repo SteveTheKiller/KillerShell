@@ -87,34 +87,9 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         </StackPanel>
-                        <Button Content="&#x2715;" Click="Cancel_Click" HorizontalAlignment="Right"
+                        <Button Content="&#x2715;" Click="Cancel_Click" Style="{StaticResource DialogCloseButton}"
                                 ToolTip="{DynamicResource Str_Sys_Close}"
-                                AutomationProperties.Name="{DynamicResource Str_Sys_Close}"
-                                Width="28" FontSize="11" Background="Transparent" BorderThickness="0" Cursor="Hand">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border x:Name="bg" Background="Transparent" CornerRadius="3">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsPressed" Value="True">
-                                                        <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                        <Setter TargetName="bg" Property="Background" Value="#33C42B1C"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </Button.Style>
-                        </Button>
+                                AutomationProperties.Name="{DynamicResource Str_Sys_Close}"/>
                     </Grid>
                     </Grid>
                 </Border>

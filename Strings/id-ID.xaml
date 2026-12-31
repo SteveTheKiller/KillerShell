@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">perkecil satu tingkat (Penganalisis Penyimpanan)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">kembali ke akar pemindaian (Penganalisis Penyimpanan)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">kirim item terpilih ke Recycle Bin (Penganalisis Penyimpanan)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Kecil</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Sedang</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Besar</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">ukuran ikon bilah sisi</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom seluruh aplikasi (0 mengatur ulang)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">pindahkan jendela</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">ubah ukuran jendela dari tepi atau sudut terdekat</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Pindai ulang</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Warnai menurut jenis file</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Warnai menurut folder teratas</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Data</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Sistem</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arsip</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kode</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Lainnya</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Kedalaman</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Semua</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Berapa tingkat folder yang mendapat persegi sendiri; lebih rendah meratakan peta ke folder besar saja</sys:String>

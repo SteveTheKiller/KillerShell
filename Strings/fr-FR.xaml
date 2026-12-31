@@ -1456,6 +1456,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">reculer d'un niveau (Analyseur de stockage)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">revenir à la racine de l'analyse (Analyseur de stockage)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">envoyer l'élément sélectionné à la Corbeille (Analyseur de stockage)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Petite</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Moyenne</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Grande</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">taille des icônes du panneau latéral</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoomer toute l'application (0 la réinitialise)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">déplacer la fenêtre</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">redimensionner la fenêtre depuis le bord ou le coin le plus proche</sys:String>
@@ -1509,6 +1513,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Analyser à nouveau</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Couleur par type de fichier</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Couleur par dossier racine</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Données</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Système</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Archives</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Code</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Autres</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Profondeur</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Tout</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Nombre de niveaux de dossiers ayant leur propre rectangle - une valeur basse limite la carte aux gros dossiers</sys:String>

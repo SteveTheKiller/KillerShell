@@ -204,6 +204,8 @@ namespace KillerShell.Shell
             new(KsScope.Global, "View",   "Alt+Shift+Left / Right", "Str_Ks_TreeSide", KbLayer.AltShift, "Left", "Right"),
             new(KsScope.Global, "View",   "Alt+H",          "Str_Ks_TreeHidden",   KbLayer.Alt, "H"),
             new(KsScope.Global, "View",   "Ctrl+Shift +/- / 0", "Str_Ks_AppSize",  KbLayer.CtrlShift, "Equals", "Minus", "D0"),
+            // RailSizes.Keys, written out for the site's list, which is made from this text.
+            new(KsScope.Global, "View",   "Alt+Shift+Plus / Minus / 0", "Str_KS_RailSize", KbLayer.AltShift, "Equals", "Minus", "D0"),
             // Mouse gestures every window takes (Controls/AltDrag.cs). No keycap: Alt only holds
             // the gesture open, so lighting it on the board would claim a key press that binds
             // nothing by itself.

@@ -34,7 +34,7 @@ namespace KillerShell.Tests
             var xaml = XDocument.Load(Path.Combine(Root(), "Controls", "Controls.xaml"));
             XNamespace x = "http://schemas.microsoft.com/winfx/2006/xaml";
             XElement style = xaml.Descendants().Single(e => e.Name.LocalName == "Style" && (string?)e.Attribute(x + "Key") == "ThemeCheck");
-            string? fill = style.Descendants().Single(e => e.Name.LocalName == "Border" && (string?)e.Attribute(x + "Name") == "bd")
+            string? fill = style.Descendants().Single(e => e.Name.LocalName == "CutFace" && (string?)e.Attribute(x + "Name") == "bd")
                 .Attribute("Margin")?.Value;
             XElement focus = style.Elements().Single(e => e.Name.LocalName == "Setter" && (string?)e.Attribute("Property") == "FocusVisualStyle");
             XElement ring = focus.Descendants().Single(e => e.Name.LocalName == "FocusRing");

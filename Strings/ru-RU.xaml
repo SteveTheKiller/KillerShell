@@ -1350,6 +1350,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">уменьшить на один уровень (Анализатор хранилища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">вернуться к корню сканирования (Анализатор хранилища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">отправить выбранный элемент в корзину (Анализатор хранилища)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Мелкие</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Средние</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Крупные</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">размер значков боковой панели</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">масштаб всего приложения (0 сбрасывает)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">переместить окно</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">изменить размер окна от ближайшего края или угла</sys:String>
@@ -1403,6 +1407,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Сканировать заново</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Окраска по типу файла</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Окраска по верхней папке</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Данные</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Система</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Архивы</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Код</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Другое</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Глубина</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Вся</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Сколько уровней папок получают свои прямоугольники - меньше значит карта сглаживается до крупных папок</sys:String>

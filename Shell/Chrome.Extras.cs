@@ -147,7 +147,6 @@ namespace KillerShell.Shell
 
         private const int DWMWA_WINDOW_CORNER_PREFERENCE = 33;
         private const int DWMWCP_DONOTROUND = 1;
-        private const int DWMWCP_ROUND      = 2;
         private const int DWMWA_BORDER_COLOR = 34;
 
         /// <summary>Tints the Win11 DWM frame border to the theme's PaneBorderBrush, so the
@@ -188,21 +187,17 @@ namespace KillerShell.Shell
             Application.Current?.TryFindResource("UseDialogCaption") is bool f && f;
 
         /// <summary>
-        /// Sets the DWM rounded-corner preference for <paramref name="w"/>. Static and taking an
-        /// explicit Window, like ApplyThemeBorder above, so every other themed popup window in
-        /// the family (FileDialog, FolderPickerDialog, ...) can call it too rather than only
-        /// MainWindow ever getting rounded corners - and, on Windows 11, the standard window
-        /// drop shadow along with it: a chromeless (WindowStyle="None") popup with no corner
-        /// preference set renders with NEITHER a rounded frame NOR a shadow.
+        /// Squares a window's corners. <paramref name="rounded"/> says only whether the window floats: every corner is
+        /// square, as with the kit's DwmChrome. Static and taking an explicit Window, like ApplyThemeBorder above, so
+        /// the picker and the details windows can call it too.
         /// </summary>
         internal static void ApplyWindowCorners(Window w, bool rounded)
         {
-            if (FlatChrome) rounded = false;
             try
             {
                 var hwnd = new WindowInteropHelper(w).Handle;
                 if (hwnd == IntPtr.Zero) return;
-                int pref = rounded ? DWMWCP_ROUND : DWMWCP_DONOTROUND;
+                int pref = DWMWCP_DONOTROUND;   // every window has square corners
                 _ = DwmSetWindowAttribute(hwnd, DWMWA_WINDOW_CORNER_PREFERENCE, ref pref, sizeof(int));
             }
             catch { /* pre-Win11: no rounded-corner API */ }

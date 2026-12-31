@@ -1382,6 +1382,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">віддалити на один рівень (Аналізатор сховища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">назад до кореня сканування (Аналізатор сховища)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">перемістити вибраний елемент до Кошика (Аналізатор сховища)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Малі</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Середні</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Великі</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">розмір піктограм бічної панелі</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">масштаб усього застосунку (0 скидає)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">перемістити вікно</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">змінити розмір вікна від найближчого краю чи кута</sys:String>
@@ -1435,6 +1439,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Сканувати знову</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Колір за типом файлу</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Колір за папкою верхнього рівня</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Дані</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Система</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Архіви</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Код</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Інше</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Глибина</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Усі</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Скільки рівнів папок отримують власні прямокутники - менше значення спрощує карту до великих папок</sys:String>

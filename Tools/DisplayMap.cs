@@ -123,17 +123,17 @@ namespace KillerShell.Tools
             };
         }
 
-        internal sealed class Box : Border
+        internal sealed class Box : Controls.CutFace
         {
             private readonly TextBlock _number = new() { FontSize = 20, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
 
             internal Box(string id)
             {
                 Id = id;
+                Apart = true;   // screens stand edge to edge
                 Focusable = true;
                 Cursor = Cursors.SizeAll;
                 BorderThickness = new Thickness(1);
-                CornerRadius = new CornerRadius(ThemeManager.Radius("ControlCornerRadius", 4));
                 Child = _number;
                 SetResourceReference(FocusVisualStyleProperty, SystemParameters.FocusVisualStyleKey);
                 AutomationProperties.SetAutomationId(this, "Monitor:" + id);

@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">ایک سطح زوم آؤٹ کریں (اسٹوریج اینالائزر)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">اسکین کے بنیادی مقام پر واپس جائیں (اسٹوریج اینالائزر)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">منتخب آئٹم کو ریسائیکل بن میں بھیجیں (اسٹوریج اینالائزر)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">چھوٹا</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">درمیانہ</sys:String>
+    <sys:String x:Key="Str_Rail_Large">بڑا</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">سائیڈ بار کے آئیکنز کا سائز</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">پوری ایپ کو زوم کریں (0 سے ری سیٹ ہوتا ہے)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">ونڈو منتقل کریں</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">قریب ترین کنارے یا کونے سے ونڈو کا سائز بدلیں</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">دوبارہ اسکین کریں</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">فائل کی قسم کے لحاظ سے رنگ</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">اوپری فولڈر کے لحاظ سے رنگ</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">ڈیٹا</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">سسٹم</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">آرکائیوز</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">کوڈ</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">دیگر</sys:String>
     <sys:String x:Key="Str_Storage_Depth">گہرائی</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">سب</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">فولڈر کی کتنی سطحوں کو اپنے الگ مستطیل ملتے ہیں، کم کرنے سے نقشہ بڑے فولڈرز تک سمٹ جاتا ہے</sys:String>

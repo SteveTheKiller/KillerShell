@@ -1344,6 +1344,10 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Ks_StorageZoomOut">thu nhỏ ra một cấp (Trình phân tích lưu trữ)</sys:String>
   <sys:String x:Key="Str_Ks_StorageHome">trở về thư mục gốc quét (Trình phân tích lưu trữ)</sys:String>
   <sys:String x:Key="Str_Ks_StorageRecycle">chuyển mục đã chọn vào Thùng rác (Trình phân tích lưu trữ)</sys:String>
+  <sys:String x:Key="Str_Rail_Small">Nhỏ</sys:String>
+  <sys:String x:Key="Str_Rail_Medium">Vừa</sys:String>
+  <sys:String x:Key="Str_Rail_Large">Lớn</sys:String>
+  <sys:String x:Key="Str_KS_RailSize">kích thước biểu tượng trên thanh bên</sys:String>
   <sys:String x:Key="Str_Ks_AppSize">thu phóng toàn bộ ứng dụng (0 để đặt lại)</sys:String>
   <sys:String x:Key="Str_Ks_AltDragMove">di chuyển cửa sổ</sys:String>
   <sys:String x:Key="Str_Ks_AltDragResize">đổi kích thước cửa sổ từ cạnh hoặc góc gần nhất</sys:String>
@@ -1397,6 +1401,11 @@ Các cài đặt của bạn sẽ không bị xóa.</sys:String>
   <sys:String x:Key="Str_Storage_Rescan">Quét lại</sys:String>
   <sys:String x:Key="Str_Storage_ColorByType">Tô màu theo loại tệp</sys:String>
   <sys:String x:Key="Str_Storage_ColorByFolder">Tô màu theo thư mục cấp cao nhất</sys:String>
+  <sys:String x:Key="Str_Storage_KindData">Dữ liệu</sys:String>
+  <sys:String x:Key="Str_Storage_KindSystem">Hệ thống</sys:String>
+  <sys:String x:Key="Str_Storage_KindArchives">Tệp nén</sys:String>
+  <sys:String x:Key="Str_Storage_KindCode">Mã nguồn</sys:String>
+  <sys:String x:Key="Str_Storage_KindOther">Khác</sys:String>
   <sys:String x:Key="Str_Storage_Depth">Độ sâu</sys:String>
   <sys:String x:Key="Str_Storage_DepthAll">Tất cả</sys:String>
   <sys:String x:Key="Str_Storage_DepthTip">Số cấp thư mục được hiển thị bằng các hình chữ nhật riêng, giá trị thấp hơn sẽ đơn giản hóa bản đồ để chỉ hiện các thư mục lớn</sys:String>

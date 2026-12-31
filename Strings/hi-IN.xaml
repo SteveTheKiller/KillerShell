@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">एक स्तर ज़ूम आउट करें (संग्रहण विश्लेषक)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">स्कैन के मूल पर वापस जाएँ (संग्रहण विश्लेषक)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">चुने हुए आइटम को रीसायकल बिन में भेजें (संग्रहण विश्लेषक)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">छोटा</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">मध्यम</sys:String>
+    <sys:String x:Key="Str_Rail_Large">बड़ा</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">साइडबार के आइकन का आकार</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">पूरे ऐप को ज़ूम करें (0 से रीसेट होता है)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">विंडो ले जाएँ</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">सबसे नज़दीकी किनारे या कोने से विंडो का आकार बदलें</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">फिर से स्कैन करें</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">फ़ाइल प्रकार के अनुसार रंग</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">शीर्ष फ़ोल्डर के अनुसार रंग</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">डेटा</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">सिस्टम</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">आर्काइव</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">कोड</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">अन्य</sys:String>
     <sys:String x:Key="Str_Storage_Depth">गहराई</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">सभी</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">कितने फ़ोल्डर स्तरों को अपने आयत मिलें: कम करने पर नक्शा बड़े फ़ोल्डरों तक सिमट जाता है</sys:String>

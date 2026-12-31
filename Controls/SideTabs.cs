@@ -162,16 +162,16 @@ namespace KillerShell.Controls
                 Text = ((char)page.Icon).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 14,
                 Margin = new Thickness(0, 2, 8, 0), VerticalAlignment = VerticalAlignment.Center,
             };
-            // The open tab's name stands on a marker stroke where the theme has ink.
-            var name = new Grid { VerticalAlignment = VerticalAlignment.Center };
-            name.Children.Add(new KillerFamily.Theming.MarkerBack { Words = page.Name, Margin = new Thickness(-7, -3, -8, -3) });
-            name.Children.Add(new TextBlock { Text = page.Name });
             var title = new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(12, 0, 16, 2), HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
             title.Children.Add(icon);
-            title.Children.Add(name);
+            title.Children.Add(new TextBlock { Text = page.Name, VerticalAlignment = VerticalAlignment.Center });
+            // The open tab is filled with a marker stroke, and the icon and the name stand on it. 98SE has none.
+            var whole = new Grid();
+            whole.Children.Add(new KillerFamily.Theming.MarkerBack { Words = page.Name, Fills = true });
+            whole.Children.Add(title);
 
             // The top tab's height and its 12 px title, as in KillerShell's Settings.
-            var tab = new RadioButton { GroupName = _group, Content = title, Height = 26, FontSize = 12, Cursor = Cursors.Hand, Template = Template() };
+            var tab = new RadioButton { GroupName = _group, Content = whole, Height = 26, FontSize = 12, Cursor = Cursors.Hand, Template = Template() };
 #if NET48 || WINDOWS
             tab.FocusVisualStyle = null;   // the name takes the accent color instead
 #endif
@@ -179,6 +179,8 @@ namespace KillerShell.Controls
             AutomationProperties.SetName(tab, page.Name);
             tab.GotKeyboardFocus += (_, _) => Ink(tab, true);
             tab.LostKeyboardFocus += (_, _) => Ink(tab, false);
+            tab.MouseEnter += (_, _) => Ink(tab, tab.IsKeyboardFocused);
+            tab.MouseLeave += (_, _) => Ink(tab, tab.IsKeyboardFocused);
             return tab;
         }
 
@@ -212,9 +214,18 @@ namespace KillerShell.Controls
 
         private bool Raised => GetValue(RetroProperty) is Visibility.Visible;
 
-        // A closed tab's name is quiet, but Windows 98 wrote them all in black, and a contrast theme has no quiet color.
-        private void Ink(RadioButton tab, bool keyed) => tab.SetResourceReference(Control.ForegroundProperty,
-            keyed ? "PrimaryBrush" : Raised || _tabs.IndexOf(tab) == _open ||KillerFamily.Accessibility.HighContrastResources.GetIsActive(tab) ? "TextBrush" : "MutedTextBrush");
+        // A closed tab's name is quiet until the pointer is on it, but Windows 98 wrote them all in black, and a contrast theme
+        // has no quiet color. The open one's is made for the stroke under it, where the accent color couldn't be read, so with
+        // the keyboard on it that one has the focus ring.
+        private void Ink(RadioButton tab, bool keyed)
+        {
+            bool open = _tabs.IndexOf(tab) == _open, paper = tab.TryFindResource("CutPaper") is true;
+#if NET48 || WINDOWS
+            if (open && paper) tab.ClearValue(FocusVisualStyleProperty); else tab.FocusVisualStyle = null;
+#endif
+            tab.SetResourceReference(Control.ForegroundProperty, open && paper ? "TabMarkerTextBrush" : keyed ? "PrimaryBrush"
+                : Raised || open || tab.IsMouseOver || KillerFamily.Accessibility.HighContrastResources.GetIsActive(tab) ? "TextBrush" : "MutedTextBrush");
+        }
 
         private void Refresh()
         {
@@ -224,7 +235,7 @@ namespace KillerShell.Controls
                 bool open = i == _open;
                 Ink(_tabs[i], _tabs[i].IsKeyboardFocused);
                 _contents.Children[i].Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-                ((Grid)((StackPanel)_tabs[i].Content!).Children[1]).Children[0].Visibility = open ? Visibility.Visible : Visibility.Collapsed;
+                ((Grid)_tabs[i].Content!).Children[0].Visibility =open ? Visibility.Visible : Visibility.Collapsed;
             }
             if (_tabs.Count > 0) SideTabFace.Mark(_tabs.Cast<UIElement>().ToList(), _tabs[_open], atTop: true);
 

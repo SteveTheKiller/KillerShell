@@ -48,6 +48,6 @@ public static class TabCloseMotionScenario
         }
         finally { Anim.Enabled = enabled; }
 
-        void Close(SearchTab tab) => typeof(MainWindow).GetMethod("CloseTab", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(it.Window, new object[] { tab });
+        void Close(SearchTab tab) => typeof(MainWindow).GetMethod("CloseTab", BindingFlags.Instance | BindingFlags.NonPublic)!.Invoke(it.Window, new object[] { tab, false });
     }
 }

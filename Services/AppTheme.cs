@@ -69,15 +69,42 @@ namespace KillerShell.Services
             // The admin tools' bar, its table header band and the active tab over them: the file browser's menu
             // tier. 98SE keeps its window-face bars, as its folder bars do (Tiling.cs focus ring).
             ThemeManager.Mirror(d, "ToolBarBrush", theme == Theme.SE98 ? "PaneBrush" : "MenuBackgroundBrush");
+            // The search panel's mode buttons (AppStyles.xaml ModeButton): the outline button's words, and in 98SE the
+            // accent they have there.
+            bool cut = d["CutPaper"] is true;
+            ThemeManager.Mirror(d, "ModeButtonTextBrush", cut ? "OutlineTextBrush" : "PrimaryBrush");
+            ThemeManager.Mirror(d, "ModeButtonHoverTextBrush", cut ? "OutlineHoverTextBrush" : "OnPrimaryBrush");
+            // The shortcuts card's two views and the layers of its keyboard: cut pieces, the picked one in the selection's
+            // color. 98SE has bare words with a slash between them, and the picked word in the accent.
+            ThemeManager.Mirror(d, "PickedWordBrush", cut ? "SelectionFg" : "PrimaryBrush");
+            ThemeManager.Mirror(d, "UnpickedWordBrush", cut ? "QuietTextBrush" : "MutedTextBrush");
+            d["WordTogglePadding"] = cut ? new Thickness(8, 3, 8, 3) : new Thickness(0);
+            d["WordToggleGap"] = new Thickness(cut ? 4 : 0, 0, 0, 0);
+            d["WordToggleSlashVisibility"] = cut ? Visibility.Collapsed : Visibility.Visible;
+            // The open tab is filled with a marker stroke, and its X and its one-color icon have the name's color there. A closed
+            // tab's name is quiet until the pointer is on it. 98SE has no stroke and keeps its gray.
+            ThemeManager.Mirror(d, "TabMarkBrush", cut ? "TabMarkerTextBrush" : "MutedTextBrush");
+            ThemeManager.Mirror(d, "TabHoverNameBrush", cut ? "TextBrush" : "MutedTextBrush");
+            if (cut) d["TabCloseMargin"] = new Thickness(4, -4, 1, 0);   // the X stands on the stroke, clear of its ragged end
+            // The X of the details windows: red where buttons are cut, the caption's color in 98SE.
+            ThemeManager.Mirror(d, "DetailsCloseBrush", cut ? "CloseMarkBrush" : "ChromeTextBrush");
+            // The sidebar's drag line (MainWindow.xaml TreeResizeGrip) fades out at its ends in 98SE only.
+            if (!cut)
+            {
+                var fade = new LinearGradientBrush { StartPoint = new Point(0, 0), EndPoint = new Point(0, 1) };
+                fade.GradientStops.Add(new GradientStop(Colors.Transparent, 0));
+                fade.GradientStops.Add(new GradientStop(Colors.Black, 0.045));
+                fade.GradientStops.Add(new GradientStop(Colors.Black, 0.955));
+                fade.GradientStops.Add(new GradientStop(Colors.Transparent, 1));
+                fade.Freeze();
+                d["TreeGripFade"] = fade;
+            }
             // The active tab's top corners (FilePane.xaml tabBd). A theme that outlines its tabs the retro way
             // (98SE) has a square bevel, so the face is square too: a rounded face left its corner pixels open and
             // the neighbouring tab's black outline showed through as a dot. Every other theme takes KillerPDF's 8px,
             // which the foot's curve turns over into the pane (TabSurfaceBorder.DrawFlare).
             ThemeManager.SetIfAbsent(d, "TabActiveCornerRadius", d["RetroActiveTabOutlineVisibility"] is Visibility.Visible
                 ? new CornerRadius(0) : new CornerRadius(8, 8, 0, 0));
-            // The settings windows' side tabs: the same corner, on the left where they stand out from the page.
-            ThemeManager.SetIfAbsent(d, "SideTabCornerRadius", d["TabCornerRadius"] is CornerRadius tab
-                ? new CornerRadius(tab.TopLeft, 0, 0, tab.TopLeft) : new CornerRadius(8, 0, 0, 8));
             // The search panel's rows (MainWindow.xaml SearchPanel). 98SE stands its fields, dropdowns and square
             // buttons at the Win98 field height and its push buttons at the dialog button height; 32 elsewhere.
             ThemeManager.SetIfAbsent(d, "SearchFieldHeight", flat && d["CompactInputMinHeight"] is double field ? field : 32.0);
@@ -88,6 +115,7 @@ namespace KillerShell.Services
             // The Fonts card, which pads its own sides: 8px top and bottom by the dialog rule
             // (8 sides, 4 between side-by-side pieces), and 12px more at the top clears the caption band.
             d["OverlayCardContentMargin"] = flat ? new Thickness(0, 20, 0, 20) : new Thickness(0, 8, 0, 20);
+            Desktop.BarColors.Complete(d);
         }
     }
 }

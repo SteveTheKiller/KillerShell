@@ -1356,6 +1356,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">één niveau uitzoomen (Opslaganalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">terug naar de hoofdmap van de scan (Opslaganalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">geselecteerd item naar de Prullenbak (Opslaganalyse)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Klein</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Middelgroot</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Groot</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">grootte van de pictogrammen in de zijbalk</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">de hele app zoomen (0 herstelt)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">venster verplaatsen</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">formaat van venster wijzigen vanaf de dichtstbijzijnde rand of hoek</sys:String>
@@ -1409,6 +1413,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Opnieuw scannen</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Kleuren op bestandstype</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Kleuren op bovenste map</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Gegevens</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Systeem</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Archieven</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Code</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Overig</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Diepte</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Alles</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Hoeveel mapniveaus eigen rechthoeken krijgen - lager vlakt de kaart af tot de grote mappen</sys:String>

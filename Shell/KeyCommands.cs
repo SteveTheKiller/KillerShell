@@ -134,6 +134,8 @@ namespace KillerShell.Shell
                 }
             }
 
+            if (RailSizes.HandleKey(e)) return true;   // Alt+Shift+Plus, Minus and 0
+
             if (alt && !ctrl && !shift)
             {
                 switch (key)

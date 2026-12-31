@@ -161,10 +161,9 @@ public sealed class TabLayoutTests
         string source = File.ReadAllText(Path.Combine(root, "Services", "ThemeManager.cs"));
 
         Assert.Contains("SetIfAbsent(\"TabBarMargin\", new Thickness(0, 0, 4, 0));", source, StringComparison.Ordinal);
-        // KillerPDF's tab shape: a 1px outline instead of a 3px stripe across the top, with the padding taking up the
-        // other two pixels so the title never shifts on activation.
+        // A 1px outline around the open tab, and inside it the same room above the marker stroke as below it.
         Assert.Contains("combined[\"TabStripeThickness\"] = flat ? new Thickness(0) : new Thickness(1, 1, 1, 0);", source, StringComparison.Ordinal);
-        Assert.Contains(": new Thickness(1, 2, 4, 3);", source, StringComparison.Ordinal);
+        Assert.Contains(": new Thickness(1, 5, 4, 5);", source, StringComparison.Ordinal);
     }
 
     [Fact]

@@ -29,7 +29,7 @@ namespace KillerShell.Shell
     {
         private const double ToolSearchBoxWidth = 320, ToolSearchNarrowest = 150;
 
-        private readonly List<(Border Row, Border Grain, TextBlock Name, TextBlock Keys, ToolSearchEntry Entry)> _toolSearchRows = [];
+        private readonly List<(Border Row, TextBlock Name, TextBlock Keys, ToolSearchEntry Entry)> _toolSearchRows = [];
         private List<ToolSearchEntry> _toolSearchEntries = [];
         private int _toolSearchSelected = -1;
         private bool _toolSearchOpen, _toolSearchHidTag;
@@ -398,18 +398,8 @@ namespace KillerShell.Shell
             line.Children.Add(keys);
             line.Children.Add(name);
             line.Margin = new Thickness(8, 5, 8, 5);
-            // The card's grain lies under the rows, so a highlighted row's solid fill carries its own.
-            var grain = new Border { IsHitTestVisible = false, Visibility = Visibility.Collapsed };
-            grain.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
-            grain.SetResourceReference(Border.BackgroundProperty, "GrainTileBrush");
-            grain.SetResourceReference(OpacityProperty, "GrainOpacity");
-            var row = new Border
-            {
-                Background = Brushes.Transparent,
-                Cursor = Cursors.Hand,
-                Child = new Grid { Children = { grain, line } },
-                Tag = entry.Id,
-            };
+            // The kit's cut piece, inside the row, so it covers neither the row above nor the one below.
+            var row = new Controls.CutFace { InRows = true, Background = Brushes.Transparent, Cursor = Cursors.Hand, Child = line, Tag = entry.Id };
             row.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
             row.MouseEnter += (_, _) => SelectToolSearchRow(index, announce: false);
             row.MouseLeftButtonUp += (_, e) =>
@@ -417,7 +407,7 @@ namespace KillerShell.Shell
                 e.Handled = true;
                 RunToolSearchEntry(entry);
             };
-            _toolSearchRows.Add((row, grain, name, keys, entry));
+            _toolSearchRows.Add((row, name, keys, entry));
             return row;
         }
 
@@ -429,16 +419,14 @@ namespace KillerShell.Shell
             index = Math.Max(0, Math.Min(index, _toolSearchRows.Count - 1));
             if (_toolSearchSelected >= 0)
             {
-                var (oldRow, oldGrain, oldName, oldKeys, _) = _toolSearchRows[_toolSearchSelected];
+                var (oldRow, oldName, oldKeys, _) = _toolSearchRows[_toolSearchSelected];
                 oldRow.Background = Brushes.Transparent;
-                oldGrain.Visibility = Visibility.Collapsed;
                 oldName.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
                 oldKeys.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
             }
             _toolSearchSelected = index;
-            var (row, grain, name, keys, entry) = _toolSearchRows[index];
+            var (row, name, keys, entry) = _toolSearchRows[index];
             row.SetResourceReference(Border.BackgroundProperty, "MenuHoverBrush");
-            grain.Visibility = Visibility.Visible;
             name.SetResourceReference(TextBlock.ForegroundProperty, "MenuHoverTextBrush");
             keys.SetResourceReference(TextBlock.ForegroundProperty, "MenuHoverTextBrush");
             row.BringIntoView();

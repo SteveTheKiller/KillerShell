@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">한 단계 축소 (저장 공간 분석기)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">검사 루트로 돌아가기 (저장 공간 분석기)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">선택한 항목을 휴지통으로 보내기 (저장 공간 분석기)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">작게</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">보통</sys:String>
+    <sys:String x:Key="Str_Rail_Large">크게</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">사이드바 아이콘 크기</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">앱 전체 확대/축소 (0은 초기화)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">창 이동</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">가장 가까운 가장자리나 모서리에서 창 크기 조정</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">다시 스캔</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">파일 형식별 색</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">최상위 폴더별 색</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">데이터</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">시스템</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">압축 파일</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">코드</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">기타</sys:String>
     <sys:String x:Key="Str_Storage_Depth">깊이</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">모두</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">자체 사각형으로 표시할 폴더 단계 수 - 낮을수록 지도가 큰 폴더 위주로 단순해집니다</sys:String>

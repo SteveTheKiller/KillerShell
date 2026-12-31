@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">התרחקות ברמה אחת (מנתח האחסון)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">חזרה לשורש הסריקה (מנתח האחסון)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">העברת הפריט שנבחר לסל המחזור (מנתח האחסון)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">קטן</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">בינוני</sys:String>
+    <sys:String x:Key="Str_Rail_Large">גדול</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">גודל הסמלים בסרגל הצד</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">שינוי קנה המידה של כל היישום (0 מאפס)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">הזזת החלון</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">שינוי גודל החלון מהקצה או מהפינה הקרובים ביותר</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">סריקה מחדש</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">צביעה לפי סוג קובץ</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">צביעה לפי תיקיית העל</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">נתונים</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">מערכת</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">ארכיונים</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">קוד</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">אחר</sys:String>
     <sys:String x:Key="Str_Storage_Depth">עומק</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">הכול</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">כמה רמות של תיקיות מקבלות מלבנים משלהן; ערך נמוך יותר משטח את המפה לתיקיות הגדולות</sys:String>

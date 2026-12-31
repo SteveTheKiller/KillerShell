@@ -131,11 +131,7 @@ public static class TabPlacementScenario
                 AssertPlacement(window, bottom: true);
                 Assert.Equal(0, left.ResultsPane.Margin.Top);
                 Assert.True(left.ResultsPane.Margin.Bottom < 0, $"{theme}: the pane must tuck under bottom tabs.");
-                // The pane's corner under the active tab stays square; the other end of the band
-                // takes the active tab's own 8px curve, or none on a flat theme (Tabs.cs TabSideCorners).
-                double soft = theme == Theme.SE98 ? 0 : 8;
-                Assert.Equal(left.Active.IsFirst ? 0 : soft, left.ResultsPane.CornerRadius.BottomLeft);
-                Assert.Equal(left.Active.IsLast ? 0 : soft, left.ResultsPane.CornerRadius.BottomRight);
+                Assert.Equal(new CornerRadius(0), left.ResultsPane.CornerRadius);
                 var selected = MenuBarTabBlendScenario.TabBorder(left, left.Active);
                 Assert.Equal(0, selected.Margin.Top);
                 // 98SE's bevel is square, so its face is too: a rounded face left the corner open to the neighbour's outline.

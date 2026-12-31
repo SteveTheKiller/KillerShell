@@ -85,32 +85,7 @@
                                        FontSize="11" FontWeight="Bold" Foreground="{DynamicResource ChromeTextBrush}"
                                        Visibility="{DynamicResource DialogPlainTitleVisibility}"/>
                         </StackPanel>
-                        <Button Content="&#x2715;" Click="Cancel_Click" HorizontalAlignment="Right"
-                                Width="28" FontSize="11" Background="Transparent" BorderThickness="0" Cursor="Hand">
-                            <Button.Style>
-                                <Style TargetType="Button">
-                                    <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
-                                    <Setter Property="Template">
-                                        <Setter.Value>
-                                            <ControlTemplate TargetType="Button">
-                                                <Border x:Name="bg" Background="Transparent" CornerRadius="3">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                                </Border>
-                                                <ControlTemplate.Triggers>
-                                                    <Trigger Property="IsMouseOver" Value="True">
-                                                        <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                    </Trigger>
-                                                    <Trigger Property="IsPressed" Value="True">
-                                                        <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                        <Setter TargetName="bg" Property="Background" Value="#33C42B1C"/>
-                                                    </Trigger>
-                                                </ControlTemplate.Triggers>
-                                            </ControlTemplate>
-                                        </Setter.Value>
-                                    </Setter>
-                                </Style>
-                            </Button.Style>
-                        </Button>
+                        <Button Content="&#x2715;" Click="Cancel_Click" Style="{StaticResource DialogCloseButton}"/>
                     </Grid>
                     </Grid>
                 </Border>
@@ -135,13 +110,13 @@
                              columns needs no measuring code and resizes for free. -->
                         <Border Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                CornerRadius="3" Height="8">
+                                Height="8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition x:Name="BarFill" Width="0*"/>
                                     <ColumnDefinition x:Name="BarRest" Width="1*"/>
                                 </Grid.ColumnDefinitions>
-                                <Border Grid.Column="0" Background="{DynamicResource AccentFillBrush}" CornerRadius="2"/>
+                                <Border Grid.Column="0" Background="{DynamicResource AccentFillBrush}"/>
                             </Grid>
                         </Border>
 
@@ -160,7 +135,7 @@
                              depends on what you are doing, and a hint here would read as advice. -->
                         <Border Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                CornerRadius="4" Padding="8" Margin="0,0,0,8">
+                                Padding="8" Margin="0,0,0,8">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Str_Fo_Existing}"
                                            Foreground="{DynamicResource DimTextBrush}"
@@ -173,7 +148,7 @@
 
                         <Border Background="{DynamicResource PaneBrush}"
                                 BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1"
-                                CornerRadius="4" Padding="8">
+                                Padding="8">
                             <StackPanel>
                                 <TextBlock Text="{DynamicResource Str_Fo_Incoming}"
                                            Foreground="{DynamicResource DimTextBrush}"

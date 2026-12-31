@@ -1350,6 +1350,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">бір деңгей кішірейту (Жинақтауыш талдағышы)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">қарау түбіріне оралу (Жинақтауыш талдағышы)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">таңдалған элементті себетке жіберу (Жинақтауыш талдағышы)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Кіші</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Орташа</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Үлкен</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">бүйірлік панель белгішелерінің өлшемі</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">бүкіл қолданбаны масштабтау (0 бастапқы өлшемге қайтарады)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">терезені жылжыту</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">терезе өлшемін ең жақын жиектен немесе бұрыштан өзгерту</sys:String>
@@ -1403,6 +1407,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Қайта қарау</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Файл түрі бойынша бояу</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Жоғарғы қалта бойынша бояу</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Деректер</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Жүйе</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Мұрағаттар</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Код</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Басқа</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Тереңдік</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Барлығы</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Қанша қалта деңгейі өз тіктөртбұрышын алады - азырақ болса, карта үлкен қалталарға дейін жалпыланады</sys:String>

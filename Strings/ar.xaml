@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">تصغير مستوى واحد (محلل التخزين)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">العودة إلى جذر الفحص (محلل التخزين)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">نقل العنصر المحدد إلى سلة المحذوفات (محلل التخزين)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">صغير</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">متوسط</sys:String>
+    <sys:String x:Key="Str_Rail_Large">كبير</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">حجم أيقونات الشريط الجانبي</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">تكبير التطبيق بالكامل (0 لإعادة التعيين)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">نقل النافذة</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">تغيير حجم النافذة من أقرب حافة أو زاوية</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">إعادة الفحص</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">التلوين حسب نوع الملف</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">التلوين حسب المجلد الأعلى</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">البيانات</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">النظام</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">الأرشيفات</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">التعليمات البرمجية</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">أخرى</sys:String>
     <sys:String x:Key="Str_Storage_Depth">العمق</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">الكل</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">عدد مستويات المجلدات التي يحصل كل منها على مستطيلاته الخاصة، والقيمة الأقل تسطّح الخريطة إلى المجلدات الكبيرة</sys:String>

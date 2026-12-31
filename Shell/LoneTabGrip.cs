@@ -23,7 +23,6 @@ namespace KillerShell.Shell
         // How close to the edge brings the lip out, and how far from it the pointer may wander before it goes back.
         private const double GripReach = 16;
         private const double GripLeash = 32;
-        private const double GripRadius = 5;
 
         // A pointer on its way across the edge to the bar behind it does not bring the lip out.
         private static readonly TimeSpan GripRest = TimeSpan.FromMilliseconds(60);
@@ -102,9 +101,7 @@ namespace KillerShell.Shell
             if (!HasLoneTabGrip(p)) return;
             var grip = p.LoneTabGrip;
             grip.DataContext = p.Tabs[0];
-            double soft = FlatChrome ? 0 : GripRadius;
             grip.VerticalAlignment = TabsAtBottom ? VerticalAlignment.Bottom : VerticalAlignment.Top;
-            grip.CornerRadius = TabsAtBottom ? new CornerRadius(soft, soft, 0, 0) : new CornerRadius(0, 0, soft, soft);
             grip.BorderThickness = TabsAtBottom ? new Thickness(1, 1, 1, 0) : new Thickness(1, 0, 1, 1);
             grip.Margin = p.ResultsPane.Margin;
             grip.Visibility = Visibility.Visible;

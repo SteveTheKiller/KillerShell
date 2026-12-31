@@ -1355,6 +1355,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">ซูม&#8203;ออก&#8203;หนึ่ง&#8203;ระดับ (ตัว&#8203;วิเคราะห์&#8203;ที่&#8203;เก็บ&#8203;ข้อมูล)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">กลับ&#8203;ไป&#8203;ที่&#8203;จุด&#8203;เริ่ม&#8203;สแกน (ตัว&#8203;วิเคราะห์&#8203;ที่&#8203;เก็บ&#8203;ข้อมูล)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">ส่ง&#8203;รายการ&#8203;ที่&#8203;เลือก&#8203;ไป&#8203;ถัง&#8203;รีไซเคิล (ตัว&#8203;วิเคราะห์&#8203;ที่&#8203;เก็บ&#8203;ข้อมูล)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">เล็ก</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">ปานกลาง</sys:String>
+    <sys:String x:Key="Str_Rail_Large">ใหญ่</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">ขนาด&#8203;ไอคอน&#8203;ใน&#8203;แถบด้านข้าง</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">ซูมทั้งแอป (0 เพื่อรีเซ็ต)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">ย้ายหน้าต่าง</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">ปรับ&#8203;ขนาด&#8203;หน้าต่าง&#8203;จาก&#8203;ขอบ&#8203;หรือ&#8203;มุม&#8203;ที่&#8203;ใกล้&#8203;ที่สุด</sys:String>
@@ -1408,6 +1412,11 @@
     <sys:String x:Key="Str_Storage_Rescan">สแกนใหม่</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">ลงสีตามชนิดไฟล์</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">ลง&#8203;สี&#8203;ตาม&#8203;โฟลเดอร์&#8203;ระดับ&#8203;บน&#8203;สุด</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">ข้อมูล</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">ระบบ</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">ไฟล์บีบอัด</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">โค้ด</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">อื่นๆ</sys:String>
     <sys:String x:Key="Str_Storage_Depth">ความลึก</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">ทั้งหมด</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">จำนวน&#8203;ระดับ&#8203;โฟลเดอร์&#8203;ที่&#8203;มี&#8203;สี่เหลี่ยม&#8203;ของ&#8203;ตัวเอง ค่ายิ่งต่ำ แผนผัง&#8203;ยิ่ง&#8203;แสดง&#8203;เฉพาะ&#8203;โฟลเดอร์&#8203;ใหญ่</sys:String>

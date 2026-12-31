@@ -1382,6 +1382,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">afastar um nível (Analisador de Armazenamento)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">voltar à raiz da verificação (Analisador de Armazenamento)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">enviar o item selecionado para a Lixeira (Analisador de Armazenamento)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Pequeno</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Médio</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Grande</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">tamanho dos ícones da barra lateral</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">ampliar ou reduzir todo o aplicativo (0 restaura)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">mover a janela</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">redimensionar a janela pela borda ou canto mais próximo</sys:String>
@@ -1435,6 +1439,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Verificar novamente</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Colorir por tipo de arquivo</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Colorir por pasta principal</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Dados</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">Sistema</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arquivos compactados</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Código</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Outros</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Profundidade</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Todas</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Quantos níveis de pasta recebem retângulos próprios - valores menores simplificam o mapa para as pastas grandes</sys:String>

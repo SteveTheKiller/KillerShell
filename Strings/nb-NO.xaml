@@ -1382,6 +1382,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">zoom ut ett nivå (Lagringsanalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">tilbake til skannerot (Lagringsanalyse)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">send valgt element til Papirkurven (Lagringsanalyse)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Små</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Middels</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Store</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">størrelse på ikonene i sidepanelet</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zoom hele appen (0 tilbakestiller)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">flytt vinduet</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">endre størrelsen på vinduet fra nærmeste kant eller hjørne</sys:String>
@@ -1435,6 +1439,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Skann på nytt</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Farge etter filtype</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Farge etter toppmappe</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Data</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">System</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arkiver</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kode</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Annet</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Dybde</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Alle</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Hvor mange mappenivåer som får egne rektangler - lavere verdi flater ut kartet til de store mappene</sys:String>

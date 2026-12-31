@@ -83,7 +83,6 @@ namespace KillerShell.Controls
                 tab.BringIntoView(new Rect(0, -SidebarEdgeFade.Reach, tab.ActualWidth, tab.ActualHeight + 2 * SidebarEdgeFade.Reach));
             };
 
-            TabsScroll.ScrollChanged += (_, _) => JoinTop();
             Settings.PageChanged += ShowOpen;
             Settings.ReportStatus = key => Status.SetResourceReference(TextBlock.TextProperty, key);
             Closed += (_, _) => Settings.Shutdown();
@@ -133,18 +132,10 @@ namespace KillerShell.Controls
             if (Settings.Entry == null) Settings.Open(first, unfold: false);
         }
 
-        // The first tab stands at the page's top edge. While it is open there, the page has no corner beside it.
-        private void JoinTop()
-        {
-            bool joined = SettingsTabs.Children[0] is RadioButton { IsChecked: true } && TabsScroll.VerticalOffset < 0.5;
-            SettingsPane.Tag = joined ? "joined" : null;
-        }
-
         private void ShowOpen()
         {
             var tab = _tabs[Settings.Entry!];
             tab.IsChecked = true;
-            JoinTop();
             tab.BringIntoView();
             bool windows = Settings.WindowsPart != null;
             WindowsButton.Visibility = windows ? Visibility.Visible : Visibility.Hidden;

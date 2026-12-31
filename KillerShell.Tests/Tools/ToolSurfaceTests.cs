@@ -169,7 +169,7 @@ public static class ActiveTabSurfaceScenario
             Matches(shell, terminal.ScreenBackground);
             var terminalTitle = MenuBarTabBlendScenario.Descendants<TextBlock>(MenuBarTabBlendScenario.TabBorder(pane, shell))
                 .Single(text => text.Name == "tabLbl");
-            Assert.Same(terminal.ScreenForeground, terminalTitle.Foreground);
+            Assert.Same(Application.Current.FindResource("TabMarkerTextBrush"), terminalTitle.Foreground);   // on the marker stroke, not on the screen's color
             window.SetMenuBar(pane, hidden: false, animate: false, persist: false);
 
             MenuBarTabBlendScenario.SelectTab(pane, folder);

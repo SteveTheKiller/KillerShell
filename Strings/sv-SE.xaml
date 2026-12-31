@@ -1383,6 +1383,10 @@
     <sys:String x:Key="Str_Ks_StorageZoomOut">zooma ut en nivå (Lagringsanalys)</sys:String>
     <sys:String x:Key="Str_Ks_StorageHome">tillbaka till genomsökningsroten (Lagringsanalys)</sys:String>
     <sys:String x:Key="Str_Ks_StorageRecycle">skicka det markerade objektet till Papperskorgen (Lagringsanalys)</sys:String>
+    <sys:String x:Key="Str_Rail_Small">Små</sys:String>
+    <sys:String x:Key="Str_Rail_Medium">Medelstora</sys:String>
+    <sys:String x:Key="Str_Rail_Large">Stora</sys:String>
+    <sys:String x:Key="Str_KS_RailSize">storlek på ikonerna i sidofältet</sys:String>
     <sys:String x:Key="Str_Ks_AppSize">zooma hela appen (0 återställer)</sys:String>
     <sys:String x:Key="Str_Ks_AltDragMove">flytta fönstret</sys:String>
     <sys:String x:Key="Str_Ks_AltDragResize">ändra storlek på fönstret från närmaste kant eller hörn</sys:String>
@@ -1436,6 +1440,11 @@
     <sys:String x:Key="Str_Storage_Rescan">Skanna igen</sys:String>
     <sys:String x:Key="Str_Storage_ColorByType">Färga efter filtyp</sys:String>
     <sys:String x:Key="Str_Storage_ColorByFolder">Färga efter toppmapp</sys:String>
+    <sys:String x:Key="Str_Storage_KindData">Data</sys:String>
+    <sys:String x:Key="Str_Storage_KindSystem">System</sys:String>
+    <sys:String x:Key="Str_Storage_KindArchives">Arkiv</sys:String>
+    <sys:String x:Key="Str_Storage_KindCode">Kod</sys:String>
+    <sys:String x:Key="Str_Storage_KindOther">Övrigt</sys:String>
     <sys:String x:Key="Str_Storage_Depth">Djup</sys:String>
     <sys:String x:Key="Str_Storage_DepthAll">Alla</sys:String>
     <sys:String x:Key="Str_Storage_DepthTip">Hur många mappnivåer som får egna rektanglar - lägre värde plattar ut kartan till de stora mapparna</sys:String>

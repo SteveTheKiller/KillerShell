@@ -14,19 +14,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Renaming a file to a name that's taken asks whether to replace the other file.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
 - A window that opens maximized shows the Restore button right away.
-- In Performance, the memory, processor and graphics figures go back beside the name once their card is wide enough.
+- Performance itself uses far less of the processor while it's open, and its figures go back beside the name once their card is wide enough.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
 - Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
 
 ### Changed
-- The icons beside the folder tree are larger, sharper and easier to press, and a click in the free space above them opens or closes the tree.
+- The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
+- The icons beside the folder tree are larger, sharper and easier to press, and a click in the free space above them opens or closes the tree. Right-click there for three sizes.
 - The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list.
 - Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and Ctrl+Shift+T reopens a closed tab.
 - Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
-- In Trash Polka, headings stand on a highlighter stroke in a bold color, which makes them easy to read over the artwork.
+- Buttons, tabs and menus look cut from paper by hand, with square corners, and headings and the open tab stand on a marker stroke. 98SE looks as it did.
 - The preview pane has that name everywhere.
 - F3 with nothing selected searches the open folder.
 

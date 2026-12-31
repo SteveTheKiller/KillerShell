@@ -95,39 +95,14 @@
                                 Width="26" Height="26" Padding="0" Style="{StaticResource SurfaceButton}"
                                 ToolTip="{DynamicResource Str_TT_ProcNext}" Click="Next_Click"/>
                     </StackPanel>
-                    <Button Content="&#xE8BB;" Click="Close_Click" HorizontalAlignment="Right" Width="30" Height="26" FontSize="10"
-                            FontFamily="Segoe MDL2 Assets" Background="Transparent" BorderThickness="0" Cursor="Hand">
-                        <Button.Style>
-                            <Style TargetType="Button">
-                                <Setter Property="Foreground" Value="{DynamicResource ChromeTextBrush}"/>
-                                <Setter Property="Template">
-                                    <Setter.Value>
-                                        <ControlTemplate TargetType="Button">
-                                            <Border x:Name="xb" Background="Transparent" CornerRadius="3">
-                                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                            </Border>
-                                            <ControlTemplate.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter Property="Foreground" Value="{DynamicResource DangerRed}"/>
-                                                    <Setter TargetName="xb" Property="Background" Value="#33C42B1C"/>
-                                                </Trigger>
-                                            </ControlTemplate.Triggers>
-                                        </ControlTemplate>
-                                    </Setter.Value>
-                                </Setter>
-                            </Style>
-                        </Button.Style>
-                    </Button>
+                    <Button Content="&#xE8BB;" Click="Close_Click" Style="{StaticResource DetailsCloseButton}"/>
                 </Grid>
                 </Grid>
             </Border>
 
             <Grid Grid.Row="1" Margin="8,0,8,8">
                 <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-                    <Border Background="{DynamicResource PaneBrush}" CornerRadius="4" Padding="14,12,14,6">
+                    <Border Background="{DynamicResource PaneBrush}" Padding="14,12,14,6">
                         <Grid>
                             <!-- Margin cancels the parent Border's Padding exactly. The grain is
                                  a child of the padded content, so without this it stops 14px
@@ -135,7 +110,7 @@
                                  framing the textured middle - a flat border around the panel.
                                  Same trick, same reason, as the ContextMenu template's
                                  Margin="-4" against its Padding="4" (Controls.xaml). -->
-                            <Border IsHitTestVisible="False" CornerRadius="4" Margin="-14,-12,-14,-6"
+                            <Border IsHitTestVisible="False" Margin="-14,-12,-14,-6"
                                     Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <StackPanel x:Name="FieldsPanel"/>
                         </Grid>
