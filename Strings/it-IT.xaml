@@ -168,12 +168,12 @@
     <sys:String x:Key="Str_About_CloseToTray">Chiudi nell'area di notifica</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Mostra le scorciatoie nei menu</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminal">Usa KillerShell come terminale predefinito</sys:String>
-    <sys:String x:Key="Str_About_DefaultTerminalHint">I programmi console avviati da Explorer, Esegui o un collegamento si aprono in una finestra di KillerShell. Disattivandolo torna il terminale che usavi prima.</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">I programmi console avviati da Esplora file, Esegui o un collegamento si aprono in una finestra di KillerShell. Disattivandolo torna il terminale che usavi prima.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalPortable">Installa KillerShell per usarlo come terminale predefinito.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalNoHost">Richiede Windows Terminal, che passa i programmi console a KillerShell.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalChanged">Nel frattempo è stato scelto un altro terminale predefinito, ad esempio nelle Impostazioni di Windows.</sys:String>
     <sys:String x:Key="Str_About_OpenFolders">Apri le cartelle in KillerShell</sys:String>
-    <sys:String x:Key="Str_About_OpenFoldersHint">Facendo doppio clic su una cartella o un'unità, in Explorer o altrove, si apre in una finestra di KillerShell. Questo PC, il Cestino, il Pannello di controllo e il desktop restano a Explorer. Disattivandolo torna ciò che apriva le cartelle prima.</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">Facendo doppio clic su una cartella o un'unità, in Esplora file o altrove, si apre in una finestra di KillerShell. Questo PC, il Cestino, il Pannello di controllo e il desktop restano a Esplora file. Disattivandolo torna ciò che apriva le cartelle prima.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersPortable">Installa KillerShell per aprirci le cartelle. Una copia portatile può essere spostata o eliminata.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersChanged">Nel frattempo è stato impostato qualcos'altro per aprire le cartelle.</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Se attivo, chiudendo la finestra l'app resta in esecuzione nell'area di notifica.</sys:String>
@@ -247,12 +247,12 @@
     <sys:String x:Key="Str_Lbl_Results">RISULTATI</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RISULTATI  ({0})</sys:String>
     <sys:String x:Key="Str_Btn_Export">Esporta i risultati  (Ctrl+S)  |  Ctrl+Shift+S per CSV</sys:String>
-    <sys:String x:Key="Str_TT_Result">Clic per espandere  |  Doppio clic per mostrare in Explorer  |  Clic destro per altro</sys:String>
+    <sys:String x:Key="Str_TT_Result">Clic per espandere  |  Doppio clic per mostrare in Esplora file  |  Clic destro per altro</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">ESPANDI TUTTO</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">COMPRIMI TUTTO</sys:String>
     <sys:String x:Key="Str_Menu_OpenFile">Apri file</sys:String>
     <sys:String x:Key="Str_Menu_OpenWith">Apri con...</sys:String>
-    <sys:String x:Key="Str_Menu_ShowExplorer">Mostra in Explorer</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">Mostra in Esplora file</sys:String>
     <sys:String x:Key="Str_Menu_OpenAdmin">Apri come amministratore</sys:String>
     <sys:String x:Key="Str_Menu_SearchHere">Cerca dentro questa cartella</sys:String>
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Analizza lo spazio</sys:String>
@@ -276,7 +276,7 @@
     <sys:String x:Key="Str_Menu_ShellMenu">Altre opzioni di Windows...</sys:String>
     <sys:String x:Key="Str_Status_Copied">{0} copiato negli appunti</sys:String>
     <sys:String x:Key="Str_Status_CopiedLines">Copiate {0} righe corrispondenti</sys:String>
-    <sys:String x:Key="Str_Status_CopiedFiles">Copiati {0} file - incolla in Explorer</sys:String>
+    <sys:String x:Key="Str_Status_CopiedFiles">Copiati {0} file - incolla in Esplora file</sys:String>
     <sys:String x:Key="Str_Status_NoLines">Nessuna riga corrispondente da copiare (i match sul nome non ne hanno)</sys:String>
     <sys:String x:Key="Str_Status_ClipboardBusy">Impossibile raggiungere gli appunti - un'altra app li sta trattenendo</sys:String>
     <sys:String x:Key="Str_Status_Hashing">Calcolo hash di {0}...</sys:String>
@@ -995,7 +995,7 @@
     <sys:String x:Key="Str_Cap_PreviousPane">Riquadro precedente</sys:String>
     <sys:String x:Key="Str_Cap_GoToPane">Vai al riquadro</sys:String>
     <sys:String x:Key="Str_Cap_TerminalPane">Terminale in riquadro</sys:String>
-    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (ammin.)</sys:String>
     <sys:String x:Key="Str_Cap_Menu">Menu</sys:String>
     <sys:String x:Key="Str_Cap_MenuBar">Barra dei menu</sys:String>
     <sys:String x:Key="Str_Cap_SidePanels">Pannelli laterali</sys:String>
@@ -1449,7 +1449,7 @@
     <sys:String x:Key="Str_Storage_Skipped">saltati</sys:String>
     <sys:String x:Key="Str_Storage_ScanCounts" xml:space="preserve">{0} cartelle  {1} file</sys:String>
     <sys:String x:Key="Str_Storage_OpenInTab">Apri in una nuova scheda</sys:String>
-    <sys:String x:Key="Str_Storage_RevealExplorer">Apri in Explorer</sys:String>
+    <sys:String x:Key="Str_Storage_RevealExplorer">Apri in Esplora file</sys:String>
     <sys:String x:Key="Str_Storage_CopyPath">Copia il percorso</sys:String>
     <sys:String x:Key="Str_Storage_Delete">Elimina (Cestino)</sys:String>
     <sys:String x:Key="Str_Storage_Rescan">Riscansiona</sys:String>
@@ -1698,7 +1698,7 @@
     <sys:String x:Key="Str_Card_Close">Chiudi</sys:String>
     <sys:String x:Key="Str_Card_MoveNextPane">Sposta nel riquadro successivo</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Sposta in una nuova finestra</sys:String>
-    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">Esplora file</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminale</sys:String>
     <sys:String x:Key="Str_Card_Search">Cerca</sys:String>
     <sys:String x:Key="Str_Card_Undo">Annulla</sys:String>

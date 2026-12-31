@@ -1019,7 +1019,7 @@
     <sys:String x:Key="Str_Cap_PreviousPane">Painel anterior</sys:String>
     <sys:String x:Key="Str_Cap_GoToPane">Ir para o painel</sys:String>
     <sys:String x:Key="Str_Cap_TerminalPane">Terminal em painel</sys:String>
-    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (admin.)</sys:String>
     <sys:String x:Key="Str_Cap_Menu">Menu</sys:String>
     <sys:String x:Key="Str_Cap_MenuBar">Barra de menus</sys:String>
     <sys:String x:Key="Str_Cap_SidePanels">Painéis laterais</sys:String>

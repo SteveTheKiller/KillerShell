@@ -177,12 +177,12 @@
     <sys:String x:Key="Str_About_CloseToTray">बंद करने पर सिस्टम ट्रे में रखें</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">मेनू में शॉर्टकट दिखाएँ</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminal">KillerShell को डिफ़ॉल्ट टर्मिनल के रूप में उपयोग करें</sys:String>
-    <sys:String x:Key="Str_About_DefaultTerminalHint">Explorer, Run या किसी शॉर्टकट से शुरू किए गए कंसोल प्रोग्राम KillerShell विंडो में खुलते हैं। इसे बंद करने पर पहले वाला टर्मिनल वापस आ जाता है।</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">एक्सप्लोरर, Run या किसी शॉर्टकट से शुरू किए गए कंसोल प्रोग्राम KillerShell विंडो में खुलते हैं। इसे बंद करने पर पहले वाला टर्मिनल वापस आ जाता है।</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalPortable">इसे डिफ़ॉल्ट टर्मिनल के रूप में उपयोग करने के लिए KillerShell इंस्टॉल करें।</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalNoHost">Windows Terminal चाहिए, जो कंसोल प्रोग्राम KillerShell को सौंपता है।</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalChanged">इसके बाद कोई दूसरा डिफ़ॉल्ट टर्मिनल चुना गया, जैसे Windows सेटिंग में।</sys:String>
     <sys:String x:Key="Str_About_OpenFolders">फ़ोल्डर KillerShell में खोलें</sys:String>
-    <sys:String x:Key="Str_About_OpenFoldersHint">Explorer या कहीं और किसी फ़ोल्डर या ड्राइव पर डबल-क्लिक करने से वह KillerShell विंडो में खुलता है। यह PC, रीसायकल बिन, कंट्रोल पैनल और डेस्कटॉप Explorer के पास ही रहते हैं। इसे बंद करने पर फ़ोल्डर खोलने वाली पहले की व्यवस्था वापस आ जाती है।</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">एक्सप्लोरर या कहीं और किसी फ़ोल्डर या ड्राइव पर डबल-क्लिक करने से वह KillerShell विंडो में खुलता है। यह PC, रीसायकल बिन, कंट्रोल पैनल और डेस्कटॉप एक्सप्लोरर के पास ही रहते हैं। इसे बंद करने पर फ़ोल्डर खोलने वाली पहले की व्यवस्था वापस आ जाती है।</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersPortable">फ़ोल्डर खोलने के लिए KillerShell इंस्टॉल करें। पोर्टेबल कॉपी को हटाया या स्थानांतरित किया जा सकता है।</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersChanged">इसके बाद फ़ोल्डर खोलने के लिए कुछ और सेट किया गया।</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">इसके चालू होने पर, विंडो बंद करने से ऐप सूचना क्षेत्र में चलता रहता है।</sys:String>
@@ -256,12 +256,12 @@
     <sys:String x:Key="Str_Lbl_Results">परिणाम</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">परिणाम  ({0})</sys:String>
     <sys:String x:Key="Str_Btn_Export">परिणाम निर्यात करें  (Ctrl+S)  |  CSV के लिए Ctrl+Shift+S</sys:String>
-    <sys:String x:Key="Str_TT_Result">फैलाने के लिए क्लिक करें  |  Explorer में दिखाने के लिए डबल-क्लिक करें  |  और विकल्पों के लिए राइट-क्लिक करें</sys:String>
+    <sys:String x:Key="Str_TT_Result">फैलाने के लिए क्लिक करें  |  एक्सप्लोरर में दिखाने के लिए डबल-क्लिक करें  |  और विकल्पों के लिए राइट-क्लिक करें</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">सभी फैलाएँ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">सभी समेटें</sys:String>
     <sys:String x:Key="Str_Menu_OpenFile">फ़ाइल खोलें</sys:String>
     <sys:String x:Key="Str_Menu_OpenWith">इसके साथ खोलें...</sys:String>
-    <sys:String x:Key="Str_Menu_ShowExplorer">Explorer में दिखाएँ</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">एक्सप्लोरर में दिखाएँ</sys:String>
     <!-- Results context menu (ResultsMenu.cs). Copy commands act on the whole selection. -->
     <sys:String x:Key="Str_Menu_OpenAdmin">व्यवस्थापक के रूप में खोलें</sys:String>
     <sys:String x:Key="Str_Menu_SearchHere">इस फ़ोल्डर के अंदर खोजें</sys:String>
@@ -287,7 +287,7 @@
     <!-- Status lines those commands write; {0} is a count or a file name -->
     <sys:String x:Key="Str_Status_Copied">{0} क्लिपबोर्ड पर कॉपी किया गया</sys:String>
     <sys:String x:Key="Str_Status_CopiedLines">{0} मिली हुई पंक्तियाँ कॉपी की गईं</sys:String>
-    <sys:String x:Key="Str_Status_CopiedFiles">{0} फ़ाइल कॉपी की गई, Explorer में पेस्ट करें</sys:String>
+    <sys:String x:Key="Str_Status_CopiedFiles">{0} फ़ाइल कॉपी की गई, एक्सप्लोरर में पेस्ट करें</sys:String>
     <sys:String x:Key="Str_Status_NoLines">कॉपी करने के लिए कोई मिली हुई पंक्ति नहीं है (नाम से मिले परिणामों में पंक्तियाँ नहीं होतीं)</sys:String>
     <sys:String x:Key="Str_Status_ClipboardBusy">क्लिपबोर्ड तक नहीं पहुँचा जा सका, कोई दूसरा ऐप उसे थामे हुए है</sys:String>
     <sys:String x:Key="Str_Status_Hashing">{0} का हैश निकाला जा रहा है...</sys:String>
@@ -1485,7 +1485,7 @@
     <sys:String x:Key="Str_Storage_Skipped">छोड़ा गया</sys:String>
     <sys:String x:Key="Str_Storage_ScanCounts" xml:space="preserve">{0} फ़ोल्डर  {1} फ़ाइलें</sys:String>
     <sys:String x:Key="Str_Storage_OpenInTab">नए टैब में खोलें</sys:String>
-    <sys:String x:Key="Str_Storage_RevealExplorer">Explorer में खोलें</sys:String>
+    <sys:String x:Key="Str_Storage_RevealExplorer">एक्सप्लोरर में खोलें</sys:String>
     <sys:String x:Key="Str_Storage_CopyPath">पाथ कॉपी करें</sys:String>
     <sys:String x:Key="Str_Storage_Delete">हटाएँ (रीसायकल बिन)</sys:String>
     <sys:String x:Key="Str_Storage_Rescan">फिर से स्कैन करें</sys:String>
@@ -1736,7 +1736,7 @@
     <sys:String x:Key="Str_Card_Close">बंद करें</sys:String>
     <sys:String x:Key="Str_Card_MoveNextPane">अगले पैन में ले जाएँ</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">नई विंडो में ले जाएँ</sys:String>
-    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">एक्सप्लोरर</sys:String>
     <sys:String x:Key="Str_Card_Terminal">टर्मिनल</sys:String>
     <sys:String x:Key="Str_Card_Search">खोजें</sys:String>
     <sys:String x:Key="Str_Card_Undo">पूर्ववत करें</sys:String>

@@ -158,12 +158,12 @@
     <sys:String x:Key="Str_Lbl_Results">RESULTADOS</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">RESULTADOS  ({0})</sys:String>
     <sys:String x:Key="Str_Btn_Export">Exportar resultados  (Ctrl+S)  |  Ctrl+Mayús+S para CSV</sys:String>
-    <sys:String x:Key="Str_TT_Result">Clic para expandir  |  Doble clic para mostrar en Explorer  |  Clic derecho para más opciones</sys:String>
+    <sys:String x:Key="Str_TT_Result">Clic para expandir  |  Doble clic para mostrar en el Explorador  |  Clic derecho para más opciones</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">EXPANDIR TODO</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">CONTRAER TODO</sys:String>
     <sys:String x:Key="Str_Menu_OpenFile">Abrir archivo</sys:String>
     <sys:String x:Key="Str_Menu_OpenWith">Abrir con...</sys:String>
-    <sys:String x:Key="Str_Menu_ShowExplorer">Mostrar en Explorer</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">Mostrar en el Explorador</sys:String>
     <sys:String x:Key="Str_Menu_TreeShowHidden">Mostrar carpetas ocultas y con punto</sys:String>
     <sys:String x:Key="Str_Status_TreeHiddenOn">Árbol: mostrando carpetas ocultas y con punto</sys:String>
     <sys:String x:Key="Str_Status_TreeHiddenOff">Árbol: ocultando carpetas ocultas y con punto</sys:String>
@@ -841,7 +841,7 @@
     <sys:String x:Key="Str_Cap_PreviousPane">Panel anterior</sys:String>
     <sys:String x:Key="Str_Cap_GoToPane">Ir al panel</sys:String>
     <sys:String x:Key="Str_Cap_TerminalPane">Terminal en panel</sys:String>
-    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (admin.)</sys:String>
     <sys:String x:Key="Str_Cap_Menu">Menú</sys:String>
     <sys:String x:Key="Str_Cap_MenuBar">Barra de menús</sys:String>
     <sys:String x:Key="Str_Cap_SidePanels">Paneles laterales</sys:String>
@@ -1066,12 +1066,12 @@
     <sys:String x:Key="Str_About_CloseToTray">Cerrar en la bandeja del sistema</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Mostrar atajos en los menús</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminal">Usar KillerShell como terminal predeterminado</sys:String>
-    <sys:String x:Key="Str_About_DefaultTerminalHint">Los programas de consola iniciados desde Explorer, Ejecutar o un acceso directo se abren en una ventana de KillerShell. Al desactivarlo vuelve el terminal que tenía antes.</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">Los programas de consola iniciados desde el Explorador, Ejecutar o un acceso directo se abren en una ventana de KillerShell. Al desactivarlo vuelve el terminal que tenía antes.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalPortable">Instale KillerShell para usarlo como terminal predeterminado.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalNoHost">Requiere Windows Terminal, que pasa los programas de consola a KillerShell.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalChanged">Desde entonces se eligió otro terminal predeterminado, por ejemplo en la Configuración de Windows.</sys:String>
     <sys:String x:Key="Str_About_OpenFolders">Abrir carpetas en KillerShell</sys:String>
-    <sys:String x:Key="Str_About_OpenFoldersHint">Al hacer doble clic en una carpeta o unidad, en Explorer o en cualquier otro sitio, se abre en una ventana de KillerShell. Este equipo, la Papelera de reciclaje, el Panel de control y el escritorio siguen con Explorer. Al desactivarlo vuelve lo que abría las carpetas antes.</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">Al hacer doble clic en una carpeta o unidad, en el Explorador o en cualquier otro sitio, se abre en una ventana de KillerShell. Este equipo, la Papelera de reciclaje, el Panel de control y el escritorio siguen con el Explorador. Al desactivarlo vuelve lo que abría las carpetas antes.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersPortable">Instale KillerShell para abrir carpetas en él. Una copia portátil puede moverse o eliminarse.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersChanged">Desde entonces se configuró otro programa para abrir carpetas.</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Si está activado, al cerrar la ventana la aplicación sigue ejecutándose en el área de notificación.</sys:String>
@@ -1690,7 +1690,7 @@
     <sys:String x:Key="Str_Card_Close">Cerrar</sys:String>
     <sys:String x:Key="Str_Card_MoveNextPane">Mover al panel siguiente</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Mover a una ventana nueva</sys:String>
-    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">Explorador</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>
     <sys:String x:Key="Str_Card_Search">Buscar</sys:String>
     <sys:String x:Key="Str_Card_Undo">Deshacer</sys:String>

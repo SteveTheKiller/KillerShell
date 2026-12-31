@@ -1020,7 +1020,7 @@
     <sys:String x:Key="Str_Cap_PreviousPane">Panel sebelumnya</sys:String>
     <sys:String x:Key="Str_Cap_GoToPane">Ke panel</sys:String>
     <sys:String x:Key="Str_Cap_TerminalPane">Terminal di panel</sys:String>
-    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (admin.)</sys:String>
     <sys:String x:Key="Str_Cap_Menu">Menu</sys:String>
     <sys:String x:Key="Str_Cap_MenuBar">Bilah menu</sys:String>
     <sys:String x:Key="Str_Cap_SidePanels">Bilah sisi</sys:String>

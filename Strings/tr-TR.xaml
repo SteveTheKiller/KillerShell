@@ -158,12 +158,12 @@
     <sys:String x:Key="Str_Lbl_Results">SONUÇLAR</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">SONUÇLAR  ({0})</sys:String>
     <sys:String x:Key="Str_Btn_Export">Sonuçları dışa aktar  (Ctrl+S)  |  CSV için Ctrl+Shift+S</sys:String>
-    <sys:String x:Key="Str_TT_Result">Genişletmek için tıklayın  |  Explorer'da göstermek için çift tıklayın  |  Daha fazlası için sağ tıklayın</sys:String>
+    <sys:String x:Key="Str_TT_Result">Genişletmek için tıklayın  |  Dosya Gezgini'nde göstermek için çift tıklayın  |  Daha fazlası için sağ tıklayın</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">TÜMÜNÜ AÇ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">TÜMÜNÜ KAPAT</sys:String>
     <sys:String x:Key="Str_Menu_OpenFile">Dosyayı aç</sys:String>
     <sys:String x:Key="Str_Menu_OpenWith">Birlikte aç...</sys:String>
-    <sys:String x:Key="Str_Menu_ShowExplorer">Explorer'da göster</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">Dosya Gezgini'nde göster</sys:String>
     <sys:String x:Key="Str_Menu_TreeShowHidden">Gizli ve nokta klasörlerini göster</sys:String>
     <sys:String x:Key="Str_Status_TreeHiddenOn">Ağaç: gizli ve nokta klasörleri gösteriliyor</sys:String>
     <sys:String x:Key="Str_Status_TreeHiddenOff">Ağaç: gizli ve nokta klasörleri gizleniyor</sys:String>
@@ -790,7 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} zaten hariç tutuluyor</sys:String>
 
     <!-- Kisayol karti: kategoriler, LISTE / KLAVYE degistirici ve ipucu -->
-    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Performans;Str_Chk_CaseSensitive=Büyük / küçük;Str_Menu_CopyFolder=Klasör yolu;Str_Menu_CopyHash=SHA-256 kopyala;Str_Nav_RecycleBin=Geri Dönüşüm;Str_TabTitle_EventViewer=Olaylar;Str_TabTitle_RegistryEditor=Kayıt Defteri</sys:String>
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Performans;Str_Chk_CaseSensitive=Büyük / küçük;Str_Menu_CopyFolder=Klasör yolu;Str_Menu_CopyHash=SHA-256 kopyala;Str_Nav_RecycleBin=Geri Dönüşüm;Str_Storage_RevealExplorer=Dosya Gezgini;Str_TabTitle_EventViewer=Olaylar;Str_TabTitle_RegistryEditor=Kayıt Defteri</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Sürüm notları</sys:String>
     <sys:String x:Key="Str_Ks_About">hakkında kartını göster</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ARAMA</sys:String>
@@ -1066,12 +1066,12 @@
     <sys:String x:Key="Str_About_CloseToTray">Sistem tepsisine kapat</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Menülerde kısayolları göster</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminal">KillerShell'i varsayılan terminal olarak kullan</sys:String>
-    <sys:String x:Key="Str_About_DefaultTerminalHint">Explorer, Çalıştır veya bir kısayoldan başlatılan konsol programları KillerShell penceresinde açılır. Bunu kapatmak önceki terminalinizi geri getirir.</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">Dosya Gezgini, Çalıştır veya bir kısayoldan başlatılan konsol programları KillerShell penceresinde açılır. Bunu kapatmak önceki terminalinizi geri getirir.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalPortable">Varsayılan terminal olarak kullanmak için KillerShell'i yükleyin.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalNoHost">Konsol programlarını KillerShell'e aktaran Windows Terminal gerekir.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalChanged">O zamandan beri, örneğin Windows Ayarları'nda, başka bir varsayılan terminal seçildi.</sys:String>
     <sys:String x:Key="Str_About_OpenFolders">Klasörleri KillerShell'de aç</sys:String>
-    <sys:String x:Key="Str_About_OpenFoldersHint">Explorer'da ya da başka bir yerde bir klasöre veya sürücüye çift tıklamak onu bir KillerShell penceresinde açar. Bu bilgisayar, Geri Dönüşüm Kutusu, Denetim Masası ve masaüstü Explorer'da kalır. Bunu kapatmak, klasörleri önceden açan şeyi geri getirir.</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">Dosya Gezgini'nde ya da başka bir yerde bir klasöre veya sürücüye çift tıklamak onu bir KillerShell penceresinde açar. Bu bilgisayar, Geri Dönüşüm Kutusu, Denetim Masası ve masaüstü Dosya Gezgini'nde kalır. Bunu kapatmak, klasörleri önceden açan şeyi geri getirir.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersPortable">Klasörleri KillerShell'de açmak için onu yükleyin. Taşınabilir bir kopyanın yeri değişebilir veya silinebilir.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersChanged">O zamandan beri klasörleri açmak için başka bir şey ayarlandı.</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Bu açıkken pencereyi kapatmak uygulamayı bildirim alanında çalışır durumda tutar.</sys:String>
@@ -1558,7 +1558,7 @@
     <sys:String x:Key="Str_Storage_Skipped">atlandı</sys:String>
     <sys:String x:Key="Str_Storage_ScanCounts" xml:space="preserve">{0} klasör  {1} dosya</sys:String>
     <sys:String x:Key="Str_Storage_OpenInTab">Yeni sekmede aç</sys:String>
-    <sys:String x:Key="Str_Storage_RevealExplorer">Explorer'da aç</sys:String>
+    <sys:String x:Key="Str_Storage_RevealExplorer">Dosya Gezgini'nde aç</sys:String>
     <sys:String x:Key="Str_Storage_CopyPath">Yolu kopyala</sys:String>
     <sys:String x:Key="Str_Storage_Delete">Sil (Geri Dönüşüm Kutusu)</sys:String>
     <sys:String x:Key="Str_Storage_Rescan">Yeniden tara</sys:String>
@@ -1690,7 +1690,7 @@
     <sys:String x:Key="Str_Card_Close">Kapat</sys:String>
     <sys:String x:Key="Str_Card_MoveNextPane">Sonraki bölmeye taşı</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Yeni pencereye taşı</sys:String>
-    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">Dosya Gezgini</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Terminal</sys:String>
     <sys:String x:Key="Str_Card_Search">Ara</sys:String>
     <sys:String x:Key="Str_Card_Undo">Geri al</sys:String>

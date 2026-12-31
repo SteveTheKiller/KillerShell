@@ -170,12 +170,12 @@
     <sys:String x:Key="Str_About_CloseToTray">Жүйелік науаға жабу</sys:String>
     <sys:String x:Key="Str_About_ShowShortcutsInMenus">Мәзірлерде пернелер тіркесімін көрсету</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminal">KillerShell-ді әдепкі терминал ретінде пайдалану</sys:String>
-    <sys:String x:Key="Str_About_DefaultTerminalHint">Explorer-ден, «Орындау» терезесінен немесе төте жолдан іске қосылған консоль бағдарламалары KillerShell терезесінде ашылады. Өшірсеңіз, бұрын пайдаланған терминалыңыз қайтарылады.</sys:String>
+    <sys:String x:Key="Str_About_DefaultTerminalHint">Сілтеушіден, «Орындау» терезесінен немесе төте жолдан іске қосылған консоль бағдарламалары KillerShell терезесінде ашылады. Өшірсеңіз, бұрын пайдаланған терминалыңыз қайтарылады.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalPortable">Әдепкі терминал ретінде пайдалану үшін KillerShell-ді орнатыңыз.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalNoHost">Консоль бағдарламаларын KillerShell-ге беретін Windows Terminal қажет.</sys:String>
     <sys:String x:Key="Str_About_DefaultTerminalChanged">Содан бері басқа әдепкі терминал таңдалды, мысалы, Windows параметрлерінде.</sys:String>
     <sys:String x:Key="Str_About_OpenFolders">Қалталарды KillerShell-де ашу</sys:String>
-    <sys:String x:Key="Str_About_OpenFoldersHint">Explorer-де немесе басқа жерде қалтаны не дискіні екі рет басқанда, ол KillerShell терезесінде ашылады. «Бұл компьютер», Себет, Басқару тақтасы және жұмыс үстелі Explorer-де қалады. Өшірсеңіз, қалталарды бұрын ашқан нәрсе қайтарылады.</sys:String>
+    <sys:String x:Key="Str_About_OpenFoldersHint">Сілтеушіде немесе басқа жерде қалтаны не дискіні екі рет басқанда, ол KillerShell терезесінде ашылады. «Бұл компьютер», Себет, Басқару тақтасы және жұмыс үстелі Сілтеушіде қалады. Өшірсеңіз, қалталарды бұрын ашқан нәрсе қайтарылады.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersPortable">Қалталарды KillerShell-де ашу үшін оны орнатыңыз. Тасымалды көшірмені жылжытуға немесе жоюға болады.</sys:String>
     <sys:String x:Key="Str_About_OpenFoldersChanged">Содан бері қалталарды ашу үшін басқа нәрсе орнатылды.</sys:String>
     <sys:String x:Key="Str_About_CloseToTrayHint">Қосулы болса, терезені жапқанда қолданба хабарландыру аймағында жұмысын жалғастырады.</sys:String>
@@ -249,12 +249,12 @@
     <sys:String x:Key="Str_Lbl_Results">НӘТИЖЕЛЕР</sys:String>
     <sys:String x:Key="Str_Lbl_ResultsCount">НӘТИЖЕЛЕР  ({0})</sys:String>
     <sys:String x:Key="Str_Btn_Export">Нәтижелерді экспорттау  (Ctrl+S)  |  CSV үшін Ctrl+Shift+S</sys:String>
-    <sys:String x:Key="Str_TT_Result">Басу жаяды  |  Қос басу Explorer-де көрсетеді  |  Қалғаны үшін оң жақ басу</sys:String>
+    <sys:String x:Key="Str_TT_Result">Басу жаяды  |  Қос басу Сілтеушіде көрсетеді  |  Қалғаны үшін оң жақ басу</sys:String>
     <sys:String x:Key="Str_Btn_ExpandAll">БӘРІН ЖАЮ</sys:String>
     <sys:String x:Key="Str_Btn_CollapseAll">БӘРІН ЖИЮ</sys:String>
     <sys:String x:Key="Str_Menu_OpenFile">Файлды ашу</sys:String>
     <sys:String x:Key="Str_Menu_OpenWith">Мынамен ашу...</sys:String>
-    <sys:String x:Key="Str_Menu_ShowExplorer">Explorer-де көрсету</sys:String>
+    <sys:String x:Key="Str_Menu_ShowExplorer">Сілтеушіде көрсету</sys:String>
     <sys:String x:Key="Str_Menu_OpenAdmin">Әкімші атынан ашу</sys:String>
     <sys:String x:Key="Str_Menu_SearchHere">Осы қалтаның ішінен іздеу</sys:String>
     <sys:String x:Key="Str_Menu_AnalyzeStorage">Жинақтауышты талдау</sys:String>
@@ -278,7 +278,7 @@
     <sys:String x:Key="Str_Menu_ShellMenu">Windows-тың басқа мүмкіндіктері...</sys:String>
     <sys:String x:Key="Str_Status_Copied">{0} алмасу буферіне көшірілді</sys:String>
     <sys:String x:Key="Str_Status_CopiedLines">Көшірілген жолдар: {0}</sys:String>
-    <sys:String x:Key="Str_Status_CopiedFiles">Көшірілген файлдар: {0} - Explorer-де қойыңыз</sys:String>
+    <sys:String x:Key="Str_Status_CopiedFiles">Көшірілген файлдар: {0} - Сілтеушіде қойыңыз</sys:String>
     <sys:String x:Key="Str_Status_NoLines">Көшіретін табылған жолдар жоқ (атау бойынша сәйкестіктерде олар болмайды)</sys:String>
     <sys:String x:Key="Str_Status_ClipboardBusy">Алмасу буферіне қол жеткізілмеді - оны басқа қолданба ұстап тұр</sys:String>
     <sys:String x:Key="Str_Status_Hashing">{0} хеші есептелуде...</sys:String>
@@ -1452,7 +1452,7 @@
     <sys:String x:Key="Str_Storage_Skipped">өткізілді</sys:String>
     <sys:String x:Key="Str_Storage_ScanCounts" xml:space="preserve">{0} қалта  {1} файл</sys:String>
     <sys:String x:Key="Str_Storage_OpenInTab">Жаңа қойындыда ашу</sys:String>
-    <sys:String x:Key="Str_Storage_RevealExplorer">Explorer-де ашу</sys:String>
+    <sys:String x:Key="Str_Storage_RevealExplorer">Сілтеушіде ашу</sys:String>
     <sys:String x:Key="Str_Storage_CopyPath">Жолды көшіру</sys:String>
     <sys:String x:Key="Str_Storage_Delete">Жою (себетке)</sys:String>
     <sys:String x:Key="Str_Storage_Rescan">Қайта қарау</sys:String>
@@ -1701,7 +1701,7 @@
     <sys:String x:Key="Str_Card_Close">Жабу</sys:String>
     <sys:String x:Key="Str_Card_MoveNextPane">Келесі тақтаға жылжыту</sys:String>
     <sys:String x:Key="Str_Card_MoveNewWindow">Жаңа терезеге жылжыту</sys:String>
-    <sys:String x:Key="Str_Card_Explorer">Explorer</sys:String>
+    <sys:String x:Key="Str_Card_Explorer">Сілтеуші</sys:String>
     <sys:String x:Key="Str_Card_Terminal">Терминал</sys:String>
     <sys:String x:Key="Str_Card_Search">Іздеу</sys:String>
     <sys:String x:Key="Str_Card_Undo">Болдыр&#xAD;мау</sys:String>

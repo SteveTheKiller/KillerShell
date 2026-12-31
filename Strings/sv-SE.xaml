@@ -1020,7 +1020,7 @@
     <sys:String x:Key="Str_Cap_PreviousPane">Föregående panel</sys:String>
     <sys:String x:Key="Str_Cap_GoToPane">Gå till panel</sys:String>
     <sys:String x:Key="Str_Cap_TerminalPane">Terminal i panel</sys:String>
-    <sys:String x:Key="Str_Cap_Admin">{0} (admin)</sys:String>
+    <sys:String x:Key="Str_Cap_Admin">{0} (admin.)</sys:String>
     <sys:String x:Key="Str_Cap_Menu">Meny</sys:String>
     <sys:String x:Key="Str_Cap_MenuBar">Menyrad</sys:String>
     <sys:String x:Key="Str_Cap_SidePanels">Sidopaneler</sys:String>
