@@ -150,7 +150,20 @@ namespace KillerShell.Shell
             _drawn = Shared();
             for (int i = 1; i <= LastColumn; i++)
                 if (before == null || before[i] != _drawn[i]) Notify(WidthNames[i]);
+            foreach (var (column, name) in new[] { (4, nameof(ModifiedDayOnly)), (6, nameof(CreatedDayOnly)), (10, nameof(DateTakenDayOnly)) })
+            {
+                bool dayOnly = _shown[column] && Needs != null && _drawn[column] < Needs.Date - 0.01;
+                if (_dayOnly[column] == dayOnly) continue;
+                _dayOnly[column] = dayOnly;
+                Notify(name);
+            }
         }
+
+        // The date columns that have no room for the time (ColumnFit.cs). Their rows show the day and have the rest in a tooltip.
+        private readonly bool[] _dayOnly = new bool[LastColumn + 1];
+        public bool ModifiedDayOnly  => _dayOnly[4];
+        public bool CreatedDayOnly   => _dayOnly[6];
+        public bool DateTakenDayOnly => _dayOnly[10];
 
         private static readonly string[] WidthNames =
         [
@@ -245,7 +258,10 @@ namespace KillerShell.Shell
         /// <summary>Measures what is in the columns. Null in a pane that isn't up yet.</summary>
         internal ColumnNeeds? Needs { get; set; }
 
-        /// <summary>Other rows, another type or another language: what the columns need can be different now.</summary>
+        /// <summary>The column the list is sorted by. A date there keeps its time the longest.</summary>
+        internal int SortedBy { get; set; }
+
+        /// <summary>Other rows, another sort, another type or another language: what the columns need can be different now.</summary>
         internal void NeedsChanged()
         {
             Needs?.Forget();
@@ -264,7 +280,7 @@ namespace KillerShell.Shell
                 set[i] = !_shown[i] ? 0 : Meant(i);
             }
             bool narrow = _availableWidth > 0 && set.Sum() > _availableWidth;
-            return ColumnFit.Share(set, narrow && Needs != null ? Needs.All() : NoNeeds, byHand, _availableWidth);
+            return ColumnFit.Share(set, narrow && Needs != null ? Needs.All() : NoNeeds, byHand, _availableWidth, Needs?.Day ?? 0, SortedBy);
         }
 
         // The width a column has where there is room: a date's own is never less than the longest date.

@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Media;
 using KillerShell.Controls;
 using KillerShell.Models;
@@ -13,9 +14,9 @@ namespace KillerShell.Shell
 {
     /// <summary>
     /// Shares a pane that is too narrow among the columns of the details view (ResultsViewState). The columns give up what
-    /// they don't need first: the location and the name, then the type, then the dates. Only when that isn't enough are they made too
-    /// narrow for what is in them, the dates last of all, because half a date says the wrong thing. A width set by hand
-    /// is kept for as long as the other columns have any room to give.
+    /// they don't need first: the location and the name, then the type, the size and the dates. When that isn't enough, the
+    /// location and the type are made too narrow for what is in them, then the dates show only the day, and then the name gets
+    /// shorter, but not too short to be read. A width set by hand is kept for as long as the other columns have any room to give.
     /// </summary>
     internal static class ColumnFit
     {
@@ -27,23 +28,47 @@ namespace KillerShell.Shell
         /// <param name="set">How wide each column is meant to be, and 0 for one that is hidden.</param>
         /// <param name="need">How wide what is in it is.</param>
         /// <param name="byHand">Whether its width was set by hand.</param>
-        internal static double[] Share(double[] set, double[] need, bool[] byHand, double room)
+        /// <param name="day">How wide a date is without its time.</param>
+        /// <param name="sorted">The column the list is sorted by. A date keeps its time the longest there.</param>
+        internal static double[] Share(double[] set, double[] need, bool[] byHand, double room, double day, int sorted)
         {
             var widths = (double[])set.Clone();
             for (int i = 1; i < widths.Length; i++)
                 if (IsDate(i) && !byHand[i] && set[i] > 0) widths[i] = Math.Max(set[i], need[i]);
             if (room <= 0) return widths;   // not measured yet
 
-            const double least = ResultsViewState.ColMinWidth;
+            const double least = ResultsViewState.ColMinWidth, tiny = 24, readable = 140;
             Take(false, i => need[i], 1, 2);
             Take(false, i => need[i], 5);
+            Take(false, i => need[i], 3);
             Take(false, i => need[i], Dates);
-            Take(false, _ => least, 1, 2, 5, 9);
-            Take(false, _ => least, 3, 7, 8);
+            Take(false, _ => least, 2, 5, 9);
+            foreach (int i in Dates.Reverse().OrderBy(i => i == sorted))
+            {
+                if (widths.Sum() <= room) break;
+                if (!byHand[i]) widths[i] = Math.Min(widths[i], day);
+            }
+            GiveBack(2, 5);
+            Take(false, i => Math.Min(readable, Math.Max(least, need[i])), 1);
+            Take(false, _ => tiny, 2, 5, 9);
             Take(false, _ => least, Dates);
+            Take(false, _ => least, 3, 7, 8);
+            Take(false, _ => tiny, [.. Dates, 3, 7, 8]);
+            Take(false, _ => least, 1);
             // Something to read is left of every column, even if the last one is then cut off.
-            Take(true, _ => 24, [.. Enumerable.Range(1, widths.Length - 1)]);
+            Take(true, _ => tiny, [.. Enumerable.Range(1, widths.Length - 1)]);
             return widths;
+
+            // A date's time leaves more room than was missing. These have use for it.
+            void GiveBack(params int[] columns)
+            {
+                double left = room - widths.Sum();
+                double Wish(int i) => widths[i] <= 0 || byHand[i] ? 0 : Math.Max(0, Math.Min(set[i], need[i]) - widths[i]);
+                double wishes = columns.Sum(Wish);
+                if (left <= 0 || wishes <= 0) return;
+                double part = Math.Min(1, left / wishes);
+                foreach (int i in columns) widths[i] += Wish(i) * part;
+            }
 
             // Each gives the same part of what it can spare.
             void Take(bool all, Func<int, double> floor, params int[] columns)
@@ -59,6 +84,23 @@ namespace KillerShell.Shell
         }
     }
 
+    /// <summary>A date in a row of the details view: whole, or only the day in a column that has no room for the time.
+    /// With a parameter it is the tooltip instead, which has the whole date when the row doesn't.</summary>
+    // Public so XAML's x:Static resolves it from BAML.
+    public sealed class DateCell : IMultiValueConverter
+    {
+        public static readonly DateCell Instance = new();
+
+        public object? Convert(object[] values, Type targetType, object? parameter, CultureInfo culture)
+        {
+            bool dayOnly = values[1] is true;
+            if (values[0] is not DateTime date || date == default || parameter != null && !dayOnly) return null;
+            return BidiText.Date(dayOnly && parameter == null ? SearchResult.DayLabel(date) : SearchResult.DateLabel(date));
+        }
+
+        public object[] ConvertBack(object value, Type[] targetTypes, object parameter, CultureInfo culture) => throw new NotSupportedException();
+    }
+
     /// <summary>Measures what the columns of one pane need, in the pane's own type.</summary>
     internal sealed class ColumnNeeds(FilePane pane)
     {
@@ -68,7 +110,7 @@ namespace KillerShell.Shell
         private readonly TextBlock _text = new() { UseLayoutRounding = false };
         private string _look = "";
         private readonly double[] _headings = new double[ResultsViewState.LastColumn + 1];
-        private double _date;
+        private double _date, _day;
         private ResultRows? _rows;
         private bool _known;
         private readonly double[] _need = new double[ResultsViewState.LastColumn + 1];
@@ -78,6 +120,9 @@ namespace KillerShell.Shell
 
         /// <summary>How wide a date can get. It only changes with the type and Windows' format, never with the rows.</summary>
         internal double Date { get { Look(); return _date; } }
+
+        /// <summary>The same without the time.</summary>
+        internal double Day { get { Look(); return _day; } }
 
         /// <summary>How wide each column has to be for what is in it. The rows are only looked at when somebody asks, which is
         /// when the pane is too narrow for all of them.</summary>
@@ -122,18 +167,20 @@ namespace KillerShell.Shell
             _text.FontFamily = font;
             TextOptions.SetTextFormattingMode(_text, mode);
             VisualTreeHelper.SetRootDpi(_text, dpi);
-            _date = LongestDate() + Gap;
-            foreach (var (column, key) in new[] { (1, "Str_Col_Name"), (2, "Str_Col_Folder"), (5, "Str_Col_Type") })
+            _date = LongestDate(SearchResult.DateLabel) + Gap;
+            _day = LongestDate(SearchResult.DayLabel) + Gap;
+            foreach (var (column, key) in new[] { (1, "Str_Col_Name"), (2, "Str_Col_Folder"), (3, "Str_Col_Size"), (5, "Str_Col_Type") })
                 _headings[column] = Wide((string)pane.FindResource(key), 11.5, FontWeights.SemiBold) + 24;   // its button's edges and the arrow
+            _headings[3] = Math.Max(_headings[3], Wide("1023.9 MB", 10.5) + Gap);   // no size is longer
         }
 
         // Every day of a year, before and after noon: not every calendar has our months. With the widest digit everywhere
         // only a few different ones are left to measure.
-        private double LongestDate()
+        private double LongestDate(Func<DateTime, string> label)
         {
             char digit = Enumerable.Range(0, 10).Select(i => (char)('0' + i)).OrderByDescending(one => Wide(new string(one, 8), 10.5)).First();
             var first = new DateTime(2028, 1, 1, 10, 48, 0);
-            return Enumerable.Range(0, 366 * 2).Select(half => SearchResult.DateLabel(first.AddHours(12 * half)))
+            return Enumerable.Range(0, 366 * 2).Select(half => label(first.AddHours(12 * half)))
                 .Select(text => new string([.. text.Select(c => c is >= '0' and <= '9' ? digit : c)])).Distinct().Max(text => Wide(text, 10.5));
         }
 

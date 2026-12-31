@@ -150,6 +150,10 @@ namespace KillerShell.Models
         internal static string DateLabel(System.DateTime d) =>
             d == default ? string.Empty : d.ToString("g", System.Globalization.CultureInfo.CurrentCulture);
 
+        /// <summary>The same without the time, for a column with no room for it (Shell/ColumnFit.cs).</summary>
+        internal static string DayLabel(System.DateTime d) =>
+            d == default ? string.Empty : d.ToString("d", System.Globalization.CultureInfo.CurrentCulture);
+
         public string ModifiedLabel => DateLabel(Modified);
 
         // Stat'd alongside Modified wherever the listing already holds the file's info, so the
@@ -179,7 +183,7 @@ namespace KillerShell.Models
             {
                 if (_facts == value) return;
                 _facts = value;
-                foreach (string name in new[] { nameof(DimensionsLabel), nameof(DurationLabel), nameof(Artist), nameof(DateTakenLabel), nameof(FactsUnread) })
+                foreach (string name in new[] { nameof(DimensionsLabel), nameof(DurationLabel), nameof(Artist), nameof(DateTaken), nameof(DateTakenLabel), nameof(FactsUnread) })
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
             }
         }

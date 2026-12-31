@@ -1337,66 +1337,67 @@
                             <ColumnDefinition Width="{Binding ViewState.DateTakenWidth, RelativeSource={RelativeSource AncestorType=local:FilePane}}"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
+                        <!-- The arrow is docked before the words get the rest, so words that don't fit end with three dots and it stays. -->
                         <Button Grid.Column="1" Style="{StaticResource ColHeaderBtn}" Click="ColName_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Name}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColNameArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColNameArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Name}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="2" Style="{StaticResource ColHeaderBtn}" Click="ColFolder_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Folder}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColFolderArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColFolderArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Folder}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
-                        <!-- The arrow comes first here, so the heading ends where the numbers do. -->
+                        <!-- The arrow stands first here, so the heading ends where the numbers do. -->
                         <Button Grid.Column="3" Style="{StaticResource ColHeaderBtn}" HorizontalContentAlignment="Right" Padding="6,0,4,0" Click="ColSize_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Name="ColSizeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="0,0,4,0" VerticalAlignment="Center"/>
-                                <TextBlock Text="{DynamicResource Str_Col_Size}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColSizeArrow" DockPanel.Dock="Left" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Size}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="4" Style="{StaticResource ColHeaderBtn}" Click="ColModified_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock x:Name="ColModifiedText" Text="{DynamicResource Str_Col_Modified}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColModArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColModArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="ColModifiedText" Text="{DynamicResource Str_Col_Modified}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="5" Style="{StaticResource ColHeaderBtn}" Click="ColType_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Type}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColTypeArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColTypeArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Type}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="6" Style="{StaticResource ColHeaderBtn}" Click="ColCreated_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Created}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColCreatedArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColCreatedArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Created}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="7" Style="{StaticResource ColHeaderBtn}" Click="ColDimensions_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Details_Dimensions}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColDimensionsArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColDimensionsArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Details_Dimensions}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="8" Style="{StaticResource ColHeaderBtn}" Click="ColDuration_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Details_Duration}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColDurationArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColDurationArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Details_Duration}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="9" Style="{StaticResource ColHeaderBtn}" Click="ColArtist_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_Artist}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColArtistArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColArtistArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_Artist}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
                         <Button Grid.Column="10" Style="{StaticResource ColHeaderBtn}" Click="ColDateTaken_Click">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{DynamicResource Str_Col_DateTaken}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
-                                <TextBlock x:Name="ColDateTakenArrow" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
-                            </StackPanel>
+                            <DockPanel>
+                                <TextBlock x:Name="ColDateTakenArrow" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="8" Margin="4,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource Str_Col_DateTaken}" TextTrimming="CharacterEllipsis" FontFamily="{DynamicResource MonoFont}" FontSize="11.5" FontWeight="SemiBold"/>
+                            </DockPanel>
                         </Button>
 
                         <!-- Column resize grips (ResultsView.cs). One on EVERY boundary between
@@ -2538,15 +2539,42 @@
                                     <TextBlock Grid.Column="3" Text="{Binding SizeLabel, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextAlignment="Right" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="4" Text="{Binding ModifiedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
+                                    <!-- A date with no room for its time shows the day and has the whole date in its tooltip (Shell/ColumnFit.cs). -->
+                                    <TextBlock Grid.Column="4" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0">
+                                        <TextBlock.Text>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}">
+                                                <Binding Path="Modified" Mode="OneWay"/>
+                                                <Binding Path="Tag.ModifiedDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.ToolTip>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}" ConverterParameter="tip">
+                                                <Binding Path="Modified" Mode="OneWay"/>
+                                                <Binding Path="Tag.ModifiedDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
                                     <TextBlock Grid.Column="5" Text="{Binding TypeName}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="6" Text="{Binding CreatedLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
+                                    <TextBlock Grid.Column="6" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0">
+                                        <TextBlock.Text>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}">
+                                                <Binding Path="Created" Mode="OneWay"/>
+                                                <Binding Path="Tag.CreatedDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.ToolTip>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}" ConverterParameter="tip">
+                                                <Binding Path="Created" Mode="OneWay"/>
+                                                <Binding Path="Tag.CreatedDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
                                     <!-- The invisible left-to-right marks keep the width first in Arabic and Hebrew. -->
                                     <TextBlock Grid.Column="7" Text="{Binding DimensionsLabel, Mode=OneWay, StringFormat='&#x200E;{0}&#x200E;'}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
@@ -2557,9 +2585,22 @@
                                     <TextBlock Grid.Column="9" Text="{Binding Artist, Mode=OneWay, Converter={x:Static svc:BidiText.Converter}}" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
                                                TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
-                                    <TextBlock Grid.Column="10" Text="{Binding DateTakenLabel, Mode=OneWay, Converter={x:Static svc:BidiText.DateConverter}}" Style="{StaticResource ResultMuted}"
+                                    <TextBlock Grid.Column="10" Style="{StaticResource ResultMuted}"
                                                FontFamily="{DynamicResource MonoFont}" FontSize="10.5" VerticalAlignment="Center"
-                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0"/>
+                                               TextTrimming="CharacterEllipsis" Margin="0,0,10,0">
+                                        <TextBlock.Text>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}">
+                                                <Binding Path="DateTaken" Mode="OneWay"/>
+                                                <Binding Path="Tag.DateTakenDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                        <TextBlock.ToolTip>
+                                            <MultiBinding Mode="OneWay" Converter="{x:Static shellns:DateCell.Instance}" ConverterParameter="tip">
+                                                <Binding Path="DateTaken" Mode="OneWay"/>
+                                                <Binding Path="Tag.DateTakenDayOnly" Mode="OneWay" RelativeSource="{RelativeSource AncestorType=ListBox}"/>
+                                            </MultiBinding>
+                                        </TextBlock.ToolTip>
+                                    </TextBlock>
                                 </Grid>
                                 </Grid>
                             </Border>

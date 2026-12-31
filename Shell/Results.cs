@@ -120,6 +120,7 @@ namespace KillerShell.Shell
             if (PaneOf(t) is { } sized && ReferenceEquals(sized.Active, t))
             {
                 SyncFolderSizes(sized);   // FolderSizing.cs
+                sized.ViewState.SortedBy = t.SortIndex;
                 sized.ViewState.NeedsChanged();   // ColumnFit.cs
             }
             using var once = view.DeferRefresh();   // or every line that touches the sort below puts all the rows in order again

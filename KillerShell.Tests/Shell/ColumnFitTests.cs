@@ -20,15 +20,19 @@ public sealed class ColumnFitTests
     private static readonly double[] Set = [0, 260, 240, 86, 128, 150, 128, 0, 0, 0, 0];
     private static readonly double[] Need = [0, 200, 80, 60, 120, 90, 120, 0, 0, 0, 0];
 
-    private static double[] Share(double room, params int[] byHand)
-        => [.. ColumnFit.Share(Set, Need, [.. Enumerable.Range(0, Set.Length).Select(i => byHand.Contains(i))], room).Take(7).Select(width => Math.Round(width, 1))];
+    private const double Day = 70;   // a date without its time
+
+    private static double[] Share(double room, params int[] byHand) => Sorted(4, room, byHand);
+
+    private static double[] Sorted(int by, double room, params int[] byHand)
+        => [.. ColumnFit.Share(Set, Need, [.. Enumerable.Range(0, Set.Length).Select(i => byHand.Contains(i))], room, Day, by).Take(7).Select(width => Math.Round(width, 1))];
 
     [Fact]
     public void WithRoomNothingChanges() => Assert.Equal(Set.Take(7), Share(1000));
 
     [Fact]
     public void ADateIsNeverNarrowerThanItsLongestText()
-        => Assert.Equal(150, ColumnFit.Share(Set, [0, 200, 80, 60, 150, 90, 120, 0, 0, 0, 0], new bool[11], 2000)[4]);
+        => Assert.Equal(150, ColumnFit.Share(Set, [0, 200, 80, 60, 150, 90, 120, 0, 0, 0, 0], new bool[11], 2000, Day, 4)[4]);
 
     [Fact]
     public void EmptyRoomGoesFirstFromTheLocationAndTheNameThenFromTheType()
@@ -38,13 +42,35 @@ public sealed class ColumnFitTests
     }
 
     [Fact]
-    public void TheDatesAreCutLast()
+    public void TheLocationAndTheTypeGiveWayBeforeTheNameAndTheDates()
     {
-        var tight = Share(992 - 280 - 100);
-        Assert.True(tight[1] < 200 && tight[2] < 80 && tight[5] < 90, string.Join(" ", tight));
-        Assert.Equal((120, 120), (tight[4], tight[6]));   // whole, without their own empty room
-        var least = Share(44 * 4 + 200);
-        Assert.Equal([0, 44, 44, 44, 100, 44, 100], least);
+        Assert.Equal([0, 200, 80, 60, 120, 90, 120], Share(670));   // nobody has empty room left
+        Assert.Equal([0, 200, 44, 60, 120, 44, 120], Share(588));
+    }
+
+    [Fact]
+    public void ThenTheDatesDropTheirTimeAndTheOneTheListIsSortedByDoesSoLast()
+    {
+        foreach (var (by, other) in new[] { (4, 6), (6, 4) })
+        {
+            var one = Sorted(by, 570);
+            Assert.Equal((200, 120, Day), (one[1], one[by], one[other]));
+            Assert.True(one[2] > 44 && one[5] > 44, "What the time left over isn't used: " + string.Join(" ", one));
+            var both = Sorted(by, 500);
+            Assert.Equal((200, Day, Day), (both[1], both[by], both[other]));
+        }
+    }
+
+    [Fact]
+    public void ThenTheNameGetsShorterButKeepsWhatCanBeRead()
+    {
+        Assert.Equal([0, 150, 44, 60, 70, 44, 70], Share(438));
+        var small = Share(400);
+        Assert.Equal((140, 60, Day), (small[1], small[3], small[4]));
+        Assert.Equal(140, Share(330)[1]);
+        Assert.True(Share(200)[1] < 140);
+        // A name that is shorter than that doesn't ask for more than it needs.
+        Assert.Equal(90, ColumnFit.Share(Set, [0, 90, 80, 60, 120, 90, 120, 0, 0, 0, 0], new bool[11], 380, Day, 4)[1]);
     }
 
     [Fact]
@@ -59,7 +85,8 @@ public sealed class ColumnFitTests
     {
         for (double room = 7 * 24; room < 1100; room += 7)
             foreach (int[] byHand in new int[][] { [], [1], [1, 2, 4], [1, 2, 3, 4, 5, 6] })
-                Assert.True(ColumnFit.Share(Set, Need, [.. Enumerable.Range(0, Set.Length).Select(i => byHand.Contains(i))], room).Sum() <= room + 0.01, $"{room}: {string.Join(" ", byHand)}");
+                foreach (int by in new[] { 1, 4, 6 })
+                    Assert.True(ColumnFit.Share(Set, Need, [.. Enumerable.Range(0, Set.Length).Select(i => byHand.Contains(i))], room, Day, by).Sum() <= room + 0.01, $"{room}: {string.Join(" ", byHand)}");
     }
 
     [Fact]
@@ -78,6 +105,7 @@ public static class DateColumnScenario
         pane.ViewDetailsBtn.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         var off = new List<string>();
         var seen = new List<string>();
+        int days = 0;
         foreach (double scale in new[] { 1, 1.25, 1.5 })
         {
             VisualTreeHelper.SetRootDpi(rail.Content, new DpiScale(scale, scale));
@@ -127,6 +155,7 @@ public static class DateColumnScenario
         double each = watch.Elapsed.TotalMilliseconds / 100;
         seen.Add($"100000 rows {first:0.0} ms, each new width {each:0.00} ms");
         Console.WriteLine(string.Join("\n", seen));
+        Assert.True(days > 0, "No window was small enough for a date without its time.");
         Assert.True(off.Count == 0, off.Count + "\n" + string.Join("\n", off.Take(25)));
         Assert.True(first < 400 && each < 4, seen.Last());
 
@@ -147,9 +176,30 @@ public static class DateColumnScenario
                 whole.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
                 return widths[column - 1] - 10 < whole.DesiredSize.Width - 0.1;   // ten are between it and the next one
             }
-            // Only once the others are down to their least width may a date be cut.
-            if ((Cut(4) || Cut(6)) && (widths[0] > 45 || widths[1] > 45 || widths[4] > 45)) off.Add(shown + ": a date is cut");
-            if (Cut(1) && !Cut(2) && widths[1] > 110) off.Add(shown + ": the name is cut beside an empty location");
+            // A date that has no room for its time shows only the day. It is only cut once the location and the type are as good as gone.
+            bool tiny = widths[1] < 25 && widths[4] < 25;
+            if (!tiny && (Cut(3) || Cut(4) || Cut(6))) off.Add(shown + ": a size or a date is cut");
+            var rowData = (SearchResult)((ListBoxItem)row!).DataContext;
+            foreach (var (column, date) in new[] { (4, rowData.Modified), (6, rowData.Created) })
+            {
+                var cell = cells.First(text => Grid.GetColumn(text) == column);
+                string whole = BidiText.Date(SearchResult.DateLabel(date)), day = BidiText.Date(date.ToString("d", CultureInfo.CurrentCulture));
+                if (cell.Text == day ? !whole.Equals(cell.ToolTip) : cell.Text != whole || cell.ToolTip != null)
+                    off.Add($"{shown}: column {column} shows {cell.Text} and says {cell.ToolTip}");
+                if (cell.Text == day) days++;
+            }
+            // It is sorted by the first one, which only drops its time after the other has.
+            if (cells.First(text => Grid.GetColumn(text) == 4).ToolTip != null && cells.First(text => Grid.GetColumn(text) == 6).ToolTip == null)
+                off.Add(shown + ": the date it is sorted by lost its time first");
+            if (Cut(1) && widths[0] < 139 && widths.Skip(1).Any(width => width > 25)) off.Add(shown + ": the name can't be read");
+            if (Cut(1) && widths[0] > 141 && (widths[1] > 45 || widths[4] > 45)) off.Add(shown + ": the name is cut before the location and the type");
+            // A heading that doesn't fit ends with three dots, and its arrow stays.
+            foreach (var heading in FolderSizeListScenario.Below<Button>(pane.DetailsHeader).Where(button => button.IsVisible && button.ActualWidth > 0))
+            {
+                var words = FolderSizeListScenario.Below<TextBlock>(heading).Single(text => text.FontFamily.Source != "Segoe MDL2 Assets");
+                double end = words.TransformToAncestor(heading).TransformBounds(new Rect(words.RenderSize)).Right;
+                if (end > heading.ActualWidth + 0.5 || words.TextTrimming != TextTrimming.CharacterEllipsis) off.Add($"{shown}: the heading {words.Text} runs out of its column");
+            }
             if (picture) Views.Write(Picture(rail.Content), "columns-" + where.Replace(' ', '-').Replace("%", ""));
         }
     }
