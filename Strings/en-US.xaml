@@ -968,6 +968,8 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Command Prompt as administrator</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <!-- Shorter words for the keys of the keyboard map (KbShorter), each language has its own. A soft hyphen is where a word may be split. -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Perfor&#xAD;mance</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Release notes</sys:String>
     <sys:String x:Key="Str_Ks_About">show the about card</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">SEARCH</sys:String>

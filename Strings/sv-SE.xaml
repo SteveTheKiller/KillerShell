@@ -965,6 +965,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Kommandotolken som administratör</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Prestanda;Str_Chk_CaseSensitive=Skift&#xAD;läge;Str_Help_Shortcuts=Genvägar;Str_KS_ReleaseNotes=Versions&#xAD;info;Str_Menu_Compress=Till ZIP;Str_Menu_CopyFolder=Mappens sökväg;Str_Menu_EvtCopyMessage=Kopiera text;Str_Nav_RecycleBin=Pappers&#xAD;korgen;Str_Preview_Name=Förhands&#xAD;visning;Str_TabTitle_RegistryEditor=Register</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Versionsinformation</sys:String>
     <sys:String x:Key="Str_Ks_About">visa om-kortet</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">SÖK</sys:String>

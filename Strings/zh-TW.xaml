@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} 已被排除</sys:String>
 
     <!-- 快速鍵卡片：分類標題、清單 / 鍵盤切換與提示 -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=效能</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">版本資訊</sys:String>
     <sys:String x:Key="Str_Ks_About">顯示關於卡片</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">搜尋</sys:String>

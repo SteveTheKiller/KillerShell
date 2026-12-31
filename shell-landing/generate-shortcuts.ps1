@@ -27,6 +27,13 @@ foreach ($locale in $localeFiles.Keys) {
     $labels[$locale] = $dict
 }
 
+# Words for a key where the language's own are too long for it (KbShorter).
+$shorter = @{}
+foreach ($locale in $localeFiles.Keys) {
+    $shorter[$locale] = @{}
+    foreach ($entry in $labels[$locale]['Str_Cap_Shorter'].Split(';')) { $name, $words = $entry.Split('=', 2); $shorter[$locale][$name] = $words }
+}
+
 # What each key of the map says: the app's own short names (KbShort), read and tidied the same way (KbName and KbTidy).
 $short = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
 foreach ($match in [regex]::Matches([IO.File]::ReadAllText((Resolve-Path $MapSource)), '\["(?<label>Str_[^"]+)"\] = "(?<name>[^"]+)"')) {
@@ -37,7 +44,7 @@ function KeyName([string]$locale, [string]$label, [string]$layer, [string]$cap) 
     $name = $label
     foreach ($key in "$label $cap", "$label $layer", $label) { if ($short.ContainsKey($key)) { $name = $short[$key]; break } }
     $parts = @($name.Split('|') | ForEach-Object {
-        if (!$_.StartsWith('Str_')) { $_ } elseif ($labels[$locale].ContainsKey($_)) { $labels[$locale][$_] } else { throw "Missing $locale key name: $_" }
+        if (!$_.StartsWith('Str_')) { $_ } elseif ($shorter[$locale][$_]) { $shorter[$locale][$_] } elseif ($labels[$locale].ContainsKey($_)) { $labels[$locale][$_] } else { throw "Missing $locale key name: $_" }
     })
     $culture = [Globalization.CultureInfo]::GetCultureInfo($locale)
     $words = $parts[0].TrimStart('+', ' ').TrimEnd('.', [char]0x2026, ' ')

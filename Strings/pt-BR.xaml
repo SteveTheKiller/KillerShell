@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Prompt de Comando como administrador</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Desem&#xAD;penho;Str_Pc_Storage=Espaço;Str_Chk_CaseSensitive=Maiús&#xAD;culas;Str_Menu_AnalyzeStorage=Analisar espaço;Str_Menu_CopyFolder=Caminho da pasta;Str_Storage_Depth=Profun&#xAD;didade;Str_Storage_RevealExplorer=Explo&#xAD;rador;Str_Sys_Settings=Configu&#xAD;rações;Str_ToolSearch=Ferra&#xAD;mentas</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Notas da versão</sys:String>
     <sys:String x:Key="Str_Ks_About">mostrar o cartão Sobre</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">PESQUISA</sys:String>

@@ -965,6 +965,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Command Prompt sebagai administrator</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Performa;Str_Pc_Storage=Disk;Str_Menu_AnalyzeStorage=Analisis disk;Str_Cap_HiddenFiles=File ter&#xAD;sembunyi;Str_Cap_HiddenInTree=Tampil di pohon;Str_Menu_AddNickname=Tambah julukan;Str_Menu_RemoveNickname=Hapus julukan</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Catatan rilis</sys:String>
     <sys:String x:Key="Str_Ks_About">tampilkan kartu tentang</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">PENCARIAN</sys:String>

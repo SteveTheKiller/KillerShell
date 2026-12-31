@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} ist bereits ausgeschlossen</sys:String>
 
     <!-- Tastenkuerzel-Karte: Kategorien, der LISTE / TASTATUR-Umschalter und der Hinweis -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Leistung;Str_Btn_Reset=Zurück&#xAD;setzen;Str_Cap_ExcludeFolder=Ohne Ordner;Str_Chk_CaseSensitive=Groß / klein;Str_Ctx_Cut=Aus&#xAD;schneiden;Str_Ed_OptWrap=Zeilen&#xAD;umbruch;Str_Ed_Redo=Wieder&#xAD;holen;Str_Kb_Redo=Wieder&#xAD;holen;Str_KS_ReleaseNotes=Versions&#xAD;hinweise;Str_Ks_Compact=Kompakt&#xAD;modus;Str_Ks_Rename=Umbe&#xAD;nennen;Str_Menu_RegRename=Umbe&#xAD;nennen;Str_Menu_Compress=Als ZIP;Str_RegEd_FindNext=Weiter&#xAD;suchen;Str_StRpt_MinSize=Mindest&#xAD;größe;Str_Sys_Settings=Einstel&#xAD;lungen;Str_TT_RecentLocations=Zuletzt besucht;Str_TT_Up=Ordner hoch;Str_TT_ViewDetails=Detail&#xAD;ansicht;Str_TT_ViewIcons=Symbol&#xAD;ansicht;Str_TT_ViewList=Listen&#xAD;ansicht;Str_TabTitle_EventViewer=Ereignis&#xAD;anzeige;Str_TabTitle_RegistryEditor=Registry-Editor;Str_Term_ResetPrompt=Standard-Prompt</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Versionshinweise</sys:String>
     <sys:String x:Key="Str_Ks_About">Info-Karte anzeigen</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">SUCHE</sys:String>

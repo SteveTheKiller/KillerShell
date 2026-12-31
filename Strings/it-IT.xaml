@@ -946,6 +946,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Prompt dei comandi come amministratore</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Prestazioni;Str_Pc_Storage=Spazio;Str_Chk_CaseSensitive=Maiu&#xAD;scole;Str_Menu_CopyFolder=Percorso cartella;Str_Sys_Settings=Imposta&#xAD;zioni;Str_TabTitle_EventViewer=Visore eventi;Str_Menu_AddNickname=Aggiungi alias;Str_Menu_RemoveNickname=Rimuovi alias</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Note di rilascio</sys:String>
     <sys:String x:Key="Str_Ks_About">mostrare la scheda informazioni</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">RICERCA</sys:String>

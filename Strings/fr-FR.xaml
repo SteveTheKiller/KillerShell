@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} est déjà exclu</sys:String>
 
     <!-- Carte des raccourcis : categories, le bouton LISTE / CLAVIER et l'astuce -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Perfor&#xAD;mances;Str_Btn_Select=Sélec&#xAD;tionner;Str_Menu_CopyFolder=Chemin du dossier;Str_Storage_RevealExplorer=Explo&#xAD;rateur;Str_TT_RecentLocations=Lieux récents;Str_TabTitle_EventViewer=Événe&#xAD;ments</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Notes de version</sys:String>
     <sys:String x:Key="Str_Ks_About">afficher la carte À propos</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">RECHERCHE</sys:String>

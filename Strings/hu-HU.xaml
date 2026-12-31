@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Parancssor rendszergazdaként</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Teljesít&#xAD;mény;Str_Btn_CollapseAll=Össze&#xAD;csukás;Str_Cap_ReopenTab=Lap vissza;Str_Cap_SearchResults=Találatok közt;Str_Chk_CaseSensitive=Kis- és nagybetű;Str_Help_Shortcuts=Gyors&#xAD;gombok;Str_KS_ReleaseNotes=Újdon&#xAD;ságok;Str_Menu_CopyFolder=Mappa útvonala;Str_Menu_OpenWith=Nyitás ezzel;Str_Rail_NewDoc=Új doku&#xAD;mentum;Str_RegEd_FindNext=Következő;Str_Storage_Rescan=Újra&#xAD;olvasás;Str_Storage_RevealExplorer=Explorer;Str_TabTitle_EventViewer=Esemény&#xAD;néző;Str_TabTitle_RegistryEditor=Rendszer&#xAD;leíró;Str_TabTitle_Services=Szolgál&#xAD;tatások;Str_Term_EditPrompt=Prompt átírása;Str_Term_Fonts=Betű&#xAD;típusok;Str_Term_ResetPrompt=Eredeti prompt;Str_Theme_FilmGrain=Film&#xAD;szemcse;Str_TT_Up=Mappával fel</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Kiadási megjegyzések</sys:String>
     <sys:String x:Key="Str_Ks_About">mutasd meg a Névjegy kártyát</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">KERESÉS</sys:String>

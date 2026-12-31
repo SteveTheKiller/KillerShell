@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} zaten hariç tutuluyor</sys:String>
 
     <!-- Kisayol karti: kategoriler, LISTE / KLAVYE degistirici ve ipucu -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Performans;Str_Chk_CaseSensitive=Büyük / küçük;Str_Menu_CopyFolder=Klasör yolu;Str_Menu_CopyHash=SHA-256 kopyala;Str_Nav_RecycleBin=Geri Dönüşüm;Str_TabTitle_EventViewer=Olaylar;Str_TabTitle_RegistryEditor=Kayıt Defteri</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Sürüm notları</sys:String>
     <sys:String x:Key="Str_Ks_About">hakkında kartını göster</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ARAMA</sys:String>

@@ -932,6 +932,7 @@
   <sys:String x:Key="Str_Term_Cmd">Dấu nhắc Lệnh</sys:String>
   <sys:String x:Key="Str_Term_CmdAdmin">Dấu nhắc Lệnh với quyền quản trị viên</sys:String>
   <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+  <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Hiệu suất;Str_Chk_CaseSensitive=Chữ hoa, thường;Str_Menu_AnalyzeStorage=Phân tích lưu trữ;Str_Menu_CopyFolder=Đường dẫn thư mục;Str_TabTitle_RegistryEditor=Sổ đăng ký</sys:String>
   <sys:String x:Key="Str_KS_ReleaseNotes">Ghi chú phát hành</sys:String>
   <sys:String x:Key="Str_Ks_About">hiển thị thẻ giới thiệu</sys:String>
   <sys:String x:Key="Str_Ks_CatSearch">TÌM KIẾM</sys:String>

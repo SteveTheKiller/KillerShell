@@ -987,6 +987,7 @@
   <sys:String x:Key="Str_Term_PowerShellAdmin">PowerShell jako administrator</sys:String>
   <sys:String x:Key="Str_Term_Cmd">Wiersz polecenia</sys:String>
   <sys:String x:Key="Str_Term_CmdAdmin">Wiersz polecenia jako administrator</sys:String>
+  <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Wydajność;Str_Chk_CaseSensitive=Wielkość liter;Str_Ks_Compact=Tryb kom&#xAD;paktowy;Str_Menu_AnalyzeStorage=Analiza pamięci;Str_Menu_CopyFolder=Ścieżka folderu;Str_Storage_RevealExplorer=Eksplo&#xAD;rator</sys:String>
   <sys:String x:Key="Str_KS_ReleaseNotes">Informacje o wydaniu</sys:String>
   <sys:String x:Key="Str_Ks_About">pokaż kartę informacji</sys:String>
   <sys:String x:Key="Str_Ks_CatSearch">WYSZUKIWANIE</sys:String>

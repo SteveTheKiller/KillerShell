@@ -954,6 +954,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Opdrachtprompt als administrator</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Prestaties;Str_Btn_CollapseAll=Alles dicht;Str_Chk_CaseSensitive=Hoofd&#xAD;letters;Str_Ed_OptWrap=Terug&#xAD;loop;Str_KS_ReleaseNotes=Release&#xAD;notes;Str_Menu_Compress=Naar ZIP;Str_TT_ViewDetails=Detail&#xAD;weergave;Str_TT_ViewIcons=Picto&#xAD;grammen;Str_TT_ViewList=Lijst&#xAD;weergave;Str_ToolSearch=Hulpmid&#xAD;delen</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Releaseopmerkingen</sys:String>
     <sys:String x:Key="Str_Ks_About">infokaart over de app tonen</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ZOEKEN</sys:String>

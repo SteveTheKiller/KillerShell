@@ -241,10 +241,20 @@ namespace KillerShell.Shell
             ["Str_Ks_StorageCancel"] = "Str_Storage_Stop",
         };
 
+        // Where a language's own words are too long for a key, Str_Cap_Shorter has others, as "Str_Name=words;Str_Name=words". A soft
+        // hyphen is where a word may go on in the next line. The website's generator reads it too.
+        private string? KbShorter(string key)
+        {
+            foreach (string entry in (TryFindResource("Str_Cap_Shorter") as string ?? "").Split(';'))
+                if (entry.Length > key.Length && entry[key.Length] == '=' && entry.StartsWith(key, StringComparison.Ordinal)) return entry.Substring(key.Length + 1);
+            return null;
+        }
+
         /// <summary>What a key of the map says it does, in the current language.</summary>
         private string KbName(KsBinding b, string cap)
         {
-            string Words(string key) => key.StartsWith("Str_", StringComparison.Ordinal) ? TryFindResource(key) as string ?? key : key;
+            string Words(string key) => !key.StartsWith("Str_", StringComparison.Ordinal) ? key
+                : KbShorter(key) ?? TryFindResource(key) as string ?? key;
             if (!KbShort.TryGetValue(b.Label + " " + cap, out string? name) && !KbShort.TryGetValue(b.Label + " " + b.Layer, out name)
                 && !KbShort.TryGetValue(b.Label, out name)) name = b.Label;
             string[] parts = name.Split('|');
@@ -620,14 +630,22 @@ namespace KillerShell.Shell
         // The smallest words on a key, in the size the board has before a small window shrinks it.
         private const double KbSmallestWords = 9;
 
+        // A word that is too long for its key goes on in the next line, at one of the soft hyphens in it.
+        private static IEnumerable<string> KbLines(string name)
+        {
+            string[] parts = name.Split('\u00AD');
+            yield return string.Concat(parts);
+            for (int i = 1; i < parts.Length; i++)
+                yield return string.Concat(parts.Take(i)) + "-\n" + string.Concat(parts.Skip(i));
+        }
+
         /// <summary>The key that belongs in this place now. A name too long to read on it leaves the stroke in its group's color,
-        /// and the line below the board says it in full.</summary>
+        /// and the line below the board says it in full. A test looks for such a key in every language.</summary>
         private Controls.PaperKey CutKey(KeyCap place, string id, KsBinding? b, bool held)
         {
             Controls.PaperKey Make(string? words) =>
                 Controls.PaperKey.Key(this, place.Printed, place.Units, place.Place, words, b is { } one ? "KsCat" + one.Cat : null, held);
-            var key = Make(b is { } does ? KbName(does, id) : null);
-            if (b is not null && key.WordSize < KbSmallestWords) key = Make(" ");
+            var key = b is { } does ? KbLines(KbName(does, id)).Select(Make).FirstOrDefault(one => one.WordSize >= KbSmallestWords) ?? Make(" ") : Make(null);
             key.Margin = new Thickness(0);
             return key;
         }

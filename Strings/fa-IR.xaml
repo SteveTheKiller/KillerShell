@@ -965,6 +965,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Command Prompt با دسترسی مدیر</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=کارایی;Str_Pc_Storage=فضا;Str_Chk_CaseSensitive=بزرگی حروف;Str_Ed_OptWrap=شکستن خطوط</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">یادداشت‌های انتشار</sys:String>
     <sys:String x:Key="Str_Ks_About">نمایش کارت درباره</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">جست‌وجو</sys:String>

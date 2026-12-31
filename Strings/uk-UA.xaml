@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Командний рядок від імені адміністратора</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Продук&#xAD;тивність;Str_Btn_Reload=Оновити;Str_Cap_SearchResults=У резуль&#xAD;татах;Str_Chk_CaseSensitive=Регістр;Str_Ed_OptWrap=Перене&#xAD;сення;Str_Ks_Compact=Компакт&#xAD;ний;Str_Ks_Rename=Перейме&#xAD;нувати;Str_Menu_RegRename=Перейме&#xAD;нувати;Str_Menu_AnalyzeStorage=Аналіз сховища;Str_Menu_CopyFolder=Шлях до папки;Str_Menu_EvtCopyMessage=Копія тексту;Str_Menu_ProcRestart=Переза&#xAD;пуск;Str_StRpt_MinSize=Мін. розмір;Str_TT_RecentLocations=Недавні місця;Str_Term_EditPrompt=Запро&#xAD;шення;Str_Term_ResetPrompt=Скинути вигляд;Str_ToolSearch=Інстру&#xAD;менти</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Примітки до випуску</sys:String>
     <sys:String x:Key="Str_Ks_About">показати картку «Про програму»</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ПОШУК</sys:String>

@@ -948,6 +948,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Командная строка от имени администратора</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Быстро&#xAD;действие;Str_Cap_CopyLines=Копия строк;Str_Cap_FindPrevious=Преды&#xAD;дущее;Str_Ctx_Copy=Копи&#xAD;ровать;Str_Term_Copy=Копи&#xAD;ровать;Str_KS_ReleaseNotes=Что нового;Str_Ks_Compact=Компакт&#xAD;ный;Str_Menu_CopyFolder=Путь к папке;Str_Menu_CopyHash=Копия SHA-256;Str_Menu_EvtCopyDetails=Копия сведений;Str_Menu_EvtCopyMessage=Копия текста;Str_Menu_ProcRestart=Переза&#xAD;пуск;Str_Menu_RegCopyName=Копия имени;Str_Ks_Rename=Переиме&#xAD;новать;Str_Menu_RegRename=Переиме&#xAD;новать;Str_Scroll_PageDown=Страница вниз;Str_Scroll_PageUp=Страница вверх;Str_StRpt_MinSize=Мин. размер;Str_Storage_CopyPath=Копия пути;Str_Storage_Rescan=Обновить;Str_Storage_RevealExplorer=Провод&#xAD;ник;Str_TT_RecentLocations=Недавние места;Str_Term_EditPrompt=Пригла&#xAD;шение;Str_Term_ResetPrompt=Сбросить вид;Str_Theme_FilmGrain=Зерно плёнки;Str_ToolSearch=Инстру&#xAD;менты</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Примечания к выпуску</sys:String>
     <sys:String x:Key="Str_Ks_About">показать карточку о программе</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ПОИСК</sys:String>

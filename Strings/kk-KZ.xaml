@@ -948,6 +948,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Пәрмен жолы әкімші атынан</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=Өнімділік;Str_Cap_About=Бағдар&#xAD;лама;Str_Cap_Bookmarks=Бетбел&#xAD;гілер;Str_Cap_FindPrevious=Алдың&#xAD;ғысы;Str_Chk_CaseSensitive=Әріп регистрі;Str_Ed_OptWrap=Жолға бөлу;Str_Help_Shortcuts=Пернелер;Str_KS_ReleaseNotes=Жаңа&#xAD;лықтар;Str_Menu_AnalyzeStorage=Жинақ&#xAD;тауыш;Str_Menu_CopyFolder=Қалта жолы;Str_Menu_EvtCopyDetails=Мәлімет&#xAD;тер;Str_Sys_Settings=Пара&#xAD;метрлер;Str_TT_ViewIcons=Таңба&#xAD;шалар;Str_TabTitle_EventViewer=Оқиғалар;Str_ToolSearch=Құралдар</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">Шығарылым ескертпелері</sys:String>
     <sys:String x:Key="Str_Ks_About">бағдарлама туралы картаны көрсету</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ІЗДЕУ</sys:String>

@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} ইতিমধ্যেই বাদ দেওয়া আছে</sys:String>
 
     <!-- শর্টকাট কার্ড: বিভাগের শিরোনাম, তালিকা / কীবোর্ড টগল এবং ইঙ্গিত -->
+    <sys:String x:Key="Str_Cap_Shorter">Str_TabTitle_Performance=পারফরম্যান্স;Str_Chk_CaseSensitive=ছোট-বড় অক্ষর;Str_Menu_AnalyzeStorage=স্টোরেজ বিশ্লেষণ;Str_Menu_Compress=ZIP করুন;Str_Menu_CopyFolder=ফোল্ডারের পাথ;Str_Menu_ExtractHere=এখানে বের করুন</sys:String>
     <sys:String x:Key="Str_KS_ReleaseNotes">রিলিজ নোট</sys:String>
     <sys:String x:Key="Str_Ks_About">অ্যাবাউট কার্ড দেখান</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">অনুসন্ধান</sys:String>
