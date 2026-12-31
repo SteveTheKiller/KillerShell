@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel;
 using System.Globalization;
+using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -142,10 +143,13 @@ namespace KillerShell.Shell
         private readonly bool[] _shown = [false, true, true, true, true, true, false, false, false, false, false];
 
         // Every width the header and the rows bind to. A change to any one column's width or
-        // visibility moves the fit factor, and the fit factor is in all of them.
+        // visibility can move the others, and only the ones it moves are told.
         private void NotifyColumnWidths()
         {
-            for (int i = 1; i <= LastColumn; i++) Notify(WidthNames[i]);
+            var before = _drawn;
+            _drawn = Shared();
+            for (int i = 1; i <= LastColumn; i++)
+                if (before == null || before[i] != _drawn[i]) Notify(WidthNames[i]);
         }
 
         private static readonly string[] WidthNames =
@@ -229,16 +233,43 @@ namespace KillerShell.Shell
         }
 
         // ── Fitting the columns to the pane ──────────────────────
-        // The widths above are what the USER set. What gets drawn is those scaled down when the
+        // The widths above are what the USER set. What gets drawn is less than that when the
         // pane is too narrow to hold them, so the last column can never be cut off the right
         // edge - the rows do not scroll horizontally, so off the edge means gone, not reachable.
         //
-        // Scaled rather than clamped: taking the shortfall out of one column would make the
-        // window robbing whichever column happened to be last, and the proportions you chose
-        // would come back wrong when it widened again. A factor keeps the relative widths and
-        // is perfectly reversible - drag the window back out and the columns return to exactly
-        // the widths you set, because nothing was written back.
+        // ColumnFit says who gives up how much. Nothing is written back, so drag the window back
+        // out and the columns return to exactly the widths you set.
         private double _availableWidth;
+        private double[]? _drawn;
+
+        /// <summary>Measures what is in the columns. Null in a pane that isn't up yet.</summary>
+        internal ColumnNeeds? Needs { get; set; }
+
+        /// <summary>Other rows, another type or another language: what the columns need can be different now.</summary>
+        internal void NeedsChanged()
+        {
+            Needs?.Forget();
+            NotifyColumnWidths();
+        }
+
+        private static readonly double[] NoNeeds = new double[LastColumn + 1];
+
+        private double[] Shared()
+        {
+            var set = new double[LastColumn + 1];
+            var byHand = new bool[LastColumn + 1];
+            for (int i = 1; i <= LastColumn; i++)
+            {
+                byHand[i] = _px[i] != DefaultPx[i];
+                set[i] = !_shown[i] ? 0 : Meant(i);
+            }
+            bool narrow = _availableWidth > 0 && set.Sum() > _availableWidth;
+            return ColumnFit.Share(set, narrow && Needs != null ? Needs.All() : NoNeeds, byHand, _availableWidth);
+        }
+
+        // The width a column has where there is room: a date's own is never less than the longest date.
+        private double Meant(int column)
+            => ColumnFit.IsDate(column) && Needs != null && _px[column] == DefaultPx[column] ? Math.Max(_px[column], Needs.Date) : _px[column];
 
         public double AvailableWidth
         {
@@ -250,24 +281,9 @@ namespace KillerShell.Shell
             }
         }
 
-        /// <summary>1 when everything fits; below 1 when the pane is too narrow.</summary>
-        private double FitFactor
-        {
-            get
-            {
-                if (_availableWidth <= 0) return 1;              // not measured yet
-                double want = TotalWidthExcept(0);
-                if (want <= _availableWidth || want <= 0) return 1;
-                return _availableWidth / want;
-            }
-        }
-
-        // A floor per column even after scaling, so a very narrow pane leaves something to read
-        // rather than four slivers. Below this the last column does get clipped, which at that
-        // width is unavoidable and is what Explorer does too.
         // Whole pixels of the screen, rounded down so that they still fit. The headings and the rows
         // round a fraction in different ways, and by the last column that was two pixels apart.
-        private GridLength Fit(int column) => new(_shown[column] ? Math.Floor(Math.Max(24, _px[column] * FitFactor) * Pixels + 0.001) / Pixels : 0);
+        private GridLength Fit(int column) => new(Math.Floor((_drawn ??= Shared())[column] * Pixels + 0.001) / Pixels);
 
         /// <summary>The pixels of the screen in one unit: 1.25 at 125%.</summary>
         internal double Pixels
@@ -277,6 +293,7 @@ namespace KillerShell.Shell
             {
                 if (_pixels == value) return;
                 _pixels = value;
+                _drawn = null;   // the words have another width there, and each column is rounded to other pixels
                 NotifyColumnWidths();
             }
         }
@@ -302,12 +319,15 @@ namespace KillerShell.Shell
         {
             px = Math.Max(ColMinWidth, Math.Min(ColMaxWidth, px));
             _px[column] = px;
-            Notify(WidthNames[column]);   // the dragged column and nothing else
+            NotifyColumnWidths();   // the dragged column, and in a narrow pane the ones it takes room from or gives it to
             return px;
         }
 
-        /// <summary>The current width of one column, for seeding a drag.</summary>
+        /// <summary>The width one column is set to, for keeping.</summary>
         public double GetColumnWidth(int column) => _px[column];
+
+        /// <summary>The width one column has on the screen, for seeding a drag.</summary>
+        internal double DrawnWidth(int column) => Fit(column).Value;
 
         /// <summary>Back to the shipped width. Double-clicking a divider does this.</summary>
         public static double DefaultColumnWidth(int column) => DefaultPx[column];
@@ -325,7 +345,7 @@ namespace KillerShell.Shell
         {
             double t = 0;
             for (int i = 1; i <= LastColumn; i++)
-                if (i != column && _shown[i]) t += _px[i];
+                if (i != column) t += DrawnWidth(i);
             return t;
         }
 
@@ -1160,6 +1180,8 @@ namespace KillerShell.Shell
         private int    _colDrag = -1;   // column being resized, -1 for none
         private double _colDragX;       // x where the drag started
         private double _colDragStart;   // that column's width at the start
+        private double _colDragMost;    // and the widest it can get
+        private bool _colDragged;       // it has moved
 
         private static string ColSettingKey(int column) => column switch
         {
@@ -1205,9 +1227,16 @@ namespace KillerShell.Shell
                 var state = p.ViewState;
                 double icon = state.RowIconColumn.Value;
                 double pad  = state.RowPad.Left + state.RowPad.Right;
+                state.Needs ??= new ColumnNeeds(p);
                 state.Pixels = VisualTreeHelper.GetDpi(p).DpiScaleX;
                 state.AvailableWidth = Math.Max(0, w - icon - pad);
             }
+        }
+
+        /// <summary>The theme's type or the language is another one, and with it how wide the words are.</summary>
+        private void RefitColumns()
+        {
+            foreach (var pane in LivePanes()) pane.ViewState.NeedsChanged();
         }
 
         /// <summary>
@@ -1251,8 +1280,11 @@ namespace KillerShell.Shell
             }
 
             _colDrag      = column;
-            _colDragStart = state.GetColumnWidth(column);
+            _colDragStart = state.DrawnWidth(column);
             _colDragX     = e.GetPosition(this).X;
+            // As it is now: making the column narrower gives the others room back, and it has to be able to return.
+            _colDragMost  = Math.Max(_colDragStart, MaxWidthFor(column));
+            _colDragged   = false;
 
             // Captured on the GRIP, not the window: the pointer leaves a 6px strip immediately
             // and without capture the very first move would be delivered to whatever it crossed.
@@ -1269,8 +1301,10 @@ namespace KillerShell.Shell
             // then has to be dragged all the way back before it moves at all.
             double dx = e.GetPosition(this).X - _colDragX;
 
-            double want = Math.Min(_colDragStart + dx, MaxWidthFor(_colDrag));
-            Pane.ViewState.SetColumnWidth(_colDrag, want);
+            // A press alone also arrives here, and would keep a width nobody set.
+            if (!_colDragged && Math.Abs(dx) < 1) return;
+            _colDragged = true;
+            Pane.ViewState.SetColumnWidth(_colDrag, Math.Min(_colDragStart + dx, _colDragMost));
         }
 
         internal void ColGrip_MouseUp(object sender, System.Windows.Input.MouseButtonEventArgs e)
@@ -1280,7 +1314,7 @@ namespace KillerShell.Shell
 
             // Written once at the end rather than on every move - a drag is a hundred mouse
             // events and each Set would be a settings write.
-            SaveColumn(Pane, _colDrag);
+            if (_colDragged) SaveColumn(Pane, _colDrag);
             _colDrag = -1;
         }
     }

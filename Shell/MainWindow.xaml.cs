@@ -101,6 +101,7 @@ namespace KillerShell.Shell
                 if (RailAway) HideRail(Autohide.IsOut);          // TreeAutohide.cs: 98SE's rail is narrower
                 UpdateTabBar();
                 foreach (var pane in AllPanes) pane.RefreshPaneClip();
+                RefitColumns();                                 // ResultsView.cs: 98SE's type is another
                 SyncTreeFade();
                 Controls.TreeSideFade.Refresh(FolderTree);
                 SyncBookmarksEdgeFades();
@@ -1799,6 +1800,7 @@ namespace KillerShell.Shell
         {
             Dispatcher.InvokeAsync(() =>
             {
+                int before = tab.Results.Count;
                 foreach (var result in batch)
                 {
                     tab.Results.Add(result);
@@ -1811,6 +1813,8 @@ namespace KillerShell.Shell
                 int c = tab.Results.Count;
                 tab.StatsLabel = c > 0 ? FormatMatchCount(c) : string.Empty;
                 if (tab == _active) { Pane.StatsText.Text = tab.StatsLabel; UpdatePaneStatusBar(); }
+                // Each time there are twice as many, so the columns don't move at every find.
+                if (c >= 2 * before && PaneOf(tab) is { } pane && ReferenceEquals(pane.Active, tab)) pane.ViewState.NeedsChanged();
             }, System.Windows.Threading.DispatcherPriority.Background);
         }
 

@@ -117,7 +117,11 @@ namespace KillerShell.Shell
         {
             var view = System.Windows.Data.CollectionViewSource.GetDefaultView(t.Results);
             // Every change of tab, folder and sort comes through here, and each can start or end the folder sizes.
-            if (PaneOf(t) is { } sized && ReferenceEquals(sized.Active, t)) SyncFolderSizes(sized);   // FolderSizing.cs
+            if (PaneOf(t) is { } sized && ReferenceEquals(sized.Active, t))
+            {
+                SyncFolderSizes(sized);   // FolderSizing.cs
+                sized.ViewState.NeedsChanged();   // ColumnFit.cs
+            }
             using var once = view.DeferRefresh();   // or every line that touches the sort below puts all the rows in order again
             view.SortDescriptions.Clear();
             t.SortRun++;

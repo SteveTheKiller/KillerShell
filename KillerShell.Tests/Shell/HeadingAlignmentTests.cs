@@ -47,6 +47,10 @@ public static class HeadingAlignmentScenario
             VisualTreeHelper.SetRootDpi(rail.Content,new DpiScale(scale, scale));
             // Everything is laid out again at this scale, as in an app that starts on such a screen.
             Fill();
+            rail.Settle(100);
+            // Rows made without a window behind them don't get its scale, so it is given to all of them once more.
+            VisualTreeHelper.SetRootDpi(rail.Content, new DpiScale(3, 3));
+            VisualTreeHelper.SetRootDpi(rail.Content, new DpiScale(scale, scale));
             foreach (var part in FolderSizeListScenario.Below<UIElement>(rail.Content)) { part.InvalidateMeasure(); part.InvalidateArrange(); }
             window.UpdateColumnFit();
             for (int density = 0; density < 5; density++)

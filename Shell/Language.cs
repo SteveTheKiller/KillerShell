@@ -231,6 +231,7 @@ namespace KillerShell.Shell
                 ApplyContentDensity(pane);
                 ReapplyGroups(pane);   // ResultsView.cs: its group headings are drawn once
             }
+            RefitColumns();
             foreach (var root in _treeRoots)
                 root.RefreshGroupName(Loc(root.Path == Services.NetworkPlaces.GroupPath ? "Str_Perf_Network" : "Str_Term_Linux"));
             foreach (var bookmark in _bookmarks) bookmark.NotifyLocalized();   // Bookmarks.cs
