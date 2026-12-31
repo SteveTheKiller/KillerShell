@@ -22,7 +22,7 @@ public sealed class SettingsSizeWindowTests
 {
     [Fact]
     public Task TheSettingsWindowOpensAsBigAsItsPagesNeedAndKeepsASizeSetByHand()
-        => RuntimeComponentProcess.Run(nameof(SettingsSizeScenario), 240000);
+        => RuntimeComponentProcess.Run(nameof(SettingsSizeScenario), 540000);   // every page in 30 languages, minutes without a graphics card
 }
 
 /// <summary>Every page of the Settings window in every language, at the size it opens with and at Windows' scaling of 100, 110 and
