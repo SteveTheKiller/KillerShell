@@ -43,6 +43,7 @@ namespace KillerShell.Desktop
         /// <summary>What a screen reader says.</summary>
         public string Name { get; }
         public bool Heading => Entry == null;
+        public bool Worded => Heading;
         public string Lines { get; } = "";
 
         /// <summary>One long line may take three rows. Text that has lines of its own keeps them, each cut at the edge.</summary>

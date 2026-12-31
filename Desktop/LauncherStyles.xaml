@@ -1,10 +1,11 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib"
                     xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:desktop="clr-namespace:KillerShell.Desktop"
                     xmlns:theme="clr-namespace:KillerFamily.Theming">
-    <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as the family cards do: the menu's hover
-         fill, its grain over that, and the words and glyphs on top. -->
+    <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as a list's row does, and a tile goes up a pixel
+         with it. 98SE has the menu's hover fill. -->
 
     <!-- The shell and the family wordmark, as a dialog's title bar has them (AppSettingsDialog.xaml). -->
     <DataTemplate x:Key="LauncherTitle">
@@ -32,10 +33,20 @@
         <Setter Property="Foreground" Value="{DynamicResource PrimaryBrush}"/>
         <Style.Triggers>
             <DataTrigger Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}, FallbackValue=False}" Value="True">
-                <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
             </DataTrigger>
+            <DataTrigger Binding="{Binding (desktop:OpenSign.Look), RelativeSource={RelativeSource AncestorType=Button}, FallbackValue={x:Null}}" Value="on">
+                <Setter Property="Foreground" Value="{DynamicResource OnTextBrush}"/>
+            </DataTrigger>
+            <MultiDataTrigger>
+                <MultiDataTrigger.Conditions>
+                    <Condition Binding="{Binding (desktop:OpenSign.Look), RelativeSource={RelativeSource AncestorType=Button}, FallbackValue={x:Null}}" Value="on"/>
+                    <Condition Binding="{Binding IsMouseOver, RelativeSource={RelativeSource AncestorType=Button}, FallbackValue=False}" Value="True"/>
+                </MultiDataTrigger.Conditions>
+                <Setter Property="Foreground" Value="{DynamicResource ChipOnTextBrush}"/>
+            </MultiDataTrigger>
             <DataTrigger Binding="{Binding IsSelected, RelativeSource={RelativeSource AncestorType=ListBoxItem}, FallbackValue=False}" Value="True">
-                <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                <Setter Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
             </DataTrigger>
         </Style.Triggers>
     </Style>
@@ -49,10 +60,9 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border x:Name="face" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <kc:CutFace x:Name="face" Background="Transparent" BorderBrush="Transparent" BorderThickness="1" CornerRadius="{DynamicResource ControlCornerRadius}"
+                                Apart="True" Tag="{DynamicResource CutPaper}">
                         <Grid>
-                            <Border x:Name="grain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <ContentPresenter Margin="{TemplateBinding Padding}" HorizontalAlignment="Center" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                             <!-- Its program is starting (Starts.cs), as on the taskbar's button. -->
                             <kc:ProgressLine x:Name="starting" Visibility="Collapsed" VerticalAlignment="Bottom" Margin="4,0,4,1">
@@ -64,29 +74,50 @@
                             <Border x:Name="dark" Visibility="Collapsed" IsHitTestVisible="False"
                                     BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolHoverBevelDarkThickness}"/>
                         </Grid>
-                    </Border>
+                    </kc:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
+                            <Setter Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
                         </Trigger>
+                        <!-- One whose card is open, or that stays on until it is pressed again. -->
+                        <Trigger Property="desktop:OpenSign.Look" Value="on">
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource IconButtonPressedFaceBrush}"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource ToolPressedFaceBrush}"/>
+                            <Setter TargetName="face" Property="Tint" Value="{x:Null}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="False"/>
                             <Setter TargetName="light" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="IsPressed" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                        </MultiTrigger>
                         <!-- Hidden on 98SE, where the pointer alone says it. -->
                         <Trigger Property="desktop:StartSign.IsOn" Value="True">
                             <Setter TargetName="starting" Property="Visibility" Value="{DynamicResource DialogWordmarkVisibility}"/>
                             <Setter TargetName="starting" Property="IsBusy" Value="True"/>
                         </Trigger>
-                        <!-- One that stays on until it is pressed again. -->
-                        <Trigger Property="Tag" Value="on">
+                        <!-- 98SE's sign for one that stays on. -->
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="Tag" Value="on"/>
+                                <Condition SourceName="face" Property="Tag"><Condition.Value><s:Boolean>False</s:Boolean></Condition.Value></Condition>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource MenuBorderBrush}"/>
-                        </Trigger>
+                        </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="face" Property="BorderBrush" Value="{DynamicResource PrimaryBrush}"/>
                         </Trigger>
@@ -105,10 +136,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="face" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
+                    <kc:CutFace x:Name="face" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
                         <Grid>
-                            <Border x:Name="grain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <DockPanel Margin="8,0">
                                 <Grid DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,10,0">
                                     <kc:PixelImage Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
@@ -119,13 +148,13 @@
                                 <TextBlock Text="{Binding Label}" FontFamily="{DynamicResource UiFont}" FontSize="12" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                             </DockPanel>
                         </Grid>
-                    </Border>
+                    </kc:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding Detail}" Value="">
                             <Setter TargetName="detail" Property="Visibility" Value="Collapsed"/>
@@ -142,7 +171,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="ListBoxItem">
                             <TextBlock Text="{Binding Name}" Margin="8,0,8,4" VerticalAlignment="Bottom" FontFamily="{DynamicResource UiFont}" FontSize="11"
-                                       FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}"/>
+                                       FontWeight="Bold" Foreground="{DynamicResource PrimaryBrush}" theme:Marker.Enabled="{Binding Worded}"/>
                         </ControlTemplate>
                     </Setter.Value>
                 </Setter>
@@ -157,10 +186,8 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
-                    <Border x:Name="face" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
+                    <kc:CutFace x:Name="face" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
                         <Grid>
-                            <Border x:Name="grain" IsHitTestVisible="False" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                    Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
                             <DockPanel Margin="8,8">
                                 <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" Width="20" Margin="0,0,10,0" FontSize="16" LineHeight="16" LineStackingStrategy="BlockLineHeight"
                                            TextAlignment="Center" Style="{StaticResource LauncherGlyph}" VerticalAlignment="Top"/>
@@ -178,14 +205,14 @@
                                 </StackPanel>
                             </DockPanel>
                         </Grid>
-                    </Border>
+                    </kc:CutFace>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource MenuHoverBrush}"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="when" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
-                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource MenuHoverTextBrush}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource RowHoverBrush}"/>
+                            <Setter TargetName="when" Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
+                            <Setter TargetName="detail" Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource LauncherHoverTextBrush}"/>
                         </Trigger>
                         <DataTrigger Binding="{Binding Detail}" Value="">
                             <Setter TargetName="detail" Property="Visibility" Value="Collapsed"/>

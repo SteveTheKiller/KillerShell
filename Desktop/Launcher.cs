@@ -114,7 +114,12 @@ namespace KillerShell.Desktop
             if (IsUp) Dismiss(giveBack: true);
             else if (Centers) OpenCenter(DesktopNative.ScreenOf(((BarWindow)GetWindow(button)).FullPlace));
             else Open(button, shape);
+            if (!IsUp) return;
+            OpenSign.SetLook(button, OpenSign.On);
+            _opener = button;
         }
+
+        private Button? _opener;   // the bar's button that shows this is up
 
         /// <summary>Where the menu starts along the bar: where its button does, or ending there when the button comes after
         /// the apps, and always a gap inside the room it has.</summary>
@@ -167,7 +172,12 @@ namespace KillerShell.Desktop
             Fill();
         }
 
-        protected override void Emptied() => StopSeeking();
+        protected override void Emptied()
+        {
+            StopSeeking();
+            if (_opener != null) OpenSign.SetLook(_opener, null);
+            _opener = null;
+        }
 
         private void Fill()
         {
@@ -175,7 +185,8 @@ namespace KillerShell.Desktop
             InputContentHost.SetHint(Box, search);
             AutomationProperties.SetName(Box, search);
             _buttons.Children.Clear();
-            if (_center) _buttons.Children.Add(TopButton("LauncherAllApps", 0xE71D, "Str_Launcher_AllApps", _ => ShowAllApps(!_allApps)));
+            _allAppsButton = _center ? TopButton("LauncherAllApps", 0xE71D, "Str_Launcher_AllApps", _ => ShowAllApps(!_allApps)) : null;
+            if (_allAppsButton != null) _buttons.Children.Add(_allAppsButton);
             var run = TopButton("LauncherRun", 0xE7AC, "Str_Run_Tile", _ => ShowRun(""));
             if (_saved(WinKeys.RunSetting) == "1") run.ToolTip += " (Win+R)";
             _buttons.Children.Add(run);
@@ -249,6 +260,7 @@ namespace KillerShell.Desktop
             public string? Label => BidiText.Isolate(row.Name);
             public string? Detail => row.Detail.Length == 0 ? "" : BidiText.Isolate(row.Detail);
             public bool Heading => row.Heading;
+            public bool Worded => row.Heading && row.Name.Length > 1;
             public string Glyph => row.Tool == null ? "" : char.ConvertFromUtf32(row.Tool.Glyph);
             public ImageSource? Icon
             {
@@ -420,6 +432,7 @@ namespace KillerShell.Desktop
             var heading = new TextBlock { Text = key.StartsWith("Str_", StringComparison.Ordinal) ? Text(key) : key, FontSize = 11, FontWeight = FontWeights.Bold, Margin = new Thickness(8, 6, 8, 4) };
             heading.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
             heading.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush");
+            KillerFamily.Theming.Marker.SetEnabled(heading, true);
             return heading;
         }
 
@@ -483,7 +496,15 @@ namespace KillerShell.Desktop
                 [Act(0xE72E, PowerAction.Lock), Act(0xF3B1, PowerAction.SignOut), Act(0xE708, PowerAction.Sleep)],
                 [Act(0xE777, PowerAction.Restart), Act(0xE7E8, PowerAction.ShutDown)],
             ]), new Thickness(0)));
+            ShowOpen(card, button);
             CardBuilder.Open(card, button, keyboard: true, new Rect(0, button.ActualHeight, 0, 0));
+        }
+
+        /// <summary>The button looks on for as long as its card is open.</summary>
+        private static void ShowOpen(ContextMenu card, Button button)
+        {
+            OpenSign.SetLook(button, OpenSign.On);
+            card.Closed += (_, _) => OpenSign.SetLook(button, null);
         }
 
         // ── Opening things ──────────────────────────────────────────────────────────────────────

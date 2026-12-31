@@ -3,8 +3,8 @@ using Xunit;
 
 namespace KillerShell.Tests.Desktop;
 
-/// <summary>Windows draws the menu's rounded corners and shadow only on Windows 11 with a graphics card.
-/// Everywhere else the menu draws its own, so it never shows up as a flat square box.</summary>
+/// <summary>Windows draws the menu's shadow only on Windows 11 with a graphics card.
+/// Everywhere else the menu draws its own, so it never shows up as a flat box.</summary>
 public sealed class LauncherFrameTests
 {
     [Theory]
@@ -14,12 +14,6 @@ public sealed class LauncherFrameTests
     [InlineData(false, false, true)]
     public void TheMenuDrawsItsOwnFrameWhenWindowsWillNot(bool graphicsHardware, bool windows11, bool drawsOwn)
         => Assert.Equal(drawsOwn, Launcher.DrawsOwnFrame(graphicsHardware, windows11));
-
-    // As round as Windows makes a window, unless the theme's corners are square.
-    [Theory]
-    [InlineData(4, 8)]
-    [InlineData(0, 0)]
-    public void TheMenusCornersAreAsRoundAsAWindows(double theme, double corner) => Assert.Equal(corner, Launcher.CornerFor(theme));
 
     // The shadow's room around the menu stops at the screen's edges, and the menu stays where it was.
     [Fact]

@@ -236,7 +236,7 @@ namespace KillerShell.Desktop
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, _screen.Left, _screen.Top, 0, 0, 0x11);   // so it has that screen's scaling
             _scale = DesktopNative.ScaleOf(_handle);
-            DwmChrome.SetRoundedCorners(this, TryFindResource("FlyoutCornerRadius") is CornerRadius { TopLeft: > 0 });
+            DwmChrome.SetRoundedCorners(this, false);
             AutomationProperties.SetName(this, Shell.MainWindow.LocStatic("Str_Launcher_Windows"));
             _shown = true;
             // Not before, because a quick Alt+Tab never shows them and every window would draw itself for nothing.
@@ -293,10 +293,22 @@ namespace KillerShell.Desktop
                 _captionIcon.Source = null;
                 FindIcon(window, 16, icon => { if (Chosen == window.Handle) _captionIcon.Source = icon; });
             }
-            else for (int i = 0; i < _rings.Count; i++) _rings[i].Visibility = _first + i == _selected ? Visibility.Visible : Visibility.Hidden;
+            else ShowPicked();
 
             AutomationProperties.SetName(_announcer, window.Title);
             (UIElementAutomationPeer.FromElement(_announcer) ?? UIElementAutomationPeer.CreatePeerForElement(_announcer))?.RaiseAutomationEvent(AutomationEvents.LiveRegionChanged);
+        }
+
+        /// <summary>The picked window lies on paper in the selection's color. 98SE and a contrast theme have a ring around it.</summary>
+        private void ShowPicked()
+        {
+            bool paper = TryFindResource("CutPaper") is true;
+            for (int i = 0; i < _rings.Count; i++)
+            {
+                bool picked = _first + i == _selected;
+                _rings[i].Visibility = picked && !paper ? Visibility.Visible : Visibility.Hidden;
+                OpenSign.SetLook(((Panel)_rings[i].Parent).Children[0], picked ? OpenSign.On : null);
+            }
         }
 
         private void FindIcon(OpenWindow window, int size, Action<ImageSource?> show)
@@ -378,6 +390,7 @@ namespace KillerShell.Desktop
             body.Children.Add(place);
             var button = new Button { Content = body, Padding = new Thickness(Gap), Margin = new Thickness(Gap / 2), Focusable = false };
             button.SetResourceReference(StyleProperty, "BarButton");
+            TaskButton.SetStaysDown(button, true);
             EscalatedMark.SetIsOn(button, window.App.Escalated);
             AutomationProperties.SetName(button, window.Title);
             button.Click += (_, _) => { _selected = index; Choose(); };

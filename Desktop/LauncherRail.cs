@@ -8,6 +8,7 @@ using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Media;
 using KillerFamily.Controls;
+using KillerShell.Controls;
 using KillerShell.Services;
 using KillerShell.Shell;
 
@@ -122,6 +123,7 @@ namespace KillerShell.Desktop
         {
             _railCard = card;
             card.Closed += (_, _) => { if (_railCard == card) _railCard = null; };
+            ShowOpen(card, button);
             CardBuilder.Open(card, button, keyboard: true, new Rect(button.ActualWidth, 0, 0, 0));
         }
 
@@ -242,6 +244,7 @@ namespace KillerShell.Desktop
                         Tag = accent.ToString() == current ? "on" : null, ToolTip = Text("Str_Color_" + accent),
                     };
                     System.Windows.Controls.Grid.SetRow(dot, i);
+                    CutTab.SetPlace(dot, i);
                     if (i < colors.Length - 1) dot.SetResourceReference(MarginProperty, "AccentStripDotMargin");
                     AutomationProperties.SetName(dot, Text("Str_Color_" + accent));
                     dot.Click += (_, _) =>
@@ -262,13 +265,13 @@ namespace KillerShell.Desktop
             OpenBeside(Panel(both), button);
         }
 
-        // The theme flyout's AccentDot pill as a Button, so it takes focus and Enter. Tag "on" and the pointer
-        // ring it in TextBrush, as the flyout does; keyboard focus rings it in PrimaryBrush.
+        // The theme flyout's swatch as a Button, so it takes focus and Enter: a cut piece with its ring along the edges. Tag
+        // "on" and the pointer ring it in TextBrush, as the flyout does; keyboard focus rings it in PrimaryBrush.
         private static readonly Style StripPill = MakeStripPill();
 
         private static Style MakeStripPill()
         {
-            var pill = new FrameworkElementFactory(typeof(Border), "Pill");
+            var pill = new FrameworkElementFactory(typeof(CutFace), "Pill");
             pill.SetValue(Border.BackgroundProperty, new TemplateBindingExtension(BackgroundProperty));
             pill.SetValue(Border.BorderBrushProperty, System.Windows.Media.Brushes.Transparent);
             pill.SetValue(Border.BorderThicknessProperty, new Thickness(2));

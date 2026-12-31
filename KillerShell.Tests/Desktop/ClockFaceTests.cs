@@ -127,7 +127,7 @@ public static class ClockFillScenario
                     {
                         var strip = ClockLook.Strip(new BarShape(edge, thickness) { ClockStyle = style, ClockSize = size, ClockColor = "White" });
                         if (style == ClockFace.Flip)
-                            foreach (var card in MenuBarTabBlendScenario.Descendants<Border>(strip).Where(border => border.CornerRadius.TopLeft == 3)) card.Background = Brushes.White;
+                            foreach (var card in MenuBarTabBlendScenario.Descendants<Border>(strip).Where(border => border.CornerRadius.TopLeft == 3 && border is not CutFace)) card.Background = Brushes.White;
                         strip.UpdateLayout();
                         return ClockLook.Ink(strip, scale);
                     }

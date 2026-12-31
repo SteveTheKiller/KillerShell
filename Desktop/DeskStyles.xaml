@@ -33,11 +33,11 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ListBoxItem">
                     <Grid Background="Transparent">
-                        <Border x:Name="wash" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
-                                Background="{DynamicResource AccentFillBrush}" Opacity="0.22"/>
-                        <Border x:Name="edge" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                        <kc:CutFace x:Name="wash" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                                Background="{DynamicResource AccentFillBrush}" Opacity="{DynamicResource DeskWashOpacity}"/>
+                        <kc:CutFace x:Name="edge" Margin="2" NoLine="True" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
                                 BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"/>
-                        <Border x:Name="picked" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
+                        <kc:CutFace x:Name="picked" Margin="2" CornerRadius="{DynamicResource SmallCornerRadius}" Visibility="Collapsed"
                                 Background="{DynamicResource SelectionBg}"/>
                         <StackPanel Margin="4,8,4,4">
                             <Grid HorizontalAlignment="Center">
@@ -85,6 +85,10 @@
                             <Setter TargetName="name" Property="Foreground" Value="{DynamicResource SelectionFg}"/>
                             <Setter TargetName="name" Property="Effect" Value="{x:Null}"/>
                         </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="IsSelected" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="picked" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>

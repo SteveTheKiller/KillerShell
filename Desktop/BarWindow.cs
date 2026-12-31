@@ -491,27 +491,6 @@ namespace KillerShell.Desktop
                 : _shape.Edge == BarEdge.Top ? VerticalAlignment.Bottom : VerticalAlignment.Top;
             DesktopNative.SetWindowPos(_handle, AlwaysOnTop, bounds.Left, bounds.Top, bounds.Width, bounds.Height, 0x14);   // order kept
             _put = DesktopNative.BoundsOf(_handle);
-            if (!OwnCorners) return;
-            int radius = (int)Math.Round(Radius * scale);
-            if (radius == 0 && !_cut) return;
-            DesktopNative.CutCorners(_handle, bounds.Width, bounds.Height, radius);
-            _cut = radius > 0;
-        }
-
-        // A dock's corners are the theme's. Windows rounds them where it can, with an edge of its own (DwmChrome.cs).
-        private static readonly bool OwnCorners = Launcher.DrawsOwnFrame(GraphicsHardware.Present, DesktopNative.IsWindows11);
-        private bool _cut;
-
-        private double Radius => _shape.Dock && TryFindResource("FlyoutCornerRadius") is CornerRadius corner ? corner.TopLeft : 0;
-
-        private void DrawEdge()
-        {
-            bool rounded = Radius > 0;
-            _line.CornerRadius = new CornerRadius(OwnCorners ? Radius : 0);
-            _line.Visibility = rounded && !OwnCorners ? Visibility.Collapsed : Visibility.Visible;
-            if (OwnCorners) return;
-            DwmChrome.SetRoundedCorners(this, rounded);
-            if (rounded) DwmChrome.SetThemeBorder(this);
         }
 
         /// <summary>Asks Windows for the edge and moves there. Windows moves the bar in past its own
@@ -531,7 +510,7 @@ namespace KillerShell.Desktop
             if (!_shape.Hides) _place = data.Bounds;
             Raise();
             Settle();
-            DrawEdge();
+            DwmChrome.SetRoundedCorners(this, false);   // a dock floats, and Windows 11 would round it
             Fit();
         }
 

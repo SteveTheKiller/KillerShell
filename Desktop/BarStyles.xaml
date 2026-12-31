@@ -1,11 +1,14 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib"
                     xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:desktop="clr-namespace:KillerShell.Desktop">
-    <!-- A button on the taskbar. Flat, with no shadow. Hovering or being the window in front lifts its
-         face, the accent line along the foot marks the one in front, and a window asking for attention
-         takes the selection colors until it is opened. Tag is "front", "attention" or nothing. An
-         administrator's window is red in any of them (EscalatedMark.cs). -->
+    <!-- A button on the taskbar. The bar is a table and the windows are pieces of paper on it: a pinned program is only its
+         icon, an open window has a quiet piece, and the one in front has the selection's color and lies a pixel higher. The
+         pointer lights up a clearer piece, and a window asking for attention is amber until it is opened. Tag is "open",
+         "front", "attention" or nothing. A button whose menu or card is open says so with OpenSign, and an administrator's
+         window is red in any of them (EscalatedMark.cs). The colors are in BarColors.cs. 98SE has a face, an edge and a line
+         for this instead, in the Background of each part. -->
     <Style x:Key="BarButton" TargetType="Button">
         <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
         <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
@@ -20,16 +23,13 @@
                 <ControlTemplate TargetType="Button">
                     <Grid Background="Transparent">
                         <!-- Under a button that is dragged over the others, so none of them shows through it. -->
-                        <Border x:Name="under" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
+                        <kc:CutFace x:Name="under" Visibility="Collapsed" InRows="True" CornerRadius="{DynamicResource SmallCornerRadius}"
                                 Background="{DynamicResource FooterBackgroundBrush}"/>
-                        <Border x:Name="face" Visibility="Collapsed" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                Background="{DynamicResource ToolHoverFaceBrush}"/>
-                        <Border x:Name="grain" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                Background="{DynamicResource GrainTileBrush}" Opacity="{DynamicResource GrainOpacity}"/>
-                        <!-- A window that runs as administrator: red, brightest at the foot. The same red on every theme
-                             (DangerRed), and color inside the button only, never a blur or a shadow. -->
+                        <kc:CutFace x:Name="face" InRows="True" AtOnce="True" CornerRadius="{DynamicResource SmallCornerRadius}" Background="Transparent"/>
+                        <!-- An administrator's window on 98SE and with a contrast theme: red, brightest at the foot. Cut from paper it is
+                             the face itself that is red. Never a blur or a shadow. -->
                         <Border x:Name="escalated" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
-                                BorderBrush="#D0E04444" BorderThickness="1">
+                                BorderBrush="#D0E04444" BorderThickness="1" Tag="{DynamicResource CutPaper}">
                             <Border.Background>
                                 <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
                                     <GradientStop Offset="0" Color="#24E04444"/>
@@ -44,9 +44,10 @@
                                 BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolHoverBevelLightThickness}"/>
                         <Border x:Name="dark" Visibility="Collapsed" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource BevelDarkBrush}" BorderThickness="{DynamicResource ToolHoverBevelDarkThickness}"/>
+                        <!-- The window in front on 98SE and with a contrast theme. -->
                         <Border x:Name="line" Visibility="Collapsed" IsHitTestVisible="False" Height="2" VerticalAlignment="Bottom" Margin="6,0"
                                 Background="{DynamicResource PrimaryBrush}"/>
-                        <Border x:Name="ring" Visibility="Collapsed" IsHitTestVisible="False" CornerRadius="{DynamicResource SmallCornerRadius}"
+                        <kc:CutFace x:Name="ring" Visibility="Collapsed" IsHitTestVisible="False" InRows="True" CornerRadius="{DynamicResource SmallCornerRadius}"
                                 BorderBrush="{DynamicResource PrimaryBrush}" BorderThickness="1"/>
                         <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
                                           HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
@@ -64,52 +65,110 @@
                             <Setter TargetName="line" Property="VerticalAlignment" Value="Stretch"/>
                             <Setter TargetName="line" Property="Margin" Value="0,6"/>
                         </DataTrigger>
-                        <Trigger Property="Tag" Value="front">
-                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="line" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="light" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
-                            <Setter TargetName="dark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                        <Trigger Property="Tag" Value="open">
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarPaperBrush}"/>
                         </Trigger>
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                        <Trigger Property="desktop:OpenSign.Look" Value="held">
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarHoverBrush}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
                         </Trigger>
                         <!-- The bar holds the mouse during a drag, so the dragged button isn't under it. -->
                         <Trigger Property="desktop:TaskButton.IsLifted" Value="True">
                             <Setter TargetName="under" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="light" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarHoverBrush}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
                         </Trigger>
+                        <Trigger Property="desktop:EscalatedMark.IsOn" Value="True">
+                            <Setter TargetName="escalated" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarAdminBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BarAdminTextBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarHoverBrush}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="desktop:EscalatedMark.IsOn" Value="True"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarAdminHoverBrush}"/>
+                        </MultiTrigger>
+                        <!-- In front, or its menu or card is open. The first of the two is 98SE's part. -->
+                        <Trigger Property="Tag" Value="front">
+                            <Setter TargetName="face" Property="Background" Value="{DynamicResource ToolHoverFaceBrush}"/>
+                            <Setter TargetName="line" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="light" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="light" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
+                            <Setter TargetName="dark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
+                        </Trigger>
+                        <Trigger Property="desktop:OpenSign.Look" Value="on">
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="True"/>
+                            <Setter TargetName="ring" Property="BorderBrush" Value="{DynamicResource OnTextBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BarFrontTextBrush}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource OnHoverTintBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="desktop:EscalatedMark.IsOn" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarAdminFrontBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BarAdminFrontTextBrush}"/>
+                        </MultiTrigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="desktop:EscalatedMark.IsOn" Value="True"/><Condition Property="IsMouseOver" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource BarAdminFrontHoverTintBrush}"/>
+                        </MultiTrigger>
                         <Trigger Property="IsKeyboardFocused" Value="True">
                             <Setter TargetName="ring" Property="Visibility" Value="Visible"/>
                         </Trigger>
                         <Trigger Property="Tag" Value="attention">
-                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource SelectionBg}"/>
-                            <Setter Property="Foreground" Value="{DynamicResource SelectionFg}"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarAttentionBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BarAttentionTextBrush}"/>
                         </Trigger>
-                        <Trigger Property="desktop:EscalatedMark.IsOn" Value="True">
-                            <Setter TargetName="escalated" Property="Visibility" Value="Visible"/>
-                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions><Condition Property="Tag" Value="attention"/><Condition Property="IsMouseOver" Value="True"/></MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource BarAttentionHoverTintBrush}"/>
+                        </MultiTrigger>
                         <!-- Pressed as the kit's icon buttons in a bar are: their pressed face, and on 98SE the edge turned round, so
-                             the button goes in. -->
+                             the button goes in. What is on keeps its color and gets darker. -->
                         <Trigger Property="IsPressed" Value="True">
-                            <Setter TargetName="face" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="face" Property="Background" Value="{DynamicResource IconButtonPressedFaceBrush}"/>
-                            <Setter TargetName="grain" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource BarPressedBrush}"/>
+                            <Setter TargetName="face" Property="Tint" Value="{x:Null}"/>
+                            <Setter TargetName="face" Property="Lifted" Value="False"/>
                             <Setter TargetName="light" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="dark" Property="Visibility" Value="Visible"/>
                             <Setter TargetName="light" Property="BorderBrush" Value="{DynamicResource BevelDarkBrush}"/>
                             <Setter TargetName="dark" Property="BorderBrush" Value="{DynamicResource BevelLightBrush}"/>
                             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+                        </Trigger>
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="desktop:OpenSign.Look" Value="on"/><Condition Property="desktop:EscalatedMark.IsOn" Value="False"/><Condition Property="IsPressed" Value="True"/>
+                            </MultiTrigger.Conditions>
+                            <Setter TargetName="face" Property="CutFill" Value="{DynamicResource SelectionBg}"/>
+                            <Setter TargetName="face" Property="Tint" Value="{DynamicResource OnPressTintBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource BarFrontTextBrush}"/>
+                        </MultiTrigger>
+                        <!-- One with a live picture in it stays where it is. Windows draws the picture and would leave it behind. -->
+                        <Trigger Property="desktop:TaskButton.StaysDown" Value="True">
+                            <Setter TargetName="face" Property="Lifted" Value="False"/>
+                        </Trigger>
+                        <!-- Cut from paper: the paper says both. -->
+                        <Trigger SourceName="escalated" Property="Tag">
+                            <Trigger.Value><s:Boolean>True</s:Boolean></Trigger.Value>
+                            <Setter TargetName="escalated" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="line" Property="Visibility" Value="Collapsed"/>
                         </Trigger>
                         <!-- DialogWordmarkVisibility hides the line on 98SE, where the pointer alone says it. -->
                         <Trigger Property="desktop:StartSign.IsOn" Value="True">

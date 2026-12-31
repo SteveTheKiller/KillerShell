@@ -61,13 +61,15 @@ namespace KillerShell.Desktop
         {
             if (_open != null) return;
             IntPtr bar = ((HwndSource)PresentationSource.FromVisual(button)).Handle;
-            var opened = _open = new BarCard(_first != IntPtr.Zero ? _first : DesktopNative.GetForegroundWindow());
+            var opened = _open = new BarCard(_first != IntPtr.Zero ? _first : DesktopNative.GetForegroundWindow()) { _button = button };
+            ShowSign(button);
             var card = build(opened);
             card.PlacementTarget = button;
             Place(card, button, shape, atEnd, along);
             card.Closed += (_, _) =>
             {
                 _open = null;
+                ShowSign(button);
                 button.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>   // after the tile has run
                 {
                     if (!opened._handedOn && DesktopNative.GetForegroundWindow() == bar) DesktopNative.SetForegroundWindow(opened._before);
@@ -76,6 +78,18 @@ namespace KillerShell.Desktop
             };
             DesktopNative.SetForegroundWindow(bar);
             card.IsOpen = true;
+        }
+
+        private FrameworkElement? _button;
+
+        /// <summary>Its card is open.</summary>
+        internal static bool IsAt(FrameworkElement button) => _open?._button == button;
+
+        // The clock's face has colors of its own, which the selection's color could hide.
+        private static void ShowSign(FrameworkElement button)
+        {
+            if (button is TaskButton task) task.ShowOpenSign();
+            else if (button is Button) OpenSign.SetLook(button, !IsAt(button) ? null : button is BarClock ? OpenSign.Held : OpenSign.On);
         }
 
         /// <summary>Runs something when a button is right-clicked, or the menu key or Shift+F10 is pressed on it.</summary>

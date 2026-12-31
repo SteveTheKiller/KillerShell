@@ -386,17 +386,17 @@ namespace KillerShell.Desktop
         private readonly Border _titleClip = new() { ClipToBounds = true, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
         private readonly TextBlock _count = new() { FontSize = 11, FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center };
         // The count on an upright bar, which has no room beside the icon.
-        private readonly Border _badge = new()
+        private readonly CutFace _badge = new()
         {
             Padding = new Thickness(3, 0, 3, 0), Margin = new Thickness(0, 0, -5, -4), HorizontalAlignment = HorizontalAlignment.Right, VerticalAlignment = VerticalAlignment.Bottom,
             Child = new TextBlock { FontSize = 10, FontWeight = FontWeights.SemiBold },
         };
         private BarShape _shape = null!;
 
-        // What tells an open program from a pinned one when neither has a name.
-        private readonly Border _open = new()
+        // What tells an open program from a pinned one when neither has a name. The quiet paper alone is too faint for weak eyes.
+        private readonly CutFace _open = new()
         {
-            Height = 3, Width = 12, CornerRadius = new CornerRadius(1.5), HorizontalAlignment = HorizontalAlignment.Center,
+            Height = 3, Width = 12, HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Bottom, Margin = new Thickness(0, 0, 0, -2), Visibility = Visibility.Collapsed,
         };
 
@@ -418,6 +418,7 @@ namespace KillerShell.Desktop
             row.Children.Add(_titleClip);
             _badge.SetResourceReference(Border.BackgroundProperty, "FooterBackgroundBrush");
             _badge.SetResourceReference(Border.CornerRadiusProperty, "SmallCornerRadius");
+            ((TextBlock)_badge.Child).SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");   // on the bar's color, whatever the button has
             var layers = new Grid();
             layers.Children.Add(row);
             layers.Children.Add(_badge);
@@ -433,6 +434,13 @@ namespace KillerShell.Desktop
 
         public static bool GetIsLifted(DependencyObject element) => (bool)element.GetValue(IsLiftedProperty);
         public static void SetIsLifted(DependencyObject element, bool value) => element.SetValue(IsLiftedProperty, value);
+
+        /// <summary>For a button of the same style with a live picture in it, which can't go up with the button.</summary>
+        public static readonly DependencyProperty StaysDownProperty = DependencyProperty.RegisterAttached(
+            "StaysDown", typeof(bool), typeof(TaskButton), new PropertyMetadata(false));
+
+        public static bool GetStaysDown(DependencyObject element) => (bool)element.GetValue(StaysDownProperty);
+        public static void SetStaysDown(DependencyObject element, bool value) => element.SetValue(StaysDownProperty, value);
 
         internal TaskGroup Group { get; private set; } = null!;
 
@@ -455,7 +463,11 @@ namespace KillerShell.Desktop
             var before = Group;
             Group = group;
             EscalatedMark.SetIsOn(this, group.Escalated);
-            Tag = group.Flashing ? "attention" : group.Windows.Any(w => w.Handle == inFront) ? "front" : null;
+            Tag = group.Flashing ? "attention" : group.Windows.Any(w => w.Handle == inFront) ? "front" : group.Windows.Count > 0 ? "open" : null;
+            ShowOpenSign();
+            // The program's own cut, so the others keep theirs when one closes or is dragged.
+            if (before?.Key != group.Key) CutTab.SetPlace(this, group.Key.Aggregate(0, (sum, letter) => (sum * 31 + letter) & 0xFFFFFF));
+            _open.CutFill = Tag is "front" or "attention" ? Brushes.Transparent : null;   // that paper says enough
             string shown = BidiText.Isolate(group.Title) ?? "", count = group.Windows.Count > 1 ? group.Windows.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) : "";
             if (_title.Text != shown || _count.Text != count || before == null || before.Windows.Count == 0 != (group.Windows.Count == 0))
             {
@@ -469,6 +481,8 @@ namespace KillerShell.Desktop
             return before == null || before.App.Id != group.App.Id || group.Windows.Count == 0 && before.App.Path != group.App.Path || before.Windows.Count > 1 != group.Windows.Count > 1
                 || before.Windows.FirstOrDefault()?.Handle != group.Windows.FirstOrDefault()?.Handle;
         }
+
+        internal void ShowOpenSign() => OpenSign.SetLook(this, Tag is "front" || BarCard.IsAt(this) ? OpenSign.On : null);
 
         private void Arrange()
         {

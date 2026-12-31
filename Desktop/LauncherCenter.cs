@@ -44,6 +44,8 @@ namespace KillerShell.Desktop
         private bool _center, _allApps;
         private int _columns = 3, _asked;
 
+        private Button? _allAppsButton;
+
         private bool Centers => _saved(KillerSearch.PlaceSetting) == KillerSearch.Center;
 
         /// <summary>The tiles are showing and the list isn't.</summary>
@@ -99,6 +101,7 @@ namespace KillerShell.Desktop
         private void ShowAllApps(bool shown)
         {
             _allApps = shown;
+            if (_allAppsButton != null) OpenSign.SetLook(_allAppsButton, shown ? OpenSign.On : null);
             if (Box.Text.Length > 0) Box.Text = "";   // which shows them
             else ShowRows();
             Box.Focus();

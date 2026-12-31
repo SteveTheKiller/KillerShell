@@ -180,8 +180,8 @@ namespace KillerShell.Desktop
                 Content = "\uE8BB", FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = 10, Width = Corner, Height = Corner, Padding = new Thickness(0), Margin = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center,
             };
-            bool raised = TryFindResource("CaptionDrawnGlyphVisibility") is Visibility.Visible;   // 98SE: the one its small windows have
-            close.SetResourceReference(StyleProperty, raised ? "OverlayCloseButton" : "BarButton");
+            bool raised = TryFindResource("CaptionDrawnGlyphVisibility") is Visibility.Visible;   // 98SE
+            close.SetResourceReference(StyleProperty, "OverlayCloseButton");   // the one small windows have
             if (raised && named) (close.Width, close.Height, close.VerticalAlignment) = (16, 14, VerticalAlignment.Center);
             AutomationProperties.SetName(close, Shell.MainWindow.LocStatic("Str_Sys_Close") + ", " + window.Title);
             close.Click += (_, e) => { e.Handled = true; Closes?.Invoke(window); };
@@ -217,6 +217,7 @@ namespace KillerShell.Desktop
 
             var cell = new Button { Content = body, Padding = new Thickness(_framed ? Inset : 0), Margin = new Thickness(_framed ? Inset / 2 : Gap / 2) };
             cell.SetResourceReference(StyleProperty, _framed ? "BarButton" : "PreviewPicture");
+            TaskButton.SetStaysDown(cell, true);
             EscalatedMark.SetIsOn(cell, window.App.Escalated);
             AutomationProperties.SetName(cell, window.Title);
             if (!named && picture.Width >= 2 * Corner && picture.Height >= Corner)

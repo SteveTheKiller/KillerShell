@@ -24,8 +24,11 @@ namespace KillerShell
             // The colors only KillerShell has, with a Windows contrast theme on: an error and the administrator word are
             // written in the contrast theme's text color, and the bar over an admin tool takes its window color.
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
-                "MenuDangerBrush", "ElevatedTagBrush");
+                "MenuDangerBrush", "ElevatedTagBrush", "ModeButtonTextBrush", "UnpickedWordBrush", "TabMarkBrush", "TabHoverNameBrush", "DetailsCloseBrush");
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Highlight, "PickedWordBrush");
+            KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.HighlightText, "ModeButtonHoverTextBrush");
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ToolBarBrush");
+            Desktop.BarColors.RegisterContrast();
         }
 
         internal const string RegKey = @"Software\KillerShell";
@@ -132,6 +135,7 @@ namespace KillerShell
             }
             KillerFamily.Accessibility.AccessibleControls.Initialize();
             KillerFamily.Theming.AccentShadow.Initialize();
+            Controls.SharpEdges.Install();
             Controls.AltDrag.Register();   // Alt+drag moves any window (Controls/AltDrag.cs)
             var cliArgs = KillerFamily.CommandLine.CommandLineEntry.GetArguments(e.Args,
                 ["search", "list", "info", "read", "processes", "services", "events", "registry", "drives", "hash", "storage", "version", "--version", "-v", "/version"],
@@ -330,6 +334,7 @@ namespace KillerShell
             // Trash Polka's background ink on every dialog, picker and flyout, not just the main window.
             Controls.ThemeMotif.EnableForAllWindows();
             Services.ThemeManager.Initialize();    // restore saved theme before the window is built
+            Shell.RailSizes.Init();
             KillerFamily.Layout.ShortcutHints.Initialize(GetSetting, SetSetting);
             Services.FilmGrain.Initialize();       // then the Film Grain choice, which outranks it
 

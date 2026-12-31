@@ -21,6 +21,9 @@ namespace KillerShell.Desktop
     {
         string Name { get; }
         bool Heading { get; }
+
+        /// <summary>A heading with a word in it, which stands on a marker stroke. The single letters of the app list don't.</summary>
+        bool Worded { get; }
     }
 
     /// <summary>
@@ -123,14 +126,14 @@ namespace KillerShell.Desktop
             Content = Root;
             if (_ownFrame)
             {
-                // Windows won't round or shade this window here, so it draws both itself: a see-through
-                // window with the menu inset by the shadow's room, its corners clipped to the theme's.
+                // Windows won't shade this window here, so it draws the shadow itself: a see-through
+                // window with the menu inset by the shadow's room.
                 AllowsTransparency = true;
                 Background = Brushes.Transparent;
                 Root.Margin = new Thickness(Shade);
                 Root.Effect = new DropShadowEffect { BlurRadius = 16, ShadowDepth = 3, Direction = 270, Opacity = 0.55, Color = Colors.Black };
             }
-            layers.SizeChanged += (_, _) => ClipCorners(layers);
+            layers.ClipToBounds = true;
 
             Handle = new WindowInteropHelper(this).EnsureHandle();
             DesktopNative.AddExtendedStyle(Handle, 0x80);   // no button of its own, and not in Alt+Tab
@@ -164,18 +167,6 @@ namespace KillerShell.Desktop
             return (window, room);
         }
 
-        private double Radius => TryFindResource("FlyoutCornerRadius") is CornerRadius r ? CornerFor(r.TopLeft) : 0;
-
-        /// <summary>The corner Windows gives a window. The theme only says whether there is one, because its own is for
-        /// small cards, and on something as big as the menu that looks square.</summary>
-        internal static double CornerFor(double theme) => theme > 0 ? 8 : 0;
-
-        private void ClipCorners(FrameworkElement layers)
-        {
-            double inner = Math.Max(0, Radius - 1);
-            layers.Clip = new RectangleGeometry(new Rect(0, 0, layers.ActualWidth, layers.ActualHeight), inner, inner);
-        }
-
         /// <summary>One of the dialog's panes: its face, edge and shadow, with the grain and ink on it.</summary>
         protected static Border Pane(UIElement content)
         {
@@ -188,7 +179,8 @@ namespace KillerShell.Desktop
             ThemeMotif.SetBaseBrush(face, "ContentPaneBrush");
             face.Children.Add(grain);
             face.Children.Add(content);
-            var pane = new Border { BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(6), Child = face };
+            var pane = new Border { BorderThickness = new Thickness(1), Child = face };
+            pane.SetResourceReference(Border.CornerRadiusProperty, "PopupPaneCornerRadius");
             pane.SetResourceReference(Border.BorderBrushProperty, "PaneEdgeBrush");
             pane.SetResourceReference(EffectProperty, "PaneShadowEffect");
             return pane;
@@ -210,7 +202,7 @@ namespace KillerShell.Desktop
             if (!IsVisible) Show();
             DesktopNative.SetWindowPos(Handle, AlwaysOnTop, screen.Left, screen.Top, 0, 0, 0x11);
             Scale = DesktopNative.ScaleOf(Handle);
-            DwmChrome.SetRoundedCorners(this, Radius > 0);
+            DwmChrome.SetRoundedCorners(this, false);
         }
 
         /// <summary>The window to go back to when another popup is in front, which is about to go away: the one behind that.</summary>
@@ -225,9 +217,6 @@ namespace KillerShell.Desktop
         /// <summary>Shows it in its place with the keyboard in the search box, sliding in from an edge.</summary>
         protected void Appear(DesktopNative.Rect place, DesktopNative.Rect free, BarEdge from)
         {
-            // Also where Windows cuts the corners, or the edge would stop short of each one.
-            Root.CornerRadius = new CornerRadius(Radius);
-            if (Root.Child is FrameworkElement layers) ClipCorners(layers);
             Settle(place, free);
             IsUp = true;
             DesktopNative.GiveKeyboardTo(Handle);
