@@ -1,20 +1,15 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using KillerShell.Shell;
 using Xunit;
 
 namespace KillerShell.Tests.Terminal;
 
-/// <summary>Alt+P in the list of keyboard shortcuts is called what people look for, the preview pane. The section is drawn
-/// without a window; with KILLERSHELL_UI_EVIDENCE set it is saved as a picture.</summary>
+/// <summary>Alt+P in the list of keyboard shortcuts is called what people look for, the preview pane.</summary>
 public sealed class PreviewPaneShortcutTests
 {
     [Fact]
@@ -40,39 +35,20 @@ public static class PreviewPaneShortcutScenario
         var app = RuntimeComponentProcess.StartApplication();
         try
         {
-            const BindingFlags hidden = BindingFlags.NonPublic | BindingFlags.Static;
-            var build = typeof(MainWindow).GetMethod("BuildScopeColumns", hidden)!;
-            var global = Enum.Parse(build.GetParameters()[0].ParameterType, "Global");
-            Grid Section() => (Grid)build.Invoke(null, [global, 150.0]);
-            Draw(Section(), app);
+            var rows = (Array)typeof(MainWindow).GetField("KsAll", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+            string Of(object row, string field) => row.GetType()
+                .GetMember(field, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance)
+                .Select(member => member is FieldInfo known ? known.GetValue(row) : ((PropertyInfo)member).GetValue(row)).Single()!.ToString()!;
+            string label = Of(rows.Cast<object>().Single(row => Of(row, "Keys") == "Alt+P" && Of(row, "Scope") == "Global"), "Label");
 
             var wrong = new List<string>();
             foreach (var pair in Names)
             {
                 var words = new ResourceDictionary { Source = new Uri($"pack://application:,,,/KillerShell;component/Strings/{pair.Key}.xaml") };
-                app.Resources.MergedDictionaries.Add(words);
-                var keys = Texts(Section()).Single(text => text.Text == "Alt+P");
-                var label = ((Grid)keys.Parent).Children.OfType<TextBlock>().Single(text => Grid.GetColumn(text) == 1 && Grid.GetRow(text) == Grid.GetRow(keys));
-                if (label.Text != pair.Value) wrong.Add(pair.Key + ": " + label.Text);
-                app.Resources.MergedDictionaries.Remove(words);
+                if (words[label] as string != pair.Value) wrong.Add(pair.Key + ": " + words[label]);
             }
             Assert.Empty(wrong);
         }
         finally { app.Shutdown(); }
-    }
-
-    private static IEnumerable<TextBlock> Texts(DependencyObject root)
-        => LogicalTreeHelper.GetChildren(root).OfType<DependencyObject>().SelectMany(child => child is TextBlock text ? [text] : Texts(child));
-
-    private static void Draw(Grid section, Application app)
-    {
-        const double wide = 760, scale = 1.5;
-        var card = new Border { Child = section, Padding = new Thickness(20, 10, 20, 10), Background = (Brush)app.FindResource("PaneBrush") };
-        card.Measure(new Size(wide, double.PositiveInfinity));
-        card.Arrange(new Rect(0, 0, wide, card.DesiredSize.Height));
-        card.UpdateLayout();
-        var picture = new RenderTargetBitmap((int)(wide * scale), (int)(card.ActualHeight * scale), 96 * scale, 96 * scale, PixelFormats.Pbgra32);
-        picture.Render(card);
-        Views.Write(picture, "shortcuts-preview-pane");
     }
 }

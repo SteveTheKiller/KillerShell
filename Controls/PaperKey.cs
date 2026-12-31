@@ -183,6 +183,8 @@ namespace KillerShell.Controls
         {
             var text = new TextBlock { Text = words, FontSize = size };
             if (at.TryFindResource("UiFont") is FontFamily font) text.FontFamily = font;
+            // Words in whole pixels, as a window shows them, are wider, and these are measured before they are in the window.
+            TextOptions.SetTextFormattingMode(text, TextOptions.GetTextFormattingMode(at));
             return text;
         }
 
@@ -201,8 +203,9 @@ namespace KillerShell.Controls
         /// <summary>The words in the largest size that fits: every word on one line, and all the lines in the height there is.</summary>
         private static double Fit(FrameworkElement at, TextBlock words, double wide, double high)
         {
-            // Scripts that are written without spaces break between any two signs or by their own rules.
-            string[] parts = words.Text!.Split(' ', '-').Where(part => part.Length > 0 && part.All(sign => sign < 0x0E00)).ToArray();
+            // Scripts that are written without spaces, from Thai to Khmer and those of East Asia, break between any two signs or by their
+            // own rules. Between the two are Vietnamese letters and the joiners inside Persian words.
+            string[] parts = words.Text!.Split(' ', '-').Where(part => part.Length > 0 && part.All(sign => (int)sign is < 0x0E00 or >= 0x1E00 and < 0x2E80)).ToArray();
             for (double size = Words; ; size -= 0.5)
             {
                 words.FontSize = size;
