@@ -734,6 +734,17 @@ public static class TrashPolkaTabSeamScenario
         // Whether the two sides are one surface is the picture's question (Picture below), because the Trash Polka
         // artwork can be lighter or darker on one side of the join by itself (a dark trace lying right along it).
         string? rendered = Join(pixels!, stride, height, seam, left, right, bottom, accentRows, levels: false);
+        if (stable && rendered != null)
+        {
+            // A long stroke of the artwork can lie right along the join. A line or a shadow is still there without the
+            // artwork, and the artwork itself is compared in Picture.
+            byte[] bare = WithoutArtwork(window);
+            if (Join(bare, stride, height, seam, left, right, bottom, accentRows, levels: false) == null)
+            {
+                Console.WriteLine($"{label} only the artwork: {rendered}");
+                (pixels, rendered) = (bare, null);
+            }
+        }
         if (stable && rendered == null)
         {
             // The same frame with a faint line drawn along the join, in the first page row the reader reads next to
@@ -757,6 +768,25 @@ public static class TrashPolkaTabSeamScenario
         SaveMagnified(pixels!, stride, width, height,
             new Int32Rect((int)face.Left - 24, (int)face.Top - 24, (int)face.Width + 48, (int)face.Height + 48), 4, label);
         return $"{label}: {(stable ? "" : "UNSTABLE ")}{rendered ?? "no seam in the last frame"}; {inkState}";
+    }
+
+    /// <summary>The window with its surfaces, edges, shadows and grain, and none of Trash Polka's artwork.</summary>
+    private static byte[] WithoutArtwork(Window window)
+    {
+        var resources = Application.Current.Resources;
+        resources["ThemeMotif"] = false;
+        try
+        {
+            ThemeMotif.Retune();
+            Settle(window, 400);
+            return Render(window, out _, out _, out _);
+        }
+        finally
+        {
+            resources.Remove("ThemeMotif");
+            ThemeMotif.Retune();
+            Settle(window, 400);
+        }
     }
 
     /// <summary>
