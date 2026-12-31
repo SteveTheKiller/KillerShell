@@ -512,6 +512,8 @@ namespace KillerShell.Controls
         private static readonly DependencyProperty FillProperty = DependencyProperty.RegisterAttached("Fill", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty TurnProperty = DependencyProperty.RegisterAttached("Turn", typeof(object), typeof(PaneEdge), new PropertyMetadata(null, OnChanged));
         private static readonly DependencyProperty FollowsProperty = DependencyProperty.RegisterAttached("Follows", typeof(bool), typeof(PaneEdge), new PropertyMetadata(false));
+        // A hidden pane has no size, and none is reported when it comes back as large as it was.
+        private static readonly DependencyProperty SizeProperty = DependencyProperty.RegisterAttached("Size", typeof(object), typeof(PaneEdge), new PropertyMetadata(null));
 
         private static void OnChanged(DependencyObject on, DependencyPropertyChangedEventArgs e) { if (on is FrameworkElement pane) Follow(pane); }
 
@@ -534,6 +536,8 @@ namespace KillerShell.Controls
         {
             Brush? line = GetLine(pane);
             double wide = pane.ActualWidth, high = pane.ActualHeight, thick = CutTab.Hairline(pane);
+            if (wide > 0 && high > 0) pane.SetValue(SizeProperty, new Size(wide, high));
+            else if (pane.GetValue(SizeProperty) is Size last) (wide, high) = (last.Width, last.Height);
             bool raised = wide > 2 * thick && high > 2 * thick && Raises(pane, line);
             pane.SetValue(Border.BorderBrushProperty, raised ? Edges(wide, high, thick, pane.FlowDirection == FlowDirection.RightToLeft, On(pane, pane.GetValue(FillProperty) as Brush)) : line);
         }
@@ -563,7 +567,7 @@ namespace KillerShell.Controls
         {
             bool bare = fill is null or SolidColorBrush { Color.A: 0 };
             Color face = ColorContrast.Middle(fill);
-            if (face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
+            if (bare || face.A == 0) face = ColorContrast.Middle(on.TryFindResource("ContentPaneBrush"));
             var (light, dark) = CutShape.Strength(ColorContrast.Lightness(face));
             return bare ? (Color.FromArgb((byte)Math.Round(255 * light), 255, 255, 255), Color.FromArgb((byte)Math.Round(255 * dark), 0, 0, 0))
                 : (ColorContrast.Mix(face, Colors.White, light), ColorContrast.Mix(face, Colors.Black, dark));
