@@ -882,6 +882,7 @@
     <sys:String x:Key="Str_Term_PowerShellAdmin">PowerShell kot skrbnik</sys:String>
     <sys:String x:Key="Str_Term_Cmd">Ukazni poziv</sys:String>
     <sys:String x:Key="Str_Term_CmdAdmin">Ukazni poziv kot skrbnik</sys:String>
+    <sys:String x:Key="Str_KS_ReleaseNotes">Opombe ob izdaji</sys:String>
     <sys:String x:Key="Str_Ks_About">prikaži kartico O programu</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">IŠČI</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">KRMARJENJE</sys:String>

@@ -965,6 +965,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">کمانڈ پرامپٹ بطور ایڈمنسٹریٹر</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">ریلیز نوٹس</sys:String>
     <sys:String x:Key="Str_Ks_About">تعارفی کارڈ دکھائیں</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">تلاش</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">نیویگیشن</sys:String>

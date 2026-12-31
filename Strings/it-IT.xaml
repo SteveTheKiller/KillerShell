@@ -946,6 +946,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Prompt dei comandi come amministratore</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Note di rilascio</sys:String>
     <sys:String x:Key="Str_Ks_About">mostrare la scheda informazioni</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">RICERCA</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGAZIONE</sys:String>

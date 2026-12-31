@@ -954,6 +954,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Opdrachtprompt als administrator</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Releaseopmerkingen</sys:String>
     <sys:String x:Key="Str_Ks_About">infokaart over de app tonen</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ZOEKEN</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGATIE</sys:String>

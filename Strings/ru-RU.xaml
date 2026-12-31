@@ -948,6 +948,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Командная строка от имени администратора</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Примечания к выпуску</sys:String>
     <sys:String x:Key="Str_Ks_About">показать карточку о программе</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ПОИСК</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">НАВИГАЦИЯ</sys:String>

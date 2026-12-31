@@ -808,7 +808,8 @@
                          opens upward off the rail's bottom rather than off the bottom of the window. -->
                     <Button x:Name="LangButton" Style="{StaticResource RailButton}" Content="&#xF2B7;"
                             Margin="0,0,0,10" Click="LangButton_Click" ContextMenuOpening="RailMenu_Opening"
-                            ToolTip="{DynamicResource Str_TT_Language}">
+                            AutomationProperties.Name="{DynamicResource Str_TT_Language}">
+                        <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_Language}"/><Run Text="  ("/><Run Text="{DynamicResource Str_Key_Alt}"/><Run Text="+"/><Run Text="{DynamicResource Str_Key_Shift}"/><Run Text="+J)"/></TextBlock></Button.ToolTip>
                         <Button.ContextMenu>
                             <!-- Family flyout standard, ported verbatim from KillerPDF: chrome
                                  ONLY from FlyoutCard + FlyoutGrain, PanelMenuItem stripping the
@@ -852,7 +853,9 @@
                          AccentDot rows under Dark/Light/Black), plus KillerShell's own Fonts row
                          kept below the theme picker - it has no equivalent in PDF. -->
                     <Button x:Name="ThemeButton" Style="{StaticResource RailButton}" Content="&#xE790;"
-                            Margin="0,0,0,10" Click="ThemeButton_Click" ContextMenuOpening="RailMenu_Opening" ToolTip="{DynamicResource Str_TT_Theme}">
+                            Margin="0,0,0,10" Click="ThemeButton_Click" ContextMenuOpening="RailMenu_Opening"
+                            AutomationProperties.Name="{DynamicResource Str_TT_Theme}">
+                        <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_Theme}"/><Run Text="  ("/><Run Text="{DynamicResource Str_Key_Alt}"/><Run Text="+"/><Run Text="{DynamicResource Str_Key_Shift}"/><Run Text="+K)"/></TextBlock></Button.ToolTip>
                         <Button.ContextMenu>
                             <ContextMenu x:Name="ThemeFlyout">
                                 <!-- Same raised bevel pair as LangMenu above - the KillerNotes

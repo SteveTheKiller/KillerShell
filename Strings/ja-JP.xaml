@@ -788,6 +788,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">コマンド プロンプトを管理者として</sys:String>
 
     <!-- ショートカットカード: カテゴリ見出し、リスト / キーボード切り替え、ヒント -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">リリースノート</sys:String>
     <sys:String x:Key="Str_Ks_About">バージョン情報を表示</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">検索</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">ナビゲーション</sys:String>

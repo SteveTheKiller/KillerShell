@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} 已被排除</sys:String>
 
     <!-- 快捷键卡片：分类标题、列表 / 键盘切换和提示 -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">发行说明</sys:String>
     <sys:String x:Key="Str_Ks_About">显示关于卡片</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">搜索</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">导航</sys:String>

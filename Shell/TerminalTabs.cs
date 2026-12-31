@@ -490,6 +490,11 @@ namespace KillerShell.Shell
             };
         }
 
+        /// <summary>The chords the window keeps while a tool, a document or the tool search has focus: the shell's list and
+        /// Ctrl+Q, which closes KillerShell everywhere but in a shell, where it is XON.</summary>
+        private static bool IsToolChord(System.Windows.Input.KeyEventArgs e, bool ctrl, bool shift, bool alt)
+            => (ctrl && !shift && !alt && e.Key == System.Windows.Input.Key.Q) || IsWindowChord(e, ctrl, shift, alt);
+
         /// <summary>
         /// Open <paramref name="folder"/> as a folder tab in the first pane, top left. Sending it to the pane
         /// the shell is in would cover the shell you asked the question from.

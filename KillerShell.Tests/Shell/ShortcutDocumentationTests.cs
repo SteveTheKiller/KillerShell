@@ -35,16 +35,19 @@ public static class ShortcutDocumentationScenario
         gesture.BringIntoView();
         window.UpdateLayout();
         Assert.True(gesture.IsVisible);
-        var row = (Grid)gesture.Parent;
-        Assert.Contains(row.Children.OfType<TextBlock>(), text => Grid.GetRow(text) == Grid.GetRow(gesture)
-            && Grid.GetColumn(text) == 1 && text.Text == "open the context menu" && text.IsVisible);
+        DependencyObject keys = gesture;   // the key may be a cut piece with the text in it
+        while (VisualTreeHelper.GetParent(keys) is not Grid { ColumnDefinitions.Count: > 1 }) keys = VisualTreeHelper.GetParent(keys);
+        var row = (Grid)VisualTreeHelper.GetParent(keys);
+        Assert.Contains(Descendants(row).OfType<TextBlock>(), text => text.Text == "open the context menu" && text.IsVisible);
 
         Invoke((Button)window.FindName("KsViewKeyboardBtn"));
         var keyboard = (StackPanel)window.FindName("ShortcutKeyboardHost");
         ShellWindowFixture.PumpUntil(() => keyboard.IsVisible && keyboard.ActualHeight > 0);
         var cap = Assert.Single(Descendants(keyboard).OfType<TextBlock>(), text => text.Text == "\u2630");
-        Assert.Contains(Descendants((Grid)cap.Parent).OfType<TextBlock>(),
-            text => text.Text == "open the context menu" && text.IsVisible);
+        DependencyObject key = cap;
+        while (key.GetType().Name != "KeyCap") key = VisualTreeHelper.GetParent(key);
+        // The key says it in a word (Str_Cap_Menu), and its tooltip in full.
+        Assert.Contains(Descendants(key).OfType<TextBlock>(), text => text.Text == (string)window.FindResource("Str_Cap_Menu") && text.IsVisible);
     }
 
     private static void Invoke(Button button)

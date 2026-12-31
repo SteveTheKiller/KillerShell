@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} ya está excluido</sys:String>
 
     <!-- Tarjeta de atajos: encabezados de categoria, el conmutador LISTA / TECLADO y la pista -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notas de la versión</sys:String>
     <sys:String x:Key="Str_Ks_About">mostrar la tarjeta Acerca de</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">BÚSQUEDA</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVEGACIÓN</sys:String>

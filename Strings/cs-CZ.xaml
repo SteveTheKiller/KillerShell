@@ -788,6 +788,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Příkazový řádek jako správce</sys:String>
 
     <!-- Karta zkratek: nadpisy kategorii, prepinac SEZNAM / KLAVESNICE a napoveda -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Poznámky k vydání</sys:String>
     <sys:String x:Key="Str_Ks_About">zobrazit kartu O aplikaci</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">HLEDÁNÍ</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGACE</sys:String>

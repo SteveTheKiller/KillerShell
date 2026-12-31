@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Parancssor rendszergazdaként</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Kiadási megjegyzések</sys:String>
     <sys:String x:Key="Str_Ks_About">mutasd meg a Névjegy kártyát</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">KERESÉS</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGÁCIÓ</sys:String>

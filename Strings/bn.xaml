@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} ইতিমধ্যেই বাদ দেওয়া আছে</sys:String>
 
     <!-- শর্টকাট কার্ড: বিভাগের শিরোনাম, তালিকা / কীবোর্ড টগল এবং ইঙ্গিত -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">রিলিজ নোট</sys:String>
     <sys:String x:Key="Str_Ks_About">অ্যাবাউট কার্ড দেখান</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">অনুসন্ধান</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">নেভিগেশন</sys:String>

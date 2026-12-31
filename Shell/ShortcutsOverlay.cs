@@ -211,17 +211,22 @@ namespace KillerShell.Shell
             // nothing by itself.
             new(KsScope.Global, "View",   "Alt+drag",       "Str_Ks_AltDragMove",  KbLayer.Alt),
             new(KsScope.Global, "View",   "Alt+right-drag", "Str_Ks_AltDragResize", KbLayer.Alt),
-            // Theme, language, where the tabs sit and the PowerShell profile are chosen once, so they are in the menus and
-            // in Search Tools and have no key.
+            // Where the tabs sit and the PowerShell profile are chosen once, so they are in the menus and in Search Tools and
+            // have no key. Theme and language have the keys every Killer app gives them.
+            new(KsScope.Global, "View",   "Alt+Shift+K",    "Str_Ks_Theme",        KbLayer.AltShift, "K"),
+            new(KsScope.Global, "View",   "Alt+Shift+J",    "Str_Ks_Language",     KbLayer.AltShift, "J"),
             new(KsScope.Global, "View",   "Alt+Shift+G",    "Str_Ks_FilmGrain",    KbLayer.AltShift, "G"),
 
             // Ctrl+comma opens Settings (AppSettings.cs), the settings key every app shares.
             new(KsScope.Global, "File",   "Ctrl+,",         "Str_Sys_Settings",    KbLayer.Ctrl, "Comma"),
+            // Everywhere but in a focused shell (IsToolChord, TerminalTabs.cs).
+            new(KsScope.Global, "File",   "Ctrl+Q",         "Str_Tray_Exit",       KbLayer.Ctrl, "Q"),
 
             new(KsScope.Global, "Edit",   "Esc",            "Str_Ks_Esc",          KbLayer.Base, "Esc"),
 
             new(KsScope.Global, "Help",   "F1",             "Str_Ks_Help",         KbLayer.Base, "F1"),
             new(KsScope.Global, "Help",   "F12",            "Str_Ks_About",        KbLayer.Base, "F12"),
+            new(KsScope.Global, "Help",   "Shift+F12",      "Str_KS_ReleaseNotes", KbLayer.Shift, "F12"),
 
             // ══ FILE BROWSER ════════════════════════════════════════════════════════════════
             // These act on the results list and the folder it is showing. They are handled in
@@ -272,7 +277,8 @@ namespace KillerShell.Shell
             new(KsScope.Files, "Edit",   "Ctrl+A",          "Str_Ks_SelectAll",    KbLayer.Ctrl, "A"),
             new(KsScope.Files, "Edit",   "Ctrl+X / C / V",  "Str_Ks_CutCopyPaste", KbLayer.Ctrl, "X", "C", "V"),
             new(KsScope.Files, "Edit",   "Ctrl+Z",          "Str_Ks_UndoFiles",    KbLayer.Ctrl, "Z"),
-            new(KsScope.Files, "Edit",   "Ctrl+Y",          "Str_Ks_RedoFiles",    KbLayer.Ctrl, "Y"),
+            new(KsScope.Files, "Edit",   "Ctrl+Y / Ctrl+Shift+Z", "Str_Ks_RedoFiles", KbLayer.Ctrl, "Y"),
+            new(KsScope.Files, "Edit",   "",                "Str_Ks_RedoFiles",    KbLayer.CtrlShift, "Z"),
             new(KsScope.Files, "Edit",   "F2",              "Str_Ks_Rename",       KbLayer.Base, "F2"),
             new(KsScope.Files, "Edit",   "Delete",          "Str_Ks_Recycle",      KbLayer.Base, "Del"),
             new(KsScope.Files, "Edit",   "Shift+Delete",    "Str_Ks_DeleteForever", KbLayer.Shift, "Del"),
@@ -332,7 +338,8 @@ namespace KillerShell.Shell
             new(KsScope.Editor, "Edit",  "Ctrl+I",          "Str_Ks_IndentLines",  KbLayer.Ctrl, "I"),
             new(KsScope.Editor, "Edit",  "Alt+Shift+Arrows", "Str_Ks_BlockSelect", KbLayer.AltShift, "Left", "Right", "Up", "Down"),
             new(KsScope.Editor, "Edit",  "Ctrl+Z",          "Str_Ed_Undo",         KbLayer.Ctrl, "Z"),
-            new(KsScope.Editor, "Edit",  "Ctrl+Y",          "Str_Ed_Redo",         KbLayer.Ctrl, "Y"),
+            new(KsScope.Editor, "Edit",  "Ctrl+Y / Ctrl+Shift+Z", "Str_Ed_Redo",   KbLayer.Ctrl, "Y"),
+            new(KsScope.Editor, "Edit",  "",                "Str_Ed_Redo",         KbLayer.CtrlShift, "Z"),
             new(KsScope.Editor, "View",  "Alt+Z",           "Str_Ed_OptWrap",      KbLayer.Alt, "Z"),
 
             // ══ PROCESSES / SERVICES ════════════════════════════════════════════════════════

@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} zaten hariç tutuluyor</sys:String>
 
     <!-- Kisayol karti: kategoriler, LISTE / KLAVYE degistirici ve ipucu -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Sürüm notları</sys:String>
     <sys:String x:Key="Str_Ks_About">hakkında kartını göster</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ARAMA</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">GEZİNME</sys:String>

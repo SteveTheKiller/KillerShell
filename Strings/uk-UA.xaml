@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Командний рядок від імені адміністратора</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Примітки до випуску</sys:String>
     <sys:String x:Key="Str_Ks_About">показати картку «Про програму»</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ПОШУК</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">НАВІГАЦІЯ</sys:String>

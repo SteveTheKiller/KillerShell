@@ -987,6 +987,7 @@
   <sys:String x:Key="Str_Term_PowerShellAdmin">PowerShell jako administrator</sys:String>
   <sys:String x:Key="Str_Term_Cmd">Wiersz polecenia</sys:String>
   <sys:String x:Key="Str_Term_CmdAdmin">Wiersz polecenia jako administrator</sys:String>
+  <sys:String x:Key="Str_KS_ReleaseNotes">Informacje o wydaniu</sys:String>
   <sys:String x:Key="Str_Ks_About">pokaż kartę informacji</sys:String>
   <sys:String x:Key="Str_Ks_CatSearch">WYSZUKIWANIE</sys:String>
   <sys:String x:Key="Str_Ks_CatNav">NAWIGACJA</sys:String>

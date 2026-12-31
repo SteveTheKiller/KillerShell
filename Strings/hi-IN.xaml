@@ -965,6 +965,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">व्यवस्थापक के रूप में कमांड प्रॉम्प्ट</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">रिलीज़ नोट</sys:String>
     <sys:String x:Key="Str_Ks_About">परिचय कार्ड दिखाएँ</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">खोज</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">नेविगेशन</sys:String>

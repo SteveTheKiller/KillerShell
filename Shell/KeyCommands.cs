@@ -136,6 +136,29 @@ namespace KillerShell.Shell
 
             if (RailSizes.HandleKey(e)) return true;   // Alt+Shift+Plus, Minus and 0
 
+            // The keys every Killer app has: the theme menu, the language menu, the release notes and Exit.
+            if (alt && shift && !ctrl && key is Key.K or Key.J)
+            {
+                e.Handled = true;
+                if (e.IsRepeat || OverlayUp) return true;
+                if (key == Key.K) ThemeButton_Click(this, new RoutedEventArgs());   // ThemeFlyout.cs
+                else              LangButton_Click(this, new RoutedEventArgs());    // Language.cs
+                return true;
+            }
+            if (shift && !ctrl && !alt && key == Key.F12)
+            {
+                e.Handled = true;
+                if (!e.IsRepeat) _about.OpenReleaseNotes();
+                return true;
+            }
+            // What Exit on the notification area icon does. A focused shell never gets here with it (TerminalTabs.cs).
+            if (ctrl && !shift && !alt && key == Key.Q)
+            {
+                e.Handled = true;
+                if (!e.IsRepeat) _tray.Exit();
+                return true;
+            }
+
             if (alt && !ctrl && !shift)
             {
                 switch (key)
@@ -208,11 +231,11 @@ namespace KillerShell.Shell
                 return true;
             }
 
-            // Explorer's undo and redo, for copies, moves, renames, new items and deletions. A box being typed in
-            // keeps its own.
-            if (ctrl && !shift && !alt && key is Key.Z or Key.Y && e.OriginalSource is not System.Windows.Controls.Primitives.TextBoxBase)
+            // Explorer's undo and redo, for copies, moves, renames, new items and deletions. Ctrl+Shift+Z is redo too.
+            // A box being typed in keeps its own (Controls/RedoKey.cs).
+            if (ctrl && !alt && (key == Key.Z || (key == Key.Y && !shift)) && e.OriginalSource is not System.Windows.Controls.Primitives.TextBoxBase)
             {
-                if (!e.IsRepeat && !OverlayUp) _ = UndoFiles(redo: key == Key.Y);   // UndoFiles.cs
+                if (!e.IsRepeat && !OverlayUp) _ = UndoFiles(redo: key == Key.Y || shift);   // UndoFiles.cs
                 e.Handled = true;
                 return true;
             }

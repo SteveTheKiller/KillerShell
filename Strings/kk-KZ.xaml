@@ -948,6 +948,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Пәрмен жолы әкімші атынан</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Шығарылым ескертпелері</sys:String>
     <sys:String x:Key="Str_Ks_About">бағдарлама туралы картаны көрсету</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">ІЗДЕУ</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">ШАРЛАУ</sys:String>

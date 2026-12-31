@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Ledetekst som administrator</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versjonsmerknader</sys:String>
     <sys:String x:Key="Str_Ks_About">vis Om-kortet</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">SØK</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGERING</sys:String>

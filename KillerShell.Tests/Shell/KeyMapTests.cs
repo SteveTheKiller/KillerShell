@@ -176,7 +176,7 @@ public static class ToolKeysScenario
                  })
             Assert.Equal([listed], KeyPresses.Listed(label));
         // Looks and files you choose once are in the menus, without a key.
-        foreach (string menuOnly in new[] { "Str_Ks_Theme", "Str_Ks_Language", "Str_Layout_TabsTop", "Str_Layout_TabsBottom", "Str_Prof_Edit" })
+        foreach (string menuOnly in new[] { "Str_Layout_TabsTop", "Str_Layout_TabsBottom", "Str_Prof_Edit" })
             Assert.Empty(KeyPresses.Listed(menuOnly));
 
         var card = new System.Windows.Controls.ContextMenu();
@@ -394,7 +394,7 @@ public static class FileKeysScenario
                      ("Str_Ks_ExportHtml", "Files Ctrl+S"), ("Str_Ks_ExportCsv", "Files Ctrl+Shift+S"), ("Str_Ks_SearchPanel", "Global Ctrl+E"),
                      ("Str_Ks_AddFilter", "Files Alt+F"), ("Str_Ks_CaseSensitive", "Files Alt+C"),
                      ("Str_Ks_ExpandAll", "Files Ctrl+Right"), ("Str_Ks_CollapseAll", "Files Ctrl+Left"),
-                     ("Str_Ks_UndoFiles", "Files Ctrl+Z"), ("Str_Ks_RedoFiles", "Files Ctrl+Y"),
+                     ("Str_Ks_UndoFiles", "Files Ctrl+Z"), ("Str_Ks_RedoFiles", "Files Ctrl+Y / Ctrl+Shift+Z"),
                      ("Str_Menu_OpenInNewTab", "Files Ctrl+Enter"), ("Str_Ks_OpenShift", "Files Shift+Enter"),
                      ("Str_Ks_FindNextPrevious", "Editor F3 / Shift+F3"), ("Str_Ks_DeleteLine", "Editor Ctrl+D"),
                      ("Str_Ks_IndentLines", "Editor Ctrl+I"), ("Str_Ks_BlockSelect", "Editor Alt+Shift+Arrows"),

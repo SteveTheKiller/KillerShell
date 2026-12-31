@@ -624,7 +624,7 @@ namespace KillerShell.Shell
                     or System.Windows.Input.Key.Left or System.Windows.Input.Key.Right)
                 return false;
 
-            return IsWindowChord(e, ctrl, shift, alt);
+            return IsToolChord(e, ctrl, shift, alt);
         }
     }
 }

@@ -435,11 +435,14 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Alt+Shift+Plus / Minus / 0</span><span class="d">sidebar icon size</span></div>
 <div class="kbd-row"><span class="k">Alt+drag</span><span class="d">move the window</span></div>
 <div class="kbd-row"><span class="k">Alt+right-drag</span><span class="d">resize the window from the nearest edge or corner</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+K</span><span class="d">open the theme and accent picker</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+J</span><span class="d">open the language picker</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+G</span><span class="d">turn film grain on or off</span></div>
 </div>
 
 <div class="kbd-group"><h4>FILE</h4>
 <div class="kbd-row"><span class="k">Ctrl+,</span><span class="d">Settings</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Q</span><span class="d">Exit</span></div>
 </div>
 
 <div class="kbd-group"><h4>EDITING</h4>
@@ -449,6 +452,7 @@ killershell /version</code></pre>
 <div class="kbd-group"><h4>HELP</h4>
 <div class="kbd-row"><span class="k">F1</span><span class="d">show this card</span></div>
 <div class="kbd-row"><span class="k">F12</span><span class="d">show the about card</span></div>
+<div class="kbd-row"><span class="k">Shift+F12</span><span class="d">Release notes</span></div>
 </div>
 
 </div>
@@ -501,7 +505,7 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Ctrl+A</span><span class="d">select every result</span></div>
 <div class="kbd-row"><span class="k">Ctrl+X / C / V</span><span class="d">cut / copy / paste files</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d">undo the last file operation</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d">redo the last file operation</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Y / Ctrl+Shift+Z</span><span class="d">redo the last file operation</span></div>
 <div class="kbd-row"><span class="k">F2</span><span class="d">rename</span></div>
 <div class="kbd-row"><span class="k">Delete</span><span class="d">send to the Recycle Bin</span></div>
 <div class="kbd-row"><span class="k">Shift+Delete</span><span class="d">delete permanently</span></div>
@@ -571,7 +575,7 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Ctrl+I</span><span class="d">re-indent the selected lines</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+Arrows</span><span class="d">select a rectangular block</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Z</span><span class="d">Undo</span></div>
-<div class="kbd-row"><span class="k">Ctrl+Y</span><span class="d">Redo</span></div>
+<div class="kbd-row"><span class="k">Ctrl+Y / Ctrl+Shift+Z</span><span class="d">Redo</span></div>
 </div>
 
 </div>
@@ -714,7 +718,7 @@ killershell /version</code></pre>
 <script src="ks-i18n.js?v=39"></script>
 <script src="ks-i18n-ar.js?v=14"></script><script src="ks-i18n-he.js?v=14"></script><script src="ks-i18n-fa.js?v=14"></script><script src="ks-i18n-ur.js?v=14"></script><script src="ks-i18n-hi.js?v=14"></script><script src="ks-i18n-id.js?v=14"></script><script src="ks-i18n-nl.js?v=1"></script><script src="ks-i18n-th.js?v=1"></script>
 <script src="ks-i18n-nl-help.js?v=1"></script><script src="ks-i18n-th-help.js?v=1"></script>
-<script src="shortcuts.generated.js?v=17"></script>
+<script src="shortcuts.generated.js?v=18"></script>
 <script src="ks-i18n-desktop.js?v=5"></script>
 <script src="ks-i18n-settings.js?v=1"></script>
 <script src="ks-i18n-places.js?v=1"></script>
@@ -889,7 +893,8 @@ killershell /version</code></pre>
     for (k in own) lit[k] = { b: own[k], scoped: scope !== "global" };
     if (scope !== "global") {
       var g = KB_SCOPES.global[layer] || {};
-      for (k in g) if (!(k in lit)) lit[k] = { b: g[k], scoped: false };
+      // A terminal keeps Ctrl+Q for the program in it.
+      for (k in g) if (!(k in lit) && !(scope === "terminal" && layer === "ctrl" && k === "Q")) lit[k] = { b: g[k], scoped: false };
     }
     return lit;
   }

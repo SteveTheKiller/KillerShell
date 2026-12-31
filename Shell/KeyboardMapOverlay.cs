@@ -95,6 +95,7 @@ namespace KillerShell.Shell
                 foreach (var b in KsAll)
                 {
                     if (b.Layer != layer || b.Scope != KsScope.Global) continue;
+                    if (_kbScope == KsScope.Terminal && b.Label == "Str_Tray_Exit") continue;   // a shell keeps Ctrl+Q (TerminalTabs.cs)
                     foreach (string cap in b.Caps)
                         if (!lit.ContainsKey(cap)) lit[cap] = b;
                 }
@@ -163,6 +164,8 @@ namespace KillerShell.Shell
             ["Str_KS_RailSize Equals"] = "Str_Cap_LargerIcons",
             ["Str_KS_RailSize Minus"] = "Str_Cap_SmallerIcons",
             ["Str_KS_RailSize D0"] = "Str_Btn_Reset",
+            ["Str_Ks_Theme"] = "Str_TT_Theme",
+            ["Str_Ks_Language"] = "Str_TT_Language",
             ["Str_Ks_FilmGrain"] = "Str_Theme_FilmGrain",
             ["Str_Ks_Esc"] = "Str_Sys_Close",
             ["Str_Ks_Help"] = "Str_Help_Shortcuts",

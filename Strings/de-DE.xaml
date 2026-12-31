@@ -790,6 +790,7 @@
     <sys:String x:Key="Str_Status_AlreadyExcluded">{0} ist bereits ausgeschlossen</sys:String>
 
     <!-- Tastenkuerzel-Karte: Kategorien, der LISTE / TASTATUR-Umschalter und der Hinweis -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Versionshinweise</sys:String>
     <sys:String x:Key="Str_Ks_About">Info-Karte anzeigen</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">SUCHE</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVIGATION</sys:String>

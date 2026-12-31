@@ -964,6 +964,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">Prompt de Comando como administrador</sys:String>
 
     <!-- Shortcuts card: category headings, the LIST / KEYBOARD toggle, and the keyboard's hint -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">Notas da versão</sys:String>
     <sys:String x:Key="Str_Ks_About">mostrar o cartão Sobre</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">PESQUISA</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">NAVEGAÇÃO</sys:String>

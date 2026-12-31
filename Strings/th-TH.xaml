@@ -953,6 +953,7 @@
     <sys:String x:Key="Str_Term_CmdAdmin">พร้อมท์&#8203;คำสั่ง&#8203;ใน&#8203;ฐานะ&#8203;ผู้ดูแลระบบ</sys:String>
 
     <!-- Shortcuts card -->
+    <sys:String x:Key="Str_KS_ReleaseNotes">บันทึก&#8203;ประจำ&#8203;รุ่น</sys:String>
     <sys:String x:Key="Str_Ks_About">แสดง&#8203;การ์ด&#8203;เกี่ยว&#8203;กับ</sys:String>
     <sys:String x:Key="Str_Ks_CatSearch">การค้นหา</sys:String>
     <sys:String x:Key="Str_Ks_CatNav">การนำทาง</sys:String>

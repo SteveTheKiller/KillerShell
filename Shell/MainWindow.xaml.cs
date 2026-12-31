@@ -956,31 +956,31 @@ namespace KillerShell.Shell
             // is a genuine text-editing surface, and a bare letter typed into it has to reach the
             // box rather than being read as a shortcut. It reuses the SHELL's list as-is rather
             // than growing its own or the editor's: there is no pty to protect from Ctrl+S/XOFF
-            // and no document to protect from Ctrl+G, so IsWindowChord's base list is already the
-            // whole answer (ProcessTabs.cs).
-            if (ProcessListHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            // and no document to protect from Ctrl+G, so IsWindowChord's base list and Ctrl+Q are
+            // the whole answer (ProcessTabs.cs).
+            if (ProcessListHasFocus && !IsToolChord(e, ctrl, shift, alt)) return;
 
             // A FOCUSED EVENT VIEWER OWNS THE KEYBOARD too, for the same reason as the Task
             // Manager just above - its log/level pickers and filter box are genuine input
             // surfaces, and a bare letter typed into the filter has to reach it rather than being
             // read as a shortcut (EventViewerTabs.cs).
-            if (EventViewerHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            if (EventViewerHasFocus && !IsToolChord(e, ctrl, shift, alt)) return;
 
             // A FOCUSED REGISTRY EDITOR OWNS THE KEYBOARD too, for the same reason as Task
             // Manager/Event Viewer just above - its address bar and find box are genuine input
             // surfaces, and a bare letter typed into either has to reach them rather than being
             // read as a shortcut (RegistryEditorTabs.cs).
-            if (RegistryEditorHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            if (RegistryEditorHasFocus && !IsToolChord(e, ctrl, shift, alt)) return;
 
             // A FOCUSED STORAGE ANALYZER OWNS THE KEYBOARD too: its target box is a real text
             // surface, and it carries its own single-key map over the treemap - D depth, M min
             // size, C color mode, Backspace/Home/Enter to zoom, Delete to recycle
             // (StorageAnalyzerControl.OnPreviewKeyDown). Same handover the three tool tabs
             // above already use (StorageTabs.cs).
-            if (StorageAnalyzerHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            if (StorageAnalyzerHasFocus && !IsToolChord(e, ctrl, shift, alt)) return;
 
             // Remote connections has a search box and a card to type in (ConnectionsTabs.cs).
-            if (ConnectionsHasFocus && !IsWindowChord(e, ctrl, shift, alt)) return;
+            if (ConnectionsHasFocus && !IsToolChord(e, ctrl, shift, alt)) return;
 
             // Commands that had no key before 1.5.0, and the folder tree's own menu keys
             // (KeyCommands.cs). Ahead of the chain below so a focused tree can claim F3, Ctrl+F6,

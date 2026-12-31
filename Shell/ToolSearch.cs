@@ -196,7 +196,7 @@ namespace KillerShell.Shell
             }
             if (!_toolSearchOpen || !ToolSearchInput.IsKeyboardFocusWithin) return false;
             if (e.Key == Key.E && ctrl && !shift && !alt) return false;   // over to the file search, whose button the box covers
-            if (ctrl || alt) return !IsWindowChord(e, ctrl, shift, alt);   // TerminalTabs.cs
+            if (ctrl || alt) return !IsToolChord(e, ctrl, shift, alt);   // TerminalTabs.cs
             switch (e.Key)
             {
                 case Key.Escape:

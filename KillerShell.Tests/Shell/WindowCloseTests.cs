@@ -29,6 +29,8 @@ public sealed class WindowCloseTests
     [InlineData("window")]
     [InlineData("tray")]
     [InlineData("tray-exit")]
+    [InlineData("key")]        // Ctrl+Q does what Exit on the icon does
+    [InlineData("key-exit")]
     [InlineData("two-panes")]
     [InlineData("discard")]
     [InlineData("clean")]
@@ -79,7 +81,8 @@ public static class WindowCloseScenario
         // Routed input normally runs under this context, including asynchronous pane navigation.
         var originalContext = SynchronizationContext.Current;
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
-        bool trayExit = scenario == "tray";
+        bool byKey = scenario.StartsWith("key", StringComparison.Ordinal);
+        bool trayExit = scenario is "tray" or "key";
         bool twoPanes = scenario == "two-panes";
         bool acceptClose = scenario == "discard" || scenario == "clean";
         var settings = new Dictionary<string, string>
@@ -87,11 +90,12 @@ public static class WindowCloseScenario
             ["EscQuit"] = "quit",
             ["RememberTabs"] = "0",
             ["CheckForUpdatesOnStartup"] = "0",
-            ["CloseToTray"] = scenario.StartsWith("tray", StringComparison.Ordinal) ? "1" : "0"
+            ["CloseToTray"] = byKey || scenario.StartsWith("tray", StringComparison.Ordinal) ? "1" : "0"
         };
         int taskbarsClosed = 0;
         MainWindow.CloseTaskbar = () => taskbarsClosed++;
         if (scenario.StartsWith("generic", StringComparison.Ordinal)) settings.Remove("EscQuit");
+        if (byKey) settings["ShowWhatsNew"] = "0";   // that card keeps every shortcut waiting
         ThemeManager.GetSetting = key => settings.TryGetValue(key, out string value) ? value : null;
         ThemeManager.SetSetting = (key, value) => settings[key] = value;
         Application.ResourceAssembly = typeof(MainWindow).Assembly;
@@ -143,11 +147,12 @@ public static class WindowCloseScenario
                 return;
             }
             // The icon is there for as long as KillerShell runs, not only while a window is hidden.
-            Assert.True(IconShown(), "KillerShell is running and has no notification area icon.");
-            if (scenario == "tray-exit")
+            // The key needs no icon, so those two cases also run on a desktop without a notification area.
+            if (!byKey) Assert.True(IconShown(), "KillerShell is running and has no notification area icon.");
+            if (scenario is "tray-exit" or "key-exit")
             {
                 Assert.Equal((true, 0), (window.IsVisible, taskbarsClosed));
-                TrayAction("Str_Tray_Exit");
+                Exit(window);
                 Pump(TimeSpan.FromMilliseconds(1000));
                 Assert.True(closed);
                 return;
@@ -185,7 +190,8 @@ public static class WindowCloseScenario
                 // A close-to-tray choice saved by an earlier version no longer hides the window: closing asks.
                 Assert.Equal(1, discardPrompts);
                 Assert.True(window.IsVisible);
-                TrayAction("Str_Tray_Exit");
+                if (byKey) editors[0].TextArea.Focus();
+                Exit(window);
                 Pump(TimeSpan.FromMilliseconds(500));
             }
             Assert.Equal(scenario == "clean" || scenario == "generic-cancel" ? 0 : twoPanes || trayExit ? 2 : 1, discardPrompts);
@@ -203,7 +209,7 @@ public static class WindowCloseScenario
                 Assert.True(editor.IsModified);
             }
             Assert.False(settings.ContainsKey("Tabs"), "Cancel must not persist an exit session.");
-            if (trayExit)
+            if (trayExit && !byKey)
             {
                 TrayAction("Str_Tray_Open");
                 Assert.True(window.IsVisible && IconShown(), "A canceled tray exit took the window or the icon away.");
@@ -232,7 +238,13 @@ public static class WindowCloseScenario
             SynchronizationContext.SetSynchronizationContext(originalContext);
             if (dispatcherFailure != null) throw new InvalidOperationException("The window dispatcher failed.", dispatcherFailure);
         }
-        Assert.Equal(scenario == "tray-exit" ? 1 : 0, taskbarsClosed);   // only Exit on the icon closes the KillerShell taskbar too
+        Assert.Equal(scenario is "tray-exit" or "key-exit" ? 1 : 0, taskbarsClosed);   // only Exit closes the KillerShell taskbar too
+
+        void Exit(MainWindow shown)
+        {
+            if (!byKey) { TrayAction("Str_Tray_Exit"); return; }
+            Assert.True(KillerShell.Tests.Terminal.PaneKeyboardScenario.Raise(Keyboard.FocusedElement as UIElement ?? shown, Key.Q, ModifierKeys.Control).Handled);
+        }
     }
 
     private static void Click(FrameworkElement root, string name) =>
