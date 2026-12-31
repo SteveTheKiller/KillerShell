@@ -264,7 +264,7 @@ namespace KillerShell.Desktop
             _pinsOnly = !_pinsOnly;
             button.Tag = _pinsOnly ? "on" : null;
             OpenSign.SetLook(button, _pinsOnly ? OpenSign.On : null);
-            ((TextBlock)((CutIcon)button.Content).Child).Text =char.ConvertFromUtf32(_pinsOnly ? 0xE840 : 0xE718);
+            ((TextBlock)((CutIcon)button.Content).Child).Text = char.ConvertFromUtf32(_pinsOnly ? 0xE840 : 0xE718);
             ShowRows();
             Box.Focus();
         }

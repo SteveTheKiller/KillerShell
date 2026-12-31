@@ -1199,7 +1199,7 @@
                              reads as "folders sort above files", so this stacks FolderHorizontal
                              (F12B) as the base with CaretUpSolid8 (EDDB) centered on top, rather
                              than reusing an unrelated glyph. -->
-                        <Button x:Name="FoldersTopBtn" fam:CutIcon.Named="folder-show" Width="26" Height="24" Padding="0" Margin="0,0,2,0"
+                        <Button x:Name="FoldersTopBtn" fam:CutIcon.Named="folder-out" Width="26" Height="24" Padding="0" Margin="0,0,2,0"
                                 Style="{StaticResource BarButton}"
                                 ToolTip="{DynamicResource Str_TT_FoldersTop}" Click="FoldersTop_Click">
                             <Grid>
