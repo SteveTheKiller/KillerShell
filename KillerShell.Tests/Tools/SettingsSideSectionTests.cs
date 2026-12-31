@@ -96,12 +96,13 @@ public static class SideSectionScenario
         look.Close();
     }
 
-    // No heading is cut in any language, and 98SE keeps its sizes.
+    // A heading is larger than the tabs and begins left of them, with its triangle at the middle of its letters. None is cut in any language.
     private static void Words()
     {
         Kept.Clear();
         foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
         {
+            bool classic = theme == Theme.SE98;
             ThemeManager.Apply(theme);
             var look = Tall("general", out _);
             foreach (Locale locale in Enum.GetValues(typeof(Locale)))
@@ -116,10 +117,40 @@ public static class SideSectionScenario
                     Rect words = heading.Words.TransformToAncestor(heading).TransformBounds(new Rect(heading.Words.RenderSize));
                     Assert.True(words.Left >= 0 && words.Right <= heading.ActualWidth && words.Bottom <= heading.ActualHeight, $"{where}: {words} in {heading.RenderSize}.");
                     Assert.True(Math.Abs((words.Top + words.Bottom) / 2 - heading.ActualHeight / 2) <= 1, $"{where}: {words} isn't in the middle of {heading.ActualHeight}.");
-                    Assert.Equal((where, theme == Theme.SE98 ? (12.0, 21.0) : (15.0, 30.0)), (where, (heading.Words.FontSize, heading.ActualHeight)));
+                    Assert.Equal((where, classic ? (16.0, 28.0) : (18.0, 34.0)), (where, (heading.Words.FontSize, heading.ActualHeight)));
+                    Assert.True(heading.Words.ToolTip == null, $"{where} is cut at {heading.Words.ActualWidth}.");
+                    Assert.Contains(classic ? "Microsoft Sans Serif" : "Killer Sans", heading.Words.FontFamily.Source);
+
+                    // The triangle, the heading's words and the tabs' words begin further in one after the other.
+                    Rect mark = heading.Mark.TransformToAncestor(side).TransformBounds(new Rect(heading.Mark.RenderSize));
+                    double word = heading.Words.TransformToAncestor(side).Transform(new Point()).X;
+                    var tab = MenuBarTabBlendScenario.Descendants<RadioButton>(side).First();
+                    var name = MenuBarTabBlendScenario.Descendants<TextBlock>(tab).Last(text => text.Text == (string)tab.Content);
+                    double under = name.TransformToAncestor(side).Transform(new Point()).X;
+                    Assert.True(mark.Left is >= 0 and <= 6 && word - mark.Left is >= 16 and <= 22 && under - word is >= 8 and <= 16, $"{where}: {mark.Left}, {word}, {under}.");
+
+                    // The middle of a capital, from the font's own outline.
+                    var capital = new FormattedText("H", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+                        new Typeface(heading.Words.FontFamily, FontStyles.Normal, heading.Words.FontWeight, FontStretches.Normal), heading.Words.FontSize, Brushes.Black, 1).BuildGeometry(new Point()).Bounds;
+                    double middle = heading.Words.TransformToAncestor(side).Transform(new Point()).Y + heading.Words.BaselineOffset - capital.Height / 2;
+                    Assert.True(Math.Abs((mark.Top + mark.Bottom) / 2 - middle) <= 0.6, $"{where}: {mark}, {middle}, {words}, {capital}, {heading.Words.BaselineOffset}.");
                 }
-                Assert.All(look.Dialog.Tabs, tab => Assert.Equal((theme, locale, theme == Theme.SE98 ? 26.0 : 30), (theme, locale, tab.ActualHeight)));
+                Assert.All(look.Dialog.Tabs, tab => Assert.Equal((theme, locale, classic ? 26.0 : 30), (theme, locale, tab.ActualHeight)));
             }
+            LocaleManager.Apply(Locale.EnUS);
+            look.Lay();
+
+            // One that is far too long ends in dots and has its words in a tooltip.
+            var first = look.Dialog.Sides.First().Heading;
+            double line = first.Words.ActualHeight;
+            first.Words.Text = "Connections to everything else in this house";
+            look.Lay();
+            look.Lay();
+            Assert.Equal((first.Words.Text, line, true), (first.Words.ToolTip, first.Words.ActualHeight, first.Words.ActualWidth <= 240));
+            first.Words.Text = "Connections";
+            look.Lay();
+            look.Lay();
+            Assert.Null(first.Words.ToolTip);
             look.Close();
         }
         LocaleManager.Apply(Locale.EnUS);
@@ -136,6 +167,7 @@ public static class SideSectionScenario
             string name = $"side-{theme}-{locale}-".ToLowerInvariant();
             var look = Tall("taskbar", out _);
             look.Dialog.FlowDirection = LayoutDirection.Current;
+            PretendPc.FillOwn(look.Dialog);
             look.Settle(400);
             look.Save(name + "open");
             look.Dialog.Sides.ElementAt(0).Heading.Choose(false);

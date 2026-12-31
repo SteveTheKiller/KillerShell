@@ -46,7 +46,7 @@ public static class SettingsTextSizeScenario
                     seen++;
                     if (row.Title.FontSize != 12) wrong.Add($"{page}: {row.Title.Text} is {row.Title.FontSize}");
                 }
-                foreach (var heading in look.Parts<FoldHeading>())
+                foreach (var heading in look.Parts<FoldHeading>().Where(heading => heading.Parent is not SideSection))   // those of the sidebar are larger
                     if (heading.Words.FontSize > 14) wrong.Add($"{page}: the heading {heading.Words.Text} is {heading.Words.FontSize}");
                 look.Close();
             }

@@ -433,7 +433,7 @@ public static class SettingsSidebarScenario
             {
                 LocaleManager.Apply(locale);
                 double full = Opened(3000, scrolls: false);
-                Assert.True(full is > 640 and <= 928, $"{theme}, {locale}: {full:0} high.");   // 928 is what a screen of 1080 easily holds
+                Assert.True(full is > 640 and <= 960, $"{theme}, {locale}: {full:0} high.");   // a screen of 1080 has 1032 over the taskbar
                 if (locale == Locale.EnUS)
                 {
                     foreach (var entry in SettingsMap.Entries)   // whichever page it opens on, some of which have another foot

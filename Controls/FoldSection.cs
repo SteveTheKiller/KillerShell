@@ -123,10 +123,11 @@ namespace KillerShell.Controls
         private readonly List<(RadioButton Tab, FoldBody Room)> _tabs = [];
 
         /// <param name="look">The heading's style.</param>
-        internal SideSection(string name, Style look)
+        /// <param name="place">Which one it is, from the top down.</param>
+        internal SideSection(string name, Style look, int place)
         {
             _name = "Side." + name;
-            Heading.TakeLook(look);
+            Heading.TakeLook(look, place);
             Heading.Words.SetResourceReference(TextBlock.TextProperty, name);
             Heading.SetResourceReference(AutomationProperties.NameProperty, name);
             AutomationProperties.SetAutomationId(Heading, "Side:" + name);
@@ -218,26 +219,62 @@ namespace KillerShell.Controls
         }
     }
 
-    /// <summary>The heading itself: a chevron and the words, which the mouse, Space and Enter fold and open.</summary>
+    /// <summary>The triangle of a heading. It points down while the heading is open and at the words while it is folded, which are on its left in a
+    /// language that is read from the right: WPF mirrors it there. It is cut from paper by hand, and plain in 98SE and a contrast theme.</summary>
+    internal sealed class FoldMark : FrameworkElement
+    {
+        private const double Long = 14, Deep = 8;
+
+        // How far each corner is moved: along the long side and across it, for both of its ends and the tip.
+        private static readonly double[][] Cuts = [[0, 0.9, 0.8, 0, -0.9, 0], [0.7, 0, 0, 0.8, 0.8, -0.6], [0.2, 0, 0.5, 0.6, 1, -0.2], [0.5, 0.6, 0.6, 0, -1, -0.5]];
+
+        internal static readonly DependencyProperty IsOpenProperty = Drawn("IsOpen"), FillProperty = Drawn("Fill"), PaperProperty = Drawn("Paper");
+
+        private static DependencyProperty Drawn(string name)
+            => DependencyProperty.Register(name, typeof(object), typeof(FoldMark), new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        internal FoldMark()
+        {
+            Width = Height = Long;
+            VerticalAlignment = VerticalAlignment.Center;
+            SetResourceReference(PaperProperty, "CutPaper");
+        }
+
+        /// <summary>Which of the cuts it has.</summary>
+        internal int Cut { get; set; }
+
+        protected override void OnRender(DrawingContext dc)
+        {
+            if (GetValue(FillProperty) is not Brush fill) return;
+            double middle = Long / 2;
+            var by = GetValue(PaperProperty) is true ? Cuts[Cut % Cuts.Length] : new double[6];
+            Point At(double along, double across) => GetValue(IsOpenProperty) is true ? new Point(middle + along, middle + across) : new Point(middle + across, middle + along);
+            dc.DrawGeometry(fill, null, CutTab.Shape(At(by[0] - Long / 2, by[1] - Deep / 2), At(by[4], Deep / 2 + by[5] * 0.4), At(Long / 2 - by[2], by[3] - Deep / 2)));
+        }
+    }
+
+    /// <summary>The heading itself: a triangle and the words, which the mouse, Space and Enter fold and open.</summary>
     internal sealed class FoldHeading : ToggleButton
     {
-        private readonly TextBlock _chevron = new() { Width = 16, TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, PcRow.GlyphRoom - 16, 0) };
         private readonly DockPanel _row = new();
+
+        internal FoldMark Mark { get; } = new() { Margin = new Thickness(1, 0, PcRow.GlyphRoom - 15, 0) };
 
         internal TextBlock Words { get; } = new() { FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 12, 0) };
 
-        /// <summary>The size of the words, and of the chevron with them.</summary>
+        /// <summary>The size of the words.</summary>
         internal double Size { set => FontSize = value; }
 
         internal FoldHeading()
         {
             Size = 13;
             SetResourceReference(ForegroundProperty, "TextBrush");
-            _chevron.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-            _chevron.SetBinding(TextBlock.FontSizeProperty, new Binding(nameof(FontSize)) { Source = this });
+            Mark.SetResourceReference(FoldMark.FillProperty, "MutedTextBrush");
+            Mark.SetBinding(FoldMark.IsOpenProperty, new Binding(nameof(IsChecked)) { Source = this });
             Words.SetBinding(TextBlock.FontSizeProperty, new Binding(nameof(FontSize)) { Source = this });
             Words.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
-            _row.Children.Add(_chevron);
+            Words.SizeChanged += (_, _) => Level();
+            _row.Children.Add(Mark);
             _row.Children.Add(Words);
             Content = _row;
             MinHeight = 22;
@@ -250,17 +287,35 @@ namespace KillerShell.Controls
             words.SetValue(VerticalAlignmentProperty, VerticalAlignment.Center);
             face.AppendChild(words);
             Template = new ControlTemplate(typeof(ToggleButton)) { VisualTree = face };
-            Turn();
         }
 
-        /// <summary>Leaves its size, color and face to a style, and puts the chevron over the tabs' icons and the words over their names.</summary>
-        internal void TakeLook(Style look)
+        // The letters stand below the middle of their line, and the triangle stands at the middle of the letters.
+        private void Level()
+        {
+            var font = Words.FontFamily;
+            double capital = new Typeface(font, Words.FontStyle, Words.FontWeight, Words.FontStretch).CapsHeight * Words.FontSize;
+            double line = Words.ActualHeight / Math.Max(1, Math.Round(Words.ActualHeight / (font.LineSpacing * Words.FontSize)));   // the words can wrap
+            Mark.RenderTransform = new TranslateTransform(0, Words.BaselineOffset - capital / 2 - line / 2);
+        }
+
+        /// <summary>Leaves its size, color and face to a style. The words are on one line, and in a tooltip where they don't fit.</summary>
+        internal void TakeLook(Style look, int place)
         {
             foreach (var property in new[] { FontSizeProperty, ForegroundProperty, MinHeightProperty, TemplateProperty }) ClearValue(property);
-            _chevron.Width = 20;
-            _chevron.Margin = new Thickness(0, 0, 8, 0);
-            _chevron.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
+            Mark.Cut = place;
+            Mark.Margin = new Thickness(0, 0, 6, 0);
+            Mark.SetBinding(FoldMark.FillProperty, new Binding(nameof(Foreground)) { Source = this });
             Words.Margin = new Thickness(0);
+            Words.TextWrapping = TextWrapping.NoWrap;
+            Words.TextTrimming = TextTrimming.CharacterEllipsis;
+            Words.MaxWidth = 240;
+            Words.SizeChanged += (_, _) =>
+            {
+                var whole = new TextBlock { Text = Words.Text, FontFamily = Words.FontFamily, FontSize = Words.FontSize, FontWeight = Words.FontWeight };
+                whole.Measure(new Size(double.PositiveInfinity, double.PositiveInfinity));
+                if (whole.DesiredSize.Width > Words.MaxWidth) Words.SetBinding(ToolTipProperty, new Binding(nameof(TextBlock.Text)) { Source = Words });
+                else Words.ClearValue(ToolTipProperty);
+            };
             Style = look;
         }
 
@@ -286,15 +341,7 @@ namespace KillerShell.Controls
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {
             base.OnPropertyChanged(e);
-            if (e.Property != IsCheckedProperty && e.Property != FlowDirectionProperty) return;
-            Turn();
             if (e.Property == IsCheckedProperty && UIElementAutomationPeer.FromElement(this) is Peer peer) peer.Tell(e.NewValue is true);
-        }
-
-        // Closed, it points at the words, which are on its left in a language that is read from the right.
-        private void Turn()
-        {
-            if (_chevron != null) _chevron.Text = IsChecked == true ? "\u25BE" : FlowDirection == FlowDirection.RightToLeft ? "\u25C2" : "\u25B8";
         }
 
         protected override AutomationPeer OnCreateAutomationPeer() => new Peer(this);

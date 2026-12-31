@@ -47,7 +47,7 @@ namespace KillerShell.Controls
                 SideSection? side = null;
                 if (group.NameKey != null)
                 {
-                    side = new SideSection(group.NameKey, (Style)FindResource("SettingsGroup"));
+                    side = new SideSection(group.NameKey, (Style)FindResource("SettingsGroup"), Sides.Count());
                     SettingsTabs.Children.Add(side);
                     above = side.Heading.Words;   // not the heading, whose own IsChecked would pass for an open tab's
                 }

@@ -146,29 +146,32 @@
                 </Setter.Value>
             </Setter>
         </Style>
-        <!-- The name over a group of side tabs, which folds them (FoldHeading). -->
+        <!-- The name over a group of side tabs, which folds them (FoldHeading). It is the title of the list under it, so it is larger
+             than the tabs and begins left of their names, with more room above it than below. UiFont is Killer Sans in the size of
+             the interface, and 98SE's own font there. -->
         <Style x:Key="SettingsGroup" TargetType="ToggleButton">
             <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
             <Setter Property="FontFamily" Value="{DynamicResource UiFont}"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="MinHeight" Value="30"/>
-            <Setter Property="Margin" Value="0,5,0,0"/>
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Margin" Value="0,8,0,0"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="ToggleButton">
                         <Grid Background="Transparent">
                             <Border x:Name="Retro" Width="0" Height="0" Visibility="{DynamicResource RetroTabJoinVisibility}"/>
-                            <icons:CutFace x:Name="Face" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" Margin="6,1,4,1"/>
-                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" Margin="12,0,10,0"/>
+                            <icons:CutFace x:Name="Face" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}" Margin="1,2,4,2"/>
+                            <ContentPresenter x:Name="Inside" VerticalAlignment="Center" HorizontalAlignment="Left" Margin="5,0,10,0"/>
                         </Grid>
                         <ControlTemplate.Triggers>
                             <Trigger Property="IsMouseOver" Value="True">
                                 <Setter TargetName="Face" Property="Background" Value="{DynamicResource RowHoverBrush}"/>
                             </Trigger>
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
-                                <Setter Property="FontSize" Value="12"/>
-                                <Setter Property="MinHeight" Value="21"/>
-                                <Setter Property="Margin" Value="0"/>
+                                <Setter Property="FontSize" Value="16"/>
+                                <Setter Property="MinHeight" Value="28"/>
+                                <Setter Property="Margin" Value="0,2,0,0"/>
+                                <Setter TargetName="Inside" Property="Margin" Value="1,0,10,0"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
