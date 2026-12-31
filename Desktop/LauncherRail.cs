@@ -28,7 +28,6 @@ namespace KillerShell.Desktop
         private readonly StackPanel _rail = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
         private readonly List<(Button Button, string Key)> _railNames = [];
         private Button? _clipboard;   // only shown while the clipboard history is on
-        private ContextMenu? _railCard;
         private Locale _locale = LocaleManager.Current;
         private FlowDirection _reads = LayoutDirection.Current;
 
@@ -96,7 +95,6 @@ namespace KillerShell.Desktop
             if (turned)
             {
                 // The bar turned around with the language, so this is at the wrong end of it now.
-                if (_railCard != null) _railCard.IsOpen = false;
                 Dismiss(giveBack: true);
                 return;
             }
@@ -122,10 +120,8 @@ namespace KillerShell.Desktop
         /// <summary>Beside the button, on the side the menu's own content is.</summary>
         private void OpenBeside(ContextMenu card, Button button)
         {
-            _railCard = card;
-            card.Closed += (_, _) => { if (_railCard == card) _railCard = null; };
             ShowOpen(card, button);
-            CardBuilder.Open(card, button, keyboard: true, new Rect(button.ActualWidth, 0, 0, 0));
+            ShowCard(card, button, keyboard: true, new Rect(button.ActualWidth, 0, 0, 0));
         }
 
         private void OpenTiles(Button button, string key, IEnumerable<LauncherTool> tools)

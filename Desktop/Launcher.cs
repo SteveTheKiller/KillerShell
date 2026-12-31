@@ -453,7 +453,7 @@ namespace KillerShell.Desktop
 
         // ── Cards ───────────────────────────────────────────────────────────────────────────────
 
-        private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place) => CardBuilder.Open(CardOf(app), over, keyboard, place);
+        private void OpenCard(InstalledApp app, FrameworkElement over, bool keyboard, Rect place) => ShowCard(CardOf(app), over, keyboard, place);
 
         internal ContextMenu CardOf(InstalledApp app)
         {
@@ -498,7 +498,7 @@ namespace KillerShell.Desktop
                 [Act((0xE777, "restart"), PowerAction.Restart), Act(0xE7E8, PowerAction.ShutDown)],
             ]), new Thickness(0)));
             ShowOpen(card, button);
-            CardBuilder.Open(card, button, keyboard: true, new Rect(0, button.ActualHeight, 0, 0));
+            ShowCard(card, button, keyboard: true, new Rect(0, button.ActualHeight, 0, 0));
         }
 
         /// <summary>The button looks on for as long as its card is open.</summary>
@@ -537,7 +537,7 @@ namespace KillerShell.Desktop
         {
             var over = Keyboard.FocusedElement is Button tile && _right.IsAncestorOf(tile) ? tile
                 : List.ItemContainerGenerator.ContainerFromItem(List.SelectedItem) as FrameworkElement ?? Box;
-            CardBuilder.Open(RefusedCard(app, why), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
+            ShowCard(RefusedCard(app, why), over, keyboard: true, new Rect(over.ActualWidth / 2, over.ActualHeight / 2, 0, 0));
         }
 
         internal ContextMenu RefusedCard(InstalledApp app, string why)

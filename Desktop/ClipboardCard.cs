@@ -72,7 +72,7 @@ namespace KillerShell.Desktop
             List.PreviewMouseRightButtonUp += (_, e) =>
             {
                 if (RowUnder(e.OriginalSource) is not ClipRow { Entry: { } entry }) return;
-                CardBuilder.Open(CardOf(entry), List, keyboard: false, default);
+                ShowCard(CardOf(entry), List, keyboard: false, default);
                 e.Handled = true;
             };
 
@@ -304,7 +304,7 @@ namespace KillerShell.Desktop
                     return true;
                 case Key.Apps when chosen != null:
                 case Key.F10 when chosen != null && held == ModifierKeys.Shift:
-                    CardBuilder.Open(CardOf(chosen), List, keyboard: true, AtSelected());
+                    ShowCard(CardOf(chosen), List, keyboard: true, AtSelected());
                     return true;
                 default: return held == ModifierKeys.None && Step(key, 32);
             }

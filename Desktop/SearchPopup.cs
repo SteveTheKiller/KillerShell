@@ -38,6 +38,19 @@ namespace KillerShell.Desktop
 
         private readonly TextBlock _announcer = new() { Width = 0, Height = 0, Opacity = 0, IsHitTestVisible = false };
         private bool _leaving;
+        private ContextMenu? _card;   // the one that is open over it
+        private ToolTip? _hint;
+
+        // It is only out of sight when it is put away, which WPF doesn't see, so a hint would stay on the desktop. One can
+        // also come up just after that.
+        static SearchPopup() => EventManager.RegisterClassHandler(typeof(ToolTip), System.Windows.Controls.ToolTip.OpenedEvent, new RoutedEventHandler((sender, _) =>
+        {
+            var hint = (ToolTip)sender;
+            if (hint.PlacementTarget == null || GetWindow(hint.PlacementTarget) is not SearchPopup popup) return;
+            if (!popup.IsUp) { hint.IsOpen = false; return; }
+            popup.CloseHint();
+            popup._hint = hint;
+        }));
 
         /// <param name="id">What a screen reader's script finds it by. The box and the list are named after it.</param>
         protected SearchPopup(string id)
@@ -72,7 +85,12 @@ namespace KillerShell.Desktop
             AutomationProperties.SetAutomationId(List, id + "List");
             List.PreviewMouseMove += (_, e) => { if (RowUnder(e.OriginalSource) is { } row) List.SelectedItem = row; };
 
-            PreviewKeyDown += (_, e) => e.Handled = Press(e);
+            PreviewKeyDown += (_, e) =>
+            {
+                // The keyboard isn't always in the open card: the pointer leaving it can take it back here.
+                if (e.Key == Key.Escape && _card != null) { CloseCard(); e.Handled = true; }
+                else e.Handled = Press(e);
+            };
             PreviewTextInput += (_, e) =>
             {
                 // Typing on anything else searches, as it does everywhere here.
@@ -265,9 +283,32 @@ namespace KillerShell.Desktop
             if (!IsUp) return;
             IsUp = false;
             DesktopNative.Cloak(Handle, true);
+            CloseCard();
+            CloseHint();
             List.ItemsSource = null;
             Emptied();
             if (giveBack) DesktopNative.SetForegroundWindow(Before);
+        }
+
+        // ── Cards ───────────────────────────────────────────────────────────────────────────────
+
+        /// <summary>Opens a card over it, which goes when it does.</summary>
+        protected void ShowCard(ContextMenu card, FrameworkElement over, bool keyboard, Rect place)
+        {
+            _card = card;
+            card.Closed += (_, _) => { if (_card == card) _card = null; };
+            CardBuilder.Open(card, over, keyboard, place);
+        }
+
+        private void CloseCard()
+        {
+            if (_card != null) _card.IsOpen = false;
+        }
+
+        private void CloseHint()
+        {
+            if (_hint != null) _hint.IsOpen = false;
+            _hint = null;
         }
 
         // ── The list ────────────────────────────────────────────────────────────────────────────
