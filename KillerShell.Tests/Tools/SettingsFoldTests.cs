@@ -43,7 +43,7 @@ public static class SettingsFirstLookScenario
             foreach (var entry in SettingsMap.Entries)
             {
                 var look = new SettingsLook("about");
-                look.Dialog.SettingsTabs.Children.OfType<RadioButton>().Single(tab => AutomationProperties.GetAutomationId(tab) == "Settings:" + entry.Parts[0]).IsChecked = true;
+                look.Dialog.Tabs.Single(tab => AutomationProperties.GetAutomationId(tab) == "Settings:" + entry.Parts[0]).IsChecked = true;
                 PretendPc.FillOwn(look.Dialog);
                 look.Dialog.OpenTall(1032);   // on a screen of 1920x1080
                 look.Dialog.Settings.Refresh();
@@ -157,7 +157,7 @@ public static class SettingsFoldScenario
         return look;
     }
 
-    private static RadioButton Tab(SettingsLook look, string id) => look.Dialog.SettingsTabs.Children.OfType<RadioButton>().Single(tab => AutomationProperties.GetAutomationId(tab) == id);
+    private static RadioButton Tab(SettingsLook look, string id) => look.Dialog.Tabs.Single(tab => AutomationProperties.GetAutomationId(tab) == id);
 
     private static ToggleButton? Heading(SettingsLook look, string key)
         => look.Parts<ToggleButton>().SingleOrDefault(button => AutomationProperties.GetAutomationId(button) == "Fold:" + key);

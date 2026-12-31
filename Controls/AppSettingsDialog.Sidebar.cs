@@ -20,10 +20,13 @@ namespace KillerShell.Controls
         /// <summary>What the status line says about the last change to Windows.</summary>
         internal string Message => Status.Text;
 
-        /// <summary>A tab's height, which is the main window's tab's. In a low window the tabs give up two pixels of it, and from there they scroll.</summary>
-        internal const double TabHeight = 26, LowTabHeight = 24;
-
         private readonly Dictionary<SettingsEntry, RadioButton> _tabs = [];
+        private readonly Dictionary<SettingsEntry, SideSection> _sides = [];
+
+        /// <summary>Every tab from the top down, the folded ones too.</summary>
+        internal IEnumerable<RadioButton> Tabs => _tabs.Values;
+
+        internal IEnumerable<SideSection> Sides => SettingsTabs.Children.OfType<SideSection>();
 
         /// <summary>Whether the left mouse button is down. A test says so itself.</summary>
         internal Func<bool> MouseHeld = () => Mouse.LeftButton == MouseButtonState.Pressed;
@@ -41,12 +44,12 @@ namespace KillerShell.Controls
             FrameworkElement? above = null;
             foreach (var group in SettingsMap.Groups)
             {
+                SideSection? side = null;
                 if (group.NameKey != null)
                 {
-                    var heading = new TextBlock { Style = (Style)FindResource("SettingsGroup") };
-                    heading.SetResourceReference(TextBlock.TextProperty, group.NameKey);
-                    SettingsTabs.Children.Add(heading);
-                    above = heading;
+                    side = new SideSection(group.NameKey, (Style)FindResource("SettingsGroup"));
+                    SettingsTabs.Children.Add(side);
+                    above = side.Heading.Words;   // not the heading, whose own IsChecked would pass for an open tab's
                 }
                 foreach (var entry in group.Entries)
                 {
@@ -57,7 +60,12 @@ namespace KillerShell.Controls
                     SetTabGlyph(tab, entry.Glyph.Text);
                     KillerFamily.Controls.CutIcon.SetNamed(tab, entry.Glyph.Name);
                     tab.Checked += (_, _) => { if (Settings.Entry != entry) Settings.Open(entry.Parts[0], unfold: false); };
-                    SettingsTabs.Children.Add(tab);
+                    if (side == null) SettingsTabs.Children.Add(tab);
+                    else
+                    {
+                        side.Add(tab);
+                        _sides[entry] = side;
+                    }
                     _tabs[entry] = tab;
                     above = tab;
                 }
@@ -65,10 +73,8 @@ namespace KillerShell.Controls
             // The open tab stays in view, which also puts it there when the window opens straight on its page.
             TabsScroll.SizeChanged += (_, _) =>
             {
-                FitTabs();
                 if (Settings.Entry is { } open) Dispatcher.BeginInvoke(new Action(_tabs[open].BringIntoView), DispatcherPriority.Loaded);
             };
-            SettingsTabs.SizeChanged += (_, _) => FitTabs();
             // The scroll bar would stand between the tabs and their page, so the fade alone says that there is more, in 98SE too,
             // whose other lists end at a hard edge beside their bar.
             TabsScroll.Resources["EdgeFadeOpacity"] = 1.0;
@@ -77,7 +83,7 @@ namespace KillerShell.Controls
             // for it too, and waits until the tab opens, or it would slide out from under the pointer and the click be lost.
             SettingsTabs.RequestBringIntoView += (_, e) =>
             {
-                if (e.TargetObject is not RadioButton tab) return;
+                if (e.TargetObject is not Control tab || tab is not (RadioButton or FoldHeading)) return;
                 if (MouseHeld()) { e.Handled = true; return; }
                 if (!e.TargetRect.IsEmpty) return;
                 e.Handled = true;
@@ -91,20 +97,11 @@ namespace KillerShell.Controls
             BuildSearch();
         }
 
-        /// <summary>What stands in the column besides the tabs: the names over their groups, and the room at both ends.</summary>
-        private double AroundTabs => SettingsTabs.Children.OfType<TextBlock>().Sum(heading => heading.DesiredSize.Height)
-            + SettingsTabs.Margin.Top + SettingsTabs.Margin.Bottom;
-
-        private void FitTabs()
-        {
-            double each = Math.Max(LowTabHeight, Math.Min(TabHeight, Math.Floor((TabsScroll.ActualHeight - AroundTabs) / _tabs.Count)));
-            foreach (var tab in _tabs.Values) tab.Height = each;
-        }
-
         // The height it opens with leaves no margin on its screen, so none is taken off it again.
         private bool _tight;
 
-        /// <summary>Makes the window high enough to show every tab, before it opens on a screen with this much room.</summary>
+        /// <summary>Makes the window high enough to show every tab, those that are folded away too, before it opens on a screen with
+        /// this much room.</summary>
         internal void OpenTall(double room)
         {
             var content = (FrameworkElement)Content;
@@ -112,17 +109,18 @@ namespace KillerShell.Controls
             content.Measure(size);
             content.Arrange(new Rect(size));
             content.UpdateLayout();
-            double full = Math.Ceiling(Height - TabsScroll.ActualHeight + AroundTabs + _tabs.Count * TabHeight);
-            (Height, _tight) = OpeningHeight(full, full - _tabs.Count * (TabHeight - LowTabHeight), room, Height);
+            // The first tab is in no section, so it is always there to be measured.
+            double tabs = SettingsTabs.Margin.Top + SettingsTabs.Margin.Bottom + Sides.Sum(side => side.Heading.DesiredSize.Height) + _tabs.Count * _tabs.Values.First().ActualHeight;
+            double full = Math.Ceiling(Height - TabsScroll.ActualHeight + tabs);
+            (Height, _tight) = OpeningHeight(full, room, Height);
         }
 
-        /// <summary>How high the window opens. <paramref name="full"/> shows every tab, and so does <paramref name="low"/> when each
-        /// gives up its two pixels, which a screen with little room gets even if no margin is left. When not even that fits, it
-        /// opens with its usual height and the tabs scroll.</summary>
-        internal static (double Height, bool Tight) OpeningHeight(double full, double low, double room, double usual)
+        /// <summary>How high the window opens. <paramref name="full"/> shows every tab, which a screen with little room gets even if no
+        /// margin is left. When that doesn't fit, it is as high as the screen easily holds, and the tabs scroll.</summary>
+        internal static (double Height, bool Tight) OpeningHeight(double full, double room, double usual)
         {
             double easy = Math.Floor(room * KillerFamily.Windowing.WorkAreaFit.MarginFill);
-            return easy >= low ? (Math.Min(full, easy), false) : room >= low ? (low, true) : (usual, false);
+            return full <= easy ? (full, false) : full <= room ? (full, true) : (easy > usual ? easy : usual, false);
         }
 
         /// <summary>Goes to a page by the name of one of its parts, such as "power" or "clock" (SettingsMap.cs). Without a name
@@ -137,6 +135,7 @@ namespace KillerShell.Controls
         {
             var tab = _tabs[Settings.Entry!];
             tab.IsChecked = true;
+            if (_sides.TryGetValue(Settings.Entry!, out var side)) side.Reveal();
             tab.BringIntoView();
             bool windows = Settings.WindowsPart != null;
             WindowsButton.Visibility = windows ? Visibility.Visible : Visibility.Hidden;

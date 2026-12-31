@@ -7,6 +7,7 @@ using System.Windows.Automation.Peers;
 using System.Windows.Automation.Provider;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Markup;
 using System.Windows.Media;
@@ -99,14 +100,75 @@ namespace KillerShell.Controls
             for (; spot != null; spot = LogicalTreeHelper.GetParent(spot)) if (spot is FoldSection section) section.Reveal();
         }
 
-        private static List<string> Chosen() => [.. (ThemeManager.GetSetting(Setting) ?? "").Split([','], StringSplitOptions.RemoveEmptyEntries)];
+        internal static List<string> Chosen() => [.. (ThemeManager.GetSetting(Setting) ?? "").Split([','], StringSplitOptions.RemoveEmptyEntries)];
 
-        private void Remember()
+        private void Remember() => Remember(_name, _heading.IsChecked == true);
+
+        internal static void Remember(string name, bool open)
         {
             var chosen = Chosen();
-            chosen.RemoveAll(one => one.Substring(1) == _name);
-            chosen.Add((_heading.IsChecked == true ? "+" : "-") + _name);
+            chosen.RemoveAll(one => one.Substring(1) == name);
+            chosen.Add((open ? "+" : "-") + name);
             ThemeManager.SetSetting(Setting, string.Join(",", chosen));
+        }
+    }
+
+    /// <summary>
+    /// A group of tabs down the side of Settings under its heading, which folds them. All are open until someone folds one,
+    /// and that is remembered. The open page's tab stays under the folded heading, joined to its page, until another page opens.
+    /// </summary>
+    internal sealed class SideSection : StackPanel
+    {
+        private readonly string _name;
+        private readonly List<(RadioButton Tab, FoldBody Room)> _tabs = [];
+
+        /// <param name="look">The heading's style.</param>
+        internal SideSection(string name, Style look)
+        {
+            _name = "Side." + name;
+            Heading.TakeLook(look);
+            Heading.Words.SetResourceReference(TextBlock.TextProperty, name);
+            Heading.SetResourceReference(AutomationProperties.NameProperty, name);
+            AutomationProperties.SetAutomationId(Heading, "Side:" + name);
+            Children.Add(Heading);
+            Heading.Checked += (_, _) => Show(slide: Heading.ByHand && IsVisible);
+            Heading.Unchecked += (_, _) => Show(slide: Heading.ByHand && IsVisible);
+            Heading.Chosen += () => FoldSection.Remember(_name, Heading.IsChecked == true);
+            // Left folds and Right opens, the other way around in a language that is read from the right.
+            Heading.KeyDown += (_, e) =>
+            {
+                if (e.Key is not (Key.Left or Key.Right)) return;
+                e.Handled = true;
+                bool open = e.Key == Key.Right == (FlowDirection == FlowDirection.LeftToRight);
+                if (open != (Heading.IsChecked == true)) Heading.Choose(open);
+            };
+            Heading.IsChecked = !FoldSection.Chosen().Contains("-" + _name);
+        }
+
+        internal FoldHeading Heading { get; } = new();
+
+        internal void Add(RadioButton tab)
+        {
+            var room = new FoldBody { Child = tab };
+            // The open tab lies over the ones beside it, which are beside its room now (SideTabFace).
+            room.SetBinding(Panel.ZIndexProperty, new Binding { Source = tab, Path = new PropertyPath(Panel.ZIndexProperty) });
+            _tabs.Add((tab, room));
+            Children.Add(room);
+            tab.Checked += (_, _) => Show(slide: false);
+            tab.Unchecked += (_, _) => Show(slide: false);
+            Show(slide: false);
+        }
+
+        /// <summary>Opens it because a page in it was asked for. It isn't remembered.</summary>
+        internal void Reveal()
+        {
+            Heading.IsChecked = true;
+            Show(slide: false);   // at once, as the tab gets scrolled to
+        }
+
+        private void Show(bool slide)
+        {
+            foreach (var (tab, room) in _tabs) room.Show(Heading.IsChecked == true || tab.IsChecked == true, slide);
         }
     }
 
@@ -124,6 +186,7 @@ namespace KillerShell.Controls
         internal void Show(bool open, bool slide)
         {
             double from = Visibility == Visibility.Visible ? Share : 0;
+            if (_slide == null && from == (open ? 1 : 0)) return;
             if (!slide || !Anim.Enabled || Anim.Travel <= 0) { End(open); return; }
 
             Visibility = Visibility.Visible;
@@ -164,13 +227,16 @@ namespace KillerShell.Controls
         internal TextBlock Words { get; } = new() { FontWeight = FontWeights.SemiBold, VerticalAlignment = VerticalAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 0, 12, 0) };
 
         /// <summary>The size of the words, and of the chevron with them.</summary>
-        internal double Size { set => _chevron.FontSize = Words.FontSize = value; }
+        internal double Size { set => FontSize = value; }
 
         internal FoldHeading()
         {
             Size = 13;
+            SetResourceReference(ForegroundProperty, "TextBrush");
             _chevron.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
-            Words.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush");
+            _chevron.SetBinding(TextBlock.FontSizeProperty, new Binding(nameof(FontSize)) { Source = this });
+            Words.SetBinding(TextBlock.FontSizeProperty, new Binding(nameof(FontSize)) { Source = this });
+            Words.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
             _row.Children.Add(_chevron);
             _row.Children.Add(Words);
             Content = _row;
@@ -187,6 +253,17 @@ namespace KillerShell.Controls
             Turn();
         }
 
+        /// <summary>Leaves its size, color and face to a style, and puts the chevron over the tabs' icons and the words over their names.</summary>
+        internal void TakeLook(Style look)
+        {
+            foreach (var property in new[] { FontSizeProperty, ForegroundProperty, MinHeightProperty, TemplateProperty }) ClearValue(property);
+            _chevron.Width = 20;
+            _chevron.Margin = new Thickness(0, 0, 8, 0);
+            _chevron.SetBinding(TextBlock.ForegroundProperty, new Binding(nameof(Foreground)) { Source = this });
+            Words.Margin = new Thickness(0);
+            Style = look;
+        }
+
         /// <summary>Someone folded or opened it.</summary>
         internal event Action? Chosen;
 
@@ -196,7 +273,7 @@ namespace KillerShell.Controls
         // The mouse, the keyboard and a screen reader's Toggle all come through here.
         protected override void OnToggle() => Choose(IsChecked != true);
 
-        private void Choose(bool open)
+        internal void Choose(bool open)
         {
             ByHand = true;
             try { IsChecked = open; }

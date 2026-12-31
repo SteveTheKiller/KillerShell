@@ -127,7 +127,7 @@ public static class SettingsShadowScenario
                 look.Settle(50);
                 var root = (FrameworkElement)dialog.Content;
                 var shade = new ShadowMap(root, () => look.Settle(50));
-                var tab = dialog.SettingsTabs.Children.OfType<RadioButton>().Single(one => one.IsChecked == true);
+                var tab = dialog.Tabs.Single(one => one.IsChecked == true);
                 Rect open = Place(tab), pane = Place(dialog.SettingsPane);
                 string where = $"{theme}, {page}";
                 if (theme == Theme.SE98) { Say(shade.Most == 0, $"{where}: this theme has no soft shadows, and there is one"); look.Close(); continue; }

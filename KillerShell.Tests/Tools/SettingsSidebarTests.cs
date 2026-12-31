@@ -27,7 +27,7 @@ public sealed class SettingsSidebarTests
     public Task TheOpenFirstTabRunsStraightIntoThePagesTopEdge() => RuntimeComponentProcess.Run(nameof(SettingsFirstTabScenario), 240000);
 
     [Fact]
-    public Task TheTabsGiveUpTwoPixelsThenScrollAndFade() => RuntimeComponentProcess.Run(nameof(SettingsTabsScrollScenario), 240000);
+    public Task TheTabsKeepTheirHeightAndScrollAndFade() => RuntimeComponentProcess.Run(nameof(SettingsTabsScrollScenario), 240000);
 
     [Fact]
     public Task TheTabsNamesAreReadableAndLevelWithTheirGlyphs() => RuntimeComponentProcess.Run(nameof(SettingsTabTitlesScenario), 240000);
@@ -39,19 +39,18 @@ public sealed class SettingsSidebarTests
     [EvidenceFact]
     public Task PicturesOfTheSearch() => RuntimeComponentProcess.Run(nameof(SettingsFindPictureScenario), 120000);
 
-    // 760 shows every tab, and 718 does with two pixels less for each. The usual height is 640.
+    // 910 shows every tab. The usual height is 640.
     [Theory]
-    [InlineData(1032, 760, false)]   // a screen of 1080
-    [InlineData(845, 760, false)]    // the least that also leaves the margin
-    [InlineData(844, 759, false)]
-    [InlineData(800, 720, false)]
-    [InlineData(797, 718, true)]     // it takes from the margin what the tabs need
-    [InlineData(718, 718, true)]
-    [InlineData(717, 640, false)]    // they don't fit, so it is as high as before
+    [InlineData(1032, 910, false)]   // a screen of 1080
+    [InlineData(1012, 910, false)]   // the least that also leaves the margin
+    [InlineData(1011, 910, true)]    // it takes from the margin what the tabs need
+    [InlineData(910, 910, true)]
+    [InlineData(909, 818, false)]    // they don't fit, so it is as high as it can be with its margin, and they scroll
+    [InlineData(700, 640, false)]
     [InlineData(500, 640, false)]
     [InlineData(double.NaN, 640, false)]
     public void ItsHeightFollowsTheRoomOnTheScreen(double room, double height, bool tight)
-        => Assert.Equal((height, tight), AppSettingsDialog.OpeningHeight(760, 718, room, 640));
+        => Assert.Equal((height, tight), AppSettingsDialog.OpeningHeight(910, room, 640));
 }
 
 public static class SettingsTitleBarScenario
@@ -109,7 +108,7 @@ public static class SettingsSidebarScenario
         return look.Dialog;
     }
 
-    private static string Open(AppSettingsDialog dialog) => (string)dialog.SettingsTabs.Children.OfType<RadioButton>().Single(tab => tab.IsChecked == true).Content;
+    private static string Open(AppSettingsDialog dialog) => (string)dialog.Tabs.Single(tab => tab.IsChecked == true).Content;
 
     /// <summary>How far under the page's top something is.</summary>
     private static double Under(AppSettingsDialog dialog, FrameworkElement spot) => spot.TransformToAncestor(dialog.Settings.View).Transform(new Point()).Y;
@@ -319,7 +318,7 @@ public static class SettingsSidebarScenario
             var dialog = Dialog(out var look);
             dialog.Resources["GrainOpacity"] = 0.0;
             var root = (FrameworkElement)dialog.Content;
-            var tab = dialog.SettingsTabs.Children.OfType<RadioButton>().First();
+            var tab = dialog.Tabs.First();
             look.Settle(50);
             look.Settle(50);   // the first layout asks for the open tab to come into view
             Point at = tab.TransformToAncestor(root).Transform(new Point()), page = dialog.SettingsPane.TransformToAncestor(root).Transform(new Point());
@@ -351,22 +350,25 @@ public static class SettingsSidebarScenario
 
     private const double Fade = 28;   // Controls/SidebarEdgeFade.cs
 
-    // A row gives up two pixels in a low window and no more, in every language and in 98SE's font too. From there the tabs scroll,
-    // and fade where more of them follow. Whatever page opens, its tab is in view and clear of the fade.
+    private static string RowOf(Theme theme) => theme == Theme.SE98 ? "26" : "30";
+
+    // A row keeps its height in a low window, in every language and in 98SE's font too. The tabs scroll there, and fade where
+    // more of them follow. Whatever page opens, its tab is in view and clear of the fade.
     internal static void Scrolls()
     {
         foreach (var theme in new[] { Theme.Dark, Theme.SE98 })
         {
             ThemeManager.Apply(theme);
+            string row = RowOf(theme);
             var dialog = Dialog(out var look);
-            var tabs = dialog.SettingsTabs.Children.OfType<RadioButton>().ToArray();
+            var tabs = dialog.Tabs.ToArray();
             string Heights() => string.Join(", ", tabs.Select(tab => tab.ActualHeight).Distinct());
             foreach (Locale locale in Enum.GetValues(typeof(Locale)))
             {
                 LocaleManager.Apply(locale);
                 look.Lay();
                 look.Lay();
-                Assert.True(Heights() == "24", $"{theme}, {locale}: rows of {Heights()} in a window of {dialog.Height:0}.");
+                Assert.True(Heights() == row, $"{theme}, {locale}: rows of {Heights()} in a window of {dialog.Height:0}.");
             }
             LocaleManager.Apply(Locale.EnUS);
             foreach (double height in new[] { dialog.MinHeight, dialog.Height })
@@ -409,17 +411,17 @@ public static class SettingsSidebarScenario
             look.Lay();
             look.Settle(50);
             InView(dialog, $"{theme}: made lower");
-            // With room for all of them they are as high as the main window's tabs, and nothing scrolls or fades.
-            dialog.Height = 900;
+            // With room for all of them nothing scrolls or fades.
+            dialog.Height = 1000;
             look.Lay();
             look.Lay();
-            Assert.Equal((theme, "26", true, null), (theme, Heights(), dialog.TabsScroll.ScrollableHeight < 1, Mask(dialog)));
+            Assert.Equal((theme, row, true, null), (theme, Heights(), dialog.TabsScroll.ScrollableHeight < 1, Mask(dialog)));
             look.Close();
         }
     }
 
-    // With room on the screen the window opens just tall enough for every tab, in every language and theme. With a little less
-    // each tab gives up its two pixels, and with less than that it opens as it did before and the tabs scroll.
+    // With room on the screen the window opens just tall enough for every tab, in every language and theme. With less than that
+    // it is as high as the screen easily holds and the tabs scroll.
     internal static void Tall()
     {
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
@@ -430,31 +432,31 @@ public static class SettingsSidebarScenario
             foreach (Locale locale in theme is Theme.Dark or Theme.SE98 ? [.. Enum.GetValues(typeof(Locale)).Cast<Locale>()] : new[] { Locale.EnUS })
             {
                 LocaleManager.Apply(locale);
-                double full = Opened(3000, "26", scrolls: false);
-                Assert.True(full is > 640 and < 800, $"{theme}, {locale}: {full:0} high.");
+                double full = Opened(3000, scrolls: false);
+                Assert.True(full is > 640 and <= 928, $"{theme}, {locale}: {full:0} high.");   // 928 is what a screen of 1080 easily holds
                 if (locale == Locale.EnUS)
                 {
                     foreach (var entry in SettingsMap.Entries)   // whichever page it opens on, some of which have another foot
                     {
                         dialog.Open(entry.Parts[0]);
-                        Assert.Equal((theme, entry.Parts[0], full), (theme, entry.Parts[0], Opened(3000, "26", scrolls: false)));
+                        Assert.Equal((theme, entry.Parts[0], full), (theme, entry.Parts[0], Opened(3000, scrolls: false)));
                     }
                     var early = new AppSettingsDialog();   // measured before any page is open, as in the program
                     early.OpenTall(3000);
                     Assert.Equal((theme, full), (theme, early.Height));
                     early.Settings.Shutdown();
                 }
-                Assert.Equal(full - 42, Opened(full - 42, "24", scrolls: false));
-                Assert.Equal(640, Opened(full - 43, "24", scrolls: true));
+                Assert.Equal(full, Opened(full, scrolls: false));
+                Assert.Equal(Math.Max(640, Math.Floor((full - 1) * 0.9)), Opened(full - 1, scrolls: true));
 
-                double Opened(double room, string rows, bool scrolls)
+                double Opened(double room, bool scrolls)
                 {
                     dialog.Height = 640;   // as a new one has it
                     dialog.OpenTall(room);
                     look.Lay();
                     look.Lay();
-                    string heights = string.Join(", ", dialog.SettingsTabs.Children.OfType<RadioButton>().Select(tab => tab.ActualHeight).Distinct());
-                    Assert.True(heights == rows, $"{theme}, {locale}: rows of {heights} in a window of {dialog.Height:0} on a screen with {room:0}.");
+                    string heights = string.Join(", ", dialog.Tabs.Select(tab => tab.ActualHeight).Distinct());
+                    Assert.True(heights == RowOf(theme), $"{theme}, {locale}: rows of {heights} in a window of {dialog.Height:0} on a screen with {room:0}.");
                     Assert.Equal((theme, locale, scrolls, scrolls), (theme, locale, dialog.TabsScroll.ScrollableHeight >= 1, Mask(dialog) != null));
                     return dialog.Height;
                 }
@@ -468,7 +470,7 @@ public static class SettingsSidebarScenario
     private static void InView(AppSettingsDialog dialog, string state)
     {
         double above = dialog.TabsScroll.VerticalOffset, below = dialog.TabsScroll.ScrollableHeight - above, room = dialog.TabsScroll.ViewportHeight;
-        var tab = dialog.SettingsTabs.Children.OfType<RadioButton>().Single(one => one.IsChecked == true);
+        var tab = dialog.Tabs.Single(one => one.IsChecked == true);
         double top = tab.TransformToAncestor(dialog.TabsScroll).Transform(new Point()).Y, bottom = top + tab.ActualHeight;
         Assert.True(top >= (above > 0.5 ? Fade : 0) - 0.5 && bottom <= room - (below > 0.5 ? Fade : 0) + 0.5,
             $"{state} is at {top:0} to {bottom:0} of {room:0}, with {above:0} above and {below:0} below.");
@@ -488,11 +490,11 @@ public static class SettingsSidebarScenario
         {
             ThemeManager.Apply(theme);
             var dialog = Dialog(out var look);
-            dialog.Height = 900;
+            dialog.Height = 1000;
             look.Settle(50);
             dialog.Resources["GrainOpacity"] = 0.0;
             look.Lay();
-            var closed = dialog.SettingsTabs.Children.OfType<RadioButton>().Where(tab => tab.IsChecked != true).ToArray();
+            var closed = dialog.Tabs.Where(tab => tab.IsChecked != true).ToArray();
             if (theme == Theme.SE98)
             {
                 var face = ((SolidColorBrush)dialog.FindResource("TabInactiveBrush")).Color;

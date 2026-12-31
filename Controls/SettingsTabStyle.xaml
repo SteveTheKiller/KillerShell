@@ -7,8 +7,8 @@
              each tab what stands ABOVE it as its Tag. The first tab, with none, stands at the page's top edge. A tab under the
              open one has no divider, because the open tab's outline is there. -->
         <Style x:Key="SettingsSideTab" TargetType="RadioButton">
-            <!-- The main window's tab, on its side: its height and its 12 px title. -->
-            <Setter Property="Height" Value="26"/>
+            <!-- The main window's tab, on its side, with its 12 px title and a little higher. 98SE's has its height too. -->
+            <Setter Property="Height" Value="30"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="Foreground" Value="{DynamicResource MutedTextBrush}"/>
             <Setter Property="FontFamily" Value="{DynamicResource MonoFont}"/>
@@ -36,6 +36,7 @@
                         <ControlTemplate.Triggers>
                             <!-- Windows 98 wrote every tab's name in black. Before the keyboard's color, which wins over it. -->
                             <Trigger SourceName="Retro" Property="Visibility" Value="Visible">
+                                <Setter Property="Height" Value="26"/>
                                 <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
                                 <Setter TargetName="Icon" Property="Margin" Value="0,4,8,0"/>
                             </Trigger>

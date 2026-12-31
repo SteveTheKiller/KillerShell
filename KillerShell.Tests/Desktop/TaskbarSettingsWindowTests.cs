@@ -280,7 +280,7 @@ public static class TaskbarSettingsScenario
             Open(fixture.Window, dialog => CheckJoins(dialog, "join-" + theme.ToString().ToLowerInvariant()));
         }
 
-        // The tabs leave the pane its room in every language, in the family's font and in 98SE's, and none gets lower than 24.
+        // The tabs leave the pane its room in every language, in the family's font and in 98SE's, and none gives up any of its height.
         LocaleManager.Apply(Locale.EnUS);
         foreach (Theme theme in new[] { Theme.Dark, Theme.SE98 })
         {
@@ -294,7 +294,7 @@ public static class TaskbarSettingsScenario
                     // The tabs stand down the left and widen for long names; the page beside them keeps room for its rows.
                     Assert.True(dialog.SettingsPane.ActualWidth >= 400,
                         $"{locale}, {theme}: the tabs are {dialog.SettingsTabs.ActualWidth:0} wide, leaving a page of {dialog.SettingsPane.ActualWidth:0}.");
-                    Assert.All(dialog.SettingsTabs.Children.OfType<RadioButton>(), tab => Assert.InRange(tab.ActualHeight, AppSettingsDialog.LowTabHeight, AppSettingsDialog.TabHeight));
+                    Assert.All(dialog.Tabs, tab => Assert.Equal(theme == Theme.SE98 ? 26 : 30, tab.ActualHeight));
                 }
             });
         }
@@ -309,7 +309,7 @@ public static class TaskbarSettingsScenario
         // Measured inside the content and moved by its margin: right to left, the window mirrors it and the picture doesn't.
         var root = (FrameworkElement)dialog.Content;
         Point offset = new(root.Margin.Left, root.Margin.Top);
-        var tabs = dialog.SettingsTabs.Children.OfType<RadioButton>().ToArray();
+        var tabs = dialog.Tabs.ToArray();
         Assert.Equal(SettingsMap.Entries.Count(), tabs.Length);
         bool inked = ThemeManager.Current == Theme.TrashPolka;   // its picture changes from row to row by itself
         // The first and the last tab, some between them, and ones right under a heading.

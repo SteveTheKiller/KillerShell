@@ -36,7 +36,7 @@ public static class SettingsWindowScenario
         dialog.UpdateLayout();
         Assert.Equal("General", Open(dialog));
         Assert.Equal((true, false), Foot(dialog));
-        Assert.Equal(["Connections", "Desktop", "Hardware", "Apps", "This PC"], dialog.SettingsTabs.Children.OfType<TextBlock>().Select(heading => heading.Text));
+        Assert.Equal(["Connections", "Desktop", "Hardware", "Apps", "This PC"], dialog.Sides.Select(side => side.Heading.Words.Text));
         Save(dialog, "settings-general");
 
         // PC Settings is the same window, on the page asked for.
@@ -75,12 +75,12 @@ public static class SettingsWindowScenario
         // As narrow as it goes, nothing runs past its side.
         dialog.Width = dialog.MinWidth;
         dialog.Height = dialog.MinHeight;
-        foreach (var tab in dialog.SettingsTabs.Children.OfType<RadioButton>().Take(7))
+        foreach (var tab in dialog.Tabs.Take(7))
         {
             tab.IsChecked = true;
             Views.Pump(100);
             dialog.UpdateLayout();
-            Save(dialog, "settings-narrow-" + dialog.SettingsTabs.Children.IndexOf(tab));
+            Save(dialog, "settings-narrow-" + dialog.Tabs.ToList().IndexOf(tab));
             Assert.True(dialog.SettingsPane.TransformToAncestor(dialog.SettingsBody).TransformBounds(new Rect(dialog.SettingsPane.RenderSize)).Right <= dialog.SettingsBody.ActualWidth + 0.5);
         }
 
@@ -95,7 +95,7 @@ public static class SettingsWindowScenario
     }
 
     private static string Open(AppSettingsDialog dialog)
-        => (string)dialog.SettingsTabs.Children.OfType<RadioButton>().Single(tab => tab.IsChecked == true).Content;
+        => (string)dialog.Tabs.Single(tab => tab.IsChecked == true).Content;
 
     private static (bool ClearData, bool OpenWindows) Foot(AppSettingsDialog dialog)
         => (dialog.ClearDataButton.Visibility == Visibility.Visible, dialog.WindowsButton.Visibility == Visibility.Visible);
