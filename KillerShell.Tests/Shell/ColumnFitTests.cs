@@ -179,11 +179,11 @@ public static class DateColumnScenario
             // A date that has no room for its time shows only the day. It is only cut once the location and the type are as good as gone.
             bool tiny = widths[1] < 25 && widths[4] < 25;
             if (!tiny && (Cut(3) || Cut(4) || Cut(6))) off.Add(shown + ": a size or a date is cut");
-            var rowData = (SearchResult)((ListBoxItem)row!).DataContext;
+            var rowData = Assert.IsType<SearchResult>(Assert.IsAssignableFrom<ListBoxItem>(row).DataContext);
             foreach (var (column, date) in new[] { (4, rowData.Modified), (6, rowData.Created) })
             {
                 var cell = cells.First(text => Grid.GetColumn(text) == column);
-                string whole = BidiText.Date(SearchResult.DateLabel(date)), day = BidiText.Date(date.ToString("d", CultureInfo.CurrentCulture));
+                string whole = BidiText.Date(SearchResult.DateLabel(date))!, day = BidiText.Date(date.ToString("d", CultureInfo.CurrentCulture))!;
                 if (cell.Text == day ? !whole.Equals(cell.ToolTip) : cell.Text != whole || cell.ToolTip != null)
                     off.Add($"{shown}: column {column} shows {cell.Text} and says {cell.ToolTip}");
                 if (cell.Text == day) days++;

@@ -15,6 +15,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
 - The command line lists the event log even when an entry's program is no longer installed.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
+- In a narrow file list, dates are no longer cut off and names stay readable. A date without room for its time shows the day.
+- The language and theme menus scroll in a low window, so the last ones can be reached.
 - A window that opens maximized shows the Restore button right away.
 - A taskbar button you drag stays under the pointer, and the others slide aside for it.
 - Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer.
@@ -26,7 +28,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
 - The icons beside the folder tree and the taskbar's clock are larger and easier to press. A click in the free space above the folder tree's icons opens or closes the tree, and a right-click there has three sizes.
 - Taskbar previews show only the windows' pictures and fade in and out. Settings can resize them, turn them off, or add a frame and titles.
-- Settings have the usual text size again, and the mouse wheel over their wordmark changes the app size.
+- Settings have the usual text size again, the sections at their side fold, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
 - The preview pane has that name everywhere.
 
