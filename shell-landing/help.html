@@ -44,69 +44,34 @@ html[dir="rtl"] .acc-head .kbd { margin-left: 0; margin-right: auto; }
 .acc-body code { font-family: Consolas, monospace; font-size: 12.5px; background: var(--panel); padding: 1px 6px; border-radius: 4px; color: var(--text); }
 /* A line never breaks before a dot, so a row of file endings without spaces between them ran off a phone. */
 .acc-body code:lang(ja), .acc-body code:lang(zh) { display: inline-block; max-width: 100%; line-height: 1.3; overflow-wrap: anywhere; }
-.kbd-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; align-items: start; }
-.kbd-col { min-width: 0; }
-.kbd-group { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; row-gap: 6px; align-items: baseline; margin-bottom: 22px; }
-.kbd-group h4 { grid-column: 1 / -1; font-family: var(--kt-font-section); font-size: 15px; letter-spacing: .5px; color: var(--accent); font-weight: normal; margin-bottom: 4px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
 /* Scope heading - the applet a group of bindings belongs to. Plain text color with a rule under
    it, never a category color: in the app the category colors mean "kind of action" in both views,
    so a scope heading borrowing one would read as an eighth category. */
 .kbd-scope { font-family: var(--kt-font-card-title); font-size: 14px; letter-spacing: .5px; color: var(--text); font-weight: normal; margin: 26px 2px 0; padding-bottom: 4px; border-bottom: 1px solid var(--dragline); }
 .kbd-scope:first-of-type { margin-top: 8px; }
-html[data-theme="light"] .help-cat, html[data-theme="light"] .kbd-group h4 { text-shadow: none; }
-.kbd-row { display: contents; }
-.kbd-row .k { font-family: Consolas, monospace; font-size: 12px; color: var(--text2); }
-.kbd-row .d { font-size: 13px; color: var(--text); }
-@media (max-width: 560px) { .kbd-group { grid-template-columns: minmax(100px, 130px) minmax(0, 1fr); } .kbd-row .k { overflow-wrap: anywhere; } }
-/* Category colors are the app's own KsCat* theme brushes (Themes/*.xaml), copied verbatim so a
-   category means the same color on the site as it does in the in-app F1 overlay. The first line is
-   Dark's and Trash Polka's. The other dark themes differ only in the violet, and Light has its own set. */
-:root { --kc-search:#00b3ff; --kc-nav:#c38aff; --kc-tabs:#ffd319; --kc-view:#f222ff; --kc-file:#00fff9; --kc-edit:#ff2975; --kc-help:#39ff14; }
-html[data-theme="light"] { --kc-search:#0077b3; --kc-nav:#6a11cc; --kc-tabs:#a67c00; --kc-view:#a316b5; --kc-file:#009e99; --kc-edit:#d1105a; --kc-help:#128c07; }
-html[data-theme="hc"] { --kc-nav:#a64dff; }
-html[data-theme="blood"] { --kc-nav:#ba78ff; }
-html[data-theme="greed"] { --kc-nav:#c68eff; }
-html[data-theme="cyanotic"], html[data-theme="delirium"] { --kc-nav:#c083ff; }
-html[data-theme="ectoplasm"] { --kc-nav:#c288ff; }
-html[data-theme="decay"] { --kc-nav:#dbb9ff; }
-html[data-theme="malaise"] { --kc-nav:#dcbcff; }
-html[data-theme="sepulchre"] { --kc-nav:#d6aeff; }
-html[data-theme="mourning"] { --kc-nav:#d8b2ff; }
+html[data-theme="light"] .help-cat { text-shadow: none; }
+/* Which group of shortcuts has which color. The map, the list and their looks are in landing-keys.css. */
+html { --kc-search: var(--key-blue); --kc-nav: var(--key-violet); --kc-tabs: var(--key-yellow); --kc-view: var(--key-magenta); --kc-file: var(--key-teal); --kc-edit: var(--key-red); --kc-help: var(--key-green); }
 .ks-viewtoggle { display: flex; gap: 18px; margin: 22px 2px 16px; font-family: Consolas, monospace; font-size: 13px; letter-spacing: .5px; }
 .ks-viewtoggle button { background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; border-bottom: 2px solid transparent; }
 .ks-viewtoggle button.on { color: var(--accent); border-bottom-color: var(--accent); }
 .ks-viewtoggle button:hover { color: var(--text); }
-.kb-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 2px 18px; font-size: 12.5px; color: var(--text2); }
-.kb-legend span { display: inline-flex; align-items: center; gap: 6px; }
-.kb-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
 .kb-layers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 2px 16px; }
 .kb-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
 .kb-layers button.on { color: var(--accent); border-color: var(--accent); }
 .kb-layers button:hover { color: var(--text); }
-.kb-hint { font-size: 11.5px; color: var(--muted); margin-left: 6px; }
-.kb-scroll { overflow: hidden; padding-top: 6px; margin: 0 2px; direction: ltr; }
-.kb-board { user-select: none; width: max-content; transform-origin: 0 0; }
-.kb-row { display: flex; margin-bottom: 4px; }
-.kb-key { position: relative; height: 44px; margin-right: 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface); display: flex; align-items: flex-start; justify-content: center; padding-top: 5px; font-family: Consolas, monospace; font-size: 11px; color: var(--text); box-sizing: border-box; transition: transform .09s ease, border-color .15s ease; }
-.kb-key:last-child { margin-right: 0; }
-.kb-key.spacer { border: none; background: none; }
-.kb-key.bound:hover { transform: translateY(-3px); }
-.kb-key .act { position: absolute; left: 2px; right: 2px; bottom: 5px; font-size: 8.5px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0; }.kb-key .bar { position: absolute; left: 3px; right: 3px; bottom: 0; height: 3px; border-radius: 1.5px; opacity: 0; }
-.kb-key.bound .act, .kb-key.bound .bar { opacity: 1; }
-.kb-key.mod-on { border-color: var(--accent); }
-.kb-detail { font-family: Consolas, monospace; font-size: 12.5px; color: var(--accent); margin: 12px 2px 0; min-height: 18px; }
-@media (max-width: 640px) { .kb-board { width: max-content; } }
 @media (min-width: 766px) { .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
 .outline a { display: block; padding: 8px 16px 8px 18px; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; }
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
-@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .kbd-cols { grid-template-columns: 1fr; gap: 0; } .outline { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 4px; } .outline a { border-left: 0; border-radius: 5px; padding: 6px 10px; } .outline a.on { border-left: 0; } }
+@media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .outline { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 4px; } .outline a { border-left: 0; border-radius: 5px; padding: 6px 10px; } .outline a.on { border-left: 0; } }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=13">
 <link rel="stylesheet" href="landing-side-tabs.css?v=3">
 <link rel="stylesheet" href="landing-paper.css?v=1">
+<link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
 <body class="compact-sidebar sidebar-first kp-side" data-tabs="help">
 
@@ -350,7 +315,7 @@ killershell /version</code></pre>
 <h2 class="help-cat" id="admin" data-i18n="hx_085">The tool tabs</h2>
 <div class="acc-item"><button class="acc-head" data-i18n="hx_086">Processes &amp; Services<span class="kbd">F9 / Ctrl+F9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_087"><b>F9</b> opens the Processes/Services tab. There is only one, so opening it twice just switches to the one already open. <b>Ctrl+F9</b> opens it elevated. <b>Ctrl+period</b> switches between the Processes and Services views, and the tab's own title follows: it reads <b>Processes</b> or <b>Services</b> depending on which one is showing, so a glance at the strip tells you which grid you left it on.</p><p data-i18n="hx_088">Processes is a live grid of everything running, with real CPU percentages and the command line, path and owner filled in from one bulk query rather than one call per row. Services is the same grid pointed at Windows services, with startup type, path and account. The filter box matches the path and the user or account too, not just the name, and the column headings right-click to show and hide columns. Double-click a row for a details card with Previous and Next paging through the grid.</p><p data-i18n="hx_137">Each process shows its program's icon beside its name.</p><p data-i18n="hx_089">With a row selected and the grid focused: <b>Delete</b> ends the process (or stops the service), <b>Ctrl+R</b> restarts a process, <b>Ctrl+O</b> opens its file location, <b>Ctrl+Shift+A</b> restarts a process as administrator, and <b>Ctrl+S</b> starts a stopped service. Every one of those asks first, in KillerShell's own dialog rather than a Windows message box.</p></div></div></div>
 <div class="acc-item"><button class="acc-head" data-i18n="hx_090">Performance Monitor<span class="kbd">Shift+F9</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_091"><b>Shift+F9</b> opens the Performance tab, another singleton. It is one dashboard rather than a list of thumbnails beside one big graph, so every metric is live at once and nothing has to be selected to be readable: a summary strip across the top, large CPU and RAM panels, a disk panel and a network panel with one row per device, and one card per GPU, all enumerated from the machine rather than assumed to be one of each. There is no elevated variant and none is needed, because every counter it reads is available to an ordinary user account.</p><p data-i18n="hx_092">The CPU panel carries the overall graph, a load square for every logical processor, so you can see whether load is spread across cores or pinned to one, and the live clock speed, process and thread counts and up time. The RAM panel adds a bar split into in use, cached and free. Graphs are filled and carry a scale, and read and write, like send and receive, are mirrored around a center line.</p><p data-i18n="hx_093">A disk or network adapter that has been idle for a minute folds to a single line and opens again the moment it moves data, so busy hardware gets the room. After adding or removing hardware, close and reopen the Performance tab to refresh its hardware list. The tab covers hardware only; per-process numbers are on the <b>Processes</b> tab.</p><p data-i18n="hx_124">Readings come once a second; between them the numbers count to each new reading and the graphs scroll smoothly. Each panel keeps its own height. The panels run in two columns, in three when the page is at least 1200 pixels wide, and in one when it is narrower than 600 pixels, where the summary strip wraps too. Drag a card by its title line to put it somewhere else, including the space under a shorter card. Double-click a card, or press <b>Enter</b> on it, to minimize it to its title line or restore it. Right-click it or press <b>Shift+F10</b> for the same, to set a panel to <b>One column</b> or <b>Multi-column</b>, which spans every column, or to reset the layout. The arrangement is remembered.</p></div></div></div>
-<div class="acc-item"><button class="acc-head" data-i18n="hx_094">Storage Analyzer<span class="kbd">Shift+F3 / Ctrl+Shift+F3</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_095"><b>Shift+F3</b> opens the Storage Analyzer tab and <b>Ctrl+Shift+F3</b> opens it elevated. An elevated scan of a local NTFS drive reads the Master File Table directly, which avoids walking every directory and is the fast route you want for a whole system drive. Ordinary scans, network paths, non-NTFS drives, and any machine that refuses MFT access automatically use the existing parallel directory walker instead. Both routes skip junctions and symlinks, build the same map, and report directories, files, bytes and inaccessible entries on the status bar.</p><p data-i18n="hx_096">What you get is a treemap of the WizTree and WinDirStat kind: one rectangle per file, its area proportional to its size, with folders drawn as nested outlines around their contents. Double-click a folder to zoom into it, and use the breadcrumb above the map to climb back out. Right of Scan, <b>Depth</b> drops down All, 1, 2, 3 and 4 to limit how many folder levels get their own rectangles; at 1 each top-level folder is a single solid block, which is the quickest way to see where the space went. <b>Min size</b> drops down All, 1 MB, 10 MB and 100 MB. Both are view filters applied while drawing rather than rescans, so they are instant, and neither loses a byte: a capped folder is drawn as one rectangle carrying its whole subtree, and a hidden small file still counts inside the folder holding it. Either one carries a small badge showing its value while it is set to anything other than All. The last pair of buttons colors the map by file type or by top-level folder. Depth, minimum size and coloring are all remembered between sessions.</p><p data-i18n="hx_097">With the tab focused, <b>Ctrl+Enter</b> starts the scan, <b>D</b> cycles depth, <b>M</b> cycles the minimum size, <b>C</b> switches coloring, <b>Enter</b> zooms into the selected folder, <b>Backspace</b> zooms out a level, <b>Home</b> goes back to the scan root, <b>Delete</b> sends the selected item to the Recycle Bin, <b>F5</b> rescans and <b>Esc</b> stops a running scan. The single letters are single letters on purpose, so they only apply while the caret is not in the target box - typing a path there types a path.</p><p data-i18n="hx_097b"><b>Shift+Enter</b> opens the selected item in a new tab, <b>Ctrl+F6</b> shows it in Explorer and <b>Ctrl+Shift+C</b> copies its path.</p><p data-i18n="hx_098">Right-click a rectangle to open it in a new tab, show it in Explorer, copy its path or delete it; the same menu carries the two coloring choices and Rescan, and those are there on empty space too. Delete is the only destructive thing in the tab and it always goes to the Recycle Bin through the shell's own confirmation, so nothing here can destroy a file; the map updates in place afterwards with no rescan. The footer shows the hovered or selected item's full path, its size and its share of what is on screen, alongside the drive's total and free space. There is also an <b>Analyze storage</b> row on the file listing's right-click menu and on a bookmark's, which points the tab at that folder and starts scanning straight away.</p></div></div></div>
+<div class="acc-item"><button class="acc-head" data-i18n="hx_094">Storage Analyzer<span class="kbd">Shift+F3 / Ctrl+Shift+F3</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_095"><b>Shift+F3</b> opens the Storage Analyzer tab and <b>Ctrl+Shift+F3</b> opens it elevated. An elevated scan of a local NTFS drive reads the Master File Table directly, which avoids walking every directory and is the fast route you want for a whole system drive. Ordinary scans, network paths, non-NTFS drives, and any machine that refuses MFT access automatically use the existing parallel directory walker instead. Both routes skip junctions and symlinks, build the same map, and report directories, files, bytes and inaccessible entries on the status bar.</p><p data-i18n="hx_096">What you get is a treemap of the WizTree and WinDirStat kind: one rectangle per file, its area proportional to its size, with each folder's name and size above what it holds. Click that heading to zoom into the folder, and use the breadcrumb above the map to climb back out. Right of Scan, <b>Depth</b> drops down All, 1, 2, 3 and 4 to limit how many folder levels get their own rectangles; at 1 each top-level folder is a single solid block, which is the quickest way to see where the space went. <b>Min size</b> drops down All, 1 MB, 10 MB and 100 MB. Both are view filters applied while drawing rather than rescans, so they are instant, and neither loses a byte: a capped folder is drawn as one rectangle carrying its whole subtree, and a hidden small file still counts inside the folder holding it. Either one carries a small badge showing its value while it is set to anything other than All. The last pair of buttons colors the map by file type or by top-level folder. Depth, minimum size and coloring are all remembered between sessions.</p><p data-i18n="hx_097">With the tab focused, <b>Ctrl+Enter</b> starts the scan, <b>D</b> cycles depth, <b>M</b> cycles the minimum size, <b>C</b> switches coloring, <b>Enter</b> zooms into the selected folder, <b>Backspace</b> zooms out a level, <b>Home</b> goes back to the scan root, <b>Delete</b> sends the selected item to the Recycle Bin, <b>F5</b> rescans and <b>Esc</b> stops a running scan. The single letters are single letters on purpose, so they only apply while the caret is not in the target box - typing a path there types a path.</p><p data-i18n="hx_097b"><b>Shift+Enter</b> opens the selected item in a new tab, <b>Ctrl+F6</b> shows it in Explorer and <b>Ctrl+Shift+C</b> copies its path.</p><p data-i18n="hx_098">Right-click a rectangle to open it in a new tab, show it in Explorer, copy its path or delete it; the same menu carries the two coloring choices and Rescan, and those are there on empty space too. Delete is the only destructive thing in the tab and it always goes to the Recycle Bin through the shell's own confirmation, so nothing here can destroy a file; the map updates in place afterwards with no rescan. The footer shows the hovered or selected item's full path, its size and its share of what is on screen, alongside the drive's total and free space. There is also an <b>Analyze storage</b> row on the file listing's right-click menu and on a bookmark's, which points the tab at that folder and starts scanning straight away.</p></div></div></div>
 <div class="acc-item"><button class="acc-head" data-i18n="hx_099">Event Viewer<span class="kbd">Ctrl+F12</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_100"><b>Ctrl+F12</b> opens the Event Viewer tab. There is no unelevated way in - it always opens elevated, because the Security log it reads refuses to open for a process that is not already administrator.</p><p data-i18n="hx_101">Pick a log - Application, System, Security, or all of them at once - and a level, All, Error, Warning or Information. The filter box narrows what is already loaded by source, message, category or event ID without going back to the log, and the grid sorts newest first with a colored severity dot per row. It reads up to two thousand records per log and streams them in rather than making you wait for the lot. Right-click a row to copy its message, or to copy the full details as a block you can paste straight into a ticket.</p><p data-i18n="hx_102">Double-click a row or press <b>Enter</b> for the details card: every field the event carries, the raw XML with syntax highlighting behind <b>Alt+X</b>, a one-click web search for the event ID on <b>Alt+S</b>, and the arrow keys to page through the grid without closing it. In the grid itself, <b>Ctrl+C</b> copies the selected event's full details and <b>Ctrl+Shift+C</b> copies just its message.</p></div></div></div>
 <div class="acc-item"><button class="acc-head" data-i18n="hx_103">Registry Editor<span class="kbd">Ctrl+F11</span><span class="chev">&#9656;</span></button><div class="acc-body"><div class="acc-body-inner"><p data-i18n="hx_104"><b>Ctrl+F11</b> opens the Registry Editor tab, also always elevated, for the same reason as Event Viewer - there is no unelevated way in.</p><p data-i18n="hx_105">All five hives are there, loaded lazily: a key's children are read when you expand it, never walked ahead of time. Values are formatted for their type - DWORD and QWORD in hex and decimal, binary as hex byte pairs, multi-string entries visibly separated - and a pathologically large value is capped in the grid with a note saying how much was cut, while Modify still reads and writes the whole of it. The path readout above the tree is editable: type a key path and press Enter to go there.</p><p data-i18n="hx_106">The right-click menus carry New (a key, or any of the six value types), Rename, Delete, and copy the name or the full path. Every value edit goes through one dialog that adapts its input to the value's type and needs an explicit Save - nothing here commits because focus moved. Deleting a key says out loud that it takes every subkey and value nested underneath it, in KillerShell's own confirm dialog rather than a stock message box.</p><p data-i18n="hx_107">With the tree or grid focused: <b>F2</b> renames a key or value, <b>Delete</b> removes one, <b>Ctrl+F</b> finds a key or value name, <b>Ctrl+C</b> copies the full path, <b>Enter</b> opens Modify on a value, and <b>F5</b> reloads the selected key from disk. Find searches the part of the tree that is loaded, which is what keeps it instant instead of walking the whole registry, and says so when it comes up empty.</p></div></div></div>
 
@@ -443,6 +408,7 @@ killershell /version</code></pre>
 <div class="kbd-row"><span class="k">Alt+Shift+Left / Right</span><span class="d">move the folder tree left or right</span></div>
 <div class="kbd-row"><span class="k">Alt+H</span><span class="d">show or hide hidden and dotfolders in the tree</span></div>
 <div class="kbd-row"><span class="k">Ctrl+Shift +/- / 0</span><span class="d">zoom the whole app (0 resets it)</span></div>
+<div class="kbd-row"><span class="k">Alt+Shift+Plus / Minus / 0</span><span class="d">sidebar icon size</span></div>
 <div class="kbd-row"><span class="k">Alt+drag</span><span class="d">move the window</span></div>
 <div class="kbd-row"><span class="k">Alt+right-drag</span><span class="d">resize the window from the nearest edge or corner</span></div>
 <div class="kbd-row"><span class="k">Alt+Shift+G</span><span class="d">turn film grain on or off</span></div>
@@ -721,10 +687,10 @@ killershell /version</code></pre>
 <script src="landing-side-parts.js?v=1"></script>
 <script src="landing-tabs.js?v=8"></script>
 <script src="landing-side-tabs.js?v=3"></script>
-<script src="ks-i18n.js?v=36"></script>
-<script src="ks-i18n-ar.js?v=13"></script><script src="ks-i18n-he.js?v=13"></script><script src="ks-i18n-fa.js?v=13"></script><script src="ks-i18n-ur.js?v=13"></script><script src="ks-i18n-hi.js?v=13"></script><script src="ks-i18n-id.js?v=13"></script><script src="ks-i18n-nl.js?v=1"></script><script src="ks-i18n-th.js?v=1"></script>
+<script src="ks-i18n.js?v=39"></script>
+<script src="ks-i18n-ar.js?v=14"></script><script src="ks-i18n-he.js?v=14"></script><script src="ks-i18n-fa.js?v=14"></script><script src="ks-i18n-ur.js?v=14"></script><script src="ks-i18n-hi.js?v=14"></script><script src="ks-i18n-id.js?v=14"></script><script src="ks-i18n-nl.js?v=1"></script><script src="ks-i18n-th.js?v=1"></script>
 <script src="ks-i18n-nl-help.js?v=1"></script><script src="ks-i18n-th-help.js?v=1"></script>
-<script src="shortcuts.generated.js?v=16"></script>
+<script src="shortcuts.generated.js?v=17"></script>
 <script src="ks-i18n-desktop.js?v=5"></script>
 <script src="ks-i18n-settings.js?v=1"></script>
 <script src="ks-i18n-places.js?v=1"></script>
@@ -760,6 +726,7 @@ killershell /version</code></pre>
       var grouped = scoped.filter(function (r) { return r.category === cat; });
       if (!grouped.length) return;
       var group = document.createElement('div'); group.className = 'kbd-group';
+      group.style.setProperty('--kc', 'var(--kc-' + cat.toLowerCase() + ')');
       var title = document.createElement('h4'); title.textContent = localized(meta.categories && meta.categories[cat], lang).toUpperCase() || cat.toUpperCase();
       group.appendChild(title);
       grouped.forEach(function (binding) {
@@ -841,7 +808,8 @@ killershell /version</code></pre>
       var scope = row.scope.toLowerCase(), category = row.category.toLowerCase();
       var layers = KB_SCOPES[scope] || (KB_SCOPES[scope] = {});
       var caps = layers[row.layer] || (layers[row.layer] = {});
-      row.caps.forEach(function (id) { caps[id] = [category, guideText(row.label), guideText(row.label)]; });
+      // A key has a short name of its own. The line below the map has the whole sentence.
+      row.caps.forEach(function (id, n) { caps[id] = [category, guideText(row.names)[n], guideText(row.label)]; });
     });
   }
   updateBindings();
@@ -944,18 +912,16 @@ killershell /version</code></pre>
         el.style.width = (U * w - 4) + 'px';
         if (id) {
           var capEl = document.createElement('div');
+          capEl.className = 'cap';
           capEl.textContent = cap;
           el.appendChild(capEl);
           var actEl = document.createElement('div');
           actEl.className = 'act';
-          actEl.dir = 'auto';   // a shortened caption keeps its beginning in Arabic and in English alike
-          var barEl = document.createElement('div');
-          barEl.className = 'bar';
+          actEl.dir = 'auto';   // Arabic reads its own way on a keyboard that is always left to right
           el.appendChild(actEl);
-          el.appendChild(barEl);
           el.addEventListener('mouseenter', function(){ showDetail(id); });
           el.addEventListener('mouseleave', function(){ detailEl.textContent = detailHint(); });
-          keyEls[id] = { el: el, act: actEl, bar: barEl };
+          keyEls[id] = { el: el, act: actEl };
         }
         r.appendChild(el);
       });
@@ -976,19 +942,9 @@ killershell /version</code></pre>
     curLit = litMap(curScope, curLayer);
     Object.keys(keyEls).forEach(function(id){
       var k = keyEls[id], e = curLit[id], b = e && e.b;
-      if (b) {
-        var color = 'var(--kc-' + b[0] + ')';
-        k.el.classList.add('bound');
-        k.el.style.borderColor = color;
-        k.act.textContent = b[1];
-        k.act.style.color = color;
-        k.bar.style.background = color;
-      } else {
-        k.el.classList.remove('bound');
-        k.el.style.borderColor = '';
-        k.act.textContent = '';
-        k.bar.style.background = '';
-      }
+      k.el.classList.toggle('bound', !!b);
+      k.el.style.setProperty('--kc', b ? 'var(--kc-' + b[0] + ')' : '');
+      k.act.textContent = b ? b[1] : '';
     });
     var mods = LAYER_MODS[curLayer];
     ["Ctrl","RCtrl","Shift","RShift","Alt","RAlt"].forEach(function(m){
@@ -1010,15 +966,6 @@ killershell /version</code></pre>
     buildLayerButtons();
     buildBoard();
     localizeKeyboard();
-    new ResizeObserver(fitBoard).observe(document.getElementById('kbBoard').parentNode);
-  }
-
-  // Scale the board down to the column width, so a phone shows the whole keyboard.
-  function fitBoard(){
-    var board = document.getElementById('kbBoard'), wrap = board.parentNode;
-    board.style.transform = ''; wrap.style.height = '';
-    var s = wrap.clientWidth / board.offsetWidth;
-    if (s < 1) { board.style.transform = 'scale(' + s + ')'; wrap.style.height = (board.offsetHeight * s + 6) + 'px'; }
   }
 
   var listBtn = document.getElementById('ksListBtn'), kbBtn = document.getElementById('ksKbBtn');
@@ -1055,6 +1002,7 @@ killershell /version</code></pre>
   updateFade();
 })();
 </script>
+<script src="landing-keys.js?v=1"></script>
 <script src="landing-fade.js?v=1"></script>
 </body>
 </html>

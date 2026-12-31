@@ -1,5 +1,6 @@
 param(
     [string]$Source = (Join-Path $PSScriptRoot '..\Shell\ShortcutsOverlay.cs'),
+    [string]$MapSource = (Join-Path $PSScriptRoot '..\Shell\KeyboardMapOverlay.cs'),
     [string]$StringsDirectory = (Join-Path $PSScriptRoot '..\Strings'),
     [string]$Output = (Join-Path $PSScriptRoot 'shortcuts.generated.js'),
     [string]$HelpPage = (Join-Path $PSScriptRoot 'help.html'),
@@ -26,6 +27,27 @@ foreach ($locale in $localeFiles.Keys) {
     $labels[$locale] = $dict
 }
 
+# What each key of the map says: the app's own short names (KbShort), read and tidied the same way (KbName and KbTidy).
+$short = [Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)
+foreach ($match in [regex]::Matches([IO.File]::ReadAllText((Resolve-Path $MapSource)), '\["(?<label>Str_[^"]+)"\] = "(?<name>[^"]+)"')) {
+    $short.Add($match.Groups['label'].Value, $match.Groups['name'].Value)
+}
+if (!$short.Count) { throw "The short names are missing from $MapSource" }
+function KeyName([string]$locale, [string]$label, [string]$layer, [string]$cap) {
+    $name = $label
+    foreach ($key in "$label $cap", "$label $layer", $label) { if ($short.ContainsKey($key)) { $name = $short[$key]; break } }
+    $parts = @($name.Split('|') | ForEach-Object {
+        if (!$_.StartsWith('Str_')) { $_ } elseif ($labels[$locale].ContainsKey($_)) { $labels[$locale][$_] } else { throw "Missing $locale key name: $_" }
+    })
+    $culture = [Globalization.CultureInfo]::GetCultureInfo($locale)
+    $words = $parts[0].TrimStart('+', ' ').TrimEnd('.', [char]0x2026, ' ')
+    $letters = $words -creplace '\P{L}', ''
+    if ($letters.Length -gt 4 -and $letters -cnotmatch '\P{Lu}') { $words = $words.ToLower($culture) }
+    $words = $words.Substring(0, 1).ToUpper($culture) + $words.Substring(1)
+    if ($parts.Count -gt 1) { $words = $words.Replace('{0}', $(if ($parts[1] -eq '#') { $cap.TrimStart('D') } else { $parts[1] })) }
+    $words
+}
+
 $pattern = 'new\(KsScope\.(?<scope>\w+),\s*"(?<cat>[^"]+)",\s*"(?<keys>[^"]*)",\s*"(?<label>Str_[^"]+)",\s*KbLayer\.(?<layer>\w+)(?<caps>[^)]*)\)'
 $rows = foreach ($match in [regex]::Matches($sourceText, $pattern)) {
     $labelKey = $match.Groups['label'].Value
@@ -40,6 +62,13 @@ $rows = foreach ($match in [regex]::Matches($sourceText, $pattern)) {
     foreach ($locale in $localeFiles.Keys) {
         if (!$labels[$locale].ContainsKey($labelKey)) { throw "Missing $locale shortcut label: $labelKey" }
         $row.label[$locale] = $labels[$locale][$labelKey]
+    }
+    # One name for each of the row's keys, in their order.
+    $row.names = [ordered]@{}
+    if ($row.caps.Count) {
+        foreach ($locale in $localeFiles.Keys) {
+            $row.names[$locale] = @(foreach ($cap in $row.caps) { KeyName $locale $labelKey $match.Groups['layer'].Value $cap })
+        }
     }
     $row
 }
@@ -60,7 +89,7 @@ foreach ($view in ([ordered]@{ List='Str_Ks_ViewList'; Keyboard='Str_Ks_ViewKeyb
     foreach ($locale in $localeFiles.Keys) { $meta.views[$view.Key][$locale] = $labels[$locale][$view.Value] }
 }
 
-$json = $rows | ConvertTo-Json -Depth 3 -Compress
+$json = $rows | ConvertTo-Json -Depth 4 -Compress
 $metaJson = $meta | ConvertTo-Json -Depth 4 -Compress
 $content = "/* Generated from Shell/ShortcutsOverlay.cs and every Strings dictionary. */`nwindow.KS_SHORTCUTS=$json;`nwindow.KS_SHORTCUT_META=$metaJson;`n"
 $content = $content.Replace("'", '\u0027').Replace('<', '\u003c').Replace('>', '\u003e').Replace('&', '\u0026')
