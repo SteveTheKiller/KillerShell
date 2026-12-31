@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Media;
+using System.Windows.Threading;
 
 // The Performance Monitor's motion between samples: the third part of PerformanceMonitorControl,
 // beside the counters (PerformanceMonitorControl.cs) and the dashboard (PerformanceMonitorLayout.cs).
@@ -13,11 +13,12 @@ using System.Windows.Media;
 // its newest point comes in past the right edge, so the tab moves continuously instead of ticking
 // like a clock. The arithmetic is Services/MetricMotion.cs.
 //
-// Driven per composition frame, like Controls/Anim.cs and for the same reason: a Timeline
-// animation is suppressed outright over a remote session, and this tab is often watched over one.
-// The frame callback is hooked only for the second after a sample, only while the tab is on screen
-// and only while things may slide (Services/Motion.cs) on a PC with a graphics card. Otherwise each new reading is written
-// straight in, with no per-frame work at all.
+// Driven by a timer of its own. A Timeline animation is suppressed outright over a remote session,
+// and this tab is often watched over one. CompositionTarget.Rendering makes WPF draw at the
+// screen's full refresh rate for as long as anybody listens to it, for a graph that moves about ten
+// pixels a second. The timer runs only for the second after a sample, only while the tab is on
+// screen and only while things may slide (Services/Motion.cs) on a PC with a graphics card.
+// Otherwise each new reading is written straight in, with nothing in between.
 namespace KillerShell.Tools
 {
     internal sealed partial class PerformanceMonitorControl
@@ -34,8 +35,15 @@ namespace KillerShell.Tools
         }
 
         private readonly Dictionary<object, Readout> _readouts = [];
-        private bool _framesHooked;
-        private TimeSpan _lastFrame;
+
+        /// <summary>About 21 steps a second, each three ticks of Windows' clock so they come evenly. A graph moves half a
+        /// pixel to a pixel in one, and every repaint costs the same however little moved.</summary>
+        private static readonly TimeSpan StepTime = TimeSpan.FromMilliseconds(45);
+        // A new digit or a new share of the memory bar lays the page out again, which costs more than sliding every graph
+        // does, so those take every third step.
+        private const int StepsPerLayout = 3;
+        private readonly DispatcherTimer _motion = new(DispatcherPriority.Render) { Interval = StepTime };
+        private int _step;
 
         private static double MotionNow() => Stopwatch.GetTimestamp() / (double)Stopwatch.Frequency;
 
@@ -102,55 +110,32 @@ namespace KillerShell.Tools
         /// the tab is on screen, otherwise land on it now.</summary>
         private void BeginMotion()
         {
-            if (CanAnimate) HookFrames();
+            if (CanAnimate) _motion.Start();
             else SettleMotion();
         }
 
-        private void HookFrames()
+        private void MoveOneStep()
         {
-            if (_framesHooked) return;
-            _framesHooked = true;
-            CompositionTarget.Rendering += OnFrame;
-        }
-
-        private void UnhookFrames()
-        {
-            if (!_framesHooked) return;
-            _framesHooked = false;
-            CompositionTarget.Rendering -= OnFrame;
-        }
-
-        private void OnFrame(object? sender, EventArgs e)
-        {
-            // Rendering can be raised more than once for the same frame; only the first moves anything.
-            if (e is RenderingEventArgs frame)
-            {
-                if (frame.RenderingTime == _lastFrame) return;
-                _lastFrame = frame.RenderingTime;
-            }
-
-            if (!CanAnimate)
-            {
-                // Minimized, hidden or closed partway through: finish on the new readings and stop.
-                UnhookFrames();
-                SettleMotion();
-                return;
-            }
-
             double now = MotionNow();
-            AdvanceMotion(now);
-            // Everything started on the latest sample and lasts one period. Once that has passed
-            // nothing moves until the next sample hooks the frames again.
-            if (now >= _cadence.LastSample + _cadence.Period) UnhookFrames();
+            // Everything started on the latest sample and lasts one period, and the next sample starts the timer again.
+            // Minimized, hidden or closed partway through finishes on the new readings at once.
+            if (!CanAnimate || now >= _cadence.LastSample + _cadence.Period) SettleMotion();
+            else AdvanceMotion(now, layout: ++_step % StepsPerLayout == 0);
         }
 
-        private void SettleMotion() => AdvanceMotion(double.PositiveInfinity);
-
-        private void AdvanceMotion(double now)
+        private void SettleMotion()
         {
-            foreach (var readout in _readouts.Values)
+            _motion.Stop();
+            AdvanceMotion(double.PositiveInfinity, layout: true);
+        }
+
+        private void AdvanceMotion(double now, bool layout)
+        {
+            foreach (var pair in _readouts)
             {
-                if (readout.Settled) continue;
+                var readout = pair.Value;
+                // A processor's fill only changes how strong it is, which moves nothing around it.
+                if (readout.Settled || (!layout && pair.Key is not Border)) continue;
                 readout.Show(readout.Value.At(now));
                 readout.Settled = readout.Value.IsSettled(now);
             }

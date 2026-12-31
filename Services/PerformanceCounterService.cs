@@ -6,65 +6,6 @@ namespace KillerShell.Services
 {
     internal static class PerformanceCounterService
     {
-        internal static PerformanceCounter? Create(string category, string counter, string? instance = null,
-            bool readOnly = true)
-        {
-            try
-            {
-                return instance == null
-                    ? new PerformanceCounter(category, counter, readOnly)
-                    : new PerformanceCounter(category, counter, instance, readOnly);
-            }
-            catch (Exception ex)
-            {
-                LastCreateError = ex.Message;
-                return null;
-            }
-        }
-
-        internal static bool TrySample(PerformanceCounter? counter, out double value)
-        {
-            value = 0;
-            if (counter == null) return true;
-            try
-            {
-                value = counter.NextValue();
-                return true;
-            }
-            catch
-            {
-                return false;
-            }
-        }
-
-        /// <summary>
-        /// Like TrySample, but a counter that never opened is no reading at all, for tiles
-        /// whose whole display is that one counter.
-        /// </summary>
-        internal static bool TrySampleRequired(PerformanceCounter? counter, out double value)
-        {
-            value = 0;
-            return counter != null && TrySample(counter, out value);
-        }
-
-        /// <summary>Why the most recent Create returned null, for the "counters unavailable" status.</summary>
-        internal static string? LastCreateError { get; private set; }
-
-        internal static bool Prime(PerformanceCounter? counter)
-            => TrySample(counter, out _);
-
-        internal static string[] GetInstanceNames(string category)
-        {
-            try
-            {
-                return new PerformanceCounterCategory(category).GetInstanceNames();
-            }
-            catch
-            {
-                return [];
-            }
-        }
-
         internal static double ClampPercent(double value)
             => Math.Min(100, Math.Max(0, value));
 

@@ -108,7 +108,7 @@ public static class MotionSettingScenario
         window.OpenPerformanceMonitor();
         ShellWindowFixture.PumpUntil(() => window.Pane.Active?.Perf != null);
         var perf = window.Pane.Active!.Perf!;
-        var moving = perf.GetType().GetField("_framesHooked", Inside)!;
+        var moving = (System.Windows.Threading.DispatcherTimer)perf.GetType().GetField("_motion", Inside)!.GetValue(perf)!;
         // They rest while nobody can see the window, and slide again once somebody can.
         foreach (var (level, card, seen) in new[] { (Motion.Full, true, true), (Motion.Subtle, true, true), (Motion.Off, true, true), (Motion.Full, false, true),
             (Motion.Full, true, false), (Motion.Full, true, true) })
@@ -123,7 +123,7 @@ public static class MotionSettingScenario
             for (int look = 0; look < (slides ? 200 : 30) && !(slides && moved); look++)
             {
                 Rest(window, 100);
-                moved |= (bool)moving.GetValue(perf)!;
+                moved |= moving.IsEnabled;
             }
             if (moved != slides) failures.Add(level + (card ? "" : " without a graphics card") + (seen ? "" : " with nobody looking") + (moved ? ": the performance graphs slide" : ": the performance graphs stand still"));
         }

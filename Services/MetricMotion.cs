@@ -5,12 +5,12 @@ using System;
 // that follows it instead of landing all at once. A number counts from what it shows now to the
 // new reading, and a graph slides one step left while its newest point comes in from beyond the
 // right edge, so the trace's right edge passes through every value between two samples. Both
-// run on the same clock, so a headline always reads the height of its graph's right edge. An
+// run on the same clock, so a headline reads the height of its graph's right edge. An
 // auto-scaled graph's top counts as well, by ratio, so a burst zooms the graph out over its
 // second instead of flattening everything already drawn.
 //
-// Pure arithmetic with times in seconds, no WPF: Tools/PerformanceMonitorMotion.cs drives it once
-// per rendered frame, and only while the tab is on screen.
+// Pure arithmetic with times in seconds, no WPF: Tools/PerformanceMonitorMotion.cs drives it
+// in steps, and only while the tab is on screen.
 namespace KillerShell.Services
 {
     internal static class MetricMotion

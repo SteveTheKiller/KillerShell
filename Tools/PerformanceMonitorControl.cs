@@ -14,6 +14,7 @@ using System.Windows.Media;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using KillerShell.Shell;
+using PerformanceMetric = KillerShell.Services.PerformanceMetric;
 
 // The control behind a Performance Monitor tab: ONE designed dashboard, in KillerShell's own
 // retro-terminal language (MonitorCellBrush cards, MonoFont readouts). A summary strip across the
@@ -50,9 +51,8 @@ namespace KillerShell.Tools
         /// <summary>
         /// How often the live gauges resample. One second: this is the one tab in the app whose
         /// whole point is to look "live" the way a classic Task Manager graph does - much slower
-        /// and the trace would read as sluggish, much faster and the PerformanceCounter reads
-        /// (cheap, but not free four-plus times over every tick) would be the very overhead this
-        /// tab exists to report on.
+        /// and the trace would read as sluggish, much faster and the reading itself would be the
+        /// very overhead this tab exists to report on.
         /// </summary>
         private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(1);
 
@@ -83,31 +83,9 @@ namespace KillerShell.Tools
         /// <summary>A starting driver's card can be without a name for a moment, so the third look decides.</summary>
         private const int LooksBeforeUnassigned = 3;
 
-        private bool _countersAvailable;
-
-        // GPU Engine / GPU Adapter Memory instances are per-PROCESS, not per-adapter, so unlike
-        // every other counter here they cannot be created once up front - they are created and
-        // torn down as processes come and go, inside SampleGpus. IMPORTANT: the instance-name
-        // LIST itself (PerformanceCounterCategory.GetInstanceNames()) is only re-read every
-        // GpuRescanIntervalTicks ticks, not every tick - see the long remark on SampleGpus for
-        // why (calling GetInstanceNames() on these two extensible/dynamic categories once a
-        // second was spamming the Windows Application log with unrelated Perflib provider-reload
-        // errors, real bug caught 2026-08-02). Already-created counters still get .NextValue()
-        // every tick regardless, so the live number keeps its 1-second cadence.
-        private readonly Dictionary<string, PerformanceCounter> _gpuEngineCounters = [];
-        private readonly Dictionary<string, PerformanceCounter> _gpuMemDedicatedCounters = [];
-        private readonly Dictionary<string, PerformanceCounter> _gpuMemSharedCounters = [];
+        private readonly Services.PerformanceSampler _sampler;   // every live figure in one go, away from this thread
         private bool _gpuEngineAvailable;
         private bool _gpuMemoryAvailable;
-
-        /// <summary>How many 1-second ticks between GetInstanceNames() re-scans of the GPU
-        /// Engine / GPU Adapter Memory categories. 8 seconds: fast enough to pick up a new
-        /// GPU-consuming process within a few graph updates, slow enough to stay well clear of
-        /// the once-a-second cadence that triggers OS-wide Perflib provider-reload churn.</summary>
-        private const int GpuRescanIntervalTicks = 8;
-        private int _gpuRescanCountdown;
-        private string[] _cachedGpuEngineInstances = [];
-        private string[] _cachedGpuMemInstances = [];
 
         // Filled once by GatherStaticInfo on a background thread; RAM total is also read into
         // this so the live RAM percent has something to divide against.
@@ -154,8 +132,10 @@ namespace KillerShell.Tools
         }
 
         internal PerformanceMonitorControl(Func<CancellationToken, Task<Services.PerformanceHardwareInfo>>? discoverHardware = null,
-            Func<IReadOnlyCollection<string>, CancellationToken, Task<Services.GpuAdapterList>>? lookUpGpus = null)
+            Func<IReadOnlyCollection<string>, CancellationToken, Task<Services.GpuAdapterList>>? lookUpGpus = null,
+            Services.IPerformanceSource? source = null)
         {
+            _sampler = new Services.PerformanceSampler(source);
             _discoverHardware = discoverHardware ?? (token => Task.Factory.StartNew(
                 () => Services.PerformanceHardwareService.Gather(token), token,
                 TaskCreationOptions.LongRunning, TaskScheduler.Default));
@@ -197,6 +177,7 @@ namespace KillerShell.Tools
 
             _timer = new DispatcherTimer { Interval = RefreshInterval };
             _timer.Tick += (_, _) => SampleLiveMetrics();
+            _motion.Tick += (_, _) => MoveOneStep();   // PerformanceMonitorMotion.cs
 
             _statusClearTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(4) };
             _statusClearTimer.Tick += (_, _) => { _statusClearTimer.Stop(); ShowStatus(string.Empty, error: false); };
@@ -205,7 +186,7 @@ namespace KillerShell.Tools
             // is: the control is MOVED between the visual tree and nowhere as tabs switch, so a
             // Performance tab sitting in the background costs nothing until it is looked at again.
             Loaded   += Control_Loaded;
-            Unloaded += (_, _) => { _loadVersion++; _timer.Stop(); UnhookFrames(); EndCardDrag(commit: false); };
+            Unloaded += (_, _) => { _loadVersion++; _timer.Stop(); _motion.Stop(); EndCardDrag(commit: false); };
             WireCardDrag();   // PerformanceMonitorCards.cs
         }
 
@@ -256,9 +237,8 @@ namespace KillerShell.Tools
             }
 
             if (!IsActiveLoad(version)) return;
-            SetUpCountersIfNeeded();
-            SampleLiveMetrics();
             _timer.Start();
+            SampleLiveMetrics();
         }
 
         /// <summary>
@@ -272,9 +252,9 @@ namespace KillerShell.Tools
             _loadVersion++;
             _lifetimeCts.Cancel();
             _timer.Stop();
-            UnhookFrames();   // the frame callback is static and would otherwise keep this alive
+            _motion.Stop();
             _statusClearTimer.Stop();
-            DisposeCounters();
+            _sampler.Dispose();
         }
 
         private void RefreshSurfaceResources()
@@ -299,57 +279,6 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetPart(this, inked ? Controls.MotifPart.Window : Controls.MotifPart.None);
             // Setting the face over a painted page is fine: the motif sees the change and repaints on top of it.
             this.SetResourceReference(Grid.BackgroundProperty, inked ? "ListPaneBrush" : "MenuBackgroundBrush");
-        }
-
-        private void DisposeCounters()
-        {
-            foreach (var tile in _tiles)
-            {
-                switch (tile.Kind)
-                {
-                    case MetricKind.Cpu:
-                        var cs = (CpuState)tile.State!;
-                        cs.Total?.Dispose();
-                        cs.Performance?.Dispose();
-                        cs.Processes?.Dispose();
-                        cs.Threads?.Dispose();
-                        foreach (var c in cs.CoreCounters) c.Dispose();
-                        cs.CoreCounters = [];
-                        cs.Total = null;
-                        cs.Performance = null;
-                        cs.Processes = null;
-                        cs.Threads = null;
-                        break;
-                    case MetricKind.Ram:
-                        var rs = (RamState)tile.State!;
-                        rs.Avail?.Dispose();
-                        rs.Committed?.Dispose();
-                        rs.Free?.Dispose();
-                        rs.Avail = null;
-                        rs.Committed = null;
-                        rs.Free = null;
-                        break;
-                    case MetricKind.Disk:
-                        var ds = (DiskState)tile.State!;
-                        ds.PercentTime?.Dispose(); ds.ReadBytes?.Dispose(); ds.WriteBytes?.Dispose();
-                        ds.PercentTime = null; ds.ReadBytes = null; ds.WriteBytes = null;
-                        break;
-                    case MetricKind.Network:
-                        var ns = (NetState)tile.State!;
-                        ns.Sent?.Dispose(); ns.Recv?.Dispose();
-                        ns.Sent = null; ns.Recv = null;
-                        break;
-                    case MetricKind.Gpu:
-                        break;   // nothing persistent - see the GPU dictionaries below
-                }
-            }
-
-            foreach (var c in _gpuEngineCounters.Values) c.Dispose();
-            _gpuEngineCounters.Clear();
-            foreach (var c in _gpuMemDedicatedCounters.Values) c.Dispose();
-            _gpuMemDedicatedCounters.Clear();
-            foreach (var c in _gpuMemSharedCounters.Values) c.Dispose();
-            _gpuMemSharedCounters.Clear();
         }
 
         // ═══════════════════════════════════════════════════════════
@@ -484,11 +413,7 @@ namespace KillerShell.Tools
 
         private sealed class CpuState
         {
-            internal PerformanceCounter? Total;
-            internal PerformanceCounter? Performance;   // % of base clock, for the live speed
-            internal PerformanceCounter? Processes;
-            internal PerformanceCounter? Threads;
-            internal PerformanceCounter[] CoreCounters = [];
+            internal string[] CoreNames = [];   // as the counters call them, in order
             // One square per logical processor, its fill's opacity tracking that processor's
             // load. Replaces a grid of per-core graphs that were mostly empty boxes on a
             // many-thread CPU.
@@ -503,25 +428,17 @@ namespace KillerShell.Tools
 
         private sealed class RamState
         {
-            internal PerformanceCounter? Avail;
-            internal PerformanceCounter? Committed;
-            internal PerformanceCounter? Free;          // free and zeroed pages; available minus this is cached
             internal ColumnDefinition[] BarColumns = [];
         }
 
         private sealed class DiskState
         {
             internal string InstanceName = "";
-            internal PerformanceCounter? PercentTime;
-            internal PerformanceCounter? ReadBytes;
-            internal PerformanceCounter? WriteBytes;
         }
 
         private sealed class NetState
         {
             internal string InstanceName = "";
-            internal PerformanceCounter? Sent;
-            internal PerformanceCounter? Recv;
         }
 
         private sealed class GpuState
@@ -756,129 +673,37 @@ namespace KillerShell.Tools
         // ═══════════════════════════════════════════════════════════
         //  CPU per-processor counters (the heat strip under the CPU graph)
         // ═══════════════════════════════════════════════════════════
-        private static void SetUpCoreCountersIfNeeded(CpuState cs)
+        private static void NameCores(CpuState cs, Services.PerformanceReading reading)
         {
-            if (cs.CoreCounters.Length > 0) return;
-            try
-            {
-                var names = new List<string>();
-                foreach (string inst in Services.PerformanceCounterService.GetInstanceNames("Processor"))
-                    if (inst != "_Total" && int.TryParse(inst, out _)) names.Add(inst);
-                names.Sort((a, b) => int.Parse(a, CultureInfo.InvariantCulture).CompareTo(int.Parse(b, CultureInfo.InvariantCulture)));
-
-                var counters = new PerformanceCounter[names.Count];
-                for (int i = 0; i < names.Count; i++)
-                {
-                    counters[i] = TryCreateCounter("Processor", "% Processor Time", names[i])!;
-                    if (counters[i] == null) return;
-                    Services.PerformanceCounterService.Prime(counters[i]);
-                }
-                cs.CoreCounters = counters;
-                BuildCoreCells(cs);   // PerformanceMonitorLayout.cs
-            }
-            catch { /* leave empty - the strip just stays hidden rather than throw */ }
+            var names = reading.All(PerformanceMetric.Processor).Keys
+                .Where(name => int.TryParse(name, NumberStyles.None, CultureInfo.InvariantCulture, out _))
+                .OrderBy(name => int.Parse(name, CultureInfo.InvariantCulture)).ToArray();
+            if (names.Length == 0) return;   // the strip stays hidden
+            cs.CoreNames = names;
+            BuildCoreCells(cs);   // PerformanceMonitorLayout.cs
         }
 
         // ═══════════════════════════════════════════════════════════
-        //  LIVE COUNTERS  -  setup
+        //  LIVE COUNTERS
         // ═══════════════════════════════════════════════════════════
-        /// <summary>
-        /// Creates every per-tile PerformanceCounter this tab samples, once. Wrapped so a machine
-        /// with the Performance Counter service disabled (rare, but real - some locked-down or
-        /// stripped Windows images ship that way) degrades to "no live data" rather than throwing
-        /// on every tick.
-        /// </summary>
-        private void SetUpCountersIfNeeded()
+        private async void SampleLiveMetrics()
         {
-            if (_countersAvailable) return;
-
-            try
+            int version = _loadVersion;
+            var reading = await _sampler.Take();   // Services/PerformanceQuery.cs
+            if (!IsActiveLoad(version)) return;
+            if (reading != null) ShowReading(reading);
+            else if (_sampler.Failed)
             {
-                foreach (var tile in _tiles)
-                {
-                    switch (tile.Kind)
-                    {
-                        case MetricKind.Cpu:
-                        {
-                            var cs = (CpuState)tile.State!;
-                            cs.Total = TryCreateCounter("Processor", "% Processor Time", "_Total");
-                            Services.PerformanceCounterService.Prime(cs.Total);
-
-                            // Each of these is optional on its own: a machine missing one loses
-                            // that one readout (its field stays a dash), not the CPU panel.
-                            cs.Performance = TryCreateCounter("Processor Information", "% Processor Performance", "_Total");
-                            Services.PerformanceCounterService.Prime(cs.Performance);
-                            cs.Processes = TryCreateCounterNoInstance("System", "Processes");
-                            cs.Threads = TryCreateCounterNoInstance("System", "Threads");
-                            SetUpCoreCountersIfNeeded(cs);
-                            break;
-                        }
-                        case MetricKind.Ram:
-                        {
-                            var rs = (RamState)tile.State!;
-                            rs.Avail = TryCreateCounterNoInstance("Memory", "Available MBytes");
-                            rs.Committed = TryCreateCounterNoInstance("Memory", "Committed Bytes");
-                            rs.Free = TryCreateCounterNoInstance("Memory", "Free & Zero Page List Bytes");
-                            break;
-                        }
-                        case MetricKind.Disk:
-                        {
-                            var ds = (DiskState)tile.State!;
-                            ds.PercentTime = TryCreateCounter("PhysicalDisk", "% Disk Time", ds.InstanceName);
-                            ds.ReadBytes = TryCreateCounter("PhysicalDisk", "Disk Read Bytes/sec", ds.InstanceName);
-                            ds.WriteBytes = TryCreateCounter("PhysicalDisk", "Disk Write Bytes/sec", ds.InstanceName);
-                            Services.PerformanceCounterService.Prime(ds.PercentTime);
-                            Services.PerformanceCounterService.Prime(ds.ReadBytes);
-                            Services.PerformanceCounterService.Prime(ds.WriteBytes);
-                            break;
-                        }
-                        case MetricKind.Network:
-                        {
-                            var ns = (NetState)tile.State!;
-                            ns.Sent = TryCreateCounter("Network Interface", "Bytes Sent/sec", ns.InstanceName);
-                            ns.Recv = TryCreateCounter("Network Interface", "Bytes Received/sec", ns.InstanceName);
-                            Services.PerformanceCounterService.Prime(ns.Sent);
-                            Services.PerformanceCounterService.Prime(ns.Recv);
-                            break;
-                        }
-                        case MetricKind.Gpu:
-                            break;   // GPU Engine instances are per-process - created lazily in SampleGpus
-                    }
-                }
-
-                // Create returns null rather than throwing, so a machine whose counter service is
-                // off ends here with nothing opened. Say so instead of showing a tab of dashes.
-                if (!AnyCounterOpened())
-                    throw new InvalidOperationException(Services.PerformanceCounterService.LastCreateError ?? string.Empty);
-
-                _countersAvailable = true;
-            }
-            catch (Exception ex)
-            {
-                ShowStatus(string.Format(MainWindow.LocStatic("Str_Perf_CountersUnavailable"), ex.Message), error: true, sticky: true);
-                DisposeCounters();
-                _countersAvailable = false;
+                // Rare but real: some locked-down or stripped Windows images have no counters at all.
+                _timer.Stop();
+                ShowStatus(string.Format(MainWindow.LocStatic("Str_Perf_CountersUnavailable"), _sampler.Error), error: true, sticky: true);
             }
         }
 
-        private static PerformanceCounter? TryCreateCounter(string category, string counter, string instance)
-            => Services.PerformanceCounterService.Create(category, counter, instance);
-
-        private static PerformanceCounter? TryCreateCounterNoInstance(string category, string counter)
-            => Services.PerformanceCounterService.Create(category, counter);
-
-        // ═══════════════════════════════════════════════════════════
-        //  LIVE COUNTERS  -  per-tick sampling
-        // ═══════════════════════════════════════════════════════════
-        /// <summary>
-        /// One tick, every tile. Each kind's own sampling method wraps its own try/catch - a
-        /// single stale counter (a network adapter unplugged, a disk removed mid-session) now
-        /// only blanks that ONE tile instead of stopping every gauge in the tab, which is what a
-        /// single shared try/catch would otherwise do across this many independent tiles.
-        /// </summary>
-        private void SampleLiveMetrics()
+        /// <summary>One reading, every tile. What is missing from it, such as an adapter that was unplugged, costs that tile
+        /// its figure and no other.</summary>
+        private void ShowReading(Services.PerformanceReading reading)
         {
-            if (!_countersAvailable) return;
             _cadence.Mark(MotionNow());   // PerformanceMonitorMotion.cs - every reading below blends from here
             LookIfSeen();                 // or lands at once while nobody can see it
 
@@ -886,34 +711,34 @@ namespace KillerShell.Tools
             {
                 switch (tile.Kind)
                 {
-                    case MetricKind.Cpu: SampleCpuTile(tile); break;
-                    case MetricKind.Ram: SampleRamTile(tile); break;
-                    case MetricKind.Disk: SampleDiskTile(tile); break;
-                    case MetricKind.Network: SampleNetworkTile(tile); break;
+                    case MetricKind.Cpu: SampleCpuTile(tile, reading); break;
+                    case MetricKind.Ram: SampleRamTile(tile, reading); break;
+                    case MetricKind.Disk: SampleDiskTile(tile, reading); break;
+                    case MetricKind.Network: SampleNetworkTile(tile, reading); break;
                     case MetricKind.Gpu: break;   // handled together below - needs every GPU tile at once
                 }
             }
 
-            SampleGpus();
+            SampleGpus(reading);
             UpdateSummary();   // PerformanceMonitorLayout.cs - after every panel has its number
             BeginMotion();     // PerformanceMonitorMotion.cs - and then carry them all over the next second
         }
 
-        private void SampleCpuTile(MetricTile tile)
+        private void SampleCpuTile(MetricTile tile, Services.PerformanceReading reading)
         {
             var cs = (CpuState)tile.State!;
-            if (cs.Total == null) return;
+            if (!reading.TryGet(PerformanceMetric.Processor, out double rawPercent, "_Total")) return;
             try
             {
-                if (!Services.PerformanceCounterService.TrySample(cs.Total, out double rawPercent)) return;
                 double pct = Services.PerformanceCounterService.ClampPercent(rawPercent);
                 CountTo(tile.TileSummaryText, pct, FormatPercent);
                 tile.Primary = pct;
                 cs.AggregateGraph.Push(pct);
 
-                for (int i = 0; i < cs.CoreCounters.Length && i < cs.CoreFills.Length; i++)
+                if (cs.CoreNames.Length == 0) NameCores(cs, reading);
+                for (int i = 0; i < cs.CoreNames.Length && i < cs.CoreFills.Length; i++)
                 {
-                    if (!Services.PerformanceCounterService.TrySample(cs.CoreCounters[i], out double rawCore)) break;
+                    if (!reading.TryGet(PerformanceMetric.Processor, out double rawCore, cs.CoreNames[i])) continue;
                     double c = Services.PerformanceCounterService.ClampPercent(rawCore);
                     // A floor, so an idle processor is a faint square rather than a hole in the
                     // strip; the rest of the range is the load.
@@ -925,28 +750,26 @@ namespace KillerShell.Tools
 
                 // Live clock = the base clock scaled by how hard the package is being driven. It
                 // runs past 100 % under turbo, which is the point of showing it.
-                if (cs.Performance != null && cs.BaseMhz > 0
-                    && Services.PerformanceCounterService.TrySample(cs.Performance, out double perfPct) && perfPct > 0)
+                if (cs.BaseMhz > 0 && reading.TryGet(PerformanceMetric.ProcessorSpeed, out double perfPct, "_Total") && perfPct > 0)
                     CountField(tile, 2, cs.BaseMhz * perfPct / 100.0 / 1000.0, FormatGhz);
-                if (cs.Processes != null && Services.PerformanceCounterService.TrySample(cs.Processes, out double procs))
+                if (reading.TryGet(PerformanceMetric.Processes, out double procs))
                     CountField(tile, 3, procs, FormatCount);
-                if (cs.Threads != null && Services.PerformanceCounterService.TrySample(cs.Threads, out double threads))
+                if (reading.TryGet(PerformanceMetric.Threads, out double threads))
                     CountField(tile, 4, threads, FormatCount);
                 // Up time is a clock, and a clock ticks: the one readout here that is not counted.
                 if (tile.FieldValueBlocks.Length > 5)
                     tile.FieldValueBlocks[5].Text = Services.PerformanceMetricFormatter.UpTime(
                         TimeSpan.FromMilliseconds(GetTickCount64()));
             }
-            catch { /* counter went stale - leave last-known values in place */ }
+            catch { /* leave the last figures in place */ }
         }
 
-        private void SampleRamTile(MetricTile tile)
+        private void SampleRamTile(MetricTile tile, Services.PerformanceReading reading)
         {
             var rs = (RamState)tile.State!;
-            if (rs.Avail == null) return;
+            if (!reading.TryGet(PerformanceMetric.MemoryAvailable, out double availMb)) return;
             try
             {
-                if (!Services.PerformanceCounterService.TrySample(rs.Avail, out double availMb)) return;
                 if (_totalRamGb > 0)
                 {
                     double availGb = availMb / 1024.0;
@@ -961,7 +784,7 @@ namespace KillerShell.Tools
                     // file data and is handed back on demand), then truly free. Without the free
                     // counter the bar is two segments, in use and available.
                     double freeGb = availGb;
-                    if (rs.Free != null && Services.PerformanceCounterService.TrySample(rs.Free, out double freeBytes))
+                    if (reading.TryGet(PerformanceMetric.MemoryFree, out double freeBytes))
                         freeGb = Math.Min(availGb, freeBytes / 1024.0 / 1024.0 / 1024.0);
                     double cachedGb = Math.Max(0, availGb - freeGb);
                     if (tile.BigGraphs.Length > 0)
@@ -984,25 +807,21 @@ namespace KillerShell.Tools
                     CountTo(tile.TileSummaryText, availMb, FormatMbFree);
                 }
 
-                if (rs.Committed != null)
-                {
-                    if (!Services.PerformanceCounterService.TrySample(rs.Committed, out double committedBytes)) return;
-                    double committedMb = committedBytes / 1024.0 / 1024.0;
-                    CountField(tile, 1, committedMb / 1024.0, FormatGb);
-                }
+                if (reading.TryGet(PerformanceMetric.MemoryCommitted, out double committedBytes))
+                    CountField(tile, 1, committedBytes / 1024.0 / 1024.0 / 1024.0, FormatGb);
             }
             catch { }
         }
 
-        private void SampleDiskTile(MetricTile tile)
+        private void SampleDiskTile(MetricTile tile, Services.PerformanceReading reading)
         {
             var ds = (DiskState)tile.State!;
             try
             {
-                // A counter that never opened is no reading, not a reading of 0.
-                if (!Services.PerformanceCounterService.TrySampleRequired(ds.PercentTime, out double activeRaw) ||
-                    !Services.PerformanceCounterService.TrySampleRequired(ds.ReadBytes, out double readBps) ||
-                    !Services.PerformanceCounterService.TrySampleRequired(ds.WriteBytes, out double writeBps))
+                // Nothing read is a dash, not a reading of 0.
+                if (!reading.TryGet(PerformanceMetric.DiskActive, out double activeRaw, ds.InstanceName) ||
+                    !reading.TryGet(PerformanceMetric.DiskRead, out double readBps, ds.InstanceName) ||
+                    !reading.TryGet(PerformanceMetric.DiskWrite, out double writeBps, ds.InstanceName))
                 {
                     DashTile(tile);
                     return;
@@ -1022,36 +841,19 @@ namespace KillerShell.Tools
             catch { }
         }
 
-        private bool AnyCounterOpened()
-        {
-            foreach (var tile in _tiles)
-            {
-                bool any = tile.State switch
-                {
-                    CpuState cs => cs.Total != null || cs.Performance != null || cs.Processes != null || cs.Threads != null || cs.CoreCounters.Length > 0,
-                    RamState rs => rs.Avail != null || rs.Committed != null || rs.Free != null,
-                    DiskState ds => ds.PercentTime != null || ds.ReadBytes != null || ds.WriteBytes != null,
-                    NetState ns => ns.Sent != null || ns.Recv != null,
-                    _ => false,  // GPU opens its counters lazily, so it proves nothing either way
-                };
-                if (any) return true;
-            }
-            return _tiles.Count == 0;
-        }
-
         private void DashTile(MetricTile tile)
         {
             if (tile.TileSummaryText != null) ShowDash(tile.TileSummaryText);
             foreach (var block in tile.LegendValueBlocks) ShowDash(block);
         }
 
-        private void SampleNetworkTile(MetricTile tile)
+        private void SampleNetworkTile(MetricTile tile, Services.PerformanceReading reading)
         {
             var ns = (NetState)tile.State!;
             try
             {
-                if (!Services.PerformanceCounterService.TrySampleRequired(ns.Sent, out double sent) ||
-                    !Services.PerformanceCounterService.TrySampleRequired(ns.Recv, out double recv))
+                if (!reading.TryGet(PerformanceMetric.NetworkSent, out double sent, ns.InstanceName) ||
+                    !reading.TryGet(PerformanceMetric.NetworkReceived, out double recv, ns.InstanceName))
                 {
                     DashTile(tile);
                     return;
@@ -1076,137 +878,34 @@ namespace KillerShell.Tools
         /// <summary>
         /// Live GPU utilization without a vendor SDK: sum process usage separately for each
         /// physical engine, then report the busiest engine, including video and compute. GPU Engine
-        /// instances are per-PROCESS (they appear and disappear as programs start/stop using the
-        /// GPU), so - unlike every other counter in this tab - they cannot be created once and
-        /// kept forever.
-        ///
-        /// IMPORTANT (real bug fixed 2026-08-02): the instance-NAME-LIST enumeration
-        /// (PerformanceCounterCategory("GPU Engine").GetInstanceNames()) is the expensive,
-        /// side-effecting part, NOT the per-counter NextValue() read. GPU Engine and GPU Adapter
-        /// Memory are both extensible/dynamic Perflib categories (backed by the GPU scheduler,
-        /// not a simple fixed provider), and calling GetInstanceNames() on an extensible category
-        /// once a second is a well-documented trigger for the OS's Perflib subsystem to tear down
-        /// and reinitialize EVERY registered extensible counter provider system-wide - this was
-        /// caught for real spamming the Windows Application log with unrelated
-        /// Microsoft-Windows-Perflib warnings/errors for WmiApRpl, MSDTC and Lsa/Secur32.dll,
-        /// roughly every 20-25 minutes, purely from this tab's own polling. So the instance list
-        /// is now only re-read every GpuRescanIntervalTicks ticks (_gpuRescanCountdown), cached in
-        /// _cachedGpuEngineInstances / _cachedGpuMemInstances, and reused on the ticks in between.
-        /// Already-created PerformanceCounter objects still get NextValue() called on them EVERY
-        /// tick regardless of whether this is a rescan tick - that call is cheap and side-effect
-        /// free, so the on-screen number keeps its 1-second live cadence even though the
-        /// underlying instance list only refreshes periodically. A stale counter (the process
-        /// using that GPU engine slot exited) is only detected and disposed on a rescan tick,
-        /// which is fine - .NextValue() on a still-cached-but-now-invalid counter throws, which is
-        /// caught per-instance below and simply drops that instance's contribution for the tick
-        /// until the next rescan prunes it.
-        ///
-        /// GPU Adapter Memory (Dedicated/Shared Usage) is a separate, much cheaper category -
-        /// those are instantaneous raw counters with no warm-up needed - added on if
-        /// _gpuMemoryAvailable (checked once, not per tick), and gets the exact same
-        /// cache-and-periodically-rescan treatment as GPU Engine above.
+        /// instances are per-PROCESS, so they come and go; one that is new has its name in the
+        /// reading but no figure until the next one.
         ///
         /// Multi-GPU separation: instance names encode a LUID (e.g.
         /// "...luid_0x00000000_0x0000CAFE_phys_0_eng_0_engtype_3D"). Hardware discovery reads
         /// the same LUID from DXGI. Unknown identities remain explicit instead of being assigned
         /// by the order of WMI names or performance counter enumeration.
         /// </summary>
-        private void SampleGpus()
+        private void SampleGpus(Services.PerformanceReading reading)
         {
             if (!_gpuEngineAvailable) return;
-
-            // Only re-enumerate the instance-name LISTS periodically (see the class-level remark
-            // on GpuRescanIntervalTicks and the long remark above) - NextValue() on already-cached
-            // counters still happens every tick further down, regardless of this flag.
-            bool rescan = _gpuRescanCountdown <= 0;
-            _gpuRescanCountdown = rescan ? GpuRescanIntervalTicks : _gpuRescanCountdown - 1;
-
             try
             {
-                if (rescan)
-                {
-                    _cachedGpuEngineInstances =
-                        Services.PerformanceCounterService.GetInstanceNames("GPU Engine");
+                var engines = reading.All(PerformanceMetric.GpuEngine);
+                var dedicated = reading.All(PerformanceMetric.GpuDedicated);
+                var allLuids = new SortedSet<string>(engines.Keys.Concat(dedicated.Keys).Select(ExtractGpuLuid), StringComparer.Ordinal);
+                if (allLuids.Count == 0) return;   // the read failed; the cards are still there
 
-                    var seen = new HashSet<string>(_cachedGpuEngineInstances, StringComparer.Ordinal);
-                    var stale = new List<string>();
-                    foreach (var key in _gpuEngineCounters.Keys) if (!seen.Contains(key)) stale.Add(key);
-                    foreach (var key in stale) { _gpuEngineCounters[key].Dispose(); _gpuEngineCounters.Remove(key); }
-                }
-                string[] engineInstances = _cachedGpuEngineInstances;
-
-                var engineSamples = new Dictionary<string, double>(StringComparer.Ordinal);
-                var allLuids = new SortedSet<string>(StringComparer.Ordinal);
-
-                foreach (string inst in engineInstances)
-                {
-                    string luid = ExtractGpuLuid(inst);
-                    allLuids.Add(luid);
-                    if (!_gpuEngineCounters.TryGetValue(inst, out var pc))
-                    {
-                        PerformanceCounter? created = TryCreateCounter(
-                            "GPU Engine", "Utilization Percentage", inst);
-                        try
-                        {
-                            if (created != null)
-                            {
-                                Services.PerformanceCounterService.Prime(created);
-                                _gpuEngineCounters[inst] = created;
-                                created = null;
-                            }
-                        }
-                        finally { created?.Dispose(); }
-                        continue;
-                    }
-
-                    if (Services.PerformanceCounterService.TrySample(pc, out double sample))
-                        engineSamples[inst] = sample;
-                }
-
-                var luidUtil = Services.PerformanceCounterService.AggregateGpuUtilization(engineSamples);
-
+                var luidUtil = Services.PerformanceCounterService.AggregateGpuUtilization(engines);
                 var luidDedicated = new Dictionary<string, double>(StringComparer.Ordinal);
                 var luidShared = new Dictionary<string, double>(StringComparer.Ordinal);
-                if (_gpuMemoryAvailable)
+                foreach (string inst in dedicated.Keys)
                 {
-                    if (rescan)
-                    {
-                        _cachedGpuMemInstances =
-                            Services.PerformanceCounterService.GetInstanceNames("GPU Adapter Memory");
-
-                        var seenMem = new HashSet<string>(_cachedGpuMemInstances, StringComparer.Ordinal);
-                        var staleMem = new List<string>();
-                        foreach (var key in _gpuMemDedicatedCounters.Keys) if (!seenMem.Contains(key)) staleMem.Add(key);
-                        foreach (var key in staleMem)
-                        {
-                            _gpuMemDedicatedCounters[key].Dispose(); _gpuMemDedicatedCounters.Remove(key);
-                            if (_gpuMemSharedCounters.TryGetValue(key, out var sc)) { sc.Dispose(); _gpuMemSharedCounters.Remove(key); }
-                        }
-                    }
-                    string[] memInstances = _cachedGpuMemInstances;
-
-                    foreach (string inst in memInstances)
-                    {
-                        string luid = ExtractGpuLuid(inst);
-                        allLuids.Add(luid);
-                        if (!_gpuMemDedicatedCounters.TryGetValue(inst, out var dedPc))
-                        {
-                            dedPc = TryCreateCounter("GPU Adapter Memory", "Dedicated Usage", inst);
-                            if (dedPc != null) _gpuMemDedicatedCounters[inst] = dedPc;
-                        }
-                        if (!_gpuMemSharedCounters.TryGetValue(inst, out var shrPc))
-                        {
-                            shrPc = TryCreateCounter("GPU Adapter Memory", "Shared Usage", inst);
-                            if (shrPc != null) _gpuMemSharedCounters[inst] = shrPc;
-                        }
-                        if (dedPc != null && shrPc != null &&
-                            Services.PerformanceCounterService.TrySample(dedPc, out double ded) &&
-                            Services.PerformanceCounterService.TrySample(shrPc, out double shr))
-                        {
-                            luidDedicated.TryGetValue(luid, out double curD); luidDedicated[luid] = curD + ded;
-                            luidShared.TryGetValue(luid, out double curS); luidShared[luid] = curS + shr;
-                        }
-                    }
+                    if (!reading.TryGet(PerformanceMetric.GpuDedicated, out double ded, inst) ||
+                        !reading.TryGet(PerformanceMetric.GpuShared, out double shr, inst)) continue;
+                    string luid = ExtractGpuLuid(inst);
+                    luidDedicated.TryGetValue(luid, out double curD); luidDedicated[luid] = curD + ded;
+                    luidShared.TryGetValue(luid, out double curS); luidShared[luid] = curS + shr;
                 }
 
                 PublishGpuSamples(allLuids, luidUtil, luidDedicated, luidShared);
@@ -1350,7 +1049,7 @@ namespace KillerShell.Tools
         }
 
         // ═══════════════════════════════════════════════════════════
-        //  FORMATTING  -  every live readout is counted through one of these, once per frame
+        //  FORMATTING  -  every live readout is counted through one of these
         // ═══════════════════════════════════════════════════════════
         private static string FormatThroughput(double bytesPerSec)
             => Services.PerformanceMetricFormatter.Throughput(bytesPerSec);
@@ -1415,8 +1114,8 @@ namespace KillerShell.Tools
         /// a new sample is laid out one step past the right edge and the whole trace slides in
         /// over its second, so the right edge passes through every value on the way. The slide
         /// is a translation of the laid-out points, not a re-lay, so a fixed-scale graph builds
-        /// its points once a second whatever the frame rate. An auto-scaled graph whose top is
-        /// changing re-lays its heights each frame instead of scaling them with a transform,
+        /// its points once a second. An auto-scaled graph whose top is
+        /// changing re-lays its heights each step instead of scaling them with a transform,
         /// which would thicken and thin the stroke along with the trace.
         /// </summary>
         private sealed class Sparkline

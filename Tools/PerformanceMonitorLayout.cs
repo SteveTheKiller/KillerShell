@@ -633,13 +633,13 @@ namespace KillerShell.Tools
         }
 
         /// <summary>
-        /// One square per logical processor, called once the per-processor counters exist
-        /// (SetUpCoreCountersIfNeeded). Thirty-two to a row at most, so a 64- or 128-thread
+        /// One square per logical processor, called with the first reading, which names them
+        /// (NameCores). Thirty-two to a row at most, so a 64- or 128-thread
         /// machine wraps into rows of readable squares instead of a row of slivers.
         /// </summary>
         private static void BuildCoreCells(CpuState cs)
         {
-            int n = cs.CoreCounters.Length;
+            int n = cs.CoreNames.Length;
             if (n == 0 || cs.CoreStrip == null) return;
 
             int rows = (n + 31) / 32;
