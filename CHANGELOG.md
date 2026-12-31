@@ -6,36 +6,36 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 
 ## [1.9.0] - Unreleased
 
-1.9.0 has larger sidebar icons, folder sizes, simpler taskbar previews and reworked keyboard shortcuts.
+1.9.0 gives KillerShell a new look with new icons, shows folder sizes, and reworks the keyboard shortcuts and the storage map.
 
 ### Fixed
-- The command line lists the event log even when an entry's program is no longer installed.
-- Window previews on the taskbar always close, and no longer leave an empty box behind.
 - Renaming a file to a name that's taken asks whether to replace the other file.
+- Window previews on the taskbar always close, and no longer leave an empty box behind.
 - Screen readers find the tabs of a window, say which one is open, and can open another.
-- A window that opens maximized shows the Restore button right away.
-- Performance itself uses far less of the processor while it's open, and its figures go back beside the name once their card is wide enough.
-- A taskbar button you drag stays under the pointer, and the others slide aside for it, as tabs do.
+- The Performance tab uses far less of the processor, and its figures go back beside the name once their card is wide enough.
+- The command line lists the event log even when an entry's program is no longer installed.
 - A file name typed with a dot at its end is saved with one dot before its type instead of two.
-- Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer, in every theme but 98SE.
+- A window that opens maximized shows the Restore button right away.
+- A taskbar button you drag stays under the pointer, and the others slide aside for it.
+- Chinese, Japanese, Korean, Arabic, Hebrew, Persian, Hindi, Bengali and Thai no longer look oversized in the footer.
 
 ### Changed
-- The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
-- The icons beside the folder tree and beside the taskbar's clock are larger, sharper and easier to press. A click in the free space above the folder tree's icons opens or closes the tree, and a right-click there has three sizes.
+- KillerShell has a new look with new icons in every theme but 98SE. Buttons, tabs, menus and icons look cut from paper, corners are square, and headings and the open tab stand on a marker stroke.
 - The keyboard shortcuts were reworked so each key has one job. Press F1 for the full list, or for a keyboard whose keys say what they do in a word or two.
-- Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and Ctrl+Shift+T reopens a closed tab.
-- Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
-- Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.
+- Esc no longer closes the window, Ctrl+S and Ctrl+Shift+S save results, and F3 with nothing selected searches the open folder.
+- The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
+- The icons beside the folder tree and the taskbar's clock are larger and easier to press. A click in the free space above the folder tree's icons opens or closes the tree, and a right-click there has three sizes.
+- Taskbar previews show only the windows' pictures and fade in and out. Settings can resize them, turn them off, or add a frame and titles.
+- Settings have the usual text size again, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
-- Buttons, tabs, menus and icons look cut from paper by hand, with square corners and raised panes, and headings and the open tab stand on a marker stroke. 98SE looks as it did.
 - The preview pane has that name everywhere.
-- F3 with nothing selected searches the open folder.
 
 ### Added
-- Dutch and Thai, which makes thirty languages.
 - Folder sizes show in the size column, once you turn them on from the column headings, and in the preview pane with an item count.
-- Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 - Ctrl+Z and Ctrl+Y undo and redo the last copy, move, rename, new item or deletion.
+- Ctrl+Shift+T reopens the last closed tab, and Ctrl+Alt with an arrow key goes to the pane on that side.
+- Dutch and Thai, which makes thirty languages.
+- Right-click the bell on the taskbar to get to Windows' Do not disturb switch.
 
 ## [1.8.3] - 2026-12-28
 
