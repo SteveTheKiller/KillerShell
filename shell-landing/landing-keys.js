@@ -23,7 +23,8 @@
 
   /* ---- The map ---- */
   /* The page writes a short name of one or two words on each key. The whole sentence is in the list and in the line below
-     the map. A line may break after a slash or a plus, and in Japanese and Chinese between two words, but never in one. */
+     the map. A line may break after a slash or a plus, and in Japanese and Chinese between two words, but never in one.
+     With data-shorter on .act, a key where the name doesn't fit says that instead. */
   var words = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
   function parts(name) {
     if (!words || !/[\u3040-\u30FF\u4E00-\u9FFF]/.test(name)) return name.replace(/([\/+])(?=[^\s\u200B])/g, '$1\u200B');
@@ -33,7 +34,7 @@
   }
   function lastText(e) { while (e.firstElementChild) e = e.firstElementChild; return e; }
 
-  /* The keys right of the board, from Ins to the arrows, go below it in a row of their own where the keys would get too
+  /* The keys right of the board, from Print Screen or Ins to the arrows, go below it in a row of their own where the keys would get too
      small beside them. */
   function stack(map, below) {
     if (!map.sides || !!map.block === below) return;
@@ -43,9 +44,9 @@
       map.block = null;
       return;
     }
-    var block = map.block = document.createElement('div'), sides = map.sides, arrows = sides[3].keys;
+    var block = map.block = document.createElement('div'), sides = map.sides, blocks = sides.map(function (side) { return side.keys; }), arrows = blocks.pop(), up = blocks.pop();
     block.className = map.rows[0].className + ' kb-block';
-    [sides[0].keys, sides[1].keys, [arrows[0], sides[2].keys[0], arrows[1], arrows[2]]].forEach(function (keys, n) {
+    blocks.concat([[arrows[0], up[0], arrows[1], arrows[2]]]).forEach(function (keys, n) {
       if (n) { var gap = document.createElement('span'); gap.style.setProperty('--w', '.6'); block.appendChild(gap); }
       keys.forEach(function (key) { block.appendChild(key); });
     });
@@ -64,8 +65,9 @@
     map.rows.concat(map.block || []).forEach(function (row) { row.style.removeProperty('--high'); });
     var names = [].slice.call(board.querySelectorAll('.kb-key.bound .act'));
     names.forEach(function (act) {
-      var text = lastText(act), parted = parts(text.textContent);
-      if (text.textContent !== parted) text.textContent = parted;
+      var text = lastText(act), now = text.textContent, parted = parts(act.shorter && now === act.shorter ? act.whole : now);
+      act.shorter = '';
+      if (now !== parted) text.textContent = parted;
       act.parentNode.classList.remove('kb-bare', 'kb-loose');
       act.parentNode.style.removeProperty('--name');
     });
@@ -81,6 +83,13 @@
       return names;
     }
     names = shrink(names);
+    var retry = names.filter(function (act) { return act.dataset.shorter; });
+    retry.forEach(function (act) {
+      var text = lastText(act);
+      act.whole = text.textContent;
+      text.textContent = act.shorter = parts(act.dataset.shorter);
+    });
+    names = names.filter(function (act) { return retry.indexOf(act) < 0; }).concat(shrink(retry));
     /* A long katakana word may go on in the next line, as in any Japanese text. */
     var long = names.filter(function (act) { return wide(act) && /[\u3040-\u30FF]/.test(act.textContent); });
     long.forEach(function (act) { act.parentNode.classList.add('kb-loose'); });
@@ -110,16 +119,18 @@
         [].forEach.call(row.children, function (key) {
           var w = Math.round((parseFloat(key.style.width) + (key.classList.contains('kb-key') ? 4 : 0)) / one * 100) / 100;
           key.style.setProperty('--w', w);
-          /* Behind the gap in every row but the first are the keys at the side. */
-          if (n && !(key.firstElementChild || key.textContent)) { narrow = units; side = { row: row, gap: key, keys: [] }; }
+          /* Behind the last gap of a row are the keys at the side. In the first row these are three, if any: Print Screen,
+             Scroll Lock and Pause. */
+          if (!(key.firstElementChild || key.textContent)) { narrow = units; side = { row: row, gap: key, keys: [] }; }
           else if (side) side.keys.push(key);
           units += w;
         });
+        if (!n && side && side.keys.length !== 3) side = null;
         if (side) sides.push(side);
         map.units = Math.max(map.units, units);
         map.narrow = Math.max(map.narrow, side ? narrow : units);
       });
-      map.sides = sides.map(function (side) { return side.keys.length; }).join() === '3,3,1,3' ? sides : null;
+      map.sides = /^(3,)?3,3,1,3$/.test(sides.map(function (side) { return side.keys.length; }).join()) ? sides : null;
     }
     var changes = new MutationObserver(later), what = { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] };
     function later() {
