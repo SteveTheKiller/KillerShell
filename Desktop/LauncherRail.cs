@@ -278,6 +278,7 @@ namespace KillerShell.Desktop
             pill.SetValue(Border.BorderThicknessProperty, new Thickness(2));
             pill.SetResourceReference(Border.CornerRadiusProperty, "AccentSwatchCornerRadius");
             pill.SetValue(SnapsToDevicePixelsProperty, true);
+            pill.SetValue(CutFace.StandsProperty, true);
             var template = new ControlTemplate(typeof(Button)) { VisualTree = pill };
             Trigger Ring(DependencyProperty property, object value, string brush)
             {

@@ -398,7 +398,7 @@ namespace KillerShell.Shell
         // 7 gap from the divider, the 26px pill and its 2px right margin, with no slack, so the
         // pill's right edge lands 8px inside the card.
         private const double AccentStripWidth = 35;
-        private Border[] StripDots =>
+        private Controls.CutFace[] StripDots =>
             [AccentStripDot0, AccentStripDot1, AccentStripDot2, AccentStripDot3, AccentStripDot4, AccentStripDot5, AccentStripDot6, AccentStripDot7];
 
         // Each pill shows its accent the way a selection does: the palette's own SelectionBg
@@ -438,6 +438,7 @@ namespace KillerShell.Shell
             _stripHoverWired = true;
             foreach (var dot in StripDots)
             {
+                dot.Stands = true;
                 dot.RenderTransformOrigin = new Point(0.5, 0.5);
                 dot.RenderTransform = new ScaleTransform();
                 dot.MouseEnter += (_, _) => RingAccentStrip();
@@ -476,10 +477,6 @@ namespace KillerShell.Shell
                     scale.BeginAnimation(ScaleTransform.ScaleYProperty,
                         new DoubleAnimation(pop ? 1.03 : 1, Anim.Length(Anim.HoverMs)));
                 }
-                dot.Effect = pop
-                    ? new System.Windows.Media.Effects.DropShadowEffect
-                    { Color = Colors.Black, BlurRadius = 4, ShadowDepth = 1, Opacity = 0.25 }
-                    : null;
             }
         }
 

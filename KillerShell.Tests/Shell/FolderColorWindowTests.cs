@@ -74,6 +74,7 @@ public static class FolderColorScenario
                 var dots = dialog.FolderColorDots.Children.OfType<Button>().ToArray();
                 Assert.Equal((9, "Black"), (dots.Length, AutomationProperties.GetName(dots.Single(TaskbarSettingsScenario.IsOn))));
                 Assert.Null(App.GetSetting(FolderColors.Setting));   // opening it chooses nothing
+                Assert.All(dots.Where(dot => !TaskbarSettingsScenario.IsOn(dot)), dot => Assert.True(PieceEdges.Of(dot).Raised, $"{AutomationProperties.GetName(dot)}: {PieceEdges.Of(dot)}"));
                 void Samples(string color) => Assert.Equal(
                     new[] { "folder_icon", "documents_folder_icon", "pictures_folder_icon", "text_document_icon", "script_document_icon" }.Select(icon => color == "Black" ? icon : color.ToLowerInvariant() + "_" + icon),
                     dialog.FolderColorSamples.Children.OfType<Image>().Select(sample => Name(sample.Source)));
