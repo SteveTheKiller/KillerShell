@@ -243,7 +243,7 @@
                                                     AutomationProperties.Name="{Binding Text, ElementName=SearchScopeLabel}">
                                                 <Grid>
                                                     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                                    <TextBlock x:Name="SearchScopeIcon" Text="&#xE737;" FontFamily="Segoe MDL2 Assets" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                                                    <icons:Sign x:Name="SearchScopeIcon" Character="&#xE737;" Margin="0,0,7,0" VerticalAlignment="Center"/>
                                                     <TextBlock x:Name="SearchScopeLabel" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center"/>
                                                     <TextBlock Grid.Column="2" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="9" Margin="10,0,0,0" VerticalAlignment="Center"/>
                                                 </Grid>
@@ -288,8 +288,8 @@
                             <!-- Reads the highlighted row out; the keyboard itself never leaves the box. -->
                             <TextBlock x:Name="ToolSearchAnnouncer" Width="0" Height="0" Opacity="0" IsHitTestVisible="False"
                                        AutomationProperties.LiveSetting="Polite"/>
-                            <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
-                                        Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            <icons:Sign Character="&#xE721;" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource MutedTextBrush}"
+                                        Width="12" Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
                             <!-- The sunken Win98 field edge, the same four lines every text field draws. Nothing on any other theme. -->
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource InputBevelLightThickness}"/>
                             <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
@@ -794,7 +794,7 @@
                     <!-- "?" (a literal, in Consolas): the shortcuts card, F1. Sits directly above
                          the globe, which is where KillerNotes and KillerScan put it - the rail
                          order is family furniture, so it has to match. -->
-                    <Button Style="{StaticResource RailButton}" Content="?"
+                    <Button Style="{StaticResource RailButton}" Content="?" kfc:CutIcon.Named="help"
                             FontFamily="Consolas" FontSize="{DynamicResource RailTextGlyphSize}" Margin="0,0,0,10"
                             Click="Shortcuts_Click">
                         <!-- Str_Help_Shortcuts is also the card's heading, so F1 is appended here. -->
@@ -997,8 +997,7 @@
                                     <Button x:Name="FontsRowBtn" Click="FontsRow_Click"
                                             Style="{StaticResource MenuRowButton}" Margin="-8,0,2,0" Padding="{DynamicResource ThemeCommandRowPadding}">
                                         <StackPanel Orientation="Horizontal">
-                                            <a11y:Glyph Text="&#xE8D2;" FontFamily="Segoe MDL2 Assets" FontSize="12"
-                                                       Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                            <icons:Sign Character="&#xE8D2;" TextElement.FontSize="12" Margin="0,0,8,0" VerticalAlignment="Center"/>
                                             <TextBlock Text="{DynamicResource Str_Fonts_Row}" FontFamily="{DynamicResource MonoFont}"
                                                        FontSize="11.5" VerticalAlignment="Center"/>
                                         </StackPanel>
@@ -1653,7 +1652,7 @@
                                      opaque fill lives on the shadow border above. -->
                                 <Border Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
                                         Padding="14,12,14,4"
-                                        BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                        icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1">
                                     <StackPanel>
                                         <StackPanel Margin="0,0,0,10">
                                             <TextBlock Text="{DynamicResource Str_About_Version}" Foreground="{DynamicResource DimTextBrush}" FontFamily="{DynamicResource MonoFont}" FontSize="10"/>
@@ -1834,7 +1833,7 @@
                                 <Border IsHitTestVisible="False" CornerRadius="{DynamicResource ControlCornerRadius}"
                                         Opacity="{DynamicResource GrainOpacity}" Background="{DynamicResource GrainTileBrush}"/>
                                 <Border Background="Transparent" CornerRadius="{DynamicResource ControlCornerRadius}"
-                                        BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1">
+                                        icons:PaneEdge.Line="{DynamicResource PaneBorderBrush}" BorderThickness="1">
                                     <!-- Clipped to the pane's rounded inner edge (About.Extras.cs), so notes scrolling
                                          past the top and bottom stay inside the corners. -->
                                     <Grid x:Name="WhatsNewNotesClip" SizeChanged="WhatsNewNotesClip_SizeChanged">

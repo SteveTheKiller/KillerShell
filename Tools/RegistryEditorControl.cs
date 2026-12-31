@@ -1240,7 +1240,7 @@ namespace KillerShell.Tools
                     NewValue("Str_Menu_RegNewBinary", RegistryValueKind.Binary, "binary"),
                     NewValue("Str_Menu_RegNewDWord", RegistryValueKind.DWord, "dword"),
                     NewValue("Str_Menu_RegNewQWord", RegistryValueKind.QWord, "qword"),
-                ]),
+                ]) with { Icon = "document-numbers" },
                 KillerShell.Controls.CardMenus.Tile("rename", 0xE8AC, "Str_Menu_RegRename", "Str_Card_Rename", "F2", () => RenameKeyNode(node), !node.IsRoot),
                 KillerShell.Controls.CardMenus.Tile("copypath", 0xE8C8, "Str_Menu_RegCopyPath", "Str_Storage_CopyPath", "Ctrl+C",
                     () => CopyToClipboard(node.FullPath, "Str_RegEd_PathCopied")),

@@ -71,17 +71,17 @@ namespace KillerShell.Tools
             }
         }
 
-        private static (int Glyph, string Name) Look(PowerTime time) => time switch
+        private static (Controls.IconCode Glyph, string Name) Look(PowerTime time) => time switch
         {
             PowerTime.Screen => (0xE7F4, "Str_Pc_ScreenOff"),
             PowerTime.Sleep => (0xE708, "Str_Pc_SleepAfter"),
             PowerTime.Hibernate => (0xE74E, "Str_Pc_HibernateAfter"),
             PowerTime.PowerButton => (0xE7E8, "Str_Pc_PowerButton"),
             PowerTime.SleepButton => (0xE708, "Str_Pc_SleepButton"),
-            _ => (0xE7F8, "Str_Pc_Lid"),
+            _ => ((0xE7F8, "laptop"), "Str_Pc_Lid"),
         };
 
-        private PcRow RowFor(PowerRow row, int glyph, string name)
+        private PcRow RowFor(PowerRow row, Controls.IconCode glyph, string name)
         {
             var box = Box<uint>(row.Time + (row.OnBattery ? "OnBattery" : "PluggedIn"), value => Change(settings => settings.Set(row.Time, row.OnBattery, value)));
             var line = Set(glyph, name, box);

@@ -320,14 +320,16 @@ namespace KillerShell.Desktop
 
         // ── Pieces ──────────────────────────────────────────────────────────────────────────────
 
-        protected static TextBlock Symbol(int glyph, double size)
+        /// <param name="size">How large 98SE shows the code.</param>
+        /// <param name="iconSize">How large the Killer icon is.</param>
+        protected static CutIcon Symbol(Controls.IconCode glyph, double size, double iconSize = 20)
         {
-            var symbol = new TextBlock { Text = char.ConvertFromUtf32(glyph), FontSize = size };
+            var symbol = new TextBlock { Text = glyph.Text, FontSize = size };
             symbol.SetResourceReference(StyleProperty, "LauncherGlyph");
-            return symbol;
+            return new CutIcon { Size = iconSize, Icon = glyph.Name, Child = symbol, HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         }
 
-        protected static Button TopButton(string id, int glyph, string key, Action<Button> run)
+        protected static Button TopButton(string id, Controls.IconCode glyph, string key, Action<Button> run)
         {
             var button = new Button { Content = Symbol(glyph, 16), ToolTip = Text(key), Width = 36, Height = 32, Padding = new Thickness(0), Margin = new Thickness(Gap / 2, 0, 0, 0), VerticalContentAlignment = VerticalAlignment.Center };
             button.SetResourceReference(StyleProperty, "LauncherTile");

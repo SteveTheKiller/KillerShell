@@ -210,7 +210,7 @@ namespace KillerShell.Shell
             {
                 Controls.CardMenus.Tile("newdoc", 0xE7C3, "Str_Rail_NewDoc", null, null, NewDocument),
                 Controls.CardMenus.Tile("newdocadmin", 0xE7EF, "Str_Rail_NewDocAdmin", null, "Ctrl+F7", NewDocumentAdmin),
-                Controls.CardMenus.Tile("newfile", 0xE8A5, "Str_Rail_NewFileHere", null, null, NewFileHere, enabled: TargetFolder() != null),
+                Controls.CardMenus.Tile("newfile", 0xE8A5, "Str_Rail_NewFileHere", null, null, NewFileHere, enabled: TargetFolder() != null) with { Icon = "document-new" },
             }));
         }
 

@@ -264,7 +264,7 @@ namespace KillerShell.Desktop
             _pinsOnly = !_pinsOnly;
             button.Tag = _pinsOnly ? "on" : null;
             OpenSign.SetLook(button, _pinsOnly ? OpenSign.On : null);
-            ((TextBlock)button.Content).Text = char.ConvertFromUtf32(_pinsOnly ? 0xE840 : 0xE718);
+            ((TextBlock)((CutIcon)button.Content).Child).Text =char.ConvertFromUtf32(_pinsOnly ? 0xE840 : 0xE718);
             ShowRows();
             Box.Focus();
         }
@@ -344,7 +344,7 @@ namespace KillerShell.Desktop
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             CardTile Act(int glyph, string key, string keys, Action run) => new(char.ConvertFromUtf32(glyph), Text(key), keys, run);
             var paste = Act(_outOfReach ? 0xE8C8 : 0xE77F, _outOfReach ? "Str_Ctx_Copy" : "Str_Menu_Paste", "Enter", () => _ = Paste(entry, plain: false));
-            var plain = Act(0xE8E4, _outOfReach ? "Str_Clip_CopyPlain" : "Str_Clip_Plain", "Shift+Enter", () => _ = Paste(entry, plain: true));
+            var plain = Act(0xE8E4, _outOfReach ? "Str_Clip_CopyPlain" : "Str_Clip_Plain", "Shift+Enter", () => _ = Paste(entry, plain: true)) with { Icon = "text-short" };
             var pin = Act(entry.Pinned ? 0xE77A : 0xE718, entry.Pinned ? "Str_Clip_Unpin" : "Str_Clip_Pin", "Ctrl+P", () => TogglePin(entry));
             var delete = Act(0xE74D, "Str_Btn_Delete", "Del", () => { _history.Remove(entry.Id); ShowRows(); });
             // Three of them are one row.

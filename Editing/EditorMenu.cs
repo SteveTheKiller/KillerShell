@@ -67,7 +67,7 @@ namespace KillerShell.Editing
                 KillerShell.Controls.CardMenus.Tile("selectall", 0xE8B3, "Str_Ed_SelectAll", "Str_Card_SelectAll", "Ctrl+A", SelectAll),
                 KillerShell.Controls.CardMenus.Tile("find", 0xE721, "Str_Ed_Find", null, "Ctrl+F", () => Find.Open()),
                 KillerShell.Controls.CardMenus.Tile("goto", 0xE8FD, "Str_Ed_Goto", null, "Ctrl+G",
-                    () => MenuCommand?.Invoke(EditorMenuCommand.GoToLine)),
+                    () => MenuCommand?.Invoke(EditorMenuCommand.GoToLine)) with { Icon = "list-numbered" },
                 KillerShell.Controls.CardMenus.Tile("wrap", 0xE751, "Str_Ed_OptWrap", null, "Alt+Z",
                     () => MenuCommand?.Invoke(EditorMenuCommand.ToggleWrap), on: WordWrap),
                 KillerShell.Controls.CardMenus.Tile("settings", 0xE713, "Str_Ed_Settings", null, null,

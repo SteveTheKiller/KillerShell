@@ -31,7 +31,7 @@ namespace KillerShell.Tools
             _keep = Box<ClipKeep>("ClipboardKeep", keep => Change(store => store.KeepFor(keep)));
             _remote = SwitchRow("ClipboardRemote", "Str_Clip_Remote", on => Change(store => store.TakeRemote(on)));
             _winV = SwitchRow("ClipboardWinV", "Str_Clip_WinV", on => Change(store => store.TakeWinV(on)));
-            var howLong = Set(0xE81C, "Str_Clip_HowLong", _keep);
+            var howLong = Set((0xE81C, "history-settings"), "Str_Clip_HowLong", _keep);
             TextBlock remoteNote = Under("Str_Clip_RemoteNote"), winVNote = Under("Str_Clip_WinVNote");
             _gray = [_winV, winVNote, howLong.Glyph, howLong.Title, _remote, remoteNote];
             _more = Stack(_keys, _winV, winVNote, howLong, _remote, remoteNote, Buttons(Action("ClipboardClearAll", "Str_Clip_ClearAll", 0xE75C, () =>

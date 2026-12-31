@@ -222,16 +222,8 @@ namespace KillerShell.Tools
 
         /// <summary>A picture from the icon font. What it says is always there in words too, so a screen reader passes it by.</summary>
         /// <param name="brush">Null for the color of the text it stands in, as in a button.</param>
-        internal static TextBlock Icon(int glyph, double size = 16, string? brush = "TextBrush")
-        {
-            var icon = new KillerFamily.Accessibility.Glyph
-            {
-                Text = ((char)glyph).ToString(), FontFamily = new FontFamily("Segoe MDL2 Assets"), FontSize = size, Width = size + 2,
-                TextAlignment = TextAlignment.Center, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0),
-            };
-            if (brush != null) icon.SetResourceReference(TextBlock.ForegroundProperty, brush);
-            return icon;
-        }
+        internal static Controls.Sign Icon(Controls.IconCode glyph, double size = 16, string? brush = "TextBrush")
+            => new(glyph, size, brush) { Width = size + 2, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 8, 0) };
 
         /// <summary>Something to read that can be selected and copied, such as an address.</summary>
         protected static TextBox Value(string text)
@@ -321,9 +313,9 @@ namespace KillerShell.Tools
         /// <summary>A button with a glyph before its word, which a ring takes the place of while what was pressed is going on
         /// (<see cref="Busy"/>). A press in that time does nothing.</summary>
         /// <param name="main">What the page or card is there for, which is filled with the accent (<see cref="Fill"/>).</param>
-        protected static Button Action(string id, string key, int glyph, Action click, bool main = false)
+        protected static Button Action(string id, string key, Controls.IconCode glyph, Action click, bool main = false)
         {
-            var mark = new BusyGlyph(glyph, 12, null) { Margin = new Thickness(0, 0, 6, 0) };
+            var mark = new BusyGlyph(glyph, 12, null, takesRoom: true) { Margin = new Thickness(0, -3, 6, -3) };   // a Killer icon lies over the padding, so the button stays as high
             var word = new TextBlock { VerticalAlignment = VerticalAlignment.Center };
             word.SetResourceReference(TextBlock.TextProperty, key);
             var button = new Button
@@ -343,7 +335,7 @@ namespace KillerShell.Tools
 
         /// <summary>One for something that takes a moment: its ring turns, and the status line says to wait, until Windows is done.</summary>
         /// <param name="start">Starts it with <see cref="Run"/>, or returns false when it isn't wanted after all.</param>
-        protected Button Slow(string id, string key, int glyph, Func<bool> start, bool main = false)
+        protected Button Slow(string id, string key, Controls.IconCode glyph, Func<bool> start, bool main = false)
         {
             Button button = null!;
             button = Action(id, key, glyph, () =>
@@ -423,7 +415,7 @@ namespace KillerShell.Tools
         protected static Controls.FoldSection Section(string key, params UIElement[] rows) => new(key, Card(rows));
 
         /// <summary>The same for rows that belong to one thing, with that thing's glyph.</summary>
-        protected static Controls.FoldSection Section(int glyph, string key, params UIElement[] rows) => new(key, Card(rows), glyph);
+        protected static Controls.FoldSection Section(Controls.IconCode glyph, string key, params UIElement[] rows) => new(key, Card(rows), glyph);
 
         /// <summary>The title over a group, by a name someone gave it.</summary>
         protected static TextBlock TitleFor(string name)
@@ -438,7 +430,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>The first row of a group whose other rows belong to one thing, with that thing's name.</summary>
-        protected static PcRow Head(int glyph, string key, params UIElement[] end)
+        protected static PcRow Head(Controls.IconCode glyph, string key, params UIElement[] end)
         {
             var head = Named(new PcRow(glyph, "PrimaryBrush", end), key);
             head.Title.FontWeight = FontWeights.SemiBold;
@@ -446,7 +438,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>One line that says there is nothing here, or why, where a group would be.</summary>
-        protected static PcRow Line(int glyph, string key)
+        protected static PcRow Line(Controls.IconCode glyph, string key)
         {
             var line = Named(new PcRow(glyph, "MutedTextBrush"), key);
             line.Title.SetResourceReference(TextBlock.ForegroundProperty, "MutedTextBrush");
@@ -458,19 +450,19 @@ namespace KillerShell.Tools
         protected static PcRow PolicyLine() => Line(0xE72E, "Str_Pc_Policy");
 
         /// <summary>A setting's name with its control at the far end.</summary>
-        protected static PcRow Set(int glyph, string key, FrameworkElement control) => Named(PcRow.For(glyph, control), key);
+        protected static PcRow Set(Controls.IconCode glyph, string key, FrameworkElement control) => Named(PcRow.For(glyph, control), key);
 
         /// <summary>The same for something that has a name of its own, such as a program.</summary>
-        protected static PcRow SetFor(int glyph, string name, FrameworkElement control) => Called(PcRow.For(glyph, control), name);
+        protected static PcRow SetFor(Controls.IconCode glyph, string name, FrameworkElement control) => Called(PcRow.For(glyph, control), name);
 
         /// <summary>Something to read and copy, with its name.</summary>
-        protected static PcRow Fact(int glyph, string key, TextBox value) => Named(PcRow.Fact(glyph, value), key);
+        protected static PcRow Fact(Controls.IconCode glyph, string key, TextBox value) => Named(PcRow.Fact(glyph, value), key);
 
         /// <summary>The same for a name that is the same in every language, such as DNS.</summary>
-        protected static PcRow FactFor(int glyph, string name, TextBox value) => Called(PcRow.Fact(glyph, value), name);
+        protected static PcRow FactFor(Controls.IconCode glyph, string name, TextBox value) => Called(PcRow.Fact(glyph, value), name);
 
         /// <summary>A setting's name over its control, for choices too wide to stand beside it.</summary>
-        protected static PcRow Wide(int glyph, string key, FrameworkElement control)
+        protected static PcRow Wide(Controls.IconCode glyph, string key, FrameworkElement control)
         {
             control.HorizontalAlignment = HorizontalAlignment.Left;
             return Named(new PcRow(glyph).Below(control), key);
@@ -514,7 +506,7 @@ namespace KillerShell.Tools
         internal static Action<string> OpenWindows { get; set; } = page => ShellOpen.Open("ms-settings:" + page);
 
         /// <summary>A button to a page of Windows Settings.</summary>
-        protected static Button WindowsButton(string id, string key, int glyph, string page)
+        protected static Button WindowsButton(string id, string key, Controls.IconCode glyph, string page)
         {
             var button = Action(id, key, glyph, () => OpenWindows(page));
             // The word on it is what it opens, and this is where.

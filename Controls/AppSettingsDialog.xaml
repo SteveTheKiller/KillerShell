@@ -38,8 +38,8 @@
         <!-- A button with its glyph (TabGlyph) before the word: gray, or filled with the accent for a page's main one. -->
         <DataTemplate x:Key="GlyphAndWord">
             <StackPanel Orientation="Horizontal">
-                <a11y:Glyph Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=Button}}"
-                            FontFamily="Segoe MDL2 Assets" FontSize="12" FlowDirection="LeftToRight" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                <icons:Sign Character="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=Button}}"
+                            TextElement.FontSize="12" VerticalAlignment="Center" Margin="0,-3,6,-3"/>
                 <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
             </StackPanel>
         </DataTemplate>
@@ -51,18 +51,15 @@
             <Setter Property="MinWidth" Value="80"/>
             <Setter Property="ContentTemplate" Value="{StaticResource GlyphAndWord}"/>
         </Style>
-        <Style x:Key="SettingsIcon" TargetType="TextBlock">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-            <Setter Property="FontSize" Value="16"/>
+        <Style x:Key="SettingsIcon" TargetType="icons:Sign">
+            <Setter Property="TextElement.FontSize" Value="16"/>
             <Setter Property="Width" Value="18"/>
             <Setter Property="Margin" Value="0,0,8,0"/>
-            <Setter Property="FlowDirection" Value="LeftToRight"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}"/>
         </Style>
-        <!-- A drawn icon where such a glyph would be. A glyph has 18 px and 8 px beside it, and a drawing is 16 px wide. -->
+        <!-- A drawn icon where such a glyph would be, 16 px wide. -->
         <Style x:Key="SettingsDrawing" TargetType="kit:DrawnIconHolder">
-            <Setter Property="Margin" Value="0,0,10,0"/>
             <Setter Property="HorizontalAlignment" Value="Left"/>
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="TextElement.Foreground" Value="{DynamicResource TextBrush}"/>
@@ -93,8 +90,12 @@
                     <DataTemplate>
                         <DockPanel>
                             <Grid>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
-                                <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Drawing="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource AncestorType=CheckBox}}"
+                                            Icon="{Binding Path=(kit:CutIcon.Named), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                <kit:CutIcon Size="20" Width="18" Margin="0,0,8,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                             Icon="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}">
+                                    <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Drawing="{Binding Path=(icons:AppSettingsDialog.TabDrawing), RelativeSource={RelativeSource AncestorType=CheckBox}}"/>
+                                </kit:CutIcon>
                             </Grid>
                             <ContentPresenter Content="{Binding}" VerticalAlignment="Center"/>
                         </DockPanel>
@@ -120,8 +121,8 @@
                         <icons:CutFace x:Name="face" Background="{DynamicResource ChipFaceBrush}" BorderBrush="{DynamicResource PaneBorderBrush}" BorderThickness="1"
                                 CutFill="{DynamicResource QuietFaceBrush}" NoLine="True" CornerRadius="{DynamicResource ControlCornerRadius}" Padding="7,4">
                             <DockPanel>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Foreground="{TemplateBinding Foreground}" Margin="0,0,6,0"
-                                           Text="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" TextElement.Foreground="{TemplateBinding Foreground}" Margin="0,0,6,0"
+                                            Character="{Binding Path=(icons:AppSettingsDialog.TabGlyph), RelativeSource={RelativeSource TemplatedParent}}"/>
                                 <ContentPresenter VerticalAlignment="Center"/>
                             </DockPanel>
                         </icons:CutFace>
@@ -254,8 +255,8 @@
                                         </TextBox>
                                         <!-- Reads the highlighted row out; the keyboard itself never leaves the box. -->
                                         <TextBlock x:Name="FindSaid" Width="0" Height="0" Opacity="0" IsHitTestVisible="False" AutomationProperties.LiveSetting="Polite"/>
-                                        <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource MutedTextBrush}"
-                                                    Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                                        <icons:Sign Character="&#xE721;" TextElement.FontSize="12" TextElement.Foreground="{DynamicResource MutedTextBrush}"
+                                                    Width="12" Margin="0,0,8,0" HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
                                         <!-- The sunken Win98 field edge, the same four lines every text field draws. Nothing on any other theme. -->
                                         <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelDarkBrush}" BorderThickness="{DynamicResource InputBevelLightThickness}"/>
                                         <Border IsHitTestVisible="False" BorderBrush="{DynamicResource PaneBevelLightBrush}" BorderThickness="{DynamicResource InputBevelDarkThickness}"/>
@@ -317,7 +318,7 @@
                     <!-- The shadow of the page and its open tab, one around both. -->
                     <icons:PaneShade Grid.Row="1" Grid.Column="1" Margin="{Binding Margin, ElementName=SettingsPane}" Corners="{Binding CornerRadius, ElementName=SettingsPane}"/>
                     <picker:PickerBorder x:Name="SettingsPane" Grid.Row="1" Grid.Column="1" Background="{DynamicResource ContentPaneBrush}"
-                                         BorderBrush="{DynamicResource PaneEdgeBrush}">
+                                         icons:PaneEdge.Line="{DynamicResource PaneEdgeBrush}">
                     <picker:PickerBorder.Style>
                         <Style TargetType="picker:PickerBorder">
                             <Setter Property="Margin" Value="-1,0,0,0"/>
@@ -372,7 +373,7 @@
                         <!-- Filled by Shell/FolderColorPicker.cs. -->
                         <StackPanel x:Name="FolderColorRows" Margin="24,0,0,0">
                             <DockPanel MinHeight="26">
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE790;"/>
                                 <TextBlock Text="{DynamicResource Str_Settings_FolderColor}" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
                             <WrapPanel x:Name="FolderColorDots" Margin="26,0,0,0"/>
@@ -410,12 +411,12 @@
                         <StackPanel>
                             <!-- How it stands comes first. AssociationsCard.cs sets the mark and the words. -->
                             <DockPanel MinHeight="26" Margin="24,0,0,0">
-                                <a11y:Glyph x:Name="AssocMark" FontFamily="Segoe MDL2 Assets" FontSize="16" Width="26" VerticalAlignment="Center"/>
+                                <icons:Sign x:Name="AssocMark" Style="{StaticResource SettingsIcon}"/>
                                 <TextBlock x:Name="AssocStatus" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
                             <TextBlock Text="{DynamicResource Str_Assoc_Intro}" Style="{StaticResource SettingsText}"/>
                             <DockPanel MinHeight="26" Margin="24,0,0,0">
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8E3;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE8E3;" Icon="document"/>
                                 <TextBlock Text="{DynamicResource Str_Assoc_What}" Style="{StaticResource SettingsName}"/>
                             </DockPanel>
                             <!-- Filled with one block per extension (Shell/AssociationsCard.cs). -->
@@ -456,7 +457,7 @@
                             <CheckBox x:Name="DesktopBox" icons:AppSettingsDialog.TabGlyph="&#xE7F4;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Desk_Show}" TextWrapping="Wrap"/>
                             </CheckBox>
-                            <CheckBox x:Name="TaskbarAllWindows" icons:AppSettingsDialog.TabGlyph="&#xE7C4;" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
+                            <CheckBox x:Name="TaskbarAllWindows" icons:AppSettingsDialog.TabGlyph="&#xE7C4;" kit:CutIcon.Named="windows-open" Style="{StaticResource SettingsCheck}" Foreground="{DynamicResource TextBrush}">
                                 <TextBlock Text="{DynamicResource Str_Taskbar_AllWindows}" TextWrapping="Wrap"/>
                             </CheckBox>
                             <Border Style="{StaticResource SettingsRule}"/>
@@ -467,7 +468,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Style="{StaticResource SettingsControls}"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8A9;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE8A9;"/>
                                 <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_MenuPlace}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarMenuPlace" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_MenuPlace}"/>
@@ -494,10 +495,10 @@
                                     <RowDefinition Height="6"/>
                                     <RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8AB;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE8AB;"/>
                                 <TextBlock Grid.Column="1" Text="Alt+Tab" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarAltTab" Grid.Column="2" FontFamily="{DynamicResource UiFont}" AutomationProperties.Name="Alt+Tab"/>
-                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xECA5;"/>
+                                <icons:Sign Grid.Row="2" Style="{StaticResource SettingsIcon}" Character="&#xECA5;"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="Win+Tab" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarWinTab" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}" AutomationProperties.Name="Win+Tab"/>
                             </Grid>
@@ -526,7 +527,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Style="{StaticResource SettingsControls}"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE8FF;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE8FF;"/>
                                 <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_PreviewSize}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarPreviews" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_PreviewSize}"/>
@@ -543,7 +544,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Style="{StaticResource SettingsControls}"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE771;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE771;"/>
                                 <TextBlock Grid.Column="1" Text="{DynamicResource Str_Settings_Theme}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarTheme" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Settings_Theme}"/>
@@ -563,7 +564,7 @@
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Style="{StaticResource SettingsControls}"/>
                                 </Grid.ColumnDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE7F4;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE7F4;"/>
                                 <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_WhichMonitor}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarWhich" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_WhichMonitor}"/>
@@ -575,7 +576,7 @@
                                     <ColumnDefinition Style="{StaticResource SettingsControls}"/>
                                 </Grid.ColumnDefinitions>
                                 <Grid.RowDefinitions><RowDefinition Height="Auto" MinHeight="26"/><RowDefinition Height="6"/><RowDefinition Height="Auto"/><RowDefinition Height="6"/><RowDefinition Height="Auto"/><RowDefinition Height="6"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
-                                <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE740;"/>
+                                <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE740;" Icon="resize"/>
                                 <TextBlock Grid.Column="1" Text="{DynamicResource Str_Taskbar_Size}" Style="{StaticResource SettingsName}"/>
                                 <DockPanel Grid.Column="2">
                                     <TextBlock x:Name="TaskbarSizeValue" DockPanel.Dock="Right" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"
@@ -583,15 +584,17 @@
                                     <Slider x:Name="TaskbarSize" Style="{StaticResource ThinSlider}" IsSnapToTickEnabled="True" VerticalAlignment="Center"
                                             AutomationProperties.Name="{DynamicResource Str_Taskbar_Size}"/>
                                 </DockPanel>
-                                <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Grid.Row="2" Drawing="MoveArrows"/>
+                                <kit:CutIcon Grid.Row="2" Size="20" Width="18" Margin="0,0,8,0" HorizontalAlignment="Left" VerticalAlignment="Center" Icon="move">
+                                    <kit:DrawnIconHolder Style="{StaticResource SettingsDrawing}" Drawing="MoveArrows"/>
+                                </kit:CutIcon>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Edge}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarEdge" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Edge}"/>
-                                <TextBlock Grid.Row="4" Style="{StaticResource SettingsIcon}" Text="&#xE90E;"/>
+                                <icons:Sign Grid.Row="4" Style="{StaticResource SettingsIcon}" Character="&#xE90E;"/>
                                 <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Style}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarDock" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_Style}"/>
-                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE8AB;"/>
+                                <icons:Sign Grid.Row="6" Style="{StaticResource SettingsIcon}" Character="&#xE8AB;"/>
                                 <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_Order}" Style="{StaticResource SettingsName}"/>
                                 <StackPanel Grid.Row="6" Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
                                     <Button x:Name="TaskbarPartBack" Style="{StaticResource SurfaceButton}" ToolTip="{DynamicResource Str_Taskbar_MoveBack}" Margin="0,0,4,4"
@@ -630,27 +633,27 @@
                                     <RowDefinition Height="6"/><RowDefinition Height="Auto"/><RowDefinition Height="6"/><RowDefinition Height="Auto"/>
                                     <RowDefinition Height="6"/><RowDefinition Height="Auto"/>
                                 </Grid.RowDefinitions>
-                                <TextBlock Grid.Row="0" Style="{StaticResource SettingsIcon}" Text="&#xE787;"/>
+                                <icons:Sign Grid.Row="0" Style="{StaticResource SettingsIcon}" Character="&#xE787;"/>
                                 <TextBlock Grid.Row="0" Grid.Column="1" Text="{DynamicResource Str_Pc_DateFormat}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarDate" Grid.Row="0" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Pc_DateFormat}"/>
-                                <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE823;"/>
+                                <icons:Sign Grid.Row="2" Style="{StaticResource SettingsIcon}" Character="&#xE823;"/>
                                 <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Pc_TimeFormat}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarTime" Grid.Row="2" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Pc_TimeFormat}"/>
-                                <TextBlock Grid.Row="4" Style="{StaticResource SettingsIcon}" Text="&#xE916;"/>
+                                <icons:Sign Grid.Row="4" Style="{StaticResource SettingsIcon}" Character="&#xE916;"/>
                                 <TextBlock Grid.Row="4" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockStyle}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarClockStyle" Grid.Row="4" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockStyle}"/>
-                                <TextBlock Grid.Row="6" Style="{StaticResource SettingsIcon}" Text="&#xE740;"/>
+                                <icons:Sign Grid.Row="6" Style="{StaticResource SettingsIcon}" Character="&#xE740;" Icon="resize"/>
                                 <TextBlock Grid.Row="6" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockSize}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarClockSize" Grid.Row="6" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockSize}"/>
-                                <TextBlock Grid.Row="8" Style="{StaticResource SettingsIcon}" Text="&#xE8D2;"/>
+                                <icons:Sign Grid.Row="8" Style="{StaticResource SettingsIcon}" Character="&#xE8D2;"/>
                                 <TextBlock Grid.Row="8" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockFont}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarClockFont" Grid.Row="8" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockFont}"/>
-                                <TextBlock Grid.Row="10" Style="{StaticResource SettingsIcon}" Text="&#xE790;"/>
+                                <icons:Sign Grid.Row="10" Style="{StaticResource SettingsIcon}" Character="&#xE790;"/>
                                 <TextBlock Grid.Row="10" Grid.Column="1" Text="{DynamicResource Str_Taskbar_ClockColor}" Style="{StaticResource SettingsName}"/>
                                 <ComboBox x:Name="TaskbarClockColor" Grid.Row="10" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                           AutomationProperties.Name="{DynamicResource Str_Taskbar_ClockColor}"/>
@@ -677,11 +680,11 @@
                                 <ColumnDefinition Style="{StaticResource SettingsControls}" Width="1.4*"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="6"/><RowDefinition Height="Auto" MinHeight="26"/></Grid.RowDefinitions>
-                            <TextBlock Style="{StaticResource SettingsIcon}" Text="&#xE768;"/>
+                            <icons:Sign Style="{StaticResource SettingsIcon}" Character="&#xE768;"/>
                             <TextBlock Grid.Column="1" Text="{DynamicResource Str_Motion_Style}" Style="{StaticResource SettingsName}"/>
                             <ComboBox x:Name="MotionLevel" Grid.Column="2" FontFamily="{DynamicResource UiFont}"
                                       AutomationProperties.Name="{DynamicResource Str_Motion_Style}"/>
-                            <TextBlock Grid.Row="2" Style="{StaticResource SettingsIcon}" Text="&#xE916;"/>
+                            <icons:Sign Grid.Row="2" Style="{StaticResource SettingsIcon}" Character="&#xE916;"/>
                             <TextBlock Grid.Row="2" Grid.Column="1" Text="{DynamicResource Str_Motion_Speed}" Style="{StaticResource SettingsName}"/>
                             <DockPanel Grid.Row="2" Grid.Column="2">
                                 <TextBlock x:Name="MotionSpeedValue" DockPanel.Dock="Right" Foreground="{DynamicResource MutedTextBrush}" VerticalAlignment="Center"

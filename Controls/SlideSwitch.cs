@@ -80,7 +80,7 @@ namespace KillerShell.Controls
             if (_dressed != cut)
             {
                 _dressed = cut;
-                this.SetResourceReference(BackgroundProperty, cut ? "TextFieldBrush" : "MenuHoverBrush");
+                this.SetResourceReference(BackgroundProperty, cut ? "PaneBrush" : "MenuHoverBrush");
                 this.SetResourceReference(BorderBrushProperty, "InputBorderBrush");
                 this.SetResourceReference(CornerRadiusProperty, "ControlCornerRadius");
                 BorderThickness = new Thickness(cut ? 1 : 0);
@@ -229,6 +229,9 @@ namespace KillerShell.Controls
 
         // ---- drawing -------------------------------------------------------------------------------------------------
 
+        // The track has a card's color and film grain, and the piece on it is clean like a button.
+        private protected override bool AlwaysGrained => true;
+
         protected override void OnRender(DrawingContext dc)
         {
             if (!IsCut || RenderSize.Width <= 0) { base.OnRender(dc); return; }
@@ -237,8 +240,8 @@ namespace KillerShell.Controls
             {
                 Geometry shape = CutTab.Shape(piece);
                 dc.DrawGeometry(fill, null, shape);
-                Grained(dc, shape, fill);
-                if (CanBeClicked) CutTab.DrawEdges(dc, this, piece, fill);
+                if (!CanBeClicked) Grained(dc, shape, fill);
+                else CutTab.DrawEdges(dc, this, piece, fill);
             }
         }
     }

@@ -61,7 +61,7 @@ namespace KillerShell.Tools
                 _chosen = screen;
                 Change(settings => settings.Move(screen, x, y));
             });
-            _layoutRow = Set(0xE7C4, "Str_Pc_Layout", _layouts);
+            _layoutRow = Set((0xE7C4, "screens-all"), "Str_Pc_Layout", _layouts);
             _screenRow = Set(0xE7F4, "Str_Taskbar_WhichMonitor", _screens);
             _rateRow = Set(0xE72C, "Str_Pc_RefreshRate", _rates);
             _mainRow = Buttons(Action("MakeMain", "Str_Pc_MakeMain", 0xE734, () =>
@@ -73,7 +73,7 @@ namespace KillerShell.Tools
 
             _mapHint.Margin = new Thickness(1, 0, 0, 4);
             _together = Card(_map, _mapHint, _layoutRow);
-            _settingRows = Stack(_together, Card(_screenRow, Set(0xE740, "Str_Pc_Resolution", _sizes), _rateRow, Set(0xE7AD, "Str_Pc_Orientation", _turns), _mainRow));
+            _settingRows = Stack(_together, Card(_screenRow, Set((0xE740, "resize"), "Str_Pc_Resolution", _sizes), _rateRow, Set(0xE7AD, "Str_Pc_Orientation", _turns), _mainRow));
 
             AutomationProperties.SetLiveSetting(_question.Title, AutomationLiveSetting.Polite);
             _goBack = Action("UndoDisplay", "Str_Pc_GoBack", 0xE7A7, () => Finish(keep: false));

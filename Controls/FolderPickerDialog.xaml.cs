@@ -506,6 +506,10 @@ namespace KillerShell
     public sealed class PickerPlace(string glyph, string label, string path, bool pinned = false)
     {
         public string Glyph { get; } = glyph;
+
+        /// <summary>The Killer icon, where that code means something else.</summary>
+        public string? GlyphName => Glyph switch { "\uE8A5" => "document", "\uE91B" => "pictures", _ => null };
+
         public string Label { get; } = label;
         public string Path  { get; } = path;
 

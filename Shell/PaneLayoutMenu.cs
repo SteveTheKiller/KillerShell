@@ -21,11 +21,11 @@ namespace KillerShell.Shell
             menu.Items.Add(Controls.CardMenus.Tiles(menu, new[]
             {
                 Controls.CardMenus.Tile("detailsbottom", 0xE74B, "Str_Layout_DetailsBottom", null, null,
-                    () => SetDetailsPanePosition(pane, 1), on: pane.DetailsPaneOpen && !pane.DetailsPaneOnRight),
+                    () => SetDetailsPanePosition(pane, 1), on: pane.DetailsPaneOpen && !pane.DetailsPaneOnRight) with { Icon = "pane-bottom" },
                 Controls.CardMenus.Tile("detailsright", 0xE72A, "Str_Layout_DetailsRight", null, null,
-                    () => SetDetailsPanePosition(pane, 2), on: pane.DetailsPaneOpen && pane.DetailsPaneOnRight),
+                    () => SetDetailsPanePosition(pane, 2), on: pane.DetailsPaneOpen && pane.DetailsPaneOnRight) with { Icon = "pane-right" },
                 Controls.CardMenus.Tile("detailsoff", 0xE711, "Str_Layout_DetailsOff", null, null,
-                    () => SetDetailsPanePosition(pane, 0), on: !pane.DetailsPaneOpen),
+                    () => SetDetailsPanePosition(pane, 0), on: !pane.DetailsPaneOpen) with { Icon = "pane-none" },
             }));
         }
 
@@ -33,6 +33,7 @@ namespace KillerShell.Shell
         {
             pane.DetailsPaneGlyph.Data = Geometry.Parse(!pane.DetailsPaneOpen ? DetailsOffIcon
                 : pane.DetailsPaneOnRight ? DetailsRightIcon : DetailsBottomIcon);
+            KillerFamily.Controls.CutIcon.SetNamed(pane.DetailsPaneBtn, !pane.DetailsPaneOpen ? "pane-none" : pane.DetailsPaneOnRight ? "pane-right" : "pane-bottom");
             pane.DetailsPaneBtn.SetResourceReference(FrameworkElement.ToolTipProperty,
                 !pane.DetailsPaneOpen ? "Str_TT_DetailsBottom" : pane.DetailsPaneOnRight ? "Str_TT_DetailsOff" : "Str_TT_DetailsRight");
         }    }

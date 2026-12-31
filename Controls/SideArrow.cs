@@ -24,9 +24,24 @@ namespace KillerShell.Controls
         public static string? GetGlyph(DependencyObject element) => (string?)element.GetValue(GlyphProperty);
         public static void SetGlyph(DependencyObject element, string? value) => element.SetValue(GlyphProperty, value);
 
+        /// <summary>The Killer icon "arrow-left" or "arrow-right" as it looks left to right, for the CutIcon in a button's template.
+        /// 98SE's own drawing turns around with the page and needs nothing.</summary>
+        public static readonly DependencyProperty IconProperty = DependencyProperty.RegisterAttached(
+            "Icon", typeof(string), typeof(SideArrow), new PropertyMetadata(null, (element, e) =>
+                BindingOperations.SetBinding(element, KillerFamily.Controls.CutIcon.NamedProperty, new Binding(nameof(FrameworkElement.FlowDirection))
+                {
+                    RelativeSource = RelativeSource.Self,
+                    Converter = Facing.Instance,
+                    ConverterParameter = e.NewValue,
+                })));
+
+        public static string? GetIcon(DependencyObject element) => (string?)element.GetValue(IconProperty);
+        public static void SetIcon(DependencyObject element, string? value) => element.SetValue(IconProperty, value);
+
         internal static string For(string glyph, FlowDirection flow)
         {
-            if (flow != FlowDirection.RightToLeft || glyph.Length != 1) return glyph;
+            if (flow != FlowDirection.RightToLeft) return glyph;
+            if (glyph.Length != 1) return glyph switch { "arrow-left" => "arrow-right", "arrow-right" => "arrow-left", _ => glyph };
             return glyph[0] switch
             {
                 ChevronLeft => ChevronRight.ToString(),

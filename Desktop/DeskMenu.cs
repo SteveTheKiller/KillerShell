@@ -70,7 +70,7 @@ namespace KillerShell.Desktop
             card.Items.Add(CardMenus.Tiles(card,
             [
                 CardMenus.Flyout("sort", ((char)0xE8CB).ToString(), Text("Str_FD_Sort"), null, sorts),
-                CardMenus.Flyout("iconsize", ((char)0xE799).ToString(), Text("Str_Desk_IconSize"), null, sizes),
+                CardMenus.Flyout("iconsize", ((char)0xE799).ToString(), Text("Str_Desk_IconSize"), null, sizes) with { Icon = "resize" },
                 Act("paste", 0xE77F, "Str_Menu_Paste", "Str_Card_Paste", "Ctrl+V", () => DeskCommands.Paste(desk, spot), FileClipboard.HasFiles()),
                 Act("newfolder", 0xE8F4, "Str_Menu_NewFolder", null, "Ctrl+Shift+N", () => DeskCommands.NewFolder(desk, spot)),
                 MainWindow.NewTile(type => After(desk, () => DeskCommands.NewFile(desk, type, spot))(), After(desk, () => DeskCommands.NewShortcut(desk, spot))),   // NewMenu.cs

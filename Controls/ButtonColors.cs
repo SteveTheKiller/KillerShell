@@ -41,6 +41,7 @@ internal static class InkTheme
         SecondaryButton.Finish(theme);
         DangerButton.Finish(theme);
         CutButtons.Finish(theme, classic);
+        CutButtons.IconRoom(theme, classic);
         // A gray button that Enter presses has the focus frame, except where a Windows 98 default button has its black one.
         theme["DefaultFrameVisibility"] = theme["UseDialogCaption"] is true ? Visibility.Collapsed : Visibility.Visible;
     }
@@ -197,6 +198,16 @@ internal static class CutButtons
     // What a button can stand on. The red and the accent ones bring their own fill.
     private static readonly string[] Surfaces =
         { "BackgroundBrush", "TitleBarBrush", "FooterBackgroundBrush", "SurfaceBrush", "PaneBrush", "ContentPaneBrush", "MenuBackgroundBrush" };
+
+    /// <summary>The room the Killer icons (CutIcon.cs) need in the kit's own places. 98SE keeps the sizes for its smaller ones.</summary>
+    internal static void IconRoom(ResourceDictionary theme, bool classic)
+    {
+        theme["MenuIconColumn"] = new GridLength(classic ? 16 : 28);   // 20, and the gap up to the words
+        theme["MenuCheckMargin"] = new Thickness(classic ? 0 : 4.5, 0, 0, 0);   // in the middle under the icons
+        theme["SmallGlyphButtonSize"] = classic ? 20.0 : 26.0;
+        theme["ViewButtonHeight"] = classic ? 24.0 : 26.0;
+        theme["PickerButtonHeight"] = classic ? 22.0 : 26.0;
+    }
 
     /// <summary>Run on a theme once all of its buttons are in place.</summary>
     internal static void Finish(ResourceDictionary theme, bool classic)

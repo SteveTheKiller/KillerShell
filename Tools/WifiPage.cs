@@ -93,7 +93,7 @@ namespace KillerShell.Tools
         private FrameworkElement RowFor(WifiNetwork network)
         {
             var buttons = new List<Button>();
-            if (network.Connected) buttons.Add(Slow("Leave:" + network.Name, "Str_Pc_Disconnect", 0xE711, () => Start(store => store.Leave())));
+            if (network.Connected) buttons.Add(Slow("Leave:" + network.Name, "Str_Pc_Disconnect", (0xE711, "disconnect"), () => Start(store => store.Leave())));
             else if (network.CanJoin) buttons.Add(Slow("Join:" + network.Name, "Str_Pc_Connect", 0xE71B, () =>
             {
                 if (network.Known || !network.Secured) return Start(store => store.Join(network, null));

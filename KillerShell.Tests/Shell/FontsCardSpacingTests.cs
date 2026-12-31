@@ -54,13 +54,19 @@ public static class FontsCardSpacingScenario
                 r.Offset(-inL, -inT);
                 return r;
             }
+            // Without the room around them for the marker stroke of a heading.
+            Rect Words(TextBlock t)
+            {
+                var r = At(t);
+                return new Rect(r.Left + t.Padding.Left, r.Top + t.Padding.Top, r.Width - t.Padding.Left - t.Padding.Right, r.Height - t.Padding.Top - t.Padding.Bottom);
+            }
             var app = At((FrameworkElement)window.FindName("FontAppCombo"));
             var term = At((FrameworkElement)window.FindName("FontTermCombo"));
             var termSlider = At((FrameworkElement)window.FindName("FontTermSize"));
             var termLabel = At((FrameworkElement)window.FindName("FontTermSizeLabel"));
             var editorSlider = At((FrameworkElement)window.FindName("FontEditorSize"));
             var heading = MenuBarTabBlendScenario.Descendants<TextBlock>(card)
-                .Where(t => t.IsVisible && t.FontSize >= 18).Select(t => At(t)).OrderBy(r => r.Top).First();
+                .Where(t => t.IsVisible && t.FontSize >= 18).Select(Words).OrderBy(r => r.Top).First();
             var hint = MenuBarTabBlendScenario.Descendants<TextBlock>(card)
                 .Where(t => t.IsVisible && t.TextWrapping == TextWrapping.Wrap && t.FontSize < 11).Select(t => At(t)).OrderBy(r => r.Bottom).Last();
 

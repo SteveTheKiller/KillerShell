@@ -40,7 +40,7 @@ namespace KillerShell.Tools
             _withMouse = SwitchRow("TouchpadWithMouse", "Str_Pc_PadWithMouse", on => Pad(pad => pad with { WithMouse = on }));
 
             _padCard = Section("Str_Pc_Touchpad", Set(0xE815, "Str_Pc_PointerSpeed", _padSpeed), _tap, _twoFinger, _natural, _withMouse);
-            Children.Add(Stack(Section("Str_Pc_Mouse", Set(0xE8B0, "Str_Pc_PointerSpeed", _speed), Set(0xE8CB, "Str_Pc_ScrollLines", _lines), _swap), _padCard));
+            Children.Add(Stack(Section("Str_Pc_Mouse", Set(0xE8B0, "Str_Pc_PointerSpeed", _speed), Set((0xE8CB, "scroll"), "Str_Pc_ScrollLines", _lines), _swap), _padCard));
         }
 
         internal override string Id => "mouse";
@@ -82,7 +82,7 @@ namespace KillerShell.Tools
             _rate = Scale("RepeatRate", 0, 31, value => Change(store => store.SetRepeatRate(value)));
             _layout = Box<string>("KeyboardLayout", id => Change(store => store.SetDefaultLayout(id)));
             _layoutRow = Set(0xE765, "Str_Pc_KeyboardLayout", _layout);
-            Children.Add(Card(Set(0xE916, "Str_Pc_RepeatDelay", _delay), Set(0xEC4A, "Str_Pc_RepeatRate", _rate), _layoutRow,
+            Children.Add(Card(Set(0xE916, "Str_Pc_RepeatDelay", _delay), Set((0xEC4A, "repeat"), "Str_Pc_RepeatRate", _rate), _layoutRow,
                 Buttons(WindowsButton("LanguageSettings", "Str_Pc_Languages", 0xE774, "regionlanguage"))));
         }
 

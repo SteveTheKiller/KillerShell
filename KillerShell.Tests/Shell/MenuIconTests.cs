@@ -105,7 +105,8 @@ public static class MenuIconScenario
         found.Add("storage bytype drawing " + Drawn(CardMenus.TileButton(map, "bytype")));
 
         var toggle = (Border)storage.GetType().GetField("_colorTypeBtn", Hidden)!.GetValue(storage)!;
-        found.Add("storage color button " + (toggle.Child is DrawnIcon icon ? Drawing(icon) : "a glyph"));
+        var mark = (DrawnIcon)((CutIcon)toggle.Child).Child;   // 98SE's, inside the Killer icon
+        found.Add("storage color button " + Drawing(mark));
         var strip = new Border { Child = storage, Width = 760, Height = 300 };
         strip.SetResourceReference(Border.BackgroundProperty, "ContentPaneBrush");
         foreach (bool byFolder in new[] { false, true })
@@ -114,13 +115,11 @@ public static class MenuIconScenario
             strip.Measure(new Size(760, 300));
             strip.Arrange(new Rect(0, 0, 760, 300));
             strip.UpdateLayout();
-            var color = toggle.Child is DrawnIcon drawn ? drawn.BorderBrush : ((TextBlock)toggle.Child).Foreground;
-            found.Add($"storage color button, {(byFolder ? "off" : "on")}: " + (ReferenceEquals(color, storage.FindResource(byFolder ? "TextBrush" : "SelectionFg")) ? "its color" : "another color"));
+            found.Add($"storage color button, {(byFolder ? "off" : "on")}: " + (ReferenceEquals(mark.BorderBrush, storage.FindResource(byFolder ? "TextBrush" : "SelectionFg")) ? "its color" : "another color"));
             Views.Save(strip, "storage-bar-" + (byFolder ? "folder" : "type"));
         }
         toggle.RaiseEvent(new System.Windows.Input.MouseEventArgs(System.Windows.Input.Mouse.PrimaryDevice, 0) { RoutedEvent = System.Windows.Input.Mouse.MouseEnterEvent });
-        var under = toggle.Child is DrawnIcon pointed ? pointed.BorderBrush : ((TextBlock)toggle.Child).Foreground;
-        found.Add("storage color button, pointer: " + (ReferenceEquals(under, storage.FindResource("PrimaryBrush")) ? "its color" : "another color"));
+        found.Add("storage color button, pointer: " + (ReferenceEquals(mark.BorderBrush, storage.FindResource("PrimaryBrush")) ? "its color" : "another color"));
         storage.Shutdown();
 
         var numbers = CardMenus.TileButton(it.Window.EditorGearCard(), "linenumbers");
@@ -182,7 +181,7 @@ public static class MenuIconScenario
         bars.Close();
 
         var start = (IReadOnlyList<LauncherTool>)typeof(Launcher).GetMethod("Tools", Hidden)!.Invoke(null, null)!;
-        Is("start pcsettings", ((char)start.Single(tool => tool.Id == "pcsettings").Glyph).ToString());
+        Is("start pcsettings", start.Single(tool => tool.Id == "pcsettings").Glyph.Text);
         var menu = new MenuConnectionsScenario.Menu(center: false);
         menu.Find("pc settings");
         menu.Lay();
@@ -238,8 +237,8 @@ public static class MenuIconScenario
         startup.Settle(600);
         Is("startup none", MenuBarTabBlendScenario.Descendants<TextBlock>(startup.Parts<PcRow>().First(row => row.Title.Text == MainWindow.LocStatic("Str_About_None")).Glyph).First().Text);
         found.Add("startup page " + startup.Page.Glyph.ToString("X4"));
-        found.Add("startup sidebar " + SettingsMap.Groups.SelectMany(group => group.Entries).Single(entry => entry.Parts.Contains("startup")).Glyph.ToString("X4"));
-        found.Add("startup search " + SettingsMap.Parts.Single(part => part.Id == "startup").Glyph.ToString("X4"));
+        found.Add("startup sidebar " + SettingsMap.Groups.SelectMany(group => group.Entries).Single(entry => entry.Parts.Contains("startup")).Glyph.Code.ToString("X4"));
+        found.Add("startup search " + SettingsMap.Parts.Single(part => part.Id == "startup").Glyph.Code.ToString("X4"));
         startup.Save("startup");
         startup.Close();
 
@@ -268,9 +267,10 @@ public static class MenuIconScenario
         ], found);   // one list, so a failure names every place that is off
     }
 
-    /// <summary>The drawn icon in the same line as a setting, and whether it has the color of the setting's words.</summary>
+    /// <summary>98SE's drawn icon in the same line as a setting, and whether it has the color of the setting's words. Behind a Killer icon it has no place of its own.</summary>
     private static string Beside(FrameworkElement part, FrameworkElement within)
-        => string.Join(" ", MenuBarTabBlendScenario.Descendants<DrawnIcon>(within).Where(mark => Math.Abs(Middle(mark, within) - Middle(part, within)) < 6)
+        => string.Join(" ", MenuBarTabBlendScenario.Descendants<CutIcon>(within).Where(icon => Math.Abs(Middle(icon, within) - Middle(part, within)) < 6)
+            .SelectMany(icon => MenuBarTabBlendScenario.Descendants<DrawnIcon>(icon))
             .Select(mark => Drawing(mark) + (ReferenceEquals(mark.BorderBrush, mark.FindResource("TextBrush")) ? "" : " in another color")).DefaultIfEmpty("none"));
 
     private static double Middle(FrameworkElement part, FrameworkElement within) => part.TransformToAncestor(within).Transform(new Point(0, part.ActualHeight / 2)).Y;

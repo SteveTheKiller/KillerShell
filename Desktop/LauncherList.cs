@@ -38,7 +38,7 @@ namespace KillerShell.Desktop
     }
 
     /// <summary>One of KillerShell's own tools, and what opens a window with it.</summary>
-    internal sealed record LauncherTool(string Id, string Name, string English, string Keywords, int Glyph, string Arguments);
+    internal sealed record LauncherTool(string Id, string Name, string English, string Keywords, Controls.IconCode Glyph, string Arguments);
 
     /// <summary>A row of the list: an app, a tool, a file, or a heading with none of them.</summary>
     internal sealed record LauncherRow(string Name, InstalledApp? App = null, LauncherTool? Tool = null)

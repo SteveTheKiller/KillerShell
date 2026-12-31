@@ -26,7 +26,8 @@ namespace KillerShell.Tools
         // How narrow and how wide a tile gets, and how narrow a field of the form and a source of the import.
         private const double TileLeast = 250, TileMost = 470, FieldLeast = 420, SourceLeast = 350;
         private const double Side = 8, Foot = 4, Half = 2;   // around the page, under it, and half of what is between two tiles
-        private const int DesktopGlyph = 0xE8AF, SshGlyph = 0xE756, FileGlyph = 0xE8A5, ImportGlyph = 0xE8B5;
+        private const int DesktopGlyph = 0xE8AF, SshGlyph = 0xE756, ImportGlyph = 0xE8B5;
+        private static readonly Controls.IconCode FileGlyph = (0xE8A5, "document");
 
         private readonly RemoteConnections _connections;
         private readonly TextBox _search = Field("ConnectionSearch");
@@ -554,7 +555,7 @@ namespace KillerShell.Tools
 
         /// <summary>One place to import from.</summary>
         /// <param name="look">Null when nothing was picked.</param>
-        private PcRow Source(int glyph, string id, string key, int sign, Func<RemoteFound?> look)
+        private PcRow Source(Controls.IconCode glyph, string id, string key, int sign, Func<RemoteFound?> look)
         {
             var ask = _asking[id] = Action(id, key, sign, () => { if (look() is { } found) Offer(id, found); });
             return new PcRow(glyph, "TextBrush", ask);

@@ -41,8 +41,8 @@ namespace KillerShell.Tools
             AutomationProperties.SetAutomationId(_status.Title, "UpdateStatus");
             AutomationProperties.SetLiveSetting(_status.Title, AutomationLiveSetting.Polite);
             _policy = Named(new PcRow(0xE72E, "MutedTextBrush"), "Str_Pc_Policy");
-            _restartCard = Card(Named(new PcRow(0xE777, "PrimaryBrush",
-                Action("RestartForUpdates", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); }, main: true)), "Str_Pc_RestartNeeded"));
+            _restartCard = Card(Named(new PcRow((0xE777, "restart"), "PrimaryBrush",
+                Action("RestartForUpdates", "Str_Launcher_Restart", (0xE777, "restart"), () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); }, main: true)), "Str_Pc_RestartNeeded"));
 
             _all = Action("InstallAll", "Str_Pc_InstallAll", 0xE896, () => Install([.. (_found ?? []).Where(update => !update.Optional).Select(update => update.Id)], _all!));
             _wantedPart = Section("Str_Pc_Available", _all, _wanted);
@@ -160,7 +160,7 @@ namespace KillerShell.Tools
                 : waiting > 0 ? (0xE896, "PrimaryBrush", string.Format(Loc("Str_Pc_ReadyToInstall"), waiting))
                 : _restart ? (0xE777, "PrimaryBrush", Loc("Str_Pc_RestartWaits"))
                 : _found != null ? (0xE73E, "OkBrush", Loc("Str_Pc_UpToDate")) : (0xE895, "MutedTextBrush", "");
-            _status.Glyph.Show(glyph, brush);
+            _status.Glyph.Show(glyph == 0xE777 ? (glyph, "restart") : glyph, brush);
             if (_status.Title.Text != say)
             {
                 _status.Title.Text = say;

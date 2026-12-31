@@ -463,7 +463,7 @@ namespace KillerShell.Shell
                 else
                     p.Resources.Remove("SortButtonBrush");
 
-                p.ResultsPane.SetResourceReference(Border.BorderBrushProperty,
+                p.ResultsPane.SetResourceReference(Controls.PaneEdge.LineProperty,
                     lit && !retro ? "TabActiveRingBrush" : "PaneBorderBrush");
 
                 // The pane border draws its whole frame in the brush set above, so the focused

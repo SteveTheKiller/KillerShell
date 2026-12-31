@@ -54,7 +54,8 @@ namespace KillerShell.Controls
                     tab.SetResourceReference(ContentControl.ContentProperty, entry.NameKey);
                     tab.SetResourceReference(AutomationProperties.NameProperty, entry.NameKey);
                     AutomationProperties.SetAutomationId(tab, "Settings:" + entry.Parts[0]);
-                    SetTabGlyph(tab, ((char)entry.Glyph).ToString());
+                    SetTabGlyph(tab, entry.Glyph.Text);
+                    KillerFamily.Controls.CutIcon.SetNamed(tab, entry.Glyph.Name);
                     tab.Checked += (_, _) => { if (Settings.Entry != entry) Settings.Open(entry.Parts[0], unfold: false); };
                     SettingsTabs.Children.Add(tab);
                     _tabs[entry] = tab;

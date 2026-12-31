@@ -126,12 +126,12 @@ namespace KillerShell.Desktop
 
         private static LauncherTool[] Commands()
         {
-            static LauncherTool Command(PowerAction action, int glyph, string other)
+            static LauncherTool Command(PowerAction action, Controls.IconCode glyph, string other)
                 => new(KillerSearch.Power + action, Text("Str_Launcher_" + action), Shell.MainWindow.EnglishText("Str_Launcher_" + action), other, glyph, "");
             return
             [
                 Command(PowerAction.Lock, 0xE72E, ""), Command(PowerAction.SignOut, 0xF3B1, "log off"), Command(PowerAction.Sleep, 0xE708, ""),
-                Command(PowerAction.Restart, 0xE777, "reboot"), Command(PowerAction.ShutDown, 0xE7E8, "power off"),
+                Command(PowerAction.Restart, (0xE777, "restart"), "reboot"), Command(PowerAction.ShutDown, 0xE7E8, "power off"),
             ];
         }
 

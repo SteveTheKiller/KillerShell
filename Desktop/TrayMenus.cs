@@ -93,7 +93,7 @@ namespace KillerShell.Desktop
         {
             var edges = new[] { BarEdge.Bottom, BarEdge.Top, BarEdge.Left, BarEdge.Right }.Select(edge =>
                 new CardTile(Symbol(EdgeArrow(edge)), Text("Str_Taskbar_" + edge), null, () => save(BarShape.EdgeSetting, edge.ToString()))
-                    { Checked = shape.Edge == edge }).ToList();
+                    { Checked = shape.Edge == edge, Icon = "pane-" + edge.ToString().ToLowerInvariant() }).ToList();
             // The bar's own switches in one row, then the windows it opens in the next.
             return Card(Text("Str_Settings_Taskbar"), null, null,
             [

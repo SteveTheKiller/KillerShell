@@ -58,17 +58,18 @@ namespace KillerShell.Tools
                 Quietly(() => box!.SelectedIndex = 0);
                 OpenPage(page);
             });
-            var (glyph, key) = type switch
+            (Controls.IconCode, string?) look = type switch
             {
                 "http" => (0xE774, "Str_Pc_WebLinks"),
                 "mailto" => (0xE715, "Str_Pc_EmailLinks"),
                 ".jpg" => (0xE8B9, "Str_QA_Pictures"),
                 ".mp3" => (0xE8D6, "Str_Pc_Music"),
                 ".mp4" => (0xE8B2, "Str_Pc_Videos"),
-                ".txt" => (0xE8E3, "Str_Pc_TextFiles"),
+                ".txt" => ((0xE8E3, "text-short"), "Str_Pc_TextFiles"),
                 ".zip" => (0xE7B8, null),
-                _ => (0xE8A5, (string?)null),
+                _ => ((0xE8A5, "document"), null),
             };
+            var (glyph, key) = look;
             var row = key == null ? SetFor(glyph, type.TrimStart('.').ToUpperInvariant(), box) : Set(glyph, key, box);
             row.Tag = type;
             row.ColumnDefinitions.Insert(2, new ColumnDefinition { Width = new GridLength(28) });

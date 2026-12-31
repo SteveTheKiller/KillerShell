@@ -27,7 +27,7 @@ namespace KillerShell.Tools
             _rename = Action("RenamePc", "Str_Btn_Rename", 0xE8AC, () => { string name = _name.Text.Trim(); Run(() => Rename(name), () => Source(), Show); }, main: true);
             _rename.IsEnabled = false;
             _name.TextChanged += (_, _) => _rename.IsEnabled = PcInfo.IsName(_name.Text.Trim()) && !string.Equals(_name.Text.Trim(), _shown?.NextName, StringComparison.OrdinalIgnoreCase);
-            _waiting = new PcRow(0xE777, "PrimaryBrush", Action("RestartPc", "Str_Launcher_Restart", 0xE777, () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })) { Visibility = Visibility.Collapsed };
+            _waiting = new PcRow((0xE777, "restart"), "PrimaryBrush", Action("RestartPc", "Str_Launcher_Restart", (0xE777, "restart"), () => { if (Agreed(Loc("Str_Pc_RestartAsk"), "Str_Launcher_Restart")) Restart(); })) { Visibility = Visibility.Collapsed };
             _nameRow = Set(0xE977, "Str_Pc_PcName", With(_name, _rename));
 
             Children.Add(Stack(Card(_nameRow, _waiting),

@@ -422,11 +422,11 @@ namespace KillerShell.Shell
                 Toggle("currentline", 0xE7E6, "Str_Ed_OptCurrentLine", EditorOptions.CurrentLine,
                     () => EditorOptions.CurrentLine = !EditorOptions.CurrentLine),
                 Toggle("whitespace", 0xE890, "Str_Ed_OptWhitespace", EditorOptions.Whitespace,
-                    () => EditorOptions.Whitespace = !EditorOptions.Whitespace),
+                    () => EditorOptions.Whitespace = !EditorOptions.Whitespace) with { Icon = "paragraph-mark" },
                 Toggle("spaces", 0xE765, "Str_Ed_OptSpaces", EditorOptions.SpacesForTabs,
-                    () => EditorOptions.SpacesForTabs = !EditorOptions.SpacesForTabs),
+                    () => EditorOptions.SpacesForTabs = !EditorOptions.SpacesForTabs) with { Icon = "indent" },
                 Controls.CardMenus.Flyout("indent", ((char)0xE8E4).ToString(), indentWord,
-                    indentWord + " " + EditorOptions.IndentSize.ToString(culture), widths),
+                    indentWord + " " + EditorOptions.IndentSize.ToString(culture), widths) with { Icon = "indent" },
                 Controls.CardMenus.Tile("fonts", 0xE8D2, "Str_Ed_OptFonts", null, null,
                     () => FontsRow_Click(this, new RoutedEventArgs())),     // Fonts.cs
             }));

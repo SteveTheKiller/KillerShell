@@ -8,7 +8,8 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:kui="clr-namespace:KillerShell"
-                    xmlns:kc="clr-namespace:KillerShell.Controls">
+                    xmlns:kc="clr-namespace:KillerShell.Controls"
+                    xmlns:fam="clr-namespace:KillerFamily.Controls">
 
     <!-- Tab art and names for the file pane's tabs (FilePane.xaml). These lived in the shared
          Controls.xaml; they are KillerShell's own, so they sit here now that the kit is common. -->
@@ -41,7 +42,10 @@
                                 BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="{DynamicResource ControlCornerRadius}"/>
                         <Border BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                            <fam:CutIcon Size="20" Source="{TemplateBinding Content}" Icon="{TemplateBinding fam:CutIcon.Named}" Body="{TemplateBinding fam:CutIcon.Tone}"
+                                         HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center">
+                                <ContentPresenter/>
+                            </fam:CutIcon>
                         </Border>
                         <Border x:Name="tbLight" IsHitTestVisible="False"
                                 BorderBrush="{DynamicResource BevelLightBrush}" BorderThickness="{DynamicResource ToolBevelLightThickness}"/>
@@ -297,7 +301,9 @@
             <Setter.Value>
                 <ControlTemplate TargetType="ToggleButton">
                     <Border Background="{TemplateBinding Background}">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        <fam:CutIcon Size="20" Source="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <ContentPresenter/>
+                        </fam:CutIcon>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

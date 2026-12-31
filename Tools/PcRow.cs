@@ -27,7 +27,7 @@ namespace KillerShell.Tools
         private const double FactMost = 200;
 
         private readonly TextBlock _read = Small(Text, "MutedTextBrush"), _under = Small(SmallText, "MutedTextBrush");
-        private readonly int _glyph;
+        private readonly Controls.IconCode _glyph;
         private readonly string _brush;
 
         internal BusyGlyph Glyph { get; }
@@ -35,14 +35,14 @@ namespace KillerShell.Tools
 
         /// <param name="glyph">0 for a line that belongs to the one over it, such as an address under its connection's name.</param>
         /// <param name="end">How it stands and what to press, at the far end.</param>
-        internal PcRow(int glyph, string brush = "TextBrush", params UIElement[] end)
+        internal PcRow(Controls.IconCode glyph, string brush = "TextBrush", params UIElement[] end)
         {
             (_glyph, _brush) = (glyph, brush);
             MinHeight = Low;
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(GlyphRoom) });
             ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-            Glyph = new BusyGlyph(glyph, 16, brush) { HorizontalAlignment = HorizontalAlignment.Left, Visibility = glyph == 0 ? Visibility.Collapsed : Visibility.Visible };
+            Glyph = new BusyGlyph(glyph, 16, brush) { HorizontalAlignment = HorizontalAlignment.Left, Visibility = glyph.Code == 0 ? Visibility.Collapsed : Visibility.Visible };
             Children.Add(Glyph);
 
             Title.Visibility = Visibility.Visible;
@@ -66,7 +66,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>A setting's name with what changes it at the far end, the controls lined up down the page.</summary>
-        internal static PcRow For(int glyph, FrameworkElement control)
+        internal static PcRow For(Controls.IconCode glyph, FrameworkElement control)
         {
             var row = new PcRow(glyph);
             row.ColumnDefinitions[2] = new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star), MinWidth = ControlLeast, MaxWidth = ControlMost };
@@ -80,7 +80,7 @@ namespace KillerShell.Tools
         }
 
         /// <summary>Something to read and copy, right after the names of its kind.</summary>
-        internal static PcRow Fact(int glyph, FrameworkElement value)
+        internal static PcRow Fact(Controls.IconCode glyph, FrameworkElement value)
         {
             var row = new PcRow(glyph);
             row.ColumnDefinitions[1] = new ColumnDefinition { Width = GridLength.Auto, SharedSizeGroup = "Facts" };

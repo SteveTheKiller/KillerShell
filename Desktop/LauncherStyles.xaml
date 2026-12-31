@@ -3,6 +3,7 @@
                     xmlns:s="clr-namespace:System;assembly=mscorlib"
                     xmlns:kc="clr-namespace:KillerShell.Controls"
                     xmlns:desktop="clr-namespace:KillerShell.Desktop"
+                    xmlns:fam="clr-namespace:KillerFamily.Controls"
                     xmlns:theme="clr-namespace:KillerFamily.Theming">
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as a list's row does, and a tile goes up a pixel
          with it. 98SE has the menu's hover fill. -->
@@ -141,7 +142,7 @@
                             <DockPanel Margin="8,0">
                                 <Grid DockPanel.Dock="Left" Width="20" Height="20" Margin="0,0,10,0">
                                     <kc:PixelImage Source="{Binding Icon}" RenderOptions.BitmapScalingMode="HighQuality"/>
-                                    <TextBlock Text="{Binding Glyph}" FontSize="16" Style="{StaticResource LauncherGlyph}"/>
+                                    <fam:CutIcon Size="20" Icon="{Binding GlyphName}"><TextBlock Text="{Binding Glyph}" FontSize="16" Style="{StaticResource LauncherGlyph}"/></fam:CutIcon>
                                 </Grid>
                                 <TextBlock x:Name="detail" DockPanel.Dock="Right" Text="{Binding Detail}" MaxWidth="280" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"
                                            Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
@@ -189,8 +190,10 @@
                     <kc:CutFace x:Name="face" InRows="True" Background="Transparent" CornerRadius="{DynamicResource SmallCornerRadius}">
                         <Grid>
                             <DockPanel Margin="8,8">
-                                <TextBlock DockPanel.Dock="Left" Text="{Binding Glyph}" Width="20" Margin="0,0,10,0" FontSize="16" LineHeight="16" LineStackingStrategy="BlockLineHeight"
-                                           TextAlignment="Center" Style="{StaticResource LauncherGlyph}" VerticalAlignment="Top"/>
+                                <fam:CutIcon DockPanel.Dock="Left" Size="20" Height="16" Icon="{Binding GlyphName}" Margin="0,0,10,0" VerticalAlignment="Top">
+                                    <TextBlock Text="{Binding Glyph}" Width="20" FontSize="16" LineHeight="16" LineStackingStrategy="BlockLineHeight"
+                                               TextAlignment="Center" Style="{StaticResource LauncherGlyph}" VerticalAlignment="Top"/>
+                                </fam:CutIcon>
                                 <TextBlock x:Name="when" DockPanel.Dock="Right" Text="{Binding When}" Margin="12,0,0,0" FontFamily="{DynamicResource UiFont}" FontSize="11"
                                            LineHeight="16" LineStackingStrategy="BlockLineHeight" Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Top"/>
                                 <Border x:Name="picture" DockPanel.Dock="Left" Margin="0,0,12,0" BorderThickness="1" BorderBrush="{DynamicResource MenuBorderBrush}" VerticalAlignment="Top">

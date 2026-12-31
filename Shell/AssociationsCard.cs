@@ -58,8 +58,7 @@ namespace KillerShell.Shell
         /// <summary>The mark before the status line, which says the same in words.</summary>
         internal static void MarkAssoc(Controls.AppSettingsDialog dlg, string glyph, string brush)
         {
-            dlg.AssocMark.Text = glyph;
-            dlg.AssocMark.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty, brush);
+            dlg.AssocMark.Show(glyph[0], brush);
         }
 
         /// <summary>Whether KillerShell is registered for this user, and for the whole PC.</summary>

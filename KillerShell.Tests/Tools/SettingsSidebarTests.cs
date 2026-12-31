@@ -502,14 +502,15 @@ public static class SettingsSidebarScenario
             var picture = Views.Picture(root);
             double off = closed.Average(tab =>
             {
-                var words = MenuBarTabBlendScenario.Descendants<TextBlock>(tab).ToArray();
-                return Middle(words[1], 8) - Middle(words[0], words[0].ActualWidth);   // the name's capital, and the glyph
+                var name = MenuBarTabBlendScenario.Descendants<TextBlock>(tab).ElementAt(1);
+                var icon = MenuBarTabBlendScenario.Descendants<KillerFamily.Controls.CutIcon>(tab).First();
+                return Middle(name, 8) - Middle(icon, icon.ActualWidth);   // the name's capital, and the icon
             });
             Assert.True(Math.Abs(off) <= 0.75, $"{theme}: the names stand {off:0.0} lower than their glyphs.");
             look.Close();
 
-            // The middle of what is drawn in a text's first pixels.
-            double Middle(TextBlock text, double width)
+            // The middle of what is drawn in the first pixels of a text or an icon.
+            double Middle(FrameworkElement text, double width)
             {
                 Point at = text.TransformToAncestor(root).Transform(new Point());
                 int left = (int)Math.Round(at.X), top = (int)Math.Round(at.Y), across = (int)width, down = (int)text.ActualHeight;
@@ -518,7 +519,7 @@ public static class SettingsSidebarScenario
                 int Gray(int x, int y) => pixels[(y * across + x) * 4 + 1];
                 int paper = Gray(0, 0);
                 var rows = Enumerable.Range(0, down).Where(y => Enumerable.Range(0, across).Any(x => Math.Abs(Gray(x, y) - paper) > 40)).ToArray();
-                Assert.True(rows.Length > 0, $"{theme}: nothing is drawn for {text.Text}.");
+                Assert.True(rows.Length > 0, $"{theme}: nothing is drawn for {(text as TextBlock)?.Text ?? "an icon"}.");
                 return top + (rows.First() + rows.Last() + 1) / 2.0;
             }
         }

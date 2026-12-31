@@ -44,9 +44,9 @@ namespace KillerShell.Controls
         }
 
         /// <param name="end">The button for all that is in it, at the far end of the heading.</param>
-        internal FoldSection(string name, FrameworkElement body, int glyph = 0, Button? end = null) : this()
+        internal FoldSection(string name, FrameworkElement body, IconCode glyph = default, Button? end = null) : this()
         {
-            if (glyph != 0) _heading.Show(glyph);
+            if (glyph.Code != 0) _heading.Show(glyph);
             if (end != null)
             {
                 DockPanel.SetDock(end, Dock.Right);
@@ -204,7 +204,7 @@ namespace KillerShell.Controls
             Chosen?.Invoke();
         }
 
-        internal void Show(int glyph) => _row.Children.Insert(1, PcPage.Icon(glyph, brush: "PrimaryBrush"));
+        internal void Show(IconCode glyph) => _row.Children.Insert(1, PcPage.Icon(glyph, brush: "PrimaryBrush"));
 
         protected override void OnPropertyChanged(DependencyPropertyChangedEventArgs e)
         {

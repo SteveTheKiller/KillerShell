@@ -4,6 +4,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using KillerFamily.Controls;
@@ -58,7 +59,7 @@ namespace KillerShell.Desktop
                 HorizontalAlignment = value.Upright ? HorizontalAlignment.Stretch : HorizontalAlignment.Right;
                 foreach (Button button in Children)
                 {
-                    ((TextBlock)button.Content).FontSize = value.Size >= 48 ? 16 : 14;
+                    TextElement.SetFontSize((Controls.Sign)button.Content, value.Size >= 48 ? 16 : 14);
                     button.Width = value.Upright ? double.NaN : 28;
                     button.Height = value.Upright ? 28 : double.NaN;
                 }
@@ -85,7 +86,7 @@ namespace KillerShell.Desktop
         {
             var button = new Button
             {
-                Content = new TextBlock { FontFamily = new FontFamily("Segoe MDL2 Assets"), Text = Symbol(glyph), FlowDirection = FlowDirection.LeftToRight },
+                Content = new Controls.Sign(glyph, 14),
                 Padding = new Thickness(0),
                 HorizontalContentAlignment = HorizontalAlignment.Center,
             };
@@ -99,7 +100,7 @@ namespace KillerShell.Desktop
         {
             button.ToolTip = words;
             AutomationProperties.SetName(button, words.Replace("\n", ", "));
-            if (glyph != 0) ((TextBlock)button.Content).Text = Symbol(glyph);
+            if (glyph != 0) ((Controls.Sign)button.Content).Show(glyph);
         }
 
         private static string Symbol(int glyph) => TrayMenus.Symbol(glyph);

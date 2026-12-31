@@ -29,9 +29,9 @@ namespace KillerShell.Shell
                 new KillerFamily.Controls.CardTile(((char)0xE9F9).ToString(), Loc("Str_Export_TitleCsv"), "Ctrl+Shift+S",
                     () => ExportCsv_Click(this, new RoutedEventArgs())) { Id = "csv", Shown = "CSV" },
                 new KillerFamily.Controls.CardTile(((char)0xE943).ToString(), Loc("Str_Export_TitleHtml"), "Ctrl+S",
-                    () => Export_Click(this, new RoutedEventArgs())) { Id = "html", Shown = "HTML" },
+                    () => Export_Click(this, new RoutedEventArgs())) { Id = "html", Shown = "HTML", Icon = "code" },
                 new KillerFamily.Controls.CardTile(((char)0xE8A5).ToString(), Loc("Str_Export_TitleTxt"), null,
-                    ExportTxt) { Id = "txt", Shown = "TXT" },
+                    ExportTxt) { Id = "txt", Shown = "TXT", Icon = "text-short" },
             }));
             return card;
         }

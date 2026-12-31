@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:theme="clr-namespace:KillerFamily.Theming"
         xmlns:icons="clr-namespace:KillerShell.Controls"
+        xmlns:kit="clr-namespace:KillerFamily.Controls"
         xmlns:picker="clr-namespace:KillerShell.Controls"
         Title="{DynamicResource Str_Evt_DetailsTitle}"
         Width="720" SizeToContent="Height" MinWidth="560" MinHeight="280" MaxWidth="1400" MaxHeight="900"
@@ -159,7 +160,7 @@
                 <StackPanel Grid.Column="0" Orientation="Horizontal">
                     <!-- E943 (Code): "view raw XML" has no existing precedent in this app, so this
                          is a fresh glyph pick - checked against the rest of the app first. -->
-                    <Button x:Name="XmlToggleBtn" Content="&#xE943;" FontFamily="Segoe MDL2 Assets" FontSize="13"
+                    <Button x:Name="XmlToggleBtn" Content="&#xE943;" kit:CutIcon.Named="code" FontFamily="Segoe MDL2 Assets" FontSize="13"
                             Width="26" Height="26" Padding="0" Style="{StaticResource SurfaceButton}"
                             ToolTip="{DynamicResource Str_TT_EvtViewXml}" Margin="0,0,8,0" Click="XmlToggle_Click"/>
                     <!-- E721: the same glyph the main window's search-panel rail button uses

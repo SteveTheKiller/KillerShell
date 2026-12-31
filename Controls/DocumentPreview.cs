@@ -38,7 +38,7 @@ namespace KillerShell
             SetDock(_sheets, Dock.Top);
             var surface = new Border { BorderThickness = new Thickness(1), Child = _rows, ClipToBounds = true };
             surface.SetResourceReference(Border.BackgroundProperty, "SurfaceBrush");
-            surface.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            surface.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
             Children.Add(_sheets);
             Children.Add(surface);
         }

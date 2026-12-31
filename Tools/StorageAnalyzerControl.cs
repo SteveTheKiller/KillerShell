@@ -259,16 +259,13 @@ namespace KillerShell.Tools
             // The color pair: two glyph toggles wearing ViewToggleBtn, so the active one lights
             // with Tag="on" exactly like the pane's own view-mode strip. The blocks of the map for
             // by-type, E8B7 (folder) for by-folder.
-            _colorTypeBtn = MakeColorToggle(new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.MapBlocks, 15)
-                { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center }, "Str_Storage_ColorByType", byFolder: false);
-            _colorFolderBtn = MakeColorToggle(new Glyph
+            _colorTypeBtn = MakeColorToggle(new KillerFamily.Controls.CutIcon
             {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 15,
-                Text = ((char)0xE8B7).ToString(),
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-            }, "Str_Storage_ColorByFolder", byFolder: true);
+                Size = 20, Icon = "map-blocks", Child = new KillerFamily.Controls.DrawnIcon(KillerFamily.Controls.IconDrawing.MapBlocks, 15),
+                HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center,
+            }, "Str_Storage_ColorByType", byFolder: false);
+            _colorFolderBtn = MakeColorToggle(new Controls.Sign(0xE8B7, 15) { HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center },
+                "Str_Storage_ColorByFolder", byFolder: true);
             viewGroup.Children.Add(_colorTypeBtn);
             viewGroup.Children.Add(_colorFolderBtn);
 
@@ -306,7 +303,7 @@ namespace KillerShell.Tools
                 BorderThickness = new Thickness(1),
                 Child = _map,
             };
-            mapWell.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            mapWell.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
             _mapWell = mapWell;
             ApplySurfaces();
 
@@ -575,13 +572,7 @@ namespace KillerShell.Tools
         /// </summary>
         private static Controls.CutFace MakeFilterButton(int glyph, string tipKey, out TextBlock badge, Func<ContextMenu> buildMenu)
         {
-            var g = new Glyph
-            {
-                FontFamily = new FontFamily("Segoe MDL2 Assets"),
-                FontSize = 15,
-                Text = ((char)glyph).ToString(),
-                VerticalAlignment = VerticalAlignment.Center,
-            };
+            var g = new Controls.Sign(glyph, 15) { VerticalAlignment = VerticalAlignment.Center };
             badge = new TextBlock
             {
                 FontSize = 9.5, Margin = new Thickness(3, 0, 0, 0),
@@ -605,8 +596,8 @@ namespace KillerShell.Tools
             b.SetResourceReference(ToolTipProperty, tipKey);
 
             var capturedGlyph = g;
-            b.MouseEnter += (_, _) => { if (b.Tag as string != "on") capturedGlyph.SetResourceReference(TextBlock.ForegroundProperty, "PrimaryBrush"); };
-            b.MouseLeave += (_, _) => { if (b.Tag as string != "on") capturedGlyph.SetResourceReference(TextBlock.ForegroundProperty, "TextBrush"); };
+            b.MouseEnter += (_, _) => { if (b.Tag as string != "on") capturedGlyph.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "PrimaryBrush"); };
+            b.MouseLeave += (_, _) => { if (b.Tag as string != "on") capturedGlyph.SetResourceReference(System.Windows.Documents.TextElement.ForegroundProperty, "TextBrush"); };
             b.MouseLeftButtonUp += (_, e) =>
             {
                 e.Handled = true;
@@ -730,7 +721,7 @@ namespace KillerShell.Tools
 
             string fg = active ? "SelectionFg" : "TextBrush";
             badge.SetResourceReference(TextBlock.ForegroundProperty, fg);
-            if (b.Child is StackPanel sp && sp.Children.Count > 0 && sp.Children[0] is TextBlock glyph)
+            if (b.Child is StackPanel sp && sp.Children.Count > 0 && sp.Children[0] is Controls.Sign glyph)
                 glyph.SetResourceReference(TextBlock.ForegroundProperty, fg);
         }
 

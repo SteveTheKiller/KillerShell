@@ -51,6 +51,7 @@ public static class BottomTabShadeScenario
         MainWindow.DemoMode = false;   // the demo's folders are too small to scroll
         // The film grain is a random texture, and the pictures are compared pixel by pixel.
         Application.Current.Resources["GrainOpacity"] = 0.0;
+        Application.Current.Resources["TabMarkerBrush"] = Brushes.Transparent;   // the paper under the open tab's stroke
         // Without a running message loop a listing started here would come back on another thread.
         SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
         it.Window.OpenFolderTabLeft(folder);
@@ -204,7 +205,8 @@ public static class BottomTabShadeScenario
         int Row(double y) => Enumerable.Range((int)at.Right - 26, 7).Select(x => ((int)y * wide + x) * 4)
             .Where(i => Math.Abs(pixels[i] - pixels[i + 1]) < 4 && Math.Abs(pixels[i + 1] - pixels[i + 2]) < 4)
             .GroupBy(i => (int)pixels[i + 1]).OrderByDescending(gray => gray.Count()).First().Key;
-        return bottom ? (Row(page.Bottom - 3), Row(at.Top + at.Height / 2), Row(at.Bottom - 4)) : (Row(page.Top + 3), Row(at.Top + at.Height / 2), Row(at.Top + 4));
+        // A cut tab's end slants, and has its edge up to five units inside.
+        return bottom ? (Row(page.Bottom - 3), Row(at.Top + at.Height / 2), Row(at.Bottom - 8)) : (Row(page.Top + 3), Row(at.Top + at.Height / 2), Row(at.Top + 8));
     }
 
     /// <summary>The brightness of the open tab's inside, a pixel for each unit.</summary>

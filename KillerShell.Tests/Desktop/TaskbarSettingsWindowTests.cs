@@ -320,6 +320,7 @@ public static class TaskbarSettingsScenario
             Settle(dialog);
             Save(dialog, name + "-" + at);
             dialog.Resources["GrainOpacity"] = 0.0;
+            dialog.Resources["TabMarkerBrush"] = Brushes.Transparent;   // the paper under the open tab's stroke, which ends close to the pane
             dialog.UpdateLayout();
             foreach (double scale in new[] { 1, 1.1, 1.25 })
             {
@@ -340,8 +341,8 @@ public static class TaskbarSettingsScenario
                     int step = Enumerable.Range(middle - 7, 14).Max(y => Enumerable.Range(first, face - first)
                         .Max(x => Distance(Pixel(picture, x, y), Pixel(picture, face, y))));
                     string state = $"{name}, {open.Content} open, {scale:P0}";
-                    // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels.
-                    int seam = scale > 1 ? 8 : 3;
+                    // Off 100% a picture drawn off screen blends edges that a window snaps to whole pixels, and the pane's is a light one.
+                    int seam = scale > 1 ? 12 : 3;
                     if (inked && tab == open)
                     {
                         // The artwork crosses the join and may draw its own line along it, so the tab is held against the
@@ -356,6 +357,7 @@ public static class TaskbarSettingsScenario
                 }
             }
             dialog.Resources.Remove("GrainOpacity");
+            dialog.Resources.Remove("TabMarkerBrush");
         }
     }
 

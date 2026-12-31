@@ -87,7 +87,7 @@ namespace KillerShell.Shell
                 // themselves are the ZIndex-110 overlays inside PaneContent, pulled out into that
                 // padding by negative margins so no child can paint over them and the tabs' edge
                 // columns line up with the page's.
-                Pane.ResultsPane.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                Pane.ResultsPane.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
                 Pane.ResultsPane.BorderThickness = new Thickness(0);
                 // The pane rides 2px up under the band (PaneOuterMargin), so the edge overlays
                 // start 2px down: the page's side lines begin on the page line's row, not two
@@ -107,7 +107,7 @@ namespace KillerShell.Shell
             }
             else if (retroTheme)
             {
-                Pane.ResultsPane.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+                Pane.ResultsPane.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
                 Pane.ResultsPane.BorderThickness = new Thickness(1);
                 Pane.ResultsPane.Padding = new Thickness(0);
                 Pane.PaneBevelOuterLight.Margin = new Thickness(0);
@@ -120,7 +120,7 @@ namespace KillerShell.Shell
             }
             else
             {
-                Pane.ResultsPane.SetResourceReference(Border.BorderBrushProperty, "PaneEdgeBrush");
+                Pane.ResultsPane.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneEdgeBrush");
                 Pane.ResultsPane.BorderThickness = PaneFrameThickness();
                 Pane.ResultsPane.Padding = new Thickness(0);
                 Pane.PaneBevelOuterDark.Margin = new Thickness(0);

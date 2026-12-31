@@ -39,9 +39,10 @@ namespace KillerShell.Desktop
             BarCard.OnRightClick(Rail("Terminal", 0xE756, "Str_Ks_ScopeTerminal", _ => OpenTool("terminal")), OpenTerminals);
             Rail("SystemTools", 0xE90F, "Str_TT_SystemTools", OpenSystemTools);
             _clipboard = Rail("Clipboard", 0xF0E3, "Str_Clip_Title", _ => OpenTool(ClipboardTool));
-            var keys = Rail("Shortcuts", '?', "Str_Help_Shortcuts", _ => OpenWindow("--shortcuts"));
-            ((TextBlock)keys.Content).FontFamily = new FontFamily("Consolas");
-            ((TextBlock)keys.Content).FontSize = 20;
+            var keys = Rail("Shortcuts", ('?', "help"), "Str_Help_Shortcuts", _ => OpenWindow("--shortcuts"));
+            var sign = (TextBlock)((CutIcon)keys.Content).Child;
+            sign.FontFamily = new FontFamily("Consolas");
+            sign.FontSize = 20;
             Rail("Language", 0xF2B7, "Str_TT_Language", OpenLanguages);
             Rail("Theme", 0xE790, "Str_TT_Theme", OpenThemes);
             Rail("Settings", 0xE713, "Str_Sys_Settings", _ => OpenTool("settings"));
@@ -49,7 +50,7 @@ namespace KillerShell.Desktop
             Closed += (_, _) => LocaleManager.LocaleChanged -= LanguageChanged;
         }
 
-        private Button Rail(string id, int glyph, string key, Action<Button> run)
+        private Button Rail(string id, Controls.IconCode glyph, string key, Action<Button> run)
         {
             var button = TopButton("LauncherRail" + id, glyph, key, run);
             button.Margin = new Thickness(0, 0, 4, 0);
@@ -132,7 +133,7 @@ namespace KillerShell.Desktop
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             card.Items.Add(CardBuilder.Header(Text(key)));
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Launcher",
-                [tools.Select(tool => new CardTile(char.ConvertFromUtf32(tool.Glyph), tool.Name, null, () => Open(new LauncherRow(tool.Name, Tool: tool))))]), new Thickness(0)));
+                [tools.Select(tool => new CardTile(tool.Glyph.Text, tool.Name, null, () => Open(new LauncherRow(tool.Name, Tool: tool))) { Icon = tool.Glyph.Name })]), new Thickness(0)));
             OpenBeside(card, button);
         }
 

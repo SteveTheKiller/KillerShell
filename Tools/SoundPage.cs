@@ -119,7 +119,7 @@ namespace KillerShell.Tools
                 if (!rows.TryGetValue(program.Id, out var row))
                 {
                     var control = new VolumeRow(program.Id, percent => _sound?.Set(program.Id, percent), muted => _sound?.Mute(program.Id, muted));
-                    row = program.Name.Length == 0 ? Set(0xE770, "Str_Pc_SystemSounds", control) : SetFor(0xE74C, program.Name, control);
+                    row = program.Name.Length == 0 ? Set((0xE770, "sound"), "Str_Pc_SystemSounds", control) : SetFor((0xE74C, "window"), program.Name, control);
                     row.Tag = program.Id;
                     _programs.Children.Insert(i, row);
                 }

@@ -74,6 +74,9 @@ namespace KillerShell.Desktop
             { Kind: ClipKind.Picture } => 0xEB9F,
             _ => 0xE8E4,
         });
+
+        /// <summary>The Killer icon, where that code means something else.</summary>
+        public string? GlyphName => Glyph switch { "\uE8A5" => "document", "\uE8E4" => "text-short", _ => null };
     }
 
     /// <summary>What the clipboard card lists and how it finds things. Free of Windows calls.</summary>

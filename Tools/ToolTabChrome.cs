@@ -231,7 +231,7 @@ namespace KillerShell.Tools
             Controls.ThemeMotif.SetBaseBrush(card, "MonitorCellBrush");
             Controls.ThemeMotif.SetCell(card, true);
             Controls.ThemeMotif.SetPart(card, Controls.MotifPart.Window);
-            card.SetResourceReference(Border.BorderBrushProperty, "PaneBorderBrush");
+            card.SetResourceReference(Controls.PaneEdge.LineProperty, "PaneBorderBrush");
             return card;
         }
 

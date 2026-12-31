@@ -261,7 +261,8 @@ namespace KillerShell.Desktop
             public string? Detail => row.Detail.Length == 0 ? "" : BidiText.Isolate(row.Detail);
             public bool Heading => row.Heading;
             public bool Worded => row.Heading && row.Name.Length > 1;
-            public string Glyph => row.Tool == null ? "" : char.ConvertFromUtf32(row.Tool.Glyph);
+            public string Glyph => row.Tool?.Glyph.Text ?? "";
+            public string? GlyphName => row.Tool?.Glyph.Name;
             public ImageSource? Icon
             {
                 get
@@ -319,8 +320,8 @@ namespace KillerShell.Desktop
                 return;   // the tools are along the top, and typing finds them
             }
             _right.Children.Add(Heading("KillerShell"));
-            LauncherTool[] shown = [.. _tools.Where(tool => tool.Glyph != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))];
-            var tools = Grid(shown.Select(tool => Starter(Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))), Starts.OwnKey(tool.Arguments))));
+            LauncherTool[] shown = [.. _tools.Where(tool => tool.Glyph.Code != 0 && !tool.Id.StartsWith("shell:", StringComparison.Ordinal))];
+            var tools = Grid(shown.Select(tool => Starter(Tile("Launcher_" + tool.Id, Symbol(tool.Glyph, 18, 24), tool.Name, () => Open(new LauncherRow(tool.Name, Tool: tool))), Starts.OwnKey(tool.Arguments))));
             double longest = shown.Max(tool => LongestWord(tool.Name));
             tools.SizeChanged += (_, _) => tools.Columns = tools.ActualWidth / 3 < longest + 10 ? 2 : 3;   // with the tile's own edge
             _right.Children.Add(tools);
@@ -490,11 +491,11 @@ namespace KillerShell.Desktop
         {
             var card = CardBuilder.Menu(Controls.CardMenus.TileWidth);
             card.Items.Add(CardBuilder.Header(Text("Str_Launcher_Power")));
-            CardTile Act(int glyph, PowerAction action) => new(char.ConvertFromUtf32(glyph), Text("Str_Launcher_" + action), null, () => { Dismiss(giveBack: false); Power.Do(action); });
+            CardTile Act(Controls.IconCode glyph, PowerAction action) => new(glyph.Text, Text("Str_Launcher_" + action), null, () => { Dismiss(giveBack: false); Power.Do(action); }) { Icon = glyph.Name };
             card.Items.Add(CardBuilder.Slot(CardBuilder.TileGroups(card, "Power",
             [
                 [Act(0xE72E, PowerAction.Lock), Act(0xF3B1, PowerAction.SignOut), Act(0xE708, PowerAction.Sleep)],
-                [Act(0xE777, PowerAction.Restart), Act(0xE7E8, PowerAction.ShutDown)],
+                [Act((0xE777, "restart"), PowerAction.Restart), Act(0xE7E8, PowerAction.ShutDown)],
             ]), new Thickness(0)));
             ShowOpen(card, button);
             CardBuilder.Open(card, button, keyboard: true, new Rect(0, button.ActualHeight, 0, 0));
@@ -577,7 +578,7 @@ namespace KillerShell.Desktop
 
         private static IReadOnlyList<LauncherTool> Tools()
         {
-            static LauncherTool Tool(string id, int glyph, string arguments, string? key = null)
+            static LauncherTool Tool(string id, Controls.IconCode glyph, string arguments, string? key = null)
             {
                 var item = ToolSearchCatalog.Items.FirstOrDefault(known => known.Id == id);
                 key ??= item!.LabelKey;
@@ -596,7 +597,7 @@ namespace KillerShell.Desktop
                 Tool("connections", 0xE8AF, "--connections"),
                 Tool("pcsettings", 0xF259, Shell.MainWindow.PcSettingsFlag),
                 Tool("registry", 0xE74C, "--registry"),
-                Tool("eventviewer", 0xE81C, "--eventviewer"),
+                Tool("eventviewer", (0xE81C, "log-clock"), "--eventviewer"),
                 Tool("settings", 0xE713, "--settings", "Str_Sys_Settings"),
                 Tool("start", 0xE71D, "", "Str_Taskbar_WindowsStart"),
                 .. shells,

@@ -147,7 +147,7 @@ namespace KillerShell.Shell
             bool withinResults = Pane.Active?.PipeFiles != null;
             SearchScopeLabel.SetResourceReference(TextBlock.TextProperty, withinResults
                 ? "Str_Menu_PipeTab" : SearchScopeKey(_titleSearchScope));
-            SearchScopeIcon.Text = withinResults ? "\uE71C" : _titleSearchScope == 2 ? "\uE7F4" : _titleSearchScope == 1 ? "\uE8F1" : "\uE737";
+            SearchScopeIcon.Character =withinResults ? "\uE71C" : _titleSearchScope == 2 ? "\uE7F4" : _titleSearchScope == 1 ? "\uE8F1" : "\uE737";
             // A placeholder so the tooltip opens; ToolTipOpening fills in the roots.
             SearchScopeButton.ToolTip = withinResults ? Pane.Active?.PipeLabel : Loc(SearchScopeKey(_titleSearchScope));
         }

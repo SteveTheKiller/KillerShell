@@ -139,7 +139,7 @@ namespace KillerShell.Shell
             {
                 Controls.CardMenus.Tile("treeleft", 0xE90C, "Str_Sidebar_Left", null, "Alt+Shift+Left", () => SelectTreeSide(false), on: !_treeRight),
                 Controls.CardMenus.Tile("treeright", 0xE90D, "Str_Sidebar_Right", null, "Alt+Shift+Right", () => SelectTreeSide(true), on: _treeRight),
-                Controls.CardMenus.Tile("railautohide", 0xE77A, "Str_Sidebar_AutohideRail", null, null, ToggleRailAutohide, on: RailAutohides),
+                Controls.CardMenus.Tile("railautohide", 0xE77A, "Str_Sidebar_AutohideRail", null, null, ToggleRailAutohide, on: RailAutohides) with { Icon = "eye-off" },
             }));
             menu.Items.Add(Controls.CardMenus.Tiles(menu, RailSizes.Tiles(Loc).ToArray()));
             menu.PreviewKeyDown += (_, e) => { if (RailSizes.HandleKey(e)) menu.IsOpen = false; };

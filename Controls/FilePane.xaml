@@ -451,10 +451,12 @@
                                                  mistaken for a folder at a glance. Collapsed
                                                  for every other kind of tab, so nothing about
                                                  a folder tab moves. -->
-                                            <TextBlock x:Name="tabGlyph" DockPanel.Dock="Left"
-                                                       Text="{Binding TabGlyph}" FontFamily="Segoe MDL2 Assets"
-                                                       FontSize="14" Margin="2,0,3,0" VerticalAlignment="Center"
-                                                       Foreground="{DynamicResource MutedTextBrush}"/>
+                                            <fam:CutIcon DockPanel.Dock="Left" Size="20" VerticalAlignment="Center">
+                                                <TextBlock x:Name="tabGlyph"
+                                                           Text="{Binding TabGlyph}" FontFamily="Segoe MDL2 Assets"
+                                                           FontSize="14" Margin="2,0,3,0" VerticalAlignment="Center"
+                                                           Foreground="{DynamicResource MutedTextBrush}"/>
+                                            </fam:CutIcon>
                                             <!-- A title too long for the tab fades out on the right, and scrolls to its
                                                  end while the pointer is on the tab (KillerPDF #528). The kit's
                                                  TabTitleScroll sets the fade and runs the scroll; the StackPanel lays
@@ -852,7 +854,7 @@
               <!-- The pane's shadow, as dark at the top of its side as further down. -->
               <kc:PaneShade x:Name="PaneShadow" Grid.Row="1" Margin="{Binding Margin, ElementName=ResultsPane}" Corners="{Binding CornerRadius, ElementName=ResultsPane}"/>
               <kc:PickerBorder x:Name="ResultsPane" Grid.Row="1" Margin="{DynamicResource PaneOuterMargin}" Background="{DynamicResource MenuBackgroundBrush}"
-                    BorderBrush="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
+                    kc:PaneEdge.Line="{DynamicResource PaneEdgeBrush}" BorderThickness="{DynamicResource PaneEdgeSideThickness}" CornerRadius="{DynamicResource PanelCornerRadius}">
               <!-- The frame clips content to its inner stroke edge, including headers exposed by a split. -->
               <Grid x:Name="PaneContent" SizeChanged="PaneContent_SizeChanged">
                 <!-- Same treatment as KillerPDF's document pane: the whole content pane is grain-wrapped. -->
@@ -970,12 +972,12 @@
                          address follows immediately. The one group separator left is the etched
                          rule before the sort group in ToolStrip. -->
                     <StackPanel x:Name="NavStrip" Grid.Column="0" Orientation="Horizontal" Margin="4,4,0,5" VerticalAlignment="Center" TextOptions.TextRenderingMode="Grayscale">
-                        <Button x:Name="NavBackBtn" Style="{StaticResource PaneViewButton}"
+                        <Button x:Name="NavBackBtn" Style="{StaticResource PaneViewButton}" kc:SideArrow.Icon="arrow-left"
                                 ToolTip="{DynamicResource Str_TT_Back}" Click="NavBack_Click">
                             <Path Width="16" Height="16" Stretch="Uniform" Data="M7,1 L0,8 L7,15 M0,8 H16" StrokeThickness="1.5"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
                         </Button>
-                        <Button x:Name="NavForwardBtn" Style="{StaticResource PaneViewButton}" Margin="2,0"
+                        <Button x:Name="NavForwardBtn" Style="{StaticResource PaneViewButton}" kc:SideArrow.Icon="arrow-right" Margin="2,0"
                                 ToolTip="{DynamicResource Str_TT_Forward}" Click="NavForward_Click">
                             <Path Width="16" Height="16" Stretch="Uniform" Data="M9,1 L16,8 L9,15 M0,8 H16" StrokeThickness="1.5"
                                   Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"/>
@@ -983,7 +985,7 @@
                         <!-- Str_TT_Up is shared with the file dialogs, which have no Alt+Up, so the
                              key is appended here rather than in the string. Same for the three
                              view buttons below. -->
-                        <Button x:Name="NavUpBtn" Style="{StaticResource PaneViewButton}"
+                        <Button x:Name="NavUpBtn" Style="{StaticResource PaneViewButton}" fam:CutIcon.Named="arrow-up"
                                 Click="NavUp_Click">
                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_Up}"/><Run Text="  (Alt+Up)"/></TextBlock></Button.ToolTip>
                             <Path Width="16" Height="16" Stretch="Uniform" Data="M1,7 L8,0 L15,7 M8,0 V16" StrokeThickness="1.5"
@@ -1010,7 +1012,7 @@
                                         <Setter.Value>
                                             <ControlTemplate TargetType="Button">
                                                 <kc:CutFace x:Name="face" Background="{TemplateBinding Background}">
-                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    <fam:CutIcon Size="20" Source="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center"><ContentPresenter/></fam:CutIcon>
                                                 </kc:CutFace>
                                                 <ControlTemplate.Triggers>
                                                     <Trigger Property="IsMouseOver" Value="True">
@@ -1132,11 +1134,11 @@
                                 VerticalAlignment="Center" Click="ViewIcons_Click">
                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_ViewIcons}"/><Run Text="  (Ctrl+Shift+2)"/></TextBlock></Button.ToolTip>
                         </Button>
-                        <Button x:Name="ViewDetailsBtn" Style="{StaticResource PaneViewButton}" Content="&#xE700;" Margin="0,0,2,0"
+                        <Button x:Name="ViewDetailsBtn" Style="{StaticResource PaneViewButton}" Content="&#xE700;" fam:CutIcon.Named="list-details" Margin="0,0,2,0"
                                 VerticalAlignment="Center" Click="ViewDetails_Click">
                             <Button.ToolTip><TextBlock><Run Text="{DynamicResource Str_TT_ViewDetails}"/><Run Text="  (Ctrl+Shift+3)"/></TextBlock></Button.ToolTip>
                         </Button>
-                        <Button x:Name="FileDensityBtn" Style="{StaticResource PaneViewButton}" Content="&#xE8A1;"
+                        <Button x:Name="FileDensityBtn" Style="{StaticResource PaneViewButton}" Content="&#xE8A1;" fam:CutIcon.Named="row-height"
                                 Margin="0,0,2,0" Click="Density_Click" MouseWheel="Density_MouseWheel"
                                 ToolTip="{DynamicResource Str_TT_Density}"/>
                         <!-- The one group separator in the strip, between the view modes and the
@@ -1197,7 +1199,7 @@
                              reads as "folders sort above files", so this stacks FolderHorizontal
                              (F12B) as the base with CaretUpSolid8 (EDDB) centered on top, rather
                              than reusing an unrelated glyph. -->
-                        <Button x:Name="FoldersTopBtn" Width="26" Height="24" Padding="0" Margin="0,0,2,0"
+                        <Button x:Name="FoldersTopBtn" fam:CutIcon.Named="folder-show" Width="26" Height="24" Padding="0" Margin="0,0,2,0"
                                 Style="{StaticResource BarButton}"
                                 ToolTip="{DynamicResource Str_TT_FoldersTop}" Click="FoldersTop_Click">
                             <Grid>
@@ -1812,7 +1814,7 @@
                                     <Button x:Name="TermFontsBtn" Content="&#xE8D2;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_TermFonts}" Click="TermFonts_Click"/>
-                                    <Button x:Name="TermDensityBtn" Content="&#xE8A1;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="TermDensityBtn" Content="&#xE8A1;" fam:CutIcon.Named="row-height" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_Density}" Click="Density_Click" MouseWheel="Density_MouseWheel"/>
                                 </StackPanel>
@@ -1922,7 +1924,7 @@
                                     <Button x:Name="EditorFindBtn" Content="&#xE721;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_EdFind}" Click="EditorFind_Click"/>
-                                    <Button x:Name="EditorGotoBtn" Content="&#xE8FD;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="EditorGotoBtn" Content="&#xE8FD;" fam:CutIcon.Named="list-numbered" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_EdGoto}" Click="EditorGoto_Click"/>
                                     <!-- Go to line, as a popup rather than a dialog: it is one
@@ -1966,7 +1968,7 @@
                                     <Button x:Name="EditorGearBtn" Content="&#xE713;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_EdSettings}" Click="EditorGear_Click"/>
-                                    <Button x:Name="EditorDensityBtn" Content="&#xE8A1;" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
+                                    <Button x:Name="EditorDensityBtn" Content="&#xE8A1;" fam:CutIcon.Named="row-height" Width="24" Height="24" Padding="0" Margin="4,0,0,0"
                                             FontFamily="Segoe MDL2 Assets" FontSize="14" Style="{StaticResource BarButton}"
                                             ToolTip="{DynamicResource Str_TT_Density}" Click="Density_Click" MouseWheel="Density_MouseWheel"/>
                                     <!-- The gear opens a tile card built in code (EditorBar.cs
@@ -2779,8 +2781,8 @@
                               <Rectangle Canvas.Left="0" Canvas.Top="12" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
                               <Rectangle Canvas.Left="5" Canvas.Top="12" Width="2" Height="2" Fill="{DynamicResource DimTextBrush}"/>
                           </Canvas>
-                          <a11y:Glyph Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="14"
-                                     Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                          <kc:Sign Character="&#xE721;" TextElement.FontSize="14"
+                                   TextElement.Foreground="{DynamicResource DimTextBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
                           <TextBox x:Name="ResultFilterBox" Width="280" Height="26" FontSize="13" VerticalContentAlignment="Center"
                                    ToolTip="{DynamicResource Str_TT_FilterResults}" TextChanged="ResultFilterBox_TextChanged"
                                    fam:InputContentHost.Hint="{DynamicResource Str_Card_Search}"/>

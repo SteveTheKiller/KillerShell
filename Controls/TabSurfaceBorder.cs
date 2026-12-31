@@ -113,13 +113,22 @@ namespace KillerShell.Controls
             // The outline ends on the page's line, not in the row that the tab tucks under it.
             double foot = double.IsNaN(_footLine) ? FaceEnd(h, line) : Math.Min(h, _footLine);
             // Both sides go on a little below it and are cut off level, because the end of a slanted line is slanted too.
-            Point start = new(half, foot), end = new(w - half, foot), startFar = new(cut.StartAlong + half, cut.StartDown + half), endFar = new(w + cut.EndAlong - half, cut.EndDown + half);
-            double beyond = foot > 1 ? line / foot : 0;
+            bool raised = PaneEdge.Raises(this, edge);
+            double inside = raised ? 0 : half, beyond = foot > 1 ? (raised ? 4 : 1) * line / foot : 0;
+            Point start = new(inside, foot), end = new(w - inside, foot), startFar = new(cut.StartAlong + inside, cut.StartDown + inside), endFar = new(w + cut.EndAlong - inside, cut.EndDown + inside);
+            start += (start - startFar) * beyond;
+            end += (end - endFar) * beyond;
             dc.PushClip(new RectangleGeometry(new Rect(-3 * CutTab.Hang, -line, w + 6 * CutTab.Hang, foot + line)));
-            dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter },
-                CutTab.Line(start + (start - startFar) * beyond, startFar, endFar, end + (end - endFar) * beyond));
+            _turned = Turned();
+            // As its pane, which it is one piece with. The edge along its foot lies below the clip.
+            if (raised) CutTab.DrawEdges(dc, this, new[] { startFar, endFar, end, start }, PaneEdge.On(this, Background), _turned.Flipped);
+            else dc.DrawGeometry(null, new Pen(edge, line) { LineJoin = PenLineJoin.Miter }, CutTab.Line(start, startFar, endFar, end));
             dc.Pop();
         }
+
+        // The light comes from the top left whichever way the tab is turned, and nothing draws it again when that changes.
+        private (bool Flipped, FlowDirection Flow) _turned;
+        private (bool Flipped, FlowDirection Flow) Turned() => (Flipped(), FlowDirection);
 
         private double _pageEdge = double.NaN;
 
@@ -369,7 +378,13 @@ namespace KillerShell.Controls
         private (double Foot, double Row) Landing(double h)
             => double.IsNaN(_footLine) ? (h, 1) : (_footLine, _footRow);
 
-        private void OnLayoutUpdated(object? sender, EventArgs e) { FindCut(); MeasureFoot(); PlaceRetroTop(); }
+        private void OnLayoutUpdated(object? sender, EventArgs e)
+        {
+            FindCut();
+            MeasureFoot();
+            PlaceRetroTop();
+            if (_cut is not null && Turned() != _turned) InvalidateVisual();
+        }
 
         /// <summary>Finds the pane's line in the tab's units, and re-lays the tab when it moved.</summary>
         private void MeasureFoot()

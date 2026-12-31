@@ -91,12 +91,10 @@ namespace KillerShell.Desktop
             line.Children.Add(words);
             var row = new MenuItem { Header = line, StaysOpenOnClick = true };
             // A menu gives its words all the room they ask for, and a card is only so wide.
-            row.SizeChanged += (_, _) => line.Width = Math.Max(0, row.ActualWidth - row.Padding.Left - row.Padding.Right - IconColumn);
+            row.SizeChanged += (_, _) => line.Width = Math.Max(0, row.ActualWidth - row.Padding.Left - row.Padding.Right - ((GridLength)row.FindResource("MenuIconColumn")).Value);
             row.Click += (_, _) => ((Line)row.Tag).Run?.Invoke();
             return row;
         }
-
-        private const double IconColumn = 16;
 
         /// <summary>Whether a key was pressed on one of the rows.</summary>
         internal static bool Has(object source) => source is MenuItem { Tag: Line };

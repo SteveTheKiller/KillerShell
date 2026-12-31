@@ -197,7 +197,9 @@ namespace KillerShell.Shell
                 }
             if (archives.Count > 0 && archives.Count == MenuFiles().Count)
             {
-                archiveRows.Add(Controls.CardMenus.FlyoutRow(Loc("Str_Menu_ExtractHere"), "Alt+X", "\uE8B7", MenuExtractHere_Click, "unziphere"));
+                var here = Controls.CardMenus.FlyoutRow(Loc("Str_Menu_ExtractHere"), "Alt+X", "\uE8B7", MenuExtractHere_Click, "unziphere");
+                KillerFamily.Controls.CutIcon.SetNamed(here, "folder-out");
+                archiveRows.Add(here);
                 string name = archives.Count == 1 ? ArchiveStem(archives[0]) + "\\" : "*\\";
                 archiveRows.Add(Controls.CardMenus.FlyoutRow(string.Format(Loc("Str_Menu_ExtractTo"), name), "Alt+Shift+X", "\uE8DA", MenuExtractTo_Click, "unzipto"));
             }

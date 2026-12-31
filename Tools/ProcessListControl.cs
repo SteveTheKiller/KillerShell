@@ -1250,7 +1250,7 @@ namespace KillerShell.Tools
                     if (p.HasPath) OpenFileLocationRequested?.Invoke(System.IO.Path.GetDirectoryName(p.Path) ?? string.Empty);
                 }, p.HasPath),
                 KillerShell.Controls.CardMenus.Tile("restart", 0xE777, "Str_Menu_ProcRestart", null, "Ctrl+R",
-                    () => RestartProcess(p, elevated: false), p.HasPath),
+                    () => RestartProcess(p, elevated: false), p.HasPath) with { Icon = "restart" },
                 KillerShell.Controls.CardMenus.Tile("asadmin", 0xE7EF, "Str_Menu_ProcRunAsAdmin", "Str_Card_AsAdmin", "Ctrl+Shift+A",
                     () => RestartProcess(p, elevated: true), p.HasPath),
                 // E946: the information glyph. Enter on the row opens the same dialog.
@@ -1282,7 +1282,7 @@ namespace KillerShell.Tools
                 KillerShell.Controls.CardMenus.Tile("start", 0xE768, "Str_Menu_SvcStart", null, "Ctrl+S",
                     () => StartServiceWithConfirm(s), !s.IsRunning),
                 KillerShell.Controls.CardMenus.Tile("restart", 0xE777, "Str_Menu_ProcRestart", null, "Ctrl+R",
-                    () => RestartServiceWithConfirm(s), s.IsRunning && s.CanStop),
+                    () => RestartServiceWithConfirm(s), s.IsRunning && s.CanStop) with { Icon = "restart" },
                 KillerShell.Controls.CardMenus.Tile("stop", 0xE71A, "Str_Menu_SvcStop", null, "Del",
                     () => StopServiceWithConfirm(s), s.IsRunning && s.CanStop),
             ]));

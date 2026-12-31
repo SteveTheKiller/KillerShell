@@ -8,10 +8,10 @@ namespace KillerShell.Tools
     /// <param name="Id">Names it on the command line, as in --pcsettings:power, and must never change.</param>
     /// <param name="Words">English words it is also found by.</param>
     /// <param name="Own">KillerShell's own, from AppSettingsDialog.xaml. The rest are Windows', each a <see cref="PcPage"/>.</param>
-    internal sealed record SettingsPart(string Id, string NameKey, int Glyph, string Words, bool Own = false);
+    internal sealed record SettingsPart(string Id, string NameKey, Controls.IconCode Glyph, string Words, bool Own = false);
 
     /// <summary>A line in Settings' sidebar, and its parts from the top of its page to the bottom.</summary>
-    internal sealed record SettingsEntry(string NameKey, int Glyph, params string[] Parts);
+    internal sealed record SettingsEntry(string NameKey, Controls.IconCode Glyph, params string[] Parts);
 
     /// <param name="NameKey">The heading over its entries, or null for the first ones, which have none.</param>
     internal sealed record SettingsGroup(string? NameKey, params SettingsEntry[] Entries);
@@ -45,7 +45,7 @@ namespace KillerShell.Tools
             new("storage", "Str_Pc_Storage", 0xEDA2, "disk space drive cleanup"),
             new("installed", "Str_Pc_Installed", 0xE71D, "uninstall remove programs add"),
             new("apps", "Str_Pc_DefaultApps", 0xECAA, "open with file types browser"),
-            new("associations", "Str_Settings_Associations", 0xE8A5, "open with file types extensions register", Own: true),
+            new("associations", "Str_Settings_Associations", (0xE8A5, "document"), "open with file types extensions register", Own: true),
             new("startup", "Str_Pc_StartupApps", 0xF103, "autostart boot sign in"),
             new("access", "Str_Pc_Access", 0xE776, "accessibility ease of access contrast sticky keys"),
             new("privacy", "Str_Pc_Privacy", 0xE72E, "camera microphone location permissions"),

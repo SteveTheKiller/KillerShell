@@ -27,7 +27,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - Taskbar previews are only the pictures, with a shadow and a fade. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size and closer rows again, and the mouse wheel over their wordmark changes the app size.
 - Right-click cards and menus grow with the app size.
-- Buttons, tabs and menus look cut from paper by hand, with square corners, and headings and the open tab stand on a marker stroke. 98SE looks as it did.
+- Buttons, tabs, menus and icons look cut from paper by hand, with square corners and raised panes, and headings and the open tab stand on a marker stroke. 98SE looks as it did.
 - The preview pane has that name everywhere.
 - F3 with nothing selected searches the open folder.
 

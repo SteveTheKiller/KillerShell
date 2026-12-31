@@ -70,7 +70,7 @@ namespace KillerShell.Tools
             _all.Children.Clear();
             foreach (var one in connections)
             {
-                int glyph = one.Virtual ? 0xE8CE : 0xE839;
+                Controls.IconCode glyph = one.Virtual ? (0xE8CE, "network-card") : 0xE839;
                 // A connection with a gateway leads somewhere, so it is one the PC uses.
                 var rows = new List<UIElement> { Called(one.Gateway.Length > 0 ? new PcRow(glyph, "TextBrush", Standing(0xE73E, "OkBrush", "Str_Pc_Connected")) : new PcRow(glyph), one.Name) };
                 if (one.Speed > 0) rows.Add(Fact(0, "Str_Perf_Speed", Value(PerformanceMetricFormatter.LinkSpeed((ulong)one.Speed))));

@@ -433,10 +433,13 @@ namespace KillerShell.Controls
             }
         }
 
+        // What only lies under the parts that are clicked is paper like a card.
+        private protected virtual bool AlwaysGrained => false;
+
         // The film grain over a piece that can't be clicked. A layer that is the grain, as on a dropdown's list, doesn't get it twice.
         private protected void Grained(DrawingContext dc, Geometry piece, Brush? fill)
         {
-            if (CanBeClicked || GetValue(TileProperty) is not Brush tile || ReferenceEquals(tile, fill) || GetValue(GrainProperty) is not (double strength and > 0)) return;
+            if (CanBeClicked && !AlwaysGrained || GetValue(TileProperty) is not Brush tile || ReferenceEquals(tile, fill) || GetValue(GrainProperty) is not (double strength and > 0)) return;
             dc.PushOpacity(strength);
             dc.DrawGeometry(tile, null, piece);
             dc.Pop();
