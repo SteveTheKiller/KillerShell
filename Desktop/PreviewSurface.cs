@@ -94,6 +94,12 @@ namespace KillerShell.Desktop
         /// <summary>Its pictures are gone, and there is no list of names either.</summary>
         internal bool IsBare => !_names && !_pictures.Any;
 
+        /// <summary>One of its windows has another size now, so its picture has the wrong shape.</summary>
+        internal bool IsReshaped => _pictures.Reshaped;
+
+        /// <summary>The pictures again where they are, each of its whole window.</summary>
+        internal void Redraw() => _pictures.Draw(_sheet, _scale);
+
         private bool Holds(int x, int y) => x >= _area.Left && x < _area.Right && y >= _area.Top && y < _area.Bottom;
 
         /// <summary>Shows a button's windows. False, with nothing shown, when Windows has a picture of none of them and nobody

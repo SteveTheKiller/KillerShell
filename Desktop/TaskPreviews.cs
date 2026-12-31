@@ -46,6 +46,11 @@ namespace KillerShell.Desktop
         {
             if (_up is not { } up) { _look.Stop(); return; }
             if (up.IsBare) { Close(giveBack: false); return; }   // its windows have closed or lost their pictures
+            if (up.IsReshaped)
+            {
+                if (up.IsActive) up.Redraw();   // new ones would take the keyboard's place away
+                else if (!Fill(up, _windows, asked: _clicked)) { Close(giveBack: false); return; }
+            }
             var front = DesktopNative.GetForegroundWindow();   // none for a moment while it changes
             bool on = _button is { } button && IsOn(button) || up.HasPointer;
             if (_watch.IsLeft(on, up.IsActive, elsewhere: front != IntPtr.Zero && front != _front && front != up.Handle)) Close(giveBack: false);
@@ -154,15 +159,15 @@ namespace KillerShell.Desktop
         internal void Follow(Button button, TaskGroup group)
         {
             if (!IsFor(button) || group.Windows.Select(w => (w.Handle, w.Title)).SequenceEqual(_windows.Select(w => (w.Handle, w.Title)))) return;
-            if (group.Windows.Count == 0 || !Fill(_up!, group, asked: _clicked)) Dismiss();
+            if (group.Windows.Count == 0 || !Fill(_up!, group.Windows, asked: _clicked)) Dismiss();
         }
 
         internal bool IsFor(Button button) => IsUp && _button == button;
 
-        private bool Fill(PreviewSurface surface, TaskGroup group, bool asked)
+        private bool Fill(PreviewSurface surface, IReadOnlyList<OpenWindow> windows, bool asked)
         {
-            _windows = group.Windows;
-            return surface.Fill(group.Windows, _button!, _shape, _bar, PreviewSize.Widest(_saved(PreviewSize.Setting)), PreviewLook.Of(_saved), asked);
+            _windows = windows;
+            return surface.Fill(windows,_button!, _shape, _bar, PreviewSize.Widest(_saved(PreviewSize.Setting)), PreviewLook.Of(_saved), asked);
         }
 
         private void Open(Button button, TaskGroup group, BarShape shape, bool asked, bool keyboard)
@@ -174,7 +179,7 @@ namespace KillerShell.Desktop
             _shape = shape;
             _clicked = false;
             _front = DesktopNative.GetForegroundWindow();
-            if (!Fill(surface, group, asked)) { Close(giveBack: false); return; }
+            if (!Fill(surface, group.Windows, asked)) { Close(giveBack: false); return; }
             if (_up != surface) _up?.Away();
             _up = surface;
             _watch.Start();

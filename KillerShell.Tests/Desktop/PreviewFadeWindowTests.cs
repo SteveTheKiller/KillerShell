@@ -165,6 +165,21 @@ public static class PreviewFadeScenario
         programs[1].WindowState = WindowState.Normal;
         Views.Pump(300);
 
+        // One that changes its size while its picture is open: the picture takes the new shape, whole.
+        double usual = programs[0].Width;
+        Click(one, programs[0]);
+        Views.Pump(350);
+        Assert.Equal("240x135", Sizes(Up()));
+        programs[0].Width = programs[0].Height / 2;
+        Views.Pump(900);
+        Assert.Equal("75x150", Sizes(Up()));
+        Pictures(Up(), programs, 1);
+        Views.Write(Together([Up()], Up()), "real-dark-reshaped");
+        previews.Dismiss();
+        programs[0].Width = usual;
+        Views.Pump(350);
+        NothingLeft("after one changed its size");
+
         // One that started minimized, so nobody has ever seen it.
         var never = new Window { Title = "Never seen", ShowInTaskbar = false, ShowActivated = false, Width = 900, Height = 600, WindowState = WindowState.Minimized };
         never.Show();

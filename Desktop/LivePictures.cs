@@ -17,6 +17,7 @@ namespace KillerShell.Desktop
             internal readonly IntPtr Thumbnail = thumbnail, Below = below;
             internal readonly FrameworkElement Place = place;
             internal bool Cut;
+            internal int Wide, High;   // the window's size when it was drawn
         }
 
         private readonly List<Shown> _pictures = [];
@@ -48,6 +49,10 @@ namespace KillerShell.Desktop
 
         /// <summary>Whether Windows still has a picture of any of the windows.</summary>
         internal bool Any => _pictures.Any(p => DwmQueryThumbnailSourceSize(p.Thumbnail, out var size) == 0 && size.Width > 0 && size.Height > 0);
+
+        /// <summary>Whether a window has another size than when its picture was drawn.</summary>
+        internal bool Reshaped => _pictures.Any(p => DwmQueryThumbnailSourceSize(p.Thumbnail, out var size) == 0 && size.Width > 0 && size.Height > 0
+            && (size.Width != p.Wide || size.Height != p.High));
 
         /// <summary>The height for pictures this wide: only as tall as the tallest one, so wide windows don't sit in an
         /// empty band.</summary>
@@ -122,6 +127,7 @@ namespace KillerShell.Desktop
             foreach (var picture in _pictures)
             {
                 if (DwmQueryThumbnailSourceSize(picture.Thumbnail, out var source) != 0 || source.Width <= 0 || source.Height <= 0) continue;
+                (picture.Wide, picture.High) = (source.Width, source.Height);
                 if (picture.Below != IntPtr.Zero)
                 {
                     // The place already has the picture's own shape (PreviewBox.cs).
