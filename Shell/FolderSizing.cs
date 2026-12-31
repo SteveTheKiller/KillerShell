@@ -63,6 +63,27 @@ namespace KillerShell.Shell
             if (pane.SelectedFolder is { } selected && string.Equals(selected.Path, row.FilePath, StringComparison.OrdinalIgnoreCase)) selected.Changed(row);
         }
 
+        /// <summary>What the app does to files itself counts for every folder above them, in every pane. Of what other programs
+        /// do further down, Windows tells the list of a folder nothing, and F5 reads it again.</summary>
+        private void FollowFileChanges()
+        {
+            void Changed(System.Collections.Generic.IReadOnlyList<Services.FileChange> changes)
+                // The original of a copy is where it was.
+                => SizesChanged(changes.Select(change => change.To).Concat(changes.Where(change => change.Kind != Services.ChangeKind.Copied).Select(change => change.From)));
+            Undoable.Changed += Changed;
+            Closed += (_, _) => Undoable.Changed -= Changed;
+        }
+
+        private void SizesChanged(System.Collections.Generic.IEnumerable<string> paths)
+        {
+            var folders = Services.FolderSizes.Outdate(paths);
+            foreach (var pane in LivePanes())
+            {
+                pane.Sizing?.Touched(folders);
+                pane.SelectedFolder?.Changed(folders);
+            }
+        }
+
         // ── The size column ──────────────────────────────────────
 
         private Services.FolderSizes? SyncSizing(FilePane pane)

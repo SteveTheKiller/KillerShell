@@ -54,6 +54,7 @@ namespace KillerShell.Shell
             };
             TakeTaskbarAlongOnExit();                            // Session.cs
             FollowBin();                                         // RecycleBinView.cs
+            FollowFileChanges();                                 // FolderSizing.cs
             new KillerFamily.Accessibility.OverlayFocus(this)
                 .Track(ShortcutsOverlay, AboutOverlay, FontsOverlay, WhatsNewOverlay);
             _about = new Features.About.AboutController(this);   // Features/About

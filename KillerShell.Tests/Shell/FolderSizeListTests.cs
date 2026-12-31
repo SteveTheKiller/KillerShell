@@ -203,6 +203,7 @@ public static class FolderSizeWindowScenario
         Fill(folder, "Small", 3_000);
         Fill(folder, "Large", 900_000);
         Fill(folder, "Middle", 60_000);
+        string deep = Directory.CreateDirectory(Path.Combine(folder, "Middle", "2025", "Takes")).FullName;
         File.WriteAllBytes(Path.Combine(folder, "song.wav"), new byte[200_000]);
         string other = Directory.CreateDirectory(Path.Combine(fixture.Root, "Other")).FullName;
 
@@ -231,6 +232,15 @@ public static class FolderSizeWindowScenario
         ShellWindowFixture.PumpUntil(() => Names(pane).SequenceEqual(["Small", "Large", "song.wav", "Middle"]));
         window.FoldersTop_Click(pane, new RoutedEventArgs());
 
+        // So does one the app put something in further down, which Windows doesn't tell a list of this folder.
+        void PutIn(string name, int bytes)
+        {
+            File.WriteAllBytes(Path.Combine(deep, name), new byte[bytes]);
+            MainWindow.PushNewFile(Path.Combine(deep, name));
+        }
+        PutIn("take 1.wav", 5_000);
+        ShellWindowFixture.PumpUntil(() => pane.Active.Results.Single(row => row.FileName == "Middle").FolderSize!.Bytes == 65_000);
+
         // Off, the folders have no size, and on again they are back in order with nothing left to read.
         pane.ViewState.FolderSizes = false;
         Assert.Null(pane.Sizing);
@@ -253,6 +263,10 @@ public static class FolderSizeWindowScenario
         // Windows can keep the last change inside a folder to itself until something opens that folder, however long it takes.
         Directory.GetFiles(Path.Combine(folder, "Small"));
         ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "3");
+        pane.ResultsList.SelectedItem = pane.Active.Results.Single(row => row.FileName == "Middle");
+        ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "4");
+        PutIn("take 2.wav", 10);
+        ShellWindowFixture.PumpUntil(() => pane.DetailsItemsText.Text == "5");
         pane.ResultsList.SelectedItem = pane.Active.Results.Single(row => row.FileName == "song.wav");
         Assert.False(pane.DetailsItemsRow.IsVisible);
         Assert.Null(pane.SelectedFolder);

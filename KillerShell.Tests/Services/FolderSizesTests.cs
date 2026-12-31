@@ -151,6 +151,33 @@ public sealed class FolderSizesTests
         Until(() => row[0].FolderSize!.Bytes == 2);
     });
 
+    /// <summary>The date of a folder says nothing about a change further down, so what the app did itself has to be told.</summary>
+    [Fact]
+    public void AChangeFurtherDownIsReadAgain() => OnUiThread(() =>
+    {
+        long size = 1;
+        var asked = new ConcurrentQueue<string>();
+        FolderSize Measure(string path, CancellationToken token) { asked.Enqueue(Path.GetFileName(path)); return new FolderSize(Interlocked.Read(ref size), 1, 0); }
+        var rows = Rows(@"C:\Deep", "Videos", "Music");
+        var sizes = new FolderSizes(@"C:\Deep", Measure, () => { });
+        sizes.Ask(rows);
+        Until(() => rows.All(row => row.FolderSize?.Bytes == 1));
+
+        size = 2;
+        sizes.Touched(FolderSizes.Outdate([@"C:\Deep\Videos\Old\clip.mp4"]));
+        Until(() => rows[0].FolderSize!.Bytes == 2);
+
+        // In a tab that isn't on screen just now, the folder is read again once it is.
+        size = 3;
+        FolderSizes.Outdate([@"C:\Deep\Videos\Old"]);
+        var later = Rows(@"C:\Deep", "Videos", "Music");
+        new FolderSizes(@"C:\Deep", Measure, () => { }).Ask(later);
+        Until(() => later[0].FolderSize?.Bytes == 3);
+
+        Assert.Equal(1, later[1].FolderSize!.Bytes);
+        Assert.Single(asked, "Music");
+    });
+
     /// <summary>Windows moves no folder while anything has a folder below it open, which a scan nearly always does.</summary>
     [Fact]
     public void AFolderBeingReadCanStillBeRenamedMovedAndDeleted() => OnUiThread(() =>

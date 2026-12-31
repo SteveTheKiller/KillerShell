@@ -233,6 +233,7 @@ namespace KillerShell.Shell
                 if (!dlg.Confirmed) return;
 
                 var r = FileOpDialog.Delete(this, paths);
+                SizesChanged(paths);   // FolderSizing.cs: undo hears nothing of these
                 ReportResult(r);
             }
             else

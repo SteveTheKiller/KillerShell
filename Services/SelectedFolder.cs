@@ -39,6 +39,9 @@ namespace KillerShell.Services
         /// <summary>Something in the folder changed. The list's own reading hears that by itself.</summary>
         internal void Changed(SearchResult now) => _own?.Touched(Copy(now));
 
+        /// <summary>The same for a change further down, when it is among <paramref name="folders"/> (FolderSizes.Outdate).</summary>
+        internal void Changed(System.Collections.Generic.HashSet<string> folders) => _own?.Touched(folders);
+
         /// <summary>Reads it once more, as F5 does.</summary>
         internal void Again()
         {

@@ -85,9 +85,12 @@ namespace KillerShell.Services
         /// <summary>The last thing undone, until something new is done.</summary>
         internal UndoKind? NextRedo => _undone.Count == 0 ? null : _undone[^1].Kind;
 
+        /// <summary>Told what was done to files, undone or done again.</summary>
+        internal event Action<IReadOnlyList<FileChange>>? Changed;
+
         internal void Push(UndoKind kind, IReadOnlyList<FileChange> changes)
         {
-            if (changes.Count > 0) _undone.Clear();
+            if (changes.Count > 0) { _undone.Clear(); Changed?.Invoke(changes); }
             Add(_steps, kind, changes);
         }
 
@@ -105,6 +108,7 @@ namespace KillerShell.Services
         {
             Add(redo ? _undone : _steps, step.Kind, result.Changes);
             Add(redo ? _steps : _undone, step.Kind, result.Reverse);
+            Changed?.Invoke(step.Changes);
         }
 
         private static void Add(List<UndoStep> steps, UndoKind kind, IReadOnlyList<FileChange> changes)

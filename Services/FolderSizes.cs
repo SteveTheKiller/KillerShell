@@ -166,6 +166,33 @@ namespace KillerShell.Services
             ReadNext();
         }
 
+        /// <summary>The folders of this listing that are among <paramref name="folders"/> changed, as in <see cref="Outdate"/>.</summary>
+        internal void Touched(HashSet<string> folders)
+        {
+            foreach (var row in _rows.Values.Where(row => folders.Contains(row.FilePath)).ToList()) Touched(row);
+        }
+
+        /// <summary>
+        /// The app changed these files or folders itself. Every folder above them holds something else now, which only the
+        /// date of the nearest one shows, so the others are read again the next time they are listed.
+        /// </summary>
+        /// <returns>All of the folders above them.</returns>
+        internal static HashSet<string> Outdate(IEnumerable<string> paths)
+        {
+            var above = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (string path in paths)
+            {
+                string folder = path.TrimEnd('\\');
+                for (int end = folder.LastIndexOf('\\'); end > 0; end = folder.LastIndexOf('\\'))
+                {
+                    folder = folder[..end];
+                    if (!above.Add(folder)) break;
+                    if (Known.TryGetValue(folder, out var known)) Known[folder] = (known.Size, DateTime.MaxValue);
+                }
+            }
+            return above;
+        }
+
         /// <summary>Ends it. With <paramref name="wait"/>, for that many milliseconds at most, the scans have let go of the
         /// drive when this returns.</summary>
         internal void Stop(int wait = 0)
