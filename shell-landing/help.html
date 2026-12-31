@@ -16,60 +16,84 @@ var bg={dark:'#333333',light:'#e0e0e0',hc:'#161616',blood:'#4c2328',greed:'#0046
 <script defer src="https://koya.thekiller.net/script.js" data-website-id="9cc61d36-68e1-484e-b080-909faa784701"></script>
 <script>/* landing-tabs.js turns the page into tabs at the end of body; hold the paint until then (or 2.5 s). */(function(){var d=document.documentElement;d.classList.add('kp-tabs-pending');setTimeout(function(){d.classList.remove('kp-tabs-pending');},2500);})();</script>
 <link rel="stylesheet" href="ks.css?v=38">
-<link rel="stylesheet" href="landing-scale.css?v=2">
+<link rel="stylesheet" href="landing-scale.css?v=3">
 <link rel="stylesheet" href="landing-bar.css?v=2">
 <link rel="stylesheet" href="landing-phone.css?v=1">
 <style>
 .content-inner { max-width: 880px; margin: 0 auto; padding: 0 28px 56px; }
+/*90*/@media(min-width:766px){.content-inner{max-width:792px;padding:0 25px 50px}}/*09*/
 .help-hero { text-align: center; padding: 44px 16px 6px; }
-.help-wm { height: clamp(55px, 9.5vw / var(--ui-scale, 1), 91px); width: auto; margin: 0 auto 6px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
+/*90*/@media(min-width:766px){.help-hero{padding:40px 14px 5px}}/*09*/
+.help-wm { height: clamp(55px, 9.5vw, 91px); width: auto; margin: 0 auto 6px; display: block; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.55)); }
+/*90*/@media(min-width:766px){.help-wm{height:round(clamp(50px, 9.5vw, 82px), 1px);margin:0 auto 5px;filter:drop-shadow(0 4px 7px rgba(0,0,0,0.55))}}/*09*/
 .help-hero p { color: var(--muted); margin-top: 6px; font-size: 15px; }
+/*90*/@media(min-width:766px){.help-hero p{margin-top:5px;font-size:13.5px}}/*09*/
 .help-hero .legend { font-size: 13px; margin-top: 4px; color: var(--text2); }
+/*90*/@media(min-width:766px){.help-hero .legend{font-size:11.5px}}/*09*/
 .help-cat { font-family: var(--kt-font-section); font-size: 18px; font-weight: normal; letter-spacing: .5px; color: var(--accent); margin: 30px 2px 12px; padding-top: 6px; scroll-margin-top: 74px; text-shadow: 0 2px 5px rgba(0,0,0,0.55), 0 1px 2px rgba(0,0,0,0.5); }
+/*90*/@media(min-width:766px){.help-cat{font-size:16px;font-weight:normal;letter-spacing:0.45px;margin:27px 2px 11px;padding-top:5px;scroll-margin-top:67px}}/*09*/
 .help-cat:first-of-type { margin-top: 18px; }
+/*90*/@media(min-width:766px){.help-cat:first-of-type{margin-top:16px}}/*09*/
 .acc-item { border: 1px solid var(--dragline); border-radius: 8px; margin-bottom: 10px; background: var(--modal) var(--grain-img) repeat; background-size: 256px 256px; overflow: hidden; }
+/*90*/@media(min-width:766px){.acc-item{border-radius:7px;margin-bottom:9px}}/*09*/
 .acc-head { width: 100%; text-align: start; background: none; border: 0; color: var(--text); font: inherit; font-size: 15px; font-weight: 600; padding: 15px 18px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+/*90*/@media(min-width:766px){.acc-head{font-size:13.5px;font-weight:600;padding:14px 16px;gap:11px}}/*09*/
 .acc-head:hover { color: var(--accent); }
 .acc-head .kbd { font-family: Consolas, monospace; font-size: 12px; color: var(--muted); font-weight: 400; margin-left: auto; white-space: nowrap; }
+/*90*/@media(min-width:766px){.acc-head .kbd{font-size:11px;font-weight:400}}/*09*/
 html[dir="rtl"] .acc-head .kbd { margin-left: 0; margin-right: auto; }
 /* Two long keys beside a long title don't fit a phone, so they go one above the other there. */
 @media (max-width: 480px) { .acc-head .kbd { white-space: normal; text-align: end; } }
 .acc-head .chev { color: var(--muted); transition: transform 0.25s ease; flex-shrink: 0; font-size: 13px; }
+/*90*/@media(min-width:766px){.acc-head .chev{font-size:11.5px}}/*09*/
 .acc-item.open .acc-head { color: var(--accent); }
 .acc-item.open .acc-head .chev { transform: rotate(90deg); color: var(--accent); }
 .acc-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--muted); font-size: 14px; line-height: 1.6; }
+/*90*/@media(min-width:766px){.acc-body{font-size:12.5px;line-height:1.6}}/*09*/
 .acc-body-inner { padding: 2px 18px 16px; }
-.acc-body p { margin-bottom: 9px; } .acc-body p:last-child { margin-bottom: 0; }
+/*90*/@media(min-width:766px){.acc-body-inner{padding:2px 16px 14px}}/*09*/
+.acc-body p { margin-bottom: 9px; }
+/*90*/@media(min-width:766px){.acc-body p{margin-bottom:8px}}/*09*/ .acc-body p:last-child { margin-bottom: 0; }
 .acc-body b { color: var(--text); font-weight: 600; }
 .acc-body code { font-family: Consolas, monospace; font-size: 12.5px; background: var(--panel); padding: 1px 6px; border-radius: 4px; color: var(--text); }
+/*90*/@media(min-width:766px){.acc-body code{font-size:11.5px;padding:1px 5px}}/*09*/
 /* A line never breaks before a dot, so a row of file endings without spaces between them ran off a phone. */
 .acc-body code:lang(ja), .acc-body code:lang(zh) { display: inline-block; max-width: 100%; line-height: 1.3; overflow-wrap: anywhere; }
 /* Scope heading - the applet a group of bindings belongs to. Plain text color with a rule under
    it, never a category color: in the app the category colors mean "kind of action" in both views,
    so a scope heading borrowing one would read as an eighth category. */
 .kbd-scope { font-family: var(--kt-font-card-title); font-size: 14px; letter-spacing: .5px; color: var(--text); font-weight: normal; margin: 26px 2px 0; padding-bottom: 4px; border-bottom: 1px solid var(--dragline); }
+/*90*/@media(min-width:766px){.kbd-scope{font-size:12.5px;letter-spacing:0.45px;font-weight:normal;margin:23px 2px 0}}/*09*/
 .kbd-scope:first-of-type { margin-top: 8px; }
+/*90*/@media(min-width:766px){.kbd-scope:first-of-type{margin-top:7px}}/*09*/
 html[data-theme="light"] .help-cat { text-shadow: none; }
 /* Which group of shortcuts has which color. The map, the list and their looks are in landing-keys.css. */
 html { --kc-search: var(--key-blue); --kc-nav: var(--key-violet); --kc-tabs: var(--key-yellow); --kc-view: var(--key-magenta); --kc-file: var(--key-teal); --kc-edit: var(--key-red); --kc-help: var(--key-green); }
 .ks-viewtoggle { display: flex; gap: 18px; margin: 22px 2px 16px; font-family: Consolas, monospace; font-size: 13px; letter-spacing: .5px; }
+/*90*/@media(min-width:766px){.ks-viewtoggle{gap:16px;margin:20px 2px 14px;font-size:11.5px;letter-spacing:0.45px}}/*09*/
 .ks-viewtoggle button { background: none; border: 0; padding: 4px 0; color: var(--muted); cursor: pointer; font: inherit; letter-spacing: inherit; border-bottom: 2px solid transparent; }
 .ks-viewtoggle button.on { color: var(--accent); border-bottom-color: var(--accent); }
 .ks-viewtoggle button:hover { color: var(--text); }
 .kb-layers { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 2px 16px; }
+/*90*/@media(min-width:766px){.kb-layers{gap:7px;margin:0 2px 14px}}/*09*/
 .kb-layers button { font-family: Consolas, monospace; font-size: 12px; padding: 5px 12px; background: var(--surface); color: var(--text2); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; }
+/*90*/@media(min-width:766px){.kb-layers button{font-size:11px;padding:5px 11px}}/*09*/
 .kb-layers button.on { color: var(--accent); border-color: var(--accent); }
 .kb-layers button:hover { color: var(--text); }
-@media (min-width: 766px) { .shell { grid-template-columns: 268px 1fr; } .content { margin: 8px 8px 0 2px; } }
+@media (min-width: 766px) { .shell { grid-template-columns: 268px 1fr; }
+/*90*/@media(min-width:766px){.shell{grid-template-columns:241px 1fr}}/*09*/ .content { margin: 8px 8px 0 2px; }
+/*90*/@media(min-width:766px){.content{margin:7px 7px 0 2px}}/*09*/ }
 .sb-tabs .on { border-bottom: 0; }
 .outline { padding: 8px 0; overflow-y: auto; flex: 1; min-height: 0; }
+/*90*/@media(min-width:766px){.outline{padding:7px 0}}/*09*/
 .outline a { display: block; padding: 8px 16px 8px 18px; font-size: 13px; color: var(--text2); border-left: 2px solid transparent; }
+/*90*/@media(min-width:766px){.outline a{padding:7px 14px 7px 16px;font-size:11.5px}}/*09*/
 .outline a:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 8%, transparent); filter: none; }
 .outline a.on { color: var(--accent-text); border-left-color: var(--accent); background: var(--accent); }
 @media (max-width: 765px) { .content-inner { padding: 0 16px 44px; } .outline { display: flex; flex-direction: row; flex-wrap: wrap; padding: 8px; gap: 4px; } .outline a { border-left: 0; border-radius: 5px; padding: 6px 10px; } .outline a.on { border-left: 0; } }
 </style>
 <link rel="stylesheet" href="landing-tabs.css?v=13">
-<link rel="stylesheet" href="landing-side-tabs.css?v=3">
+<link rel="stylesheet" href="landing-side-tabs.css?v=4">
 <link rel="stylesheet" href="landing-paper.css?v=1">
 <link rel="stylesheet" href="landing-keys.css?v=1">
 </head>
@@ -686,7 +710,7 @@ killershell /version</code></pre>
 <div class="egg-toast" id="eggToast"></div>
 <script src="landing-side-parts.js?v=1"></script>
 <script src="landing-tabs.js?v=8"></script>
-<script src="landing-side-tabs.js?v=3"></script>
+<script src="landing-side-tabs.js?v=4"></script>
 <script src="ks-i18n.js?v=39"></script>
 <script src="ks-i18n-ar.js?v=14"></script><script src="ks-i18n-he.js?v=14"></script><script src="ks-i18n-fa.js?v=14"></script><script src="ks-i18n-ur.js?v=14"></script><script src="ks-i18n-hi.js?v=14"></script><script src="ks-i18n-id.js?v=14"></script><script src="ks-i18n-nl.js?v=1"></script><script src="ks-i18n-th.js?v=1"></script>
 <script src="ks-i18n-nl-help.js?v=1"></script><script src="ks-i18n-th-help.js?v=1"></script>
@@ -700,7 +724,7 @@ killershell /version</code></pre>
 <script src="ks-i18n-folding.js?v=1"></script>
 <script src="ks-i18n-keys.js?v=2"></script>
 <script src="ks-i18n-languages.js?v=1"></script>
-<script src="trash-polka.js?v=2"></script>
+<script src="trash-polka.js?v=3"></script>
 <script src="ks.js?v=40"></script>
 <script>
 /* Replace the checked-in fallback with the table generated from the app's KsAll source. */
