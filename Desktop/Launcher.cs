@@ -75,7 +75,7 @@ namespace KillerShell.Desktop
             BuildRail();
             DockPanel.SetDock(_rail, Dock.Right);
             title.Children.Add(_rail);
-            title.Children.Add(new ContentControl { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ContentTemplate = (DataTemplate)Resources["LauncherTitle"], Content = BarMenu.Artwork() });
+            title.Children.Add(new Head(Resources));
             var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(4) };
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
             var left = new Grid { Margin = new Thickness(4) };
