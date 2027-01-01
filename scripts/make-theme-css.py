@@ -101,6 +101,23 @@ def sepulchre(p, color):
             'sel-text': p['SelectionFg'], 'sel-tint': '14%' if p['SelectionFg'] == '#ffffff' else '30%', 'dot': p['PaneBrush']}
 
 
+# What the sites had for Malaise and Ectoplasm and the palettes have otherwise. Visitors who picked one keep these as Delirium's teal and purple.
+WERE = {'teal': {'modal': '#262b2d', 'danger': '#ff5b67', 'accent-text': '#292c31', 'btn-text': '#292c31', 'grain': '0.3', 'fade': 'rgba(0,0,0,0.58)'},
+        'purple': {'modal': '#383838', 'tab-edge': 'rgba(234,217,0,.42)', 'danger': '#ff5a67', 'accent-text': '#1e1f22', 'btn-text': '#1e1f22', 'grain': '0.28', 'fade': 'rgba(0,0,0,0.58)'}}
+
+
+def delirium(p, color):
+    """The sites' own way from the palette's keys, the same for what was Delirium (red), Malaise (teal) and Ectoplasm (purple)."""
+    stops = p['BackgroundBrush']
+    window = 'linear-gradient(90deg,' + ','.join(f'{c} {round(100 * i / (len(stops) - 1))}%' for i, c in enumerate(stops)) + ')'
+    page = p.get('ContentPaneBrush', p['PaneBrush'])
+    return {'bg': page, 'canvas': page, 'panel': page, 'surface': p['SurfaceBrush'], 'chrome': p['SurfaceBrush'], 'sidebar': window, 'chrome-bg': window,
+            'modal': p['MenuBackgroundBrush'], 'border': p['CardBorderBrush'], 'pane-border': p['PaneBorderBrush'], 'dragline': p['PaneBorderBrush'],
+            'tab-edge': p['HeaderLineBrush'], 'text': p['TextBrush'], 'text2': p['MutedTextBrush'], 'muted': p['DimTextBrush'], 'footer-text': p['DimTextBrush'],
+            'danger': p['DangerRed'], 'accent': p['PrimaryBrush'], 'accent-text': p['SelectionFg'], 'btn': p['PrimaryBrush'], 'btn-text': p['SelectionFg'],
+            'sel-top': p['SelectionBg'][0], 'sel-foot': p['SelectionBg'][-1], 'sel-text': p['SelectionFg'], 'sel-tint': '30%', 'dot': stops[0], **WERE.get(color, {})}
+
+
 def contrast(one, other):
     def light(c): return sum(w * (v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4) for w, v in zip((.2126, .7152, .0722), (x / 255 for x in channels(c))))
     a, b = sorted((light(one), light(other)))
@@ -133,9 +150,9 @@ def with_panes(theme, color, where):
 
 
 def heads(theme, color, where):
-    """Headings of tables in the window's color, where the other themes have the selection's."""
+    """Headings of tables in the window's color or the apps' gray, where the other themes have the selection's."""
     p = palette(theme, color)
-    top, words = p['TableHeadPaperBrush'], p['OnPrimaryBrush']
+    top, words = p.get('TableHeadPaperBrush', '#a1a1a1'), p['OnPrimaryBrush']
     light, strength, hue = oklch(top)
     return f'{where} :is(#paper, .spec-table, .engine-doc table) th {{ --sel-top: {top}; --sel-foot: {from_oklch(light - .07, strength, hue)}; --sel-text: {words}; --sel-fill: linear-gradient(180deg, var(--sel-top), var(--sel-foot)); }}'
 
@@ -166,6 +183,10 @@ THEMES = {
     'mourning': dict(first='purple', own=False, values=mourning, pick='TableHeadPaperBrush', always={}, heads=True,
                      about=['Eight colors, in data-mourning on html. Purple is dark and has one set of colors. The other seven have a light window with dark',
                             'words, which is the bar, its menus and the footer, and a dark page with white words: .content has that second set.']),
+    'delirium': dict(first='red', own=True, values=delirium, pick='BackgroundBrush', always={}, heads=True,
+                     about=['Eight colors, in data-delirium on html. Red is the theme as each site\'s own stylesheet has it, teal was Malaise, purple was',
+                            'Ectoplasm, and five are new. A button that picks one shows the window\'s two colors, because the accent is another color.',
+                            'The window\'s gradient is --sidebar on some sites and --chrome-bg on others, so both are here.']),
 }
 
 
@@ -181,12 +202,15 @@ def block(theme):
         pane = pane_file(theme, color).exists()
         values = t['values'](p, color, 'BackgroundBrush') if pane else t['values'](p, color)
         pick, first = p[t['pick']], color == t['first']
+        face, any_case = pick, ''
+        # Killendar's buttons say "Red", and its own script only knows one color for each.
+        if isinstance(pick, list): face, pick, any_case = 'linear-gradient(' + ', '.join(pick) + ')', pick[0], ' i'
         where = f'html[data-theme="{theme}"]' + ('' if first else f'[data-{theme}="{color}"]')
         dot = values.pop('dot')
         if not (first and t['own']):
             rows.append(where + ' { ' + ' '.join(f'--{k}: {v};' for k, v in values.items()) + ' }')
             rows.append(('' if first else f'html[data-{theme}="{color}"] ') + f'.sw-{theme} {{ background: {dot}; --sw-accent: {values.get("marker-ink", values["accent"])}; }}')
-        rows.append(f'html[data-theme="{theme}"] .acc[data-accent="{color}"], {where} #accentToggle {{ background: {pick} !important; color: {pick} !important; }}')
+        rows.append(f'html[data-theme="{theme}"] .acc[data-accent="{color}"{any_case}], {where} #accentToggle {{ background: {face} !important; color: {pick} !important; }}')
         if pane: rows += with_panes(theme, color, where)
         if t.get('heads'): rows.append(heads(theme, color, where))
     return '\n'.join(rows + light_windows(theme) + [marks(theme)[1]])

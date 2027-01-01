@@ -29,8 +29,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this
 - KillerShell has a new look with new icons in every theme but 98SE. Buttons, tabs, menus and icons look cut from paper, corners are square, lists have striped rows, and headings and the open tab stand on a marker stroke.
 - The keyboard shortcuts were reworked so each key has one job. Esc no longer closes the window, Ctrl+S saves results, Performance is Shift+F9 and the Storage Analyzer Shift+F3. F1 shows them all, as a list or on a keyboard with a name on each key.
 - The Storage Analyzer's map shows each folder's name and size above its files, and one click on that heading zooms in. Calmer colors stand for kinds of file, with each kind's share listed below.
-- Blood, Greed and Cyanotic are one theme now, Bruised, in eight colors. If you use one of them, yours stays as it is.
-- Sepulchre and Mourning have eight colors too, and seven of Mourning's are light. Yours stays teal or lavender until you pick another. The themes with colors stand first in the theme menu.
+- Blood, Greed and Cyanotic are one theme now, Bruised, in eight colors. Malaise is the teal of Delirium, and Ectoplasm its purple. If you use one of them, yours keeps its colors.
+- Mourning, Delirium and Sepulchre have eight colors too, and seven of Mourning's are light. Yours stays lavender, red or teal until you pick another. The themes with colors stand first in the theme menu.
 - The icons beside the folder tree and the taskbar's clock are larger and easier to press. A click in the free space above the folder tree's icons opens or closes the tree, and a right-click there has three sizes.
 - Taskbar previews show only the windows' pictures and fade in and out. Settings can resize them, turn them off, or add a frame and titles.
 - Settings have the usual text size again, the sections at their side fold, and the mouse wheel over their wordmark changes the app size.

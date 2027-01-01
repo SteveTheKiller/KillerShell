@@ -156,7 +156,7 @@
       dict.theme_bruised + ', ' + dict.site_ui_red + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
       dict.theme_dark + ', ' + dict.site_ui_orange + ': ' + dict.f_fname_t + ', ' + dict.f_term_t,
       dict.theme_hc + ', ' + dict.site_ui_teal + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t + ', ' + dict.f_term_t,
-      dict.theme_malaise + ', ' + dict.f_desk_t + ': ' + settings + ' (Ctrl+,), ' + dict.f_fname_t,
+      dict.theme_delirium + ', ' + dict.site_ui_teal + ', ' + dict.f_desk_t + ': ' + settings + ' (Ctrl+,), ' + dict.f_fname_t,
       dict.theme_98se + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_browse_t,
       dict.theme_bruised + ', ' + dict.site_ui_blue + ': ' + dict.f_remote_t,
       'Trash Polka, ' + dict.site_ui_yellow + ', ' + dict.f_desk_t + ': ' + dict.f_panes_t + ', ' + dict.f_fname_t + ', ' + dict.f_term_t,
@@ -171,17 +171,17 @@
   document.head.appendChild(document.createElement('script')).src = new URL('landing-ink.js?v=4', document.currentScript.src).href;
   // The names of the top bar's icons, also the same file on every site.
   document.head.appendChild(document.createElement('script')).src = new URL('landing-bar.js?v=2', document.currentScript.src).href;
-  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','sepulchre','ectoplasm','decay','malaise','delirium'];
-  // Themes that take an accent. Trash Polka, Exposure, Bruised, Mourning and Sepulchre each keep their own, stored apart from the others.
+  var THEMES = ['dark','light','hc','trashpolka','exposure','bruised','mourning','delirium','sepulchre','decay'];
+  // Themes that take an accent. Trash Polka, Exposure, Bruised, Mourning, Delirium and Sepulchre each keep their own, stored apart from the others.
   var NEUTRAL = ['dark','light','hc','trashpolka','exposure'];
-  // These take one too, but as a whole palette in landing-paper.css, picked by data-bruised, data-mourning and data-sepulchre.
-  var WHOLE = ['bruised','mourning','sepulchre'];
+  // These take one too, but as a whole palette in landing-paper.css, picked by data-bruised, data-mourning, data-delirium and data-sepulchre.
+  var WHOLE = ['bruised','mourning','delirium','sepulchre'];
   var PICKED = NEUTRAL.concat(WHOLE);
-  var OWN = { trashpolka: { key: 'kshell-tp-accent', first: 'red' }, exposure: { key: 'kshell-ex-accent', first: 'orange' }, bruised: { key: 'kshell-br-accent', first: 'red' }, mourning: { key: 'kshell-mo-accent', first: 'purple' }, sepulchre: { key: 'kshell-se-accent', first: 'teal' } };
-  // Bruised's colors once were themes of their own, and a visitor who saved one keeps it.
-  var OLD_THEMES = { blood: 'red', greed: 'green', cyanotic: 'blue' };
+  var OWN = { trashpolka: { key: 'kshell-tp-accent', first: 'red' }, exposure: { key: 'kshell-ex-accent', first: 'orange' }, bruised: { key: 'kshell-br-accent', first: 'red' }, mourning: { key: 'kshell-mo-accent', first: 'purple' }, delirium: { key: 'kshell-de-accent', first: 'red' }, sepulchre: { key: 'kshell-se-accent', first: 'teal' } };
+  // Three of Bruised's colors and Delirium's teal and purple once were themes of their own, and a visitor who saved one keeps it.
+  var OLD_THEMES = { blood: ['bruised','red'], greed: ['bruised','green'], cyanotic: ['bruised','blue'], malaise: ['delirium','teal'], ectoplasm: ['delirium','purple'] };
   function accentKey(t) { return OWN[t] ? OWN[t].key : 'kshell-accent'; }
-  var THEMED = ['ectoplasm','decay','malaise','delirium'];  // fixed-color wordmark art
+  var THEMED = ['decay'];  // fixed-color wordmark art
   // Per-family palette copied from the app: [ Accent (bright: text/links/logo/outlines), SelectionBg (darker fill: solid buttons, selected tab edges) ].
   var ACCENTS = {
     dark:  { red:['#FF7C77','#5E1C1C'], orange:['#E8962C','#F29A28'], yellow:['#EAD900','#F2E500'], green:['#22BB56','#1C5E38'], teal:['#1FB8A8','#1C5E5C'], blue:['#50AEE8','#1C3B5E'], purple:['#C08FE6','#411C5E'], magenta:['#FF6CD1','#F664CB'] },
@@ -192,7 +192,7 @@
     // Exposure: the bright tone is for what is thin, and what is filled is dark. Red and magenta are a little lighter than the app's #E64843 and #EB50A2, for small text.
     exposure: { red:['#F06661','#57070A'], orange:['#F26727','#662108'], yellow:['#F2A218','#5C3605'], green:['#46B855','#0B381A'], teal:['#39BDB8','#053C40'], blue:['#50A2EB','#082852'], purple:['#B770E0','#3C154C'], magenta:['#F068B0','#540A2D'] }
   };
-  ACCENTS.bruised = ACCENTS.mourning = ACCENTS.sepulchre = ACCENTS.dark;   // only the names count, landing-paper.css paints these themes' buttons over them
+  ACCENTS.bruised = ACCENTS.mourning = ACCENTS.delirium = ACCENTS.sepulchre = ACCENTS.dark;   // only the names count, landing-paper.css paints these themes' buttons over them
   // SelectionBg (muted accent) for inactive tab/card edges; brightens to accent on hover. Mirrors KillerTools themes.ts.
   var SEL = {
     dark:  { red:'#5E1C1C', orange:'#5E3B16', yellow:'#2A2908', green:'#1C5E38', teal:'#1C5E5C', blue:'#1C3B5E', purple:'#411C5E', magenta:'#2A0D24' },
@@ -569,8 +569,9 @@
     savedLang   = localStorage.getItem('kshell-lang')   || savedLang;
   } catch (e) {}
   if (OLD_THEMES[savedTheme]) {
-    try { localStorage.setItem(OWN.bruised.key, OLD_THEMES[savedTheme]); } catch (e) {}
-    savedTheme = 'bruised';
+    var now = OLD_THEMES[savedTheme];
+    try { localStorage.setItem(OWN[now[0]].key, now[1]); } catch (e) {}
+    savedTheme = now[0];
   }
   if (OWN[savedTheme]) {
     try { savedAccent = localStorage.getItem(accentKey(savedTheme)); } catch (e) { savedAccent = null; }
