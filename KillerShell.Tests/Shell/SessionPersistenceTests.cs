@@ -63,7 +63,10 @@ public sealed class SessionPersistenceTests
     [InlineData("corrupt-unknown")]
     public Task CorruptHandoffDoesNotMoveLaterTabsToOtherPane(string scenario) => RunScenario(scenario);
 
-    private static async Task RunScenario(string scenario)
+    // A window that opens while another test's is open doesn't get the tabs back (Services/SessionOwner.cs).
+    private static Task RunScenario(string scenario) => KillerShell.Tests.Terminal.RuntimeComponentProcess.InTurn(() => RunStages(scenario));
+
+    private static async Task RunStages(string scenario)
     {
         string root = Path.Combine(Path.GetTempPath(), "KillerShell-session-test-" + Guid.NewGuid().ToString("N"));
         bool missingDocument = scenario.StartsWith("missing-");

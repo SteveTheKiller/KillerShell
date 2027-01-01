@@ -25,10 +25,12 @@ internal static class RuntimeComponentProcess
     // window loses it, as it should.
     private static readonly System.Threading.SemaphoreSlim Turn = new(1);
 
-    internal static async Task Run(string scenario, int timeoutMilliseconds = 60000)
+    internal static Task Run(string scenario, int timeoutMilliseconds = 60000) => InTurn(() => RunNow(scenario, timeoutMilliseconds));
+
+    internal static async Task InTurn(Func<Task> run)
     {
         await Turn.WaitAsync();
-        try { await RunNow(scenario, timeoutMilliseconds); }
+        try { await run(); }
         finally { Turn.Release(); }
     }
 
