@@ -2,8 +2,7 @@
 ProductName,Text,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell,KillerShell
 Description,Text,"Free and open-source Windows shell for power users and admins. Use KillerShell as a file manager with terminals, a text editor, search, and administration tools in one window, or turn on its taskbar and desktop too.
 
-Install or run portable. Free, open source, GPLv3. No agent, no account, no subscription. No telemetry is sent and no ads... ever.
-
+Install or run portable. Free, open source, GPLv3.
 Filename search
 Wildcard patterns like *.log or report_*.xlsx matched against every filename in the tree. Results stream in real time with no pre-indexing.
 
@@ -82,8 +81,7 @@ Themes & accents
 Thirty languages
 The interface is localized in thirty languages (English, Slovenian, Spanish, German, French, Hungarian, Italian, Turkish, Vietnamese, Polish, Czech, Japanese, Chinese Traditional and Simplified, Bengali, Russian, Kazakh, Korean, Ukrainian, Norwegian (Bokmål), Swedish, Brazilian Portuguese, Arabic, Hebrew, Persian, Urdu, Hindi, Indonesian, Dutch and Thai), switchable live from the toolbar. Arabic, Hebrew, Persian and Urdu turn the whole interface right to left.","দক্ষ ব্যবহারকারী ও অ্যাডমিনদের জন্য Windows-এর বিনামূল্যের ওপেন সোর্স শেল। এক উইন্ডোতে টার্মিনাল, টেক্সট এডিটর, সার্চ আর অ্যাডমিন টুলসহ ফাইল ম্যানেজার হিসেবে KillerShell ব্যবহার করুন, অথবা এর টাস্কবার ও ডেস্কটপও চালু করুন।
 
-ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3। কোনো এজেন্ট নেই, অ্যাকাউন্ট নেই, সাবস্ক্রিপশন নেই। কোনো টেলিমেট্রি পাঠানো হয় না, বিজ্ঞাপনও নেই... কখনোই না।
-
+ইনস্টল করুন বা পোর্টেবল চালান। ফ্রি, ওপেন সোর্স, GPLv3।
 ফাইলনাম সার্চ
 *.log বা report_*.xlsx-এর মতো ওয়াইল্ডকার্ড প্যাটার্ন ট্রির প্রতিটি ফাইলনামের সাথে মেলানো হয়। ফলাফল রিয়েল টাইমে আসে, আগে থেকে ইনডেক্স করা লাগে না।
 
@@ -162,8 +160,7 @@ HTML ও CSV এক্সপোর্ট
 ত্রিশটি ভাষা
 ইন্টারফেস ত্রিশটি ভাষায় স্থানীয়কৃত (ইংরেজি, স্লোভেনীয়, স্প্যানিশ, জার্মান, ফরাসি, হাঙ্গেরীয়, ইতালীয়, তুর্কি, ভিয়েতনামি, পোলিশ, চেক, জাপানি, সনাতন ও সরলীকৃত চীনা, বাংলা, রুশ, কাজাখ, কোরিয়ান, ইউক্রেনীয়, নরওয়েজীয় (বোকমাল), সুইডিশ, ব্রাজিলীয় পর্তুগিজ, আরবি, হিব্রু, ফার্সি, উর্দু, হিন্দি, ইন্দোনেশীয়, ডাচ এবং থাই), টুলবার থেকে লাইভ বদলানো যায়। আরবি, হিব্রু, ফার্সি এবং উর্দু পুরো ইন্টারফেসকে ডান থেকে বামে সাজায়।","Bezplatný open-source shell pro Windows, určený pokročilým uživatelům a správcům. Používejte KillerShell jako správce souborů s terminály, textovým editorem, hledáním a nástroji pro správu v jednom okně, nebo si zapněte i jeho hlavní panel a plochu.
 
-Nainstalujte nebo spusťte přenosně. Zdarma, open source, GPLv3. Žádný agent, žádný účet, žádné předplatné. Žádná telemetrie a žádné reklamy... nikdy.
-
+Nainstalujte nebo spusťte přenosně. Zdarma, open source, GPLv3.
 Hledání podle názvu
 Zástupné vzory jako *.log nebo report_*.xlsx porovnávané s každým názvem souboru ve stromu. Výsledky proudí v reálném čase, bez předchozího indexování.
 
@@ -242,8 +239,7 @@ Motivy & akcenty
 Třicet jazyků
 Rozhraní je lokalizováno do třiceti jazyků (angličtina, slovinština, španělština, němčina, francouzština, maďarština, italština, turečtina, vietnamština, polština, čeština, japonština, tradiční a zjednodušená čínština, bengálština, ruština, kazaština, korejština, ukrajinština, norština (bokmål), švédština, brazilská portugalština, arabština, hebrejština, perština, urdština, hindština, indonéština, nizozemština a thajština) a přepíná se za běhu z panelu nástrojů. Arabština, hebrejština, perština a urdština obracejí celé rozhraní zprava doleva.","Kostenlose Open-Source-Shell für Windows, für Power-User und Admins. Nutze KillerShell als Dateimanager mit Terminals, Texteditor, Suche und Verwaltungswerkzeugen in einem Fenster, oder schalte auch die Taskleiste und den Desktop von KillerShell ein.
 
-Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3. Kein Agent, kein Konto, kein Abo. Keine Telemetrie und keine Werbung... niemals.
-
+Installieren oder portabel nutzen. Kostenlos, Open Source, GPLv3.
 Namenssuche
 Wildcard-Muster wie *.log oder report_*.xlsx, geprüft gegen jeden Dateinamen im Baum. Ergebnisse streamen in Echtzeit, ohne Vorab-Indexierung.
 
@@ -322,7 +318,7 @@ Themes & Akzente
 Dreißig Sprachen
 Die Oberfläche ist in dreißig Sprachen lokalisiert (Englisch, Slowenisch, Spanisch, Deutsch, Französisch, Ungarisch, Italienisch, Türkisch, Vietnamesisch, Polnisch, Tschechisch, Japanisch, Chinesisch traditionell und vereinfacht, Bengalisch, Russisch, Kasachisch, Koreanisch, Ukrainisch, Norwegisch (Bokmål), Schwedisch, Portugiesisch (Brasilien), Arabisch, Hebräisch, Persisch, Urdu, Hindi, Indonesisch, Niederländisch und Thailändisch), live umschaltbar aus der Symbolleiste. Arabisch, Hebräisch, Persisch und Urdu stellen die gesamte Oberfläche auf Rechts-nach-links um.","Shell gratuito y de código abierto para Windows, para usuarios avanzados y administradores. Usa KillerShell como gestor de archivos con terminales, editor de texto, búsqueda y herramientas de administración en una sola ventana, o activa también su barra de tareas y su escritorio.
 
-Instalalo o úsalo portátil. Gratis, código abierto, GPLv3. Sin agente, sin cuenta, sin suscripción. No se envía telemetría y no hay anuncios... nunca.
+Instálalo o úsalo portátil. Gratis, código abierto, GPLv3.
 
 Búsqueda por nombre
 Patrones con comodines cómo *.log o report_*.xlsx comparados con cada nombre de archivo del árbol. Los resultados llegan en tiempo real sin indexacion previa.
@@ -402,8 +398,7 @@ Temas y acentos
 Treinta idiomas
 La interfaz está localizada en treinta idiomas (inglés, esloveno, español, alemán, francés, húngaro, italiano, turco, vietnamita, polaco, checo, japonés, chino tradicional y simplificado, bengalí, ruso, kazajo, coreano, ucraniano, noruego (bokmål), sueco, portugués brasileño, árabe, hebreo, persa, urdu, hindi, indonesio, neerlandés y tailandés), cambiables en vivo desde la barra de herramientas. El árabe, el hebreo, el persa y el urdu muestran toda la interfaz de derecha a izquierda.","Shell gratuit et open source pour Windows, destiné aux utilisateurs avancés et aux administrateurs. Utilisez KillerShell comme gestionnaire de fichiers avec terminaux, éditeur de texte, recherche et outils d'administration dans une seule fenêtre, ou activez aussi sa barre des tâches et son bureau.
 
-Installez-le ou utilisez-le en portable. Gratuit, open source, GPLv3. Pas d'agent, pas de compte, pas d'abonnement. Aucune télémétrie envoyée et aucune pub... jamais.
-
+Installez-le ou utilisez-le en portable. Gratuit, open source, GPLv3.
 Recherché par nom
 Des motifs a jokers comme *.log ou report_*.xlsx testes contre chaque nom de fichier de l'arbre. Les résultats arrivent en temps réel, sans pre-indexation.
 
@@ -482,7 +477,7 @@ Thèmes & accents
 Trente langues
 L'interface est localisée en trente langues (anglais, slovène, espagnol, allemand, français, hongrois, italien, turc, vietnamien, polonais, tchèque, japonais, chinois traditionnel et simplifié, bengali, russe, kazakh, coréen, ukrainien, norvégien (bokmål), suédois, portugais brésilien, arabe, hébreu, persan, ourdou, hindi, indonésien, néerlandais et thaï), commutables en direct depuis la barre d'outils. L'arabe, l'hébreu, le persan et l'ourdou affichent toute l'interface de droite à gauche.","Ingyenes, nyílt forráskódú rendszerhéj Windowshoz, haladó felhasználóknak és rendszergazdáknak. Használja a KillerShellt fájlkezelőként, terminálokkal, szövegszerkesztővel, kereséssel és felügyeleti eszközökkel egyetlen ablakban, vagy kapcsolja be a tálcáját és az asztalát is.
 
-Telepítse vagy futtassa a hordozható eszközt. Ingyenes, nyílt forráskódú, GPLv3. Nincs ügynök, nincs fiók, nincs előfizetés. Nem küldenek telemetriát és nincsenek hirdetések... soha.
+Telepítse, vagy futtassa hordozható változatként. Ingyenes, nyílt forráskódú, GPLv3.
 
 Fájlnév keresés
 A helyettesítő karakteres minták, például a *.log vagy a report_*.xlsx a fában lévő összes fájlnévhez illeszkedtek. Az eredmények valós időben, előzetes indexelés nélkül.
@@ -562,8 +557,7 @@ Témák és hangsúlyok
 Harminc nyelv
 Az interfész harminc nyelvre lokalizált (angol, szlovén, spanyol, német, francia, magyar, olasz, török, vietnámi, lengyel, cseh, japán, hagyományos és egyszerűsített kínai, valamint bengáli, orosz, kazah, koreai, ukrán, norvég (bokmål), svéd, brazil portugál, arab, héber, perzsa, urdu, hindi, indonéz, holland és thai), élőben váltható az eszköztárról. Az arab, a héber, a perzsa és az urdu az egész felületet jobbról balra fordítja.","Shell gratuita e open source per Windows, per utenti esperti e amministratori. Usa KillerShell come gestore di file con terminali, editor di testo, ricerca e strumenti di amministrazione in un'unica finestra, oppure attiva anche la sua barra delle applicazioni e il suo desktop.
 
-Installa o usa in modalità portatile. Gratuito, open source, GPLv3. Nessun agente, nessun account, nessun abbonamento. Nessuna telemetria inviata e niente pubblicità... mai.
-
+Installa o usa in modalità portatile. Gratuito, open source, GPLv3.
 Ricerca per nome di file
 Pattern con caratteri jolly come *.log o report_*.xlsx confrontati con ogni nome di file dell'albero. I risultati arrivano in tempo reale, senza indicizzazione preventiva.
 
@@ -642,8 +636,7 @@ Temi e accenti
 Trenta lingue
 L'interfaccia è localizzata in trenta lingue (inglese, sloveno, spagnolo, tedesco, francese, ungherese, italiano, turco, vietnamita, polacco, ceco, giapponese, cinese tradizionale e semplificato, bengalese, russo, kazako, coreano, ucraino, norvegese (bokmål), svedese, portoghese brasiliano, arabo, ebraico, persiano, urdu, hindi, indonesiano, olandese e thailandese), commutabili dal vivo dalla barra degli strumenti. Arabo, ebraico, persiano e urdu dispongono l'intera interfaccia da destra a sinistra.","パワーユーザーと管理者のための、無料でオープンソースの Windows 用シェル。ターミナル、テキストエディター、検索、管理ツールをひとつのウィンドウにまとめたファイルマネージャーとして使うことも、KillerShell のタスク バーとデスクトップをオンにすることもできます。
 
-インストールしてもポータブルでも。無料、オープンソース、GPLv3。エージェントなし、アカウントなし、サブスクリプションなし。テレメトリーは送信せず、広告もありません...この先もずっと。
-
+インストールしてもポータブルでも。無料、オープンソース、GPLv3。
 ファイル名検索
 *.log や report_*.xlsx のようなワイルドカード パターンを、ツリー内のすべてのファイル名と照合します。結果は事前のインデックス作成なしでリアルタイムに流れ込みます。
 
@@ -722,8 +715,7 @@ Explorer の流儀があるところはそれに従い、ないところは組�
 30 言語
 インターフェイスは 30 言語 (英語、スロベニア語、スペイン語、ドイツ語、フランス語、ハンガリー語、イタリア語、トルコ語、ベトナム語、ポーランド語、チェコ語、日本語、繁体字と簡体字の中国語、ベンガル語、ロシア語、カザフ語、韓国語、ウクライナ語、ノルウェー語 (ブークモール)、スウェーデン語、ブラジルのポルトガル語、アラビア語、ヘブライ語、ペルシア語、ウルドゥー語、ヒンディー語、インドネシア語、オランダ語、タイ語) にローカライズされ、ツールバーからライブで切り替えられます。アラビア語、ヘブライ語、ペルシア語、ウルドゥー語では、インターフェイス全体が右から左の配置になります。","Тәжірибелі пайдаланушылар мен әкімшілерге арналған Windows үшін тегін, ашық бастапқы кодты қабықша. KillerShell-ді терминалдары, мәтін өңдегіші, іздеуі және әкімшілік құралдары бір терезеде тұрған файл басқарушысы ретінде пайдаланыңыз немесе оның тапсырмалар тақтасы мен жұмыс үстелін де қосыңыз.
 
-Орнатыңыз немесе тасымалды түрде іске қосыңыз. Тегін, ашық бастапқы кодты, GPLv3. Агентсіз, тіркелгісіз, жазылымсыз. Телеметрия жіберілмейді және жарнама жоқ... ешқашан.
-
+Орнатыңыз немесе тасымалды түрде іске қосыңыз. Тегін, ашық бастапқы кодты, GPLv3.
 Файл атауы бойынша іздеу
 *.log немесе report_*.xlsx сияқты қалқалар ағаштағы әрбір файл атауымен салыстырылады. Нәтижелер алдын ала индекстеусіз нақты уақытта ағып келеді.
 
@@ -802,8 +794,7 @@ Explorer-дің дағдылары бар жерде солар, ал жоқ ж�
 Отыз тіл
 Интерфейс отыз тілге аударылған (ағылшын, словен, испан, неміс, француз, венгр, итальян, түрік, вьетнам, поляк, чех, жапон, дәстүрлі және жеңілдетілген қытай, бенгал, орыс, қазақ, корей, украин, норвег (букмол), швед, португал (Бразилия), араб, иврит, парсы, урду, хинди, индонез, нидерланд және тай) және құралдар тақтасынан бірден ауысады. Араб, иврит, парсы және урду тілдері бүкіл интерфейсті оңнан солға қарай бұрады.","Gratis skall for Windows med åpen kildekode, for avanserte brukere og administratorer. Bruk KillerShell som filbehandler med terminaler, tekstredigering, søk og administrasjonsverktøy i ett vindu, eller slå på oppgavelinjen og skrivebordet også.
 
-Installer eller kjør portabelt. Gratis, åpen kildekode, GPLv3. Ingen agent, ingen konto, intet abonnement. Ingen telemetri sendes og ingen annonser... aldri.
-
+Installer eller kjør portabelt. Gratis, åpen kildekode, GPLv3.
 Filnavnsøk
 Jokertegnmønstre som *.log eller report_*.xlsx sammenlignes med hvert filnavn i treet. Resultatene strømmer inn i sanntid uten forhåndsindeksering.
 
@@ -882,8 +873,7 @@ Temaer & aksenter
 Tretti språk
 Grensesnittet er lokalisert til tretti språk (engelsk, slovensk, spansk, tysk, fransk, ungarsk, italiensk, tyrkisk, vietnamesisk, polsk, tsjekkisk, japansk, tradisjonell og forenklet kinesisk, bengali, russisk, kasakhisk, koreansk, ukrainsk, norsk bokmål, svensk, brasiliansk portugisisk, arabisk, hebraisk, persisk, urdu, hindi, indonesisk, nederlandsk og thai), og kan byttes live fra verktøylinjen. Arabisk, hebraisk, persisk og urdu snur hele grensesnittet fra høyre til venstre.","Darmowa powłoka open source dla Windows, dla zaawansowanych użytkowników i administratorów. Używaj KillerShell jako menedżera plików z terminalami, edytorem tekstu, wyszukiwaniem i narzędziami administracyjnymi w jednym oknie albo włącz też jego pasek zadań i pulpit.
 
-Zainstaluj lub uruchom w trybie przenośnym. Bezpłatny, otwartoźródłowy, GPLv3. Bez agenta, bez konta, bez subskrypcji. Bez telemetrii i bez reklam... nigdy.
-
+Zainstaluj lub uruchom w trybie przenośnym. Bezpłatny, otwartoźródłowy, GPLv3.
 Wyszukiwanie po nazwie
 Wzorce z symbolami wieloznacznymi, jak *.log czy report_*.xlsx, porównywane z każdą nazwą pliku w drzewie. Wyniki spływają w czasie rzeczywistym, bez wcześniejszego indeksowania.
 
@@ -962,8 +952,7 @@ Motywy i akcenty
 Trzydzieści języków
 Interfejs jest przetłumaczony na trzydzieści języków (angielski, słoweński, hiszpański, niemiecki, francuski, węgierski, włoski, turecki, wietnamski, polski, czeski, japoński, chiński tradycyjny i uproszczony, bengalski, rosyjski, kazachski, koreański, ukraiński, norweski (bokmål), szwedzki, portugalski brazylijski, arabski, hebrajski, perski, urdu, hindi, indonezyjski, niderlandzki oraz tajski), przełączanych na żywo z paska narzędzi. Arabski, hebrajski, perski oraz urdu przełączają cały interfejs na układ od prawej do lewej.","Shell gratuito e de código aberto para Windows, para usuários avançados e administradores. Use o KillerShell como gerenciador de arquivos com terminais, editor de texto, pesquisa e ferramentas de administração em uma só janela, ou ative também a barra de tarefas e a área de trabalho dele.
 
-Instale ou execute como portátil. Gratuito, código aberto, GPLv3. Sem agente, sem conta, sem assinatura. Nenhuma telemetria é enviada e nenhum anúncio... nunca.
-
+Instale ou execute como portátil. Gratuito, código aberto, GPLv3.
 Pesquisa por nome de arquivo
 Padrões com curingas como *.log ou report_*.xlsx comparados com cada nome de arquivo da árvore. Os resultados chegam em tempo real, sem indexação prévia.
 
@@ -1042,8 +1031,7 @@ Temas & destaques
 Trinta idiomas
 A interface está localizada em trinta idiomas (inglês, esloveno, espanhol, alemão, francês, húngaro, italiano, turco, vietnamita, polonês, tcheco, japonês, chinês tradicional e simplificado, bengali, russo, cazaque, coreano, ucraniano, norueguês bokmål, sueco, português do Brasil, árabe, hebraico, persa, urdu, híndi, indonésio, holandês e tailandês), com troca ao vivo pela barra de ferramentas. Árabe, hebraico, persa e urdu exibem toda a interface da direita para a esquerda.","Бесплатная оболочка для Windows с открытым кодом, для опытных пользователей и администраторов. Используйте KillerShell как файловый менеджер с терминалами, текстовым редактором, поиском и средствами администрирования в одном окне или включите ещё и его панель задач и рабочий стол.
 
-Установите или запускайте портативно. Бесплатно, с открытым исходным кодом, GPLv3. Без агента, без учётной записи, без подписки. Телеметрия не отправляется, и рекламы нет... никогда.
-
+Установите или запускайте портативно. Бесплатно, с открытым исходным кодом, GPLv3.
 Поиск по именам файлов
 Маски вроде *.log или report_*.xlsx сопоставляются с каждым именем файла в дереве. Результаты идут потоком в реальном времени, без предварительной индексации.
 
@@ -1122,8 +1110,7 @@ Ctrl+F12 открывает журналы Приложение, Система 
 Тридцать языков
 Интерфейс переведён на тридцать языков (английский, словенский, испанский, немецкий, французский, венгерский, итальянский, турецкий, вьетнамский, польский, чешский, японский, китайский традиционный и упрощённый, бенгальский, русский, казахский, корейский, украинский, норвежский (букмол), шведский, португальский (Бразилия), арабский, иврит, персидский, урду, хинди, индонезийский, нидерландский и тайский) и переключается на лету с панели инструментов. Арабский, иврит, персидский и урду разворачивают весь интерфейс справа налево.","İleri düzey kullanıcılar ve yöneticiler için ücretsiz ve açık kaynaklı Windows kabuğu. KillerShell'i terminalleri, metin düzenleyicisi, araması ve yönetim araçları tek pencerede olan bir dosya yöneticisi olarak kullanın ya da görev çubuğunu ve masaüstünü de açın.
 
-Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3. Ajan yok, hesap yok, abonelik yok. Telemetri gönderilmez, reklam da yok... asla.
-
+Kurun ya da taşınabilir çalıştırın. Ücretsiz, açık kaynak, GPLv3.
 Ad araması
 *.log veya report_*.xlsx gibi joker desenler ağaçtaki her dosya adıyla karşılaştırılır. Sonuçlar ön dizinleme olmadan gerçek zamanlı akar.
 
@@ -1202,8 +1189,7 @@ Temalar ve vurgular
 Otuz dil
 Arayüz otuz dilde yerelleştirildi (İngilizce, İspanyolca, Almanca, Fransızca, Macarca, İtalyanca, Türkçe, Vietnamca, Lehçe, Çekçe, Japonca, Geleneksel ve Basitleştirilmiş Çince, Bengalce, Rusça, Kazakça, Korece, Ukraynaca, Norveççe (Bokmål), İsveççe, Brezilya Portekizcesi, Arapça, İbranice, Farsça, Urduca, Hintçe, Endonezce, Felemenkçe ve Tayca) ve araç çubuğundan canlı değiştirilebilir. Arapça, İbranice, Farsça ve Urduca tüm arayüzü sağdan sola çevirir.","Безкоштовна оболонка для Windows із відкритим кодом, для досвідчених користувачів і адміністраторів. Користуйтеся KillerShell як файловим менеджером із терміналами, текстовим редактором, пошуком і засобами адміністрування в одному вікні або ввімкніть ще й його панель завдань і робочий стіл.
 
-Установіть або запускайте портативно. Безкоштовно, з відкритим кодом, GPLv3. Без агента, без облікового запису, без підписки. Жодної телеметрії та жодної реклами... ніколи.
-
+Установіть або запускайте портативно. Безкоштовно, з відкритим кодом, GPLv3.
 Пошук за назвою файлу
 Шаблони з символами підстановки, як-от *.log або report_*.xlsx, зіставляються з кожною назвою файлу в дереві. Результати надходять у реальному часі без попередньої індексації.
 
@@ -1282,8 +1268,7 @@ Ctrl+F12 відкриває журнали «Програма», «Систем�
 Тридцять мов
 Інтерфейс локалізовано тридцятьма мовами (англійська, словенська, іспанська, німецька, французька, угорська, італійська, турецька, в'єтнамська, польська, чеська, японська, китайська традиційна та спрощена, бенгальська, російська, казахська, корейська, українська, норвезька (букмол), шведська, бразильська португальська, арабська, іврит, перська, урду, гінді, індонезійська, нідерландська та тайська), перемикання наживо на панелі інструментів. Арабська, іврит, перська та урду розгортають увесь інтерфейс справа наліво.","Shell mã nguồn mở, miễn phí cho Windows, dành cho người dùng chuyên sâu và quản trị viên. Dùng KillerShell làm trình quản lý tệp với terminal, trình soạn thảo văn bản, tìm kiếm và công cụ quản trị trong một cửa sổ, hoặc bật thêm thanh tác vụ và màn hình nền của nó.
 
-Cài đặt hoặc chạy ở chế độ di động. Miễn phí, mã nguồn mở, GPLv3. Không tác nhân, không tài khoản, không thuê bao. Không gửi dữ liệu đo từ xa và không bao giờ có quảng cáo.
-
+Cài đặt hoặc chạy ở chế độ di động. Miễn phí, mã nguồn mở, GPLv3.
 Tìm kiếm tên tệp
 Các mẫu ký tự đại diện như *.log hoặc report_*.xlsx được đối chiếu với mọi tên tệp trong cây thư mục. Kết quả xuất hiện liên tục theo thời gian thực mà không cần lập chỉ mục trước.
 
@@ -1362,8 +1347,7 @@ Giao diện & màu nhấn
 Ba mươi ngôn ngữ
 Giao diện được bản địa hóa sang ba mươi ngôn ngữ (tiếng Anh, tiếng Slovenia, tiếng Tây Ban Nha, tiếng Đức, tiếng Pháp, tiếng Hungary, tiếng Ý, tiếng Thổ Nhĩ Kỳ, tiếng Việt, tiếng Ba Lan, tiếng Séc, tiếng Nhật, tiếng Trung Phồn thể và Giản thể, tiếng Bengal, tiếng Nga, tiếng Kazakh, tiếng Hàn, tiếng Ukraina, tiếng Na Uy (Bokmål), tiếng Thụy Điển, tiếng Bồ Đào Nha (Brazil), tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư, tiếng Urdu, tiếng Hindi, tiếng Indonesia, tiếng Hà Lan và tiếng Thái), có thể chuyển đổi theo thời gian thực từ thanh công cụ. Tiếng Ả Rập, tiếng Do Thái, tiếng Ba Tư và tiếng Urdu chuyển toàn bộ giao diện sang bố cục từ phải sang trái.","免费开源的 Windows 外壳，面向高级用户和管理员。可以把 KillerShell 当作文件管理器，在一个窗口里使用终端、文本编辑器、搜索和管理工具，也可以再打开它的任务栏和桌面。
 
-可安装也可便携运行。免费、开源、GPLv3。无代理、无账户、无订阅。不发送任何遥测，也没有广告……永远没有。
-
+可安装也可便携运行。免费、开源、GPLv3。
 文件名搜索
 像 *.log 或 report_*.xlsx 这样的通配符模式会与树中每个文件名比对。结果实时流入，无需预先索引。
 
@@ -1442,8 +1426,7 @@ HTML 与 CSV 导出
 三十种语言
 界面已本地化为三十种语言（英语、斯洛文尼亚语、西班牙语、德语、法语、匈牙利语、意大利语、土耳其语、越南语、波兰语、捷克语、日语、繁简中文、孟加拉语、俄语、哈萨克语、韩语、乌克兰语、挪威语（博克马尔语）、瑞典语、巴西葡萄牙语、阿拉伯语、希伯来语、波斯语、乌尔都语、印地语、印度尼西亚语、荷兰语和泰语），可从工具栏实时切换。阿拉伯语、希伯来语、波斯语和乌尔都语会让整个界面从右向左排列。","免費開源的 Windows 殼層，適合進階使用者和系統管理員。可以把 KillerShell 當作檔案管理員，在一個視窗裡使用終端機、文字編輯器、搜尋和管理工具，也可以再開啟它的工作列和桌面。
 
-可安裝也可攜帶執行。免費、開源、GPLv3。無代理程式、無帳號、無訂閱。不傳送任何遙測，也沒有廣告……永遠沒有。
-
+可安裝也可攜帶執行。免費、開源、GPLv3。
 檔名搜尋
 像 *.log 或 report_*.xlsx 這樣的萬用字元樣式會與樹中每個檔名比對。結果即時串流，無須預先建立索引。
 
@@ -1522,8 +1505,7 @@ HTML 與 CSV 匯出
 三十種語言
 介面已在地化為三十種語言（英語、斯洛維尼亞語、西班牙語、德語、法語、匈牙利語、義大利語、土耳其語、越南語、波蘭語、捷克語、日語、繁簡中文、孟加拉語、俄語、哈薩克語、韓語、烏克蘭語、挪威語（博克馬爾語）、瑞典語、巴西葡萄牙語、阿拉伯語、希伯來語、波斯語、烏爾都語、印地語、印尼語、荷蘭語與泰語），可從工具列即時切換。阿拉伯語、希伯來語、波斯語與烏爾都語會讓整個介面從右向左排列。","Brezplačna odprtokodna lupina za Windows za napredne uporabnike in skrbnike. KillerShell uporabljajte kot upravitelja datotek s terminali, urejevalnikom besedila, iskanjem in skrbniškimi orodji v enem oknu ali vklopite še njegovo opravilno vrstico in namizje.
 
-Namestite ali zaženite prenosno. Brezplačno, odprtokodno, GPLv3. Brez agenta, računa ali naročnine. Brez pošiljanja telemetrije in brez oglasov. Vedno.
-
+Namestite ali zaženite prenosno. Brezplačno, odprtokodno, GPLv3.
 Iskanje po imenih datotek
 Vzorci z nadomestnimi znaki, kot sta *.log ali report_*.xlsx, se preverijo proti vsakemu imenu v drevesu. Rezultati sproti prihajajo brez predhodnega indeksiranja.
 
@@ -1602,8 +1584,7 @@ Teme in poudarki
 Trideset jezikov
 Vmesnik je preveden v trideset jezikov: angleščino, španščino, nemščino, francoščino, madžarščino, italijanščino, turščino, vietnamščino, poljščino, češčino, japonščino, tradicionalno in poenostavljeno kitajščino, bengalščino, ruščino, kazaščino, korejščino, ukrajinščino, norveščino (bokmål), brazilsko portugalščino, švedščino, slovenščino, arabščino, hebrejščino, perzijščino, urdujščino, hindijščino, indonezijščino, nizozemščino in tajščino. Preklop je takojšen iz orodne vrstice. Arabščina, hebrejščina, perzijščina in urdujščina obrnejo celoten vmesnik z desne proti levi.","Gratis skal för Windows med öppen källkod, för avancerade användare och administratörer. Använd KillerShell som filhanterare med terminaler, textredigerare, sökning och administrationsverktyg i ett fönster, eller slå på dess aktivitetsfält och skrivbord också.
 
-Installera eller kör portabelt. Gratis, öppen källkod, GPLv3. Ingen agent, inget konto, ingen prenumeration. Ingen telemetri skickas och inga annonser... någonsin.
-
+Installera eller kör portabelt. Gratis, öppen källkod, GPLv3.
 Filnamnssökning
 Jokertecken som *.log eller report_*.xlsx matchas mot varje filnamn i trädet. Resultaten strömmar in i realtid utan förindexering.
 
@@ -1682,8 +1663,7 @@ Teman och accenter
 Trettio språk
 Gränssnittet är lokaliserat till trettio språk (engelska, slovenska, spanska, tyska, franska, ungerska, italienska, turkiska, vietnamesiska, polska, tjeckiska, japanska, kinesiska traditionell och förenklad, bengali, ryska, kazakiska, koreanska, ukrainska, norska (bokmål), svenska, brasiliansk portugisiska, arabiska, hebreiska, persiska, urdu, hindi, indonesiska, nederländska och thailändska), och kan bytas live från verktygsfältet. Arabiska, hebreiska, persiska och urdu vänder hela gränssnittet från höger till vänster. ","고급 사용자와 관리자를 위한 무료 오픈 소스 Windows용 셸입니다. 터미널, 텍스트 편집기, 검색, 관리 도구를 한 창에 모은 파일 관리자로 KillerShell을 사용하거나, 작업 표시줄과 바탕 화면까지 켜서 사용하세요.
 
-설치하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3. 에이전트도 계정도 구독도 없습니다. 원격 측정 데이터는 전송되지 않고 광고도 없습니다. 앞으로도 계속 그렇습니다.
-
+설치하거나 포터블로 실행하세요. 무료, 오픈 소스, GPLv3.
 파일 이름 검색
 *.log나 report_*.xlsx 같은 와일드카드 패턴을 트리 안의 모든 파일 이름과 대조합니다. 미리 인덱싱하지 않아도 결과가 실시간으로 표시됩니다.
 
@@ -1762,8 +1742,7 @@ HTML 및 CSV 내보내기
 서른 가지 언어
 인터페이스는 서른 가지 언어로 현지화되어 있으며(영어, 슬로베니아어, 스페인어, 독일어, 프랑스어, 헝가리어, 이탈리아어, 튀르키예어, 베트남어, 폴란드어, 체코어, 일본어, 중국어 번체 및 간체, 벵골어, 러시아어, 카자흐어, 한국어, 우크라이나어, 노르웨이어(보크몰), 스웨덴어, 브라질 포르투갈어, 아랍어, 히브리어, 페르시아어, 우르두어, 힌디어, 인도네시아어, 네덜란드어, 태국어) 도구 모음에서 즉시 전환할 수 있습니다. 아랍어, 히브리어, 페르시아어, 우르두어는 인터페이스 전체를 오른쪽에서 왼쪽으로 표시합니다.","واجهة Shell مجانية ومفتوحة المصدر لنظام Windows، للمستخدمين المتقدمين والمسؤولين. استخدم KillerShell مديرًا للملفات مع طرفيات ومحرر نصوص وبحث وأدوات إدارة في نافذة واحدة، أو شغّل شريط مهامه وسطح مكتبه أيضًا.
 
-ثبّته أو شغّله كتطبيق محمول. مجاني ومفتوح المصدر بترخيص GPLv3. بلا وكيل خلفي ولا حساب ولا اشتراك. لا يُرسل أي بيانات تتبع ولا توجد إعلانات... أبدًا.
-
+ثبّته أو شغّله كتطبيق محمول. مجاني ومفتوح المصدر بترخيص GPLv3.
 البحث بأسماء الملفات
 أنماط بحث بالرموز البديلة مثل *.log أو report_*.xlsx تُطابَق مع كل اسم ملف في الشجرة. تظهر النتائج لحظة بلحظة دون أي فهرسة مسبقة.
 
@@ -1842,8 +1821,7 @@ HTML 및 CSV 내보내기
 ثلاثون لغة
 الواجهة مترجمة إلى ثلاثين لغة (الإنجليزية والسلوفينية والإسبانية والألمانية والفرنسية والمجرية والإيطالية والتركية والفيتنامية والبولندية والتشيكية واليابانية والصينية التقليدية والمبسطة والبنغالية والروسية والكازاخية والكورية والأوكرانية والنرويجية (بوكمول) والسويدية والبرتغالية البرازيلية والعربية والعبرية والفارسية والأردية والهندية والإندونيسية والهولندية والتايلاندية)، ويمكن التبديل بينها مباشرة من شريط الأدوات. العربية والعبرية والفارسية والأردية تقلب الواجهة كلها من اليمين إلى اليسار.","מעטפת חינמית בקוד פתוח ל-Windows, למשתמשים מתקדמים ולמנהלי מערכת. אפשר להשתמש ב-KillerShell כמנהל קבצים עם מסופים, עורך טקסט, חיפוש וכלי ניהול בחלון אחד, או להפעיל גם את שורת המשימות ואת שולחן העבודה שלה.
 
-אפשר להתקין או להריץ כגרסה ניידת. חינמי, קוד פתוח, GPLv3. בלי סוכן, בלי חשבון, בלי מנוי. לא נשלחת טלמטריה ואין פרסומות... לעולם.
-
+אפשר להתקין או להריץ כגרסה ניידת. חינמי, קוד פתוח, GPLv3.
 חיפוש לפי שם קובץ
 תבניות עם תווים כלליים כמו *.log או report_*.xlsx נבדקות מול כל שם קובץ בעץ. התוצאות מוצגות בזמן אמת, בלי אינדוקס מראש.
 
@@ -1922,8 +1900,7 @@ Ctrl+F12 פותח את יומני Application, System ו-Security עם סינו�
 שלושים שפות
 הממשק מותאם לשלושים שפות (אנגלית, סלובנית, ספרדית, גרמנית, צרפתית, הונגרית, איטלקית, טורקית, וייטנאמית, פולנית, צ'כית, יפנית, סינית מסורתית ומפושטת, בנגלית, רוסית, קזחית, קוריאנית, אוקראינית, נורווגית (בוקמול), שוודית, פורטוגזית ברזילאית, ערבית, עברית, פרסית, אורדו, הינדית, אינדונזית, הולנדית ותאית), עם החלפה חיה מסרגל הכלים. בערבית, בעברית, בפרסית ובאורדו כל הממשק הופך לימין לשמאל.","پوسته رایگان و متن‌باز برای Windows، ویژه کاربران حرفه‌ای و مدیران سیستم. از KillerShell به‌عنوان مدیر فایل با ترمینال، ویرایشگر متن، جستجو و ابزارهای مدیریتی در یک پنجره استفاده کنید، یا نوار وظیفه و میز کار آن را هم روشن کنید.
 
-نصبی یا قابل حمل. رایگان، متن‌باز و تحت GPLv3. بدون عامل پس‌زمینه، بدون حساب کاربری، بدون اشتراک. هیچ داده‌ای ارسال نمی‌شود و هرگز تبلیغاتی در کار نیست.
-
+نصبی یا قابل حمل. رایگان، متن‌باز و تحت GPLv3.
 جست‌وجوی نام فایل
 الگوهای جایگزین مثل *.log یا report_*.xlsx با نام همه فایل‌های درخت پوشه‌ها تطبیق داده می‌شوند. نتایج بدون نیاز به ایندکس‌گذاری قبلی، همزمان با پیدا شدن نمایش داده می‌شوند.
 
@@ -2002,8 +1979,7 @@ Ctrl+K را بزنید و آنچه لازم دارید را تایپ کنید. �
 سی زبان
 رابط کاربری به سی زبان بومی‌سازی شده است (انگلیسی، اسلوونیایی، اسپانیایی، آلمانی، فرانسوی، مجاری، ایتالیایی، ترکی، ویتنامی، لهستانی، چکی، ژاپنی، چینی سنتی و ساده، بنگالی، روسی، قزاقی، کره‌ای، اوکراینی، نروژی (بوک‌مال)، سوئدی، پرتغالی برزیلی، عربی، عبری، فارسی، اردو، هندی، اندونزیایی، هلندی و تایلندی) و از نوار ابزار به‌صورت زنده قابل تغییر است. عربی، عبری، فارسی و اردو کل رابط را راست‌به‌چپ می‌کنند.","ماہر صارفین اور ایڈمنز کے لیے Windows کا مفت اور اوپن سورس شیل۔ KillerShell کو ایک ہی ونڈو میں ٹرمینل، ٹیکسٹ ایڈیٹر، تلاش اور ایڈمن ٹولز والے فائل مینیجر کے طور پر استعمال کریں، یا اس کا ٹاسک بار اور ڈیسک ٹاپ بھی آن کریں۔
 
-انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔ نہ کوئی ایجنٹ، نہ اکاؤنٹ، نہ سبسکرپشن۔ کوئی ٹیلیمیٹری نہیں بھیجی جاتی اور اشتہارات کبھی نہیں۔
-
+انسٹال کریں یا پورٹیبل چلائیں۔ مفت، اوپن سورس، GPLv3۔
 فائل نام کی تلاش
 *.log یا report_*.xlsx جیسے وائلڈ کارڈ پیٹرنز ٹری کی ہر فائل کے نام سے ملائے جاتے ہیں۔ نتائج پہلے سے انڈیکس بنائے بغیر ساتھ ساتھ ظاہر ہوتے رہتے ہیں۔
 
@@ -2082,8 +2058,7 @@ HTML اور CSV برآمد
 تیس زبانیں
 انٹرفیس تیس زبانوں میں دستیاب ہے (انگریزی، سلووینی، ہسپانوی، جرمن، فرانسیسی، ہنگرین، اطالوی، ترکی، ویتنامی، پولش، چیک، جاپانی، روایتی اور سادہ چینی، بنگالی، روسی، قازق، کوریائی، یوکرینی، نارویجین (Bokmål)، سویڈش، برازیلی پرتگالی، عربی، عبرانی، فارسی، اردو، ہندی، انڈونیشیائی، ڈچ اور تھائی)، جو ٹول بار سے لائیو بدلی جا سکتی ہیں۔ عربی، عبرانی، فارسی اور اردو پورے انٹرفیس کو دائیں سے بائیں کر دیتی ہیں۔","पावर यूज़र और एडमिन के लिए Windows का मुफ़्त और ओपन-सोर्स शेल। KillerShell को एक ही विंडो में टर्मिनल, टेक्स्ट एडिटर, खोज और एडमिन टूल वाले फ़ाइल मैनेजर की तरह इस्तेमाल करें, या इसका टास्कबार और डेस्कटॉप भी चालू करें।
 
-इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3। कोई एजेंट नहीं, कोई खाता नहीं, कोई सदस्यता नहीं। कोई टेलीमेट्री नहीं भेजी जाती और विज्ञापन... कभी नहीं।
-
+इंस्टॉल करें या पोर्टेबल चलाएँ। मुफ़्त, ओपन सोर्स, GPLv3।
 फ़ाइल नाम खोज
 *.log या report_*.xlsx जैसे वाइल्डकार्ड पैटर्न पूरे ट्री के हर फ़ाइल नाम से मिलाए जाते हैं। नतीजे रीयल टाइम में आते जाते हैं, पहले से इंडेक्स बनाने की ज़रूरत नहीं।
 
@@ -2162,8 +2137,7 @@ HTML और CSV निर्यात
 तीस भाषाएँ
 इंटरफ़ेस तीस भाषाओं में उपलब्ध है (अंग्रेज़ी, स्लोवेनियाई, स्पैनिश, जर्मन, फ़्रेंच, हंगेरियन, इतालवी, तुर्की, वियतनामी, पोलिश, चेक, जापानी, पारंपरिक और सरलीकृत चीनी, बांग्ला, रूसी, कज़ाख़, कोरियाई, यूक्रेनी, नॉर्वेजियन (बोकमाल), स्वीडिश, ब्राज़ीलियाई पुर्तगाली, अरबी, हिब्रू, फ़ारसी, उर्दू, हिंदी, इंडोनेशियाई, डच और थाई), जिन्हें टूलबार से लाइव बदला जा सकता है। अरबी, हिब्रू, फ़ारसी और उर्दू में पूरा इंटरफ़ेस दाएँ से बाएँ हो जाता है।","Shell gratis dan sumber terbuka untuk Windows, bagi pengguna mahir dan admin. Gunakan KillerShell sebagai pengelola file dengan terminal, editor teks, pencarian, dan alat administrasi dalam satu jendela, atau aktifkan juga bilah tugas dan desktopnya.
 
-Instal atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3. Tanpa agen, tanpa akun, tanpa langganan. Tidak ada telemetri yang dikirim dan tidak ada iklan... selamanya.
-
+Instal atau jalankan secara portabel. Gratis, sumber terbuka, GPLv3.
 Pencarian nama file
 Pola wildcard seperti *.log atau report_*.xlsx dicocokkan dengan setiap nama file di seluruh pohon folder. Hasil mengalir secara langsung tanpa pengindeksan awal.
 
@@ -2242,8 +2216,7 @@ Tema & aksen
 Tiga puluh bahasa
 Antarmuka dilokalkan dalam tiga puluh bahasa (Inggris, Slovenia, Spanyol, Jerman, Prancis, Hungaria, Italia, Turki, Vietnam, Polandia, Ceko, Jepang, Tionghoa Tradisional dan Sederhana, Bengali, Rusia, Kazakh, Korea, Ukraina, Norwegia (Bokmål), Swedia, Portugis Brasil, Arab, Ibrani, Persia, Urdu, Hindi, Indonesia, Belanda, dan Thai), dapat diganti langsung dari toolbar. Bahasa Arab, Ibrani, Persia, dan Urdu membalik seluruh antarmuka menjadi kanan ke kiri.","Gratis en opensource Windows-shell voor gevorderde gebruikers en beheerders. Gebruik KillerShell als bestandsbeheerder met terminals, een teksteditor, zoeken en beheerhulpmiddelen in één venster, of zet ook de taakbalk en het bureaublad ervan aan.
 
-Installeer het of gebruik het portable. Gratis, opensource, GPLv3. Geen agent, geen account, geen abonnement. Er wordt geen telemetrie verzonden en er zijn geen advertenties... nooit.
-
+Installeer het of gebruik het portable. Gratis, opensource, GPLv3.
 Zoeken op bestandsnaam
 Jokertekens zoals *.log of report_*.xlsx worden vergeleken met elke bestandsnaam in de mappenstructuur. De resultaten verschijnen meteen, zonder index vooraf.
 
@@ -2322,8 +2295,7 @@ Thema's en accenten
 Dertig talen
 De interface is vertaald in dertig talen (Engels, Sloveens, Spaans, Duits, Frans, Hongaars, Italiaans, Turks, Vietnamees, Pools, Tsjechisch, Japans, traditioneel en vereenvoudigd Chinees, Bengaals, Russisch, Kazachs, Koreaans, Oekraïens, Noors (Bokmål), Zweeds, Braziliaans-Portugees, Arabisch, Hebreeuws, Perzisch, Urdu, Hindi, Indonesisch, Nederlands en Thai), en je wisselt meteen vanaf de werkbalk. Arabisch, Hebreeuws, Perzisch en Urdu zetten de hele interface van rechts naar links.","เชลล์ Windows แบบโอเพนซอร์สที่ใช้ได้ฟรีสำหรับผู้ใช้ระดับสูงและผู้ดูแลระบบ ใช้ KillerShell เป็นตัวจัดการไฟล์ที่มีเทอร์มินัล ตัวแก้ไขข้อความ การค้นหา และเครื่องมือดูแลระบบในหน้าต่างเดียว หรือเปิดใช้แถบงานและเดสก์ท็อปของ KillerShell ด้วยก็ได้
 
-ติดตั้งหรือใช้แบบพกพาก็ได้ ฟรี โอเพนซอร์ส GPLv3 ไม่มีเอเจนต์ ไม่ต้องมีบัญชี ไม่มีค่าสมาชิก ไม่ส่งข้อมูลการใช้งานและไม่มีโฆษณา... ตลอดไป
-
+ติดตั้งหรือใช้แบบพกพาก็ได้ ฟรี โอเพนซอร์ส GPLv3
 ค้นหาชื่อไฟล์
 ใช้รูปแบบอักขระตัวแทน เช่น *.log หรือ report_*.xlsx เทียบกับชื่อไฟล์ทุกไฟล์ในโครงสร้างโฟลเดอร์ ผลลัพธ์แสดงขึ้นทันทีโดยไม่ต้องทำดัชนีล่วงหน้า
 

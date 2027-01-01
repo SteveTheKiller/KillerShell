@@ -30,7 +30,7 @@
 - Turn on a KillerShell taskbar and desktop, with an app menu, live window previews, and an encrypted clipboard history
 - Fifteen themes and thirty languages
 - Installs for your account or for all users, or runs portable, as one EXE with no separate runtime to install
-- GPLv3, no account, no telemetry. The only connection KillerShell makes on its own is an update check, which can be turned off
+- Open source under the GPLv3. The only connection KillerShell makes on its own is an update check, which can be turned off
     </description>
     <releaseNotes>https://github.com/SteveTheKiller/KillerShell/releases/tag/vREPLACE_VERSION</releaseNotes>
   </metadata>
