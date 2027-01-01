@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -106,6 +106,24 @@ public static class DateColumnScenario
         var off = new List<string>();
         var seen = new List<string>();
         int days = 0;
+
+        // A big folder is looked through once, and a pane that has the room for all columns doesn't look at all. This comes
+        // before the other lists: without a window behind it WPF never unloads their rows, and every one still follows the widths.
+        pane.ViewState.CreatedVisible = true;
+        pane.ViewState.LocationHidden = false;
+        var many = Enumerable.Range(0, 100_000).Select(i => new SearchResult { FileName = "take " + i + ".wav", FilePath = @"C:\Studio\take " + i + ".wav", Directory = @"C:\Studio" }).ToList();
+        pane.Active.Results.Refill(many, () => { });
+        rail.Settle(100);
+        // In this thread's own time on the processor, so other programs don't count.
+        double start = Spent();
+        pane.ViewState.NeedsChanged();
+        double first = Spent() - start;
+        start = Spent();
+        for (int i = 0; i < 100; i++) pane.ViewState.AvailableWidth = 500 + i;
+        double each = (Spent() - start) / 100;
+        string speed = $"100000 rows {first:0.0} ms, each new width {each:0.00} ms";
+        seen.Add(speed);
+
         foreach (double scale in new[] { 1, 1.25, 1.5 })
         {
             VisualTreeHelper.SetRootDpi(rail.Content, new DpiScale(scale, scale));
@@ -144,20 +162,10 @@ public static class DateColumnScenario
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
         LocaleManager.Apply(Locale.EnUS);
 
-        // A big folder is looked through once, and a pane that has the room for all columns doesn't look at all.
-        var many = Enumerable.Range(0, 100_000).Select(i => new SearchResult { FileName = "take " + i + ".wav", FilePath = @"C:\Studio\take " + i + ".wav", Directory = @"C:\Studio" }).ToList();
-        pane.Active.Results.Refill(many, () => { });
-        var watch = Stopwatch.StartNew();
-        pane.ViewState.NeedsChanged();
-        double first = watch.Elapsed.TotalMilliseconds;
-        watch.Restart();
-        for (int i = 0; i < 100; i++) pane.ViewState.AvailableWidth = 500 + i;
-        double each = watch.Elapsed.TotalMilliseconds / 100;
-        seen.Add($"100000 rows {first:0.0} ms, each new width {each:0.00} ms");
         Console.WriteLine(string.Join("\n", seen));
         Assert.True(days > 0, "No window was small enough for a date without its time.");
         Assert.True(off.Count == 0, off.Count + "\n" + string.Join("\n", off.Take(25)));
-        Assert.True(first < 400 && each < 4, seen.Last());
+        Assert.True(first < 400 && each < 4, speed);
 
         void Check(string where, bool picture)
         {
@@ -203,6 +211,16 @@ public static class DateColumnScenario
             if (picture) Views.Write(Picture(rail.Content), "columns-" + where.Replace(' ', '-').Replace("%", ""));
         }
     }
+
+    /// <summary>The milliseconds this thread has had on the processor.</summary>
+    private static double Spent()
+    {
+        GetThreadTimes(GetCurrentThread(), out _, out _, out long kernel, out long user);
+        return (kernel + user) / 10000.0;
+    }
+
+    [DllImport("kernel32.dll")] private static extern IntPtr GetCurrentThread();
+    [DllImport("kernel32.dll")] private static extern bool GetThreadTimes(IntPtr thread, out long created, out long ended, out long kernel, out long user);
 
     private static double[] Widths(ResultsViewState view)
         => [view.NameWidth.Value, view.LocationWidth.Value, view.SizeWidth.Value, view.ModifiedWidth.Value, view.TypeWidth.Value, view.CreatedWidth.Value];
