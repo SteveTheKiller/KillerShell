@@ -1588,9 +1588,9 @@
                                    FontSize="11.5" VerticalAlignment="Center" Visibility="Collapsed"/>
 
                         <StackPanel x:Name="DetailsFieldsGrid" Grid.Column="0" VerticalAlignment="Center">
-                            <!-- The filename uses the bundled Lacquer heading face and accent color. -->
+                            <!-- The filename is a heading: Killer Sans on a marker stroke, and Lacquer only in 98SE. -->
                             <Grid Margin="0,0,0,9">
-                                <TextBlock x:Name="DetailsNameText" theme:Marker.Enabled="True" FontFamily="{DynamicResource WordmarkAccentFont}" FontSize="20"
+                                <TextBlock x:Name="DetailsNameText" theme:Marker.Enabled="True" FontFamily="{DynamicResource SearchTitleFont}" FontSize="20"
                                            FontWeight="Normal" Foreground="{DynamicResource PrimaryBrush}"
                                            TextWrapping="Wrap" theme:Bevel.Enabled="True"
                                            ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>

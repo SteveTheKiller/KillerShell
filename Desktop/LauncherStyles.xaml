@@ -8,9 +8,14 @@
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as a list's row does, and a tile goes up a pixel
          with it. 98SE has the menu's hover fill. -->
 
-    <!-- The shell and the family wordmark, as a dialog's title bar has them (AppSettingsDialog.xaml). -->
+    <!-- The icon and the name in one piece (AppMark.cs), as in a dialog's title bar. The row in it is what 98SE and a contrast
+         theme have. -->
     <DataTemplate x:Key="LauncherTitle">
-        <StackPanel Orientation="Horizontal" Margin="2,0,0,0">
+        <kc:AppMark HorizontalAlignment="Left" Margin="2,0,0,0">
+        <!-- What the window is for, as the clipboard card says in its Tag. The KillerShell menu has none. -->
+        <TextBlock Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}" FontFamily="{DynamicResource BrandSansFont}" FontSize="18"
+                   Foreground="{DynamicResource MutedTextBrush}"/>
+        <StackPanel kc:AppMark.Plain="True" Orientation="Horizontal">
             <Image Source="{Binding}" Width="26" Height="26" Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"/>
             <Grid VerticalAlignment="Center">
                 <TextBlock FontFamily="{DynamicResource WordmarkFont}" FontSize="{DynamicResource TitleWordmarkSize}" IsHitTestVisible="False"
@@ -22,7 +27,9 @@
                     <Run Text="Killer" Foreground="{DynamicResource TextBrush}"/><Run FontFamily="{DynamicResource WordmarkAccentFont}" Text="Shell" FontSize="{DynamicResource TitleWordmarkBoldSize}" Foreground="{DynamicResource AccentLogo}"/>
                 </TextBlock>
             </Grid>
+            <TextBlock Style="{DynamicResource LauncherCaption}" Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ContentControl}}"/>
         </StackPanel>
+        </kc:AppMark>
     </DataTemplate>
 
     <!-- A glyph is the accent until what it sits on lights up. -->

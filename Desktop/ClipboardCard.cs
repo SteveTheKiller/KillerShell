@@ -43,7 +43,7 @@ namespace KillerShell.Desktop
         private readonly Func<string, string?> _saved;
         private readonly Action<string, string> _save;
         private readonly ClipWays _ways;
-        private readonly TextBlock _caption = new();
+        private readonly ContentControl _caption = new() { Focusable = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center };
         private readonly StackPanel _buttons = new() { Orientation = Orientation.Horizontal };
         private readonly StackPanel _notes = new();   // each note brings its own margin, so none leaves no gap
         private readonly TextBlock _empty = new() { FontSize = 12, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(16), VerticalAlignment = VerticalAlignment.Center };
@@ -76,17 +76,14 @@ namespace KillerShell.Desktop
                 e.Handled = true;
             };
 
-            _caption.SetResourceReference(StyleProperty, "LauncherCaption");
+            (_caption.ContentTemplate, _caption.Content) = ((DataTemplate)Resources["LauncherTitle"], BarMenu.Artwork());
             _empty.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
             _empty.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
             AutomationProperties.SetAutomationId(_empty, "ClipboardEmpty");
             var title = new DockPanel { Margin = new Thickness(Gap, Gap, Gap, 0) };
             DockPanel.SetDock(_buttons, Dock.Right);
             title.Children.Add(_buttons);
-            var name = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
-            name.Children.Add(new ContentControl { Focusable = false, VerticalAlignment = VerticalAlignment.Center, ContentTemplate = (DataTemplate)Resources["LauncherTitle"], Content = BarMenu.Artwork() });
-            name.Children.Add(_caption);
-            title.Children.Add(name);
+            title.Children.Add(_caption);
             var rows = new Grid { Margin = new Thickness(4), MinHeight = LowestList };
             rows.Children.Add(List);
             rows.Children.Add(_empty);
@@ -127,8 +124,8 @@ namespace KillerShell.Desktop
             (_screen, _target, _open, _pinsOnly) = (screen, target, true, false);
             _outOfReach = _ways.IsOutOfReach(target);
             _first = _saved(SeenSetting) != "1";
-            _caption.Text = Text("Str_Clip_Title");
-            AutomationProperties.SetName(this, _caption.Text);
+            _caption.Tag = Text("Str_Clip_Title");
+            AutomationProperties.SetName(this, Text("Str_Clip_Title"));
             string search = Text("Str_Clip_Search");
             InputContentHost.SetHint(Box, search);
             AutomationProperties.SetName(Box, search);
