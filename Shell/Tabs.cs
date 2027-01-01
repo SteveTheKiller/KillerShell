@@ -305,10 +305,14 @@ namespace KillerShell.Shell
                 // row stops one short of the pane's black column and the #dfdfdf row one short of its #808080 one.
                 double paneRight = Math.Round(pane.ResultsPane.TranslatePoint(new Point(pane.ResultsPane.ActualWidth, 0), pane.RetroTabInnerJoin).X);
                 if (paneRight > 1) joinWidth = paneRight - 1;
+                // They start at the page's own left edge too. In the title bar the strip begins after the app's name, and the
+                // page is under that as well. The white row starts under the page's white left edge, so that no half pixel is
+                // left between them at 150%, and the #dfdfdf row beside it.
+                double pageLeft = Math.Min(0, Math.Round(pane.ResultsPane.TranslatePoint(new Point(0, 0), pane.RetroTabInnerJoin).X));
                 double outer = Math.Min(joinWidth, activeRight);
                 double tabLeft = Math.Round(activeOrigin.X);
-                pane.RetroTabInnerJoinLeft.Width = Math.Max(0, Math.Min(joinWidth, tabLeft + 1));
-                Canvas.SetLeft(pane.RetroTabInnerJoinLeft, 0);
+                pane.RetroTabInnerJoinLeft.Width = Math.Max(0, Math.Min(joinWidth, tabLeft + 1) - pageLeft);
+                Canvas.SetLeft(pane.RetroTabInnerJoinLeft, pageLeft);
                 pane.RetroTabInnerJoinLeftInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < joinWidth ? 1 : 0;
                 Canvas.SetLeft(pane.RetroTabInnerJoinLeftInner, tabLeft + 1);
                 pane.RetroTabInnerJoinCorner.Width = activeRight - 1 > activeLeft ? 1 : 0;
@@ -318,8 +322,8 @@ namespace KillerShell.Shell
 
                 double innerWidth = Math.Max(0, joinWidth - 1);
                 pane.RetroTabPageInner.Visibility = Visibility.Visible;
-                pane.RetroTabPageInnerLeft.Width = Math.Max(0, Math.Min(innerWidth, tabLeft));
-                Canvas.SetLeft(pane.RetroTabPageInnerLeft, 0);
+                pane.RetroTabPageInnerLeft.Width = Math.Max(0, Math.Min(innerWidth, tabLeft) - (pageLeft + 1));
+                Canvas.SetLeft(pane.RetroTabPageInnerLeft, pageLeft + 1);
                 pane.RetroTabPageInnerTabLight.Width = tabLeft >= 0 && tabLeft < innerWidth ? 1 : 0;
                 Canvas.SetLeft(pane.RetroTabPageInnerTabLight, tabLeft);
                 pane.RetroTabPageInnerTabInner.Width = tabLeft + 1 >= 0 && tabLeft + 1 < innerWidth ? 1 : 0;

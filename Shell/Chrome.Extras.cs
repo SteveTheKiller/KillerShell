@@ -124,6 +124,8 @@ namespace KillerShell.Shell
             double h = Math.Max(bar, Math.Ceiling(TitleTabsHeight * pixels - 0.01) / pixels);   // TitleTabs.cs
             TitleBarParts.VerticalAlignment = classicTabs ? VerticalAlignment.Top : VerticalAlignment.Stretch;
             TitleBarParts.Height = classicTabs ? bar / _appScale : double.NaN;
+            // So does its color, over the sidebar too, where no page covers the rest of the row.
+            TitleBarGrid.Clip = classicTabs ? new RectangleGeometry(new Rect(0, 0, 100000, bar)) : null;
             KeepCaptionButtonsInBar();
 
             if (TitleRow != null) SizeCompactRow(TitleRow, TitleBarGrid, h, TitleAway);   // CompactMode.cs
