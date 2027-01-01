@@ -43,7 +43,7 @@ namespace KillerShell.Desktop
         private readonly Func<string, string?> _saved;
         private readonly Action<string, string> _save;
         private readonly ClipWays _ways;
-        private readonly Head _caption;
+        private readonly ContentControl _caption;
         private readonly StackPanel _buttons = new() { Orientation = Orientation.Horizontal };
         private readonly StackPanel _notes = new();   // each note brings its own margin, so none leaves no gap
         private readonly TextBlock _empty = new() { FontSize = 12, TextAlignment = TextAlignment.Center, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(16), VerticalAlignment = VerticalAlignment.Center };
@@ -76,7 +76,7 @@ namespace KillerShell.Desktop
                 e.Handled = true;
             };
 
-            _caption = new Head(Resources);
+            _caption = Head(Resources);
             _empty.SetResourceReference(TextBlock.FontFamilyProperty, "UiFont");
             _empty.SetResourceReference(TextBlock.ForegroundProperty, "DimTextBrush");
             AutomationProperties.SetAutomationId(_empty, "ClipboardEmpty");

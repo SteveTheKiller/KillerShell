@@ -75,7 +75,7 @@ namespace KillerShell.Desktop
             BuildRail();
             DockPanel.SetDock(_rail, Dock.Right);
             title.Children.Add(_rail);
-            title.Children.Add(new Head(Resources));
+            title.Children.Add(Head(Resources));
             var right = new ScrollViewer { Content = _right, Focusable = false, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Margin = new Thickness(4) };
             KeyboardNavigation.SetDirectionalNavigation(_right, KeyboardNavigationMode.Contained);
             var left = new Grid { Margin = new Thickness(4) };

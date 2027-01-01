@@ -233,7 +233,7 @@
                         <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                         <!-- The icon and the name in one piece (AppMark.cs), with this window's name after it. The row in it is what
                              98SE and a contrast theme have. The wheel over it sizes the app, as over the main window's wordmark. -->
-                        <icons:AppMark x:Name="TitleMark" HorizontalAlignment="Left" MouseWheel="TitleParts_MouseWheel">
+                        <icons:AppMark x:Name="TitleMark" Caption="True" HorizontalAlignment="Left" MouseWheel="TitleParts_MouseWheel">
                         <TextBlock Text="{DynamicResource Str_Sys_Settings}" FontFamily="{DynamicResource BrandSansFont}" FontSize="18"
                                    Foreground="{DynamicResource MutedTextBrush}"/>
                         <StackPanel x:Name="TitleParts" icons:AppMark.Plain="True" Background="Transparent" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">

@@ -56,7 +56,7 @@
                     <Grid>
                     <Grid Margin="{DynamicResource DialogTitleBarPadding}">
                         <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
-                        <icons:AppMark HorizontalAlignment="Left">
+                        <icons:AppMark Caption="True" HorizontalAlignment="Left">
                         <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Stretch">
                         <!-- The app icon leads the caption, as it does in the main title bar. -->
                         <icons:AppIcon x:Name="TitleIcon" VerticalAlignment="Top"

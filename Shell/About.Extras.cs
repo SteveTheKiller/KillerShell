@@ -41,15 +41,17 @@ namespace KillerShell.Shell
 
         /// <summary>KillerPDF's header: it copies the title bar, whose icon sits a few px down and hangs
         /// past the bar into the menu row. The card has no row under its header, so the notes pane drops
-        /// to leave the same gap under the icon as over it. 98SE (UseDialogCaption) names the card in its
-        /// caption band, so the row under it drops the icon and title and the pane needs no drop.</summary>
+        /// to leave the same gap under the icon as over it. 98SE's title bar has no such icon, so the pane
+        /// needs no drop there.</summary>
         private void SpaceWhatsNewNotes()
         {
             bool flat = TryFindResource("UseDialogCaption") is bool f && f;
-            WhatsNewMark.Visibility = flat ? Visibility.Collapsed : Visibility.Visible;
             double top = 0;
-            if (!flat)
+            // 98SE's bar is lower than the logo, so there the row is as high as that.
+            if (flat) WhatsNewHeader.Height = double.NaN;
+            else
             {
+                WhatsNewHeader.SetResourceReference(HeightProperty, "TitleBarHeight");
                 double bar = TryFindResource("TitleBarHeight") is double b ? b : 29;
                 double icon = TryFindResource("TitleIconSize") is double i ? i : 27;
                 double shift = TryFindResource("TitleLogoTransform") is System.Windows.Media.TranslateTransform t ? t.Y : 0;

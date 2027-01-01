@@ -35,11 +35,11 @@ public static class OnePieceMarkScenario
             string when = theme + (art ? "" : " without the artwork");
 
             foreach (var (mark, row) in new[] { ("TitleMark", "TitleLogoPanel"), ("AboutMark", "AboutPlainHead"), ("WhatsNewMark", "WhatsNewLogo") })
-                Look((AppMark)rail.Window.FindName(mark), (FrameworkElement)rail.Window.FindName(row), piece, when + " " + mark, wrong);
+                Look((AppMark)rail.Window.FindName(mark), (FrameworkElement)rail.Window.FindName(row), mark == "TitleMark" ? piece : art, when + " " + mark, wrong);   // 98SE's cards have it
             // The tip is the whole piece's. In the row, the icon and the letters each have it.
             if (((AppMark)rail.Window.FindName("TitleMark")).ToolTip != null != piece) wrong.Add(when + ": the title bar's tip");
             // The description stands under the piece, or beside the icon in the row.
-            if (((UIElement)rail.Window.FindName("AboutPieceText")).Visibility == Visibility.Visible != piece) wrong.Add(when + ": the About card's text");
+            if (((UIElement)rail.Window.FindName("AboutPieceText")).Visibility == Visibility.Visible != art) wrong.Add(when + ": the About card's text");
 
             var happened = new EventLogEntryInfo("Application", "Information", new DateTime(2026, 12, 31), "Studio", 1, "", "Ready.", "", "PC", "", "", "", "", "1", "", "<a/>");
             foreach (var dialog in new Window[]

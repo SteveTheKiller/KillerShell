@@ -361,37 +361,12 @@ namespace KillerShell.Desktop
 
         // ── Pieces ──────────────────────────────────────────────────────────────────────────────
 
-        /// <summary>The icon and the name in one piece, with what the window is for in its Tag. 98SE has the piece here too, where its
-        /// own windows have a caption. Its accents are too dark for the black letters on the stroke, so that has the light end
-        /// of the accent's caption.</summary>
-        protected sealed class Head : ContentControl
+        /// <summary>The icon and the name in one piece, with what the window is for in its Tag.</summary>
+        protected static ContentControl Head(ResourceDictionary styles) => new()
         {
-            private static readonly DependencyProperty CaptionProperty = DependencyProperty.Register("Caption", typeof(Brush), typeof(Head), new PropertyMetadata(null, (d, _) => ((Head)d).Follow()));
-
-            internal Head(ResourceDictionary styles)
-            {
-                Focusable = false;
-                HorizontalAlignment = HorizontalAlignment.Left;
-                VerticalAlignment = VerticalAlignment.Center;
-                ContentTemplate = (DataTemplate)styles["LauncherTitle"];
-                Content = BarMenu.Artwork();
-                SetResourceReference(CaptionProperty, "DialogTitleBarBrush");   // another one in every theme and accent, and in a contrast theme
-                Follow();
-            }
-
-            private void Follow()
-            {
-                bool classic = Application.Current?.TryFindResource("UseDialogCaption") is true && !SystemParameters.HighContrast;
-                if (classic && GetValue(CaptionProperty) is LinearGradientBrush { GradientStops: { Count: > 0 } stops })
-                {
-                    Resources["HeadingMarkerBrush"] = new SolidColorBrush(stops.OrderBy(stop => stop.Offset).Last().Color);
-                    Resources["CutPaper"] = true;
-                    return;
-                }
-                Resources.Remove("CutPaper");
-                Resources.Remove("HeadingMarkerBrush");
-            }
-        }
+            Focusable = false, HorizontalAlignment = HorizontalAlignment.Left, VerticalAlignment = VerticalAlignment.Center,
+            ContentTemplate = (DataTemplate)styles["LauncherTitle"], Content = BarMenu.Artwork(),
+        };
 
         /// <param name="size">How large 98SE shows the code.</param>
         /// <param name="iconSize">How large the Killer icon is.</param>

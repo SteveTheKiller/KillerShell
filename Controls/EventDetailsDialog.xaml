@@ -74,7 +74,7 @@
             <Border Grid.Row="0" Background="{DynamicResource DialogTitleBarBrush}" Margin="{DynamicResource DialogCaptionInset}" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown" Panel.ZIndex="1">
                 <Grid Margin="{DynamicResource DialogCaptionPadding16}">
                     <!-- The icon and the name in one piece (AppMark.cs). The row in it is what 98SE and a contrast theme have. -->
-                    <icons:AppMark HorizontalAlignment="Left" IsHitTestVisible="False">
+                    <icons:AppMark Caption="True" HorizontalAlignment="Left" IsHitTestVisible="False">
                     <TextBlock Text="{DynamicResource Str_Evt_DetailsTitle}" FontFamily="{DynamicResource MonoFont}" FontSize="11.5"
                                Foreground="{DynamicResource MutedTextBrush}"/>
                     <StackPanel icons:AppMark.Plain="True" Orientation="Horizontal" VerticalAlignment="Center">

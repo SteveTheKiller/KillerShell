@@ -21,7 +21,7 @@ namespace KillerShell.Tests.Terminal;
 /// The What's new card's header is the title bar, as in KillerPDF: one row of the title bar's height
 /// with the title bar's icon and wordmark at the same size and in the same place, the box and Got it
 /// small on the right, and the notes pane dropped so the gap under the icon matches the gap over it.
-/// 98SE names the card in its caption band, so the logo drops out there. Runs the real main window
+/// 98SE's title bar is lower than the logo, so there the row is as high as that. Runs the real main window
 /// off screen and opens the card with this version's notes. KSH_WHATSNEW_SHOTS names a folder for
 /// PNG renders of the card on each theme and the measurements.
 /// </summary>
@@ -76,6 +76,7 @@ public static class WhatsNewCardScenario
             // 98SE difference is a theme resource, so no chrome call follows it.
             foreach (var theme in new[] { Theme.Dark, Theme.Light, Theme.TrashPolka, Theme.SE98 })
             {
+                KillerShell.Controls.AppMark.Art = theme == Theme.SE98 ? KillerFamily.Controls.WordmarkArt.Own : null;
                 ThemeManager.Apply(theme);
                 Pump(700);
                 Check(window, theme);
@@ -107,7 +108,7 @@ public static class WhatsNewCardScenario
         var caption = (FrameworkElement)window.FindName("WhatsNewCaption");
         double bar = window.TryFindResource("TitleBarHeight") is double b ? b : 29;
         string when = theme.ToString();
-        if (Math.Abs(header.ActualHeight - bar) > 0.5) Failures.Add($"{when}: the header is {header.ActualHeight:0.#} tall, want the title bar's {bar:0.#}.");
+        if (theme != Theme.SE98 && Math.Abs(header.ActualHeight - bar) > 0.5) Failures.Add($"{when}: the header is {header.ActualHeight:0.#} tall, want the title bar's {bar:0.#}.");
         if (gotIt.ActualHeight > 24.5) Failures.Add($"{when}: Got it is {gotIt.ActualHeight:0.#} tall, want KillerPDF's small button.");
         Rect h = Bounds(header, window), n = Bounds(notes, window), a = Bounds(actions, window), g = Bounds(gotIt, window);
         if (a.Right > h.Right + 0.5) Failures.Add($"{when}: the buttons run past the header.");
@@ -115,7 +116,9 @@ public static class WhatsNewCardScenario
         if (theme == Theme.SE98)
         {
             if (!caption.IsVisible || caption.ActualHeight < 1) Failures.Add("98SE: the card has no caption band.");
-            if (logo.IsVisible) Failures.Add("98SE: the header repeats the icon and title under the caption band.");
+            var mark = (KillerShell.Controls.AppMark)window.FindName("WhatsNewMark");
+            if (!mark.HasPiece || logo.IsVisible) Failures.Add("98SE: the header doesn't have the icon and name in one piece.");
+            if (mark.ActualHeight > h.Height + 0.5 || mark.DesiredSize.Height > h.Height + 0.5) Failures.Add($"98SE: the logo needs {mark.DesiredSize.Height:0.#}, and the header is {h.Height:0.#} tall.");
             if (Math.Abs(n.Top - h.Bottom) > 0.5) Failures.Add($"98SE: the notes sit {n.Top - h.Bottom:0.#} under the header, want 0.");
             return;
         }

@@ -157,7 +157,7 @@
                            Visibility="{DynamicResource PlainTitleVisibility}"
                            shell:WindowChrome.IsHitTestVisibleInChrome="True" Background="Transparent"
                            MouseWheel="LogoBar_MouseWheel" MouseLeftButtonDown="LogoBar_MouseLeftButtonDown"
-                           FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="11"
+                           FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="{DynamicResource PlainTitleSize}"
                            Foreground="{DynamicResource ChromeTextBrush}"
                            Margin="{DynamicResource TitleTextMargin}"/>
                 <!-- The wordmark drives the app-wide accessibility size: roll the wheel over it
@@ -1793,7 +1793,7 @@
                                            RenderOptions.BitmapScalingMode="NearestNeighbor"/>
                                     <TextBlock Text="KillerShell" VerticalAlignment="Center"
                                                Visibility="{DynamicResource PlainTitleVisibility}"
-                                               FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="11"
+                                               FontFamily="{DynamicResource ChromeFontFamily}" FontWeight="Bold" FontSize="{DynamicResource PlainTitleSize}"
                                                Foreground="{DynamicResource ChromeTextBrush}"
                                                Margin="{DynamicResource TitleTextMargin}"/>
                                     <!-- 3px under the title bar's -7, so the foot of Killer sits on the box label's line. -->

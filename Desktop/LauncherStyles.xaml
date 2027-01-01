@@ -8,7 +8,7 @@
     <!-- The KillerShell menu's rows and tiles (Launcher.cs). Both light up as a list's row does, and a tile goes up a pixel
          with it. 98SE has the menu's hover fill. -->
 
-    <!-- The icon and the name in one piece (AppMark.cs), as in a dialog's title bar, and in 98SE too (SearchPopup.Head). The
+    <!-- The icon and the name in one piece (AppMark.cs), as in a dialog's title bar, and in 98SE too. The
          row in it is what a contrast theme has. -->
     <DataTemplate x:Key="LauncherTitle">
         <kc:AppMark HorizontalAlignment="Left" Margin="2,0,0,0">
