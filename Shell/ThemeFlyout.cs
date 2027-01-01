@@ -23,9 +23,7 @@ namespace KillerShell.Shell
         private void Theme98SERadio_Checked(object sender, RoutedEventArgs e)      => SelectTheme(Theme.SE98);
         private void ThemeTrashPolkaRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.TrashPolka);
         private void ThemeExposureRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Exposure);
-        private void ThemeBloodRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Blood);
-        private void ThemeGreedRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Greed);
-        private void ThemeCyanoticRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Cyanotic);
+        private void ThemeBruisedRadio_Checked(object sender, RoutedEventArgs e)   => SelectTheme(Theme.Bruised);
         private void ThemeEctoplasmRadio_Checked(object sender, RoutedEventArgs e) => SelectTheme(Theme.Ectoplasm);
         private void ThemeDecayRadio_Checked(object sender, RoutedEventArgs e)     => SelectTheme(Theme.Decay);
         private void ThemeMourningRadio_Checked(object sender, RoutedEventArgs e)  => SelectTheme(Theme.Mourning);
@@ -330,8 +328,10 @@ namespace KillerShell.Shell
         {
             if (sender is not FrameworkElement fe || fe.Tag is not string tag) return;
             if (!Enum.TryParse<Accent>(tag, out var accent)) return;
+            // The frame too: in Bruised and Exposure the accent colors the whole window.
             CrossfadeSwap(() => ThemeManager.ApplyAccent(family, accent),
-                          () => { RefreshTerminalThemes(); RefreshEditorThemes(); });
+                          () => { RefreshTerminalThemes(); RefreshEditorThemes(); },
+                          () => ApplyThemeBorder(this));
             RingAccentStrip();
             ShareTheme();   // SharedTheme.cs
         }
@@ -352,9 +352,7 @@ namespace KillerShell.Shell
             Theme98SERadio.IsChecked      = cur == Theme.SE98;
             ThemeTrashPolkaRadio.IsChecked = cur == Theme.TrashPolka;
             ThemeExposureRadio.IsChecked  = cur == Theme.Exposure;
-            ThemeBloodRadio.IsChecked     = cur == Theme.Blood;
-            ThemeGreedRadio.IsChecked     = cur == Theme.Greed;
-            ThemeCyanoticRadio.IsChecked  = cur == Theme.Cyanotic;
+            ThemeBruisedRadio.IsChecked   = cur == Theme.Bruised;
             ThemeEctoplasmRadio.IsChecked = cur == Theme.Ectoplasm;
             ThemeDecayRadio.IsChecked     = cur == Theme.Decay;
             ThemeMourningRadio.IsChecked  = cur == Theme.Mourning;
@@ -391,6 +389,10 @@ namespace KillerShell.Shell
             [(Accent.Red, "#E64843"), (Accent.Orange, "#F26727"), (Accent.Yellow, "#F2A218"), (Accent.Green, "#46B855"),
              (Accent.Teal, "#39BDB8"), (Accent.Blue, "#50A2EB"), (Accent.Purple, "#B770E0"), (Accent.Magenta, "#EB50A2")];
 
+        private static readonly (Accent Accent, string Hex)[] BruisedStripColors =
+            [(Accent.Red, "#CC1A2B"), (Accent.Orange, "#E3701D"), (Accent.Yellow, "#EDD22E"), (Accent.Green, "#138A42"),
+             (Accent.Teal, "#1A8888"), (Accent.Blue, "#1A7DB0"), (Accent.Purple, "#991FE8"), (Accent.Magenta, "#C63288")];
+
         internal static (Accent Accent, string Hex)[] StripColorsFor(Theme family) => family switch
         {
             Theme.Light => LightStripColors,
@@ -398,6 +400,7 @@ namespace KillerShell.Shell
             Theme.SE98 => SE98StripColors,
             Theme.TrashPolka => TrashPolkaStripColors,
             Theme.Exposure => ExposureStripColors,
+            Theme.Bruised => BruisedStripColors,
             _ => DarkStripColors,
         };
 
@@ -429,7 +432,11 @@ namespace KillerShell.Shell
                 {
                     Source = new Uri($"/KillerShell;component/{path}", UriKind.Relative)
                 };
-                brush = ((Brush)palette["SelectionBg"]).CloneCurrentValue();
+                // Bruised selects in a cream that is the same in most of its colors, so there a pill shows the color itself,
+                // shaded as a selection is (KillerUI's Controls/ThemePicker.cs).
+                if (family == Theme.Bruised && palette["SelectionAccent"] is SolidColorBrush { Color: var own })
+                    brush = new LinearGradientBrush(own, Color.FromRgb((byte)(own.R * 0.84), (byte)(own.G * 0.84), (byte)(own.B * 0.84)), new Point(0, 0), new Point(0, 1));
+                else brush = ((Brush)palette["SelectionBg"]).CloneCurrentValue();
             }
             brush.Freeze();
             AccentStripBrushes[(family, accent)] = brush;

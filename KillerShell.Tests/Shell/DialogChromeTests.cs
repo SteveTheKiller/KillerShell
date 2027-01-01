@@ -15,7 +15,7 @@ public sealed class DialogChromeTests
 {
     [Theory]
     [InlineData(nameof(NoButtonShadowDarkScenario))]
-    [InlineData(nameof(NoButtonShadowCyanoticScenario))]
+    [InlineData(nameof(NoButtonShadowBruisedScenario))]
     [InlineData(nameof(NoButtonShadowLightScenario))]
     public Task NoButtonStyleCastsAShadow(string scenario) => RuntimeComponentProcess.Run(scenario);
 }
@@ -25,9 +25,9 @@ public static class NoButtonShadowDarkScenario
     public static void Run() => NoButtonShadowScenario.Run(Theme.Dark);
 }
 
-public static class NoButtonShadowCyanoticScenario
+public static class NoButtonShadowBruisedScenario
 {
-    public static void Run() => NoButtonShadowScenario.Run(Theme.Cyanotic);
+    public static void Run() => NoButtonShadowScenario.Run(Theme.Bruised);
 }
 
 public static class NoButtonShadowLightScenario

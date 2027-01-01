@@ -22,7 +22,7 @@ public sealed class BarLookTests
     [Theory]
     [InlineData(null, "Dark")]
     [InlineData("", "Dark")]
-    [InlineData("Blood", "Blood")]
+    [InlineData("Decay", "Decay")]
     public void TheBarWearsItsOwnThemeOnceOneIsChosen(string? own, string seen)
         => Assert.Equal(seen, BarAccent.Read("Theme", name => name == "Theme" ? "Dark" : name == "TaskbarTheme" ? own : null));
 

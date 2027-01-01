@@ -1361,10 +1361,8 @@
     <sys:String x:Key="Str_TabTitle_Processes">Procesy</sys:String>
     <sys:String x:Key="Str_TabTitle_Services">Služby</sys:String>
     <sys:String x:Key="Str_Theme_Black">Černý</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Krvavý</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Cyanotický</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Pohmožděný</sys:String>
     <sys:String x:Key="Str_Theme_Dark">Tmavý</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Chamtivost</sys:String>
     <sys:String x:Key="Str_Theme_Light">Světlý</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>

@@ -20,9 +20,7 @@
     <sys:String x:Key="Str_Theme_Dark">Escuro</sys:String>
     <sys:String x:Key="Str_Theme_Light">Claro</sys:String>
     <sys:String x:Key="Str_Theme_Black">Preto</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Sangue</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Ganância</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Cianótico</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Hematoma</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ectoplasma</sys:String>

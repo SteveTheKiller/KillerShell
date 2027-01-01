@@ -1360,10 +1360,8 @@
     <sys:String x:Key="Str_TabTitle_Processes">處理程序</sys:String>
     <sys:String x:Key="Str_TabTitle_Services">服務</sys:String>
     <sys:String x:Key="Str_Theme_Black">黑色</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">血紅</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">藍紫</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">瘀青</sys:String>
     <sys:String x:Key="Str_Theme_Dark">深色</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">貪婪綠</sys:String>
     <sys:String x:Key="Str_Theme_Light">淺色</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>

@@ -1363,10 +1363,8 @@
     <sys:String x:Key="Str_TabTitle_Processes">Prozesse</sys:String>
     <sys:String x:Key="Str_TabTitle_Services">Dienste</sys:String>
     <sys:String x:Key="Str_Theme_Black">Schwarz</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Blut</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Zyanotisch</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Bluterguss</sys:String>
     <sys:String x:Key="Str_Theme_Dark">Dunkel</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Gier</sys:String>
     <sys:String x:Key="Str_Theme_Light">Hell</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>

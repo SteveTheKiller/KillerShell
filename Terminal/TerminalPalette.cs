@@ -35,11 +35,10 @@ namespace KillerShell.Terminal
         // ═══════════════════════════════════════════════════════════
         //  PER-THEME ANSI RAMPS
         // ═══════════════════════════════════════════════════════════
-        // One set of sixteen per theme, because the default skin draws on the THEME's pane and a
-        // single ramp cannot sit on all six. The pane colors they are tuned against:
+        // One set of sixteen per pane color, because the default skin draws on the THEME's pane and a
+        // single ramp cannot sit on all of them. The pane colors they are tuned against:
         //
-        //   Dark #3a3a3a   Black #161616   Blood #321416
-        //   Cyanotic #002e48   Greed #003824   Light #c8c8c8
+        //   Dark #3a3a3a   Black #161616   Light #c8c8c8   and each of Bruised's eight
         //
         // Slot order is the xterm one: 0-7 normal, 8-15 bright, each block
         // black/red/green/yellow/blue/magenta/cyan/white.
@@ -68,32 +67,67 @@ namespace KillerShell.Terminal
             C(0x8CCCFF), C(0xDEB0FF), C(0x7FF0E6), C(0xFFFFFF),
         ];
 
-        // Warm-shifted: a stock red on a dark red pane vibrates rather than reads.
-        private static readonly Color[] AnsiBlood =
-        [
-            C(0x1A0A0B), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
-            C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xF0DCD0),
-            C(0x5C3436), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
-            C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF4EC),
-        ];
-
-        // Blues lifted well clear of a #002e48 pane, which a stock blue sinks into.
-        private static readonly Color[] AnsiCyanotic =
-        [
-            C(0x04121C), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
-            C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xDCE8EE),
-            C(0x2A4A5E), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
-            C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xF4FBFF),
-        ];
-
-        // Greens lifted, for the same reason as Cyanotic's blues.
-        private static readonly Color[] AnsiGreed =
-        [
-            C(0x04160E), C(0xE85F5F), C(0x62D98A), C(0xE0B44A),
-            C(0x5FAFE0), C(0xB486DE), C(0x4FCFB8), C(0xDDEAD8),
-            C(0x28503C), C(0xFF8181), C(0x8CF0AE), C(0xFFCE72),
-            C(0x8CC9F0), C(0xD0A8F5), C(0x7CE8D4), C(0xF2FFF0),
-        ];
+        // Bruised's eight, as KillerUI's ThemeSync/contract.json has them (terminalColors). Each is lifted clear of its own
+        // pane: a stock red on a dark red one vibrates rather than reads, and a stock blue sinks into a dark blue one.
+        private static readonly Dictionary<Services.Accent, Color[]> AnsiBruised = new()
+        {
+            [Services.Accent.Red] =
+            [
+                C(0x1A0A0B), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
+                C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xF0DCD0),
+                C(0x5C3436), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
+                C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF4EC),
+            ],
+            [Services.Accent.Orange] =
+            [
+                C(0x1C0D03), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
+                C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xF0DFCC),
+                C(0x643C1C), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
+                C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF6EA),
+            ],
+            [Services.Accent.Yellow] =
+            [
+                C(0x171203), C(0xE85F5F), C(0x62D98A), C(0xE0B44A),
+                C(0x5FAFE0), C(0xB486DE), C(0x4FCFB8), C(0xECE6CC),
+                C(0x57491A), C(0xFF8181), C(0x8CF0AE), C(0xFFCE72),
+                C(0x8CC9F0), C(0xD0A8F5), C(0x7CE8D4), C(0xFFFCEC),
+            ],
+            [Services.Accent.Green] =
+            [
+                C(0x04160E), C(0xE85F5F), C(0x62D98A), C(0xE0B44A),
+                C(0x5FAFE0), C(0xB486DE), C(0x4FCFB8), C(0xDDEAD8),
+                C(0x28503C), C(0xFF8181), C(0x8CF0AE), C(0xFFCE72),
+                C(0x8CC9F0), C(0xD0A8F5), C(0x7CE8D4), C(0xF2FFF0),
+            ],
+            [Services.Accent.Teal] =
+            [
+                C(0x041516), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
+                C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xDAEAE8),
+                C(0x24504F), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
+                C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xF0FFFD),
+            ],
+            [Services.Accent.Blue] =
+            [
+                C(0x04121C), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
+                C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xDCE8EE),
+                C(0x2A4A5E), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
+                C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xF4FBFF),
+            ],
+            [Services.Accent.Purple] =
+            [
+                C(0x130A1D), C(0xE85F63), C(0x4FC98A), C(0xE6B44C),
+                C(0x62B9F5), C(0xB98CE8), C(0x4FD1D8), C(0xE6DEEE),
+                C(0x4E3A66), C(0xFF8288), C(0x74E0A2), C(0xFFD076),
+                C(0x8FD4FF), C(0xD3AEFF), C(0x84E8EE), C(0xFAF5FF),
+            ],
+            [Services.Accent.Magenta] =
+            [
+                C(0x1B0913), C(0xF05A62), C(0x5FC271), C(0xE8AE4A),
+                C(0x6FAEE8), C(0xC58AE0), C(0x5AC4BC), C(0xEFDCE6),
+                C(0x603450), C(0xFF8A8A), C(0x82DC90), C(0xFFCC72),
+                C(0x92C8F5), C(0xDDA8F0), C(0x82DCD6), C(0xFFF3FA),
+            ],
+        };
 
         private static readonly Color[] AnsiLight =
         [
@@ -106,9 +140,7 @@ namespace KillerShell.Terminal
         private static Color[] AnsiFor(Services.Theme theme) => theme switch
         {
             Services.Theme.Black    => AnsiBlack,
-            Services.Theme.Blood    => AnsiBlood,
-            Services.Theme.Cyanotic => AnsiCyanotic,
-            Services.Theme.Greed    => AnsiGreed,
+            Services.Theme.Bruised  => AnsiBruised[Services.ThemeManager.AccentChoiceFor(theme)],
             Services.Theme.Light    => AnsiLight,
             _                       => AnsiDark,
         };
@@ -207,7 +239,7 @@ namespace KillerShell.Terminal
         // ═══════════════════════════════════════════════════════════
         // The 16 ANSI slots are fixed and tuned for a DARK terminal, but the default skin takes
         // its background from the live theme - so on Light the shell's "white" (0xC8C8C8) lands
-        // on a near-white pane and vanishes, and on Blood its red sits on a dark red pane at
+        // on a near-white pane and vanishes, and on Bruised's red, red text sits on a dark red pane at
         // almost no contrast. Neither is something the shell can be asked to fix: a script that
         // prints red means red, and it has no idea what theme it is being drawn into.
         //

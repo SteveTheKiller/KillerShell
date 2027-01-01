@@ -20,9 +20,7 @@
     <sys:String x:Key="Str_Theme_Dark">Темна</sys:String>
     <sys:String x:Key="Str_Theme_Light">Світла</sys:String>
     <sys:String x:Key="Str_Theme_Black">Чорна</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">Кров</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">Жадоба</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">Ціаноз</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">Синець</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">Ектоплазма</sys:String>

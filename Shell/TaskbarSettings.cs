@@ -89,7 +89,7 @@ namespace KillerShell.Shell
             void SameAccent(object? _, RoutedEventArgs __)
             {
                 if (_showingTaskbarRows) return;
-                App.SetSetting(BarAccent.Setting, dlg.TaskbarSameAccent.IsChecked == true ? "" : ThemeManager.AccentChoiceFor(BarTheme()).ToString());
+                BarAccent.Pick(dlg.TaskbarSameAccent.IsChecked == true ? null : ThemeManager.AccentChoiceFor(BarTheme()), App.GetSetting, App.SetSetting);
                 SyncTaskbarRows();
             }
             dlg.TaskbarSameAccent.Checked += SameAccent;
@@ -223,16 +223,12 @@ namespace KillerShell.Shell
 
         private static readonly Theme[] BarThemes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Blood, Theme.Greed, Theme.Cyanotic,
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised,
             Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
         ];
 
         /// <summary>The theme the taskbar is in: its own, or the windows'.</summary>
-        private static Theme BarTheme()
-        {
-            string? own = App.GetSetting(BarAccent.ThemeSetting);
-            return own == "98SE" ? Theme.SE98 : Enum.TryParse<Theme>(own, out var theme) && Enum.IsDefined(typeof(Theme), theme) ? theme : ThemeManager.Current;
-        }
+        private static Theme BarTheme() => ThemeManager.Named(App.GetSetting(BarAccent.ThemeSetting))?.Theme ?? ThemeManager.Current;
 
         /// <summary>The first part can't go further back, nor the last one further on.</summary>
         private static void ShowPartButtons(Controls.AppSettingsDialog dlg)
@@ -308,7 +304,7 @@ namespace KillerShell.Shell
             Choose(dlg.TaskbarAltTab, App.GetSetting(SwitchKeys.AltTabSetting));
             Choose(dlg.TaskbarWinTab, App.GetSetting(SwitchKeys.WinTabSetting));
             dlg.TaskbarWinApps.IsChecked = App.GetSetting(WinKeys.AppsSetting) == "1";
-            Choose(dlg.TaskbarTheme, App.GetSetting(BarAccent.ThemeSetting));
+            Choose(dlg.TaskbarTheme, ThemeAccentRules.NameOf(App.GetSetting(BarAccent.ThemeSetting)));
             Choose(dlg.TaskbarDate, shape.ClockDate);
             Choose(dlg.TaskbarTime, shape.ClockTime);
             Choose(dlg.TaskbarClockStyle, shape.ClockStyle);
@@ -326,7 +322,7 @@ namespace KillerShell.Shell
             static void Choose(ComboBox box, string? saved) => box.SelectedItem =
                 box.Items.Cast<ComboBoxItem>().FirstOrDefault(item => (string)item.Tag == (saved ?? "")) ?? box.Items.Cast<ComboBoxItem>().First(item => (string)item.Tag == "");
 
-            // Five themes take an accent. The others are one color already.
+            // Seven themes take an accent. The others are one color already.
             var own = BarAccent.Own(App.GetSetting);
             var look = BarTheme();
             bool takesAccents = ThemeManager.SupportsAccents(look);
@@ -356,7 +352,7 @@ namespace KillerShell.Shell
                 AutomationProperties.SetName(dot, Loc("Str_Color_" + accent));
                 dot.Click += (_, _) =>
                 {
-                    App.SetSetting(BarAccent.Setting, accent.ToString());
+                    BarAccent.Pick(accent, App.GetSetting, App.SetSetting);
                     foreach (AccentDot other in dlg.TaskbarAccents.Children) other.Tag = other == dot ? "on" : null;
                 };
                 dlg.TaskbarAccents.Children.Add(dot);

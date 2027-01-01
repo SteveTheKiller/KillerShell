@@ -24,8 +24,7 @@ namespace KillerShell.Services
             ("dark", "Dark", "Dark"), ("light", "Light", "Light"),
             ("black", "Black", "Black"), ("98se", "98SE", "98SE"),
             ("trashpolka", "Trash Polka", "TrashPolka"), ("exposure", "Exposure", "Exposure"),
-            ("blood", "Blood", "Blood"), ("greed", "Greed", "Greed"),
-            ("cyanotic", "Cyanotic", "Cyanotic"), ("ectoplasm", "Ectoplasm", "Ectoplasm"),
+            ("bruised", "Bruised", "Bruised"), ("ectoplasm", "Ectoplasm", "Ectoplasm"),
             ("decay", "Decay", "Decay"), ("mourning", "Mourning", "Mourning"),
             ("sepulchre", "Sepulchre", "Sepulchre"), ("delirium", "Delirium", "Delirium"),
             ("malaise", "Malaise", "Malaise")
@@ -112,7 +111,14 @@ namespace KillerShell.Services
                 string nameKey = "Str_Theme_" + (item.File == "98SE" ? "SE98" : item.File), label = L(nameKey, item.Label);
                 try
                 {
-                    var d = (ResourceDictionary)Application.LoadComponent(new Uri("/KillerShell;component/Themes/" + item.File + ".xaml", UriKind.Relative));
+                    static ResourceDictionary Load(string file) => (ResourceDictionary)Application.LoadComponent(new Uri("/KillerShell;component/Themes/" + file + ".xaml", UriKind.Relative));
+                    var d = Load(item.File);
+                    // Bruised's colors are as different as themes, so the report has the one picked in the app.
+                    if (item.File == "Bruised" && ThemeManager.AccentChoiceFor(Theme.Bruised).ToString() is var color && color != ThemeAccentRules.BakedAccent(item.File))
+                    {
+                        var overlay = Load("Accents/Bruised/" + color);
+                        foreach (object key in overlay.Keys) d[key] = overlay[key];
+                    }
                     result.Add(new Palette { Key=item.Key, NameKey=nameKey, Label=label, Bg=Hex(d,"BackgroundBrush"), Surface=Hex(d,"SurfaceBrush"), Pane=Hex(d,"PaneBrush"), Accent=Hex(d,"PrimaryBrush"), Text=Hex(d,"TextBrush"), Muted=Hex(d,"MutedTextBrush"), Border=Hex(d,"PaneBorderBrush"), Hover=Hex(d,"RowHoverBrush") });
                 }
                 catch { result.Add(new Palette { Key=item.Key, NameKey=nameKey, Label=label }); }

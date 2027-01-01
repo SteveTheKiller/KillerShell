@@ -64,7 +64,7 @@ public static class FileListLookScenario
                 }
                 Assert.True(pane.ResultsList.Items.Groups is { Count: > 2 }, "The list has no groups.");
             }
-            foreach (string theme in new[] { "Dark", "Light", "Greed", "SE98" })
+            foreach (string theme in new[] { "Dark", "Light", "Bruised", "SE98" })
             {
                 ThemeManager.LoadDict((Theme)Enum.Parse(typeof(Theme), theme), Accent.Blue);
                 rail.Settle(400);

@@ -178,11 +178,15 @@ namespace KillerShell.Shell
                 {
                     // COLORREF is 0x00BBGGRR
                     int colorref = b.Color.R | (b.Color.G << 8) | (b.Color.B << 16);
-                    _ = DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref colorref, sizeof(int));
+                    WriteBorder(hwnd, colorref);
                 }
             }
             catch { /* pre-Win11: attribute unsupported */ }
         }
+
+        /// <summary>Hands the frame's color to Windows, which never tells it back, so a test listens in here.</summary>
+        internal static Action<IntPtr, int> WriteBorder { get; set; } =
+            (hwnd, colorref) => _ = DwmSetWindowAttribute(hwnd, DWMWA_BORDER_COLOR, ref colorref, sizeof(int));
 
         /// <summary>
         /// True when the active theme is FLAT - 98SE. A flat theme draws its own hard frame and

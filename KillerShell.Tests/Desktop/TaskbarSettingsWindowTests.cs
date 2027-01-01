@@ -95,7 +95,7 @@ public static class TaskbarSettingsScenario
 
             // A theme of one color has no accent to choose.
             LocaleManager.Apply(Locale.EnUS);
-            ThemeManager.Apply(Theme.Blood);
+            ThemeManager.Apply(Theme.Decay);
             Open(fixture.Window, dialog => Assert.Equal((Visibility.Collapsed, Visibility.Collapsed), (dialog.TaskbarSameAccent.Visibility, dialog.TaskbarAccents.Visibility)));
 
             ThemeManager.Apply(Theme.Dark);
@@ -275,7 +275,7 @@ public static class TaskbarSettingsScenario
         // The open tab and its pane are one surface in every theme.
         foreach (Theme theme in Enum.GetValues(typeof(Theme)))
         {
-            LocaleManager.Apply(theme == Theme.Cyanotic ? Locale.Ar : Locale.EnUS);
+            LocaleManager.Apply(theme == Theme.Bruised ? Locale.Ar : Locale.EnUS);
             ThemeManager.Apply(theme);
             Open(fixture.Window, dialog => CheckJoins(dialog, "join-" + theme.ToString().ToLowerInvariant()));
         }

@@ -17,9 +17,7 @@
   <sys:String x:Key="Str_Theme_Dark">Tối</sys:String>
   <sys:String x:Key="Str_Theme_Light">Sáng</sys:String>
   <sys:String x:Key="Str_Theme_Black">Đen</sys:String>
-  <sys:String x:Key="Str_Theme_Blood">Máu</sys:String>
-  <sys:String x:Key="Str_Theme_Greed">Tham lam</sys:String>
-  <sys:String x:Key="Str_Theme_Cyanotic">Tím tái</sys:String>
+  <sys:String x:Key="Str_Theme_Bruised">Bầm tím</sys:String>
   <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
   <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
   <sys:String x:Key="Str_Theme_Ectoplasm">Ngoại chất</sys:String>

@@ -20,9 +20,7 @@
     <sys:String x:Key="Str_Theme_Dark">داكن</sys:String>
     <sys:String x:Key="Str_Theme_Light">فاتح</sys:String>
     <sys:String x:Key="Str_Theme_Black">أسود</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">الدم</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">الجشع</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">الزرقة</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">الكدمات</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">الإكتوبلازم</sys:String>

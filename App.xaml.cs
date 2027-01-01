@@ -327,7 +327,7 @@ namespace KillerShell
             Services.ThemeManager.GetSetting = GetSetting;
             Services.ThemeManager.SetSetting = SetSetting;
 
-            // An elevated window themes itself separately, and defaults to Blood - see
+            // An elevated window themes itself separately, and defaults to Bruised in red - see
             // ThemeManager.ThemeKey. Has to be set before Initialize, which is what reads it.
             Services.ThemeManager.Elevated = AppMainWindow.IsElevated;
 
@@ -425,11 +425,14 @@ namespace KillerShell
         // Preference store  (HKCU\Software\KillerShell)
         // ============================================================
 
+        /// <summary>Where they are saved. Tests put a key of their own here, as with StartupRegistration.RunKeyPath.</summary>
+        internal static string PreferencePath { get; set; } = RegKey;
+
         internal static string? GetSetting(string name)
         {
             try
             {
-                using var k = Registry.CurrentUser.OpenSubKey(RegKey);
+                using var k = Registry.CurrentUser.OpenSubKey(PreferencePath);
                 return k?.GetValue(name) as string;
             }
             catch { return null; }
@@ -439,7 +442,7 @@ namespace KillerShell
         {
             try
             {
-                using var k = Registry.CurrentUser.CreateSubKey(RegKey);
+                using var k = Registry.CurrentUser.CreateSubKey(PreferencePath);
                 k?.SetValue(name, value);
             }
             catch { /* best-effort */ }

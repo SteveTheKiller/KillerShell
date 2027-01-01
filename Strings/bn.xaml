@@ -1360,10 +1360,8 @@
     <sys:String x:Key="Str_TabTitle_Processes">প্রসেস</sys:String>
     <sys:String x:Key="Str_TabTitle_Services">সার্ভিস</sys:String>
     <sys:String x:Key="Str_Theme_Black">কালো</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">রক্ত</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">নীলাভ</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">কালশিটে</sys:String>
     <sys:String x:Key="Str_Theme_Dark">গাঢ়</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">লোভ</sys:String>
     <sys:String x:Key="Str_Theme_Light">হালকা</sys:String>
     <!-- 98SE is a product name, not a word - untranslated. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>

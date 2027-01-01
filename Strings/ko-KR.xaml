@@ -20,9 +20,7 @@
     <sys:String x:Key="Str_Theme_Dark">어둡게</sys:String>
     <sys:String x:Key="Str_Theme_Light">밝게</sys:String>
     <sys:String x:Key="Str_Theme_Black">블랙</sys:String>
-    <sys:String x:Key="Str_Theme_Blood">블러드</sys:String>
-    <sys:String x:Key="Str_Theme_Greed">탐욕</sys:String>
-    <sys:String x:Key="Str_Theme_Cyanotic">청색증</sys:String>
+    <sys:String x:Key="Str_Theme_Bruised">멍</sys:String>
     <!-- 98SE is a product name, not a word - it stays untranslated in every locale. -->
     <sys:String x:Key="Str_Theme_SE98">98SE</sys:String>
     <sys:String x:Key="Str_Theme_Ectoplasm">엑토플라즘</sys:String>

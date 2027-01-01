@@ -22,7 +22,7 @@ public sealed class PackageRemovalSettingTests : IDisposable
         using (var settings = Registry.CurrentUser.CreateSubKey(_path))
         {
             settings.SetValue("PackageIdentityVersion", @"1.8.3.0|C:\App");
-            settings.SetValue("Theme", "Greed");
+            settings.SetValue("Theme", "Decay");
             PackageIdentity.Remove([11, 22], settings, steps.Add);
             Assert.Equal(["Theme"], settings.GetValueNames());
         }

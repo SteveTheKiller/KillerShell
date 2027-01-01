@@ -21,7 +21,7 @@ namespace KillerShell.Desktop
         // As the windows' theme menu lists them, which isn't the order they are numbered in.
         private static readonly Theme[] Themes =
         [
-            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Blood, Theme.Greed, Theme.Cyanotic,
+            Theme.Dark, Theme.Light, Theme.Black, Theme.SE98, Theme.TrashPolka, Theme.Exposure, Theme.Bruised,
             Theme.Ectoplasm, Theme.Decay, Theme.Malaise, Theme.Sepulchre, Theme.Delirium, Theme.Mourning,
         ];
 
@@ -214,7 +214,9 @@ namespace KillerShell.Desktop
                 radio.Checked += (_, _) =>
                 {
                     chosen = theme;
-                    _save(_saved(BarAccent.ThemeSetting) is { Length: > 0 } ? BarAccent.ThemeSetting : "Theme", theme == Theme.SE98 ? "98SE" : theme.ToString());   // as ThemeManager saves it
+                    string place = BarAccent.ThemePlace(_saved);
+                    if (place == "Theme") BarAccent.Settle(_saved, _save);   // the windows' old color stays Bruised's
+                    _save(place, theme == Theme.SE98 ? "98SE" : theme.ToString());   // as ThemeManager saves it
                     Shell.MainWindow.AnnounceTheme();
                     ShowAccents();
                 };
@@ -229,7 +231,7 @@ namespace KillerShell.Desktop
                 strip.Visibility = ThemeManager.SupportsAccents(chosen) ? Visibility.Visible : Visibility.Collapsed;
                 if (strip.Visibility != Visibility.Visible) return;
                 var family = chosen;
-                string key = BarAccent.KeyOf(family), current = _saved(key) ?? ThemeManager.AccentChoiceFor(family).ToString();
+                string key = BarAccent.KeyOf(family), current = BarAccent.Own(_saved)?.ToString() ?? _saved(key) ?? ThemeManager.AccentChoiceFor(family).ToString();
                 var colors = Shell.MainWindow.StripColorsFor(family);
                 for (int i = 0; i < colors.Length; i++)
                 {
@@ -246,7 +248,14 @@ namespace KillerShell.Desktop
                     AutomationProperties.SetName(dot, Text("Str_Color_" + accent));
                     dot.Click += (_, _) =>
                     {
-                        _save(key, accent.ToString());
+                        // A bar with an accent of its own, or in a Bruised of its own, gets this one. Otherwise the windows do, and the bar follows.
+                        if (BarAccent.Own(_saved) != null || (family == Theme.Bruised && BarAccent.ThemePlace(_saved) == BarAccent.ThemeSetting))
+                            BarAccent.Pick(accent, _saved, _save);
+                        else
+                        {
+                            BarAccent.Settle(_saved, _save);
+                            _save(key, accent.ToString());
+                        }
                         Shell.MainWindow.AnnounceTheme();
                         foreach (Button other in accents.Children) other.Tag = other == dot ? "on" : null;
                     };

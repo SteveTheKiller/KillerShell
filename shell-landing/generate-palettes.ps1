@@ -3,7 +3,7 @@ param(
     [string]$Output = (Join-Path $PSScriptRoot 'palettes.generated.css')
 )
 
-$themeFiles = @('Dark','Light','Black','Blood','Greed','Cyanotic','Ectoplasm','Decay','Malaise','Sepulchre','Delirium','Mourning')
+$themeFiles = @('Dark','Light','Black','Bruised','Ectoplasm','Decay','Malaise','Sepulchre','Delirium','Mourning')
 $css = New-Object Text.StringBuilder
 [void]$css.AppendLine('/* Generated from Themes/*.xaml by generate-palettes.ps1. 98SE is intentionally excluded. */')
 

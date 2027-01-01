@@ -263,9 +263,35 @@ public static class LauncherScenario
         Assert.Equal(Enum.GetValues(typeof(Theme)).Length, Inside<RadioButton>(card).Count());
         Assert.Equal(8, Inside<Button>(card).Count());
         Assert.All(Inside<Button>(card).Where(dot => dot.Tag is null), dot => Assert.True(PieceEdges.Of(dot).Raised, $"{AutomationProperties.GetName(dot)}: {PieceEdges.Of(dot)}"));
-        Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "Blood").IsChecked = true;
+        Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "Decay").IsChecked = true;
         Pump(50);
-        Assert.Equal(("Blood", 0, true), (Settings["Theme"], Inside<Button>(card).Count(), card.IsOpen));
+        Assert.Equal(("Decay", 0, true), (Settings["Theme"], Inside<Button>(card).Count(), card.IsOpen));
+
+        // The name an older version saved stands for a color of Bruised, which shows here and is kept on leaving it.
+        void Pick(string theme) { Inside<RadioButton>(card).Single(radio => (string)radio.Tag == theme).IsChecked = true; Pump(50); }
+        string On() => AutomationProperties.GetName(Inside<Button>(card).Single(dot => dot.Tag is "on"));
+        void Color(string name) => Inside<Button>(card).Single(dot => AutomationProperties.GetName(dot) == name).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        string? Kept(string name) => Settings.TryGetValue(name, out var value) ? value : null;
+        Settings["Theme"] = "Greed";
+        Pick("Dark");
+        Assert.Equal(("Dark", "Green"), (Settings["Theme"], Kept("BruisedAccent")));
+        Pick("Bruised");
+        Assert.Equal(("Bruised", "Green"), (Settings["Theme"], On()));
+        Settings["Theme"] = "Cyanotic";
+        Color("Purple");
+        Assert.Equal(("Bruised", "Purple", "Purple"), (Settings["Theme"], Kept("BruisedAccent"), On()));
+        // A taskbar in its own Bruised has its own color, and the windows keep theirs.
+        Settings["TaskbarTheme"] = "Cyanotic";
+        Color("Yellow");
+        Assert.Equal(("Bruised", "Yellow", "Purple"), (Settings["TaskbarTheme"], Kept("TaskbarAccent"), Kept("BruisedAccent")));
+        // And once it has one, a pick in any theme changes that one.
+        Pick("Dark");
+        Assert.Equal("Yellow", On());
+        Color("Red");
+        Assert.Equal(("Dark", "Red", (string?)null), (Settings["TaskbarTheme"], Kept("TaskbarAccent"), Kept("DarkAccent")));
+        Settings.Remove("TaskbarTheme");
+        Settings.Remove("TaskbarAccent");
+
         Inside<RadioButton>(card).Single(radio => (string)radio.Tag == "SE98").IsChecked = true;
         Pump(50);
         var green = Inside<Button>(card).Single(dot => AutomationProperties.GetName(dot) == "Green");

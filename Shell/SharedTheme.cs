@@ -42,10 +42,17 @@ namespace KillerShell.Shell
         {
             if (!ThemeAllWindows) return;
             Theme theme = ThemeManager.Current;
-            string family = theme == Theme.SE98 ? "98SE" : theme.ToString();   // as ThemeManager saves it
-            ThemeManager.SetSetting("Theme", family);
-            if (ThemeManager.SupportsAccents(theme))
-                ThemeManager.SetSetting(ThemeAccentRules.SettingKey(family), ThemeManager.AccentChoiceFor(theme).ToString());
+            // The name of an older version's theme stays while it stands for this look. Another look goes over it, and the
+            // color it stood for is kept for Bruised.
+            var old = ThemeManager.Named(ThemeManager.GetSetting("Theme"))?.Color;
+            if (old == null || theme != Theme.Bruised || old != ThemeManager.AccentChoiceFor(theme))
+            {
+                if (old is { } color) ThemeManager.SetSetting(ThemeAccentRules.SettingKey("Bruised"), color.ToString());
+                string family = theme == Theme.SE98 ? "98SE" : theme.ToString();   // as ThemeManager saves it
+                ThemeManager.SetSetting("Theme", family);
+                if (ThemeManager.SupportsAccents(theme))
+                    ThemeManager.SetSetting(ThemeAccentRules.SettingKey(family), ThemeManager.AccentChoiceFor(theme).ToString());
+            }
             ThemeManager.SetSetting("FilmGrain", FilmGrain.Enabled ? "1" : "0");
             AnnounceTheme();
         }

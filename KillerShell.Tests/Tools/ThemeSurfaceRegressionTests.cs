@@ -179,11 +179,13 @@ public static class FixedTabRingScenario
         using var fixture = new ShellWindowFixture();
         var app = Application.Current;
         fixture.Window.SplitPane();
-        foreach (var theme in new[] { Theme.Blood, Theme.Greed, Theme.Cyanotic })
+        ThemeManager.Apply(Theme.Bruised);
+        foreach (Accent accent in Enum.GetValues(typeof(Accent)))
         {
-            ThemeManager.Apply(theme);
+            ThemeManager.ApplyAccent(Theme.Bruised, accent);
             fixture.Window.UpdateLayout();
-            var cream = theme == Theme.Blood ? Color.FromRgb(248, 201, 158) : Color.FromRgb(224, 212, 154);
+            var cream = accent is Accent.Red or Accent.Orange or Accent.Magenta ? Color.FromRgb(248, 201, 158)
+                : accent == Accent.Yellow ? Color.FromRgb(240, 220, 120) : Color.FromRgb(224, 212, 154);
             Assert.Equal(cream, BlackHeaderSurfaceScenario.ColorOf(app.FindResource("TabActiveRingBrush")));
             Assert.Equal(cream, BlackHeaderSurfaceScenario.ColorOf(fixture.Window.Pane.ResultsPane.BorderBrush));
             Assert.Equal(cream, BlackHeaderSurfaceScenario.ColorOf(fixture.Window.Pane.PaneFocusBottomEdge.BorderBrush));

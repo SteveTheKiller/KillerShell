@@ -108,7 +108,7 @@ public static class SharedThemeScenario
         void Settle() => Assert.Throws<Xunit.Sdk.TrueException>(() =>
             ShellWindowFixture.PumpUntil(() => false, limitMilliseconds: 600));
         Theme start = ThemeManager.Current;
-        Theme other = start == Theme.Greed ? Theme.Decay : Theme.Greed;
+        Theme other = start == Theme.Sepulchre ? Theme.Decay : Theme.Sepulchre;
 
         // Off until it is ticked: a theme another window saved stays with that window, and opening
         // this one's menu does not write its own theme over it.
@@ -149,6 +149,24 @@ public static class SharedThemeScenario
         Assert.True(((RadioButton)window.FindName("ThemeLightRadio")).IsChecked);
         Assert.Equal("Light", ThemeManager.GetSetting("Theme"));
         CloseMenu();
+
+        // The name an older version saved arrives as a color of Bruised, and sharing that look leaves the name alone.
+        ThemeManager.SetSetting("Theme", "Greed");
+        FromAnotherWindow();
+        ShellWindowFixture.PumpUntil(() => ThemeManager.Current == Theme.Bruised);
+        Settle();
+        void Share() => box.RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));
+        Share();
+        Assert.Equal((Accent.Green, "Greed", (string?)null),
+            (ThemeManager.AccentChoiceFor(Theme.Bruised), ThemeManager.GetSetting("Theme"), ThemeManager.GetSetting("BruisedAccent")));
+        // Another look goes over the name, and the color it stood for is kept for Bruised.
+        ThemeManager.SetSetting("Theme", "Light");
+        FromAnotherWindow();
+        ShellWindowFixture.PumpUntil(() => ThemeManager.Current == Theme.Light);
+        Settle();
+        ThemeManager.SetSetting("Theme", "Cyanotic");
+        Share();
+        Assert.Equal(("Light", "Blue"), (ThemeManager.GetSetting("Theme"), ThemeManager.GetSetting("BruisedAccent")));
 
         // An administrator window keeps its own theme and has no box to tick.
         ThemeManager.Elevated = true;
