@@ -245,10 +245,11 @@ namespace KillerShell.Desktop
                 if (!IsUp) return;
                 DesktopNative.Cloak(Handle, false);
                 const double rise = 16;
+                double right = Root.FlowDirection == FlowDirection.RightToLeft ? -rise : rise;   // a right-to-left window counts from its right
                 switch (from)
                 {
-                    case BarEdge.Left: Anim.SlideInX(Root, -rise); break;
-                    case BarEdge.Right: Anim.SlideInX(Root, rise); break;
+                    case BarEdge.Left: Anim.SlideInX(Root, -right); break;
+                    case BarEdge.Right: Anim.SlideInX(Root, right); break;
                     case BarEdge.Top: Anim.SlideInY(Root, -rise); break;
                     default: Anim.SlideInY(Root, rise); break;
                 }

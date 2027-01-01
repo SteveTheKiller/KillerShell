@@ -25,6 +25,15 @@ public sealed class LauncherWindowTests
     [Fact]
     public Task TheMenuOpensBesideTheBarAndRunsFromTheKeyboard()
         => RuntimeComponentProcess.Run(nameof(LauncherScenario), 360000);
+
+    [Fact]
+    public Task OnAnUprightBarTheMenuComesFromTheBarInEitherReadingDirection()
+        => RuntimeComponentProcess.Run(nameof(LauncherSlideScenario), 60000);
+}
+
+public static class LauncherSlideScenario
+{
+    public static void Run() => LauncherScenario.CheckSlides();
 }
 
 /// <summary>
@@ -106,7 +115,42 @@ public static class LauncherScenario
         }
     }
 
-    private static void CheckPlace(BarWindow bar, Launcher launcher, DesktopNative.Screen screen, BarEdge edge, Locale locale)
+    internal static void CheckSlides()
+    {
+        using var fixture = new ShellWindowFixture();
+        LayoutDirection.Install();
+        var screen = DesktopNative.Screens().First(s => s.IsMain);
+        ThemeManager.Apply(Theme.Dark);
+        foreach (var edge in new[] { BarEdge.Left, BarEdge.Right })
+            foreach (var locale in new[] { Locale.EnUS, Locale.Ar })
+            {
+                LocaleManager.Apply(locale);
+                var way = new List<double>();
+                void Look(object? sender, EventArgs e)
+                {
+                    foreach (var launcher in Application.Current.Windows.OfType<Launcher>().Where(one => one.IsUp && Root(one).RenderTransform is TranslateTransform))
+                        way.Add(OnScreen(Root(launcher)).Left);
+                }
+                CompositionTarget.Rendering += Look;
+                Open(screen, new BarShape(edge, 48), (_, launcher) =>
+                {
+                    Still(launcher);
+                    CompositionTarget.Rendering -= Look;
+                    double home = OnScreen(Root(launcher)).Left;
+                    string what = $"{edge} {locale}: to {home:0} by " + string.Join(" ", way.Select(at => at.ToString("0")));
+                    Assert.True(way.Any(at => Math.Abs(at - home) > 2), what);
+                    Assert.All(way, at => Assert.True(edge == BarEdge.Left ? at <= home + 0.5 : at >= home - 0.5, what));
+                });
+            }
+    }
+
+    /// <summary>Waits until the menu has slid to its place.</summary>
+    private static void Still(Launcher launcher)
+    {
+        for (int i = 0; i < 40 && Root(launcher).RenderTransform is TranslateTransform; i++) Pump(50);
+    }
+
+    private static void CheckPlace(BarWindow bar,Launcher launcher, DesktopNative.Screen screen, BarEdge edge, Locale locale)
     {
         string name = $"launcher-{edge}-{locale}".ToLowerInvariant();
         var place = DesktopNative.BoundsOf(new WindowInteropHelper(launcher).Handle);
@@ -216,6 +260,7 @@ public static class LauncherScenario
     /// <summary>The windows' rail, in its order. Each button with a card opens it beside itself, all of it on the screen.</summary>
     private static void CheckRail(Launcher launcher, DesktopNative.Screen screen, string name)
     {
+        Still(launcher);   // a card opens where its button is at that moment
         var rail = Inside<Button>(launcher).Where(button => AutomationProperties.GetAutomationId(button).StartsWith("LauncherRail", StringComparison.Ordinal)).ToList();
         Assert.Equal(["Bookmarks", "NewDocument", "Terminal", "SystemTools", "Clipboard", "Shortcuts", "Language", "Theme", "Settings"],
             rail.Select(button => AutomationProperties.GetAutomationId(button).Substring("LauncherRail".Length)));

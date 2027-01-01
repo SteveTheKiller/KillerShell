@@ -130,6 +130,9 @@ public static class TaskDragWindowScenario
             {
                 Mouse(0.1 * step * length);
                 // A press that hardly moves is still a click.
+                // A busy PC can take longer than that to bring the mouse's message.
+                if (0.1 * step * length > 10)
+                    for (int wait = 0; wait < 20 && Math.Abs(first + 0.1 * step * length - Seen(dragged())) > 2; wait++) BarTrayScenario.Pump(30);
                 if (0.1 * step * length > 10) Near(first + 0.1 * step * length, Seen(dragged()), what + ": the part after step " + step);
                 Near(second, Seen(passed()), what + ": the other one before it is passed");
             }
