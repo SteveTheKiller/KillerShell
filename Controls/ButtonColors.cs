@@ -514,6 +514,20 @@ internal static class DangerButton
         theme["DangerPressTintBrush"] = Frozen(new SolidColorBrush(Color.FromArgb(0x66, 0, 0, 0)));
     }
 
+    /// <summary>The amber of the ! of a question on that window. Where the usual one is hard to read, it is the theme's WarnBrush if
+    /// that reads better. 98SE keeps the usual one.</summary>
+    internal static Brush Notice(object? window, object? warn, bool classic)
+    {
+        Color? ground = (window as SolidColorBrush)?.Color;
+        Color usual = ground is { } card && card.R * 0.299 + card.G * 0.587 + card.B * 0.114 > 140 ? Color.FromRgb(176, 112, 0) : Color.FromRgb(255, 190, 80);
+        if (!classic && ground is { } on && warn is SolidColorBrush own)
+        {
+            double reads = ColorContrast.Contrast(usual, on);
+            if (reads < 4.5 && ColorContrast.Contrast(own.Color, on) > reads) return own;
+        }
+        return Frozen(new SolidColorBrush(usual));
+    }
+
     // What a close button can stand on.
     private static readonly string[] Surfaces =
         { "BackgroundBrush", "TitleBarBrush", "SurfaceBrush", "PaneBrush", "ContentPaneBrush", "MenuBackgroundBrush" };

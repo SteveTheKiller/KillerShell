@@ -35,8 +35,8 @@
     <SolidColorBrush x:Key="TableHeaderBrush" Color="#c7c3ad" po:Freeze="True"/>
     <SolidColorBrush x:Key="CardBorderBrush" Color="#b2a772" po:Freeze="True"/>
     <SolidColorBrush x:Key="TreeLineBrush" Color="#a29863" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WarnBrush" Color="#9d6300" po:Freeze="True"/>
-    <SolidColorBrush x:Key="OkBrush" Color="#1a7f37" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#7b4c00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#006425" po:Freeze="True"/>
     <SolidColorBrush x:Key="PaneBorderBrush" Color="#a29863" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextBrush" Color="#221e0d" po:Freeze="True"/>
     <SolidColorBrush x:Key="MutedTextBrush" Color="#2e2a19" po:Freeze="True"/>
@@ -82,6 +82,7 @@
     <SolidColorBrush x:Key="KsCatTabs" Color="#a67c00" po:Freeze="True"/>
     <SolidColorBrush x:Key="KsCatHelp" Color="#128c07" po:Freeze="True"/>
     <SolidColorBrush x:Key="DangerRed" Color="#a81c1c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerFillBrush" Color="#a81c1c" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_Comment" Color="#008000" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_String" Color="#a31515" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_Number" Color="#098658" po:Freeze="True"/>

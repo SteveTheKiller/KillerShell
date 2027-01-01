@@ -35,8 +35,8 @@
     <SolidColorBrush x:Key="TableHeaderBrush" Color="#9cab9a" po:Freeze="True"/>
     <SolidColorBrush x:Key="CardBorderBrush" Color="#7c9279" po:Freeze="True"/>
     <SolidColorBrush x:Key="TreeLineBrush" Color="#6d836b" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WarnBrush" Color="#825100" po:Freeze="True"/>
-    <SolidColorBrush x:Key="OkBrush" Color="#006b28" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#613b00" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#004f1b" po:Freeze="True"/>
     <SolidColorBrush x:Key="PaneBorderBrush" Color="#6d836b" po:Freeze="True"/>
     <SolidColorBrush x:Key="TextBrush" Color="#162214" po:Freeze="True"/>
     <SolidColorBrush x:Key="MutedTextBrush" Color="#222e20" po:Freeze="True"/>
@@ -81,7 +81,8 @@
     <SolidColorBrush x:Key="KsCatEdit" Color="#d1105a" po:Freeze="True"/>
     <SolidColorBrush x:Key="KsCatTabs" Color="#a67c00" po:Freeze="True"/>
     <SolidColorBrush x:Key="KsCatHelp" Color="#128c07" po:Freeze="True"/>
-    <SolidColorBrush x:Key="DangerRed" Color="#a81c1c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerRed" Color="#8d000a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerFillBrush" Color="#a81c1c" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_Comment" Color="#008000" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_String" Color="#a31515" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_Number" Color="#098658" po:Freeze="True"/>
@@ -90,7 +91,7 @@
     <SolidColorBrush x:Key="Syn_Operator" Color="#af00db" po:Freeze="True"/>
     <SolidColorBrush x:Key="Syn_Keyword" Color="#0000ff" po:Freeze="True"/>
     <SolidColorBrush x:Key="TitleBarBrush" Color="#9cb999" po:Freeze="True"/>
-    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#a81c1c" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#8d000a" po:Freeze="True"/>
     <SolidColorBrush x:Key="AppBorderBrush" Color="#6d836b" po:Freeze="True"/>
     <SolidColorBrush x:Key="OutlineRestBrush" Color="#4c6449" po:Freeze="True"/>
     <SolidColorBrush x:Key="ComboHighlightTextBrush" Color="#20131f" po:Freeze="True"/>

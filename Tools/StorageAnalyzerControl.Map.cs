@@ -90,7 +90,8 @@ namespace KillerShell.Tools
 
             private void ReadTheme()
             {
-                Color ColorOf(string key, Color other) => _o.TryFindResource(key) is SolidColorBrush b ? b.Color : other;
+                // The map's own, not the tab's: the map is a pane, and the bars around it may be light (KillerUI's PaneColors).
+                Color ColorOf(string key, Color other) => _o._map.TryFindResource(key) is SolidColorBrush b ? b.Color : other;
                 Color ground = ColorOf("BackgroundBrush", Colors.Black), text = ColorOf("TextBrush", Colors.White), muted = ColorOf("MutedTextBrush", text);
                 for (int level = 0; level < StorageMapColors.Levels; level++)
                 {

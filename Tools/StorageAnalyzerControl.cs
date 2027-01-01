@@ -393,6 +393,7 @@ namespace KillerShell.Tools
         private void ApplySurfaces()
         {
             const string frame = "ToolBarBrush";
+            KillerFamily.Theming.PaneColors.SetOn(this, "Window");   // a menu bar around the map, which is the pane
             Controls.ThemeMotif.SetBaseBrush(this, frame);
             SetResourceReference(BackgroundProperty, frame);
             if (_mapWell == null) return;
@@ -1104,12 +1105,12 @@ namespace KillerShell.Tools
         {
             if (_selected != null && _selected.Gen == _gen && _selected.Rect.Width > 0)
             {
-                var b = TryFindResource("PrimaryBrush") as Brush ?? Brushes.White;
+                var b = _map.TryFindResource("PrimaryBrush") as Brush ?? Brushes.White;
                 dc.DrawRectangle(null, new Pen(b, 2), _selected.Rect);
             }
             if (_hover != null && !ReferenceEquals(_hover, _selected) && _hover.Gen == _gen && _hover.Rect.Width > 0)
             {
-                var b = TryFindResource("PrimaryBrush") as Brush ?? Brushes.White;
+                var b = _map.TryFindResource("PrimaryBrush") as Brush ?? Brushes.White;
                 dc.DrawRectangle(null, new Pen(b, 1), _hover.Rect);
             }
         }

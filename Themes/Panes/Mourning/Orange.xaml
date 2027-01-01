@@ -9,8 +9,8 @@
     <SolidColorBrush x:Key="TabEdgeBrush" Color="#66b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="ScrollThumbBrush" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="ScrollThumbHoverBrush" Color="#b2dffe" po:Freeze="True"/>
-    <SolidColorBrush x:Key="OkBrush" Color="#46bf56" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WarnBrush" Color="#d9a218" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#6fe57b" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#fcc44a" po:Freeze="True"/>
     <SolidColorBrush x:Key="TypeRouter" Color="#fec42a" po:Freeze="True"/>
     <SolidColorBrush x:Key="TypeWindows" Color="#9cd6fe" po:Freeze="True"/>
     <SolidColorBrush x:Key="TypePrinter" Color="#fec0d7" po:Freeze="True"/>
@@ -26,7 +26,7 @@
     <SolidColorBrush x:Key="TypeCamera" Color="#fff3b8" po:Freeze="True"/>
     <SolidColorBrush x:Key="TypeSmarttv" Color="#feb3fe" po:Freeze="True"/>
     <SolidColorBrush x:Key="TypeMedia" Color="#23e3fd" po:Freeze="True"/>
-    <SolidColorBrush x:Key="DangerRed" Color="#ff8a8a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="DangerRed" Color="#ffa4a3" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryBrush" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryHoverBrush" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="PrimaryPressedBrush" Color="#98c1de" po:Freeze="True"/>
@@ -51,7 +51,7 @@
     <SolidColorBrush x:Key="MenuBorderBrush" Color="#886955" po:Freeze="True"/>
     <SolidColorBrush x:Key="MenuHoverBrush" Color="#714c31" po:Freeze="True"/>
     <SolidColorBrush x:Key="TitleBarBrush" Color="#664b3a" po:Freeze="True"/>
-    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#ff8a8a" po:Freeze="True"/>
+    <SolidColorBrush x:Key="CaptionCloseBrush" Color="#ffa4a3" po:Freeze="True"/>
     <SolidColorBrush x:Key="GridSelectedTextBrush" Color="#2a1b11" po:Freeze="True"/>
     <SolidColorBrush x:Key="AccentLogo" Color="#b2dffe" po:Freeze="True"/>
     <SolidColorBrush x:Key="RadioAccent" Color="#b2dffe" po:Freeze="True"/>

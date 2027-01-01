@@ -192,7 +192,7 @@ public static class BruisedWindowScenario
             encoder.Save(file);
         }
 
-        foreach (var theme in new[] { Theme.Bruised, Theme.Sepulchre })
+        foreach (var theme in new[] { Theme.Bruised, Theme.Mourning, Theme.Sepulchre })
         {
             ThemeManager.Apply(theme);
             ((Button)window.FindName("ThemeButton")).RaiseEvent(new RoutedEventArgs(ButtonBase.ClickEvent));

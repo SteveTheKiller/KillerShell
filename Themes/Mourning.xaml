@@ -29,8 +29,8 @@
 
     <!-- Traffic light. Three FIXED colors on purpose: the status dot sits in the footer
          permanently, and using the accent made "all fine" mean whatever accent was picked. -->
-    <SolidColorBrush x:Key="OkBrush" Color="#5dd46a" po:Freeze="True"/>
-    <SolidColorBrush x:Key="WarnBrush" Color="#ecb437" po:Freeze="True"/>
+    <SolidColorBrush x:Key="OkBrush" Color="#86fc90" po:Freeze="True"/>
+    <SolidColorBrush x:Key="WarnBrush" Color="#ffdfa2" po:Freeze="True"/>
 
     <!-- Device-type label colors (bright, for dark panes) -->
     <SolidColorBrush x:Key="TypeRouter" Color="#fed988" po:Freeze="True"/>
