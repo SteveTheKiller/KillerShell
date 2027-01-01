@@ -22,10 +22,10 @@ namespace KillerShell
             Services.BundledFonts.KeepInMemory();   // before any text, in every process alike
             Controls.RedoKey.Register();
 
-            // The colors only KillerShell has, with a Windows contrast theme on: an error and the administrator word are
-            // written in the contrast theme's text color, and the bar over an admin tool takes its window color.
+            // The colors only KillerShell has, with a Windows contrast theme on: an error, a mark for "fine" or "look here" and
+            // the administrator word are in the contrast theme's text color, and the bar over an admin tool takes its window color.
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.WindowText,
-                "MenuDangerBrush", "ElevatedTagBrush", "ModeButtonTextBrush", "UnpickedWordBrush", "TabMarkBrush", "TabHoverNameBrush", "DetailsCloseBrush");
+                "OkBrush", "WarnBrush", "MenuDangerBrush", "ElevatedTagBrush", "ModeButtonTextBrush", "UnpickedWordBrush", "TabMarkBrush", "TabHoverNameBrush", "DetailsCloseBrush");
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Highlight, "PickedWordBrush");
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.HighlightText, "ModeButtonHoverTextBrush");
             KillerFamily.Accessibility.HighContrastResources.Add(KillerFamily.Accessibility.ContrastColor.Window, "ToolBarBrush");
